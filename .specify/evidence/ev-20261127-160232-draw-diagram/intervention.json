@@ -1,0 +1,12 @@
+{
+  "baselineRunId": "ev-20261127-160232-draw-diagram",
+  "target": "skill:draw-diagram",
+  "scope": "front-door composition discipline (semantic-model.md / SKILL.md Step 1.3 / quality-gate.md), engine-independent",
+  "targetFinding": "user-emphasis: five personal drawing principles (hierarchy first; outermost frame fills the canvas with aligned edges; inner elements on a shared grid with even spacing and comparable sizes; color as an information channel with <=5 hues and one meaning per hue; dashed/solid and icon style only for coarse class distinction) had no owner in the front door — the LDM schema carried weight_plan (thickness/depth) and a four-value style_intent, but no composition rules and no cap on color count; evidence lanes: 39 findings, only one composition-adjacent item and it is Unobserved (recorded only, not a defect)",
+  "change": "added semantic-model.md § 构图与样式五则 (5 rules mapped to LDM fields with checkable criteria), 构建纪律 item 6 (层级先于布局), weight_plan comment (色相 ≤5、一色一义), SKILL.md Step 1.3 pointer + Document Map row, quality-gate.md 最小质量门 item 7 (构图检查, reproduction keeps source with declared deviation); mirrors synced via sync-mirrors --only",
+  "expectedSignal": "next drawing run: SDS carries explicit zone hierarchy and grid-aligned element boxes; result manifest's visual axis reports the 构图检查 item (color count <=5, outer zones fill canvas); user evaluation mentions fewer '线段混乱 / 颜色杂乱' corrections",
+  "deferred": [
+    "C7 slimming SKILL.md (14 feedback entries on token budget; pre-existing over-budget baseline 7415->7530) needs a dedicated loop with contract-test run",
+    "C8 Unobserved layout run (Team 105) recorded only"
+  ]
+}

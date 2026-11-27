@@ -80,7 +80,7 @@ classification: external
    含多层结构的图**必须填 `weight_plan`**（语义视觉强弱：大模块边界 > 小模块边界 > 数据流；前门决定「什么该更显眼」，引擎决定「怎么画粗」）；
    `interactivity_intent` 按**交互语义规约**落为 level + forms（形式分类、档位与默认值见 [./references/semantic-model.md](./references/semantic-model.md) § 交互语义与验收），要求交互时 `artifact_intent` 同步取 `interactive-html`
 3. 几何归属按 `layout_policy` 分流（owner：[semantic-model.md](./references/semantic-model.md) § 几何归属）：
-   - `preserve`（缺省）：产出**几何层**（语义决策，语法层实现）——canvas 尺寸、每图元 `box{x,y,w,h}`、分区盒与布局语义（equal-height/stack/grid/free）、关系锚点与间隙；复刻类从源图测量（像素或比例），新建类先规划网格再落坐标
+   - `preserve`（缺省）：产出**几何层**（语义决策，语法层实现）——canvas 尺寸、每图元 `box{x,y,w,h}`、分区盒与布局语义（equal-height/stack/grid/free）、关系锚点与间隙；复刻类从源图测量（像素或比例），新建类先规划网格再落坐标；构图按 [semantic-model.md § 构图与样式五则](./references/semantic-model.md)（层级先行 → 框架填满 → 网格对齐 → 颜色 ≤5 一色一义 → 虚实/图标只分大类）
    - `optimize`（仅用户明示授权）：**不预先固定 box**——前门只交语义、布局意图与约束（分区成员、方向/宽高比、weight_plan、关键路径、阅读顺序、不得穿越/合并的硬约束）；几何由所选引擎按其原生图类生成，冻结后回读（几何回填 SDS 再导出）。风格探索不得被前门的 box 或样式冻结挡住
 4. 复刻类请求保持 `fidelity_intent=reproduction`——保留源结构与实测线宽/字号（覆盖引擎默认档）；`layout_policy` 与它独立（缺省 `preserve`，授权与冻结验收见 [semantic-model.md](./references/semantic-model.md) § 布局授权）。不得改用 `fresh` 绕开语义保真，`optimize` 也不得改变复刻语义
 
@@ -166,6 +166,7 @@ classification: external
 | **质量门**（四轴验收、硬失败、原生源回读、结果 manifest、partial 返修）**+ 运行记录五轴 / 原生回读契约 / 渲染传输入口** | [./references/quality-gate.md](./references/quality-gate.md)（`scripts/check-run-record.py` / `check-readback-contract.py` / `render-client.py`） |
 | 共享渲染后端可用性 preflight / 自部署（**环境特定**：xuanji-render.aliyun-inc.com:9696-9701） | [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md) |
 | 语义视觉强弱（weight_plan 档位与验收） | [./references/semantic-model.md](./references/semantic-model.md) `weight_plan`；引擎落地见各引擎层「强弱实现」小节 |
+| 构图与样式五则（层级 / 框架填满 / 网格 / 颜色 ≤5 / 虚实与图标只分大类） | [./references/semantic-model.md](./references/semantic-model.md) § 构图与样式五则 |
 | 可交互图表（交互形式分类/档位/验收判据；交互交付形态） | [./references/semantic-model.md](./references/semantic-model.md) § 交互语义与验收；交付侧 [./references/delivery-contract.md](./references/delivery-contract.md) § D7；引擎落地见 d3js / echarts「交互实现」小节 |
 | 引擎语法、渲染、坑位、脚本 | `references/types/<engine>/`（入口 `<engine>.md`，详见其 `references/`） |
 | 六引擎的能力继承与无损证据 | [./references/merge-provenance.md](./references/merge-provenance.md) |
