@@ -1,0 +1,11 @@
+# Review entry state — verification.md absent at head 47f4ab668
+
+## 1. The file is not in the reviewed commit
+$ git cat-file -e 47f4ab668:.specify/specs/113-surface-interface-classification/verification.md
+fatal: path '.specify/specs/113-surface-interface-classification/verification.md' exists on disk, but not in '47f4ab668'
+exit=128 (nonzero = absent)
+
+## 2. The closure checker refuses with an input error on that tree
+$ python3 scripts/python/closure-acceptance-check.py --spec-dir <copy-without-verification> --json
+closure-acceptance-check: input error: required input not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/113-review-entry/verification.md
+exit=2
