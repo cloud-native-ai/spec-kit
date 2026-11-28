@@ -155,13 +155,14 @@
 
 | ID | Capability | Form | Owner | Pin | Contract | Joint acceptance | FR | Premises |
 |----|------------|------|-------|-----|----------|------------------|----|----------|
-| RS-001 | CPython `>=3.8` 标准库（分类枚举与检查） | signed-contract | CPython 上游（本仓只消费） | `pyproject.toml` 既有 `requires-python`；零新增第三方依赖 | `pyproject.toml` | 新增检查器与测试在 `>=3.8` 解释器上经唯一入口通过；新增第三方 import 为零 | FR-003, FR-004 | 无新增依赖 |
-| RS-002 | `pytest` 测试运行器 | signed-contract | pytest 上游（本仓只消费） | `pyproject.toml` 既有声明；零新增依赖 | `scripts/bash/run-tests.sh` | 新增测试经该入口运行，相对基线零新增失败名 | FR-004, FR-012 | 入口不变 |
-| RS-003 | POSIX `bash`（唯一测试入口） | signed-contract | bash 上游 / 运行环境（本仓只消费） | 不新增版本下限；本特性不改入口 | `scripts/bash/run-tests.sh` | 新增测试全部经该入口执行且一次退出 0 | FR-004, FR-012 | 入口不变 |
-| RS-004 | 技能 `classification` 标记（既有分类轴） | signed-contract | `shared/definitions/script-interface-definitions.md` | 既有二值标记；本特性不新增第二份分类数据文件 | `shared/definitions/script-interface-definitions.md` | 技能分类一致性检查通过；目录约定冲突被点名 | FR-002, FR-004, FR-017 | 概念所有者已存在 |
-| RS-005 | 人读/机读接口原则定义页 | in-scope | 本特性新建的单一所有者页 | 不适用（仓内实现） | plan 定名的 `shared/definitions/` 页 | 原则只存在一处；宪法/指令仅指针 | FR-001, FR-015, FR-016 | plan 定名 |
-| RS-006 | 命令/技能模板与分类检查器 | in-scope | 本特性扩展的模板与检查器 | 不适用（仓内实现） | `templates/commands/`、`scripts/python/` | 新表面缺分类时检查器转红；模板含分类字段 | FR-003, FR-004, FR-014 | plan 定落点 |
-| RS-007 | 文档面（使用文档与技能指南） | in-scope | 本特性更新的文档 | 不适用（仓内实现） | `docs/reference/`、`.specify/skills.md` | 文档呈现分类；禁止把 usage 块教学为人读主体验 | FR-015 | docs 同步评估后落地 |
+| RS-001 | CPython `>=3.8` 标准库（分类枚举与检查） | signed-contract | CPython 上游（本仓只消费） | `pyproject.toml` 既有 `requires-python`；零新增第三方依赖 | `pyproject.toml` | 新增检查器与测试在 `>=3.8` 解释器上经唯一入口通过；新增第三方 import 为零 | FR-003, FR-004 | EP-001 |
+| RS-002 | `pytest` 测试运行器 | signed-contract | pytest 上游（本仓只消费） | `pyproject.toml` 既有声明；零新增依赖 | `scripts/bash/run-tests.sh` | 新增测试经该入口运行，相对基线零新增失败名 | FR-004, FR-012 | EP-002, EP-010 |
+| RS-003 | POSIX `bash`（唯一测试入口） | signed-contract | bash 上游 / 运行环境（本仓只消费） | 不新增版本下限；本特性不改入口 | `scripts/bash/run-tests.sh` | 新增测试全部经该入口执行且一次退出 0 | FR-004, FR-012 | EP-002, EP-010 |
+| RS-004 | 技能 `classification` 标记（既有分类轴） | signed-contract | `shared/definitions/script-interface-definitions.md` | 既有二值标记；本特性不新增第二份分类数据文件 | `shared/definitions/script-interface-definitions.md` | 技能分类一致性检查通过；目录约定冲突被点名 | FR-002, FR-004, FR-017 | EP-003, EP-005 |
+| RS-005 | 人读/机读接口原则定义页 | in-scope | 本特性新建的单一所有者页 | 不适用（仓内实现） | plan 定名的 `shared/definitions/` 页 | 原则只存在一处；宪法/指令仅指针 | FR-001, FR-015, FR-016 | EP-008 |
+| RS-006 | 命令/技能模板与分类检查器 | in-scope | 本特性扩展的模板与检查器 | 不适用（仓内实现） | `templates/commands/`、`scripts/python/` | 新表面缺分类时检查器转红；模板含分类字段 | FR-003, FR-004, FR-011, FR-014, FR-018 | EP-004, EP-006, EP-009 |
+| RS-007 | 文档面（使用文档与技能指南） | in-scope | 本特性更新的文档 | 不适用（仓内实现） | `docs/reference/`、`.specify/skills.md` | 文档呈现分类；禁止把 usage 块教学为人读主体验 | FR-015 | EP-011 |
+| RS-008 | humanize 运行模式的路由与五节报告面（无参会话摘要实例） | in-scope | 本特性修改的技能运行面 | 不适用（仓内实现） | `skills/external/humanize-conclusion/references/run-mode.md`、`references/report-shape.md` | 无参路由、五节报告、零派发与零写入经契约测试通过；既有选项语义不变 | FR-010 | EP-007 |
 
 ## Success Criteria *(mandatory)*
 

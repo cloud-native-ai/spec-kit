@@ -3,7 +3,7 @@
 **Feature ID**: 113
 **Name**: Surface Interface Classification（表面接口分类）
 **Description**: 命令与技能分人读面（human-facing / `external`）与机读面（machine-facing / `internal`）两类：人读面在无参数或模糊输入时默认以自然语言回应（摘要、现状说明或具体的下一步问题），机读面以确定性程序化契约（调用形式、退出码、输出 schema）为唯一入口；为全部表面建立封闭二值分类、单一派生清单与确定性检查器，并按表面族分批改造、零回归。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-11-28
 **Last Updated**: 2026-11-28
 
@@ -20,10 +20,11 @@ The clarify pass self-adjudicated three rulings (unattended; recorded in `requir
 ## Latest Review
 
 - **2026-11-28 — clarify (Mode A, self-adjudicated)**: three questions adjudicated and integrated into `requirements.md`; Feature bound as new ID 113 with this detail file and the index row. `validate-requirements.py` → `status: ok` (0 error / 0 warning; 209 lines / 24 definition rows / 4 shared strings; doc-order pass). `pre-analyze-check.py --stage requirements` → `decision=pass` (errors=0 / advisories=0; `fr=18 sc=6`). Measured surface baseline for the enumeration ruling: 33 command templates, 18 external skills, 43 internal skills; directory/marker alignment 100% (0 mismatches). Evidence: `.specify/specs/113-surface-interface-classification/test-evidence/clarify-validator.txt`, `clarify-pre-analyze.txt`.
+- **2026-11-28 — plan (Plan stage)**: owner page named `shared/definitions/surface-interface-definitions.md`; marker key/grammar stay at `script-interface-definitions.md` while the meaning moves to the owner page; new read-only checker `scripts/python/surface-interface-check.py` with `check` / `inventory` / `lookup`; two enumeration modes (framework source and client install) with the generator carrying the classification token into per-tool copies; humanize no-arg becomes a `session-summary` mode; 43 internal skills gain declared programmatic contracts with `human_entry`, 18 external skills and 33 commands gain default-response blocks; four rollout batches behind foundation B0. Measured: 33 commands / 18+43 skills; flow-class 94 units clean; mirror and per-tool copy baselines rc 0; §1.5 old-vs-new equivalence over 61 skills = 0 divergences. Gates: `pre-analyze-check.py --stage plan` → `decision=pass` (0 error / 41 expected advisories), tension validator `ok` (N/A form), plan integrity 1/1/0/1. Same-author audit: two disjoint read-only scopes; findings fixed before commit (record: `test-evidence/plan-audit.md`). Feature status Draft → Planned. Evidence: `.specify/specs/113-surface-interface-classification/test-evidence/plan-stage-2026-11-28.md`.
 
 ## Key Changes
 
-1. One principle owner page (name and placement decided by plan) owns the human-facing / machine-facing principle and the closed classification vocabulary; constitution and `.specify/instructions.md` carry pointers only (FR-001, FR-015, FR-016).
+1. One principle owner page — `shared/definitions/surface-interface-definitions.md` — owns the human-facing / machine-facing principle and the closed classification vocabulary; constitution and `.specify/instructions.md` carry pointers only (FR-001, FR-015, FR-016).
 2. Closed binary classification for every command and skill: skills reuse the existing `SKILL.md` `classification` marker, now single-meaning for facing; commands gain the same axis; no second hand-written registry (FR-002, FR-003, FR-017).
 3. A deterministic checker enumerates the authoritative surface tree at runtime and fails by name on missing, duplicate, or conflicting classifications; one derived inventory view, no second hand-written list (FR-003, FR-004, FR-011, FR-014, FR-018).
 4. Human-facing surfaces answer no-arg or incomprehensible input with a natural-language response (summary, status, or one concrete next question), grounded only in observable facts, with explicit empty/unattended honesty (FR-005, FR-006, FR-007, FR-009, FR-013).
@@ -32,11 +33,11 @@ The clarify pass self-adjudicated three rulings (unattended; recorded in `requir
 
 ## Implementation Notes
 
-- **Marker semantics migration**: the new principle page owns the facing meaning and the equivalence between `human-facing` / `machine-facing` and `external` / `internal`; `script-interface-definitions.md` keeps the marker carrier (key and grammar) and must migrate its §1.5 third-party test to an independent provenance signal. The mechanism is deferred to plan; the obligation is bound in FR-002 and the migration is an FR-012 substitution.
+- **Marker semantics migration**: the new principle page owns the facing meaning and the equivalence between `human-facing` / `machine-facing` and `external` / `internal`; `script-interface-definitions.md` keeps the marker carrier (key and grammar) and its §1.5 third-party test becomes the distribution-layer path alone as the plan's chosen independent provenance signal (mechanism decided at plan; FR-012 substitution with 0 divergences measured over 61 skills).
 - **Enumeration scope**: `.github/skills` is a compatibility symlink, not a surface; `.specify/skills/` and `.qoder/skills/` are installed copies that inherit the source classification. A downstream installation with no framework source tree uses its installed copies as its single authoritative tree.
 - **Dated measurement, not a requirement literal**: 33 command templates (0 classified yet), 18 external skills (`classification: external`), 43 internal skills (`classification: internal`), directory/marker mismatches 0, measured 2026-11-28. FR-011 forbids writing point-in-time counts into the requirements as normative values, so these numbers live only as this dated reading.
 - **Reverse cross-reference deviation (disclosed recovery point)**: `clarify-taxonomy.md` § Mode A asks for a reverse cross-reference in the neighbouring Feature when a new Feature is created. This run's dispatch limits commits to this feature's artifacts, so the承接 relations are recorded here instead of modifying other Feature detail files — 069 (classification-axis registration and checker precedent), 089 (`classification` marker owner and script-contract consumer), 062/080 (humanize as the first human-facing instance), 051 (readability discipline), 083 (meta-skill governance). Same deviation shape as Feature 069's clarified precedent.
-- **Deferred to plan**: principle owner page name/placement, classifier implementation surface, command-side marker location, batch partition, humanize summary data-model changes, and the §1.5 provenance-signal mechanism.
+- **Plan resolution (2026-11-28)**: the deferred items are decided — owner page `shared/definitions/surface-interface-definitions.md`; checker `scripts/python/surface-interface-check.py`; command-side marker in `templates/commands/*.md` frontmatter; batch partition B0…B4; humanize `session-summary` mode with the runtime owner-pointer moved to `references/run-mode.md`; §1.5 provenance signal = the distribution-layer path. The plan set lives under `.specify/specs/113-surface-interface-classification/`.
 - **No persistent IDs coined**: the three clarify rulings live in `requirements.md` § Clarifications; no D-/OI-/REC- identifiers were introduced, so `register.md` needs no new row.
 
 ## Future Evolution Suggestions
@@ -50,6 +51,12 @@ The clarify pass self-adjudicated three rulings (unattended; recorded in `requir
 - Feature Index: `.specify/features.md`
 - Feature Detail: `.specify/features/113-surface-interface-classification.md`
 - Requirements: `.specify/specs/113-surface-interface-classification/requirements.md`
+- Plan: `.specify/specs/113-surface-interface-classification/plan.md`
+- Research: `.specify/specs/113-surface-interface-classification/research.md`
+- Data model: `.specify/specs/113-surface-interface-classification/data-model.md`
+- Contracts: `.specify/specs/113-surface-interface-classification/contracts/`
+- Quickstart: `.specify/specs/113-surface-interface-classification/quickstart.md`
+- Feature reference: `.specify/specs/113-surface-interface-classification/feature-ref.md`
 - Quality Checklist: `.specify/specs/113-surface-interface-classification/checklists/requirements.md`
 
 ## Related Specifications/Requirements
@@ -59,14 +66,14 @@ The clarify pass self-adjudicated three rulings (unattended; recorded in `requir
 - 承接关系（只引用不改写）:
   - `.specify/features/069-execution-expression-sdd.md` —— `flow_class`（执行/表达）分类轴与确定性检查器的既有先例；本 Feature 的面向轴与其正交，不合并。
   - `.specify/features/089-script-interface-contract.md` —— `classification` 标记载体与脚本接口契约的 owner；本 Feature 复用标记并把 §1.5 的旧来源读法迁移出去。
-  - `.specify/features/062-humanize-command.md` 与 `.specify/features/080-humanize-run-output.md` —— humanize 人读报告是第一个改造实例；本 Feature 扩展为全表面原则。
+  - `.specify/features/062-humanize-command.md` 与 `.specify/specs/080-humanize-run-output/requirements.md` —— humanize 人读报告是第一个改造实例；本 Feature 扩展为全表面原则。
   - `.specify/features/051-user-facing-comprehension.md` —— 读者可理解性纪律；本 Feature 只引用其读者基准，不复制。
   - `.specify/features/083-mechanism-policy-separation.md` —— 元技能治理的机制/策略分离先例；本 Feature 的分类检查器沿用该形态。
 
 ## Status Tracking
 
 - **Draft**: 2026-11-28 — requirements + clarify complete; index row and this detail file landed (clarify does not advance the lifecycle).
-- **Planned**: `/speckit.plan` lands `plan.md`, `data-model.md`, `contracts/`, and `quickstart.md` for the bound requirement, with no unjustified Constitution Check Fail rows.
+- **Planned**: 2026-11-28 achieved — `plan.md`, `research.md`, `data-model.md`, `contracts/` ×6, `quickstart.md` and `feature-ref.md` landed for the bound requirement; Constitution Check has 23 Pass rows with no Fail or Partial; pre-analyze `--stage plan` passes with 0 errors; tension validator accepts the N/A form; the same-author audit ran in two disjoint read-only scopes.
 - **Implemented**: `/speckit.implement` closes all task rows and records an SC status row per criterion under the four conjunctive conditions below.
 - **Blocked**: `/speckit.implement` closes the tasks but at least one `final`-path criterion is not `pass`.
 - **Ready for Review**: `/speckit.review` — deferred tasks resolved or waived, review evidence produced, no `blocking` entry in the current code-segment record, and no `final`-path criterion blocked/deferred/failed without a user waiver.

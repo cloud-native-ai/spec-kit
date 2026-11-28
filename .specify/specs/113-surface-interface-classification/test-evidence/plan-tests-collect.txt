@@ -1,0 +1,9 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_workspace_guard.py --collect-only -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+tests/unit/test_workspace_guard.py::test_snapshot_then_check_is_clean
+tests/unit/test_workspace_guard.py::test_branch_and_spec_drift_is_detected
+tests/unit/test_workspace_guard.py::test_input_error_is_two
+tests/unit/test_workspace_guard.py::test_contract_surface
+
+4 tests collected in 0.12s
+EXIT=0

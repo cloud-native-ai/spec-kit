@@ -1,0 +1,14 @@
+# Plan integrity — 113-surface-interface-classification
+# Produced by this one-liner from the repository root (run 2026-11-28):
+#   python3 - <<'EOF'
+#   import re, pathlib
+#   t = pathlib.Path('.specify/specs/113-surface-interface-classification/plan.md').read_text(encoding='utf-8')
+#   print('h1_heading=', len(re.findall(r'^# Implementation Plan:', t, re.M)))
+#   print('feature_stamp=', len(re.findall(r'^\*\*Requirement → Feature\*\*:', t, re.M)))
+#   print('placeholder_tokens=', len(re.findall(r'\[[A-Z][A-Z0-9_]+\]', t)))
+#   print('technical_context_sections=', len(re.findall(r'^## Technical Context', t, re.M)))
+#   EOF
+h1_heading=1
+feature_stamp=1
+placeholder_tokens=0
+technical_context_sections=1
