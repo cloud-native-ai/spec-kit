@@ -65,3 +65,33 @@ def test_qoder_copies_keep_generated_marker():
     for copy in sorted(QODER_DIR.glob("speckit.*.md")):
         head = "\n".join(copy.read_text(encoding="utf-8").splitlines()[:5])
         assert "AUTO-GENERATED" in head, f"{copy.name} lost AUTO-GENERATED header"
+
+
+CLASSIFICATION_RE = re.compile(r"^classification:\s*(\S+)\s*$", re.MULTILINE)
+CLASSIFICATION_TOKEN_RE = re.compile(r"\[classification=([A-Za-z_-]+)\]")
+
+
+def test_copies_carry_template_classification_token():
+    """Feature 113 C-107 / FR-003: a classified template's copy carries its value.
+
+    Vacuous until the command templates gain their markers (batch B1); once a template
+    declares a value, its generated copy MUST carry the same value in the AUTO-GENERATED
+    marker line. The value is derived from each template, never pinned here.
+    """
+    checked = 0
+    for template in sorted(TEMPLATES_DIR.glob("*.md")):
+        source = template.read_text(encoding="utf-8")
+        match = CLASSIFICATION_RE.search(source)
+        if not match:
+            continue
+        copy = QODER_DIR / f"speckit.{template.stem}.md"
+        if not copy.is_file():
+            continue
+        head = "\n".join(copy.read_text(encoding="utf-8").splitlines()[:5])
+        token = CLASSIFICATION_TOKEN_RE.search(head)
+        assert token, f"{copy.name} lacks the classification token in its marker line"
+        assert token.group(1) == match.group(1), (
+            f"{copy.name} token {token.group(1)!r} drifted from template "
+            f"{match.group(1)!r}"
+        )
+        checked += 1

@@ -1788,6 +1788,21 @@ def generate_commands(
             description_match.group(1) if description_match else f"Command for {name}"
         )
 
+        # Surface classification (Feature 113): a template that declares a
+        # `classification` key in its YAML frontmatter carries that value into every
+        # generated copy's AUTO-GENERATED marker line, so a client installation without
+        # a source tree stays self-describing. A template without the key emits no token.
+        classification = None
+        frontmatter_match = re.search(
+            r"\A---\s*$\n(.*?)^---\s*$", file_content, re.MULTILINE | re.DOTALL
+        )
+        if frontmatter_match:
+            classification_match = re.search(
+                r"^classification:\s*(\S+)\s*$", frontmatter_match.group(1), re.MULTILINE
+            )
+            if classification_match:
+                classification = classification_match.group(1)
+
         # Single-line description emitted into command-file frontmatter (see
         # _ASSISTANT_COMMAND_FRONTMATTER); falls back to the full description.
         short_description_match = re.search(
@@ -1921,6 +1936,8 @@ def generate_commands(
             f"AUTO-GENERATED from templates/commands/{name}.md — do not edit; "
             "edit the source template, then run scripts/python/regen-command-copies.py"
         )
+        if classification:
+            marker += f" [classification={classification}]"
         if ext == "toml":
             # Both values are escaped: a raw description or a body inside a
             # multiline basic string produces unparseable TOML as soon as it

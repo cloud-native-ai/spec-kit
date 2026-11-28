@@ -3501,28 +3501,57 @@ def test_c30_a_forged_row_fails_the_path_limb(tmp_path):
     )
 
 
-def test_c30_a_row_whose_skill_is_not_external_fails_the_classification_limb(tmp_path):
-    """C-30 / T069: the skill's own `SKILL.md` must say `classification: external`."""
+def test_c30_a_row_recomputes_on_the_distribution_path_alone(tmp_path):
+    """C-30 / C-502: the provenance test reads the distribution layer alone.
+
+    Feature 113 retires the `skill-declares-external` limb: the `classification` marker
+    carries only the surface's facing and MUST NOT be read as a provenance signal. A row
+    under `skills/external/<skill>/` therefore recomputes even when the skill's marker says
+    `internal`; that marker contradiction is the surface classifier's `layer-conflict`
+    finding, not this register's business.
+    """
     tree = _register_tree(
         tmp_path,
         "| skills/external/partner/scripts/verbatim.sh | partner | C-7 | 保留在入口层 |",
     )
     _external_skill(tree, "partner", classification="internal")
-    _commit(tree, "scenario: an internal skill registered as external")
+    _commit(tree, "scenario: an internal-facing marker under the external layer")
     proc = _run_checker(tree, "--json")
     payload = _payload(proc)
     row = _exceptions(payload)["skills/external/partner/scripts/verbatim.sh"]
-    assert row["recomputed"] is False, (
-        "C-30: the machine mark is the only credential — an `internal` skill does not qualify"
+    assert row["recomputed"] is True, (
+        "C-502: the distribution-layer path is the only provenance signal; the marker no "
+        f"longer participates; got recomputed={row['recomputed']} failed={row['failed_limbs']}"
     )
-    assert "skill-declares-external" in row["failed_limbs"], (
-        f"C-30: the failing limb is named; got {row['failed_limbs']}"
+    assert row["failed_limbs"] == [], f"C-502: no limb may fail here; got {row['failed_limbs']}"
+    assert "exception-unverifiable" not in _finding_kinds(payload), (
+        f"C-502: the row is not red; findings: {_finding_kinds(payload)}"
     )
-    assert "exception-unverifiable" in _finding_kinds(payload), (
-        f"C-30: the row is red under its own name; findings: {_finding_kinds(payload)}"
+
+
+def test_1_5_path_only():
+    """C-502: §1.5's third-party test is the distribution-layer path alone."""
+    page = _text(OWNER)
+    section = _subsection(page, "### 1.5 第三方来源判据(两顶帽子)")
+    assert "分发源" in section, "§1.5 must keep the distribution-layer test"
+    assert "classification: external" not in section, (
+        "§1.5 must not read the facing marker value as a provenance condition"
     )
-    assert proc.returncode == 1, (
-        f"C-30: an unverifiable row is exit 1; got {proc.returncode}"
+    assert "SKILL.md 声明" not in section, (
+        "§1.5 must not consult a SKILL.md declaration at all"
+    )
+    assert "唯一信号" in section, "§1.5 must name the path as the only signal"
+
+
+def test_emit_rule_without_marker_limb():
+    """C-503: `--emit-rule` no longer names the marker limb; the three limbs remain."""
+    emitted = json.loads(_run_engine("--emit-rule", "--root", str(ROOT)).stdout)
+    limbs = emitted["rule"]["exception_limbs"]
+    assert limbs == ["path-exists", "under-external-skill", "four-columns-present"], (
+        f"C-503: the emitted limbs are the three page-owned limbs; got {limbs}"
+    )
+    assert "skill-declares-external" not in json.dumps(emitted), (
+        "C-503: the emitted rule must not name the retired marker limb"
     )
 
 
@@ -3660,7 +3689,11 @@ def test_c30_an_unregistered_third_party_script_is_an_ordinary_candidate(tmp_pat
 
 
 def test_c30_the_recomputation_limbs_are_published_by_the_rule(tmp_path):
-    """C-30 / C-21: the four limbs `--emit-rule` publishes are the four the engine executes."""
+    """C-30 / C-21: the three limbs `--emit-rule` publishes are the three the engine executes.
+
+    Stale-pin update (Feature 113, C-502): the former `skill-declares-external` limb is
+    retired, so the tuple this pin holds shrinks by exactly that one member.
+    """
     engine = _engine_module()
     emitted = json.loads(_run_engine("--emit-rule", "--root", str(ROOT)).stdout)
     assert list(emitted["rule"]["exception_limbs"]) == list(engine.EXCEPTION_LIMBS), (
@@ -3668,9 +3701,8 @@ def test_c30_the_recomputation_limbs_are_published_by_the_rule(tmp_path):
         f"{emitted['rule']['exception_limbs']} vs {list(engine.EXCEPTION_LIMBS)}"
     )
     assert list(engine.EXCEPTION_LIMBS) == [
-        "path-exists", "under-external-skill", "skill-declares-external",
-        "four-columns-present",
-    ], f"C-30: the four limbs, in the page's own order; got {engine.EXCEPTION_LIMBS}"
+        "path-exists", "under-external-skill", "four-columns-present",
+    ], f"C-30: the three limbs, in the page's own order; got {engine.EXCEPTION_LIMBS}"
     assert {"declared-exception"} <= set(engine.EXEMPT_BASIS), (
         "C-30/E-2: `declared-exception` is in the closed basis set"
     )
