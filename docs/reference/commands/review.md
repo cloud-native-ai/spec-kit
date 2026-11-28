@@ -2,6 +2,8 @@
 
 Critically review the current feature in four independent segments — the SDD process that produced it, the artifacts it lands, the implementation delta it commits and the code defects that delta contains — and close with one deterministic check of the feature's own claimed status. Two self-contained artifacts come out of it: a review report for spec-kit maintainers and, when this feature slice delivers code, a separate code review record.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/review.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After `/speckit.implement` completes — to evaluate the SDD process quality, this slice's artifact set, the implementation delta and, in the same run, the code this feature committed

@@ -1,6 +1,7 @@
 ---
 description: Run one instruction through exactly one temporary executor and return a five-section human report (run mode, the default), or rewrite given content so it reads as naturally human-written (content mode, selected by --file / --inline) — every fact, number, unit, date, name, quote, code token, path, URL and version stays verbatim. Use this when the user mentions ["跑这条指令并给我报告", "执行这条指令", "动作输出报告", "五节报告", "run this and report back", "instruction to report", "humanize run", "人性化改写", "改写", "humanize", "去掉 AI 味", "改得像人写的", "make it sound human", "natural rewrite", "润色", "语气改写", "--file 改写", "--inline 改写"].
 short-description: 跑一条指令并给人读五节报告；或按 --file/--inline 改写内容，事实逐字保全
+classification: external
 ---
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this command is an execution body — consider concurrency first, default to it when the class and capability allow, and, when serial, name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.
@@ -56,3 +57,8 @@ Consult the project glossary (`.specify/glossary.md`) and apply the protocol in 
 **Before**: none — the command is self-contained; the instruction arrives in `$ARGUMENTS`, content via `--file` / `--inline`.
 
 **After**: the report or rewritten text is returned in-session (or written to the `--output` path and reported). The caller decides where it goes next; no downstream `/speckit.*` command consumes this output.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「跑一条指令并给人读五节报告；或按 /--inline 改写内容，事实逐字保全」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

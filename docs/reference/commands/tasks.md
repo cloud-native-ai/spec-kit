@@ -2,6 +2,8 @@
 
 Break down the implementation plan into granular, dependency-ordered, actionable tasks organized by user story.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/tasks.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After the implementation plan is ready — to create an executable task list

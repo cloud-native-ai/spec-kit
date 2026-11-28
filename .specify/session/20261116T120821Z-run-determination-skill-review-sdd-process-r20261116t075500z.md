@@ -21,7 +21,7 @@ skill:review-sdd-process run=r20261116T075500Z-102a token=not_evaluated elapsed=
   "feature": "102-line-registry-registration",
   "feature_id": "088",
   "determined_at": "2026-11-16T12:08:21Z",
-  "settled_at": null,
+  "settled_at": "2026-11-28T04:51:59Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -88,7 +88,7 @@ skill:review-sdd-process run=r20261116T075500Z-102a token=not_evaluated elapsed=
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "false",
@@ -159,8 +159,8 @@ skill:review-sdd-process run=r20261116T075500Z-102a token=not_evaluated elapsed=
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -185,7 +185,7 @@ skill:review-sdd-process run=r20261116T075500Z-102a token=not_evaluated elapsed=
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }

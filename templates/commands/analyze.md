@@ -1,6 +1,7 @@
 ---
 description: Perform a non-destructive cross-artifact consistency and quality analysis across requirements.md, plan.md, tasks.md, and feature metadata after task generation.
 short-description: 跨产物只读一致性分析，检查需求/规划/任务间的漂移与缺口
+classification: external
 handoffs:
   - label: Update Feature Registry
     agent: speckit.feature
@@ -79,3 +80,8 @@ At wrap-up, **before** the Feedback and Documentation steps, commit the artifact
 **Before**: Run `/speckit.tasks` first so there is a complete `tasks.md` to analyze.
 
 **After**: If CRITICAL/HIGH issues found, fix via `/speckit.requirements`, `/speckit.plan`, or `/speckit.tasks` and re-run. Otherwise proceed to `/speckit.implement`.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「跨产物只读一致性分析，检查需求/规划/任务间的漂移与缺口」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

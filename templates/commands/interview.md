@@ -1,6 +1,7 @@
 ---
 description: "Run a relentless multi-round interview on any target artifact — Special Interview converges one named file, directory, or concept; Informal Interview maps a space you have not scoped yet. Both ask a full round at a time and converge until the user confirms the result is stable."
 short-description: 对目标产物执行多轮收敛访谈（定向访谈与漫游访谈）
+classification: external
 argument-hint: "[special|informal] [topic or target artifact] [resume]"
 scripts:
   sh: scripts/bash/check-prerequisites.sh --json --paths-only
@@ -62,3 +63,8 @@ The executable core of this command is the **`run-interview`** skill (`.specify/
 **Before**: none — an interview may run at any time, on any artifact. In a feature context it is most useful when `/speckit.clarify` hits its question cap with the decision space still branching.
 
 **After**: determined by what converged — a converged `requirements.md` → `/speckit.plan`; a converged `plan.md` → `/speckit.tasks`; a converged `tasks.md` → `/speckit.implement`; a converged goal → `/speckit.goal` or `/speckit.team`; anything else → the command that owns the target artifact. An Informal interview that surfaced a target worth pinning down hands off to a **Special** interview on it.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「对目标产物执行多轮收敛访谈（定向访谈与漫游访谈）」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

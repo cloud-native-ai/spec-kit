@@ -6,6 +6,8 @@ Export AI agent CLI sessions into **user-named directories** — the export-side
 - **Engine**: `skills/internal/archive-session/scripts/export.py` (stdlib-only, network-free)
 - **Feature**: 043 Session Export · **Requirement**: `039-session-export`
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/session.md` 的 `classification` 标记。
+
 ## What it does, in one paragraph
 
 `/speckit.session export --name <bundle-name>` locates the current (or an explicitly specified) session of the AI agent CLI you are running in, copies its raw records — main transcript, sub-agent logs, state directories, oversized tool results, and request IDs where extractable — into `.session-export/<bundle-name>/`, and writes a session description document: `session-meta.json` (deterministic meta extracted by the engine) plus `SESSION.md` (meta section + a structured summary the exporting agent fills in faithfully from the records). The host's session storage is read-only throughout.

@@ -1,5 +1,23 @@
 <!--
 Sync Impact Report
+- Version change: 1.20.0 → 1.21.0 (MINOR; new Principle XXIV added, 2026-11-28)
+- Added principles: XXIV. Surface Interface Classification (表面接口分类) — every command and skill is a surface with exactly one declared facing; human-facing surfaces answer their default invocation in natural language, machine-facing surfaces expose a programmatic contract and are never registered as human entries; the principle, closed vocabulary and both contracts have one owner page and are referenced, not restated
+- Modified principles: None
+- Removed sections: None
+- Templates requiring updates:
+  ✅ templates/constitution-template.md — new XXIII. Surface Interface Classification; principles 22 → 23
+  ✅ skills/internal/manage-constitution/SKILL.md (+ .specify/skills mirror) — MUST-include list 15 → 16 entries
+  ✅ templates/instructions-template.md + .specify/instructions.md — one ambient `## Surface Interface Classification (表面接口分类)` pointer section
+  ✅ shared/definitions/surface-interface-definitions.md (+ .specify mirror) — NEW owner page (landed in batch B0)
+  ✅ shared/definitions/script-interface-definitions.md — §1.5 provenance test becomes the distribution-layer path alone (recorded substitution, Feature 113)
+  ✅ tests/contract/test_constitution_double_landing.py — template 23 / live 24 / skill 16; watchlist 10 → 11
+  ✅ tests/contract/test_fast_fail_discipline.py — live version pin 1.20.0 → 1.21.0; watchlist 10 → 11
+- Follow-up TODOs: none
+- Preserved by design: the owner page carries every rule; the constitution and instructions carry pointers only. The live roster numeral is XXIV while the template roster numeral is XXIII — per-surface numbering is normal per `contracts/governance-landing.contract.md#C-25`
+-->
+
+<!--
+Sync Impact Report
 - Version change: 1.19.2 → 1.20.0 (MINOR; new Principle XXIII added, 2026-11-12)
 - Added principles: XXIII. AI-Generated Code Review Policy — human-written changes are reviewed by humans through the git-branch-based review flow; AI-written changes are reviewed by AI through a direct merge to the declared trunk followed by an AI review of the merged git history; authorship decides the review flow and any instructions-level policy MUST point to this principle
 - Modified principles: None
@@ -579,6 +597,30 @@ stable discriminator between human and AI changes. Collapsing both flows into on
 burdens humans with reviewing machine output they did not write or lets AI-generated changes
 bypass review entirely; matching the review to the author keeps both flows accountable.
 
+### XXIV. Surface Interface Classification (表面接口分类)
+Every command and every skill is a surface with exactly one facing, and the facing decides the
+supported default experience:
+- A human-facing surface (`external`) is reached by a person expressing intent in natural
+  language; its default response is a human-readable answer — a summary, a status or one
+  concrete clarifying question — and MUST NOT be a program syntax manual.
+- A machine-facing surface (`internal`) is reached through a declared programmatic contract
+  (invocation, inputs, outputs, failure) and MUST NOT be registered as a human entry.
+- Every surface MUST declare its classification; the declaration is read from its marker and
+  MUST NOT be inferred from executor type, model, prompt wording, author or self-description.
+- The principle, the closed vocabulary, the human response contract and the programmatic
+  contract MUST have exactly one owner document,
+  `.specify/shared/definitions/surface-interface-definitions.md`, and MUST be referenced, not
+  restated; the marker's key and grammar stay owned by
+  `.specify/shared/definitions/script-interface-definitions.md`.
+- Enforcement is the read-only checker `.specify/scripts/python/surface-interface-check.py`; a
+  defect is named, never silently repaired.
+- This principle adds an interface obligation, not machinery: it MUST NOT justify a new
+  dispatch channel, a network surface or a second classification data file.
+
+Rationale: the surface's consumer decides its default shape. Mixing the two — answering a
+person with a flag matrix, or feeding a machine prose — makes both paths unusable; one
+declared facing keeps the human path valuable and the machine path decidable.
+
 ## Spec-Driven Development Workflow
 
 ### Research & Context Gathering
@@ -630,4 +672,4 @@ This Constitution supersedes all other guidelines and documentation. All develop
 - Feature changes MUST be validated against the Feature Index
 - Specification quality MUST be verified before implementation begins
 
-**Version**: 1.20.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-11-12
+**Version**: 1.21.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-11-28

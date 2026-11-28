@@ -2,6 +2,8 @@
 
 In-depth research and analysis in two modes. In **SDD mode** it backs the implementation plan, and its project study is the `study-code` skill applied to this project. In **standalone mode** it investigates any question through three study carriers — `study-code` (source code), `study-kb` (the project's own knowledge base), `study-online` (the web) — chosen per question.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/research.md` 的 `classification` 标记。
+
 ## When to Use
 
 - **SDD mode**: the requirements or plan has open questions that need evidence or repo context; the tech stack or approach has unknowns; `NEEDS CLARIFICATION` items need resolution.

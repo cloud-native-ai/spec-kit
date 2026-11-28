@@ -50,6 +50,9 @@ PINNED_H2_SECTIONS = [
     # 096 intentional pin update (2026-11-10): the observer lifecycle section is the
     # record-section shape owner; it lands immediately before the compiled section.
     "SDD Observer（观察者：启动、记录节与收束）",
+    # 2026-11-28 (Feature 113): the machine-facing surface contract block lands between
+    # the observer section and the compiled Wrap-up section.
+    "Default Response",
     "Wrap-up",  # compiled section (probe registry; AUTO-GENERATED)
 ]
 

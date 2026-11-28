@@ -48,6 +48,9 @@ SECTION_ORDER = [
     "## Outline",
     "## Wrap-up",
     "## Handoffs",
+    # 2026-11-28 (Feature 113): the human-facing Default Response declaration is appended
+    # after the last authored section; the six-section sequence above is unchanged.
+    "## Default Response",
 ]
 
 REGISTRY_SEEDS = ["README.md", "ARCHITECTURE.md", "CONTRIBUTING.md", "CHANGELOG.md"]

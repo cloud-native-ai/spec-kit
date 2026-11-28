@@ -1,6 +1,7 @@
 ---
 description: Conduct in-depth research and analysis. In SDD mode (a feature spec resolves) it backs the implementation plan and its project study is carried by the study-code skill against this project; standalone it investigates any question through the three study carriers — study-code (source code), study-kb (project knowledge base), study-online (the web) — chosen per question.
 short-description: 深度调研——SDD 模式经 study-code 研读自身项目；独立模式按问题选择 study-code / study-kb / study-online
+classification: external
 handoffs:
    - label: Build / Update Plan
       agent: speckit.plan
@@ -87,3 +88,8 @@ When processing the user input:
 
 - SDD mode: proceed to `/speckit.plan` (or re-run it) to encode research decisions into the technical plan.
 - Standalone mode: the report feeds whatever comes next (a decision, `/speckit.requirements`, or a plan); there is no automatic command handoff.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「深度调研——SDD 模式经 study-code 研读自身项目」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

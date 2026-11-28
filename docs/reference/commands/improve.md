@@ -2,6 +2,8 @@
 
 Active trigger of the self-improvement flow: resolve one improvement target, read its run-determination history (why), qualify evidence into a frozen candidate list (what), then route each candidate to the canonical improver (how). The command is a thin entry-plus-delegation shell — every loop step is owned by `shared/workflow/self-improvement-workflow.md` (SI-0…SI-9) and executed by the `self-improvement` skill (`skills/internal/self-improvement/SKILL.md`, installed at `.specify/skills/internal/self-improvement/SKILL.md`).
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/improve.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After a completed run of an Execution Subject left a concern worth investigating (a recurring failure, a friction the user names, one axis of the run determination regressing)

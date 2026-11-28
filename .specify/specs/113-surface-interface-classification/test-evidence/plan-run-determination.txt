@@ -1,0 +1,9 @@
+unit: /speckit.plan   run: r20261128T014100Z-113-plan
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              regressed
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261128T014100Z-113-plan clean=false findings=4
+persisted: .specify/session/20261128T015944Z-run-determination-speckit-plan-r20261128t014100z-113-plan.md
+settled previous run r20261127T071500Z-111a: not_evaluated

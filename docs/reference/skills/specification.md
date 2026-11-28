@@ -39,6 +39,21 @@ Project-side conventions that go beyond the upstream format (classification,
 not by the specification — see `shared/definitions/skill-reference-definitions.md`
 and the `create-skills` skill.
 
+**Surface facing (面向).** Every skill declares exactly one facing in its frontmatter
+`classification` field — `external` (human-facing) or `internal` (machine-facing). The
+closed vocabulary, the equivalence between the two spellings and every rule of the two
+contracts are owned by `shared/definitions/surface-interface-definitions.md` (runtime
+`.specify/shared/definitions/surface-interface-definitions.md`).
+
+Internal skills are **machine-facing**: they are reached through their declared
+`## Programmatic Contract` (invocation / inputs / outputs / failure) and their explicit
+`human_entry` — a `/speckit.<stem>` that resolves to a command template, or the literal
+`none` when no human entry exists. A person addresses the declared human entry, never the
+machine surface directly: when a machine-facing skill is addressed by name from a chat
+entry, the carrier fails closed and names that entry (`none` is stated honestly) without
+executing any part of the skill. Documentation MUST NOT teach a usage block as the human
+entry experience for a machine-facing skill.
+
 ## Attribution
 
 The Agent Skills specification is published by the agentskills project at

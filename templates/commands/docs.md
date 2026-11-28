@@ -1,6 +1,7 @@
 ---
 description: Standardize and manage the project documentation space (root entry files + docs/ tree) by delegating to the create-docs skill — a single reconcile engine that observes, diffs through a tolerance band, dry-run plans, converges with archive-not-delete, and verifies; a writing commission routes to the skill's authoring flow.
 short-description: 文档空间治理入口：委托 create-docs 技能统一收敛与核对 docs 树
+classification: external
 handoffs:
   - label: Record to Memory
     agent: memory-record
@@ -85,3 +86,8 @@ Consult the project glossary (`.specify/glossary.md`) and apply the protocol in 
 - Invoke `memory-record` (`skills/internal/memory-record/SKILL.md`) to persist notable reconcile decisions.
 - If the reconcile changed instructions-facing structure (e.g. documentation map), run `/speckit.instructions` to refresh generated instruction files.
 - To publish the space as a static site — or to repair mounts staled by a move — use the `create-pages` skill; presentation is an optional layer this command never scaffolds or builds.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「文档空间治理入口：委托 create-docs 技能统一收敛与核对 docs 树」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

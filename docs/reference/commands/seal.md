@@ -11,6 +11,8 @@ Takes one reviewed spec to its terminal state. A spec whose review conclusion is
 /speckit.seal archive-apply .specify/specs/<parent> # archive write only
 ```
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/seal.md` 的 `classification` 标记。
+
 ## Three pieces, one engine
 
 | Piece | Path | Role |

@@ -4,6 +4,8 @@ Run a relentless multi-round interview on any target artifact: elicit what only 
 
 The mode itself is defined once in `.specify/shared/patterns/interview-pattern.md`. This page documents the command; read the pattern for the mechanics.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/interview.md` 的 `classification` 标记。
+
 ## When to Use
 
 - A decision space **branches** — each answer unlocks questions that did not exist before it, so a fixed questionnaire cannot cover it

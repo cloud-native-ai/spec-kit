@@ -1,6 +1,7 @@
 ---
 description: Generate a requirements-quality checklist for the current feature (Feature as requirement-level scope).
 short-description: 为当前特性生成需求质量检查清单
+classification: external
 handoffs:
    - label: Back to Plan
      agent: speckit.plan
@@ -65,3 +66,8 @@ The skill owns the entire workflow: intent clarification (up to three questions,
 **Before**: Run after requirements exist (ideally plan/tasks too) so checklist is grounded.
 
 **After**: If items fail → iterate `/speckit.plan` or `/speckit.tasks`. Once satisfied → `/speckit.implement`.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「为当前特性生成需求质量检查清单」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

@@ -2,6 +2,8 @@
 
 Framework material hygiene: detects stale/residual and redundant materials (semantic claims vs repository evidence), runs deterministic correctness checks (dead references, index↔store consistency, compat symlink health, mirror drift), persists findings with a `pending` lifecycle state, and executes confirmation-gated cleanup (delete/archive destructive; reversible repairs automatic).
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/sanitize.md` 的 `classification` 标记。
+
 ## Execution Flow
 
 ```text

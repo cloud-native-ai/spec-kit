@@ -1,6 +1,7 @@
 ---
 description: List all current TODO items (workspace SPECKIT TODO blocks + parked ideas), scan blocks into reviewable execution plans, insert new TODO blocks, or park free-floating ideas into the `.specify/todo/` idea store.
 short-description: TODO 管家：列出、扫描、插入 TODO 块并寄存搁置想法
+classification: external
 handoffs:
   - label: Implement Plan
     agent: speckit.implement
@@ -95,3 +96,8 @@ Run the skill's mode workflows as written.
 - Run `/speckit.review` to validate execution results.
 - Promote a parked idea when it becomes actionable: `--insert` it as a TODO block or route it through `/speckit.requirements`.
 - Invoke `memory-record` to persist durable decisions and conventions (the skill's Memory Record step does this by default).
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「TODO 管家：列出、扫描、插入 TODO 块并寄存搁置想法」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

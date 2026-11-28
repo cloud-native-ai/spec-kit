@@ -2,6 +2,8 @@
 
 Generate a detailed implementation plan from the requirements specification, producing technical architecture decisions and design artifacts.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/plan.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After requirements are defined and clarified — to translate WHAT into HOW

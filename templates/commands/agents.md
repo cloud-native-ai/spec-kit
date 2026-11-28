@@ -1,6 +1,7 @@
 ---
 description: Single entry point for single-agent operations — create, refine, and run agents via intent routing.
 short-description: 单代理操作统一入口：按意图路由创建、优化或运行代理
+classification: external
 argument-hint: "[create|refine|run] [agent-name] [task]"
 handoffs:
   - label: Update Instructions
@@ -46,3 +47,8 @@ The authoring baseline (frontmatter vocabulary, valid file locations, validation
 **Before**: Optional `/speckit.skills` if an agent depends on a new skill. Optional `/speckit.tools` for tool records.
 
 **After**: Run `/speckit.instructions` to sync discoverability.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「单代理操作统一入口：按意图路由创建、优化或运行代理」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

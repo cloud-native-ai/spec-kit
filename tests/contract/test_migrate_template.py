@@ -72,15 +72,18 @@ def _fences(text: str) -> list[tuple[str, str]]:
 # ---------------------------------------------------------------------------
 
 
-def test_frontmatter_carries_exactly_two_keys() -> None:
+def test_frontmatter_carries_the_declared_keys() -> None:
+    # Stale-pin update (2026-11-28, Feature 113): every command template now carries the
+    # surface marker `classification` as its third frontmatter key (FR-003). T-1's
+    # authored keys stay first and in order; the marker lands after them.
     keys = [
         line.split(":", 1)[0].strip()
         for line in _frontmatter(_read_template()).splitlines()
         if line.strip()
     ]
-    assert keys == ["description", "short-description"], (
-        "T-1 fixes the frontmatter to exactly the two keys description / "
-        f"short-description in that order; got {keys!r}"
+    assert keys == ["description", "short-description", "classification"], (
+        "the frontmatter carries the two authored keys description / short-description, "
+        f"then the surface marker classification; got {keys!r}"
     )
     values = {
         line.split(":", 1)[0].strip(): line.split(":", 1)[1].strip()

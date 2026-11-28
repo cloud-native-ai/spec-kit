@@ -20,6 +20,9 @@ PINNED_H2 = [
     "Subagent Delegation",
     "Boundary",
     "Self-Improvement Contract",
+    # 2026-11-28 (Feature 113): the machine-facing surface contract block is inserted
+    # immediately before the compiled Wrap-up section.
+    "Default Response",
     "Wrap-up",
 ]
 

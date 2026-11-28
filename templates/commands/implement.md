@@ -1,6 +1,7 @@
 ---
 description: Implement the feature by processing and implementing all tasks defined in tasks.md
 short-description: 按 tasks.md 顺序逐项实现当前特性的全部任务
+classification: external
 handoffs:
   - label: Review Implementation
     agent: speckit.review
@@ -77,3 +78,8 @@ Apply [Feature Integration Protocol](shared/workflow/feature-integration.md). Th
 **Before**: `/speckit.tasks` to ensure complete tasks.md exists.
 
 **After**: `/speckit.review` for SDD process quality evaluation. Optional `/speckit.analyze` for drift detection.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「按 tasks.md 顺序逐项实现当前特性的全部任务」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

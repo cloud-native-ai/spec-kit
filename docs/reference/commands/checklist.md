@@ -2,6 +2,8 @@
 
 Generate a requirements-quality checklist — "unit tests for English" — that validates the clarity, completeness, and consistency of requirements.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/checklist.md` 的 `classification` 标记。
+
 ## When to Use
 
 - Before implementation to ensure requirements are well-specified

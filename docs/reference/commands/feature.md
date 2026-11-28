@@ -2,6 +2,8 @@
 
 Maintain and refresh the project feature registry — the long-lived backbone that tracks features from inception through completion.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/feature.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After project setup to generate the initial feature list from repo scanning

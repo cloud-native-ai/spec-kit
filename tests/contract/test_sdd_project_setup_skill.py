@@ -28,6 +28,9 @@ PINNED_H2 = [
     "References",
     "Subagent Delegation（子代理委派说明——2026-10-16 裁定）",
     "Boundary",
+    # 2026-11-28 (Feature 113): the machine-facing surface contract block is inserted
+    # immediately before the compiled Wrap-up section.
+    "Default Response",
     "Wrap-up",
 ]
 

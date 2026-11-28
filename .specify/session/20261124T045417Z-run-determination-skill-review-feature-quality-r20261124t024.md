@@ -21,7 +21,7 @@ skill:review-feature-quality run=r20261124T024654Z-7c3e token=not_evaluated elap
   "feature": "103-team-view",
   "feature_id": null,
   "determined_at": "2026-11-24T04:54:17Z",
-  "settled_at": null,
+  "settled_at": "2026-11-28T04:52:00Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -84,7 +84,7 @@ skill:review-feature-quality run=r20261124T024654Z-7c3e token=not_evaluated elap
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -161,8 +161,8 @@ skill:review-feature-quality run=r20261124T024654Z-7c3e token=not_evaluated elap
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -192,7 +192,7 @@ skill:review-feature-quality run=r20261124T024654Z-7c3e token=not_evaluated elap
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }

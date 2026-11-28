@@ -204,7 +204,10 @@ def test_a1_docs_template_wiring_subsection():
 def test_a1_docs_template_keeps_its_top_level_sections():
     text = _read(DOCS_TEMPLATE)
     tops = [line for line in text.splitlines() if line.startswith("## ")]
-    assert tops == ["## User Input", "## Glossary", "## Outline", "## Wrap-up", "## Handoffs"], (
+    # 2026-11-28 (Feature 113): the human-facing Default Response declaration is appended
+    # after the last authored section; the authored sequence itself is unchanged.
+    assert tops == ["## User Input", "## Glossary", "## Outline", "## Wrap-up",
+                    "## Handoffs", "## Default Response"], (
         "the docs template's top-level section sequence must not change: %r" % tops
     )
 

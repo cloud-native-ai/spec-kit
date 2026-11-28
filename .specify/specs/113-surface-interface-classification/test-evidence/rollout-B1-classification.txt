@@ -1,0 +1,744 @@
+# B1 classification result — 2026-11-28
+# command: python3 scripts/python/surface-interface-check.py --action check --format text --repo .
+mode: framework-source
+roots: templates/commands, skills/external, skills/internal
+generated_at: 2026-11-28T03:47:41Z
+coverage: surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0 by_kind=command:33,skill:61 by_layer=commands:33,skills-external:18,skills-internal:43
+result: findings=0 red_kind=none
+EXIT=0
+
+# command: python3 scripts/python/surface-interface-check.py --action inventory --format json --repo .
+{
+  "coverage": {
+    "by_classification": {
+      "external": 51,
+      "internal": 43
+    },
+    "by_kind": {
+      "command": 33,
+      "skill": 61
+    },
+    "by_layer": {
+      "commands": 33,
+      "skills-external": 18,
+      "skills-internal": 43
+    },
+    "commands": 33,
+    "external": 51,
+    "gaps": 0,
+    "internal": 43,
+    "skills": 61,
+    "surfaces": 94,
+    "unclassified": 0
+  },
+  "generated_at": "2026-11-28T03:47:41Z",
+  "mode": "framework-source",
+  "roots": [
+    "templates/commands",
+    "skills/external",
+    "skills/internal"
+  ],
+  "surfaces": [
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/agents.md",
+      "unit_id": "/speckit.agents"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/analyze.md",
+      "unit_id": "/speckit.analyze"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/anchor.md",
+      "unit_id": "/speckit.anchor"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/checklist.md",
+      "unit_id": "/speckit.checklist"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/clarify.md",
+      "unit_id": "/speckit.clarify"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/constitution.md",
+      "unit_id": "/speckit.constitution"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/decide.md",
+      "unit_id": "/speckit.decide"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/derive.md",
+      "unit_id": "/speckit.derive"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/docs.md",
+      "unit_id": "/speckit.docs"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/feature.md",
+      "unit_id": "/speckit.feature"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/feedback.md",
+      "unit_id": "/speckit.feedback"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/goal.md",
+      "unit_id": "/speckit.goal"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/history.md",
+      "unit_id": "/speckit.history"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/humanize.md",
+      "unit_id": "/speckit.humanize"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/implement.md",
+      "unit_id": "/speckit.implement"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/improve.md",
+      "unit_id": "/speckit.improve"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/instructions.md",
+      "unit_id": "/speckit.instructions"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/interview.md",
+      "unit_id": "/speckit.interview"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/measure.md",
+      "unit_id": "/speckit.measure"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/migrate.md",
+      "unit_id": "/speckit.migrate"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/plan.md",
+      "unit_id": "/speckit.plan"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/requirements.md",
+      "unit_id": "/speckit.requirements"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/research.md",
+      "unit_id": "/speckit.research"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/review.md",
+      "unit_id": "/speckit.review"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/sanitize.md",
+      "unit_id": "/speckit.sanitize"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/seal.md",
+      "unit_id": "/speckit.seal"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/session.md",
+      "unit_id": "/speckit.session"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/skills.md",
+      "unit_id": "/speckit.skills"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/status.md",
+      "unit_id": "/speckit.status"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/tasks.md",
+      "unit_id": "/speckit.tasks"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/team.md",
+      "unit_id": "/speckit.team"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/todo.md",
+      "unit_id": "/speckit.todo"
+    },
+    {
+      "classification": "external",
+      "kind": "command",
+      "layer": "commands",
+      "path": "templates/commands/tools.md",
+      "unit_id": "/speckit.tools"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/coaching-skills/SKILL.md",
+      "unit_id": "skill:coaching-skills"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/create-docs/SKILL.md",
+      "unit_id": "skill:create-docs"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/create-pages/SKILL.md",
+      "unit_id": "skill:create-pages"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/create-skills/SKILL.md",
+      "unit_id": "skill:create-skills"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/database-utils/SKILL.md",
+      "unit_id": "skill:database-utils"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/document-utils/SKILL.md",
+      "unit_id": "skill:document-utils"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/draw-diagram/SKILL.md",
+      "unit_id": "skill:draw-diagram"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/git-utils/SKILL.md",
+      "unit_id": "skill:git-utils"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/humanize-conclusion/SKILL.md",
+      "unit_id": "skill:humanize-conclusion"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/improve-docs/SKILL.md",
+      "unit_id": "skill:improve-docs"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/improve-skills/SKILL.md",
+      "unit_id": "skill:improve-skills"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/merge-skills/SKILL.md",
+      "unit_id": "skill:merge-skills"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/sdd-house-keeping/SKILL.md",
+      "unit_id": "skill:sdd-house-keeping"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/sdd-loop-driver/SKILL.md",
+      "unit_id": "skill:sdd-loop-driver"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/sdd-project-setup/SKILL.md",
+      "unit_id": "skill:sdd-project-setup"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/ssh-utils/SKILL.md",
+      "unit_id": "skill:ssh-utils"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/study-code/SKILL.md",
+      "unit_id": "skill:study-code"
+    },
+    {
+      "classification": "external",
+      "kind": "skill",
+      "layer": "skills-external",
+      "path": "skills/external/study-online/SKILL.md",
+      "unit_id": "skill:study-online"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/analyze-artifacts/SKILL.md",
+      "unit_id": "skill:analyze-artifacts"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/archive-session/SKILL.md",
+      "unit_id": "skill:archive-session"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/clarify-artifact/SKILL.md",
+      "unit_id": "skill:clarify-artifact"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/code-review/SKILL.md",
+      "unit_id": "skill:code-review"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/collect-evidence/SKILL.md",
+      "unit_id": "skill:collect-evidence"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/create-agent/SKILL.md",
+      "unit_id": "skill:create-agent"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/create-checklist/SKILL.md",
+      "unit_id": "skill:create-checklist"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/create-plan/SKILL.md",
+      "unit_id": "skill:create-plan"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/create-requirements/SKILL.md",
+      "unit_id": "skill:create-requirements"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/create-tasks/SKILL.md",
+      "unit_id": "skill:create-tasks"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/create-team/SKILL.md",
+      "unit_id": "skill:create-team"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/create-tools/SKILL.md",
+      "unit_id": "skill:create-tools"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/debt-audit/SKILL.md",
+      "unit_id": "skill:debt-audit"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/decide-batch/SKILL.md",
+      "unit_id": "skill:decide-batch"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/derive-architecture/SKILL.md",
+      "unit_id": "skill:derive-architecture"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/implement-feature/SKILL.md",
+      "unit_id": "skill:implement-feature"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/improve-agent/SKILL.md",
+      "unit_id": "skill:improve-agent"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/improve-team/SKILL.md",
+      "unit_id": "skill:improve-team"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/improve-tools/SKILL.md",
+      "unit_id": "skill:improve-tools"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-agents/SKILL.md",
+      "unit_id": "skill:manage-agents"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-anchor/SKILL.md",
+      "unit_id": "skill:manage-anchor"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-constitution/SKILL.md",
+      "unit_id": "skill:manage-constitution"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-features/SKILL.md",
+      "unit_id": "skill:manage-features"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-feedback/SKILL.md",
+      "unit_id": "skill:manage-feedback"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-goal/SKILL.md",
+      "unit_id": "skill:manage-goal"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-history/SKILL.md",
+      "unit_id": "skill:manage-history"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-instructions/SKILL.md",
+      "unit_id": "skill:manage-instructions"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/manage-todo/SKILL.md",
+      "unit_id": "skill:manage-todo"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/memory-recall/SKILL.md",
+      "unit_id": "skill:memory-recall"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/memory-record/SKILL.md",
+      "unit_id": "skill:memory-record"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/research-feature/SKILL.md",
+      "unit_id": "skill:research-feature"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/review-feature-quality/SKILL.md",
+      "unit_id": "skill:review-feature-quality"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/review-sdd-process/SKILL.md",
+      "unit_id": "skill:review-sdd-process"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/run-agent/SKILL.md",
+      "unit_id": "skill:run-agent"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/run-interview/SKILL.md",
+      "unit_id": "skill:run-interview"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/run-skills/SKILL.md",
+      "unit_id": "skill:run-skills"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/run-team/SKILL.md",
+      "unit_id": "skill:run-team"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/sanitize-materials/SKILL.md",
+      "unit_id": "skill:sanitize-materials"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/seal-artifact/SKILL.md",
+      "unit_id": "skill:seal-artifact"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/self-improvement/SKILL.md",
+      "unit_id": "skill:self-improvement"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/study-kb/SKILL.md",
+      "unit_id": "skill:study-kb"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/summarize-project/SKILL.md",
+      "unit_id": "skill:summarize-project"
+    },
+    {
+      "classification": "internal",
+      "human_entry": null,
+      "kind": "skill",
+      "layer": "skills-internal",
+      "path": "skills/internal/view-team/SKILL.md",
+      "unit_id": "skill:view-team"
+    }
+  ]
+}

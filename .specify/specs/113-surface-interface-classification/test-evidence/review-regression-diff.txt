@@ -1,0 +1,10 @@
+# Review-stage name-level comparison — baseline (9aff7a563) vs review run (47f4ab668)
+
+baseline names: 10
+review failing names: 9
+
+## new failing names (in review, not in baseline) — comm -13
+(empty above = zero new names)
+
+## baseline names now passing (in baseline, not in review) — comm -23
+tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured

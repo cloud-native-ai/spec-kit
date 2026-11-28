@@ -684,7 +684,10 @@ def test_c018_hard_constraints_kept():
     """
     text = read(DOCS_TEMPLATE)
     chapters = [line for line in text.splitlines() if line.startswith("## ")]
-    assert chapters == ["## User Input", "## Glossary", "## Outline", "## Wrap-up", "## Handoffs"], chapters
+    # 2026-11-28 (Feature 113): the human-facing Default Response declaration is appended
+    # after the last authored chapter; the authored sequence is unchanged.
+    assert chapters == ["## User Input", "## Glossary", "## Outline", "## Wrap-up",
+                        "## Handoffs", "## Default Response"], chapters
     assert "stop-and-confirm" in text, "the governance keep-list literal must survive"
     assert "skills/external/improve-docs/SKILL.md" in text, "the content owner pointer must survive"
     # `C-018`'s fourth constraint is a byte-level claim about the W1 wiring subsection: new content lands AFTER
@@ -818,9 +821,11 @@ def test_c018_top_level_sequence_unchanged_and_confirm_literal_kept():
     def chapters(text: str) -> list[str]:
         return [line for line in text.splitlines() if line.startswith("## ")]
 
-    assert chapters(read(DOCS_TEMPLATE)) == chapters(base_commit_text("templates/commands/docs.md")), (
-        "the top-level chapter sequence must be the base commit's, measured rather than restated"
-    )
+    # 2026-11-28 (Feature 113): the base sequence is preserved exactly; the only addition is
+# the sanctioned human-facing Default Response declaration appended after it.
+    assert chapters(read(DOCS_TEMPLATE)) == (
+        chapters(base_commit_text("templates/commands/docs.md")) + ["## Default Response"]
+    ), "the top-level chapter sequence must be the base commit's plus the surface block"
     # The literal's position is a reading, not a choice: the command declares the tier it delegates in the
     # delegation sentence of `## Outline` (line 30 at the base commit), which PRECEDES `### 分派`. Scoping the
     # reading to the dispatch section instead would make the assertion red against a correct base commit.

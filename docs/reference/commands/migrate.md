@@ -2,6 +2,8 @@
 
 One-shot convergence after `specify install` + `specify init`: compares a workspace against the assets of the currently installed CLI, reports every difference (dry-run, the default), and with `--apply` converges the workspace — obsolete residue is archived (recoverable), missing assets are written, edited framework files are replaced with the old content archived first, anchor-layout drift is relocated or merged, and legacy runtime stores are relocated byte-identically into their new top-level `.specify/<store>/` roots. Every destructive step is archive-first and recorded in the run receipt, so `--apply` is the single write authorization and executes in both interactive and non-interactive environments. The command performs neither install nor init.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/migrate.md` 的 `classification` 标记。
+
 ## Execution Flow
 
 ```text

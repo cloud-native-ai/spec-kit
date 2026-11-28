@@ -1,0 +1,9 @@
+{
+  "id": "20261128T022831Z-speckit-checklist",
+  "path": ".specify/feedback/20261128T022831Z-speckit-checklist.md",
+  "duplicate": false,
+  "count_since_submission": 650,
+  "threshold": 10,
+  "should_prompt": true,
+  "migrated": false
+}

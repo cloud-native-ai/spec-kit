@@ -1,0 +1,152 @@
+# Targeted regression — Feature 113 — run 2026-11-28
+
+## Implement baseline (pre-change, HEAD `9aff7a563` worktree)
+
+Command (the seven files of the T048 set that existed at HEAD; capture
+`.specify/.tmp/113/regression-baseline.txt`, summarized in `rollout-B0.md` § 7):
+
+    SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+      tests/contract/test_humanize_command_surface.py \
+      tests/contract/test_script_interface_contract.py \
+      tests/contract/test_qoder_command_frontmatter.py \
+      tests/contract/test_migration_distribution.py \
+      tests/contract/test_constitution_double_landing.py \
+      tests/contract/test_fast_fail_discipline.py \
+      tests/contract/test_flow_class_ledger.py -q
+    10 failed, 339 passed, 1 skipped
+
+Baseline failing-name set (name-level, verbatim):
+
+```text
+tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description
+tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured
+tests/contract/test_humanize_command_surface.py::test_wc07_skill_body_budget
+tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+tests/contract/test_fast_fail_discipline.py::test_x22_cross_discipline_change_recorded
+tests/contract/test_script_interface_contract.py::test_c26_generator_skill_carries_the_mandate_entry
+tests/contract/test_fast_fail_discipline.py::test_i10_channel_two_factory_presets_byte_equal
+tests/contract/test_fast_fail_discipline.py::test_g9_total_equals_frozen_baseline
+```
+
+The five T048 files that did not exist at baseline (`test_surface_interface_check.py`,
+`test_surface_interface_contract.py`, `test_surface_interface_declarations.py`,
+`test_humanize_session_summary.py`, `test_marker_migration_equivalence.py`) have no baseline
+rows; their results are recorded below.
+
+## Current run (T048)
+
+    SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+      tests/unit/test_surface_interface_check.py \
+      tests/contract/test_surface_interface_contract.py \
+      tests/contract/test_surface_interface_declarations.py \
+      tests/contract/test_humanize_session_summary.py \
+      tests/contract/test_marker_migration_equivalence.py \
+      tests/contract/test_humanize_command_surface.py \
+      tests/contract/test_script_interface_contract.py \
+      tests/contract/test_qoder_command_frontmatter.py \
+      tests/contract/test_migration_distribution.py \
+      tests/contract/test_constitution_double_landing.py \
+      tests/contract/test_fast_fail_discipline.py \
+      tests/contract/test_flow_class_ledger.py -q
+    9 failed, 390 passed, 1 skipped
+    EXIT=1
+
+Current failing-name set (verbatim):
+
+```text
+tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+tests/contract/test_fast_fail_discipline.py::test_x22_cross_discipline_change_recorded
+tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+tests/contract/test_humanize_command_surface.py::test_wc07_skill_body_budget
+tests/contract/test_fast_fail_discipline.py::test_i10_channel_two_factory_presets_byte_equal
+tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description
+tests/contract/test_script_interface_contract.py::test_c26_generator_skill_carries_the_mandate_entry
+tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+tests/contract/test_fast_fail_discipline.py::test_g9_total_equals_frozen_baseline
+```
+
+## Name-level comparison
+
+- **New failures: none.** Every current failing name is on the baseline list.
+- **Reductions (disclosed, not silent):**
+  - `test_wc13_stage_class_pin_remeasured` turned green because this feature's additive
+    surface declaration forced a legitimate re-measurement of `UNCHANGED_SHA256["humanize"]`
+    in `test_stage_class_wiring.py`; the pre-existing stale pin was exactly what that test
+    reported. `test_stage_class_wiring.py` (outside the T048 list but inside the full-suite
+    baseline) likewise turned green through its documented legitimate-edit path.
+- The unchanged baseline failures are unrelated to this feature (registry/feature-row pins,
+  skill-shape budget, gate-baseline pins, the 50-char short-description pin on
+  `research.md`, and the stale 14-entry mandate pin in `test_c26`).
+
+## Full-suite comparison (end-of-run obligation; single-run pairing)
+
+Extraction rule (one rule applied to each transcript): take the `FAILED ` lines, strip pytest's
+` - <message>` suffix, dedupe and sort. A name list is derived from ONE transcript and MUST be
+committed beside that transcript; a union list beside a single-run transcript is forbidden
+(review F6 / REC-113-06).
+
+Baseline (fresh HEAD `9aff7a563` worktree, same entry and interpreter):
+229 failed, 10489 passed, 3 skipped. Its name list is committed as
+`full-baseline-clean-names.txt` (229 ids); the baseline transcript was a fresh-worktree run and
+is not committed — a disclosed limitation, retained as the comparison anchor.
+
+### Implement-stage run (2026-11-28, commit `47f4ab668`) — transcript `full-suite-final.txt`
+
+    SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/ -q
+    219 failed, 10551 passed, 3 skipped (89.87s)
+
+The name list committed beside this transcript at the time (236 ids) was a stale union across
+runs: 17 of its ids never occur in this transcript (review F6). That list is superseded.
+
+### Review-repair re-measurement (2026-11-28, commit `5df061bc1`, clean tree) — transcript `full-suite-repair.txt`
+
+    SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/ -q
+    220 failed, 10550 passed, 3 skipped (89.06s); plus the runner's declared serial pass:
+    1 passed, 10780 deselected (18.63s); total wall time 119s
+    EXIT=1
+
+`full-final-names.txt` is regenerated from THIS transcript alone (220 ids; exact match verified
+against the transcript's `FAILED` lines). Compared name by name against the implement-stage
+transcript, the two sets differ by exactly one name (below), and against the 229-name baseline:
+
+- **Added failures: 2** —
+  - `tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after`:
+    **the ambient registry exception**, proven pre-existing and unrelated to Feature 113. The
+    digest reads carriers OUTSIDE the repository — the user-level line registry
+    (`~/.local/state/spec-kit/lines/*.json`) and the executor run logs
+    (`.specify/agents/execution/logs`, `.specify/teams`) of earlier lines. Reproduced at pristine
+    HEAD `9aff7a563` in a fresh worktree: green with no runtime carriers, red identically once
+    those carriers are copied in. This round's isolated re-run reproduces the red with the stale
+    ambient entries (`r20261125T113505Z-106a` …) listed (`full-suite-repair-rerun.txt`).
+  - `tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable`:
+    **one-off, not deterministic**. The name occurs in neither the 229-name baseline nor the
+    implement-stage transcript, and it **passes in isolation** (`full-suite-repair-rerun.txt:
+    1 failed, 1 passed`). Recorded as suite-level variance, not claimed as a feature effect.
+- **Removed failures: 11** (all reductions, disclosed — identical to the implement-stage
+  comparison): 6 × `test_stage_class_wiring.py` rows + `test_wc13_stage_class_pin_remeasured`
+  (the additive surface declaration forced the documented legitimate re-measurement of those
+  byte pins; the pre-existing stale pins were what those rows reported);
+  `test_docs_command_template.py::test_c10_runtime_copies_exist_for_every_present_tool` (the
+  regeneration pass brought the four copy trees back into agreement);
+  `test_ask_record_repeat::test_canonical_engine_does_not_self_resolve_to_the_framework_repo`,
+  `test_settlement_preservation::test_test_budget_keeps_one_baseline_and_at_most_one_closure_slot`,
+  `test_trigger_telemetry::test_cli_subprocess_smoke_pins_payload_and_exit_semantics` (baseline-red
+  rows in areas this feature does not touch; they read green in these orderings — recorded as
+  variance, not claimed as feature effects).
+- **Suite-level instability (recorded, not explained away)**: the full suite's failing set varies
+  across runs — 229 (baseline) / 236 (implement-stage run) / 220 (driver re-run) / 219
+  (implement-stage transcript) / 220 (this repair run). The implement stage recorded that the
+  two new-name sets of its runs intersect in exactly one name (the ambient `line_run` row) and
+  the other additions were one-offs that recovered on re-run; this round's single new
+  additional name recovered in isolation. No deterministic Feature-113-caused failing name has
+  ever been observed.
+- Persistent baseline failures (including `test_goal_migration.py::…no_live_face_file_retains_the_old_path`,
+  which is red on both sides because pre-existing untracked/tracked evidence under
+  `.specify/specs/094-goal-team-parallel/test-evidence/*.out` and `.specify/state/raw-*.jsonl`
+  quote the old path) are unchanged.
+
+**Verdict**: no deterministic feature-caused failing name was added; the two-substitution
+machine contract and the targeted regression set are clean. The two full-suite additions are
+the ambient registry row (pre-existing, environmental) and one one-off that passes in isolation.

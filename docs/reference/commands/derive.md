@@ -7,6 +7,8 @@ Reach an architecture by **replaying the reasoning methods of authoritative sour
 - **Concept authority**: `.specify/shared/definitions/derivation-definitions.md` — the six record schemas, the provenance grades, the chain-integrity rules C1–C7, the self-audit set A1–A16, the banned-justification set and the capability-degradation rule are defined there. This page references them and restates none of them.
 - **Feature**: 049 Derivation Command · **Requirement**: `048-derive-command`
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/derive.md` 的 `classification` 标记。
+
 ## When to Use
 
 - When you hold a **topic-level** question ("how should a distributed HTTP API be structured?") whose answer should outlive and serve many features.

@@ -265,3 +265,16 @@
 | REC-106-09 | `--live-window` 的活日志增长腿实现之，或从引擎与 owner `running` 行移除；声明即须生效 | `.specify/specs/106-background-silent-failure/review.md` §5.4（源 I2） | open |
 | REC-106-10 | quickstart 可执行示例必须被其钉住运行逐字验证；需要变通的场景记为失败示例并在同一变更中修复（spec 侧） | `.specify/specs/106-background-silent-failure/review.md` §5.5（源 A2） | open |
 | REC-106-11 | EP-001（及 quickstart S-2）的判定 token 枚举更正为 watcher 块携带的 9 值集合，或声明集合以抽取器为准并引用守卫 | `.specify/specs/106-background-silent-failure/review.md` §5.5（源 A3） | open |
+| REC-113-01 | implement 收尾硬门：`verification.md` 存在且 closure checker 对将被关闭的树 exit 0 之前，不得发 IMPLEMENT-DONE / U4 PASS；driver U4 读同一产物 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F1） | open |
+| REC-113-02 | 验证行点名产生该读数的命令；末树重测可被后续测试改变的计数（SC-002 两腿、SC-004 24→26） | `.specify/specs/113-surface-interface-classification/review.md` § 5.2（源 F2, F15） | open |
+| REC-113-03 | 收口输入必须包含 in-scope Runtime Stack 的 `RS-NNN_joint_acceptance=` 行 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F3） | open |
+| REC-113-04 | 一个 feature 恰一条 smoke 记录；DoD-7/GATE-4 与验证日志 schema 对齐 | `.specify/specs/113-surface-interface-classification/review.md` § 5.1（源 F4） | open |
+| REC-113-05 | 零回归 diff 结论必须把本特性新增的 additive key 列为预期交付，而非「无其他变更」 | `.specify/specs/113-surface-interface-classification/review.md` § 5.1（源 F5） | open |
+| REC-113-06 | 全量对比只用单次运行的 transcript 与名单；提交基线 transcript，禁止陈旧并集名单 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F6） | open |
+| REC-113-07 | 声明守卫与 C-308 的 override 纬度对齐（声明固定映射或允许显式 override） | `.specify/specs/113-surface-interface-classification/review.md` § 5.1（源 F7） | open |
+| REC-113-08 | tasks 门禁增加 clause→编写行检查与判据可执行性检查 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F8） | open |
+| REC-113-09 | SC-004 措辞限定为 Spec Kit 自身入口清单，并点名已记录的 host 发现限制 | `.specify/specs/113-surface-interface-classification/review.md` § 5.5（源 F9） | open |
+| REC-113-10 | 单源清理：FR-003 来源字段、A-01…A-09、Constitution IX、plan 测试清单、`.qoder` 一键、quickstart 分区、SC-001 本地命令 | `.specify/specs/113-surface-interface-classification/review.md` § 5.1（源 F10–F14, F16, F17） | open |
+| REC-113-11 | stage-runner 的 pid/heartbeat/status 写入带 `run=`；watch 窗口在本宿主可退出 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F18） | open |
+| REC-113-12 | ARC 比较词汇增加「checker accept + claim pre-Implemented」情形 | `.specify/specs/113-surface-interface-classification/review.md` § 5.2（源 F20） | open |
+| REC-113-13 | `EXCEPTION_LIMBS` 单一派生定义 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F19） | open |

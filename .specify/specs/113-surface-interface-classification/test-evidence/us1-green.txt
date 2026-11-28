@@ -1,0 +1,87 @@
+# US1 verification — principle legacy: owner page + governance pointers + template enforcement
+# 2026-11-28 · branch 113-surface-interface-classification · prerequisite commit 099062cd7
+
+## 1. Tests through the single entry (T022)
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_surface_interface_contract.py \
+    tests/contract/test_constitution_double_landing.py \
+    tests/contract/test_fast_fail_discipline.py \
+    tests/contract/test_instructions_section_propagation.py -q
+3 failed, 137 passed in 9.56s
+EXIT=1
+
+The three failures are the **pre-existing baseline failures** recorded in `rollout-B0.md` § 7:
+`test_x22_cross_discipline_change_recorded`, `test_i10_channel_two_factory_presets_byte_equal`,
+`test_g9_total_equals_frozen_baseline`. No new failure name, and none of the US1 subjects is red:
+- `test_surface_interface_contract.py` — 11/11 green (the two RF-04 authoring-schema slots from
+  T006 now pass: `test_skills_template_requires_classification`,
+  `test_create_skills_skeleton_requires_classification`);
+- `test_constitution_double_landing.py` — green (watchlist 11; template 23 / live 24 / skill 16);
+- `test_fast_fail_discipline.py` — all count pins green (version 1.21.0, watchlist 11,
+  enumeration 24/23, sections 41/42);
+- `test_instructions_section_propagation.py` — green (C-1: every template section reaches live).
+
+## 2. The named `missing-classification` red on a temporary tree (T022)
+
+$ mkdir -p <tmp>/templates/commands <tmp>/skills/external/alpha <tmp>/skills/internal/beta
+$ # ghost.md carries no marker; alpha=external, beta=internal are valid
+$ python3 scripts/python/surface-interface-check.py --action check --repo <tmp>
+mode: framework-source
+roots: templates/commands, skills/external, skills/internal
+coverage: surfaces=3 commands=1 skills=2 external=1 internal=1 unclassified=1 gaps=1 ...
+finding: missing-classification | /speckit.ghost | templates/commands/ghost.md | no classification marker in the frontmatter
+result: findings=1 red_kind=missing-classification
+EXIT=1
+
+The checker names the unclassified surface; nothing is repaired by inference.
+
+## 3. Pointer shape and single-occurrence checks
+
+- `grep -c '^## Surface Interface Classification'` → `.specify/instructions.md`: **1**;
+  `templates/instructions-template.md`: **1**. The section body carries only owner/checker
+  paths plus one summary sentence (test_c11's summary-plus-pointer rule applies to its own
+  subject; this section states the obligation in one sentence and points at both owners).
+- The constitution carries the principle once per surface: live `### XXIV.` (1), template
+  `### XXIII.` (1), generator MUST-include entry (1). `test_c7_watchlist_principles_land_on_both_sides`
+  and `test_c3/x3` membership checks are green.
+- Pre-existing custom sections preserved: the live section count moved 41 → 42 by exactly the
+  one added section (`test_a7` pins the pair 41/42 and the set-inclusion leg).
+
+## 4. Mirror pairs regenerated and verified (T022)
+
+$ python3 .specify/scripts/python/sync-mirrors.py --write   # 4 template files, 1 external skill, 1 internal skill, 1 definition
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (440 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+EXIT=0
+
+$ cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md   → identical
+$ cmp templates/skills-template.md .specify/templates/skills-template.md               → identical
+$ cmp templates/instructions-template.md .specify/templates/instructions-template.md   → identical
+$ cmp skills/external/create-skills/SKILL.md .specify/skills/create-skills/SKILL.md    → identical
+$ cmp skills/internal/manage-constitution/SKILL.md .specify/skills/internal/manage-constitution/SKILL.md → identical
+$ cmp templates/skills.md .specify/skills.md                                           → identical (dual-copy guard test_c4)
+
+## 5. Glossary pointer (T021)
+
+$ python3 .specify/scripts/python/glossary-utils.py --action detect-conflict \
+    --canonical "技能分类标注 (Skill Classification)" \
+    --variants "internal 技能, external 技能, 内部技能, 外部技能"
+{"conflict": true, "kind": "same-term-diff-meaning", "collidesWith": ["技能分类标注 (Skill Classification)"]}
+
+The conflict is the entry colliding with its own pre-change meaning; the entry's `含义真源`
+now points at `shared/definitions/surface-interface-definitions.md` (facing), the
+framework-dependency reading is recorded as retired (FR-002), the legacy anchor is named as a
+dated record whose revision belongs to `/speckit.anchor` (the anchor file itself is untouched),
+and the oral item ①「不对外呈现」is annotated as superseded by FR-015.
+
+## 6. Gate-scanner neutrality (GATE-7, relative to baseline)
+
+$ python3 .specify/scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30   destructive 22 / governance_kept 7 / reversible 1
+violations: 0
+Byte-equal to `test-evidence/scan-confirmation-gates-baseline.txt` — zero new hits from the new
+owner page, the constitution block, the instructions section and the authoring-schema wording.

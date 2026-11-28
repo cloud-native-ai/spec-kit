@@ -2,6 +2,8 @@
 
 Define, modify, view, or invoke reusable **Tools** — pre-verified capability records with explicit behavioral rules.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/tools.md` 的 `classification` 标记。
+
 ## What a Tool Is
 
 A **Tool** is a named, pre-verified, reusable definition of one concrete capability, persisted at `.specify/tools/<name>.md`, that an agent invokes *instead of* working out how to perform that action on the fly. It is an **abstraction layer between an agent's intent and the environment's reality**.

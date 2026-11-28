@@ -1,6 +1,7 @@
 ---
 description: 旧版 specify 项目的一次性迁移收尾——只读探测、逐项计划、经用户同意后归档式收敛到当前安装版本的期望态；模板只委派 specify migrate，不复制任何检查或处置逻辑。
 short-description: 一次性迁移收尾：干跑计划、同意后 apply 归档式收敛
+classification: external
 ---
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this command is an execution body — consider concurrency first, default to it when the class and capability allow, and, when serial, name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.
@@ -59,3 +60,8 @@ specify migrate --apply --format json
 **Before**: `specify install` + `specify init` 已完成，工作区已含 `.specify/`。
 
 **After**: 回执中 blocked / failed 项逐项审阅后重跑 `/speckit.migrate`；合并过的 anchor 交对应 owner 命令复核；周期复检交 `/speckit.sanitize`；工作区刷新与兼容链接修复交 `specify init` / `/speckit.instructions`。
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「一次性迁移收尾：干跑计划、同意后 apply 归档式收敛」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

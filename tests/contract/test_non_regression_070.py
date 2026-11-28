@@ -311,11 +311,15 @@ def test_skill_sections_are_additive_only():
     keeps its relative order.
     """
     sections = _h2_sections(_read(SKILL_MD))
+    # 2026-11-28 (Feature 113): the machine-facing surface contract block is a second
+    # sanctioned insertion — it lands immediately before the compiled Wrap-up section,
+    # after the observer section; every predecessor keeps its position.
     expected = (
         PREDECESSOR_H2_SECTIONS[:7]
         + [DECOMPOSITION_H2]
         + PREDECESSOR_H2_SECTIONS[7:-1]
         + [SDD_OBSERVER_H2]
+        + ["Default Response"]
         + PREDECESSOR_H2_SECTIONS[-1:]
     )
     assert sections == expected, (

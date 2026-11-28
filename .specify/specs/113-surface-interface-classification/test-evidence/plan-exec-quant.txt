@@ -1,0 +1,1 @@
+exec-quant: recorded /speckit.plan run=r20261128T014100Z-113-plan resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/exec-quant/records/20261128T015945183795Z-d2c53e7f.json

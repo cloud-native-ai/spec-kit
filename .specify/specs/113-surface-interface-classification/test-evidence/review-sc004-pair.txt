@@ -1,0 +1,10 @@
+# Review-stage SC-004 pair re-run — 2026-11-28
+$ env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_declarations.py tests/contract/test_surface_interface_contract.py -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_surface_interface_declarations.py tests/contract/test_surface_interface_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..........................                                               [100%]
+26 passed in 6.34s
+EXIT=0

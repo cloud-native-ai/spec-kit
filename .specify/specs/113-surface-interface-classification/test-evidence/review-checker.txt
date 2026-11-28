@@ -1,0 +1,8 @@
+# Review-stage checker re-measure — 2026-11-28
+2026-11-28T04:37:10Z
+mode: framework-source
+roots: templates/commands, skills/external, skills/internal
+generated_at: 2026-11-28T04:37:10Z
+coverage: surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0 by_kind=command:33,skill:61 by_layer=commands:33,skills-external:18,skills-internal:43
+result: findings=0 red_kind=none
+EXIT=0

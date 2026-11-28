@@ -1,6 +1,7 @@
 ---
 description: Answer "what is running right now?" from state artifacts that already exist — a bounded current-state digest, the reporting-obligation guard's verdicts, or one attributed status line; a thin entry that delegates every read, every bound and every verdict to one deterministic script and carries no rendering logic of its own.
 short-description: 现状摘要入口：委托 status-digest.py 读取既有状态，输出有界摘要/守卫判定/单行状态
+classification: external
 ---
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this command is an execution body — consider concurrency first, default to it when the class and capability allow, and, when serial, name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.
@@ -65,3 +66,8 @@ idle repository answers explicitly with status `3`, and that is the correct answ
 5. Token Reflection — `.specify/shared/workflow/feedback-step.md` § "Reflection procedure (the embedded step points here)"
 6. Docs Sync Eval — `.specify/shared/workflow/docs-step.md` § "Evaluation procedure (the embedded step points here)"
 7. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「现状摘要入口：委托 status-digest.py 读取既有状态，输出有界摘要/守卫判定/单行状态」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

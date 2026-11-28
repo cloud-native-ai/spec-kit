@@ -2,6 +2,8 @@
 
 Create or update a requirements specification from a natural-language feature description.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/requirements.md` 的 `classification` 标记。
+
 ## When to Use
 
 - Starting a new feature — this is the **first command** in the core development lifecycle

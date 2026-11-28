@@ -2,6 +2,8 @@
 
 Find and manage marked TODO blocks in your workspace.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/todo.md` 的 `classification` 标记。
+
 ## Overview
 
 The `/speckit.todo` command embeds todos **at the code or document location they refer to** and operates in four modes:

@@ -1,0 +1,62 @@
+# First ARC reading after materializing verification.md — RS joint-acceptance rows absent
+
+Reproduction: copy the review-time spec dir, drop the four RS-00X_joint_acceptance rows
+that the review added, then run the checker on that copy.
+
+$ python3 scripts/python/closure-acceptance-check.py --spec-dir <copy-without-RS-rows> --json
+{
+  "claimed_status": "Planned",
+  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/features.md",
+  "completion_conditions": {
+    "every_final_path_pass": true,
+    "no_open_rows": true,
+    "smoke_record_pass": true,
+    "status_row_per_criterion": true
+  },
+  "final_path": {
+    "blocked": 0,
+    "deferred": 0,
+    "fail": 0,
+    "partial": 0,
+    "pass": 2,
+    "total": 2,
+    "unknown": 0
+  },
+  "flow_class": "execution",
+  "reasons": [
+    {
+      "code": "runtime-dependency-not-owned",
+      "target": "RS-005"
+    },
+    {
+      "code": "runtime-dependency-not-owned",
+      "target": "RS-006"
+    },
+    {
+      "code": "runtime-dependency-not-owned",
+      "target": "RS-007"
+    },
+    {
+      "code": "runtime-dependency-not-owned",
+      "target": "RS-008"
+    }
+  ],
+  "smoke": {
+    "command": "env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_humanize_session_summary.py -q",
+    "evidence_exists": true,
+    "evidence_path": ".specify/specs/113-surface-interface-classification/test-evidence/review-smoke.txt",
+    "exit_code": "0",
+    "present": true,
+    "records": 1
+  },
+  "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/113-review-rs-gap",
+  "tasks": {
+    "closed": 49,
+    "deferred": 0,
+    "in_progress": 0,
+    "open": 0
+  },
+  "verdict": "block",
+  "waived": []
+}
+exit=1
