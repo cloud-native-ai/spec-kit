@@ -1,0 +1,696 @@
+{
+  "stage": "tasks",
+  "decision": "pass",
+  "findings": [
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 135,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 135,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 168,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 21,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 21,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 172,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 172,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 172,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 271,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 271,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 272,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 274,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 274,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 312,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 312,
+      "message": "references contract clause IP-08 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 312,
+      "message": "references contract clause IP-09 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 53,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 53,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 160,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 160,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 82,
+      "message": "references contract clause IP-05 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 82,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 82,
+      "message": "references contract clause IP-07 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 82,
+      "message": "references contract clause IP-08 from an external namespace"
+    },
+    {
+      "check": "external-clause",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 82,
+      "message": "references contract clause IP-09 from an external namespace"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 15,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 16,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 37,
+      "message": "path does not exist under the repo: docs/reference/commands/status.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 58,
+      "message": "path does not exist under the repo: docs/concepts/surface-interface.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 65,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 142,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 150,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 155,
+      "message": "path does not exist under the repo: docs/concepts/surface-interface.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 18,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 33,
+      "message": "path does not exist under the repo: .specify/scripts/python/surface-interface-check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 34,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 64,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 64,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 64,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 187,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 202,
+      "message": "path does not exist under the repo: tests/unit/test_surface_interface_check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 202,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 203,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 204,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 210,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 211,
+      "message": "path does not exist under the repo: tests/unit/test_surface_interface_check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 211,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 212,
+      "message": "path does not exist under the repo: tests/contract/test_marker_migration_equivalence.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 231,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 232,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 249,
+      "message": "path does not exist under the repo: tests/unit/test_surface_interface_check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 249,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 263,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 264,
+      "message": "path does not exist under the repo: tests/contract/test_humanize_session_summary.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 264,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/humanize-populated/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 272,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 272,
+      "message": "path does not exist under the repo: tests/contract/test_humanize_session_summary.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 286,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 286,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 286,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/internal-addressing/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 293,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 293,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 307,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 310,
+      "message": "path does not exist under the repo: docs/concepts/surface-interface.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 316,
+      "message": "path does not exist under the repo: tests/unit/test_surface_interface_check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 316,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 316,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 316,
+      "message": "path does not exist under the repo: tests/contract/test_humanize_session_summary.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 316,
+      "message": "path does not exist under the repo: tests/contract/test_marker_migration_equivalence.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "data-model.md",
+      "line": 5,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "quickstart.md",
+      "line": 11,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "quickstart.md",
+      "line": 114,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 93,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 156,
+      "message": "path does not exist under the repo: docs/concepts/surface-interface.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 160,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 160,
+      "message": "path does not exist under the repo: tests/unit/test_surface_interface_check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 160,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 160,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 160,
+      "message": "path does not exist under the repo: tests/contract/test_humanize_session_summary.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 7,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 17,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 27,
+      "message": "path does not exist under the repo: docs/concepts/surface-interface.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 28,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 28,
+      "message": "path does not exist under the repo: tests/unit/test_surface_interface_check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 28,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_contract.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 34,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 37,
+      "message": "path does not exist under the repo: .specify/templates/commands/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/human-facing-response.contract.md",
+      "line": 5,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/machine-facing-contract.contract.md",
+      "line": 5,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/rollout-zero-regression.contract.md",
+      "line": 5,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/surface-classification.contract.md",
+      "line": 5,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/surface-classification.contract.md",
+      "line": 12,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/surface-classification.contract.md",
+      "line": 43,
+      "message": "path does not exist under the repo: tests/fixtures/surface-classification/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/surface-classification.contract.md",
+      "line": 44,
+      "message": "path does not exist under the repo: tests/unit/test_surface_interface_check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/surface-classification.contract.md",
+      "line": 44,
+      "message": "path does not exist under the repo: tests/contract/test_surface_interface_declarations.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/surface-interface-checker.contract.md",
+      "line": 5,
+      "message": "path does not exist under the repo: .specify/scripts/python/surface-interface-check.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/surface-interface-checker.contract.md",
+      "line": 5,
+      "message": "path does not exist under the repo: shared/definitions/surface-interface-definitions.md"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "advisories": 97,
+    "waived": 0,
+    "fr": 18,
+    "sc": 6,
+    "tasks": 49,
+    "clauses": 62,
+    "files": 14
+  },
+  "checked_at": "2026-11-28T02:13:01Z"
+}
