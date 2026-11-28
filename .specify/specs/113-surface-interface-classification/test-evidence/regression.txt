@@ -85,3 +85,39 @@ tests/contract/test_fast_fail_discipline.py::test_g9_total_equals_frozen_baselin
 Run at the end of the implement stage; appended below by that run.
 
     baseline (HEAD 9aff7a563, clean worktree): 229 failed, 10489 passed, 3 skipped
+### Final run (clean tree, 2026-11-28) — full transcript `test-evidence/full-suite-final.txt`
+
+    SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/ -q
+    219 failed, 10551 passed, 3 skipped (89.87s)
+    baseline (fresh HEAD 9aff7a563 worktree, same entry and interpreter):
+    229 failed, 10489 passed, 3 skipped
+
+Name-level comparison (same extraction rule on both transcripts; name lists committed as
+`full-baseline-clean-names.txt` / `full-final-names.txt`):
+
+- **Added failures: 1** —
+  `tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after`.
+  **Environment-induced, proven pre-existing**: the test's digest reads carriers OUTSIDE the
+  repository — the user-level line registry (`~/.local/state/spec-kit/lines/*.json`) and the
+  executor run logs (`.specify/agents/execution/logs`, `.specify/teams`) of earlier lines.
+  Reproduced at pristine HEAD `9aff7a563` in a fresh worktree: the test passes with no runtime
+  carriers and fails identically once those carriers are copied in. No feature-113 file
+  participates; the stale entries (`r20261125T113505Z-106a` …) predate this session.
+- **Removed failures: 11** (all reductions, disclosed) —
+  6 × `test_stage_class_wiring.py` rows + `test_wc13_stage_class_pin_remeasured`: the additive
+  surface declaration forced the documented legitimate re-measurement of those byte pins; the
+  pre-existing stale pins were what those rows reported.
+  `test_docs_command_template.py::test_c10_runtime_copies_exist_for_every_present_tool`: the
+  regeneration pass brought the four copy trees back into agreement.
+  `test_ask_record_repeat::test_canonical_engine_does_not_self_resolve_to_the_framework_repo`,
+  `test_settlement_preservation::test_test_budget_keeps_one_baseline_and_at_most_one_closure_slot`,
+  `test_trigger_telemetry::test_cli_subprocess_smoke_pins_payload_and_exit_semantics`: baseline-red
+  rows in areas this feature does not touch; they read green in this run's ordering. Recorded as
+  variance, not claimed as feature effects.
+- Persistent baseline failures (including `test_goal_migration.py::…no_live_face_file_retains_the_old_path`,
+  which is red on both sides because pre-existing untracked/tracked evidence under
+  `.specify/specs/094-goal-team-parallel/test-evidence/*.out` and `.specify/state/raw-*.jsonl`
+  quote the old path) are unchanged.
+
+**Verdict**: no feature-induced failing name was added; the two-substitution machine contract and
+the targeted regression set are clean.
