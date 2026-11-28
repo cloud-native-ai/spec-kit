@@ -1,0 +1,83 @@
+# T014 — Foundational verification (B0) — 2026-11-28
+# Branch 113-surface-interface-classification; B0 artifact commit 099062cd7 (base 9aff7a563)
+# Interpreter: SPECKIT_PYTHON=/usr/local/bin/python3 (runner ladder finds none by default, EP-010)
+
+## 1. Unit + contract runs through the single entry
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_surface_interface_check.py tests/contract/test_surface_interface_contract.py -q
+...
+FAILED tests/contract/test_surface_interface_contract.py::test_skills_template_requires_classification
+FAILED tests/contract/test_surface_interface_contract.py::test_create_skills_skeleton_requires_classification
+2 failed, 24 passed in 7.84s
+EXIT=1
+
+- 15/15 unit tests green: `tests/unit/test_surface_interface_check.py` (C-201…C-210, C-103…C-109, C-508).
+- 9/11 contract tests green: C-101, C-102, C-107, C-108, C-110, C-112, C-210, C-501, C-504, C-507.
+- The two red slots belong to RF-04 (`T006 → T022`): the skills-template and create-skills
+  authoring-schema guards remain red until US1/T019 lands the required field. Their green
+  point is T022, not T014; the foundational clause partition (C-101…C-110, C-201…C-210) is
+  green.
+
+## 2. The B0 checker state on the source tree (expected pre-B1 gap)
+
+$ python3 scripts/python/surface-interface-check.py --action check --format text --repo .
+mode: framework-source
+roots: templates/commands, skills/external, skills/internal
+generated_at: 2026-11-28T03:41:48Z
+coverage: surfaces=94 commands=33 skills=61 external=18 internal=43 unclassified=33 gaps=33 by_kind=command:33,skill:61 by_layer=commands:33,skills-external:18,skills-internal:43
+finding: missing-classification | /speckit.<stem> | templates/commands/<stem>.md | no classification marker in the frontmatter   (×33)
+result: findings=33 red_kind=missing-classification
+EXIT=1
+
+The 33 findings are exactly the 33 command templates: every skill already declares a valid
+marker (18 external + 43 internal), and no other finding kind fires. This is the recorded
+B0 state; batch B1 adds the command markers.
+
+## 3. Fixture outputs (reverse samples through the same engine)
+
+$ python3 scripts/python/surface-interface-check.py --action check --repo tests/fixtures/surface-classification/control
+result: findings=0 red_kind=none ; EXIT=0
+$ ... --repo tests/fixtures/surface-classification/missing
+finding: missing-classification | /speckit.alpha | templates/commands/alpha.md | no classification marker in the frontmatter
+$ ... --repo tests/fixtures/surface-classification/duplicate
+finding: duplicate-classification | /speckit.alpha | templates/commands/alpha.md | the classification key appears 2 times in one frontmatter
+$ ... --repo tests/fixtures/surface-classification/invalid
+finding: invalid-classification | /speckit.alpha | templates/commands/alpha.md | value 'sideways' is outside the closed set external/internal
+$ ... --repo tests/fixtures/surface-classification/layer-conflict
+finding: layer-conflict | skill:beta | skills/external/beta/SKILL.md | value 'internal' contradicts the layer skills-external (expected 'external')
+$ ... --repo tests/fixtures/surface-classification/command-entry
+finding: command-entry-conflict | /speckit.alpha | templates/commands/alpha.md | a command declares 'internal'; the command namespace is human-facing (external)
+$ ... --repo tests/fixtures/surface-classification/dangling
+finding: dangling-classification | skills/external/beta/references/old-surface.md | ...
+$ ... --repo tests/fixtures/surface-classification/truncated
+finding: inventory-truncated | templates/commands | templates/commands | the root is missing or yields zero surfaces inside a detected mode ; EXIT=1
+$ ... --repo tests/fixtures/surface-classification/client-disagreement
+finding: copy-disagreement | /speckit.plan | .claude/commands/speckit.plan.md | copies of stem 'plan' disagree: external at ..., internal at ... ; EXIT=1
+$ ... --repo <bare directory matching no mode>
+owner-unavailable: no authoritative surface tree detected ... ; EXIT=2
+
+## 4. Read-only proof (C-207)
+
+The control fixture tree is hashed before and after `check` + `inventory` + `lookup`; the
+snapshot is unchanged (asserted by `test_read_only_and_help`).
+
+## 5. Mirror status (C-607 / GATE-5)
+
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (440 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (137 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+EXIT=0  (no NEW drift vs notes/pre-change-measurements.md P9)
+
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+EXIT=0  (templates carry no markers yet, so copies are unchanged — B0 stays copy-clean)
+
+$ python3 scripts/python/surface-interface-check.py --version      # source copy
+surface-interface-check.py 0.0.22
+$ python3 .specify/scripts/python/surface-interface-check.py --version   # mirror copy
+surface-interface-check.py 0.0.22
+Both copies answer `--help` (same body) and `--version` (C-207).

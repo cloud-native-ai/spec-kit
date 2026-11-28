@@ -9,23 +9,23 @@ The failing-test baseline name list, its capture flag and its name-level compari
 ### RF-01 — checker unit tests vs the absent engine (T005 → T014)
 
 - Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_surface_interface_check.py -q`
-- Red output: _(pending — record verbatim at implement)_
-- Exit status: _(pending)_
-- Green run: _(pending — T014; reference `test-evidence/foundational-green.txt`)_
+- Red output @ 2026-11-28 (before T008; head of the run): `E AssertionError: /usr/local/bin/python3: can't open file '<repo>/scripts/python/surface-interface-check.py': [Errno 2] No such file or directory` / `E assert 2 == 0` — every case fails on its own missing engine through a subprocess, never on an import/collection error.
+- Exit status: **1** — `15 failed, 192 warnings in 6.23s`
+- Green run: **T014** — `15 passed in 6.39s`; reference `test-evidence/foundational-green.txt` § 1.
 
 ### RF-02 — owner/pointer contract tests vs the absent owner page and guards (T006 → T014)
 
 - Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_contract.py -q`
-- Red output: _(pending)_
-- Exit status: _(pending)_
-- Green run: _(pending — T014)_
+- Red output @ 2026-11-28 (before T007/T012): `E AssertionError: the marker owner must carry the key and its grammar` (test_marker_carrier_split), `... 10 failed, 1 passed` — the one pass is `test_no_second_attribute_or_file`, a stay-green guard whose subject (a second attribute) never existed.
+- Exit status: **1**
+- Green run: **T014** — `24 passed, 2 failed`; the two failures are RF-04's authoring-schema slots (`T006 → T022`), not foundational clauses. Reference `test-evidence/foundational-green.txt` § 1.
 
 ### RF-03 — migration equivalence guard vs the still four-limb consumer (T011 → T015)
 
-- Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_marker_migration_equivalence.py tests/contract/test_script_interface_contract.py -q`
-- Red output: _(pending — the four-limb tuple pin keeps the new three-limb expectation red)_
-- Exit status: _(pending)_
-- Green run: _(pending — T015)_
+- Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_script_interface_contract.py tests/contract/test_marker_migration_equivalence.py -q -k "1_5_path_only or emit_rule_without_marker_limb or recomputation_limbs or distribution_path_alone or zero_divergence"`
+- Red output @ 2026-11-28 — run in a HEAD (`9aff7a563`) worktree with the NEW test files copied in, so the pre-change consumer is the subject: `E AssertionError: C-502: the distribution-layer path is the only provenance signal; the marker no longer participates; got recomputed=False failed=['skill-declares-external']` plus three sibling failures (`test_1_5_path_only`, `test_emit_rule_without_marker_limb`, `test_c30_the_recomputation_limbs_are_published_by_the_rule`). The equivalence measurement itself passes in both states by design (zero divergence is its subject).
+- Exit status: **1** — `4 failed, 1 passed in 6.96s`
+- Green run: **T015** — `94 passed, 1 failed, 1 skipped`; the one failure is the pre-existing baseline failure `test_c26_generator_skill_carries_the_mandate_entry` (recorded in `test-evidence/rollout-B0.md` § 7). The measured equivalence: `skills=61 divergences=0` · `old_third_party=18 new_third_party=18`.
 
 ## US1
 
