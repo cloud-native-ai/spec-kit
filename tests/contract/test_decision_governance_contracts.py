@@ -631,7 +631,7 @@ GENERATE_INSTRUCTIONS = ROOT / "scripts" / "bash" / "generate-instructions.sh"
 
 #: A-13 / T-001 byte ceilings.
 SECTION_CAP_BYTES = 1500
-TOTAL_CAP_BYTES = 40960
+TOTAL_CAP_BYTES = 43008  # raised 40960 -> 43008 (2026-11-28, Feature 113 ambient section)
 
 DRIFT_LINE_RE = re.compile(r"^(MISS|DIFF\[projected\]|DIFF|ORPHAN)\s+(\S+)$", re.M)
 BUDGET_RE = re.compile(r"^INSTRUCTIONS_BUDGET_BYTES=(\d+)$", re.M)

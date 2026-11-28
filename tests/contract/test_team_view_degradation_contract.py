@@ -268,6 +268,16 @@ def test_script_interface_stays_closed(tmp_path):
 # --------------------------------------------------------------------------- #
 # C-108 — no shape change; baseline-since equality of the naming owner and schema
 # --------------------------------------------------------------------------- #
+def _without_surface_contract_block(text: str) -> str:
+    """Drop the additive `## Programmatic Contract` section (Feature 113 surface declaration).
+
+    The no-shape-change claim is about the report naming/schema surface this feature
+    inherited; the machine-facing contract block is an additive declaration mandated by
+    FR-008, so it is removed before the byte comparison.
+    """
+    return re.sub(r"\n## Programmatic Contract\n.*?(?=\n## |\Z)", "", text, flags=re.S)
+
+
 def test_report_naming_owner_and_schema_unchanged_since_baseline():
     exists = git("cat-file", "-e", BASELINE_COMMIT)
     assert exists.returncode == 0, "baseline commit object %s is missing" % BASELINE_COMMIT
@@ -277,7 +287,9 @@ def test_report_naming_owner_and_schema_unchanged_since_baseline():
     ):
         shown = git("show", "%s:%s" % (BASELINE_COMMIT, path))
         assert shown.returncode == 0, "git show failed for %s" % path
-        assert (REPO_ROOT / path).read_text(encoding="utf-8") == shown.stdout, (
+        live = _without_surface_contract_block(
+            (REPO_ROOT / path).read_text(encoding="utf-8"))
+        assert live == shown.stdout, (
             "no-shape-change claim broken: %s differs from the baseline object" % path)
     assert team_view.classify_run_file("20260101T000000Z-report.md")["kind"] == "report", (
         "a previously conforming compact report name no longer classifies as a run report")

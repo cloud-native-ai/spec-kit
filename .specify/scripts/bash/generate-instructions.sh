@@ -179,7 +179,19 @@ main() {
     #     fixes the new value at +2,048 B; it does not re-derive the earlier N*1024
     #     headroom form, which would have demanded 41984 for a section this size. The
     #     run reports the measured headroom below (budget - 1 - size), advisory only.
-INSTRUCTIONS_BUDGET_BYTES=40960
+    #
+    # Raise record (Feature 113 - Surface Interface Classification ambient section):
+    #   old value: 40960
+    #   new value: 43008
+    #   measured live size after injection: 41319 B (this repository, 2026-11-28)
+    #   reason: the new `## Surface Interface Classification (表面接口分类)` pointer
+    #     section (786 B). The trunk had consumed the 107 raise's headroom since
+    #     2026-11-26, so the section crossed the old budget; no existing section was
+    #     trimmed. The owner page carries every rule; this section is a pointer.
+    #   rule: the historical smallest-N*1024 headroom rule - the smallest N*1024 with
+    #     (N*1024 - 1) - 41319 >= 1024. 41984 fails (664 B); 43008 leaves 1688 B and
+    #     is the first that passes. The run reports the measured headroom below.
+INSTRUCTIONS_BUDGET_BYTES=43008
 
     mkdir -p "$TARGET_DIR"
 
