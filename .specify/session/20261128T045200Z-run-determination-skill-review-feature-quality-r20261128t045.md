@@ -6,10 +6,10 @@ feature: "113-surface-interface-classification"
 tags: ["run-determination", "r20261128t045100z-113-review"]
 title: "run-determination skill:review-feature-quality r20261128T045100Z-113-review"
 created: "2026-11-28T04:52:00Z"
-summary: "skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=not_evaluated"
+summary: "skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=accepted"
 ---
 
-skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=not_evaluated
+skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluate
   "feature": "113-surface-interface-classification",
   "feature_id": "113",
   "determined_at": "2026-11-28T04:52:00Z",
-  "settled_at": null,
+  "settled_at": "2026-11-28T05:12:49Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -92,9 +92,9 @@ skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluate
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "false",
         "source": "none"
@@ -161,18 +161,6 @@ skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluate
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -187,11 +175,6 @@ skill:review-feature-quality run=r20261128T045100Z-113-review token=not_evaluate
       },
       {
         "observation": "elapsed not_evaluated via source=caller_declared_ms: current=1058482 baseline=None reason=not_comparable",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }

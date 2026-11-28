@@ -6,10 +6,10 @@ feature: "113-surface-interface-classification"
 tags: ["run-determination", "r20261128t045100z-113-review"]
 title: "run-determination /speckit.review r20261128T045100Z-113-review"
 created: "2026-11-28T04:51:59Z"
-summary: "/speckit.review run=r20261128T045100Z-113-review token=not_evaluated elapsed=regressed artifact=ok satisfaction=not_evaluated"
+summary: "/speckit.review run=r20261128T045100Z-113-review token=not_evaluated elapsed=regressed artifact=ok satisfaction=accepted"
 ---
 
-/speckit.review run=r20261128T045100Z-113-review token=not_evaluated elapsed=regressed artifact=ok satisfaction=not_evaluated
+/speckit.review run=r20261128T045100Z-113-review token=not_evaluated elapsed=regressed artifact=ok satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ summary: "/speckit.review run=r20261128T045100Z-113-review token=not_evaluated e
   "feature": "113-surface-interface-classification",
   "feature_id": "113",
   "determined_at": "2026-11-28T04:51:59Z",
-  "settled_at": null,
+  "settled_at": "2026-11-28T05:12:49Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -92,9 +92,9 @@ summary: "/speckit.review run=r20261128T045100Z-113-review token=not_evaluated e
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "false",
         "source": "none"
@@ -161,18 +161,6 @@ summary: "/speckit.review run=r20261128T045100Z-113-review token=not_evaluated e
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -182,11 +170,6 @@ summary: "/speckit.review run=r20261128T045100Z-113-review token=not_evaluated e
     "out_of_scope": [
       {
         "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
