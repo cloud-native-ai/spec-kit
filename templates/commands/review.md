@@ -1,6 +1,7 @@
 ---
 description: Review the current feature in four segments (process, artifacts, implementation, code) plus the deterministic Acceptance Reality Check, and produce the review and code-review records.
 short-description: 四段评审（过程/产物/实现/代码）+ 验收现实检查，出具评审记录
+classification: external
 handoffs:
   - label: Analyze For Consistency
     agent: speckit.analyze

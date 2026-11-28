@@ -1,6 +1,7 @@
 ---
 description: Single entry point for feedback operations — the command judges where the accumulated feedback points and routes itself, with no keyword to remember. The hat decides first: in the framework project every entry points at this project and is digested in place (Path A), because this repo is the upstream and a packaged zip would be addressed to itself; in a client project, entries about its own custom units are digested (Path A) and entries about framework units are packaged for manual delivery upstream (Path B). Introspection(自省) is a step of the digest path, not a separate invocation. Injecting a probe for a custom unit stays an explicitly-requested capability, because a target unit id cannot be inferred from repo state.
 short-description: 反馈统一入口：按指向自动分流为就地消化或打包上送
+classification: external
 ---
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this command is an execution body — consider concurrency first, default to it when the class and capability allow, and, when serial, name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.

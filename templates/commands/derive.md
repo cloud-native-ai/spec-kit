@@ -1,6 +1,7 @@
 ---
 description: Derive an architecture by replaying the reasoning methods of authoritative sources instead of summarizing their conclusions — ground every source online, extract each source's way of arguing as a reusable reasoning move, build an auditable derivation chain, and compose an architecture whose every element traces back to a step. Use this when the user mentions ["derive an architecture", "推导架构", "思维链路", "reasoning chain", "learn from these sources", "从这些文献推导", "first-principles architecture", "replay the reasoning"].
 short-description: 联网核实权威源，提取思维方式，逐步推导出可溯源架构
+classification: external
 handoffs:
   - label: Build / Update Plan
     agent: speckit.plan

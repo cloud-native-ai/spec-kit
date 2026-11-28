@@ -1,6 +1,7 @@
 ---
 description: Author and manage Anchor definitions in the anchor archive — the sole authoring entry for create, view, modify, manage Targets, migrate a team's inline goal, migrate spec-local legacy trees, and coordinate teams that share one Anchor.
 short-description: 锚点档案的唯一撰写入口，七模式
+classification: external
 argument-hint: "[create|view|modify|targets|migrate|migrate-archive|coordinate] [anchor-slug|team-slug] [--scope <layer>] [--spec-dir <path>]"
 ---
 

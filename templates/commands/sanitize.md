@@ -1,6 +1,7 @@
 ---
 description: 框架资料卫生治理——对框架自有资料(parked ideas/草稿/索引/镜像/兼容链接/docs 树)做过期残留与冗余检测及正确性检查(死引用/索引一致/链接/镜像漂移),发现持久化携带 pending 状态;确认后按两级判据清理(删除/归档前置确认、可逆修复自动执行),处置完成更新状态并出具执行报告。另含记录回收 lane(retention):对 exec-quant/feedback/session 原始记录执行消费→回执→回收,无回执不删、30 天宽限、git 历史兜底;以及序号重排 lane(renumber):修复并发/并行线路造成的编号重复占号(特性目录号/登记册 ID/REC-OI 前缀跟随/文件内 T-CHK),只消解重复不压实空号,单批次前置确认,执行后重扫校验;以及布局收敛 lane(layout):把旧世代锚点布局(退役容器内的五个锚点、其 `features/` 子路径下的 `<NNN>.md` 详情)收敛到当前锚点布局(.specify/ 根锚点、<NNN>-<slug>.md 详情),确定性引擎只做重命名、拒绝覆盖既存目标、从不删除。不触及用户代码、脚本与测试用例。
 short-description: 框架资料卫生治理：检测过期残留并按两级判据清理；含记录消费回收、序号重排与布局收敛 lane
+classification: external
 ---
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this command is an execution body — consider concurrency first, default to it when the class and capability allow, and, when serial, name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.

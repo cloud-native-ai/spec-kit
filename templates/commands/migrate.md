@@ -1,6 +1,7 @@
 ---
 description: 旧版 specify 项目的一次性迁移收尾——只读探测、逐项计划、经用户同意后归档式收敛到当前安装版本的期望态；模板只委派 specify migrate，不复制任何检查或处置逻辑。
 short-description: 一次性迁移收尾：干跑计划、同意后 apply 归档式收敛
+classification: external
 ---
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this command is an execution body — consider concurrency first, default to it when the class and capability allow, and, when serial, name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.

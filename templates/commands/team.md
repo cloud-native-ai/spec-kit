@@ -1,6 +1,7 @@
 ---
 description: Single entry point for all team operations — create, modify, run, and view agent teams via intent routing.
 short-description: 团队操作统一入口（四模式 create / modify / run / view）：按意图路由创建、修改、运行或只读查看代理团队
+classification: external
 argument-hint: "[create|modify|run|view] [team-slug] [--target <T-<nnn>>]"
 handoffs:
   - label: Update Instructions

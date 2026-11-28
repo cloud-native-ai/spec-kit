@@ -1,6 +1,7 @@
 ---
 description: Author and manage action-level Goal definitions in the Goal archive: create, view, modify, and report or transition the shared lifecycle state of short-horizon practical guidance.
 short-description: 行动级目标档案（四模式）
+classification: external
 argument-hint: "[create|view|modify|status] [goal-slug]"
 ---
 

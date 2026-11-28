@@ -1,6 +1,7 @@
 ---
 description: "Seal a reviewed spec at its terminal status: merge split slices back into the parent spec, archive the merged slices under the parent's slices/ directory, then run the deterministic seal judgment and its two-phase write. Every judgment, count and verdict belongs to the seal engine; this template is a thin entry."
 short-description: 按 review 结论封装 spec：合并回写、分片归档与终态判定的薄入口
+classification: external
 handoffs:
   - label: Review the Feature
     agent: speckit.review

@@ -36,6 +36,14 @@ The failing-test baseline name list, its capture flag and its name-level compari
 - Exit status: **1** (2 failed, 24 passed at T014)
 - Green run: **T022** — both tests pass; reference `test-evidence/us1-green.txt` § 1.
 
+## US2
+
+### T026 — US2 verification: full coverage and fixture red samples (2026-11-28)
+
+- Coverage after B1 (`test-evidence/rollout-B1-classification.txt`): `surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0`; `check` → `result: findings=0 red_kind=none`, EXIT=0.
+- Tests through the single entry: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_surface_interface_check.py tests/contract/test_surface_interface_contract.py -q` → `26 passed in 6.44s` (EXIT=0).
+- Fixture red samples (the reverse set remains reachable after B1): `missing` → `missing-classification | /speckit.alpha`; `duplicate` → `duplicate-classification`; `invalid` → `invalid-classification`; `layer-conflict` → `layer-conflict | skill:beta`; `command-entry` → `command-entry-conflict | /speckit.alpha`; `dangling` → `dangling-classification`; `truncated` → `inventory-truncated`; `client-disagreement` → `copy-disagreement | /speckit.plan` (all at EXIT=1; control at EXIT=0).
+
 ## US3
 
 ### RF-05 — declaration guards vs surfaces without `## Default Response` (T027 → T033)

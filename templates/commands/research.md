@@ -1,6 +1,7 @@
 ---
 description: Conduct in-depth research and analysis. In SDD mode (a feature spec resolves) it backs the implementation plan and its project study is carried by the study-code skill against this project; standalone it investigates any question through the three study carriers — study-code (source code), study-kb (project knowledge base), study-online (the web) — chosen per question.
 short-description: 深度调研——SDD 模式经 study-code 研读自身项目；独立模式按问题选择 study-code / study-kb / study-online
+classification: external
 handoffs:
    - label: Build / Update Plan
       agent: speckit.plan

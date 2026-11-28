@@ -243,10 +243,10 @@
 
 ### Implementation for User Story 2
 
-- [ ] T023 [US2] Capture the B1 opening inventory: `python3 scripts/python/surface-interface-check.py --action inventory --format json --repo . > .specify/specs/113-surface-interface-classification/test-evidence/rollout-B1-inventory.txt`; record the pre-change command-family state (33 commands, 0 classified) and the full 94-surface coverage block (FR-003, FR-011) [blockedBy: T016].
-- [ ] T024 [US2] Add `classification: external` to the frontmatter of all 33 `templates/commands/*.md`; one occurrence per file, no other frontmatter key or value changed; verify with `grep -c '^classification: external$' templates/commands/*.md` = 33 and a no-other-key diff (FR-002, FR-003, FR-017) [blockedBy: T023].
-- [ ] T025 [US2] Run `python3 scripts/python/surface-interface-check.py --action check --format text --repo .` and `--action inventory --format json --repo .`; expect exit 0, zero findings and coverage 94 = 33 commands + 18 external + 43 internal; record both outputs in `test-evidence/rollout-B1-classification.txt` (FR-003, FR-004, FR-011) [blockedBy: T024].
-- [ ] T026 [US2] Run the US2 verification through the single entry (see § Environment Prerequisites) against `tests/unit/test_surface_interface_check.py` and against `tests/contract/test_surface_interface_contract.py`; record the coverage reading and the fixture red samples in `notes/red-first-evidence.md` (FR-003, FR-004, FR-011) [blockedBy: T025].
+- [X] T023 [US2] Capture the B1 opening inventory: `python3 scripts/python/surface-interface-check.py --action inventory --format json --repo . > .specify/specs/113-surface-interface-classification/test-evidence/rollout-B1-inventory.txt`; record the pre-change command-family state (33 commands, 0 classified) and the full 94-surface coverage block (FR-003, FR-011) [blockedBy: T016].
+- [X] T024 [US2] Add `classification: external` to the frontmatter of all 33 `templates/commands/*.md`; one occurrence per file, no other frontmatter key or value changed; verify with `grep -c '^classification: external$' templates/commands/*.md` = 33 and a no-other-key diff (FR-002, FR-003, FR-017) [blockedBy: T023].
+- [X] T025 [US2] Run `python3 scripts/python/surface-interface-check.py --action check --format text --repo .` and `--action inventory --format json --repo .`; expect exit 0, zero findings and coverage 94 = 33 commands + 18 external + 43 internal; record both outputs in `test-evidence/rollout-B1-classification.txt` (FR-003, FR-004, FR-011) [blockedBy: T024].
+- [X] T026 [US2] Run the US2 verification through the single entry (see § Environment Prerequisites) against `tests/unit/test_surface_interface_check.py` and against `tests/contract/test_surface_interface_contract.py`; record the coverage reading and the fixture red samples in `notes/red-first-evidence.md` (FR-003, FR-004, FR-011) [blockedBy: T025].
 
 **Checkpoint**: 33 个命令获得分类；94 个表面零缺口；冲突与重复在夹具上被逐条点名。
 

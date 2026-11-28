@@ -1,6 +1,7 @@
 ---
 description: Answer "what did this window cost, per unit?" from the exec-quant store that already exists — a read-only measurement report over a declared half-open window and selection; a thin entry that delegates every read, every figure and every exclusion count to one deterministic script and carries no rendering logic of its own.
 short-description: 测量入口：委托 measure.py 只读统计 exec-quant 每单元耗时/令牌/调用
+classification: external
 ---
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this command is an execution body — consider concurrency first, default to it when the class and capability allow, and, when serial, name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.

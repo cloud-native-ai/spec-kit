@@ -1,6 +1,7 @@
 ---
 description: Single entry point for single-agent operations — create, refine, and run agents via intent routing.
 short-description: 单代理操作统一入口：按意图路由创建、优化或运行代理
+classification: external
 argument-hint: "[create|refine|run] [agent-name] [task]"
 handoffs:
   - label: Update Instructions
