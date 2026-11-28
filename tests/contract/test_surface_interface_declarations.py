@@ -166,3 +166,65 @@ def test_rules_explicit_and_reproducible():
     assert "Decidability" in owner or "decidability" in owner, (
         "the owner page must state the decidability rule"
     )
+
+# ---------------------------------------------------------------------------
+# US4 (T034) — internal programmatic-contract declarations
+# ---------------------------------------------------------------------------
+
+CONTRACT_HEADING = "## Programmatic Contract"
+CONTRACT_FIELD_RE = re.compile(
+    r"^-\s*`(invocation|inputs|outputs|failure|human_entry)`\s*:\s*(.+?)\s*$", re.M)
+INTERNAL_FIELDS = ("invocation", "inputs", "outputs", "failure", "human_entry")
+
+
+def _internal_rows():
+    return [row for row in _inventory_rows() if row["classification"] == "internal"]
+
+
+def _contract_block(text: str) -> str:
+    match = re.search(r"^## Programmatic Contract\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return match.group(1) if match else ""
+
+
+def _contract_fields(block: str):
+    return {m.group(1): m.group(2) for m in CONTRACT_FIELD_RE.finditer(block)}
+
+
+def test_internal_contract_blocks_present():
+    """C-401: every internal surface carries exactly one Programmatic Contract block."""
+    rows = _internal_rows()
+    assert len(rows) >= 43, f"the internal surface set shrank: {len(rows)}"
+    bad = []
+    for row in rows:
+        text = _text(ROOT / row["path"])
+        count = len(re.findall(r"^## Programmatic Contract\s*$", text, re.M))
+        if count != 1:
+            bad.append(f"{row['unit_id']} ({row['path']}): heading count {count}")
+    assert not bad, "internal surfaces without exactly one contract block:\n" + "\n".join(bad)
+
+
+def test_contract_fields_or_standard_pointer():
+    """C-402: the block declares invocation / inputs / outputs / failure."""
+    bad = []
+    for row in _internal_rows():
+        fields = _contract_fields(_contract_block(_text(ROOT / row["path"])))
+        absent = [name for name in INTERNAL_FIELDS if name not in fields]
+        if absent:
+            bad.append(f"{row['unit_id']}: missing {absent}")
+    assert not bad, "incomplete contract blocks:\n" + "\n".join(bad)
+
+
+def test_human_entry_resolves_or_none():
+    """C-403: `human_entry` is an existing `/speckit.<stem>` or the literal `none`."""
+    bad = []
+    for row in _internal_rows():
+        value = _contract_fields(_contract_block(_text(ROOT / row["path"]))).get("human_entry", "")
+        if value.startswith("`/speckit."):
+            stem = value.split("/speckit.", 1)[1].rstrip("`")
+            if not (ROOT / "templates" / "commands" / f"{stem}.md").is_file():
+                bad.append(f"{row['unit_id']}: {value!r} names no command template")
+        elif "none" in value.lower():
+            continue
+        else:
+            bad.append(f"{row['unit_id']}: human_entry {value!r} is neither resolvable nor `none`")
+    assert not bad, "unresolvable human entries:\n" + "\n".join(bad)

@@ -12,6 +12,7 @@ grammar stay owned by ``shared/definitions/script-interface-definitions.md``.
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import subprocess
 import sys
@@ -307,3 +308,87 @@ def test_create_skills_skeleton_requires_classification():
         "create-skills must declare a missing/invalid classification a validation failure"
     )
     assert "non-conformant" in flat
+
+# ---------------------------------------------------------------------------
+# US4 (T034) — machine-facing registration and fail-closed addressing
+# ---------------------------------------------------------------------------
+
+SKILLS_CMD = ROOT / "templates" / "commands" / "skills.md"
+INTERNAL_ADDRESSING = ROOT / "tests" / "fixtures" / "surface-classification" / "internal-addressing"
+
+
+def _internal_surface_rows():
+    proc = subprocess.run(
+        [sys.executable, str(ENGINE), "--action", "inventory", "--format", "json",
+         "--repo", str(ROOT)], capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    rows = json.loads(proc.stdout)["surfaces"]
+    return [row for row in rows if row["classification"] == "internal" and row["kind"] == "skill"]
+
+
+def test_internal_not_human_registered():
+    """C-404: no internal surface is registered as a human entry."""
+    internal_names = {row["unit_id"].split(":", 1)[1] for row in _internal_surface_rows()}
+    command_stems = {path.stem for path in (ROOT / "templates" / "commands").glob("*.md")}
+    assert internal_names & command_stems == set(), (
+        f"an internal skill is also a command template: {sorted(internal_names & command_stems)}"
+    )
+    flat = []
+    for name in sorted(internal_names):
+        if (ROOT / ".specify" / "skills" / name).exists():
+            flat.append(name)
+    assert flat == [], f"internal skill(s) installed as a top-level human-visible dir: {flat}"
+
+
+def test_fail_closed_no_half_actions():
+    """C-405 / C-406: the fixture drives the lookup domain; the human-chat branch fails
+    closed with a named entry and zero actions, while the programmatic channel continues."""
+    lookup = subprocess.run(
+        [sys.executable, str(ENGINE), "--action", "lookup", "--unit-id", "skill:create-plan",
+         "--format", "json", "--repo", str(INTERNAL_ADDRESSING)],
+        capture_output=True, text=True)
+    assert lookup.returncode == 0, lookup.stderr
+    record = json.loads(lookup.stdout)
+    assert record["classification"] == "internal", record
+    assert record["human_entry"] == "/speckit.plan", record
+    assert (ROOT / "templates" / "commands" / "plan.md").is_file(), (
+        "the named human entry must resolve in the real command namespace"
+    )
+
+    channels = _text(INTERNAL_ADDRESSING / "channels.md")
+    assert "human-chat" in channels and "programmatic" in channels, (
+        "the fixture must declare both addressing channels"
+    )
+
+    guard = _section(_text(SKILLS_CMD), "### Run intent addressing guard")
+    for anchor in ("human-chat", "surface-interface-check.py", "--action", "lookup",
+                   "human_entry", "`none`", "not-found", "unclassified", "owner-unavailable"):
+        assert anchor in guard, f"the run-intent guard lacks {anchor!r}"
+
+    flat = _flat(guard)
+    assert "MUST NOT 派发执行体" in flat or "不派发" in flat
+    assert "不写入" in flat or "MUST NOT 写入" in flat
+    assert "并发占位" in flat
+    assert "programmatic" in flat and "Programmatic Contract" in flat, (
+        "the guard must name the programmatic channel and its contract"
+    )
+
+
+def test_skills_run_intent_guard():
+    """C-407: the carrier declares its channel and its decision is total over `lookup`."""
+    text = _text(SKILLS_CMD)
+    guard = _section(text, "### Run intent addressing guard")
+    flat = _flat(guard)
+    assert "由调用方声明" in flat or "声明" in flat, (
+        "the invocation channel must be declared by the caller, never inferred"
+    )
+    for branch in ("found-external", "found-internal", "not-found", "unclassified"):
+        assert branch in flat, f"the total decision lacks the {branch!r} branch"
+    assert "../../.specify/scripts" not in guard
+    assert "surface-interface-check.py --action lookup" in flat, (
+        "the guard must consult the checker's lookup action before routing"
+    )
+    # run-skills keeps its programmatic contract and resolution order unchanged (C-408)
+    run_skills = _text(ROOT / "skills" / "internal" / "run-skills" / "SKILL.md")
+    for needle in ("skills/internal/", "skills/external/", "canonical", "信任边界", "runtime-mode"):
+        assert needle in run_skills, f"run-skills lost its {needle!r} operational fact"

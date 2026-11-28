@@ -65,9 +65,9 @@ The failing-test baseline name list, its capture flag and its name-level compari
 ### RF-07 — internal-contract and fail-closed tests vs missing contract blocks (T034 → T038)
 
 - Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_declarations.py tests/contract/test_surface_interface_contract.py -q`
-- Red output: _(pending)_
-- Exit status: _(pending)_
-- Green run: _(pending — T038; reference `test-evidence/us4-green.txt`)_
+- Red output @ 2026-11-28 (before T035/T037): `FAILED ...::test_internal_contract_blocks_present`, `::test_contract_fields_or_standard_pointer`, `::test_human_entry_resolves_or_none`, `::test_internal_not_human_registered`, `::test_fail_closed_no_half_actions`, `::test_skills_run_intent_guard` — 43 internal skills carried no contract block and `/speckit.skills` carried no run-intent guard.
+- Exit status: **1** — `6 failed, 18 passed in 8.16s`
+- Green run: **T038** — `24 passed in 6.30s`; reference `test-evidence/us4-green.txt`.
 
 ## US5
 

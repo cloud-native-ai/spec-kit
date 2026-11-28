@@ -1,0 +1,65 @@
+# US4 verification — 机读面契约化：程序化契约 + fail-closed 寻址
+# 2026-11-28 · branch 113-surface-interface-classification
+
+## 1. Tests through the single entry (T038)
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_surface_interface_declarations.py \
+    tests/contract/test_surface_interface_contract.py -q
+24 passed in 6.30s
+EXIT=0
+
+Covers: `test_internal_contract_blocks_present` (C-401), `test_contract_fields_or_standard_pointer`
+(C-402), `test_human_entry_resolves_or_none` (C-403), `test_internal_not_human_registered`
+(C-404), `test_fail_closed_no_half_actions` (C-405/C-406), `test_skills_run_intent_guard`
+(C-407), plus the unchanged US3 guards.
+
+## 2. The 43-block presence and human_entry report
+
+$ grep -c '^## Programmatic Contract$' skills/internal/*/SKILL.md → 43 files, exactly one each
+- every block declares `invocation` / `inputs` / `outputs` / `failure` / `human_entry`;
+- `human_entry` values: **39 resolvable `/speckit.<stem>`** (each names an existing
+  `templates/commands/<stem>.md`) + **4 literal `none`** with honest wording:
+  `collect-evidence`, `debt-audit`, `manage-agents`, `summarize-project`;
+- the value is derived from the delegating command template (grep of
+  `skills/internal/<name>/` across `templates/commands/*.md`), never guessed.
+
+## 3. Fail-closed addressing (fixture transcript)
+
+$ python3 scripts/python/surface-interface-check.py --action lookup --unit-id skill:create-plan \
+    --format json --repo tests/fixtures/surface-classification/internal-addressing
+{
+  "classification": "internal",
+  "human_entry": "/speckit.plan",
+  "kind": "skill",
+  "layer": "skills-internal",
+  "path": "skills/internal/create-plan/SKILL.md",
+  "unit_id": "skill:create-plan"
+}
+EXIT=0
+- The fixture's `channels.md` declares both channels: `human-chat` (fail-closed → names
+  `/speckit.plan`, zero dispatch, zero write, zero slot) and `programmatic` (explicit-path
+  invocation → the existing plan.md artifact).
+- `templates/commands/skills.md` § `### Run intent addressing guard` declares the
+  `human-chat` channel, the pre-routing `--action lookup` call, and the total four-branch
+  decision: found-external routes; found-internal fails closed naming `human_entry` or the
+  literal `none`; not-found / unclassified stops with the named reason; engine error stops
+  with `owner-unavailable`. The fail-closed branch performs no dispatch, no write and no
+  slot acquisition (asserted by `test_fail_closed_no_half_actions`).
+
+## 4. Programmatic channel unchanged (C-408)
+
+- `run-skills` keeps its resolution order and trust boundary (`skills/internal/`,
+  `skills/external/`, `.specify/skills/internal/`, `.specify/skills/`, canonical,
+  信任边界, runtime-mode all present); the machine-only declaration is an additive
+  bullet in § Boundaries.
+- No flag, exit code, JSON schema or prompt-level invocation form of any existing command or
+  skill changed in this batch (declarations are additive blocks; the only template edit with
+  behavior is `/speckit.skills`' new run-intent guard, which is the recorded implementation
+  of FR-008's fail-closed rule and adds no dispatch path).
+
+## 5. Mirrors and copies (C-607)
+
+$ python3 .specify/scripts/python/sync-mirrors.py --write → then `--check` EXIT=0
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
