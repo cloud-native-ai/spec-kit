@@ -1,8 +1,30 @@
-# Specification-Driven Development (SDD) Process Review Report: Surface Interface Classification（表面接口分类）
+# Specification-Driven Development (SDD) Process Review Report: Surface Interface Classification（表面接口分类）— 113-surface-interface-classification — review round 2
 
 > **Audience**: spec-kit framework maintainers.
 > **Purpose**: Identify concrete problems and improvement targets in spec-kit templates, command prompts, automation, and workflow as exposed by this feature's SDD lifecycle.
-> **Intentionally problem-first**: this report omits long narrative summaries of artifact contents. If a sentence describes the feature instead of identifying a process gap, it does not belong here.
+> **Intentionally problem-first**: this report omits long narrative summaries of artifact contents. If a sentence describes the feature instead of identifying a process gap or a review finding, it does not belong here.
+>
+> **This is round 2 of the review of Feature 113.** Round 1's report is archived at `review-r1.md` in this
+> directory and its code-segment record at `code-review-r1.md` (rotation per
+> `shared/workflow/acceptance-hardening.md` § Review Composition § Records and rotation; the slice id here is
+> the review round, as in the 084/095/112 precedent). Round 2's delta is the repair commit `f9cb64106`; round
+> 2's first duty is to close or retain every round-1 item, and its verdicts below supersede round 1's where
+> they differ.
+
+## Segment Verdicts (one composed run, fixed order)
+
+| Order | Segment | Verdict | Findings (own vocabulary) |
+|-------|---------|---------|---------------------------|
+| 1 | process | **pass** | 0 P0 open (F1's occurrence closed by the repair) · 5 P1 carried (F2, F3, F4, F7, F8) · 12 P2 carried (F9–F20) |
+| 2 | artifact | **pass** | F5 closed by the repair; F2/F3/F4 and F9–F17 open-carried; no P0 |
+| 3 | implementation | **pass** | F6 closed by the repair; scope clean; zero new failing names |
+| 4 | code | **not-evaluated** (non-conclusion, 0 coverage gap: 598 changed / 26 judged / 572 declared legal skips / 0 gap; 0 blocking; gate `allow`) | 0 blocking · 1 important (answered) · 2 suggestions · 3 nitpicks · 1 question · 2 praise |
+| — | Acceptance Reality Check | **agree** (`final_path` pass 2 / total 2; four completion conditions true; claimed status `Implemented`) | — |
+| — | Status transition (the one gate this run judges) | **performed** — Feature 113 `Implemented → Ready for Review` on both carriers | four conjunctive conditions met (§ 2.5) |
+
+No blocking finding remains on the current code-segment record, and no new P0 exists in this round. The code
+segment's `not-evaluated` is a **non-conclusion with full coverage** — 572 files carry declared legal skips,
+and skips earn no coverage credit by design; it is not a coverage gap and it does not block the transition.
 
 ## 0. Portable Project Context (Self-Contained Snapshot)
 
@@ -12,435 +34,303 @@
 | Requirement Key | 113-surface-interface-classification |
 | Requirement Name | Surface Interface Classification（表面接口分类） |
 | Related Feature | 113 Surface Interface Classification（表面接口分类） |
-| Repository | spec-kit |
-| Repository URL | remotes: `gitee:cloud-native-ai/spec-kit`, `github:cloud-native-ai/spec-kit`, `gitlab:cloud-native-ai/spec-kit`; `origin` is the **upstream** `github/spec-kit` and does not contain these commits |
-| Reachability of COMMIT_SHA | UNRESOLVABLE: `git branch -r --contains HEAD` is empty. Cite absolute paths plus `git show <sha>:<path>` recovery instead of URLs. |
+| Repository | spec-kit (`specify-cli`, framework version answered by the engine's `--version`) |
+| Repository URL | `(no single resolvable URL for this commit)` — four remotes exist: `gitee` git@gitee.com:cloud-native-ai/spec-kit.git, `github` git@github.com:cloud-native-ai/spec-kit.git, `gitlab` git@gitlab.alibaba-inc.com:cloud-native-ai/spec-kit.git, and `origin` **which is the UPSTREAM** git@github.com:github/spec-kit.git |
+| Reachability of COMMIT_SHA | UNRESOLVABLE: `git branch -r --contains HEAD` is empty — the commit is unpushed. Every citation below is repo-relative plus this worktree's absolute path; recover any file with `git show f9cb64106:<repo-relative-path>` |
 | Branch | 113-surface-interface-classification |
-| Commit SHA | 47f4ab6689180a714b80e370e4185e8b60469a25 (short: 47f4ab668) |
+| Commit SHA | f9cb641061431daabe5afd2ecd14083aba3286e8 (short: `f9cb64106`) — round-2 `HEAD`, fixed for the run |
 | Repo Root (absolute) | /storage/project/cloud-native-ai/spec-kit |
 | Review Date | 2026-11-28 |
 | Reviewer (Agent) | Qoder CLI agent (session executor); git user Qiming Liu (John) |
-| Environment | Linux 5.10 x86_64; bash; Python 3.11.11; Node v26.3.0; pytest 8.4.2 with xdist (parallel runner) |
-| spec-kit Source Snapshot | this repository @ 47f4ab668 (constitution v1.21.0; CLI `pyproject.toml` 0.0.22) |
+| Round-1 records | `review-r1.md` and `code-review-r1.md` (this directory) — written at head `47f4ab668`, verdict NOT-ACCEPTED (F1 P0; F5/F6 P1) |
+| Concurrency reading | requested=1 · effective=1 · effective_reason=single-unit (one reviewer consolidates the four segments and ARC in one pass; the representable unit set has size 1) |
+| Environment | Linux 5.10 x86_64; bash; Python 3.11.11; Node v26.3.0; tests through `scripts/bash/run-tests.sh` with `SPECKIT_PYTHON=/usr/local/bin/python3` (the bare `python3` on PATH is a profile venv without pytest) |
+| spec-kit Source Snapshot | this repository itself @ `f9cb64106` (dogfooding: framework sources and the client runtime live in one tree; constitution v1.21.0; CLI `pyproject.toml` 0.0.22) |
 
 ### Artifact Inventory
 
 | Artifact | Lines | Absolute Path | One-line Summary |
 |----------|------:|---------------|-------------------|
 | requirements.md | 210 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/requirements.md | 18 FR / 6 SC / 9 assumptions / 4 shared strings; owner-page principle, classification, human/machine contracts |
-| plan.md | 206 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/plan.md | Design, Constitution Check, project structure, mirror obligations, 11 execution premises |
-| research.md | 163 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/research.md | 38 measurements / 14 design points |
-| data-model.md | 225 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/data-model.md | 11 entities / 26 invariants / 6 state domains |
-| contracts/ | 244 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/contracts/ | 6 contracts, 62 clauses (C-101…C-112 / C-201…C-210 / C-301…C-312 / C-401…C-410 / C-501…C-508 / C-601…C-610) |
-| quickstart.md | 172 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/quickstart.md | 8 scenarios (S-1…S-8) with executed/disclaimed labels |
-| feature-ref.md | 99 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/feature-ref.md | Delivery surface, dated readings, two disclosed substitutions |
-| tasks.md | 416 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/tasks.md | 49 dependency-ordered rows, DoD-1…DoD-7, GATE-4, tests mode ON |
-| verification.md | 78 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/verification.md | Acceptance carrier materialized by this review (absent at entry); 6 SC rows, 4 RS joint-acceptance rows, one smoke record |
-| checklists/requirements.md | 45 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/checklists/requirements.md | Requirements-quality checklist (initial) |
-| checklists/surface-interface-2026-11-28.md | 73 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/checklists/surface-interface-2026-11-28.md | 39 requirements-quality items (CHK001…CHK039) |
-| test-evidence/verification-input.md | 52 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/test-evidence/verification-input.md | Implement-stage SC/evidence input, two smoke records, deferred_tasks empty |
-| code-review.md | 2299 | /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/code-review.md | Code-segment record: 9 notes, coverage receipt 556/26/530/0, gate allow |
+| plan.md | 206 | …/113-surface-interface-classification/plan.md | Design, Constitution Check, project structure, mirror obligations, 11 execution premises |
+| research.md | 163 | …/113-surface-interface-classification/research.md | 38 measurements / 14 design points |
+| data-model.md | 225 | …/113-surface-interface-classification/data-model.md | 11 entities / 26 invariants / 6 state domains |
+| contracts/ (6 files) | 244 | …/113-surface-interface-classification/contracts/ | 6 contracts, 62 clauses (C-101…C-112 / C-201…C-210 / C-301…C-312 / C-401…C-410 / C-501…C-508 / C-601…C-610) |
+| quickstart.md | 172 | …/113-surface-interface-classification/quickstart.md | 8 scenarios (S-1…S-8) with executed/disclaimed labels |
+| feature-ref.md | 99 | …/113-surface-interface-classification/feature-ref.md | Delivery surface, dated readings, two disclosed substitutions |
+| tasks.md | 416 | …/113-surface-interface-classification/tasks.md | 49 dependency-ordered rows, DoD-1…DoD-7, GATE-4, tests mode ON; 49/49 `[X]` |
+| verification.md | 78 | …/113-surface-interface-classification/verification.md | Round-1-derived acceptance carrier; 6 SC rows, 4 RS joint-acceptance rows, one smoke record |
+| checklists/ (2 files) | 118 | …/113-surface-interface-classification/checklists/ | Requirements-quality checklist (initial) + 39-item instrument |
+| review-r1.md / code-review-r1.md | 463 / 2299 | …/113-surface-interface-classification/ | Round-1 records (archived by this run) |
+| review.md / code-review.md | this file / 2467 | …/113-surface-interface-classification/ | This report and the round-2 code record (receipt block included) |
+| test-evidence/ (round-2) | — | …/113-surface-interface-classification/test-evidence/ | `review-round2-arc.json` (pre-flip), `review-round2-arc-postflip.json`, `review-round2-smoke.txt`, `review-round2-regression.txt`, `review-round2-regression-failed-names.txt` |
 
 ## 1. Process Execution Timeline
 
-Same-author condition held: every artifact below was produced by the same agent lineage that ran this review, across clarify → plan → tasks → checklist → analyze (three rounds + three repairs) → implement. Detection was therefore delegated to two fresh-context read-only detectors with disjoint scopes (A: requirements / plan / contracts / data-model / research; B: tasks / quickstart / feature-ref / checklists / notes / test-evidence / feature carriers). Their 16 candidate rows fed five validation agents covering four detector P0 candidates (one candidate was validated twice, producing a `reject` and a `downgrade`) plus the orchestrator's own P0. Zero of the detectors' P0 candidates survived as P0; the single confirmed P0 came from the orchestrator's deterministic measurement. The 100% detector downgrade/reject rate is itself a signal: the detector rows under-checked their propagation surfaces before assigning severity.
+Round-1's timeline (requirements → plan → tasks → checklist → analyze ×3 + three repairs → implement →
+review round 1) is recorded at `review-r1.md` § 1 and is not repeated here. Round-2's events:
 
 | # | Step / Event | Evidence (commit SHA, file, or quoted excerpt) | Deviation from prescribed flow? |
 |---|--------------|------------------------------------------------|---------------------------------|
-| 1 | requirements stage (pre-driver, manual) | commit a21e9d437; validator 0/0; pre-analyze pass (fr=18 sc=6) | none |
-| 2 | clarify (driver): 3 self-adjudicated rulings, Feature 113 bound | commit b7f07fcec; spine U2 clarify | none |
-| 3 | plan: owner page, checker, 6 contracts, quickstart | commit 1d35fb2b3; same-author audit in two scopes (24 findings, 4 blocking, all fixed) | none |
-| 4 | tasks: 49 rows, 62 clauses partitioned, tests ON | commit b66e4c8be; validate-tasks PASS; decomposition proceed | none |
-| 5 | checklist: 39 requirements-quality items | commit 613db6a37; two fresh-context detectors | none |
-| 6 | analyze round 1: NOT-READY (3 HIGH) | spine U4 analyze; `.specify/state/113-surface-interface-classification.md:156` | repair round required before implement |
-| 7 | analyze round 2: NEW HIGH I-11; repair-3 | commit 6feebaa4b | second repair round |
-| 8 | analyze round 3 (full): READY | spine U4 analyze-3 | third full analyze |
-| 9 | implement (single package): 49/49 rows `[X]`, commits d5ca65e10…47f4ab668 | spine U2 implement result; `tasks.md:25` `**DoD Status**: done` | **verification.md not written; closure checker not run; status left `Planned`** |
-| 10 | driver U4 implement: PASS | spine U4 implement ("result: PASS with recorded exception") | accepted without the gate product |
-| 11 | review entry: `verification.md` absent, checker exit 2 | `git cat-file -e 47f4ab668:.specify/specs/113-surface-interface-classification/verification.md` → exit 128; `test-evidence/review-arc-entry-state.txt` | F1 |
-| 12 | review in-run repair: materialize `verification.md` + RS joint-acceptance rows; ARC accept | `test-evidence/review-arc.json` (pass 2 / total 2); `test-evidence/review-arc-first-block.txt` | disclosed repair (106/107/108 precedent) |
+| R2-0 | Intake check of F1's closure: `verification.md` present (78 lines), both status carriers read `Implemented`, closure checker exit 0 — the gate product round 1 found missing now exists | `test-evidence/review-round2-arc.json` (`EXIT=0`); `.specify/features.md` row 113; `.specify/features/113-surface-interface-classification.md:6` | no |
+| R2-1 | Review round 1 (four segments + ARC) returned NOT-ACCEPTED: F1 P0 (the implement stage never landed `Planned → Implemented`), F5/F6 P1 (evidence artifacts) | `review-r1.md`, `code-review-r1.md`; commits `8a8b44d88`, `5df061bc1` | the gate worked as designed |
+| R2-2 | Review-repair: landed the missing `Planned → Implemented` gate product on the current tree per `/speckit.implement`'s existing four conditions; corrected the machine-contract verdict wording (F5) and rebuilt the full-suite name list from one run (F6); no implementation code, no push | commit `f9cb64106`; `test-evidence/review-repair-20261128.md` | pre-verdict repair by the implementing side — the normal round-1→round-2 iteration; disclosed (including that the repair executed an implement-owned transition) |
+| R2-3 | Review round 2 (this run): records archived (`review-r1.md`, `code-review-r1.md`); fresh code record over `560efa11b..f9cb64106`; smoke and targeted-regression re-runs; ARC re-read; four transition conditions judged; flip performed | this report; `code-review.md`; `test-evidence/review-round2-{arc,smoke,regression}*` | no |
+| R2-4 | Round-1 recommendations remain registered from round 1; this round coins no new `REC-…` id (observations in § 5 are uncounted prose) | `.specify/register.md` rows REC-113-01…13 | no |
 
 ## 2. Findings Summary
 
-| Severity | Count | Definition |
-|----------|------:|------------|
-| P0 | 1 | Blocks correct use of spec-kit, or creates silent corruption risk. Fix before next spec. |
-| P1 | 7 | Recurring friction across specs. Fix when convenient — currently every spec writer pays the toll. |
-| P2 | 12 | Quality-of-life. Compounding gains across many specs. |
+| Status | P0 | P1 | P2 |
+|--------|----|----|----|
+| Open (carried from round 1) | 0 | 5 | 12 |
+| Closed by this round | 1 | 2 | 0 |
+| New in this round | 0 | 0 | 0 |
 
-| Category | Count |
-|----------|------:|
-| Template | 4 |
-| Command Prompt | 2 |
-| Automation / Scripts | 4 |
-| Workflow | 2 |
-| Documentation | 8 |
+| Category (open items) | Count |
+|------------------------|------:|
+| Command Prompt (F2, F20) | 1 P1 + 1 P2 |
+| Automation (F3, F18, F19) | 1 P1 + 2 P2 |
+| Template (F4, F7, F12) | 2 P1 + 1 P2 |
+| Workflow (F8) | 1 P1 |
+| Documentation (F9–F11, F13–F17) | 8 P2 |
+
+The code segment's own six-level items (0 blocking, 1 important answered, 2 suggestions, 3 nitpicks,
+1 question, 2 praise) are recorded only in `code-review.md` and are not converted into this table (the two
+vocabularies are never merged).
+
+| Round-1 ID | Severity | Subject | Round-2 disposition |
+|------------|----------|---------|---------------------|
+| F1 | P0 process | the implement stage never landed the `Planned → Implemented` gate product | **closed as an occurrence** — `verification.md` present, checker `accept`, both carriers `Implemented` (R2-0); the systemic fix (REC-113-01) stays open |
+| F2 | P1 artifact | SC-002's evidence command cannot reproduce its two-limb claim | open — carried (REC-113-02); the input row still names only the declaration guard, the derived carrier names both commands |
+| F3 | P1 artifact | the acceptance input omits the in-scope RS joint-acceptance rows | open — carried (REC-113-03); `tasks.md` T049 wording unchanged |
+| F4 | P1 artifact | DoD/GATE demand a smoke record per final criterion; the schema admits exactly one | open — carried (REC-113-04); DoD-7 wording unchanged |
+| F5 | P1 artifact | the machine-contract diff verdict contradicts its own body | **closed** — the verdict now names the 33 `classification` additions as expected delivery; DoD-6/T044/SC-005 aligned (measured below) |
+| F6 | P1 implementation | the full-suite name list is stale against the transcript beside it | **closed** — `full-final-names.txt` (220 ids) matches `full-suite-repair.txt` exactly at name level (measured below) |
+| F7 | P1 template | the declaration guard forbids the explicit override C-308 permits | open — carried (REC-113-07); guard and owner page unchanged |
+| F8 | P1 workflow | three analyze rounds and three repair rounds for gaps the tasks gate could have caught | open — carried (REC-113-08); no stage-gate change landed |
+| F9 | P2 documentation | SC-004's wording does not name the documented host-discovery limit | open — carried (REC-113-09) |
+| F10 | P2 documentation | FR-003 lists `来源` as an inventory field; Key Entities say it is not one | open — carried (REC-113-10) |
+| F11 | P2 documentation | the assumption range is stale after A-09 | open — carried (REC-113-10); same line also cites constitution v1.20.0 against v1.21.0 (§ 5 item 3) |
+| F12 | P2 template | the Constitution Check claims 94 boilerplate copies avoided; the 43 blocks are stamped identical | open — carried (REC-113-10) |
+| F13 | P2 documentation | SC-001 names a CI collection channel that does not exist in the checkout | open — carried (REC-113-10) |
+| F14 | P2 documentation | the plan's test inventory omits `test_marker_migration_equivalence.py` | open — carried (REC-113-10) |
+| F15 | P2 documentation | SC-004's count is stale against the final tree | open — carried (REC-113-02); the derived carrier records the re-measured 26, the input keeps its historical 24 |
+| F16 | P2 documentation | the task row calls `.qoder` frontmatter two-key; it is one-key | open — carried (REC-113-10) |
+| F17 | P2 documentation | the quickstart-run record's executed/disclaimed partition does not match the page | open — carried (REC-113-10) |
+| F18 | P2 automation | the stage runner's pid/heartbeat/status lines lose run attribution; the watch window does not exit on this host | open — carried (REC-113-11) |
+| F19 | P2 automation | `EXCEPTION_LIMBS` has two definition points | open — carried (REC-113-13) |
+| F20 | P2 command prompt | the ARC comparison vocabulary has no "accept + pre-Implemented claim" case | open — carried (REC-113-12); this round's state adds no new case (claim `Implemented`, checker `accept`) |
 
 ### 2.1 Code Segment (Verdict and Pointers)
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Base commit | 560efa11bde1e596d07a7d522feb304121a809ab | the resolved diff base |
-| Head commit | 47f4ab6689180a714b80e370e4185e8b60469a25 | the run-start `HEAD` |
-| Base source | feature-first-commit | `git-delta-review.sh base --spec` |
+| Base commit | `560efa11bde1e596d07a7d522feb304121a809ab` | the resolved diff base (`git-delta-review.sh base`) |
+| Head commit | `f9cb641061431daabe5afd2ecd14083aba3286e8` | the run-start `HEAD`, fixed for the run |
+| Base source | `feature-first-commit` | the code segment's `base` route |
 | Renderer mode | `renderer: text` | the code record's header marker |
-| Changed / judged / skipped / gap files | 556 / 26 / 530 / 0 | copied field by field from the record's coverage receipt block |
-| Segment verdict | `not-evaluated` | 530 declared legal skips earn no coverage credit; 0 gap |
-| Gate verdict | `blocking-unresolved` | the review transition is refused (state-drift, F1); the code record's own merge gate is `allow` with 0 `blocking` |
-| Reason, when one applies | state-drift: claimed status is `Planned`, not `Implemented`; the `Planned → Implemented` gate product was never landed (owner command `/speckit.implement`); the code record itself has 0 `blocking`, 1 `important` (answered), gate `allow` | named condition, not "the transition was refused" |
-| Uncommitted scope | the run's own new artifacts (`verification.md`, `code-review.md`, `test-evidence/review-*`) are uncommitted at reading time; they are this stage's outputs, outside the committed `base..head` object | disclosed, never concluded over; same sentence in `code-review.md` |
+| Changed / judged / skipped / gap files | 598 / 26 / 572 / 0 | copied field by field from the record's coverage receipt block |
+| Segment verdict | `not-evaluated` | a non-conclusion with 0 coverage gap: declared legal skips earn no coverage credit; the code-path set is fully judged |
+| Gate verdict | `allow` | `report --summary --file` exits 0; 0 blocking entries |
+| Findings | 0 blocking · 1 important (answered in its note) · 2 suggestions · 3 nitpicks · 1 question · 2 praise | `code-review.md` § Review 意见 |
+| Uncommitted scope | this run's own records only (the two archives at reading time); no product file uncommitted | disclosed in the record's blockquote above the receipt |
 | Record | `.specify/specs/113-surface-interface-classification/code-review.md` | written (triage `run`) |
-| Archive | none | first run |
+| Archive | `.specify/specs/113-surface-interface-classification/code-review-r1.md` | this run's rotation |
+| Capture | skipped — `hat=framework` (root owns framework source directories) | `capture` step output |
 
-This subsection carries the verdict and the pointers only: no opinion body, no per-severity item count. The findings themselves live in the record and are read there.
+**Round-2 code readings.** The code-path set is unchanged from round 1 (`git diff --stat 47f4ab668..f9cb64106
+-- '*.py' '*.sh'` is empty): the repair touched no product code, test, template or skill, so every round-1
+code item was re-verified at its locus rather than re-derived — the important item (C-206 `lookup` takes
+`matches[0]`; unit_id unique only per layer) was re-confirmed with the external/internal name intersection
+measured at 0 (18 external / 43 internal skills), and answered as a follow-up candidate outside this
+feature's scope. The three nitpicks are still present at their recorded lines; the two praise items stand.
 
 ### 2.2 Artifact Review Segment
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Expected set (denominator) | requirements.md, plan.md, research.md, data-model.md, contracts/ (6 files), quickstart.md, feature-ref.md, tasks.md, checklists/ (2 files), verification.md | derived per slice from the stage rules and `plan.md` § Project Structure (verification.md is named there as the implementation output) |
-| Coverage line | 10 / 10 after the in-run repair (9 / 10 at entry) | present members / expected members |
-| Missing members | none after the repair (at entry: verification.md) | one finding (F1/A1) and one uncovered member at entry |
-| Segment verdict | `pass` | all expected members present after the repair; P1/P2 findings open, no P0 remains in the artifact set |
+| Expected set (denominator) | requirements.md, plan.md, research.md, data-model.md, contracts/ (6 files), quickstart.md, feature-ref.md, tasks.md, checklists/ (2 files), verification.md | derived per slice from the stage rules and `plan.md` § Project Structure |
+| Coverage line | 10 / 10 | all expected members present |
+| Missing members | none | — |
+| Segment verdict | `pass` | no P0; the two round-1 evidence defects in this set are closed by measurement |
 
-| Severity | Artifact path | Line | Why the line is absent | Finding |
-|----------|---------------|------|------------------------|---------|
-| P1 | test-evidence/verification-input.md | 18 | none | F2 — SC-002 command cell runs only the declaration guard; the humanize fixture legs it claims live in another file |
-| P1 | tasks.md | 317 | none | F3 — the verification-input assembly omits the four in-scope RS joint-acceptance rows; the first closure run blocks on them |
-| P1 | tasks.md | 22 | none | F4 — DoD-7 requires a smoke record per final SC; the verification-log schema admits exactly one per feature |
-| P1 | test-evidence/machine-contract-diff.txt | 74 | none | F5 — the verdict says no other frontmatter key changed while § 1 records all 33 `classification` additions |
-| P2 | requirements.md | 175 | none | F9 — SC-004's wording does not name the documented host-discovery limit; the guard scope is narrower than the words |
-| P2 | requirements.md | 130 | none | F10 — FR-003 lists `来源` as an inventory field; Key Entities says source is carried by path/layer and never listed |
-| P2 | plan.md | 5 | none | F11 — plan/research/feature-ref/tasks say A-01…A-08 while requirements defines A-09 |
-| P2 | plan.md | 57 | none | F12 — Constitution Check row IX claims the standard forms avoid 94 boilerplate copies while 43 blocks are stamped identical |
-| P2 | requirements.md | 181 | none | F13 — SC-001 names a CI collection channel; the checkout has no CI configuration |
-| P2 | plan.md | 132 | none | F14 — the Source Code test inventory omits `test_marker_migration_equivalence.py` |
-| P2 | test-evidence/verification-input.md | 20 | none | F15 — SC-004 records `24 passed`; the final tree's named pair yields 26 |
-| P2 | tasks.md | 311 | none | F16 — T012/T043 call `.qoder` frontmatter two-key; the base and current copies are one-key |
-| P2 | notes/quickstart-run.md | 4 | none | F17 — the record says four executed / four disclaimed; quickstart labels three executed and five disclaimed (S-8 mixed) |
+The repair delta touched feature artifacts and evidence only, so the un-repaired round-1 artifact findings
+persist unchanged; F5 closed because its proposed fix (name the additive delivery in the verdict) landed.
+Verification measurements this round:
 
-An expected member absent from disk is one finding **and** one uncovered member: `verification.md` was both at entry (F1/A1); the review materialized it as an in-run repair.
+- **F5 closure**: `machine-contract-diff.txt` § Verdict now reads "The single expected delta is the
+  feature's own declared additive delivery: every one of the 33 command templates gains exactly one
+  frontmatter key, `classification: external` … named here as expected delivery — not a contract change",
+  followed by "no other flag, exit code, schema or frontmatter key changed" — true as written; DoD-6
+  (`tasks.md:22`), T044 (`tasks.md:312`) and `verification.md` SC-005 carry the same reading.
+- **F2 / F15 (open)**: `test-evidence/verification-input.md:18` still names only
+  `tests/contract/test_surface_interface_declarations.py` for SC-002, and line 20 still records `24 passed`;
+  the derived carrier (`verification.md` SC-002/SC-004 rows) names both commands and the re-measured 26.
+  The input is the implement stage's historical record and was not rewritten (disclosed).
+- **F3 / F4 (open)**: `tasks.md` T049 (line 317) and DoD-7 (line 23) carry the same wording round 1 quoted;
+  the closure checker passed because the carrier, not the task wording, supplies the RS rows.
 
 ### 2.3 Implementation Review Segment
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Base commit | 560efa11bde1e596d07a7d522feb304121a809ab | the resolved diff base |
-| Head commit | 47f4ab6689180a714b80e370e4185e8b60469a25 | the run-start `HEAD` |
-| Base source | feature-first-commit | the code skill's `base` step |
-| Smoke command | `env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_humanize_session_summary.py -q` | recorded verbatim |
-| Smoke exit code | 0 | the integer the command returned |
-| Smoke evidence path | .specify/specs/113-surface-interface-classification/test-evidence/review-smoke.txt | exists and non-empty (5 passed) |
-| Scope and regression verdict | scope clean: 33 commands / 61 skills unchanged, flow-class 94/0, boundary audit green, no new network/dispatch/store; regression re-measured: 10-file targeted set 9 failed / 361 passed, all 9 names a strict subset of the 10-name pre-change baseline, one baseline name now passes, zero new names; the full-suite comparison's committed name list is stale (F6) | the segment's own reading |
-| Segment verdict | `pass` | correctness and scope hold; the lone P1 is an evidence-artifact defect (F6), not a delta defect |
+| Base commit | `560efa11bde1e596d07a7d522feb304121a809ab` | the resolved diff base |
+| Head commit | `f9cb641061431daabe5afd2ecd14083aba3286e8` | the run-start `HEAD`, fixed for the run |
+| Base source | `feature-first-commit` | the code skill's `base` route |
+| Smoke command | `env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_humanize_session_summary.py -q` | recorded verbatim; this review's own re-run |
+| Smoke exit code | 0 — `5 passed in 6.25s` | this review's re-run |
+| Smoke evidence path | `.specify/specs/113-surface-interface-classification/test-evidence/review-round2-smoke.txt` (exists, non-empty) | written after the run |
+| Scope verdict | Clean: the repair delta `5df061bc1..f9cb64106` touches 13 files, all under `.specify/` (the registry row, the feature detail, `tasks.md`, `verification.md`, nine `test-evidence/` records); `git diff --name-only 47f4ab668..f9cb64106 -- templates/ skills/ shared/ src/ scripts/ tests/` is empty — no product code, test, template or skill changed | this segment's reading |
+| Regression verdict | The 10-file targeted set re-ran at the current tree: `9 failed, 361 passed, 1 skipped` (exit 1); all 9 failing names lie inside the 10-name pre-change baseline, one baseline name now passes (`test_wc13_stage_class_pin_remeasured`), zero new names | `review-round2-regression.txt`, `review-round2-regression-failed-names.txt` |
+| Segment verdict | `pass` | no P0, no P1 |
 
-| Severity | Diff path | Line | Why the line is absent | Finding |
-|----------|-----------|------|------------------------|---------|
-| P1 | test-evidence/full-final-names.txt | 1 | none | F6 — 236 ids against a 219-failure transcript; 17 orphans; the baseline transcript is uncommitted |
+Round-1 P1 finding F6 is closed on this tree — the committed name list was measured against its own
+transcript: 220 ids on both sides, zero name-level difference after stripping the five transcript lines'
+truncated message suffixes (`full-final-names.txt`; `full-suite-repair.txt`; 220 failed / 10550 passed /
+3 skipped).
 
 ### 2.4 Acceptance Reality Check
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Claimed status (read, never written) | `Planned` | `.specify/features.md` row 113 and `.specify/features/113-surface-interface-classification.md:6` |
-| `final_path` record, copied verbatim (7/7) | pass [2] · blocked [0] · deferred [0] · partial [0] · fail [0] · unknown [0] · total [2] | `scripts/python/closure-acceptance-check.py --json` on the repaired tree (`test-evidence/review-arc.json`), never recomputed here |
-| Comparison verdict | `agree` | the checker authorizes `Implemented`; the claim remains the conservative `Planned`, so the two do not contradict. The template's closed comparison set has no explicit "accept + pre-Implemented claim" case (F20); this run records the conservative-claim reading and states it. |
-| Failed condition, on refusal | not an ARC refusal; the review status transition is refused separately in § 2.1 as `blocking-unresolved` (state-drift: from-state `Planned`, no legal `Implemented → Ready for Review` edge) | named, not merely "the transition was refused" |
-| Fixed item, on refusal | none — `F-ACCEPTANCE` does not fire (it requires `Implemented`/`Ready for Review` with a zero `pass` bucket; here the claim is `Planned` and `pass` is 2) | `none` otherwise |
+| Claimed status (read, never written before the flip) | `Implemented` | `.specify/features.md` row 113 and `.specify/features/113-surface-interface-classification.md:6` |
+| `final_path` record, copied verbatim (7/7) | pass 2 · blocked 0 · deferred 0 · partial 0 · fail 0 · unknown 0 · total 2 | `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/113-surface-interface-classification --repo . --feature-detail .specify/features/113-surface-interface-classification.md --feature-registry .specify/features.md --json` (`test-evidence/review-round2-arc.json`, EXIT=0) |
+| Checker verdict and completion conditions | `accept`; `every_final_path_pass=true`, `no_open_rows=true`, `smoke_record_pass=true`, `status_row_per_criterion=true`; tasks closed 49 / deferred 0 / in_progress 0 / open 0; one smoke record, exit 0, evidence exists | same run |
+| Comparison verdict | `agree` | checker `accept`; claimed status `Implemented` |
+| Failed condition, on refusal | none | no refusal |
 
-## 3. Findings (Problems & Improvement Targets)
+### 2.5 Status Transition Record (the one gate this run judges)
 
-### F1 — The implement stage never landed the `Planned → Implemented` gate product
+| # | Condition (owner: `templates/feature-details-template.md` § Canonical Status State Machine; cited, not restated) | Reading | Met |
+|---|---------------------------------------------------------------------------------------------------------------|---------|-----|
+| 1 | every deferred task resolved or explicitly waived | ARC tasks: closed 49 / in_progress 0 / deferred 0 / open 0; zero `[~]` rows; no waiver | yes |
+| 2 | review evidence produced | `review.md` (this file, round 2) + `code-review.md` (round 2) on disk | yes |
+| 3 | the current code-segment record has no `blocking` entry | `blocking_entries=0`; gate `allow` | yes |
+| 4 | no `final`-path criterion in `blocked` / `deferred` / `fail` without a naming user waiver | `final_path`: pass 2 / total 2; all other buckets 0; no waiver involved | yes |
 
-- **Severity**: P0 (validated: confirmed by an independent validator)
-- **Category**: Workflow
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/test-evidence/verification-input.md:4 (with `tasks.md:25`, `.specify/features/113-surface-interface-classification.md:6`)
-- **Evidence** (verbatim quote):
+**Transition performed** at 2026-11-28 on both carriers: `.specify/features.md` row 113 and
+`.specify/features/113-surface-interface-classification.md` (header `**Status**`, Status Tracking, Latest
+Review). Post-flip checker re-run: `claimed_status: Ready for Review`, `verdict: accept`, `final_path`
+pass 2/2 (`test-evidence/review-round2-arc-postflip.json`). Recorded here; no push.
 
-  ```
-  **Note**: `verification.md` is derived spec-side from this file; it is not written by the implement stage.
-  ```
+## 3. Carried Findings (with quoted evidence)
 
-  and, in the same tree:
+Full finding forms (location, quote, proposed fix) live in `review-r1.md` § 3 for F1–F20; the excerpts below
+keep this report self-contained for the open set.
 
-  ```
-  **DoD Status**: done — 49/49 rows `[X]`; SC-001…SC-006 recorded in `test-evidence/verification-input.md` (2026-11-28)
-  **Status**: Planned
-  ```
+**F2 — SC-002's evidence command cannot reproduce its two-limb claim (P1, open).**
+`test-evidence/verification-input.md:18`: `| SC-002 | final | **pass** | SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_declarations.py -q | 12 passed … humanize fixture legs … green … |` — the named command collects only the declaration guard; the two humanize legs live in another file. Fix (REC-113-02).
 
-- **Why it's a problem**: `templates/commands/implement.md` requires `verification.md` populated and the closure checker run before the flip; `implement-feature` Step 9 makes the status a gate product; the state machine gives `Planned → Implemented` to `/speckit.implement`. The stage instead recorded `DoD Status: done` and was accepted as PASS while `verification.md` was absent (checker exit 2) and both status carriers still read `Planned`. The review therefore has no legal from-state to judge. This is the third occurrence of the same shape (106, 107, now 113) and it recurred after the earlier rounds recorded it.
-- **Proposed fix**: add a stage-level hard gate: no `IMPLEMENT-DONE`/U4 PASS without a present `verification.md` and a closure-checker exit 0 on the tree to be closed; the driver's U4 check must read the same product (REC-113-01).
+**F3 — the acceptance input omits the in-scope RS joint-acceptance rows (P1, open).**
+`tasks.md:317` (T049): `re-run the boundary audit (…), record SC-001…SC-006 status/command/evidence pointers` — no RS joint-acceptance obligation; the round-1 first closure run blocked on four `runtime-dependency-not-owned` reasons. Fix (REC-113-03).
 
-### F2 — SC-002's evidence command cannot reproduce its two-limb claim
+**F4 — DoD/GATE demand a smoke record per final criterion; the schema admits exactly one (P1, open).**
+`tasks.md:23` (DoD-7): `final 路径判据（SC-002、SC-003）记 pass 并带 smoke 记录（smoke_command= / smoke_exit_code=0 / smoke_evidence_path= 存在且非空）` — a faithful derivation had to drop one of the two records. Fix (REC-113-04).
 
-- **Severity**: P1 (validated: downgraded from P0)
-- **Category**: Command Prompt
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/test-evidence/verification-input.md:18
-- **Evidence** (verbatim quote):
+**F7 — the declaration guard forbids the explicit override C-308 permits (P1, open).**
+`tests/contract/test_surface_interface_declarations.py:160`: `if kind != EXPECTED_KIND[name]:` with one fixed kind per trigger across all 51 external surfaces; C-302 closes the kind set but fixes no mapping, and C-308 allows an explicit override. Fix (REC-113-07).
 
-  ```
-  | SC-002 | final | **pass** | `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_declarations.py -q` | `12 passed` (exit 0): ... humanize fixture legs `test_five_sections_from_session` and `test_fact_anchors_traceable` green ... |
-  ```
+**F8 — three analyze rounds and three repair rounds were needed for gaps the tasks gate could have caught (P1, open).**
+`.specify/state/113-surface-interface-classification.md:156`: `verdict: NOT-READY — 3 HIGH (C-01 test_finding_kinds_closed 无编写行; C-02 test_internal_docs_presentation 无编写行; C-03 SC-002 抽样腿无协议/无执行行)` — a clause-to-writing-row check would have caught two of the three. Fix (REC-113-08).
 
-- **Why it's a problem**: the named command runs only the declaration guard (12 tests). The two humanize legs exist only in `tests/contract/test_humanize_session_summary.py`; the reading exists in `us3-green.txt` § 1/§ 3 (5/5) but not from the row's command. A reader re-running the cell gets the declaration leg only.
-- **Proposed fix**: make the SC row name both exact commands (or a wrapper) and point the evidence at a file containing both (REC-113-02).
+**F9 — SC-004's wording does not name the documented host-discovery limit (P2, open).**
+`requirements.md:175`: `全部 internal 表面都有程序化契约文档且不在人读入口清单中；人类误触 fail-closed 指路通过测试。` — true for Spec Kit's own entry list; the per-tool `skills` symlinks' host-side discovery (`.specify/skills.md:17`) is not named. Fix (REC-113-09).
 
-### F3 — The acceptance input omits the in-scope RS joint-acceptance rows
+**F10 — FR-003 lists `来源` as an inventory field; the Key Entities say it is not a field (P2, open).**
+`requirements.md:130`: `系统 MUST 提供单一、可派生的表面清单视图（表面、类型、分类、来源）` while `requirements.md:149` says the source is carried by path and layer and is not a separate field; the model and engine emit `path`/`layer`. Fix (REC-113-10).
 
-- **Severity**: P1
-- **Category**: Automation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/tasks.md:317
-- **Evidence** (verbatim quote, the assembly scope):
+**F11 — the assumption range is stale after A-09 (P2, open).**
+`plan.md:5`: `(18 FR / 6 SC; Assumptions A-01…A-08; three clarify rulings recorded 2026-11-28)` — requirements defines A-09; the same line also cites `constitution v1.20.0` while the file is v1.21.0. Fix (REC-113-10).
 
-  ```
-  re-run the boundary audit (`test_axes_and_network_boundaries`, no new command/skill — 33/61 unchanged, flow-class 94/0, zero network/new store), record SC-001…SC-006 status/command/evidence pointers
-  ```
+**F12 — the Constitution Check claims the form avoids 94 boilerplate copies; the 43 blocks are stamped identical (P2, open).**
+`plan.md:57`: `the standard declaration forms avoid 94 copies of boilerplate` — the landed 43 internal blocks carry byte-identical `invocation` (path aside), `outputs` and `failure` lines. Fix (REC-113-10).
 
-- **Why it's a problem**: the closure checker requires an `RS-NNN_joint_acceptance=` row for every `in-scope` runtime-stack row. The first run on the materialized carrier blocked with four `runtime-dependency-not-owned` reasons (RS-005…RS-008), proving the implement stage never ran the checker. The review added the four rows in-run (`test-evidence/review-arc-first-block.txt`, then `review-arc.json` accept).
-- **Proposed fix**: add the RS joint-acceptance obligation to the implement Step 9 checklist and to the tasks template's evidence landing points (REC-113-03).
+**F13 — SC-001 names a CI collection channel that does not exist in the checkout (P2, open).**
+`requirements.md:181`: `在 CI 与本地同一命令下采集` — no pipeline file exists in the repository. Fix (REC-113-10).
 
-### F4 — DoD/GATE demand a smoke record per final criterion; the schema admits exactly one per feature
+**F14 — the plan's test inventory omits the equivalence test (P2, open).**
+`plan.md:132`: `tests/contract/test_surface_interface_contract.py     # owner/marker/checker/distribution guards` — the list omits `tests/contract/test_marker_migration_equivalence.py`, the file C-505 cites as zero-divergence evidence. Fix (REC-113-10).
 
-- **Severity**: P1
-- **Category**: Template
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/tasks.md:22
-- **Evidence** (verbatim quote):
+**F15 — SC-004's count is stale against the final tree (P2, open).**
+`test-evidence/verification-input.md:20`: `24 passed` — the row's named command now collects 26; the derived carrier records the re-measured 26 (`review-sc004-pair.txt`). Fix (REC-113-02).
 
-  ```
-  `final` 路径判据（SC-002、SC-003）记 `pass` 并带 smoke 记录（`smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=` 存在且非空）
-  ```
+**F16 — the task row calls `.qoder` frontmatter two-key; it is one-key (P2, open).**
+`tasks.md:311` (T043): `each tool's frontmatter format is unchanged (.qoder two-key, the other three none)` — the base and current copies are one-key plus the marker-line token. Fix (REC-113-10).
 
-- **Why it's a problem**: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary and the verification-log template admit exactly one smoke record; a second `smoke_command=` is a defect. A faithful derivation of `verification.md` from the input had to drop one of the two records. The task wording silently creates an illegal carrier.
-- **Proposed fix**: state one feature-level smoke record and put each final criterion's own measurement in its status row; align DoD-7/GATE-4 with the schema (REC-113-04).
+**F17 — the quickstart-run record's executed/disclaimed partition does not match the page (P2, open).**
+`notes/quickstart-run.md:4`: `The four executed inspections were re-run against the landed tree; the four disclaimed scenarios now run against the landed artifacts` — quickstart.md labels S-1 and S-7 executed, S-2…S-6 disclaimed, S-8 mixed. Fix (REC-113-10).
 
-### F5 — The machine-contract diff verdict contradicts its own body
+**F18 — the stage runner's pid/heartbeat/status lines lose run attribution; the watch window does not exit on this host (P2, open).**
+`.specify/state/113-surface-interface-classification.md:57`: `stage-runner.sh 的 pid/heartbeat/status 行不带 run=，而 watch-target.sh 在传 --line-id/--run-id 时要求 line+run 同时匹配才判 own；结果 pid 被丢弃、判 pid-missing(NO_SIGNAL)`; lines 70-71 record the `--window 120/240` non-exit on this host. Fix (REC-113-11).
 
-- **Severity**: P1 (validated: downgraded from P0)
-- **Category**: Template
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/test-evidence/machine-contract-diff.txt:74
-- **Evidence** (verbatim quote):
+**F19 — `EXCEPTION_LIMBS` has two definition points (P2, open).**
+`scripts/python/script_interface_cli.py:139`: `EXCEPTION_LIMBS = ("path-exists", "under-external-skill", "four-columns-present")` — re-declared at `scripts/python/script-interface-check.py` (~line 2436); still two definition points. Fix (REC-113-13).
 
-  ```
-  No other flag, exit code, schema or frontmatter key changed.
-  ```
-
-  while § 1 prints `added=['classification']` for all 33 command templates.
-- **Why it's a problem**: the sentence is literally false and self-contradictory. The additions are the feature's intended delivery, but the verdict never lists them as expected delta, and SC-005/DoD-6/T044 cite the verdict. The substance survives (the diff shows no other key), the acceptance basis does not.
-- **Proposed fix**: name the 33 `classification` additions as expected delivery in the diff verdict and in DoD-6/T044 (REC-113-05).
-
-### F6 — The full-suite name list is stale against the transcript committed beside it
-
-- **Severity**: P1 (validated: downgraded from P0)
-- **Category**: Automation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/test-evidence/full-final-names.txt:1
-- **Evidence** (measured): the list holds 236 unique ids; `full-suite-final.txt` reports 219 failures; 17 ids in the list never occur in the transcript. The regression text cites both lists as one same-extraction comparison.
-- **Why it's a problem**: the "Added failures: 1" reading is re-derivable only from the 229-name baseline list minus the transcript; the final list is a stale union that contradicts the transcript beside it, and the baseline transcript itself is not committed. The full suite is also unstable across the implement runs (229 / 236 / 220; the intersection of new names is one ambient registry row), so the artifact is the only anchor a reader has.
-- **Proposed fix**: commit the baseline transcript and regenerate the final name list from the same run; never commit a union list beside a single-run transcript (REC-113-06).
-
-### F7 — The declaration guard forbids the explicit override C-308 permits
-
-- **Severity**: P1
-- **Category**: Template
-- **Location**: /storage/project/cloud-native-ai/spec-kit/tests/contract/test_surface_interface_declarations.py:160
-- **Evidence** (verbatim quote):
-
-  ```
-  if kind != EXPECTED_KIND[name]:
-  ```
-
-  with `EXPECTED_KIND = {no_args: session-or-status-summary, unclear_input: one-clarifying-question, unattended: honest-stop}` applied to all 51 external surfaces.
-- **Why it's a problem**: C-302 closes the kind set but does not fix one kind per trigger; C-308 and the owner page § 6 allow an explicit override ("an override MUST be explicit"). The guard makes any override impossible, and no guard exercises the override path. The owner page does not declare the fixed mapping the guard enforces.
-- **Proposed fix**: either declare the fixed kind-per-trigger mapping in the owner page and C-302, or relax the guard to accept an explicitly declared override (REC-113-07).
-
-### F8 — Three analyze rounds and three repair rounds were needed for gaps the tasks gate could have caught
-
-- **Severity**: P1
-- **Category**: Workflow
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/state/113-surface-interface-classification.md:156
-- **Evidence** (verbatim quote):
-
-  ```
-  verdict: NOT-READY — 3 HIGH (C-01 test_finding_kinds_closed 无编写行; C-02 test_internal_docs_presentation 无编写行; C-03 SC-002 抽样腿无协议/无执行行)
-  ```
-
-- **Why it's a problem**: the first two HIGHs are "a contract test file has no task row that writes it" — a mechanical property the tasks validator/pre-analyze gates did not catch; the third was a criterion that could not be executed unattended. Analyze then needed a second round for a new HIGH (I-11) and a full third round. The cost is three repair rounds and a full re-analyze, all recorded.
-- **Proposed fix**: add a tasks-stage check that every `[green:]` clause's carrying test file is created by a writing row, and that every criterion's stated measurement is executable by the named command (REC-113-08).
-
-### F9 — SC-004's wording does not name the documented host-discovery limit
-
-- **Severity**: P2 (split validation: one validator rejected the P0 as a narrower true claim, one downgraded it to P1; residual graded P2 — see the Unvalidated Findings appendix)
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/requirements.md:175
-- **Evidence** (verbatim quote):
-
-  ```
-  全部 internal 表面都有程序化契约文档且不在人读入口清单中；人类误触 fail-closed 指路通过测试。
-  ```
-
-- **Why it's a problem**: the claim is true for Spec Kit's own registration forms (no command template, no top-level skill dir, `human_entry`), and the guard checks exactly those. But the four per-tool `skills` symlinks expose the whole tree, and `.specify/skills.md:17` documents that hosts "may surface them"; the acceptance wording does not name that limit. Both validators agreed the P0 framing overreached; both acknowledged a wording-precision gap.
-- **Proposed fix**: add "Spec Kit's own entry list" to the SC-004 wording and point at the documented host-discovery limit (REC-113-09).
-
-### F10 — FR-003 lists `来源` as an inventory field; the Key Entities say it is not a field
-
-- **Severity**: P2
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/requirements.md:130
-- **Evidence** (verbatim quote): `系统 MUST 提供单一、可派生的表面清单视图（表面、类型、分类、来源）`
-- **Why it's a problem**: `requirements.md:149` (Key Entities) says "来源由路径与层级承载 … 不单列为清单字段"; data-model E-4, C-205 and the engine emit `path`/`layer` only. One enumeration, two spellings.
-- **Proposed fix**: drop `来源` from FR-003 or add a `source` field to the model and engine in one place (REC-113-10).
-
-### F11 — The assumption range is stale after A-09
-
-- **Severity**: P2
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/plan.md:5
-- **Evidence** (verbatim quote): `(18 FR / 6 SC; Assumptions A-01…A-08; three clarify rulings recorded 2026-11-28)`
-- **Why it's a problem**: requirements defines A-09 (the SC-002 machine-only ruling), and tasks.md:414 and feature-ref.md:71 consume it. The plan, research, feature-ref and tasks input lines still say A-01…A-08.
-- **Proposed fix**: update the range to A-01…A-09 in all four carriers (REC-113-10).
-
-### F12 — The Constitution Check claims the form avoids 94 boilerplate copies; the 43 blocks are stamped identical
-
-- **Severity**: P2
-- **Category**: Template
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/plan.md:57
-- **Evidence** (verbatim quote): `the standard declaration forms avoid 94 copies of boilerplate`
-- **Why it's a problem**: the landed 43 internal blocks carry byte-identical `invocation` (path aside), `outputs` and `failure` lines; 30 share one `inputs` line. The plan's self-assessment reads as a design claim the delivery does not match.
-- **Proposed fix**: correct the IX row or replace the stamped text with the owner-page standard-contract pointer C-402 permits (REC-113-10).
-
-### F13 — SC-001 names a CI collection channel that does not exist in the checkout
-
-- **Severity**: P2
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/requirements.md:181
-- **Evidence** (verbatim quote): `在 CI 与本地同一命令下采集`
-- **Why it's a problem**: there is no `.github/workflows/` or any other pipeline file in the repository; only local runs exist. The source names a channel a reader cannot use.
-- **Proposed fix**: name the actual command and the recorded local runs (REC-113-10).
-
-### F14 — The plan's test inventory omits the equivalence test
-
-- **Severity**: P2
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/plan.md:132
-- **Evidence** (verbatim quote, the list head): `tests/contract/test_surface_interface_contract.py     # owner/marker/checker/distribution guards`
-- **Why it's a problem**: the list omits `tests/contract/test_marker_migration_equivalence.py`, the file C-505 cites as the zero-divergence evidence and that commit 099062cd7 adds.
-- **Proposed fix**: add the file to plan.md § Source Code (repository root) (REC-113-10).
-
-### F15 — SC-004's count is stale against the final tree
-
-- **Severity**: P2
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/test-evidence/verification-input.md:20
-- **Evidence** (verbatim quote): `24 passed`: 43/43 contract blocks with resolvable `human_entry`
-- **Why it's a problem**: the row's named command now collects 26 tests (12 declarations + 14 contract) and yields 26 passed; T039 added two tests after the 24-passed reading. The review's derived carrier records the re-measured 26 (`review-sc004-pair.txt`).
-- **Proposed fix**: re-run the pair at the final tree and record the current count (REC-113-02).
-
-### F16 — The task row calls `.qoder` frontmatter two-key; it is one-key
-
-- **Severity**: P2
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/tasks.md:311
-- **Evidence** (verbatim quote): `each tool's frontmatter format is unchanged (`.qoder` two-key, the other three none)`
-- **Why it's a problem**: the base commit's `.qoder/commands/speckit.plan.md` frontmatter is one-key (`description`), and the current copy is still one-key plus the marker-line token. T012/T043's parenthetical premise is false.
-- **Proposed fix**: state `.qoder` one-key in T012/T043 (REC-113-10).
-
-### F17 — The quickstart-run record's executed/disclaimed partition does not match the page
-
-- **Severity**: P2
-- **Category**: Documentation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/notes/quickstart-run.md:4
-- **Evidence** (verbatim quote): `The four `executed` inspections were re-run against the landed tree; the four disclaimed scenarios now run against the landed artifacts`
-- **Why it's a problem**: quickstart.md labels S-1 and S-7 executed, S-2…S-6 disclaimed, and S-8 mixed ("executed gap measurement + disclaimed test"). The record's four/four partition, repeated in T047, does not match the page.
-- **Proposed fix**: use the actual partition and name which scenarios were verified only through their pinned tests (REC-113-10).
-
-### F18 — The stage runner's pid/heartbeat/status lines lose run attribution; the watch window does not exit on this host
-
-- **Severity**: P2
-- **Category**: Automation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/.specify/state/113-surface-interface-classification.md:57
-- **Evidence** (verbatim quote):
-
-  ```
-  现象: stage-runner.sh 的 pid/heartbeat/status 行不带 `run=`，而 watch-target.sh 在传 `--line-id/--run-id` 时要求 line+run 同时匹配才判 own；结果 pid 被丢弃、判 pid-missing(NO_SIGNAL)，只能以 legacy 模式监听
-  ```
-
-  and lines 70-71: `watch-target.sh 以 --window 120/240 调用时在本宿主未按窗口退出（180s/600s 被宿主工具移到后台）`.
-- **Why it's a problem**: multi-line concurrency cannot be attributed reliably; the unattended loop's "one call, bounded window" assumption does not hold on this host, forcing a host-monitor fallback.
-- **Proposed fix**: stamp `run=` into the pid/heartbeat/status writes and make the window exit path host-timeout-safe (REC-113-11).
-
-### F19 — `EXCEPTION_LIMBS` has two definition points
-
-- **Severity**: P2
-- **Category**: Automation
-- **Location**: /storage/project/cloud-native-ai/spec-kit/scripts/python/script_interface_cli.py:139
-- **Evidence** (verbatim quote): `EXCEPTION_LIMBS = ("path-exists", "under-external-skill", "four-columns-present")`
-- **Why it's a problem**: the same tuple is re-declared in `scripts/python/script-interface-check.py` (~line 2436). This feature's T010 updated both, and `test_emit_rule_without_marker_limb` guards the pair; the two definition points remain a drift risk for the next limb change.
-- **Proposed fix**: derive one from the other (import the tuple from the shared helper) (REC-113-13).
-
-### F20 — The ARC comparison vocabulary has no "accept + pre-Implemented claim" case
-
-- **Severity**: P2
-- **Category**: Command Prompt
-- **Location**: /storage/project/cloud-native-ai/spec-kit/templates/review-template.md:294
-- **Evidence** (verbatim quote, the glossary cell's definition text): `` `agree` when the checker's verdict is `block` and the claim is already `Blocked`/`Planned`, or when `accept` agrees with the claim; `refused` when the verdict is `block` and the claim is `Implemented`/`Ready for Review`, or when `F-ACCEPTANCE` fires ``
-- **Why it's a problem**: this run's state (checker `accept`, claim `Planned`) is legal but unnamed in the closed set. The run records `agree` on the conservative-claim reading and must explain it; every run that reaches this state will improvise a token.
-- **Proposed fix**: add the case to the glossary and to the command's § Status Transition (REC-113-12).
-
-### Unvalidated Findings (rejected or downgraded out of the counts)
-
-**F-A1 — "SC-004's internal-surface claim is false and unguarded" (proposed P0; not confirmed).**
-One independent validator **rejected** it: SC-004 is a true claim about Spec Kit's own entry list; the host-side exposure is documented at `.specify/skills.md:17` and pre-dates the feature, and the feature adds no dispatch mechanism or permission boundary. A second validator **downgraded** the P0 to P1, keeping the residual as "over-broad acceptance wording plus an unmeasured interpretation leg". Disposition: not a P0; the residual wording item is recorded as **F9 (P2)** above. The two validators were dispatched in parallel by mistake; both verdicts are recorded here rather than silently reconciled.
+**F20 — the ARC comparison vocabulary has no "accept + pre-Implemented claim" case (P2, open).**
+`templates/review-template.md:294`: `` `agree` when the checker's verdict is `block` and the claim is already `Blocked`/`Planned`, or when `accept` agrees with the claim; `refused` when the verdict is `block` and the claim is `Implemented`/`Ready for Review`, or when `F-ACCEPTANCE` fires `` — this round's state adds no new case (claim `Implemented`, checker `accept` → `agree` by the existing rule); round 1's improvised case stays unencoded. Fix (REC-113-12).
 
 ## 4. What Worked — Preserve (Brief)
 
-- One owner page with pointer-only constitution/instructions and a contract test that asserts the equivalence is declared exactly once.
-- A runtime-derived checker with a closed finding-kind set and one reachable reverse fixture per kind; read-only and guard-compliant.
-- The marker-limb retirement flipped the old test's assertion instead of deleting coverage, and moved the marker contradiction to the surface classifier's `layer-conflict`.
-- The humanize session-summary branch preserves the IP-05/IP-07 anchors and declares zero dispatch, zero slot and zero write.
-- The review-stage acceptance-carrier derivation (106/107/108 precedent) turned an absent `verification.md` into a checkable record without inventing a reading.
-- The review's targeted regression is name-level and reproducible: 9 failures, all a strict subset of the 10-name pre-change baseline, zero new names.
+- The repair landed exactly the missing gate product and nothing else: `verification.md` present, checker
+  `accept` with all four completion conditions true, 49/49 task rows closed, exactly one smoke record — the
+  F1 occurrence is closed by a checkable product, not by a statement.
+- F5's fix corrected the verdict's own body instead of the measurements: the declared additive delivery is
+  now named where the contract claim lives, and DoD-6/T044/SC-005 read the same sentence.
+- F6's fix rebuilt the name list from one transcript and proved the match (220 = 220, zero name-level
+  difference) — the "single-run evidence" discipline applied to its own artifact.
+- The repair's scope discipline held: zero product code, test, template or skill changed, so the round-1
+  code judgments remain valid against an unchanged code tree, and the targeted regression reproduced the
+  round-1 reading exactly (9 failed / 361 passed; zero new names).
+- Round-1's blocking findings were re-adjudicated one by one (closed / carried), and every carried item
+  keeps its quoted evidence and its registered recommendation id.
 
-## 5. spec-kit / SDD Improvement Recommendations
+## 5. Round-2 Process Observations (uncounted — no new identifiers coined)
 
-### 5.1 Template Improvements
+1. **The repair round executed a transition owned by `/speckit.implement`.** The driver dispatched a
+   review-repair brief, and closing F1 required landing `Planned → Implemented` — an implement-owned
+   transition — inside that brief. The repair disclosed it (`review-repair-20261128.md`) and applied the
+   existing four gate conditions with the checker's verdict as evidence, which is the product round 1 asked
+   for; the structural fix (a hard implement close-out gate, REC-113-01) remains open. This is the third
+   occurrence of the same shape (106, 107, 113).
+2. **Non-interactive-path friction in `git-delta-review.sh receipt`.** Omitting `--spec` makes `receipt`
+   fall back to the trunk tier and resolve a base far outside the feature range, then exit 2 on an
+   out-of-range binary. The step list shows `--spec` for steps 1–2 but not for step 4's signature; one
+   failed invocation this round, no data harm. Candidate for a future non-interactive-path usability fix.
+3. **Stale enumerations survive in the artifacts the repair did not touch.** `plan.md:5` still cites
+   constitution v1.20.0 against v1.21.0 — the same family as F11, folded under REC-113-10 rather than
+   coined as a new id.
+4. **The round-1 detail entry's record pointers are corrected by this round's carrier update.** The
+   round-1 Latest Review entry names `review.md`/`code-review.md`, which this rotation renames to
+   `-r1`; the entry is updated to the archive paths in the same edit as this round's entry.
 
-- **REC-113-04 — One feature smoke record, stated once** — Target: `templates/tasks-template.md` (DoD/GATE-4 wording) and `templates/commands/tasks.md`; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/templates/tasks-template.md`. Change: require one feature-level smoke record and per-criterion measurements in the SC rows; remove the "each final SC carries a smoke record" wording. Source: F4. Expected impact: no illegal carrier forced on a faithful derivation.
-- **REC-113-05 — Zero-regression verdicts name the feature's own additive deltas** — Target: `templates/tasks-template.md` (DoD-6/T044 wording) and the implement skill's evidence rule; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/templates/tasks-template.md`. Change: a diff verdict must list expected additive keys as declared delivery, not only substitutions. Source: F5. Expected impact: a reader cannot read "no other key changed" while § 1 shows 33 additions.
-- **REC-113-07 — Align the declaration guard with the override latitude** — Target: `shared/definitions/surface-interface-definitions.md` § 6 (owner page in this repo) and the declaration contract/guard; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/shared/definitions/surface-interface-definitions.md`. Change: declare the fixed kind-per-trigger mapping, or accept an explicit declared override in the guard. Source: F7. Expected impact: the contract and the guard say the same thing.
-- **REC-113-10 — One-source-of-truth cleanup of stale enumerations** — Target: the feature's `requirements.md` / `plan.md` / `tasks.md` / `notes/quickstart-run.md`, with a template-side rule in `templates/plan-template.md` and `templates/requirements-template.md` (do not restate data-model-owned fields; re-measure enumerations); absolute supplement: `/storage/project/cloud-native-ai/spec-kit/templates/plan-template.md`. Change: drop `来源` from FR-003 or add the field; update A-01…A-09; correct IX; add the equivalence test; re-word `.qoder`; fix the quickstart partition; name the local command instead of CI. Source: F10, F11, F12, F13, F14, F16, F17. Expected impact: a reader stops finding two spellings of one fact.
+## 6. spec-kit / SDD Improvement Recommendations (carried — IDs coined in round 1)
 
-### 5.2 Command Prompt Improvements
+| ID | Target | Source | Round-2 status |
+|----|--------|--------|----------------|
+| REC-113-01 | hard implement close-out gate (`templates/commands/implement.md`, implement skill Step 9, driver U4) | F1 | open (occurrence closed) |
+| REC-113-02 | verification rows name the commands that produce their claims (`templates/verification-log-template.md`, implement Step 9) | F2, F15 | open |
+| REC-113-03 | RS joint-acceptance rows in the closure input (`templates/verification-log-template.md`, implement Step 9) | F3 | open |
+| REC-113-04 | one feature smoke record, stated once (`templates/tasks-template.md`, `templates/commands/tasks.md`) | F4 | open |
+| REC-113-05 | zero-regression verdicts name the feature's additive deltas (tasks template DoD-6/T044 wording, implement evidence rule) | F5 | open (occurrence closed) |
+| REC-113-06 | full-suite evidence from one run (implement skill Step 8, `single-run-evidence.md`) | F6 | open (occurrence closed) |
+| REC-113-07 | align the declaration guard with the override latitude (owner page § 6, declaration guard) | F7 | open |
+| REC-113-08 | a clause-to-writing-row task gate (`validate-tasks.py`, `pre-analyze-check.py`) | F8 | open |
+| REC-113-09 | SC-004 names the documented host-discovery limit (feature requirements, owner page § 7) | F9 | open |
+| REC-113-10 | one-source-of-truth cleanup of stale enumerations (feature artifacts, plan/requirements templates) | F10–F14, F16, F17 | open |
+| REC-113-11 | stage-runner watch attribution (`stage-runner.sh`, `watch-target.sh`) | F18 | open |
+| REC-113-12 | complete the ARC comparison vocabulary (`templates/review-template.md`, `templates/commands/review.md`) | F20 | open |
+| REC-113-13 | one definition of `EXCEPTION_LIMBS` (`script_interface_cli.py`, `script-interface-check.py`) | F19 | open |
 
-- **REC-113-02 — Verification rows name the commands that produce their claims** — Target: `templates/verification-log-template.md` and `skills/internal/implement-feature/SKILL.md` Step 9; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/templates/verification-log-template.md`. Change: require the exact command(s) per limb and a final-tree re-measure of any count that later tests can change. Source: F2, F15. Expected impact: every `pass` is re-runnable from its row.
-- **REC-113-12 — Complete the ARC comparison vocabulary** — Target: `templates/review-template.md` (Placeholder Glossary) and `templates/commands/review.md` § Status Transition; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/templates/review-template.md`. Change: add the "checker accepts, claim pre-Implemented" case and its token. Source: F20. Expected impact: no run improvises a comparison token.
-
-### 5.3 Automation / Script Improvements
-
-- **REC-113-01 — A hard implement close-out gate** — Target: `templates/commands/implement.md` § Feature Integration and `skills/internal/implement-feature/SKILL.md` Step 9, plus the SDD driver's U4 check; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/templates/commands/implement.md`. Change: refuse the stage sentinel/PASS unless `verification.md` exists and the closure checker exits 0 on the tree to be closed. Source: F1. Expected impact: the third recurrence of this shape stops here.
-- **REC-113-03 — Closure input includes RS joint-acceptance rows** — Target: `templates/verification-log-template.md` and `skills/internal/implement-feature/SKILL.md` Step 9; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/templates/verification-log-template.md`. Change: make the in-scope Runtime Stack joint-acceptance rows a required part of the acceptance input. Source: F3. Expected impact: the checker no longer blocks on a routine omission.
-- **REC-113-06 — Full-suite evidence from one run** — Target: `skills/internal/implement-feature/SKILL.md` Step 8 and the consumer rule in `shared/guidelines/single-run-evidence.md`; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/.specify/skills/internal/implement-feature/SKILL.md`. Change: commit the baseline transcript and regenerate the name list from the same run; forbid a union list beside a single-run transcript. Source: F6. Expected impact: the full-suite comparison becomes re-derivable.
-- **REC-113-08 — A clause-to-writing-row task gate** — Target: `scripts/python/validate-tasks.py` and `scripts/python/pre-analyze-check.py`; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/scripts/python/validate-tasks.py`. Change: every `[green:]` clause's carrying test file must be created by a writing row, and every criterion's measurement command must exist. Source: F8. Expected impact: fewer analyze rounds and repairs.
-- **REC-113-11 — Stage-runner watch attribution** — Target: `skills/external/sdd-loop-driver/scripts/stage-runner.sh` and `scripts/watch-target.sh`; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/stage-runner.sh`. Change: stamp `run=` into pid/heartbeat/status writes and make the window exit path host-timeout-safe. Source: F18. Expected impact: multi-line attribution works and the bounded window holds.
-- **REC-113-13 — One definition of `EXCEPTION_LIMBS`** — Target: `scripts/python/script_interface_cli.py` and `scripts/python/script-interface-check.py`; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/scripts/python/script_interface_cli.py`. Change: derive one tuple from the other. Source: F19. Expected impact: the next limb change lands once.
-
-### 5.4 Workflow Improvements
-
-- **REC-113-01** — also the driver-side close-out check (see 5.3). Source: F1.
-- **REC-113-08** — the analyze-cost reduction is a workflow gate (see 5.3). Source: F8.
-
-### 5.5 Documentation Improvements
-
-- **REC-113-09 — SC-004 names the documented host-discovery limit** — Target: the feature's `requirements.md` SC-004 and `shared/definitions/surface-interface-definitions.md` § 7; absolute supplement: `/storage/project/cloud-native-ai/spec-kit/.specify/specs/113-surface-interface-classification/requirements.md`. Change: scope the claim to Spec Kit's own entry list and point at `.specify/skills.md:17`. Source: F9. Expected impact: the acceptance wording matches what the guard measures.
-
-## 6. Priority Roadmap
+## 7. Priority Roadmap (carried, next first)
 
 | Priority | Recommendation | Target File / Subsystem | Source Finding(s) |
 |----------|----------------|--------------------------|-------------------|
-| P0 | REC-113-01 — hard implement close-out gate | `templates/commands/implement.md`, `implement-feature` Step 9, driver U4 | F1 |
+| P0 | REC-113-01 — hard implement close-out gate | `templates/commands/implement.md`, implement skill Step 9, driver U4 | F1 |
 | P1 | REC-113-02 — evidence rows name producing commands | `templates/verification-log-template.md`, implement Step 9 | F2, F15 |
 | P1 | REC-113-03 — RS joint-acceptance in the closure input | `templates/verification-log-template.md`, implement Step 9 | F3 |
 | P1 | REC-113-04 — one smoke record | `templates/tasks-template.md`, `templates/commands/tasks.md` | F4 |
 | P1 | REC-113-05 — verdict names additive deltas | `templates/tasks-template.md`, implement evidence rule | F5 |
-| P1 | REC-113-06 — single-run full-suite evidence | `implement-feature` Step 8, `single-run-evidence.md` | F6 |
+| P1 | REC-113-06 — single-run full-suite evidence | implement skill Step 8, `single-run-evidence.md` | F6 |
 | P1 | REC-113-07 — guard vs override latitude | owner page § 6, declaration contract/guard | F7 |
 | P1 | REC-113-08 — clause-to-writing-row gate | `validate-tasks.py`, `pre-analyze-check.py` | F8 |
 | P2 | REC-113-09 — SC-004 wording | feature requirements, owner page § 7 | F9 |
@@ -449,16 +339,16 @@ One independent validator **rejected** it: SC-004 is a true claim about Spec Kit
 | P2 | REC-113-12 — ARC comparison case | `templates/review-template.md`, `templates/commands/review.md` | F20 |
 | P2 | REC-113-13 — one `EXCEPTION_LIMBS` | `script_interface_cli.py`, `script-interface-check.py` | F19 |
 
-## 7. Self-Containment Check
+## 8. Self-Containment Check
 
-- [x] Every `REC-…` target is repo-relative (primary), with an absolute path as a parenthetical supplement; targets with no repo-relative form are marked `external` with a reason (none needed).
-- [x] Every finding in Section 3 has a quoted excerpt or a measured reading that lets the reader judge the problem without opening the source file.
-- [x] No bullet says "see attached", "as discussed earlier", or otherwise references context outside this document.
+- [x] Every `REC-…` target is repo-relative (primary), with an absolute path as a parenthetical supplement where the recommendation table above omits it; the full target forms live in `review-r1.md` § 5 and the register rows; no new recommendation id was coined this round.
+- [x] Every open finding in Section 3 has a quoted excerpt that lets the reader judge the problem without opening the source file.
+- [x] No bullet says "see attached", "as discussed earlier", or otherwise references context outside this document; the round-1 record is cited by path for full forms only.
 - [x] No placeholder tokens remain anywhere in the report.
-- [x] Section 4 is short and bullet-only — no multi-paragraph narrative summaries leaked back in.
-- [x] Section 5 recommendations each cite an exact target file in the spec-kit repo and at least one source finding ID.
-- [x] P0 validation status is stated explicitly: one P0 (F1) was raised and confirmed by an independent read-only validator; the four detector P0 candidates were all downgraded or rejected on validation and are recorded with their dispositions.
+- [x] Section 4 is short and bullet-only.
+- [x] P0 validation status is stated explicitly: no P0 findings in this round; the P0 independent-validation pass is vacuously satisfied. Round 1's P0 (F1) was independently confirmed then and is closed here by a measured product.
+- [x] The status transition is recorded with its four condition readings (§ 2.5) and no condition was waived.
 
-## 8. Feedback
+## 9. Feedback
 
 Please share the contents of this document with the spec-kit framework developers.
