@@ -2,6 +2,8 @@
 
 Summarize the **current AI tool's** past conversations **for the current project** into a durable, theme-aggregated knowledge base under `.specify/history/`. Extracts long-term value (not verbatim transcripts) and runs incrementally.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/history.md` 的 `classification` 标记。
+
 ## When to Use
 
 - To capture hard-won context from many past sessions before it is forgotten

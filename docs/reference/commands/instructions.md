@@ -2,6 +2,8 @@
 
 Generate or update project instructions and compatibility symlinks, ensuring a consistent AI context across all supported tools.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/instructions.md` 的 `classification` 标记。
+
 ## When to Use
 
 - **Immediately after `specify init` — a required second step, not an optional follow-up.** `specify init` distributes resources (`.specify/templates/`, `.specify/scripts/`, `.specify/shared/`, `.specify/session/`, `.specify/knowledge/`) but never writes `.specify/instructions.md` and never creates any agent symlink; until this command runs, no agent has an instruction file to read. It renders `.specify/instructions.md` from the template and creates every agent path — `CLAUDE.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`, `.github/copilot-instructions.md`, `.opencode/instructions.md`, and the IDE-side `.qoder/project_rules.md` / `.claude/project_rules.md`

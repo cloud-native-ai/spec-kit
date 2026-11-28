@@ -2,6 +2,8 @@
 
 The single entry point for **all team operations** — create, modify, run, and view agent teams. `/speckit.team` is the multi-agent analogue of `/speckit.agents`: it recognizes your intent and routes it to the owning team skill. Single-agent authoring lives in `/speckit.agents`; team operations live here.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/team.md` 的 `classification` 标记。
+
 ## When to Use
 
 - When you want to **create** a team — organize several agents into a collaborative structure (parallel / serial / iteration / continuous)

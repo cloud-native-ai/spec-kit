@@ -2,6 +2,8 @@
 
 Manage specialized AI agent skills — create new skills or refresh and modernize existing ones.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/skills.md` 的 `classification` 标记。
+
 ## When to Use
 
 - To create a new reusable skill for a specialized workflow

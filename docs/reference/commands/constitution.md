@@ -2,6 +2,8 @@
 
 Create or update the project constitution — the non-negotiable principles and governance rules that guide all development work.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/constitution.md` 的 `classification` 标记。
+
 ## When to Use
 
 - During project setup to establish core principles and governance

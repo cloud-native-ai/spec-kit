@@ -4,6 +4,8 @@ Reconcile the project documentation space by deciding **what to write** and **wh
 
 > Architecture: `/speckit.docs` is a thin three-stage orchestration layer. Static structure and structural actions are owned by `.specify/skills/create-docs/SKILL.md`; evidence-backed content changes are owned by `.specify/skills/improve-docs/SKILL.md`. Reconcile semantics remain authoritative in `.specify/shared/patterns/reconcile-pattern.md`.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/docs.md` 的 `classification` 标记。
+
 ## When to Use
 
 - Establish or refresh the project's intended documentation structure.

@@ -1,0 +1,74 @@
+# Machine-contract diff — Feature 113 — 2026-11-28
+# baseline: HEAD 9aff7a563 (worktree) | after: working tree
+
+## 1. Command template frontmatter key sets (baseline -> after)
+agents.md: added=['classification'] removed=[]
+analyze.md: added=['classification'] removed=[]
+anchor.md: added=['classification'] removed=[]
+checklist.md: added=['classification'] removed=[]
+clarify.md: added=['classification'] removed=[]
+constitution.md: added=['classification'] removed=[]
+decide.md: added=['classification'] removed=[]
+derive.md: added=['classification'] removed=[]
+docs.md: added=['classification'] removed=[]
+feature.md: added=['classification'] removed=[]
+feedback.md: added=['classification'] removed=[]
+goal.md: added=['classification'] removed=[]
+history.md: added=['classification'] removed=[]
+humanize.md: added=['classification'] removed=[]
+implement.md: added=['classification'] removed=[]
+improve.md: added=['classification'] removed=[]
+instructions.md: added=['classification'] removed=[]
+interview.md: added=['classification'] removed=[]
+measure.md: added=['classification'] removed=[]
+migrate.md: added=['classification'] removed=[]
+plan.md: added=['classification'] removed=[]
+requirements.md: added=['classification'] removed=[]
+research.md: added=['classification'] removed=[]
+review.md: added=['classification'] removed=[]
+sanitize.md: added=['classification'] removed=[]
+seal.md: added=['classification'] removed=[]
+session.md: added=['classification'] removed=[]
+skills.md: added=['classification'] removed=[]
+status.md: added=['classification'] removed=[]
+tasks.md: added=['classification'] removed=[]
+team.md: added=['classification'] removed=[]
+todo.md: added=['classification'] removed=[]
+tools.md: added=['classification'] removed=[]
+templates with a frontmatter delta: 33 of 33; every delta is exactly added=['classification'] removed=[]: True
+
+## 2. --emit-rule payload (baseline -> after)
+
+## --emit-rule payload (baseline -> after)
+exception_limbs: ["path-exists", "under-external-skill", "skill-declares-external", "four-columns-present"] -> ["path-exists", "under-external-skill", "four-columns-present"]
+changed keys: 1 (expected exactly one: exception_limbs)
+
+## Humanize option set
+before: `--tone`、`--audience`、`--file`、`--inline`、`--output`、`--force`。选项只出现在指令之前。
+after : `--tone`、`--audience`、`--file`、`--inline`、`--output`、`--force`。选项只出现在指令之前。
+identical: True
+
+## Preserved anchors (humanize regression face)
+
+- IP-07 no-input anchors (用法行 / 支持的内容源 / 迁移提示整句 / `--file` / `--inline`):
+  `test_ip07_no_input_usage_and_hint` PASS (anchors byte-identical).
+- IP-08 empty-source rejection (`empty-input` / 空内容不是内容):
+  `test_ip08_empty_source_rejected` PASS.
+- IP-09 migration hint exactly once: `test_ip09_migration_hint_once` PASS.
+- IP-10 hint placement: `test_ip10_hint_placement` PASS.
+- IP-04/IP-05 updated by C-311 in the same change (mode domain gains `session-summary`,
+  routing table gains the declared `options_present` column and the fifth row).
+
+## New engine
+
+`surface-interface-check.py` is a new read-only engine with no pre-change contract; its
+interface (`--action check|inventory|lookup`, `--repo`, `--format`, `--unit-id`,
+`-h`/`--help`/`--version`, exits 0/1/2) is pinned by `tests/unit/test_surface_interface_check.py`.
+
+## Verdict (C-605)
+
+The machine-contract diff is empty except the two recorded substitutions:
+1. `exception_limbs` 4 → 3 (§1.5 provenance migration);
+2. the humanize empty-call behaviour (no-arg now summarizes the session; the options-only
+   refusal remains; anchors preserved).
+No other flag, exit code, schema or frontmatter key changed.

@@ -1,0 +1,87 @@
+# Targeted regression — Feature 113 — run 2026-11-28
+
+## Implement baseline (pre-change, HEAD `9aff7a563` worktree)
+
+Command (the seven files of the T048 set that existed at HEAD; capture
+`.specify/.tmp/113/regression-baseline.txt`, summarized in `rollout-B0.md` § 7):
+
+    SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+      tests/contract/test_humanize_command_surface.py \
+      tests/contract/test_script_interface_contract.py \
+      tests/contract/test_qoder_command_frontmatter.py \
+      tests/contract/test_migration_distribution.py \
+      tests/contract/test_constitution_double_landing.py \
+      tests/contract/test_fast_fail_discipline.py \
+      tests/contract/test_flow_class_ledger.py -q
+    10 failed, 339 passed, 1 skipped
+
+Baseline failing-name set (name-level, verbatim):
+
+```text
+tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description
+tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured
+tests/contract/test_humanize_command_surface.py::test_wc07_skill_body_budget
+tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+tests/contract/test_fast_fail_discipline.py::test_x22_cross_discipline_change_recorded
+tests/contract/test_script_interface_contract.py::test_c26_generator_skill_carries_the_mandate_entry
+tests/contract/test_fast_fail_discipline.py::test_i10_channel_two_factory_presets_byte_equal
+tests/contract/test_fast_fail_discipline.py::test_g9_total_equals_frozen_baseline
+```
+
+The five T048 files that did not exist at baseline (`test_surface_interface_check.py`,
+`test_surface_interface_contract.py`, `test_surface_interface_declarations.py`,
+`test_humanize_session_summary.py`, `test_marker_migration_equivalence.py`) have no baseline
+rows; their results are recorded below.
+
+## Current run (T048)
+
+    SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+      tests/unit/test_surface_interface_check.py \
+      tests/contract/test_surface_interface_contract.py \
+      tests/contract/test_surface_interface_declarations.py \
+      tests/contract/test_humanize_session_summary.py \
+      tests/contract/test_marker_migration_equivalence.py \
+      tests/contract/test_humanize_command_surface.py \
+      tests/contract/test_script_interface_contract.py \
+      tests/contract/test_qoder_command_frontmatter.py \
+      tests/contract/test_migration_distribution.py \
+      tests/contract/test_constitution_double_landing.py \
+      tests/contract/test_fast_fail_discipline.py \
+      tests/contract/test_flow_class_ledger.py -q
+    9 failed, 390 passed, 1 skipped
+    EXIT=1
+
+Current failing-name set (verbatim):
+
+```text
+tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+tests/contract/test_fast_fail_discipline.py::test_x22_cross_discipline_change_recorded
+tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+tests/contract/test_humanize_command_surface.py::test_wc07_skill_body_budget
+tests/contract/test_fast_fail_discipline.py::test_i10_channel_two_factory_presets_byte_equal
+tests/contract/test_qoder_command_frontmatter.py::test_every_template_has_short_description
+tests/contract/test_script_interface_contract.py::test_c26_generator_skill_carries_the_mandate_entry
+tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+tests/contract/test_fast_fail_discipline.py::test_g9_total_equals_frozen_baseline
+```
+
+## Name-level comparison
+
+- **New failures: none.** Every current failing name is on the baseline list.
+- **Reductions (disclosed, not silent):**
+  - `test_wc13_stage_class_pin_remeasured` turned green because this feature's additive
+    surface declaration forced a legitimate re-measurement of `UNCHANGED_SHA256["humanize"]`
+    in `test_stage_class_wiring.py`; the pre-existing stale pin was exactly what that test
+    reported. `test_stage_class_wiring.py` (outside the T048 list but inside the full-suite
+    baseline) likewise turned green through its documented legitimate-edit path.
+- The unchanged baseline failures are unrelated to this feature (registry/feature-row pins,
+  skill-shape budget, gate-baseline pins, the 50-char short-description pin on
+  `research.md`, and the stale 14-entry mandate pin in `test_c26`).
+
+## Full-suite comparison (end-of-run obligation)
+
+Run at the end of the implement stage; appended below by that run.
+
+    baseline (HEAD 9aff7a563, clean worktree): 229 failed, 10489 passed, 3 skipped

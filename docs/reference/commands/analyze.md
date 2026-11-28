@@ -2,6 +2,8 @@
 
 Perform a non-destructive cross-artifact consistency and quality analysis across requirements, plan, tasks, and feature metadata.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/analyze.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After `/speckit.tasks` to validate artifact consistency before implementation

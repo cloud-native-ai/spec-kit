@@ -2,6 +2,8 @@
 
 Execute implementation tasks defined in `tasks.md`, with built-in quality validation, progress tracking, and feature status management.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/implement.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After the task list is complete — to begin coding

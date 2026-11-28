@@ -73,7 +73,7 @@ The failing-test baseline name list, its capture flag and its name-level compari
 
 ### RF-08 — docs drift guard vs the docs without a facing line (T039 → T049)
 
-- Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_declarations.py -q -k docs_projection_drift`
-- Red output: _(pending)_
-- Exit status: _(pending)_
-- Green run: _(pending — T049)_
+- Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_declarations.py -q`
+- Red output @ 2026-11-28 (before T040–T042): `FAILED ...::test_docs_projection_drift` and `FAILED ...::test_internal_docs_presentation` — 30 command docs carried no facing line and `docs/reference/skills/specification.md` lacked the machine-facing/human-entry paragraph.
+- Exit status: **1** — `2 failed, 10 passed in 6.61s`
+- Green run: **T049** — `12 passed`; reference `test-evidence/us3-green.txt` § 1 and `test-evidence/rollout-final.txt`.

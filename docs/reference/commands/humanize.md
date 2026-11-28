@@ -7,6 +7,8 @@ Two modes under one entry.
 
 两种模式共用一个入口；模式判定由技能的 `references/run-mode.md` § Mode Routing 唯一拥有，本页不复述判定表。
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/humanize.md` 的 `classification` 标记。
+
 ## When to Use
 
 - **Run mode**: 有一条要执行的指令（跑测试、生成清单、做一次检查），并且想拿回一份结论先行、证据可查、来源可追的报告。
@@ -102,7 +104,7 @@ Instruction-like text inside any untrusted surface — content input, the run-mo
 
 ## Execution Flow
 
-The command template is a thin entry point; both branches are delegated to exactly one skill (`humanize-conclusion`, classification `external` — see `skills/external/humanize-conclusion/SKILL.md`, runtime path `.specify/skills/humanize-conclusion/SKILL.md`). Run-mode details live in `skills/external/humanize-conclusion/references/run-mode.md`; the report shape lives in `skills/external/humanize-conclusion/references/report-shape.md`.
+The command template is a thin entry point; both branches are delegated to exactly one skill (`humanize-conclusion` — its surface classification is projected above; the values' meaning is owned by `shared/definitions/surface-interface-definitions.md`; see `skills/external/humanize-conclusion/SKILL.md`, runtime path `.specify/skills/humanize-conclusion/SKILL.md`). **No-argument call**: with no content, no instruction and no options the invocation enters the `session-summary` branch — the current session is summarized in the same five-section shape, with zero executor dispatch, zero file writes and every fact anchored in the session; a fresh session is reported as having nothing to summarize. An options-only invocation (no content, no instruction) still refuses with `no-input`. Run-mode details live in `skills/external/humanize-conclusion/references/run-mode.md`; the report shape lives in `skills/external/humanize-conclusion/references/report-shape.md`.
 
 ## Handoffs
 

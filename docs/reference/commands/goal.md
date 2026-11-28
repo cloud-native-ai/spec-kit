@@ -7,6 +7,8 @@ Author and manage **action-level Goal definitions** — the sole entry for creat
 - **Concept authority**: `.specify/shared/definitions/goal-definitions.md` (read-only — the command links to it and never restates it)
 - **Delegated skill**: `skills/internal/manage-goal/SKILL.md` (mode mechanics)
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/goal.md` 的 `classification` 标记。
+
 ## What a Goal is, in one paragraph
 
 A Goal is an **action-level, short-horizon authored fact source**: the executable practical guidance a run follows next, plus at least one verifiable completion condition and a lifecycle state. Guidance **may be step-shaped** — a numbered sequence is a legitimate Goal shape here, because a Goal tells a run what to do rather than where the project ends up. The project-level, long-horizon end state is a different concept with a different entry: `/speckit.anchor`. Composition, identity, the store, the section layout and the neighbours are owned by the concept authority above; this page describes only the command surface and links there for every fact.

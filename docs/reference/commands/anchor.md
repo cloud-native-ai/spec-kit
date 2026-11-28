@@ -7,6 +7,8 @@ Author and manage **Anchor definitions** — the sole authoring entry for the an
 - **Concept authority**: `.specify/shared/definitions/anchor-definitions.md` (read-only — the command links to it and never restates it)
 - **Delegated skill**: `skills/internal/manage-anchor/SKILL.md` (mode mechanics)
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/anchor.md` 的 `classification` 标记。
+
 ## What an Anchor is, in one paragraph
 
 An Anchor is a **project-level, long-horizon, cross-deliverable authored end state** — a first-class fact source, never a derived artifact — answering *whither*: toward what end state, and to what degree it has been reached. Its composition, the shape rules that govern the objective and its slices, the archive layers, the binding record and the lifecycle are owned by the concept authority above; this page describes only the command surface and links there for every fact. An action-level, step-shaped Goal is a different concept with a different entry: `/speckit.goal`.

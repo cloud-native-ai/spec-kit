@@ -2,6 +2,8 @@
 
 Identify underspecified areas in the current feature artifacts and resolve ambiguities through interactive questioning.
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/clarify.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After `/speckit.requirements` when the spec contains `[NEEDS CLARIFICATION]` markers

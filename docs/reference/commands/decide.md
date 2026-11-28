@@ -8,6 +8,8 @@ Aggregate every pending decision item into one presentation, attach each item's 
 - **Engine**: `scripts/python/decision-batch.py` (standard library only, network-free)
 - **Feature**: 112 Batch Decision Panel（批量决策面板）
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/decide.md` 的 `classification` 标记。
+
 ## What it does, in one paragraph
 
 `/speckit.decide` runs one batch: `scan` reads the two closed pending sources (open decision rows in `.specify/register.md` and authored `### PENDING —` blocks under `.specify/specs`, `.specify/goals`, `.specify/anchoring`, `.specify/teams`), renders one deterministic presentation with the batch-level context floor and every item's slots, and prints it. The user replies explicitly — objecting only to the items they contest, parking some, or declaring no objections. The skill relays that text verbatim into a reply file; the engine validates membership and eligibility, mints one batch id, writes one dated batch record into the existing knowledge store (carrying the decision records and the three batch-family fields), appends register rows / status-cell updates and the block `resolution` annotations, and appends the single `superseded_by` line to each prior record the batch overturns. `replay` reconstructs the whole batch from the record and resolvable pointers alone.

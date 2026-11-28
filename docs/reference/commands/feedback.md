@@ -9,6 +9,8 @@ Single entry point for every operation on the local feedback store (`.specify/fe
 /speckit.feedback package            # go straight to Path B (the only way to reach it in the framework project)
 ```
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/feedback.md` 的 `classification` 标记。
+
 ## Routing
 
 | Repo hat | Feedback | Path | What happens |

@@ -4,6 +4,8 @@ The single entry point for **single-agent** operations — create, refine and ru
 `/speckit.agents` recognizes your intent and routes it to the owning skill. Organizing or
 running multiple agents as a team lives behind [`/speckit.team`](team.md).
 
+**接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/agents.md` 的 `classification` 标记。
+
 ## When to Use
 
 - After `specify init` to generate project-aware role-based agents
