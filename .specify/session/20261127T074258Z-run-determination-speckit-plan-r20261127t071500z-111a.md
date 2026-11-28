@@ -21,7 +21,7 @@ summary: "/speckit.plan run=r20261127T071500Z-111a token=not_evaluated elapsed=n
   "feature": "111-general-best-practices",
   "feature_id": "111",
   "determined_at": "2026-11-27T07:42:58Z",
-  "settled_at": null,
+  "settled_at": "2026-11-28T01:59:44Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -84,7 +84,7 @@ summary: "/speckit.plan run=r20261127T071500Z-111a token=not_evaluated elapsed=n
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -161,8 +161,8 @@ summary: "/speckit.plan run=r20261127T071500Z-111a token=not_evaluated elapsed=n
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -192,7 +192,7 @@ summary: "/speckit.plan run=r20261127T071500Z-111a token=not_evaluated elapsed=n
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
