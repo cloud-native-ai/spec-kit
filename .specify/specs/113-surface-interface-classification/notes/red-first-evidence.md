@@ -49,16 +49,16 @@ The failing-test baseline name list, its capture flag and its name-level compari
 ### RF-05 — declaration guards vs surfaces without `## Default Response` (T027 → T033)
 
 - Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_declarations.py -q`
-- Red output: _(pending)_
-- Exit status: _(pending)_
-- Green run: _(pending — T033; reference `test-evidence/us3-green.txt`)_
+- Red output @ 2026-11-28 (before T029/T030): `FAILED ...::test_no_bare_usage_default`, `::test_all_external_surfaces_cover_triggers`, `::test_rules_explicit_and_reproducible`, `::test_default_response_block_present` — 51 external surfaces carried no block. The three passes are vacuous-by-absence guards (no fields to judge: kind/flag/pointer checks) that become real once the blocks land.
+- Exit status: **1** — `4 failed, 3 passed in 6.29s`
+- Green run: **T033** — `test_surface_interface_declarations.py` 7/7; reference `test-evidence/us3-green.txt` § 1–2.
 
 ### RF-06 — humanize session-summary tests vs the four-row routing (T028 → T033)
 
 - Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_humanize_session_summary.py tests/contract/test_humanize_command_surface.py -q`
-- Red output: _(pending)_
-- Exit status: _(pending)_
-- Green run: _(pending — T033)_
+- Red output @ 2026-11-28 (before T031/T032): `FAILED ...test_unattended_does_not_block`, `::test_five_sections_from_session`, `::test_zero_dispatch_zero_write`, `::test_fact_anchors_traceable` — the fifth routing row, the Session Summary branch and the humanize Default Response block were absent; the remaining five failures are the pre-existing humanize baseline rows.
+- Exit status: **1** — `9 failed, 97 passed in 6.67s`
+- Green run: **T033** — session tests 5/5; `test_humanize_session_summary.py` + `test_humanize_command_surface.py` carry only the four pre-existing baseline failures; reference `test-evidence/us3-green.txt`.
 
 ## US4
 

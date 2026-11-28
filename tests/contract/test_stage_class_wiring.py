@@ -160,14 +160,20 @@ BASELINE_COMMIT = "c1cd4600"
 # the ONLY delta outside the authored text is the machine-owned banner line and the
 # assertion keeps its shape: *stripping the card restores the pinned bytes*. The other
 # five rows are left exactly as they were — their drift predates this feature.
+# 2026-11-28 all seven rows and both pre-077 entry points re-measured (Feature 113):
+# every command template gains the authored `classification: external` frontmatter line
+# and the additive `## Default Response` block — both outside the 077 wiring card, both
+# part of the shipped surface declaration this feature adds. `docs`/`humanize` still
+# carry zero wiring cards, which is what their rows assert. Measured with this module's
+# own `strip_wiring` + `_sha256_text` per the documented legitimate-edit path above.
 BASELINE_SHA256 = {
-    "requirements": "2af13a138821a5786a80aeb419fa854e67e19769743e070cd51c6f154ff86acb",
-    "clarify": "1126d90a4581defef71e645eb65834c3893c74c2695775c179c9ff13bb771058",
-    "plan": "8882270821dadf2203a545fcf0fc9677692b485875d85b85bc67bb176091022c",
-    "tasks": "231b28881969a302e7c51ed9e8ec6fa39f5caa4275fe4379c539a9f0ad0c6d65",
-    "checklist": "9bcce3262e1bee566e470f011d247ccdf5ded16d28243b575eca138b7f3b794d",
-    "analyze": "724366ac72fb0be4ae1b7a680309323c66d6b3801c479ea8994705f01f112939",
-    "implement": "dd672990245e1df8e137dfcd67198fd351e6afe9d95b1a191c04dbd83546293c",
+    "requirements": "9523f15702aef00f1c125f19788097a068aa0afe6ff35c16efb1e2119717654c",
+    "clarify": "672ae9342619e4611a2e5a929c9faf00dd705a87ef7914039eea13cb5bdcd7e6",
+    "plan": "e42cb53534c3ba7e1777c8b52b7a8f970d3176416d73512611cce41c8674665e",
+    "tasks": "60eb14d5c4e95b2fffe906f862494913239e9fe57c17a9b3d8f11187b024f0bf",
+    "checklist": "ce13d1124bbb122c9c1236929a2bd669b7a8f9af5200c5a64f69a8f5c5cd1ed9",
+    "analyze": "cae3539001171ca9f5d3e874762e968abfc282001ec37295efebe132eae5cd8f",
+    "implement": "526a12c6bf69575917dd7fa3a3d19afac509aa99516bb3f91bdb675b645d8974",
 }
 
 # The two pre-077 wiring entry points keep their bytes in this feature.
@@ -208,9 +214,12 @@ BASELINE_SHA256 = {
 # (the rename touched no byte there); `humanize.md` carries the 093 pointer block
 # plus the renamed delegation path. Both still carry no wiring card — the guard's
 # subject is unchanged.
+# 2026-11-28 both entry points re-measured (Feature 113): the same additive surface
+# declaration (frontmatter marker + `## Default Response` block) lands on every command
+# template; neither file gains a wiring card, which is the assertion this row keeps.
 UNCHANGED_SHA256 = {
-    "docs": "45a9542ea596538be85539e7698debb42131f19e70ad35ffb0e6f09093ca5e18",
-    "humanize": "11a11670a9fa4f21408e672f65c7f831f8be0df79eb51ec72d99addb4bd6cb1c",
+    "docs": "5d6405064057ef4206c539562004f4d76c0816e05170377539d25d43497b67dd",
+    "humanize": "0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1",
 }
 
 

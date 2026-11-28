@@ -1,0 +1,77 @@
+# US3 verification — 人读面无参可用：默认回应 + humanize 无参会话摘要
+# 2026-11-28 · branch 113-surface-interface-classification
+
+## 1. Tests through the single entry (T033)
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_surface_interface_declarations.py \
+    tests/contract/test_humanize_session_summary.py \
+    tests/contract/test_humanize_command_surface.py -q
+4 failed, 109 passed in 6.69s
+EXIT=1
+
+The four failures are **pre-existing baseline failures** (recorded in `rollout-B0.md` § 7):
+`test_c06_registry_rows_resolve`, `test_wc07_skill_body_budget`,
+`test_wc10_feature_062_status_held`, `test_wc11_feature_row_name_description`.
+All US3 subjects are green:
+- `test_surface_interface_declarations.py` — 7/7 (C-301, C-302, C-305, C-306, C-307, C-308, C-309);
+- `test_humanize_session_summary.py` — 5/5 (C-303, C-304, C-310, C-311, C-312);
+- `test_humanize_command_surface.py` — IP-04 (mode/field domain), IP-05 (five-row table),
+  IP-06..IP-10 (the no-input anchors, the migration hint, its placement) all green; the
+  byte-pin row `test_wc13_stage_class_pin_remeasured` also turned green because the
+  legitimate re-measurement of `UNCHANGED_SHA256["humanize"]` (Feature 113's additive
+  marker+block on every template) removed the pre-existing stale pin — a **disclosed
+  reduction** of the baseline failure set, not a new failure.
+
+## 2. Declaration guard scope (runtime inventory, not a written list)
+
+$ python3 scripts/python/surface-interface-check.py --action inventory --format json --repo .
+external surfaces: 51   with Default Response block: 51
+- 33 command templates + 18 external skills carry exactly one `## Default Response` block
+  with the three field lines `no_args` / `unclear_input` / `unattended`;
+- every field line names its response kind from the closed set
+  (`session-or-status-summary` / `one-clarifying-question` / `honest-stop`);
+- no block is a fenced usage matrix or a bare flag list; `no_args` never names a flag
+  literal (C-305 / C-306).
+
+## 3. Humanize fixture outputs (machine assertions, no manual sampling)
+
+- **Populated session** (`tests/fixtures/surface-classification/humanize-populated/`):
+  `test_five_sections_from_session` — five sections present in the fixed order
+  (Conclusion / Key Changes / Evidence / Risks & Limits / Next Steps), both in the expected
+  summary and in `report-shape.md`; `test_fact_anchors_traceable` — every fact line carries
+  a `(turn N)` / `(path: …)` / `(command: …)` anchor that resolves inside the fixture session.
+- **Empty session** (`…/humanize-empty/`): `test_empty_session_no_fabrication` — the
+  Conclusion states 「没有可汇总的内容」, Evidence is the literal `none`, and no anchor is
+  invented.
+- **Unattended**: `test_unattended_does_not_block` — the branch declares 无人值守 / 不阻塞 /
+  停止, and the humanize surface's `unattended` field is `honest-stop`.
+- **Zero dispatch / zero write**: `test_zero_dispatch_zero_write` — the branch declares
+  不派发执行体 / 不取得并发占位 / 不写入任何文件 / `dispatches: 0`, and the working tree is
+  byte-identical across the test's own reads (`git status --porcelain` before == after).
+- **Preserved IP-07 anchors**: `test_ip07_no_input_usage_and_hint` passes unchanged
+  (用法行 / 支持的内容源 / 迁移提示整句 / `--file` / `--inline`); the options-only refusal
+  remains row 4 of the five-row table.
+
+## 4. Routing and mode domain (C-311)
+
+- `references/run-mode.md` § Mode Routing: five rows, order fixed, keyed on the declared
+  `options_present` input; row 5 = no content + no instruction + no options → `session-summary`;
+  the field domain and the ordered table are owned by that file (the dated 080 `data-model.md`
+  is no longer the owner).
+- `references/run-mode.md` § Session Summary: the branch rules (five sections, anchored facts,
+  empty honesty, zero dispatch/write/slot, unattended stop, the row-4 vs row-5 distinction).
+- `references/report-shape.md` owner-pointer sentence now names
+  `shared/definitions/surface-interface-definitions.md` (facing + human-response contract) and
+  `references/run-mode.md` §§ Mode Routing / Session Summary.
+- `SKILL.md` prose「分类: external —— 零 spec-kit 内部依赖」was the retired provenance reading;
+  it is rewritten to the facing reading in this batch (in-passing correction, disclosed).
+
+## 5. Mirrors and embeds (C-607)
+
+$ python3 .specify/scripts/python/sync-mirrors.py --write   # external skills + humanize references + templates
+$ python3 .specify/scripts/python/sync-mirrors.py --check    → EXIT=0 (all six pairs byte-identical)
+$ python3 scripts/python/probe-utils.py --action compile-embeds --check
+compile-embeds --check: 87 units, zero drift
+(The 87-unit reading is identical at the pre-change baseline `9aff7a563`; the older
+`test_run_skills_wiring` 86-unit literal is a pre-existing stale pin outside this feature.)

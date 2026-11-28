@@ -70,3 +70,8 @@ At wrap-up, **before** the Feedback and Documentation steps, commit the artifact
 **Before**: At minimum `/speckit.requirements` first. Phase auto-detected from file existence.
 
 **After**: Mode A → `/speckit.plan`. Mode B → `/speckit.tasks`. Mode C → `/speckit.implement`.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「识别特性产物中的欠指定区域，并将澄清答案写回对应阶段文件」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

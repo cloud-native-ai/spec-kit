@@ -41,3 +41,8 @@ Process `$ARGUMENTS` per the [User Input Protocol](shared/workflow/user-input-pr
 **Before**: `/speckit.constitution` if governance rules change. Ensure repo context (README/docs) available.
 
 **After**: Proceed to `/speckit.requirements` for a chosen feature.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「维护项目特性注册表（索引与特性详情文件）」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

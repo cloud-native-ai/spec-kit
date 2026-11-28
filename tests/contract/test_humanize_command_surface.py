@@ -393,7 +393,7 @@ CARRIER_DEGRADED = "mode: in-session-degraded"
 TONE_VALUES = ("professional", "humorous", "empathetic", "colloquial")
 PARSE_FIELDS = (
     "`tone`", "`audience`", "`file`", "`inline`", "`output`", "`force`",
-    "`instruction_text`", "`mode`", "`reject_code`",
+    "`instruction_text`", "`options_present`", "`mode`", "`reject_code`",
 )
 
 
@@ -476,9 +476,12 @@ def test_ip03_option_domain_unchanged():
 def test_ip04_parse_fields_closed():
     parse = _section_body(_read(RUN_MODE_DOC), "## Parse")
     for field in PARSE_FIELDS:
-        assert field in parse, f"§ Parse lacks the E2 field {field} (IP-04)"
-    assert "`mode` 只有 `run` / `content` / `reject` 三值" in parse, (
-        "§ Parse must close the mode domain to run / content / reject (IP-04)"
+        assert field in parse, f"§ Parse lacks the declared field {field} (IP-04)"
+    # Stale-pin update (Feature 113, C-311): the mode domain admits the fourth value
+    # `session-summary` (the fifth routing row), and the parse input set gains the
+    # declared `options_present` boolean that keys it.
+    assert "`mode` 取 `run` / `content` / `reject` / `session-summary` 四值" in parse, (
+        "§ Parse must close the mode domain to run / content / reject / session-summary (IP-04)"
     )
 
 
@@ -488,25 +491,33 @@ def test_ip04_parse_fields_closed():
 
 def _routing_rows() -> list[list[str]]:
     routing = _section_body(_read(RUN_MODE_DOC), "## Mode Routing")
-    rows = [ln for ln in routing.splitlines() if re.match(r"^\|\s*[1-4]\s*\|", ln)]
+    rows = [ln for ln in routing.splitlines() if re.match(r"^\|\s*[1-5]\s*\|", ln)]
     return [[cell.strip() for cell in ln.strip("|").split("|")] for ln in rows]
 
 
 def test_ip05_routing_table_order():
+    # Stale-pin update (Feature 113, C-311): the table gains the declared
+    # `options_present` column and the fifth top-down row `session-summary`
+    # (no content, no instruction, no options). The options-only invocation keeps
+    # the row-4 `no-input` refusal. IP-07's no-input anchors below stay byte-identical.
     rows = _routing_rows()
-    assert len(rows) == 4, f"§ Mode Routing must carry the four-row closed table, got {len(rows)}"
+    assert len(rows) == 5, f"§ Mode Routing must carry the five-row closed table, got {len(rows)}"
     expected = (
         ("有", "非空", "both-sources-and-instruction"),
         ("有", "空", "content"),
         ("无", "非空", "run"),
         ("无", "空", "no-input"),
+        ("无", "空", "session-summary"),
     )
     for cells, (source, instruction, verdict) in zip(rows, expected):
         assert cells[1] == source, f"row {cells[0]} content-source cell is {cells[1]!r} (IP-05)"
         assert cells[2] == instruction, f"row {cells[0]} instruction cell is {cells[2]!r} (IP-05)"
-        assert verdict in cells[3], f"row {cells[0]} verdict is {cells[3]!r} (IP-05)"
+        assert verdict in cells[4], f"row {cells[0]} verdict is {cells[4]!r} (IP-05)"
+    assert rows[3][3] == "有", f"row 4 must key its refusal on options present: {rows[3]!r} (IP-05)"
+    assert rows[4][3] == "无", f"row 5 must key session-summary on options absent: {rows[4]!r} (IP-05)"
     routing = _section_body(_read(RUN_MODE_DOC), "## Mode Routing")
     assert "顺序不可调换" in routing, "§ Mode Routing must declare the evaluation order fixed (IP-05)"
+    assert "options_present" in routing, "§ Mode Routing must name the options_present input (IP-05)"
 
 
 def test_ip06_source_and_instruction_rejected():

@@ -120,3 +120,8 @@ Every routed improver receives the same payload — origin (`self|assisted`), th
 **Before**: none — any Spec Kit project whose `.specify/` assets carry the run-determination engine. Determination records are produced at each qualifying run's wrap-up (wiring owned by `shared/workflow/feedback-step.md`); a fresh project starts with an empty history and Step 1 says so.
 
 **After**: the routed improver's own report (outcome pending), then SI-8 comparison on the next comparable run; `/speckit.review` for a cross-artifact review; a client project's findings about framework assets route through `/speckit.feedback`.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「自我提升主动入口：why → what → how」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

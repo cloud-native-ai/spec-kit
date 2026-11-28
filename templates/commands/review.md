@@ -183,3 +183,8 @@ This run judges exactly one status transition, `Implemented → Ready for Review
 **Before**: Run after `/speckit.implement` for complete artifact chain.
 
 **After**: Register every `REC-…` id coined in the report in `.specify/register.md` **in the same commit** as the report, using the register's existing pointer-row form (id → one-line meaning → report anchor → status). The register owns the row form; this command owns the registration obligation. Then apply improvements to the spec-kit sources (`templates/`, `commands/`, `scripts/`); optionally iterate requirements/plan.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「四段评审（过程/产物/实现/代码）+ 验收现实检查，出具评审记录」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

@@ -53,3 +53,8 @@ Consult the project glossary (`.specify/glossary.md`) and apply the protocol in 
 **Before**: 无前置(手动按需运行)。
 
 **After**: delegate 项按分诊建议移交 `/speckit.docs` / `/speckit.instructions` / sync-mirrors;台账 pending 项可留待下次运行收敛;renumber 的分支改名项以 `git branch -m` 命令形式移交给用户执行(命令从不改动 git ref)。
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「框架资料卫生治理：检测过期残留并按两级判据清理；含记录消费回收、序号重排与布局收敛 lane」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

@@ -60,3 +60,8 @@ specify migrate --apply --format json
 **Before**: `specify install` + `specify init` 已完成，工作区已含 `.specify/`。
 
 **After**: 回执中 blocked / failed 项逐项审阅后重跑 `/speckit.migrate`；合并过的 anchor 交对应 owner 命令复核；周期复检交 `/speckit.sanitize`；工作区刷新与兼容链接修复交 `specify init` / `/speckit.instructions`。
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「一次性迁移收尾：干跑计划、同意后 apply 归档式收敛」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。

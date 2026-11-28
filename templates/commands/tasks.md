@@ -95,3 +95,8 @@ At wrap-up, **before** the Feedback and Documentation steps, commit the artifact
 - Optionally run `/speckit.analyze` to check cross-artifact consistency before implementation.
 - Optionally run `/speckit.checklist` to create quality gates.
 - Then run `/speckit.implement` to execute the tasks phase-by-phase.
+
+## Default Response
+- `no_args` (session-or-status-summary): 直接给出「基于设计产物生成依赖有序的 tasks.md 任务清单」的当前状态或最近结果摘要；没有记录时如实说明无可汇总内容，并给一个可执行的下一步；不打印 usage 矩阵。
+- `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。
+- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。
