@@ -1,0 +1,63 @@
+# Re-run of the two names added vs the 229-name baseline — 2026-11-28T04:59:48Z
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after -q
+---
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__ test_digest_lists_the_line_while_running_and_renders_nothing_running_after __
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-22823/popen-gw1/test_digest_lists_the_line_whi0')
+
+    def test_digest_lists_the_line_while_running_and_renders_nothing_running_after(tmp_path):
+        registry = _registry(tmp_path)
+        composed = f"demo-live-{RUN_ID_OK}"
+    
+        proc = subprocess.Popen(
+            ["bash", str(WRAPPER), "--line-id", "demo-live", "--run-id", RUN_ID_OK, "--",
+             "bash", "-c", "sleep 3"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            env=_env(registry),
+            cwd=str(REPO_ROOT),
+        )
+        try:
+            entry = _wait_for_entry(registry, composed, "active")
+            assert entry["last_event"] == "registered"
+    
+            during = _digest(registry)
+            assert during.returncode == 0, during.stdout + during.stderr
+            assert composed in during.stdout, during.stdout
+            assert "nothing-running" not in during.stdout, during.stdout
+        finally:
+            proc.communicate(timeout=60)
+    
+        assert proc.returncode == 0
+        assert _entry(registry, composed)["state"] == "closed"
+    
+        after = _digest(registry)
+>       assert after.returncode == 3, after.stdout + after.stderr
+E       AssertionError: 状态摘要 · 生成于 2026-11-28T04:59:59.207898Z（UTC）· 最多 20 条 · 注册目录 /tmp/pytest-of-agent/pytest-22823/popen-gw1/test_digest_lists_the_line_whi0/registry
+E         
+E         执行体                  所属 spec  父边  角色        深度  在做什么  状态    已执行时间
+E         ----------------------  ---------  ----  ----------  ----  --------  ------  ----------
+E         r20261125T113505Z-106a  -          -     superagent  0     -         运行中  -  efficiency=unit=skill:code-review elapsed=1058482ms(carried) tokens=not-evaluated invocations=not-evaluated
+E         r20261125T134500Z-107a  -          -     superagent  0     -         运行中  -  efficiency=unit=skill:review-feature-quality elapsed=1058482ms(carried) tokens=not-evaluated invocations=not-evaluated
+E         r20261126T071500Z-108a  -          -     superagent  0     -         运行中  -  efficiency=unit=/speckit.review elapsed=1058482ms(carried) tokens=not-evaluated invocations=not-evaluated
+E         root                    -          -     superagent  0     -         运行中  -  efficiency=unit=skill:review-sdd-process elapsed=1058482ms(carried) tokens=not-evaluated invocations=not-evaluated
+E         最近完成：last_completion=line_id=demo-live-r20261116T090000Z-a001 age=0s
+E         
+E       assert 0 == 3
+E        +  where 0 = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/scripts/python/status-dige...valuated invocations=not-evaluated\n最近完成：last_completion=line_id=demo-live-r20261116T090000Z-a001 age=0s\n', stderr='').returncode
+
+tests/integration/test_line_run_behavior.py:158: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+1 failed, 1 passed in 9.65s
+---
+EXIT=1

@@ -1,0 +1,5 @@
+# validate-tasks — Feature 113 review-repair — 2026-11-28T05:02:02Z
+# command: python3 scripts/python/validate-tasks.py .specify/specs/113-surface-interface-classification/tasks.md
+---
+PASS: .specify/specs/113-surface-interface-classification/tasks.md — 0 error(s), 0 warning(s)
+EXIT=0

@@ -52,8 +52,8 @@ SC-004_value=26 passed
 SC-004_note=review-stage re-run 2026-11-28 (the implement row read 24 passed before T039 added two tests); 43/43 contract blocks with resolvable human_entry (39 /speckit.* plus 4 none); command tests/contract/test_surface_interface_declarations.py tests/contract/test_surface_interface_contract.py; evidence test-evidence/review-sc004-pair.txt and test-evidence/us4-green.txt
 
 SC-005_status=pass
-SC-005_value=machine-contract diff empty apart from the two recorded substitutions; zero new failing names in the targeted set
-SC-005_note=recorded substitutions: exception_limbs 4 to 3 (marker provenance migration) and humanize empty-call behaviour (FR-010); evidence test-evidence/machine-contract-diff.txt and test-evidence/regression.txt
+SC-005_value=machine-contract diff limited to the declared 33 classification key additions plus the two recorded substitutions; zero new failing names in the targeted set
+SC-005_note=declared additive delivery: all 33 command-template frontmatter key sets gain exactly `classification` (FR-002/FR-003; the implement-stage input row predates the review-repair F5 verdict-wording correction); recorded substitutions: exception_limbs 4 to 3 (marker provenance migration) and humanize empty-call behaviour (FR-010); evidence test-evidence/machine-contract-diff.txt and test-evidence/regression.txt
 
 SC-006_status=pass
 SC-006_value=single owner page with pointer-only constitution/instructions; template enforcement and checker red path green

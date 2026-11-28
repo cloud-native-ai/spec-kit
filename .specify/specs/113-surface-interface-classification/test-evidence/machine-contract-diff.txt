@@ -67,8 +67,15 @@ interface (`--action check|inventory|lookup`, `--repo`, `--format`, `--unit-id`,
 
 ## Verdict (C-605)
 
-The machine-contract diff is empty except the two recorded substitutions:
+The pre-existing machine contract — argument sets, exit codes, output schemas and
+prompt-level invocation forms — is unchanged except the two recorded substitutions:
 1. `exception_limbs` 4 → 3 (§1.5 provenance migration);
 2. the humanize empty-call behaviour (no-arg now summarizes the session; the options-only
    refusal remains; anchors preserved).
-No other flag, exit code, schema or frontmatter key changed.
+
+The single expected delta is the feature's own declared additive delivery: every one of the
+33 command templates gains exactly one frontmatter key, `classification: external` (§ 1:
+33 of 33, added=['classification'], removed=[]; FR-002/FR-003). This is the facing
+declaration the feature delivers, named here as expected delivery — not a contract change.
+
+Recorded standing: no other flag, exit code, schema or frontmatter key changed.
