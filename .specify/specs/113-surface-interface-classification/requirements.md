@@ -9,8 +9,8 @@
 
 ## Related Feature *(mandatory)*
 
-**Feature ID**: Need clarification  
-**Feature Name**: Need clarification
+**Feature ID**: 113  
+**Feature Name**: Surface Interface Classification（表面接口分类）
 
 ## Overview
 
@@ -118,14 +118,15 @@
 - **迁移期遗留表面**：尚未分类的旧命令/技能 → 显式列为 `unclassified` 且阻止完成判据通过，不默认归入任一侧。
 - **人类误触机读面**：按名从聊天入口调用 internal 表面 → fail-closed 指路，不执行半程。
 - **既有机器契约依赖**：某表面同时被程序与人类使用 → 分类决定受支持的默认体验，另一条路径保留为程序化契约并文档化；不得为了人读体验改变程序语义。
+- **分类语义迁移**：`classification` 由来源/分发读法改为面向读法后，旧消费者不得静默沿用旧语义 → 迁移须显式记录并附零回归证据；脚本豁免集合的任何有意变化须逐条登记。
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
 - **FR-001**: 项目 MUST 定义一条单一原则：以人类为入口的表面是自然语言接口，以机器为入口的表面是程序化契约；该原则（[[STR-003]] / [[STR-004]]）MUST 有一个所有者文档，宪法与 `.specify/instructions.md` 只含路径指针，MUST NOT 复述规则。
-- **FR-002**: 分类词汇 MUST 是封闭二值 [[STR-001]]（人读面）/ [[STR-002]]（机读面）；技能侧 MUST 复用既有 `SKILL.md` `classification` 标记（所有者 `shared/definitions/script-interface-definitions.md`），MUST NOT 另立第二份分类数据文件。
-- **FR-003**: 每一个命令与每一个技能 MUST 携带恰好一个 [[STR-001]] 或 [[STR-002]] 分类；系统 MUST 提供单一、可派生的表面清单视图（表面、类型、分类、来源），MUST NOT 维护第二张手写清单。
+- **FR-002**: 分类词汇 MUST 是封闭二值 [[STR-001]]（人读面）/ [[STR-002]]（机读面）；技能侧 MUST 复用既有 `SKILL.md` `classification` 标记（所有者 `shared/definitions/script-interface-definitions.md`），MUST NOT 另立第二份分类数据文件。该标记 MUST 只有「面向」一种含义（[[STR-003]] / [[STR-004]] 是同一取值在散文层的写法，等价关系由所有者页声明一次）；既有把该标记读作来源/分发语义的消费者——`scripts/python/script-interface-check.py` 依 `shared/definitions/script-interface-definitions.md` §1.5 的第三方判定——MUST 迁移为独立来源信号判定，MUST NOT 从面向分类推断来源；该迁移按 FR-012 记录为有意替代并附零回归证据。
+- **FR-003**: 每一个命令与每一个技能 MUST 携带恰好一个 [[STR-001]] 或 [[STR-002]] 分类；系统 MUST 提供单一、可派生的表面清单视图（表面、类型、分类、来源），MUST NOT 维护第二张手写清单。清单的枚举根 MUST 是每个安装中唯一一棵权威表面树（本仓为 `templates/commands/` 与 `skills/` 的规范源）；安装镜像与各工具派生副本 MUST 继承分类，MUST NOT 被单独分类或重复计数。
 - **FR-004**: 一个确定性检查器 MUST 在运行时枚举全部命令与技能，并在任一表面缺失分类、重复分类或分类与目录/约定冲突时失败，逐条点名违规表面。
 - **FR-005**: 人读面在**无参数**或**无法理解的自然语言输入**时 MUST 以人类可读的自然语言回应（摘要、现状说明或具体的澄清问题），MUST NOT 以程序式 usage/flag 矩阵作为默认人读（[[STR-003]]）输出。
 - **FR-006**: 人读面的回应 MUST 只依据它可观察的事实（当前会话、项目状态、工件）；无可报告内容时 MUST 如实说明，MUST NOT 编造事实或输出空模板冒充成功。
@@ -145,7 +146,7 @@
 ### Key Entities *(include if requirement involves data)*
 
 - **Surface（表面）**：一个命令或技能；属性：规范 id、路径、kind（command/skill）、分类、契约所有者。
-- **Classification（分类）**：封闭二值 `external` / `internal`；声明可查、机器可校验。
+- **Classification（分类）**：封闭二值 `external`（=[[STR-003]]，人读面）/ `internal`（=[[STR-004]]，机读面）；两种写法在同一所有者页声明等价；声明可查、机器可校验，只回答「面向」，不回答来源或分发。
 - **Surface Registry（表面清单视图）**：由运行时枚举派生的单一视图，含分类与缺口；不是第二份手写数据。
 - **Human-Facing Response Contract（人读回应契约）**：无参/模糊输入的默认回应形态、事实锚点、诚实边界与确定性规则。
 - **Programmatic Contract（程序化契约）**：调用形式、退出码/schema、fail-closed 指路。
@@ -193,7 +194,11 @@
 
 ## Clarifications
 
-<!-- Populated by /speckit.clarify. -->
+### Session 2026-11-28
+
+- Q: 本特性绑定到既有 Feature 还是新建？ → A: 新建 Feature 113「Surface Interface Classification（表面接口分类）」，状态 Draft。证据：069 拥有的是 flow_class（执行/表达）门禁轴，089 拥有脚本接口契约与 `classification` 标记载体，062/080 是 humanize 演化切片，051 是读者可理解性纪律，083 是元技能治理——没有既有 Feature 承接「命令/技能表面面向」这一整体范围；binding-precedent 启发式未发现同类兄弟规格。
+- Q: 既有 `classification: external|internal` 标记今天承载来源/分发语义（`.specify/skills.md` 的安装层级；`script-interface-definitions.md` §1.5 的第三方判定），而本规格以同一取值承载「面向」。哪一个含义生效，旧消费者如何处置？ → A: 单义化为「面向」。新原则所有者页拥有面向语义与封闭词汇的含义；`script-interface-definitions.md` 保留标记载体（键与语法）并把 §1.5 第三方判定迁移到独立的来源信号（机制由 plan 决定），按 FR-012 记录为有意替代并附零回归证据；`human-facing` / `machine-facing` 与 `external` / `internal` 的等价关系在所有者页声明一次；不新增第二属性、不新建第二份分类数据文件。
+- Q: 检查器枚举哪些根——规范源、安装镜像与各工具副本同时在树时如何计数？ → A: 每个安装恰有一棵权威表面树：本框架仓为规范源 `templates/commands/*.md` + `skills/external/*/SKILL.md` + `skills/internal/*/SKILL.md`；安装镜像与各工具派生副本继承分类，由镜像/投射检查验证，MUST NOT 单独分类或重复计数；无源树的下游安装以其安装副本为唯一权威树。
 
 ## Out of Scope
 

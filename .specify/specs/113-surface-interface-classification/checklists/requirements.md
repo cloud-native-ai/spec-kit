@@ -24,9 +24,9 @@
 - [x] Success criteria are measurable — SC-001…SC-006 每条有 source 与判定读数
 - [x] Success criteria are technology-agnostic — 以运行时枚举、检查器红样例、夹具会话与契约差异表达
 - [x] All acceptance scenarios are defined — 5 条用户故事共 11 条 Given/When/Then 场景
-- [x] Edge cases are identified — 7 条（空会话、无人值守、一外一内配对、目录约定冲突、迁移遗留、人类误触机读面、双调用方表面）
+- [x] Edge cases are identified — 8 条（空会话、无人值守、一外一内配对、目录约定冲突、迁移遗留、人类误触机读面、双调用方表面、分类语义迁移）
 - [x] Scope is clearly bounded — § Out of Scope + A-05/A-07
-- [x] Dependencies and assumptions identified — A-01…A-08；Runtime Stack 三行
+- [x] Dependencies and assumptions identified — A-01…A-08；Runtime Stack 七行
 
 ## Feature Readiness
 
@@ -37,9 +37,10 @@
 
 ## Notes
 
-- **Checker run（结构命题的权威读取）**: `python3 .specify/scripts/python/validate-requirements.py .specify/specs/113-surface-interface-classification/requirements.md` → `status: ok`，`0 error(s), 0 warning(s)`，scanned **204 lines, 24 definition rows, 4 shared strings**；逐字输出在 `../test-evidence/requirements-validator.txt`（首轮 12 条 ref-resolvable + 6 条 path-marker 错误已在同一轮修复后复跑转绿）。
+- **Checker run（requirements 阶段，pre-clarify；结构命题的权威读取）**: `python3 .specify/scripts/python/validate-requirements.py .specify/specs/113-surface-interface-classification/requirements.md` → `status: ok`，`0 error(s), 0 warning(s)`，scanned **204 lines, 24 definition rows, 4 shared strings**；逐字输出在 `../test-evidence/requirements-validator.txt`（首轮 12 条 ref-resolvable + 6 条 path-marker 错误已在同一轮修复后复跑转绿）。
+- **Clarify re-run（2026-11-28，本阶段收尾）**: 3 项自裁决写回 `requirements.md` § Clarifications（Session 2026-11-28）——新建 Feature 113；`classification` 单义化为面向并按 FR-012 迁移 §1.5 来源消费者；每安装单一权威表面树。`validate-requirements.py` → `status: ok`（0 error / 0 warning，209 lines / 24 definition rows / 4 shared strings，doc-order pass）；`pre-analyze-check.py --stage requirements` → `decision=pass errors=0 advisories=0 waived=0`，`fr=18 sc=6`；逐字输出在 `../test-evidence/clarify-validator.txt` 与 `../test-evidence/clarify-pre-analyze.txt`。
 - **Runtime-derived inventory（不写死）**: 命令与技能数量由分类检查器在运行时枚举（`templates/commands/*.md`、`skills/**/SKILL.md`），本规格不承诺时点数字。
 - **Concept-owner check**: 技能 `classification` 标记复用 `shared/definitions/script-interface-definitions.md`；probe `kind`（采集范围）与表面分类概念不同，已在 § Out of Scope 明确不合并；「角色不按执行器类型推断」的同构先例引用 `shared/definitions/superagent-definitions.md`。
 - **Stage gate**: `pre-analyze-check.py --spec-dir .specify/specs/113-surface-interface-classification --stage requirements --repo .` → `decision=pass errors=0 advisories=0 waived=0`，`fr=18 sc=6`；逐字输出在 `../test-evidence/pre-analyze-requirements.txt` 与 `.json`（首轮 1 条 `runtime-dependency-not-owned` 与 1 条 Contract 路径不可解析已修复后复跑转绿）。
-- **Deferred to plan**: 原则所有者文档的具体名称与落点、分类登记视图的派生方式、检查器实现、改造批次划分、humanize 摘要模式的数据模型变更。
+- **Deferred to plan**: 原则所有者文档的具体名称与落点、分类登记视图的派生方式、检查器实现、改造批次划分、humanize 摘要模式的数据模型变更、§1.5 第三方判定的独立来源信号机制。
 - **No failing items; zero remaining validation iterations.**
