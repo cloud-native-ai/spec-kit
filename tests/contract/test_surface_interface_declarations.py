@@ -228,3 +228,67 @@ def test_human_entry_resolves_or_none():
         else:
             bad.append(f"{row['unit_id']}: human_entry {value!r} is neither resolvable nor `none`")
     assert not bad, "unresolvable human entries:\n" + "\n".join(bad)
+
+
+# ---------------------------------------------------------------------------
+# US5 (T039) — documentation presentation projections
+# ---------------------------------------------------------------------------
+
+DOCS_DIR = ROOT / "docs" / "reference" / "commands"
+SPEC_DOC = ROOT / "docs" / "reference" / "skills" / "specification.md"
+FACING_RE = re.compile(r"^\*\*接口面向 \(Facing\)\*\*: `(external|internal)`", re.M)
+# Plan PA9: the two pre-existing missing command docs are disclosed, never repaired here.
+DISCLOSED_MISSING_DOCS = {"measure", "status"}
+
+
+def _frontmatter(text: str) -> str:
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return ""
+    body = []
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        body.append(line)
+    return "\n".join(body)
+
+
+def _template_classification(stem: str) -> str:
+    frontmatter = _frontmatter(_text(ROOT / "templates" / "commands" / f"{stem}.md"))
+    match = re.search(r"^classification:\s*(\S+)\s*$", frontmatter, re.M)
+    assert match, f"template {stem} carries no classification marker"
+    return match.group(1)
+
+
+def test_docs_projection_drift():
+    """C-111: each existing command doc presents a facing line equal to its source marker."""
+    assert "**接口面向 (Facing)**" in _text(OWNER), (
+        "the owner page must declare the projection line form"
+    )
+    templates = {path.stem for path in (ROOT / "templates" / "commands").glob("*.md")}
+    docs = {path.stem: path for path in DOCS_DIR.glob("*.md")}
+    assert set(docs) == templates - DISCLOSED_MISSING_DOCS, (
+        "the doc set must be the template set minus the disclosed missing docs; delta: "
+        f"{sorted((set(docs) ^ (templates - DISCLOSED_MISSING_DOCS)))}"
+    )
+    bad = []
+    for stem in sorted(docs):
+        text = _text(docs[stem])
+        values = FACING_RE.findall(text)
+        if len(values) != 1:
+            bad.append(f"{stem}.md: {len(values)} facing lines")
+            continue
+        expected = _template_classification(stem)
+        if values[0] != expected:
+            bad.append(f"{stem}.md: presented {values[0]!r} vs source {expected!r}")
+    assert not bad, "documentation projection drift:\n" + "\n".join(bad)
+
+
+def test_internal_docs_presentation():
+    """C-409: documentation presenting an internal surface states its machine-facing nature
+    and the human-entry rule, and never teaches a usage block as the human experience."""
+    text = _text(SPEC_DOC)
+    flat = re.sub(r"\s+", " ", text)
+    for anchor in ("machine-facing", "human_entry", "`none`",
+                   "MUST NOT teach a usage block", "human entry"):
+        assert anchor in flat, f"{SPEC_DOC.name} lacks the internal-presentation anchor {anchor!r}"
