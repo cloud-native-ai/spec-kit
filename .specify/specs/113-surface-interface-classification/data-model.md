@@ -86,7 +86,7 @@ Closed `kind` domain:
 | Kind | Trigger |
 |------|---------|
 | `missing-classification` | A surface has no marker, or a client command copy has no classification token |
-| `duplicate-classification` | A surface file carries the key twice, or client copies of one stem disagree |
+| `duplicate-classification` | A surface file carries the key twice |
 | `invalid-classification` | The value is outside `external` / `internal` |
 | `layer-conflict` | A skill's value contradicts its layer (`skills/external` ↔ external; `skills/internal` ↔ internal) |
 | `command-entry-conflict` | A command template declares `internal` |

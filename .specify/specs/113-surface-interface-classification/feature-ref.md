@@ -68,7 +68,7 @@ Feature 113 is a standalone feature, not a slice of an existing feature. The cla
 | SC | Path | Evidence planned |
 |----|------|------------------|
 | SC-001 classification coverage 100% | supporting | `surface-interface-check.py --action check` zero findings on the authoritative tree; coverage block counts 94 surfaces in framework-source mode; red fixtures prove named failures |
-| SC-002 no bare usage default on external surfaces | final | declaration guard over all 18 external skills and 33 commands; sampled no-arg runs in the batch evidence; humanize example S-4/S-5 |
+| SC-002 no bare usage default on external surfaces | final | declaration guard over the runtime-enumerated external surfaces (33 commands + 18 external skills at plan time) asserting no default response is a bare usage/flag matrix; humanize fixture runs S-4/S-5; both limbs are machine assertions through the single test entry — no sampled manual judgement (requirements A-09) |
 | SC-003 humanize no-arg five-section summary, empty and unattended honesty | final | `test_humanize_session_summary.py` (populated/empty/unattended fixtures); quickstart S-4/S-5 |
 | SC-004 internal contracts and fail-closed addressing | supporting | declaration guard for 43 internal skills; `test_surface_interface_contract.py::test_skills_run_intent_guard`; quickstart S-6 |
 | SC-005 zero regression | supporting | batch machine-contract diff (empty except the two substitutions); mirror/copy no-new-drift; test name comparison; quickstart S-1/S-7 |
@@ -80,6 +80,8 @@ Feature 113 is a standalone feature, not a slice of an existing feature. The cla
 |---|--------------|-----|-------------------|
 | 1 | `script-interface-definitions.md` §1.5's third-party test drops the `classification` limb (path-only) and `script-interface-check.py` drops `_skill_declares_external()` / the marker limb in `--emit-rule` | the marker now carries only facing (FR-002; clarify ruling) | equivalence over 61 skills: old 18 = new 18, divergences 0 (`test-evidence/plan-equivalence.txt`); tests updated: `test_script_interface_contract.py` (marker-limb / `--emit-rule`); flags, exits and schemas otherwise unchanged |
 | 2 | `/speckit.humanize` with no parameters becomes a session summary instead of the empty-call `no-input` refusal | FR-010 requires the summary; the options-only refusal remains | `test_humanize_command_surface.py` IP-05 updated (four→five rows), IP-07 anchors preserved; `test_humanize_session_summary.py` added; machine grammar (options, exits, output semantics) unchanged; zero-regression measured by the preserved IP-07/IP-08/IP-09 anchors and the options-only refusal test |
+
+**批准载体（analyze U-02 回写，2026-11-28；定义见 requirements FR-012）**：上表两条替代由本特性的运行授权（无人值守派发）批准；批准记录随替代记录落盘——替代 1 进 `test-evidence/rollout-B0.md`（含下游再初始化路径，C-508），替代 2 进批次 B2 证据（T045）。
 
 ## 7. Batch map
 
