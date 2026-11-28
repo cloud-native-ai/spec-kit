@@ -1,0 +1,1 @@
+exec-quant: recorded /speckit.checklist run=r20261128T022821Z-113-checklist resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/exec-quant/records/20261128T022828424738Z-cf00df14.json
