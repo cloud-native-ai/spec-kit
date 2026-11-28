@@ -82,8 +82,20 @@ When authoring the new Skill, follow the canonical `${SKILL_HOME}` / `${SKILL_WO
 ---
 name: <name>
 description: <capability + trigger keywords>
+classification: <external|internal>
 ---
 ```
+
+- `classification` is **required** and closed: `external` (human-facing — a person addresses
+  the Skill in natural language and its default response is human-readable) or `internal`
+  (machine-facing — it is reached through its programmatic contract and is never a human
+  entry). The values' meaning, the closed vocabulary and the equivalence are owned by
+  `shared/definitions/surface-interface-definitions.md` (runtime path
+  `.specify/shared/definitions/surface-interface-definitions.md`); reference it, do not
+  restate it. A Skill whose `classification` is missing or invalid is **non-conformant**
+  and MUST fail validation — the read-only checker
+  `scripts/python/surface-interface-check.py` names it as a `missing-classification` or
+  `invalid-classification` finding.
 
 Optional frontmatter (on demand):
 - `argument-hint`

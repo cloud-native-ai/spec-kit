@@ -290,12 +290,20 @@ def test_skills_template_requires_classification():
 def test_create_skills_skeleton_requires_classification():
     """FR-014: create-skills writes the field into its skeleton and fails without it."""
     text = _text(CREATE_SKILLS)
-    skeleton = _section(text, "**Frontmatter** (minimum required):") if "**Frontmatter**" else ""
-    assert "classification" in skeleton, (
+    anchor = text.find("**Frontmatter**")
+    assert anchor >= 0, "create-skills lost its frontmatter specification section"
+    snippet = text[anchor: anchor + 1400]
+    assert "classification" in snippet, (
         "the create-skills skeleton must carry the classification field"
     )
-    assert "surface-interface-definitions.md" in text
-    flat = _flat(text).lower()
-    assert "missing" in flat and "non-conformant" in flat, (
-        "create-skills must declare a missing/invalid classification non-conformant"
+    assert "external" in snippet and "internal" in snippet, (
+        "the skeleton must state the closed values"
     )
+    assert "surface-interface-definitions.md" in text, (
+        "create-skills must point at the owner page"
+    )
+    flat = _flat(text).lower()
+    assert "missing or invalid" in flat or ("missing" in flat and "outside" in flat), (
+        "create-skills must declare a missing/invalid classification a validation failure"
+    )
+    assert "non-conformant" in flat

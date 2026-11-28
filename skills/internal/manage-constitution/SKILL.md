@@ -274,6 +274,19 @@ Before processing the template, scan the project to understand its actual contex
     history. The policy lives in the constitution's principle roster and MUST be referenced,
     not restated. This principle adds a review-ownership rule, not machinery: it MUST NOT
     justify a second review ledger, an approval gate or a tracking system.
+  - **Surface Interface Classification (表面接口分类)** — every command and every skill is a
+    surface with exactly one declared facing: a human-facing surface (`external`) answers its
+    default invocation in natural language (a grounded summary, a status or one concrete
+    clarifying question), while a machine-facing surface (`internal`) exposes a programmatic
+    contract and is never registered as a human entry. The full definition (closed vocabulary
+    and its equivalence, the declared-never-inferred criterion, the human response contract,
+    the programmatic contract, the authoritative-tree rule and the boundaries) lives at
+    `.specify/shared/definitions/surface-interface-definitions.md` and MUST be referenced, not
+    restated. Enforcement is the read-only checker
+    `scripts/python/surface-interface-check.py`; a defect is named, never silently repaired.
+    This principle adds an interface obligation, not machinery: it MUST NOT justify a new
+    dispatch channel, a network surface, a second classification data file or a tracking
+    system.
 - Ensure the Governance section lists amendment procedure, versioning policy, and compliance
   review expectations.
 

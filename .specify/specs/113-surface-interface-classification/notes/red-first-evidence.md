@@ -32,9 +32,9 @@ The failing-test baseline name list, its capture flag and its name-level compari
 ### RF-04 — template guards vs the templates without the classification field (T006 → T022)
 
 - Command: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_surface_interface_contract.py -q -k "skills_template or create_skills_skeleton"`
-- Red output: _(pending)_
-- Exit status: _(pending)_
-- Green run: _(pending — T022)_
+- Red output @ 2026-11-28 (T014 foundational run, before T019): `FAILED ...::test_skills_template_requires_classification`, `FAILED ...::test_create_skills_skeleton_requires_classification` — `templates/skills-template.md` carried no `classification:` field and `create-skills` had no skeleton field or missing/invalid validation.
+- Exit status: **1** (2 failed, 24 passed at T014)
+- Green run: **T022** — both tests pass; reference `test-evidence/us1-green.txt` § 1.
 
 ## US3
 

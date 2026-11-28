@@ -59,6 +59,7 @@ DOUBLE_LANDING_WATCHLIST = (
     "Script Interface Contract (Declared, Zero-Side-Effect)",  # 089 T017: 7 -> 8
     "Re-Anchoring (不忘初心 · 温故而知新)",  # 090: 8 -> 9
     "AI-Generated Code Review Policy",  # 2026-11-12: 9 -> 10
+    "Surface Interface Classification (表面接口分类)",  # Feature 113: 10 -> 11
 )
 
 # C-8: numeral-agnostic matchers. `[IVXLC0-9]+` accepts roman or arabic; nothing pins a value.
@@ -73,20 +74,26 @@ LIVE_TITLE_RE = TEMPLATE_TITLE_RE
 # C-9: the pre-existing command-side entry that shares a substring with STR-006.
 CODE_SSOT_NAME = "Code as the Single Source of Truth"
 
-TEMPLATE_COUNT = 22     # stale-pin update (2026-11-12): 21 -> 22
+TEMPLATE_COUNT = 23     # stale-pin update (2026-11-28, Feature 113): 22 -> 23
+                        # (XXIII Surface Interface Classification)
+                        # previously (2026-11-12): 21 -> 22
                         # (XXII AI-Generated Code Review Policy)
                         # previously (2026-11-09, 090): 20 -> 21
                         # (XIX Efficient Test Execution; XX Script Interface Contract)
                         # previously 17 -> 18 (XVIII Self-Explanatory Structure (不言自明),
                         # 082 T016, 2026-11-05); 16 -> 17 (XVII Grounded Naming, 2026-10-27);
                         # 15 -> 16 (XVI Directory Governance, 067 T025)
-LIVE_COUNT = 23         # stale-pin update (2026-11-12): 22 -> 23
+LIVE_COUNT = 24         # stale-pin update (2026-11-28, Feature 113): 23 -> 24
+                        # (XXIV Surface Interface Classification)
+                        # previously (2026-11-12): 22 -> 23
                         # (XXIII AI-Generated Code Review Policy)
                         # previously (2026-11-09, 090): 21 -> 22
                         # (XX Efficient Test Execution; the live roster's numeral is its own)
                         # previously 18 -> 19 (XIX Self-Explanatory Structure, 082 T016)
                         # 17 -> 18 (XVIII Grounded Naming, 2026-10-27)
-COMMAND_COUNT = 15      # stale-pin update (2026-11-12): 14 -> 15
+COMMAND_COUNT = 16      # stale-pin update (2026-11-28, Feature 113): 15 -> 16
+                        # (Surface Interface Classification entry)
+                        # previously (2026-11-12): 14 -> 15
                         # (AI-Generated Code Review Policy entry)
                         # previously (2026-11-09, 090): 13 -> 14
                         # (Efficient Test Execution entry in the generator's MUST-include list)
