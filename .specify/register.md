@@ -278,3 +278,11 @@
 | REC-113-11 | stage-runner 的 pid/heartbeat/status 写入带 `run=`；watch 窗口在本宿主可退出 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F18） | open |
 | REC-113-12 | ARC 比较词汇增加「checker accept + claim pre-Implemented」情形 | `.specify/specs/113-surface-interface-classification/review.md` § 5.2（源 F20） | open |
 | REC-113-13 | `EXCEPTION_LIMBS` 单一派生定义 | `.specify/specs/113-surface-interface-classification/review.md` § 5.3（源 F19） | open |
+| REC-114-01 | implement 收尾硬门：对将被关闭的树运行 closure checker 并把 payload 落证据；`block` 禁止状态翻转与 IMPLEMENT-DONE（复发 REC-113-01） | `.specify/specs/114-driver-stability-hardening/review.md` § 5.4（源 F1, A1, I2） | open |
+| REC-114-02 | 红跑证据三件套（命令/退出码/失败计数与名单）成为一等记录；红先声明无记录即不成立 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.4（源 F2, A2） | open |
+| REC-114-03 | 评审区间两侧强制：派发载荷与 implement 记录/状态脊均携带 `REVIEW_BASE`/`REVIEW_HEAD`；缺一即 review U4 fail-closed | `.specify/specs/114-driver-stability-hardening/review.md` § 5.4（源 F3） | open |
+| REC-114-04 | 收尾写集与 review 的排序/冻结：closing 行、证据索引、post-merge 名单先提交，或在派发时冻结 review 输入快照 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.4（源 F4, F6） | open |
+| REC-114-05 | implement wrap-up 对账特性详情：Status Tracking 行、Key Changes、Implementation Notes 与注册表 Last Updated 单元格 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.2（源 F5, A7） | open |
+| REC-114-06 | `[green:]` 行与 Clause Coverage 表交叉校验（确定性检查器），不一致即验证错误 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.3（源 A5） | open |
+| REC-114-07 | 验证证据行点名比较基线文件的 repo-relative 路径（不止特性号） | `.specify/specs/114-driver-stability-hardening/review.md` § 5.1（源 A8） | open |
+| REC-114-08 | 启用 future-annotations lint 规则，守住 `requires-python >=3.8` 对测试套件为真 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.3（源 code important） | open |

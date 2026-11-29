@@ -5,7 +5,7 @@
 **Description**: 把 ai-harness 近期特性实现自省出的驱动级摩擦（合并树红逃逸、状态门漏账、评审区间错配、运行期记录污染树遍历、归属信封与宿主监听不一致）收敛为 sdd-loop-driver 的稳定性义务：合并后翻转前重测、U1 歧义 fail-closed、implement 完成含状态门、review 携带记录区间、提交按切片分组且混合提交具名、运行期根与处置、runner 信封补 `run=`、宿主窗口兜底。稳定优先：文档与证据义务为主，唯一脚本改动为信封缺陷修复，不改变阶段序列/哨兵/判定/退出码/分解/快车道语义，不新增存储或派发机制。
 **Status**: Implemented
 **Created**: 2026-11-29
-**Last Updated**: 2026-11-29
+**Last Updated**: 2026-11-30
 
 ## Overview
 
@@ -17,6 +17,7 @@ Stability posture: no change to the stage chain, sentinel literals, watcher verd
 
 ## Latest Review
 
+- **2026-11-30 — review stage (round 1)**: four segments + ARC. Process 1 P0 / 3 P1 / 2 P2 (P0 independently validated); artifact 12/12 expected set, 2 P0 / 2 P1 / 4 P2; implementation blocked (T009 closed without its `state-awareness.md` pointer; the status flip exceeds its evidence; 2 P1); code 34 changed / 6 judged / 28 legal skips / 0 gap, 0 `blocking`, 1 `important` (py38 annotation import — acknowledged, one-line fix), 1 `suggestion`, 1 `praise`, segment `not-evaluated`, capture skipped (framework hat). Smoke `12 passed` exit 0 (`test-evidence/review-smoke.txt`). ARC: `final_path` pass 2/2, checker `verdict=block` (`status-claims-implemented-but-blocked` — `verification.md` carries no smoke record); comparison **refused**. **`Implemented → Ready for Review` REFUSED** (`blocking-unresolved`); both carriers remain `Implemented`. Records: `review.md`, `code-review.md`; mid-review external writes disclosed as uncommitted scope (`test-evidence/introspection-coverage.md`, `test-evidence/postmerge-baseline-names.txt`, `tasks.md` T018 edit).
 - **2026-11-29 — implement stage**: 18 task rows closed. Reference obligations landed in `stage-prompts.md` (post-merge gate, U1 fail-closed, status-gate reading, review base/head, commit-grouping disclosure, baseline drift), `dispatch-recipes.md` (integration order + runtime-root backup placement), `watch-model.md` (host-timeout fallback); `stage-runner.sh` gains the optional `--run-id`/`SPECIFY_RUN_ID` envelope field. Red-first tests `test_attribution_envelope.py` and `test_driver_stability_process.py` (12 passed; 10-red state recorded). Closure checker `accept` (final_path 2/2, four conditions); affected selection 9 failed names, all frozen-baseline (zero new); mirror parity confirmed. Both carriers flipped `Planned → Implemented`.
 
 - **2026-11-29 — clarify stage (in-session, self-adjudicated)**: Feature 114 bound (Draft → Planned); six adjudications recorded in `requirements.md` § Clarifications (QA-1…QA-6): post-merge comparison reuses the existing `--names-out` name-level comparison and runs on the integration tree before the status flip; review base/head are carried from the implement record's baseline/closure fields; runtime root remains `.specify/.tmp/sdd-loop/` with merge backups moved under it and retention-owned disposal; `run=` is optional (old envelope accepted); host fallback is once-snapshot + host monitor with a recorded `effective_reason`; no watcher changes.
@@ -52,6 +53,7 @@ Not yet implemented.
 | 2026-11-29 | tasks | Planned | tasks.md landed — 18 rows, 18 clauses partitioned; validate-tasks PASS; pre-analyze tasks pass (0 err / 9 advisory); decomposition proceed (13 FR / 18 tasks) |
 | 2026-11-29 | checklist | Planned | checklists/stability-2026-11-29.md — 24 items, all pass; checker/gate readings recorded |
 | 2026-11-29 | plan | Planned | plan.md + 2 contracts (DP-01…DP-12, AE-01…AE-06) + data-model/research/quickstart/feature-ref; pre-analyze plan pass (0 err / 6 advisories); tension validator 0/0 |
+| 2026-11-30 | review | Implemented（Ready-for-Review refused） | four segments + ARC; ARC refused (`status-claims-implemented-but-blocked`: verification.md 缺 smoke 记录); both carriers stay Implemented; review.md / code-review.md |
 
 ## Related Specifications/Requirements
 

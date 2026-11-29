@@ -1,0 +1,43 @@
+{
+  "claimed_status": "Implemented",
+  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/features.md",
+  "completion_conditions": {
+    "every_final_path_pass": true,
+    "no_open_rows": true,
+    "smoke_record_pass": false,
+    "status_row_per_criterion": true
+  },
+  "final_path": {
+    "blocked": 0,
+    "deferred": 0,
+    "fail": 0,
+    "partial": 0,
+    "pass": 2,
+    "total": 2,
+    "unknown": 0
+  },
+  "flow_class": "execution",
+  "reasons": [
+    {
+      "code": "status-claims-implemented-but-blocked",
+      "target": ""
+    }
+  ],
+  "smoke": {
+    "command": "",
+    "evidence_exists": false,
+    "evidence_path": "",
+    "exit_code": "",
+    "present": false,
+    "records": 0
+  },
+  "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/specs/114-driver-stability-hardening",
+  "tasks": {
+    "closed": 18,
+    "deferred": 0,
+    "in_progress": 0,
+    "open": 0
+  },
+  "verdict": "block",
+  "waived": []
+}
