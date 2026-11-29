@@ -29,3 +29,13 @@ RS-004_joint_acceptance=pass — owner pointers verified by static assertions (a
 ## Regression
 
 Affected selection (driver skill structure, loop-state unit, workspace isolation, new tests): 9 failed names, all present in the frozen baseline (`test-evidence/affected-failed-names.txt`); new tests 12 passed (`test-evidence/green-new-tests.txt`).
+
+## Smoke record
+
+smoke_command=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_attribution_envelope.py tests/contract/test_driver_stability_process.py -q
+smoke_exit_code=0
+smoke_evidence_path=.specify/specs/114-driver-stability-hardening/test-evidence/review-smoke.txt
+
+## Red-first record
+
+The red state was reconstructed against the pre-change driver (commit `f06b23ac4` reverted in a scratch worktree of `b69a5d4e2`; tests kept): 10 failed / 2 passed, exit 1 — `test-evidence/red-first-reconstruction.txt`. The original red observation (same counts) was not persisted; this reconstruction is the recorded teeth check.

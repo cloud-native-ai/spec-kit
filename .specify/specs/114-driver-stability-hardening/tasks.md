@@ -96,4 +96,4 @@
 ## Phase 7: Polish & Cross-Cutting
 
 - [X] T017 [blockedBy: T011, T012, T013, T014, T015, T016] Mirror and regression: run `sync-mirrors.py` and re-run the affected contract tests plus the new suites through `scripts/bash/run-tests.sh`; compare failed names against the pre-change targeted baseline (zero new) (FR-011).
-- [ ] T018 [blockedBy: T017] Close the stage: update both status carriers to `Implemented` only after the closure checker accepts; write the stage evidence index; no push (FR-004, FR-011).
+- [X] T018 [blockedBy: T017] Close the stage: update both status carriers to `Implemented` only after the closure checker accepts; write the stage evidence index; no push (FR-004, FR-011).
