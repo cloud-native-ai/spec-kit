@@ -47,6 +47,8 @@ No change to the stage chain, sentinel literals, watcher verdicts/exit codes, re
 
 ## Status Tracking
 
+- **2026-11-29 — post-merge gate (U6)**: feature merged to master (--no-ff) and the branch deleted; the first live post-merge reading ran on the integration tree — 9 final failed names, **0 new** vs the pre-merge baseline (`test-evidence/postmerge-gate.md`). Feature status: Ready for Review.
+
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-11-29 | requirements | Draft → complete | validator 0/0; gate pass; evidence anchors recorded |
