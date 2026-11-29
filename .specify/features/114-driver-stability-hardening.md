@@ -47,6 +47,7 @@ Not yet implemented.
 |------|-------|--------|------|
 | 2026-11-29 | requirements | Draft → complete | validator 0/0; gate pass; evidence anchors recorded |
 | 2026-11-29 | clarify | Planned | Feature 114 bound; C-1…C-6 adjudicated |
+| 2026-11-29 | plan | Planned | plan.md + 2 contracts (DP-01…DP-12, AE-01…AE-06) + data-model/research/quickstart/feature-ref; pre-analyze plan pass (0 err / 6 advisories); tension validator 0/0 |
 
 ## Related Specifications/Requirements
 
