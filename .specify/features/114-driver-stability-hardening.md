@@ -3,7 +3,7 @@
 **Feature ID**: 114
 **Name**: Driver Stability Hardening（驱动流程稳定性加固）
 **Description**: 把 ai-harness 近期特性实现自省出的驱动级摩擦（合并树红逃逸、状态门漏账、评审区间错配、运行期记录污染树遍历、归属信封与宿主监听不一致）收敛为 sdd-loop-driver 的稳定性义务：合并后翻转前重测、U1 歧义 fail-closed、implement 完成含状态门、review 携带记录区间、提交按切片分组且混合提交具名、运行期根与处置、runner 信封补 `run=`、宿主窗口兜底。稳定优先：文档与证据义务为主，唯一脚本改动为信封缺陷修复，不改变阶段序列/哨兵/判定/退出码/分解/快车道语义，不新增存储或派发机制。
-**Status**: Implemented
+**Status**: Ready for Review
 **Created**: 2026-11-29
 **Last Updated**: 2026-11-30
 
@@ -17,6 +17,7 @@ Stability posture: no change to the stage chain, sentinel literals, watcher verd
 
 ## Latest Review
 
+- **2026-11-30 — review stage (round 2, re-review after repair)**: round-1 P0 A1/A2 and P1 I1/I2 verified closed against `a89d64114` (smoke triple in `verification.md`; red reconstruction 10 failed / 2 passed in `test-evidence/red-first-reconstruction.txt`; `state-awareness.md` reading pointer in both copies; stage evidence index + closure accept record committed with the T018 close; A3/A4 closed, A7 reconciled at this landing). Artifact segment 12/12 expected set, verdict `pass`; remaining P2 carried: tasks.md:59 partition vs tags (C-112), feature-ref.md:5 C-206 mapping, verification.md:18 baseline path unnamed. Implementation segment `pass` (range `072d04b3d..a89d64114`; smoke `12 passed` exit 0, `test-evidence/review2-smoke.txt`; no code changed since the implement commit). Code segment 65 changed / 7 judged / 58 legal skips / 0 gap; 0 `blocking`, 1 `important` (py38 annotation — acknowledged, one-line remedy scheduled), 1 `suggestion`, 1 `praise`; segment `not-evaluated`; capture skipped (framework hat). ARC: `final_path` pass 2/2, checker `verdict=accept`; comparison **agree**. **`Implemented → Ready for Review` ALLOWED** — four conditions hold; both carriers flipped. Records: `review.md` (round 1 archived as `review-r1.md`), `code-review.md` (round 1 archived as `code-review-20261129T181812Z.md`).
 - **2026-11-30 — review stage (round 1)**: four segments + ARC. Process 1 P0 / 3 P1 / 2 P2 (P0 independently validated); artifact 12/12 expected set, 2 P0 / 2 P1 / 4 P2; implementation blocked (T009 closed without its `state-awareness.md` pointer; the status flip exceeds its evidence; 2 P1); code 34 changed / 6 judged / 28 legal skips / 0 gap, 0 `blocking`, 1 `important` (py38 annotation import — acknowledged, one-line fix), 1 `suggestion`, 1 `praise`, segment `not-evaluated`, capture skipped (framework hat). Smoke `12 passed` exit 0 (`test-evidence/review-smoke.txt`). ARC: `final_path` pass 2/2, checker `verdict=block` (`status-claims-implemented-but-blocked` — `verification.md` carries no smoke record); comparison **refused**. **`Implemented → Ready for Review` REFUSED** (`blocking-unresolved`); both carriers remain `Implemented`. Records: `review.md`, `code-review.md`; mid-review external writes disclosed as uncommitted scope (`test-evidence/introspection-coverage.md`, `test-evidence/postmerge-baseline-names.txt`, `tasks.md` T018 edit).
 - **2026-11-29 — implement stage**: 18 task rows closed. Reference obligations landed in `stage-prompts.md` (post-merge gate, U1 fail-closed, status-gate reading, review base/head, commit-grouping disclosure, baseline drift), `dispatch-recipes.md` (integration order + runtime-root backup placement), `watch-model.md` (host-timeout fallback); `stage-runner.sh` gains the optional `--run-id`/`SPECIFY_RUN_ID` envelope field. Red-first tests `test_attribution_envelope.py` and `test_driver_stability_process.py` (12 passed; red state reconstructed against the pre-change driver: 10 failed / 2 passed, `test-evidence/red-first-reconstruction.txt`). Closure checker `accept` (final_path 2/2, four conditions); affected selection 9 failed names, all frozen-baseline (zero new); mirror parity confirmed. Both carriers flipped `Planned → Implemented`.
 
@@ -25,11 +26,11 @@ Stability posture: no change to the stage chain, sentinel literals, watcher verd
 
 ## Key Changes
 
-Pending plan and implement stages. Planned surfaces: driver references and stage briefs (post-merge re-measure, U1 fail-closed, status gate, review base carriage, commit-grouping disclosure, runtime roots, host fallback), `stage-runner.sh` `run=` field, one contract test for the envelope, and gitignore-template parity.
+Landed across `b69a5d4e2` (implementation) and `a89d64114` (review repair): driver references carry the eight stability obligations — `stage-prompts.md` (post-merge re-measure before the flip, U1 fail-closed, implement status gate, review base/head carriage, commit-grouping disclosure, baseline premise drift), `dispatch-recipes.md` (integration order, runtime-root backup placement), `watch-model.md` § 6 (host-timeout fallback), `state-awareness.md` (requested/effective/effective_reason reading pointer). `stage-runner.sh` appends the optional `run=` envelope field (`--run-id` / `SPECIFY_RUN_ID`), backward compatible with the old format. Two contract suites pin the behavior: `test_attribution_envelope.py` and `test_driver_stability_process.py` (12 passed; red reconstruction 10 failed / 2 passed). `.specify/.gitignore` and the gitignore template ignore the runtime root `.specify/.tmp/sdd-loop/`. Both driver copies are mirrored byte-for-byte.
 
 ## Implementation Notes
 
-Not yet implemented.
+No change to the stage chain, sentinel literals, watcher verdicts/exit codes, retry/stall handling, decomposition or fast-lane semantics; the only script change is the optional envelope field. Evidence lives under `.specify/specs/114-driver-stability-hardening/test-evidence/` (14 files): green run, red reconstruction, smoke runs (rounds 1–2), affected and post-merge failed-name sets, pre-change readings, closure accept payload, stage evidence index, and the introspection coverage table. The code segment's one `important` item (PEP 604 annotation without `from __future__ import annotations` at `tests/contract/test_attribution_envelope.py:23`) is acknowledged and its one-line remedy is scheduled with a dedicated repair.
 
 ## Future Evolution Suggestions
 
@@ -53,7 +54,9 @@ Not yet implemented.
 | 2026-11-29 | tasks | Planned | tasks.md landed — 18 rows, 18 clauses partitioned; validate-tasks PASS; pre-analyze tasks pass (0 err / 9 advisory); decomposition proceed (13 FR / 18 tasks) |
 | 2026-11-29 | checklist | Planned | checklists/stability-2026-11-29.md — 24 items, all pass; checker/gate readings recorded |
 | 2026-11-29 | plan | Planned | plan.md + 2 contracts (DP-01…DP-12, AE-01…AE-06) + data-model/research/quickstart/feature-ref; pre-analyze plan pass (0 err / 6 advisories); tension validator 0/0 |
+| 2026-11-30 | implement | Implemented | 18/18 rows closed; closure checker accept (final_path 2/2, four conditions); red-first reconstruction 10 failed / 2 passed; affected selection 9 failed names, all frozen-baseline |
 | 2026-11-30 | review | Implemented（Ready-for-Review refused） | four segments + ARC; ARC refused (`status-claims-implemented-but-blocked`: verification.md 缺 smoke 记录); both carriers stay Implemented; review.md / code-review.md |
+| 2026-11-30 | review (round 2) | Ready for Review | round-1 P0 A1/A2 + P1 I1/I2 closed by a89d64114; artifact 12/12, implementation pass, code 0 blocking; ARC accept (pass 2/2) — agree; remaining P2 carried (A5/A6/A8) |
 
 ## Related Specifications/Requirements
 
