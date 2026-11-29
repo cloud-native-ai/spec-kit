@@ -17,7 +17,7 @@ Stability posture: no change to the stage chain, sentinel literals, watcher verd
 
 ## Latest Review
 
-- **2026-11-29 — clarify stage (in-session, self-adjudicated)**: Feature 114 bound (Draft → Planned); six adjudications recorded in `requirements.md` § Clarifications (C-1…C-6): post-merge comparison reuses the existing `--names-out` name-level comparison and runs on the integration tree before the status flip; review base/head are carried from the implement record's baseline/closure fields; runtime root remains `.specify/.tmp/sdd-loop/` with merge backups moved under it and retention-owned disposal; `run=` is optional (old envelope accepted); host fallback is once-snapshot + host monitor with a recorded `effective_reason`; no watcher changes.
+- **2026-11-29 — clarify stage (in-session, self-adjudicated)**: Feature 114 bound (Draft → Planned); six adjudications recorded in `requirements.md` § Clarifications (QA-1…QA-6): post-merge comparison reuses the existing `--names-out` name-level comparison and runs on the integration tree before the status flip; review base/head are carried from the implement record's baseline/closure fields; runtime root remains `.specify/.tmp/sdd-loop/` with merge backups moved under it and retention-owned disposal; `run=` is optional (old envelope accepted); host fallback is once-snapshot + host monitor with a recorded `effective_reason`; no watcher changes.
 - **2026-11-29 — requirements stage**: `requirements.md` authored (13 FR / 7 SC / 4 stories); evidence anchors table cites ai-harness review sections and the 113 run; validator `status: ok` (0 error / 0 warning; 189 lines / 20 definition rows / 3 shared strings); `pre-analyze-check --stage requirements` `pass` (0 errors, 0 advisories); requirements checklist landed. Evidence: `.specify/specs/114-driver-stability-hardening/test-evidence/requirements-validator.txt`.
 
 ## Key Changes
@@ -46,7 +46,9 @@ Not yet implemented.
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-11-29 | requirements | Draft → complete | validator 0/0; gate pass; evidence anchors recorded |
-| 2026-11-29 | clarify | Planned | Feature 114 bound; C-1…C-6 adjudicated |
+| 2026-11-29 | clarify | Planned | Feature 114 bound; QA-1…QA-6 adjudicated |
+| 2026-11-29 | tasks | Planned | tasks.md landed — 18 rows, 18 clauses partitioned; validate-tasks PASS; pre-analyze tasks pass (0 err / 9 advisory); decomposition proceed (13 FR / 18 tasks) |
+| 2026-11-29 | checklist | Planned | checklists/stability-2026-11-29.md — 24 items, all pass; checker/gate readings recorded |
 | 2026-11-29 | plan | Planned | plan.md + 2 contracts (DP-01…DP-12, AE-01…AE-06) + data-model/research/quickstart/feature-ref; pre-analyze plan pass (0 err / 6 advisories); tension validator 0/0 |
 
 ## Related Specifications/Requirements

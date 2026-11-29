@@ -181,12 +181,12 @@ implement 阶段的完成条件包含 `Planned → Implemented` 在两载体落�
 
 ### Session 2026-11-29（clarify；自裁决，无提问）
 
-- Q: 合并后重测用什么比较？ → A: 复用测试预算 owner 既有的 `--names-out` 名称级比较（baseline/final），在**集成树**执行，先于状态翻转；结果写入集成记录与 U6 报告（C-1）。
-- Q: review 的 base/head 从哪来？ → A: 从 implement 记录的 E2 baseline 行与 closure 行字段携带（baseline commit / final commit）；记录缺失时按 code-review 既有 fail-closed 解析并记录，不猜（C-2）。
-- Q: 运行期根与合并备份落哪？ → A: 保持 `.specify/.tmp/sdd-loop/` 为受忽略根；合并备份迁入其下，处置走保留纪律；模板与安装副本的 `.gitignore` 同批更新（C-3）。
-- Q: `run=` 如何传入且如何兼容？ → A: `stage-runner.sh` 接受显式参数或环境变量；缺省时不写该字段，旧格式与既有 watcher 测试不变（C-4）。
-- Q: 宿主窗口超时的兜底是否改 watcher？ → A: 不改 watcher 判定/退出码；驱动改用 once 快照 + 宿主 monitor，并在状态脊记录 `requested/effective/effective_reason`（C-5）。
-- Q: 状态门与提交分组由谁执行？ → A: 状态门归 `shared/workflow/acceptance-hardening.md`、提交分组归 `shared/workflow/artifact-commit-step.md`；驱动只读取/披露，不另立规则（C-6）。
+- Q: 合并后重测用什么比较？ → A: 复用测试预算 owner 既有的 `--names-out` 名称级比较（baseline/final），在**集成树**执行，先于状态翻转；结果写入集成记录与 U6 报告（QA-1）。
+- Q: review 的 base/head 从哪来？ → A: 从 implement 记录的 E2 baseline 行与 closure 行字段携带（baseline commit / final commit）；记录缺失时按 code-review 既有 fail-closed 解析并记录，不猜（QA-2）。
+- Q: 运行期根与合并备份落哪？ → A: 保持 `.specify/.tmp/sdd-loop/` 为受忽略根；合并备份迁入其下，处置走保留纪律；模板与安装副本的 `.gitignore` 同批更新（QA-3）。
+- Q: `run=` 如何传入且如何兼容？ → A: `stage-runner.sh` 接受显式参数或环境变量；缺省时不写该字段，旧格式与既有 watcher 测试不变（QA-4）。
+- Q: 宿主窗口超时的兜底是否改 watcher？ → A: 不改 watcher 判定/退出码；驱动改用 once 快照 + 宿主 monitor，并在状态脊记录 `requested/effective/effective_reason`（QA-5）。
+- Q: 状态门与提交分组由谁执行？ → A: 状态门归 `shared/workflow/acceptance-hardening.md`、提交分组归 `shared/workflow/artifact-commit-step.md`；驱动只读取/披露，不另立规则（QA-6）。
 
 ## Out of Scope
 
