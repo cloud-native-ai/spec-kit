@@ -3,7 +3,7 @@
 **Feature ID**: 114
 **Name**: Driver Stability Hardening（驱动流程稳定性加固）
 **Description**: 把 ai-harness 近期特性实现自省出的驱动级摩擦（合并树红逃逸、状态门漏账、评审区间错配、运行期记录污染树遍历、归属信封与宿主监听不一致）收敛为 sdd-loop-driver 的稳定性义务：合并后翻转前重测、U1 歧义 fail-closed、implement 完成含状态门、review 携带记录区间、提交按切片分组且混合提交具名、运行期根与处置、runner 信封补 `run=`、宿主窗口兜底。稳定优先：文档与证据义务为主，唯一脚本改动为信封缺陷修复，不改变阶段序列/哨兵/判定/退出码/分解/快车道语义，不新增存储或派发机制。
-**Status**: Planned
+**Status**: Implemented
 **Created**: 2026-11-29
 **Last Updated**: 2026-11-29
 
@@ -16,6 +16,8 @@ Scope: driver-owned references (`skills/external/sdd-loop-driver/references/stag
 Stability posture: no change to the stage chain, sentinel literals, watcher verdicts/exit codes, retry/stall handling, decomposition or fast-lane semantics, or test-budget slots. No new store, registry, scheduler or dispatch mechanism.
 
 ## Latest Review
+
+- **2026-11-29 — implement stage**: 18 task rows closed. Reference obligations landed in `stage-prompts.md` (post-merge gate, U1 fail-closed, status-gate reading, review base/head, commit-grouping disclosure, baseline drift), `dispatch-recipes.md` (integration order + runtime-root backup placement), `watch-model.md` (host-timeout fallback); `stage-runner.sh` gains the optional `--run-id`/`SPECIFY_RUN_ID` envelope field. Red-first tests `test_attribution_envelope.py` and `test_driver_stability_process.py` (12 passed; 10-red state recorded). Closure checker `accept` (final_path 2/2, four conditions); affected selection 9 failed names, all frozen-baseline (zero new); mirror parity confirmed. Both carriers flipped `Planned → Implemented`.
 
 - **2026-11-29 — clarify stage (in-session, self-adjudicated)**: Feature 114 bound (Draft → Planned); six adjudications recorded in `requirements.md` § Clarifications (QA-1…QA-6): post-merge comparison reuses the existing `--names-out` name-level comparison and runs on the integration tree before the status flip; review base/head are carried from the implement record's baseline/closure fields; runtime root remains `.specify/.tmp/sdd-loop/` with merge backups moved under it and retention-owned disposal; `run=` is optional (old envelope accepted); host fallback is once-snapshot + host monitor with a recorded `effective_reason`; no watcher changes.
 - **2026-11-29 — requirements stage**: `requirements.md` authored (13 FR / 7 SC / 4 stories); evidence anchors table cites ai-harness review sections and the 113 run; validator `status: ok` (0 error / 0 warning; 189 lines / 20 definition rows / 3 shared strings); `pre-analyze-check --stage requirements` `pass` (0 errors, 0 advisories); requirements checklist landed. Evidence: `.specify/specs/114-driver-stability-hardening/test-evidence/requirements-validator.txt`.

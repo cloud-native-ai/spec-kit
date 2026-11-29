@@ -20,6 +20,7 @@
 - 证据目录：EVIDENCE_DIR=<spec-dir>/test-evidence
 - 状态脊写入模式：SPINE_WRITE_MODE=direct|transport
 - 本线类别（四元组；每次阶段派发前重新解析本线 requirements.md 的声明行）：flow_class=<值>；source=<declaration|default>；marker=<默认标记或空>；error=<owner-unavailable|->
+- 评审区间（仅 review 阶段；取自 implement 记录）：REVIEW_BASE=<sha>；REVIEW_HEAD=<sha>
 ```
 
 **类别四元组的派发纪律**（owner：`contracts/driver-integration.md` C-001…C-003；本段只规定派发什么，不复制类别判据）：
@@ -35,6 +36,7 @@
 ```text
 - 直接执行不要确认；访谈式问题自行裁决并记录假设（假设记录位置：spec 文件的 Assumptions 节或提交说明）。
 - 只提交本特性产物。
+- 交付提交按故事/任务切片分组；混合提交 MUST 在 wrap-up 具名披露提交哈希、涉及切片与理由（owner：`shared/workflow/artifact-commit-step.md`）。
 - 仓库既有脏文件不提交不还原。
 - 不要 push（除非明确授权）——远程推送属破坏性操作。
 - 只推进当前阶段；下一阶段由主代理派发，不要自行越阶段。
@@ -86,6 +88,8 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 2. **产物核验（充分条件之一）**：`git log` 出现该阶段的新增提交；该阶段的 spec 产物文件存在（requirements 阶段 → requirements.md；plan 阶段 → plan.md；tasks 阶段 → tasks.md；checklist 阶段 → checklists/ 目录新增清单文件；analyze 阶段 → findings 报告正文输出于本次阶段日志——只读命令不产新提交，哨兵 + 报告正文即产物，git log 新增提交对该阶段不作要求；implement 阶段 → 代码提交与测试；review 阶段 → review 产物）。
 3. **纪律合规抽查（充分条件之二）**：第②段的执行要求未被违反——脏文件未被提交/还原、无未授权 push、假设已记录。
 4. **Wrap-up 记账核验（记账条件）**：按该阶段的命令身份（`/speckit.<stage>`）或对应技能身份（`skill:<name>`），在 `session/` 找到 run-determination 记录、在 `feedback/` 找到对应 feedback 条目（引擎返回 `simple-unit` 或 `duplicate` 的跳过同样计入满足）；有特性上下文（spec 目录存在）时，该条目 MUST 带 `--feature` 且与当前 requirement key 一致。阶段输出 `WRAPUP-DEFERRED` 时，驱动者 MUST 在放行前亲自补跑三步（命令取自该阶段命令或技能的 Wrap-up），并把结果指针写入状态脊的 `wrapup` 字段；未补跑即判 INCOMPLETE。
+
+**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成并点名载体与当前值。review 的 U4 MUST 读取 review 记录中的评审区间，并与 implement 记录携带的 `REVIEW_BASE`/`REVIEW_HEAD` 比对；不一致即判未完成。
 
 **表达类的四项增补校验（全部 blocking）**：类别只改变两件事——用哪套算子证明同一不变量、预算槽位里装什么。MUST NOT 因类别改变阶段序列、哨兵字面量、watcher 判定与退出码、卡死处置、快车道判据或 analyze / review 的调用率（两者保持 100%）。表达类特性线的 U4 在既有四条件之外 MUST 全部通过以下四项，任一项不成立即判未完成：
 
@@ -168,7 +172,8 @@ TEST BUDGET: before the first task, run exactly one full suite:
 Write the E2 baseline row into the state-spine fence at STATE_SPINE_PATH
 (seq=1, slot=baseline, stage=implement, selection_basis=full-suite, command,
 rc, passed/failed, failed_names_path, evidence_ptr; merge_source/merged_at=na
-when written directly). 禁止第二次全量（Do not run a second full suite in
+when written directly); record one 前提漂移 reading in the evidence header
+(captured referent SHA vs the task-row premise SHA). 禁止第二次全量（Do not run a second full suite in
 implement); any additional full run is forbidden unless it is recorded as
 out-of-slot-exception with a reason and evidence. Intermediate verification uses the targeted set
 targeted-set-v1 (efficiency-model §2.3) and leaves an E3 stage-status row in

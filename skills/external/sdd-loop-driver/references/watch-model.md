@@ -122,6 +122,8 @@
 
 ## 6. 宿主适配（Host Adapters）
 
+**宿主工具超时兜底（114）**：当宿主把有界窗口调用移到后台、或工具超时小于 `window + deadline-grace` 时，驱动 MUST 改用 `--once` 快照 + 宿主 monitor 作为受支持兜底，并在状态脊记录 `requested/effective/effective_reason`（`host-tool-timeout` 或 serial-reason 词表值）；本兜底 MUST NOT 改变 watcher 的终止判定与退出码。
+
 | 宿主能力 | 合法等待形态 | 说明 |
 |----------|--------------|------|
 | 有可调超时的阻塞 shell 工具（Qoder CLI / Claude Code 等） | 一次调用跑 `watch-target.sh --window N`，工具超时设为 N+30s | 缺省形态；调用期间零 token |

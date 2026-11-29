@@ -56,7 +56,7 @@ stage-runner.sh — run one stage CLI with raw stream evidence and a live log
 Usage:
   stage-runner.sh --cli PATH --cli-args "ARGS" --project-dir DIR \
                   --prompt-file FILE --sentinel STAGE-DONE --line LINE \
-                  --stage STAGE --state-dir DIR [--mode auto|stream|buffered] \
+                  --stage STAGE --state-dir DIR [--run-id ID] [--mode auto|stream|buffered] \
                   [--detached yes|no]
 
 Writes pid-<line>-<stage>, status-<line>-<stage>, log-<line>-<stage>.log,
@@ -66,6 +66,8 @@ timestamp sidecar raw-<line>-<stage>.ts.jsonl.
 
 status fields: exit, at, sentinel, progress=stream|buffered|degraded,
 detached=yes|no. --detached no also writes unprotected=true and a reason.
+When --run-id (or SPECIFY_RUN_ID) is supplied, pid/status/heartbeat lines gain
+run=<id> for watcher ownership; without it the old format is unchanged.
 
 Exit code equals the CLI exit code. The runner does NOT detach itself; launch
 it under nohup with stdin </dev/null and output redirection (dispatch recipe).
@@ -100,7 +102,7 @@ _sig_answers() {
             -h|--help) [ -n "$_sig_want" ] || _sig_want=help ;;
             --version) [ -n "$_sig_want" ] || _sig_want=version ;;
             -*)
-                case " --cli --cli-args --detached --line --mode --project-dir --prompt-file --sentinel --stage --state-dir " in
+                case " --cli --cli-args --detached --line --mode --project-dir --prompt-file --sentinel --run-id --stage --state-dir " in
                     *" $_sig_tok "*) _sig_skip=1 ;;
                     *)
                         if [ -z "" ]; then
@@ -133,7 +135,7 @@ stage-runner.sh — run one stage CLI with raw stream evidence and a live log
 Usage:
   stage-runner.sh --cli PATH --cli-args "ARGS" --project-dir DIR \
                   --prompt-file FILE --sentinel STAGE-DONE --line LINE \
-                  --stage STAGE --state-dir DIR [--mode auto|stream|buffered] \
+                  --stage STAGE --state-dir DIR [--run-id ID] [--mode auto|stream|buffered] \
                   [--detached yes|no]
 
 Writes pid-<line>-<stage>, status-<line>-<stage>, log-<line>-<stage>.log,
@@ -143,6 +145,8 @@ timestamp sidecar raw-<line>-<stage>.ts.jsonl.
 
 status fields: exit, at, sentinel, progress=stream|buffered|degraded,
 detached=yes|no. --detached no also writes unprotected=true and a reason.
+When --run-id (or SPECIFY_RUN_ID) is supplied, pid/status/heartbeat lines gain
+run=<id> for watcher ownership; without it the old format is unchanged.
 
 Exit code equals the CLI exit code. The runner does NOT detach itself; launch
 it under nohup with stdin </dev/null and output redirection (dispatch recipe).
@@ -163,6 +167,7 @@ SENTINEL=""
 LINE="line"
 STAGE="stage"
 STATE_DIR=""
+RUN_ID="${SPECIFY_RUN_ID:-}"
 MODE="auto"
 DETACHED="yes"
 
@@ -176,6 +181,7 @@ while [ "$#" -gt 0 ]; do
     --line) [ "$#" -ge 2 ] || die_usage "--line needs a value"; LINE="$2"; shift 2 ;;
     --stage) [ "$#" -ge 2 ] || die_usage "--stage needs a value"; STAGE="$2"; shift 2 ;;
     --state-dir) [ "$#" -ge 2 ] || die_usage "--state-dir needs a value"; STATE_DIR="$2"; shift 2 ;;
+    --run-id) [ "$#" -ge 2 ] || die_usage "--run-id needs a value"; RUN_ID="$2"; shift 2 ;;
     --mode) [ "$#" -ge 2 ] || die_usage "--mode needs a value"; MODE="$2"; shift 2 ;;
     --detached) [ "$#" -ge 2 ] || die_usage "--detached needs a value"; DETACHED="$2"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
@@ -227,11 +233,13 @@ else
   start_token=$(ps -p "$runner_pid" -o lstart= 2>/dev/null | tr '\n' ' ' \
     | tr -s '[:space:]' ' ' | sed 's/^ //; s/ $//')
 fi
-atomic_write "$pidf" "pid=$runner_pid start=$start_token at=$(now_epoch) line=$LINE stage=$STAGE event=pid"
-atomic_write "$hb" "at=$(now_epoch) line=$LINE stage=$STAGE event=heartbeat"
+run_field=""
+[ -n "$RUN_ID" ] && run_field=" run=$RUN_ID"
+atomic_write "$pidf" "pid=$runner_pid start=$start_token at=$(now_epoch) line=$LINE stage=$STAGE event=pid$run_field"
+atomic_write "$hb" "at=$(now_epoch) line=$LINE stage=$STAGE event=heartbeat$run_field"
 
 ( while kill -0 "$runner_pid" 2>/dev/null; do
-    atomic_write "$hb" "at=$(now_epoch) line=$LINE stage=$STAGE event=heartbeat"
+    atomic_write "$hb" "at=$(now_epoch) line=$LINE stage=$STAGE event=heartbeat$run_field"
     sleep 30
   done ) >/dev/null 2>&1 &
 hb_pid=$!
@@ -389,6 +397,6 @@ if [ "$DETACHED" = "no" ]; then
 fi
 reason_field=""
 [ -n "$reason" ] && reason_field=" reason=$reason"
-atomic_write "$statusf" "exit=$rc at=$(now_epoch) sentinel=$sent line=$LINE stage=$STAGE event=status progress=$progress$reason_field detached=$DETACHED$unprotected"
+atomic_write "$statusf" "exit=$rc at=$(now_epoch) sentinel=$sent line=$LINE stage=$STAGE event=status progress=$progress$reason_field detached=$DETACHED$unprotected$run_field"
 
 exit "$rc"
