@@ -13,6 +13,7 @@
 派发前探测目标项目当前所处 SDD 阶段，未声明阶段时**必须探测、禁止猜测**。命令形态（三信号：分支名 / 近期提交 / specs 目录）见 `.specify/shared/workflow/external-dispatch-recipes.md` § Recipe 1——本配方坍缩为引用。
 
 两条本技能纪律保留：三信号与终态权威文档路径一起判定续跑阶段，判定结果写入该线状态脊；必须覆盖收尾场景——review 已完成、只剩合并时直接进入收尾配方（Recipe 4）。
+- **唯一 spec 目录（114）**：断点探测 MUST 以唯一 spec 目录为准；零个或多个候选时 MUST 具名停线并列出候选，MUST NOT 择一。
 
 ## 本地原生拓扑（默认：入口未给 host+path）
 
@@ -179,6 +180,7 @@ ssh -o BatchMode=yes <alias> \
 - **两槽位测试预算时序（owner: efficiency-model §2）**：implement 派发前先把 `baseline` E2 行写入 `$STATE_SPINE`（`run-tests.sh --names-out` 全量、名称级失败名单），implement 内不再运行第二次全量。中间阶段与 review 只跑 `targeted-set-v1` 定向集并把 E3 `stage-status` 行写入 `EVIDENCE_DIR`。`review` 通过之后、合并之前由驱动执行 `closure`：全量 `--names-out` + `comm -13` 名称级比较，追加到**同一状态脊**并审计：
   `python3 <skill-dir>/scripts/audit-test-budget.py --spine "$STATE_SPINE" --spec-dir <spec-dir> --stage-check closure`；
   收口摘要必须含 `baseline:1 closure:1`、`stages=N complete=N`。槽外全量只能以 `out-of-slot-exception` 记录原因与证据；收口修复重跑记 `in-slot-rerun`（不另开槽）；收口修复重入携带 `baseline_slot=skip(closure-repair)`。远端 `spine_write_mode=transport` 时，执行侧只写 `<spec-dir>/test-evidence/implement.jsonl` 传输行，驱动在 closure 前按 TB-03 合并进状态脊并记 `merge_source`/`merged_at`。
+- **合并后门（post-merge gate，114）**：合并回主干后、状态翻转或线完成记录之前，驱动 MUST 在集成树再重测一次 `--names-out` 名称级比较（`comm -13`），把命令、两路径与结论写入集成记录与 U6 报告；出现新增失败名即把线标 `blocked`，MUST NOT 翻转状态或标记完成。
 - **Plan 只小修约束（owner: efficiency-model §3）**：`plan` U4 通过时在状态脊登记 `plan_constraint=active`、`activated_at`、`plan_commit` 与 `approved_baseline_commit`（初始 = `plan_commit`），下游四阶段提示词携带只小修块。每个下游阶段 U4 先跑 `audit-plan-changes.py --repo --base <stage-base> --head HEAD --plan-owned … --declarations <file>`，按最终 diff 把触碰分类为 `minor`/`substantive`/`undeclared`；`undeclared` 或 `substantive` 先判门失败，再按 (a) 完整 plan 重审 + 一次 U4 复验、或 (b) 四要素上送分流。`requirements.md` 在门内变更时，在下一个依赖基线的 U4 前写 E4 `rebaseline_events[]` 并更新最新 `approved_baseline_commit`；未提交/不可定位不得 re-anchor，受影响改动按 (b)。**重入**：从状态脊恢复 `active`/`activated_at` 后再派发，不得依赖会话记忆。
 - **质量门编排（checklist / analyze 两门位于 tasks 与 implement 之间）**：
   - **checklist 门**：产物 = `REQUIREMENTS_DIR/checklists/` 新增清单文件；清单项的满足判定不在本门裁决——由 implement 阶段的 checklist 豁免门接管（子代理按 G5 默认纪律自行裁决，waiver 记录进 waivers.md）。
@@ -194,6 +196,7 @@ ssh -o BatchMode=yes <alias> \
   3. 机器状态打点（索引器/构建器对内容库的批量标记，抽样 diff 确认为状态字段而非内容改动）→ 归档提交（`chore(index): …`，注明运行来源与时间）；
   4. 构建缓存/派生产物 → 追加 `.gitignore` 并提交忽略规则；
   5. 他线隔离项（并发隔离声明列出的路径）→ 保留不动，逐项登记进收尾汇总。
+  合并备份（`*.pre-*` 或等价副本）落在受忽略的运行时根 `.specify/.tmp/sdd-loop/` 下并走保留纪律，不进入工作树（规范力归契约 C-108，不在参考文里重复 MUST）。
   判定：分类提交后 `git status --porcelain` 为空（或仅剩第 5 类），工作树归零才进入合并；实测定级示例见 2026-10-15 xuanji-doc 归档（5416 索引打点 + 11 运行记录 + 9 框架刷新 + 1 gitignore，四提交归零）。
 - **逐线强制与时序（实测教训 2026-10-15 xuanji-robot 漏扫）**：多线并行时归档清扫**逐线各执行一遍**——驱动者不得因「一条线已扫」而推断全线干净；时序固定为「末阶段提交完成 → 归档清扫（含清扫产生的归档提交）→ 合并 → 推送 → 该线状态脊记录归零判定」；收尾汇总**每线必须携带工作树归档判定字段**（归零 / 残留 N 项+分类），缺该字段的线视为未收束——用清单字段强制可见，不依赖驱动者记忆。
 - 全部线收束后向用户出**收尾汇总**：逐线终态阶段、合并结果、**工作树归档判定（归零 / 残留 N 项+分类）**、遗留异常与证据指针。

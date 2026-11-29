@@ -28,6 +28,8 @@
 
 聚合器消费五类证据源：状态脊、Line Registry、四件套（`pid-*` / `status-*` / `log-*.log` / `heartbeat-*.log`）、watchbeat 标记（`watchbeat-*`）与阶段产物 + git 提交。
 
+**监听读数（114）**：`requested` / `effective` / `effective_reason`；`effective_reason` 取值含 `host-tool-timeout`（owner：`references/watch-model.md` §6）。
+
 **四件套信封**：空格分隔的 `key=value`（首见优先，镜像 `watch-target.sh` 的读法）。阈值 `start-grace` / `deadline-grace` / `heartbeat-max-age` 的缺省值 owner 是 `scripts/watch-target.sh --help` 的 `Defaults:` 行，本引擎不内置第二套数字；发现失败时 `thresholds.value_state=unknown`，依赖该阈值的判定不触发。`retry_limit` 缺省值 owner 是 `references/stage-prompts.md` § Stall Handling。
 
 **证据源 vs 必需输入**：证据源不可读 → 记 `status=missing`、值用 `null`，仍以退出码 `0` 完成求值；必需输入（`--line-id`、显式 `--probe` 文件）缺失 / 不可解析 → 退出码 `2`，不进入求值。

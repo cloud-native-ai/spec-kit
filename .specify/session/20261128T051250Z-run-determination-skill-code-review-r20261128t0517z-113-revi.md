@@ -21,7 +21,7 @@ skill:code-review run=r20261128T0517Z-113-review token=not_evaluated elapsed=imp
   "feature": "113-surface-interface-classification",
   "feature_id": "113",
   "determined_at": "2026-11-28T05:12:50Z",
-  "settled_at": null,
+  "settled_at": "2026-11-29T18:12:30Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -93,7 +93,7 @@ skill:code-review run=r20261128T0517Z-113-review token=not_evaluated elapsed=imp
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "false",
@@ -160,8 +160,8 @@ skill:code-review run=r20261128T0517Z-113-review token=not_evaluated elapsed=imp
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -181,7 +181,7 @@ skill:code-review run=r20261128T0517Z-113-review token=not_evaluated elapsed=imp
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
