@@ -21,7 +21,7 @@ skill:review-feature-quality run=r20261129T180300Z-114a token=not_evaluated elap
   "feature": "114-driver-stability-hardening",
   "feature_id": "114",
   "determined_at": "2026-11-29T18:12:30Z",
-  "settled_at": null,
+  "settled_at": "2026-11-29T18:21:29Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -93,7 +93,7 @@ skill:review-feature-quality run=r20261129T180300Z-114a token=not_evaluated elap
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "false",
@@ -184,8 +184,8 @@ skill:review-feature-quality run=r20261129T180300Z-114a token=not_evaluated elap
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -210,7 +210,7 @@ skill:review-feature-quality run=r20261129T180300Z-114a token=not_evaluated elap
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
