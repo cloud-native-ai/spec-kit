@@ -97,6 +97,11 @@
 baseline_commit=[GIT_SHA_AT_RUN_START]
 baseline_date=[YYYY-MM-DD]
 baseline_branch=[BRANCH_NAME]
+# Entry-baseline capture (pointer: skills/internal/implement-feature/SKILL.md Step 0): record
+# the tree's cleanliness BEFORE the first task — `clean` means `git status --porcelain` was
+# empty at capture time; a missing capture or `dirty` is a named first-capture failure for
+# the declared-branch reading, never a zero-branch result.
+baseline_tree_clean=[clean|dirty]
 
 # Free-form baseline counters used to evaluate SCs. One per line.
 # Example:
@@ -168,6 +173,16 @@ SC-001_note=[ONE-LINE_HUMAN_NOTE]
 # SC-002_deferred_reason=[REQUIRED_WHEN_status=deferred]
 
 # (Repeat for every SC declared in requirements.md.)
+
+# -- Declared-branch traceability reading --
+# Pointer only: the obligation (capture, re-derivation, escalation and gate semantics) is
+# declared once in `skills/internal/implement-feature/SKILL.md` (Step 0 / Step 8); the slot
+# vocabulary below is owned by the feature's data-model DM-006 and is not restated here. A
+# reader judges the reading without opening the inventory.
+
+declared_branch_counts=[declared=N traced=N untraceable=N | not-evaluated (<named cause>)]
+declared_branch_untraceable=[none | <id>@<path>:<line> (<reason>[, anchors: <token>...])]
+declared_branch_inventory=[REPO_RELATIVE_INVENTORY_PATH | none]
 
 # -- Joint acceptance (one row per `in-scope` runtime-stack row in requirements.md) --
 # A `runtime-dependency-not-owned: RS-NNN` finding is refused only when the runtime-stack row is named

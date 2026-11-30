@@ -1,0 +1,275 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_declared_branch_check.py tests/contract/test_declared_branch_traceability.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+____________________ test_step0_capture_and_step8_rederive _____________________
+[gw7] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_step0_capture_and_step8_rederive():
+        text = _skill_text()
+        step0 = _step(text, 0)
+>       assert "baseline_commit" in step0, (
+            "Step 0 MUST capture `baseline_commit` into the run's verification.md before the "
+            "first task (C-201)"
+        )
+E       AssertionError: Step 0 MUST capture `baseline_commit` into the run's verification.md before the first task (C-201)
+E       assert 'baseline_commit' in '### Step 0 — Baseline pre-flight (re-capture frozen values)\n\nBefore any other workflow step, re-capture every froze...lasses. A missing baseline file is handled as a first capture with its\nprovenance recorded — never as zero drift.\n\n'
+
+tests/contract/test_declared_branch_traceability.py:144: AssertionError
+____________________ test_reading_slots_and_gate_semantics _____________________
+[gw8] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_reading_slots_and_gate_semantics():
+        template = _template_text()
+        baseline_at = template.find("# -- Baseline (recorded once")
+        assert baseline_at != -1, "the template's Baseline marker is missing"
+        results_at = template.find("# -- /speckit.implement results --")
+        baseline_section = template[baseline_at:results_at]
+>       assert "baseline_tree_clean=[clean|dirty]" in baseline_section, (
+            "the Baseline section MUST carry the `baseline_tree_clean=[clean|dirty]` slot (T011)"
+        )
+E       AssertionError: the Baseline section MUST carry the `baseline_tree_clean=[clean|dirty]` slot (T011)
+E       assert 'baseline_tree_clean=[clean|dirty]' in '# -- Baseline (recorded once, BEFORE any /speckit.implement work changes the tree) --\n\nbaseline_commit=[GIT_SHA_AT_...vice_count=0\n# baseline_user_directive_count=18\nbaseline_[METRIC_KEY_1]=[VALUE]\nbaseline_[METRIC_KEY_2]=[VALUE]\n\n'
+
+tests/contract/test_declared_branch_traceability.py:184: AssertionError
+_________________________ test_allowed_set_drift_guard _________________________
+[gw9] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_allowed_set_drift_guard():
+        for source, expected_mirror in MIRRORED_SOURCES.items():
+>           assert (ROOT / source).is_file(), "the edited source %s is missing" % source
+E           AssertionError: the edited source scripts/python/declared-branch-check.py is missing
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability') / 'scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_traceability.py:229: AssertionError
+_______________ test_owner_single_declaration_and_mirror_parity ________________
+[gw11] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_single_declaration_and_mirror_parity():
+        skill = _skill_text()
+>       assert skill.count(READING_MARKER) == 1, (
+            "the reading obligation MUST be declared exactly once in the owner skill, found %d "
+            "occurrence(s) of %r (C-306/SC-007)" % (skill.count(READING_MARKER), READING_MARKER)
+        )
+E       AssertionError: the reading obligation MUST be declared exactly once in the owner skill, found 0 occurrence(s) of 'Declared-branch traceability reading' (C-306/SC-007)
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x561f8baa9fb0>('Declared-branch traceability reading')
+E        +    where <built-in method count of str object at 0x561f8baa9fb0> = '---\nname: implement-feature\ndescription: Execute the current feature\'s implementation end to end — verify project ...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'.count
+
+tests/contract/test_declared_branch_traceability.py:319: AssertionError
+____________________ test_existing_gate_literals_preserved _____________________
+[gw10] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_existing_gate_literals_preserved():
+        skill = _skill_text()
+        for literal in EXISTING_SKILL_LITERALS:
+            assert literal in skill, (
+                "the existing gate literal %r was removed or rewritten — new readings must be "
+                "additive only (C-304(c)/C-308)" % literal
+            )
+    
+>       assert skill.count(READING_MARKER) == 1, (
+            "the structural invariant `the reading marker appears exactly once in the owner "
+            "skill` MUST hold (C-304(c)); found %d occurrence(s)" % skill.count(READING_MARKER)
+        )
+E       AssertionError: the structural invariant `the reading marker appears exactly once in the owner skill` MUST hold (C-304(c)); found 0 occurrence(s)
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x556dd1e0dfe0>('Declared-branch traceability reading')
+E        +    where <built-in method count of str object at 0x556dd1e0dfe0> = '---\nname: implement-feature\ndescription: Execute the current feature\'s implementation end to end — verify project ...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'.count
+
+tests/contract/test_declared_branch_traceability.py:287: AssertionError
+_________________ test_mirror_deduplication_counts_source_once _________________
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24215/popen-gw5/test_mirror_deduplication_coun0')
+
+    def test_mirror_deduplication_counts_source_once(tmp_path):
+>       _require_checker("mirror-side dedup — the paired source counts once")
+
+tests/contract/test_declared_branch_check.py:505: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+behaviour = 'mirror-side dedup — the paired source counts once'
+
+    def _require_checker(behaviour):
+        """Red-first gate: every case names the behaviour it cannot verify yet."""
+>       assert CHECKER.is_file(), (
+            "the declared-branch checker is missing at scripts/python/declared-branch-check.py; "
+            "cannot verify %s yet (contract C-101…C-112 lands with tasks T008/T009)" % behaviour
+        )
+E       AssertionError: the declared-branch checker is missing at scripts/python/declared-branch-check.py; cannot verify mirror-side dedup — the paired source counts once yet (contract C-101…C-112 lands with tasks T008/T009)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_check.py:61: AssertionError
+__________________ test_ledger_coverage_and_anchor_resolution __________________
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24215/popen-gw2/test_ledger_coverage_and_ancho0')
+
+    def test_ledger_coverage_and_anchor_resolution(tmp_path):
+>       _require_checker("ledger coverage validation and existence-based anchor resolution")
+
+tests/contract/test_declared_branch_check.py:325: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+behaviour = 'ledger coverage validation and existence-based anchor resolution'
+
+    def _require_checker(behaviour):
+        """Red-first gate: every case names the behaviour it cannot verify yet."""
+>       assert CHECKER.is_file(), (
+            "the declared-branch checker is missing at scripts/python/declared-branch-check.py; "
+            "cannot verify %s yet (contract C-101…C-112 lands with tasks T008/T009)" % behaviour
+        )
+E       AssertionError: the declared-branch checker is missing at scripts/python/declared-branch-check.py; cannot verify ledger coverage validation and existence-based anchor resolution yet (contract C-101…C-112 lands with tasks T008/T009)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_check.py:61: AssertionError
+_______________________ test_cli_surface_and_exit_codes ________________________
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24215/popen-gw0/test_cli_surface_and_exit_code0')
+
+    def test_cli_surface_and_exit_codes(tmp_path):
+>       _require_checker("the CLI surface (-h/--version/label body, undeclared-option rejection) "
+                         "and the 0/1/2 exit-code semantics")
+
+tests/contract/test_declared_branch_check.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+behaviour = 'the CLI surface (-h/--version/label body, undeclared-option rejection) and the 0/1/2 exit-code semantics'
+
+    def _require_checker(behaviour):
+        """Red-first gate: every case names the behaviour it cannot verify yet."""
+>       assert CHECKER.is_file(), (
+            "the declared-branch checker is missing at scripts/python/declared-branch-check.py; "
+            "cannot verify %s yet (contract C-101…C-112 lands with tasks T008/T009)" % behaviour
+        )
+E       AssertionError: the declared-branch checker is missing at scripts/python/declared-branch-check.py; cannot verify the CLI surface (-h/--version/label body, undeclared-option rejection) and the 0/1/2 exit-code semantics yet (contract C-101…C-112 lands with tasks T008/T009)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_check.py:61: AssertionError
+________________ test_inventory_determinism_and_capture_failure ________________
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24215/popen-gw4/test_inventory_determinism_and0')
+
+    def test_inventory_determinism_and_capture_failure(tmp_path):
+>       _require_checker("wholesale inventory regeneration determinism and the first-capture failure")
+
+tests/contract/test_declared_branch_check.py:445: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+behaviour = 'wholesale inventory regeneration determinism and the first-capture failure'
+
+    def _require_checker(behaviour):
+        """Red-first gate: every case names the behaviour it cannot verify yet."""
+>       assert CHECKER.is_file(), (
+            "the declared-branch checker is missing at scripts/python/declared-branch-check.py; "
+            "cannot verify %s yet (contract C-101…C-112 lands with tasks T008/T009)" % behaviour
+        )
+E       AssertionError: the declared-branch checker is missing at scripts/python/declared-branch-check.py; cannot verify wholesale inventory regeneration determinism and the first-capture failure yet (contract C-101…C-112 lands with tasks T008/T009)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_check.py:61: AssertionError
+_________________________ test_moved_and_excluded_rows _________________________
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24215/popen-gw3/test_moved_and_excluded_rows0')
+
+    def test_moved_and_excluded_rows(tmp_path):
+>       _require_checker("`moved`/`excluded` rows staying outside the three counts")
+
+tests/contract/test_declared_branch_check.py:401: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+behaviour = '`moved`/`excluded` rows staying outside the three counts'
+
+    def _require_checker(behaviour):
+        """Red-first gate: every case names the behaviour it cannot verify yet."""
+>       assert CHECKER.is_file(), (
+            "the declared-branch checker is missing at scripts/python/declared-branch-check.py; "
+            "cannot verify %s yet (contract C-101…C-112 lands with tasks T008/T009)" % behaviour
+        )
+E       AssertionError: the declared-branch checker is missing at scripts/python/declared-branch-check.py; cannot verify `moved`/`excluded` rows staying outside the three counts yet (contract C-101…C-112 lands with tasks T008/T009)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_check.py:61: AssertionError
+______________________ test_untraceable_named_escalation _______________________
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24215/popen-gw6/test_untraceable_named_escalat0')
+
+    def test_untraceable_named_escalation(tmp_path):
+>       _require_checker("the named untraceable escalation (position + reason + cited anchors)")
+
+tests/contract/test_declared_branch_check.py:527: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+behaviour = 'the named untraceable escalation (position + reason + cited anchors)'
+
+    def _require_checker(behaviour):
+        """Red-first gate: every case names the behaviour it cannot verify yet."""
+>       assert CHECKER.is_file(), (
+            "the declared-branch checker is missing at scripts/python/declared-branch-check.py; "
+            "cannot verify %s yet (contract C-101…C-112 lands with tasks T008/T009)" % behaviour
+        )
+E       AssertionError: the declared-branch checker is missing at scripts/python/declared-branch-check.py; cannot verify the named untraceable escalation (position + reason + cited anchors) yet (contract C-101…C-112 lands with tasks T008/T009)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_check.py:61: AssertionError
+_________________ test_candidate_enumeration_and_id_stability __________________
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24215/popen-gw1/test_candidate_enumeration_and0')
+
+    def test_candidate_enumeration_and_id_stability(tmp_path):
+>       _require_checker("candidate enumeration, stable candidate ids and skipped_files[]")
+
+tests/contract/test_declared_branch_check.py:262: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+behaviour = 'candidate enumeration, stable candidate ids and skipped_files[]'
+
+    def _require_checker(behaviour):
+        """Red-first gate: every case names the behaviour it cannot verify yet."""
+>       assert CHECKER.is_file(), (
+            "the declared-branch checker is missing at scripts/python/declared-branch-check.py; "
+            "cannot verify %s yet (contract C-101…C-112 lands with tasks T008/T009)" % behaviour
+        )
+E       AssertionError: the declared-branch checker is missing at scripts/python/declared-branch-check.py; cannot verify candidate enumeration, stable candidate ids and skipped_files[] yet (contract C-101…C-112 lands with tasks T008/T009)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/scripts/python/declared-branch-check.py').is_file
+
+tests/contract/test_declared_branch_check.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_declared_branch_traceability.py::test_step0_capture_and_step8_rederive
+FAILED tests/contract/test_declared_branch_traceability.py::test_reading_slots_and_gate_semantics
+FAILED tests/contract/test_declared_branch_traceability.py::test_allowed_set_drift_guard
+FAILED tests/contract/test_declared_branch_traceability.py::test_owner_single_declaration_and_mirror_parity
+FAILED tests/contract/test_declared_branch_traceability.py::test_existing_gate_literals_preserved
+FAILED tests/contract/test_declared_branch_check.py::test_mirror_deduplication_counts_source_once
+FAILED tests/contract/test_declared_branch_check.py::test_ledger_coverage_and_anchor_resolution
+FAILED tests/contract/test_declared_branch_check.py::test_cli_surface_and_exit_codes
+FAILED tests/contract/test_declared_branch_check.py::test_inventory_determinism_and_capture_failure
+FAILED tests/contract/test_declared_branch_check.py::test_moved_and_excluded_rows
+FAILED tests/contract/test_declared_branch_check.py::test_untraceable_named_escalation
+FAILED tests/contract/test_declared_branch_check.py::test_candidate_enumeration_and_id_stability
+12 failed in 6.30s
