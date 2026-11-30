@@ -1,0 +1,70 @@
+# Feature Detail: Driver Gate Batch（驱动门批）
+
+**Feature ID**: 119
+**Name**: Driver Gate Batch（驱动门批）
+**Description**: 把五条具名评审建议收敛为 sdd-loop-driver 的门级义务：plan/tasks 的 `clause-form` advisory、TDD 切段规则、验证器派发墙钟/无进展判死（不杀进程）、预算授权序列与检查点复发计数；稳定优先的加法读数与加法记录。
+**Status**: Draft
+**Created**: 2026-11-30
+**Last Updated**: 2026-11-30
+
+## Overview
+
+Standalone Feature registered at the clarify stage (Mode A, 2026-11-30) on line `119-driver-gate-batch`. It batches five driver-level gate obligations named-deferred in Feature 114's introspection coverage table (`039 REC-068-01/03`, `050 REC-080-04`, `054 REC-084-14`, `056 REC-086-C1`) after their deferral reasons were lifted or re-adjudicated: gate ① starts advisory with named escalation conditions; gates ①③④⑤ add readings and records; gate ② is a document-only change.
+
+Scope: the loop driver's references (`stage-prompts.md`, `dispatch-recipes.md`, `checkpoint-protocol.md`, `efficiency-model.md`), the pre-analyze gate (`pre-analyze-check.py` + `shared/declarations/facts/driver-gate-roster.yaml`), the budget audit (`audit-test-budget.py`), and the checkpoint/observation protocol. Ownership stays with existing surfaces for the TDD order (constitution §IV and the implement skill), the fallback literal (analyze/review references), the budget record (stage prompts), and promotion/parking (`register.md`, `.specify/todo/`); the driver cites and reads them, never restates them.
+
+Stability posture: no change to the stage sequence, sentinel literals, watcher verdicts/exit codes, retry/stall handling, decomposition or fast-lane semantics, the test-budget slot value set, or existing check severities. No automatic kill. `loop-state.py` stays read-only.
+
+## Latest Review
+
+- None yet — Draft; registered at clarify (Mode A) with eleven self-adjudicated clarifications recorded in `requirements.md` § Clarifications (Session 2026-11-30).
+
+## Key Changes
+
+1. **Gate ① — plan/tasks `clause-form` advisory**: `pre-analyze-check.py` reads each `contracts/` file's form through `clause_extract.form_of()`; `md-none` or zero extractable clauses yields a finding naming the path, form and clause count; a recognisable form with zero `C-` clauses is named a namespace read gap, never "no clause form"; check name and advisory severity are declared once in the gate roster; escalation conditions E1/E2 are recorded in the owner and never auto-applied.
+2. **Gate ② — TDD segment rule**: `dispatch-recipes.md` § 阶段子代理预算与分段 gains a boundary rule between test-writing and implementation-plus-green, sizing each segment per task row × measured turns instead of raising stage-level constants; TDD order is referenced by pointer; stage-level constants and package-boundary owners stay unchanged; a structural contract test pins the rule and mirror parity.
+3. **Gate ③ — verifier dispatch death detection**: `stage-prompts.md` § Independent Verification gains two additive readings — a per-dispatch wall-clock ceiling (10–15 minutes; exact value declared once in the owner) and "N consecutive verifier events without a verdict" (N declared once in the owner). Either trigger marks the dispatch dead and stalls the line through the existing U5 path; no kill/terminate signal is sent; the result falls back to direct re-read with the owner's `(validated: direct re-read, <cause>)` shape and cause `wall-clock`/`no-progress`; fallback rate is recomputable from stage records, `not_evaluated` when the denominator is zero.
+4. **Gate ④ — budget authorization sequence**: the test-budget record carries append-only `authorizations` entries (strictly increasing seq; date, scope, slot set, source); the audit judges by the latest entry; the legacy single value is read as one implicit authorization with the legacy verdict unchanged; malformed members are named; no new store and no `loop-state.py` change.
+5. **Gate ⑤ — checkpoint recurrence counter**: `checkpoint-protocol.md` defines the observation entry shape with a required `recurrence:` integer (≥1) and an identity rule; recurrence ≥2 requires a `promoted` or `parked` disposition recorded on the entry via existing stores; legacy checkpoints read as recurrence=1 without rewriting history; the protocol's five-section structure and rollback semantics stay unchanged.
+
+## Implementation Notes
+
+- Each of the five gates carries at least one automated test/evidence line (FR-022); every test runs through `scripts/bash/run-tests.sh` and is compared at name level against a frozen baseline.
+- Containment referent: commit `1d6a6a8e9` plus the frozen name-level baseline; the allowed-diff set is mechanically derived from the edited owner surfaces, and named guard suites are byte-identical outside that set (FR-021 / SC-008).
+- Gate ① remains advisory in this feature; promotion to blocking happens only through a named follow-up change once E1 `recurrence-two-lines` or E2 `downstream-anomaly-attribution` fires. E1 counts SDD lines, not emissions or stage occurrences.
+- Gate ③ consumes only the verifier child-dispatch's own verdict event stream; it does not feed the watcher and does not change the watcher's "progress does not participate in the verdict" invariant, the stage deadline, or the retry cap.
+- Gate ④'s writer is the existing budget-record write surface (stage prompts); audit violations are audit failures (exit 1) naming the offending member; no advisory tier, `--strict` channel or `--json-out` schema change is introduced.
+- Gate ⑤ reuses `register.md` and `.specify/todo/`; no second ledger, scheduler or storage is added.
+
+## Future Evolution Suggestions
+
+- When E1 or E2 fires, land one named follow-up change that promotes the `clause-form` advisory to blocking; do not auto-upgrade.
+- After several lines of recurrence counting, consider a deterministic checker for unresolved recurrence ≥2 if evidence shows the protocol-only rule gets skipped.
+- If the owner-declared verifier wall-clock value proves too tight or too loose across lines, revisit that single declaration rather than tuning per-stage constants.
+
+## Related Files
+
+- `.specify/specs/119-driver-gate-batch/requirements.md` — this feature's spec
+- `.specify/specs/119-driver-gate-batch/checklists/requirements.md` — requirements quality checklist
+- `skills/external/sdd-loop-driver/references/{stage-prompts,dispatch-recipes,checkpoint-protocol,efficiency-model}.md` — driver reference surfaces
+- `skills/external/sdd-loop-driver/scripts/pre-analyze-check.py`, `skills/external/sdd-loop-driver/scripts/audit-test-budget.py` — gate engines
+- `shared/declarations/facts/driver-gate-roster.yaml` — closed check-name owner
+- `scripts/python/clause_extract.py` — the single clause-form implementation
+- `.specify/specs/114-driver-stability-hardening/test-evidence/introspection-coverage.md` § Deferred — provenance of the five recommendations
+
+## Status Tracking
+
+- **2026-11-30 — clarify (Mode A)**: Feature 119 created as Draft; `Related Feature` bound; eleven self-adjudicated clarifications recorded; validator and pre-analyze readings saved under `test-evidence/`.
+
+## Related Specifications/Requirements
+
+- `.specify/specs/119-driver-gate-batch/requirements.md`
+- `.specify/specs/119-driver-gate-batch/checklists/requirements.md`
+- Provenance: `.specify/specs/114-driver-stability-hardening/test-evidence/introspection-coverage.md` § Deferred (named deferral of the five recommendations; Feature 114's own scope is unchanged)
+
+## Status Criteria
+
+- **Draft → Planned**: `plan.md`, `data-model.md`, `contracts/` and `quickstart.md` exist for this requirement, and the Constitution Check has no unjustified Fail rows (owner: `/speckit.plan`).
+- **Planned → Implemented**: the four conjunctive conditions of `shared/workflow/acceptance-hardening.md` § Feature Status, as carried by `templates/feature-details-template.md` § Canonical Status State Machine (closure checker `accept`, verification evidence, both carriers consistent, review gate allow) — owner: `/speckit.implement`.
+- **Implemented → Ready for Review**: review's four conjunctive conditions (review evidence, no `blocking` code entry, no `final`-path criterion in blocked/deferred/fail without a user waiver, deferred tasks resolved) — owner: `/speckit.review`.
+- **Stable gate for this feature**: zero changes to the stage sequence, sentinel literals, watcher verdicts/exit codes, retry/stall handling, decomposition/fast-lane semantics, test-budget slot value set or existing check severities; no automatic kill; `loop-state.py` remains read-only (verified by contract tests and review).

@@ -9,8 +9,8 @@
 
 ## Related Feature *(mandatory)*
 
-**Feature ID**: Need clarification  
-**Feature Name**: Need clarification
+**Feature ID**: 119  
+**Feature Name**: Driver Gate Batch（驱动门批）
 
 ## Overview
 
@@ -29,11 +29,11 @@
 
 ## Assumptions & Decisions *(adjudicated here, not asked)*
 
-- **A-01 门① 以 advisory 起步**：不沿用 REC-068-01 的「即 error」形态。理由：114 自省表的延期理由（复发起步证据仍薄）未被推翻；本特性改用「advisory + 具名升级条件」。具名条件为 E1 `recurrence-two-lines`（同一 clause-form advisory 在本特性落地后连续两条 SDD 线复现）与 E2 `downstream-anomaly-attribution`（后续阶段 ANOMALY 或门失败被归因到已发出的 clause-form advisory）。任一条件成立时，由一次具名后续变更把该检查升级为 blocking；本特性 MUST NOT 自动升级。
+- **A-01 门① 以 advisory 起步**：不沿用 REC-068-01 的「即 error」形态。理由：114 自省表的延期理由（复发起步证据仍薄）未被推翻；本特性改用「advisory + 具名升级条件」。具名条件为 E1 `recurrence-two-lines`（同一 clause-form advisory 在本特性落地后连续两条 SDD 线复现）与 E2 `downstream-anomaly-attribution`（后续阶段 ANOMALY 或门失败被归因到已发出的 clause-form advisory）。任一条件成立时，由一次具名后续变更把该检查升级为 blocking；本特性 MUST NOT 自动升级。advisory 是已决形态（error 为被拒替代，见 Out of Scope），不是暂取；E1 以 SDD 线为单位计数，同一条线内 plan/tasks 各发射一次只计该线 1 次。
 - **A-02 门① 的形态读取器**：以 `clause_extract.form_of()` 为唯一形态判定实现（Program-First；不新写第二套语法）。现有 gate 的 `CLAUSE_ID` 接受 `[A-Z]{2,4}-\d{2}` 等遗留前缀，而 `clause_extract` 仅识别 `C-\d+`：因此「形态可识别但可抽取条款数为 0」必须单独命名（namespace 读取缺口），不得误报为「无条款形态」；非 `C-` 命名空间的迁移属 REC-080-03 的 owner，本特性不接管。
-- **A-03 门③ 的 fallback 字面量**：复用 analyze/review 既有 fallback 字面量 `validated: direct re-read`（owner 在其既有参考文档），驱动侧只引用不复述；判死原因是该 fallback 的独立触发因（wall-clock / no-progress），与既有 `driver-u4` / `host-no-subagent`（宿主无法派发子代理）分属不同因，不合并。
-- **A-04 门③ 的判定层与停线语义**：墙钟与无进展判死只作用于**验证器子派发**这一层；不进入 watcher 的 verdict/退出码，也不改变阶段 deadline（180 分钟）与重试上限（3 次）。判死后按既有 U5 停环（状态脊 `stalled`、Registry `blocked`、出上送件），进程**不杀**；自动 TIMEOUT 停仍要求显式用户裁定这一既有边界不被本特性改写。
-- **A-05 门④ 的写入面**：来源建议把 writer 放在 `loop-state.py`，但该引擎被钉为只读快照（`SKILL.md` 硬性要求 + `tests/contract/test_loop_state_contract.py`）。稳定优先约束下的唯一一致读法是：序列写入仍落在既有预算记录写入面（阶段提示词），`loop-state.py` 保持只读，至多只读地暴露最新授权；不得为序列给引擎新增写动作。
+- **A-03 门③ 的 fallback 字面量**：owner 处的行形态是 `(validated: direct re-read, <原因>)`（owner 在 analyze/review 的 fallback 参考文档），驱动侧只引用不复述；[[STR-002]] 指基础短语 `validated: direct re-read`，本特性在原因槽记录 `wall-clock` / `no-progress`，与既有 `subagent unavailable`（`driver-u4` / `host-no-subagent`，宿主无法派发子代理）分属不同因，不合并。
+- **A-04 门③ 的判定层与停线语义**：墙钟与无进展判死只作用于**验证器子派发**这一层；不进入 watcher 的 verdict/退出码，也不改变阶段 deadline（180 分钟）与重试上限（3 次）。判死后按既有 U5 停环（状态脊 `stalled`、Registry `blocked`、出上送件），进程**不杀**；自动 TIMEOUT 停仍要求显式用户裁定这一既有边界不被本特性改写。两项判死读数以既有「阶段增补读数（114）」同形的新增段落写入 `stage-prompts.md` § Independent Verification（既有四条件不变）；每次派发读数和 fallback 率落该阶段 U4 阶段记录，状态脊沿用既有字段集（不新增监听字段）。
+- **A-05 门④ 的写入面**：来源建议把 writer 放在 `loop-state.py`，但该引擎被钉为只读快照（`SKILL.md` 硬性要求 + `tests/contract/test_loop_state_contract.py`）。稳定优先约束下的唯一一致读法是：序列写入仍落在既有预算记录写入面（阶段提示词），`loop-state.py` 保持只读，至多只读地暴露最新授权；不得为序列给引擎新增写动作。本特性取「至多」的零改动读法：不新增只读暴露，审计直接读取既有预算记录，`loop-state.py` 与其只读契约测试逐字节不变。
 - **A-06 门⑤ 的观察载体**：`checkpoint-protocol.md` 目前并未定义 `observations:` 字段，086 各检查点里的 `- observations:` 是未获协议承认的自由文本。本特性在协议 owner 中正式定义观察条目形态与 `recurrence:` 计数；缺字段的遗留检查点按 recurrence=1 读取，不重写历史检查点。计数范围缺省为该线自身的检查点序列（每条线从 1 起算）；跨线复发可作为证据引用，但不自动累计。
 - **A-07 来源行号**：输入中的 039/050/054/056 指 114 自省表 `introspection-coverage.md` 的来源列编号；评审报告段落是建议内容的权威路径，寄存器行为指针。
 - **A-08 无人值守自裁决**：本阶段按派发纪律自行裁决并记录假设，未向用户提问；`[NEEDS CLARIFICATION]` 计数为 0。
@@ -227,6 +227,20 @@
 - Q: 门④ 的 writer 放 `loop-state.py` 吗？ → A: 不。该引擎只读是钉死边界；序列写入保留在既有写入面，引擎至多只读暴露最新授权（A-05 / FR-017）。
 - Q: 门⑤ 是对既有字段加计数吗？ → A: 否，`observations:` 目前不是协议字段；本特性正式定义条目形态与计数，遗留按 1 读取（A-06 / FR-018）。
 - Q: 五项之外是否顺手修其他缺口（如 SKILL.md 的「四步 checkpoint」旧述）？ → A: 否，列入 Out of Scope，避免扩大稳定面。
+
+### Session 2026-11-30（clarify；自裁决，无提问）
+
+- Q: `Related Feature` 绑定到哪个 Feature？ → A: 新建独立 Feature 119（Driver Gate Batch），不绑定 114：114 的范围是八项稳定性义务且已 `Ready for Review`；本特性在其自省表中被具名延期（stable-first / 证据不足），并覆盖 114 范围之外的 implement TDD owner、efficiency-model / checkpoint-protocol 与两个检查脚本；114 无同主题兄弟规格（无 bind 先例）。索引新增 119 行（`Draft`）与 `.specify/features/119-driver-gate-batch.md` 详情。
+- Q: 门③ 判死后的 fallback 记录采用哪种字面量形态？ → A: 采用 owner 既有行形态 `(validated: direct re-read, <原因>)`；[[STR-002]] 指基础短语，原因槽取 `wall-clock` 或 `no-progress`，与 `subagent unavailable` 分流；驱动引用 owner，不复述其括注（A-03 已补注）。
+- Q: 门③ 两项判死读数写入 `stage-prompts.md` 的形态？ → A: 以既有「阶段增补读数（114）」同形的新增段落写入 § Independent Verification；既有四条件、watcher 判定/退出码、阶段 deadline 与重试上限不变（A-04 已补注）。
+- Q: 每次派发读数与 fallback 率落在哪里？ → A: 每次派发读数落该阶段 U4 阶段记录，fallback 率由这些记录复算（FR-012 既有口径）；U5 停线沿用状态脊既有字段集，不新增监听字段。
+- Q: FR-009 的墙钟精确值与 N 在本阶段定值吗？ → A: 不定值。FR-009 已裁定「区间 + owner 单点声明」；仓库无既有先例值（180 分钟阶段超时、120s deadline-grace、宿主窗口超时均为别物；`register.md` REC-080-04 是建议源措辞），具体值由后续阶段在 § Independent Verification 的同一增补段落声明一次。
+- Q: 门① 检查名与严重度的单一声明位置？ → A: `shared/declarations/facts/driver-gate-roster.yaml#/statement` 是封闭集 owner（`efficiency-model.md` §6.2 自述「新增/改名以声明为准」，不承载集合所有权）；`clause-form` 与其 advisory 严重度只在 roster 声明一次，代码/测试引用；§6.2 表不加重复行。
+- Q: E1 如何计数同一线内 plan 与 tasks 的两次发射？ → A: 以 SDD 线为单位计数，发射次数与阶段次数不重复计数；同一线内 plan/tasks 各发射一次只计 1 次（A-01 已补注）。
+- Q: 门④ 的违规严重度与输出面？ → A: 沿用 `audit-test-budget.py` 既有审计模型（违规 = 点名成员的审计失败，exit 1）；不新增 advisory 层、`--strict` 通道或 `--json-out` 形态变更；门① 的新发现沿用 `pre-analyze-check.py` 既有 finding 记录形态。
+- Q: 是否为 `loop-state.py` 增加只读暴露？ → A: 不增加（取 FR-017「至多」的零改动读法）；审计直接读取既有预算记录，`loop-state.py` 与 `tests/contract/test_loop_state_contract.py` 逐字节不变。
+- Q: 稳定包含性的基线提交取哪个？ → A: 取 SC-008 已记录的 `1d6a6a8e9`；其后的 `21853c016` 等均为 spec-only 提交，测试树与失败名不变；implement 在代码改动前冻结名字级基线并记录实测读数。
+- Q: 术语 `recurrence`（复发计数）与既有「阈值晋升」如何区分？ → A: 由 plan wrap-up 经 `glossary-utils.py --action add --origin auto --status proposed` 提议新增「观察复发计数」条目（冲突即停）；确认前以 FR-018 / FR-019 定义为准。
 
 ## Out of Scope
 
