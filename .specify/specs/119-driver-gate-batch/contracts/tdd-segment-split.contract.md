@@ -7,7 +7,7 @@
 
 **C-202** 该规则 MUST 以指针引用 TDD 顺序 owner（`.specify/constitution.md` § IV 与 `skills/internal/implement-feature/SKILL.md` Step 6），MUST NOT 复述或重排 TDD 阶段顺序。 (FR-006)
 
-**C-203** 该规则 MUST NOT 复制阶段级 `run-turn-budget` 常数、包边界数字或分解检查的更严格上限；这些事实保留在各自既有 owner（阶段执行角色族 `agents/sdd-<stage>-<role>.agent.md`、`scripts/wp-gate.py`）。 (FR-006/FR-007)
+**C-203** 该规则 MUST NOT 复制阶段级 `run-turn-budget` 常数、包边界数字或分解检查的更严格上限；这些事实保留在各自既有 owner（阶段执行角色族 `agents/sdd-<stage>-<role>.agent.md`、`skills/external/sdd-loop-driver/scripts/wp-gate.py`）。 (FR-006/FR-007)
 
 **C-204** 门② MUST 不改变任何脚本与 agent 模板；阶段级常数、包边界 owner、阶段序列、哨兵、重试/卡死处置、分解与快车道语义逐字不变。 (FR-007)
 

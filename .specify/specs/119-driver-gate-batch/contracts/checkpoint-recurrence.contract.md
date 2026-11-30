@@ -3,7 +3,7 @@
 **Feature**: 119 | **Spec**: `../requirements.md`
 **性质**: 协议契约（文档 + 集成 fixture）。五段结构与回滚语义不变。
 
-**C-501** `skills/external/sdd-loop-driver/references/checkpoint-protocol.md` MUST 以一个新的 `##` 节定义检查点观察条目形态（不是第六个议程部分）：每条观察携带 `statement`（归一化的一行陈述）、`framework_location`（路径 + 章节锚）、[[STR-003]]（整数 ≥1）、`disposition`（`promoted <id>` / `parked <todo 路径>` / `none`）与 `evidence`。既有五段与回滚规则逐字不变。 (FR-018/FR-020)
+**C-501** `skills/external/sdd-loop-driver/references/checkpoint-protocol.md` MUST 以一个新的 `##` 节定义检查点观察条目形态（不是第六个议程部分）：每条观察携带 `statement`（归一化的一行陈述）、`framework_location`（路径 + 章节锚）、[[STR-003]]（整数 ≥1）、`disposition`（`promoted <id>` / `parked <todo 路径>` / `none`）与 `evidence`。无法建立身份的条目 MUST NOT 计入复发，并按畸形条目报告（报告面同 C-506）。既有五段与回滚规则逐字不变。 (FR-018/FR-020)
 
 **C-502** 「同一观察」的身份规则 MUST 在该节声明一次：身份 = 归一化陈述（去首尾空白、内部空白折叠为单空格、区分大小写比较）+ 框架位置。 (FR-018)
 
@@ -11,9 +11,9 @@
 
 **C-504** 计数范围 MUST 为该线自身的检查点序列（每条线从 1 起算）；跨线复发可作证据引用，MUST NOT 自动累计。 (FR-018)
 
-**C-505** [[STR-003]] ≥ 2 时驱动 MUST 在条目上记录处置：晋升为 `.specify/register.md` 中登记的具名变更/决策 id（点名 owner 与目标），或经既有 `.specify/todo/` 存储显式搁置（`parked` 状态）；MUST NOT 让该观察以未处置的新观察继续存在。 (FR-019)
+**C-505** [[STR-003]] ≥ 2 时驱动 MUST 在条目上记录处置：晋升为 `.specify/register.md` 中已登记的一行 id（该行「一行含义」点名 owner 与目标；新铸 id 沿用 `<PREFIX>-<feature>-NN` 形态，如 `REC-119-NN`），或经既有 `.specify/todo/` 存储显式搁置（`parked`，路径 MUST 存在）。处置有效性谓词单点在此：`promoted <id>` 解析到 register 现有行、`parked <路径>` 路径存在、`none` 仅 recurrence=1 合法。MUST NOT 让该观察以未处置的新观察继续存在。 (FR-019)
 
-**C-506** [[STR-003]] ≥ 2 却无处置的条目 MUST 由下一次 U4 按检查点协议报违规并点名该观察。 (FR-019)
+**C-506** [[STR-003]] ≥ 2 却无有效处置（按 C-505 谓词判定）的条目 MUST 由下一次 U4 的检查点步骤按检查点协议报违规，以点名该观察的报告行呈现；该报告行不阻断阶段推进、不改变既有哨兵判定。 (FR-019)
 
 **C-507** 晋升与搁置 MUST 只复用既有存储；MUST NOT 新增存储、调度器或第二台账。 (FR-020)
 

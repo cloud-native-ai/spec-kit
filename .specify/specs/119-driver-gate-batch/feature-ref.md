@@ -16,7 +16,7 @@ This plan maps the feature's 22 FRs to contract clauses and its 8 success criter
 | FR-007 | C-204 | no script/agent-template change; constants and boundaries unchanged |
 | FR-008 | C-205, C-206 | structure contract test + mirror byte parity |
 | FR-009 | C-301, C-302 | U4 paragraph: wall-clock cap (10–15 min) + N events (declared once) |
-| FR-010 | C-304, C-305 | U5 stall path; no kill/terminate; watcher/deadline/retry unchanged |
+| FR-010 | C-304, C-305, C-309, C-310 | U5 stop actions (no retry consumed, no Registry transition); no kill/terminate; watcher/deadline/retry unchanged |
 | FR-011 | C-303, C-306, C-313 | fallback owner pointer + direct-re-read duty + per-dispatch reading rows |
 | FR-012 | C-307 | recomputable fallback rate; `not_evaluated` on zero denominator |
 | FR-013 | C-308 | verifier-only event stream; watch-model invariant verbatim |
@@ -27,7 +27,7 @@ This plan maps the feature's 22 FRs to contract clauses and its 8 success criter
 | FR-018 | C-501, C-502, C-503, C-504 | observation entry shape, identity rule, legacy=1, per-line scope |
 | FR-019 | C-505, C-506 | promote/park disposition at recurrence ≥2; violation when missing |
 | FR-020 | C-507, C-508 | reuse register/todo; five parts, rollback and SKILL.md pointer unchanged |
-| FR-021 | C-312, C-601, C-602, C-603, C-604, C-605, C-607 | containment set derivation + guard byte-identity + zero changed semantics |
+| FR-021 | C-112, C-312, C-601, C-602, C-603, C-604, C-605, C-607 | containment set derivation + guard byte-identity + zero changed semantics |
 | FR-022 | C-606, C-311, C-509 | one automated test/evidence row per gate, run via `run-tests.sh` |
 
 ## SC → Evidence
@@ -36,12 +36,12 @@ This plan maps the feature's 22 FRs to contract clauses and its 8 success criter
 |----|----------|
 | SC-001 | `test_pre_analyze_clause_form.py` fixture readings (two advisories, decision `pass`, exit 0, strict non-blocking, clean contract silent) |
 | SC-002 | § 6.6 presence assertion (E1/E2) + advisory message pointer assertion + SC-001 decision/exit readings |
-| SC-003 | seeded verifier-event fixture (wall-clock and no-progress), stalled spine row, four-element report, fallback row with cause, no-kill token assertion, recomputable rate |
+| SC-003 | seeded verifier-event fixture (wall-clock and no-progress) deriving cause and rate; paragraph tokens asserting the declared U5 stop actions (stalled spine + four-element handoff, no retry consumed) and the no-kill ban; fallback literal + dispatch `cause` field; recomputable rate (`not_evaluated` on zero denominator) |
 | SC-004 | `test_audit_budget_authorizations.py` two-grant fixture + latest-grant judgment; legacy fixture verdict unchanged; malformed member named; `test_loop_state_contract.py` green |
 | SC-005 | `test_checkpoint_recurrence.py` + integration fixture (recurrence=2 with disposition; legacy reads 1); `test_checkpoint_protocol.py` green |
 | SC-006 | structure test extraction of the budget section; `git diff --stat` proves zero script/agent-template changes |
 | SC-007 | runner name-level readings under `test-evidence/`; failure names vs frozen baseline |
-| SC-008 | containment drift test: `1d6a6a8e9` byte equality of named guard suites; derived allowed-diff set; two-reviewer verdict |
+| SC-008 | containment drift test: `1d6a6a8e9` byte equality of the seven named guard suites; derived allowed-diff set; two-reviewer verdict (C-608; record in `test-evidence/containment-review.txt`) |
 
 ## Mirror Obligations
 
