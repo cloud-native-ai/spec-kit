@@ -1,0 +1,39 @@
+{
+  "claimed_status": "Implemented",
+  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/.specify/features.md",
+  "completion_conditions": {
+    "every_final_path_pass": true,
+    "no_open_rows": true,
+    "smoke_record_pass": true,
+    "status_row_per_criterion": true
+  },
+  "final_path": {
+    "blocked": 0,
+    "deferred": 0,
+    "fail": 0,
+    "partial": 0,
+    "pass": 2,
+    "total": 2,
+    "unknown": 0
+  },
+  "flow_class": "execution",
+  "reasons": [],
+  "smoke": {
+    "command": "python3 scripts/python/declared-branch-check.py derive --baseline 4435bb2e1ddce67b00c6c2b7d4a1dc82b7dc6114 --feature-dir .specify/specs/118-implement-branch-traceability",
+    "comparison": ".specify/specs/118-implement-branch-traceability/test-evidence/us1-t014-comparable-diff.txt",
+    "evidence_exists": true,
+    "evidence_path": ".specify/specs/118-implement-branch-traceability/test-evidence/t021-self-application-derive.txt",
+    "exit_code": "0",
+    "present": true,
+    "records": 1
+  },
+  "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/.specify/specs/118-implement-branch-traceability",
+  "tasks": {
+    "closed": 22,
+    "deferred": 0,
+    "in_progress": 0,
+    "open": 0
+  },
+  "verdict": "accept",
+  "waived": []
+}
