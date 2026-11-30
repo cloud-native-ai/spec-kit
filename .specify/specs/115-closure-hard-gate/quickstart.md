@@ -9,7 +9,7 @@ Paths are repo-relative; run from the repository root. `SPECKIT_PYTHON=/usr/loca
 
 ## S-1 — Accept tree: the execution-side reading and the persisted payload (route a: executed)
 
-Premises: fixture `tests/fixtures/acceptance-hardening/positive` exists (Feature 081); engine unchanged (SB-01 hash pin); `.specify/.tmp/` is a sanctioned ignored temp root.
+Premises: fixture `tests/fixtures/acceptance-hardening/positive` exists (Feature 081); engine unchanged (C-201 hash pin); `.specify/.tmp/` is a sanctioned ignored temp root.
 
 ```bash
 mkdir -p .specify/.tmp/plan-115-quickstart
@@ -58,7 +58,7 @@ The payload file exists after the run; selected keys (exact projection recorded 
 }
 ```
 
-Reading: on this tree the stage may proceed to the flip and the completion signal (HG-03); the stage return names the payload path and `verdict`.
+Reading: on this tree the stage may proceed to the flip and the completion signal (C-103); the stage return names the payload path and `verdict`.
 
 ## S-2 — Block tree: the close-out is forbidden (route a: executed)
 
@@ -105,7 +105,7 @@ The written payload's selected keys (exact projection recorded in `test-evidence
 }
 ```
 
-Reading: per HG-04 the stage writes `Implemented` on neither carrier, emits no `IMPLEMENT-DONE`, and returns an `ANOMALY:` line naming the payload pointer and the emitted reasons. The payload file is still written — a `block` verdict is a record, not a failed run.
+Reading: per C-104 the stage writes `Implemented` on neither carrier, emits no `IMPLEMENT-DONE`, and returns an `ANOMALY:` line naming the payload pointer and the emitted reasons. The payload file is still written — a `block` verdict is a record, not a failed run.
 
 ## S-3 — Input defect: exit 2 is never `accept` (route a: executed)
 
@@ -125,7 +125,7 @@ closure-acceptance-check: input error: required input not found: /storage/projec
 EXIT=2
 ```
 
-Reading: exit `2` writes **no** payload file and is an input defect (HG-05) — repair the input and re-run on the same tree; it is not `block`, not `accept`.
+Reading: exit `2` writes **no** payload file and is an input defect (C-105) — repair the input and re-run on the same tree; it is not `block`, not `accept`.
 
 ## S-4 — Driver U4: the double reading of the close-out (route b: pinned by contract test)
 
@@ -144,10 +144,10 @@ python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/<ke
 #     --waive CODE:TARGET (one flag per recorded entry)
 ```
 
-Premises (not runnable at plan time — no implement close-out exists yet): a payload at `$EVIDENCE_DIR/closure-verdict.json` written by the execution side; a commit representing the implement close-out tree; the recorded `waived` set; the unchanged engine (SB-01).
-Pinned by: `tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present` — asserts the driver paragraph carries the five procedural elements (payload read, verdict check, independent re-run, waiver reproduction, verdict-only comparison) and the owner pointer (HG-07/HG-12).
+Premises (not runnable at plan time — no implement close-out exists yet): a payload at `$EVIDENCE_DIR/closure-verdict.json` written by the execution side; a commit representing the implement close-out tree; the recorded `waived` set; the unchanged engine (C-201).
+Pinned by: `tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present` — asserts the driver paragraph carries the five procedural elements (payload read, verdict check, independent re-run, waiver reproduction, verdict-only comparison) and the owner pointer (C-107/C-112).
 
-Reading: either reading missing, empty, unparsable, non-`accept`, or the two verdicts disagreeing ⇒ stage incomplete, named, next stage not dispatched (HG-08).
+Reading: either reading missing, empty, unparsable, non-`accept`, or the two verdicts disagreeing ⇒ stage incomplete, named, next stage not dispatched (C-108).
 
 ## S-5 — Stability checks: mirrors and per-tool copies (route a: executed baseline)
 
@@ -194,7 +194,7 @@ Reading: after the edits, `--check` is expected to stay exit 0 once `sync-mirror
 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py -q
 ```
 
-Premises (not runnable at plan time — the guard module does not exist yet): `verification.md` carries `HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198` (requirements close-out) and `HARD_GATE_END_SHA=<implement close-out>`; the declared fan-out set is the SB-04 table.
+Premises (not runnable at plan time — the guard module does not exist yet): `verification.md` carries `HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198` (requirements close-out) and `HARD_GATE_END_SHA=<implement close-out>`; the declared fan-out set is the C-204 table.
 Pinned by: `tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment` — reads both SHA rows, computes `git diff --name-status <base>..<end>`, and fails loudly if either row is missing (never degrades to the live worktree).
 
 Reading: a path outside the declared classes (first of all the engine script, the sentinel declaration, or any existing test/fixture) fails the guard; a clean run prints the judged entry count and the declared set size.

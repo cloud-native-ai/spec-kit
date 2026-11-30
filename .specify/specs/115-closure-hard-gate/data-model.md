@@ -54,7 +54,7 @@ The independent verification's double reading of the same close-out.
 
 The single definition of the gate, carried by one owner subsection (`### The record-based hard gate at implement close-out`, inside `shared/workflow/acceptance-hardening.md` § Feature Status).
 
-| Element | Content (owner-page clause, HG-01) |
+| Element | Content (owner-page clause, C-101) |
 |---------|------------------------------------|
 | E-5.1 record-based run | before the flip and the completion signal, the judgement runs **on the exact tree being closed** |
 | E-5.2 payload persistence | the complete payload goes through `--json-out` to E-2 |
@@ -72,7 +72,7 @@ The single definition of the gate, carried by one owner subsection (`### The rec
 
 ## E-7 — Declared change-set (fan-out)
 
-The containment guard's subject (`contracts/stability-boundary.contract.md` SB-04). Members are declared, never inferred; the guard reads `verification.md` for `HARD_GATE_BASE_SHA` (`6a8757bea6fc619dc914fc9fcb9267b554b23198`, requirements close-out) and `HARD_GATE_END_SHA` (implement close-out).
+The containment guard's subject (`contracts/stability-boundary.contract.md` C-204). Members are declared, never inferred; the guard reads `verification.md` for `HARD_GATE_BASE_SHA` (`6a8757bea6fc619dc914fc9fcb9267b554b23198`, requirements close-out) and `HARD_GATE_END_SHA` (implement close-out).
 
 | Class | Members |
 |-------|---------|
