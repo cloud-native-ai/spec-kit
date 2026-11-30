@@ -9,8 +9,8 @@
 
 ## Related Feature *(mandatory)*
 
-**Feature ID**: Need clarification  
-**Feature Name**: Need clarification
+**Feature ID**: 115  
+**Feature Name**: Closure Hard Gate（闭合硬门）
 
 ## Overview
 
@@ -160,6 +160,11 @@ Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段
 ### Session 2026-11-30（requirements 自裁决，无提问）
 
 - 本阶段未向用户提问：特性输入已指名来源（REC-114-01）、目标面与稳定边界；关键取值按 § Assumptions & Decisions 裁决（载荷落点、两读数分离、豁免复现、确切树定义）。`/speckit.clarify` 可在此追加。
+
+### Session 2026-11-30（clarify；自裁决，无提问）
+
+- Q: Feature 绑定——绑定既有特性还是新建？ → A: 新建 standalone Feature 115「Closure Hard Gate（闭合硬门）」。候选复核（按 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules）：114 Driver Stability Hardening（Ready for Review；只覆盖驱动稳定性面，且明示 `shared/workflow/acceptance-hardening.md` 为只引用不改写的 owner——本特性恰要在该页定义义务；无既有兄弟 spec 的承接先例）；081 Stricter Acceptance & Artifact Review（Completed legacy——新工作不得落入 Completed）；007 Implement Command（Completed legacy）。无候选覆盖「owner 页 + 驱动 U4 + implement 指针」的跨面写集；注册形态同 109/113 的 standalone 先例，索引行落 Draft，`Draft → Planned` 留待 `/speckit.plan`。
+- Q: FR-001 的载荷记录义务是否延伸到非驱动手工 implement 路径？ → A: 否——记录式硬门作用于驱动派发的 implement 收尾（「完成信号」[[STR-001]] 是驱动哨兵，A-07）；手工路径维持命令侧既有「先运行判定、后写状态」义务不变（Edge Cases「非驱动路径」行）；U4 读数仅驱动路径。SC-001 的「发出完成信号**或**写入 `Implemented`」覆盖驱动收尾中单个闭合事件缺失/不完整的缺陷形态（翻转未发哨兵、发哨兵未翻转），不构成第二路径义务。
 
 ## Out of Scope
 
