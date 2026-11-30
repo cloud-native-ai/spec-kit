@@ -16,7 +16,7 @@ This plan maps the feature's 22 FRs to contract clauses and its 8 success criter
 | FR-007 | C-204 | no script/agent-template change; constants and boundaries unchanged |
 | FR-008 | C-205, C-206 | structure contract test + mirror byte parity |
 | FR-009 | C-301, C-302 | U4 paragraph: wall-clock cap (10–15 min) + N events (declared once) |
-| FR-010 | C-304, C-305, C-309, C-310 | U5 stop actions (no retry consumed, no Registry transition); no kill/terminate; watcher/deadline/retry unchanged |
+| FR-010 | C-304, C-305, C-309, C-310 | U5 stop actions (no retry consumed, no Registry transition); no kill/terminate call face (signal-form containment); watcher/deadline/retry unchanged |
 | FR-011 | C-303, C-306, C-313 | fallback owner pointer + direct-re-read duty + per-dispatch reading rows |
 | FR-012 | C-307 | recomputable fallback rate; `not_evaluated` on zero denominator |
 | FR-013 | C-308 | verifier-only event stream; watch-model invariant verbatim |
@@ -36,7 +36,7 @@ This plan maps the feature's 22 FRs to contract clauses and its 8 success criter
 |----|----------|
 | SC-001 | `test_pre_analyze_clause_form.py` fixture readings (two advisories, decision `pass`, exit 0, strict non-blocking, clean contract silent) |
 | SC-002 | § 6.6 presence assertion (E1/E2) + advisory message pointer assertion + SC-001 decision/exit readings |
-| SC-003 | seeded verifier-event fixture (wall-clock and no-progress) deriving cause and rate; paragraph tokens asserting the declared U5 stop actions (stalled spine + four-element handoff, no retry consumed) and the no-kill ban; fallback literal + dispatch `cause` field; recomputable rate (`not_evaluated` on zero denominator) |
+| SC-003 | seeded verifier-event fixture (wall-clock and no-progress) deriving cause and rate; paragraph tokens asserting the declared U5 stop actions (stalled spine + four-element handoff, no retry consumed) and the no-kill ban; containment assertion (signal-sending-form zero over the references tree, `kill -0`/ban-sentence exclusions, negative control); fallback literal + dispatch `cause` field; recomputable rate (`not_evaluated` on zero denominator) |
 | SC-004 | `test_audit_budget_authorizations.py` two-grant fixture + latest-grant judgment; legacy fixture verdict unchanged; malformed member named; `test_loop_state_contract.py` green |
 | SC-005 | `test_checkpoint_recurrence.py` + integration fixture (recurrence=2 with disposition; legacy reads 1); `test_checkpoint_protocol.py` green |
 | SC-006 | structure test extraction of the budget section; `git diff --stat` proves zero script/agent-template changes |

@@ -64,7 +64,7 @@
 
 **Why this priority**: 080 F5 的 71 分钟静默说明没有判死机制时，无人值守线会把一次挂起变成一次长静默；而停线与不杀是仓库既有的安全边界，二者必须同时成立。
 
-**Independent Test**: 用模拟验证器事件流（超过墙钟，或连续 N 个事件无 verdict）驱动判死路径：§ Independent Verification 段落声明 U5 停环动作（状态脊 `stalled` + 四要素上送件）、不消耗阶段重试与 no-kill/terminate 禁令，测试断言该声明在场；种子流推导 fallback 基础短语/原因与可复算 fallback 率；包含性测试证明驱动参考未引入任何 kill/terminate 调用面。
+**Independent Test**: 用模拟验证器事件流（超过墙钟，或连续 N 个事件无 verdict）驱动判死路径：§ Independent Verification 段落声明 U5 停环动作（状态脊 `stalled` + 四要素上送件）、不消耗阶段重试与 no-kill/terminate 禁令，测试断言该声明在场；种子流推导 fallback 基础短语/原因与可复算 fallback 率；包含性测试按 SC-003 钉死的判定单位（发信号形态调用）证明驱动参考未引入任何 kill/terminate 调用面。
 
 **Acceptance Scenarios**:
 
@@ -188,7 +188,7 @@
 
 - **SC-001**: 在 plan 阶段的 fixture 中，`md-none` 契约与「读作 `md-none`、含遗留前缀条款记号且抽取为 0」的遗留命名空间契约各产生一条点名文件/形态/条款数的 `clause-form` advisory；同一规格在 tasks 阶段再次预检时同一缺陷契约再次各产生一条（阶段独立重发、不抑制）；decision 保持 `pass`、exit 0；`--strict` 下同样不阻挡；干净契约零 advisory。 — **Path**: final
 - **SC-002**: 两个具名升级条件（E1 / E2）在门禁 owner 中可读到，advisory 消息指向该段落；本特性运行中未发生自动升级（decision 与 exit 码的证据与 SC-001 相同）。 — **Path**: supporting
-- **SC-003**: 模拟验证器事件流的 fixture 中，超过墙钟或连续 N 个事件无 verdict 的派发被判死：§ Independent Verification 段落声明 U5 停环动作（状态脊 `stalled` + 四要素上送件指针、不消耗阶段重试）并显式携带 no-kill/terminate 禁令，测试断言该声明在场；种子流推导出回退基础短语 [[STR-002]] 与原因、以及可复算的 fallback 率（零分母为 `not_evaluated`）；驱动参考中无任何 kill/terminate 调用面（包含性断言）。 — **Path**: final
+- **SC-003**: 模拟验证器事件流的 fixture 中，超过墙钟或连续 N 个事件无 verdict 的派发被判死：§ Independent Verification 段落声明 U5 停环动作（状态脊 `stalled` + 四要素上送件指针、不消耗阶段重试）并显式携带 no-kill/terminate 禁令，测试断言该声明在场；种子流推导出回退基础短语 [[STR-002]] 与原因、以及可复算的 fallback 率（零分母为 `not_evaluated`）；驱动参考中无任何 kill/terminate 调用面（包含性断言；判定单位：调用面 = 发信号形态调用——`kill` 带非 0 信号、SIGKILL/SIGTERM 记号、`terminate()` 调用；扫描语料为 `skills/external/sdd-loop-driver/references/` 下全部参考文件；语料中已有的 `kill -0` 存活探针（信号 0，不发出信号）与禁令句本身显式排除；阴性对照证明扫描器可红）。 — **Path**: final
 - **SC-004**: 预算序列 fixture 中，两条不同范围的授权以严格递增 seq 追加，审计按最新一条判定；遗留单值 fixture 的裁决与改前一致；畸形成员被点名；`loop-state.py` 只读契约测试保持绿色。 — **Path**: supporting
 - **SC-005**: 检查点 fixture 中，同一观察在第二个检查点得到 recurrence=2 并要求 `promoted` 或 `parked` 处置；无计数字段的遗留检查点读取为 1；协议五段结构与回滚测试保持绿色。 — **Path**: supporting
 - **SC-006**: TDD 切段规则只出现在 `dispatch-recipes.md` 的预算与分段节，阶段级预算常数、包边界 owner 与既有守卫边界不变；② 的脚本与 agent 模板零改动。 — **Path**: supporting
@@ -199,7 +199,7 @@
 
 - **SC-001 Source**: `tests/unit/test_pre_analyze_clause_form.py`（新文件：md-none / 遗留命名空间 / 干净契约 / requirements 不扫描 / 不可读 fixture 用例）与 `tests/unit/test_pre_analyze_check.py`（既有 fixture 的计数适配）的 stdout/exit 码；经 `scripts/bash/run-tests.sh` 运行并保存 `--names-out` 读数。
 - **SC-002 Source**: 门禁 owner 文本的结构断言（条件标识在场、advisory 消息指向该段）与 SC-001 的 decision/exit 读数。
-- **SC-003 Source**: 模拟验证器事件流的 fixture 测试输出（原因与比率算术）、§ Independent Verification 段落的 U5 停环声明/不消耗重试/no-kill 禁令的记号断言记录、派发行 `fallback` 与 `cause` 字段断言。
+- **SC-003 Source**: 模拟验证器事件流的 fixture 测试输出（原因与比率算术）、§ Independent Verification 段落的 U5 停环声明/不消耗重试/no-kill 禁令的记号断言记录、包含性断言记录（信号形态零命中 + `kill -0`/禁令句排除 + 阴性对照）、派发行 `fallback` 与 `cause` 字段断言。
 - **SC-004 Source**: `tests/unit/test_audit_budget_authorizations.py` 新增序列用例与 fixture 输出（具名守卫 `tests/unit/test_audit_test_budget.py` 逐字节不变）；`tests/contract/test_loop_state_contract.py` 的只读断言。
 - **SC-005 Source**: `tests/contract/test_checkpoint_protocol.py` 与新增集成 fixture 的检查点文件/断言输出。
 - **SC-006 Source**: 结构契约测试对 `dispatch-recipes.md` 的抽取输出；`git diff --stat` 证明 ② 无脚本/agent 模板改动。
@@ -252,6 +252,7 @@
 - Q: SC-003 的证据类别？ → A: 文档类——段落记号断言 + 种子流算术 + 包含性断言；驱动运行期状态脊行为归既有 U5 owner（SC-003）。
 - Q: SC-004 的新用例落点？ → A: 新文件 `tests/unit/test_audit_budget_authorizations.py`；具名守卫 `tests/unit/test_audit_test_budget.py` 逐字节不变（SC-004 Source / C-410）。
 - Q: fallback 率的记录作用域？ → A: 按阶段（载体为该阶段 U4 记录）；线级由阶段记录复算、不另设载体（FR-012）。
+- Q: SC-003 包含性断言以什么为判定单位？ → A: 调用面 = 发信号形态调用（`kill` 非 0 信号 / SIGKILL / SIGTERM / `terminate()`）；扫描语料为 `references/` 下全部驱动参考文件；`kill -0` 存活探针与禁令句本身显式排除；合成阴性对照证明扫描器可红。
 
 ## Out of Scope
 
