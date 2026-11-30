@@ -1,0 +1,821 @@
+{
+  "entries": [
+    {
+      "candidate_id": "DB-e7dccb464000",
+      "classification": "excluded",
+      "reason": "prose line (docstring/comment text) matches the over-approximate pattern family; it carries no behavioral branch (C-206)."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-e52ad93ccdfd",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-dd8452ecee18",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-53aee34976bc",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-b1121e8900fe",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-aafe838f5fd3",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "DM-002"
+      ],
+      "candidate_id": "DB-8ebd06f80b1c",
+      "classification": "new",
+      "justification": "The line is part of DM-002's surface_class derivation table for candidate records.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-9b324a7e1d5e",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-101"
+      ],
+      "candidate_id": "DB-0849d23e7bdd",
+      "classification": "new",
+      "justification": "The line is the mirror-aware self-location guard keeping the checker's canonical source and its .specify mirror on the same repository root (C-101).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-359bb4e2076a",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-3f87b816fe2a",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-c69187cf7394",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-647e1d26cbff",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-fe713c5231f0",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-f075ea298dc9",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-5d5ff8ee771a",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "candidate_id": "DB-8398dcaa92b3",
+      "classification": "excluded",
+      "reason": "prose line (docstring/comment text) matches the over-approximate pattern family; it carries no behavioral branch (C-206)."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-906aac965379",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-71b8d46496a5",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-9ecdde0c6993",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-a44cae4322c6",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-931dd4f93c9a",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-9cfd936a52ad",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-c08760e914ff",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-6cfba9fbca51",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-d868733b34a7",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-35cc2cc293f2",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-59bd1c18f79d",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-53061f5fd574",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-4b98b3461af2",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-45fd46126c3d",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-47375d373a47",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-b83e6acb4402",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-85453c9528ea",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-b54e15a81487",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-703e447d9c94",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-104"
+      ],
+      "candidate_id": "DB-c6ee48b05518",
+      "classification": "new",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-105"
+      ],
+      "candidate_id": "DB-0fda7a8cb677",
+      "classification": "new",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "candidate_id": "DB-cd261a93646d",
+      "classification": "excluded",
+      "reason": "prose line (docstring/comment text) matches the over-approximate pattern family; it carries no behavioral branch (C-206)."
+    },
+    {
+      "anchors": [
+        "C-112"
+      ],
+      "candidate_id": "DB-b60aa94b40e2",
+      "classification": "new",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-112"
+      ],
+      "candidate_id": "DB-70bd1b004336",
+      "classification": "new",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-112"
+      ],
+      "candidate_id": "DB-debbe8af0bf1",
+      "classification": "new",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-112"
+      ],
+      "candidate_id": "DB-26df48e70dfe",
+      "classification": "new",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-112"
+      ],
+      "candidate_id": "DB-f3cfff6dac34",
+      "classification": "new",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-111"
+      ],
+      "candidate_id": "DB-16e78f814b99",
+      "classification": "new",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-fb1e444b15ac",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-a885acf265d4",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-eca779a326c8",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-24a208d68f67",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-3b1284aea31a",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-edb632ee5881",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-9ff6ab990389",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-65df8a1c75d3",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-d7f60750f674",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-f25444a4c50d",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-5a95fea81a08",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-12d464214617",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-3f510024a409",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-d350385f991a",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-7bb44cf74218",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-017bba886ab1",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-c7997dae1b12",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-d654dc10ddca",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-b51bde1e5cf5",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-d29a9635ba42",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-6ce7dae5de24",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-5605f28aff2e",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-108"
+      ],
+      "candidate_id": "DB-6a054cf81666",
+      "classification": "new",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "DM-004"
+      ],
+      "candidate_id": "DB-3e99a2e8f8b2",
+      "classification": "new",
+      "justification": "The line carries one DM-004 inventory field (the repo-relative inventory path projection).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "DM-004"
+      ],
+      "candidate_id": "DB-bfa498118bc8",
+      "classification": "new",
+      "justification": "The line carries one DM-004 inventory field (the repo-relative inventory path projection).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "DM-006"
+      ],
+      "candidate_id": "DB-78986f2364c6",
+      "classification": "new",
+      "justification": "The line renders the DM-006 reading entry shape, including the anchors part that is present iff the row cited unresolvable anchors.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-107"
+      ],
+      "candidate_id": "DB-067c8a6fda1f",
+      "classification": "new",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-206"
+      ],
+      "candidate_id": "DB-a01fd9ce9601",
+      "classification": "new",
+      "justification": "The line lists a moved/excluded row separately so it stays outside the three counts (C-206).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-206"
+      ],
+      "candidate_id": "DB-d9b88356b7af",
+      "classification": "new",
+      "justification": "The line lists a moved/excluded row separately so it stays outside the three counts (C-206).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-109"
+      ],
+      "candidate_id": "DB-f06f76a52115",
+      "classification": "new",
+      "justification": "The line applies C-109's traced-iff-resolvable counting over new rows and names every cited-but-unresolvable anchor.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-109"
+      ],
+      "candidate_id": "DB-0a61578ed8e2",
+      "classification": "new",
+      "justification": "The line applies C-109's traced-iff-resolvable counting over new rows and names every cited-but-unresolvable anchor.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-111"
+      ],
+      "candidate_id": "DB-b94402b7c82c",
+      "classification": "new",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-102"
+      ],
+      "candidate_id": "DB-8013aa0edeca",
+      "classification": "new",
+      "justification": "The line carries C-102's flag-surface plumbing: the shared helper (and its sandbox fallback) answers --version and rejects undeclared options before any action.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-102"
+      ],
+      "candidate_id": "DB-09e8b5663ca2",
+      "classification": "new",
+      "justification": "The line carries C-102's flag-surface plumbing: the shared helper (and its sandbox fallback) answers --version and rejects undeclared options before any action.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-102"
+      ],
+      "candidate_id": "DB-6af111846584",
+      "classification": "new",
+      "justification": "The line carries C-102's flag-surface plumbing: the shared helper (and its sandbox fallback) answers --version and rejects undeclared options before any action.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-103"
+      ],
+      "candidate_id": "DB-9884abb6d713",
+      "classification": "new",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-103"
+      ],
+      "candidate_id": "DB-e00d80038e2e",
+      "classification": "new",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-111"
+      ],
+      "candidate_id": "DB-144f7fa9a562",
+      "classification": "new",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-103"
+      ],
+      "candidate_id": "DB-4b112120fac6",
+      "classification": "new",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-111"
+      ],
+      "candidate_id": "DB-c07d5dc8b010",
+      "classification": "new",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-111"
+      ],
+      "candidate_id": "DB-571e41757c0b",
+      "classification": "new",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-103"
+      ],
+      "candidate_id": "DB-807f1491dbb3",
+      "classification": "new",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-201"
+      ],
+      "candidate_id": "DB-ace749c36dae",
+      "classification": "new",
+      "justification": "The Step 0 line states C-201's entry-baseline capture or its missing/dirty classification rule.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-201"
+      ],
+      "candidate_id": "DB-17c1c0f63e13",
+      "classification": "new",
+      "justification": "The Step 0 line states C-201's entry-baseline capture or its missing/dirty classification rule.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-201"
+      ],
+      "candidate_id": "DB-784ab296f96e",
+      "classification": "new",
+      "justification": "The Step 0 line states C-201's entry-baseline capture or its missing/dirty classification rule.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-205"
+      ],
+      "candidate_id": "DB-487f129abeca",
+      "classification": "new",
+      "justification": "The Step 8 line states C-205's gate-presence semantics for the declared-branch reading.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    },
+    {
+      "anchors": [
+        "C-205"
+      ],
+      "candidate_id": "DB-cf66af0d9dfc",
+      "classification": "new",
+      "justification": "The Step 8 line states C-205's gate-presence semantics for the declared-branch reading.",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree."
+    }
+  ],
+  "schema": "declared-branch-classifications/1"
+}

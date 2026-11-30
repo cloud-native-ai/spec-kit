@@ -1,0 +1,26 @@
+# Full-tier (+slow) run attribution — 118-implement-branch-traceability (T022)
+
+## The full-tier run and its extra names
+
+`t022-full-tier-run.txt` (the stage's full-suite execution, `run-tests.sh --full`) reports
+`228 failed / 10574 passed / 3 skipped`, plus the serial-marked pass. The fast-tier declared
+runs (`t022-final-suite-run-2.txt`) used for GATE-1 report 223/225 baseline-name deltas empty.
+
+Five names appear in the full-tier run that the fast-tier run-2 did not contain. Attribution,
+each verified against the PRE-EDIT baseline tree (`git archive 4435bb2e1` extracted to an
+ignored scratch root, `run-tests.sh --full <ids>` — capture
+`t022-full-tier-attribution-pre-edit.txt`):
+
+| Name | Pre-edit baseline tree (--full) | Attribution |
+|---|---|---|
+| `test_clause_coverage.py::test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census` | FAILS identically (`assert 30 == 39`; corpus `.specify/specs` yaml-openapi bucket 30 vs pinned census 39) | Pre-existing slow-tier corpus drift — unrelated to this change (this feature adds no `.yaml` contract and no `.specify/specs` corpus file other than its own spec dir) |
+| `test_clause_coverage.py::test_c20_the_accountant_writes_nothing_and_changes_no_byte_of_the_corpus` | PASSES | Dirty-tree artifact: the accounting run hashes the spec corpus while this run's evidence/log writes landed under `.specify/specs/118-…/test-evidence/` mid-run |
+| `test_non_disposable_contract.py::test_t089_a_full_run_is_byte_identical_on_git_status` | PASSES | Dirty-tree artifact: the before/after `git status` snapshot included this run's own uncommitted artifacts (the failure diff lists them by path) |
+| `test_script_interface_contract.py::test_c15_the_engine_writes_nothing_inside_the_repository` | PASSES | Dirty-tree artifact: the engine's "changed" set is exactly the evidence file `t022-gates-3-4-5.txt` this run wrote concurrently |
+| `test_context_management_readonly.py::test_containment_claims_are_decidable` | PASSES (and the name is in the pre-edit fast-tier baseline) | Known tree-sensitive slow test: its snapshot raced this run's own log write (`t022-full-tier-run.txt` named in the failure message); it also failed in the pre-edit fast baseline and passed in run 2 |
+
+## Handling
+
+The three dirty-tree artifacts are re-run on the CLEAN current tree after the implementation
+commit lands (`t022-full-tier-clean-rerun.txt`); the pre-existing c10 drift is recorded as-is
+and not "fixed" here (its census pin belongs to another spec's notes and is pre-existing).

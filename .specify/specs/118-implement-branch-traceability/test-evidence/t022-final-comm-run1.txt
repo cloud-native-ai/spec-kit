@@ -1,0 +1,9 @@
+# GATE-1 comparison: baseline (pre-edit) vs current (post-edit), name level
+$ LC_ALL=C sort -u baseline-failed.txt current-failed.txt; LC_ALL=C comm -13 <baseline> <current>
+--- names in CURRENT but not in BASELINE (new failures; empty required):
+tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+--- names in BASELINE but not in CURRENT (recovered; informational):
+tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+tests/contract/test_script_interface_contract.py::test_c20_the_mirror_copy_resolves_to_its_own_root
+--- counts:
+baseline=225 current=224

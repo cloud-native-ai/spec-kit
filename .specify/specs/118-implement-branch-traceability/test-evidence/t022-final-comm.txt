@@ -1,0 +1,12 @@
+# GATE-1 final reading: pre-edit baseline vs post-edit run 2 (declared form, --names-out)
+
+$ LC_ALL=C sort -u baseline-failed.txt; LC_ALL=C sort -u current-failed-run2.txt; LC_ALL=C comm -13 <baseline> <run2>
+--- names in RUN 2 but not in BASELINE (new failures; empty required):
+--- names in BASELINE but not in RUN 2 (recovered / flaky-passed this round; informational):
+tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+tests/contract/test_script_interface_contract.py::test_c20_the_mirror_copy_resolves_to_its_own_root
+--- counts: baseline=225 run2=223
+
+# Run-1 flake note: tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical appeared once in run 1
+# and is attributed to a wall-clock race (see test-evidence/t022-flaky-attribution.txt); it passed in
+# this declared-form re-execution and in isolation.

@@ -1,0 +1,26 @@
+# GATE-1 run-1 flake attribution — tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+
+## Observation (run 1 only)
+
+The post-edit full-suite run (test-evidence/t022-final-suite-run.txt) was the only run in
+which this name appeared (1 new name against the pre-edit baseline list); the same test
+passed in the pre-edit baseline run and in an isolated re-run right after.
+
+## Attribution: a wall-clock race in the test's compared projection, external to this change
+
+- Failure payload (t022-final-suite-run.txt, lines 6778-6791): the only differing values
+  between the two renders are `age_seconds` fields, e.g. `2105024` vs `2105025` — a +1s
+  delta — for the same fixture timestamps.
+- Mechanism: `status-digest.py` computes `age_seconds = max(0, int((now - last_activity).total_seconds()))`
+  (.specify/scripts/python/status-digest.py:327-329). Two subprocess renders that straddle a
+  wall-clock second boundary necessarily differ by 1; the test strips only `generated_at`.
+- Scope check: none of the implicated files (`status-digest.py`, `test_status_digest_unit.py`,
+  `.specify/features.md`) is in this feature's change set:
+  `git diff --name-only <baseline> -- .specify/scripts/python/status-digest.py tests/unit/test_status_digest_unit.py .specify/features.md` → empty.
+
+## Handling
+
+Per the implement skill's TDD external-provenance axis (a flaky failure under parallel load
+attributable to wall-clock timing, not to the changed surfaces): the name is attributed
+externally, the declared GATE-1 form is re-executed once (t022-final-suite-run-2.txt), and
+both runs plus this attribution are archived. The gate reading is the run-2 comparison.

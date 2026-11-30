@@ -1,0 +1,19 @@
+# GATE-3: no [ ] / [>] task rows (count must be 0)
+$ grep -cE '^- \[[ >]\]' .specify/specs/118-implement-branch-traceability/tasks.md
+0
+
+# GATE-4: final-path SC statuses and smoke record
+SC-001_status=pass
+SC-002_status=pass
+smoke_command=python3 scripts/python/declared-branch-check.py derive --baseline 4435bb2e1ddce67b00c6c2b7d4a1dc82b7dc6114 --feature-dir .specify/specs/118-implement-branch-traceability
+smoke_exit_code=0
+smoke_evidence_path=.specify/specs/118-implement-branch-traceability/test-evidence/t021-self-application-derive.txt
+$ test -s <smoke_evidence_path>: result follows
+smoke evidence: exists, non-empty
+
+# GATE-5: declared-branch reading re-validated on the current tree
+$ python3 scripts/python/declared-branch-check.py derive --baseline 4435bb2e1ddce67b00c6c2b7d4a1dc82b7dc6114 --feature-dir .specify/specs/118-implement-branch-traceability
+declared_branch_counts=declared=89 traced=89 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=.specify/specs/118-implement-branch-traceability/test-evidence/declared-branches.json
+EXIT=0

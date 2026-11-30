@@ -16,7 +16,7 @@
 - DoD-5: 自应用成立——本特性自身的 `verification.md` 读数满足 `declared = traced + untraceable` 且 `untraceable = 0`。
 - DoD-6: FR-001…FR-008 与 SC-001…SC-007 均在 Requirement Coverage Map 指定的行上留下可复算证据。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 
@@ -157,9 +157,9 @@
 
 **Purpose**: 快速上手实跑、自应用与最终 QC。
 
-- [ ] T020 [blockedBy: T019] Execute quickstart implementation-time scenarios 1–7 end to end with teardown and record the real output in `.specify/specs/118-implement-branch-traceability/notes/quickstart-run.md` (scenario 8's three implementation-time steps are carried by T019/T021/T022) (SC-001, SC-003, SC-004).
-- [ ] T021 [blockedBy: T020] [green: contracts/gate-reading.contract.md#C-207] Self-application: author the run ledger at `.specify/specs/118-implement-branch-traceability/test-evidence/declared-branch-classifications.json` covering every candidate derived from the entry baseline, then run `python3 scripts/python/declared-branch-check.py derive --baseline <T001 baseline_commit> --feature-dir .specify/specs/118-implement-branch-traceability` until exit 0; land the DM-006 reading in `verification.md` with the three counts consistent and `untraceable=0`, inventory in `test-evidence/` (FR-008; SC-002).
-- [ ] T022 [blockedBy: T021] Final QC: `python3 scripts/python/sync-mirrors.py --check` reports zero drift; run the two new modules plus the affected existing contract tests (`test_baseline_preflight_contract.py`, `test_evidence_binding_contract.py`, `test_gate_wiring_081.py`, `test_test_entry_guard.py`, `test_mirror_parity_suite.py`, `test_script_interface_contract.py`) through `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --names-out <file>` and compare name-level `LC_ALL=C comm -13` against the baseline list captured by the `/speckit.implement` § Test runs owner before the edits — zero new failures; populate the smoke record in `verification.md` from the recorded quickstart green path and archive the runs under `test-evidence/` (FR-005…FR-007; SC-006, SC-007).
+- [X] T020 [blockedBy: T019] Execute quickstart implementation-time scenarios 1–7 end to end with teardown and record the real output in `.specify/specs/118-implement-branch-traceability/notes/quickstart-run.md` (scenario 8's three implementation-time steps are carried by T019/T021/T022) (SC-001, SC-003, SC-004).
+- [X] T021 [blockedBy: T020] [green: contracts/gate-reading.contract.md#C-207] Self-application: author the run ledger at `.specify/specs/118-implement-branch-traceability/test-evidence/declared-branch-classifications.json` covering every candidate derived from the entry baseline, then run `python3 scripts/python/declared-branch-check.py derive --baseline <T001 baseline_commit> --feature-dir .specify/specs/118-implement-branch-traceability` until exit 0; land the DM-006 reading in `verification.md` with the three counts consistent and `untraceable=0`, inventory in `test-evidence/` (FR-008; SC-002).
+- [X] T022 [blockedBy: T021] Final QC: `python3 scripts/python/sync-mirrors.py --check` reports zero drift; run the two new modules plus the affected existing contract tests (`test_baseline_preflight_contract.py`, `test_evidence_binding_contract.py`, `test_gate_wiring_081.py`, `test_test_entry_guard.py`, `test_mirror_parity_suite.py`, `test_script_interface_contract.py`) through `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --names-out <file>` and compare name-level `LC_ALL=C comm -13` against the baseline list captured by the `/speckit.implement` § Test runs owner before the edits — zero new failures; populate the smoke record in `verification.md` from the recorded quickstart green path and archive the runs under `test-evidence/` (FR-005…FR-007; SC-006, SC-007).
 
 ---
 

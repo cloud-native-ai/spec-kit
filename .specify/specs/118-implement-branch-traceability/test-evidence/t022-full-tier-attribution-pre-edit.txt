@@ -1,0 +1,38 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load  tests/contract/test_clause_coverage.py::test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census tests/contract/test_clause_coverage.py::test_c20_the_accountant_writes_nothing_and_changes_no_byte_of_the_corpus tests/contract/test_non_disposable_contract.py::test_t089_a_full_run_is_byte_identical_on_git_status tests/contract/test_script_interface_contract.py::test_c15_the_engine_writes_nothing_inside_the_repository -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=full excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+__ test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census ___
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+scan_cache = <conftest.ScanCache object at 0x7f6601539390>
+
+    @pytest.mark.slow
+    def test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census(scan_cache):
+        mod = _load()
+        src = ACCOUNTANT.read_text(encoding="utf-8")
+        assert "clause_extract" in src, (
+            "FR-026: both lanes must share one extractor; a private second parser here is "
+            "the drift the owner document exists to prevent"
+        )
+        assert not re.search(r"['\"]operations:['\"]", src), (
+            "MUST NOT probe for a literal `operations:` key — no file in the corpus has one, "
+            "so such a probe silently classifies every OpenAPI contract as something else"
+        )
+        # the census owns this number; pinned here as a drift detector on the excl-053 basis
+        # (this feature adds no .yaml contract, so the whole-tree value is the same 39)
+        p = _corpus_entry(scan_cache).payload
+>       assert p["scanned"]["per_form"]["yaml-openapi"]["clauses"] == OPENAPI_OPERATIONS_EXCL_053, (
+            f"OpenAPI operation total moved off the census value; re-derive "
+            f"notes/clause-form-census.md and move this pin in the same commit: {p['scanned']['per_form']}"
+        )
+E       AssertionError: OpenAPI operation total moved off the census value; re-derive notes/clause-form-census.md and move this pin in the same commit: {'md-bold-closed': {'files': 172, 'clauses': 2114}, 'md-bold-paren': {'files': 5, 'clauses': 53}, 'md-heading': {'files': 76, 'clauses': 604}, 'yaml-openapi': {'files': 6, 'clauses': 30}, 'yaml-assertions': {'files': 1, 'clauses': 6}, 'md-none': {'files': 110, 'clauses': 0}}
+E       assert 30 == 39
+
+tests/contract/test_clause_coverage.py:446: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_clause_coverage.py::test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census
+1 failed, 3 passed in 50.44s

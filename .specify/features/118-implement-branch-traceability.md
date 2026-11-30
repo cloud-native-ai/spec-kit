@@ -3,7 +3,7 @@
 **Feature ID**: 118
 **Name**: Implement Declared-Branch Traceability（实现声明分支追溯）
 **Description**: implement 的 Completion Gate 新增一项「声明分支追溯」读数：实现相对 implement 入口基线新增的每个行为分支 MUST 可追溯到本特性 FR / 契约条款 / data-model 分支，不可追溯分支按 NEW test name 同样具名上送；派生由确定性检查器完成（候选枚举 + 锚存在性解析 + 计数），语义分类逐条记录理由；稳定优先——只增读数，既有完成条件、阶段序列、哨兵、退出码与状态机逐字不变。
-**Status**: Planned
+**Status**: Implemented
 **Created**: 2026-11-30
 **Last Updated**: 2026-11-30
 
@@ -15,6 +15,7 @@ Scope: the implement-feature skill body and its installed mirror, a verification
 
 ## Latest Review
 
+- **2026-11-30 — implement stage**: all 22 tasks closed (Tests Mode ON; red-first evidence recorded before any implementation line). Landed: `scripts/python/declared-branch-check.py` (collect/derive, 0/1/2 exit codes) + its mirror, the implement-feature Step 0 entry-baseline capture and Step 8 declared-branch reading bullet, the verification-template `baseline_tree_clean` slot and pointer-only reading section, and ten fixture overlays with two new contract modules (12 guard/checker tests, all green). Self-application reading: `declared=89 traced=89 untraceable=0` (derive exit 0). Containment: changed-path set equals the five-item allowed set, edited sources additive-only inside their declared regions; marker-deletion drill red → exact restore → green. Name-level regression vs the pre-edit baseline: `LC_ALL=C comm -13` empty (one run-1 status-digest wall-clock flake attributed in `test-evidence/t022-flaky-attribution.txt`). Closure verdict `accept` (`final_path: pass=2`); full-tier suite run archived. Feature 118 `Planned → Implemented`.
 - **2026-11-30 — analyze round 1 + repair**: analyze report landed with 22 findings (CRITICAL 0 / HIGH 3 / MEDIUM 15 / LOW 4). Repair round: the 3 confirmed HIGH and the mechanically fixable MEDIUM/LOW were repaired in place — B-01 「门址报告」 retired (`verification.md` is the sole escalation carrier), C-01 `justification` field added to DM-003/DM-004 and validated by C-107, E-01 T018 extended to run its contract-named guard legs (`test_allowed_set_drift_guard`, `test_existing_gate_literals_preserved`, `test_owner_single_declaration_and_mirror_parity`, `sync-mirrors.py --check`), plus C-02…C-07 / E-02…E-04 / F-01…F-07 mechanical closures and these registry stage records (G-01/G-02); residue rows left for `/speckit.implement`. Disposition record: `notes/analyze-round1-repair.md`. Status stays `Planned`.
 - **2026-11-30 — checklist stage**: `checklists/requirements-quality-2026-11-30.md` landed — 39 dated requirement-quality items across nine sections (39/39 trace anchors; dimension tags complete), selfcheck and validator `ok` 0 error / 0 warning; the checklist does not advance the lifecycle. Status stays `Planned`.
 - **2026-11-30 — tasks stage**: `tasks.md` landed — 22 dependency-ordered rows (Setup 3 / Foundational 9 / US1 3 / US2 2 / US3 2 / Polish 3), Tests Mode ON (Constitution Principle IV), the 27 contract clauses claimed exactly once across T013–T019/T021, 8 FR / 7 SC mapped; `validate-tasks.py` PASS 0 error / 0 warning; `pre-analyze --stage tasks` `decision=pass` 0 error / 19 expected missing-path advisories (checker/tests/fixtures land at implement); decomposition `proceed`. Status stays `Planned`.
@@ -60,8 +61,8 @@ Scope: the implement-feature skill body and its installed mirror, a verification
 ## Status Tracking
 
 - **Draft**: requirements 118 is bound and `/speckit.clarify` completed. (2026-11-30)
-- **Planned**: plan/design artifacts exist for the bound spec and the Constitution Check has no unjustified Fail rows. (current — 2026-11-30: plan.md + research.md + data-model.md + contracts ×3 + quickstart.md + feature-ref.md + tasks.md (22 rows) + dated requirements-quality checklist; 24/24 principles Pass; pre-analyze `--stage plan` pass 0 error / 6 advisories, `--stage tasks` pass 0 error / 19 advisories)
-- **Implemented**: tasks are closed, the declared-branch reading is self-applied with `untraceable = 0`, and every `final`-path criterion is `pass`.
+- **Planned**: plan/design artifacts exist for the bound spec and the Constitution Check has no unjustified Fail rows. (2026-11-30: plan.md + research.md + data-model.md + contracts ×3 + quickstart.md + feature-ref.md + tasks.md (22 rows) + dated requirements-quality checklist; 24/24 principles Pass; pre-analyze `--stage plan` pass 0 error / 6 advisories, `--stage tasks` pass 0 error / 19 advisories)
+- **Implemented**: tasks are closed, the declared-branch reading is self-applied with `untraceable = 0`, and every `final`-path criterion is `pass`. (current — 2026-11-30: 22/22 tasks closed; reading `declared=89 traced=89 untraceable=0`; final-path SC-001/SC-002 `pass`; closure verdict `accept`)
 - **Blocked**: tasks are closed and at least one `final`-path criterion is not `pass`.
 - **Ready for Review**: review evidence exists and the current code-review record has no `blocking` entry.
 - **Sealed**: review concluded with zero unhandled P0, acceptance records complete, and merge-back done when slices exist.

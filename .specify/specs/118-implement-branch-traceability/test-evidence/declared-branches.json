@@ -1,0 +1,1558 @@
+{
+  "baseline_commit": "4435bb2e1ddce67b00c6c2b7d4a1dc82b7dc6114",
+  "counts": {
+    "declared": 89,
+    "traced": 89,
+    "untraceable": 0
+  },
+  "excluded_rows": [
+    {
+      "candidate_id": "DB-e7dccb464000",
+      "line": 39,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "prose line (docstring/comment text) matches the over-approximate pattern family; it carries no behavioral branch (C-206).",
+      "snippet": "Read-only except the `derive` inventory write under `<feature-dir>/test-evidence/`; stdlib",
+      "surface_class": "code"
+    },
+    {
+      "candidate_id": "DB-8398dcaa92b3",
+      "line": 192,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "shell-case",
+      "reason": "prose line (docstring/comment text) matches the over-approximate pattern family; it carries no behavioral branch (C-206).",
+      "snippet": "\"\"\"True when `path` is the mirror side of a pair whose canonical source also changed.\"\"\"",
+      "surface_class": "code"
+    },
+    {
+      "candidate_id": "DB-cd261a93646d",
+      "line": 319,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "shell-case",
+      "reason": "prose line (docstring/comment text) matches the over-approximate pattern family; it carries no behavioral branch (C-206).",
+      "snippet": "\"\"\"Named first-capture failure when the row is missing, mismatched or dirty (C-112).\"\"\"",
+      "surface_class": "code"
+    }
+  ],
+  "feature": "118-implement-branch-traceability",
+  "generated_at": "2026-11-30T10:48:02Z",
+  "moved_rows": [],
+  "new_rows": [
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-e52ad93ccdfd",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 92,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "(re.compile(r\"\\b(?:if|elif|else|match)\\b\"), \"code-conditional\"),",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-dd8452ecee18",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 93,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-loop-exit",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "(re.compile(r\"\\b(?:while|until)\\b\"), \"code-loop-exit\"),",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-53aee34976bc",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 94,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "(re.compile(r\"\\b(?:try|except|catch|finally)\\b\"), \"code-exception\"),",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-b1121e8900fe",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 95,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "shell-case",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "(re.compile(r\"\\b(?:case|when)\\b\"), \"shell-case\"),",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-aafe838f5fd3",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 96,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "(re.compile(r\"\\b(?:when|if|unless|otherwise)\\b\", re.IGNORECASE), \"text-conditional\"),",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "data-model",
+          "resolved": true,
+          "token": "DM-002"
+        }
+      ],
+      "candidate_id": "DB-8ebd06f80b1c",
+      "justification": "The line is part of DM-002's surface_class derivation table for candidate records.",
+      "line": 103,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "shell-case",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "\"shell-case\": \"code\",",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-9b324a7e1d5e",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 132,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if proc.returncode != 0:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-101"
+        }
+      ],
+      "candidate_id": "DB-0849d23e7bdd",
+      "justification": "The line is the mirror-aware self-location guard keeping the checker's canonical source and its .specify mirror on the same repository root (C-101).",
+      "line": 144,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if root.name == \".specify\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-359bb4e2076a",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 152,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not engine.is_file():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-3f87b816fe2a",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 155,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if spec is None or spec.loader is None:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-c69187cf7394",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 165,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not sibling.is_file():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-647e1d26cbff",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 169,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if spec is None or spec.loader is None:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-fe713c5231f0",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 182,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if any(name in path.split(\"/\") for name in EXCLUDED_NAMES):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-f075ea298dc9",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 184,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if any(path.startswith(prefix) for prefix in EXCLUDED_PREFIXES):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-5d5ff8ee771a",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 186,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if any(path.startswith(prefix) for prefix in EXCLUDED_TOPLEVEL):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-906aac965379",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 194,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if path != mirror_root and not path.startswith(mirror_root + \"/\"):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-71b8d46496a5",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 197,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "source = source_root + (\"/\" + tail if tail else \"\")",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-9ecdde0c6993",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 198,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if source in changed_paths:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-a44cae4322c6",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 208,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if len(parts) < 2 or not parts[0]:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-931dd4f93c9a",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 214,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if path:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-9cfd936a52ad",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 224,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if status == \"U\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-c08760e914ff",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 230,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "header = HUNK_RE.match(raw)",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-6cfba9fbca51",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 231,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if header:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-d868733b34a7",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 234,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if new_line is None:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-35cc2cc293f2",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 236,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if raw.startswith(\"+\"):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-59bd1c18f79d",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 239,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "elif raw.startswith(\"\\\\\"):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-53061f5fd574",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 241,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "elif raw.startswith(\"-\"):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-4b98b3461af2",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 243,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "else:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-45fd46126c3d",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 250,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if FAMILY_SURFACE[family] != surface_class:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-47375d373a47",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 252,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if pattern.search(text):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-b83e6acb4402",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 284,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if _is_excluded_path(path):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-85453c9528ea",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 286,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if _is_mirror_copy(path, changed_paths, mirror_pairs):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-b54e15a81487",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 289,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if status.startswith(\"D\") or not absolute.is_file():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-703e447d9c94",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 293,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if b\"\\x00\" in data:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-104"
+        }
+      ],
+      "candidate_id": "DB-c6ee48b05518",
+      "justification": "The line implements one step of C-104's baseline-to-tree candidate enumeration (git reads, exclusion set, MIRROR_PAIRS dedup, deleted/binary/undeclared skips).",
+      "line": 297,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if surface_class is None:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-105"
+        }
+      ],
+      "candidate_id": "DB-0fda7a8cb677",
+      "justification": "The line is part of C-105's single BRANCH_PATTERNS table or the added-line hunk extraction that table judges.",
+      "line": 302,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if family is None:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-112"
+        }
+      ],
+      "candidate_id": "DB-b60aa94b40e2",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "line": 321,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not verification.is_file():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-112"
+        }
+      ],
+      "candidate_id": "DB-70bd1b004336",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "line": 327,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if commit_row is None:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-112"
+        }
+      ],
+      "candidate_id": "DB-debbe8af0bf1",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "line": 331,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if recorded != baseline:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-112"
+        }
+      ],
+      "candidate_id": "DB-26df48e70dfe",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "line": 336,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if tree_row is None:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-112"
+        }
+      ],
+      "candidate_id": "DB-f3cfff6dac34",
+      "justification": "The line implements one arm of C-112's entry-baseline row gate (missing row, mismatch, or missing/dirty cleanliness yields the named first-capture failure).",
+      "line": 339,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if tree_row.group(1) != \"clean\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-111"
+        }
+      ],
+      "candidate_id": "DB-16e78f814b99",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "line": 349,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if proc.returncode != 0:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-fb1e444b15ac",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 360,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not ledger_path.is_file():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-a885acf265d4",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 363,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "try:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-eca779a326c8",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 365,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-24a208d68f67",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 371,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not isinstance(ledger, dict) or ledger.get(\"schema\") != LEDGER_SCHEMA:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-3b1284aea31a",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 375,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not isinstance(entries, list):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-edb632ee5881",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 381,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not isinstance(entry, dict):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-9ff6ab990389",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 385,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not isinstance(candidate_id, str) or not candidate_id:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-65df8a1c75d3",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 388,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if candidate_id not in known:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-d7f60750f674",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 391,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if candidate_id in by_id:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-f25444a4c50d",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 395,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if classification not in CLASSIFICATIONS:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-5a95fea81a08",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 401,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not isinstance(reason, str) or not reason.strip():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-12d464214617",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 404,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if classification == \"new\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-3f510024a409",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 406,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not isinstance(justification, str) or not justification.strip():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-d350385f991a",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 410,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if \"anchors\" not in entry:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-7bb44cf74218",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 412,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "elif not isinstance(entry.get(\"anchors\"), list):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-017bba886ab1",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 428,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if requirements.is_file():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-c7997dae1b12",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 432,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if contracts_dir.is_dir():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-d654dc10ddca",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 437,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if data_model.is_file():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-b51bde1e5cf5",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 446,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if FR_TOKEN_RE.match(token):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-d29a9635ba42",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 448,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "elif CLAUSE_TOKEN_RE.match(token):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-6ce7dae5de24",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 450,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "elif DM_TOKEN_RE.match(token):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-5605f28aff2e",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 452,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "else:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-108"
+        }
+      ],
+      "candidate_id": "DB-6a054cf81666",
+      "justification": "The line implements C-108's existence-based anchor resolution over the three declared grammars and their artifact sources.",
+      "line": 454,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if token in definitions[kind]:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "data-model",
+          "resolved": true,
+          "token": "DM-004"
+        }
+      ],
+      "candidate_id": "DB-3e99a2e8f8b2",
+      "justification": "The line carries one DM-004 inventory field (the repo-relative inventory path projection).",
+      "line": 468,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "try:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "data-model",
+          "resolved": true,
+          "token": "DM-004"
+        }
+      ],
+      "candidate_id": "DB-bfa498118bc8",
+      "justification": "The line carries one DM-004 inventory field (the repo-relative inventory path projection).",
+      "line": 470,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "except ValueError:  # a feature dir outside the repo is not a run this checker judges",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "data-model",
+          "resolved": true,
+          "token": "DM-006"
+        }
+      ],
+      "candidate_id": "DB-78986f2364c6",
+      "justification": "The line renders the DM-006 reading entry shape, including the anchors part that is present iff the row cited unresolvable anchors.",
+      "line": 477,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if unresolved_tokens:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-107"
+        }
+      ],
+      "candidate_id": "DB-067c8a6fda1f",
+      "justification": "The line implements one arm of C-107's ledger-coverage validation (exactly one valid entry per candidate; new rows carry justification and the anchors key).",
+      "line": 496,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if violations:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-206"
+        }
+      ],
+      "candidate_id": "DB-a01fd9ce9601",
+      "justification": "The line lists a moved/excluded row separately so it stays outside the three counts (C-206).",
+      "line": 510,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if classification == \"moved\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-206"
+        }
+      ],
+      "candidate_id": "DB-d9b88356b7af",
+      "justification": "The line lists a moved/excluded row separately so it stays outside the three counts (C-206).",
+      "line": 513,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if classification == \"excluded\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-109"
+        }
+      ],
+      "candidate_id": "DB-f06f76a52115",
+      "justification": "The line applies C-109's traced-iff-resolvable counting over new rows and names every cited-but-unresolvable anchor.",
+      "line": 521,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if any(anchor[\"resolved\"] for anchor in anchors):",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-109"
+        }
+      ],
+      "candidate_id": "DB-0a61578ed8e2",
+      "justification": "The line applies C-109's traced-iff-resolvable counting over new rows and names every cited-but-unresolvable anchor.",
+      "line": 524,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "unresolved = [anchor for anchor in anchors if not anchor[\"resolved\"]]",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-111"
+        }
+      ],
+      "candidate_id": "DB-b94402b7c82c",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "line": 552,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "return EXIT_GREEN if untraceable == 0 else EXIT_RED",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-102"
+        }
+      ],
+      "candidate_id": "DB-8013aa0edeca",
+      "justification": "The line carries C-102's flag-surface plumbing: the shared helper (and its sandbox fallback) answers --version and rejects undeclared options before any action.",
+      "line": 566,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if _SIG_DIR not in _sig_sys.path:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-102"
+        }
+      ],
+      "candidate_id": "DB-09e8b5663ca2",
+      "justification": "The line carries C-102's flag-surface plumbing: the shared helper (and its sandbox fallback) answers --version and rejects undeclared options before any action.",
+      "line": 568,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "try:  # the helper owns the rule; an engine copy WITHOUT it still runs its actions",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-102"
+        }
+      ],
+      "candidate_id": "DB-6af111846584",
+      "justification": "The line carries C-102's flag-surface plumbing: the shared helper (and its sandbox fallback) answers --version and rejects undeclared options before any action.",
+      "line": 571,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "except ImportError:  # a sandbox/handler copy carries the engine but not the helper",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-103"
+        }
+      ],
+      "candidate_id": "DB-9884abb6d713",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "line": 617,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "repo = Path(args.repo).resolve() if args.repo else _script_repo_root()",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-103"
+        }
+      ],
+      "candidate_id": "DB-e00d80038e2e",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "line": 619,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if not feature_dir.is_absolute():",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-111"
+        }
+      ],
+      "candidate_id": "DB-144f7fa9a562",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "line": 622,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "try:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-103"
+        }
+      ],
+      "candidate_id": "DB-4b112120fac6",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "line": 623,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if args.action == \"collect\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-111"
+        }
+      ],
+      "candidate_id": "DB-c07d5dc8b010",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "line": 634,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-exception",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "except InputError as exc:",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-111"
+        }
+      ],
+      "candidate_id": "DB-571e41757c0b",
+      "justification": "The line implements the exit-code face C-111 declares (green 0 / red 1 / cannot-derive 2 without inventing a reading).",
+      "line": 635,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if args.action == \"derive\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-103"
+        }
+      ],
+      "candidate_id": "DB-807f1491dbb3",
+      "justification": "The line is part of C-103's exactly-two-action dispatch and its --repo/--feature-dir input resolution.",
+      "line": 641,
+      "path": "scripts/python/declared-branch-check.py",
+      "pattern_family": "code-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "if __name__ == \"__main__\":",
+      "surface_class": "code"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-201"
+        }
+      ],
+      "candidate_id": "DB-ace749c36dae",
+      "justification": "The Step 0 line states C-201's entry-baseline capture or its missing/dirty classification rule.",
+      "line": 59,
+      "path": "skills/internal/implement-feature/SKILL.md",
+      "pattern_family": "text-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "`.specify/templates/verification-log-template.md` when absent \u2014 as `baseline_commit` =",
+      "surface_class": "text"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-201"
+        }
+      ],
+      "candidate_id": "DB-17c1c0f63e13",
+      "justification": "The Step 0 line states C-201's entry-baseline capture or its missing/dirty classification rule.",
+      "line": 60,
+      "path": "skills/internal/implement-feature/SKILL.md",
+      "pattern_family": "text-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "`git rev-parse HEAD`, `baseline_tree_clean` = `clean` when `git status --porcelain` is empty",
+      "surface_class": "text"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-201"
+        }
+      ],
+      "candidate_id": "DB-784ab296f96e",
+      "justification": "The Step 0 line states C-201's entry-baseline capture or its missing/dirty classification rule.",
+      "line": 61,
+      "path": "skills/internal/implement-feature/SKILL.md",
+      "pattern_family": "text-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "and `dirty` otherwise, plus `baseline_date` and `baseline_branch`. This is a fresh capture,",
+      "surface_class": "text"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-205"
+        }
+      ],
+      "candidate_id": "DB-487f129abeca",
+      "justification": "The Step 8 line states C-205's gate-presence semantics for the declared-branch reading.",
+      "line": 290,
+      "path": "skills/internal/implement-feature/SKILL.md",
+      "pattern_family": "text-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "When `tasks.md` carries a `## Completion Gate` section, the reading is re-validated as one",
+      "surface_class": "text"
+    },
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-205"
+        }
+      ],
+      "candidate_id": "DB-cf66af0d9dfc",
+      "justification": "The Step 8 line states C-205's gate-presence semantics for the declared-branch reading.",
+      "line": 294,
+      "path": "skills/internal/implement-feature/SKILL.md",
+      "pattern_family": "text-conditional",
+      "reason": "new behavioral branch introduced by this implement run between the entry baseline and the current tree.",
+      "snippet": "zero \u2014 and the run MUST NOT claim completion. When the section is absent the reading is",
+      "surface_class": "text"
+    }
+  ],
+  "schema": "declared-branches/1",
+  "skipped_files": [],
+  "untraceable": []
+}
