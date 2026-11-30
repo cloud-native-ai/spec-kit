@@ -1,0 +1,38 @@
+# Checklist self-check — requirements-quality-2026-11-30.md (machine-derived 2026-11-30T09:19Z)
+items (- [ ] CHKNNN - ): 40
+traceable (carries Req §… or [Gap/[Ambiguity/[Conflict/[Assumption): 40
+prohibited starts (Verify|Test|Confirm|Check + impl): 0
+numbering continuity:
+  first=001 last=040 count=40
+primary dimension histogram (first tag of the trailing bracket):
+      9 Clarity
+      8 Measurability
+      6 Gap
+      6 Ambiguity
+      2 Traceability
+      2 Coverage
+      2 Consistency
+      2 Completeness
+      1 NFR
+      1 Dependency
+      1 Conflict
+FR mention map (raw; CHK ids per id):
+  FR-001: CHK001,CHK003,CHK007,CHK040
+  FR-002: CHK004,CHK005,CHK006
+  FR-003: CHK002,CHK009,CHK010,CHK011,CHK012,CHK039
+  FR-004: CHK015
+  FR-005: CHK017,CHK018,CHK019,CHK020,CHK021,CHK023,CHK024
+  FR-006: CHK022
+  FR-007: CHK025,CHK026,CHK027,CHK039
+  FR-008: CHK015,CHK016,CHK017
+  FR-009: CHK005,CHK029,CHK030,CHK031,CHK039
+  FR-010: CHK019,CHK037
+  FR-011: CHK035,CHK036
+  FR-012: CHK033,CHK036,CHK040
+SC mention map (raw; CHK ids per id):
+  SC-001: CHK006,CHK012,CHK013,CHK040
+  SC-002: CHK014
+  SC-003: CHK038
+  SC-004: CHK024,CHK028
+  SC-005: CHK024,CHK033,CHK034
+  SC-006: CHK029,CHK032,CHK040
