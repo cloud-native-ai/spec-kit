@@ -1,0 +1,10 @@
+# run: validate-tasks.py --json + clause_extract.extract_clauses claim coverage (scripts/python/clause_extract.py)
+# at: 2026-11-30T09:16:25Z
+contracts/budget-authorization-sequence.contract.md: declared=10 claimed=10 missing=[] extra=[] dup=[]
+contracts/checkpoint-recurrence.contract.md: declared=9 claimed=9 missing=[] extra=[] dup=[]
+contracts/clause-form-gate.contract.md: declared=12 claimed=12 missing=[] extra=[] dup=[]
+contracts/stability-containment.contract.md: declared=8 claimed=8 missing=[] extra=[] dup=[]
+contracts/tdd-segment-split.contract.md: declared=6 claimed=6 missing=[] extra=[] dup=[]
+contracts/verifier-dispatch-death.contract.md: declared=13 claimed=13 missing=[] extra=[] dup=[]
+COVERAGE COMPLETE | total claims 58
+# exit: 0

@@ -57,6 +57,7 @@ Stability posture: no change to the stage sequence, sentinel literals, watcher v
 
 - **2026-11-30 — clarify (Mode A)**: Feature 119 created as Draft; `Related Feature` bound; eleven self-adjudicated clarifications recorded; validator and pre-analyze readings saved under `test-evidence/`.
 - **2026-11-30 — plan**: `plan.md` + six contract files (58 clauses, C-101…C-608), `data-model.md` (5 entities + 10 invariants), `quickstart.md` (10 scenarios), `feature-ref.md` (22 FR + 8 SC); Constitution Check 24/24 Pass after a delegated same-author re-check (downgrade rate 4/24, all resolved); two decision tensions recorded (T-001 advisory-vs-blocking, T-002 stop-line-vs-kill); containment referent `1d6a6a8e9`; feature advanced `Draft → Planned`.
+- **2026-11-30 — tasks**: `tasks.md` — 36 tasks across 7 phases (Setup 3 · US1 8 · US2 5 · US3 4 · US4 6 · US5 5 · Polish 5), one green row per contract and 58/58 clauses claimed exactly once; `validate-tasks.py` PASS 0 error / 0 warning; pre-analyze `--stage tasks` decision `pass` 0 errors (advisories only: not-yet-created paths + the spec's own WG-09 citations); decomposition `proceed` (22 FR / 36 tasks, ceilings 120/160); status maintained `Planned` (tasks phase does not advance it); Feature list reviewed — no new or invalidated Feature discovered.
 
 ## Related Specifications/Requirements
 
