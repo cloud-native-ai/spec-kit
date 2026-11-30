@@ -9,8 +9,8 @@
 
 ## Related Feature *(mandatory)*
 
-**Feature ID**: Need clarification  
-**Feature Name**: Need clarification
+**Feature ID**: 117  
+**Feature Name**: Plan Fact Impact Sweep & Expected Artifact Set（计划期事实影响清扫与预期制品集）
 
 ## Overview
 
@@ -31,7 +31,7 @@
 - **A-02 义务形态**：制品类义务由模板段落承载并由契约测试钉住；行为类义务（plan 作者执行清扫）由 create-plan 技能的强制步骤承载，并以 fixture 痕迹取证。不新增自动 grep 引擎——清扫命令与结果随计划落盘，遵守单一运行证据纪律。
 - **A-03 预期制品集的单一派生规则**：`stage 规则 ∪ plan.md § Project Structure` 的 owner 仍是 `shared/workflow/acceptance-hardening.md` § Review Composition；本特性只把声明写在**该规则读取的位置**（§ Project Structure 内），不复制枚举、不建第二派生规则。
 - **A-04 清扫范围**：当前仓库的测试树（`tests/`），不是本次测试预算的选中子集；pattern 与命令随计划落盘，使清扫可复跑、可复核。
-- **A-05 标准生命周期目标**：099 REC-T1 的泛化——仓库若声明了「每个特性都必须创建/更新」的表面（如 closure registry 的一行一文件注册规则），它进入预期制品集；ai-harness 的 `test_skill_prefix_baseline.py` 只是证据形态；本仓当前无此类声明，按显式 `none` 读数处理。
+- **A-05 标准生命周期目标**：099 REC-T1 的泛化——仓库若声明了「每个特性都必须创建/更新」的表面（如 closure registry 的一行一文件注册规则），它进入预期制品集；ai-harness 的 `test_skill_prefix_baseline.py` 只是证据形态。**本仓存在此类声明**（clarify 2026-11-30 核实并修正原「无此类声明」读数）：`.specify/features.md` 特性注册表（每特性一行、`Total Features` 与行同改；注册规则 owner 为 `shared/workflow/feature-integration.md` § Feature Binding Rules）加绑定特性详情文件，并由契约测试钉住（`tests/contract/test_spec_feature_binding_integrity.py` C-2、`tests/contract/test_registry_completeness.py` c3）；本特性的 plan MUST 以标准成员点名它。对未声明此类目标的仓库，模板行为保留显式 `none` 分支（SC-004 的一支）。
 - **A-06 非追溯**：既有 plan/tasks/feature detail 不被改写；义务只约束本特性落地后产出的制品。
 - **A-07 命名**：四个段名作为跨制品字符串登记在 § Shared Strings，取自建议原文与既有 `[ARTIFACT_EXPECTED_SET]` 术语，不另造同义词。
 
@@ -175,6 +175,11 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - Q: 两项义务在哪个时点定稿？ → A: plan 检查点（plan 完成前）；create-plan 技能为强制步骤，tasks 消费其结果（QA-5）。
 - Q: feature detail 落什么？ → A: 指针投影段（预期制品集 + 清扫结果两行），零复制成员/命中/计数（QA-6）。
 - Q: 稳定边界如何裁定？ → A: 模板/技能加法 + 镜像；不改既有 plan 门判据、扫描器模式与 total、任务行格式；新文本零新增门禁命中（QA-7）。
+
+### Session 2026-11-30（clarify；自裁决，无提问）
+
+- Q: 特性绑定——新建独立 Feature 还是绑定既有 Feature？ → A: 新建独立 Feature 117（Plan Fact Impact Sweep & Expected Artifact Set（计划期事实影响清扫与预期制品集））。候选证据：114 是 driver 稳定性面且已 Ready for Review，其自省 coverage 第 37/38 行明记「follow-up feature」；009 Plan Command 为 legacy Completed 且无同类兄弟规格先例；115/116/118/119 为并发线路编号，本仓特性号与 spec 号一一对应，故取 117（QA-8）。
+- Q: 本仓是否声明了 FR-007 的「标准生命周期目标」？ → A: 存在——`.specify/features.md` 特性注册表 + 绑定特性详情文件（契约测试 C-2 / c3 钉住）；A-05 的事实前提据此修正为「有声明」分支，本特性的 plan 以标准成员点名它；「无声明 → none」分支保留给其他仓库与 SC-004 fixture（QA-9）。
 
 ## Out of Scope
 
