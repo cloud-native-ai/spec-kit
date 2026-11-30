@@ -16,7 +16,7 @@ baseline_declared_branch_marker_count=0
 # -- /speckit.implement results --
 
 implementation_date=2026-11-30
-post_change_commit=pending
+post_change_commit=1027ec4c4
 
 # -- Smoke test record (exactly one per feature) --
 
