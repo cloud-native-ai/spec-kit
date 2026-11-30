@@ -21,7 +21,7 @@ summary: "/speckit.clarify run=r20261127T081500Z-112a token=not_evaluated elapse
   "feature": "112-decision-batch-panel",
   "feature_id": "112",
   "determined_at": "2026-11-27T08:41:11Z",
-  "settled_at": null,
+  "settled_at": "2026-11-30T08:42:56Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -88,7 +88,7 @@ summary: "/speckit.clarify run=r20261127T081500Z-112a token=not_evaluated elapse
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -166,8 +166,8 @@ summary: "/speckit.clarify run=r20261127T081500Z-112a token=not_evaluated elapse
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -192,7 +192,7 @@ summary: "/speckit.clarify run=r20261127T081500Z-112a token=not_evaluated elapse
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
