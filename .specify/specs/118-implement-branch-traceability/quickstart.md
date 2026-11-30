@@ -1,4 +1,4 @@
-# Quickstart — Implement Declared-Branch Traceability（8 scenarios）
+# Quickstart — Implement Declared-Branch Traceability（8 implementation-time scenarios + 2 plan-time sanity checks）
 
 **Status legend**: **[now]** = executed at plan time (output pasted below) · **[impl]** = executable only
 after the implement stage lands the checker/skill/template edits; each such example lists its premises and
@@ -49,8 +49,9 @@ Full capture: `test-evidence/plan-baseline-pairs.txt`, `test-evidence/plan-mirro
    the mirror path is excluded via `MIRROR_PAIRS`. Premises: both sides changed in the same diff.
 7. **入口基线缺失/不洁净 → first-capture failure** **[impl]**
    With `baseline_tree_clean=dirty` (or the row missing), `derive` exits `2` with a named
-   first-capture failure; the reading slot records `declared_branch_counts=not-evaluated` —
-   never zero branches. Premises: C-112 / A-04.
+   first-capture failure; the reading slot records `declared_branch_counts=not-evaluated (<cause>)` —
+   never zero branches (the same not-evaluated state covers every `derive` exit-2 cause, C-205).
+   Premises: C-112 / A-04 / C-205.
 8. **实现期收尾三步（自应用 + 守卫 + 零回归）** **[impl]**
    (a) Self-application: after implementing Feature 118, its own `derive` yields
    `declared = traced + untraceable` and `untraceable = 0` (SC-002);

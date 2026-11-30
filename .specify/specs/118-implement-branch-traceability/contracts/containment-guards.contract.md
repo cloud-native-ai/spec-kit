@@ -33,9 +33,9 @@ implement 的既有步骤；它们不在 FR-005 所列的既有框架产品表�
 (a) **范围内未编辑的既有文件**：`skills/`、`scripts/`、`templates/`、`shared/`、`agents/`、`src/` 下除三个编辑源
 与三个镜像之外的**每个已跟踪文件**，以及 `tests/` 下除两个新测试与夹具主题之外的每个已跟踪文件，相对
 implement 入口基线 MUST 零差异。判定操作：`git diff --name-only <baseline> -- skills scripts templates shared
-agents src tests` 的输出 MUST ⊆ 允许集路径；不在允许集内的任何路径即失败。既有 Completion Gate 项文本与判据、
-阶段序列、完成哨兵字面量、退出码、任务状态符、closure 判定语义、状态机、`shared/workflow/feature-integration.md`
-与全部命令模板因此均由「未编辑即零差异」覆盖。
+agents src tests` 的输出 MUST ⊆ 允许集路径；不在允许集内的任何路径即失败。既有完成条件（其枚举归
+`../requirements.md` FR-006）、`shared/workflow/feature-integration.md` 与全部命令模板因此均由
+「未编辑即零差异」覆盖。
 (b) **编辑源内部**：对三个编辑源，`git diff <baseline> -- <file>` MUST 只含**新增行**（`-` 行只允许 `---` 头），
 且新增仅落在声明的插入区域（Step 0 入口基线段、Step 8 新读数段；模板 Baseline 槽位与新 reading 节）——零删除、
 零改写既有行。判定操作：diff 中无删除/改写行，且新增行的位置落在声明区域。
@@ -58,9 +58,9 @@ MUST NOT 手改镜像。 (FR-007, SC-007)
 （`test-evidence/` 为既有载体）、MUST NOT 新增派发/报告机制、MUST NOT 注册新 probe、MUST NOT 编辑命令模板或
 `shared/workflow/feature-integration.md`。 (FR-005, FR-006)
 
-**C-308 既有完成条件零变化**：既有 Completion Gate 项的判据、三连败停线与 void 规则、closure 判定、阶段
-序列、完成哨兵、watcher 判定与退出码、任务状态符与特性状态机 MUST 逐字不变；新读数只增加观察与记录，
-MUST NOT 改写、收紧或放宽既有判定。 (FR-006)
+**C-308 既有完成条件零变化**：`../requirements.md` FR-006 所枚举的既有完成条件（Completion Gate 项文本与判据、
+三连败停线与 void 规则、closure 判定、阶段序列、完成哨兵、watcher 判定与退出码、任务状态符与特性状态机）
+MUST 逐字不变；新读数只增加观察与记录，MUST NOT 改写、收紧或放宽既有判定。 (FR-006)
 
 ## 可追溯性
 

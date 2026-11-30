@@ -20,7 +20,8 @@ feature touches, plus deterministic baseline measurements captured to `test-evid
   its template owns the SC-status vocabulary.
 - The NEW-test-name escalation is implement-resident as the runner comparison
   `--names-out <spec-dir>/baseline-failed.txt` + `comm -13` (181–208, § Test runs); the shape to copy
-  is “named in the gate report, counted, never silently absorbed”.
+  is “named (position + reason), counted, never silently absorbed” — no separate gate-report artifact
+  exists in this repository; the run's verification record and the gate item are the carriers.
 - Guard pins that constrain edits: `tests/contract/test_baseline_preflight_contract.py` requires the
   Step 0 section to keep its glob roots, coverage baseline and provenance classes;
   `test_evidence_binding_contract.py` requires the template’s evidence section to stay between results
@@ -55,8 +56,9 @@ and Step 8 already cites the gate’s void rule. Editing it would violate the co
   derive-utils, evidence-utils, feedback-utils, goal-utils, interview-utils, refresh-tools,
   sanitize-utils, sync-mirrors, trigger-utils) cover no branch enumeration; `sync-mirrors.py` is
   reused for mirror regeneration.
-- Representation: `surface-interface-check.py:564–579` (guard → parse → act → `sys.exit(main())`);
-  repository root via `parents[2]` with a `.specify` guard and a `--repo` override.
+- CLI action structure: `surface-interface-check.py:564–568` (guard → parse → act → `sys.exit(main())`).
+  The repository-root pattern — `parents[2]` with a `.specify` guard — lives in
+  `closure-acceptance-check.py:278–281`; surface-interface-check resolves `--repo` or the cwd instead.
 - **No registry or allowlist edit is needed for a new script**: `script-interface-definitions.md`
   derives candidates from `git ls-files '*.sh' '*.py'`; `tests/contract/test_mirror_parity_suite.py`
   auto-derives its parameters from `MIRROR_PAIRS`, so the new script is probed and mirror-checked
@@ -81,7 +83,9 @@ criterion is “no NEW drift against a measured-clean baseline”, not an unveri
 
 - Clause grammar owner: `shared/definitions/contract-clause-definitions.md:13,28–53` — id `C-<digits>`
   with an optional single decimal suffix, canonical `**C-N**` at line start, optional list prefix
-  tolerated, FR/SC citation as the trailing parenthetical. Recent siblings use per-file blocks
+  tolerated, FR/SC citation as the trailing parenthetical. The owner defines six forms (canonical
+  Markdown plus legacy and YAML); resolution recognizes all six read-only (`data-model.md` § Anchor
+  resolution sources), while new authoring stays canonical. Recent siblings use per-file blocks
   (`C-1xx`, `C-2xx`, …) in `<topic>.contract.md` files (111, 113, 114).
 - **No repo-level data-model identifier grammar exists** (114 uses `E-1…`, 113 `E-1…`, 111 `INV-…`).
   A-03 requires the plan to fix one for anchor resolution; this plan fixes `DM-\d{3}` as the
@@ -120,7 +124,8 @@ fixtures land under existing `tests/contract/` and `tests/fixtures/<topic>/` con
   first-capture failure (A-04) — never zero branches.
 - **D-4 — Anchor resolution**: existence-based against the target feature’s own artifacts
   (`requirements.md` FR definition lines, `contracts/*.md` clause definitions, `data-model.md`
-  `DM-NNN` definitions), plus a per-row justification carried by the ledger (QA-4). No cross-feature
+  `DM-NNN` definitions), plus a per-row justification (`justification`, REQUIRED non-empty on `new`
+  rows, validated by C-107) carried by the ledger (QA-4). No cross-feature
   ids, task rows, comments, commit messages or test names resolve.
 - **D-5 — Candidate enumeration over-approximates**: a closed branch-pattern family table in the
   checker (code conditionals/loop exits/exception handling/shell `case|when`; text conditional-rule

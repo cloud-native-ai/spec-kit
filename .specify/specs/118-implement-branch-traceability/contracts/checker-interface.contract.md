@@ -22,25 +22,29 @@
 `.specify/specs/**`、`.specify/session/**`、`.specify/knowledge/**`、`.specify/history/**`、
 `.specify/feedback/**`、`.specify/state/**`、`.specify/.tmp/**`、`**/test-evidence/**`、`__pycache__`、二进制）；
 两侧同时变更的镜像副本 MUST 按源计一次（镜像路径排除，映射读 `scripts/python/sync-mirrors.py` 的
-`MIRROR_PAIRS`，不另立映射）。被跳过的文件（二进制或未声明扩展名）MUST 记入清单 `skipped_files[]`，
-MUST NOT 静默丢弃。 (FR-001, US2-AC3)
+`MIRROR_PAIRS`，不另立映射）。被跳过的文件（删除的路径、二进制或未声明扩展名）MUST 记入清单
+`skipped_files[]`（每项附 `skip_reason`，取值域归 DM-004），MUST NOT 静默丢弃；删除的路径不产生候选——
+本读数只覆盖新增分支。 (FR-001, US2-AC3)
 
 **C-105** 候选判定 MUST 由检查器内单一 `BRANCH_PATTERNS` 表决定：差异新增行（`git diff -U0` 的 `+` 行，
 未跟踪文件整文件）命中任一模式即为候选；模式族覆盖代码条件（`if`/`elif`/`else`/`match`）、循环退出
 （`while`/`until`）、异常处理（`try`/`except`/`catch`/`finally`）、shell `case`/`when`，与文本条件规则
-（`when`/`if`/`unless`/`otherwise` 及 `如果`/`若`/`否则`/`除非`）。模式表 MAY 过近似；MUST NOT 存在
-未记录模式的静默派生。 (FR-001, A-02)
+（`when`/`if`/`unless`/`otherwise` 及 `如果`/`若`/`否则`/`除非`）。每条模式 MUST 映射到 DM-002 声明的
+`pattern_family` 闭集之一；`surface_class` 的派生规则（按 path 扩展名）归 DM-002。模式表 MAY 过近似；
+MUST NOT 存在未记录模式的静默派生。 (FR-001, A-02)
 
 **C-106** 候选 MUST 携带稳定标识（DM-002 / I-4），使同一内容在重推导后得到同一 `candidate_id`；
 候选集 MUST 按 `(path, line, candidate_id)` 确定性排序。 (FR-001, SC-003)
 
 **C-107** 运行 MUST 为每个候选作者化一条分类记录，按 `../data-model.md` 的 DM-003 落盘（schema 与字段归
 DM-003，本契约不复述）。`derive` MUST 校验：每个候选恰有一条记录、无未知标识、`classification` 取值合法、
-`reason` 非空；`new` 行携带 `anchors` 键（空列表合法——空或全部不可解析即由 C-109 计 untraceable，MUST NOT
+`reason` 非空、`new` 行的 `justification` 非空（FR-002 的锚—分支对应理由；`reason` 只承担分类理由）；
+`new` 行携带 `anchors` 键（空列表合法——空或全部不可解析即由 C-109 计 untraceable，MUST NOT
 因缺少锚而拒绝分类）。违反任一校验即退出 2 并逐条点名。 (FR-001, FR-002)
 
 **C-108** 锚 MUST 只按 `../data-model.md` § Anchor resolution sources 的三种语法（`FR-` / 条款 / `DM-`，语法与
-解析来源归该节）在本特性正式制品中解析**存在性**；不匹配任一语法或解析不到的锚 MUST 标为 unresolvable 并在
+解析来源归该节；条款语法按 owner 的六形态识别，legacy/YAML 形态只读参与、规范书写仍为 canonical）在本特性
+正式制品中解析**存在性**；不匹配任一语法或解析不到的锚 MUST 标为 unresolvable 并在
 该行具名。任务行、代码注释、提交说明、测试名与跨特性编号 MUST NOT 作为可解析锚。 (FR-002, A-03)
 
 **C-109** `new` 行 MUST 至少有一个可解析锚才计 traced；零个可解析锚计 untraceable 并列出所引不可解析锚。

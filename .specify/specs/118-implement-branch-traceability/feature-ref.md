@@ -12,7 +12,7 @@ Feature.
 | FR | Clause(s) | Deliverable |
 |----|-----------|-------------|
 | FR-001 | C-101…C-107, C-111, C-112, C-201, C-206 | Checker source+mirror; Step 0 entry-baseline capture; gate re-derivation |
-| FR-002 | C-107…C-109 | Anchor grammars + existence resolution + per-row justification in the ledger |
+| FR-002 | C-107…C-109 | Anchor grammars + existence resolution + per-row `justification` (anchor–branch, validated by C-107) in the ledger |
 | FR-003 | C-110…C-112, C-202, C-203, C-205 | Inventory regeneration; reading slots in `verification.md`; gate item |
 | FR-004 | C-111, C-204, C-205 | NEW-test-name-shaped named escalation of untraceable rows |
 | FR-005 | C-301…C-307 | Closed-set containment declaration; allowed-set drift guard |

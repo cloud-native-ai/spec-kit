@@ -21,17 +21,21 @@ reading（键名、取值语法与空值形态归 DM-006，本契约不复述）
 MUST 无需打开清单即可判断结果。 (FR-003, QA-5)
 
 **C-204** 不可追溯分支 MUST 以与 NEW test name 相同的方式具名上送：逐条点名分支位置（path:line）、
-不可追溯原因与所引而不可解析的锚（若有），计入 `untraceable`，出现在门址报告与验证记录中；
+不可追溯原因与所引而不可解析的锚（若有），计入 `untraceable`，出现在验证记录中（DM-006 读数的
+untraceable 具名列表是唯一载体；本仓无独立的门址报告制品）；
 MUST NOT 静默吸收、MUST NOT 折算为通过。上送形态的机制 owner 指针：
 `skills/internal/implement-feature/SKILL.md` § Test runs 与 `shared/guidelines/fast-fail.md`，
 本契约不复述其规则。 (FR-004, A-05)
 
 **C-205** 门项语义：当 `tasks.md` 含 `## Completion Gate` 章节时，读数作为该章节的一项被重校验，
-`untraceable ≥ 1` 或 first-capture failure MUST 使该项不通过、运行不得声明完成；章节缺席时，读数仍 MUST
+`untraceable ≥ 1`、first-capture failure 或 `derive` 退出 2 的任一其他原因（参数/基线错误、台账缺失或非法、
+候选未分类）MUST 使该项不通过、运行不得声明完成；此类不可派生状态 MUST 以 `declared_branch_counts=
+not-evaluated (<named cause>)` 在场（DM-006），MUST NOT 折算为零。章节缺席时，读数仍 MUST
 写入 `verification.md`，但不构成完成条件。既有完成条件 MUST NOT 被改写、收紧或放宽。 (FR-003, FR-004, FR-006, A-06)
 
-**C-206** 边界形态：行为保持型移动 MUST 记为 `moved`（单列、无需锚）；纯测试/纯格式等非行为候选
-MUST 记为 `excluded` 并给出理由；分类无把握 MUST 按 `new` 处理，MUST NOT 借分类逃逸。零新增分支时
+**C-206** 边界形态：行为保持型移动 MUST 记为 `moved`（单列、无需锚）；纯格式等非行为候选
+MUST 记为 `excluded` 并给出理由（纯测试代码按 C-104 不入候选枚举，不产生 `excluded` 记录）；
+分类无把握 MUST 按 `new` 处理，MUST NOT 借分类逃逸。零新增分支时
 读数 MUST 以 `declared=0 traced=0 untraceable=0` 在场。 (FR-001, A-02)
 
 **C-207** 本特性自身的 implement 运行 MUST 自应用该读数：其实现新增的每个行为分支（含读数引入的条件规则、

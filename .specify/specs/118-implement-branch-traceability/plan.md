@@ -94,7 +94,7 @@ subagents per `shared/workflow/objective-analysis-gate.md` — outcome recorded 
 
 ### T-001 — 锚解析按存在性机械判定，而非表达性语义裁定
 
-- **decision**: 锚的「可解析」按存在性机械判定（FR 定义行 / 条款语法 / `DM-NNN` 定义），并另写一句锚—分支对应理由供复核挑战。
+- **decision**: 锚的「可解析」按存在性机械判定（FR 定义行 / 条款语法 / `DM-NNN` 定义），并另写一句锚—分支对应理由（落点为 DM-003/DM-004 的 `justification` 字段，C-107 校验非空）供复核挑战。
 - **antithesis**: 语义裁定方案——由复核者逐行判断锚是否真的表达了该分支，只有表达成立才计 traced；当锚行数少、一次误判成本高于重放成本时它更优，因为它直接回答「锚是否说明该分支」。
 - **binding_constraints**:
   - pole_a: 读数必须可复算——两位独立复核者对同一树重放得到同一点名集合与同一计数（SC-003）。
@@ -123,7 +123,7 @@ subagents per `shared/workflow/objective-analysis-gate.md` — outcome recorded 
 ├── plan.md              # This file
 ├── research.md           # Phase 0 output (standalone; findings F-1…F-8, decisions D-1…D-7)
 ├── data-model.md         # Phase 1 output — DM-001…DM-006, I-1…I-10, anchor grammars
-├── quickstart.md         # Phase 1 output — 8 scenarios (2 executed now, 6 implementation-time)
+├── quickstart.md         # Phase 1 output — 8 implementation-time scenarios + 2 plan-time sanity checks
 ├── contracts/            # Phase 1 output — C-101…C-112, C-201…C-207, C-301…C-308
 │   ├── checker-interface.contract.md
 │   ├── gate-reading.contract.md
@@ -184,7 +184,8 @@ baseline.
 Dependency set: none
 
 Feature 114 is this feature’s **evidence/deferral origin**, not a dependency artifact: its detail
-carries no `## Deferred` section and it has no `verification.md` status rows, so the extraction set is
+carries no `## Deferred` section and its `verification.md` carries no `blocked`/`deferred`/`partial`
+status rows (its seven SC status rows all read `pass`), so the extraction set is
 empty. ai-harness 100 is an external evidence source only (A-08) and is never parsed at run time.
 
 ## Complexity Tracking
@@ -200,7 +201,7 @@ tests, with no new abstraction, service, store or dispatch mechanism.
 |----------|------|---------------|
 | Data model | `data-model.md` | 6 entities (DM-001…DM-006), 10 invariants (I-1…I-10), 3 anchor kinds |
 | Contracts | `contracts/` | 3 files: `checker-interface.contract.md` (C-101…C-112), `gate-reading.contract.md` (C-201…C-207), `containment-guards.contract.md` (C-301…C-308) — 27 clauses total |
-| Quickstart | `quickstart.md` | 8 scenarios (2 executed at plan time with pasted output; 6 implementation-time with per-example premises) |
+| Quickstart | `quickstart.md` | 8 implementation-time scenarios with per-example premises + 2 now-runnable sanity checks executed at plan time with pasted output |
 | Feature reference | `feature-ref.md` | FR-001…FR-008 → clauses; SC-001…SC-007 → evidence |
 | Research | `research.md` | Findings F-1…F-8; decisions D-1…D-7; no open questions |
 | Drift from Phase 0 expectation | — | none: the planned artifact set landed as scoped; the requirements-side `Premises` cells were reconciled from descriptive text to EP ids (in-passing correction, disclosed) |

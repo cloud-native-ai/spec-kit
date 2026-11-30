@@ -18,18 +18,18 @@ them by `DM-NNN` id and do not restate field lists elsewhere.
 | ID | Entity | Fields (semantics) | Owner surface |
 |----|--------|--------------------|---------------|
 | DM-001 | Entry baseline row | `baseline_commit` (git SHA at implement entry), `baseline_tree_clean` (`clean` \| `dirty`), captured before the first task | `verification.md` § Baseline |
-| DM-002 | Branch candidate | `candidate_id`, `path` (repo-relative), `line` (current-tree 1-based), `snippet` (trimmed added line, ≤200 chars), `surface_class` (`code` \| `text`), `pattern_family` | checker `collect` output; echoed in DM-004 |
-| DM-003 | Classification ledger | file-level: `schema="declared-branch-classifications/1"`, `entries[]`; per entry: `candidate_id`, `classification` (`new` \| `moved` \| `excluded`), `reason` (one sentence, non-empty), `anchors` (list of anchor tokens; the key MUST be present for `new` — an empty list is legal and yields untraceable, never an input error) | `test-evidence/declared-branch-classifications.json` (run-authored) |
-| DM-004 | Declared-branch inventory | `schema="declared-branches/1"`, `feature`, `baseline_commit`, `generated_at`, `counts{declared,traced,untraceable}`, `new_rows[]` (DM-002 fields + `reason` + `anchors[]{token,kind,resolved}`), `moved_rows[]` (DM-002 fields + `reason`), `excluded_rows[]` (DM-002 fields + `reason`), `untraceable[]` (DM-002 fields + `reason` + `unresolved_anchors[]`), `skipped_files[]` | `test-evidence/declared-branches.json` (checker-written, whole-file regeneration) |
+| DM-002 | Branch candidate | `candidate_id`, `path` (repo-relative), `line` (current-tree 1-based), `snippet` (trimmed added line, ≤200 chars), `surface_class` (`code` \| `text`; derived from the `path` extension: `.py`/`.sh` → `code`, `.md` → `text`; other extensions never become candidates and land in `skipped_files[]`), `pattern_family` (closed set: `code-conditional` \| `code-loop-exit` \| `code-exception` \| `shell-case` \| `text-conditional` — the single `BRANCH_PATTERNS` table maps every pattern to exactly one of these) | checker `collect` output; echoed in DM-004 |
+| DM-003 | Classification ledger | file-level: `schema="declared-branch-classifications/1"`, `entries[]`; per entry: `candidate_id`, `classification` (`new` \| `moved` \| `excluded`), `reason` (the classification reason — one sentence, non-empty), `justification` (the FR-002 anchor–branch justification — one sentence, non-empty and REQUIRED on `new` rows; not required on `moved`/`excluded` rows), `anchors` (list of anchor tokens; the key MUST be present for `new` — an empty list is legal and yields untraceable, never an input error) | `test-evidence/declared-branch-classifications.json` (run-authored) |
+| DM-004 | Declared-branch inventory | `schema="declared-branches/1"`, `feature`, `baseline_commit`, `generated_at`, `counts{declared,traced,untraceable}`, `new_rows[]` (DM-002 fields + `reason` + `justification` + `anchors[]{token,kind,resolved}`), `moved_rows[]` (DM-002 fields + `reason`), `excluded_rows[]` (DM-002 fields + `reason`), `untraceable[]` (DM-002 fields + `reason` + `unresolved_anchors[]`), `skipped_files[]` (each entry `{path, skip_reason}` with `skip_reason` ∈ `deleted` \| `binary` \| `undeclared-extension`) | `test-evidence/declared-branches.json` (checker-written, whole-file regeneration) |
 | DM-005 | Traceability anchor | `token` (raw string), `kind` (`fr` \| `clause` \| `data-model` \| `unresolvable`), `resolved` (bool) | inventory rows; resolution sources below |
-| DM-006 | Declared-branch reading | `declared_branch_counts` (`declared=N traced=N untraceable=N` \| `not-evaluated`), `declared_branch_untraceable` (`none` \| `; `-separated `<id>@<path>:<line> (<reason>)` entries), `declared_branch_inventory` (repo-relative path \| `none`) | `verification.md` § Declared-branch traceability reading |
+| DM-006 | Declared-branch reading | `declared_branch_counts` (`declared=N traced=N untraceable=N` \| `not-evaluated (<named cause>)` — any `derive` exit-2 cause, e.g. first-capture failure, ledger error, parameter/baseline error; never zero), `declared_branch_untraceable` (`none` \| `; `-separated `<id>@<path>:<line> (<reason>[, anchors: <token>…])` entries — the `anchors:` part is present iff the row has cited-but-unresolvable anchors), `declared_branch_inventory` (repo-relative path \| `none`) | `verification.md` § Declared-branch traceability reading |
 
 **Anchor resolution sources** (all in the target feature directory, existence-based):
 
 | Kind | Token grammar | Definition source |
 |------|---------------|-------------------|
 | `fr` | `FR-\d{3}` | `requirements.md` line `- **FR-NNN**: …` |
-| `clause` | `C-\d+(\.\d+)?` | any `contracts/*.md` clause definition per `shared/definitions/contract-clause-definitions.md` (canonical `**C-N**` line start, optional list prefix) |
+| `clause` | `C-\d+(\.\d+)?` | any `contracts/*.md` clause definition per `shared/definitions/contract-clause-definitions.md` — all six owner forms (canonical Markdown plus legacy/YAML) are recognized read-only for resolution; new authoring stays canonical |
 | `data-model` | `DM-\d{3}` | `data-model.md` definition per this file’s § Identifiers |
 
 ## Invariants
@@ -49,7 +49,8 @@ them by `DM-NNN` id and do not restate field lists elsewhere.
 - **I-6**: DM-004 is regenerated wholesale by every `derive`; two derives on the same tree produce an
   identical comparable projection (all fields except `generated_at`) — SC-003.
 - **I-7**: DM-006’s counts equal DM-004’s `counts` and its untraceable list names each DM-004
-  `untraceable` row; a reader judges the reading without opening the inventory.
+  `untraceable` row together with the row’s cited-but-unresolvable anchors (when any); a reader
+  judges the reading without opening the inventory.
 - **I-8**: Mirror-side copies are not separate candidates: when a paired canonical source also changed
   (`MIRROR_PAIRS` from `scripts/python/sync-mirrors.py`), the mirror path is excluded and the source
   counts once (US2-AC3).
