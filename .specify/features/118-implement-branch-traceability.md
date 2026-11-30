@@ -3,7 +3,7 @@
 **Feature ID**: 118
 **Name**: Implement Declared-Branch Traceability（实现声明分支追溯）
 **Description**: implement 的 Completion Gate 新增一项「声明分支追溯」读数：实现相对 implement 入口基线新增的每个行为分支 MUST 可追溯到本特性 FR / 契约条款 / data-model 分支，不可追溯分支按 NEW test name 同样具名上送；派生由确定性检查器完成（候选枚举 + 锚存在性解析 + 计数），语义分类逐条记录理由；稳定优先——只增读数，既有完成条件、阶段序列、哨兵、退出码与状态机逐字不变。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-11-30
 **Last Updated**: 2026-11-30
 
@@ -15,6 +15,7 @@ Scope: the implement-feature skill body and its installed mirror, a verification
 
 ## Latest Review
 
+- **2026-11-30 — plan stage**: `plan.md` + Phase 1 artifacts landed — `research.md` (findings F-1…F-8, decisions D-1…D-7), `data-model.md` (6 entities DM-001…DM-006, 10 invariants, plan-fixed `DM-NNN` anchor grammar), `contracts/` ×3 (27 clauses: checker interface C-101…C-112, gate reading C-201…C-207, containment C-301…C-308), `quickstart.md` (8 scenarios), `feature-ref.md`. Constitution Check renders all 24 principles Pass; Decision Tensions T-001/T-002 recorded; Execution Premises EP-001…EP-006 all `verified`; `Dependency set: none`. Pre-analyze `--stage plan`: `decision=pass`, 0 error / 5 expected missing-path advisories (checker/tests land at implement). Requirements Runtime-Stack `Premises` cells reconciled from descriptive text to EP ids (in-passing correction, validator re-run `status: ok`). Same-author scoring delegated to fresh-context read-only subagents. Feature 118 `Draft → Planned`.
 - **2026-11-30 — clarify stage**: Feature 118 created and bound as a standalone Feature (`Draft`); five adjudications recorded in `requirements.md` § Clarifications (QA-1…QA-5): standalone binding (114's deferral names the implement-skill owner), the entry-baseline carrier (commit SHA + working-tree cleanliness captured by implement Step 0 into `verification.md`; the driver state-spine E2 row is a test-budget reading, not the tree baseline), the deterministic-checker mechanism (candidate enumeration + per-candidate recorded classification; the containment class was extended in A-01/FR-005 and RS-004), existence-based anchor resolution plus a per-row anchor–branch justification, and the inventory evidence file (`test-evidence/`) with the reading in `verification.md`. Validator `status: ok` (0 error / 0 warning; 170 lines / 15 definition rows). Coverage scan ran on artifacts authored by a different stage executor (gate not fired); see the clarify stage receipt for the full report.
 
 ## Key Changes
@@ -55,8 +56,8 @@ Scope: the implement-feature skill body and its installed mirror, a verification
 
 ## Status Tracking
 
-- **Draft**: requirements 118 is bound and `/speckit.clarify` completed. (current — 2026-11-30)
-- **Planned**: plan/design artifacts exist for the bound spec and the Constitution Check has no unjustified Fail rows.
+- **Draft**: requirements 118 is bound and `/speckit.clarify` completed. (2026-11-30)
+- **Planned**: plan/design artifacts exist for the bound spec and the Constitution Check has no unjustified Fail rows. (current — 2026-11-30: plan.md + research.md + data-model.md + contracts ×3 + quickstart.md + feature-ref.md; 24/24 principles Pass; pre-analyze `--stage plan` pass 0 error)
 - **Implemented**: tasks are closed, the declared-branch reading is self-applied with `untraceable = 0`, and every `final`-path criterion is `pass`.
 - **Blocked**: tasks are closed and at least one `final`-path criterion is not `pass`.
 - **Ready for Review**: review evidence exists and the current code-review record has no `blocking` entry.

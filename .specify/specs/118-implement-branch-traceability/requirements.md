@@ -124,10 +124,10 @@
 
 | ID | Capability | Form | Owner | Pin | Contract | Joint acceptance | FR | Premises |
 |----|------------|------|-------|-----|----------|------------------|----|----------|
-| RS-001 | pytest 运行器（唯一入口 `scripts/bash/run-tests.sh`） | signed-contract | pytest 上游（本仓只消费） | 既有声明；零新增依赖 | `scripts/bash/run-tests.sh` | 新增守卫/夹具测试经该入口通过，名称级比较零新增失败 | FR-005, FR-008 | 入口不变 |
-| RS-002 | implement-feature 技能文本与其安装镜像 | in-scope | `skills/internal/implement-feature/SKILL.md`（镜像 `.specify/skills/internal/implement-feature/SKILL.md`） | 不适用（文本义务） | 两文件 | 规则单点声明；镜像逐字节一致 | FR-007 | 指针形态 |
-| RS-003 | 既有 Completion Gate 与验证记录载体 | in-scope | `shared/workflow/feature-integration.md` § Pre-Status-Flip Gate、`templates/verification-log-template.md` | 不适用（引用，不复制） | 两文件 | 读数写入 `verification.md`；既有判据不改写 | FR-003, FR-006 | 引用，不复制 |
-| RS-004 | 声明分支检查器（候选枚举 + 锚存在性解析 + 计数） | in-scope | 新增确定性检查器（落点由 plan 固定；框架脚本层与其 `.specify` 安装镜像必须同批一致） | 不适用（仓库内首方程序；零新增第三方依赖） | 检查器接口契约（脚本接口契约：`-h`/`--version` 零副作用） | 夹具红/绿两相与同树重放经唯一测试入口通过 | FR-001, FR-003 | 脚本接口契约；候选分类由运行逐条记录 |
+| RS-001 | pytest 运行器（唯一入口 `scripts/bash/run-tests.sh`） | signed-contract | pytest 上游（本仓只消费） | 既有声明；零新增依赖 | `scripts/bash/run-tests.sh` | 新增守卫/夹具测试经该入口通过，名称级比较零新增失败 | FR-005, FR-008 | EP-001 |
+| RS-002 | implement-feature 技能文本与其安装镜像 | in-scope | `skills/internal/implement-feature/SKILL.md`（镜像 `.specify/skills/internal/implement-feature/SKILL.md`） | 不适用（文本义务） | 两文件 | 规则单点声明；镜像逐字节一致 | FR-007 | EP-002 |
+| RS-003 | 既有 Completion Gate 与验证记录载体 | in-scope | `shared/workflow/feature-integration.md` § Pre-Status-Flip Gate、`templates/verification-log-template.md` | 不适用（引用，不复制） | 两文件 | 读数写入 `verification.md`；既有判据不改写 | FR-003, FR-006 | EP-003 |
+| RS-004 | 声明分支检查器（候选枚举 + 锚存在性解析 + 计数） | in-scope | 新增确定性检查器（落点由 plan 固定；框架脚本层与其 `.specify` 安装镜像必须同批一致） | 不适用（仓库内首方程序；零新增第三方依赖） | 检查器接口契约（脚本接口契约：`-h`/`--version` 零副作用） | 夹具红/绿两相与同树重放经唯一测试入口通过 | FR-001, FR-003 | EP-002, EP-004, EP-005, EP-006 |
 
 ## Success Criteria *(mandatory)*
 
