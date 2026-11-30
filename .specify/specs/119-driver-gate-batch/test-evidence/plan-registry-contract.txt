@@ -1,0 +1,10 @@
+# test runner: bash scripts/bash/run-tests.sh tests/contract/test_spec_feature_binding_integrity.py tests/contract/test_registry_completeness.py -q
+# at: 2026-11-30T09:03:36Z
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_spec_feature_binding_integrity.py tests/contract/test_registry_completeness.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+......                                                                   [100%]
+6 passed in 6.36s
+# exit: 0

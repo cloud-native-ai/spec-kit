@@ -1,0 +1,5 @@
+# run: python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/119-driver-gate-batch --stage plan --repo .
+# at: 2026-11-30T09:02:58Z
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=2 waived=0
+{"stage": "plan", "decision": "pass", "findings": [{"check": "external-clause", "severity": "advisory", "path": "requirements.md", "line": 128, "message": "references contract clause WG-09 from an external namespace"}, {"check": "external-clause", "severity": "advisory", "path": "requirements.md", "line": 150, "message": "references contract clause WG-09 from an external namespace"}], "summary": {"errors": 0, "advisories": 2, "waived": 0, "fr": 22, "sc": 8, "tasks": 0, "clauses": 58, "files": 12}, "checked_at": "2026-11-30T09:02:58Z"}
+# exit: 0

@@ -161,7 +161,7 @@
 - **FR-018**: `checkpoint-protocol.md` MUST 定义检查点观察条目形态，并含必填的 `recurrence:` 计数字段（[[STR-003]]，整数 ≥1）与「同一观察」的身份规则（归一化陈述 + 框架位置，在 owner 声明一次）；缺该字段的遗留检查点 MUST 读取为 recurrence=1，历史文件不被重写。
 - **FR-019**: 当同一观察在本线检查点序列中的 recurrence 达到 2 或以上时，驱动 MUST 将其晋升为具名驱动变更（登记具名变更/决策 id，并点名 owner 与目标）或显式搁置（既有搁置存储 + 状态），并把处置记录在该观察条目中；MUST NOT 让它继续作为未处置的新观察存在。
 - **FR-020**: 晋升与搁置 MUST 复用既有机制（`register.md` 的具名变更/决策记录；`.specify/todo/` 的搁置存储）；MUST NOT 新增存储、调度器或第二台账。检查点协议既有五段结构与回滚语义 MUST 保持不变；`SKILL.md` 对检查点的描述 MUST 保持指针形态。
-- **FR-021**: 稳定性边界：本特性 MUST NOT 改变阶段序列、完成哨兵字面量、watcher 判定与退出码、重试与卡死处置、分解与快车道语义、预算槽位封闭集，以及既有检查的严重度。包含性 MUST 以特性起始提交与冻结的名字级测试基线为参照；允许差异集 MUST 由被编辑的 owner 面（五份驱动参考、`pre-analyze-check.py`、`audit-test-budget.py`、roster 声明）机械导出并用漂移断言钉住；集合之外，具名守卫套件的测试文件 MUST 与基线逐字节一致。
+- **FR-021**: 稳定性边界：本特性 MUST NOT 改变阶段序列、完成哨兵字面量、watcher 判定与退出码、重试与卡死处置、分解与快车道语义、预算槽位封闭集，以及既有检查的严重度。包含性 MUST 以特性起始提交与冻结的名字级测试基线为参照；允许差异集 MUST 由被编辑的 owner 面（被编辑的驱动参考、`pre-analyze-check.py`、`audit-test-budget.py`、roster 声明）机械导出并用漂移断言钉住；集合之外，具名守卫套件的测试文件 MUST 与基线逐字节一致。
 - **FR-022**: 五个门项 MUST 各有至少一条自动化测试/证据行：① 单元/契约 fixture；② 结构文档测试；③ 模拟验证器事件流的 fixture + 契约测试；④ 审计单元测试与 fixture；⑤ 契约测试 + 集成 fixture。所有测试 MUST 经 `scripts/bash/run-tests.sh` 运行并用名字级基线比较。
 
 ### Key Entities *(include if requirement involves data)*

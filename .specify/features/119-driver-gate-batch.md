@@ -3,7 +3,7 @@
 **Feature ID**: 119
 **Name**: Driver Gate Batch（驱动门批）
 **Description**: 把五条具名评审建议收敛为 sdd-loop-driver 的门级义务：plan/tasks 的 `clause-form` advisory、TDD 切段规则、验证器派发墙钟/无进展判死（不杀进程）、预算授权序列与检查点复发计数；稳定优先的加法读数与加法记录。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-11-30
 **Last Updated**: 2026-11-30
 
@@ -30,11 +30,12 @@ Stability posture: no change to the stage sequence, sentinel literals, watcher v
 ## Implementation Notes
 
 - Each of the five gates carries at least one automated test/evidence line (FR-022); every test runs through `scripts/bash/run-tests.sh` and is compared at name level against a frozen baseline.
-- Containment referent: commit `1d6a6a8e9` plus the frozen name-level baseline; the allowed-diff set is mechanically derived from the edited owner surfaces, and named guard suites are byte-identical outside that set (FR-021 / SC-008).
+- Containment referent: commit `1d6a6a8e9` plus the frozen name-level baseline; the allowed-diff set is derived mechanically from the edited owner surfaces, and named guard suites are byte-identical outside that set (FR-021 / SC-008).
 - Gate ① remains advisory in this feature; promotion to blocking happens only through a named follow-up change once E1 `recurrence-two-lines` or E2 `downstream-anomaly-attribution` fires. E1 counts SDD lines, not emissions or stage occurrences.
 - Gate ③ consumes only the verifier child-dispatch's own verdict event stream; it does not feed the watcher and does not change the watcher's "progress does not participate in the verdict" invariant, the stage deadline, or the retry cap.
 - Gate ④'s writer is the existing budget-record write surface (stage prompts); audit violations are audit failures (exit 1) naming the offending member; no advisory tier, `--strict` channel or `--json-out` schema change is introduced.
 - Gate ⑤ reuses `register.md` and `.specify/todo/`; no second ledger, scheduler or storage is added.
+- Plan-stage design fixes: the roster gains `clause-form` in its closed check set plus a severity/strict-exemption policy read by the blocking predicate (`efficiency-model.md` § 6.4 gains a pointer-shaped exemption, § 6.6 owns E1/E2); verifier-dispatch readings land as `row_type: verifier-dispatch` rows in the stage's `test-evidence/<stage>.jsonl` (implement included; the audit's E3 member set unchanged); budget authorizations land as `kind: authorizations` lines inside the existing test-budget fence with the legacy field read as one implicit, non-restrictive grant; containment is pinned by a drift test against `1d6a6a8e9`, new tests live in new files, and `tests/unit/test_pre_analyze_check.py` is the single non-guard test edit.
 
 ## Future Evolution Suggestions
 
@@ -55,6 +56,7 @@ Stability posture: no change to the stage sequence, sentinel literals, watcher v
 ## Status Tracking
 
 - **2026-11-30 — clarify (Mode A)**: Feature 119 created as Draft; `Related Feature` bound; eleven self-adjudicated clarifications recorded; validator and pre-analyze readings saved under `test-evidence/`.
+- **2026-11-30 — plan**: `plan.md` + six contract files (58 clauses, C-101…C-608), `data-model.md` (5 entities + 10 invariants), `quickstart.md` (10 scenarios), `feature-ref.md` (22 FR + 8 SC); Constitution Check 24/24 Pass after a delegated same-author re-check (downgrade rate 4/24, all resolved); two decision tensions recorded (T-001 advisory-vs-blocking, T-002 stop-line-vs-kill); containment referent `1d6a6a8e9`; feature advanced `Draft → Planned`.
 
 ## Related Specifications/Requirements
 
