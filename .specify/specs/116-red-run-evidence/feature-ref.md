@@ -23,7 +23,7 @@ Feature 116 was created standalone at the clarify checkpoint (`.specify/specs/11
 | Producing skill | `skills/internal/implement-feature/SKILL.md` | TDD red-observation capture duty by pointer |
 | Auditing skill | `skills/internal/review-feature-quality/SKILL.md` | Acceptance honesty P0 clause gains the owner pointer |
 | Guard | `tests/contract/test_red_run_record.py` | New structural guard: owner, fixture matrix, pointer/duplicate scan, gate-row extraction |
-| Fixtures | `tests/fixtures/red-run-evidence/` | Thirteen `verification.md` samples (complete, two-blocks, two-blocks-missing-key, five per-field-missing, exit-zero, zero-failing, duplicate-key, orphan-key, no-claim) |
+| Fixtures | `tests/fixtures/red-run-evidence/` | Nineteen `verification.md` samples (complete, two-blocks, none-reported, two-blocks-missing-key, five per-field-missing, empty-command, exit-zero, zero-failing, names-count-mismatch, names-unsorted, names-duplicated, unresolved-evidence-path, duplicate-key, orphan-key, no-claim) |
 
 Not changed: `scripts/python/run-determination.py`, `scripts/python/closure-acceptance-check.py`, `templates/commands/*`, the smoke record, the six-value status set, the five-field ladder, the four `Planned → Implemented` conditions and the `Blocked` transitions (C-19…C-23).
 
@@ -53,6 +53,7 @@ Baseline: `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all thre
 | FR-009 | Owner + `.specify` mirror byte-identical; downstream via init/refresh | C-01, C-24 |
 | FR-010 | Forward-only for pre-schema dated notes | C-10 |
 | FR-011 | tasks and implement obligations phrased by the owner pointer; no restatement | C-08, C-11, C-12, C-13 |
+| — (edge / out of scope) | C-23 carries FR-002's edge (engine untouched); C-25 carries A-05 / Out of Scope (no new machinery); both trace to their own FR-002 / A-05 sources, not to an FR row above | C-23, C-25 |
 
 ## 5. SC → evidence map
 
@@ -60,7 +61,7 @@ Baseline: `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all thre
 |----|------|----------------------------------------------------------------------|
 | SC-001 | final | Structural guard's assertions over the owner + the mutation drill's two runs (red → green) under `test-evidence/` |
 | SC-002 | final | The fixture matrix's per-case assertions; rejections name the missing/invalid element; mis-accept count 0; run via `scripts/bash/run-tests.sh` |
-| SC-003 | supporting | Pointer scan (owner path + section anchor) and duplicate-definition scan output under `test-evidence/` (anchored `^red_run_…=` form, measured baseline 0) |
+| SC-003 | supporting | Pointer scan (owner path + section anchor) and duplicate-definition scan output under `test-evidence/` (the FR-009 counted unit: anchored `^red_run_<field>=` key lines and `^## Red-run record — ` label lines outside the owner/mirror/carrier; prose mentions not counted; measured baseline 0) |
 | SC-004 | supporting | Implement-frozen failure-name baseline and the closing `comm -13` name-level diff over the named existing guards (C-26); owner/carrier structural assertions |
 | SC-005 | supporting | `sync-mirrors.py --check` / `cmp` per changed pair against the plan baseline |
 | SC-006 | supporting | This feature's own `verification.md` red-run block (STR-001…STR-005) and its capture under `notes/` / `test-evidence/` |

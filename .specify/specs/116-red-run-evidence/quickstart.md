@@ -42,7 +42,7 @@ Premises measured here: the three touched mirror pairs are zero-drift before the
 
 ## S-2 — The gate check command form judges every block state (executed)
 
-The GATE-5 check designed in `contracts/claim-surfaces.contract.md` § C-16 (checks A–D), executed against labeled-block scratch samples. The block scan is one `awk` pass; B and C compare the count of all key lines with the count of key lines matching the validity pattern; D tests each evidence path.
+The GATE-5 check designed in `contracts/claim-surfaces.contract.md` § C-16 (checks A–E), executed against labeled-block scratch samples. The block scan is one `awk` pass; B and C compare the count of all key lines with the count of key lines matching the validity pattern; D tests each evidence path; E compares the count of `red_run_command` key lines with the count of lines carrying a non-empty value.
 
 Check A (block scan) as run:
 
@@ -88,9 +88,19 @@ A_rc=1 (1 = rejected when the gate row is present; the row is not emitted for a 
 
 == S-8 key outside any labeled block ==
 A_rc=1 (1 = rejected, correct)
+
+# --- analyze repair round 2026-11-30: check (E) added (command non-empty) ---
+# E = all command key lines match ^red_run_command=.+$ ; sample .specify/.tmp/repair-116/empty-command (git-ignored)
+
+== S-9 empty command value ==
+A_rc=0
+B_all=1 B_nonzero=1
+C_all=1 C_positive=1
+D_rc=0
+E_all=1 E_nonempty=0 (unequal = rejected, correct)
 ```
 
-Premises measured here: a single block and a two-block file are accepted; a block missing a key, a duplicated key compensating for a missing one (the flat count still reads 5), an orphan key outside any label, an exit-0 block and a zero-failing block are each rejected; a no-claim file carries no block.
+Premises measured here: a single block and a two-block file are accepted; a block missing a key, a duplicated key compensating for a missing one (the flat count still reads 5), an orphan key outside any label, an exit-0 block, a zero-failing block and a key present with an empty command value are each rejected; a no-claim file carries no block.
 
 ## S-3 — The owner defines the block form once, the carrier projects it (disclaimed)
 
@@ -112,9 +122,9 @@ Disclaimer for these three examples: the owner subsection and the carrier block 
 SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py -q
 ```
 
-Expected after implementation: the fixture matrix passes — `complete` and `two-blocks` accepted; `two-blocks-missing-key` rejected by the per-block scan; each of the five per-field-missing samples rejected naming that field; `exit-zero` and `zero-failing` rejected naming the invalid element; `duplicate-key` and `orphan-key` rejected by the block scan; `no-claim` produces no block and no rejection; mis-accept count 0.
+Expected after implementation: the fixture matrix passes — `complete`, `two-blocks` and `none-reported` accepted; `two-blocks-missing-key` rejected by the per-block scan; each of the five per-field-missing samples rejected naming that field; `empty-command` rejected (key present, value empty); `exit-zero` and `zero-failing` rejected naming the invalid element; `names-count-mismatch`, `names-unsorted` and `names-duplicated` rejected by the names leg; `unresolved-evidence-path` rejected (path present but unresolvable); `duplicate-key` and `orphan-key` rejected by the block scan; `no-claim` produces no block and no rejection; mis-accept count 0.
 
-Disclaimer: the guard module and the fixtures are implementation outputs. Premises: the fixture set is `tests/fixtures/red-run-evidence/{complete,two-blocks,two-blocks-missing-key,missing-command,missing-exit-code,missing-failing-count,missing-failing-names,missing-evidence-path,exit-zero,zero-failing,duplicate-key,orphan-key,no-claim}/verification.md` (13 samples); the test-local classifier implements the owner's validity rule (the owner path wins; `data-model.md` § E-1 projects its legs as V1) and is drift-guarded by S-3's structural assertions; the single test entry is the runner. Pinned by `tests/contract/test_red_run_record.py::test_fixture_matrix_classification` and `::test_fixture_misaccept_zero`, whose mutation drill (SC-001) runs in the same stage.
+Disclaimer: the guard module and the fixtures are implementation outputs. Premises: the fixture set is `tests/fixtures/red-run-evidence/{complete,two-blocks,none-reported,two-blocks-missing-key,missing-command,missing-exit-code,missing-failing-count,missing-failing-names,missing-evidence-path,empty-command,exit-zero,zero-failing,names-count-mismatch,names-unsorted,names-duplicated,unresolved-evidence-path,duplicate-key,orphan-key,no-claim}/verification.md` (19 samples); the test-local classifier implements the owner's validity rule (the owner path wins; `data-model.md` § E-1 projects its legs as V1) and is drift-guarded by S-3's structural assertions; the single test entry is the runner. Pinned by `tests/contract/test_red_run_record.py::test_fixture_matrix_classification` and `::test_fixture_misaccept_zero`, whose mutation drill (SC-001) runs in the same stage.
 
 ## S-5 — A feature making no red-first claim owes no block and no gate row (disclaimed)
 

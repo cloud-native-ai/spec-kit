@@ -13,7 +13,7 @@ The observation of one red run, carried in a feature's `verification.md` as a **
 | command | `red_run_command` (STR-001) | The command actually executed, verbatim; one shell command; covers the test set named by the block's label | FR-001, FR-005 |
 | exit code | `red_run_exit_code` (STR-002) | The observed exit code of that run | FR-001, FR-005 |
 | failing count | `red_run_failing_count` (STR-003) | The runner-reported count of failing/erroring tests | FR-001, FR-005 |
-| failing names | `red_run_failing_names` (STR-004) | The runner-reported failing test names, sorted and de-duplicated, comma-separated; when the runner reports none, that fact together with its basis | FR-001, A-01, FR-005 |
+| failing names | `red_run_failing_names` (STR-004) | The runner-reported failing test names, sorted and de-duplicated, comma-separated; when the runner reports none, the pinned sentinel `none reported:` followed by the basis (C-04) | FR-001, A-01, FR-005 |
 | evidence path | `red_run_evidence_path` (STR-005) | Repo-relative path to the raw capture (command, output, exit status as produced at run time); the file exists and is non-empty | FR-003, FR-005 |
 
 **Validity legs (V1 — a projection of the owner's validity rule, which wins)** — a block is valid iff all hold:
@@ -21,7 +21,7 @@ The observation of one red run, carried in a feature's `verification.md` as a **
 2. `red_run_command` is non-empty;
 3. `red_run_exit_code` is non-zero;
 4. `red_run_failing_count` is a positive integer (the failing list is non-empty);
-5. when a name list is recorded, the number of comma-separated entries equals the count, and the list is sorted and free of duplicates; when names were not reported, the field states that fact plus its basis;
+5. when a name list is recorded, the number of comma-separated entries equals the count, and the list is sorted and free of duplicates; when names were not reported, the field carries the pinned `none reported:` sentinel plus its basis (C-04);
 6. `red_run_evidence_path` resolves to an existing, non-empty file.
 
 **Identity and cardinality**: one block per red-first observation; the block's identity is supplied by the claim(s) whose test set its label names (T-001). A non-claiming feature carries zero blocks; a claiming feature carries at least one. Absence when a claim exists is a completeness failure; a key outside a labeled block, or a block missing any key, is invalid and supports no claim.
@@ -70,7 +70,7 @@ The conditional `GATE-5` row in a feature's generated `tasks.md` Completion Gate
 | Field | Content | Source |
 |-------|---------|--------|
 | emission condition | the feature claims red-first (Tests Mode ON, excluding tests declared as migration/regression exceptions); otherwise the row is deleted, never emitted empty | FR-006, A-04 |
-| check commands | (A) a block scan (one `awk` pass) verifying every `## Red-run record — ` block carries each of the five keys exactly once, that keys outside a labeled block are rejected, and that at least one block exists; (B) every `red_run_exit_code` line matches the non-zero pattern; (C) every `red_run_failing_count` line matches the positive-integer pattern; (D) every `red_run_evidence_path` resolves to an existing non-empty file; the reading step confirms names/count agreement and that every claim cites a label that exists and covers the same test set | FR-006 |
+| check commands | (A) a block scan (one `awk` pass) verifying every `## Red-run record — ` block carries each of the five keys exactly once, that keys outside a labeled block are rejected, and that at least one block exists; (B) every `red_run_exit_code` line matches the non-zero pattern; (C) every `red_run_failing_count` line matches the positive-integer pattern; (D) every `red_run_evidence_path` resolves to an existing non-empty file; (E) every `red_run_command` line carries a non-empty value; the reading step confirms names/count agreement (or the `none reported:` sentinel with its basis) and that every claim cites a label that exists and covers the same test set, naming the missing or invalid element on failure | FR-006 |
 | failure semantics | missing or invalid record fails the item and blocks implement closure | FR-006, C-17 |
 
 ## Relationships
@@ -91,8 +91,8 @@ ClaimSurface ──reaches by pointer──▶ owner § Verification Vocabulary
 | I-03 | Validity is decidable from the block's five fields alone (owner rule, projected as V1) | C-03; fixture matrix |
 | I-04 | Exit code 0 is never a red run | C-03; `exit-zero` fixture |
 | I-05 | A zero/empty failing list is never a red run | C-03; `zero-failing` fixture |
-| I-06 | Recorded names imply count equality, sorted, unique | C-04; fixture + reading duty |
-| I-07 | Unreported names are recorded as a fact plus its basis; the count stays positive | C-04; A-01 |
+| I-06 | Recorded names imply count equality, sorted, unique | C-04; `names-count-mismatch` / `names-unsorted` / `names-duplicated` fixtures + reading duty |
+| I-07 | Unreported names are recorded as the pinned sentinel plus its basis; the count stays positive | C-04; `none-reported` fixture; A-01 |
 | I-08 | A claim is supported only by a complete record; otherwise `unsupported` | C-05; C-18 |
 | I-09 | The record is captured at the moment of the run; no backfill, no green-run substitution, no changed-tree rerun | C-06; C-13 |
 | I-10 | A teeth-check record is distinguishable and never temporal evidence | C-06, C-07 |

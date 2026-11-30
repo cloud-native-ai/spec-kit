@@ -1,0 +1,9 @@
+# repair evidence — E-02 empty red_run_command state (executed 2026-11-30)
+# sample: .specify/.tmp/repair-116/empty-command/verification.md (scratch, git-ignored); check set A-E per C-16 as repaired
+
+== empty-command block (key present, value empty) ==
+A_rc=0 (0 = block shape complete; the command value is not judged by A)
+B_all=1 B_nonzero=1
+C_all=1 C_positive=1
+D_rc=0 (path resolves)
+E_all=1 E_nonempty=0 (unequal = rejected, correct)

@@ -102,21 +102,21 @@ review、特性详情与阶段摘要里出现的 red-first 散文声称，与 `v
 
 ### Functional Requirements
 
-- **FR-001**: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary MUST 定义唯一的 **red-run record**，恰含三要素：(1) 实际执行的命令，逐字；(2) 观测到的退出码；(3) 失败清单——运行器报告的失败/错误计数，以及运行器报告失败名时的失败名（记录失败名时计数 MUST 等于失败名条目数）。退出码为 0 或失败清单为空者 MUST NOT 被记录或接受为红跑。
+- **FR-001**: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary MUST 定义唯一的 **red-run record**，恰含三要素：(1) 实际执行的命令，逐字；(2) 观测到的退出码；(3) 失败清单——运行器报告的失败/错误计数，以及运行器报告失败名时的失败名（记录失败名时计数 MUST 等于失败名条目数）。三要素到记录字段的映射（本要求集全部计数的基准）：命令→[[STR-001]]、退出码→[[STR-002]]、失败计数→[[STR-003]]、失败名→[[STR-004]]；原始捕获路径为第五个键 [[STR-005]]，不属三要素但同为记录的必备键。退出码为 0 或失败清单为空者 MUST NOT 被记录或接受为红跑。
 - **FR-002**: owner 定义 MUST 载明声称规则：red-first 主张仅在引用一份三要素齐备的 red-run record 时成立；缺任一要素即 MUST NOT 声称 red-first，既有声称按 **unsupported** 处理，MUST NOT 被读取、计数或报告为 red-first 证据。
 - **FR-003**: red-run record MUST 在红跑发生的那一刻捕获——命令、退出状态与完整失败清单一次留存——MUST NOT 在实现落盘后补写；绿色运行或对已变化树的重跑 MUST NOT 用于制造红跑记录。事后对 pre-change 树的重建 MAY 留作 dated teeth-check 记录，但 MUST NOT 充当 red-first 的时序证据。
-- **FR-004**: 每个声称或要求 red-first 证据的表面 MUST 内嵌该记录或引用一份承载它的记录，并 MUST 以指针形态（仓库相对路径 + `§ Verification Vocabulary`）抵达 schema，MUST NOT 复述三要素定义。声称面类别为封闭集：(i) tasks 生成的 red-first 证据义务与 Tests Mode ON 排序声称；(ii) implement 运行的红观测与测试运行记录；(iii) 特征 `verification.md` 记录；(iv) review、特性详情与阶段摘要中的散文声称。
+- **FR-004**: 每个声称或要求 red-first 证据的表面 MUST 内嵌该记录，或引用一份承载它的记录并给出其落点；对先于任何红跑生成的表面（tasks 生成的义务），引用形态 = owner 指针 + 记录落点。所有表面 MUST 以指针形态（仓库相对路径 + `§ Verification Vocabulary`）抵达 schema，MUST NOT 复述三要素定义。声称面类别为封闭集：(i) tasks 生成的 red-first 证据义务与 Tests Mode ON 排序声称；(ii) implement 运行的红观测与测试运行记录；(iii) 特征 `verification.md` 记录；(iv) review、特性详情与阶段摘要中的散文声称。
 - **FR-005**: `templates/verification-log-template.md` MUST 以声明式载体携带机器可读的 red-run 字段并指向唯一 owner：[[STR-001]]、[[STR-002]]、[[STR-003]]、[[STR-004]]，以及指认原始捕获的 [[STR-005]]；该块**恰在**特性声称 red-first 时出现，取值 MUST 满足 FR-001 与 FR-002，失败名按排序去重后以逗号分隔。
-- **FR-006**: 当特性声称 red-first（Tests Mode ON，排除声明为迁移/回归例外者），其生成的 Completion Gate MUST 含一项机器可核验的检查：每条 red-first 声称都能解析到含 [[STR-001]]、[[STR-002]]、[[STR-003]]、[[STR-004]] 的完整记录；缺失或无效即该项失败并阻断 implement 收口。检查命令 MUST 为项目内存在、可重复运行且不依赖网络的命令。
+- **FR-006**: 当特性声称 red-first（Tests Mode ON，排除声明为迁移/回归例外者），其生成的 Completion Gate MUST 含一项机器可核验的检查：每条 red-first 声称都能解析到含 [[STR-001]]、[[STR-002]]、[[STR-003]]、[[STR-004]]、[[STR-005]] 的完整记录（五键各恰一次，键集与 FR-005/FR-001 的映射一致）；缺失或无效即该项失败并阻断 implement 收口。检查命令 MUST 为项目内存在、可重复运行且不依赖网络的命令。
 - **FR-007**: 凡发现 red-first 声称缺少合规记录，工件 MUST 被修正为撤回该声称（标注 unsupported）或改引一份确实存在的记录；review、状态翻转与 seal 读取 MUST NOT 把该声称静默当作证据放行。
 - **FR-008**: 本特性 MUST NOT 改变 smoke record 的字段集与唯一性/退出码条件、六值验证状态集、五字段测量阶梯、`Planned → Implemented` 四条件或 `Blocked` 迁移；red-run schema 是独立且纯加法的第二份记录。稳定性判据的基线参照物为 implement 起始冻结的失败名基线（`--names-out` 形态），允许差异集 = 被点名既有契约测试的**零新增失败名**。
-- **FR-009**: schema MUST 定义在框架源 `shared/workflow/acceptance-hardening.md` 与其运行时镜像 `.specify/shared/workflow/acceptance-hardening.md`，两树同批写为逐字节一致；载体与声称面按指针抵达；MUST NOT 在任何其他表面存在三要素的第二份定义。下游项目经框架源与 init/refresh 获得该义务。
+- **FR-009**: schema MUST 定义在框架源 `shared/workflow/acceptance-hardening.md` 与其运行时镜像 `.specify/shared/workflow/acceptance-hardening.md`，两树同批写为逐字节一致；载体与声称面按指针抵达；MUST NOT 在任何其他表面存在三要素的第二份定义。「第二份定义」的计量单位（定义 vs 提及的判界，按 `shared/guidelines/one-source-of-truth.md` 的「命名不等于复述」）：定义 = owner（含其镜像）与声明式载体之外，框架源中以锚定形式承载 schema 的行——行首 `red_run_<field>=` 键行或行首 `## Red-run record — ` 块标签行；散文中的要素提及与指针行（路径 + 节锚）不是定义、不计数，但指针行 MUST NOT 携带 owner 的可执行细节（字段取值域、有效性腿），携带此类细节的散文复述由 review 读取判违规。下游项目经框架源与 init/refresh 获得该义务。
 - **FR-010**: 义务前向适用：早于本 schema 的 dated 红跑记录 MUST NOT 被回溯改写以套用新形态；它们只作为 dated record 被引用。
 - **FR-011**: 生产侧义务 MUST 在同特性内对账：tasks 生成所要求的 `<spec-dir>/notes/red-first-evidence.md` 条目按三要素（经 owner 指针）表述；`implement-feature` 的 TDD 红观测 MUST 在执行时写入三要素；两处 MUST NOT 复述要素定义。
 
 ### Key Entities *(include if requirement involves data)*
 
-- **Red-run record（红跑记录）**：命令、退出码、失败清单三要素 + 原始捕获路径；有效性由 FR-001 判定；身份由它支撑的 red-first 声称给出。
+- **Red-run record（红跑记录）**：命令、退出码、失败清单（计数 + 失败名）三要素 + 原始捕获路径；三要素与路径映射为五键 STR-001…STR-005（基准句在 FR-001）；有效性由 FR-001 判定；身份由它支撑的 red-first 声称给出。
 - **Red-first claim（红先声称）**：四类声称面中的一处陈述，声称某测试在实现之前为红；必须解析到一份 red-run record。
 - **Claim surface（声称面）**：FR-004 的封闭四类——tasks、implement、verification、review/detail/summary。
 - **Teeth-check record（牙齿检查记录）**：对 pre-change 树的重建运行，dated record，仅证明测试具备转红能力，不证明时序。
@@ -136,16 +136,16 @@ review、特性详情与阶段摘要里出现的 red-first 散文声称，与 `v
 
 - **SC-001**: owner 文档的 § Verification Vocabulary 恰含一份 red-run record 定义，三要素与有效性规则齐备；结构契约测试对其断言，变异演练（移除或弱化一条要素）使守卫转红、复原后转绿。 — **Path**: final
 - **SC-002**: 声称夹具全部判对：完整记录被接受；逐要素缺失记录、退出码 0 的「红跑」、零失败的「红跑」全部被拒绝并点名缺失/无效要素；误接受数为 0。 — **Path**: final
-- **SC-003**: FR-004 的四类声称面全部以指针抵达 owner；扫描框架源得到的三要素重复定义数为 0。 — **Path**: supporting
+- **SC-003**: FR-004 的四类声称面全部以指针抵达 owner；按 FR-009 的计量单位扫描框架源（锚定定义形式 = 行首 `red_run_<field>=` 键行与 `## Red-run record — ` 标签行，排除 owner/镜像/声明式载体；散文提及与指针行不计），三要素重复定义数为 0。 — **Path**: supporting
 - **SC-004**: 加法性成立：被点名的既有契约测试（smoke 记录、四条件、六值状态集相关）相对 implement 起始冻结的失败名基线零新增失败名；smoke 记录的三字段与唯一性/退出码规则逐条仍在且各出现一次。 — **Path**: supporting
-- **SC-005**: 分发一致：本特性改动的每个 `shared/` 与 `templates/` 文件在框架源与 `.specify` 运行时镜像两树逐字节一致。 — **Path**: supporting
+- **SC-005**: 分发一致：本特性改动的每个 `shared/`、`templates/` 与 `skills/internal/` 文件在框架源与 `.specify` 运行时镜像两树逐字节一致。 — **Path**: supporting
 - **SC-006**: 自用（dogfooding）：本特性自身对结构契约测试的 red-first 声称由一份满足三要素的 red-run record 支撑，且记录落在本特性证据目录内。 — **Path**: supporting
 
 ### Measurement Sources & Collection Methods
 
 - **SC-001 Source**: 结构契约测试的退出码与断言输出；变异演练的前后两次运行记录（红→绿）落在 `test-evidence/`。
 - **SC-002 Source**: 夹具测试逐例的断言结果与失败消息（拒绝时必须点名要素）；测试经 `scripts/bash/run-tests.sh` 运行。
-- **SC-003 Source**: 指针扫描命令输出（owner 路径 + 节锚命中数、重复定义命中数），落 `test-evidence/`。
+- **SC-003 Source**: 指针扫描命令输出（owner 路径 + 节锚命中数、按 FR-009 计量单位的重复定义命中数——锚定键行与标签行，排除 owner/镜像/载体，散文提及不计），落 `test-evidence/`。
 - **SC-004 Source**: implement 起始冻结的失败名基线文件与收口时受影响集合的 `comm -13` 名称级 diff；owner/载体的结构断言输出。
 - **SC-005 Source**: 对每个改动文件运行 `diff -rq <框架源> <.specify 镜像>` 或既有 mirror-parity 检查的输出。
 - **SC-006 Source**: 本特性 `verification.md` 的 red-run 字段（[[STR-001]]…[[STR-005]]）与 `notes/red-first-evidence.md` 原始捕获。

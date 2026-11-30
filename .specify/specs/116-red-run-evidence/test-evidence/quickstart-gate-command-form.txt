@@ -34,3 +34,13 @@ A_rc=1 (1 = rejected when the gate row is present; the row is not emitted for a 
 
 == S-8 key outside any labeled block ==
 A_rc=1 (1 = rejected, correct)
+
+# --- analyze repair round 2026-11-30: check (E) added (command non-empty) ---
+# E = all command key lines match ^red_run_command=.+$ ; sample .specify/.tmp/repair-116/empty-command (git-ignored)
+
+== S-9 empty command value ==
+A_rc=0
+B_all=1 B_nonzero=1
+C_all=1 C_positive=1
+D_rc=0
+E_all=1 E_nonempty=0 (unequal = rejected, correct)
