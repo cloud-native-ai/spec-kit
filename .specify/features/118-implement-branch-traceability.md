@@ -1,0 +1,64 @@
+# Feature Detail: Implement Declared-Branch Traceability（实现声明分支追溯）
+
+**Feature ID**: 118
+**Name**: Implement Declared-Branch Traceability（实现声明分支追溯）
+**Description**: implement 的 Completion Gate 新增一项「声明分支追溯」读数：实现相对 implement 入口基线新增的每个行为分支 MUST 可追溯到本特性 FR / 契约条款 / data-model 分支，不可追溯分支按 NEW test name 同样具名上送；派生由确定性检查器完成（候选枚举 + 锚存在性解析 + 计数），语义分类逐条记录理由；稳定优先——只增读数，既有完成条件、阶段序列、哨兵、退出码与状态机逐字不变。
+**Status**: Draft
+**Created**: 2026-11-30
+**Last Updated**: 2026-11-30
+
+## Overview
+
+Registered as a standalone Feature at the clarify checkpoint (2026-11-30, Mode A on line `118-implement-branch-traceability`). The brief lands ai-harness 100 REC-W1 (Declared-branch check at the implement gate) — every behavioral branch an implementation introduces must trace to a requirement, a contract clause or a data-model branch, and untraceable branches are named and escalated the same way as NEW test names — on this repository's implement-feature skill. The escape it closes is evidenced twice in ai-harness 100: a release-owned (shipped-equal) exemption the contract never declared (F2) and a residual-shell archive branch no artifact covered (F3). Feature 114's introspection coverage table deferred the item to the implement skill owner because implementing it in the driver would duplicate the command's Completion Gate; this Feature takes that deferral and therefore owns the obligation on the skill, not on the driver.
+
+Scope: the implement-feature skill body and its installed mirror, a verification-record reading slot plus an entry-baseline row, a new deterministic declared-branch checker (source and mirror in the same batch) with guard/fixture tests, and a machine-readable inventory file under the run's `test-evidence/`. Stable-first containment: existing Completion Gate items, stage sequence, sentinels, exit codes, task status sigils, closure verdict and state machine stay byte-identical (FR-005 / FR-006).
+
+## Latest Review
+
+- **2026-11-30 — clarify stage**: Feature 118 created and bound as a standalone Feature (`Draft`); five adjudications recorded in `requirements.md` § Clarifications (QA-1…QA-5): standalone binding (114's deferral names the implement-skill owner), the entry-baseline carrier (commit SHA + working-tree cleanliness captured by implement Step 0 into `verification.md`; the driver state-spine E2 row is a test-budget reading, not the tree baseline), the deterministic-checker mechanism (candidate enumeration + per-candidate recorded classification; the containment class was extended in A-01/FR-005 and RS-004), existence-based anchor resolution plus a per-row anchor–branch justification, and the inventory evidence file (`test-evidence/`) with the reading in `verification.md`. Validator `status: ok` (0 error / 0 warning; 170 lines / 15 definition rows). Coverage scan ran on artifacts authored by a different stage executor (gate not fired); see the clarify stage receipt for the full report.
+
+## Key Changes
+
+1. The implement-feature skill gains one new Completion Gate reading — the declared-branch inventory derived from the implement entry baseline to the current tree, with per-row position, one-line behavior, new/moved classification and at least one traceable anchor.
+2. Untraceable branches are named and escalated in the same shape as NEW test names (position + reason + unresolvable anchor), counted in `untraceable`, and fail the gate item when a `## Completion Gate` section exists.
+3. A deterministic declared-branch checker enumerates candidates from the baseline diff, resolves anchors by existence (FR definitions, contract-clause grammar, data-model identifiers), validates that every candidate carries a recorded classification, and emits the three counts; the skill body declares the obligation once and other carriers only point at it.
+4. The reading and its untraceable list land in `verification.md`; the machine-readable inventory lands under the run's `test-evidence/`; the entry baseline (commit SHA + working-tree cleanliness) is captured at Step 0.
+5. Stable-first containment: the allowed product classes are machine-derived and guard-pinned; everything outside them (existing gate items, stage sequence, sentinels, exit codes, sigils, closure verdict, state machine) stays byte-identical.
+
+## Implementation Notes
+
+- Anchor resolution is existence-based by design: it keeps the counts deterministic (SC-003) and testable (SC-001); the semantic link is carried by a per-row justification a reviewer can challenge — an existence hit is not expression evidence.
+- The entry baseline is a new capture, not an existing one: the driver state-spine `baseline`/E2 row is the test-budget reading and MUST NOT be used as the tree reference (A-04).
+- The inventory and the reading share one checker; the plan fixes its placement, its interface (script interface contract: `-h`/`--version` with no side effects) and the inventory file format.
+- Test-first fixtures seed synthetic trees (a branch without an anchor; the same branch with an anchor) so the red/green phases of SC-001 run automatically through the single test entry `scripts/bash/run-tests.sh`.
+- No new store root, no new dispatch/report mechanism, no third-party dependency; the checker is first-party and its source and mirror land in the same batch.
+
+## Future Evolution Suggestions
+
+- After several real implement runs, measure whether per-candidate classification reasons are contested at review; if not, consider folding the justification into the anchor grammar.
+- Consider extending the reading to behavior-modified existing branches (explicitly out of scope here) once the new-branch reading has live evidence.
+
+## Related Files
+
+- Feature Index: `.specify/features.md`
+- Feature Detail: `.specify/features/118-implement-branch-traceability.md`
+- Specification: `.specify/specs/118-implement-branch-traceability/requirements.md`
+- Quality Checklist: `.specify/specs/118-implement-branch-traceability/checklists/requirements.md`
+- Evidence source (external, not a runtime dependency): ai-harness `.ah/specs/100-migrate-skill-prefix/review.md` §3 F2/F3, §5.3 REC-W1
+- Deferral record: `.specify/specs/114-driver-stability-hardening/test-evidence/introspection-coverage.md` (100 REC-W1 → implement skill owner)
+
+## Related Specifications/Requirements
+
+- Specification: `.specify/specs/118-implement-branch-traceability/requirements.md`
+  Quality Checklist: `.specify/specs/118-implement-branch-traceability/checklists/requirements.md`
+- Deferral origin: Feature 114 Driver Stability Hardening (`.specify/features/114-driver-stability-hardening.md`) — its introspection coverage table defers 100 REC-W1 to the implement skill owner; this Feature takes that deferral without amending 114's scope or status.
+
+## Status Tracking
+
+- **Draft**: requirements 118 is bound and `/speckit.clarify` completed. (current — 2026-11-30)
+- **Planned**: plan/design artifacts exist for the bound spec and the Constitution Check has no unjustified Fail rows.
+- **Implemented**: tasks are closed, the declared-branch reading is self-applied with `untraceable = 0`, and every `final`-path criterion is `pass`.
+- **Blocked**: tasks are closed and at least one `final`-path criterion is not `pass`.
+- **Ready for Review**: review evidence exists and the current code-review record has no `blocking` entry.
+- **Sealed**: review concluded with zero unhandled P0, acceptance records complete, and merge-back done when slices exist.
+- **Completed** (legacy — closed for new work): historical terminal record only; not used for this feature.

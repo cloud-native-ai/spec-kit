@@ -27,14 +27,14 @@
 - [x] All acceptance scenarios defined — 3 条故事共 7 条 Given/When/Then
 - [x] Edge cases identified — 8 条（移动分类、测试分支、零分支、无门章节、基线缺失、悬空锚、既有分支修改、自应用）
 - [x] Scope bounded — § Out of Scope + A-09
-- [x] Dependencies and assumptions identified — A-01…A-09；Runtime Stack 3 行
+- [x] Dependencies and assumptions identified — A-01…A-09；Runtime Stack 4 行（clarify 增 RS-004 声明分支检查器）
 
 ## Feature Readiness
 
 - [x] All FRs have clear acceptance — 每条 FR 映射到故事场景或 SC 读数
 - [x] User scenarios cover primary flows — 清单与追溯（US1）、上送（US2）、稳定封闭（US3）
 - [x] Feature meets measurable outcomes — Measurement Sources 逐条给出
-- [x] No implementation leak — 读数格式、派生程序与夹具形态留待 plan/contracts
+- [x] No implementation leak — 读数格式、检查器落点/接口与夹具形态留待 plan/contracts（派生机制类已由 Clarifications QA-3 裁定为确定性检查器 + 逐候选记录分类）
 
 ## Notes
 
@@ -43,5 +43,6 @@
 - **Flow class**: `flow-class-check.py --action lookup --unit-id "spec:118-implement-branch-traceability"` → `flow_class: execution`，`source: declaration`；输出 `../test-evidence/requirements-flow-class.txt`。执行类不启用表达类门禁集。
 - **Evidence anchoring**: § Overview 的证据锚表把 REC-W1 / F2 / F3 与 114 的 defer 处置逐条指向来源段落。
 - **Stability posture**: 文档/读数义务为主；零新增运行时依赖、零新增存储/派发/报告机制；既有完成条件逐字不变（FR-006）。
-- **Deferred to plan**: 读数的记录槽位形态、清单派生程序、夹具形态与守卫测试文件、契约条款编号。
+- **Clarify (2026-11-30)**: Mode A self-adjudicated, five answers QA-1…QA-5 in `../requirements.md` § Clarifications — standalone Feature 118 binding; entry-baseline carrier corrected (commit SHA + cleanliness at implement Step 0; the driver E2 row is not the tree baseline); deterministic checker + per-candidate recorded classification (A-01/FR-005 allowed set extended; RS-004 added); existence-based anchor resolution + per-row justification; inventory file under `test-evidence/` with the reading in `verification.md`. Post-clarify validator: `status: ok` — 0 error / 0 warning（170 lines / 15 definition rows / 0 shared strings）。
+- **Deferred to plan**: 检查器落点与接口、清单文件路径与格式、读数的记录槽位形态、夹具形态与守卫测试文件、契约条款编号。
 - **No failing items; zero remaining validation iterations.**
