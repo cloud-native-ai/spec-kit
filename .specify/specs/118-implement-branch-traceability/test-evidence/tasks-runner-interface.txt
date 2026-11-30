@@ -1,0 +1,9 @@
+usage: run-tests.sh [--names-out <file>] [--full] [pytest arguments...]
+options:
+  -h, --help   print this help and exit
+  --version    print the script name and the framework version, then exit
+  --names-out (triggers the write)
+  --full
+side-effects: runs pytest in the caller's tree with the fast tier by default (slow-marked tests excluded; a caller -m owns its selection); with --names-out also writes the sorted FAILED test-id list to that file; the flags write nothing
+exit-codes: 0 pytest passed; pytest's own exit code otherwise; 2 an unrecognized option, a malformed --workers value, or an empty selection after tier exclusion
+EXIT=0
