@@ -1,0 +1,5 @@
+scope --only: shared, templates, skills/internal
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+EXIT=0

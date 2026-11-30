@@ -1,0 +1,36 @@
+# quickstart gate command form (labeled blocks) — executed 2026-11-30
+# scratch samples: .specify/.tmp/plan-116/blocks (git-ignored); check set A-D as defined in plan § CS-06
+# A = block scan awk (block completeness + no orphan keys + at least one block)
+# B = all exit-code lines match ^red_run_exit_code=[1-9][0-9]*$ ; C = all count lines match ^red_run_failing_count=[1-9][0-9]*$
+# D = every red_run_evidence_path resolves to an existing non-empty file
+
+== S-1 single complete block ==
+A_rc=0
+B_all=1 B_nonzero=1
+C_all=1 C_positive=1
+D_rc=0
+
+== S-2 two complete blocks ==
+A_rc=0
+B_all=2 B_nonzero=2
+C_all=2 C_positive=2
+D_first=0 D_second=0
+
+== S-3 second block missing one key ==
+A_rc=1 (1 = rejected, correct)
+
+== S-4 duplicate key in one block, another key absent (flat anchored count still 5) ==
+flat_anchored_count=5
+A_rc=1 (1 = rejected, correct)
+
+== S-5 exit-zero block ==
+B_all=1 B_nonzero=0 (unequal = rejected, correct)
+
+== S-6 zero-failing block ==
+C_all=1 C_positive=0 (unequal = rejected, correct)
+
+== S-7 no-claim file (zero blocks) ==
+A_rc=1 (1 = rejected when the gate row is present; the row is not emitted for a non-claiming feature)
+
+== S-8 key outside any labeled block ==
+A_rc=1 (1 = rejected, correct)
