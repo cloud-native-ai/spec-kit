@@ -69,7 +69,7 @@ N/A — 四类承重触发均不成立，逐项理由如下。
 .specify/specs/117-plan-fact-impact/
 ├── plan.md              # This file
 ├── research.md          # Phase 0 output (baseline readings + design decisions)
-├── data-model.md        # Phase 1 output (10 entities, V-1…V-4, I-1…I-12)
+├── data-model.md        # Phase 1 output (11 entities, V-1…V-4, I-1…I-15)
 ├── quickstart.md        # Phase 1 output (7 scenarios + teardown)
 ├── contracts/           # Phase 1 output (4 contracts, 43 clauses)
 ├── feature-ref.md       # Phase 1 output (FR/SC mapping)
@@ -93,50 +93,53 @@ tests/fixtures/plan-fact-impact/                            # new — seeded tre
 
 ### Expected Artifact Set
 
-*Declaration form: `standard`. This declaration is the input the review artifact segment reads from § Project Structure; the derivation rule stays owned by `shared/workflow/acceptance-hardening.md` § Review Composition, and this table is not a second enumeration. Each member is a whole file; the owning task rows are recorded by tasks.md § Plan-Derived Coverage (`[[STR-003]]`). The declared membership is frozen at the pre-change baseline — T001 records a fingerprint over the sorted member paths into `notes/pre-change-measurements.md` — so expanding it after the baseline requires a recorded waiver alongside the containment reading.*
+*Declaration form: `standard`. This declaration is the input the review artifact segment reads from § Project Structure; the derivation rule stays owned by `shared/workflow/acceptance-hardening.md` § Review Composition, and this table is not a second enumeration. It carries the standard spec-stage product (owner of the seven-member roster: `.specify/skills/internal/review-feature-quality/SKILL.md` § Segment A) plus this feature's `research.md` and `feature-ref.md`, its deliveries, its sweep-hit pinned tests (none — see below) and the lifecycle target. Each member is a whole file; the owning task rows are recorded by tasks.md § Plan-Derived Coverage (`[[STR-003]]`). The declared membership is frozen at the pre-change baseline — T001 records the fingerprint and the sorted member list into `notes/pre-change-measurements.md` (serialization owner: data-model.md I-13) — so expanding it after the baseline requires a recorded waiver (owner: data-model.md E-11) alongside the containment reading.*
 
-| Member (repo-relative path) | Category | Action |
-|-----------------------------|----------|--------|
-| `.specify/specs/117-plan-fact-impact/plan.md` | standard-spec-stage | modify |
-| `.specify/specs/117-plan-fact-impact/research.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/data-model.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/contracts/fact-impact-sweep.contract.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/contracts/expected-artifact-set.contract.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/contracts/planned-delivery-projection.contract.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/contracts/plan-stage-workflow.contract.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/quickstart.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/feature-ref.md` | standard-spec-stage | create |
-| `.specify/specs/117-plan-fact-impact/tasks.md` | standard-spec-stage | create (by `/speckit.tasks`) |
-| `.specify/specs/117-plan-fact-impact/verification.md` | standard-spec-stage | create (by `/speckit.implement`) |
-| `templates/plan-template.md` | feature-delivery | modify |
-| `templates/tasks-template.md` | feature-delivery | modify |
-| `templates/feature-details-template.md` | feature-delivery | modify |
-| `skills/internal/create-plan/SKILL.md` | feature-delivery | modify |
-| `.specify/templates/plan-template.md` | feature-delivery (mirror) | modify |
-| `.specify/templates/tasks-template.md` | feature-delivery (mirror) | modify |
-| `.specify/templates/feature-details-template.md` | feature-delivery (mirror) | modify |
-| `.specify/skills/internal/create-plan/SKILL.md` | feature-delivery (mirror) | modify |
-| `tests/contract/test_plan_fact_impact_contract.py` | feature-delivery | create |
-| `tests/contract/test_expected_artifact_set_contract.py` | feature-delivery | create |
-| `tests/contract/test_planned_delivery_projection_contract.py` | feature-delivery | create |
-| `tests/contract/test_plan_stage_workflow_contract.py` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/fixture_support.py` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/seeded/tracked/feature.py` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/seeded/tracked/test_feature.py` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/plans/standard-set.plan.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/plans/reduced-set.plan.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/plans/missing-declaration.plan.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/tasks/standard-set.tasks.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/tasks/unclaimed-member.tasks.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/feature-details/with-hits.feature-detail.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/feature-details/no-hits.feature-detail.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/lifecycle/registry-fixture.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/lifecycle/plan-with-target.md` | feature-delivery | create |
-| `tests/fixtures/plan-fact-impact/lifecycle/plan-no-target.md` | feature-delivery | create |
-| `.specify/features.md` | lifecycle-target | modify |
-| `.specify/features/117-plan-fact-impact.md` | lifecycle-target | modify |
+| Member (repo-relative path) | Category | Action | Note |
+|-----------------------------|----------|--------|------|
+| `.specify/specs/117-plan-fact-impact/requirements.md` | standard-spec-stage | modify | 标准 review 产物成员（requirements 阶段产出，本修复轮修订） |
+| `.specify/specs/117-plan-fact-impact/plan.md` | standard-spec-stage | modify | 本文件 |
+| `.specify/specs/117-plan-fact-impact/research.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/data-model.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/contracts/fact-impact-sweep.contract.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/contracts/expected-artifact-set.contract.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/contracts/planned-delivery-projection.contract.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/contracts/plan-stage-workflow.contract.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/quickstart.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/feature-ref.md` | standard-spec-stage | create | — |
+| `.specify/specs/117-plan-fact-impact/tasks.md` | standard-spec-stage | create | 由 `/speckit.tasks` 产出 |
+| `.specify/specs/117-plan-fact-impact/verification.md` | standard-spec-stage | create | 由 `/speckit.implement` 派生 |
+| `templates/plan-template.md` | feature-delivery | modify | — |
+| `templates/tasks-template.md` | feature-delivery | modify | — |
+| `templates/feature-details-template.md` | feature-delivery | modify | — |
+| `skills/internal/create-plan/SKILL.md` | feature-delivery | modify | — |
+| `.specify/templates/plan-template.md` | feature-delivery | modify | 镜像（`sync-mirrors.py` 投影，永不手改） |
+| `.specify/templates/tasks-template.md` | feature-delivery | modify | 镜像（同上） |
+| `.specify/templates/feature-details-template.md` | feature-delivery | modify | 镜像（同上） |
+| `.specify/skills/internal/create-plan/SKILL.md` | feature-delivery | modify | 镜像（同上） |
+| `tests/contract/test_plan_fact_impact_contract.py` | feature-delivery | create | — |
+| `tests/contract/test_expected_artifact_set_contract.py` | feature-delivery | create | — |
+| `tests/contract/test_planned_delivery_projection_contract.py` | feature-delivery | create | — |
+| `tests/contract/test_plan_stage_workflow_contract.py` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/fixture_support.py` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/seeded/tracked/feature.py` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/seeded/tracked/test_feature.py` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/plans/standard-set.plan.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/plans/reduced-set.plan.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/plans/missing-declaration.plan.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/tasks/standard-set.tasks.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/tasks/unclaimed-member.tasks.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/tasks/reduced-set.tasks.md` | feature-delivery | create | 缩减集 tasks 侧读数（C-213） |
+| `tests/fixtures/plan-fact-impact/feature-details/with-hits.feature-detail.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/feature-details/no-hits.feature-detail.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/lifecycle/registry-fixture.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/lifecycle/plan-with-target.md` | feature-delivery | create | — |
+| `tests/fixtures/plan-fact-impact/lifecycle/tasks-with-registration.tasks.md` | feature-delivery | create | lifecycle tasks 侧注册行（C-214） |
+| `tests/fixtures/plan-fact-impact/lifecycle/plan-no-target.md` | feature-delivery | create | — |
+| `.specify/features.md` | lifecycle-target | modify | 注册规则 owner：`shared/workflow/feature-integration.md` § Feature Binding Rules |
+| `.specify/features/117-plan-fact-impact.md` | lifecycle-target | modify | 同上 |
 
-Pinned-test members: **none** — the sweep below records zero `affected` entries; the sweep-hit test files are all `coincidental`. If implementation later finds an affected pinned test, this declaration MUST be revised in the same change with a recorded waiver, and the new file becomes a `pinned-test` member.
+Pinned-test members: **none** — the sweep below records zero `affected` entries; the sweep-hit test files are all `coincidental`. If implementation later finds an affected pinned test, this declaration MUST be revised in the same change with a recorded waiver (data-model.md E-11), and the new file becomes a `pinned-test` member.
 
 Lifecycle target (E-7): **present** — the `.specify/features.md` registry row plus the bound detail file; registration rule owner `shared/workflow/feature-integration.md` § Feature Binding Rules; contract-pinned by `tests/contract/test_spec_feature_binding_integrity.py` (binding-integrity clause) and `tests/contract/test_registry_completeness.py` (completeness clause c3).
 
@@ -157,40 +160,40 @@ No command-template copies are touched (the four owners are not under `templates
 
 *Voluntary application (A-06 keeps the mandate non-retroactive): this plan predates the template section it designs, so it records its own sweep in the section shape it proposes. It is also the input for the zero `pinned-test` members above.*
 
-**Scope**: `tests/` (the whole test tree, A-04). **Reading**: `hits` (coincidental hits below; no affected entries).
+**Scope**: `tests/` — the whole test tree A-04 declares — with each fact's recorded scope carrying the filter its command actually applies (`--include=*.py --include=*.md --include=*.sh`); data files of other types inside the tree are not searched by these commands and are not claimed as covered (E-1/C-102). **Reading**: `hits` (coincidental hits below; no affected entries).
 
 ### F1 — token class: the section literal `## Fact Impact Sweep`
 
 - **pattern**: `Fact Impact Sweep`
-- **scope**: `tests/`
+- **scope**: `tests/`（过滤条件：命令的 `--include=*.py --include=*.md --include=*.sh`）
 - **command**: `grep -rn "Fact Impact Sweep" tests/ --include=*.py --include=*.md --include=*.sh`
 - **hits**: none — explicit zero-hit reading (command exit code 1, no output; `test-evidence/plan-sweep-zero-hit-readings.txt`)
 
 ### F2 — token class: the declaration literal `### Expected Artifact Set`
 
 - **pattern**: `Expected Artifact Set`
-- **scope**: `tests/`
+- **scope**: `tests/`（过滤条件：命令的 `--include=*.py --include=*.md --include=*.sh`）
 - **command**: `grep -rn "Expected Artifact Set" tests/ --include=*.py --include=*.md --include=*.sh`
 - **hits**: none — explicit zero-hit reading (exit code 1; same evidence file)
 
 ### F3 — token class: the tasks literal `## Plan-Derived Coverage`
 
 - **pattern**: `Plan-Derived Coverage`
-- **scope**: `tests/`
+- **scope**: `tests/`（过滤条件：命令的 `--include=*.py --include=*.md --include=*.sh`）
 - **command**: `grep -rn "Plan-Derived Coverage" tests/ --include=*.py --include=*.md --include=*.sh`
 - **hits**: none — explicit zero-hit reading (exit code 1; same evidence file)
 
 ### F4 — token class: the projection literal `## Planned Delivery`
 
 - **pattern**: `Planned Delivery`
-- **scope**: `tests/`
+- **scope**: `tests/`（过滤条件：命令的 `--include=*.py --include=*.md --include=*.sh`）
 - **command**: `grep -rn "Planned Delivery" tests/ --include=*.py --include=*.md --include=*.sh`
 - **hits**: none — explicit zero-hit reading (exit code 1; same evidence file)
 
 ### F5 — structural class: the four owners' section structure and pinned literals
 
 - **pattern**: each owner path / skill name
-- **scope**: `tests/`
+- **scope**: `tests/`（过滤条件：命令的 `--include=*.py`）
 - **commands**:
   - `grep -rl "templates/plan-template.md" tests/ --include=*.py`
   - `grep -rl "templates/tasks-template.md" tests/ --include=*.py`
@@ -275,7 +278,7 @@ Backfilled after the artifacts landed (2026-11-30):
 | Artifact | Path | Count / Scope |
 |----------|------|---------------|
 | Research | `research.md` | 8 decisions (D-1…D-8), 3 open risks (R-1…R-3), 5 baseline readings |
-| Data model | `data-model.md` | 10 entities (E-1…E-10), 4 validation rules (V-1…V-4), 12 invariants (I-1…I-12) |
+| Data model | `data-model.md` | 11 entities (E-1…E-11), 4 validation rules (V-1…V-4), 15 invariants (I-1…I-15, incl. the I-13 fingerprint serialization and the E-11 waiver records I-14/I-15) |
 | Contracts | `contracts/` | 4 files, 43 clauses: `fact-impact-sweep.contract.md` C-101…C-112 (12); `expected-artifact-set.contract.md` C-201…C-214 (14); `planned-delivery-projection.contract.md` C-301…C-307 (7); `plan-stage-workflow.contract.md` C-401…C-410 (10) |
 | Quickstart | `quickstart.md` | 7 scenarios (0–6) + teardown; Scenario 0 executed with real pasted output |
 | Feature reference | `feature-ref.md` | FR 12/12 mapped; SC 6/6 mapped; 0 unmapped clauses |

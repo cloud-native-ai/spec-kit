@@ -56,7 +56,7 @@
 
 ### User Story 2 - 预期制品集在 plan 检查点定稿，review 与 implement 不再各猜一次 (Priority: P1)
 
-plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成员加特性专属交付（源码、测试、镜像、文档），并覆盖事实影响清扫命中的 pinned 测试文件与仓库声明的标准生命周期目标；刻意不产出的标准成员以缩减集声明并逐项给理由。tasks 把每个成员映射到 owning 任务行；review 的 artifact 段用同一集合做分母。
+plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成员加特性专属交付（源码、测试、镜像、文档），并覆盖事实影响清扫命中的 pinned 测试文件与仓库声明的标准生命周期目标；刻意不产出的标准成员以缩减集声明并逐项给理由。tasks 把每个成员映射到 owning 任务行；review 的 artifact 段分母由既有派生规则给出（stage 规则 ∪ plan 声明），plan 的声明只是该并集的一个输入，不单独充当分母。
 
 **Why this priority**: 090 F10–F12/F14 的 review 期意外与 099 F1 的 DoD void 都源于 plan 没有封闭声明；这两类失效直接耗掉 review 或 implement 的一整轮。
 
@@ -107,7 +107,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **FR-002**: 每条事实的搜索 MUST 已对测试树实际执行，plan MUST 记录确切命令与完整命中结果；零命中 MUST 以已执行的 pattern 与显式零命中读数呈现。未执行、未记录或不可复跑的搜索 MUST NOT 计为清扫。
 - **FR-003**: 每个命中 MUST 被逐条枚举并分类：`affected`（其断言 MUST 被 re-pin）或 `coincidental`（具名理由说明无需改动）。每个 affected 条目 MUST 携带 repo 相对测试路径（可被运行器选择时含 node id）、当前 pinned 文本与预期 re-pin 行（改动后的文本）。任何命中 MUST NOT 被静默丢弃。
 - **FR-004**: tasks 模板 MUST 携带强制的 plan 派生覆盖段（段名 [[STR-003]]），把每个 affected pinned 测试映射到至少一个执行其 re-pin 的任务行；存在未认领的 affected 条目时，tasks 生成 MUST NOT 判完成。
-- **FR-005**: plan 模板 MUST 携带强制的「预期制品集」声明（段名 [[STR-002]]，位于 § Project Structure 内），并在 plan 检查点前定稿：枚举本 spec 将创建或修改的每个制品——标准 spec 阶段成员、特性专属交付（源码/测试/镜像/文档）、清扫命中的每个 pinned 测试文件、仓库声明的标准生命周期目标——或显式声明缩减集并逐项给出省略理由。该声明 MUST NOT 推迟到 review 或 implement。
+- **FR-005**: plan 模板 MUST 携带强制的「预期制品集」声明（段名 [[STR-002]]，位于 § Project Structure 内），并在 plan 检查点前定稿：枚举本 spec 将创建或修改的每个制品——标准 spec 阶段成员、特性专属交付（源码/测试/镜像/文档）、清扫分类为 `affected` 的每个 pinned 测试文件（其断言钉住被改动事实；`coincidental` 命中不是成员）、仓库声明的标准生命周期目标——或显式声明缩减集并逐项给出省略理由。该声明 MUST NOT 推迟到 review 或 implement。
 - **FR-006**: 预期制品集的 review 侧派生规则 MUST 继续由 `shared/workflow/acceptance-hardening.md` § Review Composition 拥有；plan 的声明 MUST 落在该规则读取的位置并成为其输入。本特性 MUST NOT 引入第二派生规则、重复枚举或新校验器。
 - **FR-007**: 当仓库声明了「每个特性都必须创建或更新」的标准生命周期目标（例如 closure registry 的一行一文件注册规则）时，预期制品集 MUST 以标准成员身份点名它及其注册规则，tasks MUST 含其注册行；仓库无此声明时，plan MUST 记录显式 `none` 读数。
 - **FR-008**: tasks 模板 MUST 要求从每个预期制品集成员到至少一个 owning 任务行的覆盖映射（段名 [[STR-003]]；映射动作 = 生产、更新或执行其 re-pin）；存在未覆盖成员时，tasks 生成 MUST NOT 判完成。
@@ -141,7 +141,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **SC-002**: 同一 fixture 上，tasks 制品为每个 affected pinned 测试提供至少一个 re-pin 行、为每个 expected artifact 成员提供 owning 行；implement 运行结束后，为 plan 已声明成员新增的任务行为 0，计划外 re-pin 为 0。 — **Path**: final
 - **SC-003**: 模板与技能契约测试：plan 模板携带 [[STR-001]] 与 [[STR-002]] 两段，tasks 模板携带 [[STR-003]] 段，feature-details 模板携带 [[STR-004]] 段，create-plan 技能携带两项强制步骤；段或步骤缺失即红（红/绿两相取证）。 — **Path**: supporting
 - **SC-004**: 标准生命周期目标 fixture（closure registry 形态、一行一文件注册规则）出现在 plan 的预期制品集且 tasks 含其注册行；无此类声明的仓库在 plan 内被显式记录为 `none`；缩减集 fixture 的每项省略理由存在且 tasks 无对应行。 — **Path**: supporting
-- **SC-005**: 稳定性包含性（基线 = 本特性首个实现提交之前的树，随记 SHA）：允许差异集 = 本特性 plan § Project Structure › Expected Artifact Set 声明的全部成员，加本 spec 目录、特性注册表与绑定特性详情文件（按完整文件计）；该声明的成员集在基线上冻结（实现前记录其指纹），实现期扩张须附记录的 waiver；由 `git diff --name-status <baseline>..HEAD` 导出的实际差异路径集 MUST 是允许差异集的子集（集合外路径为 0）；集合之外（基线树与当前树皆存在的路径）逐字节一致；集合之内无删除或改写既有 plan 门判据、扫描器模式、任务行格式规则，`scan-confirmation-gates.py` 的 total 与基线相等，既有 plan 阶段 gate 在同一 fixture 输入上的 verdict 不变。 — **Path**: supporting
+- **SC-005**: 稳定性包含性（基线 = 本特性首个实现提交之前的树，随记 SHA）：允许差异集 = 本特性 plan § Project Structure › Expected Artifact Set 声明的全部成员，加本 spec 目录、特性注册表与绑定特性详情文件（按完整文件计）；该声明的成员集在基线上冻结（实现前记录其指纹，序列化 owner：data-model.md I-13），实现期扩张须附记录的 waiver（形态、记录位置与授权 owner：data-model.md E-11）；由 `git diff --name-status <baseline>..HEAD` 导出的实际差异路径集 MUST 是允许差异集的子集（集合外路径为 0）；集合之外（基线树与当前树皆存在的路径）逐字节一致；集合之内无删除或改写既有 plan 门判据、扫描器模式、任务行格式规则，`scan-confirmation-gates.py` 的 total 与基线相等，既有 plan 阶段 gate 在同一 fixture 输入上的 verdict 不变。 — **Path**: supporting
 - **SC-006**: 特性详情投影：模板实例产出 [[STR-004]] 两行指针（预期制品集 + 清扫结果），该段内复述的成员名、测试断言文本或计数为 0；零命中 fixture 明写 `no hits`。 — **Path**: supporting
 
 ### Measurement Sources & Collection Methods
@@ -149,8 +149,8 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **SC-001 Source**: fixture plan 的清扫段、其记录命令的重跑输出、fixture 植入命中清单（plan 阶段落在 `test-evidence/`）。
 - **SC-002 Source**: fixture tasks.md、implement 运行记录、经 `scripts/bash/run-tests.sh` 的名称级失败集比较（计划外 re-pin 的身份证据）。
 - **SC-003 Source**: `tests/contract/` 下的模板/技能契约测试经唯一入口运行；模板编辑前红、后绿两相记录。
-- **SC-004 Source**: closure-registry fixture 文件 + plan/tasks 行；缩减集 fixture 的 plan 行与 tasks 无行读数。
-- **SC-005 Source**: `git diff --name-status <baseline>..HEAD`（允许差异集 = plan § Expected Artifact Set 在基线上冻结的声明成员，实际差异 MUST 为其子集）、被修改段的段级 diff、`scan-confirmation-gates.py` 改动前后 total、`pre-analyze-check.py --stage plan` 在同一 fixture 输入上的前后 verdict。
+- **SC-004 Source**: closure-registry fixture 文件与其 tasks 注册行 fixture（`tests/fixtures/plan-fact-impact/lifecycle/tasks-with-registration.tasks.md`）+ plan/tasks 行；缩减集 fixture 的 plan 行与 tasks 无行读数（`tests/fixtures/plan-fact-impact/tasks/reduced-set.tasks.md`）。
+- **SC-005 Source**: `git diff --name-status <baseline>..HEAD`（允许差异集 = plan § Expected Artifact Set 在基线上冻结的声明成员，加本 spec 目录、特性注册表与绑定特性详情文件；实际差异 MUST 为其子集；扩张须附 data-model E-11 形态的记录 waiver）、被修改段的段级 diff、`scan-confirmation-gates.py` 改动前后 total、`pre-analyze-check.py --stage plan` 在同一 fixture 输入上的前后 verdict。
 - **SC-006 Source**: 实例化的 feature-detail fixture 与对该段的机械 grep（成员名、测试文本、计数均为零）。
 
 ## Shared Strings

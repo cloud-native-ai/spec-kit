@@ -53,7 +53,7 @@ Reference transcript shape (fixture rehearsal, `tests/fixtures/plan-fact-impact/
 
 Premises: the plan template carries `### Expected Artifact Set` inside `## Project Structure` (landed by this feature); the repository's standard lifecycle target is the feature registry plus the bound detail. Pinned by `tests/contract/test_expected_artifact_set_contract.py`.
 
-1. List every artifact the spec creates or modifies: standard stage members (plan, research, data-model, contracts, quickstart, feature-ref, tasks, verification), feature deliveries (sources, tests/fixtures, mirrors, docs), every `affected` pinned test file from the sweep, and the lifecycle target.
+1. List every artifact the spec creates or modifies: the standard stage members (requirements, plan, tasks, contracts, data-model, quickstart, verification — the review product's roster, owner: `.specify/skills/internal/review-feature-quality/SKILL.md` § Segment A — plus any additional stage documents the plan carries, e.g. research and feature-ref), feature deliveries (sources, tests/fixtures, mirrors, docs), every `affected` pinned test file from the sweep, and the lifecycle target.
 2. Give each member a whole-file path, a category (`standard-spec-stage` / `feature-delivery` / `pinned-test` / `lifecycle-target`) and an action (`create` / `modify`).
 3. Name the lifecycle target with its registration-rule owner; in a repository without such a declaration write the explicit `none` reading.
 4. Deliberately omitting a standard member switches the declaration to the reduced form: give one reason per omitted member.
@@ -76,17 +76,17 @@ Premises: the feature-details template carries `[[STR-004]]`; the plan sections 
 
 ## Scenario 5 — Reduced set
 
-Premises: a feature that intentionally omits a standard member. Pinned by the three plan fixtures (`plans/standard-set.plan.md`, `plans/reduced-set.plan.md`, `plans/missing-declaration.plan.md`).
+Premises: a feature that intentionally omits a standard member. Pinned by the three plan fixtures (`plans/standard-set.plan.md`, `plans/reduced-set.plan.md`, `plans/missing-declaration.plan.md`) and the tasks-side fixture `tasks/reduced-set.tasks.md`.
 
 1. Switch the declaration to the reduced form and give one reason per omitted standard member.
-2. Tasks carries no row for an omitted member.
+2. Tasks carries no row for an omitted member (`tasks/reduced-set.tasks.md` is the judged carrier).
 3. The missing-declaration fixture is the anti-vacuity leg: the judgment helper must go red on it while staying green on the standard and reduced fixtures.
 
 ## Scenario 6 — Lifecycle target readings
 
-Premises: the closure-registry-shaped fixture (`lifecycle/registry-fixture.md`) and the no-target fixture. Pinned by the same contract test module as Scenario 5.
+Premises: the closure-registry-shaped fixture (`lifecycle/registry-fixture.md`), the plan naming it (`lifecycle/plan-with-target.md`), its tasks side (`lifecycle/tasks-with-registration.tasks.md`) and the no-target fixture (`lifecycle/plan-no-target.md`). Pinned by the same contract test module as Scenario 5 (`tests/contract/test_expected_artifact_set_contract.py`).
 
-1. With a declared lifecycle target: the target appears as a standard member with its registration rule, and tasks adds its registration row.
+1. With a declared lifecycle target: the target appears as a standard member with its registration rule, and tasks adds its registration row (`lifecycle/tasks-with-registration.tasks.md` is the judged carrier).
 2. Without one: the plan records the explicit `none` reading; silence never stands in for `none`.
 
 ## Teardown

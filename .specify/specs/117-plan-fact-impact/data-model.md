@@ -11,7 +11,7 @@ Carrier: the plan's `[[STR-001]]` section, exactly one per plan.
 | Field | Type | Rule |
 |-------|------|------|
 | `facts` | list of E-2 | one entry per fact class the feature changes; at least the three classes V-1 names |
-| `scope` | repo-relative path or subtree | the test-tree range searched; recorded once at section level, may be narrowed per fact |
+| `scope` | repo-relative path or subtree + the executed filter (globs/extensions) | the test-tree range actually searched; the recorded scope MUST equal the coverage of the recorded command — a command filtered to `*.py`/`*.md`/`*.sh` is recorded under that filter, never under a wider unfiltered scope |
 | `reading` | `hits` or `no hits` | `no hits` is written literally when every fact executed to zero hits; an empty section is a defect |
 
 Invariants:
@@ -26,7 +26,7 @@ Invariants:
 | `fact` | text | the fact the feature changes, in one line |
 | `class` | `token` \| `count` \| `wording` \| other named class | V-1: the first three are mandatory when the feature changes such a fact |
 | `pattern` | text | the exact search pattern; quoted so it can be re-run |
-| `scope` | path | test-tree range for this fact |
+| `scope` | path + executed filter | test-tree range for this fact, same path-plus-filter rule as E-1 |
 | `command` | text | the exact command executed, repo-root-relative |
 | `hits` | list of E-3 | the complete result; `none` only with the explicit zero-hit reading |
 
@@ -65,8 +65,9 @@ Carrier: plan § Project Structure, H3 `[[STR-002]]`, exactly one per plan; sett
 
 Invariants:
 - **I-7** Every member is a whole-file path with a category from V-3's closed set and a create-or-modify value; directory-level membership is not a member (SC-005 counts whole files).
-- **I-8** Every sweep-hit pinned test file recorded as `affected` appears as a member (FR-005).
+- **I-8** Every sweep-hit pinned test file recorded as `affected` appears as a `pinned-test` member; a `coincidental` hit never becomes a member (FR-005).
 - **I-9** The declaration is the input the review-side derivation rule reads; the rule stays owned by `shared/workflow/acceptance-hardening.md` § Review Composition, and no second enumeration or validator exists (FR-006).
+- **I-13** The membership fingerprint is sha256 over the UTF-8 bytes of the sorted member paths — one repo-relative path per line, each line terminated by one LF, no other bytes; `notes/pre-change-measurements.md` records the digest beside the sorted member list, so the frozen set is reviewable without re-hashing.
 
 ## E-6 — Expected Artifact Member
 
@@ -119,14 +120,31 @@ Lives under `tests/fixtures/plan-fact-impact/`; not part of the product surface.
 |---------|-------|--------|
 | `seeded/` | one planted token, one planted count, one planted wording, each pinned by at least one fixture test | SC-001 (complete hits, re-pin pairs, reproducible commands); SC-002 rehearsal source |
 | `plans/standard-set.plan.md` | E-5 with `form: standard` | accepted by the judgment helper |
-| `plans/reduced-set.plan.md` | E-5 with `form: reduced` and per-member reasons | accepted; tasks carry no row for omitted members |
+| `plans/reduced-set.plan.md` | E-5 with `form: reduced` and per-member reasons | accepted; its tasks side is `tasks/reduced-set.tasks.md` |
 | `plans/missing-declaration.plan.md` | no `[[STR-002]]` section | judgment helper goes red (anti-vacuity leg) |
 | `tasks/standard-set.tasks.md` | E-9 covering all members and affected entries | accepted |
 | `tasks/unclaimed-member.tasks.md` | one member unclaimed | completeness judgment red |
+| `tasks/reduced-set.tasks.md` | E-9 paired with `plans/reduced-set.plan.md`; no row for the omitted member | tasks side of the reduced-set acceptance leg (C-213) |
 | `feature-details/with-hits.feature-detail.md` | E-8 with `affected: n` | projection accepted; zero-copy grep passes |
 | `feature-details/no-hits.feature-detail.md` | E-8 with `no hits` | explicit zero-hit projection |
-| `lifecycle/registry-fixture.md` + `lifecycle/plan-with-target.md` | closure-registry-shaped declaration, one row per file | target named as standard member with registration rule; tasks registration row |
+| `lifecycle/registry-fixture.md` + `lifecycle/plan-with-target.md` | closure-registry-shaped declaration, one row per file | target named as standard member with registration rule; its tasks side is `lifecycle/tasks-with-registration.tasks.md` |
+| `lifecycle/tasks-with-registration.tasks.md` | E-9 carrying the target's registration row | tasks side of the lifecycle acceptance leg (C-214) |
 | `lifecycle/plan-no-target.md` | no lifecycle declaration | explicit `none` reading |
+
+## E-11 — Expected-Artifact-Set Expansion Waiver
+
+The only lawful escape from the membership frozen at the pre-change baseline (SC-005; contracts C-409, GATE-9, T029). One record per expansion; no other form counts as a waiver.
+
+| Field | Type | Rule |
+|-------|------|------|
+| `member` | repo-relative whole-file path | the member added after the baseline freeze; carries an E-6 category |
+| `baseline` | commit SHA + ISO date | the frozen baseline the expansion postdates |
+| `reason` | text | why the member was not discoverable when the declaration was finalized |
+| `authority` | user ruling | a user-authored record or the user's own session ruling; a driver's or an agent's confirmation, and the absence of objection, are never waivers (the same boundary the feature detail's `Implemented → Ready for Review` gate applies to its waiver) |
+
+Invariants:
+- **I-14** A waiver record is one dated file under this spec's `test-evidence/` (or `notes/`) — itself inside the SC-005 spec-directory allowance — and the expanded member is written into the plan `[[STR-002]]` table in the same change, with a note naming its waiver file.
+- **I-15** The containment check reads a membership difference as compliant only when a waiver record covering the added member exists and the plan table carries it; with neither, the difference voids SC-005.
 
 ## Validation rules (closed)
 

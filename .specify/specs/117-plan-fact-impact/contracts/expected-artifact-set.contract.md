@@ -9,7 +9,7 @@
 
 **C-202** [[STR-002]] MUST 要求在 plan 检查点前定稿成员声明，且 MUST NOT 推迟到 review 或 implement。 (FR-005)
 
-**C-203** 成员声明 MUST 枚举本 spec 将创建或修改的每个制品：标准 spec 阶段成员、特性专属交付（源码/测试/镜像/文档）、清扫命中的每个 pinned 测试文件、仓库声明的标准生命周期目标；每个成员 MUST 记录路径（整文件、repo 相对）、类别与创建或修改。 (FR-005)
+**C-203** 成员声明 MUST 枚举本 spec 将创建或修改的每个制品：标准 spec 阶段成员、特性专属交付（源码/测试/镜像/文档）、清扫分类为 `affected` 的每个 pinned 测试文件（其断言钉住被改动事实；`coincidental` 命中不是成员）、仓库声明的标准生命周期目标；每个成员 MUST 记录路径（整文件、repo 相对）、类别与创建或修改。 (FR-005)
 
 **C-204** 刻意不产出某个标准成员时，声明 MUST 写成缩减集并为每个被省略成员给出理由；tasks MUST NOT 为被省略成员生成行。 (FR-005)
 
@@ -45,4 +45,4 @@
 | C-205 | FR-006 | 同上（指针关系；无第二派生的文本断言 + 稳定性证据） |
 | C-206, C-207 | FR-007 | 同上（本仓注册表标准成员 + `none` 分支文本） |
 | C-209…C-212 | FR-004, FR-008 | 同上（`[[STR-003]]` 段与映射规则） |
-| C-213, C-214 | SC-004 | 同上（三 plan fixture + 两 lifecycle fixture 判定） |
+| C-213, C-214 | SC-004 | 同上（三 plan fixture、三 tasks fixture 与 lifecycle fixture 群判定：标准/缩减 plan、缺声明红相、`tasks/reduced-set.tasks.md` 无省略成员行、`lifecycle/tasks-with-registration.tasks.md` 注册行、`none` 读数） |

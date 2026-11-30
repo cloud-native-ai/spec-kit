@@ -23,7 +23,7 @@
 
 **C-408** 四处 owner 源文件与其运行时镜像 MUST 逐字节一致（既有 `sync-mirrors.py` 对）；本特性 MUST NOT 手改镜像。 (FR-011)
 
-**C-409** 允许差异集 MUST 是 plan § `[[STR-002]]` 在基线上冻结的声明成员（成员指纹于实现前记录；实现期扩张须附记录的 waiver）加本 spec 目录、特性注册表与绑定特性详情文件（按完整文件计）；`git diff --name-status <baseline>..HEAD` 导出的实际差异路径集 MUST 是允许差异集的子集（集合外路径为 0）；集合之外、基线树与当前树皆存在的路径 MUST 逐字节一致。 (SC-005)
+**C-409** 允许差异集 MUST 是 plan § `[[STR-002]]` 在基线上冻结的声明成员（成员指纹于实现前记录，序列化 owner：data-model I-13；实现期扩张须附 data-model E-11 形态的记录 waiver）加本 spec 目录、特性注册表与绑定特性详情文件（按完整文件计）；`git diff --name-status <baseline>..HEAD` 导出的实际差异路径集 MUST 是允许差异集的子集（集合外路径为 0）；集合之外、基线树与当前树皆存在的路径 MUST 逐字节一致。 (SC-005)
 
 **C-410** 集合之内 MUST NOT 删除或改写既有 plan 门判据、扫描器模式或任务行格式规则；既有 plan 阶段 gate 在同一 fixture 输入上的 verdict MUST 不变（前后两读，记录 fixture 输入与两个 verdict）。 (FR-011)
 
@@ -33,6 +33,6 @@
 |------|------|----------------|
 | C-401…C-404 | FR-010 | `test_plan_stage_workflow_contract.py`（步骤文本与读数） |
 | C-405 | FR-010, FR-011 | 技能文本断言 + `pre-analyze-check.py --stage plan` 前后 verdict 记录 |
-| C-406, C-407 | FR-012 | 扫描器源码 diff 为空 + total 前后读数相等（基线 30） |
+| C-406, C-407 | FR-012 | 扫描器源码 diff 为空 + total 前后读数相等（基线读数见 plan § Execution Premises EP-003 / `test-evidence/plan-baseline-scanner.txt`） |
 | C-408 | FR-011 | `sync-mirrors.py --check` 四对全部 ok |
 | C-409, C-410 | SC-005 | `git diff --name-status <baseline>..HEAD` 集合核对 + 段级 diff |
