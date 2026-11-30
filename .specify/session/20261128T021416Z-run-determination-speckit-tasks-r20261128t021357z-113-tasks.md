@@ -21,7 +21,7 @@ summary: "/speckit.tasks run=r20261128T021357Z-113-tasks token=not_evaluated ela
   "feature": "113",
   "feature_id": "113",
   "determined_at": "2026-11-28T02:14:16Z",
-  "settled_at": null,
+  "settled_at": "2026-11-30T09:18:43Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -88,7 +88,7 @@ summary: "/speckit.tasks run=r20261128T021357Z-113-tasks token=not_evaluated ela
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -166,8 +166,8 @@ summary: "/speckit.tasks run=r20261128T021357Z-113-tasks token=not_evaluated ela
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -192,7 +192,7 @@ summary: "/speckit.tasks run=r20261128T021357Z-113-tasks token=not_evaluated ela
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
