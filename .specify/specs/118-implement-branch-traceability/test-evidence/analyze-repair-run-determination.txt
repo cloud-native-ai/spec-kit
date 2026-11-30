@@ -1,0 +1,9 @@
+unit: /speckit.analyze   run: r20261130T1003Z-118a-repair1
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              improved
+  artifact_correctness not_evaluated (no_baseline)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261130T1003Z-118a-repair1 clean=false findings=3
+persisted: .specify/session/20261130T101240Z-run-determination-speckit-analyze-r20261130t1003z-118a-repai.md
+settled previous run r20261130T0939Z-118a: accepted
