@@ -1,0 +1,48 @@
+# Contract: hard-gate-obligations（闭合硬门义务）
+
+**Feature**: 115 | **Spec**: `../requirements.md` | **Plan**: `../plan.md`
+**性质**: 读数与证据义务契约。增加读数与证据义务，不改变任何判定语义；条款只引用既有 owner，不复述其表、域或阈值。
+
+## 义务 owner（FR-002）
+
+**HG-01** `shared/workflow/acceptance-hardening.md` § Feature Status MUST 携带该硬门的唯一定义小节 `### The record-based hard gate at implement close-out`，位置在四 `Blocked` 转换表之后、`### Never regress` 之前；小节 MUST 含四要素：(a) 翻转与完成信号之前，对**将被闭合的确切树**运行既有 closure 判定；(b) 完整载荷经引擎声明的 `--json-out` 写入阶段证据目录的固定文件 `closure-verdict.json`；(c) `block` 裁决禁止两载体写入 `Implemented`、禁止发出完成信号；(d) 退出码 2 是输入缺陷——修复后重跑，永不读作 `accept`。小节 MUST 明示该硬门是对既有确定性判定的读数与证据义务，不是第五条件、第二判据、新状态值或第二计数器。 (FR-002)
+
+**HG-02** 该小节 MUST NOT 增删或改写 `Planned → Implemented` 四条件与四条 `Blocked` 转换的既有文本；verdict 所有权、理由集与退出码（owner：§ Closure Verdict）MUST NOT 变化；MUST NOT 新增状态值、转换、第五条件或第二计数器。 (FR-002)
+
+## 执行侧读数（FR-001）
+
+**HG-03** 驱动派发的 implement 阶段 MUST 在写入任一状态载体 `Implemented` 之前、发出完成信号 `IMPLEMENT-DONE` 之前，对确切树运行 `scripts/python/closure-acceptance-check.py`，并以 `--json-out` 把完整载荷写入 `EVIDENCE_DIR/closure-verdict.json`；阶段回传 MUST 点名载荷路径与 `verdict`。 (FR-001)
+
+**HG-04** 载荷 `verdict` 为 `block` 时，阶段 MUST NOT 在任一载体写入 `Implemented`、MUST NOT 发出 `IMPLEMENT-DONE`，MUST 以行首 `ANOMALY:` 异常行回传载荷指针与引擎发出的 reasons。只含文字声称「checker accept」而阶段证据无载荷文件的收尾不构成读数，MUST NOT 据此闭合。 (FR-001)
+
+**HG-05** 退出码 2（输入缺失或不可解析，owner：§ Closure Verdict § The three exit codes）MUST 按输入缺陷处理：修复输入、在同一棵树上重跑；MUST NOT 记录、转述或读作 `accept`；该分支不写载荷文件，MUST NOT 被当作 `block` 裁决。 (FR-001)
+
+**HG-06** 确切树 = 全部 implement 产物定稿（任务行、`SC-NNN_status` 行、smoke 记录、阶段证据）、两状态载体尚未写入 `Implemented` 的候选收尾树；更早的读数不构成对该树的测量。固定载荷文件承载**最后一次（闭合用）读数**；更早的 `block` 结论留在执行侧回传与阶段证据索引中，MUST NOT 静默丢弃。 (FR-001)
+
+## 驱动独立校验（FR-003）
+
+**HG-07** `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification MUST 增加 `**阶段增补读数（115）**` 段，携带 implement 的 U4 读数程序：(1) 读取 `$EVIDENCE_DIR/closure-verdict.json`（缺失、为空或不可解析即判未完成并具名）；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集复现（HG-12）；复跑 `verdict` 非 `accept` 即判未完成；(4) 两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有阶段状态记录约定留痕。该段 MUST 以路径 + 章节锚指向 HG-01 的小节。 (FR-003)
+
+**HG-08** U4 任一读数缺失、为空、不可解析、非 `accept`，或两读数 `verdict` 不一致时，阶段 MUST 判未完成并点名缺失项或读数与载荷指针；下一阶段 MUST NOT 派发。 (FR-003)
+
+## 指针纪律（FR-004）
+
+**HG-09** 硬门义务的定义 MUST 只出现在 HG-01 的小节；驱动参考（HG-07）只携带 U4 读数程序与 owner 指针；`templates/commands/implement.md` 与 `skills/internal/implement-feature/SKILL.md` 各 MUST 新增恰一行指针，以路径 + 章节锚抵达 owner，MUST NOT 复述条件表、理由集、阈值或退出码取值。 (FR-004)
+
+**HG-10** 固定文件名 `closure-verdict.json` 在框架源扫描域（`shared/`、`skills/`、`templates/`）MUST 只出现在其声明的两个落点——HG-01 的 owner 小节与 HG-07 的驱动 U4 段；消费面指针行 MUST NOT 携带该文件名。 (FR-004)
+
+## 稳定边界与豁免复现（FR-006 / A-04）
+
+**HG-11** 本特性 MUST NOT 修改：判定引擎 `scripts/python/closure-acceptance-check.py` 与其退出码 / verdict / 理由集；哨兵声明 `shared/declarations/facts/driver-completion-sentinels.yaml` 与完成哨兵字面量；四条件与四转换；阶段序列；watcher 判定 / 退出码；Acceptance Reality Check；seal 判定；MUST NOT 新增存储、注册表、台账或派发机制。 (FR-006)
+
+**HG-12** 记录载荷的 `waived` 非空时，U4 复跑 MUST 采用与载荷记录的相同豁免集（逐条 `--waive CODE:TARGET`）；`waived` 为空时复跑即无豁免调用；无法复现时两读数不可比，阶段判未完成并点名。 (FR-001, FR-003)
+
+## 可追溯性
+
+| 条款 | FR | 守卫测试（`tests/contract/test_closure_hard_gate.py`，实现期） |
+|------|----|----------------------------------------------------------------|
+| HG-01, HG-02 | FR-002 | `test_owner_subsection_present_with_four_elements`, `test_owner_four_conditions_and_transitions_untouched`, `test_owner_states_not_a_fifth_condition` |
+| HG-03, HG-04, HG-05, HG-06 | FR-001 | `test_execution_side_obligations_present`, `test_payload_fixed_name_at_declared_sites`, `test_block_forbids_flip_and_signal_clause` |
+| HG-07, HG-08, HG-12 | FR-003 | `test_u4_additive_readings_present`, `test_u4_failure_modes_named`, `test_waiver_reproduction_clause` |
+| HG-09, HG-10 | FR-004 | `test_pointer_lines_reach_owner_anchor`, `test_fixed_name_site_census` |
+| HG-11 | FR-006 | `test_engine_and_sentinel_byte_identity`, `test_zero_change_boundary_names` |

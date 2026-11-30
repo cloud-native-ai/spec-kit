@@ -1,0 +1,4 @@
+CMD=python3 scripts/python/regen-command-copies.py --check
+DATE=2026-11-30T08:50:28Z
+OK: all per-tool command copies match the source templates.
+EXIT=0

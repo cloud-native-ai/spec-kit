@@ -3,7 +3,7 @@
 **Feature ID**: 115
 **Name**: Closure Hard Gate（闭合硬门）
 **Description**: implement 收尾的记录式硬门：写入 `Implemented` / 发出 `IMPLEMENT-DONE` 之前，必须对将被闭合的确切树运行 `closure-acceptance-check` 并把完整载荷写入阶段证据固定文件 `closure-verdict.json`，`block` 禁止翻转与完成信号；驱动 U4 以「记录载荷 + 收尾提交上独立复跑」两个读数校验同一棵树；义务定义只在 `shared/workflow/acceptance-hardening.md` § Feature Status 出现一次，判定引擎 / 哨兵 / 退出码 / 状态机零变更。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-11-30
 **Last Updated**: 2026-11-30
 
@@ -17,11 +17,12 @@ Stability posture: only readings and evidence obligations are added. No change t
 
 ## Latest Review
 
+- **2026-11-30 — plan**: plan set landed — `plan.md` + `research.md` (22 measurements / 8 design decisions) + `data-model.md` (7 entities / 12 invariants) + 2 contracts (`HG-01…HG-12`, `SB-01…SB-08`) + `quickstart.md` (6 scenarios + teardown) + `feature-ref.md`. Placements decided: owner subsection `### The record-based hard gate at implement close-out` inside § Feature Status (after the four `Blocked` transitions); driver `**阶段增补读数（115）**` after the 114 paragraph; pointer surfaces = `templates/commands/implement.md` + `skills/internal/implement-feature/SKILL.md` (one line each); guard module `tests/contract/test_closure_hard_gate.py`; containment guard follows the 104 declared-fan-out precedent with `HARD_GATE_BASE_SHA`/`HARD_GATE_END_SHA` recorded in `verification.md`. Falsified premise disclosed: RS-001's "existing contract tests pass (measured)" does not hold on this host — the plan-stage closure-surface reading is 16 pre-existing failed names / 138 passed, classified (7 stale audit-fixture registry paths + 9 host-dependent loop-state start-token fixtures); disposition `fallback` = SC-003's frozen-baseline name-level criterion, to be re-disclosed in `verification.md`. Status Draft → Planned.
 - **2026-11-30 — clarify (Mode A, self-adjudicated)**: Feature bound as a new standalone ID 115 (this detail file + index row `Draft`; `Draft → Planned` belongs to `/speckit.plan`). Two rulings recorded in `requirements.md` § Clarifications › Session 2026-11-30 (clarify): (1) bind-vs-create — candidates 114 (Ready for Review; driver-only scope, explicitly does not modify the acceptance-hardening owner page, no sibling-spec precedent), 081 and 007 (Completed legacy — closed for new work) do not fit the cross-surface write set (owner page + driver § Independent Verification + implement pointer); create follows the 109/113 standalone precedent. (2) The payload-record obligation binds the driver-dispatched implement close-out — the manual implement path keeps the existing command-side "run the checker before the status write" obligation, and U4 readings exist only on the driver path. Checks: `validate-requirements.py` → `status: ok` (0 error / 0 warning; 175 lines / 11 definition rows / 4 shared strings; doc-order pass); `pre-analyze-check.py --stage requirements` → `decision=pass` (errors=0 / advisories=0; fr=6 sc=5). Evidence: `.specify/specs/115-closure-hard-gate/test-evidence/clarify-validator.txt`, `clarify-pre-analyze.txt`.
 
 ## Key Changes
 
-Planned delivery (section placement, contract clause IDs, drift-guard enumeration form and test file names are deferred to `/speckit.plan`):
+Planned delivery (decided at `/speckit.plan`: see `.specify/specs/115-closure-hard-gate/plan.md` § Project Structure and `feature-ref.md`; clause IDs `HG-*`/`SB-*`, test module `tests/contract/test_closure_hard_gate.py`):
 
 1. `shared/workflow/acceptance-hardening.md` § Feature Status gains the record-based hard gate reading: run the judgement engine on the exact tree being closed before the flip and the completion signal, persist the full payload via `--json-out`, a `block` verdict forbids both, and exit code 2 is an input defect that is never `accept`; the four conditions and four `Blocked` transitions stay unchanged (FR-001, FR-002).
 2. `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification gains the implement U4 additive readings: read the persisted payload, re-run the same engine on the implement close-out commit (reproducing the recorded waiver set), and fail the stage when either reading is missing, `block`, or verdict-inconsistent (FR-003).
@@ -51,6 +52,8 @@ Planned delivery (section placement, contract clause IDs, drift-guard enumeratio
 - Feature Index: `.specify/features.md`
 - Feature Detail: `.specify/features/115-closure-hard-gate.md`
 - Requirements: `.specify/specs/115-closure-hard-gate/requirements.md`
+- Plan set: `.specify/specs/115-closure-hard-gate/plan.md` (with `research.md`, `data-model.md`, `contracts/` ×2, `quickstart.md`, `feature-ref.md`)
+- Plan-stage evidence: `.specify/specs/115-closure-hard-gate/test-evidence/plan-*.txt`
 - Quality Checklist: `.specify/specs/115-closure-hard-gate/checklists/requirements.md`
 - Owner page (to be edited by implement): `shared/workflow/acceptance-hardening.md` § Feature Status
 - Driver reference (to be edited): `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification
@@ -59,7 +62,7 @@ Planned delivery (section placement, contract clause IDs, drift-guard enumeratio
 ## Status Tracking
 
 - **Draft**: 2026-11-30 — requirements + clarify complete; index row and this detail file landed (clarify does not advance the lifecycle).
-- **Planned**: `/speckit.plan` — plan set exists for the bound requirement and the Constitution Check has no unjustified Fail rows.
+- **Planned**: `/speckit.plan` — plan set exists for the bound requirement and the Constitution Check has no unjustified Fail rows. (Landed 2026-11-30: plan + research + data-model + 2 contracts + quickstart + feature-ref; gates pass.)
 - **Implemented**: `/speckit.implement` — the four conjunctive conditions below all hold.
 - **Blocked**: `/speckit.implement` — tasks closed but at least one `final`-path criterion is not `pass`.
 - **Ready for Review**: `/speckit.review` — its four conjunctive conditions hold (owner: `.specify/templates/feature-details-template.md` § Canonical Status State Machine).

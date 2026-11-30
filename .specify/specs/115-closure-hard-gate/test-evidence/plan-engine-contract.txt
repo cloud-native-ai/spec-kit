@@ -1,0 +1,25 @@
+DATE=2026-11-30T08:50:29Z
+--- help ---
+                        as waived
+
+side-effects: writes only through the options it documents; a flag-only invocation writes nothing
+exit-codes: 0 success; 1 a documented check failed; 2 argument or environment error
+--- accept fixture ---
+verdict: accept
+spec_dir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/tests/fixtures/acceptance-hardening/positive
+flow_class: execution
+claimed_status: Planned
+final_path: pass=1 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=1
+reason: none
+EXIT=0
+--- block fixture ---
+verdict: block
+spec_dir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/tests/fixtures/acceptance-hardening/smoke-mutation
+flow_class: execution
+claimed_status: Implemented
+final_path: pass=1 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=1
+reason: status-claims-implemented-but-blocked
+EXIT=1
+--- input defect ---
+closure-acceptance-check: input error: required input not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/.specify/.tmp/plan-115-quickstart/empty-spec/requirements.md
+EXIT=2

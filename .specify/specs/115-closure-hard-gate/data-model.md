@@ -1,0 +1,107 @@
+# Data Model — Closure Hard Gate（闭合硬门）
+
+**Feature**: 115 | **Spec**: `requirements.md` | **Plan**: `plan.md`
+**Scope**: this feature adds **no new data store and no new schema**. The entities below are (a) one existing engine-owned payload the feature persists and reads, (b) the reading records this feature obliges, (c) the declaration surfaces the guard reads. Field semantics of the payload are owned by the engine and `shared/workflow/acceptance-hardening.md` § Closure Verdict — this model names them, it never redefines them.
+
+## E-1 — Closure verdict payload
+
+The deterministic judgement's complete JSON record for one tree, written by the engine through `--json-out`.
+
+| Aspect | Value | Owner |
+|--------|-------|-------|
+| Produced by | `scripts/python/closure-acceptance-check.py` (unchanged) | engine |
+| Field set (consumed, not redefined) | `verdict`, `reasons`, `waived`, `final_path`, `flow_class`, `claimed_status`, `claimed_status_source`, `tasks`, `smoke`, `completion_conditions`, `spec_dir` | engine; semantics per § Closure Verdict |
+| `verdict` domain | `accept` \| `block` (binary; no third value) | § Closure Verdict |
+| `reasons` | closed set of templates emitted on `block` | § Closure Verdict |
+| `waived` | list of `{code, target}`; non-empty only when `--waive` removed a blocking reason | § Closure Verdict |
+| Measured evidence | `test-evidence/plan-engine-contract.txt`; `research.md` M-02…M-05 | this spec's Phase 0 |
+
+## E-2 — Payload location (fixed file)
+
+| Aspect | Value |
+|--------|-------|
+| File name | `closure-verdict.json` (STR-004) |
+| Directory | the stage evidence directory the dispatching skeleton declares — `EVIDENCE_DIR` (`stage-prompts.md:20`); this spec does not define the directory |
+| Cardinality | exactly one file per implement close-out; it carries **the last (closure-use) reading** |
+| Writer | the engine only, through `--json-out` (the flag triggers the write) |
+| Reader | driver U4 (payload reading) and any consumer the owner admits |
+| Nature | per-close-out evidence, **not** a store: no index, no ledger, no dispatch mechanism |
+
+## E-3 — Execution-side close-out reading
+
+The reading the dispatched implement stage takes before it claims closure.
+
+| Field | Meaning | Constraint |
+|-------|---------|------------|
+| `tree` | the exact tree being closed: every implement product final (task rows, `SC-NNN_status` rows, smoke record, stage evidence), both status carriers still `Planned` | a reading of an earlier tree is not a measurement of this one (I-4) |
+| `command` | the engine invocation with `--json-out` targeting E-2 | engine's declared surface only |
+| `exit_code` | `0` / `1` / `2` | `2` = input defect, never `accept` (I-3) |
+| `verdict` | read from the payload | `accept` → may proceed to flip + completion signal; `block` → must not (I-2) |
+| `payload_pointer` | path named in the stage return | returned with the `verdict` in every outcome |
+
+## E-4 — U4 closure reading
+
+The independent verification's double reading of the same close-out.
+
+| Field | Meaning | Constraint |
+|-------|---------|------------|
+| `payload_reading` | read of E-2: present, non-empty, parsable, `verdict` = `accept` | missing / empty / unparsable / non-`accept` → stage incomplete, named (I-1, I-8) |
+| `rerun` | independent execution of the same engine on the implement close-out commit | waiver set reproduced when `waived` non-empty (I-7) |
+| `compare` | the two `verdict`s compared — and only the verdicts | `claimed_status` difference is expected, not an inconsistency (I-6) |
+| `record` | `(command, exit_code, verdict, payload_pointer)` per the existing stage-status convention | not a second ledger |
+
+## E-5 — Hard-gate obligation entry
+
+The single definition of the gate, carried by one owner subsection (`### The record-based hard gate at implement close-out`, inside `shared/workflow/acceptance-hardening.md` § Feature Status).
+
+| Element | Content (owner-page clause, HG-01) |
+|---------|------------------------------------|
+| E-5.1 record-based run | before the flip and the completion signal, the judgement runs **on the exact tree being closed** |
+| E-5.2 payload persistence | the complete payload goes through `--json-out` to E-2 |
+| E-5.3 `block` prohibition | a `block` verdict forbids both the `Implemented` flip and the completion signal |
+| E-5.4 input defect | exit code 2 is an input defect — repair and re-run; never `accept` |
+| E-5.5 non-claim | the gate is a reading/evidence obligation, not a fifth condition, a second verdict, a new status or a second counter |
+
+## E-6 — Pointer edge
+
+| From | To | Constraint |
+|------|----|------------|
+| `stage-prompts.md` § Independent Verification (U4 procedure) | owner path + section anchor | procedure only; definition stays in E-5 |
+| `templates/commands/implement.md` (one line) | owner path + section anchor | pointer only — no condition table, reason set, threshold or exit-code value |
+| `skills/internal/implement-feature/SKILL.md` (one line) | owner path + section anchor | pointer only, same constraint |
+
+## E-7 — Declared change-set (fan-out)
+
+The containment guard's subject (`contracts/stability-boundary.contract.md` SB-04). Members are declared, never inferred; the guard reads `verification.md` for `HARD_GATE_BASE_SHA` (`6a8757bea6fc619dc914fc9fcb9267b554b23198`, requirements close-out) and `HARD_GATE_END_SHA` (implement close-out).
+
+| Class | Members |
+|-------|---------|
+| Edited sources | `shared/workflow/acceptance-hardening.md`; `skills/external/sdd-loop-driver/references/stage-prompts.md`; `templates/commands/implement.md`; `skills/internal/implement-feature/SKILL.md` |
+| Generated copies | `.specify/shared/workflow/acceptance-hardening.md`; `.specify/skills/sdd-loop-driver/references/stage-prompts.md`; `.specify/skills/internal/implement-feature/SKILL.md`; `.claude/commands/speckit.implement.md`; `.github/prompts/speckit.implement.prompt.md`; `.qoder/commands/speckit.implement.md`; `.opencode/command/speckit.implement.md` |
+| New test module | `tests/contract/test_closure_hard_gate.py` |
+| This spec's directory | `.specify/specs/115-closure-hard-gate/` (plan set, tasks, verification, test evidence) |
+| Status carriers (the flip this gate governs) | `.specify/features.md`; `.specify/features/115-closure-hard-gate.md` |
+| Stage accounting (declared, per the 104 precedent's process-evidence class) | `.specify/session/`, `.specify/feedback/`, `.specify/retention/`, `.specify/state/`, `.specify/knowledge/` |
+
+## Invariants
+
+*Scope note: these invariants restate this spec's own FR obligations for the design view — they are not a second normative definition. The obligation's owner is `shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out; its payload field semantics are owned by § Closure Verdict.*
+
+| ID | Invariant | Source |
+|----|-----------|--------|
+| I-1 | If the implement close-out commit claims `Implemented` on either carrier or emitted the completion signal, E-2 exists for that close-out with `verdict: accept`. A text-only "checker accept" is not a reading. | FR-001, SC-001 |
+| I-2 | `verdict: block` ⇒ no carrier written `Implemented`, no completion signal, explicit anomaly line with the payload pointer and reasons. | FR-001, SC-001 |
+| I-3 | Exit code 2 is an input defect: repaired and re-run on the same tree; never recorded or read as `accept` (and it writes no payload). | FR-001, edge case |
+| I-4 | The execution-side reading measures the candidate close-out tree (all products final, carriers still `Planned`); earlier readings do not substitute. | FR-001, A-07 |
+| I-5 | E-2 holds exactly one closure-use reading; earlier conclusions remain in the stage return and the stage evidence index — never silently discarded. | A-03, edge case |
+| I-6 | The U4 comparison is on `verdict` only; `claimed_status` `Planned` (execution-side) vs `Implemented` (U4) is expected. | FR-003, A-02 |
+| I-7 | When `waived` is non-empty, the U4 re-run reproduces the same waiver set; otherwise the readings are incomparable and the stage is incomplete. | A-04 |
+| I-8 | Any U4 reading missing, empty, unparsable, non-`accept`, or verdict-inconsistent ⇒ stage incomplete, named; next stage not dispatched. | FR-003, SC-002 |
+| I-9 | The obligation's definition appears once (owner subsection); consumption surfaces carry pointers only; the fixed file name appears exactly at its two declared sites. | FR-004, SC-004 |
+| I-10 | `scripts/python/closure-acceptance-check.py` and `shared/declarations/facts/driver-completion-sentinels.yaml` are byte-identical to their frozen SHA-256 pins; four conditions and four transitions keep their text; no fifth condition, status, verdict or counter exists. | FR-002, FR-006, SC-003 |
+| I-11 | The tracked change set between the requirements close-out and the implement close-out is a subset of E-7's declared classes; paths outside fail the guard. | SC-005 |
+| I-12 | The added obligation creates no store, index, registry, ledger or dispatch mechanism; E-2 is per-run evidence. | FR-006 |
+
+## State notes
+
+No feature-status value, transition or counter is added (I-10). The only state-like flow is the per-close-out file lifecycle inside EVIDENCE_DIR: `absent → written(accept|block) → (on block repair) overwritten by the next closure-use reading`; this lifecycle is evidence rotation for one close-out, not a state machine.
