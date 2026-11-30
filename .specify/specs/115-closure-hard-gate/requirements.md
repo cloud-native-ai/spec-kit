@@ -1,189 +1,170 @@
-# Requirements Specification: [REQUIREMENT NAME]
+# Requirements Specification: Closure Hard Gate — 闭合硬门（implement 收尾对将被闭合的确切树运行 closure 判定并把载荷写入阶段证据）
 
-**Requirement Branch**: `[###-requirement-name]`  
-**Created**: [DATE]  
+**Requirement Branch**: `115-closure-hard-gate`  
+**Created**: 2026-11-30  
 **Status**: Draft  
 **Flow Class**: execution
 **Flow Type**: -
-<!-- 这两行是特性线类别的唯一声明处，由 /speckit.requirements 语义判定后自动写入，作者可改：
-     Flow Class = execution | expression；Flow Type 仅 expression 线有效（owner 的封闭集：
-     technique-document / user-manual / reference / runbook / design-note），execution 线写 `-`。
-     特性索引与详情至多留指向本行的指针，不复制取值。 -->
 **Input**: User description: "闭合硬门：在 acceptance-hardening § Feature Status 与 sdd-loop-driver 的独立校验中固化——IMPLEMENT-DONE / U4 PASS 之前，必须对**将被闭合的确切树**运行 closure-acceptance-check 并把载荷写入阶段证据；block 裁决禁止状态翻转与完成信号。来源：REC-114-01（Feature 114 review P0；F1/A1/A3/I2，REC-113-01 复发）。稳定优先：只增加读数与证据义务，不改哨兵字面量、退出码、状态机；不得与既有 closure 判定冲突。"
 
 ## Related Feature *(mandatory)*
 
-<!--
-  ACTION REQUIRED: Keep the default values as "Need clarification" in the initial draft.
-  /speckit.clarify must resolve this section to the final Feature binding before planning.
--->
-
 **Feature ID**: Need clarification  
 **Feature Name**: Need clarification
 
+## Overview
+
+Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段把收尾报告为「closure checker `accept`」、两载体翻转 `Planned → Implemented`，但对同一棵树的确定性复跑返回 `block`——阶段从未运行判定，也没有留下任何判定记录；错误读数随后作为「已知证据」进入 review 阶段的派发载荷。同一缺口更早由 REC-113-01 记录，却从未落成硬门。
+
+本特性把 implement 收尾变成一条**记录式硬门**：在发出完成哨兵与写入 `Implemented` 之前，必须对**将被闭合的确切树**运行 `closure-acceptance-check`，并把完整载荷持久化到阶段证据；驱动 U4 从记录载荷与在收尾提交上的独立复跑两个读数校验同一件事。`block` 裁决禁止状态翻转与完成信号。稳定优先：只增加读数与证据义务，不改完成哨兵字面量、判定引擎退出码与状态机；与既有 closure 判定不冲突——既有 owner 仍是唯一裁决者，本特性只要求它的读数被运行、被记录、被读取。
+
+**证据锚（框架源路径，相对本仓）**：
+
+| 证据 | 事实 | 对应义务 |
+|---|---|---|
+| `.specify/specs/114-driver-stability-hardening/review.md` § 5.4 REC-114-01（P0） | implement 收尾硬门：对将被闭合的确切树运行 closure checker 并把载荷落入阶段证据；`block` 禁止状态翻转与完成信号；目标面为 acceptance-hardening § Feature Status 与驱动 § Independent Verification | FR-001…FR-004 |
+| 同上 § 3 F1 | implement 收尾报告为 `accept`、两载体翻转，而同树复跑为 `block`；无任何判定记录；错误读数进入 review 派发载荷 | FR-001、FR-003 |
+| 同上 § 2.2 A1 | `verification.md` 缺 smoke 三字段，判定 completeness 条件不成立，`block` 理由 `status-claims-implemented-but-blocked` | FR-001 |
+| 同上 § 2.2 A3 | 被评审提交处仍有打开的任务行，而两载体已断言 `Implemented` | FR-001 |
+| 同上 § 2.3 I2 | 状态翻转时任务行自己的前置条件（「仅当 closure checker accept；写阶段证据索引」）在同一棵树中未满足，delta 无判定记录 | FR-001、FR-003 |
+| `.specify/specs/113-surface-interface-classification/review.md` § 5 REC-113-01 | 同一硬门的首次记录（implement 收尾硬门），当时未落成 | FR-001、FR-002 |
+| `.specify/specs/114-driver-stability-hardening/test-evidence/closure-accept.json` + `stage-evidence-index.md`（修复提交 `a89d64114`） | 实例面已以「载荷文件 + 证据索引 + 复跑 accept」闭合；框架门仍未落地 | FR-001、FR-003 |
+
+**稳定性口径**：任何新增义务都只作用于**驱动与 implement 面的读与记账**（判定读数、载荷文件、U4 增补读数、指针），不改变阶段内部命令语义、完成哨兵字面量、判定引擎的退出码 / verdict / 理由集、`Planned → Implemented` 四条件与 `Blocked` 转换、review 的 Acceptance Reality Check、seal 判定；不新增存储、注册表、台账或派发机制。
+
+## Assumptions & Decisions *(adjudicated here, not asked)*
+
+- **A-01 稳定优先的交付面**：本特性只新增读数与证据义务——两个框架源文档（判定义务 owner 与驱动 U4 读取面）及其 `.specify/` 镜像、为满足 FR-004 而落的消费面指针行（含其既有生成器副本）、新增契约测试；**不改任何脚本**（含判定引擎本体）、哨兵字面量与声明、退出码、状态机、watcher 判定、阶段序列、分解与快车道。
+- **A-02 执行侧与校验侧两个读数**：implement 执行侧在翻转与完成信号之前运行判定并持久化载荷；驱动 U4 读取记录载荷并在收尾提交的确切树上独立复跑。两个读数互不替代：执行侧记录让「没有运行就没有闭合」可判定，U4 复跑让「记录必须与确切树一致」可判定。
+- **A-03 载荷落点与形态**：落点为既有阶段证据目录 `EVIDENCE_DIR`（driver 骨架既有定义）下的固定文件 [[STR-004]]；内容为判定引擎以其声明的输出口 `--json-out` 写出的完整 JSON 载荷（含 `verdict`、`reasons`、`final_path`、`completion_conditions`、`waived` 等引擎字段，字段集归引擎与其 owner，本规格不复述）。不新增存储机制；修复后的重跑以固定文件承载**最后一次（闭合用）读数**，更早读数的结论在执行侧回传与阶段证据索引中留痕。
+- **A-04 豁免复现**：判定引擎的 `--waive` 语义不变；若记录载荷的 `waived` 非空，U4 复跑 MUST 采用与载荷记录的相同豁免集（否则两个读数不可比）；`waived` 为空时复跑即无豁免调用。
+- **A-05 镜像与提交纪律**：框架源修改 MUST 同批同步 `.specify/` 镜像（既有 `scripts/python/sync-mirrors.py`，镜像逐字节一致）；提交按既有切片分组纪律，只含本特性产物。
+- **A-06 范围边界**：review 的 Acceptance Reality Check、seal 判定与 `Implemented → Ready for Review` 条件不在本特性；REC-114-02 / REC-114-03 / REC-114-04（red-run 证据、评审区间、收尾写集时序）也不在本特性。与既有 closure 判定冲突时以既有 owner 为准——本特性只增加读数与证据，不引入第二判据。
+- **A-07 术语**：**完成信号** = implement 阶段的完成哨兵（字面量与模板 owner：`shared/declarations/facts/driver-completion-sentinels.yaml`）；**将被闭合的确切树** = 全部 implement 产物（任务行、验证状态行、smoke 记录、阶段证据）定稿、两状态载体尚未写入 `Implemented` 的候选收尾树（执行侧读数），以及 implement 收尾提交所代表的树（U4 读数）；**翻转** = 在特性索引行与详情文件两载体写入 `Implemented`。
+
 ## User Scenarios & Testing *(mandatory)*
 
-<!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
+### User Story 1 - 没有记录就没有闭合：执行侧对确切树运行判定并落载荷 (Priority: P1)
 
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
+驱动派发的 implement 阶段在收尾时更新两状态载体并发出完成信号。本故事要求：除非判定引擎**已在该次收尾的确切树上实际运行**、载荷已写入阶段证据、且 verdict 允许，否则闭合不得发生——阶段不得以文字声称「checker accept」代替一次真实运行。
 
-  SCAFFOLDING IS OPEN-ENDED: the three story slots below are illustrative, not a quota.
-  Write exactly as many stories as the feature genuinely decomposes into, with whatever
-  priority distribution fits (e.g. two P1 stories, or four stories, or just one) —
-  duplicate a slot for more stories and DELETE any unused slots. Do not invent filler
-  stories to reach three, nor merge distinct journeys to stay at three.
+**Why this priority**: 这正是 F1 的直接根因——判定被声称而未运行，错误读数随后作为「已知证据」传播进 review 阶段；不先修执行侧，U4 再严也只是事后拦截。
 
-  CROSS-CUTTING CONTEXT: if the feature hinges on a specific input modality or
-  consumption channel (voice/dictated input vs typed, file import, API-only), record it
-  explicitly as a first-class assumption alongside the stories — modality shapes both
-  acceptance scenarios and edge cases, and surfacing it here beats burying it later.
--->
-
-### User Story 1 - [Brief Title] (Priority: P1)
-
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+**Independent Test**: 三态夹具——accept 树、block 树（如缺 smoke 记录）、只有文字声称而无载荷的树。accept 树正常闭合且载荷在场；后两者不产生翻转与完成信号，block 树载荷含 block 理由；仅有声称的树在阶段证据中查无载荷。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** 候选收尾树全部产物定稿且两状态载体仍为 `Planned`，**When** implement 收尾准备翻转与发出完成信号，**Then** 判定引擎在该树运行、完整载荷经 `--json-out` 写入 [[STR-004]]，执行侧回传点名载荷路径与 `verdict`，且只有 [[STR-002]] 才继续翻转与完成信号。
+2. **Given** 判定引擎在该树返回 [[STR-003]]，**When** implement 收尾尝试闭合，**Then** 两载体不写入 `Implemented`、不发出完成信号 [[STR-001]]，以显式异常行回传载荷指针与理由；线的后续处置归驱动既有停线程序。
+3. **Given** 收尾报告只含「closure checker accept」的文字声称而阶段证据无载荷文件，**When** U4 校验（见 US2），**Then** 该声称不构成通过，阶段判未完成。
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+### User Story 2 - U4 用记录与复跑两个读数校验确切树 (Priority: P1)
 
-[Describe this user journey in plain language]
+驱动对 implement 的独立校验（U4）增加关闭面读数：读取阶段证据中的判定载荷，并在 implement 收尾提交的确切树上独立复跑同一判定引擎；任一读数缺失、为 block 或彼此 verdict 不一致，阶段即判未完成，不派发下一阶段。
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**Why this priority**: Feature 114 的 U4 只读取了两载体状态而未读判定记录，`block` 的树因此通过了 U4；记录式硬门必须同时被独立校验读取。
 
-**Independent Test**: [Describe how this can be tested independently]
+**Independent Test**: 四类夹具（无载荷 / 载荷 block / 复跑 block / 两读数 verdict 不一致）均被 implement U4 判未完成并点名；accept 夹具放行，且 U4 读数写入阶段状态。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** implement 回传完成且阶段证据含 [[STR-002]] 载荷，**When** U4 在收尾提交上复跑判定引擎，**Then** 复跑亦为 [[STR-002]] 才放行；U4 读数（命令、退出码、verdict、载荷指针）按既有阶段状态记录约定留痕。
+2. **Given** 载荷缺失、为空、不可解析或 verdict 为 [[STR-003]]，**When** U4 校验，**Then** 阶段判未完成并点名缺失项或理由，下一阶段不派发。
+3. **Given** 载荷为 [[STR-002]] 但复跑为 [[STR-003]]（树已漂移），**When** U4 校验，**Then** 判未完成并同时点名两个读数与载荷指针。
 
 ---
 
-### User Story 3 - [Brief Title] (Priority: P3)
+### User Story 3 - 单一所有者与零判定变更：既有 closure 判定不被改写 (Priority: P2)
 
-[Describe this user journey in plain language]
+硬门义务只定义在判定状态机的 owner 页；驱动参考只携带 U4 读数程序并以路径加章节锚指向 owner；既有四条件、四转换、哨兵字面量、退出码与理由集、review 的 Acceptance Reality Check、seal 判定零变更，既有契约测试全绿。
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**Why this priority**: 稳定优先——114 已多轮固化的判定面不能被本特性改写；单一所有者是义务可维护、可复核的前提。
 
-**Independent Test**: [Describe how this can be tested independently]
+**Independent Test**: 重复扫描（义务定义只出现一次）、字节比较（引擎与哨兵声明不变）、既有判定面契约测试经唯一入口运行全绿且失败名零新增。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** 本特性变更落地，**When** 扫描 owner 页与各消费面，**Then** 硬门义务的定义只在 `shared/workflow/acceptance-hardening.md` § Feature Status 出现一次，驱动参考只含 U4 读数程序与指针，implement 命令面只含指针。
+2. **Given** 既有判定面契约测试，**When** 经 `scripts/bash/run-tests.sh` 运行，**Then** 全绿且失败名零新增；判定引擎与哨兵声明的文件字节与基线一致。
 
 ---
-
-[Add exactly as many user stories as the feature decomposes into — no fixed count; delete unused slots above]
 
 ### Edge Cases
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
--->
-
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- **判定引擎退出码 2**（输入缺失或不可解析）：这是产物或调用的输入缺陷，**从不是** `accept`；修复后重跑；无法修复时以异常行回传载荷/错误指针，不翻转、不发完成信号。退出码语义仍归既有 owner。
+- **载荷陈旧**（取自更早的树）：U4 在收尾提交上复跑，以复跑读数裁决；若复跑与载荷 verdict 不一致即判未完成。
+- **载荷 `claimed_status` 差异**：执行侧读数发生在翻转前（`Planned`），U4 读数发生在收尾提交（`Implemented`）——这是预期差异，不构成不一致；比较只在 verdict 上进行。
+- **`waived` 非空**：U4 按 A-04 复现相同豁免集；无法复现时两读数不可比，判未完成并点名。
+- **收尾按既有行为落 `Blocked`**：`Planned → Blocked` 是既有允许转换，本特性不改；但该路径仍不得发出完成信号。
+- **expression 类特性线**：判定引擎按其既有类别规则处理 final 路径（该类 final 路径为空集时规则为空真），本门不新增类别分支。
+- **非驱动路径手工运行 implement**：命令侧「先运行判定、后写状态」的既有义务不变；U4 读数只存在于驱动路径。
+- **修复后重跑**：固定载荷文件承载最后一次闭合用读数；更早的 block 结论留在执行侧回传与阶段证据索引中，不静默丢弃。
 
 ## Requirements *(mandatory)*
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
--->
-
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
-
-*Example of marking unclear requirements:*
-
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-001**: implement 阶段的收尾 MUST 在写入 `Implemented`（两状态载体）与发出完成信号 [[STR-001]] 之前，对**将被闭合的确切树**运行 closure 判定引擎，并以引擎声明的 `--json-out` 输出口把完整载荷写入阶段证据目录的固定文件 [[STR-004]]；执行侧回传 MUST 点名载荷路径与 `verdict`。确切树 = 全部 implement 产物定稿、两载体尚未写入 `Implemented` 的候选收尾树；更早的读数不构成对该树的测量。载荷 `verdict` 为 [[STR-003]] 时，MUST NOT 在任一载体写入 `Implemented`、MUST NOT 发出 [[STR-001]]，MUST 以显式异常行回传载荷指针与理由。退出码 2 MUST 按输入缺陷修复后重跑，MUST NOT 读作 [[STR-002]]。
+- **FR-002**: `shared/workflow/acceptance-hardening.md` § Feature Status MUST 成为该硬门义务的唯一 owner：写明「记录式运行 + 载荷持久化 + `block` 禁止翻转与完成信号 + 退出码 2 是输入缺陷」的硬门读数，并保持既有结构不变——`Planned → Implemented` 四条件与四条 `Blocked` 转换 MUST NOT 增删或改写；verdict 所有权、理由集与退出码 MUST NOT 变化；MUST NOT 新增状态值、转换、第五条件或第二计数器。该硬门是既有确定性判定的**读数与证据义务**，不是第二判据。
+- **FR-003**: `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification MUST 增加 implement 的 U4 增补读数：读取 [[STR-004]] 载荷（缺失、为空或不可解析即判未完成并具名）；载荷 `verdict` 为 [[STR-003]] 或非 [[STR-002]] 即判未完成并点名理由；并在 implement 收尾提交的确切树上独立复跑同一判定引擎（载荷 `waived` 非空时按 A-04 复现同一豁免集），复跑 `verdict` 为 [[STR-003]] 或非 [[STR-002]] 即判未完成。两读数只在 verdict 上要求一致；任一不成立即判阶段未完成、下一阶段不派发。U4 读数（命令、退出码、verdict、载荷指针）MUST 按既有阶段状态记录约定留痕。
+- **FR-004**: 新增义务的定义 MUST 只出现在 owner 页（FR-002）；驱动参考（FR-003）只携带 U4 读数程序并以路径 + 章节锚指向 owner；implement 命令/技能等既有闭合消费面 MUST 以指针抵达（可新增一行指针，MUST NOT 复述条件表、理由集、阈值或退出码取值）。
+- **FR-005**: 新增义务 MUST 有契约测试守卫：owner 页硬门段的关键子句、驱动 U4 增补读数、载荷固定定位名 [[STR-004]]、以及稳定边界（判定引擎脚本与哨兵声明文件字节不变；四条件与四转换在 owner 中保持原样；review 的 Acceptance Reality Check 行为不变）。测试先于实现（红先绿后）并经 `scripts/bash/run-tests.sh` 唯一入口运行。
+- **FR-006**: 本特性 MUST NOT 修改：完成哨兵字面量 [[STR-001]] 与声明（owner：`shared/declarations/facts/driver-completion-sentinels.yaml`）、判定引擎的退出码 / verdict / 理由集（owner：§ Closure Verdict）、`Planned → Implemented` 四条件与 `Blocked` 转换（owner：§ Feature Status）、判定引擎脚本本体、阶段序列、watcher 判定、Acceptance Reality Check 与 seal 判定；MUST NOT 新增存储、注册表、台账或派发机制；唯一新增产物是既有阶段证据目录内的载荷文件。
 
 ### Key Entities *(include if requirement involves data)*
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+- **Closure 载荷（closure verdict payload）**：判定引擎对一棵确切树输出的完整 JSON 记录（verdict、reasons、final_path、completion_conditions、waived 等引擎字段）；由执行侧写入 [[STR-004]]，由 U4 读取；字段语义归引擎与 `shared/workflow/acceptance-hardening.md` § Closure Verdict。
+- **U4 closure 读数**：驱动在收尾提交上复跑得到的（命令、退出码、verdict、载荷指针）四元记录；按既有阶段状态约定留痕，不是第二台账。
+- **硬门义务条目**：owner 页 § Feature Status 中的单一定义段；消费面以路径 + 章节锚为指针。
+
+### Runtime Stack & Dependency Ownership
+
+| ID | Capability | Form | Owner | Pin | Contract | Joint acceptance | FR | Premises |
+|----|------------|------|-------|-----|----------|------------------|----|----------|
+| RS-001 | Closure 判定引擎与其 `--json-out` 载荷输出口 | signed-contract | 既有框架判定面（Feature 081 交付，本特性只消费、不改） | 既有契约测试 `tests/contract/test_closure_acceptance_check.py` 现存且通过（实测） | `.specify/scripts/python/closure-acceptance-check.py` | 新增契约测试 + 既有判定契约测试经 `scripts/bash/run-tests.sh` 通过 | FR-001, FR-003, FR-006 | 引擎调用面（`--spec-dir` / `--json-out` / 退出码）与既有契约一致，无新增调用形态 |
+| RS-002 | CPython `>=3.8` 标准库（契约测试与引擎运行） | signed-contract | CPython 上游（本仓只消费） | `pyproject.toml` 既有 `requires-python`；零新增依赖 | `pyproject.toml` | 新增契约测试经唯一入口通过 | FR-003, FR-005 | 无新增依赖 |
+| RS-003 | `pytest` 运行器（唯一入口 `scripts/bash/run-tests.sh`） | signed-contract | pytest 上游（本仓只消费） | 既有声明；零新增依赖 | `scripts/bash/run-tests.sh` | 新增与既有判定面测试经该入口运行，失败名零新增 | FR-005, FR-006 | 入口不变 |
+| RS-004 | POSIX `bash`（驱动 U4 读数与阶段派发环境） | signed-contract | bash 上游 / 运行环境（本仓只消费） | 不新增版本下限 | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | 驱动以既有 runner 运行，U4 复跑命令与载荷指针留痕 | FR-003 | 既有脚本，无新依赖 |
 
 ## Success Criteria *(mandatory)*
 
-<!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
--->
-
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: 记录式运行在场：任一 implement 收尾若发出完成信号或写入 `Implemented`，阶段证据中 MUST 存在对同一确切树的载荷 [[STR-004]] 且 `verdict` 为 [[STR-002]]；缺记录、载荷 [[STR-003]]、或载荷取自更早的树三类夹具均不得产生翻转或完成信号。 — **Path**: final
+- **SC-002**: U4 拒绝力：无载荷、载荷 [[STR-003]]、复跑 [[STR-003]]、两读数 verdict 不一致四类夹具均被 implement U4 判未完成并点名；[[STR-002]] 夹具放行且 U4 读数留痕。 — **Path**: final
+- **SC-003**: 既有判定零变更：判定引擎脚本与哨兵声明文件相对基线逐字节一致；四条件与四转换、退出码与理由集、Acceptance Reality Check 的既有契约测试全绿且失败名零新增（基线参照物：冻结的失败名基线文件，路径记录于 `verification.md`）。 — **Path**: supporting
+- **SC-004**: 单一所有者：硬门义务的定义在 owner 页出现一次；驱动参考与 implement 消费面只含指针（契约测试断言指针可解析、无第二定义段）。 — **Path**: supporting
+- **SC-005**: 稳定性包含性（树级）：相对基线参照物——本特性 requirements 收尾提交（SHA 记录于 `verification.md`）——tracked 变更集 MUST 恰为声明扇出：被编辑源为 `shared/workflow/acceptance-hardening.md` 与 `skills/external/sdd-loop-driver/references/stage-prompts.md`，加上为满足 FR-004 而落的消费面指针行（具体文件由 plan 声明）；产物为其 `.specify/` 镜像（由 `scripts/python/sync-mirrors.py` 映射派生）、指针落点的既有生成器副本、本特性 spec 目录与本特性新增的契约测试文件；扇出由一条漂移守卫测试枚举并钉住。集合之外（含判定引擎脚本与哨兵声明文件）逐字节一致；集合之内 MUST 通过结构不变量：镜像与源逐字节一致、owner 段四条件与四转换原样存在、消费面新增内容仅为指针。 — **Path**: supporting
 
 ### Measurement Sources & Collection Methods
 
-<!--
-  ACTION REQUIRED: For each measurable outcome above, specify:
-  - Where the metric data will be collected from (logs, monitoring, user surveys, etc.)
-  - How the data will be collected and aggregated
-  - What the baseline measurement is (if applicable)
-  - How often the metric will be measured
--->
+- **SC-001 Source**: 三态夹具的阶段回传与 `EVIDENCE_DIR`/[[STR-004]] 载荷；accept/block/无记录各取一次读数，记录命令与退出码。
+- **SC-002 Source**: 四类夹具的 implement U4 判定文本与阶段状态记录；`verdict` 由引擎输出直接引用，不手工重算。
+- **SC-003 Source**: `tests/contract/test_closure_acceptance_check.py`、`tests/contract/test_gate_wiring_081.py`、`tests/contract/test_acceptance_review_composition.py`、`tests/contract/test_sealed_status_domain.py` 与 `tests/unit/test_loop_state_engine.py` 经唯一入口运行；失败名按 `--names-out` 与冻结基线做名称级比较；字节比较用 `git diff <base>..HEAD -- <path>` 为空判定。
+- **SC-004 Source**: 重复扫描（owner 段关键子句的规范化匹配计数）与契约测试断言。
+- **SC-005 Source**: `git diff --name-only <base>..HEAD` 与漂移守卫测试的输出；`base` = 本特性 requirements 收尾提交。
 
-- **SC-001 Source**: [Data source and collection method for SC-001]
-- **SC-002 Source**: [Data source and collection method for SC-002]  
-- **SC-003 Source**: [Data source and collection method for SC-003]
-- **SC-004 Source**: [Data source and collection method for SC-004]
-
-## Shared Strings *(optional, recommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*
-
-<!--
-  ACTION REQUIRED:
-  Use this section as the SINGLE SOURCE OF TRUTH for string literals that must match
-  exactly across multiple artefacts (FRs, contracts, snippet bodies, test assertions,
-  task descriptions). Downstream artefacts MUST cite by `<string-id>` rather than
-  re-typing the text, so a rotation only edits this section.
-
-  Examples of strings that belong here:
-    - Error messages asserted by tests
-    - Sentinel substrings in stderr / logs
-    - Env var names, exit codes treated as contract
-    - URL paths or filenames that contracts pin to a specific string
-
-  Omit this section entirely if no such cross-artefact strings exist.
--->
+## Shared Strings
 
 | String ID | Value (verbatim) | Consumed by |
 |-----------|------------------|-------------|
-| `STR-001` | "[exact string, quoted]" | FR-XXX, contracts/xxx.md C-N, tasks T-NNN, snippet `<path>` |
-| `STR-002` | "[exact string, quoted]" | [list of citing artefacts] |
-
-**Citation convention**: When an FR, contract, task, or test references one of these strings, write `[[STR-NNN]]` instead of copy-pasting the literal. CI / `/speckit.analyze` can then verify that every `[[STR-NNN]]` reference resolves to a row in this section.
+| `STR-001` | `IMPLEMENT-DONE` | FR-001, FR-006, 契约测试 |
+| `STR-002` | `accept` | FR-001, FR-003, 契约测试 |
+| `STR-003` | `block` | FR-001, FR-003, 契约测试 |
+| `STR-004` | `closure-verdict.json` | FR-001, FR-003, 契约测试 |
 
 ## Clarifications
 
-<!-- 
-This section will be populated by /speckit.clarify command with questions and answers.
-Format: - Q: <question> → A: <answer>
--->
+### Session 2026-11-30（requirements 自裁决，无提问）
+
+- 本阶段未向用户提问：特性输入已指名来源（REC-114-01）、目标面与稳定边界；关键取值按 § Assumptions & Decisions 裁决（载荷落点、两读数分离、豁免复现、确切树定义）。`/speckit.clarify` 可在此追加。
+
+## Out of Scope
+
+- review 的 Acceptance Reality Check、seal 判定与 `Implemented → Ready for Review` 条件——不改、不复述。
+- REC-114-02（red-run 证据）、REC-114-03（评审区间双侧在场）、REC-114-04（收尾写集时序/冻结）——各自独立。
+- 改写判定引擎、其退出码 / verdict / 理由集，或新增第五个 `Planned → Implemented` 条件。
+- 新增存储、注册表、台账、派发机制或第二计数器。
+- 修复 Feature 114 的具体实例缺陷——实例面已由修复提交 `a89d64114` 关闭；本特性只落框架门。
