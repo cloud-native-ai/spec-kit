@@ -1,0 +1,21 @@
+== tasks-stage environment probe — 2026-11-30T09:27Z ==
+-- python3 --version
+Python 3.11.11
+rc=0
+-- /usr/local/bin/python3 --version
+Python 3.11.11
+rc=0
+-- /usr/local/bin/python3 -m pytest --version
+pytest 8.4.2
+rc=0
+-- bash --version (first line)
+GNU bash, version 4.4.20(1)-release (x86_64-koji-linux-gnu)
+-- git --version
+git version 2.43.5
+-- runner default ladder: bash scripts/bash/run-tests.sh tests/contract/test_acceptance_state_machine.py --collect-only -q
+error: no interpreter with pytest found (tried SPECKIT_PYTHON, .venv/bin/python, python3, python)
+rc=1
+-- runner pinned interpreter collect: SPECKIT_PYTHON=/usr/local/bin/python3 ... --collect-only -q
+
+17 tests collected in 0.03s
+rc=0
