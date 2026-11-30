@@ -31,7 +31,7 @@
 - **A-02 义务形态**：制品类义务由模板段落承载并由契约测试钉住；行为类义务（plan 作者执行清扫）由 create-plan 技能的强制步骤承载，并以 fixture 痕迹取证。不新增自动 grep 引擎——清扫命令与结果随计划落盘，遵守单一运行证据纪律。
 - **A-03 预期制品集的单一派生规则**：`stage 规则 ∪ plan.md § Project Structure` 的 owner 仍是 `shared/workflow/acceptance-hardening.md` § Review Composition；本特性只把声明写在**该规则读取的位置**（§ Project Structure 内），不复制枚举、不建第二派生规则。
 - **A-04 清扫范围**：当前仓库的测试树（`tests/`），不是本次测试预算的选中子集；pattern 与命令随计划落盘，使清扫可复跑、可复核。
-- **A-05 标准生命周期目标**：099 REC-T1 的泛化——仓库若声明了「每个特性都必须创建/更新」的表面（如 closure registry 的一行一文件注册规则），它进入预期制品集；ai-harness 的 `test_skill_prefix_baseline.py` 只是证据形态。**本仓存在此类声明**（clarify 2026-11-30 核实并修正原「无此类声明」读数）：`.specify/features.md` 特性注册表（每特性一行、`Total Features` 与行同改；注册规则 owner 为 `shared/workflow/feature-integration.md` § Feature Binding Rules）加绑定特性详情文件，并由契约测试钉住（`tests/contract/test_spec_feature_binding_integrity.py` C-2、`tests/contract/test_registry_completeness.py` c3）；本特性的 plan MUST 以标准成员点名它。对未声明此类目标的仓库，模板行为保留显式 `none` 分支（SC-004 的一支）。
+- **A-05 标准生命周期目标**：099 REC-T1 的泛化——仓库若声明了「每个特性都必须创建/更新」的表面（如 closure registry 的一行一文件注册规则），它进入预期制品集；ai-harness 的 `test_skill_prefix_baseline.py` 只是证据形态。**本仓存在此类声明**（clarify 2026-11-30 核实并修正原「无此类声明」读数）：`.specify/features.md` 特性注册表（每特性一行、`Total Features` 与行同改；注册规则 owner 为 `shared/workflow/feature-integration.md` § Feature Binding Rules）加绑定特性详情文件，并由契约测试钉住（`tests/contract/test_spec_feature_binding_integrity.py` 的特性绑定完整性条款、`tests/contract/test_registry_completeness.py` 的注册完整性条款 c3）；本特性的 plan MUST 以标准成员点名它。对未声明此类目标的仓库，模板行为保留显式 `none` 分支（SC-004 的一支）。
 - **A-06 非追溯**：既有 plan/tasks/feature detail 不被改写；义务只约束本特性落地后产出的制品。
 - **A-07 命名**：四个段名作为跨制品字符串登记在 § Shared Strings，取自建议原文与既有 `[ARTIFACT_EXPECTED_SET]` 术语，不另造同义词。
 
@@ -141,7 +141,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **SC-002**: 同一 fixture 上，tasks 制品为每个 affected pinned 测试提供至少一个 re-pin 行、为每个 expected artifact 成员提供 owning 行；implement 运行结束后，为 plan 已声明成员新增的任务行为 0，计划外 re-pin 为 0。 — **Path**: final
 - **SC-003**: 模板与技能契约测试：plan 模板携带 [[STR-001]] 与 [[STR-002]] 两段，tasks 模板携带 [[STR-003]] 段，feature-details 模板携带 [[STR-004]] 段，create-plan 技能携带两项强制步骤；段或步骤缺失即红（红/绿两相取证）。 — **Path**: supporting
 - **SC-004**: 标准生命周期目标 fixture（closure registry 形态、一行一文件注册规则）出现在 plan 的预期制品集且 tasks 含其注册行；无此类声明的仓库在 plan 内被显式记录为 `none`；缩减集 fixture 的每项省略理由存在且 tasks 无对应行。 — **Path**: supporting
-- **SC-005**: 稳定性包含性（基线 = 本特性首个实现提交之前的树，随记 SHA）：允许差异集由机械 diff 导出（四处 owner 源文件 + 其镜像 + 本 spec 目录 + 特性注册表与绑定特性详情文件，按完整文件计）；集合之外逐字节一致；集合之内无删除或改写既有 plan 门判据、扫描器模式、任务行格式规则，`scan-confirmation-gates.py` 的 total 与基线相等，既有 plan 阶段 gate 在同一 fixture 输入上的 verdict 不变。 — **Path**: supporting
+- **SC-005**: 稳定性包含性（基线 = 本特性首个实现提交之前的树，随记 SHA）：允许差异集由机械 diff 导出，等于本特性 plan § Project Structure › Expected Artifact Set 声明的全部成员，加本 spec 目录、特性注册表与绑定特性详情文件（按完整文件计）；集合之外（基线树与当前树皆存在的路径）逐字节一致；集合之内无删除或改写既有 plan 门判据、扫描器模式、任务行格式规则，`scan-confirmation-gates.py` 的 total 与基线相等，既有 plan 阶段 gate 在同一 fixture 输入上的 verdict 不变。 — **Path**: supporting
 - **SC-006**: 特性详情投影：模板实例产出 [[STR-004]] 两行指针（预期制品集 + 清扫结果），该段内复述的成员名、测试断言文本或计数为 0；零命中 fixture 明写 `no hits`。 — **Path**: supporting
 
 ### Measurement Sources & Collection Methods
@@ -150,7 +150,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **SC-002 Source**: fixture tasks.md、implement 运行记录、经 `scripts/bash/run-tests.sh` 的名称级失败集比较（计划外 re-pin 的身份证据）。
 - **SC-003 Source**: `tests/contract/` 下的模板/技能契约测试经唯一入口运行；模板编辑前红、后绿两相记录。
 - **SC-004 Source**: closure-registry fixture 文件 + plan/tasks 行；缩减集 fixture 的 plan 行与 tasks 无行读数。
-- **SC-005 Source**: `git diff --name-status <baseline>..HEAD`、被修改段的段级 diff、`scan-confirmation-gates.py` 改动前后 total、`pre-analyze-check.py --stage plan` 在同一 fixture 输入上的前后 verdict。
+- **SC-005 Source**: `git diff --name-status <baseline>..HEAD`（允许差异集的成员来源 = plan § Expected Artifact Set 的声明）、被修改段的段级 diff、`scan-confirmation-gates.py` 改动前后 total、`pre-analyze-check.py --stage plan` 在同一 fixture 输入上的前后 verdict。
 - **SC-006 Source**: 实例化的 feature-detail fixture 与对该段的机械 grep（成员名、测试文本、计数均为零）。
 
 ## Shared Strings
@@ -179,7 +179,11 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 ### Session 2026-11-30（clarify；自裁决，无提问）
 
 - Q: 特性绑定——新建独立 Feature 还是绑定既有 Feature？ → A: 新建独立 Feature 117（Plan Fact Impact Sweep & Expected Artifact Set（计划期事实影响清扫与预期制品集））。候选证据：114 是 driver 稳定性面且已 Ready for Review，其自省 coverage 第 37/38 行明记「follow-up feature」；009 Plan Command 为 legacy Completed 且无同类兄弟规格先例；115/116/118/119 为并发线路编号，本仓特性号与 spec 号一一对应，故取 117（QA-8）。
-- Q: 本仓是否声明了 FR-007 的「标准生命周期目标」？ → A: 存在——`.specify/features.md` 特性注册表 + 绑定特性详情文件（契约测试 C-2 / c3 钉住）；A-05 的事实前提据此修正为「有声明」分支，本特性的 plan 以标准成员点名它；「无声明 → none」分支保留给其他仓库与 SC-004 fixture（QA-9）。
+- Q: 本仓是否声明了 FR-007 的「标准生命周期目标」？ → A: 存在——`.specify/features.md` 特性注册表 + 绑定特性详情文件（契约测试钉住：特性绑定完整性 / 注册完整性 c3）；A-05 的事实前提据此修正为「有声明」分支，本特性的 plan 以标准成员点名它；「无声明 → none」分支保留给其他仓库与 SC-004 fixture（QA-9）。
+
+### Session 2026-11-30（plan；自裁决，无提问）
+
+- Q: SC-005 原允许差异集（四处 owner + 镜像 + spec 目录 + 注册表/详情）未含 SC-003/SC-004 必然新增的契约测试与 fixture，闭集声明与同规格其余部分矛盾 → A: 允许差异集改为引用本特性 plan § Project Structure › Expected Artifact Set 的成员声明（以本特性自己的新机制表达稳定性包含性），「集合之外逐字节一致」限定为基线树与当前树皆存在的路径（新增文件不构成既有路径的差异）；其余稳定性断言不变。这是纠正而非新决策：SC-003 Source 已把契约测试落点钉在 `tests/contract/`，FR-005 已要求把清扫命中的 pinned 测试文件列入预期制品集（QA-10）。
 
 ## Out of Scope
 

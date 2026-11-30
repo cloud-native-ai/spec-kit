@@ -1,0 +1,38 @@
+== grep -rl "templates/plan-template.md" tests/ --include=*.py
+tests/contract/test_acceptance_schema_ownership.py
+tests/contract/test_decision_tension_contract.py
+tests/contract/test_document_structure_gate.py
+tests/contract/test_user_facing_comprehension_doc.py
+tests/fixtures/migrate-097/builders.py
+tests/integration/test_migrate_us1_converge.py
+tests/integration/test_migrate_us3_crossversion.py
+tests/unit/test_migrate_planner.py
+== grep -rl "templates/tasks-template.md" tests/ --include=*.py
+tests/contract/test_acceptance_state_machine.py
+tests/contract/test_green_point_claim.py
+tests/contract/test_neutrality_budget.py
+tests/contract/test_validate_tasks_green_semantics.py
+== grep -rl "templates/feature-details-template.md" tests/ --include=*.py
+tests/contract/test_acceptance_schema_ownership.py
+tests/contract/test_acceptance_state_machine.py
+tests/contract/test_code_review_skill_contract.py
+tests/contract/test_expression_compatibility.py
+tests/contract/test_gate_wiring_081.py
+tests/contract/test_neutrality_budget.py
+tests/contract/test_review_p1_review_loop.py
+tests/contract/test_seal_boundaries.py
+tests/contract/test_sealed_status_domain.py
+tests/contract/test_stage_class_wiring.py
+tests/contract/test_status_gate_owner.py
+== grep -rl "skills/internal/create-plan" tests/ --include=*.py
+tests/contract/test_expression_compatibility.py
+== grep -rl "create-plan" tests/ --include=*.py
+tests/contract/test_expression_compatibility.py
+tests/contract/test_migration_distribution.py
+tests/contract/test_objective_analysis_gate.py
+tests/contract/test_run_skills_wiring.py
+tests/contract/test_self_improvement_conformance.py
+tests/contract/test_skill_layer_visibility_guards.py
+tests/contract/test_surface_interface_contract.py
+tests/contract/test_validate_tasks_parallel_safety.py
+tests/unit/test_surface_interface_check.py

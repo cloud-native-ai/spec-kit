@@ -3,7 +3,7 @@
 **Feature ID**: 117
 **Name**: Plan Fact Impact Sweep & Expected Artifact Set（计划期事实影响清扫与预期制品集）
 **Description**: plan 期把本特性会改动的既有事实（token/字面量、计数/数字、措辞/短语）在测试树中强制清扫，逐条点名受影响的 pinned 测试与预期 re-pin 行（100 REC-T1）；同时在 plan 检查点定稿预期制品集（090/099 REC-T1），tasks 消费两项结果，feature detail 只投影指针。稳定优先：模板与技能文本加法，不改既有 plan 门判据、扫描器模式或任务行格式。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-11-30
 **Last Updated**: 2026-11-30
 
@@ -18,6 +18,8 @@ Binding (recorded in `requirements.md` § Clarifications › Session 2026-11-30�
 ## Latest Review
 
 - **2026-11-30 — clarify (Mode A, self-adjudicated)**: two questions adjudicated and integrated into `requirements.md`; Feature bound as new ID 117 with this detail file and the index row (Total Features 110 → 111). Rulings: (1) new standalone Feature 117, not a slice of 114 (evidence above); (2) A-05's factual premise corrected — this repo DOES declare a standard lifecycle target: the `.specify/features.md` feature registry (one row per feature, `Total Features` and rows edited together; registration rule owned by `shared/workflow/feature-integration.md` § Feature Binding Rules) plus the bound feature detail file, pinned by `tests/contract/test_spec_feature_binding_integrity.py` C-2 and `tests/contract/test_registry_completeness.py` c3; the template's explicit `none` branch stays for repos without such a declaration (SC-004 fixture branch). `validate-requirements.py` → `status: ok` (0 error / 0 warning; 189 lines / 18 definition rows / 4 shared strings; doc-order pass). `pre-analyze-check.py --stage requirements` → `decision=pass` (errors=0 / advisories=0; `fr=12 sc=6`). Evidence: `.specify/specs/117-plan-fact-impact/test-evidence/clarify-validator.txt`, `clarify-pre-analyze.txt`, `clarify-registry-guards.txt`.
+
+- **2026-11-30 — plan (`/speckit.plan`)**: `plan.md` + `research.md` + `data-model.md` (10 entities) + `contracts/` ×4 (43 clauses) + `quickstart.md` (7 scenarios) + `feature-ref.md` (FR 12/12, SC 6/6) landed; plan-stage gate `pre-analyze-check.py --stage plan` → decision=pass (errors=0, advisories=32 — 4 external-namespace notices for the QA-10 adjudication label and 28 not-yet-created artifact paths, all non-blocking). Requirements corrected upstream: SC-005's allowed-difference set now references this plan's Expected Artifact Set declaration (QA-10), because its original enumeration omitted the contract tests and fixtures that SC-003/SC-004 require. This feature's own fact-impact sweep (voluntary, A-06): four new section literals with explicit zero-hit readings; 33 owner-reference hits across 28 test files, all `coincidental`, `affected` = 0. Status Draft → Planned.
 
 ## Key Changes
 
@@ -34,6 +36,7 @@ Binding (recorded in `requirements.md` § Clarifications › Session 2026-11-30�
 - **Stable boundary**: only template/skill text plus mirrors change; zero script edits, zero new gates, zero new stores. `scan-confirmation-gates.py` total must equal the pre-change baseline, and the scanner's patterns/exemptions are not modified (FR-012).
 - **Single derivation rule**: the review-side expected-set derivation stays with `shared/workflow/acceptance-hardening.md` § Review Composition; the plan's declaration is written at the location that rule reads and adds no second enumeration or validator (FR-006).
 - **Evidence-only source**: ai-harness specs (`090`, `099`, `100`) are read-only evidence roots, never runtime dependencies.
+- **Plan-time baseline (2026-11-30)**: confirmation-gate scanner total 30 / violations 0; mirror drift zero; full-suite failing names 223 (environment-sensitive; Feature 114's 2026-11-28 readings were 229/236/220) recorded in `test-evidence/plan-full-failed-names.txt`, with the touched contract-test subset's 6 names in `plan-baseline-failed-names.txt` (3 stale gate-total pins at 27, 2 decision-tension pins, 1 roster pin); no failure names this feature's spec or detail artifacts; the implement stage compares failures by name against these files.
 - **Reverse cross-reference deviation (disclosed recovery point)**: the clarify taxonomy asks for a reverse cross-reference in the neighbouring Feature when a new Feature is created; this dispatch limits commits to this feature's artifacts, so the承接 relation is recorded in this detail file instead of editing `.specify/features/114-driver-stability-hardening.md` — same deviation shape as Feature 113's clarify (2026-11-28).
 - **No persistent IDs coined at clarify**: the two rulings live in `requirements.md` § Clarifications; no D-/OI-/REC- identifier was introduced, so `register.md` needs no new row.
 

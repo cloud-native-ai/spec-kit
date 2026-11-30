@@ -41,4 +41,5 @@
 - **Evidence anchoring**: § Overview 的证据锚表把两项义务指到 ai-harness 090/099/100 的具体 review 段落与本仓 114 自省 coverage 第 37/38 行；ai-harness 仅作证据源（A-05）。
 - **Stability posture**: 模板/技能加法 + 镜像；零脚本、零新门禁、零新存储；不改既有 plan 门判据、扫描器模式与 total、任务行格式（FR-011/FR-012、SC-005）。
 - **Deferred to plan**: 四个段落的精确落点、契约条款编号、fixture 形态与测试模块、基线 SHA 与门禁 total 的随记读数。
+- **Plan-time re-validation (2026-11-30)**: after the QA-10 correction to SC-005, `validate-requirements.py` → `status: ok` 0/0, **193 lines** / 18 definition rows / 4 shared strings; `pre-analyze-check.py --stage requirements` → decision=pass (fr=12 sc=6; advisories are the not-yet-filled plan scaffold's example paths). Outputs: `../test-evidence/plan-req-validator.txt`, `plan-req-pre-analyze.txt`.
 - **No failing items; zero remaining validation iterations.**
