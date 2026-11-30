@@ -1,0 +1,168 @@
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_baseline_preflight_contract.py tests/contract/test_evidence_binding_contract.py tests/contract/test_gate_wiring_081.py tests/contract/test_test_entry_guard.py tests/contract/test_mirror_parity_suite.py tests/contract/test_script_interface_contract.py --names-out .specify/specs/118-implement-branch-traceability/t019-existing-batch-failed.txt
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_baseline_preflight_contract.py tests/contract/test_evidence_binding_contract.py tests/contract/test_gate_wiring_081.py tests/contract/test_test_entry_guard.py tests/contract/test_mirror_parity_suite.py tests/contract/test_script_interface_contract.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1057 items]
+
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 27%]
+........................................................................ [ 34%]
+........................................................................ [ 40%]
+........................................................................ [ 47%]
+........................................................................ [ 54%]
+........................................................................ [ 61%]
+........................................................................ [ 68%]
+........................................................................ [ 74%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+......................................................sF................ [ 95%]
+..........F....................F.F...............                        [100%]
+=================================== FAILURES ===================================
+______________ test_c26_generator_skill_carries_the_mandate_entry ______________
+[gw32] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c26_generator_skill_carries_the_mandate_entry():
+        assert SKILL.is_file(), f"missing: {SKILL.relative_to(ROOT)}"
+        block = _must_include_block(_text(SKILL))
+        names = [m.group(1).strip() for m in SKILL_ENTRY_RE.finditer(block)]
+        assert PRINCIPLE_TITLE in names, (
+            f"the `- **MUST include**` block carries no {PRINCIPLE_TITLE!r} sub-entry; entries: "
+            f"{names[-3:]}"
+        )
+>       assert len(names) == 14, (
+            f"the mandate list holds {len(names)} entries after the landing; expected 14 "
+            "(13 after 089 + 090's Re-Anchoring entry). A count that stays behind is how the "
+            "guard goes red on nothing"
+        )
+E       AssertionError: the mandate list holds 16 entries after the landing; expected 14 (13 after 089 + 090's Re-Anchoring entry). A count that stays behind is how the guard goes red on nothing
+E       assert 16 == 14
+E        +  where 16 = len(['Documentation-First', 'Feature-centric development', 'Code as the Single Source of Truth', 'Documentation Naming & Location Conventions', 'Better-Harness Orientation', 'One Source of Truth (Authority & Reference Discipline)', ...])
+
+tests/contract/test_script_interface_contract.py:367: AssertionError
+_________________ test_a_block_lands_blocked_after_the_record __________________
+[gw22] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24231/popen-gw22/test_a_block_lands_blocked_aft0')
+
+    def test_a_block_lands_blocked_after_the_record(tmp_path):
+        """GW-03's verdict, on a real line: the failed result is recorded, then the line lands blocked.
+    
+        GATE-5 reads this leg: the gate is the default (no `--gate-cmd` given), the fixture blocks,
+        the line carries `integration_result.status=failed` with the `closure-blocked` reason, its
+        state is `blocked` — and no `--result merged` follows, because a `blocked` line is
+        structurally out of the integration queue (A6 item 5).
+        """
+        repo, wt = _make_line_repo(tmp_path, "neg", "081-neg",
+                                   spec_cell=".specify/specs/081-neg/requirements.md", fixture="negative")
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        line_id = _register_line(reg, repo, wt, "081-neg")
+        proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+    
+        assert proc.returncode != 0, "a blocked feature must refuse the merge:\n%s" % proc.stdout
+        row = _result_for(summary, line_id)
+>       assert row["status"] == "failed" and row["reason"] == "closure-blocked", (
+            "the block must be recorded with the closure reason, not the override's `quality-gate`: "
+            "%r" % (row,)
+        )
+E       AssertionError: the block must be recorded with the closure reason, not the override's `quality-gate`: {'archive_calls': 0, 'detail': 'feature registry not found: /tmp/pytest-of-agent/pytest-24231/popen-gw22/test_a_block_lands_blocked_aft0/wt-neg/.specify/features.md', 'line_id': 'line081-20261130T104118Z-06a1', 'reason': 'closure-input-error', 'status': 'failed'}
+E       assert ('failed' == 'failed'
+E         
+E           failed and 'closure-input-error' == 'closure-blocked'
+E         
+E         - closure-blocked
+E         + closure-input-error)
+
+tests/contract/test_gate_wiring_081.py:608: AssertionError
+__ test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir __
+[gw24] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24231/popen-gw24/test_the_resolution_input_erro0')
+
+    def test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir(tmp_path):
+        """The four GW-03 shapes are input errors (exit-2 class), each naming its subject.
+    
+        Per shape, the whole pipeline runs on its own worktree: the resolution refuses, the reason is
+        `closure-input-error`, the line keeps its `completed` state and no merge follows. The branches
+        below are the shapes the live registry actually exposes (most lines carry a branch with no
+        three-digit prefix), which is why a silent skip would have made the gate a no-op for most of
+        the fleet.
+        """
+        shapes = [
+            # (name, branch, features rows, expected subject fragment)
+            ("branchless", "feature-no-id", [("081", ".specify/specs/081/requirements.md")], "branch"),
+            ("no-row", "081-norow", [("999", ".specify/specs/999/requirements.md")], "081"),
+            ("dash-cell", "081-dash", [("081", "-")], "Spec Path"),
+            ("missing-dir", "081-missing", [("081", ".specify/specs/999-absent/requirements.md")],
+             "999-absent"),
+        ]
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        for name, branch, rows, subject in shapes:
+            repo, wt = _make_line_repo(tmp_path, name, branch,
+                                       spec_cell=".specify/specs/unused/requirements.md",
+                                       fixture=None, features_rows=rows)
+            line_id = _register_line(reg, repo, wt, branch)
+            proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+            assert proc.returncode != 0, "%s: an unresolvable spec dir must refuse the merge" % name
+            row = _result_for(summary, line_id)
+            assert row["reason"] == "closure-input-error", (
+                "%s: the shape is an input error, not a block and not a `quality-gate`: %r"
+                % (name, row)
+            )
+>           assert subject in row.get("detail", ""), (
+                "%s: the refusal must name its subject %r; got %r" % (name, subject, row.get("detail"))
+            )
+E           AssertionError: no-row: the refusal must name its subject '081'; got 'feature registry not found: /tmp/pytest-of-agent/pytest-24231/popen-gw24/test_the_resolution_input_erro0/wt-no-row/.specify/features.md'
+E           assert '081' in 'feature registry not found: /tmp/pytest-of-agent/pytest-24231/popen-gw24/test_the_resolution_input_erro0/wt-no-row/.specify/features.md'
+E            +  where 'feature registry not found: /tmp/pytest-of-agent/pytest-24231/popen-gw24/test_the_resolution_input_erro0/wt-no-row/.specify/features.md' = <built-in method get of dict object at 0x7f975817ce40>('detail', '')
+E            +    where <built-in method get of dict object at 0x7f975817ce40> = {'archive_calls': 0, 'detail': 'feature registry not found: /tmp/pytest-of-agent/pytest-24231/popen-gw24/test_the_reso...rro0/wt-no-row/.specify/features.md', 'line_id': 'line081-20261130T104118Z-e2c5', 'reason': 'closure-input-error', ...}.get
+
+tests/contract/test_gate_wiring_081.py:715: AssertionError
+________________ test_a_passing_line_merges_and_records_merged _________________
+[gw23] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24231/popen-gw23/test_a_passing_line_merges_and0')
+
+    def test_a_passing_line_merges_and_records_merged(tmp_path):
+        """The positive side of the same gate: a passing feature merges and is recorded merged.
+    
+        Without this leg the negative leg could pass for the wrong reason — a pipeline that cannot
+        merge at all also refuses. Here the gate passes, the merge lands on trunk, and the record
+        carries `merged` with the real commit.
+        """
+        repo, wt = _make_line_repo(tmp_path, "pos", "081-pos",
+                                   spec_cell=".specify/specs/081-pos/requirements.md", fixture="positive")
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        line_id = _register_line(reg, repo, wt, "081-pos")
+        proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+    
+>       assert proc.returncode == 0, "a passing feature must merge:\n%s%s" % (proc.stdout, proc.stderr)
+E       AssertionError: a passing feature must merge:
+E         {"archive_calls": 0, "failed": 1, "mirror_calls": 0, "ok": false, "results": [{"archive_calls": 0, "detail": "feature registry not found: /tmp/pytest-of-agent/pytest-24231/popen-gw23/test_a_passing_line_merges_and0/wt-pos/.specify/features.md", "line_id": "line081-20261130T104118Z-282a", "reason": "closure-input-error", "status": "failed"}], "trunk": "main"}
+E         
+E       assert 3 == 0
+E        +  where 3 = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor..."line081-20261130T104118Z-282a", "reason": "closure-input-error", "status": "failed"}], "trunk": "main"}\n', stderr='').returncode
+
+tests/contract/test_gate_wiring_081.py:675: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_script_interface_contract.py::test_c26_generator_skill_carries_the_mandate_entry
+FAILED tests/contract/test_gate_wiring_081.py::test_a_block_lands_blocked_after_the_record
+FAILED tests/contract/test_gate_wiring_081.py::test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir
+FAILED tests/contract/test_gate_wiring_081.py::test_a_passing_line_merges_and_records_merged
+================== 4 failed, 1052 passed, 1 skipped in 12.38s ==================
+# failed-name list written: .specify/specs/118-implement-branch-traceability/t019-existing-batch-failed.txt (4 entries) passes=1
+EXIT=1
+
+# names in this batch run but not in the pre-edit baseline list (LC_ALL=C comm -13):
+comm: file 1 is not in sorted order
+# comm done (empty above = zero new failures)

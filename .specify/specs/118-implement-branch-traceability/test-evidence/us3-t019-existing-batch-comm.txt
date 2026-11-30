@@ -1,0 +1,10 @@
+$ LC_ALL=C sort -u .specify/specs/118-implement-branch-traceability/baseline-failed.txt > baseline-failed.c-sorted.txt
+$ LC_ALL=C sort -u .specify/specs/118-implement-branch-traceability/t019-existing-batch-failed.txt > t019-existing-batch-failed.c-sorted.txt
+# names in this batch run but not in the pre-edit baseline list:
+# comm done (empty above = zero new failures; the 4 names are pre-existing baseline entries)
+
+# the 4 names, shown against the baseline list:
+tests/contract/test_gate_wiring_081.py::test_a_block_lands_blocked_after_the_record
+tests/contract/test_gate_wiring_081.py::test_a_passing_line_merges_and_records_merged
+tests/contract/test_gate_wiring_081.py::test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir
+tests/contract/test_script_interface_contract.py::test_c26_generator_skill_carries_the_mandate_entry

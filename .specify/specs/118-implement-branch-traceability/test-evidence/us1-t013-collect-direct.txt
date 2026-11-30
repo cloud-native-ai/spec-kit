@@ -1,0 +1,33 @@
+$ git -C <fixture-repo> rev-parse HEAD
+baseline=e7f12546361ded13d100f6ff68c9d6a7535fa62a
+
+$ python3 scripts/python/declared-branch-check.py collect --repo <fixture-repo> --feature-dir spec --baseline e7f12546361ded13d100f6ff68c9d6a7535fa62a
+{
+  "baseline_commit": "e7f12546361ded13d100f6ff68c9d6a7535fa62a",
+  "candidates": [
+    {
+      "candidate_id": "DB-567416b71a49",
+      "line": 5,
+      "path": "src/extra.py",
+      "pattern_family": "code-conditional",
+      "snippet": "if True:",
+      "surface_class": "code"
+    }
+  ],
+  "schema": "declared-branch-candidates/1",
+  "skipped_files": [
+    {
+      "path": "src/blob.bin",
+      "skip_reason": "binary"
+    },
+    {
+      "path": "src/demo.py",
+      "skip_reason": "deleted"
+    },
+    {
+      "path": "src/notes.txt",
+      "skip_reason": "undeclared-extension"
+    }
+  ]
+}
+EXIT=0

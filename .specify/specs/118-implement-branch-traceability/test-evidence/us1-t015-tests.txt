@@ -1,0 +1,9 @@
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_declared_branch_traceability.py::test_step0_capture_and_step8_rederive tests/contract/test_declared_branch_traceability.py::test_reading_slots_and_gate_semantics -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_declared_branch_traceability.py::test_step0_capture_and_step8_rederive tests/contract/test_declared_branch_traceability.py::test_reading_slots_and_gate_semantics -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..                                                                       [100%]
+2 passed in 6.26s
+EXIT=0

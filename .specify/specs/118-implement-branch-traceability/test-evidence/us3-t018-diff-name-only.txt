@@ -1,0 +1,26 @@
+$ git diff --name-only 4435bb2e1ddce67b00c6c2b7d4a1dc82b7dc6114 -- skills scripts templates shared agents src tests
+scripts/python/declared-branch-check.py
+skills/internal/implement-feature/SKILL.md
+templates/verification-log-template.md
+tests/contract/test_declared_branch_check.py
+tests/contract/test_declared_branch_traceability.py
+tests/fixtures/declared-branch-traceability/anchored/src/demo.py
+tests/fixtures/declared-branch-traceability/base/spec/contracts/demo.contract.md
+tests/fixtures/declared-branch-traceability/base/spec/data-model.md
+tests/fixtures/declared-branch-traceability/base/spec/requirements.md
+tests/fixtures/declared-branch-traceability/base/spec/test-evidence/.gitkeep
+tests/fixtures/declared-branch-traceability/base/spec/verification.md
+tests/fixtures/declared-branch-traceability/base/src/demo.py
+tests/fixtures/declared-branch-traceability/base/src/rules.md
+tests/fixtures/declared-branch-traceability/capture-dirty/spec/verification.md
+tests/fixtures/declared-branch-traceability/dangling-anchor/src/demo.py
+tests/fixtures/declared-branch-traceability/deleted/_delete.txt
+tests/fixtures/declared-branch-traceability/deleted/src/blob.bin
+tests/fixtures/declared-branch-traceability/deleted/src/notes.txt
+tests/fixtures/declared-branch-traceability/excluded/src/demo.py
+tests/fixtures/declared-branch-traceability/mirror-pair/.specify/skills/internal/demo/SKILL.md
+tests/fixtures/declared-branch-traceability/mirror-pair/skills/internal/demo/SKILL.md
+tests/fixtures/declared-branch-traceability/moved/src/demo.py
+tests/fixtures/declared-branch-traceability/text-conditional/src/rules.md
+tests/fixtures/declared-branch-traceability/unanchored/src/demo.py
+tests/fixtures/declared-branch-traceability/zero-branch/src/demo.py

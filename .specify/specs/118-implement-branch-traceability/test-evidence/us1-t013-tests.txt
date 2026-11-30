@@ -1,0 +1,9 @@
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_declared_branch_check.py::test_cli_surface_and_exit_codes tests/contract/test_declared_branch_check.py::test_candidate_enumeration_and_id_stability tests/contract/test_declared_branch_check.py::test_mirror_deduplication_counts_source_once -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_declared_branch_check.py::test_cli_surface_and_exit_codes tests/contract/test_declared_branch_check.py::test_candidate_enumeration_and_id_stability tests/contract/test_declared_branch_check.py::test_mirror_deduplication_counts_source_once -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+...                                                                      [100%]
+3 passed in 6.56s
+EXIT=0
