@@ -26,7 +26,7 @@ This plan maps the feature's 22 FRs to contract clauses and its 8 success criter
 | FR-017 | C-408, C-409 | existing fence only; `loop-state.py` byte-identical |
 | FR-018 | C-501, C-502, C-503, C-504 | observation entry shape, identity rule, legacy=1, per-line scope |
 | FR-019 | C-505, C-506 | promote/park disposition at recurrence ≥2; violation when missing |
-| FR-020 | C-507, C-508 | reuse register/todo; five parts, rollback and SKILL.md pointer unchanged |
+| FR-020 | C-507, C-508 | reuse register/todo; five parts and rollback unchanged; SKILL.md not edited (never claimed pointer-shaped) |
 | FR-021 | C-112, C-312, C-601, C-602, C-603, C-604, C-605, C-607 | containment set derivation + guard byte-identity + zero changed semantics |
 | FR-022 | C-606, C-311, C-509 | one automated test/evidence row per gate, run via `run-tests.sh` |
 

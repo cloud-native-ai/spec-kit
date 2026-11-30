@@ -17,9 +17,9 @@
 
 **C-507** 晋升与搁置 MUST 只复用既有存储；MUST NOT 新增存储、调度器或第二台账。 (FR-020)
 
-**C-508** `skills/external/sdd-loop-driver/SKILL.md` 的检查点描述 MUST 保持指针形态且不被编辑（其过时「四步」措辞留在 Out of Scope）。 (FR-020)
+**C-508** `skills/external/sdd-loop-driver/SKILL.md` MUST NOT 被编辑（其过时「四步」措辞的修复留在 Out of Scope；本契约不声称该文件已是指针形态）。 (FR-020)
 
-**C-509** 契约测试 MUST 断言新节在场、身份规则、必填字段与处置义务；一个集成 fixture（同一观察出现在两个检查点）MUST 读到 recurrence=2 且带处置，一个遗留自由文本 fixture MUST 读到 1；既有协议测试 `tests/contract/test_checkpoint_protocol.py` 逐字节不变且保持绿色。 (FR-022)
+**C-509** 契约测试 MUST 断言新节在场、身份规则、必填字段与处置义务，以及无法建立身份的条目不计复发并按畸形条目报告；一个集成 fixture（同一观察出现在两个检查点）MUST 读到 recurrence=2 且带处置，一个遗留自由文本 fixture MUST 读到 1，一个畸形条目 fixture MUST 不计入复发并见到点名该观察的报告行；既有协议测试 `tests/contract/test_checkpoint_protocol.py` 逐字节不变且保持绿色。 (FR-022)
 
 ## 可追溯性
 
