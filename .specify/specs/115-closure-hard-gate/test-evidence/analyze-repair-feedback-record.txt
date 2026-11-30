@@ -1,0 +1,12 @@
+# Feedback Record — analyze repair round (2026-11-30)
+# command: python3 .specify/scripts/python/feedback-utils.py --action record --unit-id skill:analyze-artifacts --unit-type skill --run-id r20261130T131052Z-115ar --feature 115-closure-hard-gate --feature-id 115 --review <stage review> --points <3 optimization points>
+# rc: 0
+{
+  "id": "20261130T131059Z-skill-analyze-artifacts",
+  "path": ".specify/feedback/20261130T131059Z-skill-analyze-artifacts.md",
+  "duplicate": false,
+  "count_since_submission": 679,
+  "threshold": 10,
+  "should_prompt": true,
+  "migrated": false
+}

@@ -1,0 +1,4 @@
+# Exec Quant — analyze repair round (2026-11-30)
+# command: python3 .specify/scripts/python/exec-quant.py --action collect --unit-id skill:analyze-artifacts --unit-type skill --run-id r20261130T131052Z-115ar
+# rc: 0
+exec-quant: recorded skill:analyze-artifacts run=r20261130T131052Z-115ar resolution=explicit -> <worktree>/.specify/exec-quant/records/20261130T131059651601Z-85d0db1c.json
