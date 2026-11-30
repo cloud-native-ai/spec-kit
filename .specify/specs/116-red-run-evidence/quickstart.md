@@ -38,11 +38,11 @@ EXIT=0
 
 Full capture: `test-evidence/plan-existing-smoke-guard.txt`.
 
-Premises measured here: the three touched mirror pairs are zero-drift before the edit; the existing smoke-record guard is green, so AD-01's "stays green without edit" baseline is real; `SPECKIT_PYTHON=/usr/local/bin/python3` is a pytest-bearing interpreter in this worktree.
+Premises measured here: the three touched mirror pairs are zero-drift before the edit; the existing smoke-record guard is green, so C-19's "stays green without edit" baseline is real; `SPECKIT_PYTHON=/usr/local/bin/python3` is a pytest-bearing interpreter in this worktree.
 
 ## S-2 — The gate check command form judges every block state (executed)
 
-The GATE-5 check designed in `contracts/claim-surfaces.contract.md` § CS-06 (checks A–D), executed against labeled-block scratch samples. The block scan is one `awk` pass; B and C compare the count of all key lines with the count of key lines matching the validity pattern; D tests each evidence path.
+The GATE-5 check designed in `contracts/claim-surfaces.contract.md` § C-16 (checks A–D), executed against labeled-block scratch samples. The block scan is one `awk` pass; B and C compare the count of all key lines with the count of key lines matching the validity pattern; D tests each evidence path.
 
 Check A (block scan) as run:
 
@@ -125,7 +125,7 @@ grep -n "^- GATE-5" .specify/specs/<this-feature-with-no-claim>/tasks.md
 
 Expected after implementation: `0` labeled blocks in the no-claim sample (absence is the correct state, not an empty block), and no `GATE-5` row in a non-claiming feature's generated `tasks.md`.
 
-Disclaimer: the no-claim fixture and the conditional gate row are implementation outputs; `<this-feature-with-no-claim>` is a premise placeholder for whichever downstream feature exercises the scenario, and it is not created by this plan. Premises: `templates/tasks-template.md` states the emission condition (the row is deleted when no red-first claim exists); the no-claim fixture carries no label line and no `red_run_` line; absence is never rendered as an empty block (RR-09). Pinned by `tests/contract/test_red_run_record.py::test_gate_row_present_and_conditional` and the `no-claim` fixture.
+Disclaimer: the no-claim fixture and the conditional gate row are implementation outputs; `<this-feature-with-no-claim>` is a premise placeholder for whichever downstream feature exercises the scenario, and it is not created by this plan. Premises: `templates/tasks-template.md` states the emission condition (the row is deleted when no red-first claim exists); the no-claim fixture carries no label line and no `red_run_` line; absence is never rendered as an empty block (C-09). Pinned by `tests/contract/test_red_run_record.py::test_gate_row_present_and_conditional` and the `no-claim` fixture.
 
 ## S-6 — This feature's own red-first claim resolves to its own labeled block (disclaimed; dogfooding)
 
@@ -148,4 +148,4 @@ grep -oE '^red_run_evidence_path=.*' .specify/specs/116-red-run-evidence/verific
 
 Expected at implement: at least one labeled block; the block scan exits 0; each key's total count equals its pattern-matching count; the evidence path is inside this spec directory and exists non-empty.
 
-Disclaimer: `verification.md` is an implementation output of this feature; the block must be captured at the moment this feature's contract tests first go red, not reconstructed. Premises: Tests Mode is ON for this feature (PA7); the guard module of S-4 is the red-first subject; the implement run writes both the `notes/red-first-evidence.md` entry and the `verification.md` block (CS-03). Pinned by this feature's own generated `GATE-5` row (CS-05/CS-06) and by `tests/contract/test_red_run_record.py::test_carrier_keys_and_presence_condition` (the block grammar the record follows).
+Disclaimer: `verification.md` is an implementation output of this feature; the block must be captured at the moment this feature's contract tests first go red, not reconstructed. Premises: Tests Mode is ON for this feature (PA7); the guard module of S-4 is the red-first subject; the implement run writes both the `notes/red-first-evidence.md` entry and the `verification.md` block (C-13). Pinned by this feature's own generated `GATE-5` row (C-15/C-16) and by `tests/contract/test_red_run_record.py::test_carrier_keys_and_presence_condition` (the block grammar the record follows).

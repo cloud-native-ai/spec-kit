@@ -71,7 +71,7 @@ The conditional `GATE-5` row in a feature's generated `tasks.md` Completion Gate
 |-------|---------|--------|
 | emission condition | the feature claims red-first (Tests Mode ON, excluding tests declared as migration/regression exceptions); otherwise the row is deleted, never emitted empty | FR-006, A-04 |
 | check commands | (A) a block scan (one `awk` pass) verifying every `## Red-run record — ` block carries each of the five keys exactly once, that keys outside a labeled block are rejected, and that at least one block exists; (B) every `red_run_exit_code` line matches the non-zero pattern; (C) every `red_run_failing_count` line matches the positive-integer pattern; (D) every `red_run_evidence_path` resolves to an existing non-empty file; the reading step confirms names/count agreement and that every claim cites a label that exists and covers the same test set | FR-006 |
-| failure semantics | missing or invalid record fails the item and blocks implement closure | FR-006, CS-07 |
+| failure semantics | missing or invalid record fails the item and blocks implement closure | FR-006, C-17 |
 
 ## Relationships
 
@@ -86,19 +86,19 @@ ClaimSurface ──reaches by pointer──▶ owner § Verification Vocabulary
 
 | ID | Invariant | Guarded by |
 |----|-----------|-----------|
-| I-01 | The five fields and the block label grammar are defined exactly once (owner § Verification Vocabulary); every other surface reaches them by pointer | RR-01, RR-08; SC-003 scan |
-| I-02 | Zero blocks for a non-claiming feature; one labeled block per red-first observation for a claiming feature; no key outside a labeled block | RR-01, RR-09; `no-claim` and `two-blocks` fixtures |
-| I-03 | Validity is decidable from the block's five fields alone (owner rule, projected as V1) | RR-03; fixture matrix |
-| I-04 | Exit code 0 is never a red run | RR-03; `exit-zero` fixture |
-| I-05 | A zero/empty failing list is never a red run | RR-03; `zero-failing` fixture |
-| I-06 | Recorded names imply count equality, sorted, unique | RR-04; fixture + reading duty |
-| I-07 | Unreported names are recorded as a fact plus its basis; the count stays positive | RR-04; A-01 |
-| I-08 | A claim is supported only by a complete record; otherwise `unsupported` | RR-05; CS-08 |
-| I-09 | The record is captured at the moment of the run; no backfill, no green-run substitution, no changed-tree rerun | RR-06; CS-03 |
-| I-10 | A teeth-check record is distinguishable and never temporal evidence | RR-06, RR-07 |
-| I-11 | Pre-schema dated notes are not rewritten | RR-10 |
-| I-12 | The smoke record, six-value set, five-field ladder, four conditions and `Blocked` transitions keep their semantics | AD-01…AD-04 |
-| I-13 | No engine, store, scanner, scheduler or script is added | AD-05, AD-07 |
+| I-01 | The five fields and the block label grammar are defined exactly once (owner § Verification Vocabulary); every other surface reaches them by pointer | C-01, C-08; SC-003 scan |
+| I-02 | Zero blocks for a non-claiming feature; one labeled block per red-first observation for a claiming feature; no key outside a labeled block | C-01, C-09; `no-claim` and `two-blocks` fixtures |
+| I-03 | Validity is decidable from the block's five fields alone (owner rule, projected as V1) | C-03; fixture matrix |
+| I-04 | Exit code 0 is never a red run | C-03; `exit-zero` fixture |
+| I-05 | A zero/empty failing list is never a red run | C-03; `zero-failing` fixture |
+| I-06 | Recorded names imply count equality, sorted, unique | C-04; fixture + reading duty |
+| I-07 | Unreported names are recorded as a fact plus its basis; the count stays positive | C-04; A-01 |
+| I-08 | A claim is supported only by a complete record; otherwise `unsupported` | C-05; C-18 |
+| I-09 | The record is captured at the moment of the run; no backfill, no green-run substitution, no changed-tree rerun | C-06; C-13 |
+| I-10 | A teeth-check record is distinguishable and never temporal evidence | C-06, C-07 |
+| I-11 | Pre-schema dated notes are not rewritten | C-10 |
+| I-12 | The smoke record, six-value set, five-field ladder, four conditions and `Blocked` transitions keep their semantics | C-19…C-22 |
+| I-13 | No engine, store, scanner, scheduler or script is added | C-23, C-25 |
 
 ## Validation rules (requirement trace)
 

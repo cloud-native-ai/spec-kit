@@ -25,7 +25,7 @@ Feature 116 was created standalone at the clarify checkpoint (`.specify/specs/11
 | Guard | `tests/contract/test_red_run_record.py` | New structural guard: owner, fixture matrix, pointer/duplicate scan, gate-row extraction |
 | Fixtures | `tests/fixtures/red-run-evidence/` | Thirteen `verification.md` samples (complete, two-blocks, two-blocks-missing-key, five per-field-missing, exit-zero, zero-failing, duplicate-key, orphan-key, no-claim) |
 
-Not changed: `scripts/python/run-determination.py`, `scripts/python/closure-acceptance-check.py`, `templates/commands/*`, the smoke record, the six-value status set, the five-field ladder, the four `Planned → Implemented` conditions and the `Blocked` transitions (AD-01…AD-05).
+Not changed: `scripts/python/run-determination.py`, `scripts/python/closure-acceptance-check.py`, `templates/commands/*`, the smoke record, the six-value status set, the five-field ladder, the four `Planned → Implemented` conditions and the `Blocked` transitions (C-19…C-23).
 
 ## 3. Mirror map
 
@@ -42,17 +42,17 @@ Baseline: `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all thre
 
 | FR | Requirement | Clauses |
 |----|-------------|---------|
-| FR-001 | Single red-run record definition with three elements + validity rule | RR-01, RR-02, RR-03, RR-04 |
-| FR-002 | Claim rule: only a complete record establishes red-first; otherwise unsupported | RR-05, CS-07, CS-08 |
-| FR-003 | Captured at the moment; no backfill / green-run / changed-tree substitution; reconstruction is a dated teeth-check | RR-06, RR-07, CS-03 |
-| FR-004 | Closed four claim surfaces, each by pointer, never restating the triple | RR-08, CS-01, CS-02, CS-03, CS-08 |
-| FR-005 | Carrier fields STR-001…STR-005 as labeled blocks (one per observation), present exactly when claimed, values valid per FR-001/FR-002 | RR-09, CS-04 |
-| FR-006 | Conditional machine-checkable Completion Gate item, existing/offline/repeatable commands | CS-01, CS-05, CS-06, CS-07 |
-| FR-007 | Non-compliant claims withdrawn or re-pointed; no silent pass in review, status flips or seal reads | RR-05, CS-07, CS-08 |
-| FR-008 | Additive only: smoke, six-value set, ladder, four conditions, `Blocked`, closure checker untouched | AD-01, AD-02, AD-03, AD-04, AD-08 |
-| FR-009 | Owner + `.specify` mirror byte-identical; downstream via init/refresh | RR-01, AD-06 |
-| FR-010 | Forward-only for pre-schema dated notes | RR-10 |
-| FR-011 | tasks and implement obligations phrased by the owner pointer; no restatement | RR-08, CS-01, CS-02, CS-03 |
+| FR-001 | Single red-run record definition with three elements + validity rule | C-01, C-02, C-03, C-04 |
+| FR-002 | Claim rule: only a complete record establishes red-first; otherwise unsupported | C-05, C-17, C-18 |
+| FR-003 | Captured at the moment; no backfill / green-run / changed-tree substitution; reconstruction is a dated teeth-check | C-06, C-07, C-13 |
+| FR-004 | Closed four claim surfaces, each by pointer, never restating the triple | C-08, C-11, C-12, C-13, C-18 |
+| FR-005 | Carrier fields STR-001…STR-005 as labeled blocks (one per observation), present exactly when claimed, values valid per FR-001/FR-002 | C-09, C-14 |
+| FR-006 | Conditional machine-checkable Completion Gate item, existing/offline/repeatable commands | C-11, C-15, C-16, C-17 |
+| FR-007 | Non-compliant claims withdrawn or re-pointed; no silent pass in review, status flips or seal reads | C-05, C-17, C-18 |
+| FR-008 | Additive only: smoke, six-value set, ladder, four conditions, `Blocked`, closure checker untouched | C-19, C-20, C-21, C-22, C-26 |
+| FR-009 | Owner + `.specify` mirror byte-identical; downstream via init/refresh | C-01, C-24 |
+| FR-010 | Forward-only for pre-schema dated notes | C-10 |
+| FR-011 | tasks and implement obligations phrased by the owner pointer; no restatement | C-08, C-11, C-12, C-13 |
 
 ## 5. SC → evidence map
 
@@ -61,13 +61,13 @@ Baseline: `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all thre
 | SC-001 | final | Structural guard's assertions over the owner + the mutation drill's two runs (red → green) under `test-evidence/` |
 | SC-002 | final | The fixture matrix's per-case assertions; rejections name the missing/invalid element; mis-accept count 0; run via `scripts/bash/run-tests.sh` |
 | SC-003 | supporting | Pointer scan (owner path + section anchor) and duplicate-definition scan output under `test-evidence/` (anchored `^red_run_…=` form, measured baseline 0) |
-| SC-004 | supporting | Implement-frozen failure-name baseline and the closing `comm -13` name-level diff over the named existing guards (AD-08); owner/carrier structural assertions |
+| SC-004 | supporting | Implement-frozen failure-name baseline and the closing `comm -13` name-level diff over the named existing guards (C-26); owner/carrier structural assertions |
 | SC-005 | supporting | `sync-mirrors.py --check` / `cmp` per changed pair against the plan baseline |
 | SC-006 | supporting | This feature's own `verification.md` red-run block (STR-001…STR-005) and its capture under `notes/` / `test-evidence/` |
 
 ## 6. Boundaries honoured
 
-- **One owner**: the schema lives only in `shared/workflow/acceptance-hardening.md` § Verification Vocabulary; every other surface reaches it by pointer (RR-01, RR-08; SC-003 scan).
-- **Additive**: no existing acceptance semantics change (AD-01…AD-05); the red-run record is a second, independent record next to the smoke record.
-- **No new machinery**: no store, scanner, scheduler, engine action or script (AD-07); the gate check uses existing `grep`/`test` commands.
-- **Two hats**: framework sources carry the mechanism; `.specify/` receives byte-identical mirrors; downstream projects receive it through the existing publish → install → init/refresh flow (AD-06).
+- **One owner**: the schema lives only in `shared/workflow/acceptance-hardening.md` § Verification Vocabulary; every other surface reaches it by pointer (C-01, C-08; SC-003 scan).
+- **Additive**: no existing acceptance semantics change (C-19…C-23); the red-run record is a second, independent record next to the smoke record.
+- **No new machinery**: no store, scanner, scheduler, engine action or script (C-25); the gate check uses existing `grep`/`test` commands.
+- **Two hats**: framework sources carry the mechanism; `.specify/` receives byte-identical mirrors; downstream projects receive it through the existing publish → install → init/refresh flow (C-24).
