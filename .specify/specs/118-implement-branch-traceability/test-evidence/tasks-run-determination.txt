@@ -1,0 +1,9 @@
+unit: /speckit.tasks   run: r20261130T0918Z-118t
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              regressed
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261130T0918Z-118t clean=false findings=4
+persisted: .specify/session/20261130T091843Z-run-determination-speckit-tasks-r20261130t0918z-118t.md
+settled previous run r20261128T021357Z-113-tasks: not_evaluated
