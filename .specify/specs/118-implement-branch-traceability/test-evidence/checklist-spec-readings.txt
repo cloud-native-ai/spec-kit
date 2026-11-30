@@ -1,0 +1,46 @@
+# Checklist-stage spec readings — Feature 118 (2026-11-30)
+# Commands and their real outputs; counts are program-derived, never handwritten.
+
+## requirements.md structure (definition-line forms)
+$ grep -cE '^- \*\*FR-[0-9]+' .specify/specs/118-implement-branch-traceability/requirements.md
+8
+$ grep -cE '^- \*\*SC-[0-9]+\*\*' .specify/specs/118-implement-branch-traceability/requirements.md
+7
+$ grep -cE '^### User Story ' .specify/specs/118-implement-branch-traceability/requirements.md
+3
+$ grep -cE '^- \*\*A-[0-9]+' .specify/specs/118-implement-branch-traceability/requirements.md
+9
+$ grep -cE '^- Q: ' .specify/specs/118-implement-branch-traceability/requirements.md
+5
+$ grep -cE '^\| RS-[0-9]+' .specify/specs/118-implement-branch-traceability/requirements.md
+4
+$ awk '/^### Edge Cases/{f=1;next}/^## /{f=0}f&&/^- /{c++}END{print c}' .specify/specs/118-implement-branch-traceability/requirements.md
+8
+
+## SC path split
+$ awk '/^- \*\*SC-[0-9]+\*\*/ && /Path\*\*: final/{f++} /^- \*\*SC-[0-9]+\*\*/ && /Path\*\*: supporting/{s++} END{print "final="f" supporting="s}' .specify/specs/118-implement-branch-traceability/requirements.md
+final=2 supporting=5
+
+## Contract clause definitions (line-start bold, per contract-clause-definitions grammar)
+$ for f in .specify/specs/118-implement-branch-traceability/contracts/*.md; do printf '%s ' "$(basename "$f")"; grep -cE '^\*\*C-[0-9]+' "$f"; done
+checker-interface.contract.md 12
+containment-guards.contract.md 8
+gate-reading.contract.md 7
+# total = 27
+
+## Plan / tasks / data-model / quickstart
+$ grep -cE '^- \[[ X>~]\] T[0-9]+' .specify/specs/118-implement-branch-traceability/tasks.md
+22
+$ grep -cE '^\| EP-[0-9]+' .specify/specs/118-implement-branch-traceability/plan.md
+6
+$ grep -cE '^\| DM-[0-9]+' .specify/specs/118-implement-branch-traceability/data-model.md
+6
+$ grep -cE '^- \*\*I-[0-9]+\*\*' .specify/specs/118-implement-branch-traceability/data-model.md
+10
+$ grep -cE '^## Scenarios' .specify/specs/118-implement-branch-traceability/quickstart.md
+1
+$ grep -cE '^[0-9]+\. \*\*' .specify/specs/118-implement-branch-traceability/quickstart.md
+8
+
+## Requirements validator (verbatim output in checklist-requirements-validator.txt)
+status: ok — 170 lines, 15 definition rows, 0 shared strings, 0 error(s), 0 warning(s)
