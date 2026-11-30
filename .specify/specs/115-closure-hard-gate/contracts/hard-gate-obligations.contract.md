@@ -15,13 +15,13 @@
 
 **C-104** 载荷 `verdict` 为 `block` 时，阶段 MUST NOT 在任一载体写入 `Implemented`、MUST NOT 发出 `IMPLEMENT-DONE`，MUST 以行首 `ANOMALY:` 异常行回传载荷指针与引擎发出的 reasons。只含文字声称「checker accept」而阶段证据无载荷文件的收尾不构成读数，MUST NOT 据此闭合。 (FR-001)
 
-**C-105** 退出码 2（输入缺失或不可解析，owner：§ Closure Verdict § The three exit codes）MUST 按输入缺陷处理：修复输入、在同一棵树上重跑；MUST NOT 记录、转述或读作 `accept`；该分支不写载荷文件，MUST NOT 被当作 `block` 裁决。 (FR-001)
+**C-105** 退出码 2（输入缺失或不可解析，owner：§ Closure Verdict § The three exit codes）MUST 按输入缺陷处理：修复输入、在同一棵树上重跑；MUST NOT 记录、转述或读作 `accept`；该分支不写载荷文件，MUST NOT 被当作 `block` 裁决。目标固定文件若已存在旧载荷，该旧载荷 MUST NOT 被读作本次收尾的读数——修复后在同一棵树上重跑并以闭合用读数覆盖，方可闭合。 (FR-001)
 
-**C-106** 确切树 = 全部 implement 产物定稿（任务行、`SC-NNN_status` 行、smoke 记录、阶段证据）、两状态载体尚未写入 `Implemented` 的候选收尾树；更早的读数不构成对该树的测量。固定载荷文件承载**最后一次（闭合用）读数**；更早的 `block` 结论留在执行侧回传与阶段证据索引中，MUST NOT 静默丢弃。 (FR-001)
+**C-106** 确切树 = 全部 implement 产物定稿（任务行、`SC-NNN_status` 行、smoke 记录、阶段证据）、两状态载体尚未写入 `Implemented` 的候选收尾树；更早的读数不构成对该树的测量。固定载荷文件承载**最后一次（闭合用）读数**；更早的 `block` 结论留在执行侧回传与阶段证据索引（路径与形态：requirements A-03）中，MUST NOT 静默丢弃。 (FR-001)
 
 ## 驱动独立校验（FR-003）
 
-**C-107** `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification MUST 增加 `**阶段增补读数（115）**` 段，携带 implement 的 U4 读数程序：(1) 读取 `$EVIDENCE_DIR/closure-verdict.json`（缺失、为空或不可解析即判未完成并具名）；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集复现（C-112）；复跑 `verdict` 非 `accept` 即判未完成；(4) 两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有阶段状态记录约定留痕。该段 MUST 以路径 + 章节锚指向 C-101 的小节。 (FR-003)
+**C-107** `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification MUST 增加 `**阶段增补读数（115）**` 段，携带 implement 的 U4 读数程序：(1) 读取 `$EVIDENCE_DIR/closure-verdict.json`（缺失、为空或不可解析即判未完成并具名）；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集复现（C-112）；复跑 `verdict` 非 `accept` 即判未完成；复跑 MUST NOT 以 `--json-out` 指向固定文件 `closure-verdict.json`——其读数捕获通道为独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出，MUST NOT 覆盖执行侧载荷；(4) 两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有阶段状态记录约定留痕。该段 MUST 以路径 + 章节锚指向 C-101 的小节。 (FR-003)
 
 **C-108** U4 任一读数缺失、为空、不可解析、非 `accept`，或两读数 `verdict` 不一致时，阶段 MUST 判未完成并点名缺失项或读数与载荷指针；下一阶段 MUST NOT 派发。 (FR-003)
 
@@ -42,7 +42,7 @@
 | 条款 | FR | 守卫测试（`tests/contract/test_closure_hard_gate.py`，实现期） |
 |------|----|----------------------------------------------------------------|
 | C-101, C-102 | FR-002 | `test_owner_subsection_present_with_four_elements`, `test_owner_four_conditions_and_transitions_untouched`, `test_owner_states_not_a_fifth_condition` |
-| C-103, C-104, C-105, C-106 | FR-001 | `test_execution_side_obligations_present`, `test_payload_fixed_name_at_declared_sites`, `test_block_forbids_flip_and_signal_clause` |
+| C-103, C-104, C-105, C-106 | FR-001 | `test_execution_side_obligations_present`, `test_block_forbids_flip_and_signal_clause` |
 | C-107, C-108, C-112 | FR-003 | `test_u4_additive_readings_present`, `test_u4_failure_modes_named`, `test_waiver_reproduction_clause` |
-| C-109, C-110 | FR-004 | `test_pointer_lines_reach_owner_anchor`, `test_fixed_name_site_census` |
+| C-109, C-110 | FR-004 | `test_pointer_lines_reach_owner_anchor`, `test_fixed_name_site_census`, `test_payload_fixed_name_at_declared_sites` |
 | C-111 | FR-006 | `test_engine_and_sentinel_byte_identity`, `test_zero_change_boundary_names` |

@@ -46,7 +46,7 @@ The independent verification's double reading of the same close-out.
 | Field | Meaning | Constraint |
 |-------|---------|------------|
 | `payload_reading` | read of E-2: present, non-empty, parsable, `verdict` = `accept` | missing / empty / unparsable / non-`accept` → stage incomplete, named (I-1, I-8) |
-| `rerun` | independent execution of the same engine on the implement close-out commit | waiver set reproduced when `waived` non-empty (I-7) |
+| `rerun` | independent execution of the same engine on the implement close-out commit; its reading is captured on a distinct path (e.g. `u4-rerun.json`) or stdout, never overwriting E-2 | waiver set reproduced when `waived` non-empty (I-7) |
 | `compare` | the two `verdict`s compared — and only the verdicts | `claimed_status` difference is expected, not an inconsistency (I-6) |
 | `record` | `(command, exit_code, verdict, payload_pointer)` per the existing stage-status convention | not a second ledger |
 
@@ -72,7 +72,7 @@ The single definition of the gate, carried by one owner subsection (`### The rec
 
 ## E-7 — Declared change-set (fan-out)
 
-The containment guard's subject (`contracts/stability-boundary.contract.md` C-204). Members are declared, never inferred; the guard reads `verification.md` for `HARD_GATE_BASE_SHA` (`6a8757bea6fc619dc914fc9fcb9267b554b23198`, requirements close-out) and `HARD_GATE_END_SHA` (implement close-out).
+The containment guard's subject (`contracts/stability-boundary.contract.md` C-204). Classes are declared and their members mechanically derived — never hand-listed; C-205 pins the equality between declaration and derivation. The guard reads `verification.md` for `HARD_GATE_BASE_SHA` (`6a8757bea6fc619dc914fc9fcb9267b554b23198`, clarify close-out) and `HARD_GATE_END_SHA` (implement close-out).
 
 | Class | Members |
 |-------|---------|
@@ -81,7 +81,7 @@ The containment guard's subject (`contracts/stability-boundary.contract.md` C-20
 | New test module | `tests/contract/test_closure_hard_gate.py` |
 | This spec's directory | `.specify/specs/115-closure-hard-gate/` (plan set, tasks, verification, test evidence) |
 | Status carriers (the flip this gate governs) | `.specify/features.md`; `.specify/features/115-closure-hard-gate.md` |
-| Stage accounting (declared, per the 104 precedent's process-evidence class) | `.specify/session/`, `.specify/feedback/`, `.specify/retention/`, `.specify/state/`, `.specify/knowledge/` |
+| Stage accounting (declaration-driven: every store root declared in `shared/declarations/facts/runtime-store-layout.yaml`, plus `.specify/state/`) | Members derived at guard time from the declaration (includes `.specify/exec-quant/records/`); this model does not enumerate them |
 
 ## Invariants
 
@@ -91,17 +91,17 @@ The containment guard's subject (`contracts/stability-boundary.contract.md` C-20
 |----|-----------|--------|
 | I-1 | If the implement close-out commit claims `Implemented` on either carrier or emitted the completion signal, E-2 exists for that close-out with `verdict: accept`. A text-only "checker accept" is not a reading. | FR-001, SC-001 |
 | I-2 | `verdict: block` ⇒ no carrier written `Implemented`, no completion signal, explicit anomaly line with the payload pointer and reasons. | FR-001, SC-001 |
-| I-3 | Exit code 2 is an input defect: repaired and re-run on the same tree; never recorded or read as `accept` (and it writes no payload). | FR-001, edge case |
+| I-3 | Exit code 2 is an input defect: repaired and re-run on the same tree; never recorded or read as `accept` (and it writes no payload; a pre-existing payload is not read as this close-out's reading). | FR-001, edge case |
 | I-4 | The execution-side reading measures the candidate close-out tree (all products final, carriers still `Planned`); earlier readings do not substitute. | FR-001, A-07 |
-| I-5 | E-2 holds exactly one closure-use reading; earlier conclusions remain in the stage return and the stage evidence index — never silently discarded. | A-03, edge case |
+| I-5 | E-2 holds exactly one closure-use reading; earlier conclusions remain in the stage return and the stage evidence index (`test-evidence/stage-evidence-index.md`, path and shape per A-03) — never silently discarded. | A-03, edge case |
 | I-6 | The U4 comparison is on `verdict` only; `claimed_status` `Planned` (execution-side) vs `Implemented` (U4) is expected. | FR-003, A-02 |
 | I-7 | When `waived` is non-empty, the U4 re-run reproduces the same waiver set; otherwise the readings are incomparable and the stage is incomplete. | A-04 |
 | I-8 | Any U4 reading missing, empty, unparsable, non-`accept`, or verdict-inconsistent ⇒ stage incomplete, named; next stage not dispatched. | FR-003, SC-002 |
 | I-9 | The obligation's definition appears once (owner subsection); consumption surfaces carry pointers only; the fixed file name appears exactly at its two declared sites. | FR-004, SC-004 |
 | I-10 | `scripts/python/closure-acceptance-check.py` and `shared/declarations/facts/driver-completion-sentinels.yaml` are byte-identical to their frozen SHA-256 pins; four conditions and four transitions keep their text; no fifth condition, status, verdict or counter exists. | FR-002, FR-006, SC-003 |
-| I-11 | The tracked change set between the requirements close-out and the implement close-out is a subset of E-7's declared classes; paths outside fail the guard. | SC-005 |
+| I-11 | The tracked change set between the clarify close-out and the implement close-out is a subset of E-7's declared classes; paths outside fail the guard, and the declaration-driven classes must equal their mechanical derivation (C-205). | SC-005 |
 | I-12 | The added obligation creates no store, index, registry, ledger or dispatch mechanism; E-2 is per-run evidence. | FR-006 |
 
 ## State notes
 
-No feature-status value, transition or counter is added (I-10). The only state-like flow is the per-close-out file lifecycle inside EVIDENCE_DIR: `absent → written(accept|block) → (on block repair) overwritten by the next closure-use reading`; this lifecycle is evidence rotation for one close-out, not a state machine.
+No feature-status value, transition or counter is added (I-10). The only state-like flow is the per-close-out file lifecycle inside EVIDENCE_DIR: `absent → written(accept|block) → (on block repair) overwritten by the next closure-use reading`; an exit-2 attempt writes nothing and any pre-existing file stays in place but is never read as the current close-out's reading (I-3). This lifecycle is evidence rotation for one close-out, not a state machine.

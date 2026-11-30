@@ -2,7 +2,7 @@
 
 **Branch**: `115-closure-hard-gate` | **Date**: 2026-11-30 | **Spec**: `.specify/specs/115-closure-hard-gate/requirements.md`
 **Requirement → Feature**: `115-closure-hard-gate` → Feature 115 Closure Hard Gate（闭合硬门）
-**Input**: The 6-FR / 5-SC requirements specification, its evidence-anchor table (REC-114-01 / REC-113-01, Feature 114 review F1/A1/A3/I2, Feature 113 review REC-113-01), and the existing owner surfaces cited by pointer (`shared/workflow/acceptance-hardening.md`, `skills/external/sdd-loop-driver/references/stage-prompts.md`, the unchanged engine `scripts/python/closure-acceptance-check.py`).
+**Input**: The 6-FR / 6-SC requirements specification, its evidence-anchor table (REC-114-01 / REC-113-01, Feature 114 review F1/A1/A3/I2, Feature 113 review REC-113-01), and the existing owner surfaces cited by pointer (`shared/workflow/acceptance-hardening.md`, `skills/external/sdd-loop-driver/references/stage-prompts.md`, the unchanged engine `scripts/python/closure-acceptance-check.py`).
 
 > **Concurrency obligation (执行义务，按指针抵达)**: this plan authorizes execution bodies. Each one follows the framework's single concurrency obligation — consider concurrency first, default to it when the class and capability allow, and name a reason code plus record the `requested` / `effective` / `effective_reason` reading when serial. The obligation's authored text is `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; its class table is `shared/declarations/facts/concurrency-class.yaml`, its reason codes `shared/declarations/facts/serial-reason.yaml`, and its reading fields `shared/declarations/facts/effective-concurrency.yaml`. This template restates none of their rules.
 
@@ -20,7 +20,7 @@ Turn the implement close-out into a **record-based hard gate** without changing 
 **Project Type**: framework source change — two owner/driver documents, two pointer lines on existing consumption surfaces, one contract-test module, and their generated mirrors/copies.
 **Performance Goals**: no runtime-cost change beyond one checker invocation at implement close-out (already required on the manual path) and one U4 re-run; the new test module joins the existing parallel suite.
 **Constraints**: zero script change (engine, mirrors, copy regeneration, runner); sentinel declaration, exit codes, verdict / reason set, four conditions, four transitions, stage sequence, watcher, ARC and seal frozen (C-201 / C-205); declared fan-out only (C-204); single definition (C-203).
-**Scale/Scope**: 4 edited files (2 source documents + 2 pointer surfaces), 1 new test module, 5 generated mirrors/copies, 6 FR / 5 SC.
+**Scale/Scope**: 4 edited files (2 source documents + 2 pointer surfaces), 1 new test module, 7 generated mirrors/copies (per § Mirror Obligations), 6 FR / 6 SC.
 
 **Stage execution record (concurrency obligation)**: `requested=2`, `effective=2`, `effective_reason=none` — both values equal `min(slot_cap 6, round ceiling 2, remaining budget)`, so no degradation applied. Measured intervals (UTC epoch seconds, from dispatch timestamps and each dispatch's reported duration): the read-only exploration unit `[1796028233, 1796028382]`; the same-author verification wave — two disjoint read-only scopes — `[1796028851, 1796028921]` and `[1796028869, 1796028921]`, max overlap 2. The authoring chain (research → plan fill → Phase 1 artifacts → registry update → verification) is dependency-ordered and ran serially under reason code `dependency-edge`; its predecessor completions are `research.md` (M-01…M-22), `plan.md` (this fill), the six Phase 1 artifacts on disk, and the two status-carrier writes. Replayable partition rule: `decompose-plan-v1`.
 
@@ -32,7 +32,7 @@ Rendered by enumerating every `### <numeral>. <name>` heading of `.specify/const
 
 | # | Principle | Compliance | Evidence |
 |---|-----------|------------|----------|
-| I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | Every clause in `contracts/` cites an FR; `feature-ref.md` maps FR-001…FR-006 and SC-001…SC-005 with no orphan. |
+| I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | Every clause in `contracts/` cites an FR; `feature-ref.md` maps FR-001…FR-006 and SC-001…SC-006 with no orphan. |
 | II | Feature-Centric Development | ✅ Pass | Feature 115 row advanced `Draft → Planned` and the detail's Key Changes / Latest Review updated; no feature added, merged or split beyond 115 (registered at clarify). |
 | III | Intent-Driven Development | ✅ Pass | The requirements' intent (record-based gate, stability first) is the § Summary shape; D-1…D-8 in `research.md` record each design choice with its rejected alternative. |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | FR-005's guard module is authored red-first (C-206); every FR has a clause and a named test in `contracts/`. |
@@ -55,7 +55,7 @@ Rendered by enumerating every `### <numeral>. <name>` heading of `.specify/const
 | XXI | Script Interface Contract (Declared, Zero-Side-Effect) | ✅ Pass | No script edited; the engine's declared surface is consumed as-is (C-201). |
 | XXII | Re-Anchoring | ✅ Pass | Stage briefs keep the anchor/rules; this plan adds no dispatch, checkpoint or watcher machinery. |
 | XXIII | AI-Generated Code Review Policy | ✅ Pass | AI-written change; review reads the merged git history per `.specify/workflow/git.md`; no PR flow introduced. |
-| XXIV | Surface Interface Classification (表面接口分类) | ✅ Pass | This feature edits no surface marker, registration or facing: both pointer surfaces keep their current classification and the driver reference keeps its existing one; C-204's declared fan-out enumerates every touched path, and no classification file is in it. |
+| XXIV | Surface Interface Classification (表面接口分类) | ✅ Pass | This feature edits no surface marker, registration or facing: both pointer surfaces keep their current classification and the driver reference keeps its existing one; C-204's declared fan-out classes (with C-205's derivation equality) cover every touched path, and no classification file is in them. |
 
 **Gates Status**: ✅ All gates pass; no Complexity Tracking rows.
 
@@ -113,7 +113,7 @@ Generated, never hand-edited (see § Mirror Obligations): `.specify/shared/workf
 | `templates/commands/implement.md` | `.claude/commands/speckit.implement.md`; `.github/prompts/speckit.implement.prompt.md`; `.qoder/commands/speckit.implement.md`; `.opencode/command/speckit.implement.md` — per-tool copies via `regen-command-copies.py`; NO `.specify/templates/commands/` mirror (retired) | `python3 scripts/python/regen-command-copies.py --check` against the baseline measured 2026-11-30 (`test-evidence/plan-command-copies-baseline.txt`: all copies match) — no NEW drift; regenerated copies contain the pointer line |
 | `skills/internal/implement-feature/SKILL.md` | `.specify/skills/internal/implement-feature/SKILL.md` (pair `skills/internal/ → .specify/skills/internal/`, `sync-mirrors.py`) | same `--check` run — no NEW drift on `skills/internal/` |
 
-**Baseline reference**: the clean readings above were taken on this worktree at the requirements close-out commit `6a8757bea6fc619dc914fc9fcb9267b554b23198` (2026-11-30T08:50Z; `git diff --name-only 6a8757bea..HEAD` empty at measurement). The implement close-out re-run uses this recorded reference for the "no NEW drift" judgement; a drifted pair is named, never silently republished.
+**Baseline reference**: the clean readings above were taken on this worktree at the clarify close-out commit `6a8757bea6fc619dc914fc9fcb9267b554b23198` (2026-11-30T08:50Z; `git diff --name-only 6a8757bea..HEAD` empty at measurement). The implement close-out re-run uses this recorded reference for the "no NEW drift" judgement; a drifted pair is named, never silently republished.
 
 ## Execution Premises
 
@@ -155,9 +155,9 @@ N/A — no constitution violations; the change adds no abstraction, service, sto
 |----------|------|---------------|
 | Research (Phase 0) | `research.md` | 22 measurements (M-01…M-22), 8 design decisions (D-1…D-8); findings inlined decision table + premise checks + 4 surfaced anomalies |
 | Data model | `data-model.md` | 7 entities (E-1…E-7: payload, fixed location, execution-side reading, U4 reading, obligation entry, pointer edge, declared change-set), 12 invariants (I-1…I-12) |
-| Contracts | `contracts/` | 2 files — `hard-gate-obligations.contract.md` (C-101…C-112; FR-001…FR-004, FR-006, A-04) and `stability-boundary.contract.md` (C-201…C-208; FR-004…FR-006, SC-001…SC-005); 20 clauses total, with every clause citing its source FR |
+| Contracts | `contracts/` | 2 files — `hard-gate-obligations.contract.md` (C-101…C-112; FR-001…FR-004, FR-006, A-04) and `stability-boundary.contract.md` (C-201…C-208; FR-004…FR-006, SC-001…SC-006); 20 clauses total, with every clause citing its source FR |
 | Quickstart | `quickstart.md` | 6 scenarios (S-1…S-6) + teardown; executed with verbatim transcripts: S-1 (accept, exit 0), S-2 (block, exit 1), S-3 (input defect, exit 2), S-5 (mirror/copy baseline, exit 0), teardown; pinned by contract test with premises: S-4 (U4 procedure), S-6 (containment guard) |
-| Feature reference | `feature-ref.md` | 51 lines; 6 Feature-Key-Change → delivery rows; FR-001…FR-006 → clause → test; SC-001…SC-005 → evidence |
+| Feature reference | `feature-ref.md` | 51 lines; 6 Feature-Key-Change → delivery rows; FR-001…FR-006 → clause → test; SC-001…SC-006 → evidence |
 
 **Drift from the Phase 0 expectation**: none in artifact inventory. One correction pass was applied from the deterministic gates and the delegated same-author audit: the driver mirror path corrected to `.specify/skills/sdd-loop-driver/…` (the pair is `skills/external → .specify/skills`); the EP-005 cell's escaped pipe removed (pre-analyze input error); quickstart outputs made transcript-faithful (`plan-payload-projections.txt` added); S-4's checkout step replaced by a non-mutating re-run note; C-202 and feature-ref now name the Acceptance Reality Check's guard module explicitly; C-204 records SC-005's "恰为" reading; C-205 carries its FR tags.
 

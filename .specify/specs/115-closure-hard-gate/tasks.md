@@ -4,7 +4,7 @@
 **Requirement Key**: `115-closure-hard-gate`
 **Related Feature**: 115 Closure Hard Gate（闭合硬门） — `.specify/features.md` 行 115；本阶段维持 `Planned`，不推进生命周期（翻转归 implement 按 `shared/workflow/acceptance-hardening.md` § Feature Status 执行）
 **Input**: Design documents from `.specify/specs/115-closure-hard-gate/`
-**Prerequisites**: plan.md（Technical Context / Project Structure / Mirror Obligations / EP-001…EP-008 / Inherited Blockers）、requirements.md（6 FR / 5 SC / A-01…A-07 / 2 条 clarify 裁决 / STR-001…STR-004）、research.md（M-01…M-22 / D-1…D-8）、data-model.md（E-1…E-7 / I-1…I-12）、contracts/ ×2（C-101…C-112 与 C-201…C-208，共 20 条款）、quickstart.md（S-1…S-6 + teardown）、feature-ref.md
+**Prerequisites**: plan.md（Technical Context / Project Structure / Mirror Obligations / EP-001…EP-008 / Inherited Blockers）、requirements.md（6 FR / 6 SC / A-01…A-07 / 2 条 clarify 裁决 / STR-001…STR-004）、research.md（M-01…M-22 / D-1…D-8）、data-model.md（E-1…E-7 / I-1…I-12）、contracts/ ×2（C-101…C-112 与 C-201…C-208，共 20 条款）、quickstart.md（S-1…S-6 + teardown）、feature-ref.md
 
 **Tests Mode**: ON（Constitution Principle IV "Test-First & Contract-Driven Implementation" — "Write or update tests BEFORE implementing new behavior (Red-Green-Refactor)" 且 "Critical flows MUST have automated regression coverage"；FR-005 自身要求契约测试红先绿后并经 `scripts/bash/run-tests.sh` 唯一入口运行。守卫形态 = 单一契约测试模块 `tests/contract/test_closure_hard_gate.py` 的五个组（plan D-4：不为同一模块拆子模块）；五组测试全部在 Foundational 阶段先于任何源编辑落盘，红腿先于实现留存（C-206），各用户故事阶段承担把本故事组转绿的验证行——此即本特性的测试分区声明。）
 
@@ -18,7 +18,7 @@
 - DoD-4: 守卫模块 16 支测试经唯一入口全绿；红腿（命令、真实输出、退出码、逐测红因）记录在 `notes/red-first-evidence.md`，且红腿先于任何源编辑运行。
 - DoD-5: 判定引擎与哨兵声明逐字节等于 C-201 的 SHA-256 钉值；owner 四条件与四转换文本原样；SC-003 模块集失败名相对 implement 起点冻结基线零新增，既有失败名与两类成因在 `verification.md` 具名披露。
 - DoD-6: 声明扇出包含性守卫绿；三处 `.specify/` 镜像与四个 per-tool 副本相对基线零新增漂移；集合之外（含判定引擎脚本、哨兵声明与任何既有测试/夹具）零变更。
-- DoD-7: SC-001…SC-005 在 `verification.md` 逐条记录状态与证据指针；`final` 路径判据记 `pass` 并带 smoke 记录（`smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=` 存在且非空）；本特性自身收尾按新门执行——`verification.md` 记录的 `test-evidence/closure-verdict.json` 载荷 `verdict: accept` 先于两载体翻转与 `IMPLEMENT-DONE`。
+- DoD-7: SC-001…SC-006 在 `verification.md` 逐条记录状态与证据指针；`final` 路径判据记 `pass` 并带 smoke 记录（`smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=` 存在且非空）；本特性自身收尾按新门执行——`verification.md` 记录的 `test-evidence/closure-verdict.json` 载荷 `verdict: accept` 先于两载体翻转与 `IMPLEMENT-DONE`。
 
 **DoD Status**: pending
 
@@ -57,7 +57,7 @@
 
 - **框架源（编辑面）**: `shared/workflow/`、`skills/external/sdd-loop-driver/references/`、`skills/internal/implement-feature/`、`templates/commands/`、`tests/contract/`。
 - **生成面（MUST NOT 手改）**: `.specify/shared/**`、`.specify/skills/**`（`sync-mirrors.py` 投影）；四个 per-tool 命令副本 `.claude/commands/speckit.implement.md`、`.github/prompts/speckit.implement.prompt.md`、`.qoder/commands/speckit.implement.md`、`.opencode/command/speckit.implement.md`（`regen-command-copies.py` 生成）；`.specify/templates/commands/` 已退役，无镜像。
-- **证据落点（本特性）**: `notes/` 下的 `red-first-evidence.md`、`quickstart-run.md`、`pre-change-measurements.md`；spec 根下的 `coverage-baseline.txt`；`test-evidence/` 下的 `suite-baseline-names.txt`、`suite-comparison.txt`、`mirror-parity.txt`、`fanout-guard-run.txt`、`guard-full-run.txt`、`smoke-closure-verdict.json`、`smoke-closure-verdict-block.json`、`closure-verdict.json`、`tasks-validator.txt`、`tasks-pre-analyze.txt`；临时载荷目录 `.specify/.tmp/implement-115-quickstart/`（已忽略，teardown 清除）。
+- **证据落点（本特性）**: `notes/` 下的 `red-first-evidence.md`、`quickstart-run.md`、`pre-change-measurements.md`；spec 根下的 `coverage-baseline.txt`；`test-evidence/` 下的 `suite-baseline-names.txt`、`suite-comparison.txt`、`mirror-parity.txt`、`fanout-guard-run.txt`、`guard-full-run.txt`、`stage-evidence-index.md`、`smoke-closure-verdict.json`、`smoke-closure-verdict-block.json`、`closure-verdict.json`、`tasks-validator.txt`、`tasks-pre-analyze.txt`；临时载荷目录 `.specify/.tmp/implement-115-quickstart/`（已忽略，teardown 清除）。
 - **只读面（零修改）**: `scripts/python/closure-acceptance-check.py`、`shared/declarations/facts/driver-completion-sentinels.yaml`、`tests/fixtures/acceptance-hardening/**`、全部既有测试文件、requirements / plan / research / data-model / contracts / quickstart / feature-ref（plan-owned）。
 - **共享写入面（串行）**: `notes/red-first-evidence.md`、`test-evidence/mirror-parity.txt`、`verification.md`——同一文件永不由两行并行写。
 
@@ -65,16 +65,19 @@
 
 | FR | Rows | FR | Rows | FR | Rows |
 |----|------|----|------|----|------|
-| FR-001 | T007, T009, T010, T024 | FR-003 | T011, T013 | FR-005 | T005, T006, T009, T013, T017, T018, T019, T022, T023 |
-| FR-002 | T007, T009 | FR-004 | T014, T015, T016, T017 | FR-006 | T018, T019, T022, T023 |
+| FR-001 | T007, T009, T010, T024 | FR-003 | T011, T012, T013 | FR-005 | T005, T006, T009, T013, T017, T018, T019, T022, T023 |
+| FR-002 | T007, T008, T009 | FR-004 | T014, T015, T016, T017 | FR-006 | T018, T019, T022, T023 |
 
 | SC | Rows |
 |----|------|
 | SC-001 | T009, T010, T024 |
 | SC-002 | T011, T013 |
-| SC-003 | T018, T019, T020 |
+| SC-003 | T004, T018, T019, T020 |
 | SC-004 | T017 |
-| SC-005 | T020, T022 |
+| SC-005 | T020, T021, T022 |
+| SC-006 | T005, T006, T023 |
+
+**声明支持行**（无直接 FR/SC 锚，按证据支撑登记）：T001（证据落点）、T002（实现前测量）、T003（覆盖基线冻结，支撑 GATE-3）。
 
 ## Clause Coverage & Green Partition
 
@@ -84,14 +87,14 @@
 |----------|--------|------------------------|-------------|
 | `contracts/hard-gate-obligations.contract.md` | C-101 | `test_owner_subsection_present_with_four_elements` | T009 |
 | `contracts/hard-gate-obligations.contract.md` | C-102 | `test_owner_four_conditions_and_transitions_untouched`, `test_owner_states_not_a_fifth_condition` | T009 |
-| `contracts/hard-gate-obligations.contract.md` | C-103 | `test_execution_side_obligations_present`, `test_payload_fixed_name_at_declared_sites` | T009 |
+| `contracts/hard-gate-obligations.contract.md` | C-103 | `test_execution_side_obligations_present` | T009 |
 | `contracts/hard-gate-obligations.contract.md` | C-104 | `test_block_forbids_flip_and_signal_clause` | T009 |
 | `contracts/hard-gate-obligations.contract.md` | C-105 | `test_execution_side_obligations_present`（exit-2 要素） | T009 |
 | `contracts/hard-gate-obligations.contract.md` | C-106 | `test_execution_side_obligations_present`（确切树要素） | T009 |
 | `contracts/hard-gate-obligations.contract.md` | C-107 | `test_u4_additive_readings_present` | T013 |
 | `contracts/hard-gate-obligations.contract.md` | C-108 | `test_u4_failure_modes_named` | T013 |
 | `contracts/hard-gate-obligations.contract.md` | C-109 | `test_pointer_lines_reach_owner_anchor` | T017 |
-| `contracts/hard-gate-obligations.contract.md` | C-110 | `test_fixed_name_site_census` | T017 |
+| `contracts/hard-gate-obligations.contract.md` | C-110 | `test_fixed_name_site_census`, `test_payload_fixed_name_at_declared_sites` | T017 |
 | `contracts/hard-gate-obligations.contract.md` | C-111 | `test_zero_change_boundary_names` | T018 |
 | `contracts/hard-gate-obligations.contract.md` | C-112 | `test_waiver_reproduction_clause`（全模块复跑 attest） | T023 |
 | `contracts/stability-boundary.contract.md` | C-201 | `test_engine_and_sentinel_byte_identity`（SHA-256 钉字面量） | T005 |
@@ -107,19 +110,19 @@
 
 | Premise | Re-derivation command | Real output |
 |---------|-----------------------|-------------|
-| 需求条目计数（FR / SC） | `grep -cE '^\- \*\*FR-[0-9]{3}\*\*:' .specify/specs/115-closure-hard-gate/requirements.md`；同法 `SC-` | **6 / 5** |
+| 需求条目计数（FR / SC） | `grep -cE '^\- \*\*FR-[0-9]{3}\*\*:' .specify/specs/115-closure-hard-gate/requirements.md`；同法 `SC-` | **6 / 6** |
 | 契约条款数（逐文件） | `grep -cE '^\*\*C-[0-9]+' .specify/specs/115-closure-hard-gate/contracts/*.md` | hard-gate-obligations **12** / stability-boundary **8**；合计 **20**。**陷阱形**：`grep -c 'C-'` 把正文引用一并计入（实测 **17 / 18**），计量单位是行首 `**C-NNN**` 条款定义行 |
 | 引擎与哨兵字节钉 | `sha256sum scripts/python/closure-acceptance-check.py shared/declarations/facts/driver-completion-sentinels.yaml` | `ce28636c96f15eb8ebc3cf27004f4b3d1cb501e7acbe63a3cf43f08a28fe50cc` / `892a232a7c1ec37df504ca2d945496b5dead1a267f635a47dd299646b154f8b7`（与 C-201 钉值一致） |
 | 固定文件名扫描域现状 | `grep -rn "closure-verdict.json" shared/ skills/ templates/ \| wc -l` | **0**（实现后 MUST 为 **2**：owner 小节 + 驱动段） |
 | 镜像 / 副本基线 | `python3 scripts/python/sync-mirrors.py --check`；`python3 scripts/python/regen-command-copies.py --check` | 镜像 rc **0**（`ok shared/ == .specify/shared/ (134 files, byte-identical)`，全部对逐字节一致）；副本 rc **0**（`OK: all per-tool command copies match the source templates.`） |
 | 基准提交存在 | `git rev-parse 6a8757bea6fc619dc914fc9fcb9267b554b23198` | `6a8757bea6fc619dc914fc9fcb9267b554b23198` |
 | 复用夹具存在 | `ls tests/fixtures/acceptance-hardening/positive tests/fixtures/acceptance-hardening/smoke-mutation` | 两目录均在 |
-| 生成期变更区间 | `git diff --name-only 6a8757bea6fc619dc914fc9fcb9267b554b23198..HEAD \| wc -l` | **30** 个 tracked 路径：28 个落在声明扇出类内 + `.specify/exec-quant/records/` 2 个（见 § Surfaced Anomalies） |
+| 生成期变更区间 | `git diff --name-only 6a8757bea6fc619dc914fc9fcb9267b554b23198..HEAD \| wc -l` | **30** 个 tracked 路径：28 个落在显式成员类内 + `.specify/exec-quant/records/` 2 个（属声明驱动的阶段记账类，见 § Surfaced Anomalies 第 1 条的关闭记录） |
 | 测试入口与解释器 | 见 § Environment Prerequisites | default ladder rc **1**（无 pytest 解释器）；pinned `SPECKIT_PYTHON=/usr/local/bin/python3` rc **0** |
 
 ## Surfaced Anomalies（fast-fail 披露）
 
-1. **声明扇出的阶段记账类枚举不全（已披露；处置 = 按类 owner 实现 + 向 plan/implement 读者点名，不改 plan-owned 文本）**：C-204 / `data-model.md` E-7 的阶段记账类枚举了五个目录（`session`、`feedback`、`retention`、`state`、`knowledge`），但强制 Wrap-up 还写 `.specify/exec-quant/records/`（生成期实测：base..HEAD 区间内 2 个该类文件，见 § Measured Premises 末行）。该类在合同中被标注为「104 先例的 process-evidence 类」，且 `research.md` D-6 明确沿用 104 守卫形态——其豁免集从 `shared/declarations/facts/runtime-store-layout.yaml` 读取（`exec-quant` 是已声明 store）——故唯一与已记录意图一致的读法是「类 = 声明驱动的 process-evidence 类，五个名字是部分投影」。处置：T022 按类 owner 实现（store 前缀 + `.specify/state/`），不逐字复制五名枚举；本阶段不改 plan 拥有的合同 / 数据模型文本，此披露随 tasks 收据上交。
+1. **声明扇出的阶段记账类枚举不全（tasks 期披露；analyze 修复轮已关闭）**：C-204 / `data-model.md` E-7 的阶段记账类原枚举五个目录（`session`、`feedback`、`retention`、`state`、`knowledge`），漏掉强制 Wrap-up 还写的 `.specify/exec-quant/records/`（生成期实测：base..HEAD 区间内 2 个该类文件，见 § Measured Premises 末行）。该类在合同中被标注为「104 先例的 process-evidence 类」，且 `research.md` D-6 明确沿用 104 守卫形态——其豁免集从 `shared/declarations/facts/runtime-store-layout.yaml` 读取（`exec-quant` 是已声明 store）——故唯一与已记录意图一致的读法是「类 = 声明驱动的 process-evidence 类，五个名字是部分投影」。**关闭形态（analyze 修复轮）**：C-204 的记账类改为声明驱动（`runtime-store-layout.yaml` 的 store 根集 + `.specify/state/`，派生成员含 `.specify/exec-quant/records/`，不逐字枚举），C-205 增加声明集与机械推导集的等式守卫，SC-005 改为引用 plan 声明类别；T022 按声明驱动类实现并记录派生等式读数。
 2. **EP-007 前置被证伪（plan 期已披露，本阶段承襲）**：closure 判定面既有 **16** 个失败名（7 个 stale audit-fixture registry 路径 + 9 个 host-dependent loop-state start-token 夹具），RS-001 的「既有契约测试现存且通过（实测）」在本机不成立。判据取 SC-003 自带的冻结基线 + 名称级比较（EP-007 fallback）；T004 在 implement 起点重冻基线，T019 做名称级比较，T020 在 `verification.md` 具名披露。修复既有漂移超出 FR-006 / SC-005 范围。
 3. 除上述两条外，未发现证伪任何已记录前提的异常。
 
@@ -137,7 +140,7 @@
 - [ ] T001 Create the runtime-evidence landing directory `.specify/specs/115-closure-hard-gate/notes/` with the three note files `notes/red-first-evidence.md`, `notes/quickstart-run.md` and `notes/pre-change-measurements.md`, each carrying its scope header and the capture rule (command, real output, exit status and ISO date per row); the failing-test baseline name list is not duplicated here — its path, capture flag and comparison form are owned by `skills/internal/implement-feature/SKILL.md` § **Test runs**.
 - [ ] T002 [P] [blockedBy: T001] Capture the pre-change measurements in `notes/pre-change-measurements.md`: engine and sentinel SHA-256 values from `sha256sum` over `scripts/python/closure-acceptance-check.py` and `shared/declarations/facts/driver-completion-sentinels.yaml`; the mirror `--check` and per-tool copies `--check` baseline readings; the fixed-name census over `shared/`, `skills/` and `templates/` (0 sites before this feature); the verbatim four-conditions block and four-transitions table from the owner page; the FR / SC / clause counts with their re-derivation commands; and the `6a8757bea6fc619dc914fc9fcb9267b554b23198` base-commit existence check.
 - [ ] T003 [P] [blockedBy: T001] Freeze the clause/FR coverage baseline: `python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/115-closure-hard-gate --freeze > .specify/specs/115-closure-hard-gate/coverage-baseline.txt` (the engine never writes; the freeze document excludes this spec so its own items stay claimable), then record the command and capture date in the file's header comment.
-- [ ] T004 [P] [blockedBy: T001] Capture the SC-003 module-set failed-name baseline at implement entry into the C-202-declared path `test-evidence/suite-baseline-names.txt`, using the capture and comparison forms owned by `skills/internal/implement-feature/SKILL.md` § **Test runs** (not restated here); the module set is the six modules named in the command recorded at the head of `test-evidence/plan-baseline-closure-run.txt`, and the plan-stage reference reading (16 failed / 138 passed) lives in that transcript.
+- [ ] T004 [P] [blockedBy: T001] Capture the SC-003 module-set failed-name baseline at implement entry into the C-202-declared path `test-evidence/suite-baseline-names.txt`, using the capture and comparison forms owned by `skills/internal/implement-feature/SKILL.md` § **Test runs** (not restated here); the module set is C-202's six-module set (including `test_acceptance_schema_ownership.py`), as run in the command recorded at the head of `test-evidence/plan-baseline-closure-run.txt`; the plan-stage reference reading (16 failed / 138 passed) lives in that transcript.
 
 **Checkpoint**: 三个笔记文件、覆盖基线与 SC-003 基线在实现前冻结；此后任何读数变化都相对它们判定。
 
@@ -160,14 +163,14 @@
 
 **Goal**: owner 页携带记录式硬门的执行侧义务（C-101 / C-102 四要素），镜像同步，并以守卫组与三态夹具读数 attest。
 
-**Independent Test**: `tests/contract/test_closure_hard_gate.py` 的 owner + execution-side 组全绿；S-1…S-3 三态读数（accept 载荷在场 / block 不闭合且载荷带理由 / 退出码 2 无载荷）记录在 `notes/quickstart-run.md`。
+**Independent Test**: `tests/contract/test_closure_hard_gate.py` 的 owner 组与 execution-side 组除 `test_payload_fixed_name_at_declared_sites`（固定名双落点断言，属 C-110、绿点 T017——其第二落点由 US2 的 T011 提供）外全绿；S-1…S-3 读数（accept 载荷在场 / block 不闭合且载荷带理由 / 退出码 2 无载荷且旧载荷不被读作本次读数）记录在 `notes/quickstart-run.md`。
 
 ### Implementation for User Story 1
 
 - [ ] T007 [US1] Author the `### The record-based hard gate at implement close-out` subsection in `shared/workflow/acceptance-hardening.md` § Feature Status, inserted after the four `Blocked` transitions table and before `### Never regress`; prose bullets only (no table); carrying the four elements of C-101 — the judgement runs on the exact tree being closed before the flip and the completion signal; the complete payload goes through the engine-declared `--json-out` to the fixed file `closure-verdict.json` in the stage evidence directory the dispatching skeleton declares (`EVIDENCE_DIR`); a `block` verdict forbids writing `Implemented` on either carrier and forbids the completion signal; exit code 2 is an input defect, repaired and re-run, never read as `accept` — plus the non-claim sentence (reading/evidence obligation, not a fifth condition, second verdict, new status value or second counter); the four conditions and four transitions text stays byte-identical (C-101, C-102).
 - [ ] T008 [US1] [blockedBy: T007] Sync and verify the owner-page mirror pair: `python3 scripts/python/sync-mirrors.py` (write mode) then `--check`; `cmp` `shared/workflow/acceptance-hardening.md` with `.specify/shared/workflow/acceptance-hardening.md`; append both readings to `test-evidence/mirror-parity.txt` and confirm no NEW drift against `notes/pre-change-measurements.md` (Mirror Obligations row 1).
-- [ ] T009 [US1] [blockedBy: T007,T008] Run the owner and execution-side guard tests through the single test entry (see § Environment Prerequisites) — `test_owner_subsection_present_with_four_elements`, `test_owner_four_conditions_and_transitions_untouched`, `test_owner_states_not_a_fifth_condition`, `test_execution_side_obligations_present`, `test_payload_fixed_name_at_declared_sites`, `test_block_forbids_flip_and_signal_clause` — against `tests/contract/test_closure_hard_gate.py` and record the green readings in `notes/red-first-evidence.md` [green: contracts/hard-gate-obligations.contract.md#C-101] [green: contracts/hard-gate-obligations.contract.md#C-102] [green: contracts/hard-gate-obligations.contract.md#C-103] [green: contracts/hard-gate-obligations.contract.md#C-104] [green: contracts/hard-gate-obligations.contract.md#C-105] [green: contracts/hard-gate-obligations.contract.md#C-106]
-- [ ] T010 [P] [US1] [blockedBy: T007] Execute quickstart S-1…S-3 — the accept fixture `tests/fixtures/acceptance-hardening/positive` and the block fixture `tests/fixtures/acceptance-hardening/smoke-mutation` through `python3 scripts/python/closure-acceptance-check.py` with `--json-out` payloads kept at `test-evidence/smoke-closure-verdict.json` (accept) and `test-evidence/smoke-closure-verdict-block.json` (block), plus an empty spec directory under the sanctioned `.specify/.tmp/implement-115-quickstart/` for the exit-2 input-defect reading — record the verbatim transcripts (exit 0 / exit 1 with the emitted reason / exit 2 writing no payload) and the teardown in `notes/quickstart-run.md` (SC-001's source reading; S-4 and S-6 are pinned by the guard tests).
+- [ ] T009 [US1] [blockedBy: T007,T008] Run the owner and execution-side guard tests through the single test entry (see § Environment Prerequisites) — `test_owner_subsection_present_with_four_elements`, `test_owner_four_conditions_and_transitions_untouched`, `test_owner_states_not_a_fifth_condition`, `test_execution_side_obligations_present`, `test_block_forbids_flip_and_signal_clause` — against `tests/contract/test_closure_hard_gate.py` and record the green readings in `notes/red-first-evidence.md` [green: contracts/hard-gate-obligations.contract.md#C-101] [green: contracts/hard-gate-obligations.contract.md#C-102] [green: contracts/hard-gate-obligations.contract.md#C-103] [green: contracts/hard-gate-obligations.contract.md#C-104] [green: contracts/hard-gate-obligations.contract.md#C-105] [green: contracts/hard-gate-obligations.contract.md#C-106]
+- [ ] T010 [P] [US1] [blockedBy: T007] Execute quickstart S-1…S-3 — the accept fixture `tests/fixtures/acceptance-hardening/positive` and the block fixture `tests/fixtures/acceptance-hardening/smoke-mutation` through `python3 scripts/python/closure-acceptance-check.py` with `--json-out` payloads kept at `test-evidence/smoke-closure-verdict.json` (accept) and `test-evidence/smoke-closure-verdict-block.json` (block), plus an empty spec directory under the sanctioned `.specify/.tmp/implement-115-quickstart/` for the exit-2 input-defect reading — record the verbatim transcripts (exit 0 / exit 1 with the emitted reason / exit 2 writing no payload and leaving any pre-existing fixed file unread) and the teardown in `notes/quickstart-run.md` (SC-001's accept/block source readings; S-3 is recorded as the C-105 input-defect evidence, not an SC-001 fixture class — the no-record class is pinned by T009's C-104 clause guard; S-4 and S-6 are pinned by the guard tests).
 
 **Checkpoint**: owner 页义务 + 执行侧守卫全绿；三态夹具读数在场。
 
@@ -200,7 +203,7 @@
 - [ ] T014 [P] [US3] [blockedBy: T007] Add exactly one pointer line to `templates/commands/implement.md` § Feature Integration naming the owner `shared/workflow/acceptance-hardening.md` § Feature Status § `The record-based hard gate at implement close-out` — no condition table, no reason set, no threshold, no exit-code value, and not the fixed payload file name (C-109, C-110).
 - [ ] T015 [P] [US3] [blockedBy: T007] Add exactly one pointer line to `skills/internal/implement-feature/SKILL.md` in the Step 9 closure paragraph naming the owner `shared/workflow/acceptance-hardening.md` § Feature Status § `The record-based hard gate at implement close-out` — same no-restatement and no-fixed-name constraints (C-109, C-110).
 - [ ] T016 [US3] [blockedBy: T014,T015] Regenerate the per-tool command copies in place with `python3 scripts/python/regen-command-copies.py` and verify with `--check`; confirm each of the four copies carries the pointer line — `.claude/commands/speckit.implement.md`, `.github/prompts/speckit.implement.prompt.md`, `.qoder/commands/speckit.implement.md`, `.opencode/command/speckit.implement.md`; sync the `skills/internal/implement-feature/SKILL.md` mirror with `python3 scripts/python/sync-mirrors.py` and `cmp` `.specify/skills/internal/implement-feature/SKILL.md` against its source; append the readings to `test-evidence/mirror-parity.txt` and confirm no NEW drift.
-- [ ] T017 [US3] [blockedBy: T011,T016] Run the pointer and single-definition guard tests through the single test entry (see § Environment Prerequisites) — `test_pointer_lines_reach_owner_anchor`, `test_fixed_name_site_census`, `test_single_definition_scan` — against `tests/contract/test_closure_hard_gate.py` and record the hit-path counts and green readings in `notes/red-first-evidence.md` [green: contracts/hard-gate-obligations.contract.md#C-109] [green: contracts/hard-gate-obligations.contract.md#C-110] [green: contracts/stability-boundary.contract.md#C-203]
+- [ ] T017 [US3] [blockedBy: T011,T016] Run the pointer, fixed-name and single-definition guard tests through the single test entry (see § Environment Prerequisites) — `test_pointer_lines_reach_owner_anchor`, `test_fixed_name_site_census`, `test_payload_fixed_name_at_declared_sites`（固定名双落点断言，须待 T011 驱动段在场）, `test_single_definition_scan` — against `tests/contract/test_closure_hard_gate.py` and record the hit-path counts and green readings in `notes/red-first-evidence.md` [green: contracts/hard-gate-obligations.contract.md#C-109] [green: contracts/hard-gate-obligations.contract.md#C-110] [green: contracts/stability-boundary.contract.md#C-203]
 - [ ] T018 [US3] [blockedBy: T017] Run the zero-change guard tests through the single test entry (see § Environment Prerequisites) — `test_engine_and_sentinel_byte_identity`, `test_owner_four_conditions_and_transitions_untouched`, `test_zero_change_boundary_names` — against `tests/contract/test_closure_hard_gate.py` and record the readings in `notes/red-first-evidence.md` [green: contracts/hard-gate-obligations.contract.md#C-111]
 
 **Checkpoint**: 单一定义扫描与指针可解析全绿；判定面字节不变。
@@ -212,11 +215,11 @@
 **Purpose**: 基线比较、verification 产物、扇出包含性与本特性自身的收尾读数。
 
 - [ ] T019 [blockedBy: T018] Run the SC-003 module set through the single test entry (see § Environment Prerequisites) — the six modules named in the command recorded at the head of `test-evidence/plan-baseline-closure-run.txt` — with the name capture and name-level comparison forms owned by `skills/internal/implement-feature/SKILL.md` § **Test runs**, compared against `test-evidence/suite-baseline-names.txt`; record the reading, the pre-existing failed names and both cause classes in `test-evidence/suite-comparison.txt` [green: contracts/stability-boundary.contract.md#C-202]
-- [ ] T020 [blockedBy: T019] Write `.specify/specs/115-closure-hard-gate/verification.md`: `SC-001`…`SC-005` status rows with evidence pointers (vocabulary owned by `.specify/templates/verification-log-template.md`; pointers to `notes/quickstart-run.md`, `notes/red-first-evidence.md`, `test-evidence/suite-comparison.txt`); the smoke record (`smoke_command=` the S-1 accept invocation from `notes/quickstart-run.md`, `smoke_exit_code=0`, `smoke_evidence_path=test-evidence/smoke-closure-verdict.json`); the frozen-baseline disclosure (path, pre-existing failed names, both cause classes — EP-007 fallback); `HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198`; and the `EVIDENCE_DIR` pointer.
+- [ ] T020 [blockedBy: T019] Write `.specify/specs/115-closure-hard-gate/verification.md`: `SC-001`…`SC-006` status rows with evidence pointers (vocabulary owned by `.specify/templates/verification-log-template.md`; pointers to `notes/quickstart-run.md`, `notes/red-first-evidence.md`, `test-evidence/suite-comparison.txt`); the smoke record (`smoke_command=` the S-1 accept invocation from `notes/quickstart-run.md`, `smoke_exit_code=0`, `smoke_evidence_path=test-evidence/smoke-closure-verdict.json`); the frozen-baseline disclosure (path, pre-existing failed names, both cause classes — EP-007 fallback); `HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198`（本特性 clarify 收尾提交）; and the `EVIDENCE_DIR` pointer.
 - [ ] T021 [blockedBy: T020] Record `HARD_GATE_END_SHA`: after the final implementation commit lands (all content edits and `verification.md` committed), read `git rev-parse HEAD` and write the 40-hex value into the `HARD_GATE_END_SHA=` row of `.specify/specs/115-closure-hard-gate/verification.md`, then commit that single record line — the record commit falls outside the judged `base..end` range (C-204).
-- [ ] T022 [blockedBy: T021] Run the declared fan-out containment guard and the in-set structural invariants through the single test entry (see § Environment Prerequisites) — the stage-accounting class is implemented as its 104 precedent does, reading the store prefixes from `shared/declarations/facts/runtime-store-layout.yaml` (read-only) plus `.specify/state/`, so mandatory wrap-up records including `.specify/exec-quant/records/` are exempt (see § Surfaced Anomalies) — and record the judged entry count, the declared set size and the green reading in `test-evidence/fanout-guard-run.txt` [green: contracts/stability-boundary.contract.md#C-204] [green: contracts/stability-boundary.contract.md#C-205]
+- [ ] T022 [blockedBy: T021] Run the declared fan-out containment guard and the in-set structural invariants through the single test entry (see § Environment Prerequisites) — the stage-accounting class is the declaration-driven class of C-204/C-205 (store roots read from `shared/declarations/facts/runtime-store-layout.yaml`, read-only, plus `.specify/state/`), so mandatory wrap-up records including `.specify/exec-quant/records/` are members — and record the judged entry count, the derived set sizes (mirrors / copies / accounting), the declaration-equals-derivation readings and the green reading in `test-evidence/fanout-guard-run.txt` [green: contracts/stability-boundary.contract.md#C-204] [green: contracts/stability-boundary.contract.md#C-205]
 - [ ] T023 [blockedBy: T022] Run the full guard module — all 16 tests — through the single test entry (see § Environment Prerequisites) against `tests/contract/test_closure_hard_gate.py` and record the transcript in `test-evidence/guard-full-run.txt` [green: contracts/hard-gate-obligations.contract.md#C-112] [green: contracts/stability-boundary.contract.md#C-207] [green: contracts/stability-boundary.contract.md#C-208]
-- [ ] T024 [blockedBy: T023] Dogfood the new gate at this feature's own close-out: run `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/115-closure-hard-gate --json-out .specify/specs/115-closure-hard-gate/test-evidence/closure-verdict.json` on the exact tree being closed; proceed to the carrier flip and `IMPLEMENT-DONE` only on `verdict: accept`; on `block`, return an `ANOMALY:` line naming the payload pointer and the emitted reasons, write `Implemented` on neither carrier and emit no sentinel; name the payload path and verdict in the stage return (FR-001).
+- [ ] T024 [blockedBy: T023] Dogfood the new gate at this feature's own close-out: run `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/115-closure-hard-gate --json-out .specify/specs/115-closure-hard-gate/test-evidence/closure-verdict.json` on the exact tree being closed; proceed to the carrier flip and `IMPLEMENT-DONE` only on `verdict: accept`; on `block`, return an `ANOMALY:` line naming the payload pointer and the emitted reasons, write `Implemented` on neither carrier and emit no sentinel; name the payload path and verdict in the stage return (FR-001). Record the closure-use reading row (verdict, payload pointer, exit code) in `test-evidence/stage-evidence-index.md` (A-03 path); earlier block conclusions, if any, stay there too.
 
 ---
 

@@ -144,14 +144,14 @@ python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/<ke
 #     --waive CODE:TARGET (one flag per recorded entry)
 ```
 
-Premises (not runnable at plan time — no implement close-out exists yet): a payload at `$EVIDENCE_DIR/closure-verdict.json` written by the execution side; a commit representing the implement close-out tree; the recorded `waived` set; the unchanged engine (C-201).
-Pinned by: `tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present` — asserts the driver paragraph carries the five procedural elements (payload read, verdict check, independent re-run, waiver reproduction, verdict-only comparison) and the owner pointer (C-107/C-112).
+Premises (not runnable at plan time — no implement close-out exists yet): a payload at `$EVIDENCE_DIR/closure-verdict.json` written by the execution side; a commit representing the implement close-out tree; the recorded `waived` set; the unchanged engine (C-201). `EVIDENCE_DIR` = `<spec-dir>/test-evidence` (driver skeleton definition: `stage-prompts.md:20`). The re-run's capture channel is a distinct path (`$EVIDENCE_DIR/u4-rerun.json` below) or stdout — never the fixed payload file (C-107 element 3).
+Pinned by: `tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present` — asserts the driver paragraph carries the C-107 elements (1)–(5): payload read (missing / empty / unparsable), verdict check, independent re-run with waiver reproduction, verdict-only comparison, and the U4 reading record — plus the owner pointer (C-107/C-112).
 
 Reading: either reading missing, empty, unparsable, non-`accept`, or the two verdicts disagreeing ⇒ stage incomplete, named, next stage not dispatched (C-108).
 
 ## S-5 — Stability checks: mirrors and per-tool copies (route a: executed baseline)
 
-Premises: clean tree at the requirements close-out commit `6a8757bea6fc619dc914fc9fcb9267b554b23198`; after the source edits these are re-run and judged as **no NEW drift** against this baseline (`plan.md` § Mirror Obligations).
+Premises: clean tree at the clarify close-out commit `6a8757bea6fc619dc914fc9fcb9267b554b23198`; after the source edits these are re-run and judged as **no NEW drift** against this baseline (`plan.md` § Mirror Obligations).
 
 ```bash
 python3 scripts/python/sync-mirrors.py --check
@@ -194,7 +194,7 @@ Reading: after the edits, `--check` is expected to stay exit 0 once `sync-mirror
 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py -q
 ```
 
-Premises (not runnable at plan time — the guard module does not exist yet): `verification.md` carries `HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198` (requirements close-out) and `HARD_GATE_END_SHA=<implement close-out>`; the declared fan-out set is the C-204 table.
+Premises (not runnable at plan time — the guard module does not exist yet): `verification.md` carries `HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198` (clarify close-out) and `HARD_GATE_END_SHA=<implement close-out>`; the declared fan-out classes are C-204's (with the derivation equality of C-205).
 Pinned by: `tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment` — reads both SHA rows, computes `git diff --name-status <base>..<end>`, and fails loudly if either row is missing (never degrades to the live worktree).
 
 Reading: a path outside the declared classes (first of all the engine script, the sentinel declaration, or any existing test/fixture) fails the guard; a clean run prints the judged entry count and the declared set size.

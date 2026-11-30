@@ -35,7 +35,7 @@
 | FR-001 | C-103, C-104, C-105, C-106 (payload location C-110) | `test_execution_side_obligations_present`, `test_block_forbids_flip_and_signal_clause`, `test_payload_fixed_name_at_declared_sites` |
 | FR-002 | C-101, C-102 | `test_owner_subsection_present_with_four_elements`, `test_owner_four_conditions_and_transitions_untouched`, `test_owner_states_not_a_fifth_condition` |
 | FR-003 | C-107, C-108, C-112 | `test_u4_additive_readings_present`, `test_u4_failure_modes_named`, `test_waiver_reproduction_clause` |
-| FR-004 | C-109, C-110, C-203 | `test_pointer_lines_reach_owner_anchor`, `test_fixed_name_site_census`, `test_single_definition_scan` |
+| FR-004 | C-109, C-110, C-203 | `test_pointer_lines_reach_owner_anchor`, `test_fixed_name_site_census`, `test_payload_fixed_name_at_declared_sites`, `test_single_definition_scan` |
 | FR-005 | C-201…C-208 | `test_engine_and_sentinel_byte_identity`, `test_declared_fanout_containment`, `test_in_set_structural_invariants`, plus the red leg record |
 | FR-006 | C-111, C-201, C-204, C-208 | `test_engine_and_sentinel_byte_identity`, `test_zero_change_boundary_names`, `test_declared_fanout_containment` |
 
@@ -43,10 +43,11 @@
 
 | SC | Criterion (from requirements) | Plan/implement evidence source |
 |---|---|---|
-| SC-001 | Record-based run present; missing / `block` / earlier-tree payloads produce no flip and no signal | Quickstart S-1…S-3 (executed readings) + `verification.md` status row; the guard pins the owner clause (C-101/C-103/C-104/C-106) |
-| SC-002 | U4 rejections on four fixtures; `accept` passes with the reading recorded | C-107/C-108 clause pins + driver U4 procedure (S-4); `verification.md` status row |
-| SC-003 | Zero-change: engine + sentinel byte-identical; four conditions / four transitions, exit codes and reason set, and the Acceptance Reality Check's existing contract tests green-or-name-level-baseline (EP-007 fallback) | C-201 SHA pins; C-202 name-level comparison over the five modules (ARC's composition guard is `test_acceptance_review_composition.py`) vs `EVIDENCE_DIR/suite-baseline-names.txt`, path in `verification.md` |
+| SC-001 | Record-based run present; no-record (text-only) and `block` fixtures produce no flip and no signal; earlier-tree payloads are detected by the SC-002 verdict comparison (no separate fixture) | Quickstart S-1/S-2 (executed accept/block readings; S-3 is the C-105 input-defect reading) + the C-104 clause pin + `verification.md` status row |
+| SC-002 | U4 rejection branches named in the driver paragraph — missing/empty/unparsable payload, non-`accept` payload, non-`accept` re-run, verdict mismatch, unreproducible waiver — with the accept release path and the reading-record duty; measured as text conformance, not behavioral fixtures | C-107/C-108/C-112 clause pins (`test_u4_*`); S-4 enumeration; `verification.md` status row |
+| SC-003 | Zero-change: engine + sentinel byte-identical; four conditions / four transitions, exit codes and reason set, and the Acceptance Reality Check's existing contract tests name-level compared against the frozen failed-name baseline (EP-007 fallback) | C-201 SHA pins; C-202 name-level comparison over the six-module set (ARC's composition guard is `test_acceptance_review_composition.py`; the owner-page schema guard is `test_acceptance_schema_ownership.py`) vs `EVIDENCE_DIR/suite-baseline-names.txt`, path in `verification.md` |
 | SC-004 | Single owner definition; pointers only | C-203 scan counts + `test_pointer_lines_reach_owner_anchor` |
-| SC-005 | Declared fan-out containment with structural invariants | C-204/C-205 guard over `HARD_GATE_BASE_SHA`/`HARD_GATE_END_SHA`; in-set invariants |
+| SC-005 | Declared fan-out containment with structural invariants; declaration-driven classes must equal their mechanical derivation | C-204/C-205 guard over `HARD_GATE_BASE_SHA`/`HARD_GATE_END_SHA`; in-set invariants; derivation equality |
+| SC-006 | Guard module present with the FR-005 group and the red-first record | `tests/contract/test_closure_hard_gate.py` + `notes/red-first-evidence.md` + `test-evidence/guard-full-run.txt` (C-206) |
 
 **Spec directory artifacts**: `plan.md`, `research.md`, `data-model.md`, `contracts/hard-gate-obligations.contract.md`, `contracts/stability-boundary.contract.md`, `quickstart.md`, `feature-ref.md`, `test-evidence/` (plan-stage readings), later `tasks.md` / `verification.md`.

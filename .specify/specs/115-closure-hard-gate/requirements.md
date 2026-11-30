@@ -36,7 +36,7 @@ Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段
 
 - **A-01 稳定优先的交付面**：本特性只新增读数与证据义务——两个框架源文档（判定义务 owner 与驱动 U4 读取面）及其 `.specify/` 镜像、为满足 FR-004 而落的消费面指针行（含其既有生成器副本）、新增契约测试；**不改任何脚本**（含判定引擎本体）、哨兵字面量与声明、退出码、状态机、watcher 判定、阶段序列、分解与快车道。
 - **A-02 执行侧与校验侧两个读数**：implement 执行侧在翻转与完成信号之前运行判定并持久化载荷；驱动 U4 读取记录载荷并在收尾提交的确切树上独立复跑。两个读数互不替代：执行侧记录让「没有运行就没有闭合」可判定，U4 复跑让「记录必须与确切树一致」可判定。
-- **A-03 载荷落点与形态**：落点为既有阶段证据目录 `EVIDENCE_DIR`（driver 骨架既有定义）下的固定文件 [[STR-004]]；内容为判定引擎以其声明的输出口 `--json-out` 写出的完整 JSON 载荷（含 `verdict`、`reasons`、`final_path`、`completion_conditions`、`waived` 等引擎字段，字段集归引擎与其 owner，本规格不复述）。不新增存储机制；修复后的重跑以固定文件承载**最后一次（闭合用）读数**，更早读数的结论在执行侧回传与阶段证据索引中留痕。
+- **A-03 载荷落点与形态**：落点为既有阶段证据目录 `EVIDENCE_DIR`（driver 骨架既有定义）下的固定文件 [[STR-004]]；内容为判定引擎以其声明的输出口 `--json-out` 写出的完整 JSON 载荷（含 `verdict`、`reasons`、`final_path`、`completion_conditions`、`waived` 等引擎字段，字段集归引擎与其 owner，本规格不复述）。不新增存储机制；修复后的重跑以固定文件承载**最后一次（闭合用）读数**，更早读数的结论在执行侧回传与阶段证据索引（`<spec-dir>/test-evidence/stage-evidence-index.md`，形态同 114 先例实例 `.specify/specs/114-driver-stability-hardening/test-evidence/stage-evidence-index.md`）中留痕。
 - **A-04 豁免复现**：判定引擎的 `--waive` 语义不变；若记录载荷的 `waived` 非空，U4 复跑 MUST 采用与载荷记录的相同豁免集（否则两个读数不可比）；`waived` 为空时复跑即无豁免调用。
 - **A-05 镜像与提交纪律**：框架源修改 MUST 同批同步 `.specify/` 镜像（既有 `scripts/python/sync-mirrors.py`，镜像逐字节一致）；提交按既有切片分组纪律，只含本特性产物。
 - **A-06 范围边界**：review 的 Acceptance Reality Check、seal 判定与 `Implemented → Ready for Review` 条件不在本特性；REC-114-02 / REC-114-03 / REC-114-04（red-run 证据、评审区间、收尾写集时序）也不在本特性。与既有 closure 判定冲突时以既有 owner 为准——本特性只增加读数与证据，不引入第二判据。
@@ -66,7 +66,7 @@ Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段
 
 **Why this priority**: Feature 114 的 U4 只读取了两载体状态而未读判定记录，`block` 的树因此通过了 U4；记录式硬门必须同时被独立校验读取。
 
-**Independent Test**: 四类夹具（无载荷 / 载荷 block / 复跑 block / 两读数 verdict 不一致）均被 implement U4 判未完成并点名；accept 夹具放行，且 U4 读数写入阶段状态。
+**Independent Test**: 驱动 U4 段为全部拒绝分支各写具名判定——载荷缺失、为空或不可解析；载荷非 `accept`；复跑非 `accept`；两读数 `verdict` 不一致；`waived` 无法复现——并写明放行条件与 U4 读数留痕义务；由 C-107/C-108/C-112 的契约测试在文本级钉住（本特性的可测形态为段落文本一致，不设行为夹具）。
 
 **Acceptance Scenarios**:
 
@@ -78,23 +78,23 @@ Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段
 
 ### User Story 3 - 单一所有者与零判定变更：既有 closure 判定不被改写 (Priority: P2)
 
-硬门义务只定义在判定状态机的 owner 页；驱动参考只携带 U4 读数程序并以路径加章节锚指向 owner；既有四条件、四转换、哨兵字面量、退出码与理由集、review 的 Acceptance Reality Check、seal 判定零变更，既有契约测试全绿。
+硬门义务只定义在判定状态机的 owner 页；驱动参考只携带 U4 读数程序并以路径加章节锚指向 owner；既有四条件、四转换、哨兵字面量、退出码与理由集、review 的 Acceptance Reality Check、seal 判定零变更，既有契约测试失败名零新增（相对冻结基线）。
 
 **Why this priority**: 稳定优先——114 已多轮固化的判定面不能被本特性改写；单一所有者是义务可维护、可复核的前提。
 
-**Independent Test**: 重复扫描（义务定义只出现一次）、字节比较（引擎与哨兵声明不变）、既有判定面契约测试经唯一入口运行全绿且失败名零新增。
+**Independent Test**: 重复扫描（义务定义只出现一次）、字节比较（引擎与哨兵声明不变）、既有判定面契约测试经唯一入口运行且失败名零新增（相对冻结基线）。
 
 **Acceptance Scenarios**:
 
 1. **Given** 本特性变更落地，**When** 扫描 owner 页与各消费面，**Then** 硬门义务的定义只在 `shared/workflow/acceptance-hardening.md` § Feature Status 出现一次，驱动参考只含 U4 读数程序与指针，implement 命令面只含指针。
-2. **Given** 既有判定面契约测试，**When** 经 `scripts/bash/run-tests.sh` 运行，**Then** 全绿且失败名零新增；判定引擎与哨兵声明的文件字节与基线一致。
+2. **Given** 既有判定面契约测试，**When** 经 `scripts/bash/run-tests.sh` 运行，**Then** 失败名零新增（相对冻结基线；既有失败名与成因具名披露），判定引擎与哨兵声明的文件字节与基线一致。
 
 ---
 
 ### Edge Cases
 
-- **判定引擎退出码 2**（输入缺失或不可解析）：这是产物或调用的输入缺陷，**从不是** `accept`；修复后重跑；无法修复时以异常行回传载荷/错误指针，不翻转、不发完成信号。退出码语义仍归既有 owner。
-- **载荷陈旧**（取自更早的树）：U4 在收尾提交上复跑，以复跑读数裁决；若复跑与载荷 verdict 不一致即判未完成。
+- **判定引擎退出码 2**（输入缺失或不可解析）：这是产物或调用的输入缺陷，**从不是** `accept`；修复后重跑；无法修复时以异常行回传载荷/错误指针，不翻转、不发完成信号。该分支不写载荷，目标固定文件若已有旧载荷，该旧载荷不得被读作本次读数。退出码语义仍归既有 owner。
+- **载荷陈旧**（取自更早的树）：U4 在收尾提交上复跑，以复跑读数裁决；若复跑与载荷 verdict 不一致即判未完成。SC-001 不为该类设独立夹具；检测即本行与 SC-002 的 verdict 不一致判据。
 - **载荷 `claimed_status` 差异**：执行侧读数发生在翻转前（`Planned`），U4 读数发生在收尾提交（`Implemented`）——这是预期差异，不构成不一致；比较只在 verdict 上进行。
 - **`waived` 非空**：U4 按 A-04 复现相同豁免集；无法复现时两读数不可比，判未完成并点名。
 - **收尾按既有行为落 `Blocked`**：`Planned → Blocked` 是既有允许转换，本特性不改；但该路径仍不得发出完成信号。
@@ -106,7 +106,7 @@ Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段
 
 ### Functional Requirements
 
-- **FR-001**: implement 阶段的收尾 MUST 在写入 `Implemented`（两状态载体）与发出完成信号 [[STR-001]] 之前，对**将被闭合的确切树**运行 closure 判定引擎，并以引擎声明的 `--json-out` 输出口把完整载荷写入阶段证据目录的固定文件 [[STR-004]]；执行侧回传 MUST 点名载荷路径与 `verdict`。确切树 = 全部 implement 产物定稿、两载体尚未写入 `Implemented` 的候选收尾树；更早的读数不构成对该树的测量。载荷 `verdict` 为 [[STR-003]] 时，MUST NOT 在任一载体写入 `Implemented`、MUST NOT 发出 [[STR-001]]，MUST 以显式异常行回传载荷指针与理由。退出码 2 MUST 按输入缺陷修复后重跑，MUST NOT 读作 [[STR-002]]。
+- **FR-001**: implement 阶段的收尾 MUST 在写入 `Implemented`（两状态载体）与发出完成信号 [[STR-001]] 之前，对**将被闭合的确切树**运行 closure 判定引擎，并以引擎声明的 `--json-out` 输出口把完整载荷写入阶段证据目录的固定文件 [[STR-004]]；执行侧回传 MUST 点名载荷路径与 `verdict`。确切树 = 全部 implement 产物定稿、两载体尚未写入 `Implemented` 的候选收尾树；更早的读数不构成对该树的测量。载荷 `verdict` 为 [[STR-003]] 时，MUST NOT 在任一载体写入 `Implemented`、MUST NOT 发出 [[STR-001]]，MUST 以显式异常行回传载荷指针与理由。退出码 2 MUST 按输入缺陷修复后重跑，MUST NOT 读作 [[STR-002]]；退出码 2 的尝试不写载荷，目标固定文件若已有旧载荷，该旧载荷 MUST NOT 被读作本次收尾的读数。
 - **FR-002**: `shared/workflow/acceptance-hardening.md` § Feature Status MUST 成为该硬门义务的唯一 owner：写明「记录式运行 + 载荷持久化 + `block` 禁止翻转与完成信号 + 退出码 2 是输入缺陷」的硬门读数，并保持既有结构不变——`Planned → Implemented` 四条件与四条 `Blocked` 转换 MUST NOT 增删或改写；verdict 所有权、理由集与退出码 MUST NOT 变化；MUST NOT 新增状态值、转换、第五条件或第二计数器。该硬门是既有确定性判定的**读数与证据义务**，不是第二判据。
 - **FR-003**: `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification MUST 增加 implement 的 U4 增补读数：读取 [[STR-004]] 载荷（缺失、为空或不可解析即判未完成并具名）；载荷 `verdict` 为 [[STR-003]] 或非 [[STR-002]] 即判未完成并点名理由；并在 implement 收尾提交的确切树上独立复跑同一判定引擎（载荷 `waived` 非空时按 A-04 复现同一豁免集），复跑 `verdict` 为 [[STR-003]] 或非 [[STR-002]] 即判未完成。两读数只在 verdict 上要求一致；任一不成立即判阶段未完成、下一阶段不派发。U4 读数（命令、退出码、verdict、载荷指针）MUST 按既有阶段状态记录约定留痕。
 - **FR-004**: 新增义务的定义 MUST 只出现在 owner 页（FR-002）；驱动参考（FR-003）只携带 U4 读数程序并以路径 + 章节锚指向 owner；implement 命令/技能等既有闭合消费面 MUST 以指针抵达（可新增一行指针，MUST NOT 复述条件表、理由集、阈值或退出码取值）。
@@ -123,7 +123,7 @@ Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段
 
 | ID | Capability | Form | Owner | Pin | Contract | Joint acceptance | FR | Premises |
 |----|------------|------|-------|-----|----------|------------------|----|----------|
-| RS-001 | Closure 判定引擎与其 `--json-out` 载荷输出口 | signed-contract | 既有框架判定面（Feature 081 交付，本特性只消费、不改） | 既有契约测试 `tests/contract/test_closure_acceptance_check.py` 现存且通过（实测） | `.specify/scripts/python/closure-acceptance-check.py` | 新增契约测试 + 既有判定契约测试经 `scripts/bash/run-tests.sh` 通过 | FR-001, FR-003, FR-006 | 引擎调用面（`--spec-dir` / `--json-out` / 退出码）与既有契约一致，无新增调用形态 |
+| RS-001 | Closure 判定引擎与其 `--json-out` 载荷输出口 | signed-contract | 既有框架判定面（Feature 081 交付，本特性只消费、不改） | 既有契约测试 `tests/contract/test_closure_acceptance_check.py` 现存；判据为冻结失败名基线 + 名称级比较、失败名零新增（EP-007 fallback；本机既有失败名与成因在 `verification.md` 具名披露） | `.specify/scripts/python/closure-acceptance-check.py` | 新增契约测试 + 既有判定契约测试经 `scripts/bash/run-tests.sh` 运行、失败名零新增 | FR-001, FR-003, FR-006 | 引擎调用面（`--spec-dir` / `--json-out` / 退出码）与既有契约一致，无新增调用形态 |
 | RS-002 | CPython `>=3.8` 标准库（契约测试与引擎运行） | signed-contract | CPython 上游（本仓只消费） | `pyproject.toml` 既有 `requires-python`；零新增依赖 | `pyproject.toml` | 新增契约测试经唯一入口通过 | FR-003, FR-005 | 无新增依赖 |
 | RS-003 | `pytest` 运行器（唯一入口 `scripts/bash/run-tests.sh`） | signed-contract | pytest 上游（本仓只消费） | 既有声明；零新增依赖 | `scripts/bash/run-tests.sh` | 新增与既有判定面测试经该入口运行，失败名零新增 | FR-005, FR-006 | 入口不变 |
 | RS-004 | POSIX `bash`（驱动 U4 读数与阶段派发环境） | signed-contract | bash 上游 / 运行环境（本仓只消费） | 不新增版本下限 | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | 驱动以既有 runner 运行，U4 复跑命令与载荷指针留痕 | FR-003 | 既有脚本，无新依赖 |
@@ -132,19 +132,21 @@ Feature 114 的评审记录了一个**框架级复发缺口**：implement 阶段
 
 ### Measurable Outcomes
 
-- **SC-001**: 记录式运行在场：任一 implement 收尾若发出完成信号或写入 `Implemented`，阶段证据中 MUST 存在对同一确切树的载荷 [[STR-004]] 且 `verdict` 为 [[STR-002]]；缺记录、载荷 [[STR-003]]、或载荷取自更早的树三类夹具均不得产生翻转或完成信号。 — **Path**: final
-- **SC-002**: U4 拒绝力：无载荷、载荷 [[STR-003]]、复跑 [[STR-003]]、两读数 verdict 不一致四类夹具均被 implement U4 判未完成并点名；[[STR-002]] 夹具放行且 U4 读数留痕。 — **Path**: final
-- **SC-003**: 既有判定零变更：判定引擎脚本与哨兵声明文件相对基线逐字节一致；四条件与四转换、退出码与理由集、Acceptance Reality Check 的既有契约测试全绿且失败名零新增（基线参照物：冻结的失败名基线文件，路径记录于 `verification.md`）。 — **Path**: supporting
+- **SC-001**: 记录式运行在场：任一 implement 收尾若发出完成信号或写入 `Implemented`，阶段证据中 MUST 存在对同一确切树的载荷 [[STR-004]] 且 `verdict` 为 [[STR-002]]；无记录（只有文字声称而阶段证据无载荷文件）与载荷 [[STR-003]] 两类负面夹具均不得产生翻转或完成信号。取自更早树的载荷不设独立夹具——其检测归 SC-002 的两读数 `verdict` 一致性判据（§ Edge Cases「载荷陈旧」行）。 — **Path**: final
+- **SC-002**: U4 拒绝面文本一致：驱动 U4 段 MUST 为全部拒绝分支各写具名判定——载荷缺失、为空或不可解析；载荷非 [[STR-002]]（含 [[STR-003]]）；复跑非 [[STR-002]]（含 [[STR-003]]）；两读数 `verdict` 不一致；`waived` 无法复现——且放行条件（两读数均为 [[STR-002]]）与 U4 读数留痕义务同时在场；判据由契约测试对段落文本作确定性断言（C-107/C-108/C-112），不依赖行为夹具。 — **Path**: final
+- **SC-003**: 既有判定零变更：判定引擎脚本与哨兵声明文件相对基线逐字节一致；四条件与四转换、退出码与理由集、Acceptance Reality Check 的既有契约测试以冻结失败名基线做名称级比较、失败名零新增（基线参照物：冻结的失败名基线文件，路径记录于 `verification.md`；不要求绝对全绿——既有失败名与成因在 `verification.md` 具名披露，EP-007 fallback）。 — **Path**: supporting
 - **SC-004**: 单一所有者：硬门义务的定义在 owner 页出现一次；驱动参考与 implement 消费面只含指针（契约测试断言指针可解析、无第二定义段）。 — **Path**: supporting
-- **SC-005**: 稳定性包含性（树级）：相对基线参照物——本特性 requirements 收尾提交（SHA 记录于 `verification.md`）——tracked 变更集 MUST 恰为声明扇出：被编辑源为 `shared/workflow/acceptance-hardening.md` 与 `skills/external/sdd-loop-driver/references/stage-prompts.md`，加上为满足 FR-004 而落的消费面指针行（具体文件由 plan 声明）；产物为其 `.specify/` 镜像（由 `scripts/python/sync-mirrors.py` 映射派生）、指针落点的既有生成器副本、本特性 spec 目录与本特性新增的契约测试文件；扇出由一条漂移守卫测试枚举并钉住。集合之外（含判定引擎脚本与哨兵声明文件）逐字节一致；集合之内 MUST 通过结构不变量：镜像与源逐字节一致、owner 段四条件与四转换原样存在、消费面新增内容仅为指针。 — **Path**: supporting
+- **SC-005**: 稳定性包含性（树级）：相对基线参照物——本特性 clarify 收尾提交（`HARD_GATE_BASE_SHA`，记录于 `verification.md`）——tracked 变更集 MUST 恰为 plan 声明的扇出类别：被编辑源、其派生镜像与生成副本、本特性 spec 目录、本特性新增的契约测试文件、两状态载体，以及阶段记账类；逐类成员与派生等式由 plan 的合同声明（C-204/C-205）并由一条漂移守卫测试钉住——镜像/副本类 MUST 等于映射引擎对被编辑源的机械推导集合，记账类 MUST 等于 `shared/declarations/facts/runtime-store-layout.yaml` 声明的 store 根集加 `.specify/state/`（派生成员不在本规格逐字枚举）。集合之外（含判定引擎脚本与哨兵声明文件）逐字节一致；集合之内 MUST 通过结构不变量：镜像与源逐字节一致、owner 段四条件与四转换原样存在、消费面新增内容仅为指针。 — **Path**: supporting
+- **SC-006**: 守卫在场与红先记录：新增契约测试模块 `tests/contract/test_closure_hard_gate.py` 在场并携带 FR-005 声明的守卫组，经唯一入口 `scripts/bash/run-tests.sh` 运行全绿；红腿记录（命令、真实输出、退出码、逐测红因）先于任何源编辑留存于阶段证据。 — **Path**: supporting
 
 ### Measurement Sources & Collection Methods
 
-- **SC-001 Source**: 三态夹具的阶段回传与 `EVIDENCE_DIR`/[[STR-004]] 载荷；accept/block/无记录各取一次读数，记录命令与退出码。
-- **SC-002 Source**: 四类夹具的 implement U4 判定文本与阶段状态记录；`verdict` 由引擎输出直接引用，不手工重算。
-- **SC-003 Source**: `tests/contract/test_closure_acceptance_check.py`、`tests/contract/test_gate_wiring_081.py`、`tests/contract/test_acceptance_review_composition.py`、`tests/contract/test_sealed_status_domain.py` 与 `tests/unit/test_loop_state_engine.py` 经唯一入口运行；失败名按 `--names-out` 与冻结基线做名称级比较；字节比较用 `git diff <base>..HEAD -- <path>` 为空判定。
+- **SC-001 Source**: accept 与 block 两类夹具各取一次引擎读数（quickstart S-1/S-2，记录命令与退出码）；无记录类不产生引擎读数，由 owner 条款守卫（C-104「只有文字声称而阶段证据无载荷文件的收尾不构成读数」的契约测试）钉住；退出码 2 的输入缺陷读数作为 C-105 证据一并记录，不属 SC-001 夹具类。
+- **SC-002 Source**: 驱动 U4 段文本与契约测试断言的逐分支对应（`test_u4_additive_readings_present`、`test_u4_failure_modes_named`、`test_waiver_reproduction_clause`）；分支清单与 C-107/C-108/C-112 一一对应，不断言运行时行为。
+- **SC-003 Source**: `tests/contract/test_closure_acceptance_check.py`、`tests/contract/test_gate_wiring_081.py`、`tests/contract/test_acceptance_review_composition.py`、`tests/contract/test_sealed_status_domain.py`、`tests/contract/test_acceptance_schema_ownership.py` 与 `tests/unit/test_loop_state_engine.py`（六模块集）经唯一入口运行；失败名按 `--names-out` 与冻结基线做名称级比较；字节比较用 `git diff <base>..HEAD -- <path>` 为空判定，其中 `base` 与 SC-005 同一 `HARD_GATE_BASE_SHA`（记录于 `verification.md`），`<path>` 为判定引擎脚本与哨兵声明文件。
 - **SC-004 Source**: 重复扫描（owner 段关键子句的规范化匹配计数）与契约测试断言。
-- **SC-005 Source**: `git diff --name-only <base>..HEAD` 与漂移守卫测试的输出；`base` = 本特性 requirements 收尾提交。
+- **SC-005 Source**: `git diff --name-only <base>..HEAD` 与漂移守卫测试的输出；`base` = 本特性 clarify 收尾提交（`HARD_GATE_BASE_SHA`，记录于 `verification.md`）。
+- **SC-006 Source**: 守卫模块全绿 transcript 与红腿记录（`notes/red-first-evidence.md`）；逐测红因、命令与退出码在同一记录中。
 
 ## Shared Strings
 

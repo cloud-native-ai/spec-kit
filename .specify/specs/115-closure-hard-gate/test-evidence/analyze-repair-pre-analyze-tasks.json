@@ -1,0 +1,283 @@
+{
+  "stage": "tasks",
+  "decision": "pass",
+  "findings": [
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "requirements.md",
+      "line": 139,
+      "message": "path does not exist under the repo: .specify/state/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "requirements.md",
+      "line": 140,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 17,
+      "message": "path does not exist under the repo: .specify/.tmp/plan-115-quickstart/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 18,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 113,
+      "message": "path does not exist under the repo: .specify/templates/commands/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "plan.md",
+      "line": 127,
+      "message": "path does not exist under the repo: .specify/templates/commands/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 9,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 16,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 59,
+      "message": "path does not exist under the repo: .specify/templates/commands/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 60,
+      "message": "path does not exist under the repo: .specify/.tmp/implement-115-quickstart/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 125,
+      "message": "path does not exist under the repo: .specify/state/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 155,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 156,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 166,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 172,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 173,
+      "message": "path does not exist under the repo: .specify/.tmp/implement-115-quickstart/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 183,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 189,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 206,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 207,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 220,
+      "message": "path does not exist under the repo: .specify/state/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "tasks.md",
+      "line": 221,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "data-model.md",
+      "line": 81,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "data-model.md",
+      "line": 84,
+      "message": "path does not exist under the repo: .specify/state/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 22,
+      "message": "path does not exist under the repo: .specify/templates/commands/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 27,
+      "message": "path does not exist under the repo: .specify/memory/features.md"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 29,
+      "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 40,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "research.md",
+      "line": 43,
+      "message": "path does not exist under the repo: .specify/.tmp/plan-115-quickstart/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 15,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 26,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 33,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "feature-ref.md",
+      "line": 51,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/hard-gate-obligations.contract.md",
+      "line": 42,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/stability-boundary.contract.md",
+      "line": 24,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/stability-boundary.contract.md",
+      "line": 27,
+      "message": "path does not exist under the repo: .specify/state/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/stability-boundary.contract.md",
+      "line": 31,
+      "message": "path does not exist under the repo: .specify/state/"
+    },
+    {
+      "check": "missing-path",
+      "severity": "advisory",
+      "path": "contracts/stability-boundary.contract.md",
+      "line": 43,
+      "message": "path does not exist under the repo: tests/contract/test_closure_hard_gate.py"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "advisories": 38,
+    "waived": 0,
+    "fr": 6,
+    "sc": 6,
+    "tasks": 24,
+    "clauses": 20,
+    "files": 11
+  },
+  "checked_at": "2026-11-30T13:09:21Z"
+}
