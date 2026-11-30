@@ -91,7 +91,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 ### Edge Cases
 
 - **子串巧合命中**：token 出现在无关测试里 → 分类为 `coincidental` 并具名理由；不得静默丢弃，也不得要求无意义的 re-pin。
-- **标准成员对该特性不适用**：缩减集声明 + 逐项理由；tasks 无对应行，review 不把它计为缺失。
+- **标准成员对该特性不适用**：缩减集声明 + 逐项理由；tasks 无对应行。review 侧分母仍由 `shared/workflow/acceptance-hardening.md` § Review Composition 的既有规则派生（stage 规则 ∪ plan 声明）；本特性不改写该规则，也不另行提供豁免机制。
 - **仓库无标准生命周期目标**：plan 明写 `none`；沉默不得被读作 `none`。
 - **特性不改任何可钉事实**：清扫仍列出候选事实类别与零命中读数，不得留空段。
 - **同一事实被源与镜像两处钉住**：命中逐处列出，re-pin 覆盖两侧（镜像义务）。
@@ -141,7 +141,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **SC-002**: 同一 fixture 上，tasks 制品为每个 affected pinned 测试提供至少一个 re-pin 行、为每个 expected artifact 成员提供 owning 行；implement 运行结束后，为 plan 已声明成员新增的任务行为 0，计划外 re-pin 为 0。 — **Path**: final
 - **SC-003**: 模板与技能契约测试：plan 模板携带 [[STR-001]] 与 [[STR-002]] 两段，tasks 模板携带 [[STR-003]] 段，feature-details 模板携带 [[STR-004]] 段，create-plan 技能携带两项强制步骤；段或步骤缺失即红（红/绿两相取证）。 — **Path**: supporting
 - **SC-004**: 标准生命周期目标 fixture（closure registry 形态、一行一文件注册规则）出现在 plan 的预期制品集且 tasks 含其注册行；无此类声明的仓库在 plan 内被显式记录为 `none`；缩减集 fixture 的每项省略理由存在且 tasks 无对应行。 — **Path**: supporting
-- **SC-005**: 稳定性包含性（基线 = 本特性首个实现提交之前的树，随记 SHA）：允许差异集由机械 diff 导出，等于本特性 plan § Project Structure › Expected Artifact Set 声明的全部成员，加本 spec 目录、特性注册表与绑定特性详情文件（按完整文件计）；集合之外（基线树与当前树皆存在的路径）逐字节一致；集合之内无删除或改写既有 plan 门判据、扫描器模式、任务行格式规则，`scan-confirmation-gates.py` 的 total 与基线相等，既有 plan 阶段 gate 在同一 fixture 输入上的 verdict 不变。 — **Path**: supporting
+- **SC-005**: 稳定性包含性（基线 = 本特性首个实现提交之前的树，随记 SHA）：允许差异集 = 本特性 plan § Project Structure › Expected Artifact Set 声明的全部成员，加本 spec 目录、特性注册表与绑定特性详情文件（按完整文件计）；该声明的成员集在基线上冻结（实现前记录其指纹），实现期扩张须附记录的 waiver；由 `git diff --name-status <baseline>..HEAD` 导出的实际差异路径集 MUST 是允许差异集的子集（集合外路径为 0）；集合之外（基线树与当前树皆存在的路径）逐字节一致；集合之内无删除或改写既有 plan 门判据、扫描器模式、任务行格式规则，`scan-confirmation-gates.py` 的 total 与基线相等，既有 plan 阶段 gate 在同一 fixture 输入上的 verdict 不变。 — **Path**: supporting
 - **SC-006**: 特性详情投影：模板实例产出 [[STR-004]] 两行指针（预期制品集 + 清扫结果），该段内复述的成员名、测试断言文本或计数为 0；零命中 fixture 明写 `no hits`。 — **Path**: supporting
 
 ### Measurement Sources & Collection Methods
@@ -150,7 +150,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **SC-002 Source**: fixture tasks.md、implement 运行记录、经 `scripts/bash/run-tests.sh` 的名称级失败集比较（计划外 re-pin 的身份证据）。
 - **SC-003 Source**: `tests/contract/` 下的模板/技能契约测试经唯一入口运行；模板编辑前红、后绿两相记录。
 - **SC-004 Source**: closure-registry fixture 文件 + plan/tasks 行；缩减集 fixture 的 plan 行与 tasks 无行读数。
-- **SC-005 Source**: `git diff --name-status <baseline>..HEAD`（允许差异集的成员来源 = plan § Expected Artifact Set 的声明）、被修改段的段级 diff、`scan-confirmation-gates.py` 改动前后 total、`pre-analyze-check.py --stage plan` 在同一 fixture 输入上的前后 verdict。
+- **SC-005 Source**: `git diff --name-status <baseline>..HEAD`（允许差异集 = plan § Expected Artifact Set 在基线上冻结的声明成员，实际差异 MUST 为其子集）、被修改段的段级 diff、`scan-confirmation-gates.py` 改动前后 total、`pre-analyze-check.py --stage plan` 在同一 fixture 输入上的前后 verdict。
 - **SC-006 Source**: 实例化的 feature-detail fixture 与对该段的机械 grep（成员名、测试文本、计数均为零）。
 
 ## Shared Strings

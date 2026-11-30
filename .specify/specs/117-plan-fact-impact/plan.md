@@ -6,7 +6,7 @@
 
 ## Summary
 
-Two plan-period declarations become mandatory, additive obligations: a **fact-impact sweep** in the plan (every changed fact class with its pattern, executed command, complete hits and `affected`/`coincidental` classification, with expected re-pin lines) and an **expected artifact set** finalized inside `## Project Structure` before the plan checkpoint. The tasks template consumes both through `## Plan-Derived Coverage`; the feature-details template projects them as two pointer lines. Changes are template/skill prose plus their mirrors, four new contract test modules, and one fixture tree under `tests/fixtures/plan-fact-impact/`. Zero script changes, zero new gates, zero new stores; the confirmation-gate scanner's total stays at its measured baseline of 30 and its patterns/exemptions are untouched.
+Two plan-period declarations become mandatory, additive obligations: a **fact-impact sweep** in the plan (every changed fact class with its pattern, executed command, complete hits and `affected`/`coincidental` classification, with expected re-pin lines) and an **expected artifact set** finalized inside `## Project Structure` before the plan checkpoint. The tasks template consumes both through `## Plan-Derived Coverage`; the feature-details template projects them as two pointer lines. Changes are template/skill prose plus their mirrors, four new contract test modules, and one fixture tree under `tests/fixtures/plan-fact-impact/`. Zero script changes, zero new gates, zero new stores; the confirmation-gate scanner's total stays at its measured baseline (EP-003; `test-evidence/plan-baseline-scanner.txt`) and its patterns/exemptions are untouched.
 
 ## Technical Context
 
@@ -17,7 +17,7 @@ Two plan-period declarations become mandatory, additive obligations: a **fact-im
 **Target Platform**: any repository initialized from this framework (templates are project-neutral); tests run on Linux CI
 **Project Type**: framework source change — templates + skill prose + contract tests + fixtures
 **Performance Goals**: N/A (no runtime path)
-**Constraints**: scanner total fixed at 30 with 0 violations; zero new blocking-pattern hits; existing pinned literals preserved; mirrors byte-identical per pair
+**Constraints**: scanner total and violations fixed at the measured baseline (EP-003); zero new blocking-pattern hits; existing pinned literals preserved; mirrors byte-identical per pair
 **Scale/Scope**: 4 owner files + 4 mirrors + 4 test modules + 1 fixture tree
 
 ## Constitution Check
@@ -27,7 +27,7 @@ Two plan-period declarations become mandatory, additive obligations: a **fact-im
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | This plan derives every obligation from requirements.md FR-001…FR-012; implementation rides plan → tasks → implement |
 | II | Feature-Centric Development | ✅ Pass | Feature 117 registered (Draft → Planned at this stage); bound detail updated; the registry row is named as a standard lifecycle member (§ Expected Artifact Set) |
 | III | Intent-Driven Development | ✅ Pass | Each template addition traces to an FR and an ai-harness evidence anchor (research.md D-1…D-8) |
-| IV | Test-First & Contract-Driven Implementation | ✅ Pass | Four contract modules are authored red-first; SC-003 requires the red/green two-phase record |
+| IV | Test-First & Contract-Driven Implementation | ⚠ Partial (justified) — see Complexity Tracking | Per Principle VII's template-only gate: this feature ships no executable runtime code (Technical Context: "no runtime path"), so "tests" verify template content, canonical paths and structure instead of runtime behavior; red-first is still honored by the four contract modules and the SC-003 two-phase record |
 | V | AI Agent Integration Standards | ✅ Pass | No agent config, roster or tier change |
 | VI | Continuous Quality & Observability | ✅ Pass | Baseline readings recorded (research.md D-6); scanner total and mirror drift re-measured at implement |
 | VII | Specification-Plan-Task-Implementation Workflow | ✅ Pass | Plan lands status Planned only; the plan-stage gate semantics are unchanged (C-405) |
@@ -49,9 +49,9 @@ Two plan-period declarations become mandatory, additive obligations: a **fact-im
 | XXIII | AI-Generated Code Review Policy | ✅ Pass | AI-written implementation is reviewed by AI against the merged history; no review ledger is added |
 | XXIV | Surface Interface Classification (表面接口分类) | ✅ Pass | No new command or skill surface; create-plan stays `internal`, `/speckit.plan` stays `external` |
 
-**Gates Status**: ✅ All gates pass — no Fail or Partial rows.
+**Gates Status**: ⚠ One justified Partial (row IV, per Principle VII's template-only gate; recorded in Complexity Tracking); no Fail rows.
 
-**Re-check after Phase 1**: 2026-11-30 — re-checked against the landed design artifacts (data-model.md, contracts/, quickstart.md, feature-ref.md): no row changed verdict; all 24 remain Pass. The design adds no abstraction, store or runtime path that any row would flag.
+**Re-check after Phase 1**: 2026-11-30 — re-checked against the landed design artifacts (data-model.md, contracts/, quickstart.md, feature-ref.md): no row changed verdict; 23 remain Pass and row IV remains Partial (justified). Phase 1 introduced no executable runtime code, so the template-only judgment continues to hold; the design adds no abstraction, store or runtime path that any other row would flag.
 
 ## Decision Tensions
 
@@ -93,7 +93,7 @@ tests/fixtures/plan-fact-impact/                            # new — seeded tre
 
 ### Expected Artifact Set
 
-*Declaration form: `standard`. This declaration is the input the review artifact segment reads from § Project Structure; the derivation rule stays owned by `shared/workflow/acceptance-hardening.md` § Review Composition, and this table is not a second enumeration. Each member is a whole file; the owning task rows are recorded by tasks.md § Plan-Derived Coverage (`[[STR-003]]`).*
+*Declaration form: `standard`. This declaration is the input the review artifact segment reads from § Project Structure; the derivation rule stays owned by `shared/workflow/acceptance-hardening.md` § Review Composition, and this table is not a second enumeration. Each member is a whole file; the owning task rows are recorded by tasks.md § Plan-Derived Coverage (`[[STR-003]]`). The declared membership is frozen at the pre-change baseline — T001 records a fingerprint over the sorted member paths into `notes/pre-change-measurements.md` — so expanding it after the baseline requires a recorded waiver alongside the containment reading.*
 
 | Member (repo-relative path) | Category | Action |
 |-----------------------------|----------|--------|
@@ -136,7 +136,7 @@ tests/fixtures/plan-fact-impact/                            # new — seeded tre
 | `.specify/features.md` | lifecycle-target | modify |
 | `.specify/features/117-plan-fact-impact.md` | lifecycle-target | modify |
 
-Pinned-test members: **none** — the sweep below records zero `affected` entries; the sweep-hit test files are all `coincidental`. If implementation later finds an affected pinned test, this declaration MUST be revised in the same change and the new file becomes a `pinned-test` member.
+Pinned-test members: **none** — the sweep below records zero `affected` entries; the sweep-hit test files are all `coincidental`. If implementation later finds an affected pinned test, this declaration MUST be revised in the same change with a recorded waiver, and the new file becomes a `pinned-test` member.
 
 Lifecycle target (E-7): **present** — the `.specify/features.md` registry row plus the bound detail file; registration rule owner `shared/workflow/feature-integration.md` § Feature Binding Rules; contract-pinned by `tests/contract/test_spec_feature_binding_integrity.py` (binding-integrity clause) and `tests/contract/test_registry_completeness.py` (completeness clause c3).
 
@@ -236,7 +236,7 @@ No command-template copies are touched (the four owners are not under `templates
 
 ## Phase 0: Research Review
 
-Findings and decisions are recorded in `research.md` (D-1…D-8, open risks R-1…R-3), together with the baseline readings that this plan's stability clauses cite: scanner total 30 / violations 0; mirror drift zero; zero-hit readings for the four new literals; 33 owner-reference hits across 28 test files; 6 pre-existing failing names in the touched test subset.
+Findings and decisions are recorded in `research.md` (D-1…D-8, open risks R-1…R-3), together with the baseline readings that this plan's stability clauses cite: the scanner total and violation count recorded in `test-evidence/plan-baseline-scanner.txt` (EP-003); mirror drift zero; zero-hit readings for the four new literals; 33 owner-reference hits across 28 test files; 6 pre-existing failing names in the touched test subset.
 
 ## Execution Premises
 
@@ -262,7 +262,11 @@ Findings and decisions are recorded in `research.md` (D-1…D-8, open risks R-1�
 
 ## Complexity Tracking
 
-N/A — no constitution violations; the change adds no abstraction, service, store or runtime path.
+> Principle IV 的 Partial 判定依 Principle VII 的 template-only 门正当化。无其他违规。
+
+| Violation | Why Needed | Simpler Alternative Rejected Because |
+|-----------|------------|-------------------------------------|
+| Principle IV (Test-First & Contract-Driven) judged **Partial** rather than Pass | This feature ships zero executable runtime code: the deliverable is three template sections, one skill step, four contract test modules and fixtures; no script, store or runtime path changes (FR-011, A-01). Principle VII's template-only gate prescribes exactly this judgment — "features with no executable runtime code judge Test-First as Partial (justified) — 'tests' verify template content, canonical paths, and structure instead". Red-first is still honored: the four contract modules are authored red before the template/skill text lands, and SC-003 requires the two-phase record. | Forcing runtime-style TDD onto Markdown template prose would fabricate assertions about static text and contradict Principle IX (no over-engineering); the structural contract tests are the faithful minimum. |
 
 ## Phase 1: Design Artifacts Summary
 

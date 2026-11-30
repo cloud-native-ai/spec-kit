@@ -1,0 +1,4 @@
+command: python3 .specify/scripts/python/validate-tasks.py .specify/specs/117-plan-fact-impact/tasks.md
+captured: 2026-11-30T10:04:33Z
+PASS: .specify/specs/117-plan-fact-impact/tasks.md — 0 error(s), 0 warning(s)
+exit: 0

@@ -27,12 +27,12 @@ Binding (recorded in `requirements.md` § Clarifications › Session 2026-11-30�
 
 ## Key Changes
 
-1. Plan template gains the mandatory `## Fact Impact Sweep` section ([[STR-001]]): every class of fact the feature changes (token/literal, count/number, wording/phrase at minimum) with its search pattern and the test-tree scope (FR-001).
+1. Plan template gains the mandatory [[STR-001]] section: every class of fact the feature changes (token/literal, count/number, wording/phrase at minimum) with its search pattern and the test-tree scope (FR-001).
 2. Each sweep fact carries the exact executed command and complete hits; zero-hit readings are explicit, and an unexecuted or non-reproducible search never counts as a sweep (FR-002).
 3. Every hit is classified `affected` or `coincidental` with its reason; affected entries name the repo-relative test path (node id when selectable), the current pinned text and the expected re-pin line (FR-003).
-4. Tasks template gains the mandatory `## Plan-Derived Coverage` section ([[STR-003]]): every affected pinned test and every expected-artifact member maps to at least one owning task row, and an unclaimed entry blocks completion (FR-004, FR-008).
-5. The plan declares its complete expected artifact set in `### Expected Artifact Set` inside § Project Structure ([[STR-002]]): standard spec-stage members, feature-specific deliveries, every sweep-hit pinned test file and the repo's standard lifecycle target — or a reduced set with per-item reasons; the declaration is settled before the plan checkpoint (FR-005, FR-006, FR-007).
-6. The feature-details template gains a mandatory `## Planned Delivery` projection ([[STR-004]]): pointer lines for the expected set and the sweep result (`no hits` written explicitly), never a copy of members, hits, assertion text or counts (FR-009).
+4. Tasks template gains the mandatory [[STR-003]] section: every affected pinned test and every expected-artifact member maps to at least one owning task row, and an unclaimed entry blocks completion (FR-004, FR-008).
+5. The plan declares its complete expected artifact set in [[STR-002]] inside § Project Structure: standard spec-stage members, feature-specific deliveries, every sweep-hit pinned test file and the repo's standard lifecycle target — or a reduced set with per-item reasons; the declaration is settled before the plan checkpoint (FR-005, FR-006, FR-007).
+6. The feature-details template gains a mandatory [[STR-004]] projection: pointer lines for the expected set and the sweep result (`no hits` written explicitly), never a copy of members, hits, assertion text or counts (FR-009).
 7. The create-plan skill carries both obligations as mandatory workflow steps and reports their readings at the plan checkpoint; existing plan-stage gate criteria and verdicts are untouched (FR-010, FR-011, FR-012).
 
 ## Implementation Notes

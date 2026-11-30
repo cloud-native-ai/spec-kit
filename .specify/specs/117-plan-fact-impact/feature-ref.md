@@ -15,7 +15,7 @@
 | FR-009 | C-301…C-307 | feature-details `[[STR-004]]`: two pointer lines, zero copies, `no hits` |
 | FR-010 | C-401…C-404 | create-plan mandatory steps + completion readings; no new workflow surface |
 | FR-011 | C-110, C-307, C-405, C-407, C-408, C-409, C-410 | stability boundary: no new engine/gate, unchanged criteria, mirrors |
-| FR-012 | C-406, C-407 | scanner patterns/exemptions untouched; total equals baseline (30) |
+| FR-012 | C-406, C-407 | scanner patterns/exemptions untouched; total equals the recorded pre-change baseline (`test-evidence/plan-baseline-scanner.txt`; plan EP-003) |
 
 | SC | Evidence | Source |
 |----|----------|--------|
@@ -23,7 +23,7 @@
 | SC-002 | fixture tasks coverage map + implement rehearsal record: zero task rows added for declared members, zero unplanned re-pins | `tasks/standard-set.tasks.md` fixture + rehearsal record in `verification.md` |
 | SC-003 | template/skill contract tests: each section/step present, red before the edit and green after (two-phase record) | four contract test modules + `verification.md` red/green notes |
 | SC-004 | standard-set plan accepted; reduced-set plan accepted with reasons and no task rows; missing-declaration plan red; closure-registry fixture carries the target + registration row; no-target plan writes `none` | `plans/*.plan.md`, `lifecycle/*` fixtures |
-| SC-005 | mechanical diff vs pre-implementation baseline: allowed set = plan `[[STR-002]]` members + spec dir + registry/detail; byte-identical outside; scanner total 30 both sides; plan-stage verdict unchanged | `git diff --name-status <baseline>..HEAD`, scanner and pre-analyze readings |
+| SC-005 | mechanical diff vs pre-implementation baseline: allowed set = plan `[[STR-002]]` members frozen at baseline (expansion needs a recorded waiver) + spec dir + registry/detail; actual diff ⊆ allowed set; byte-identical outside; scanner total equals the recorded baseline both sides; plan-stage verdict unchanged | `git diff --name-status <baseline>..HEAD`, scanner and pre-analyze readings |
 | SC-006 | instantiated feature-detail fixtures: two pointer lines; grep for member names / assertion text / counts returns zero; zero-hit fixture writes `no hits` | `feature-details/*.feature-detail.md` fixtures |
 
 ## Counts
