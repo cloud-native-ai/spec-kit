@@ -1,189 +1,237 @@
-# Requirements Specification: [REQUIREMENT NAME]
+# Requirements Specification: Driver Gate Batch — 驱动门批（条款形态、TDD 切段、验证器判死、预算序列、复发计数）
 
-**Requirement Branch**: `[###-requirement-name]`  
-**Created**: [DATE]  
+**Requirement Branch**: `119-driver-gate-batch`  
+**Created**: 2026-11-30  
 **Status**: Draft  
 **Flow Class**: execution
 **Flow Type**: -
-<!-- 这两行是特性线类别的唯一声明处，由 /speckit.requirements 语义判定后自动写入，作者可改：
-     Flow Class = execution | expression；Flow Type 仅 expression 线有效（owner 的封闭集：
-     technique-document / user-manual / reference / runbook / design-note），execution 线写 `-`。
-     特性索引与详情至多留指向本行的指针，不复制取值。 -->
 **Input**: User description: "driver 门批：①plan 阶段增加 clause-form 检查（pre-analyze 消费 clause_extract；以 advisory 起步并给具名升级条件）；②TDD-heavy 分段在测试/实现边界切包（dispatch-recipes）；③验证器派发的墙钟与无进展判死（stage-prompts；停线而非杀进程）；④budget slot 作为序列记录（efficiency-model + loop-state writer）；⑤checkpoint 观察的 recurrence counter（checkpoint-protocol）。来源：039 REC-068-01/03、050 REC-080-04、054 REC-084-14、056 REC-086-C1。稳定优先：除 ② 为文档外均为加法读数；③ 不得引入自动 kill；逐项须有证据与测试。"
 
 ## Related Feature *(mandatory)*
 
-<!--
-  ACTION REQUIRED: Keep the default values as "Need clarification" in the initial draft.
-  /speckit.clarify must resolve this section to the final Feature binding before planning.
--->
-
 **Feature ID**: Need clarification  
 **Feature Name**: Need clarification
 
+## Overview
+
+本特性把 SDD 循环驱动（sdd-loop-driver）在近期多条特性线上反复出现、但各自因证据不足或需要复发起步而延期的**五个门级摩擦**收敛为一批可验收的驱动义务。五个来源均为既有评审的具名建议，114 特性线的自省表已逐项记录延期理由；本特性只在其延期理由被解除或按「advisory 起步 + 具名升级」重新裁决后落地，不重新发明机制。
+
+| 证据锚 | 事实 | 本特性落点 |
+|---|---|---|
+| `.specify/specs/068-exec-quant-feedback-channel/review.md` §3 F1（REC-068-01） | plan 阶段门对 `md-none` / 零条款契约没有形态检查，条款语法错配到 tasks 阶段才以 ANOMALY 暴露 | 门①（FR-001…FR-005） |
+| `.specify/specs/068-exec-quant-feedback-channel/review.md` §3 F3（REC-068-03） | TDD 重段耗尽回合预算；阶段级常数连续两次上调（120→400→500）仍未收敛 | 门②（FR-006…FR-008） |
+| `.specify/specs/080-humanize-run-output/review.md` §3 F5（REC-080-04） | 验证器派发在 71 分钟静默挂起（83 个 stream event 无 verdict），无超时、无无进展检测 | 门③（FR-009…FR-013） |
+| `.specify/specs/084-harness-triple-structure/review.md` §3 N8（REC-084-14） | 预算记录的机器面（`test_budget_after_baseline`）声称的预算与后续授权及事实相反 | 门④（FR-014…FR-017） |
+| `.specify/specs/086-efficient-test-execution/review.md` §3 F5（REC-086-C1） | 跨波复发的过程缺陷每次都被重新发现并路由到评审，没有复发计数 | 门⑤（FR-018…FR-020） |
+| `.specify/specs/114-driver-stability-hardening/test-evidence/introspection-coverage.md` § Deferred | 039 REC-068-01/03、050 REC-080-04、054 REC-084-14、056 REC-086-C1 五项均具名延期（证据不足 / 需复发起步 / 属他者 owner） | 本特性逐项解除或改形落地 |
+
+**稳定优先口径（本特性的实现姿态）**：五个门项中，② 是纯文档改动；①③④⑤ 是加法读数与加法记录（新 advisory、新判死读数、新序列字段、新计数字段），不改变阶段序列、完成哨兵字面量、watcher 判定与退出码、重试与卡死处置、分解与快车道语义、预算槽位封闭集与既有检查的严重度。③ 明确不引入自动 kill。
+
+## Assumptions & Decisions *(adjudicated here, not asked)*
+
+- **A-01 门① 以 advisory 起步**：不沿用 REC-068-01 的「即 error」形态。理由：114 自省表的延期理由（复发起步证据仍薄）未被推翻；本特性改用「advisory + 具名升级条件」。具名条件为 E1 `recurrence-two-lines`（同一 clause-form advisory 在本特性落地后连续两条 SDD 线复现）与 E2 `downstream-anomaly-attribution`（后续阶段 ANOMALY 或门失败被归因到已发出的 clause-form advisory）。任一条件成立时，由一次具名后续变更把该检查升级为 blocking；本特性 MUST NOT 自动升级。
+- **A-02 门① 的形态读取器**：以 `clause_extract.form_of()` 为唯一形态判定实现（Program-First；不新写第二套语法）。现有 gate 的 `CLAUSE_ID` 接受 `[A-Z]{2,4}-\d{2}` 等遗留前缀，而 `clause_extract` 仅识别 `C-\d+`：因此「形态可识别但可抽取条款数为 0」必须单独命名（namespace 读取缺口），不得误报为「无条款形态」；非 `C-` 命名空间的迁移属 REC-080-03 的 owner，本特性不接管。
+- **A-03 门③ 的 fallback 字面量**：复用 analyze/review 既有 fallback 字面量 `validated: direct re-read`（owner 在其既有参考文档），驱动侧只引用不复述；判死原因是该 fallback 的独立触发因（wall-clock / no-progress），与既有 `driver-u4` / `host-no-subagent`（宿主无法派发子代理）分属不同因，不合并。
+- **A-04 门③ 的判定层与停线语义**：墙钟与无进展判死只作用于**验证器子派发**这一层；不进入 watcher 的 verdict/退出码，也不改变阶段 deadline（180 分钟）与重试上限（3 次）。判死后按既有 U5 停环（状态脊 `stalled`、Registry `blocked`、出上送件），进程**不杀**；自动 TIMEOUT 停仍要求显式用户裁定这一既有边界不被本特性改写。
+- **A-05 门④ 的写入面**：来源建议把 writer 放在 `loop-state.py`，但该引擎被钉为只读快照（`SKILL.md` 硬性要求 + `tests/contract/test_loop_state_contract.py`）。稳定优先约束下的唯一一致读法是：序列写入仍落在既有预算记录写入面（阶段提示词），`loop-state.py` 保持只读，至多只读地暴露最新授权；不得为序列给引擎新增写动作。
+- **A-06 门⑤ 的观察载体**：`checkpoint-protocol.md` 目前并未定义 `observations:` 字段，086 各检查点里的 `- observations:` 是未获协议承认的自由文本。本特性在协议 owner 中正式定义观察条目形态与 `recurrence:` 计数；缺字段的遗留检查点按 recurrence=1 读取，不重写历史检查点。计数范围缺省为该线自身的检查点序列（每条线从 1 起算）；跨线复发可作为证据引用，但不自动累计。
+- **A-07 来源行号**：输入中的 039/050/054/056 指 114 自省表 `introspection-coverage.md` 的来源列编号；评审报告段落是建议内容的权威路径，寄存器行为指针。
+- **A-08 无人值守自裁决**：本阶段按派发纪律自行裁决并记录假设，未向用户提问；`[NEEDS CLARIFICATION]` 计数为 0。
+- **A-09 来源目标路径的现状修正**：REC-068-03 指向的预算 owner 文件已被特性 085 删除，本特性以现行阶段角色族为预算 owner，不恢复已删文件；REC-080-04 所称「验证器派发 helper」在 `stage-prompts.md` 中并无同名 helper，规则落在 § Independent Verification；镜像以 `sync-mirrors.py` 的平铺映射（`.specify/skills/sdd-loop-driver/`）为准。
+
 ## User Scenarios & Testing *(mandatory)*
 
-<!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
+### User Story 1 - plan 尾即点名契约条款形态缺口，不再漏到 tasks 阶段 (Priority: P1)
 
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
+驱动在 plan 阶段 U4 运行 `pre-analyze-check.py --stage plan` 时，对 `contracts/*` 逐文件读取条款形态：`md-none` 或零可抽取条款会得到一条点名文件、形态与条款数的 `clause-form` advisory；阶段判定仍为 `pass`，但缺口在产生它的阶段被看见。
 
-  SCAFFOLDING IS OPEN-ENDED: the three story slots below are illustrative, not a quota.
-  Write exactly as many stories as the feature genuinely decomposes into, with whatever
-  priority distribution fits (e.g. two P1 stories, or four stories, or just one) —
-  duplicate a slot for more stories and DELETE any unused slots. Do not invent filler
-  stories to reach three, nor merge distinct journeys to stay at three.
+**Why this priority**: 068 F1 显示同一类错配会在下一阶段变成 ANOMALY 并引发整表 id 重写；这是最早、最便宜的发现点。证据仍薄则先 advisory，避免制造新的假红。
 
-  CROSS-CUTTING CONTEXT: if the feature hinges on a specific input modality or
-  consumption channel (voice/dictated input vs typed, file import, API-only), record it
-  explicitly as a first-class assumption alongside the stories — modality shapes both
-  acceptance scenarios and edge cases, and surfacing it here beats burying it later.
--->
-
-### User Story 1 - [Brief Title] (Priority: P1)
-
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+**Independent Test**: 用 seeded fixture（一份 `form=md-none` 契约 + 一份形态可识别但零可抽取条款的遗留命名空间契约）运行 `--stage plan`：两条 advisory 分别点名文件/形态/条款数，decision 仍为 `pass` 且 exit 0；干净规格不产生该 advisory。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** 一个 plan 阶段规格的 `contracts/` 中含 `md-none` 文件，**When** `pre-analyze-check.py --stage plan` 运行，**Then** 输出一条 `clause-form` advisory，点名路径、`form=md-none` 与条款数，且 decision 仍为 `pass`。
+2. **Given** 同一规格以 `--strict` 运行，**Then** 该 advisory 仍不阻挡（decision `pass`、exit 0），且既有 `missing-path` 的 `--strict` 升级行为不变。
+3. **Given** 一份形态可识别但零可抽取条款的遗留命名空间契约，**Then** advisory 将其命名为 namespace 读取缺口并指向其 owner，MUST NOT 报成「无条款形态」。
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+### User Story 2 - 验证器派发挂起被墙钟与无进展判死，停线而不杀进程 (Priority: P1)
 
-[Describe this user journey in plain language]
+驱动在 U4 派发验证器子代理时，每次派发携带声明的墙钟上限与「连续 N 个事件无 verdict」判死读数；任一触发即判本次派发死亡，按 U5 停线并自动落 `validated: direct re-read`，同时记录 fallback 率。进程不被杀死。
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**Why this priority**: 080 F5 的 71 分钟静默说明没有判死机制时，无人值守线会把一次挂起变成一次长静默；而停线与不杀是仓库既有的安全边界，二者必须同时成立。
 
-**Independent Test**: [Describe how this can be tested independently]
+**Independent Test**: 用模拟验证器事件流（超过墙钟，或连续 N 个事件无 verdict）驱动判死路径：线进入 stalled、上送件生成、fallback 字面量与原因入账、fallback 率为读数；以 spy/桩断言无 kill/terminate 调用。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** 一次验证器派发超过声明的墙钟上限，**When** 驱动求值该派发，**Then** 该次派发判死，线按 U5 stall 停下并出上送件，且未向进程发出任何 kill/terminate 信号。
+2. **Given** 验证器事件流自上次 verdict 起连续 N 个事件仍无 verdict，**Then** 同一判死生效，fallback 记录 `validated: direct re-read` 与原因（wall-clock 或 no-progress）。
+3. **Given** 某阶段没有任何验证器派发，**Then** fallback 率记为 `not_evaluated`，不得写成 0 或估计值。
 
 ---
 
-### User Story 3 - [Brief Title] (Priority: P3)
+### User Story 3 - TDD 重段在测试/实现边界切包，段预算按实测定尺 (Priority: P2)
 
-[Describe this user journey in plain language]
+驱动参考文档在「阶段子代理预算与分段」中新增一条切段规则：TDD 重的阶段把包边界放在「测试写作」与「实现+转绿」之间，并按任务行 × 实测回合数为每段定预算，而不是再次上调阶段级常数。
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**Why this priority**: 068 F3 的两次上调未收敛说明常数路线已失效；纯文档改动成本最低，但需与既有包边界、TDD 顺序 owner 和预算常数 owner 保持一致。
 
-**Independent Test**: [Describe how this can be tested independently]
+**Independent Test**: 结构契约测试抽取「阶段子代理预算与分段」节：断言新规则只在该节出现、阶段级常数与包边界字面量保持不变、TDD 顺序以指针引用既有 owner；源与镜像同步且字节一致。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** `dispatch-recipes.md`，**When** 结构契约测试读取预算与分段节，**Then** 新切段规则存在且只在该节出现，并只以指针引用 TDD 顺序 owner。
+2. **Given** 仓库，**Then** 阶段级 `run-turn-budget` 常数、包边界 owner 与既有守卫边界不变；② 无脚本与 agent 模板改动。
 
 ---
 
-[Add exactly as many user stories as the feature decomposes into — no fixed count; delete unused slots above]
+### User Story 4 - 预算授权成为序列，审计读最新一条 (Priority: P2)
+
+测试预算记录携带有序的授权序列：每条授权有自己的日期、范围与槽位集；后一次授权追加而不是只写在散文里；审计按最新一条判定「本线是否守住预算」。
+
+**Why this priority**: 084 N8 的机器面与事实相反，会让后续审计和评审得到相反答案；改为序列是最小可判定的修复面。
+
+**Independent Test**: 用两份不同范围授权的 fixture 运行审计：判定依据是最新授权；遗留单值记录作为一条隐式授权读取且裁决不变；缺字段的畸形成员被点名。
+
+**Acceptance Scenarios**:
+
+1. **Given** 基线之后预算被放宽，**When** 追加一条新授权，**Then** 审计按最新授权判定，且遗留单值字段不再声称比最新授权更窄的预算。
+2. **Given** 只有遗留单值记录，**Then** 审计将其读作一条隐式授权，遗留 fixture 的裁决不变。
+3. **Given** 一条缺日期、范围或槽位集的授权成员，**Then** 审计按成员点名违规，不静默忽略，不回退到更窄的前一条。
+
+---
+
+### User Story 5 - 复发观察带计数，达到两次必须晋升或显式搁置 (Priority: P2)
+
+检查点协议为观察条目定义必填的 `recurrence:` 计数；同一观察在本线第二次出现时计数为 2，驱动必须把它晋升为具名驱动变更或显式搁置，并记录处置。
+
+**Why this priority**: 086 F5 的跨波复发每次都被重新发现；计数把「再次见到」变成必须处置的状态，而不是又一条自由文本。
+
+**Independent Test**: 用同一观察出现在两个检查点的 fixture：第二条的 recurrence=2 且必须带处置；遗留无计数字段读取为 1；协议五段结构与回滚测试保持绿色。
+
+**Acceptance Scenarios**:
+
+1. **Given** 同一观察在本线第二次出现在检查点中，**When** 第二个检查点写入，**Then** 其 `recurrence:` 为 2，且条目带 `promoted`（具名变更）或 `parked`（显式搁置）处置。
+2. **Given** 一个无 `recurrence:` 的遗留检查点，**Then** 读取为 recurrence=1，不要求处置，历史文件不被重写。
+3. **Given** recurrence ≥ 2 却无处置，**Then** 下一次 U4 按检查点协议报违规并点名该观察。
 
 ### Edge Cases
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
--->
-
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- **① contracts 目录不存在或为空**：不产生 `clause-form` advisory；`--stage requirements` 不扫描 contracts。
+- **① 非 `.md` 契约文件**（YAML/OpenAPI）：按 `clause_extract` 既有 `yaml-openapi` / `yaml-assertions` 形态读取；仅当返回 `md-none` 或零可抽取条款时告警。
+- **① 不可读契约文件**：沿用 gate 既有输入错误语义（exit 2），不得降级成 advisory。
+- **① 纯索引类 `contracts/*.md`（本就无条款）**：advisory 会点名；作者可用既有 `--waive CHECK:path:line` 逐行豁免，waived 计入摘要，不新增豁免通道。
+- **② 非 TDD 阶段或无测试写作任务**：切段规则 no-op，不强制拆分。
+- **② 包边界两处既有上限不一致**（文档 ~10/≤16 与 WG-09 ≤8）：以更严格的既有 owner 为准，新规则不复制数字。
+- **③ 验证器恰在墙钟边界返回 verdict**：以先到者为序；已拿到 verdict 的派发不判死。
+- **③ 验证器进程已退出但无 verdict**：按无进展/无 verdict 判死，仍不杀进程（已退出则无可杀）。
+- **③ 一个阶段内多次验证器派发**：fallback 率按「判死并回退的派发数 / 总验证器派发数」计；分母为零记 `not_evaluated`。
+- **③ 宿主无法派发子代理**：沿用既有 `driver-u4` / `host-no-subagent` 路径，不触发本判死。
+- **④ 只有遗留单值字段**：读作一条隐式授权；不得因缺少序列而判缺失。
+- **④ 两条授权 seq 相同或倒序**：按畸形成员点名；latest 由严格递增的 seq 决定，不按时间戳猜测。
+- **④ 最新授权比遗留字段更宽**：遗留字段不得继续声称更窄预算；要么由最新条目派生，要么标记为遗留并给出派生指针。
+- **⑤ 观察无框架位置或无可归一化陈述**：不能建立身份即不计入复发；条目本身按畸形报告。
+- **⑤ 同一观察跨线出现**：可在证据中引用，但不自动累计；每条线从 1 起算。
+- **⑤ 已有检查点含自由文本 `observations:`**：读取为 recurrence=1，不重写历史文件。
 
 ## Requirements *(mandatory)*
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
--->
-
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
-
-*Example of marking unclear requirements:*
-
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-001**: `pre-analyze-check.py` MUST 在 `--stage` 为 `plan` 或 `tasks` 时，对 `contracts/` 下每个契约文件调用 `clause_extract.form_of()` 读取条款形态与可抽取条款数；对 `form=md-none` 或零可抽取条款的文件输出一条点名文件路径、形态与条款数的 `clause-form` 发现（检查名 [[STR-001]]）。`--stage requirements` 及更早阶段 MUST NOT 扫描 contracts。
+- **FR-002**: `clause-form` 发现 MUST 为 advisory：不改变阶段 decision（保持 `pass`）、不改变退出码（无 error 时 0），且在 `--strict` 下仍不阻挡；其唯一升级路径是 FR-005 的具名条件。该 advisory MUST 可经既有 `--waive CHECK:path:line` 逐行豁免，waived 计入既有摘要，MUST NOT 新增豁免通道。
+- **FR-003**: 当契约形态可识别但可抽取条款数为 0（例如声明了非 `C-` 命名空间）时，`clause-form` 发现 MUST 将其命名为 namespace 读取缺口并指向该命名空间的 owner；MUST NOT 将其报成「无条款形态」。非 `C-` 命名空间的迁移/归一化不在本特性范围内。
+- **FR-004**: 检查名 MUST 在 `shared/declarations/facts/driver-gate-roster.yaml` 的封闭检查集中声明一次；代码与测试 MUST 引用该声明，MUST NOT 在第二处硬编码检查名或严重度。
+- **FR-005**: 两个具名升级条件 MUST 记录在门禁规则的 owner（`efficiency-model.md` §6 或 roster 声明的同等单一 owner）中：E1 `recurrence-two-lines` 与 E2 `downstream-anomaly-attribution`（定义见 A-01）；advisory 消息 MUST 指向该 owner 段落。本特性 MUST NOT 自动执行升级；升级只能由一次具名后续变更完成。
+- **FR-006**: `dispatch-recipes.md` §「阶段子代理预算与分段」 MUST 新增一条切段规则：TDD 重的阶段把包边界放在「测试写作」与「实现+转绿」之间，并按任务行 × 实测回合数为每段定 `run-turn-budget`，替代再次上调阶段级常数。该规则 MUST 以指针引用 TDD 顺序 owner（宪法 §IV 与 implement 技能），MUST NOT 复述或重排 TDD 阶段顺序。
+- **FR-007**: 门② MUST 为纯文档改动：MUST NOT 改变阶段级 `run-turn-budget` 常数、包边界 owner（含 WG-09 的更严格上限）、阶段序列、完成哨兵、重试/卡死处置、分解与快车道语义；MUST NOT 改动脚本或 agent 模板。
+- **FR-008**: 门② MUST 由结构契约测试验证：测试抽取 `dispatch-recipes.md` 的预算与分段节，断言新规则只在该节出现、既有常数与包边界字面量不变；源与 `.specify` 镜像 MUST 同步且字节一致。
+- **FR-009**: 验证器派发层（`stage-prompts.md` § Independent Verification） MUST 声明两项判死读数：单次派发的墙钟上限（取值落在 10–15 分钟，精确值在 owner 声明一次）与「连续 N 个验证器事件无 verdict」（N 为正整数，在 owner 声明一次，缺省值的单一 owner 是该声明）。两项只作用于验证器子派发。
+- **FR-010**: 墙钟到期或连续 N 个事件无 verdict 时，驱动 MUST 判该次派发死亡，并按既有 U5 停环（状态脊 `stalled`、Registry `blocked`、出四要素上送件）；MUST NOT 向验证器进程发出任何 kill/terminate 信号；MUST NOT 改变 watcher 的 verdict/退出码，也 MUST NOT 改变阶段 deadline 与重试上限。
+- **FR-011**: 判死后验证结果 MUST 回退为直接重读并记录既有字面量 [[STR-002]]（owner 在 analyze/review 的 fallback 参考文档，驱动只引用不复述），同时记录判死原因（wall-clock / no-progress）与该次派发的证据指针。
+- **FR-012**: 驱动 MUST 按阶段/线记录 fallback 率（判死并回退的验证器派发数 / 验证器派发总数）；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值；该读数 MUST 可从阶段记录复算。
+- **FR-013**: 无进展判死 MUST 只消费验证器子派发自身的 verdict 事件流；MUST NOT 把它提升为 watcher 的判定输入，也 MUST NOT 把它改写为阶段级 stream 增长规则（watch-model 的「进度不参与判定」不变量保持不变）。
+- **FR-014**: 测试预算记录 MUST 以有序序列承载预算授权（[[STR-004]]）：每条授权携带日期、授权范围（测试选择面与槽位）、槽位集与来源；序列为追加式，最新一条 = 序列号严格递增后的最大者，MUST NOT 以时间戳猜测最新。遗留单值字段（`test_budget_after_baseline`）MUST NOT 声称比最新授权更窄的预算：或由最新条目派生，或标记为遗留并给出派生指针。
+- **FR-015**: `audit-test-budget.py` MUST 按最新授权判定预算合规；当记录中没有授权序列时，MUST 把遗留记录读作一条隐式授权，且遗留 fixture 的既有裁决不变。
+- **FR-016**: 缺日期、范围或槽位集的授权成员 MUST 被审计按成员点名违规；MUST NOT 静默忽略，也 MUST NOT 回退到更窄的前一条授权。
+- **FR-017**: 授权序列 MUST 落在既有测试预算围栏 / 状态脊内：MUST NOT 新增存储、台账或封闭槽位集之外的 slot 值；写入面仍是既有预算记录写入面（阶段提示词）；`loop-state.py` MUST 保持只读（不新增写动作），至多只读暴露最新授权。
+- **FR-018**: `checkpoint-protocol.md` MUST 定义检查点观察条目形态，并含必填的 `recurrence:` 计数字段（[[STR-003]]，整数 ≥1）与「同一观察」的身份规则（归一化陈述 + 框架位置，在 owner 声明一次）；缺该字段的遗留检查点 MUST 读取为 recurrence=1，历史文件不被重写。
+- **FR-019**: 当同一观察在本线检查点序列中的 recurrence 达到 2 或以上时，驱动 MUST 将其晋升为具名驱动变更（登记具名变更/决策 id，并点名 owner 与目标）或显式搁置（既有搁置存储 + 状态），并把处置记录在该观察条目中；MUST NOT 让它继续作为未处置的新观察存在。
+- **FR-020**: 晋升与搁置 MUST 复用既有机制（`register.md` 的具名变更/决策记录；`.specify/todo/` 的搁置存储）；MUST NOT 新增存储、调度器或第二台账。检查点协议既有五段结构与回滚语义 MUST 保持不变；`SKILL.md` 对检查点的描述 MUST 保持指针形态。
+- **FR-021**: 稳定性边界：本特性 MUST NOT 改变阶段序列、完成哨兵字面量、watcher 判定与退出码、重试与卡死处置、分解与快车道语义、预算槽位封闭集，以及既有检查的严重度。包含性 MUST 以特性起始提交与冻结的名字级测试基线为参照；允许差异集 MUST 由被编辑的 owner 面（五份驱动参考、`pre-analyze-check.py`、`audit-test-budget.py`、roster 声明）机械导出并用漂移断言钉住；集合之外，具名守卫套件的测试文件 MUST 与基线逐字节一致。
+- **FR-022**: 五个门项 MUST 各有至少一条自动化测试/证据行：① 单元/契约 fixture；② 结构文档测试；③ 模拟验证器事件流的 fixture + 契约测试；④ 审计单元测试与 fixture；⑤ 契约测试 + 集成 fixture。所有测试 MUST 经 `scripts/bash/run-tests.sh` 运行并用名字级基线比较。
 
 ### Key Entities *(include if requirement involves data)*
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+- **Clause-form 发现**：一次契约形态检查的结果；属性为契约路径、读出的形态、可抽取条款数、是否为 namespace 读取缺口；严重度固定为 advisory。
+- **验证器派发尝试**：一次验证器子派发的读数；属性为请求的墙钟上限、实际经过时间、自上次 verdict 起的事件数、判死原因、fallback 字面量、证据指针；汇入 fallback 率的分子/分母。
+- **预算授权条目**：测试预算序列的一员；属性为序列号、授权日期、授权范围、槽位集、来源；最新一条是审计的判定依据。
+- **检查点观察条目**：检查点中的一条观察；属性为陈述、框架位置、身份键、recurrence 计数、处置（promoted / parked）与证据指针。
+- **具名升级条件**：门① 的两个条件标识 E1 `recurrence-two-lines` 与 E2 `downstream-anomaly-attribution`；触发后由具名后续变更执行升级。
+
+### Runtime Stack & Dependency Ownership
+
+| ID | Capability | Form | Owner | Pin | Contract | Joint acceptance | FR | Premises |
+|----|------------|------|-------|-----|----------|------------------|----|----------|
+| RS-001 | CPython ≥3.8 标准库（`pre-analyze-check.py`、`audit-test-budget.py`、`loop-state.py` 只读路径） | signed-contract | CPython 上游（本仓只消费） | `pyproject.toml` 既有 `requires-python`；零新增第三方依赖 | `pyproject.toml` | 新增/受影响脚本与测试在 ≥3.8 解释器上经唯一测试入口通过；新增第三方 import 为零 | FR-001, FR-002, FR-003, FR-004, FR-005, FR-014, FR-015, FR-016, FR-017 | EP-001 |
+| RS-002 | `clause_extract.py`（条款形态判定的唯一实现） | signed-contract | `shared/definitions/contract-clause-definitions.md`（形态规则 owner；本仓只消费） | 既有文件与形态集；不新写第二套语法 | `scripts/python/clause_extract.py` | 形态判定的所有 fixture 只调用该实现；第二份判定器为零 | FR-001, FR-003 | EP-002 |
+| RS-003 | POSIX `bash`（runner；watcher 判定不改） | signed-contract | bash 上游 / 运行环境（本仓只消费） | 不新增版本下限；门③ 不改 watcher 判定与退出码 | `scripts/bash/run-tests.sh` | 所有测试经该入口运行；watcher 契约测试相对冻结基线零新增失败名 | FR-010, FR-013, FR-022 | EP-003 |
+| RS-004 | `pytest` 测试运行器（唯一入口） | signed-contract | pytest 上游（本仓只消费） | `pyproject.toml` 既有声明；零新增依赖 | `scripts/bash/run-tests.sh` | 新增 fixture/契约测试经该入口运行，失败名相对冻结基线零新增 | FR-022 | EP-004 |
 
 ## Success Criteria *(mandatory)*
 
-<!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
--->
-
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: 在 plan 阶段的 fixture 中，`md-none` 契约与「形态可识别但零可抽取条款」的遗留命名空间契约各产生一条点名文件/形态/条款数的 `clause-form` advisory；decision 保持 `pass`、exit 0；`--strict` 下同样不阻挡；干净契约零 advisory。 — **Path**: final
+- **SC-002**: 两个具名升级条件（E1 / E2）在门禁 owner 中可读到，advisory 消息指向该段落；本特性运行中未发生自动升级（decision 与 exit 码的证据与 SC-001 相同）。 — **Path**: supporting
+- **SC-003**: 模拟验证器事件流的 fixture 中，超过墙钟或连续 N 个事件无 verdict 的派发被判死：线进入 stalled、上送件生成、fallback 记录 `validated: direct re-read` 与原因、fallback 率为可复算读数（零分母为 `not_evaluated`），且无任何 kill/terminate 调用被观测到。 — **Path**: final
+- **SC-004**: 预算序列 fixture 中，两条不同范围的授权以严格递增 seq 追加，审计按最新一条判定；遗留单值 fixture 的裁决与改前一致；畸形成员被点名；`loop-state.py` 只读契约测试保持绿色。 — **Path**: supporting
+- **SC-005**: 检查点 fixture 中，同一观察在第二个检查点得到 recurrence=2 并要求 `promoted` 或 `parked` 处置；无计数字段的遗留检查点读取为 1；协议五段结构与回滚测试保持绿色。 — **Path**: supporting
+- **SC-006**: TDD 切段规则只出现在 `dispatch-recipes.md` 的预算与分段节，阶段级预算常数、包边界 owner 与既有守卫边界不变；② 的脚本与 agent 模板零改动。 — **Path**: supporting
+- **SC-007**: 五个门项各至少一条自动化测试/证据行存在且经 `scripts/bash/run-tests.sh` 通过；新增/受影响测试的失败名相对冻结基线零新增。 — **Path**: supporting
+- **SC-008**: 稳定性包含性可判定：以特性起始提交与冻结的失败名基线为参照，允许差异集由被编辑 owner 面机械导出并有漂移断言；集合之外，具名守卫套件（阶段链/哨兵、watcher、`loop-state` 只读、预算台账、检查点协议）的测试文件与基线逐字节一致；两位复核者按同一声明得到同一 verdict。 — **Path**: supporting
 
 ### Measurement Sources & Collection Methods
 
-<!--
-  ACTION REQUIRED: For each measurable outcome above, specify:
-  - Where the metric data will be collected from (logs, monitoring, user surveys, etc.)
-  - How the data will be collected and aggregated
-  - What the baseline measurement is (if applicable)
-  - How often the metric will be measured
--->
+- **SC-001 Source**: `tests/unit/test_pre_analyze_check.py`（新增 fixture 用例）与契约测试的 stdout/exit 码；经 `scripts/bash/run-tests.sh` 运行并保存 `--names-out` 读数。
+- **SC-002 Source**: 门禁 owner 文本的结构断言（条件标识在场、advisory 消息指向该段）与 SC-001 的 decision/exit 读数。
+- **SC-003 Source**: 模拟验证器事件流的 fixture 测试输出、状态脊 stalled 行、上送件、fallback 行与 kill 调用桩的断言记录。
+- **SC-004 Source**: `tests/unit/test_audit_test_budget.py` 新增序列用例与 fixture 输出；`tests/contract/test_loop_state_contract.py` 的只读断言。
+- **SC-005 Source**: `tests/contract/test_checkpoint_protocol.py` 与新增集成 fixture 的检查点文件/断言输出。
+- **SC-006 Source**: 结构契约测试对 `dispatch-recipes.md` 的抽取输出；`git diff --stat` 证明 ② 无脚本/agent 模板改动。
+- **SC-007 Source**: runner 的失败名清单与 `test-evidence/` 下保存的运行记录。
+- **SC-008 Source**: 特性起始提交（`1d6a6a8e9`）与冻结基线文件；允许差异集的派生输出与漂移断言；具名守卫测试文件的字节比较记录。
 
-- **SC-001 Source**: [Data source and collection method for SC-001]
-- **SC-002 Source**: [Data source and collection method for SC-002]  
-- **SC-003 Source**: [Data source and collection method for SC-003]
-- **SC-004 Source**: [Data source and collection method for SC-004]
-
-## Shared Strings *(optional, recommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*
-
-<!--
-  ACTION REQUIRED:
-  Use this section as the SINGLE SOURCE OF TRUTH for string literals that must match
-  exactly across multiple artefacts (FRs, contracts, snippet bodies, test assertions,
-  task descriptions). Downstream artefacts MUST cite by `<string-id>` rather than
-  re-typing the text, so a rotation only edits this section.
-
-  Examples of strings that belong here:
-    - Error messages asserted by tests
-    - Sentinel substrings in stderr / logs
-    - Env var names, exit codes treated as contract
-    - URL paths or filenames that contracts pin to a specific string
-
-  Omit this section entirely if no such cross-artefact strings exist.
--->
+## Shared Strings
 
 | String ID | Value (verbatim) | Consumed by |
 |-----------|------------------|-------------|
-| `STR-001` | "[exact string, quoted]" | FR-XXX, contracts/xxx.md C-N, tasks T-NNN, snippet `<path>` |
-| `STR-002` | "[exact string, quoted]" | [list of citing artefacts] |
+| `STR-001` | `clause-form` | FR-001, roster declaration, unit/contract fixtures |
+| `STR-002` | `validated: direct re-read` | FR-011, fallback contract tests |
+| `STR-003` | `recurrence:` | FR-018, checkpoint protocol tests/templates |
+| `STR-004` | `authorizations` | FR-014, audit fixtures/tests |
 
-**Citation convention**: When an FR, contract, task, or test references one of these strings, write `[[STR-NNN]]` instead of copy-pasting the literal. CI / `/speckit.analyze` can then verify that every `[[STR-NNN]]` reference resolves to a row in this section.
+**Citation convention**: When an FR, contract, task, or test references one of these strings, write `[[STR-NNN]]` instead of copy-pasting the literal.
 
 ## Clarifications
 
-<!-- 
-This section will be populated by /speckit.clarify command with questions and answers.
-Format: - Q: <question> → A: <answer>
--->
+### Session 2026-11-30（requirements；自裁决，无提问）
+
+- Q: 门① 直接按 REC-068-01 升为 error 吗？ → A: 否。维持 114 延期理由，本特性以 advisory 起步并记录两个具名升级条件（A-01 / FR-005）。
+- Q: 形态检查用哪套语法？ → A: `clause_extract.form_of()` 为唯一实现；非 `C-` 命名空间造成的零条款单列为 namespace 读取缺口，不误报为无形态（A-02 / FR-003）。
+- Q: 门③ 判死后 fallback 用什么字面量？ → A: 复用既有 `validated: direct re-read`，并另记判死原因；与 `driver-u4` / `host-no-subagent` 分流（A-03 / FR-011）。
+- Q: 判死会杀进程或改 watcher 吗？ → A: 不。按 U5 停线、不杀；watcher 判定/退出码与阶段 deadline/重试不变（A-04 / FR-010、FR-013）。
+- Q: 门④ 的 writer 放 `loop-state.py` 吗？ → A: 不。该引擎只读是钉死边界；序列写入保留在既有写入面，引擎至多只读暴露最新授权（A-05 / FR-017）。
+- Q: 门⑤ 是对既有字段加计数吗？ → A: 否，`observations:` 目前不是协议字段；本特性正式定义条目形态与计数，遗留按 1 读取（A-06 / FR-018）。
+- Q: 五项之外是否顺手修其他缺口（如 SKILL.md 的「四步 checkpoint」旧述）？ → A: 否，列入 Out of Scope，避免扩大稳定面。
+
+## Out of Scope
+
+- 门① 自动升级为 blocking、非 `C-` 命名空间的迁移/归一化（REC-080-03 的 owner）、以及改变既有 `external-clause` / `missing-path` 等检查的语义。
+- 门③ 的自动 kill、进程终止、watcher 判定/退出码改动、阶段 deadline 与重试上限改动，以及把无进展判定提升为 watcher 输入。
+- 门④ 改动 `loop-state.py` 的只读边界、新增存储/台账、或在封闭槽位集之外新增 slot 值。
+- 门⑤ 新增存储/调度器/第二台账、重写历史检查点，或修复既有的 `SKILL.md`「四步 checkpoint」旧述。
+- 更改阶段序列、完成哨兵、分解/快车道语义或任何既有守卫阈值；重构预算台账的既有 slot 行。
