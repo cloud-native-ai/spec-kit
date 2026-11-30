@@ -1,0 +1,8 @@
+unit: /speckit.checklist   run: r20261130T0929Z-118c
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (not_comparable)
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261130T0929Z-118c clean=false findings=4
+persisted: .specify/session/20261130T092942Z-run-determination-speckit-checklist-r20261130t0929z-118c.md
