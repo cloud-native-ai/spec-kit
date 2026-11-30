@@ -9,8 +9,8 @@
 
 ## Related Feature *(mandatory)*
 
-**Feature ID**: Need clarification  
-**Feature Name**: Need clarification
+**Feature ID**: 116  
+**Feature Name**: Red-Run Evidence（红跑证据一等公民）
 
 ## Overview
 
@@ -167,6 +167,10 @@ review、特性详情与阶段摘要里出现的 red-first 散文声称，与 `v
 - Q: 失败名是否总是必需？ → A: 运行器报告失败名时必需；否则记录计数 + 「未报告失败名」的事实与依据（A-01）。
 - Q: 是否存在「计时外」的合法红跑记录（事后重建）？ → A: 重建只作 dated teeth-check，不充当 red-first 时序证据（A-06 / FR-003）。
 - Q: 义务覆盖哪些声称面？ → A: FR-004 的四类封闭集；run-determination 的引用按 FR-002 的有效性规则处理，不改引擎（Edge Cases）。
+
+### Session 2026-11-30（clarify；自裁决，无提问）
+
+- Q: Feature Linkage — 新建 Feature 还是绑定既有 Feature？ → A: 新建 **Feature 116「Red-Run Evidence（红跑证据）」**，状态落 Draft。依据：既有 Feature 中无主题匹配者（114 的范围是驱动稳定性义务，REC-114-02 是其 review 的建议而非其切片；114 状态保持 `Ready for Review` 不回归）；ID 采用 spec/分支命名空间 116，115 已被并行线 `115-closure-hard-gate` 占用；注册行、详情文件与本 spec 的互指随本会话同批落盘。
 
 ## Out of Scope
 
