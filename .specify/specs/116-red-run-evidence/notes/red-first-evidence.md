@@ -39,6 +39,7 @@ Capture-time rule: every entry is written in the same run that produced its capt
 
 - Selection: `tests/contract/test_red_run_record.py` — `test_review_pointer`.
 - Status: **RED at T006** (same-moment capture below). Failing name observed: `test_review_pointer`（Acceptance honesty 条款无 owner 指针）.
+- **GREEN at T019**: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py -k review -q` → `1 passed`（clause 在场、owner 指针可解析、无字段集复述），full output `test-evidence/us3-green.txt`；post-T017 SC-003 扫描 `test-evidence/sc003-pointer-scan-post-review.txt`（`duplicate_definition_count=0`，review 指针计入 class (iv) 载体）.
 
 ## Same-moment capture (T006)
 

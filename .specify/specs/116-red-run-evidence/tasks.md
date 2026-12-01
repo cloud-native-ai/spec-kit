@@ -214,12 +214,12 @@
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] [blockedBy: T006] Extend the Acceptance honesty P0 clause in `skills/internal/review-feature-quality/SKILL.md` — a red-first claim that does not resolve to a complete record per `shared/workflow/acceptance-hardening.md` § Verification Vocabulary is a P0 by pointer; the sentence MUST NOT restate the field set; the existing P0 wording and the finding-form fields stay（FR-002, FR-007; C-18）。
-- [ ] T018 [US3] [blockedBy: T017] Mirror the US3 pair — `python3 .specify/scripts/python/sync-mirrors.py --write --only skills/internal` then `--check`；`cmp skills/internal/review-feature-quality/SKILL.md .specify/skills/internal/review-feature-quality/SKILL.md` → identical（FR-009）。
+- [X] T017 [US3] [blockedBy: T006] Extend the Acceptance honesty P0 clause in `skills/internal/review-feature-quality/SKILL.md` — a red-first claim that does not resolve to a complete record per `shared/workflow/acceptance-hardening.md` § Verification Vocabulary is a P0 by pointer; the sentence MUST NOT restate the field set; the existing P0 wording and the finding-form fields stay（FR-002, FR-007; C-18）。
+- [X] T018 [US3] [blockedBy: T017] Mirror the US3 pair — `python3 .specify/scripts/python/sync-mirrors.py --write --only skills/internal` then `--check`；`cmp skills/internal/review-feature-quality/SKILL.md .specify/skills/internal/review-feature-quality/SKILL.md` → identical（FR-009）。
 
 ### Verification for User Story 3
 
-- [ ] T019 [US3] [blockedBy: T005,T006,T017,T018] Run the US3 verification through the single entry (see § Environment Prerequisites) against the review pointer leg (`-k "review"`); record the reading（clause present, owner pointer resolves, no field-set restatement）in `notes/red-first-evidence.md` and `test-evidence/us3-green.txt`; capture the post-T017 SC-003 pointer scans（owner 路径 + `§ Verification Vocabulary` 命中、按 FR-009 计量单位的重复定义计数 0——此时 review 指针已于 T017 落盘）into `test-evidence/sc003-pointer-scan-post-review.txt`. [green: contracts/claim-surfaces.contract.md#C-18]
+- [X] T019 [US3] [blockedBy: T005,T006,T017,T018] Run the US3 verification through the single entry (see § Environment Prerequisites) against the review pointer leg (`-k "review"`); record the reading（clause present, owner pointer resolves, no field-set restatement）in `notes/red-first-evidence.md` and `test-evidence/us3-green.txt`; capture the post-T017 SC-003 pointer scans（owner 路径 + `§ Verification Vocabulary` 命中、按 FR-009 计量单位的重复定义计数 0——此时 review 指针已于 T017 落盘）into `test-evidence/sc003-pointer-scan-post-review.txt`. [green: contracts/claim-surfaces.contract.md#C-18]
 
 **Checkpoint**: 审计面按 owner 指针拒绝无证据声称；三个故事全部独立可测。
 

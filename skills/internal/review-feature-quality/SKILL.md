@@ -103,8 +103,10 @@ restated and never claimed as machine-covered.
    restating it.
 5. **Acceptance honesty** — a status claim, a coverage number and a red-first record say what the
    evidence supports and no more. A criterion reported as passing without the measurement that
-   produced that reading is a `P0` by construction, and so is a red-first claim with no recorded red
-   run.
+   produced that reading is a `P0` by construction, and so is a red-first claim that does not
+   resolve to a complete record per `shared/workflow/acceptance-hardening.md` § Verification
+   Vocabulary — such a claim is `unsupported` and the finding is a `P0` by pointer; the field set
+   is never restated here.
 
 ### The finding form
 
