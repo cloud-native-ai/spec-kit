@@ -1,0 +1,35 @@
+== SC-003 pointer scan (post-T017: review pointer landed) — 2026-12-02 ==
+
+== A. owner section-anchor hits in framework source (shared/ templates/ skills/) ==
+shared/workflow/acceptance-hardening.md:25:**Scope of this revision**: § Feature Status · § Verification Vocabulary · § Gates · § Closure Verdict ·
+shared/workflow/acceptance-hardening.md:46:2. Every success criterion has a status row in `verification.md` (see § Verification Vocabulary).
+shared/workflow/acceptance-hardening.md:197:| `blocked` | a **verification status** of one success criterion | `templates/verification-log-template.md`, whose six values and ladder this file's § Verification Vocabulary owns |
+shared/workflow/acceptance-hardening.md:809:  § Verification Vocabulary § The four `blocked` literals are four unrelated facts.
+shared/definitions/non-disposable-definitions.md:40:| 闭环裁决、reason code、验证词表、smoke 记录 | `shared/workflow/acceptance-hardening.md` § Closure Verdict / § Verification Vocabulary |
+shared/definitions/non-disposable-definitions.md:195:| 验证词表与 smoke 字段名（`SC-NNN_status=` / `smoke_command` / `smoke_exit_code` / `smoke_evidence_path`） | `shared/workflow/acceptance-hardening.md` § Verification Vocabulary |
+templates/feature-details-template.md:68:Owner of the schemas projected here: `shared/workflow/acceptance-hardening.md` § Feature Status / § Verification Vocabulary / § Gates. This block is a **declared carrier**: it physically holds the rules where whoever edits a feature detail needs them, it may not widen a value domain, and where it and the owner disagree the owner wins and this block is stale.
+templates/verification-log-template.md:46:  § Verification Vocabulary. This file is a declared carrier — it holds the rules where the run
+templates/verification-log-template.md:135:# `shared/workflow/acceptance-hardening.md` § Verification Vocabulary; this file is a
+templates/tasks-template.md:84:- GATE-5: Red-run record complete and valid — check: conditional row — emit only when the feature claims red-first; a feature making no claim deletes this row. Over the feature's `verification.md`: (A) block scan `awk 'function full() { return c["red_run_command"]==1 && c["red_run_exit_code"]==1 && c["red_run_failing_count"]==1 && c["red_run_failing_names"]==1 && c["red_run_evidence_path"]==1 } /^## / { if (n>0 && !full()) bad=1; if ($0 ~ /^## Red-run record — /) { n++; delete c; inblk=1 } else { inblk=0 } next } /^red_run_(command|exit_code|failing_count|failing_names|evidence_path)=/ { if (!inblk) { bad=1; next } split($0, kv, "="); c[kv[1]]++ } END { if (n==0 || (inblk && !full())) bad=1; exit bad }' verification.md` exits 0 (each `## Red-run record — ` block carries each of the five keys exactly once, no key outside a labeled block, at least one block); (B) `grep -cE '^red_run_exit_code=' verification.md` equals `grep -cE '^red_run_exit_code=[1-9][0-9]*$' verification.md`; (C) `grep -cE '^red_run_failing_count=' verification.md` equals `grep -cE '^red_run_failing_count=[1-9][0-9]*$' verification.md`; (D) every `grep -oE '^red_run_evidence_path=.*' verification.md` value resolves to an existing, non-empty file (`test -s`); (E) `grep -cE '^red_run_command=' verification.md` equals `grep -cE '^red_run_command=.+' verification.md`; then RUN→READ: confirm the names/count agreement (or the `none reported:` sentinel with its basis) and that every red-first claim cites a label that exists and covers the same test set, naming the missing or invalid element on failure — a missing or invalid record fails this item and blocks implement closure, never downgraded to a self-disclosure. Condition-set owner: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary — this row carries the check, not a second schema.
+skills/internal/implement-feature/SKILL.md:152:by pointer to `shared/workflow/acceptance-hardening.md` § Verification Vocabulary (no
+skills/internal/create-tasks/SKILL.md:192:`shared/workflow/acceptance-hardening.md` § Verification Vocabulary, and MUST emit the
+skills/internal/create-tasks/SKILL.md:383:  pointer to the owner `shared/workflow/acceptance-hardening.md` § Verification Vocabulary
+skills/external/create-docs/references/diagram-obligation.md:23:`shared/workflow/acceptance-hardening.md` § Verification Vocabulary: five document verdicts here, six criterion
+
+== A'. references to the owner path in framework source (count) ==
+55
+
+== B. anchored duplicate-definition scan (FR-009 unit), excluding owner and declared carrier ==
+duplicate_definition_count=0
+
+== C. naive 'red_run' contrast (prose mentions included; NOT the FR-009 unit) ==
+15
+
+== D. class (iv) carrier: the review Acceptance honesty clause reaches the owner by pointer ==
+104:5. **Acceptance honesty** — a status claim, a coverage number and a red-first record say what the
+3:description: Own the method of the two middle segments of `/speckit.review` — the artifact segment (Segment A) judges a slice's expected artifact set for completeness, internal consistency, traceability from requirement to task to success criterion to evidence, dependency and premise ownership, and acceptance honesty; the implementation segment (Segment B) judges the same slice's `base..head` delta against `requirements.md` and `tasks.md` for correctness, scope and regression and records the smoke command, exit code and evidence path. The expected-set denominator, the finding field set with its required `line`, the dimension lists and the `checked / expected` coverage-line shape live here, with the per-dimension detail in `references/artifact-and-implementation-review.md`. The skill owns no severity family: it emits the `P0`/`P1`/`P2` tokens owned by `review-sdd-process` and defines no level, and the composition that places it second and third is owned by `shared/workflow/acceptance-hardening.md` § Review Composition. Use this when the user mentions ["artifact review", "产物审查", "产物评审", "implementation review", "实现审查", "实现评审", "review artifacts", "review implementation", "expected artifact set", "期望产物集", "traceability review", "可追溯性审查", "/speckit.review"].
+19:`shared/workflow/acceptance-hardening.md` § Review Composition, which this skill cites and never
+36:- **Composition**: `shared/workflow/acceptance-hardening.md` § Review Composition. This skill states no
+69:§ Project Structure lists — has exactly one statement: `shared/workflow/acceptance-hardening.md`
+107:   resolve to a complete record per `shared/workflow/acceptance-hardening.md` § Verification
+178:  part may answer belong to `shared/workflow/acceptance-hardening.md` § Review Composition. This skill

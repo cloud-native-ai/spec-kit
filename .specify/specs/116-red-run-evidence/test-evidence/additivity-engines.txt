@@ -1,0 +1,11 @@
+== T021 — engines untouched, 2026-12-02 ==
+$ git diff --name-only a122a903d2701abaf3eb134260e3f8886167a51d -- scripts/python/closure-acceptance-check.py scripts/python/run-determination.py
+diff_lines=0
+
+
+== run-determination --help parameter set vs T002 capture ==
+help_rc=0
+parameter_set_identical (includes --red-first-refs: 1)
+
+== help text byte comparison ==
+help text byte-identical

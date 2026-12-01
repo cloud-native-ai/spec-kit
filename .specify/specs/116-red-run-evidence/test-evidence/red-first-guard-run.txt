@@ -1,0 +1,149 @@
+# red-first capture — tests/contract/test_red_run_record.py (Feature 116, T006)
+# captured-at: 2026-12-02 (implement, before any story implementation)
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_red_run_record.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [10 items]
+
+..FFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_owner_mirror_identity __________________________
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_mirror_identity():
+        for path in (OWNER, OWNER_MIRROR):
+>           assert DEF_HEADING in _text(path), "%s must carry the owner definition" % path
+E           AssertionError: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/shared/workflow/acceptance-hardening.md must carry the owner definition
+E           assert '### The red-run record — five fields, one labeled block per red-first observation' in '# Acceptance Hardening — Feature Status, Verification Vocabulary, Gates and Closure Verdict\n\n**本文件为 owner，其余为指针（092...ger promised here: it landed as\n  § Verification Vocabulary § The four `blocked` literals are four unrelated facts.\n'
+E            +  where '# Acceptance Hardening — Feature Status, Verification Vocabulary, Gates and Closure Verdict\n\n**本文件为 owner，其余为指针（092...ger promised here: it landed as\n  § Verification Vocabulary § The four `blocked` literals are four unrelated facts.\n' = _text(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/shared/workflow/acceptance-hardening.md'))
+
+tests/contract/test_red_run_record.py:147: AssertionError
+_________________ test_owner_definition_elements_present_once __________________
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_definition_elements_present_once():
+        text = _text(OWNER)
+>       assert text.count(DEF_HEADING) == 1, (
+            "the red-run record must be defined exactly once, under § Verification Vocabulary"
+        )
+E       AssertionError: the red-run record must be defined exactly once, under § Verification Vocabulary
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x55adf54b8e80>('### The red-run record — five fields, one labeled block per red-first observation')
+E        +    where <built-in method count of str object at 0x55adf54b8e80> = '# Acceptance Hardening — Feature Status, Verification Vocabulary, Gates and Closure Verdict\n\n**本文件为 owner，其余为指针（092...ger promised here: it landed as\n  § Verification Vocabulary § The four `blocked` literals are four unrelated facts.\n'.count
+
+tests/contract/test_red_run_record.py:122: AssertionError
+_________________________ test_claim_surface_pointers __________________________
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_claim_surface_pointers():
+        for path in (CARRIER, CREATE_TASKS, IMPLEMENT_FEATURE):
+            text = _text(path)
+>           assert OWNER_POINTER in text, "%s must reach the owner by path" % path.name
+E           AssertionError: SKILL.md must reach the owner by path
+E           assert 'shared/workflow/acceptance-hardening.md' in '---\nname: create-tasks\ndescription: Fill the feature\'s design artifacts into a dependency-ordered, immediately exe...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+
+tests/contract/test_red_run_record.py:309: AssertionError
+___________________ test_carrier_keys_and_presence_condition ___________________
+[gw7] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_carrier_keys_and_presence_condition():
+        text = _text(CARRIER)
+>       assert LABEL_PREFIX in text, "the carrier must carry the labeled-block form"
+E       AssertionError: the carrier must carry the labeled-block form
+E       assert '## Red-run record — ' in '# Verification Log — [REQUIREMENTS_KEY]\n\n<!--\n  ACTION REQUIRED for /speckit.implement:\n  Populate this file duri...ser"]\n\n# -- Free-form notes --\n# Anything that doesn\'t fit the structured fields above. Optional.\n\nnotes=[...]\n'
+
+tests/contract/test_red_run_record.py:371: AssertionError
+______________________ test_tasks_and_implement_pointers _______________________
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_tasks_and_implement_pointers():
+        ct = _text(CREATE_TASKS)
+        lines = ct.splitlines()
+        start = next(i for i, line in enumerate(lines)
+                     if "`<spec-dir>/notes/red-first-evidence.md`" in line)
+        end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("- ")), len(lines))
+        bullet = _norm("\n".join(lines[start:end]))
+>       assert "red-run record captured at the moment of the run" in bullet, (
+            "the create-tasks landing point must be the record captured at the moment of the run:\n%s"
+            % bullet)
+E       AssertionError: the create-tasks landing point must be the record captured at the moment of the run:
+E         - `<spec-dir>/notes/red-first-evidence.md` — for every test that MUST go red before its subject exists: the command, its real output, and its exit status. When the note binds a claim to a gate, it MUST quote the gate row verbatim — id + name + check command; a bare gate id alone MUST NOT be used, so a later renumbering produces a visible mismatch rather than a silently dangling reference. Forward-applicable only: pre-existing note instances (e.g. 062's) are out of scope and MUST NOT be retro-edited.
+E       assert 'red-run record captured at the moment of the run' in "- `<spec-dir>/notes/red-first-evidence.md` — for every test that MUST go red before its subject exists: the command, ...ence. Forward-applicable only: pre-existing note instances (e.g. 062's) are out of scope and MUST NOT be retro-edited."
+
+tests/contract/test_red_run_record.py:336: AssertionError
+_____________________________ test_review_pointer ______________________________
+[gw9] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_review_pointer():
+        text = _text(REVIEW_SKILL)
+        start = text.index("5. **Acceptance honesty**")
+        nxt = re.search(r"(?m)^#{2,3}\s", text[start:])
+        clause = _norm(text[start:start + nxt.start()] if nxt else text[start:])
+        assert "a status claim, a coverage number and a red-first record" in clause, (
+            "the existing Acceptance honesty wording must stay")
+>       assert OWNER_POINTER in clause and OWNER_ANCHOR in clause, (
+            "the red-first clause must reach the owner by pointer (C-18)")
+E       AssertionError: the red-first clause must reach the owner by pointer (C-18)
+E       assert ('shared/workflow/acceptance-hardening.md' in '5. **Acceptance honesty** — a status claim, a coverage number and a red-first record say what the evidence supports a...easurement that produced that reading is a `P0` by construction, and so is a red-first claim with no recorded red run.')
+
+tests/contract/test_red_run_record.py:496: AssertionError
+___________________ test_owner_validity_rule_and_claim_rule ____________________
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_validity_rule_and_claim_rule():
+>       flat = _norm(_owner_subsection())
+                     ^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_red_run_record.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_red_run_record.py:112: in _owner_subsection
+    return _section(_text(OWNER), r"(?m)^%s\s*$" % re.escape(DEF_HEADING))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Acceptance Hardening — Feature Status, Verification Vocabulary, Gates and Closure Verdict\n\n**本文件为 owner，其余为指针（092...ger promised here: it landed as\n  § Verification Vocabulary § The four `blocked` literals are four unrelated facts.\n'
+heading_re = '(?m)^\\#\\#\\#\\ The\\ red\\-run\\ record\\ —\\ five\\ fields,\\ one\\ labeled\\ block\\ per\\ red\\-first\\ observation\\s*$'
+
+    def _section(text: str, heading_re: str) -> str:
+        start = re.search(heading_re, text, re.M)
+>       assert start, "heading %r not found" % heading_re
+E       AssertionError: heading '(?m)^\\#\\#\\#\\ The\\ red\\-run\\ record\\ —\\ five\\ fields,\\ one\\ labeled\\ block\\ per\\ red\\-first\\ observation\\s*$' not found
+E       assert None
+
+tests/contract/test_red_run_record.py:96: AssertionError
+____________________ test_gate_row_present_and_conditional _____________________
+[gw8] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_gate_row_present_and_conditional():
+>       row = _gate5_row()
+              ^^^^^^^^^^^^
+
+tests/contract/test_red_run_record.py:462: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _gate5_row() -> str:
+        rows = [line for line in _text(TASKS_TEMPLATE).splitlines() if line.startswith("- GATE-5:")]
+>       assert len(rows) == 1, "templates/tasks-template.md must carry exactly one GATE-5 row"
+E       AssertionError: templates/tasks-template.md must carry exactly one GATE-5 row
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_red_run_record.py:401: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_red_run_record.py::test_owner_mirror_identity - As...
+FAILED tests/contract/test_red_run_record.py::test_owner_definition_elements_present_once
+FAILED tests/contract/test_red_run_record.py::test_claim_surface_pointers - A...
+FAILED tests/contract/test_red_run_record.py::test_carrier_keys_and_presence_condition
+FAILED tests/contract/test_red_run_record.py::test_tasks_and_implement_pointers
+FAILED tests/contract/test_red_run_record.py::test_review_pointer - Assertion...
+FAILED tests/contract/test_red_run_record.py::test_owner_validity_rule_and_claim_rule
+FAILED tests/contract/test_red_run_record.py::test_gate_row_present_and_conditional
+========================= 8 failed, 2 passed in 6.26s ==========================
+# EXIT=1

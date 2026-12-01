@@ -1,0 +1,87 @@
+== SC-001 mutation drill — owner validity leg (red_run_exit_code non-zero), 2026-12-02 ==
+
+== step 1: mutate (exact deletion in owner + mirror) ==
+mutated: shared/workflow/acceptance-hardening.md (leg removed)
+mutated: .specify/shared/workflow/acceptance-hardening.md (leg removed)
+mutate_rc=0
+
+== step 2: RED run ==
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py -k 'owner or fixture' -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_red_run_record.py -k owner or fixture -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_owner_validity_rule_and_claim_rule ____________________
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_validity_rule_and_claim_rule():
+        flat = _norm(_owner_subsection())
+        required = (
+            # C-02 — executed command, verbatim
+            "the command actually executed, verbatim",
+            "a rewritten, normalized or composite-after-the-fact command MUST NOT be recorded",
+            # C-03 — the five validity legs
+            "all five keys appear exactly once",
+            "`red_run_command` is non-empty",
+            "`red_run_exit_code` is non-zero",
+            "`red_run_failing_count` is a positive integer",
+            "`red_run_evidence_path` resolves to an existing, non-empty file",
+            # C-04 — failing names / none-reported sentinel
+            "sorted and de-duplicated, comma-separated",
+            "MUST equal `red_run_failing_count`",
+            "`none reported:` followed by the basis",
+            # C-05 — claim rule
+            "`unsupported`",
+            "MUST NOT be read, counted or reported as red-first evidence",
+            # C-06 — capture at the moment
+            "captured at the moment the red run happens",
+            "MUST NOT be written after the implementation has landed",
+            "a re-run against a tree changed since the observation",
+            # C-07 — teeth-check distinction
+            "`teeth-check`",
+            "MUST NOT be referenced by any claim as temporal red-first evidence",
+            # C-10 — forward-only
+            "predate this schema MUST NOT be rewritten",
+        )
+        missing = [phrase for phrase in required if phrase not in flat]
+>       assert not missing, "owner § The red-run record is missing rule sentences: %r" % missing
+E       AssertionError: owner § The red-run record is missing rule sentences: ['`red_run_exit_code` is non-zero']
+E       assert not ['`red_run_exit_code` is non-zero']
+
+tests/contract/test_red_run_record.py:194: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_red_run_record.py::test_owner_validity_rule_and_claim_rule
+1 failed, 4 passed in 6.25s
+RED_run_exit=1
+
+== step 3: restore by exact reverse substitution ==
+restored: shared/workflow/acceptance-hardening.md (literal count == 1)
+restored: .specify/shared/workflow/acceptance-hardening.md (literal count == 1)
+restore_rc=0
+
+== step 4: restore proof — literal count and git diff ==
+shared/workflow/acceptance-hardening.md:0
+.specify/shared/workflow/acceptance-hardening.md:0
+git diff (expect empty):
+diff_rc=0
+
+== step 5: GREEN run ==
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py -k 'owner or fixture' -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_red_run_record.py -k owner or fixture -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.....                                                                    [100%]
+5 passed in 6.25s
+GREEN_run_exit=0
+
+== correction (same step, disclosed): the step-4 grep pattern above was over-escaped (literal backslashes) and read 0; corrected fixed-string re-check follows — the drill script's own count==1 assertion is the other half of the proof ==
+$ grep -cF '`red_run_exit_code` is non-zero;' <owner> <mirror>
+shared/workflow/acceptance-hardening.md:1
+.specify/shared/workflow/acceptance-hardening.md:1
+git diff after correction (expect empty):
+diff_lines=0

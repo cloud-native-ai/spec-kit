@@ -1,0 +1,44 @@
+# M-03 scope + command re-measurement — analyze repair round 2 — executed 2026-12-01
+# worktree: 116-red-run-evidence @ HEAD 4172d867c (pre-edit working tree)
+
+## 1) M-03 scope: the three distributable source trees
+$ grep -rl -- 'red-first' shared/ templates/ skills/ | wc -l
+90
+EXIT=0
+
+## 2) of those, files carrying the auto-generated --red-first-refs Wrap-up parameter line
+$ grep -rl -- 'red-first' shared/ templates/ skills/ | xargs grep -l -- '--red-first-refs' | wc -l
+87
+EXIT=0
+
+## 3) the three non-parameter-line matches
+$ grep -rln -- 'red-first' shared/ templates/ skills/ | xargs grep -L -- '--red-first-refs'
+skills/internal/review-feature-quality/references/artifact-and-implementation-review.md
+skills/external/draw-diagram/references/delivery-contract.md
+skills/external/sdd-loop-driver/references/decomposition-model.md
+EXIT=0
+
+## 4) wider scope incl. scripts/ + src/ (for reconciling the round-1 capture's 93)
+$ grep -rl -- 'red-first' shared/ templates/ skills/ scripts/ src/ | wc -l
+94
+EXIT=0
+
+## 5) the extra files the wider scope picks up (build artifact excluded)
+$ grep -rl -- 'red-first' scripts/ src/ | grep -v __pycache__
+scripts/python/validate-tasks.py
+scripts/python/feedback-utils.py
+scripts/python/run-determination.py
+EXIT=0
+
+## 6) src/ alone
+$ grep -rl -- 'red-first' src/ | wc -l
+0
+EXIT=0
+
+## Reading
+M-03's "framework source" = the three distributable source trees (shared/, templates/, skills/):
+90 files, of which 87 carry the auto-generated `--red-first-refs` Wrap-up parameter line and the
+3 others are the non-class matches listed in step 3. The wider scope adds exactly the three
+scripts/python files that carry the engine parameter's definition/reference (`run-determination.py`
+defines `--red-first-refs`; the other two reference it) plus one __pycache__ build artifact
+(94 = 90 + 3 + 1); src/ contributes nothing. The plan row now states scope and command verbatim.

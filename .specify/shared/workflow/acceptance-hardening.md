@@ -139,6 +139,52 @@ A second `smoke_command=` line is a defect, not a choice. A feature that cannot 
 deterministic on a local fixture, or the feature is `Blocked`. A **missing** smoke record is never an input
 error; it is a completeness fact about the feature, and it blocks completion condition ④.
 
+### The red-run record — five fields, one labeled block per red-first observation
+
+The **red-run record** is the observed evidence of one failing-first test run. It is carried as one
+**labeled block per red-first observation**: the label line
+
+```text
+## Red-run record — <test-set label>
+```
+
+followed by each of the five keys exactly once before the next heading. The label names the test
+file(s) or selection the observation covers, and a claim resolves only to the block whose label
+names the same test set.
+
+| Field | Content |
+|-------|---------|
+| `red_run_command` | the command actually executed, verbatim — one shell command, exactly as it ran; a rewritten, normalized or composite-after-the-fact command MUST NOT be recorded |
+| `red_run_exit_code` | the observed exit code of that run |
+| `red_run_failing_count` | the runner-reported count of failing/erroring tests |
+| `red_run_failing_names` | the runner-reported failing test names, sorted and de-duplicated, comma-separated, with the number of entries that MUST equal `red_run_failing_count`; when the runner reported none, the value MUST be the pinned sentinel `none reported:` followed by the basis |
+| `red_run_evidence_path` | repo-relative path to the raw capture — the command, its complete output and its exit status, captured in full at run time; the file must exist and be non-empty |
+
+**Validity rule**: a block is a valid red run only when all hold — the label line is present and all
+five keys appear exactly once; `red_run_command` is non-empty; `red_run_exit_code` is non-zero;
+`red_run_failing_count` is a positive integer; `red_run_evidence_path` resolves to an existing,
+non-empty file. A block whose exit code is 0, whose failing list is empty, or which fails any
+field-shape leg MUST NOT be recorded or accepted as a red run.
+
+**Claim rule**: a red-first claim is established only by resolving to a block valid under the
+validity rule above whose label names the same test set as the claim. A claim with no such block —
+an incomplete block, a block from a green run, or a reconstruction — is `unsupported` and MUST NOT
+be read, counted or reported as red-first evidence by tasks, implement, review, a status flip or a
+seal read.
+
+**Capture at the moment**: the record MUST be captured at the moment the red run happens — command,
+exit status and the complete failing list in one capture — and MUST NOT be written after the
+implementation has landed. A green run, or a re-run against a tree changed since the observation,
+MUST NOT produce a red-first record.
+
+**Teeth-check records are not temporal evidence**: a reconstruction run against a pre-change tree
+MAY be kept as a **dated teeth-check record** proving the test is capable of going red; its heading
+or entry line carries the literal marker `teeth-check`, it stays distinguishable from the red-run
+record, and it MUST NOT be referenced by any claim as temporal red-first evidence.
+
+**Forward-only**: dated red-run notes that predate this schema MUST NOT be rewritten into this form;
+they are cited as dated records only.
+
 ### The four `blocked` literals are four unrelated facts
 
 The character sequence `blocked` is spelled in four places in this framework, and they are four independent

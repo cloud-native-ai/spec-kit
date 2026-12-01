@@ -1,0 +1,9 @@
+== red-run block consistency check (T026, check-only) — 2026-12-02 ==
+label: ## Red-run record — tests/contract/test_red_run_record.py
+command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py
+exit_code: 1 (matches raw capture # EXIT=1)
+failing_count: 8; names entries: 8; sorted=True unique=True
+names == capture FAILED set: True (8 entries)
+evidence_path: .specify/specs/116-red-run-evidence/test-evidence/red-first-guard-run.txt (exists, 11175 bytes)
+VERDICT: the block is consistent with the T006 capture — check-only, nothing rewritten.
+consistency_exit=0

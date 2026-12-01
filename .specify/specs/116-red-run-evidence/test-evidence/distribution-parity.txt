@@ -1,0 +1,21 @@
+== T022 — distribution parity, 2026-12-02 ==
+== sync-mirrors --check (all three scopes) ==
+scope --only: shared, templates, skills/internal
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+check_rc=0
+
+== six changed pairs, cmp ==
+identical: shared/workflow/acceptance-hardening.md
+identical: templates/verification-log-template.md
+identical: templates/tasks-template.md
+identical: skills/internal/create-tasks/SKILL.md
+identical: skills/internal/implement-feature/SKILL.md
+identical: skills/internal/review-feature-quality/SKILL.md
+
+== regen-command-copies --check (PA6: command templates untouched) ==
+OK: all per-tool command copies match the source templates.
+regen_rc=0
+
+== T002 baseline contrast: before = rc 0 (templates 23 / skills-internal 140 / shared 134 byte-identical, zero drift) ==

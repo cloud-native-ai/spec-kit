@@ -1,0 +1,3 @@
+command recorded at run time
+output: FAILED (fixture)
+EXIT=1

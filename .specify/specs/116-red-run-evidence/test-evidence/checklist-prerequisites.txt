@@ -1,0 +1,2 @@
+{"REQUIREMENTS_DIR":"\/storage\/project\/cloud-native-ai\/spec-kit\/.specify\/.tmp\/sdd-loop\/worktrees\/116-red-run-evidence\/.specify\/specs\/116-red-run-evidence","REQUIREMENT_ID":"116","FEATURE_ID":"116","FEATURE_NAME":"Red-Run Evidence（红跑证据一等公民）","AVAILABLE_DOCS":["data-model.md","contracts\/","quickstart.md","checklists\/","feature-ref.md"],"MODE":"C","WRITABLE":true}
+rc=0

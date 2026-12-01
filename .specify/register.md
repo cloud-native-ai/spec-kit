@@ -287,3 +287,7 @@
 | REC-114-07 | 验证证据行点名比较基线文件的 repo-relative 路径（不止特性号） | `.specify/specs/114-driver-stability-hardening/review.md` § 5.1（源 A8） | open |
 | REC-114-08 | 启用 future-annotations lint 规则，守住 `requires-python >=3.8` 对测试套件为真 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.3（源 code important） | open |
 | REC-114-09 | 派发简报不发空读数槽：「已知证据」要么逐字引用记录的判决并附 payload 路径，要么省略该子句 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.4（源 F8） | open |
+| REC-116-01 | plan 阶段 Constitution Check 按原则条款机械派生并交叉校验：template-only 原则标 Pass 必须携带 Complexity Tracking 依据，plan 后置质量门同读 | `.specify/specs/116-red-run-evidence/review.md` § 5.3（源 F1） | open |
+| REC-116-02 | 契约条款引用整条规则并点名计量仪器：调用规则须引用 owner 句或全部贡献条款 id；analyze 增子集引用检测腿 | `.specify/specs/116-red-run-evidence/review.md` § 5.4（源 F2） | open |
+| REC-116-03 | 原子化证据捕获助手：单命令写出命令行、完整输出与退出码并打印 red-run 键；single-run-evidence 指引同步 | `.specify/specs/116-red-run-evidence/review.md` § 5.3（源 F3） | open |
+| REC-116-04 | 记录提交前的 records reconcile 步：重读本阶段写出的每份记录、重跑其携带的计数并同提交修正 | `.specify/specs/116-red-run-evidence/review.md` § 5.4（源 F4） | open |

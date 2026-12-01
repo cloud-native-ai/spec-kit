@@ -1,0 +1,80 @@
+== T023 — change-set membership vs the declared allowed set (implement-start a122a903d), 2026-12-02 ==
+
+changed/added paths (vs a122a903d + untracked):
+  ALLOWED   .specify/shared/workflow/acceptance-hardening.md
+  ALLOWED   .specify/skills/internal/create-tasks/SKILL.md
+  ALLOWED   .specify/skills/internal/implement-feature/SKILL.md
+  ALLOWED   .specify/skills/internal/review-feature-quality/SKILL.md
+  ALLOWED   .specify/specs/116-red-run-evidence/baseline-failed.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/notes/pre-change-measurements.md
+  ALLOWED   .specify/specs/116-red-run-evidence/notes/red-first-evidence.md
+  ALLOWED   .specify/specs/116-red-run-evidence/tasks.md
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/additivity-engines.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/additivity-guards.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/baseline-slot.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/change-set.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/coverage-refreeze.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/distribution-parity.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/red-first-guard-run-attempt1.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/red-first-guard-run.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/run-determination-help.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/sc001-mutation-drill.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/sc003-pointer-scan-post-review.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/sc003-pointer-scan.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/us1-green.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/us1-mirror.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/us2-green.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/us2-mirror.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/us3-green.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/test-evidence/us3-mirror.txt
+  ALLOWED   .specify/specs/116-red-run-evidence/verification.md
+  ALLOWED   .specify/templates/tasks-template.md
+  ALLOWED   .specify/templates/verification-log-template.md
+  ALLOWED   shared/workflow/acceptance-hardening.md
+  ALLOWED   skills/internal/create-tasks/SKILL.md
+  ALLOWED   skills/internal/implement-feature/SKILL.md
+  ALLOWED   skills/internal/review-feature-quality/SKILL.md
+  ALLOWED   templates/tasks-template.md
+  ALLOWED   templates/verification-log-template.md
+  ALLOWED   tests/contract/test_red_run_record.py
+  ALLOWED   tests/fixtures/red-run-evidence/complete/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/complete/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/duplicate-key/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/empty-command/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/empty-command/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/exit-zero/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/exit-zero/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/missing-command/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/missing-command/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/missing-evidence-path/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/missing-exit-code/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/missing-exit-code/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/missing-failing-count/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/missing-failing-count/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/missing-failing-names/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/missing-failing-names/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/names-count-mismatch/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/names-count-mismatch/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/names-duplicated/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/names-duplicated/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/names-unsorted/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/names-unsorted/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/no-claim/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/none-reported/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/none-reported/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/orphan-key/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/orphan-key/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/two-blocks-missing-key/capture-a.txt
+  ALLOWED   tests/fixtures/red-run-evidence/two-blocks-missing-key/capture-b.txt
+  ALLOWED   tests/fixtures/red-run-evidence/two-blocks-missing-key/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/two-blocks/capture-a.txt
+  ALLOWED   tests/fixtures/red-run-evidence/two-blocks/capture-b.txt
+  ALLOWED   tests/fixtures/red-run-evidence/two-blocks/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/unresolved-evidence-path/verification.md
+  ALLOWED   tests/fixtures/red-run-evidence/zero-failing/capture.txt
+  ALLOWED   tests/fixtures/red-run-evidence/zero-failing/verification.md
+
+total_paths=72 outside_count=0
+new_scripts_paths=[]
+VERDICT: every changed/added path belongs to the declared allowed set; no new scripts/, no store/scanner/scheduler root.
+t023_exit=0

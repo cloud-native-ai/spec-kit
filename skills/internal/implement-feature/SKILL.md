@@ -146,6 +146,13 @@ satisfy a wrong assertion corrupts correct work. Two further axes before spendin
   one → attribute it externally, scope the acceptance to what you own, and record that
   evidence instead of consuming the 3-strike budget).
 
+**Red-observation capture duty**: the run that observes a red-first test's red state MUST
+record the red-run record at that moment — into the feature's
+`<spec-dir>/notes/red-first-evidence.md` and its `verification.md` labeled block — phrased
+by pointer to `shared/workflow/acceptance-hardening.md` § Verification Vocabulary (no
+field set is restated here). Backfilling after the implementation lands, a green run, or
+a re-run against a changed tree MUST NOT produce red-first evidence.
+
 **Validate every project-side regen/build command** (fail-open EXIT=0 insufficient —
 verify output artifacts). **Evidence form must match artifact class**: generated
 executables/scripts get a full syntax scan (e.g. `bash -n` for shell) before ANY green

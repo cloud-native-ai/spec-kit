@@ -1,0 +1,25 @@
+== GATE-6 — additivity & distribution, composite re-check, 2026-12-02 ==
+-- (1) zero new failure names --
+comm -13 baseline-failed.txt current-failed.txt -> 0 line(s) (expect 0)
+-- (2) engines untouched --
+git diff --name-only a122a903d -- scripts/python/closure-acceptance-check.py scripts/python/run-determination.py -> 0 line(s) (expect 0)
+-- (3) mirror check --
+scope --only: shared, templates, skills/internal
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+mirror_rc=0
+-- (4) command copies --
+OK: all per-tool command copies match the source templates.
+regen_rc=0
+-- (5) six pairs cmp --
+identical: shared/workflow/acceptance-hardening.md
+identical: templates/verification-log-template.md
+identical: templates/tasks-template.md
+identical: skills/internal/create-tasks/SKILL.md
+identical: skills/internal/implement-feature/SKILL.md
+identical: skills/internal/review-feature-quality/SKILL.md
+-- (6) change-set verdict --
+VERDICT: every changed/added path belongs to the declared allowed set; no new scripts/, no store/scanner/scheduler root.
+
+GATE-6 PASS

@@ -1,0 +1,9 @@
+== US3 mirror sync, 2026-12-02 ==
+scope --only: skills/internal
+DIFF .specify/skills/internal/review-feature-quality/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+scope --only: skills/internal
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+check_rc=0
+cmp: identical review pair

@@ -1,0 +1,10 @@
+== US2 verification — carrier / gate / pointer legs, 2026-12-02 ==
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py -k 'carrier or gate or pointers' -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_red_run_record.py -k carrier or gate or pointers -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+....                                                                     [100%]
+4 passed in 6.38s
+us2_run_exit=0

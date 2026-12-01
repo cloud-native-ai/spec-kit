@@ -1,0 +1,441 @@
+== T020 — re-run of the six named existing guards, 2026-12-02 ==
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_acceptance_state_machine.py tests/contract/test_closure_acceptance_check.py tests/contract/test_acceptance_schema_ownership.py tests/contract/test_acceptance_premises.py tests/contract/test_acceptance_review_composition.py tests/contract/test_measurement_instruments.py
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_acceptance_state_machine.py tests/contract/test_closure_acceptance_check.py tests/contract/test_acceptance_schema_ownership.py tests/contract/test_acceptance_premises.py tests/contract/test_acceptance_review_composition.py tests/contract/test_measurement_instruments.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [122 items]
+
+............................................................F.F...FFFF.F [ 59%]
+.F..F.F.F...............F....F.............F.F....                       [100%]
+=================================== FAILURES ===================================
+_________________ test_verdicts_stay_inside_the_two_value_set __________________
+[gw112] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_verdicts_stay_inside_the_two_value_set():
+>       rows = _rows()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_measurement_instruments.py:95: in _rows
+    for line in _text().splitlines():
+                ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+_____ test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it ______
+[gw67] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it():
+        """The pin is valid only while re-reading it reproduces it — and a mismatch is exit-2 class."""
+        for tool, reading in _live_readings().items():
+            assert reading, "%s produced no reading; a pin comparison on nothing proves nothing" % tool
+>           assert _assert_pin(tool, reading)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_acceptance_premises.py:638: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tool = 'pytest', reading = 'pytest 8.4.2'
+
+    def _assert_pin(tool, reading):
+        """Compare one reading against its recorded pin; a difference is an input error."""
+        pins = _pins()
+        if tool not in pins:
+            raise PinMismatch("no recorded pin for %r in %s" % (tool, PINS))
+        if reading.strip() != pins[tool].strip():
+>           raise PinMismatch(
+                "%s reads %r but %s records %r — the comparison is invalid (input error, exit 2), "
+                "which is not a new failure" % (tool, reading.strip(), PINS.name, pins[tool].strip())
+            )
+E           contract.test_acceptance_premises.PinMismatch: pytest reads 'pytest 8.4.2' but plan-runner-pins.txt records 'pytest 9.0.3' — the comparison is invalid (input error, exit 2), which is not a new failure
+
+tests/contract/test_acceptance_premises.py:627: PinMismatch
+___________________ test_record_cites_only_existing_scripts ____________________
+[gw121] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_record_cites_only_existing_scripts():
+>       text = _text()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:340: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+________ test_unmeasurable_part_is_declared_instead_of_counted_as_zero _________
+[gw114] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_unmeasurable_part_is_declared_instead_of_counted_as_zero():
+>       text = _text()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+__________________ test_all_quantities_share_one_freeze_point __________________
+[gw111] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_all_quantities_share_one_freeze_point():
+>       rows = _rows()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_measurement_instruments.py:95: in _rows
+    for line in _text().splitlines():
+                ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+_________ test_three_quantities_are_frozen_and_confirmations_is_split __________
+[gw110] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_three_quantities_are_frozen_and_confirmations_is_split():
+>       rows = _rows()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_measurement_instruments.py:95: in _rows
+    for line in _text().splitlines():
+                ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+_____________ test_no_second_baseline_store_under_the_slice_notes ______________
+[gw120] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_no_second_baseline_store_under_the_slice_notes():
+        records = []
+        for path in sorted(NOTES.glob("*.md")):
+            text = path.read_text(encoding="utf-8")
+            if all(field in text for field in ("quantity", "frozen_value", "frozen_commit", "verdict")):
+                records.append(path.name)
+>       assert records == ["expression-baseline.md"], (
+            "exactly one baseline record may exist (C-10); found %r" % records
+        )
+E       AssertionError: exactly one baseline record may exist (C-10); found []
+E       assert [] == ['expression-baseline.md']
+E         
+E         Right contains one more item: 'expression-baseline.md'
+E         Use -v to get more diff
+
+tests/contract/test_measurement_instruments.py:334: AssertionError
+___________________ test_every_row_carries_the_seven_fields ____________________
+[gw109] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_every_row_carries_the_seven_fields():
+>       rows = _rows()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_measurement_instruments.py:95: in _rows
+    for line in _text().splitlines():
+                ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+_____________ test_gate_call_filter_set_is_the_closed_six_unit_ids _____________
+[gw113] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_gate_call_filter_set_is_the_closed_six_unit_ids():
+>       text = _text()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+_ test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode _
+[gw39] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24595/popen-gw39/test_audit_skips_a_row_whose_s0')
+
+    def test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode(tmp_path):
+        """A registry row that claims `Implemented` but names no spec dir is reported, not obeyed.
+    
+        The real registry carries such rows (a feature implemented before the `Spec Path` column
+        existed). Turning one into an input error would end the audit of an entire repository over a
+        fact about a single row; silently skipping it would be the false green C-02 exists to remove.
+        The audit reports the row as not judged, with the reason, and keeps exit 0.
+        """
+        case = tmp_path / "audit-history"
+        shutil.copytree(AUDIT_ROOT, case)
+        registry = case / ".specify" / "features.md"
+        registry.write_text(
+>           registry.read_text(encoding="utf-8").replace(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                ".specify/specs/901-audit-blocked/requirements.md", "-"
+            ),
+            encoding="utf-8",
+        )
+
+tests/contract/test_closure_acceptance_check.py:618: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-agent/pytest-24595/popen-gw39/test_audit_skips_a_row_whose_s0/audit-history/.specify/features.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-agent/pytest-24595/popen-gw39/test_audit_skips_a_row_whose_s0/audit-history/.specify/features.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+________ test_git_start_channel_is_the_first_commit_not_the_last_touch _________
+[gw118] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_git_start_channel_is_the_first_commit_not_the_last_touch():
+        sha, date = _git_first_commit()
+        assert sha and date, "git start channel returned an empty tuple"
+>       text = _text()
+               ^^^^^^^
+
+tests/contract/test_measurement_instruments.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _text() -> str:
+>       assert BASELINE.is_file(), (
+            "baseline record missing: %s — expected at planning time (contract C-8)"
+            % BASELINE.relative_to(REPO_ROOT)
+        )
+E       AssertionError: baseline record missing: .specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md — expected at planning time (contract C-8)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/.specify/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md').is_file
+
+tests/contract/test_measurement_instruments.py:85: AssertionError
+_ test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding _
+[gw36] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding():
+        """C-10: findings do not change the exit code — 0 whenever the inputs parse.
+    
+        902 is the case's unaffected subject: the same `Implemented` claim, but with the evidence the
+        rules demand, so the audit judges it `accept`. An audit that reported every enumerated row, or
+        one that turned a finding into a non-zero exit, would be a verdict engine wearing an audit's
+        name — the mode's exit code reflects input validity only.
+        """
+>       proc, payload = _run_audit_json("--repo", str(AUDIT_ROOT))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_closure_acceptance_check.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('--repo', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/tests/fixtures/acceptance-hardening/audit-history')
+proc = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n')
+@py_assert1 = ''
+@py_assert3 = <built-in method strip of str object at 0x7f988960ea60>
+
+    def _run_audit_json(*args):
+        proc = _run_audit("--json", *args)
+>       assert proc.stdout.strip(), "no audit payload on stdout:\n%s\n%s" % (proc.stdout, proc.stderr)
+E       AssertionError: no audit payload on stdout:
+E         
+E         closure-acceptance-check: input error: audit registry not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/tests/fixtures/acceptance-hardening/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f988960ea60>()
+E        +    where <built-in method strip of str object at 0x7f988960ea60> = ''.strip
+E        +      where '' = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').stdout
+
+tests/contract/test_closure_acceptance_check.py:466: AssertionError
+_ test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason __
+[gw35] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason():
+        """C-12: the list is readable without re-running the checker.
+    
+        901 is the case's would-become-`Blocked` subject: its claim (`Implemented`) exceeds its
+        evidence under the new rules, so the report carries the claimed status, the computed verdict
+        and **every** reason — the zero-pass refusal and the claim-exceeds-evidence refusal, both —
+        rather than a count or a single representative line.
+        """
+>       proc, payload = _run_audit_json("--repo", str(AUDIT_ROOT))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_closure_acceptance_check.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('--repo', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/tests/fixtures/acceptance-hardening/audit-history')
+proc = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n')
+@py_assert1 = ''
+@py_assert3 = <built-in method strip of str object at 0x7fd9ac0efa60>
+
+    def _run_audit_json(*args):
+        proc = _run_audit("--json", *args)
+>       assert proc.stdout.strip(), "no audit payload on stdout:\n%s\n%s" % (proc.stdout, proc.stderr)
+E       AssertionError: no audit payload on stdout:
+E         
+E         closure-acceptance-check: input error: audit registry not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/116-red-run-evidence/tests/fixtures/acceptance-hardening/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7fd9ac0efa60>()
+E        +    where <built-in method strip of str object at 0x7fd9ac0efa60> = ''.strip
+E        +      where '' = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').stdout
+
+tests/contract/test_closure_acceptance_check.py:466: AssertionError
+___________ test_d2_the_real_spec_dir_emits_no_phantom_inherited_row ___________
+[gw63] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_d2_the_real_spec_dir_emits_no_phantom_inherited_row():
+        """The shape a real plan has — and the two ways the fixtures cannot reproduce it.
+    
+        A fixture declares dependency files by fixture-local names and carries a
+        `feature-detail.md`; a real spec dir mentions its own `verification.md` in prose and reads its
+        claimed status from the repository registry. Both producers must agree on the real dir with
+        no fabricated `081:*` row (F1) and with the legal `inherited-later` row accepted (F2).
+        """
+        record = _pre_record(_pre(SPEC))
+>       assert record["decision"] == "pass", record["findings"]
+E       AssertionError: [{'check': 'dangling-id', 'line': 85, 'message': 'references contract clause C-58 which is not defined', 'path': 'plan... 'references contract clause C-53 which is not defined', 'path': 'contracts/review-composition.contract.md', ...}, ...]
+E       assert 'fail' == 'pass'
+E         
+E         - pass
+E         + fail
+
+tests/contract/test_acceptance_premises.py:554: AssertionError
+__________________________ test_audit_writes_nothing ___________________________
+[gw34] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-24595/popen-gw34/test_audit_writes_nothing0')
+
+    def test_audit_writes_nothing(tmp_path):
+        """C-11, under the contract's own test name: the audit reports and writes nothing.
+    
+        Two subjects, because neither alone proves the whole claim. The **fixture copy** under
+        `tmp_path` is a tree an implementation actually could modify — a recursive content hash before
+        and after the run fails the moment the audit caches, locks, or rewrites anything under the
+        root it reads. The **`git status --porcelain`** pair is C-11's named verification, observed
+        over the repository this test runs in: it is attributed to the tree it actually observes (the
+        checkout), which is why the copy lives outside it — the fixture and the status read never
+        share a root, so neither assertion silently stands in for the other.
+        """
+        case = tmp_path / "audit-history"
+        shutil.copytree(AUDIT_ROOT, case)
+        before_hash = _tree_hash(case)
+        before_status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=str(ROOT), capture_output=True, text=True
+        ).stdout
+    
+        proc = _run_audit("--repo", str(case))
+    
+        after_hash = _tree_hash(case)
+        after_status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=str(ROOT), capture_output=True, text=True
+        ).stdout
+    
+>       assert proc.returncode == 0, proc.stdout + proc.stderr
+E       AssertionError: closure-acceptance-check: input error: audit registry not found: /tmp/pytest-of-agent/pytest-24595/popen-gw34/test_audit_writes_nothing0/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').returncode
+
+tests/contract/test_closure_acceptance_check.py:511: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_measurement_instruments.py::test_verdicts_stay_inside_the_two_value_set
+FAILED tests/contract/test_acceptance_premises.py::test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it
+FAILED tests/contract/test_measurement_instruments.py::test_record_cites_only_existing_scripts
+FAILED tests/contract/test_measurement_instruments.py::test_unmeasurable_part_is_declared_instead_of_counted_as_zero
+FAILED tests/contract/test_measurement_instruments.py::test_all_quantities_share_one_freeze_point
+FAILED tests/contract/test_measurement_instruments.py::test_three_quantities_are_frozen_and_confirmations_is_split
+FAILED tests/contract/test_measurement_instruments.py::test_no_second_baseline_store_under_the_slice_notes
+FAILED tests/contract/test_measurement_instruments.py::test_every_row_carries_the_seven_fields
+FAILED tests/contract/test_measurement_instruments.py::test_gate_call_filter_set_is_the_closed_six_unit_ids
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode
+FAILED tests/contract/test_measurement_instruments.py::test_git_start_channel_is_the_first_commit_not_the_last_touch
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason
+FAILED tests/contract/test_acceptance_premises.py::test_d2_the_real_spec_dir_emits_no_phantom_inherited_row
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_writes_nothing
+======================== 15 failed, 107 passed in 7.35s ========================
+T020_run_exit=1

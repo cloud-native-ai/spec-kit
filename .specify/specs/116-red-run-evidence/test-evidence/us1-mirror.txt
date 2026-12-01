@@ -1,0 +1,13 @@
+== sync-mirrors --write --only shared ==
+scope --only: shared
+DIFF .specify/shared/workflow/acceptance-hardening.md
+sync  shared/ -> .specify/shared/ (1 files)
+write_rc=0
+== sync-mirrors --check --only shared ==
+scope --only: shared
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+check_rc=0
+== cmp ==
+cmp: identical
+== T002 baseline contrast ==
+before: templates 23 / skills-internal 140 / shared 134 byte-identical (zero drift)

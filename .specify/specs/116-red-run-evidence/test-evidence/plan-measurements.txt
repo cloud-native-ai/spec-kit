@@ -1,0 +1,168 @@
+== M-01 flow-class lookup (spec:116-red-run-evidence) ==
+unit_id: spec:116-red-run-evidence
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+EXIT=0
+
+== M-02 red_run occurrences in framework source (shared templates skills scripts src) ==
+scripts/python/status-digest.py:773:    return {"limit": len(entries), "scope": _shared_run(entries)}
+scripts/python/status-digest.py:776:def _shared_run(entries):
+scripts/python/script-interface-check.py:1615:def _measured_run(root: Path, path: str, args: Sequence[Sequence[str]],
+scripts/python/script-interface-check.py:1693:    """`_measured_run` for one invocation; the sequence-of-sequences shape is for batch runs."""
+scripts/python/script-interface-check.py:1694:    return _measured_run(root, path, [list(args)], run_dir, marker)
+COUNT=5
+
+== M-03 red-first occurrences by file (framework source) ==
+scripts/python/feedback-utils.py
+scripts/python/run-determination.py
+scripts/python/validate-tasks.py
+skills/external/coaching-skills/SKILL.md
+skills/external/create-docs/SKILL.md
+skills/external/create-pages/SKILL.md
+skills/external/create-skills/SKILL.md
+skills/external/database-utils/SKILL.md
+skills/external/document-utils/SKILL.md
+skills/external/draw-diagram/references/delivery-contract.md
+skills/external/draw-diagram/SKILL.md
+skills/external/git-utils/SKILL.md
+skills/external/humanize-conclusion/SKILL.md
+skills/external/improve-docs/SKILL.md
+skills/external/improve-skills/SKILL.md
+skills/external/merge-skills/SKILL.md
+skills/external/sdd-house-keeping/SKILL.md
+skills/external/sdd-loop-driver/references/decomposition-model.md
+skills/external/sdd-loop-driver/SKILL.md
+skills/external/sdd-project-setup/SKILL.md
+skills/external/ssh-utils/SKILL.md
+skills/external/study-code/SKILL.md
+skills/external/study-online/SKILL.md
+skills/internal/analyze-artifacts/SKILL.md
+skills/internal/archive-session/SKILL.md
+skills/internal/clarify-artifact/SKILL.md
+skills/internal/code-review/SKILL.md
+skills/internal/collect-evidence/SKILL.md
+skills/internal/create-agent/SKILL.md
+skills/internal/create-checklist/SKILL.md
+skills/internal/create-plan/SKILL.md
+skills/internal/create-requirements/SKILL.md
+skills/internal/create-tasks/SKILL.md
+skills/internal/create-team/SKILL.md
+skills/internal/create-tools/SKILL.md
+skills/internal/debt-audit/SKILL.md
+skills/internal/decide-batch/SKILL.md
+skills/internal/derive-architecture/SKILL.md
+skills/internal/implement-feature/SKILL.md
+skills/internal/improve-agent/SKILL.md
+skills/internal/improve-team/SKILL.md
+skills/internal/improve-tools/SKILL.md
+skills/internal/manage-agents/SKILL.md
+skills/internal/manage-constitution/SKILL.md
+skills/internal/manage-features/SKILL.md
+skills/internal/manage-feedback/SKILL.md
+skills/internal/manage-goal/SKILL.md
+skills/internal/manage-history/SKILL.md
+skills/internal/manage-instructions/SKILL.md
+skills/internal/manage-todo/SKILL.md
+skills/internal/memory-recall/SKILL.md
+skills/internal/memory-record/SKILL.md
+skills/internal/research-feature/SKILL.md
+skills/internal/review-feature-quality/references/artifact-and-implementation-review.md
+skills/internal/review-feature-quality/SKILL.md
+skills/internal/review-sdd-process/SKILL.md
+skills/internal/run-agent/SKILL.md
+skills/internal/run-interview/SKILL.md
+skills/internal/run-skills/SKILL.md
+skills/internal/run-team/SKILL.md
+skills/internal/sanitize-materials/SKILL.md
+skills/internal/seal-artifact/SKILL.md
+skills/internal/self-improvement/SKILL.md
+skills/internal/study-kb/SKILL.md
+skills/internal/summarize-project/SKILL.md
+skills/internal/view-team/SKILL.md
+templates/commands/analyze.md
+templates/commands/anchor.md
+templates/commands/checklist.md
+templates/commands/clarify.md
+templates/commands/derive.md
+templates/commands/docs.md
+templates/commands/feedback.md
+templates/commands/goal.md
+templates/commands/history.md
+templates/commands/implement.md
+templates/commands/improve.md
+templates/commands/instructions.md
+templates/commands/interview.md
+templates/commands/measure.md
+templates/commands/plan.md
+templates/commands/requirements.md
+templates/commands/research.md
+templates/commands/review.md
+templates/commands/sanitize.md
+templates/commands/seal.md
+templates/commands/session.md
+templates/commands/skills.md
+templates/commands/status.md
+templates/commands/tasks.md
+templates/commands/team.md
+templates/commands/todo.md
+templates/commands/tools.md
+
+== M-04 owner sections and smoke record presence ==
+6:**Owner (single definition point)**: this file, `shared/workflow/acceptance-hardening.md`, owns the schemas that
+15:**Declared carriers (projections, never second owners)**: `templates/feature-details-template.md` § Canonical
+19:is a **declared projection**: it may not widen a value domain, and where a carrier and this file disagree, this file
+29:currently have. Nothing here is inferred from a slice that has not landed.
+99:## Verification Vocabulary
+103:`pass` · `fail` · `partial` · `blocked` · `deferred` · `unknown`
+106:forbids an honest value and forces a reclassification judgement. **`blocked` vs `deferred`, in one sentence
+108:`deferred` means the assertion was not attempted this round and the feature **may still** be acceptable, which
+113:A `blocked`, `deferred` or `partial` row MUST carry all five, named with the criterion id as prefix and spelled
+119:| `SC-NNN_reduced_measurement` | what **can** be measured instead |
+
+== M-05 tasks-template GATE rows ==
+80:- GATE-1: Full test suite has zero NEW failures vs recorded baseline — check: `<this project's test runner>` + `comm -13 baseline current`
+81:- GATE-2: Every mirror obligation from plan.md verified byte-identical — check: `diff -rq <source> <mirror>`
+82:- GATE-3: No `[ ]` or `[>]` task rows remain — check: `grep -cE '^- \[[ >]\]' tasks.md` returns 0
+83:- GATE-4: Every `final`-path success criterion is `pass` **and** the feature's smoke record is present — check: in `verification.md`, every criterion whose `**Path**` marker reads `final` has `SC-NNN_status=pass`, and `smoke_command=`, `smoke_exit_code=0` and `smoke_evidence_path=` (a path that exists and is non-empty) are all present. A `final`-path criterion in `blocked` / `deferred` / `fail` fails this gate unless an explicit user waiver names that criterion. Condition set owner: `shared/workflow/acceptance-hardening.md` § Gates — this row carries the check, not a second schema
+
+== M-06 verification-log-template smoke keys ==
+125:smoke_command=[ONE_SHELL_COMMAND_VERBATIM]
+126:smoke_exit_code=[0]
+127:smoke_evidence_path=[REPO_RELATIVE_EVIDENCE_FILE]
+128:smoke_comparison=[OPTIONAL_REPO_RELATIVE_COMPARISON]
+
+== M-07 verification-log-template red_run keys (expect none) ==
+0
+
+== M-08 run-determination red-first-refs validation site ==
+576:            raise InputError(f"--red-first-refs entry is not a readable file: {raw}")
+
+== M-09 create-tasks red-first landing point ==
+374:- `<spec-dir>/notes/red-first-evidence.md` — for every test that MUST go red before its
+
+== M-10 implement-feature TDD anchor ==
+136:**TDD with failure attribution first**: test tasks before implementation tasks. When a
+181:**Test runs — the runner is the only entry**: every test execution in this skill MUST go through
+
+== M-11 review acceptance-honesty red-first clause ==
+106:   produced that reading is a `P0` by construction, and so is a red-first claim with no recorded red
+
+== M-12 mirror identity of carrier/owner pairs (cmp) ==
+owner pair identical
+carrier pair identical
+tasks template pair identical
+create-tasks pair identical
+implement-feature pair identical
+review-feature-quality pair identical
+
+== M-13 existing acceptance guards present ==
+test_acceptance_premises.py
+test_acceptance_review_composition.py
+test_acceptance_schema_ownership.py
+test_acceptance_state_machine.py
+test_closure_acceptance_check.py
+test_measurement_instruments.py

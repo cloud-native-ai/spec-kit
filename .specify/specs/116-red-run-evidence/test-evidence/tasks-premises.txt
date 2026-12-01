@@ -1,0 +1,62 @@
+== tasks-stage premises transcript — 2026-11-30T09:32Z, HEAD 0147a359e ==
+-- FR definition rows
+11
+-- SC definition rows
+6
+-- STR rows
+5
+-- naive FR-/SC- mention counts (trap form)
+32
+13
+-- clause definition bullets per contract
+additivity-distribution.contract.md: 8
+claim-surfaces.contract.md: 8
+red-run-record.contract.md: 10
+-- naive C- mention counts (trap form)
+.specify/specs/116-red-run-evidence/contracts/additivity-distribution.contract.md:23
+.specify/specs/116-red-run-evidence/contracts/claim-surfaces.contract.md:21
+.specify/specs/116-red-run-evidence/contracts/red-run-record.contract.md:24
+-- owner section
+99:## Verification Vocabulary
+-- owner red-run content count
+0
+-- GATE rows in template
+80:- GATE-1: Full test suite has zero NEW failures vs recorded baseline — check: `<this project's test runner>` + `comm -13 baseline current`
+81:- GATE-2: Every mirror obligation from plan.md verified byte-identical — check: `diff -rq <source> <mirror>`
+82:- GATE-3: No `[ ]` or `[>]` task rows remain — check: `grep -cE '^- \[[ >]\]' tasks.md` returns 0
+83:- GATE-4: Every `final`-path success criterion is `pass` **and** the feature's smoke record is present — check: in `verification.md`, every criterion whose `**Path**` marker reads `final` has `SC-NNN_status=pass`, and `smoke_command=`, `smoke_exit_code=0` and `smoke_evidence_path=` (a path that exists and is non-empty) are all present. A `final`-path criterion in `blocked` / `deferred` / `fail` fails this gate unless an explicit user waiver names that criterion. Condition set owner: `shared/workflow/acceptance-hardening.md` § Gates — this row carries the check, not a second schema
+-- smoke keys in carrier
+125:smoke_command=[ONE_SHELL_COMMAND_VERBATIM]
+126:smoke_exit_code=[0]
+127:smoke_evidence_path=[REPO_RELATIVE_EVIDENCE_FILE]
+128:smoke_comparison=[OPTIONAL_REPO_RELATIVE_COMPARISON]
+-- skill anchors
+374:- `<spec-dir>/notes/red-first-evidence.md` — for every test that MUST go red before its
+136:**TDD with failure attribution first**: test tasks before implementation tasks. When a
+181:**Test runs — the runner is the only entry**: every test execution in this skill MUST go through
+188:`--names-out <spec-dir>/baseline-failed.txt` and re-run regression the same way, so
+-- anchored red_run definitions
+0
+-- naive red_run hits (trap form)
+5
+-- new fixtures / guard absent?
+ls: cannot access 'tests/fixtures/red-run-evidence': No such file or directory
+ls: cannot access 'tests/contract/test_red_run_record.py': No such file or directory
+-- existing guards present
+tests/contract/test_acceptance_premises.py
+tests/contract/test_acceptance_review_composition.py
+tests/contract/test_acceptance_schema_ownership.py
+tests/contract/test_acceptance_state_machine.py
+tests/contract/test_closure_acceptance_check.py
+tests/contract/test_gate_wiring_081.py
+tests/contract/test_measurement_instruments.py
+-- mirror baseline
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+-- regen copies
+OK: all per-tool command copies match the source templates.
+-- clause extractor on the three contracts
+additivity-distribution.contract.md	form=md-bold-closed	clauses=8
+claim-surfaces.contract.md	form=md-bold-closed	clauses=8
+red-run-record.contract.md	form=md-bold-closed	clauses=10

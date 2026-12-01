@@ -127,6 +127,24 @@ smoke_exit_code=[0]
 smoke_evidence_path=[REPO_RELATIVE_EVIDENCE_FILE]
 smoke_comparison=[OPTIONAL_REPO_RELATIVE_COMPARISON]
 
+# -- Red-run record (labeled blocks; exactly when the feature claims red-first) --
+# One labeled block per red-first observation. Blocks exist exactly when the feature claims
+# red-first (Tests Mode ON with at least one non-exception red-first test); a feature making
+# no claim carries zero blocks — absence is correct, never an empty block. The field
+# definitions, the block grammar and the validity rule are owned by
+# `shared/workflow/acceptance-hardening.md` § Verification Vocabulary; this file is a
+# declared projection of that record and may not widen any value domain.
+# `red_run_failing_names` is sorted and de-duplicated, comma-separated, with the number of
+# entries equal to `red_run_failing_count`; when the runner reported none, record the pinned
+# sentinel `none reported:` followed by the basis.
+
+## Red-run record — [TEST_SET_LABEL]
+red_run_command=[VERBATIM_COMMAND]
+red_run_exit_code=[NON_ZERO_INTEGER]
+red_run_failing_count=[POSITIVE_INTEGER]
+red_run_failing_names=[SORTED_DEDUPLICATED_NAMES_OR_NONE_REPORTED_SENTINEL_WITH_BASIS]
+red_run_evidence_path=[REPO_RELATIVE_RAW_CAPTURE]
+
 # -- Evidence records (bind every `pass` claim to archived evidence) --
 # One record per evaluation sample, block shape mirroring the SC blocks below.
 # Rules: a `pass` verdict REQUIRES a complete evidence row — all four keys, no

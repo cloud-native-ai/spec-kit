@@ -1,0 +1,102 @@
+usage: run-determination.py [-h] [--workspace-root WORKSPACE_ROOT] [--json]
+                            --action {determine,settle,history,args-manifest}
+                            [--unit-id UNIT_ID]
+                            [--unit-type {command,skill,custom-unit}]
+                            [--run-id RUN_ID] [--complexity {complex,simple}]
+                            [--qualification {qualified,trivial,aborted,partial}]
+                            [--feature FEATURE] [--feature-id FEATURE_ID]
+                            [--session-file SESSION_FILE]
+                            [--session-rows START:END] [--tool TOOL]
+                            [--proxy-paths PROXY_PATHS]
+                            [--token-note TOKEN_NOTE]
+                            [--elapsed-ms ELAPSED_MS]
+                            [--elapsed-note ELAPSED_NOTE]
+                            [--names-current NAMES_CURRENT]
+                            [--names-baseline NAMES_BASELINE]
+                            [--declared-check DECLARED_CHECK]
+                            [--green-check GREEN_CHECK]
+                            [--red-first-refs RED_FIRST_REFS]
+                            [--collected COLLECTED]
+                            [--user-turn-class {continuation_negative,continuation_non_negative,topic_change,session_end,no_user_input}]
+                            [--prev-user-turn-class {continuation_negative,continuation_non_negative,topic_change,session_end,no_user_input}]
+                            [--unresolved-red {true,false,unknown}]
+                            [--red-source {engine_nonzero_exit,surfaced_anomaly_unanswered,none,undeclared}]
+                            [--target TARGET] [--limit LIMIT] [--unsettled]
+
+Run Determination engine (运行判定) — four measured quantities per completed run, one record.
+
+options:
+  -h, --help            show this help message and exit
+  --workspace-root WORKSPACE_ROOT
+                        project workspace owning .specify/ (default: resolved
+                        by the memory engine)
+  --json                machine-readable output
+  --action {determine,settle,history,args-manifest}
+
+identity & scope:
+  --unit-id UNIT_ID     /speckit.<command> | skill:<name> |
+                        custom:<owner>/<name>
+  --unit-type {command,skill,custom-unit}
+                        optional override; must agree with --unit-id
+  --run-id RUN_ID       the other half of the key
+  --complexity {complex,simple}
+                        caller-declared scope gate; simple emits no record
+  --qualification {qualified,trivial,aborted,partial}
+                        caller-declared; anything but qualified forces
+                        not_evaluated/unqualified_run on every axis
+  --feature FEATURE     requirement key (e.g. 038-goal-target); NOT the
+                        registry ID
+  --feature-id FEATURE_ID
+                        Feature registry ID (e.g. 041); a different number
+                        space
+
+token 消耗 / 耗时 sources:
+  --session-file SESSION_FILE
+                        AI-tool session JSONL for the exact sources
+  --session-rows START:END
+                        inclusive 0-based row span of THIS run inside
+                        --session-file
+  --tool TOOL           agent CLI name, for an honest store-availability probe
+  --proxy-paths PROXY_PATHS
+                        a file of the caller-declared read set (repeatable)
+  --token-note TOKEN_NOTE
+                        free text; echoed, never parsed
+  --elapsed-ms ELAPSED_MS
+                        a wall-clock span the caller measured itself
+  --elapsed-note ELAPSED_NOTE
+                        free text; echoed, never parsed
+
+制品正确性 sources:
+  --names-current NAMES_CURRENT
+                        sorted FAILED-nodeid list from run-tests.sh --names-
+                        out
+  --names-baseline NAMES_BASELINE
+                        the frozen baseline list (名字级基线)
+  --declared-check DECLARED_CHECK
+                        a check this run declared (repeatable)
+  --green-check GREEN_CHECK
+                        a declared check that returned green (repeatable)
+  --red-first-refs RED_FIRST_REFS
+                        file searched for each green check's literal name
+                        (red-first evidence or a mutation-drill record)
+  --collected COLLECTED
+                        tests collected; feeds the anti-vacuity sentinel
+
+满意度 inputs:
+  --user-turn-class {continuation_negative,continuation_non_negative,topic_change,session_end,no_user_input}
+                        settle: the class of the turn after the run
+  --prev-user-turn-class {continuation_negative,continuation_non_negative,topic_change,session_end,no_user_input}
+                        determine: settle this unit's latest unsettled record
+                        with the current turn's class
+  --unresolved-red {true,false,unknown}
+                        caller declaration (OI-9 option a); default unknown
+  --red-source {engine_nonzero_exit,surfaced_anomaly_unanswered,none,undeclared}
+                        the producer of a declared red
+
+history projection:
+  --target TARGET       history: the unit to project
+  --limit LIMIT         history: max rows (0 = all)
+  --unsettled           history: only records whose satisfaction is unresolved
+
+side-effects: writes only through the options it documents; a flag-only invocation writes nothing
+exit-codes: 0 success; 1 a documented check failed; 2 argument or environment error
