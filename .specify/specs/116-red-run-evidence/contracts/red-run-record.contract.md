@@ -25,7 +25,7 @@
 |------|-----|----------|
 | C-01 | FR-001, FR-005, FR-009 | `test_red_run_record.py::test_owner_definition_elements_present_once`; `::test_owner_mirror_identity` |
 | C-02 | FR-001 | `test_red_run_record.py::test_owner_validity_rule_and_claim_rule`（逐字命令句在场：命令为实际执行、逐字、单条 shell；改写/归一化/事后拼合 MUST NOT 记录） |
-| C-03 | FR-001 | `test_red_run_record.py::test_fixture_matrix_classification`; `::test_fixture_misaccept_zero`（`exit-zero`、`zero-failing`、`empty-command`、`unresolved-evidence-path`、`duplicate-key`、`orphan-key` 夹具被拒） |
+| C-03 | FR-001 | `test_red_run_record.py::test_fixture_matrix_classification`; `::test_fixture_misaccept_zero`（`exit-zero`、`zero-failing`、`empty-command`、`unresolved-evidence-path`、`duplicate-key`、`orphan-key` 夹具被拒）; `::test_owner_validity_rule_and_claim_rule`（owner 有效性规则五腿句在场） |
 | C-04 | FR-001 | `test_red_run_record.py::test_fixture_matrix_classification`（names 排序去重与计数相等——`names-count-mismatch`、`names-unsorted`、`names-duplicated` 被拒；none-reported 形态——`none-reported` 接受）; `::test_owner_validity_rule_and_claim_rule`（owner 失败名/`none reported:` 哨兵句在场） |
 | C-05 | FR-002 | `test_red_run_record.py::test_owner_validity_rule_and_claim_rule`; `::test_review_pointer` |
 | C-06 | FR-003 | `test_red_run_record.py::test_owner_validity_rule_and_claim_rule`（捕获时点条款在场） |

@@ -36,19 +36,19 @@ Not changed: `scripts/python/run-determination.py`, `scripts/python/closure-acce
 | `skills/internal/create-tasks/SKILL.md`, `skills/internal/implement-feature/SKILL.md`, `skills/internal/review-feature-quality/SKILL.md` | `.specify/skills/internal/<name>/SKILL.md` | `cmp` identical; no NEW drift on `--only skills/internal` |
 | `tests/contract/test_red_run_record.py`, `tests/fixtures/red-run-evidence/` | none (not distributed) | no mirror duty |
 
-Baseline: `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all three pairs, 2026-11-30).
+Baseline: the implement-start baseline recorded in `notes/pre-change-measurements.md`; the plan-time capture `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all three pairs, 2026-11-30) is the premise recorded there.
 
 ## 4. FR → contract clause map
 
 | FR | Requirement | Clauses |
 |----|-------------|---------|
 | FR-001 | Single red-run record definition with three elements + validity rule | C-01, C-02, C-03, C-04 |
-| FR-002 | Claim rule: only a complete record establishes red-first; otherwise unsupported | C-05, C-17, C-18 |
+| FR-002 | Claim rule: only a complete record establishes red-first; otherwise unsupported | C-05, C-18 |
 | FR-003 | Captured at the moment; no backfill / green-run / changed-tree substitution; reconstruction is a dated teeth-check | C-06, C-07, C-13 |
-| FR-004 | Closed four claim surfaces, each by pointer, never restating the triple | C-08, C-11, C-12, C-13, C-18 |
-| FR-005 | Carrier fields STR-001…STR-005 as labeled blocks (one per observation), present exactly when claimed, values valid per FR-001/FR-002 | C-09, C-14 |
-| FR-006 | Conditional machine-checkable Completion Gate item, existing/offline/repeatable commands | C-11, C-15, C-16, C-17 |
-| FR-007 | Non-compliant claims withdrawn or re-pointed; no silent pass in review, status flips or seal reads | C-05, C-17, C-18 |
+| FR-004 | Closed four claim surfaces, each by pointer, never restating the triple | C-08, C-11, C-12, C-13 |
+| FR-005 | Carrier fields STR-001…STR-005 as labeled blocks (one per observation), present exactly when claimed, values valid per FR-001/FR-002 | C-01, C-09, C-14 |
+| FR-006 | Conditional machine-checkable Completion Gate item, existing/offline/repeatable commands | C-09, C-11, C-15, C-16, C-17 |
+| FR-007 | Non-compliant claims withdrawn or re-pointed; no silent pass in review, status flips or seal reads | C-17, C-18 |
 | FR-008 | Additive only: smoke, six-value set, ladder, four conditions, `Blocked`, closure checker untouched | C-19, C-20, C-21, C-22, C-26 |
 | FR-009 | Owner + `.specify` mirror byte-identical; downstream via init/refresh | C-01, C-24 |
 | FR-010 | Forward-only for pre-schema dated notes | C-10 |
@@ -63,7 +63,7 @@ Baseline: `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all thre
 | SC-002 | final | The fixture matrix's per-case assertions; rejections name the missing/invalid element; mis-accept count 0; run via `scripts/bash/run-tests.sh` |
 | SC-003 | supporting | Pointer scan (owner path + section anchor) and duplicate-definition scan output under `test-evidence/` (the FR-009 counted unit: anchored `^red_run_<field>=` key lines and `^## Red-run record — ` label lines outside the owner/mirror/carrier; prose mentions not counted; measured baseline 0) |
 | SC-004 | supporting | Implement-frozen failure-name baseline and the closing `comm -13` name-level diff over the named existing guards (C-26); owner/carrier structural assertions |
-| SC-005 | supporting | `sync-mirrors.py --check` / `cmp` per changed pair against the plan baseline |
+| SC-005 | supporting | `sync-mirrors.py --check` / `cmp` per changed pair against the implement-start baseline (`notes/pre-change-measurements.md`); the plan-time capture is the premise |
 | SC-006 | supporting | This feature's own `verification.md` red-run block (STR-001…STR-005) and its raw capture under `test-evidence/` (`notes/red-first-evidence.md` carries the same-moment evidence entry) |
 
 ## 6. Boundaries honoured
