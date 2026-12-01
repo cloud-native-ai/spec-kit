@@ -1,0 +1,23 @@
+== GATE-4 — final-path SCs pass + smoke record, 2026-12-02 ==
+-- requirements.md final-path markers --
+137:- **SC-001**: owner 文档的 § Verification Vocabulary 恰含一份 red-run record 定义，三要素与有效性规则齐备；结构契约测试对其断言，变异演练（移除或弱化一条要素）使守卫转红、复原后转绿。 — **Path**: final
+138:- **SC-002**: 声称夹具全部判对：完整记录被接受；逐要素缺失记录、退出码 0 的「红跑」、零失败的「红跑」全部被拒绝并点名缺失/无效要素；误接受数为 0。 — **Path**: final
+SC-001
+SC-002
+
+-- verification.md SC-001/SC-002 rows --
+SC-001_status=pass
+SC-001_value=owner-definition-heading=1; guard red-first drill: RED 1 failed -> GREEN 5 passed; restore literal-count=1; git-diff-lines=0
+SC-001_note=unique owner definition + validity/claim/capture/teeth-check/forward-only sentences; evidence test-evidence/sc001-mutation-drill.txt, us1-green.txt
+SC-002_status=pass
+SC-002_value=fixtures=19; accepted=3; absent-no-claim=1; rejected=15; mis_accept=0
+SC-002_note=fixture matrix classification per V1 + gate-row extraction rejects all 12 shell-checkable invalid samples; evidence test-evidence/us1-green.txt, us2-green.txt, red-first-guard-run.txt
+
+-- smoke record --
+smoke_command=env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py
+smoke_exit_code=0
+smoke_evidence_path=.specify/specs/116-red-run-evidence/test-evidence/smoke.txt
+smoke evidence exists, non-empty: .specify/specs/116-red-run-evidence/test-evidence/smoke.txt
+
+-- verdict --
+GATE-4 PASS

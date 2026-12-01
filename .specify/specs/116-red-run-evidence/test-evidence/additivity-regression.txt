@@ -1,0 +1,16 @@
+== T024 — current failed-name slot + carrier field parity, 2026-12-02 ==
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --names-out <spec>/test-evidence/current-failed.txt <six named guards>
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_writes_nothing
+======================== 15 failed, 107 passed in 7.35s ========================
+# failed-name list written: .specify/specs/116-red-run-evidence/test-evidence/current-failed.txt (15 entries) passes=1
+
+== comm -13 baseline current (expect empty) ==
+new_failure_names=0
+
+== baseline coverage of the six guards ==
+baseline entries=15, current entries=15
+
+== carrier smoke key parity (key-line level) ==
+      1 smoke_command=
+      1 smoke_evidence_path=
+      1 smoke_exit_code=

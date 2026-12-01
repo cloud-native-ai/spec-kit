@@ -1,0 +1,5 @@
+== GATE-7 — no open task rows, 2026-12-02 ==
+open_or_claimed_rows=0
+closed_rows=26 (expect 26)
+deferred_rows=0
+GATE-7 PASS

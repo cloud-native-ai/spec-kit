@@ -1,0 +1,8 @@
+== GATE-1 — validate-tasks, 2026-12-02 ==
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/116-red-run-evidence/tasks.md
+WARN  180: green-cross-phase: T009 (line 180, `## Phase 3: User Story 1 - 三元组只在一个地方定义，读一次即可判定任何红跑记录 (Priori`, order 9) claims contracts/red-run-record.contract.md#C-10 while the later T016 (line 203, `## Phase 4: User Story 2 - 红跑在发生的那一刻被记录，声称者在收口前被门禁核验 (Priori`, order 16) claims #C-08 — the clause order runs backwards against the row order, so T009 cannot leave that contract green at its own phase; move the earlier clause's row up or re-cut the partition
+WARN  196: parallel-safe: [P] task T012 (line 196) WRITES ['templates/tasks-template.md'] while T013 (line 197) only references it as a read-only target in phase `## Phase 4: User Story 2 - 红跑在发生的那一刻被记录，声称者在收口前被门禁核验 (Priori` — the reader may observe a half-written file; sequence the pair with [blockedBy:] or drop [P]
+WARN  196: parallel-safe: [P] tasks T012 (line 196) and T014 (line 198) both WRITE ['verification.md'] in phase `## Phase 4: User Story 2 - 红跑在发生的那一刻被记录，声称者在收口前被门禁核验 (Priori` — [P] requires different write targets; drop [P] from one row or re-target it, never by deleting the cited path
+WARN  197: parallel-safe: [P] tasks T013 (line 197) and T014 (line 198) both WRITE ['notes/red-first-evidence.md'] in phase `## Phase 4: User Story 2 - 红跑在发生的那一刻被记录，声称者在收口前被门禁核验 (Priori` — [P] requires different write targets; drop [P] from one row or re-target it, never by deleting the cited path
+PASS (with warnings): .specify/specs/116-red-run-evidence/tasks.md — 0 error(s), 4 warning(s)
+exit=0

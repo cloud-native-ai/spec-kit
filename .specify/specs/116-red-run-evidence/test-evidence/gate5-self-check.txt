@@ -1,0 +1,23 @@
+== GATE-5 self-check (T026) — commands as written in tasks.md § Completion Gate, run against .specify/specs/116-red-run-evidence/verification.md — 2026-12-02 ==
+== (A) block scan ==
+A_exit=0
+
+== (B) exit-code pattern equality ==
+B_all=1 B_nonzero=1 equal=yes
+
+== (C) failing-count pattern equality ==
+C_all=1 C_positive=1 equal=yes
+
+== (D) evidence-path resolution ==
+resolves non-empty: .specify/specs/116-red-run-evidence/test-evidence/red-first-guard-run.txt
+D_exit=0
+
+== (E) command non-emptiness equality ==
+E_all=1 E_nonempty=1 equal=yes
+
+== RUN→READ confirmation ==
+count=8 entries=8 sorted_entries=8
+label cited by the feature's claim: 1 block(s)
+
+== verdict ==
+GATE-5 PASS
