@@ -21,7 +21,7 @@ skill:analyze-artifacts run=r20261129T183000Z-116b-analyze4 token=not_evaluated 
   "feature": "116-red-run-evidence",
   "feature_id": null,
   "determined_at": "2026-12-01T14:06:39Z",
-  "settled_at": null,
+  "settled_at": "2026-12-01T14:13:56Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -84,7 +84,7 @@ skill:analyze-artifacts run=r20261129T183000Z-116b-analyze4 token=not_evaluated 
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -167,8 +167,8 @@ skill:analyze-artifacts run=r20261129T183000Z-116b-analyze4 token=not_evaluated 
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -198,7 +198,7 @@ skill:analyze-artifacts run=r20261129T183000Z-116b-analyze4 token=not_evaluated 
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
