@@ -1,0 +1,24 @@
+== US2 mirror sync, 2026-12-02 ==
+== write ==
+scope --only: templates, skills/internal
+DIFF .specify/templates/tasks-template.md
+DIFF .specify/templates/verification-log-template.md
+sync  templates/ -> .specify/templates/ (2 files)
+DIFF .specify/skills/internal/create-tasks/SKILL.md
+DIFF .specify/skills/internal/implement-feature/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (2 files)
+write_rc=0
+
+== check ==
+scope --only: templates, skills/internal
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+check_rc=0
+
+== cmp four pairs ==
+identical: templates/verification-log-template.md
+identical: templates/tasks-template.md
+identical: skills/internal/create-tasks/SKILL.md
+identical: skills/internal/implement-feature/SKILL.md
+
+== T002 baseline contrast: before = templates 23 / skills-internal 140 / shared 134 byte-identical, zero drift ==

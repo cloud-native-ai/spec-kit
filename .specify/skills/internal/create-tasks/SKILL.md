@@ -186,6 +186,13 @@ or
 **Tests Mode**: OFF (constitution.md declares no test-mandating principle; spec did not request TDD)
 ```
 
+**Red-first emission duty**: when Tests Mode is ON and at least one new-behavior test is
+red-first (tests declared as migration/regression exceptions excluded), the generated
+`tasks.md` MUST carry the red-first evidence obligation by pointer to
+`shared/workflow/acceptance-hardening.md` § Verification Vocabulary, and MUST emit the
+red-run Completion Gate item from `templates/tasks-template.md` § Completion Gate — the
+row skeleton lives there and restates no threshold.
+
 **Template-only / doc-feature gate**: if the constitution (or plan.md's Constitution
 Check) carries a *template-only features* principle (e.g. a Principle VII-style rule that
 template/prompt/doc artifacts are governed by structural contract tests rather than
@@ -372,12 +379,14 @@ each implement round has to guess where the previous phase put the file:
   a second path here; a Setup/Foundational row that captures or consumes that baseline
   points at that owner.
 - `<spec-dir>/notes/red-first-evidence.md` — for every test that MUST go red before its
-  subject exists: the command, its real output, and its exit status. When the note binds
-  a claim to a gate, it MUST quote the gate row verbatim — id + name + check command;
-  a bare gate id alone MUST NOT be used, so a later renumbering produces a visible
-  mismatch rather than a silently dangling reference. Forward-applicable only:
-  pre-existing note instances (e.g. 062's) are out of scope and MUST NOT be
-  retro-edited.
+  subject exists: the **red-run record captured at the moment of the run**, phrased by
+  pointer to the owner `shared/workflow/acceptance-hardening.md` § Verification Vocabulary
+  — the schema, the block grammar and the validity rule live there, and this bullet
+  restates no field of them. When the note binds a claim to a gate, it MUST quote the
+  gate row verbatim — id + name + check command; a bare gate id alone MUST NOT be used,
+  so a later renumbering produces a visible mismatch rather than a silently dangling
+  reference. Forward-applicable only: pre-existing note instances (e.g. 062's) are out
+  of scope and MUST NOT be retro-edited.
 - `<spec-dir>/notes/quickstart-run.md` — the real output of actually running this
   feature's `quickstart.md` scenario, its teardown steps included.
 - `<spec-dir>/notes/pre-change-measurements.md` — the pre-change side of every "diff

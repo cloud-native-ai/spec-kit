@@ -33,6 +33,7 @@ Capture-time rule: every entry is written in the same run that produced its capt
 
 - Selection: `tests/contract/test_red_run_record.py` — `test_carrier_keys_and_presence_condition`, `test_gate_row_present_and_conditional`, `test_claim_surface_pointers`, `test_tasks_and_implement_pointers`.
 - Status: **RED at T006** (same-moment capture below). Failing names observed: `test_carrier_keys_and_presence_condition`（载体无 red_run 键行）, `test_gate_row_present_and_conditional`（模板无 GATE-5 行），`test_claim_surface_pointers`（技能面缺 owner 指针），`test_tasks_and_implement_pointers`（落点与发射义务句不在场）.
+- **GREEN at T016**: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py -k "carrier or gate or pointers" -q` → `4 passed`（gate leg 从模板 GATE-5 行逐字抽取命令并对 3 个完整夹具放行、对 12 个 shell 可判定无效夹具全拒），full output `test-evidence/us2-green.txt`；镜像 `test-evidence/us2-mirror.txt`（四对 `cmp` identical，`sync-mirrors --check` rc 0）.
 
 ## Slot D — review pointer leg
 
