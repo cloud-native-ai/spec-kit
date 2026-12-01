@@ -15,7 +15,7 @@ baseline_branch=116-red-run-evidence
 # -- /speckit.implement results --
 
 implementation_date=2026-12-02
-post_change_commit=pending
+post_change_commit=72c021d6ac2bed5642a1c1f55d665249ffb699a3
 
 # -- Red-run record (captured at the moment of the run; T006) --
 # Label + the five keys; the record is the observation of the structural guard's first
