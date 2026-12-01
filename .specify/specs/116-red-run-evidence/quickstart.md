@@ -139,7 +139,7 @@ Disclaimer: the no-claim fixture and the conditional gate row are implementation
 
 ## S-6 — This feature's own red-first claim resolves to its own labeled block (disclaimed; dogfooding)
 
-At implement, this feature's `verification.md` carries its own labeled block, and the full check set passes over it:
+At implement, this feature's `verification.md` carries its own labeled block, and the full check set (A–E, matching S-2/S-9) passes over it:
 
 ```bash
 grep -cE '^## Red-run record — ' .specify/specs/116-red-run-evidence/verification.md
@@ -153,9 +153,11 @@ grep -cE '^red_run_exit_code=' .specify/specs/116-red-run-evidence/verification.
 grep -cE '^red_run_exit_code=[1-9][0-9]*$' .specify/specs/116-red-run-evidence/verification.md
 grep -cE '^red_run_failing_count=' .specify/specs/116-red-run-evidence/verification.md
 grep -cE '^red_run_failing_count=[1-9][0-9]*$' .specify/specs/116-red-run-evidence/verification.md
+grep -cE '^red_run_command=' .specify/specs/116-red-run-evidence/verification.md
+grep -cE '^red_run_command=.+' .specify/specs/116-red-run-evidence/verification.md
 grep -oE '^red_run_evidence_path=.*' .specify/specs/116-red-run-evidence/verification.md
 ```
 
-Expected at implement: at least one labeled block; the block scan exits 0; each key's total count equals its pattern-matching count; the evidence path is inside this spec directory and exists non-empty.
+Expected at implement: at least one labeled block; the block scan exits 0; each key's total count equals its pattern-matching count (A–E full set, including (E) command non-emptiness); the evidence path is inside this spec directory and exists non-empty.
 
 Disclaimer: `verification.md` is an implementation output of this feature; the block must be captured at the moment this feature's contract tests first go red, not reconstructed. Premises: Tests Mode is ON for this feature (PA7); the guard module of S-4 is the red-first subject; the implement run writes both the `notes/red-first-evidence.md` entry and the `verification.md` block (C-13). Pinned by this feature's own generated `GATE-5` row (C-15/C-16) and by `tests/contract/test_red_run_record.py::test_carrier_keys_and_presence_condition` (the block grammar the record follows).

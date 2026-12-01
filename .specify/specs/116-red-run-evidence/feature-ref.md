@@ -64,7 +64,7 @@ Baseline: `test-evidence/plan-mirror-baseline.txt` (rc 0, zero drift on all thre
 | SC-003 | supporting | Pointer scan (owner path + section anchor) and duplicate-definition scan output under `test-evidence/` (the FR-009 counted unit: anchored `^red_run_<field>=` key lines and `^## Red-run record — ` label lines outside the owner/mirror/carrier; prose mentions not counted; measured baseline 0) |
 | SC-004 | supporting | Implement-frozen failure-name baseline and the closing `comm -13` name-level diff over the named existing guards (C-26); owner/carrier structural assertions |
 | SC-005 | supporting | `sync-mirrors.py --check` / `cmp` per changed pair against the plan baseline |
-| SC-006 | supporting | This feature's own `verification.md` red-run block (STR-001…STR-005) and its capture under `notes/` / `test-evidence/` |
+| SC-006 | supporting | This feature's own `verification.md` red-run block (STR-001…STR-005) and its raw capture under `test-evidence/` (`notes/red-first-evidence.md` carries the same-moment evidence entry) |
 
 ## 6. Boundaries honoured
 

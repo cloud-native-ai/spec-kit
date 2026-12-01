@@ -8,7 +8,7 @@
 
 ## 条款
 
-- **C-19** (smoke record unchanged): the smoke record's three fields, its exactly-one-per-feature rule and its exit-code rule MUST keep their existing statements in both the owner (`acceptance-hardening.md` § Verification Vocabulary § The smoke record) and the carrier template; the red-run block is a second, independent record. The existing guard `tests/contract/test_acceptance_state_machine.py::test_exactly_one_three_field_smoke_record` MUST stay green without edit. (FR-008)
+- **C-19** (smoke record unchanged): the smoke record's three fields, its exactly-one-per-feature rule and its exit-code rule MUST keep their existing statements in both the owner (`acceptance-hardening.md` § Verification Vocabulary § The smoke record) and the carrier template; the red-run block is a second, independent record. The carrier half is guarded by the existing guard `tests/contract/test_acceptance_state_machine.py::test_exactly_one_three_field_smoke_record`, which MUST stay green without edit; the owner half is content-asserted by the feature's owner guard `tests/contract/test_red_run_record.py::test_owner_definition_elements_present_once` — the § The smoke record subsection keeps its three field rows and its exit-code sentence, each once. (FR-008)
 - **C-20** (six-value set unchanged): the closed six-value verification status set MUST be unchanged in the owner and in the carrier; no red-related value is added to it. (FR-008)
 - **C-21** (ladder, four conditions, `Blocked` unchanged): the five measurement-ladder fields, the four conjunctive `Planned → Implemented` conditions and the four `Blocked` transitions MUST be unchanged; no red-run condition is inserted into any of them. (FR-008)
 - **C-22** (closure checker untouched): `scripts/python/closure-acceptance-check.py` MUST not be modified; its verdict semantics, exit codes and `final_path` counts stay exactly as they are, and it MUST NOT learn to parse `red_run_*` keys. (FR-008)
@@ -21,7 +21,7 @@
 
 | 条款 | FR | 证据 |
 |------|-----|------|
-| C-19 | FR-008 | 既有守卫 `test_acceptance_state_machine.py` 全绿（实现期点名复核）+ carrier 结构断言 |
+| C-19 | FR-008 | 既有守卫 `test_acceptance_state_machine.py` 全绿（实现期点名复核，carrier 半边）+ `test_red_run_record.py::test_owner_definition_elements_present_once`（owner § The smoke record 三字段行与退出码句在场） |
 | C-20 | FR-008 | 既有守卫 `test_measurement_instruments.py` 六值词表全绿 |
 | C-21 | FR-008 | 既有守卫 `test_acceptance_state_machine.py` 四条件/`Blocked` 行全绿 |
 | C-22 | FR-008 | 实现期 `git diff --name-only <baseline> -- scripts/python/closure-acceptance-check.py` 为空 |
@@ -32,8 +32,8 @@
 
 ## 守卫义务
 
-- C-19…C-21 are existing-guard re-runs, never new copies of those guards; the evidence is the guards' own output plus a name-level `comm -13` diff, recorded under `test-evidence/`.
+- C-19…C-21 are existing-guard re-runs, never new copies of those guards; the evidence is the guards' own output plus a name-level `comm -13` diff, recorded under `test-evidence/`. C-19's owner half rides the feature's owner guard (`test_owner_definition_elements_present_once`), which asserts the owner § The smoke record keeps its three field rows and its exit-code sentence.
 - C-22/C-23 are proven by an empty path-scoped `git diff` against the implement-start commit, not by reading the scripts.
 - C-24 is a mirror-engine run against the frozen plan-time baseline; the criterion is "no NEW drift", not a bare exit code, because unrelated drift could predate this feature (measured zero at plan time).
-- C-25 is asserted over the change set: each changed path belongs to the declared structure in `plan.md` § Project Structure; a new `scripts/` file or a new store root turns the assertion red.
+- C-25 is asserted over the change set: each changed/added path belongs to the membership base declared in `tasks.md` T023 — the six edited source files, the guard `tests/contract/test_red_run_record.py` plus the fixture tree (not distributed), the six `.specify` mirrors named in `plan.md` § Mirror Obligations, and the spec-tree paths `notes/`, `test-evidence/`, `coverage-baseline.txt`, `baseline-failed.txt`. The base is derived mechanically from `plan.md` § Project Structure; no aggregate such as "evidence files" stands in for the enumeration, and the dated record stores the implement wrap-up writes are declared as T023's exclusion list. A new `scripts/` file or a new store root turns the assertion red.
 - C-26's zero-new-failure comparison uses the failure-name baseline path owned by `/speckit.implement`'s `**Test runs**` bullet; this contract does not declare a second baseline path.

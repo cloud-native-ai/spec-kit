@@ -53,7 +53,7 @@ An `unsupported` claim MUST NOT be read, counted or reported as red-first eviden
 | tasks obligation | `skills/internal/create-tasks/SKILL.md` (§ Tests Mode; § Runtime-evidence landing points) | restated by pointer only; emission condition stated there |
 | implement observation | `skills/internal/implement-feature/SKILL.md` (§ TDD with failure attribution first) | capture-at-run-time duty added; no field restatement |
 | verification carrier | `templates/verification-log-template.md` (the labeled `red_run_*` blocks) | declared projection of E-1; adds the labeled-block form, the five keys and the presence condition |
-| prose claims | review, feature detail and stage summaries | bound by the owner's claim rule; `review-feature-quality` reaches it by pointer |
+| prose claims | review and feature detail | bound by the owner's claim rule; `review-feature-quality` reaches it by pointer (the class-level carrier for class (iv)) |
 
 ## E-4 EvidenceCapture — the raw capture
 
@@ -61,7 +61,7 @@ The file named by `red_run_evidence_path`: the command, its complete output and 
 
 ## E-5 TeethCheckRecord — the dated reconstruction
 
-A reconstruction run against a pre-change tree, kept as a **dated** record that proves a test is capable of going red. Fields: date, subject commit, command, result, and an explicit teeth-check marking. It MUST be distinguishable from E-1 (a dated record versus the feature's red-run block) and MUST NOT be referenced by any claim as temporal red-first evidence (A-06, FR-003).
+A reconstruction run against a pre-change tree, kept as a **dated** record that proves a test is capable of going red. Fields: date, subject commit, command, result; the record's heading or entry line carries the literal marker `teeth-check` (C-07). It MUST be distinguishable from E-1 (a dated record versus the feature's red-run block) and MUST NOT be referenced by any claim as temporal red-first evidence (A-06, FR-003).
 
 ## E-6 RedRunGateItem — the generated gate row
 
