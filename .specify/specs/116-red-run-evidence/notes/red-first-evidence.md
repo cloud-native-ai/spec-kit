@@ -15,6 +15,7 @@ Capture-time rule: every entry is written in the same run that produced its capt
 
 - Selection: `tests/contract/test_red_run_record.py` — `test_owner_definition_elements_present_once`, `test_owner_mirror_identity`, `test_owner_validity_rule_and_claim_rule`.
 - Status: **RED at T006** (same-moment capture below). Failing names observed: `test_owner_definition_elements_present_once`（owner 无定义子节，assert 0 == 1）, `test_owner_mirror_identity`（两树均无定义子节）, `test_owner_validity_rule_and_claim_rule`（规则句不在场）.
+- **GREEN at T009**: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_red_run_record.py -k "owner or fixture" -q` → `5 passed`（owner 3 + fixture 2），full output `test-evidence/us1-green.txt`；SC-003 扫描 `test-evidence/sc003-pointer-scan.txt`（`duplicate_definition_count=0`）.
 
 ## Slot B — fixture matrix leg（已知非红，按 § Tests 的例外声明）
 

@@ -1,0 +1,23 @@
+== SC-003 pointer scan — captured at T009 (US1 verified), 2026-12-02 ==
+
+== A. owner section-anchor hits in framework source (shared/ templates/ skills/) ==
+shared/workflow/acceptance-hardening.md:25:**Scope of this revision**: § Feature Status · § Verification Vocabulary · § Gates · § Closure Verdict ·
+shared/workflow/acceptance-hardening.md:46:2. Every success criterion has a status row in `verification.md` (see § Verification Vocabulary).
+shared/workflow/acceptance-hardening.md:197:| `blocked` | a **verification status** of one success criterion | `templates/verification-log-template.md`, whose six values and ladder this file's § Verification Vocabulary owns |
+shared/workflow/acceptance-hardening.md:809:  § Verification Vocabulary § The four `blocked` literals are four unrelated facts.
+shared/definitions/non-disposable-definitions.md:40:| 闭环裁决、reason code、验证词表、smoke 记录 | `shared/workflow/acceptance-hardening.md` § Closure Verdict / § Verification Vocabulary |
+shared/definitions/non-disposable-definitions.md:195:| 验证词表与 smoke 字段名（`SC-NNN_status=` / `smoke_command` / `smoke_exit_code` / `smoke_evidence_path`） | `shared/workflow/acceptance-hardening.md` § Verification Vocabulary |
+templates/feature-details-template.md:68:Owner of the schemas projected here: `shared/workflow/acceptance-hardening.md` § Feature Status / § Verification Vocabulary / § Gates. This block is a **declared carrier**: it physically holds the rules where whoever edits a feature detail needs them, it may not widen a value domain, and where it and the owner disagree the owner wins and this block is stale.
+templates/verification-log-template.md:46:  § Verification Vocabulary. This file is a declared carrier — it holds the rules where the run
+skills/external/create-docs/references/diagram-obligation.md:23:`shared/workflow/acceptance-hardening.md` § Verification Vocabulary: five document verdicts here, six criterion
+
+== A'. references to the owner path in framework source (count) ==
+49
+
+== B. anchored duplicate-definition scan (FR-009 unit: line-start red_run_<field>= key lines and '## Red-run record — ' label lines), excluding the owner and the declared carrier ==
+duplicate_definition_count=0
+
+== C. naive 'red_run' contrast (prose mentions included; NOT the FR-009 unit) ==
+7
+
+== note: carrier and skill pointers land in US2/US3; the post-T017 scan re-runs this set (sc003-pointer-scan-post-review.txt) ==

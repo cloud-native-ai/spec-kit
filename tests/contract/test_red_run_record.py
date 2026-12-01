@@ -94,9 +94,15 @@ def _text(path: Path) -> str:
 def _section(text: str, heading_re: str) -> str:
     start = re.search(heading_re, text, re.M)
     assert start, "heading %r not found" % heading_re
-    tail = text[start.end():]
-    nxt = re.search(r"(?m)^#{2,3}\s", tail)
-    return tail[: nxt.start()] if nxt else tail
+    lines = text[start.end():].splitlines(keepends=True)
+    in_fence = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence and re.match(r"^#{2,3}\s", line):
+            return "".join(lines[:i])
+    return "".join(lines)
 
 
 def _norm(s: str) -> str:
@@ -137,7 +143,8 @@ def test_owner_definition_elements_present_once():
                 if re.match(r"^\|\s*`%s`\s*\|" % re.escape(field), ln)]
         assert len(rows) == 1, "smoke record field %r must keep exactly one table row" % field
     flat = _norm(smoke)
-    assert "exactly one per feature" in flat
+    assert "### The smoke record — three fields, exactly one per feature" in text, (
+        "the smoke record's exactly-one statement must stay in its heading")
     assert "A second `smoke_command=` line is a defect" in flat
     assert "`0` for a feature claiming `Implemented`" in flat
 
