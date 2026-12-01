@@ -137,7 +137,7 @@ review 与特性详情里出现的 red-first 散文声称，与 `verification.md
 - **SC-001**: owner 文档的 § Verification Vocabulary 恰含一份 red-run record 定义，三要素与有效性规则齐备；结构契约测试对其断言，变异演练（移除或弱化一条要素）使守卫转红、复原后转绿。 — **Path**: final
 - **SC-002**: 声称夹具全部判对：完整记录被接受；逐要素缺失记录、退出码 0 的「红跑」、零失败的「红跑」全部被拒绝并点名缺失/无效要素；误接受数为 0。 — **Path**: final
 - **SC-003**: FR-004 的四类声称面全部以指针抵达 owner（class (iv) 的成员为 review 与特性详情，二者以 review 的 Acceptance honesty 指针为 class 级载体）；按 FR-009 的计量单位扫描框架源（锚定定义形式 = 行首 `red_run_<field>=` 键行与 `## Red-run record — ` 标签行，排除 owner/镜像/声明式载体；散文提及与指针行不计），三要素重复定义数为 0。 — **Path**: supporting
-- **SC-004**: 加法性成立：被点名的既有契约测试（smoke 记录、四条件、六值状态集相关）相对 implement 起始冻结的失败名基线零新增失败名；smoke 记录的三字段与唯一性/退出码规则逐条仍在且各出现一次。 — **Path**: supporting
+- **SC-004**: 加法性成立：被点名的既有契约测试（smoke 记录、四条件、六值状态集相关）相对 implement 起始冻结的失败名基线零新增失败名；smoke 记录的三字段与唯一性/退出码规则逐条仍在，且按行级计量各出现一次（owner 字段表每字段恰一行、载体每键恰一行键定义；子串出现次数不作计量单位）。 — **Path**: supporting
 - **SC-005**: 分发一致：本特性改动的每个 `shared/`、`templates/` 与 `skills/internal/` 文件在框架源与 `.specify` 运行时镜像两树逐字节一致。 — **Path**: supporting
 - **SC-006**: 自用（dogfooding）：本特性自身对结构契约测试的 red-first 声称由一份满足三要素的 red-run record 支撑，且该记录的原始捕获落在本特性 `test-evidence/` 目录内。 — **Path**: supporting
 

@@ -52,7 +52,7 @@ An `unsupported` claim MUST NOT be read, counted or reported as red-first eviden
 |--------|---------|------------------|
 | tasks obligation | `skills/internal/create-tasks/SKILL.md` (§ Tests Mode; § Runtime-evidence landing points) | restated by pointer only; emission condition stated there |
 | implement observation | `skills/internal/implement-feature/SKILL.md` (§ TDD with failure attribution first) | capture-at-run-time duty added; no field restatement |
-| verification carrier | `templates/verification-log-template.md` (the labeled `red_run_*` blocks) | declared projection of E-1; adds the labeled-block form, the five keys and the presence condition |
+| verification carrier | `templates/verification-log-template.md` (the labeled `red_run_*` blocks) | declared projection of E-1; adds the labeled-block form, the five keys, the presence condition, the names' sorted/de-duplicated form, the none-reported case, the declared-projection statement and the owner pointer（C-14 的七项断言） |
 | prose claims | review and feature detail | bound by the owner's claim rule; `review-feature-quality` reaches it by pointer (the class-level carrier for class (iv)) |
 
 ## E-4 EvidenceCapture — the raw capture

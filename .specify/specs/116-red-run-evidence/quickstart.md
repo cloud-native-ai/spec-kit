@@ -114,7 +114,7 @@ grep -cE '^## Red-run record — |^red_run_' templates/verification-log-template
 
 Expected after implementation: one subsection heading in the owner, the pair `cmp`-identical, and the carrier's example block (one label line plus the five keys) present.
 
-Disclaimer for these three examples: the owner subsection and the carrier block are implementation outputs of this feature. Premises: § Verification Vocabulary currently carries no red-run content (measured M-04); the carrier template carries no `red_run_` key and no label line (measured M-07); the two pairs are byte-identical now (measured M-12) and `sync-mirrors.py --check` applies to them. Pinned by `tests/contract/test_red_run_record.py::test_owner_definition_elements_present_once`, `::test_owner_mirror_identity` and `::test_carrier_keys_and_presence_condition`.
+Disclaimer for these three examples: the owner subsection and the carrier block are implementation outputs of this feature. Premises: § Verification Vocabulary currently carries no red-run content (measured M-04); the carrier template carries no `red_run_` key and no label line (measured M-07); the two pairs are byte-identical now (measured M-12) and `sync-mirrors.py --check` applies to them. Pinned by `tests/contract/test_red_run_record.py::test_owner_definition_elements_present_once`, `::test_owner_mirror_identity`, `::test_owner_validity_rule_and_claim_rule` and `::test_carrier_keys_and_presence_condition`.
 
 ## S-4 — The fixture matrix classifies every state (disclaimed)
 
