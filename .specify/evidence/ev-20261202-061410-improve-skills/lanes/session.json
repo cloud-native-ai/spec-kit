@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 3,
+  "kind": "session-core-facts",
+  "scope": {
+    "platform": "qoder",
+    "workspace": "spec-kit",
+    "until": "2026-12-02T06:14:10.889Z",
+    "selection": "stratified",
+    "eligibleSessions": 1210,
+    "selectedSessions": 40,
+    "sampled": true
+  },
+  "candidateSelection": {
+    "strategy": "agent-work-loop-portfolio-v1",
+    "availableClasses": {
+      "validation-repair": 1,
+      "lifecycle-demand": 1,
+      "operation-control": 9,
+      "change-gap": 7,
+      "read-only-work": 2
+    },
+    "emittedClasses": {
+      "validation-repair": 1,
+      "lifecycle-demand": 1,
+      "operation-control": 5,
+      "change-gap": 4,
+      "read-only-work": 1
+    }
+  },
+  "admission": {
+    "taskEpisodes": 172,
+    "candidateEpisodes": 10,
+    "distinctRequests": 9,
+    "emittedCandidates": 5
+  },
+  "populationCoverage": {
+    "withChanges": 7,
+    "withChecks": 1,
+    "withReviewedRelevantCheck": 0,
+    "withResultSignal": 0,
+    "withAssistantHandoff": 0,
+    "withStructuredCompletion": 0,
+    "withUserCorrection": 0,
+    "withExecutionFriction": 5,
+    "withFrictionConsequence": 0
+  },
+  "observationCoverage": {
+    "withChanges": 4,
+    "withChecks": 1,
+    "withReviewedRelevantCheck": 0,
+    "withResultSignal": 0,
+    "withAssistantHandoff": 0,
+    "withStructuredCompletion": 0,
+    "withUserCorrection": 0,
+    "withExecutionFriction": 5,
+    "withFrictionConsequence": 0
+  },
+  "admissionSupport": {
+    "semanticGuardrails": [
+      "occurrences-not-distinct-episodes",
+      "coverage-not-suggestion",
+      "omitted-details-not-signal-evidence",
+      "project-capability-inventory-unobserved"
+    ],
+    "sharedFrictionConsequences": []
+  },
+  "candidates": [
+    {
+      "ref": "E1",
+      "contextGroup": "G1",
+      "request": {
+        "summary": "You are review segment C+D (implementation + code) for feature 094-goal-team-parallel on the MAIN tree . at HEAD 19003b613. READ-ONLY; write only <path> Follow the review skill <path> and <path> IMPLE…",
+        "key": "req:f960029b0c8c",
+        "occurrences": 1,
+        "observedTurns": 1,
+        "omittedTurns": 0
+      },
+      "changes": {
+        "edits": 0,
+        "files": 0
+      },
+      "evidenceClasses": [
+        "validation-repair",
+        "lifecycle-demand",
+        "operation-control",
+        "read-only-work"
+      ],
+      "acceptanceSignals": [
+        "check-observed"
+      ],
+      "acceptanceEvidenceCeiling": "lead",
+      "frictionConsequenceSignals": [],
+      "activity": {
+        "toolCalls": 127,
+        "classifiedReads": 99
+      },
+      "workTrace": {
+        "steps": [
+          "inspect",
+          "execute",
+          "inspect",
+          "inspect",
+          "execute",
+          "check"
+        ],
+        "gapAfter": 3,
+        "omittedSteps": 7
+      },
+      "checks": [
+        {
+          "kind": "pytest",
+          "status": "observed",
+          "relation": "no-change-context"
+        },
+        {
+          "kind": "pytest",
+          "status": "passed",
+          "relation": "no-change-context"
+        }
+      ],
+      "friction": {
+        "executionFailures": 3,
+        "permissionDenials": 0
+      },
+      "closure": "no-change-observed",
+      "mechanisms": [
+        "hook:SessionStart",
+        "hook:UserPromptSubmit",
+        "hook:PostToolUse"
+      ],
+      "lifecycle": [
+        {
+          "intent": "review-acceptance",
+          "family": "review-acceptance-delivery",
+          "dimensionId": "reliable-delivery",
+          "checkId": "acceptance-evidence",
+          "confidence": "High"
+        }
+      ]
+    },
+    {
+      "ref": "E2",
+      "contextGroup": "G2",
+      "request": {
+        "summary": "fast-fail-clause(快速失败注入子句)——执行中发现与已记录预期不符的状态时: - 先问一个问题:解决它需要**纠正**还是**裁定**?纠正 = 恰有一种与已记录意图一致的读法、改动局部可逆、未证伪任何下游前提、未越过本动作声明的范围。 - 纠正 ⇒ 就地修完,并在回传中披露。裁定(须在两种以上读法间选择,或须发明工件未记录的意图)⇒ **停在本层、回抛编排者,MUST NOT 就地修平后继续**。 - 回传 MUST 含一条显式异常行:有异常则逐条以**行首…",
+        "key": "req:fa839fb4469a",
+        "occurrences": 1,
+        "observedTurns": 1,
+        "omittedTurns": 0
+      },
+      "changes": {
+        "edits": 1,
+        "files": 1
+      },
+      "evidenceClasses": [
+        "operation-control",
+        "change-gap"
+      ],
+      "acceptanceSignals": [
+        "project-change"
+      ],
+      "acceptanceEvidenceCeiling": "lead",
+      "frictionConsequenceSignals": [],
+      "activity": {
+        "toolCalls": 201,
+        "classifiedReads": 103
+      },
+      "workTrace": {
+        "steps": [
+          "inspect",
+          "execute",
+          "inspect",
+          "inspect",
+          "execute",
+          "change"
+        ],
+        "gapAfter": 3,
+        "omittedSteps": 1
+      },
+      "checks": [],
+      "friction": {
+        "executionFailures": 1,
+        "permissionDenials": 0
+      },
+      "closure": "changed-without-check",
+      "mechanisms": [
+        "hook:SessionStart",
+        "hook:UserPromptSubmit",
+        "hook:PostToolUse"
+      ]
+    },
+    {
+      "ref": "E3",
+      "contextGroup": "G3",
+      "request": {
+        "summary": "当前的speckit.migrate命令中,会停下,需要在migrate过程中自动处理如下情况:Handoff — house-keeping check mode - H4 verify: physical complete; logical gaps declared; symlinks intact; hook health exit 10 — 2 vendor-managed hooks in ~/.claude/settings.json, reported onl…",
+        "key": "req:2f531059fd1b",
+        "occurrences": 1,
+        "observedTurns": 1,
+        "omittedTurns": 0
+      },
+      "changes": {
+        "edits": 1,
+        "files": 1
+      },
+      "evidenceClasses": [
+        "operation-control",
+        "change-gap"
+      ],
+      "acceptanceSignals": [
+        "project-change"
+      ],
+      "acceptanceEvidenceCeiling": "lead",
+      "frictionConsequenceSignals": [],
+      "activity": {
+        "toolCalls": 991,
+        "classifiedReads": 730
+      },
+      "workTrace": {
+        "steps": [
+          "execute",
+          "inspect",
+          "execute",
+          "change",
+          "inspect",
+          "change"
+        ],
+        "gapAfter": 3,
+        "omittedSteps": 108
+      },
+      "checks": [],
+      "friction": {
+        "executionFailures": 2,
+        "permissionDenials": 0
+      },
+      "closure": "changed-without-check",
+      "mechanisms": [
+        "hook:SessionStart",
+        "hook:UserPromptSubmit",
+        "hook:PreToolUse"
+      ]
+    },
+    {
+      "ref": "E4",
+      "contextGroup": "G4",
+      "request": {
+        "summary": "# Read-only live-spec audit — batch 6 (7 specs) Work in the MAIN tree `.`. **Read-only**: do not modify any spec or source file. Your only write is the findings file `<path>`. No subagents; no commits…",
+        "key": "req:3aaeac97f64c",
+        "occurrences": 1,
+        "observedTurns": 1,
+        "omittedTurns": 0
+      },
+      "changes": {
+        "edits": 1,
+        "files": 1
+      },
+      "evidenceClasses": [
+        "operation-control",
+        "change-gap"
+      ],
+      "acceptanceSignals": [
+        "project-change"
+      ],
+      "acceptanceEvidenceCeiling": "lead",
+      "frictionConsequenceSignals": [],
+      "activity": {
+        "toolCalls": 212,
+        "classifiedReads": 33
+      },
+      "workTrace": {
+        "steps": [
+          "execute",
+          "inspect",
+          "execute",
+          "change",
+          "execute",
+          "change"
+        ],
+        "gapAfter": 3,
+        "omittedSteps": 4
+      },
+      "checks": [],
+      "friction": {
+        "executionFailures": 2,
+        "permissionDenials": 0
+      },
+      "closure": "changed-without-check",
+      "mechanisms": [
+        "hook:SessionStart",
+        "hook:UserPromptSubmit",
+        "hook:PreToolUse"
+      ]
+    },
+    {
+      "ref": "E5",
+      "contextGroup": "G5",
+      "request": {
+        "summary": "You are the dispatched executor for the Trainee command `/speckit.history` (resolved path: <path>; executor kind: command). workdir: . work: (empty — the no-argument form) INSTRUCTION: Execute the res…",
+        "key": "req:1c07724fc4f0",
+        "occurrences": 1,
+        "observedTurns": 1,
+        "omittedTurns": 0
+      },
+      "changes": {
+        "edits": 1,
+        "files": 1
+      },
+      "evidenceClasses": [
+        "operation-control",
+        "change-gap"
+      ],
+      "acceptanceSignals": [
+        "project-change"
+      ],
+      "acceptanceEvidenceCeiling": "lead",
+      "frictionConsequenceSignals": [],
+      "activity": {
+        "toolCalls": 87,
+        "classifiedReads": 44
+      },
+      "workTrace": {
+        "steps": [
+          "inspect",
+          "execute",
+          "inspect",
+          "execute",
+          "change",
+          "execute"
+        ]
+      },
+      "checks": [],
+      "friction": {
+        "executionFailures": 1,
+        "permissionDenials": 0
+      },
+      "closure": "changed-without-check",
+      "mechanisms": [
+        "hook:SessionStart",
+        "hook:UserPromptSubmit",
+        "hook:PostToolUse"
+      ]
+    }
+  ],
+  "omitted": {
+    "noRequest": 138,
+    "selfAnalysis": 0,
+    "lowSignal": 24,
+    "duplicateRequests": 1,
+    "candidateBudget": 4,
+    "checkBudget": 0,
+    "activeSessions": 0,
+    "homeSessionOnly": 0
+  },
+  "warningCodes": [
+    "missing-optional-root",
+    "disabled-source-root"
+  ],
+  "excludes": [
+    "assistantText",
+    "rawPrompts",
+    "commands",
+    "toolOutput",
+    "paths",
+    "rawIds",
+    "secrets"
+  ],
+  "diagnosticFlags": [
+    "sampled-selection",
+    "portfolio-truncated",
+    "population-portfolio-divergence",
+    "no-reviewed-relevant-check-evidence",
+    "no-result-evidence"
+  ],
+  "cost": {
+    "serializedBytes": 7116,
+    "estimatedTokens": 1830
+  }
+}

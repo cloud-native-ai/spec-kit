@@ -1,0 +1,30 @@
+{
+  "runId": "ev-20261202-061410-improve-skills",
+  "target": "skill:improve-skills",
+  "created": "2026-12-02T06:14:10Z",
+  "lanes": {
+    "session": {
+      "status": "available"
+    },
+    "project": {
+      "status": "available"
+    },
+    "assets": {
+      "status": "available"
+    },
+    "runs": {
+      "status": "partial",
+      "teamsScanned": 24
+    },
+    "feedback": {
+      "status": "available",
+      "entries": 692
+    }
+  },
+  "engine": {
+    "engineSubsetPath": "scripts/js/better-harness",
+    "upstreamCommit": "b2e621d",
+    "nodeVersion": "26.3.0"
+  },
+  "findingsDigest": "sha256:c5076e7a052b0cfc6002ad349f5a2e063de1e3fa0ee648b0764ab936ef80a0b2"
+}
