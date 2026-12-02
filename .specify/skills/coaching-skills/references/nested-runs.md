@@ -29,3 +29,12 @@ skill-reference owner's § Nested (owner cited under `SKILL.md` § Inputs), with
 - **Guards**: subject == this skill → fail closed before the expectation (never write the
   running skill from inside its own run); Trainee cannot resolve the subject → record an
   `observation-gap` plus a deviation, never substitute the coach's own resolution.
+
+## Meta-skill Trainees are in scope
+
+When the Trainee itself operates on other skills (`improve-skills`, `merge-skills`,
+`create-skills`, `run-skills`), `<work>` is normally a skill-engineering request
+("optimize skill X", "merge A into B"); its primary artifact is the changed
+target-skill file set or the Trainee's run report. Such a request MUST NOT be
+reclassified as "not a real work item", and the coach MUST NOT execute the Trainee's
+steps itself in its place.

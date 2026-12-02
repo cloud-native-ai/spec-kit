@@ -5,7 +5,7 @@ Use this checklist to validate a newly created Skill before reporting completion
 ## Metadata & Frontmatter
 
 - [ ] `name` matches the Skill directory name
-- [ ] `description` includes trigger keywords and scenarios (not vague)
+- [ ] `description` includes trigger keywords and scenarios — avoid vague one-liners
 - [ ] `description` does NOT summarize the workflow body — capability + triggers only (a workflow summary invites agents to skip loading the body)
 - [ ] `skill_id` is present and records the Skill's **resolved** path in the `<SKILL:…>/SKILL.md` format (Spec Kit installs record `.specify/skills/<name>/SKILL.md`)
 - [ ] Optional frontmatter fields (`argument-hint`, `user-invocable`, `disable-model-invocation`) are only present when needed
@@ -13,14 +13,14 @@ Use this checklist to validate a newly created Skill before reporting completion
 ## Self-Improvement
 
 - [ ] The generated Skill contains `## Self-Improvement Contract` exactly once, immediately before `## Feedback`.
-- [ ] The contract identifies canonical owner, own-run evidence, `improve-skills`, validation, later comparison, and escalation by referencing the framework owner (`.specify/shared/workflow/self-improvement-workflow.md` when present) rather than copying it.
+- [ ] The contract identifies the canonical Skill directory, own-run observation sources, `improve-skills` as the mutation route, the validation/pressure-test route, the later comparison signal and the escalation boundary, by referencing the framework owner (`.specify/shared/workflow/self-improvement-workflow.md` when present) rather than copying it.
 - [ ] It does not authorize same-run self-editing, permission expansion, or an outcome claim before comparison.
 
 ## Structure & Sizing
 
 - [ ] `SKILL.md` is under 500 lines
 - [ ] Body starts with a clear Goal section
-- [ ] Workflow steps are executable and checkable (not just background prose)
+- [ ] Workflow steps are executable and checkable (not just background prose; no vague placeholders)
 - [ ] Large details are moved to `./references/` with clear links from `SKILL.md`
 - [ ] Reference chain is at most one level deep
 

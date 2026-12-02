@@ -1,6 +1,6 @@
 # Bootstrap 调谐命令序列
 
-Phase 0（遗留配置迁移）与 Phase 1（模型选择、分支检测、创建、`.gitexcludes` 初始化、写入 Git Workflow 块）的完整命令序列。SKILL.md 保留步骤骨架与交互决策逻辑，此处承载操作细节。**本页 Phase 1 命令默认三层模型**（建层分支、层间 upstream）；用户选定其他模型时，仅迁移检测与分支检测通用，建分支/写块按该模型形态执行（命令同型，分支参数来自该模型的约定确认）。
+Phase 0（遗留配置迁移）与 Phase 1（模型选择、分支检测、创建、`.gitexcludes` 初始化、写入 Git Workflow 块）的完整命令序列。SKILL.md 保留阶段骨架（Bootstrap / Maintain / Execute 与进入条件），此处承载操作细节与交互决策逻辑。**本页 Phase 1 命令默认三层模型**（建层分支、层间 upstream）；用户选定其他模型时，仅迁移检测与分支检测通用，建分支/写块按该模型形态执行（命令同型，分支参数来自该模型的约定确认）。
 
 ## 遗留配置迁移
 
@@ -28,6 +28,14 @@ done
 ```bash
 git branch -a --format='%(refname:short)'
 ```
+
+## 交互式确认分支名（三层模型）
+
+逐一向用户确认（每次只问一个问题），不臆造分支名：
+
+1. **主干分支 `MAIN`**：推荐远端常见候选（`main`/`master`），询问选择或自定义。
+2. **预发分支 `PRE`**：询问是否存在；不存在则建议命名（`staging`/`release`/`prepub`）。
+3. **开发分支 `DEV`**：同上逻辑，推荐命名（`dev`/`develop`）。
 
 ## 创建缺失分支
 
@@ -89,3 +97,11 @@ git add .gitexcludes && git commit -m "chore: init .gitexcludes for PRE"
 用 `${SKILL_HOME}/assets/git-workflow-block.md` 填充分支名、tracking 与日期，整文件渲染写入 `${SKILL_WORKDIR}/.specify/workflow/git.md`。文件不存在时按模板创建（含文件头说明 + 托管块）；标记内替换规则与读取命令：见 [instructions-lookup.md](./instructions-lookup.md)。
 
 `.specify/workflow/git.md` 位于文档空间根层——它是机器维护的状态文件而非文档页，不要在文档空间再添加引用行或副本。
+
+## 工作流模型选择
+
+先于一切分支问题，按[模型菜单](./workflow-models.md#工作流模型菜单)向用户推荐并确认**工作流模型**（每次只问一个问题；结合项目形态给推荐与理由，如 SDD 项目通常推荐「临时分支」）。
+
+- 选三层：继续三层实例化（分支检测 → 分支名确认 → 创建缺失分支 → 写块）。
+- 选其他模型：按该模型形态确认其分支约定——单分支仅确认主干名；双分支确认两条长期分支的名字与角色分工；临时分支确认主干名与特性分支命名惯例——随后同样写入托管块（含 `Workflow model` 声明行）。
+- `.gitexcludes` 仅在模型存在长期并行层（如三层）时初始化。

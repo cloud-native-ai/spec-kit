@@ -4,6 +4,8 @@
 
 Apply these principles whenever an improvement loop touches `SKILL.md`, especially when the file has grown past the point where a reader can grasp the workflow at a glance.
 
+The runnable procedure that applies them — the mandated 下推优化 push-down pass (inventory → L1→L2→L3 → L2 structuring → exit gates) — is owned by [pushdown-optimization.md](./pushdown-optimization.md).
+
 The verdict is **not** a judgement call. Run the gate and read its findings:
 
 ```bash

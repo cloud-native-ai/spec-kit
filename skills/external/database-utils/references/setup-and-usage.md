@@ -86,6 +86,21 @@ temporary or per-project registry is used without touching the skill directory.
 
 A registry that group or other can read produces a warning naming `chmod 600`; the run continues.
 
+### Choosing an entry from a topic
+
+When the request names a topic rather than an entry, match the topic against each entry's
+`description`:
+
+| The request is about | Look for a description mentioning |
+|----------------------|-----------------------------------|
+| people, accounts | users, accounts, customers |
+| purchases, revenue | orders, transactions, sales |
+| measurements, reporting | analytics, metrics, reports |
+| incidents, activity | logs, events, audit |
+| large-scale aggregation | warehouse, OLAP, data lake |
+
+If more than one entry fits, run `--list` and ask which one to use rather than guessing.
+
 ## 3. TLS per family
 
 **MySQL family.** TLS is on by default. Point `ssl_ca` at the issuing CA, and add `ssl_cert` /
@@ -137,6 +152,15 @@ reporting the partial answer as complete.
 
 `--limit` is appended only when the statement has no `LIMIT <number>` of its own, so an explicit
 `LIMIT` in the SQL always wins.
+
+`--tables` and `--schema` are ordinary read-only statements against `information_schema`, so they
+obey the same screening, the same row cap and the same rendering as `--query`. The MySQL variants
+report the current database; the PostgreSQL variants report every non-system schema.
+
+```bash
+# An explicit registry file
+python3 ${SKILL_HOME}/scripts/query.py --config /path/to/connections.json --db production --tables
+```
 
 ### Reaching a handler directly
 

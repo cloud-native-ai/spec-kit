@@ -2,6 +2,10 @@
 
 Phase 2（分支结构、同步状态、`.gitexcludes` 一致性检查、维护报告模板）的完整命令序列。SKILL.md 保留步骤骨架，此处承载观测命令与报告格式。**本页命令按三层模型书写**（检查 MAIN/PRE/DEV 结构）；声明模型为其他形态时，同样的观测命令作用于托管块为该模型声明的分支集合，检查项随声明行平移。
 
+## 加载配置
+
+数据源只有 `.specify/workflow/git.md` 的 Git Workflow 托管块：三层模型取表格中 `MAIN` / `PRE` / `DEV` 行的 `Branch` 列（反引号内）；其他模型取 `Workflow model` 声明行与该模型的分支约定行（主干名、特性分支惯例等）。读取命令见 [instructions-lookup.md](./instructions-lookup.md) § 读取。
+
 ## 分支结构检查
 
 ```bash
@@ -40,6 +44,13 @@ git show origin/<DEV>:.gitexcludes 2>/dev/null && echo "DEV: exists" || echo "DE
 - `.gitexcludes` 中列出的路径是否在其他分支中仍被跟踪（若被排除且仍被跟踪，建议执行清理）
 - 各分支 `.gitexcludes` 规则是否符合预期（如 MAIN 应排除开发配置文件）
 
+## Git Workflow 块一致性检查
+
+- 块中记录的分支名与实际分支是否一致（不一致属实质偏离，进入收敛建议）
+- `Workflow model` 声明行存在且块结构与声明模型一致（三层模型须 MAIN/PRE/DEV 三行齐备、`Tracking` 与实际 upstream 相符；其他模型须其约定行齐备）、`Last updated` 存在
+- 标记 `<!-- GIT_WORKFLOW_START -->` / `<!-- GIT_WORKFLOW_END -->` 成对存在（缺失会破坏"只替换标记之间内容"的写入规则）
+- 不存在第二个数据源：`.specify/instructions.md` 内旧版 `## Git Workflow` 托管块、遗留 `.specify/git-workflow.md` 或退役容器内的 `git-workflow.md` 若仍在，报告为冗余并按迁移规则处理
+
 ## 观测事实刷新（machine observations）
 
 ```bash
@@ -51,6 +62,10 @@ python3 "${SKILL_WORKDIR:-.}/.specify/scripts/python/git-workflow-observe.py" --
 - 只想看是否有待更新（不写）：加 `--check`——退出 `0` 表示已是最新，`10` 表示有待更新。
 
 ## 维护报告模板
+
+**容忍带**：同步状态 `0 0`、`.gitexcludes` 内容语义等价、Git Workflow 块与实际分支名一致——均标记「已一致（容忍）」不触发收敛；仅 ahead/behind 分叉、分支缺失、排除路径仍被跟踪等实质偏离进入收敛建议。
+
+**强制产物**：体检的「工作流维护报告」同时充当观测快照与残差汇报；定向收敛的审计由 git 提交历史天然承担。
 
 容忍带内的项（同步 `0 0`、文档与实际一致）标记「✅ 已一致」；仅实质偏离进入「建议操作」：
 

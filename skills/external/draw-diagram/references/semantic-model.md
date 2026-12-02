@@ -77,7 +77,7 @@ uncertain?:[...], style?:{...}
 ## 交互语义与验收（interactivity_intent —— 可交互图表的前门规约）
 
 `interactivity_intent` 把「图表随用户输入做出调整」落为**可验收的语义规约**。本节拥有**形式分类、
-档位、默认值、验收判据**；交付形态（JS 资产策略 / 与共享渲染后端的解耦 / 浏览器验收）归
+档位、默认值、验收判据**；要求交互时 `artifact_intent` 同步取 `interactive-html`。交付形态（JS 资产策略 / 与共享渲染后端的解耦 / 浏览器验收）归
 [delivery-contract.md](delivery-contract.md) § D7；各 form 在引擎内的实现归引擎层「交互实现」小节
 （当前 d3js / echarts 设有）。三层互不复制。
 

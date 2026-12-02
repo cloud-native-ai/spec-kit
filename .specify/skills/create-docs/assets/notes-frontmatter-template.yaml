@@ -1,0 +1,8 @@
+---
+title: "<one-line title>"
+created: YYYY-MM-DD
+expires: YYYY-MM-DD    # required; default = created + 60 days
+status: draft          # draft | expired | archived
+target: ""             # intended formal destination, required when archived
+tags: []
+---

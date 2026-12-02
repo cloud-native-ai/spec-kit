@@ -8,7 +8,7 @@ All commands use `${SKILL_HOME}/scripts/ssh-exec.py`. Replace `<alias>`, `<run-u
 python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --check
 ```
 
-Reports `hostname`, `user`, `port`, `identityfile`, `proxyjump` and `remotecommand` from `ssh -G`. When `remotecommand` is not `none`, the config presets a command — the exact case that makes a plain `ssh <alias> "cmd"` fail.
+Reports `hostname`, `user`, `port`, `identityfile`, `proxyjump` and `remotecommand` from `ssh -G`; the wrapper warns when a preset is detected. When `remotecommand` is not `none`, the config presets a command — the exact case that makes a plain `ssh <alias> "cmd"` fail.
 
 ## Run one command
 
@@ -29,7 +29,7 @@ The wrapper composes `su - <run-user> -c '<cd ... && command>'` with POSIX quoti
 
 ## Stream a local script over stdin
 
-This is the SDD inventory pattern: the script never lands on the remote disk.
+This is the SDD inventory pattern: the script never lands on the remote disk. The wrapper reads the file locally and sends it to `<interpreter> -` remotely.
 
 ```bash
 python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> \
@@ -55,7 +55,7 @@ python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> \
   --download /home/<run-user>/run.log --local ./run.log
 ```
 
-Both stream bytes through the SSH channel, so `RemoteCommand=none` and the same auth path apply. Parent directories are not created.
+Both stream bytes through `cat` over the SSH channel, so `RemoteCommand=none` and the same auth path apply. Parent directories are not created. Upload requires `--remote`; download requires `--local`.
 
 ## Feed stdin to a command
 
@@ -78,7 +78,7 @@ python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --cmd true \
 
 ## Long-running work
 
-`--timeout` is a local bound only — on timeout the remote process may keep running. For a run that must outlive the SSH connection, launch it detached on the remote side (`nohup … &` with all three redirections) and poll with a status file; the orchestration of detached runs belongs to the caller (for SDD stage loops, `sdd-loop-driver`).
+`--timeout` is a local bound only — on timeout the remote process may keep running. Defaults: `--connect-timeout` 10s bounds dialing; `--timeout` 0 means no limit; a timeout kills the local SSH process only. For a run that must outlive the SSH connection, launch it detached on the remote side (`nohup … &` with all three redirections) and poll with a status file; the orchestration of detached runs belongs to the caller (for SDD stage loops, `sdd-loop-driver`).
 
 ## JSON consumption
 
@@ -95,4 +95,4 @@ python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --cmd true \
 }
 ```
 
-For downloads, `stdout` is empty and `bytesWritten` carries the size. `--dry-run --json` returns the exact `argv` without connecting.
+For downloads, `stdout` is empty and `bytesWritten` carries the size. `--dry-run --json` returns the exact `argv` without connecting; the argv includes `-o RemoteCommand=none`.

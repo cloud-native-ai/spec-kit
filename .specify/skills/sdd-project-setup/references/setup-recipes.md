@@ -1,7 +1,8 @@
 # Setup Recipes — bootstrap 执行细则（sdd-project-setup）
 
-> 本文件是 **bootstrap 侧**的操作手册：S1 盘点、S2 安装/刷新、S2.5 首批内容、HANDOFF。
-> 周期性 reconcile / strengthen / verify / 记录回收 / 候选清单归 `sdd-house-keeping`，细则见
+> 本文件是 **bootstrap 侧**的操作手册：目标解析、承载与派发、S1 盘点、S2 安装/刷新、S2.4 migrate
+> 闸门、S2.5 首批内容、HANDOFF。周期性 reconcile / strengthen / verify / 记录回收 / 候选清单归
+> `sdd-house-keeping`，细则见
 > `sdd-house-keeping/references/maintenance-recipes.md`。全部命令自包含可用；路径/用户/别名
 > 全部入口参数化（`<alias>` `<run-user>` `<project-dir>` `<tool>`）。
 
@@ -11,6 +12,31 @@
 未给目标 → **当前项目**（git root；非 git 取会话 cwd）；显式目标优先；拒绝 basename `.specify`；
 **不向上搜索 `.specify/`**——目标没有 `.specify/` 时由本 skill 创建/刷新。远端目标只在执行侧
 扫描/执行。
+
+## 承载与派发 (Carrier)
+
+未给远程三元组 → **本地**，目标=当前项目，派发 MUST 缺省使用 **fork 承载**（同族 `qodercli` 子进程经
+`skills/external/sdd-loop-driver/scripts/stage-runner.sh`）；异构 agent MUST 使用 **subprocess 承载**
+（该 agent 自身 CLI 的独立子进程）；宿主内建 in-process subagent 路径 **BANNED**、MUST NOT 被呈现为一个
+选项。远程三元组给全 → `ssh <alias>` → `su - <run-user>` → `cd <project-dir>`，经 run-agent 驱动 subagent
+CLI；CLI 缺省取 execution-config defaults（`cli: qodercli`），可按 agent/inline 覆盖。完整判据见
+`.specify/shared/workflow/execution-topology.md` § Carrier decision；通用远端命令形态见
+`.specify/shared/workflow/external-dispatch-recipes.md`。
+
+**SSH 传输 owner 是 `ssh-utils`**：选项、引号、stdin 推送与退出码由其 `scripts/ssh-exec.py` 承载（固定
+`-o RemoteCommand=none`），本技能只声明拓扑形态；细则见 § SSH 传输约定。
+
+**S2.5 carrier**：本地每个 S2.5 命令按 fork / subprocess 两类进程承载派发（in-process 路径 BANNED）；远端每个
+S2.5 命令经 run-agent 在 `<project-dir>` 下执行（`ssh <alias>` → `su - <run-user>` → `cd <project-dir>`），
+CLI 缺省 qodercli；SSH 传输细则见 `ssh-utils`。
+
+**委派职责**（本手册是编排者，bootstrap 动作的执行主体按执行拓扑选择承载形态；承接技能可选——本技能独立
+运行时不强制）：
+
+- **盘点**：`scripts/mechanism-inventory.py` 与 `scripts/logical-framework.py` 由编排者直接运行（只读脚本，无需子代理）；远端盘点经 `ssh + su` 形态执行。
+- **本地拓扑（默认）**：`specify init` / bootstrap 内容命令的派发 MUST 按上一段的 fork / subprocess 承载缺省执行；宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
+- **远端拓扑**：bootstrap 命令经 **run-agent**（`skills/internal/run-agent/SKILL.md`）以拓扑声明派发外部子代理，`ssh + su` 进入执行侧。
+- **职责切分线**：bootstrap（install/refresh + 首批内容 + handoff）= 本技能；周期性维护（reconcile/strengthen/verify/report）= `sdd-house-keeping`；SDD 阶段循环 = `sdd-loop-driver`；创建/派发/修正 = create-agent / run-agent / improve-agent。
 
 ## 机制矩阵维度定义（S1）
 
@@ -91,6 +117,13 @@ claude/opencode/qoder 加 `--ignore-agent-tools`、copilot 不加。安装后立
 `.specify/`。若刷新报告 `BUDGET ... over`，不要在本技能实现 R3——交给 house-keeping H2 的
 Budget convergence（见下）。
 
+## S2.4 MIGRATE GATE（按需，不静默跳过）
+
+`S2` 之后、`S2.5` 之前判定版本混杂态。调用前先读命令自己的 dry-run 计划并呈现；apply 属破坏性收敛，按目标
+项目治理（宪法与确认门）取得同意后执行；migrate 的 outcome/退出码四值由命令模板拥有，本 skill 逐字转发、
+不重判。判定为干净时 MUST 在报告里具名 `migrate: not-required`，MUST NOT 以沉默代替结论。远端目标同规（经
+run-agent 在 `<project-dir>` 下执行）。
+
 ## S2.5 BOOTSTRAP CONTENT（首批内容，只补缺失项）
 
 只执行 S1 判定缺失的项；每项登记 `executed / existing / skipped + reason`。未处理项交给
@@ -107,13 +140,7 @@ house-keeping H5 的**未处理清单**。**不执行** sanitize、history、res
 | 5 | `/speckit.goal` | **按需**：需要短周期行动级指导 | 行动级 Goal（四模式：create/view/modify/status），不进入控制层级 |
 | 6 | `/speckit.agents` / `/speckit.team` | **按需**：用户明确需要 | 代理/团队定义；未使用则保持 `not-configured` |
 
-**Carrier**：本地每个命令的派发 MUST 缺省用 **fork 承载**（同族 `qodercli` 子进程经
-`skills/external/sdd-loop-driver/scripts/stage-runner.sh`）；异构 agent MUST 用 **subprocess 承载**
-（该 agent 自身 CLI 的独立子进程）；宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现
-为一个选项。远端每个命令经 run-agent 在
-`<project-dir>` 下执行——`ssh <alias>` → `su - <run-user>` → `cd <project-dir>`；subagent CLI 缺省
-取 execution-config defaults（`cli: qodercli`），可按 agent/inline 覆盖。底层 SSH 传输一律经
-`ssh-utils`，见下节。
+**Carrier**：S2.5 每个命令的承载与派发形态见 § 承载与派发。
 
 S2.5 完成后，**首次 anchor/goal/agents/team 不得悬空**：目标项目若仍缺锚点且用户未明确要求跳过，
 setup 必须在 handoff 前完成或把 `bootstrap-gap: anchors|goals|agents|teams` 写入 handoff 凭证，由
@@ -137,7 +164,7 @@ house-keeping H3 回交 setup；house-keeping 不静默跳过。
 ### Budget convergence pointer（S3.4 / R3）
 
 完整 S3.4/R3（`BUDGET`、`placeholder=yes`、`pending`）归 house-keeping
-`maintenance-recipes.md` § Budget convergence；setup 只转发生成器报告，不实现 R3。
+`maintenance-recipes.md` § Budget convergence；setup 只把超预算章节与生成器报告原样转发，不实现 R3。
 
 ### Hook health pointer（S4-H）
 

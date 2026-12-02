@@ -1,5 +1,9 @@
 # Editing an Existing Word Document
 
+A `.docx` file is a ZIP of XML parts. Creating one is a library job; editing one
+is a markup job, because a round trip through a library re-serializes parts the
+edit never touched.
+
 Two roads lead through an existing `.docx`. Pick by the size of the change:
 
 | Change | Road |
@@ -104,6 +108,9 @@ registrations, then place the markers it prints:
 python3 "${SKILL_HOME}/scripts/docx/comment.py" unpacked/ 0 "Check this figure" --author "Claude"
 python3 "${SKILL_HOME}/scripts/docx/comment.py" unpacked/ 1 "Agreed" --parent 0
 ```
+
+`${SKILL_HOME}/scripts/docx/comment.py` adds comments from the templates in
+`${SKILL_HOME}/scripts/docx/templates/`.
 
 ### 3. Pack
 

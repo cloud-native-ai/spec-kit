@@ -71,6 +71,8 @@ it.
 | `office/pack.py` | `dir/ out.pptx [--original file]` | packs the tree back into a package, validating it on the way |
 | `pptx/thumbnail.py` | `file.pptx [prefix] [--cols N]` | labelled thumbnail grids of a packaged deck |
 
+`pptx/thumbnail.py` converts through LibreOffice and composes a labelled grid.
+
 ### add_slide.py
 
 ```bash

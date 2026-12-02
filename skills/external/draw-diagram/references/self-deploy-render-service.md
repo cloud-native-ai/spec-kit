@@ -63,13 +63,20 @@
 curl -sf --max-time 5 http://xuanji-render.aliyun-inc.com:9697/healthz && echo OK || echo UNAVAILABLE
 ```
 
-- **OK** → 后端可用，按既定流程委派引擎渲染，**不做任何部署动作**。
+前门 Step 2.5 的等价单条命令（不经复合 shell；任一 Node 引擎端口 `/healthz` 即代表后端可用；退出 0 可用、3 不可用；比较模式对每个引擎分别 preflight）：
+
+```bash
+python3 "${SKILL_HOME}/scripts/render-client.py" --service-url http://xuanji-render.aliyun-inc.com:9697 --preflight-route /healthz --preflight-only --timeout 5
+```
+
+- **OK** → 后端可用，按既定流程委派引擎渲染，**不做任何部署动作**（进入 SKILL.md Step 3）。
 - **UNAVAILABLE**（DNS 不解析 / 超时 / 非 200）→ 进入第 3 节自部署评估；前门此时**提示用户并中断**本次渲染委派
   （不静默降级、不即兴用本地工具自渲染），提示末尾附「要不要考虑自部署?」选项（流程见 SKILL.md Step 2.5）。
+- **纯 HTML 交互交付不经此后端**（解耦 owner：交付契约 § D7.2）——preflight 只约束「需要后端渲染产物」的路径。
 
 ## 3. 自部署第 0 步：分析运行环境，选择部署形态（**不要默认 docker**）
 
-自部署的**形态取决于当时的运行环境**——先探测环境能力，再据此选型，并把**推荐形态 + 可选备选**一并交给用户决定。
+自部署的**形态取决于当时的运行环境**——先探测环境能力，再据此选型，并把**推荐形态 + 可选备选**一并交给用户决定；执行前再次确认。
 
 ### 3.1 环境探测清单
 
@@ -275,6 +282,9 @@ k8s: `kubectl logs deploy/render`；裸机: 对应 systemd/journal 或 stdout �
 
 ## 11. 红线（MUST NOT）
 
+- **禁止公网渲染（用户裁定 2026-11-27）**：任何引擎不得把图源、渲染请求或交付页资源发往公网；渲染后端只允许
+  `xuanji-render.aliyun-inc.com`、私有地址或 localhost——三个渲染脚本与 `scripts/render-client.py` 对非内网地址
+  直接拒绝（exit 2 / usage error）；echarts 交付页只加载本地 `vendor/echarts.min.js`，缺失即报错，**不得回退 CDN**。
 - 后端不可达时**不得**静默降级为「用本地 mermaid-cli / plantuml.jar 即兴自渲染」绕过——这会脱离统一渲染后端、
   产物不可对照契约验收。正确做法：preflight 失败 → 提示用户并中断 → 提供自部署选项。
 - **不得**默认假定 docker 一定可用而跳过第 3 节的环境分析；形态须按当时运行环境选型，docker 只是**最优默认**而非唯一。

@@ -7,6 +7,7 @@
 - 固定路径：`${SKILL_WORKDIR}/.specify/workflow/git.md`；文件不存在时用 `${SKILL_HOME}/assets/git-workflow-block.md` 渲染整文件创建。
 - `specify init` 会在目标缺失时先用骨架模板播种该文件（`None yet.` 占位块，见 [observe-hook.md](./observe-hook.md)）；Bootstrap 照常按「只替换标记之间内容」填充，区别仅在于文件头来自骨架模板。
 - 不要对 instructions 别名（`CLAUDE.md` / `AGENTS.md` / `QODER.md` 等）做任何写入。
+- **独占写入**：该文件由本技能独占写入，`/speckit.instructions` 不读写它；instructions 文件内容不属本技能职责（旧版块迁移除外）。
 
 ## 写入规则
 
@@ -19,6 +20,7 @@ grep -q '<!-- GIT_WORKFLOW_START -->' "${SKILL_WORKDIR:-.}/.specify/workflow/git
 - **文件不存在**：读取 `${SKILL_HOME}/assets/git-workflow-block.md`，替换占位符后整文件写入。
 - **占位状态**：未建立工作流时 `Workflow model` 声明行保留 `None yet.`——这一行即 Bootstrap 作用域的判定依据。
 - **单一数据源**：分支信息只写入该文件。不要写进 instructions 文件，也不要另建 `.specify/git-workflow.md` 或退役容器内的 `git-workflow.md`。
+- **更新**：分支改名或 tracking 变化时改托管块对应表格单元并刷新 `Last updated`；新增异常经验追加到 [troubleshooting.md](./troubleshooting.md)。
 
 ## 旧版块迁移（升级场景）
 
@@ -59,3 +61,23 @@ awk '/<!-- GIT_WORKFLOW_START -->/,/<!-- GIT_WORKFLOW_END -->/' "${SKILL_WORKDIR
 ```
 
 输出形如 `MAIN=master` / `PRE=xuanji/prepub` / `DEV=xuanji/hanzhi`，供后续 git 操作使用。若文件缺失、或某行的 Branch 为空 / 仍是 `None yet.`，视为块未填写 → 进入 Bootstrap。
+
+## 调谐语义
+
+- **期望态（spec）** = `.specify/workflow/git.md` 的 Git Workflow 托管块（`<!-- GIT_WORKFLOW_START -->` … `<!-- GIT_WORKFLOW_END -->`）声明的**工作流模型 + 该模型的分支结构**（如三层模型要求 MAIN/PRE/DEV 存在且 tracking 正确）+ 该模型声明的同步/合并关系（无积压分叉）+ 各分支 `.gitexcludes` 规则就位且被排除路径未被跟踪 + 本次用户操作指令。
+- **当前态（status）** = 仓库实际分支结构、同步状态、`.gitexcludes` 分布。
+- **调谐** = 观测 → diff（过容忍带）→ 收敛（分级确认）→ 校验。
+
+同一调谐引擎在不同输入下表现为三种作用域：
+
+| 输入 | 作用域 | 行为 |
+|------|--------|------|
+| `.specify/workflow/git.md` 缺失，或其托管块仍是 `None yet.` 占位行 | **Bootstrap** | 交互选择工作流模型与分支名、创建分支、初始化 `.gitexcludes`、写入 Git Workflow 块 |
+| 块已填写 且 无操作参数 | **全维度体检** | R1 观测 + R3 diff + 残差汇报，不自动收敛 |
+| 块已填写 且 有操作参数 | **定向收敛** | 用户指令并入期望态，执行具体 git 操作（自动尊重 `.gitexcludes`） |
+
+## 版本漂移（状态文件位置约定）
+
+本技能随分支版本化。状态文件位置约定：本技能约定 `.specify/workflow/git.md`；上一代位置 `docs/git-workflow.md`，更早的 `.specify/git-workflow.md` 与退役容器内的 `git-workflow.md`（见框架地图墓碑行）均为旧约定。
+
+若会话开始时在旧分支加载了旧版技能文本、或会话中途切换过分支，加载文本可能与当前检出的 `${SKILL_HOME}/SKILL.md` 不一致。命中漂移时：以当前检出为准，重新读取本技能与 references 后再继续判定；漂移未排除前不得写入任何状态文件，避免按旧约定重复建文档。无论加载文本约定哪个位置，均无条件探测最新位置 `.specify/workflow/git.md` 的托管块，命中即直接以该块为数据源。

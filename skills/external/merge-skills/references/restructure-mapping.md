@@ -1,7 +1,8 @@
-# Survey & Mapping — fitting source content into the target's structure
+# Survey, Mapping & Rewrite — fitting source content into the target's structure
 
-Covers Phase 1 (survey) and Phase 3 (mapping) of the merge — the judgment work of deciding
-*where* each piece of source content lands so the result reads as native to the target.
+Covers Phase 1 (survey), Phase 3 (mapping) and Phase 4 (rewrite) of the merge — the judgment
+work of deciding *where* each piece of source content lands and *how* it is authored in the
+target's idiom, so the result reads as native to the target.
 
 ## 1. Survey
 
@@ -27,11 +28,14 @@ Read the target's `SKILL.md` and **1–2 representative `references/` docs**, an
 
 - **File inventory + form classification** (see `content-extraction.md`): Markdown / HTML /
   scripts / assets / frontmatter.
+- **Size measurement**: measure the material's size to plan the extraction and how many
+  destination docs it splits into.
 - **Content inventory**: capability families, command groups, fact tables, enumerated values,
   workflows. This is the checklist Phase 5 later proves survived **and** the row set of the
   Phase-6 inheritance record, so enumerate capability families as scenarios a user could ask
   the source to handle — not as file titles. The record has to keep making sense after the
-  source's file layout is gone, which a row named `inventory-schema.md` never will.
+  source's file layout is gone, which a row named `inventory-schema.md` never will. A family
+  nobody enumerated is a family nobody later checks.
 - **Trigger keywords** from the source's `description` — these must migrate into the target's
   `description` so the source's invocation scenarios now route to the target.
 
@@ -65,7 +69,8 @@ surfaced now (cheap) instead of after deletion (expensive).
 
 - Source capability + trigger keywords → target `SKILL.md` `description` (capability + triggers
   only; never a workflow summary — that makes the agent skip the body).
-- New reference docs → target `SKILL.md` resource table + any intent-guide/cross-ref table.
+- New reference docs → target `SKILL.md` resource table + any intent-guide/cross-ref table;
+  the post-merge wiring also lists the **provenance record** in that resource table.
 - If two skills had a division-of-labor note, add a one-line pointer in the target explaining
   how the absorbed area relates to the target's existing areas.
 
@@ -82,3 +87,20 @@ A simple table is enough:
 
 This table is also the input to the Phase-5 coverage check: if the probe flags a token, trace
 it back to its source block and confirm the destination actually received it.
+
+## 3. Rewrite
+
+Author the destination docs in the **target's idiom**, not the source's:
+
+- Re-express the content as the target does — tables over prose lists if that is the target's
+  style, `⚠️` callouts for pitfalls, the target's danger-op confirmation wording, its
+  cross-reference format.
+- Work doc-by-doc from the Phase-2 intermediate; keep each new reference doc a single-topic
+  contract sized like the target's existing references.
+- Add the planned `SKILL.md` edits: fold the source's capability + trigger keywords into the
+  target's `description` (capability + triggers only — never a workflow summary), and add the
+  resource-table / cross-reference entries.
+- **Never copy the source's form carriers** (its HTML, its index pages, its frontmatter) into
+  the target.
+- A **folder merge** — copying the source directory into the target's `references/` and
+  calling it done — preserves form and restructures nothing.

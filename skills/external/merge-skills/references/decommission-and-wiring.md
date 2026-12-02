@@ -89,7 +89,8 @@ python3 scripts/python/sync-mirrors.py --check  --only skills/<layer>/<target>  
 ```
 
 `<layer>` is the layer the **target** lives in — `external` or `internal`. `--only` matches mirror
-pairs by source prefix, so an unqualified `skills/<target>` matches no pair and exits 2.
+pairs by source prefix, so an unqualified `skills/<target>` matches no pair and exits 2. The sync
+is what guarantees the installed copy carries the same record as the canonical one.
 
 Two host gotchas worth expecting: the sync is additive and never deletes, so a mirror directory
 left behind by the decommission must be removed explicitly; and pre-existing root-owned files

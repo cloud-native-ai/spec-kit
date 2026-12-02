@@ -93,23 +93,19 @@ U5 STALL     超时/重试上限/预算触顶 → 停线、状态脊落盘、出
 U6 LEAVE     全线收束：逐线合并收尾（closure/merge 步在**特性线闭合**处跑 `scripts/python/closure-acceptance-check.py`，`block` 把该线标 `blocked`——线不是也不得再是 `completed`；**split 线**——存在 `merge.status=merged` 的合并清单或分片目录——在合并收尾前 MUST 经 `/speckit.seal` 完成 merge-back、分片归档与终态判定，seal 的终态记录即该线终态；非 split 线沿用 review 门判定）+ 工作树归档清扫，缺省本地合并 + 一份收尾汇总
 ```
 
-多条线并行 = 多个独立循环实例：一线一连接、一线一状态脊。首次派发前登记环境级 Line Registry（`scripts/line-registry.py --action register`），事件携带 `(line_id, run_id)` 信封，U6 后 `deregister`；无标识消息经 `resolve-message` 判定，禁止进程扫描推断。
+多条线并行 = 多个独立循环实例：一线一连接、一线一状态脊（owner：`references/stage-prompts.md` § Concurrency Isolation）；线路登记、归属信封与无标识消息判定全归 `references/dispatch-recipes.md` Recipe 6。
 
 U0 的产物是入口声明（目标/拓扑/权威/切片/断点）与阶段计划；未产出前不得进入 U2，更不得直接编辑目标仓库。
 
-**Split closure（U6 子步，无人值守同规）**：U6 收尾前先判定本线是否 split 线——判定输入 = 该 spec 的合并清单（`merge.status=merged` 且 `slices[]` 非空）或父 spec 下已存在的分片目录；命中即 MUST 派发**一次**有界 `/speckit.seal` 执行（技能 `seal-artifact`；承载与阶段派发同规，见 `references/dispatch-recipes.md` Recipe 8），按引擎顺序完成 merge-plan → merge-apply（未合并时）→ archive-plan → archive-apply → seal 判定。完成判据：`seal.md` 回执存在、归档清单与引用台账齐备、终态裁决**逐字**回报；`Sealed` 与「具名阻断」都是合法终态，驱动 MUST NOT 改写、降级或重判；seal 以拒绝/错误退出时按其输出逐条上送，MUST NOT 绕过引擎改写状态面。该子步不改阶段链（seal 是收尾动作，不是阶段）、不改哨兵判定与 U4 规则；非 split 线不派发、不写任何 seal 产物。
+**Split closure（U6 子步，无人值守同规）**：split 线判定、一次有界 `/speckit.seal` 派发、完成判据与失败处理全归 `references/dispatch-recipes.md` Recipe 8；本子步不改阶段链、不改哨兵判定与 U4 规则，非 split 线不派发。
 
-**Qoder Desktop host adapter**: when the driver itself runs inside the Qoder
-Desktop app, every headless `qodercli` child must be launched through the
-desktop adapter that unsets the four `QODER_AGENT_SDK_*` / `QODER_SDK_*`
-variables, otherwise `-p` exits immediately with `sdk_invalid_args`. Wrapper,
-variable list and observed 1.1.76 facts: `references/cli/qodercli.md`
+**Qoder Desktop host adapter**: when the driver itself runs inside the Qoder Desktop app, launch every headless `qodercli` child through the desktop adapter (it clears the four `QODER_AGENT_SDK_*` / `QODER_SDK_*` variables); wrapper, variable list and observed 1.1.76 facts: `references/cli/qodercli.md`
 § "Qoder Desktop Host Adapter"; dispatch form: `references/dispatch-recipes.md`
 § Recipe 5 "Qoder 桌面宿主变体".
 
 ### Hook completion backstop（Qoder CLI）
 
-Hook 只是提前完成信号（`--settings` 注入、写 done/FIFO、`hook=observed`），完成仍由退出记录 + 哨兵判定；SSH 长读与故障矩阵见 `references/watch-model.md` §12–§13。
+Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约、SSH 长读与故障矩阵见 `references/watch-model.md` §12–§13。
 
 ## Hard Requirements
 
@@ -131,7 +127,7 @@ Hook 只是提前完成信号（`--settings` 注入、写 done/FIFO、`hook=obse
 15. **结算指针（派发职责，owner 按指针）**: 本驱动派发的每个阶段尝试按 `.specify/shared/definitions/superagent-definitions.md` § Termination 结算（C1 四件套 + stage sidecar/spine；判定面 `scripts/python/role-edge-check.py --action settle`）；本节只给指针，不复制值表、证据矩阵或载体私有判定副本。
 ## Discipline Defaults
 
-阶段提示词骨架第二段把默认纪律写进每次派发（全文见 references/stage-prompts.md）：直接执行不要确认、访谈式问题自行裁决并记录假设、只提交本特性产物、既有脏文件不提交不还原、不要 push（除非明确授权）。
+阶段提示词骨架第二段把五条默认纪律写进每次派发；纪律全文与 owner 是 `references/stage-prompts.md` § Stage Prompt Skeleton，本手册不复述。
 
 ## Efficiency Optimizations（运行效率优化）
 
@@ -165,8 +161,8 @@ Hook 只是提前完成信号（`--settings` 注入、写 done/FIFO、`hook=obse
 - **Checkpoint 协议（085）**：每阶段 U4 后、下一阶段派发前执行四步 checkpoint（产物核验 / Goal 进度 / 至多一条 team 配置提案 / 下一阶段并发与 roster），写 `<spec-dir>/checkpoints/<NN>-<stage>.md`；owner `references/checkpoint-protocol.md`，本节只给指针。
 - **报表**：`scripts/wp-report.py`（§18）；缺失来源一律 `not_evaluated`，绝不以 0 或估计替代。
 - **退出开关**：U0 声明 `decomposition: auto|off`、`decomposition_stages`、`decomposition_slot_cap`（缺省值读 `shared/declarations/facts/concurrency-slot-and-reserve.yaml` 的 `slot_cap_default`——本手册不写数字；状态脊三键是该 fact 的运行期投影）；阶段 attempt 可带 `decomposition_override`。优先级：feature `off`（硬退出）> 阶段 override > 阶段表 > `shared/declarations/facts/decomposition-coverage.yaml`（`decomposition-coverage`，内置缺省的唯一 owner——本手册不复述各阶段取值）。
-- **analyze 缺省并发（FR-034）**：`analyze` 阶段按 `decomposition-coverage.yaml` 的 `analyze: on` 默认以 **N 个并发 SDD Analysis Worker**（`agents/sdd-analysis-worker.agent.md`）执行，N 取自阶段团队配置 / 状态脊 `agent_concurrency_requested`，本手册不固化数字；串行 analyze（N=1）只在 `serial-reason.yaml` 的封闭词表给出具名理由码时成立。三件事与并发同时成立，缺任一项判红：(a) 每个 Worker 的**读域**在派发前声明为**文件级**路径集，同一路径出现在两个并发 Worker 的读域里（读域相交）即**派发前判红**；(b) N 份 findings 按确定性规则归并——先按声明的读域次序分节，节内按 finding id 字典序，跨 Worker 重复 id 按「先声明先得」破平并保留指向被抑制副本的指针，MUST NOT 依赖返回时刻；(c) 记录 `requested` / `effective` / `effective_reason` 三元组（effective 取逐 Worker 派发/返回区间最大重叠数）＋ 每 Worker 的 `executor_id` 与其 verdict 的 `verifier_id`；(d) **增量复检的派发义务**：第 N+1 轮按 `skills/internal/analyze-artifacts/SKILL.md` § Rounds 的 Incremental re-check protocol 派发——载荷 MUST 携带 touched-loci 集与 reused-domain 哈希清单，未触碰域的复用 MUST 落盘具名；验证者仍逐条 fresh-context，复用只作用于检测域；确定性门全量复跑兜底；该 owner 拥有回退到全量重检的全部判据；(e) **域与输出预算**：域按预期发现量在派发前预切（上限归 analyze-artifacts § Domain and output budget 所有），输出预算随派发载荷下传；worker 返回 output-limit / 截断 findings / 读域不匹配即未完成单元，按文件重切重派，MUST NOT 整域重试或以部分 findings 合成。承载形态见 `references/dispatch-recipes.md` § 本地原生拓扑（fork / subprocess 两类进程承载，in-process 路径 BANNED）。
-- **implement 并发切包**：implement 阶段 MUST 按 **~10 任务/包（每包 ≤16）** 切分，并发上限 = 运行期槽位上限（读 `concurrency-slot-and-reserve.yaml` 的 `slot_cap_default` 并与天花板取 min；本手册不写数字；依赖与写域由 decomposition §13 调度）；多个写包时声明 `write_isolation=worktree`，写 agent 各占 child line + 独立 worktree，集成按 §16 交给既有 integration queue 串行合入。禁止把 60+ 任务压在一个执行子代理里。
+- **analyze 缺省并发（FR-034）**：`analyze` 阶段按 `decomposition-coverage.yaml` 的 `analyze: on` 默认以 N 个并发 SDD Analysis Worker（`agents/sdd-analysis-worker.agent.md`）执行，串行 analyze（N=1）只在 `serial-reason.yaml` 的封闭词表给出具名理由码时成立；读域互斥、确定性归并、读数三元组、增量复检、域与输出预算与承载形态的完整契约见 `references/dispatch-recipes.md` § 本地原生拓扑（analyze 波）。
+- **implement 并发切包**：implement MUST 按有界包集切分（~10 任务/包，每包 ≤16），多写包声明 `write_isolation=worktree`（child line + 独立 worktree）；调度归 decomposition §13、集成归 §16。预算、分段、槽位上限与禁令全文见 `references/dispatch-recipes.md` § 阶段子代理预算与分段。
 - **边界**：只新增 U4 之前的步骤；不改阶段命令内部、哨兵字面量、U4、阶段链、watcher 判定/退出码、卡死处置、快车道、两槽位测试预算、plan 小修约束，以及 064 的 registry/ownership/worktree/integration 语义、067 的 part brief/test economics、068 的反馈通道。包执行者绝不派发、绝不写脊、绝不加载本手册；不新增服务/守护进程或第二个 registry、ownership 模型、integration queue、ledger。
 
 ## References
@@ -198,9 +194,9 @@ Hook 只是提前完成信号（`--settings` 注入、写 done/FIFO、`hook=obse
 本手册是**编排者**：它不自带派发机制，而是委派两个承接技能完成驱动子代理的任务（2026-10-16 委派化裁定）：
 
 - **实例创建 → create-agent**（`skills/internal/create-agent/SKILL.md`）：从 `agents/sdd-<stage>-<role>.agent.md` 角色族（如 `sdd-requirement-analyzer`、`sdd-plan-coordinator`、`sdd-plan-executor`）按职责实例化阶段执行实例（一实例一职责）；产出=`.specify/agents/instances/<slug>.agent.md`。
-- **阶段派发 → run-agent**（`skills/internal/run-agent/SKILL.md`）：本地拓扑的阶段派发用 **fork 承载**（同族 `qodercli` 子进程经 `scripts/stage-runner.sh`）或 **subprocess 承载**（异构 agent 自身 CLI 的独立子进程），宿主内建 in-process subagent 路径 **BANNED**、不作为并发承载；远端拓扑用外部 CLI；远端进入形态为 `ssh <alias>` → `su - <run-user>` → `cd <project-dir>`，CLI 缺省取 execution-config defaults（`cli: qodercli`），可按 agent/inline 覆盖；以拓扑声明 + 实例引用发起执行；前置检查与失败处置见其 `references/dispatch-preflight.md`。
+- **阶段派发 → run-agent**（`skills/internal/run-agent/SKILL.md`）：以拓扑声明 + 实例引用发起执行；两类进程承载（fork / subprocess）与远端进入形态、CLI 缺省归 `shared/workflow/execution-topology.md` 与 `references/dispatch-recipes.md` § 本地原生拓扑；前置检查与失败处置见其 `references/dispatch-preflight.md`。
 - **编排本体在本手册**：阶段序列（U0–U6）、状态脊、哨兵与独立校验、卡死处置、收尾合并不由承接技能承担（职责切分见 agent-definitions § Driving Subagents via the Three Layers）。
-- **阶段子代理预算**：统一 `run-turn-budget` 500（owner：阶段执行角色族 `agents/sdd-<stage>-<role>.agent.md`；2026-11-06 统一）；大 implement 阶段按 **~10 任务/包（每包 ≤16）** 切分、并发上限取运行期槽位上限（读 slot fact，本手册不写数字）；多个写包用 `write_isolation=worktree`（child line + 独立 worktree），集成队列串行合入；细则见 `references/dispatch-recipes.md` § 阶段子代理预算与分段。
+- **阶段子代理预算**：统一 `run-turn-budget` 500（owner：阶段执行角色族 `agents/sdd-<stage>-<role>.agent.md`）；大阶段的分段、槽位上限与写隔离细则见 `references/dispatch-recipes.md` § 阶段子代理预算与分段。
 
 ## Feedback & Probe Points（反馈与探针采集点）
 
@@ -214,7 +210,7 @@ Hook 只是提前完成信号（`--settings` 注入、写 done/FIFO、`hook=obse
 
 `references/cli/` 是 CLI 行为知识的**唯一落点**；`references/cli/index.md` 是 schema 与观测程序的 owner。
 
-- **派发前（U2）只读查档**：按目标 CLI 档案选择超时/脱离形态，派发记录写 `profile_id` / `profile_version` / `observed_cli_version`；匹配且无新事实不产生反馈。
+- **派发前（U2）只读查档**：见 `references/dispatch-recipes.md` Recipe 6 § U2 派发前查档（派发记录字段与「匹配且无新事实不产生反馈」同在该节）。
 - **U4/U5 观测后更新**：实际行为与 `known` 不符、`unknown` 获得已验证值、或新版本/平台行为首次出现时，先写状态脊 `cli_observations`，再更新档案 provenance，再记录恰好一条 `cli-profile:<cli>` 反馈；无新事实零反馈。
 - **派发资格**：仍由 `CAPABILITY_MATRIX`（`scripts/python/execution-config.py`）**唯一**拥有；档案只记录观测，冲突时资格以矩阵为准。
 - 档案更新不得改变哨兵、watcher 判定/退出码、确认门、阶段 deadline 或测试预算；当前阶段使用 U2 记录的形态。

@@ -64,13 +64,11 @@ HANDOFF      调用 sdd-house-keeping H0–H4（同一目标/模式）完成首�
              不冒充 ready；候选清单由 house-keeping H5 产出
 ```
 
-**Dispatch carrier**：未给远程三元组 → **本地**，目标=当前项目，派发 MUST 缺省使用 **fork 承载**（同族 `qodercli` 子进程经 `skills/external/sdd-loop-driver/scripts/stage-runner.sh`）；异构 agent MUST 使用 **subprocess 承载**（该 agent 自身 CLI 的独立子进程）；宿主内建 in-process subagent 路径 **BANNED**、MUST NOT 被呈现为一个选项。远程三元组给全 → `ssh <alias>` → `su - <run-user>` → `cd <project-dir>`，经 run-agent 驱动 subagent CLI；CLI 缺省取 execution-config defaults（`cli: qodercli`）。完整判据见 `.specify/shared/workflow/execution-topology.md` § Carrier decision。**SSH 传输 owner 是 `ssh-utils`**：选项、引号、stdin 推送与退出码由其 `scripts/ssh-exec.py` 承载（固定 `-o RemoteCommand=none`），本技能只声明拓扑形态。
+**Carrier（本地/远端）**：fork / subprocess 两类进程承载、in-process 禁令、远程三元组与 CLI 缺省的应用细则见 `references/setup-recipes.md` § 承载与派发；拓扑真源是 `.specify/shared/workflow/execution-topology.md` § Carrier decision，SSH 传输归 `ssh-utils`。
 
-**S2.5 carrier**：本地每个 S2.5 命令按 fork / subprocess 两类进程承载派发（in-process 路径 BANNED）；远端每个 S2.5 命令经 run-agent 在 `<project-dir>` 下执行（`ssh <alias>` → `su - <run-user>` → `cd <project-dir>`），CLI 缺省 qodercli；SSH 传输细则见 `ssh-utils`。
+**S2.4 migrate gate（按需，不静默跳过）**：dry-run 呈现、apply 的同意门、四值转发与 `migrate: not-required` 具名规则见 `references/setup-recipes.md` § S2.4 MIGRATE GATE。
 
-**Instruction-chain budget gate**: S2 的 `/speckit.instructions` 刷新若报告 `BUDGET ... over`，本 skill 不实现 R3；把超预算章节与生成器报告交给 `sdd-house-keeping` H2 的 Budget convergence（owner 细节见其 `maintenance-recipes.md` § Budget）。
-
-**S2.4 migrate gate（按需，不静默跳过）**：调用前先读命令自己的 dry-run 计划并呈现；apply 属破坏性收敛，按目标项目治理（宪法与确认门）取得同意后执行；migrate 的 outcome/退出码四值由命令模板拥有，本 skill 逐字转发、不重判。判定为干净时 MUST 在报告里具名 `migrate: not-required`，MUST NOT 以沉默代替结论。远端目标同规（经 run-agent 在 `<project-dir>` 下执行）。
+**Instruction-chain budget gate**：`BUDGET ... over` 只转发、不实现 R3，处置归 `sdd-house-keeping` H2（见 `references/setup-recipes.md` § Budget convergence pointer）。
 
 ## Hard Requirements
 
@@ -103,19 +101,14 @@ HANDOFF      调用 sdd-house-keeping H0–H4（同一目标/模式）完成首�
 - `.specify/shared/workflow/execution-topology.md` — 执行拓扑真源：编排侧/执行侧两侧角色划分、speckit 安装归属（只在执行侧）。
 - `scripts/mechanism-inventory.py` — 物理机制盘点（只读）。
 - `scripts/logical-framework.py` — 逻辑框架盘点（只读；S1 跑一次）。
-- `references/setup-recipes.md` — bootstrap 侧执行细则：机制矩阵、逻辑矩阵、S1/S2 命令、S2.5 首批内容、handoff 与幂等语义。
+- `references/setup-recipes.md` — bootstrap 侧执行细则：机制矩阵、逻辑矩阵、S1/S2 命令、S2.4 migrate 闸门、承载与派发（carrier / 委派职责）、S2.5 首批内容、handoff 与幂等语义。
 - `ssh-utils`（外部技能） — 远端 SSH 传输 owner：`-o RemoteCommand=none`、引号、stdin 脚本推送、su 包装与退出码；setup 的远端命令一律经其 `scripts/ssh-exec.py`。
 - `sdd-house-keeping`（外部技能） — bootstrap 之后的周期性维护 owner：H1 盘点、H2 调协（含 `/speckit.sanitize --lane retention`）、H3 强化、H4 验证、H5 报告。
 - `sdd-loop-driver`（外部技能） — SDD 开发阶段循环 owner；候选清单仅建议。
 
 ## Subagent Delegation（子代理委派说明——2026-10-16 裁定）
 
-本手册是**编排者**：bootstrap 动作的执行主体按**执行拓扑**选择承载形态（承接技能可选——本技能独立运行时不强制）：
-
-- **盘点**：`scripts/mechanism-inventory.py` 与 `scripts/logical-framework.py` 由编排者直接运行（只读脚本，无需子代理）；远端盘点经 `ssh + su` 形态执行。
-- **本地拓扑（默认）**：盘点脚本由编排者直接运行（只读，无需子代理）；`specify init` / bootstrap 内容命令的派发 MUST 用 **fork 承载**（同族 `qodercli` 子进程经 `skills/external/sdd-loop-driver/scripts/stage-runner.sh`）或 **subprocess 承载**（异构 agent 自身 CLI 的独立子进程）；宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
-- **远端拓扑**：bootstrap 命令经 **run-agent**（`skills/internal/run-agent/SKILL.md`）以拓扑声明派发外部子代理，`ssh + su` 进入执行侧。
-- **职责切分线**：bootstrap（install/refresh + 首批内容 + handoff）= 本技能；周期性维护（reconcile/strengthen/verify/report）= `sdd-house-keeping`；SDD 阶段循环 = `sdd-loop-driver`；创建/派发/修正 = create-agent / run-agent / improve-agent。
+本手册是**编排者**：盘点直执、本地 fork / subprocess 承载、远端 **run-agent** 派发与职责切分线的逐条细则见 `references/setup-recipes.md` § 承载与派发；创建/派发/修正分别归 create-agent / run-agent / improve-agent。
 
 ## Boundary
 

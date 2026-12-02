@@ -75,22 +75,11 @@ JavaScript creation routes (`docx-js`, PptxGenJS, `pdf-lib`), replaced by
 
 ## DOCX
 
-A `.docx` file is a ZIP of XML parts. Creating one is a library job; editing one
-is a markup job, because a round trip through a library re-serializes parts the
-edit never touched.
-
-- **Creating**: `python-docx` owns the package inventories, numbering and style
-  table. Set section geometry first, restyle built-in styles rather than cloning
-  them, and validate before handover — [docx-creation.md](./references/docx-creation.md).
-- **Editing**: `office/unpack.py` → edit the parts → `office/pack.py` →
-  `office/validate.py`. Curly quotes go in as numeric character references;
-  whitespace-sensitive runs need `xml:space="preserve"` —
-  [docx-editing.md](./references/docx-editing.md).
-- **Markup patterns**: tracked insertions/deletions/moves, comments, images and
-  identifier ranges — [docx-xml-reference.md](./references/docx-xml-reference.md).
-- **Revisions**: `docx/accept_changes.py` applies every tracked change as a
-  Python transformation (no LibreOffice macro); `docx/comment.py` adds comments
-  from the templates in `docx/templates/`.
+Creating, editing and checking Word documents — the package-as-ZIP framing, the
+unpack/edit/pack road with its revision and comment scripts, and the markup
+patterns — is carried by [docx-creation.md](./references/docx-creation.md),
+[docx-editing.md](./references/docx-editing.md) § The unpack → edit → pack road,
+and [docx-xml-reference.md](./references/docx-xml-reference.md).
 
 ## PDF
 
@@ -104,41 +93,29 @@ geometry, audit boxes, fill, and draw a validation overlay to look at.
 
 ## PPTX
 
-- **Reading**: extract text with `python-pptx` (recipe in
-  [pptx-qa.md](./references/pptx-qa.md)); get a visual overview from
-  `scripts/pptx/thumbnail.py`, which converts through LibreOffice and composes a
-  labelled grid.
-- **Editing**: the unpack/edit/pack road keeps the template's masters, layouts
-  and theme. `pptx/add_slide.py` registers a new slide from a layout or a copy,
-  `pptx/clean.py` prunes what the edits orphaned —
-  [pptx-editing.md](./references/pptx-editing.md).
-- **Creating**: `python-pptx` — canvas and EMU, layouts and placeholder `idx`,
-  text frames, shapes, pictures, tables, charts, notes —
-  [pptx-creation.md](./references/pptx-creation.md).
-- **Design**: palette directions, type pairings, sizes and spacing —
-  [pptx-design.md](./references/pptx-design.md).
-- **QA**: content extraction, template-leftover search, rendered-slide review
-  and the verify-fix-reverify loop — [pptx-qa.md](./references/pptx-qa.md).
+Reading, editing, creating, designing and checking presentations — text
+extraction and the template-leftover search, the unpack/edit/pack road with its
+`add_slide.py` / `clean.py` scripts, the `python-pptx` creation surface, design
+guidance and the verify-fix-reverify QA loop — is carried by
+[pptx-editing.md](./references/pptx-editing.md) § The scripts,
+[pptx-creation.md](./references/pptx-creation.md),
+[pptx-design.md](./references/pptx-design.md) and
+[pptx-qa.md](./references/pptx-qa.md).
 
 ## XLSX
 
-Write formulas, never their results: a workbook of hardcoded values cannot
-recalculate. `openpyxl` writes and reads; `scripts/xlsx/recalc.py` runs
-LibreOffice headless to fill cached values and prints a JSON verdict (error
-cells, formula count) — read the verdict, not the exit code. Financial-model
-colour coding, number formats and formula construction:
-[xlsx-financial-models.md](./references/xlsx-financial-models.md); creation,
-editing, streaming reads and verification:
-[xlsx-creation.md](./references/xlsx-creation.md).
+Workbook creation, editing, streaming reads, the recalculation verdict and
+verification — including the write-formulas-not-results rule — are carried by
+[xlsx-creation.md](./references/xlsx-creation.md) § The rule that matters most:
+write formulas, not results; financial-model colour coding, number formats and
+formula construction by
+[xlsx-financial-models.md](./references/xlsx-financial-models.md).
 
 ## Themes
 
-Ten presets live in `${SKILL_HOME}/themes/`, each a markdown file declaring four
-role colours (Base, Surface, Body, Accent) and a header/body face pair.
-`theme-showcase.pdf` previews them one page each. Show the preview, ask which
-preset to use, wait for an explicit choice, then apply its colours and faces by
-role across the whole artifact. Usage, the preset list and custom-preset
-authoring: [themes-guide.md](./references/themes-guide.md).
+Preset declarations, the ten presets, the show-the-preview → ask → wait → apply
+rule and custom-preset authoring are carried by
+[themes-guide.md](./references/themes-guide.md) § Choosing a preset.
 
 ## Hard Constraints
 

@@ -6,7 +6,7 @@ Run `--check` first; it resolves the effective `ssh_config` without connecting. 
 
 **Cause**: the matching `Host` block in ssh_config declares `RemoteCommand`. OpenSSH refuses to combine it with a command line. This is a configuration conflict, not an auth failure and not a security block.
 
-**Fix**: carry `-o RemoteCommand=none` on the invocation. `${SKILL_HOME}/scripts/ssh-exec.py` does this on every call.
+**Fix**: carry `-o RemoteCommand=none` on the invocation. `${SKILL_HOME}/scripts/ssh-exec.py` does this on every call. `-o RemoteCommand=none` clears the inherited option for this invocation.
 
 ```bash
 python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --check

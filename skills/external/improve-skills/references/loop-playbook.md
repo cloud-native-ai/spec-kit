@@ -5,6 +5,32 @@ skeleton, hard rules, decision branches; this file carries the *how*, loaded on 
 
 Anchors are referenced from `SKILL.md` by step number.
 
+## Goal anchor (Constitution Principle XIII)
+
+This skill is a Better-Harness instrument — improving a Skill strengthens the **Controlled
+Execution** dimension (the supported, repeatable path the Skill provides) and closes the
+**Learning Capture** loop; goal model in the shared harness guide
+(`.specify/shared/guidelines/better-harness.md`, when present).
+
+---
+
+## Step 1 — Target resolution and window detail
+
+- Resolution forms: `skill_id` / frontmatter `name` / canonical path / Skill directory name.
+  For "this Skill", infer from the active file or recent conversation, then verify it
+  resolves uniquely; multiple matches or no local Skill → one targeted clarification before
+  editing.
+- The resolved canonical path is the source of truth (Spec Kit installs:
+  `.specify/skills/<name>/SKILL.md`). A compatibility entrypoint (e.g. `.github/skills/<name>`)
+  is never the canonical copy. A user edit, formatter, or refresh script may have changed
+  the canonical file — that is why it is re-read before editing.
+- Carry the optimization direction through evidence, analysis, edits, validation, and
+  reporting. Define the execution window: current conversation, last run, failed command
+  output, user correction, test failure, or recent edits.
+- When improving `improve-skills` itself, use the most recent improvement loop as the window
+  and do not reapply a lesson already applied unless new evidence shows the previous fix was
+  insufficient.
+
 ---
 
 ## Step 2 — Implementation research detail
@@ -40,6 +66,8 @@ keep/change/drop 决策有据可依。
 
 ## Step 3 — Evidence collection detail
 
+Session and feedback lanes carry the strongest signals.
+
 ### Degenerate-evidence fallback
 
 When collected findings are effectively identical project-level output for every target
@@ -50,6 +78,9 @@ defects from them. Restrict the candidate list to:
 - **filesystem ground truth** — dead links, missing referenced scripts/files.
 
 State the evidence limitation explicitly in the final report.
+
+If evidence is insufficient, ask one targeted question about what failed, what was
+inefficient, or what should happen differently next time.
 
 ### Supplementary evidence from the execution window
 
@@ -91,6 +122,22 @@ green.
 ---
 
 ## Step 4 — Analysis detail
+
+### Dedicated user-direction pass
+
+Confirm what is already satisfied, what is missing, and which edits address the requested
+optimization direction.
+
+### Failure-mode grouping and item records
+
+Group observations by failure mode: trigger/discovery, scope inference, missing context,
+wrong tool choice, unsafe step, unclear output, validation gap, resource/reference issue,
+**constraint non-compliance** (diagnose as a constraint-*placement* problem per
+[constraint-placement.md](./constraint-placement.md) before rewording the rule), or
+**cross-skill ownership boundary**.
+
+For each item record: symptom, likely cause in the Skill instructions, desired next
+behavior, and the section to change.
 
 ### Fact-check gates before writing capability/data claims
 
@@ -196,6 +243,14 @@ this Skill's unit id, never a copy of the rules.
 
 ## Step 5 — Codify deterministic logic; reserve natural language for judgment
 
+### Root-cause targeting (before codification)
+
+Fix the instruction that caused the observed failure first (wrong arguments, nonexistent
+paths, invalid formats, missing prerequisite checks); for inefficiency, replace the step
+with a more direct method, deterministic script, or clearer decision branch. Prefer changing
+the failing step over adding broad new rules; convert repeated user corrections into
+explicit decision branches.
+
 Governing pattern: *deterministic logic → code, judgment logic → LLM.*
 
 **Identify deterministic fragments.** Path derivation, sequence/number incrementing, state
@@ -252,6 +307,8 @@ one-off trivial checks can stay inline.
 
 - 逐条核对用户要求:已满足(指出现状证据)/ 本次实施(指出编辑)/ 冲突(指出规范点与建议)。
   不允许"整体看起来做了"而遗漏单条要求。
+- 在冻结的候选清单内,用户要求的编辑优先落地(Within the frozen candidate list,
+  user-required edits land first)。
 - 用户要求的优先级是**决策顺序**,不是验证豁免:用户通过的编辑同样过步骤 8 的
   shape 门禁、契约测试与压测。
 - 用户要求与证据冲突时(如用户基于过时印象要求修复已不存在的问题):陈述当前事实,
@@ -301,6 +358,9 @@ counts is not sufficient. Prove zero regression with a **failure-set diff**:
 2. Produce a clean baseline of `HEAD` and rerun the same suite there.
 3. Diff the two failure sets — an identical set means your change introduced no regression.
 
+If you cannot run a changed snippet or script this loop, mark it as needing runtime
+validation rather than reporting it verified.
+
 Prefer `git worktree add <tmp> HEAD` for the clean baseline: it is read-only with respect to
 the working tree and immune to concurrent writers (a running continuous team writing into
 tracked team state (`.specify/teams/` in Spec Kit projects) mid-run can block `git stash pop` and strand a stash entry). Use
@@ -312,6 +372,8 @@ missing checks individually before concluding validation passed.
 **Metadata validation detail**: when `skill_id` is added or corrected, ensure the directory
 name and frontmatter `name` agree and no other skill directory carries the same `name`
 (there is no registration table — see the skills guide `.specify/skills.md` when present).
+A directory-level `.github/skills -> ../.specify/skills` symlink is a valid compatibility
+entrypoint.
 
 ### Recorded exception (shape gate)
 
@@ -369,6 +431,11 @@ where the Skill actually lives — host skills dirs (`~/.qoder/skills/`), siblin
 that location (e.g. the framework developer handling cross-project feedback). Only mark a unit
 out of scope after its install location is unknown or owned elsewhere.
 
+This is an **edit-class** operation: a user-supplied path outside the position ladder is
+acceptable (the execution trust boundary belongs to `run-skills`), and the resolved
+**absolute** path is recorded. A dispatched Trainee resolves its own subject from the work
+text and MUST NOT hand that resolution back to the caller.
+
 ### Intent routing guard
 
 When the intent is to **monitor or evaluate an ongoing execution process** ("continuously
@@ -376,3 +443,18 @@ watch/score another agent's work") rather than to modify a specific Skill, this 
 wrong entry point: editing a SKILL.md conflicts with monitoring red lines (zero writes to the
 monitored target). Route to a `continuous` monitoring team (`create-team` / `improve-team`) and
 tell the user why, instead of forcing target-Skill resolution.
+
+---
+
+## Self-improvement routing detail
+
+- Start every run with SI-0 from `.specify/shared/workflow/self-improvement-workflow.md`
+  (Spec Kit deployments); standalone runs skip SI routing and keep the equivalent contract
+  semantics embedded.
+- This skill is an Assisted Improvement executor by default; when the target Skill's own
+  completed run produced the initiating signal, preserve origin=`self` and use this Skill as
+  the delegated improver.
+- Workflow step 3 is SI-2, step 8 performs SI-6/SI-7, and a later comparable run performs
+  SI-8.
+- When improving `improve-skills` itself, keep the target and improver roles explicit and
+  use a separate verifier execution for behavior-changing edits.

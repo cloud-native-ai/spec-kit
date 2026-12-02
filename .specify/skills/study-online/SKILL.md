@@ -48,22 +48,7 @@ classification: external
 
 ### Step 5 — Compose（汇编）
 
-写 `$STUDY_ARCHIVE/report.md`，结构固定：
-
-```markdown
-# 联网调查报告：<问题>
-## Question & Decision      问题、服务的决策、完成标准
-## Method                   查询式、时间窗、语言、检索日期
-## Findings
-### <子问题 1>
-- 结论：<一句话>
-- 证据：<URL>（发布/更新：…；访问：…）— "<引句或带页内定位的转述>"
-- 置信度：high | medium | low（依据：来源数/独立性/时效）
-## Conflicts & Disagreements  冲突双方证据并列 + 裁决或保留
-## Answer                     直接回答主问题（只引用上文证据）
-## Open Questions & Gaps      未能回答的、需要一手验证的
-## Sources                    表格：URL | 标题 | 发布/更新 | 访问日期 | 引用位置
-```
+写 `$STUDY_ARCHIVE/report.md`，结构固定；结构与字段见 [`./references/report-template.md`](./references/report-template.md) § 报告结构（report.md 固定结构）。
 
 ### Step 6 — Report & archive
 
@@ -86,12 +71,7 @@ classification: external
 
 ## Self-Improvement Contract
 
-- Canonical owner: `skills/external/study-online/`（镜像 `.specify/skills/study-online/` 由 sync-mirrors 生成，不手改）
-- Own-run observation: 每个子问题的来源数/独立性、冲突裁决结果、自检发现的缺证据结论、调用方追问形态
-- Mutation route: `improve-skills`（检索策略、证据 schema、置信度判据的修订均走此路由）
-- Validation route: 纪律类修订按 create-skills 压力测试法 RED-GREEN；报告结构变更需同步更新 `## Workflow` 的固定结构
-- Comparison signal: 同类问题的"无来源结论数 ↓、来源可复核率 ↑、二次追问次数 ↓"
-- Escalation boundary: 工具/网络环境缺陷（抓取失败、搜索不可用）记为 `skill:study-online` 反馈条目并点名环境，不修改本技能的判据
+本技能的观察项、修订与验证路线、对照信号与升级边界见 [`./references/self-improvement-contract.md`](./references/self-improvement-contract.md) § Self-Improvement Contract。
 
 ## Default Response
 - `no_args` (session-or-status-summary): 以自然语言给出「联网调查——把研究问题拆成可核查的子问题，检索并抓取权威来源，为每条结论建立带 URL、发布/更新日期与访问日期的证据，按置信度与来源冲突如实汇编成可索引报告」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。

@@ -86,30 +86,8 @@ with its install command when a connection is attempted, not at start-up.
 
 ## Setup
 
-1. Create the registry from the shipped example:
-
-```bash
-cp ${SKILL_HOME}/connections.example.json ${SKILL_HOME}/connections.json
-```
-
-2. Replace the example entries with the servers to reach. Give each entry a `description` that says
-   what data it holds — that field is what makes intent-based selection possible later.
-
-3. Restrict the file, because it holds credentials:
-
-```bash
-chmod 600 ${SKILL_HOME}/connections.json
-```
-
-The dispatcher looks for the registry in this order and uses the first file that exists:
-
-1. `${SKILL_HOME}/connections.json`
-2. `${HOME}/.config/claude/db-connections.json`
-
-The two standalone handlers search the same first location and then their own protocol-specific
-file: `mysql-connections.json` for `query_mysql.py`, `postgres-connections.json` for
-`query_postgres.py`, both under `${HOME}/.config/claude/`. A file that group or other can read
-produces a warning naming the `chmod 600` repair; the warning does not stop the run.
+Create and restrict the registry, and note where each entry point searches for it:
+`references/setup-and-usage.md` § 2. Author the registry.
 
 ## Connection Entry Fields
 
@@ -158,43 +136,13 @@ the standard ports, not a detection mechanism.
 
 ## Usage
 
-```bash
-# What is configured, and over which protocol
-python3 ${SKILL_HOME}/scripts/query.py --list
-
-# Structure of one database
-python3 ${SKILL_HOME}/scripts/query.py --db production --tables
-python3 ${SKILL_HOME}/scripts/query.py --db production --schema
-
-# One statement, with a row cap
-python3 ${SKILL_HOME}/scripts/query.py --db production --query "SELECT * FROM users" --limit 100
-
-# An explicit registry file
-python3 ${SKILL_HOME}/scripts/query.py --config /path/to/connections.json --db production --tables
-
-# A protocol handler on its own
-python3 ${SKILL_HOME}/scripts/query_mysql.py --db mysql-prod --tables
-python3 ${SKILL_HOME}/scripts/query_postgres.py --db pg-analytics --schema
-```
-
-`--tables` and `--schema` are ordinary read-only statements against `information_schema`, so they
-obey the same screening, the same row cap and the same rendering as `--query`. The MySQL variants
-report the current database; the PostgreSQL variants report every non-system schema.
+Worked invocations for every mode, written against `${SKILL_HOME}` paths:
+`references/setup-and-usage.md` § 4. A working session.
 
 ## Choosing the Right Database
 
-When the request names a topic rather than an entry, match the topic against each entry's
-`description`:
-
-| The request is about | Look for a description mentioning |
-|----------------------|-----------------------------------|
-| people, accounts | users, accounts, customers |
-| purchases, revenue | orders, transactions, sales |
-| measurements, reporting | analytics, metrics, reports |
-| incidents, activity | logs, events, audit |
-| large-scale aggregation | warehouse, OLAP, data lake |
-
-If more than one entry fits, run `--list` and ask which one to use rather than guessing.
+Matching a request topic to an entry's `description`, and what to do when several entries fit:
+`references/setup-and-usage.md` § 2. Author the registry — *Choosing an entry from a topic*.
 
 ## Read-only Enforcement
 

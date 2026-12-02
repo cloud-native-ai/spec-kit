@@ -39,55 +39,39 @@ Overall shape: **survey (1) → extract (2) → plan (3) → rewrite (4) → pro
 
 ### 1. Survey both skills
 
-- **Target conventions (do this first, it governs everything downstream)**: read the target's `SKILL.md` and **1–2 of its existing `references/` docs** as the format template — note its reference-doc granularity (one topic per file? how large?), table idioms, frontmatter keys, danger-op/confirmation口径, and cross-reference style. The merged content must look like it was always part of the target.
-- **Source inventory**: list the source's files and classify its content *form* (Markdown prose, HTML docs, scripts, assets) and *content* (capabilities, commands, facts, enums). Measure size to plan the extraction. Enumerate the source's **capability families** explicitly — what a user could ask it to do — because each one becomes a row of the Phase-6 inheritance record, and a family nobody enumerated is a family nobody later checks.
-- **Relationship & decommission scope**: determine whether the source is a peer/global skill (profiles-managed, fully decommissionable) or an externally-managed marketplace/upstream entity (content absorbed, but the upstream entity is **left intact** — only the local wiring is removed). Record which.
+- **Target conventions first** — read the target's `SKILL.md` and **1–2 of its existing `references/` docs** as the format template; the merged content must look like it was always part of the target.
+- **Source inventory** — classify each file by *form* and *content*, and enumerate the **capability families** explicitly, because each one becomes a row of the Phase-6 inheritance record.
+- **Relationship & decommission scope** — peer/global (fully decommissionable) or externally-managed marketplace/upstream (content absorbed, upstream entity **left intact**, local wiring only). Record which.
 
 Detail & the survey checklist: [`./references/restructure-mapping.md`](./references/restructure-mapping.md) `## 1. Survey`.
 
 ### 2. Extract source content into neutral material
 
-Convert the source's content into a neutral, readable intermediate (scratch, **not** committed to the target) so it can be reorganized freely:
-
-- Markdown source → usually already neutral; read directly.
-- HTML / rich formats → convert to Markdown with a deterministic tool (program-first — do not hand-transcribe). Example converter and the extraction recipes: [`./references/content-extraction.md`](./references/content-extraction.md).
-- Scripts / assets → inventory their behavior; scripts usually move into the target's `scripts/` largely intact (form is already code, not doc prose).
-
-Land the intermediate under a scratch dir (e.g. `<project>/.specify/.tmp/merge-skills/merge-<source>/`); it is working material, cleaned up in Phase 8.
+Convert the source's content into a neutral, readable intermediate (scratch, **not** committed to the target) so it can be reorganized freely — program-first, never hand-transcribed; scripts keep their code form. Land it under a scratch dir (e.g. `<project>/.specify/.tmp/merge-skills/merge-<source>/`); it is working material, cleaned up in Phase 8. By-form approaches and the example converter: [`./references/content-extraction.md`](./references/content-extraction.md).
 
 ### 3. Plan the target-conformant structure
 
-Decide how source content maps into the target's structure **before writing**:
-
-- Which **new reference docs** to create (named per the target's convention, one topic each, sized like the target's siblings), and which existing target docs absorb which source fragments.
-- Which **SKILL.md** edits the target needs: description/trigger-keyword additions (so the source's triggers now route to the target), resource-table rows, intent/cross-ref pointers.
-- The mapping is explicit: every source content-block → a named destination in the target. A block with no destination is a coverage gap caught now, not after deletion.
+Decide how source content maps into the target's structure **before writing**: which **new reference docs** to create, which existing target docs absorb which fragments, and which **`SKILL.md`** edits the target needs (description/trigger-keyword additions, resource-table rows, intent/cross-ref pointers). The mapping is explicit — every source content-block → a named destination in the target; a block with no destination is a coverage gap caught now, not after deletion.
 
 Mapping heuristics (granularity, naming, where triggers go): [`./references/restructure-mapping.md`](./references/restructure-mapping.md) `## 2. Mapping`.
 
 ### 4. Rewrite (decompose & restructure)
 
-Author the destination docs in the **target's idiom**, not the source's:
-
-- Re-express content as the target does (tables over prose lists if that's the target's style, `⚠️` callouts for pitfalls, the target's danger-op confirmation wording, its cross-reference format).
-- Work doc-by-doc from the Phase-2 intermediate; keep each new reference doc a single-topic contract sized like the target's existing references.
-- Add the planned `SKILL.md` edits: fold the source's capability + trigger keywords into the target's `description` (capability + triggers only — never a workflow summary), and add resource-table / cross-ref entries.
-- **Never copy the source's form carriers** (its HTML, its index pages, its frontmatter) into the target.
+Author the destination docs in the **target's idiom**, not the source's: work doc-by-doc from the Phase-2 intermediate, fold the source's capability + trigger keywords into the target's `description` (never a workflow summary), add the resource-table / cross-ref entries, and **never copy the source's form carriers** (its HTML, its index pages, its frontmatter) into the target. Rewrite guidance: [`./references/restructure-mapping.md`](./references/restructure-mapping.md) `## 3. Rewrite`.
 
 ### 5. Prove coverage — the no-loss gate (mandatory)
 
-This gate is what makes the merge trustworthy. Extract **fact tokens** from the Phase-2 source material (endpoints, flags, identifiers, UPPER-CASE enum values, status codes, inline code spans, URLs) and verify each appears in the rewritten target docs:
+This gate is what makes the merge trustworthy. Extract **fact tokens** from the Phase-2 source material and verify each appears in the rewritten target docs:
 
 ```bash
 python3 ${SKILL_HOME}/scripts/coverage_probe.py <source-material-dir> <target-doc>...
 ```
 
-- **The exit code decides the gate, not your impression.** Drive **unresolved** misses to zero. A miss that is a *verified false positive* (the fact survived under different wording) is recorded in an allow file with a one-line reason — **never** edit the target doc into containing a stale token just to make the probe pass.
-- **A probe that read nothing is not a passed gate.** Exit `4` means the source material was missing or yielded zero tokens (typo'd scratch path, or Phase-8 cleanup already removed it): the gate did **not** run. Re-extract and re-run; never proceed to decommission on it.
-- **Prove both directions.** Phase 3 edits *existing* target docs, so the target can lose its own facts while absorbing the source's. Re-run the probe with the pre-merge version of each edited target doc as the material.
-- **Freeze the proof before the scratch dies.** At exit `0` in both directions, emit one baseline per source into the target — `--emit-baseline <target>/references/merge-provenance/<source>.baseline.txt`, with the same `--allow` file so its reasons travel along. It refuses while misses are unresolved: freezing a lossy state launders the loss into a "proven" baseline. Baselines are re-read verbatim, never re-extracted — recipe and the non-idempotence trap: [`./references/provenance-record.md`](./references/provenance-record.md) `## Freezing the baseline (Phase 5)`.
+- **The exit code decides the gate, not your impression.** Drive **unresolved** misses to zero; a miss that is a verified false positive (the fact survived under different wording) is recorded in an allow file with a one-line reason — **never** edit the target doc into containing a stale token just to make the probe pass. Exit `4` means the gate did **not** run (missing material or zero tokens): re-extract and re-run.
+- **Prove both directions** — source→target, and pre-merge-target→target.
+- **Freeze the proof before the scratch dies**: at exit `0` in both directions, emit one baseline per source into the target (`--emit-baseline <target>/references/merge-provenance/<source>.baseline.txt`, same `--allow` file); it refuses while misses are unresolved. Recipe and the non-idempotence trap: [`./references/provenance-record.md`](./references/provenance-record.md) `## Freezing the baseline (Phase 5)`.
 
-Do not proceed to decommission while real content is still unaccounted for. Token classes and the lowercase-enum limitation, exit codes, the allow-file and both-direction recipes: [`./references/coverage-verification.md`](./references/coverage-verification.md).
+Do not proceed to decommission while real content is still unaccounted for. Token classes and the lowercase-enum limitation, exit codes and both-direction recipes: [`./references/coverage-verification.md`](./references/coverage-verification.md).
 
 **Ask before decommissioning whether the merge changes the two layers' distribution.** Expected: the source's mechanism content moves into the target's skill assets. Not expected: a policy binding the source carried (a configuration value, an input or an output location) moving into the target body as if it were reusable logic — re-express it on the policy side instead. Judge each moved fact against `shared/definitions/mechanism-policy-definitions.md` § Misplacement Symptoms; a binding left with no value or two readings is a missing-policy stop that leaves every file in place.
 
@@ -95,9 +79,9 @@ Do not proceed to decommission while real content is still unaccounted for. Toke
 
 Make the target's metadata reflect its grown scope, and commit what the merge proved:
 
-- Confirm `description` now carries the source's trigger keywords (Phase 4), and the resource table lists the new reference docs **and the provenance record**; add intent-guide / cross-reference pointers where the target uses them.
-- **Write the capability-inheritance record** into the target's `references/merge-provenance.md`: one `## Source:` section per absorbed skill (A+B→C writes two; a later merge appends rather than rewrites history), each with source identity, decommission class, retirement registration, the Phase-5 baseline path, a `**Corpus**` scope whenever several sources land in one target (an unscoped corpus lets a sibling's docs mask a fact this source lost), and one capability row per Phase-1 family — capability as the source served it → backticked destination in the target → how to verify → status. In the record, name this skill's `provenance_check.py` by its **resolved host path**: `${SKILL_HOME}` expands to the *target's* home there. Schema, status vocabulary, row granularity: [`./references/provenance-record.md`](./references/provenance-record.md).
-- The target's method and flow may differ from the source's — that is the premise of a restructure. What a row may not lack is a destination or a verification cell: an uncheckable row is a description, not a checklist. `pending` is an open gap and blocks Phase 7.
+- Confirm the planned metadata wiring is in place: `description` carries the source's trigger keywords (Phase 4), and the resource table lists the new reference docs **and the provenance record**; add intent-guide / cross-reference pointers where the target uses them.
+- **Write the capability-inheritance record** into the target's `references/merge-provenance.md`: one `## Source:` section per absorbed skill (a later merge appends rather than rewrites history), each with source identity, decommission class, retirement registration, the Phase-5 baseline path, a `**Corpus**` scope whenever several sources land in one target, and one capability row per Phase-1 family. Schema, status vocabulary, row granularity and the record's resolved-host-path rule: [`./references/provenance-record.md`](./references/provenance-record.md).
+- A row may not lack a destination or a verification cell — an uncheckable row is a description, not a checklist; `pending` is an open gap and blocks Phase 7.
 - If the target has a mirror discipline (spec-kit `skills/` ↔ `.specify/skills/`), do NOT hand-copy — the Phase-8 sync handles it.
 
 ### 7. Decommission the source as an independent skill
@@ -106,25 +90,23 @@ A merge that leaves the source wired still has two skills competing for the same
 
 **Both layers before the decommission**: the actions below delete and rewrite wiring, so read the policy items this decommission depends on (which source, which landing point the retired name moves to), judge each one, and stop on any that is unstaked — the owner's read-judge-stop check, § Consumption Contract of `shared/definitions/mechanism-policy-definitions.md`. Run it **before** the first destructive action: a missing policy stops with every file still in place and no half-decommissioned source. **Policy missing** (the user never said which landing point the retired name takes) and **environment error** (named but unreadable) are different wordings with different follow-ups — never report one as the other.
 
-- **Form carriers**: once Phase 5 passes, remove any raw source files that were staged into the target (prefer `git rm` — recoverable via history).
-- **Wiring & registration cleanup** (host-specific — **delegate, do not hardcode paths**): symlinks in agent load directories, registry rows, database records, and topology docs that made the source independently discoverable. In an environment with an agent-management skill/scripts (e.g. a `manage-agents`/`profiles-agents` front door), delegate this cleanup to it rather than reinventing per-agent paths.
-- **Declarations that name the source by slug** — these must be **moved to the target**, not merely deleted: agent skill declarations (`skills:` frontmatter and any skill-enablement table — a dangling slug both silently strips the capability from that agent and fails the host's skill-enablement contract), and, when the host repo ships an obsolete-asset reclaim registry, the retired name registered there (spec-kit: `_OBSOLETE_SKILLS`). An unregistered retirement is resurrected by the next `specify init`, because the additive copy never deletes.
-- **Boundary — leave externally-managed entities intact**: if the source is a marketplace/upstream skill, its upstream entity is self-managed; remove only the **local wiring** that pointed at it, never the upstream source.
+- **Form carriers**: once Phase 5 passes, remove any staged raw source files that were copied into the target (prefer `git rm` — recoverable via history).
+- **Wiring & registration cleanup** (host-specific — **delegate, do not hardcode paths**): symlinks, registry rows, database records and topology docs that made the source independently discoverable go through the host's agent-management capability (e.g. a `manage-agents`/`profiles-agents` front door), not per-agent paths reinvented here.
+- **Declarations that name the source by slug** are **moved to the target**, not merely deleted (a dangling slug strips the capability from that agent and fails the host's skill-enablement contract); the retired name is then registered in the host's obsolete-asset reclaim registry (spec-kit: `_OBSOLETE_SKILLS`) — an unregistered retirement is resurrected by the next init, because the additive copy never deletes.
+- **Boundary — leave externally-managed entities intact**: a marketplace/upstream entity is self-managed; remove only the **local wiring** that pointed at it, never the upstream source.
 - **Danger-op discipline**: symlink removal, DB row deletion, and registry edits are destructive and irreversible — confirm the target list with the user before executing, and back up any DB/registry before editing.
 
-Decommission playbook (classification → cleanup surfaces → boundary → topology sync): [`./references/decommission-and-wiring.md`](./references/decommission-and-wiring.md).
+Decommission playbook (classification → cleanup surfaces → boundary → danger ops → post-decommission verification → topology sync): [`./references/decommission-and-wiring.md`](./references/decommission-and-wiring.md).
 
 ### 8. Verify, sync mirrors, and report
 
-- **Coverage**: the Phase-5 probe exits `0` in **both** directions (source→target and pre-merge-target→target), with every allow-file entry reported as an accepted false positive and its reason, and one baseline frozen per source.
-- **Inheritance record re-verified**: `python3 ${SKILL_HOME}/scripts/provenance_check.py <target-skill-dir>` exits `0` on the canonical target copy. `3` reports drift whose findings each name their own repair; `4` means the gate **did not run** (no record, or zero parsed sources) and is never a pass. The mirror sync below then guarantees the installed copy carries the same record.
-- **Links & residue**: the target's internal links resolve; no dangling reference to a deleted source doc; **no residual reference to the old skill/form** anywhere in the target (grep the source name).
-- **Declarations re-pointed**: no agent still declares the retired slug, and the host's skill-enablement / obsolete-asset contracts are green.
+- **Coverage**: the Phase-5 probe exits `0` in **both** directions, every allow-file entry is reported as an accepted false positive with its reason, and one baseline is frozen per source.
+- **Inheritance record re-verified**: `python3 ${SKILL_HOME}/scripts/provenance_check.py <target-skill-dir>` exits `0` on the canonical target copy; `3` is drift whose findings name their own repair, and `4` means the gate **did not run** and is never a pass.
+- **Links, residue & declarations**: the target's internal links resolve; no dangling reference to a deleted source doc; **no residual reference to the old skill/form** anywhere in the target (grep the source name); no agent still declares the retired slug, and the host's skill-enablement / obsolete-asset contracts are green.
 - **Mirror sync** (when the host keeps a canonical↔mirror pair, e.g. spec-kit `skills/` ↔ `.specify/skills/`): sync with the host's own tool, never by hand — command and drift re-check in [`./references/decommission-and-wiring.md`](./references/decommission-and-wiring.md) `## Mirror sync`.
-- **Wiring health** (when decommission touched wiring): dangling-symlink scan returns zero, the target still resolves in every load directory, description-caching registries refreshed.
 - **Cleanup** the Phase-2 scratch — **only after** the record and baselines are committed and `provenance_check.py` exits `0`. A green probe is not enough: the allow file lives in scratch, so cleaning up on the probe alone destroys the only copy of the proof. Confirm both artifacts are tracked in the target, not left in a scratch or git-ignored workspace directory, then delete.
 - **Layer split after the merge**: `skill-shape.py` and `redline-check.py` do not judge how the two layers are distributed — the merged target MUST also pass `create-skills` § 6's `Mechanism / policy separation` item, reused by reference (`skills/external/create-skills/SKILL.md` § 6; criteria owner `shared/definitions/mechanism-policy-definitions.md`), never copied here.
-- **Report**: what merged; coverage (tokens extracted / unresolved / allowed, with reasons); the committed record — path, rows verified vs. dropped-with-reason, baseline token counts per source; the standing re-verification command with its resolved host path; decommission scope — removed vs. deliberately left intact; declarations re-pointed; follow-up.
+- **Report**: what merged; coverage (tokens extracted / unresolved / allowed, with reasons); the committed record (path, verified vs. dropped rows, baseline counts); the re-verification command with its resolved host path; decommission scope — removed vs. deliberately left intact; declarations re-pointed; follow-up.
 
 ## Design Principles
 
@@ -138,25 +120,13 @@ Decommission playbook (classification → cleanup surfaces → boundary → topo
 
 ## Anti-Patterns
 
-- Folder merge: copying the source directory into the target's `references/` and calling it done (form preserved, not restructured).
-- Deleting source content without a coverage proof (silent capability loss).
-- Importing the source's format (HTML pages, its frontmatter, its index) into the target.
-- Absorbing content but leaving the source's symlinks/registry rows live (two skills still compete).
-- Reading a probe that found no material (exit `4`) as "coverage clean" — the gate never ran.
-- Gaming the gate: editing the target until the probe passes, instead of recording a verified false positive with its reason.
-- Offering a name-level "formerly A and B, merged with content preserved" note as the record — an assertion with nothing in it to re-check.
-- Deleting the scratch on a green probe while the allow file, the only copy of the proof, still lives in it; or committing the record to a git-ignored workspace directory.
-- Archiving the source's own docs into the target as evidence of coverage: form re-imported, and it verifies nothing — the checker excludes the record and baseline dir from its corpus by design.
-- Emptying, deleting, or self-regenerating a baseline to reach a green re-verification: deleting a failing test, again.
-- Retiring a source while an agent still declares its slug, or without registering the name in the host's obsolete-asset reclaim registry.
-- Hardcoding profiles/host-specific wiring paths into this generic skill.
-- Removing an externally-managed upstream entity that is not yours to delete.
+Each phase's reference owns that phase's failure modes — mapping/rewrite in [`./references/restructure-mapping.md`](./references/restructure-mapping.md) `## 3. Rewrite`, the record in [`./references/provenance-record.md`](./references/provenance-record.md) `## Anti-patterns`, the gate and decommission sections likewise.
 
 ## Resources
 
 | Directory | Contents |
 |-----------|----------|
-| `${SKILL_HOME}/references/` | `restructure-mapping.md` — Phase 1 survey + Phase 3 source-block→destination mapping · `content-extraction.md` — Phase 2 form→neutral material, HTML converter · `coverage-verification.md` — Phase 5 no-loss gate: token classes, exit codes, allow-file, both directions · `provenance-record.md` — Phase 5 baseline freeze, Phase 6 record schema + capability rows, Phase 8 re-verification and its limits · `decommission-and-wiring.md` — Phase 7 cleanup surfaces, boundary, danger ops, mirror sync |
+| `${SKILL_HOME}/references/` | `restructure-mapping.md` — Phase 1 survey, Phase 3 source-block→destination mapping, Phase 4 rewrite · `content-extraction.md` — Phase 2 form→neutral material, HTML converter · `coverage-verification.md` — Phase 5 no-loss gate: token classes, exit codes, allow-file, both directions · `provenance-record.md` — Phase 5 baseline freeze, Phase 6 record schema + capability rows, Phase 8 re-verification and its limits · `decommission-and-wiring.md` — Phase 7 cleanup surfaces, boundary, danger ops, verification, mirror sync |
 | `${SKILL_HOME}/scripts/` | `coverage_probe.py` — fact-token coverage gate: exit `0` pass · `2` usage · `3` unresolved misses · `4` gate did not run. Options: `--allow` verified false positives, `--emit-baseline` freeze the proven token set, `--baseline` re-verify later with no scratch. `provenance_check.py <target-skill-dir>` — re-checks a merged target's committed record: baselines clean, destinations resolve, no `pending` row, no unreasoned `dropped`: exit `0` holds · `2` usage · `3` drift or open gap · `4` did not run |
 
 ## Default Response

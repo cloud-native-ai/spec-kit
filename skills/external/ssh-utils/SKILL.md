@@ -32,26 +32,7 @@ Own the **transport mechanics** of remote execution: connection options, quoting
 
 ## Quick Reference
 
-```bash
-# Inspect effective config (detects a preset RemoteCommand)
-python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --check
-
-# Run a command
-python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --cmd '<command>'
-
-# Run as another user in a directory
-python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --user <run-user> \
-  --cwd <project-dir> --cmd '<command>'
-
-# Stream a local script over stdin (no remote temp file)
-python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --user <run-user> \
-  --cwd <project-dir> --script <local.py> --script-arg=--project \
-  --script-arg=<project-dir> --json
-
-# Transfer
-python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --upload <local> --remote <remote-path>
-python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --download <remote-path> --local <local-path>
-```
+Concrete invocations for every action: `${SKILL_HOME}/references/recipes.md` (§ Recipes — intent to command).
 
 ## Hard Requirements
 
@@ -65,22 +46,11 @@ python3 ${SKILL_HOME}/scripts/ssh-exec.py --host <alias> --download <remote-path
 
 ## Why `RemoteCommand=none`
 
-OpenSSH rejects a remote command when the matching `Host` block already declares `RemoteCommand`:
-
-```text
-Cannot execute command-line and remote command.
-```
-
-`-o RemoteCommand=none` clears the inherited option for this invocation. `--check` reports `remotecommand` from `ssh -G` and warns when it is preset. Do not "fix" this by removing the user's config entry or by disabling host-key checks.
+Cause, error text and the do-not-fix guidance: `${SKILL_HOME}/references/pitfalls.md` § 1.
 
 ## Usage Notes
 
-- **Scripts**: `--script` reads the file locally and sends it to `<interpreter> -`; the interpreter defaults from the suffix (`.py` → `python3`, `.sh`/`.bash` → `bash`, otherwise `sh`). Arguments use the `=` form so a leading `--` is not parsed as an option: `--script-arg=--project`.
-- **Working directory**: `--cwd` accepts absolute paths and `~/...`; a leading `~` is expanded remotely, not locally.
-- **Files**: upload/download stream through `cat` over the same SSH channel, so `RemoteCommand=none` applies there too. Upload requires `--remote`; download requires `--local`; the destination parent directory must already exist.
-- **Timeouts**: `--connect-timeout` bounds dialing (default 10s); `--timeout` bounds the whole local run (default 0 = no limit). A timeout kills the local SSH process only.
-- **Machine output**: `--json` returns host, action, remote command, exit code, duration, stdout/stderr, and transfer byte counts.
-- **Dry run**: `--dry-run` prints the exact `ssh` argv, including `-o RemoteCommand=none`, without connecting.
+Per-option behavior (script suffixes and `=`-form arguments, transfers and stdin, timeouts, `--json`, `--dry-run`): `${SKILL_HOME}/references/recipes.md`; `~` expansion: `${SKILL_HOME}/references/pitfalls.md` § 6.
 
 ## Workflow
 

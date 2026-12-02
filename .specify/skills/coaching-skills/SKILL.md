@@ -17,10 +17,8 @@ execution expectation first (outcome correctness and process efficiency), faithf
 record the Trainee's own execution of its `SKILL.md` (or its resolved command template)
 **in the Trainee's declared carrier**, and after the execution ends compare the record
 with the expectation and hand a micro-adjustment plan to the existing `improve-skills`
-entry. The coach is **not** the Trainee's super agent: it does not dispatch the Trainee
-as a subagent, does not assign sub-tasks, does not re-task, and does not interrupt or
-alter the execution. The Trainee's real work is the primary result; optimizing the
-Trainee is secondary.
+entry. The Trainee's real work is the primary result; optimizing the Trainee is
+secondary.
 
 ## Inputs
 
@@ -41,12 +39,9 @@ Invocation: `coaching-skills <trainee> [<work>]`.
   the surface form (both kinds carry it) and is **never** an instruction to invoke the
   Trainee directly instead of running this loop; the kind is decided by scanning both
   lists in § Trainee Resolution.
-- **Meta-skill Trainees are in scope.** When the Trainee itself operates on other
-  skills (`improve-skills`, `merge-skills`, `create-skills`, `run-skills`), `<work>` is
-  normally a skill-engineering request ("optimize skill X", "merge A into B"); its
-  primary artifact is the changed target-skill file set or the Trainee's run report.
-  Such a request MUST NOT be reclassified as "not a real work item", and the coach
-  MUST NOT execute the Trainee's steps itself in its place.
+- **Meta-skill Trainees are in scope** — the scope, the primary artifact and the
+  non-reclassification rule: [`references/nested-runs.md`](./references/nested-runs.md)
+  § Meta-skill Trainees are in scope.
 - `<work>` enters the run record **verbatim** (an empty value stays empty and is
   recorded as no-argument execution); never rewrite, summarize, re-scope it, or fill it
   on the user's behalf.
@@ -102,29 +97,15 @@ internal → canonical external → installed internal → installed external.
 ## Nested (chain) runs
 
 A meta-skill Trainee may itself target the skill actually changed (`caller → Trainee →
-subject`). The four duties — the Trainee resolves the subject, expectation and verdict
-target the subject, the write lock follows the subject, and depth is one observation
-edge per perspective with claim-before-execution plus the subject guards — are owned in full by
+subject`). The four duties are owned in full by
 [`references/nested-runs.md`](./references/nested-runs.md); this body states the branch
 only and never a second copy.
 
 ## Preflight
 
-Run these checks in order before writing any artifact:
-
-1. the Trainee parameter is present and resolves to exactly one executor — a command
-   template or a skill hit — with valid frontmatter and a target other than this skill;
-   the Trainee's own declared carrier is honored (the coach does not choose or impose
-   one);
-2. `<work>` is optional: an empty value is legal (no-argument execution) and is never
-   treated as a missing parameter;
-3. when the Trainee is a meta-skill, `<work>` names an identifiable subject to operate
-   on; if it is empty, ask one targeted clarification and stop (never pick the subject);
-4. the run directory does not already exist (see § Run Identity).
-
-Any failure stops the run before the expectation phase and names what failed and
-where it was searched. A run that passes preflight proceeds to write the expectation;
-nothing else is a precondition.
+Run the checks, in order, before writing any artifact; the checklist and the fail-closed
+ordering rule are owned by [`./references/preflight.md`](./references/preflight.md)
+§ Run Preflight.
 
 ## Run Identity
 
@@ -213,9 +194,7 @@ state it cites `self-report`, and it MUST NOT infer the state from host events o
 the silence of the Trainee's output. A return that claims completion without the
 Trainee's primary artifact is recorded as `partial`, not `completed`.
 
-The carrier is the Trainee's own, recorded in the `TraineeExecutionRecord` `carrier`
-field; the coach does not choose it. The record's raw text never enters the coach's
-user-facing report.
+The record's raw text never enters the coach's user-facing report.
 
 ## Sub-flow Report
 
@@ -320,26 +299,18 @@ four artifact paths.
 
 ## Resources
 
-- Expectation skeleton, derivation method and the zero-side-effect declaration:
-  [`./references/prompt-templates.md`](./references/prompt-templates.md).
-- Observation, deviation and improvement-plan templates: the same file.
-- Optimization claim protocol and run-status ladder: [`./data-model.md`](./data-model.md).
+Index of every file this skill ships:
+
+- [`./references/prompt-templates.md`](./references/prompt-templates.md) — the execution-expectation skeleton, the derivation method, the zero-side-effect declaration, and the observation, deviation and improvement-plan templates.
+- [`./references/trainee-resolution.md`](./references/trainee-resolution.md) — the scan coordinates, the aliases and the full failure table.
+- [`./references/nested-runs.md`](./references/nested-runs.md) — the nested (chain) run duties and the meta-skill Trainee scope.
+- [`./references/preflight.md`](./references/preflight.md) — the run-start checklist and the fail-closed ordering rule.
+- [`./data-model.md`](./data-model.md) — the Optimization claim protocol and the RunStatus ladder.
+- `./scripts/`, `./assets/` — none required.
 
 ## Resource ID
 - Canonical ID: `<SKILL:.specify/skills/coaching-skills/SKILL.md>`
 - Canonical Path: `.specify/skills/coaching-skills/SKILL.md`
-
-## Available Tools & Resources
-
-### Scripts (`./scripts/`)
-- No scripts required.
-
-### References (`./references/`)
-- `./references/prompt-templates.md` — execution-expectation skeleton, derivation
-  method, zero-side-effect declaration, and the later run-record templates.
-
-### Assets (`./assets/`)
-- No assets required.
 
 ## Default Response
 - `no_args` (session-or-status-summary): 以自然语言给出「Coach a Skill or a slash-command (the Trainee) through one real work item: state the expec」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。

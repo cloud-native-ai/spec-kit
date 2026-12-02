@@ -99,20 +99,9 @@ python3 "${SKILL_HOME}/scripts/scaffold-hugo.py" --action build --root .        
 ```
 
 **Navigation completion** (book mode) is part of scaffolding, and it is derived from the
-live docs tree — no document is edited to achieve it:
-
-- **Every Markdown-bearing directory becomes a section.** Hugo does *not* treat a nested
-  directory without an index page as a section, so its pages would flatten into the
-  parent and the grouping would vanish from the sidebar. One shared stub is *mounted* as
-  the section index of each such directory, giving it a real landing page that lists its
-  children at build time.
-- **Reading order, not alphabetical**: concepts → tutorials → tasks → reference →
-  decisions → contribute → notes → archive, then any other directory. Otherwise the
-  sidebar opens with `archive/`.
-- **Labels** come from each document's first `# H1`; a directory with no index page gets
-  a generated label instead.
-- **Sections above `--collapse-threshold` (default 6) pages collapse**, so a 24-page
-  reference does not flood the sidebar.
+live docs tree — no document is edited to achieve it: sections, reading order, labels and
+collapse are config-cascade and mounted-stub mechanics, owned by
+[`./references/hugo-site.md`](./references/hugo-site.md) § Navigation completion.
 
 Report `nav.generated_indexes` in the wrap-up: every entry is a directory that would read
 better with a real `index.md` — authoring one is `create-docs`' job, not this skill's.
@@ -157,14 +146,10 @@ or a parallel build script for a particular hosting target.
 ### Stage 3 — Pages 服务
 
 Serve the rendered site. For `local`, nothing is scaffolded — run Hugo's own server from
-the docs directory. Use the CI image here too, so preview and CI agree:
-
-```bash
-IMAGE=$(python3 "${SKILL_HOME}/scripts/scaffold-hugo.py" --action image --root . \
-        | python3 -c 'import json,sys; print(json.load(sys.stdin)["image"])')
-docker run --rm -p 1313:1313 -v "$PWD:/workspace" -w "/workspace/<docs>" "$IMAGE" \
-  hugo server --bind 0.0.0.0     # then report http://localhost:1313/
-```
+the docs directory. Use the CI image here too, so preview and CI agree. The exact commands,
+including the image resolution, are in
+[`./references/verification.md`](./references/verification.md) § Stage 3 — Pages 服务; report
+the preview URL.
 
 A workstation `hugo server` is the fallback and only works when its version satisfies
 the theme; say which one you used.

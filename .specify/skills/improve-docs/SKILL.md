@@ -54,9 +54,9 @@ python3 ${SKILL_WORKDIR}/.specify/scripts/python/feedback-utils.py --action list
 python3 ${SKILL_HOME}/../create-pages/scripts/scaffold-hugo.py --action build --root .   # only if a site layer exists — content that breaks rendering
 ```
 
-Other admissible evidence: a `/speckit.review` finding, a `memory-recall` hit, a distilled `.specify/history/` lesson, a user correction in this session, or a **verified** staleness signal — a path, command, flag, count, or version the document asserts that no longer holds. Verify each such claim against the repository (does the path exist? does `--help` still list the flag?) and record what you checked.
+Other admissible evidence — the remaining source classes and the verify-and-record demand: [`./references/workflow-detail.md`](./references/workflow-detail.md) `## Evidence sources`.
 
-**The document's traceability record** — when one exists, read it before deciding anything: `docs/.speckit/runs/*-diagram-trace.json` carries the entry for this document under `diagrams[]`, and that entry is the machine evidence of **which diagram the document already owns, which engine layer produced it, and which face(s) — the editable source and the rendered render — the pair is made of**. It is evidence of a fact, not a to-do list: a document with an entry is not thereby "up to date", and a document without one is not thereby wrong. What the record settles is ownership — which source file a content change has to travel to, and which engine that file's re-render must keep. Locate the entry by the document's own path; never guess the newest record. The judgement that turns this evidence into a verdict is `docs-utils.py --action obligation --only <this document>`, whose verdict vocabulary and reason table are written once, beside the engine that emits them, in [`create-docs/references/diagram-obligation.md`](../create-docs/references/diagram-obligation.md), and are quoted nowhere here.
+**The document's traceability record** — when one exists, read it before deciding anything: `docs/.speckit/runs/*-diagram-trace.json` carries the entry for this document under `diagrams[]`, and that entry is the machine evidence of **which diagram the document already owns, which engine layer produced it, and which face(s) — the editable source and the rendered render — the pair is made of**. Reading discipline (what the record settles, how to locate the entry, and the verdict pointer): [`./references/workflow-detail.md`](./references/workflow-detail.md) `## Traceability record`.
 
 **Unobserved is a valid finding.** If nothing concrete faults the document, say so and stop; do not manufacture improvements.
 
@@ -81,7 +81,7 @@ Each class carries a different verification obligation:
 
 Change only what the evidence supports; preserve every untouched section verbatim, including its wording, ordering, and language. Keep the document's own voice — an improvement is not a rewrite. If a fact must be removed, replace it with the corrected fact or an explicit annotation; never leave a silent hole.
 
-**On a Diagram-sync hit** the diagram travels with the edit, under the flow obligations the producing flow already carries: the entry the evidence step read names the source to change and the engine layer to keep, so an existing diagram is updated through its recorded engine and is never re-routed; a document that owns no diagram yet goes through the `draw-diagram` capability by path (`skills/external/draw-diagram`) rather than through anything improvised here. Both faces and the document's reference move in this one run, or the run reports the named finding instead (step 6).
+**On a Diagram-sync hit** both faces and the document's reference move in this one run, or the run reports the named finding instead (step 6); update route: [`./references/workflow-detail.md`](./references/workflow-detail.md) `## In-run update`.
 
 **On a miss**, state it in place and move on: add one line to the touched section saying that no diagram work was needed this run, and repeat that statement once in the report. Do not re-render to demonstrate activity — a re-render that changed nothing is churn wearing evidence's clothes, and the double statement exists so that "nothing happened here" is a recorded reading rather than an inference from silence.
 
@@ -103,7 +103,7 @@ python3 ${SKILL_HOME}/../create-docs/scripts/docs-utils.py --action audit --root
 
 Report: the document changed, the evidence behind each edit, class per edit, before → after for every factual change, verification results, and any **hand-off to `create-docs`** (moves, new files, archiving) or residual the user must decide.
 
-The report also **carries the diagram reading** it verified above: the verdict and reason the checker returned for this document, and — when the run touched a diagram — the four things a later reader needs in order to find it again: the source path, the rendered face path(s), the document's own reference line, and the trace-record path. A run that says "improved" while this reading is missing is claiming a result it did not measure.
+**The report's diagram reading** — what to carry from the verified reading: [`./references/workflow-detail.md`](./references/workflow-detail.md) `## Report reading`.
 
 **When the diagram cannot be re-rendered** — the engine layer is unavailable, the render backend is unreachable, or the delivery check refuses — raise a **named staleness finding**: say which diagram, which face and which reason, so the next reader can act on it. Leave the editable source untouched. Rolling the source back, deleting the half-finished pair or rewriting the document to match the *old* picture would erase the only evidence that the two disagree, and the divergence is the finding. The refusal itself is carried through in the capability's own words; this skill neither paraphrases it nor renders anything locally as a fallback.
 
@@ -129,7 +129,7 @@ The report also **carries the diagram reading** it verified above: the verdict a
 
 ## Path Conventions
 
-- `${SKILL_HOME}/<relative-path>` — Skill-owned resources. This skill owns none of its own; it consumes the pair-skill engines via **sibling-skill references** (`${SKILL_HOME}/../create-docs/scripts/docs-utils.py`, `${SKILL_HOME}/../create-pages/scripts/scaffold-hugo.py`) — sibling-relative so resolution holds identically in the source tree, the mirror, and client installs.
+- `${SKILL_HOME}/<relative-path>` — Skill-owned resources (this skill owns `references/workflow-detail.md`); it consumes the pair-skill engines via **sibling-skill references** (`${SKILL_HOME}/../create-docs/scripts/docs-utils.py`, `${SKILL_HOME}/../create-pages/scripts/scaffold-hugo.py`) — sibling-relative so resolution holds identically in the source tree, the mirror, and client installs.
 - `${SKILL_WORKDIR}/<relative-path>` — runtime/user-facing paths (the documents being improved, the engines invoked).
 
 ## Resources
@@ -142,6 +142,7 @@ The report also **carries the diagram reading** it verified above: the verdict a
 | `.specify/scripts/python/feedback-utils.py` | Recorded feedback digest (`--action list --contains`) |
 | `.specify/shared/workflow/artifact-commit-step.md` § Close-out | 消化产生的提交如何收尾（步骤与报告字段的唯一 owner；按指针抵达） |
 | `.specify/shared/patterns/reconcile-pattern.md` | Tolerance-band and anti-churn semantics shared with `create-docs` |
+| `${SKILL_HOME}/references/workflow-detail.md` | Per-step workflow detail: other admissible evidence sources, trace-record reading discipline, and the report reading (diagram semantics owner: `create-docs/references/diagram-obligation.md`) |
 
 ## Self-Improvement Alignment
 

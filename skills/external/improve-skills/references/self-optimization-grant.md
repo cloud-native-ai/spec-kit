@@ -17,6 +17,10 @@
 "self-improvement". A loop that confuses the two will either restate the SI workflow or
 claim definition improvement from runtime learning — both are forbidden drift.
 
+From the loop's side it is a runtime capability, **not** the Self-Improvement model; it
+controls baseline capability (what the Skill consults and deposits) without restructuring
+the Skill at run time.
+
 ## The flywheel — four stages and their gates
 
 | Stage | 一轮做什么 | 必须落盘 | 进阶门禁 | 回退触发 |
@@ -103,9 +107,11 @@ target or into this reference.
 
 ## Wiring into the improve-skills loop
 
-- **Step 3**: the assessment is a standing candidate — `grant` / `repair` / `not-applicable`
-  with the reason, recorded before the candidate freeze. A grant is a capability addition,
-  not a defect claim.
+- **Step 3**: the assessment is a standing candidate raised from the step-2 survey —
+  `grant` / `repair` / `not-applicable` with the reason, recorded before the candidate
+  freeze. The question it answers: can the target learn from repeated attempts, and does
+  its instruction already wire entry lookup → attempt record → distillation → consolidated
+  state → drift rollback? A grant is a capability addition, not a defect claim.
 - **Step 5/7**: execute the grant edit per the checklist; capability control only.
 - **Step 8**: execute the target's engine against a real sample (not files-exist checks);
   run the target's shape gate and affected contract tests; sync mirrors.

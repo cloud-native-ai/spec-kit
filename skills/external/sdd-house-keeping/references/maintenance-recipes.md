@@ -1,6 +1,6 @@
 # Maintenance Recipes — H1–H5 执行细则
 
-> 本文件是 `sdd-house-keeping` 的操作手册。Bootstrap（install/refresh/constitution/首次 anchor/goal/agents/team）归 `sdd-project-setup`；本文件只覆盖 bootstrap 之后的周期性维护。命令形态全部参数化：`<project-dir>` `<alias>` `<run-user>` `<tool>`。
+> 本文件是 `sdd-house-keeping` 的操作手册。Bootstrap（install/refresh/constitution/首次 anchor/goal/agents/team）归 `sdd-project-setup`；本文件只覆盖 bootstrap 之后的周期性维护。命令形态全部参数化：`<project-dir>` `<alias>` `<run-user>` `<tool>`。本 skill 的语义耦合体现在它指挥宿主 agent 在目标项目执行 `/speckit.*`，不构成本 skill 的运行时依赖。
 >
 > **三段循环对照**：setup = S0–S2 + HANDOFF；house-keeping = H0–H5；loop-driver = U0–U6。
 > 目标解析唯一契约：`.specify/shared/workflow/target-resolution.md`。
@@ -41,6 +41,10 @@ ssh <alias> "su - <run-user> -c 'cd <project-dir> && python3 - --project <projec
   - **能力探测**：缺 `record-retention.py`（旧框架）→ 只跑 materials lane，报告 `retention=not_evaluated — 需升级 spec-kit`，不删除；缺 `sanitize-utils.py` → 回交 setup 做刷新。
   - **命令面**：不假设 `/speckit.*` 副本存在；缺失时按 `.specify/skills/internal/<name>/SKILL.md` 直接加载 owner 技能。
 
+### H2 前置：migrate（按需）
+
+H1 缺口凭据显示版本混杂态（机制盘点 partial/degraded 且 provenance 为旧版残留、`.specify/source.json` 落后于已安装 CLI，或 sanitize Migration lane 报告 `migrate-required`）时，先在 H2 次序最前调用 `/speckit.migrate`（dry-run → 自动 apply；可由回执恢复的项按可逆处理，无需二次确认），再进入 sanitize 等其余步骤；干净 workspace 具名 `migrate: not-required`。命令流 owner 是 `templates/commands/migrate.md`（本技能只决定时机与次序，不复述步骤、选项与退出码）；周期复核仍归 sanitize 的 Migration lane（一次性主入口与周期回退的分工按其 owner 文本）。
+
 ### Budget convergence (R3 fallback)
 
 `/speckit.instructions` 的 `BUDGET: <size> <budget> over` 是收敛触发，不是装饰性告警：
@@ -77,11 +81,12 @@ ssh <alias> "su - <run-user> -c 'cd <project-dir> && python3 - --project <projec
    ```bash
    # 本地
    python3 ${SKILL_HOME}/scripts/hook-health.py --project <project-dir> [--fix] --json
-   # 远端（目标侧以 run-user 执行）
+   # 远端（目标侧以 run-user 执行；或 scp 后执行）
    ssh <alias> "su - <run-user> -c 'cd <project-dir> && python3 - --project <project-dir> [--fix] --json'" < ${SKILL_HOME}/scripts/hook-health.py
    ```
    - `0` 干净/已修；`10` 未解决风险（进未处理清单）；`2` 参数错误。
    - `check` 模式只读，不带 `--fix`；`cleanup` 模式默认可带 `--fix`。
+   - hook health 必须在目标侧运行，不能拿 `<project-dir>` 在编排侧跑。
    - vendor-managed / 自愈 hook 只报告，不自动改。
 
 ## H5 REPORT
@@ -128,4 +133,4 @@ suggestion: "候选工作；如需 SDD 全流程推进可调用 sdd-loop-driver�
 
 ## Target resolution
 
-唯一 owner：`.specify/shared/workflow/target-resolution.md`。**house-keeping 强依赖 `.specify/`**：显式目标优先；未给 → 从会话 cwd 向上搜索最近的合法 `.specify/` 根（显式本地路径则从其向上搜索）；找不到 → **拒绝执行**并提示 `sdd-project-setup` install / `specify init`，可 handoff setup。远端先跑 execution-side target-root probe。setup 的规则不同（它不依赖 `.specify/`，由 setup 自己创建基线），见 owner。本节不复写规则。
+唯一 owner：`.specify/shared/workflow/target-resolution.md`（本节只摘录本技能消费的解析要点，规则以该契约为准）。**house-keeping 强依赖 `.specify/`**：显式目标优先；未给 → 从会话 cwd 向上搜索最近的合法 `.specify/` 根（显式本地路径则从其向上搜索）；项目根必须包含 `.specify/`（至少含 `memory/`、`scripts/`、`templates/` 之一）；解析为绝对路径；**拒绝 basename 为 `.specify` 的根**；目标是框架源仓且未显式指定时先警告；找不到 → **拒绝执行**并提示 `sdd-project-setup` install / `specify init`，可 handoff setup。远端先跑 execution-side target-root probe。setup 的规则不同（它不依赖 `.specify/`，由 setup 自己创建基线），见 owner。
