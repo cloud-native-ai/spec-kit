@@ -3,7 +3,7 @@
 **Feature ID**: 120
 **Name**: Pinning Methodology（钉住方法论）
 **Description**: 把「钉住（Pinning）」从散落于既有 skill 实践中的隐性做法显性化为正规、可判定的方法论（definitions → guidelines → patterns 三层成文），并与 Feature 109 的提示遵从度评价以边界互引统一：本特性定义「怎么钉」，109 定义「怎么评价」；经既有分发面（技能创作 / 改进面、instructions 常驻节、命令模板、框架地图、镜像与 init）落地，零新增命令 / 技能 / 存储 / 评分 / 阻断扫描。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-02
 **Last Updated**: 2026-12-02
 
@@ -17,6 +17,7 @@ Binding adjudication (recorded in `requirements.md` § Assumptions & Decisions A
 
 ## Latest Review
 
+- **2026-12-02 — plan**: plan artifact set landed — `plan.md` (24-row dynamic Constitution Check; 2 decision tensions T-001/T-002; Execution Premises EP-001…EP-010; Mirror Obligations; Complexity Tracking row IV partial-justified), `research.md` (R-01…R-11 decisions, M-01…M-09 measurements, F-01…F-09 findings), `data-model.md` (8 entities / 16 invariants / 20 validation rules), 6 contract files (44 clauses), `quickstart.md` (8 scenarios), `feature-ref.md` (FR→clause, SC→evidence). Four plan gates green: pre-analyze `pass` 0 errors, decision tensions `ok` 0/0, structure `not-applicable` (execution class), decomposition `proceed` (21 FR). Stage test budget: auxiliary targeted registry-guard set (`test_spec_feature_binding_integrity.py` + `test_registry_completeness.py`) 6 passed, rc 0, zero new failures against the clarify baseline (E3 row `status=executed-pytest`); no full-suite run. Same-author detection delegated to two fresh-context read-only detectors; findings/dispositions in `test-evidence/plan-audit.md`. Status `Draft → Planned`.
 - **2026-12-02 — clarify (Mode A, self-adjudicated)**: same-author coverage scan delegated to three fresh-context read-only detectors (disjoint scopes: linkage/assumptions/terminology, scenarios/edge cases, requirements/success criteria). Five self-adjudications integrated into `requirements.md`: (1) new Feature 120 registered `Draft` — index row + this detail file, `Related Feature` bound, no reverse edit to Feature 109's detail (standalone feature, not a slice); (2) FR-009's 109-side containment comparand pinned to the single framework-source file `shared/definitions/prompt-adherence-definitions.md`; (3) FR-015's improve-skills entry pointer pinned to `skills/external/improve-skills/references/constraint-placement.md`; (4) US2's sampling-based restatement check replaced by the mechanical SC-002 counting-unit scan with an inverse sample; (5) the container-audit comparand in FR-018/SC-006 pinned to the `surface-interface-check.py --action inventory` member list plus store/scanner/network inventory, allowed delta empty. In-passing repairs disclosed in the stage record: bare guard basenames normalized to repo-relative paths (FR-008 / FR-015 / FR-017) and the Seal/version-pinning disambiguation targets given resolvable anchors (FR-011). Validator `status: ok` 0 error / 0 warning (`doc-order` pass), pre-analyze `--stage requirements` `decision=pass` errors 0, registry guards green. Evidence: `.specify/specs/120-pinning-methodology/test-evidence/`.
 - **2026-12-02 — requirements stage**: `requirements.md` authored — 21 FR / 8 SC / 4 shared strings; 5 user stories / 18 acceptance scenarios / 9 edge cases / 10 adjudicated assumptions; Flow Class `execution`. Gates: validator `status: ok` (0/0), pre-analyze `--stage requirements` `decision=pass` (errors 0 / 4 expected missing-path advisories). Requirements-quality checklist landed at `checklists/requirements.md` (all items pass).
 
@@ -45,10 +46,16 @@ Binding adjudication (recorded in `requirements.md` § Assumptions & Decisions A
 ## Related Files
 
 - `.specify/specs/120-pinning-methodology/requirements.md` — this feature's spec (21 FR / 8 SC; Flow Class `execution`)
+- `.specify/specs/120-pinning-methodology/plan.md` — implementation plan (Constitution Check, T-001/T-002, EP-001…EP-010, Mirror Obligations)
+- `.specify/specs/120-pinning-methodology/research.md` — Phase 0 decisions and measurements
+- `.specify/specs/120-pinning-methodology/data-model.md` — 8 entities / 16 invariants / 20 validation rules
+- `.specify/specs/120-pinning-methodology/contracts/` — 6 contract files (44 clauses)
+- `.specify/specs/120-pinning-methodology/quickstart.md` — 8 verification scenarios
+- `.specify/specs/120-pinning-methodology/feature-ref.md` — FR→clause / SC→evidence maps
 - `.specify/specs/120-pinning-methodology/checklists/requirements.md` — requirements-stage quality checklist
-- `.specify/specs/120-pinning-methodology/test-evidence/` — requirements and clarify stage evidence (validator, pre-analyze, flow-class lookup, glossary conflict check, delegated detection record)
+- `.specify/specs/120-pinning-methodology/test-evidence/` — requirements / clarify / plan stage evidence (validators, measurements, gates, stage-status rows, delegated audit)
 - `.specify/features/109-prompt-adherence.md` — boundary feature (how adherence is evaluated; cross-referenced, not modified in this stage)
-- Planned deliverables (not yet created): `shared/definitions/pinning-definitions.md`, `shared/guidelines/pinning-guidelines.md`, `shared/patterns/` additions
+- Planned deliverables (not yet created): `shared/definitions/pinning-definitions.md`, `shared/guidelines/pinning-guidelines.md`, `shared/patterns/pinning-pattern.md`, the instructions ambient section and the four wiring pointers
 
 ## Status Tracking
 
@@ -56,3 +63,4 @@ Binding adjudication (recorded in `requirements.md` § Assumptions & Decisions A
 |------|-------|--------|------|
 | 2026-12-02 | requirements | Draft | 21 FR / 8 SC / 4 STR; validator ok 0/0; pre-analyze requirements pass 0 error / 4 expected advisories; quality checklist all pass |
 | 2026-12-02 | clarify | Draft | Feature 120 registered — index row (Draft) + this detail file + spec `Related Feature` binding; five self-adjudications integrated; validator ok 0/0 (`doc-order` pass); pre-analyze pass 0 error; registry guards green |
+| 2026-12-02 | plan | Planned | Plan set landed — plan/research/data-model/6 contracts (44 clauses)/quickstart (8 scenarios)/feature-ref; gates: pre-analyze pass 0 errors (planned-path advisories only), decision tensions ok 0/0, structure not-applicable (execution), decomposition proceed (21 FR); registry-guard targeted run 6 passed (executed-pytest, zero new failures); delegated same-author audit recorded; `Draft → Planned` |
