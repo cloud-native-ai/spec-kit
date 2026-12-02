@@ -1,0 +1,34 @@
+# Contract: 互引边界（boundaries）
+
+**Feature**: 120-pinning-methodology → Feature 120 Pinning Methodology（钉住方法论）
+**FR 覆盖**: FR-009, FR-010, FR-011
+**载体**: `shared/definitions/pinning-definitions.md`（[[STR-001]]）；`shared/definitions/prompt-adherence-definitions.md`（109 唯一 owner，接收恰一条互引指针行）。
+
+本契约规定钉住方法论与 Feature 109（提示遵从度评价）、Re-Anchoring（宪法 XXII）、One Source of Truth（宪法 XIV）、Anchor、依赖版本钉住与 Seal 的边界两侧形态。它不规定各对侧 owner 的内部规则。
+
+## 条款
+
+- **C-23** (109 division of labour): the pinning owner page MUST state the division — Feature 109 owns "how adherence is evaluated"（只读、确定、离线、仅消费既有传感器）, the pinning methodology owns "how rules are pinned" — and MUST reference the 109 owner page by path（`shared/definitions/prompt-adherence-definitions.md`）. (FR-009)
+- **C-24** (109-side containment): the 109-side change MUST be a containment-decidable addition of **exactly one pointer line** to the framework-source `shared/definitions/prompt-adherence-definitions.md`: baseline = that file at the implementation-entry commit（frozen in `test-evidence/prompt-adherence-baseline.txt`）；comparison unit = the file's byte diff；allowed difference set = that one added line（a path pointer to [[STR-001]]），everything else byte-identical；the added line's path MUST resolve. The installed copy `.specify/shared/definitions/prompt-adherence-definitions.md` derives from the existing mirror projection and MUST NOT be hand-edited. (FR-009)
+- **C-25** (no second evaluation surface): the pinning page MUST NOT define a second adherence score, signal catalog or blind-spot table; the 109 side MUST NOT restate pinning rules. 109's red lines（零新增存储/采集/评分/网络）remain in force unchanged. (FR-009)
+- **C-26** (Re-Anchoring boundary): the pinning page MUST reference `shared/definitions/re-anchoring-definitions.md` by path and MUST NOT restate its runtime re-read loop, its T0/T1/T2 tiers or its direction questions; re-anchoring owns runtime re-reading, pinning owns cross-layer placement. (FR-010)
+- **C-27** (One Source of Truth compatibility): the pinning page MUST reference `shared/guidelines/one-source-of-truth.md` by path and MUST NOT invent a fourth legitimate-duplicate form; its admissible repetitions are exactly the declared pin forms（pointer / contract-line / executable-pin with a test literal / regenerated copy）. (FR-010)
+- **C-28** (terminological disambiguations): the page MUST keep five neighbours distinct with path anchors — Anchor（行动级目标档案，`shared/definitions/anchor-definitions.md`）、Re-Anchoring（`shared/definitions/re-anchoring-definitions.md`）、dependency version pinning（`pyproject.toml` 的依赖声明）、Seal Record's pinned commit（`scripts/python/seal-utils.py`, `pinned_commit` 字段）、prompt-adherence layer tokens（`host-prompt` / `project-rules`，owner `shared/declarations/facts/prompt-adherence-layers.yaml`；与钉住层令牌是两个封闭集，不得共用裸词）— and the glossary MUST keep the senses separate（no synonym merge）. Historical 「钉住」 usages remain dated records. (FR-011)
+
+## 可追溯性
+
+| 条款 | FR | 计划测试 |
+|------|-----|----------|
+| C-23 | FR-009 | `test_pinning_owner_page.py::test_boundary_109_pointer` |
+| C-24 | FR-009 | `test_pinning_distribution.py::test_prompt_adherence_containment`（基线 + 恰一行的逐字节断言；逆样本：再加一行 → 红） |
+| C-25 | FR-009 | `::test_no_second_evaluation_surface`（容器审计 + 109 既有契约测试保持绿） |
+| C-26 | FR-010 | `::test_boundary_reanchoring_pointer` |
+| C-27 | FR-010 | `::test_boundary_one_source_compatibility` |
+| C-28 | FR-011 | `::test_disambiguation_anchors_resolve`; `::test_glossary_senses_separate` |
+
+## 守卫义务
+
+- C-24 is the load-bearing containment check: the guard reconstructs the baseline by removing the single allowed line from the current file and compares bytes（or compares the stored copy）; a second added line, a changed existing line or an unresolvable pointer turns it red. Its inverse sample mutates the current file in `tmp_path`（adds a second line）and asserts red.
+- C-25's second half re-runs 109's existing contract suites as a targeted selection; zero new failures is the criterion（baseline recorded at implementation entry）.
+- C-26/C-27 are pointer-resolvability + content-absence assertions（no tier table, no fourth duplicate form）.
+- C-28's anchor legs resolve each named path; the glossary leg asserts the two senses remain separate rows/senses.
