@@ -6,10 +6,10 @@ feature: "120-pinning-methodology"
 tags: ["run-determination", "r20261202t111000z-120a-repair4"]
 title: "run-determination skill:analyze-artifacts r20261202T111000Z-120a-repair4"
 created: "2026-12-03T08:42:03Z"
-summary: "skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated elapsed=improved artifact=not_evaluated satisfaction=not_evaluated"
+summary: "skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated elapsed=improved artifact=not_evaluated satisfaction=accepted"
 ---
 
-skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated elapsed=improved artifact=not_evaluated satisfaction=not_evaluated
+skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated elapsed=improved artifact=not_evaluated satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated e
   "feature": "120-pinning-methodology",
   "feature_id": "120",
   "determined_at": "2026-12-03T08:42:03Z",
-  "settled_at": null,
+  "settled_at": "2026-12-03T11:21:51Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -87,9 +87,9 @@ skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated e
       "evidence_refs": []
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "false",
         "source": "none"
@@ -157,18 +157,6 @@ skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated e
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -183,11 +171,6 @@ skill:analyze-artifacts run=r20261202T111000Z-120a-repair4 token=not_evaluated e
       },
       {
         "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=6 collected=None reason=no_baseline",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
