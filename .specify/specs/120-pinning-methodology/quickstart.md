@@ -44,7 +44,7 @@ Premises measured here: the live file is generated, the template/live pair diffe
 python3 scripts/python/surface-interface-check.py --action inventory | head -4
 ```
 
-Expected / observed（M-07 / EP-007）: `mode: framework-source`, `roots: …`, `generated_at: <timestamp>`, and a `coverage:` line reading `surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0 …`. The container audit compares the inventory output **excluding the volatile `generated_at:` line**（all other lines, member rows and `coverage:` included）；C-41 adds the four other frozen lists（scanner paths, network-capable scripts, declared store names, and the existing gate scanner's per-finding output）. A classification-only change is therefore counted identically under every reading.
+Expected / observed（M-07 / EP-007）: `mode: framework-source`, `roots: …`, `generated_at: <timestamp>`, and a `coverage:` line reading `surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0 …`. The container audit compares the inventory output **excluding the volatile `generated_at:` line**（all other lines, member rows and `coverage:` included）；C-41 declares the remaining frozen lists（one file each under `test-evidence/container-baseline/`），covering FR-019's member set — including the `tests/`-exterior executable path set and the runtime-directory list. A classification-only change is therefore counted identically under every reading.
 
 ## S-4 — The plan-stage gates read clean (executed)
 
@@ -75,10 +75,10 @@ State: **disclaimed** — the three modules are implementation outputs. Pinned b
 ## S-7 — The Feature 109 containment diff is exactly one line (disclaimed; implementation-time)
 
 ```bash
-diff <(sed '/Pinning/d' shared/definitions/prompt-adherence-definitions.md) test-evidence/prompt-adherence-baseline.txt
+diff <(sed '/pinning-definitions\.md/d' shared/definitions/prompt-adherence-definitions.md) test-evidence/prompt-adherence-baseline.txt
 ```
 
-State: **disclaimed** — the pointer line and the frozen baseline are implementation outputs. Pinned by `contracts/boundaries.contract.md` C-24 and `test_pinning_distribution.py::test_prompt_adherence_containment`. Premises: the baseline is captured from the implementation-entry commit before any edit；the allowed line is the single path pointer to `shared/definitions/pinning-definitions.md` placed at the end of `## Entry(入口)`；deleting that line from the current file reproduces the baseline byte-for-byte.
+State: **disclaimed** — the pointer line and the frozen baseline are implementation outputs. Pinned by `contracts/boundaries.contract.md` C-24 and `test_pinning_distribution.py::test_prompt_adherence_containment`. Premises: the baseline is captured from the implementation-entry commit before any edit；the allowed line is the file's only line containing the path segment `pinning-definitions.md`（a path pointer to `shared/definitions/pinning-definitions.md` placed at the end of `## Entry(入口)`）；deleting that unique line from the current file reproduces the baseline byte-for-byte.
 
 ## S-8 — Fresh init carries the methodology (disclaimed; implementation-time)
 

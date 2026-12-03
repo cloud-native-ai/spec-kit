@@ -45,7 +45,7 @@ Distribution to downstream projects rides the existing publish → install → `
 |----|---------|
 | FR-001 owner page + self-declaration | owner-page C-01 |
 | FR-002 object, definition, pin-not-first-definition | owner-page C-02 |
-| FR-003 closed layer model + mechanism owners | layer-model C-12, C-13, C-17 |
+| FR-003 closed layer model + mechanism owners | layer-model C-12, C-13 |
 | FR-004 closed pin forms + admission | layer-model C-14 |
 | FR-005 disclosure + priority | owner-page C-03/C-04；layer-model C-15 |
 | FR-006 emphasis boundary | owner-page C-05 |
@@ -54,15 +54,15 @@ Distribution to downstream projects rides the existing publish → install → `
 | FR-009 109 division + one-line containment | boundaries C-23, C-24, C-25；guards C-42 |
 | FR-010 XXII/XIV boundaries | boundaries C-26, C-27 |
 | FR-011 bilingual + disambiguation + glossary | owner-page C-09；boundaries C-28 |
-| FR-012 guidance | guidance-patterns C-18, C-19 |
+| FR-012 guidance | owner-page C-10；guidance-patterns C-18, C-19 |
 | FR-013 pattern set | guidance-patterns C-20, C-21, C-22 |
 | FR-014 ambient section + guard literals | distribution C-29, C-30 |
 | FR-015 skills surfaces + shape gate | distribution C-31 |
 | FR-016 command templates + copies | distribution C-32 |
 | FR-017 framework map + mirrors + fresh init | distribution C-33, C-34 |
 | FR-018 guards with inverse samples | guards C-37…C-44；owner-page C-08 |
-| FR-019 zero new machinery | distribution C-35；guards C-41 |
-| FR-020 closed sets growth rule | layer-model C-16；owner-page C-11 |
+| FR-019 zero new machinery | owner-page C-10；distribution C-35, C-36；guards C-41 |
+| FR-020 closed sets growth rule | layer-model C-16, C-17；owner-page C-11 |
 | FR-021 pointer resolvability | guidance-patterns C-21；guards C-40 |
 
 ## SC → evidence map
@@ -73,8 +73,8 @@ Distribution to downstream projects rides the existing publish → install → `
 | SC-002 no second functional definition + inverse sample | final | counting-unit scan（C-08/C-39）+ planted-duplicate inverse sample |
 | SC-003 guidance + patterns usable | final | C-18…C-22 assertions + example pointer resolution |
 | SC-004 distribution landed | final | ambient both sides, four wiring pointers, per-file mirror parity, fresh-init fixture（C-29…C-34） |
-| SC-005 boundary mutual reference | supporting | 109 containment guard（C-24/C-42）+ 109's existing suites green |
-| SC-006 zero new machinery | supporting | container audit（C-41: inventory output minus `generated_at`, scanner paths, network-capable scripts, declared store names, and the existing gate scanner's per-finding output, all with empty allowed delta）+ shape gate + instructions guards |
+| SC-005 boundary mutual reference | supporting | 109 containment guard（C-24/C-42）+ 109's existing suites with zero new failures against the implementation-entry failed-name baseline（C-43 criterion） |
+| SC-006 zero new machinery | supporting | container audit covering FR-019's member set（C-41 frozen lists, empty allowed delta）+ shape gate + instructions guards |
 | SC-007 pointers resolvable | supporting | C-40 resolver + dead-pointer inverse sample |
 | SC-008 dogfooding self-proof | supporting | this feature's own owner → ambient → wiring → guard triad, recorded in `test-evidence/` |
 

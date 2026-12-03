@@ -2,30 +2,30 @@
 
 **Feature**: 120-pinning-methodology → Feature 120 Pinning Methodology（钉住方法论）
 **Stage**: plan (Phase 1) · **Date**: 2026-12-02
-**Owner constraint**: the closed sets and their semantics are defined once in `shared/definitions/pinning-definitions.md`（[[STR-001]]）at implementation time; this model describes the entities and invariants the plan's guards assert. Where this file and the owner page disagree, the owner page wins and this file is stale. Mechanism owners named below are reached by path only — this model restates none of their rules.
+**Owner constraint**: the closed sets and their semantics are defined once in `shared/definitions/pinning-definitions.md`（[[STR-001]]）at implementation time; this model describes the entities and invariants the plan's guards assert. Where this file and the owner page disagree, the owner page wins and this file is stale. Mechanism owners named below are reached by path; the layer table's one-line disclosure moments are pointer-level summaries, not restatements of their rules.
 
-## E-1 PinPlacement — one placement of one rule at one layer in one form
+## E-1 Placement — one placement of one rule at one layer in one form
 
-A single cross-layer placement act: "rule R is carried at layer L in form F at locator P". It is the atom the methodology describes; the emphasis forms are compositions of placements, not different atoms.
+A single cross-layer placement act: "rule R is carried at layer L in form F at locator P". It is the atom the methodology describes; the emphasis forms are compositions of placements, not different atoms. A Placement whose `emphasis_role` is `owner-statement` IS the rule's definition site（E-2）and is not a pin; every other Placement is a **Pin（钉住）**.
 
 | Field | Name | Content | Source |
 |-------|------|---------|--------|
 | rule owner | `rule_owner` | Path (+ `§` anchor) of the definitions/guidelines/patterns page that owns the normative statement | FR-002, FR-004 |
-| layer token | `layer_token` | One member of the closed layer-token set (E-3) | FR-003, FR-005 |
+| layer token | `layer_token` | One member of the closed layer-token set (E-3); `-` for an `executable-pin` whose carrier is an existing gate/test mechanism（executable pins carry no disclosure layer — FR-018 confines them to existing gates/tests） | FR-003, FR-005 |
 | pin form | `pin_form` | One member of the closed pin-form set (E-4) | FR-004, FR-005 |
 | carrier locator | `carrier_locator` | Repository-relative path (+ `§` anchor where the carrier is a section) where the placement physically lands | FR-021 |
-| emphasis role | `emphasis_role` | `owner-statement` \| `ambient-summary` \| `decision-point-restatement` \| `none`（E-5） | FR-006 |
+| emphasis role | `emphasis_role` | `owner-statement` \| `ambient-summary` \| `decision-point-restatement` \| `none`（E-5）；`owner-statement` ⇒ this Placement is the definition site, not a pin | FR-006 |
 
 **Validity legs** — a placement is valid iff all hold:
 1. `rule_owner` resolves and that page's statement predates the placement（a pin MUST NOT be the first definition）;
-2. `layer_token` ∈ E-3; `pin_form` ∈ E-4;
+2. `layer_token` ∈ E-3, or the placement is an `executable-pin` with `layer_token = -`（carried by an existing gate/test mechanism）; `pin_form` ∈ E-4;
 3. `carrier_locator` resolves at landing time（FR-021）;
 4. the form's admission criterion (E-4) holds — in particular a `pointer` carries no normativity and a content-form restatement is never admissible;
 5. when `emphasis_role = decision-point-restatement`, the placement's text is the rule's concrete contract sentence and the same rule's `owner-statement` placement is recorded (E-5).
 
 ## E-2 PinnedRule / OwnerStatement — the single source of truth
 
-The normative statement (rule / contract line) owned by an existing owner page. All placements of that rule are pins; the owner statement is **not** a pin and outranks every pin.
+The normative statement (rule / contract line) owned by an existing owner page and physically carried by the rule's `owner-statement` Placement（E-1）. Every other placement of that rule is a pin; the owner statement itself is **not** a pin and outranks every pin.
 
 | Field | Name | Content | Source |
 |-------|------|---------|--------|
@@ -54,7 +54,7 @@ The name is qualified on purpose: prompt adherence owns its own layer-token valu
 | Rank | Form token | Admission criterion | Priority semantics |
 |------|-----------|---------------------|--------------------|
 | — | `pointer` | path (+ `§` anchor) resolves; carries no rule text beyond what identifies the target; a bare pointer alone never satisfies a disclosure need | carries no normativity; never wins a conflict |
-| 1 | `contract-line` | one concrete normative sentence + owner path; the acting reader still must open the owner; no table / threshold / enumeration copied | highest pin rank; wins a pin-vs-pin conflict |
+| 1 | `contract-line` | FR-004's「摘要指针 / 契约行」as one form: one concrete normative sentence（or its summary prompt）+ owner path; the acting reader still must open the owner; no table / threshold / enumeration copied | highest pin rank; wins a pin-vs-pin conflict |
 | 2 | `executable-pin` | a deterministic, offline check implementing the owner's criterion; the criterion is pinned by a test literal (legitimate duplicate #2); owner wins on disagreement | middle pin rank |
 | 3 | `regenerated-copy` | machine-regenerated mirror / per-tool copy; never hand-edited; regeneration command + drift check exist | lowest pin rank |
 
@@ -62,7 +62,7 @@ The name is qualified on purpose: prompt adherence owns its own layer-token valu
 
 ## E-5 EmphasisInstance — problem-time restatement, never a content copy
 
-A composition of placements over one rule: the single `owner-statement` placement plus at least one `decision-point-restatement` placement at the point where the acting agent makes the decision the rule governs.
+A composition of placements over one rule: the rule's single `owner-statement` Placement（E-2 — the definition site, not itself a pin）plus at least one `decision-point-restatement` Placement（a pin）at the point where the acting agent makes the decision the rule governs.
 
 | Field | Name | Content | Source |
 |-------|------|---------|--------|
@@ -80,8 +80,8 @@ A composition of placements over one rule: the single `owner-statement` placemen
 | AP-01 | Pin-as-copy（钉住即复制） | the owner's table/threshold/enumeration appears verbatim on another surface | restating content creates a second definition and can lower adherence | `shared/patterns/pinning-pattern.md` Pattern B / E |
 | AP-02 | Emphasis-as-bloat（强调即膨胀） | repeated blocks push the L1 body past budget | repetition adds tokens without decision-point proximity | Pattern B / D |
 | AP-03 | Generic reminder（泛化提醒） | a pointer-only reminder with no concrete sentence at the decision point | generalized reminders are measured as no-ops | Pattern C |
-| AP-04 | Pin without owner（无 owner 的钉） | a pin is the rule's first/only definition | later readers cannot tell which copy is current | designate the owner first（one-source-of-truth first act） |
-| AP-05 | Pinning a position-immune or fully mechanical rule in prose | trivial format/word/enum rules pinned as prose | measured ~100% adherence regardless of position; prose adds budget without behavior change | switch to an L3 executable pin（Program-First）; Pattern A / D |
+| AP-04 | Pin without owner（无 owner 的钉） | a pin is the rule's first/only definition | later readers cannot tell which copy is current | designate the owner first（one-source-of-truth first act）; then place via `shared/patterns/pinning-pattern.md` Pattern B（pointer-form placement over the owner statement） |
+| AP-05 | Pinning a position-immune or fully mechanical rule in prose | trivial format/word/enum rules pinned as prose | position-immune by rule class（the measured classes live in `skills/external/improve-skills/references/constraint-placement.md`, reached by path only）; prose adds budget without behavior change | switch to an L3 executable pin（Program-First）; Pattern A / D |
 
 **Closed-set rule**: additions/deletions are one owner-page revision + same-batch guard update（FR-020）; each entry always carries the three-part form（symptom / cause / repair）.
 
@@ -91,11 +91,11 @@ Each pattern section in `shared/patterns/pinning-pattern.md` carries: `applicabi
 
 | Pattern | Name | Real example (verified 2026-12-02) |
 |---|---|---|
-| A | L1 contract line + L2 anchor + L3 script | `skills/external/improve-skills/SKILL.md` `## Hard Constraints` + `references/skill-slimming-principles.md` + `scripts/skill-shape.py` |
+| A | L1 contract line + L2 anchor + L3 script | `skills/external/improve-skills/SKILL.md` `## Hard Constraints` + `skills/external/improve-skills/references/skill-slimming-principles.md` + `skills/external/improve-skills/scripts/skill-shape.py` |
 | B | Cross-layer pointer-form repetition（emphasis, single source） | `shared/guidelines/one-source-of-truth.md` → `templates/instructions-template.md` `## One Source Of Truth` → `tests/contract/test_one_source_of_truth.py` |
-| C | Problem-time pointer（decision-point restatement + owner pointer） | `shared/definitions/re-anchoring-definitions.md` → `templates/instructions-template.md` `## Re-Anchoring` → `tests/contract/test_reanchoring_contract.py` |
-| D | Contract-inline vs descendable-content decision | `skills/external/improve-skills/references/pushdown-optimization.md` `## The ladder` / `## Pass 1` |
-| E | Anti-patterns and repairs | `skills/external/improve-skills/references/constraint-placement.md` `## Fix ladder` + this feature's own dogfooding triad（SC-008） |
+| C | Problem-time pointer（decision-point restatement + owner pointer） | `shared/definitions/re-anchoring-definitions.md` → `templates/instructions-template.md` `## Re-Anchoring (不忘初心 · 温故而知新)` → `tests/contract/test_reanchoring_contract.py` |
+| D | Contract-inline vs descendable-content decision | `skills/external/improve-skills/references/pushdown-optimization.md` `## The ladder — one question per content chunk` / `## Pass 1 — L1 → L2 (the push)` |
+| E | Anti-patterns and repairs | `skills/external/improve-skills/references/constraint-placement.md` `## Fix ladder (apply in order, minimally)` + this feature's own dogfooding triad（SC-008） |
 
 ## E-8 ObservabilityReading — external composition, not a new score
 
@@ -103,7 +103,7 @@ Each pattern section in `shared/patterns/pinning-pattern.md` carries: `applicabi
 
 | Part | Source (pointer only) | Absence semantics |
 |---|---|---|
-| adherence reading | `shared/definitions/prompt-adherence-definitions.md`（per-run / longitudinal readings owned by Feature 109） | absent readings read `Unobserved`, never success |
+| adherence reading | `shared/definitions/prompt-adherence-definitions.md`（per-run / longitudinal readings owned by Feature 109） | absent readings are derived per the 109 owner's reading-status rules（path pointer only — `§ Observation state derivation(观察状态推导)`）, never success |
 | deterministic gates | `skills/external/improve-skills/scripts/skill-shape.py`, `skills/external/improve-skills/scripts/redline-check.py`, existing contract tests, `scripts/python/surface-interface-check.py` | a missing gate reading is not green |
 
 No new sensor, store, collector, composite score or ranking exists; 109's red lines hold unchanged（FR-008, FR-019）.
@@ -111,10 +111,12 @@ No new sensor, store, collector, composite score or ranking exists; 109's red li
 ## Relationships
 
 ```text
-PinnedRule (E-2) 1 ──── n PinPlacement (E-1)
-LayerToken (E-3) 1 ──── n PinPlacement
-PinForm (E-4)    1 ──── n PinPlacement
-PinPlacement(owner-statement) + PinPlacement(decision-point-restatement, same rule) = EmphasisInstance (E-5)
+Placement (E-1) n ──── 1 PinnedRule (E-2)        [one placement carries one rule's statement]
+Placement (E-1) n ──── 1 LayerToken (E-3)
+Placement (E-1) n ──── 1 PinForm (E-4)
+Placement(emphasis_role = owner-statement) = the rule's definition site (E-2), never a pin
+Placement(emphasis_role ∈ {ambient-summary, decision-point-restatement, none}) = a Pin
+Placement(owner-statement) + Pin(decision-point-restatement, same rule) = EmphasisInstance (E-5)
 AntiPatternEntry (E-6) n ──── 1 Pattern (repair form)
 Pattern (E-7) 1 ──── 1 real example (a set of existing placements)
 ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a definition)
@@ -131,13 +133,13 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 - **I-07** Emphasis is problem-time restatement of the concrete contract sentence; content duplication is an anti-pattern — FR-006.
 - **I-08** An executable pin implements the owner's criterion and is pinned by a test literal（legitimate duplicate #2）— FR-004, FR-018.
 - **I-09** The anti-pattern list is closed at AP-01…AP-05, each with symptom / cause / repair — FR-007, FR-020.
-- **I-10** Observability composes 109 readings + existing gates; absence reads `Unobserved`; no new sensor/store/score — FR-008, FR-019.
+- **I-10** Observability composes 109 readings + existing gates; absence follows the 109 owner's reading-status derivation（pointer only, never restated）; no new sensor/store/score — FR-008, FR-019.
 - **I-11** No second functional definition: the counting unit is the owner-declared anchored forms; prose mentions and pointers do not count — FR-018, A-10.
 - **I-12** Every new pointer is repository-relative (+ `§` anchor) and resolves at landing; dead pointer = red — FR-021.
 - **I-13** Framework source and `.specify/` mirrors are byte-identical; the framework map registers the three new documents; fresh init carries them and the ambient section — FR-017.
-- **I-14** Zero new commands, skills, stores, collectors, scores, scanners or network faces; container audit allowed delta = empty over five frozen lists（inventory output minus `generated_at`, scanner paths, network-capable scripts, declared store names, existing gate-scanner per-finding output）— FR-018, FR-019.
+- **I-14** Zero new machinery over FR-019's closed nine-member set（the member enumeration lives only in FR-019; this line MUST NOT re-enumerate）; container audit allowed delta = empty over the frozen lists of `guards.contract.md` C-41 — FR-018, FR-019.
 - **I-15** Feature 109 receives exactly one added pointer line; the rest of its owner page is byte-identical to the implementation-entry baseline — FR-009.
-- **I-16** The glossary carries one `Pinning (钉住)` entry pointing at the owner; the four disambiguations keep distinct meanings — FR-011.
+- **I-16** The glossary carries one `Pinning (钉住)` entry pointing at the owner; the five disambiguations keep distinct meanings — FR-011.
 
 ## Validation rules (requirement trace)
 
@@ -153,13 +155,13 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-08 | observability references 109 + the four gate paths; no new score/store | face assertion + container audit | FR-008, FR-019 |
 | V-09 | 109 containment（baseline + exactly one line） | `test_pinning_distribution.py` + inverse sample | FR-009 |
 | V-10 | boundaries to XXII / XIV resolve; no restated tiers or duplicate forms | face assertion + pointer resolver | FR-010 |
-| V-11 | bilingual form + four disambiguations; glossary single entry | face assertion + glossary check | FR-011 |
+| V-11 | bilingual form + five disambiguations; glossary single entry | face assertion + glossary check | FR-011 |
 | V-12 | guidance branches present, each terminating in an action; no literal restatement | guidance guard | FR-012 |
 | V-13 | five patterns present with applicability + example + owner pointer; examples resolve | pattern guard + inverse sample | FR-013 |
 | V-14 | ambient section exactly once on both sides; no closed-set restatement | distribution guard | FR-014 |
 | V-15 | four wiring pointers present and resolving; `SKILL.md` shape gate exit 0 | distribution guard | FR-015, FR-016 |
 | V-16 | framework map rows; mirrors byte-identical; fresh init carries docs + section | distribution + fresh-init guards | FR-017 |
 | V-17 | counting-unit scan = 0 duplicates; inverse sample red | owner-page guard | FR-018（A-10） |
-| V-18 | container audit five frozen lists, allowed delta empty; inverse sample red | distribution guard | FR-018 |
+| V-18 | container audit over the C-41 frozen lists covering FR-019's member set, allowed delta empty; inverse sample red | distribution guard | FR-018 |
 | V-19 | all new pointers resolve; dead-pointer inverse sample red | distribution guard | FR-021 |
 | V-20 | no new command/skill/store/scanner/network face | container audit | FR-019 |
