@@ -17,9 +17,9 @@
 ## Definition of Done (DoD)
 
 - DoD-1: 全部任务行为 `[X]`；若出现 `[~]`，其理由逐条记录在 `.specify/specs/120-pinning-methodology/test-evidence/verification-input.md` 的 `deferred_tasks=`。
-- DoD-2: 交付面齐备——三份框架源文档（owner 页 / 指导页 / 模式集）与 `.specify` 镜像逐字节一致；instructions 常驻节模板与 live 双侧各恰一处；四处接线指针（create-skills `SKILL.md`、constraint-placement、两个命令模板 + 每工具副本）；framework-map 三行；109 侧恰一条互引指针行；三个守卫模块与五份容器基线 + 109 基线。
+- DoD-2: 交付面齐备——三份框架源文档（owner 页 / 指导页 / 模式集）与 `.specify` 镜像逐字节一致；instructions 常驻节模板与 live 双侧各恰一处；四处接线指针（create-skills `SKILL.md`、constraint-placement、两个命令模板 + 每工具副本）；framework-map 三行；109 侧恰一条互引指针行；三个守卫模块与 C-41 的容器冻结清单 + 109 基线。
 - DoD-3: 44 条契约条款逐条恰认领一次并在其绿点行转绿；每个新检查带逆样本腿（弄坏→红、复原→绿）；SC-001/SC-002 变异演练记录留存于 `test-evidence/`。
-- DoD-4: 零新增机制——容器审计五份冻结清单的允许差异集为空（inventory 输出减 `generated_at`、scanner 路径、network 脚本、store 名、门禁 finding 输出）；被触达 `SKILL.md` 形状门 exit 0；instructions 字节预算与小节计数/传播守卫保持绿。
+- DoD-4: 零新增机制——容器审计对 FR-019 的封闭成员集逐项零新增（冻结清单与比较单元归 C-41，允许差异集为空）；被触达 `SKILL.md` 形状门 exit 0；instructions 字节预算与小节计数/传播守卫保持绿。
 - DoD-5: 分发一致——本次触达的每个镜像对逐字节一致且镜像引擎相对实现入口基线零新增漂移；`regen-command-copies.py --check` rc 0；fresh-init 夹具两腿绿。
 - DoD-6: SC-001…SC-008 在 `test-evidence/verification-input.md` 逐条记录状态、命令与证据指针；`final` 路径判据（SC-001…SC-004）记 `pass` 并带 smoke 记录；本特性 red-first 声称由 `verification.md` 的完整 red-run 块支撑（GATE-5）。
 
@@ -27,12 +27,12 @@
 
 ## Completion Gate
 
-- GATE-1: 任务文件结构合法 — check: `python3 .specify/scripts/python/validate-tasks.py .specify/specs/120-pinning-methodology/tasks.md` exit 0（0 error；WARN 逐条裁定并记录在 `test-evidence/tasks-validator.txt`）。
-- GATE-2: 跨产物一致 — check: `python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/120-pinning-methodology --stage tasks --repo .` 输出 `decision=pass` 且 errors=0（advisory 逐条裁定，记录在 `test-evidence/pre-analyze-tasks.txt`）。
+- GATE-1: 任务文件结构合法 — check: `python3 .specify/scripts/python/validate-tasks.py .specify/specs/120-pinning-methodology/tasks.md` exit 0（0 error；WARN 逐条裁定见 § Format 的已知 WARN 裁定，运行读数记录在 `test-evidence/tasks-validator.txt`）。
+- GATE-2: 跨产物一致 — check: `python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/120-pinning-methodology --stage tasks --repo .` 输出 `decision=pass` 且 errors=0（advisory 逐条裁定，记录在 `test-evidence/tasks-pre-analyze.txt`）。
 - GATE-3: FR / SC / 条款覆盖 — check: 本文件 § Requirement Coverage Map 覆盖 21 条 FR 与 8 条 SC；§ Clause Coverage & Green Partition 的 44 条逐条恰认领一次；`python3 scripts/python/account-clause-coverage.py .specify/specs/120-pinning-methodology` 的 UNCOVERED 集相对 `coverage-baseline.txt`（`LC_ALL=C comm -13`，两文件头行均排除）为空。
 - GATE-4: final 路径成功判据 + smoke 记录 — check: `verification.md` 中 `**Path**` 为 `final` 的 SC-001…SC-004 全部 `pass`，且 `smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=`（存在且非空）齐备（条件集 owner：`shared/workflow/acceptance-hardening.md` § Gates；本行只给检查，不复制阈值）。
 - GATE-5: 红跑记录完整且有效 — check: 对 `.specify/specs/120-pinning-methodology/verification.md`: (A) 单次块扫描 `awk 'function full() { return c["red_run_command"]==1 && c["red_run_exit_code"]==1 && c["red_run_failing_count"]==1 && c["red_run_failing_names"]==1 && c["red_run_evidence_path"]==1 } /^## / { if (n>0 && !full()) bad=1; if ($0 ~ /^## Red-run record — /) { n++; delete c; inblk=1 } else { inblk=0 } next } /^red_run_(command|exit_code|failing_count|failing_names|evidence_path)=/ { if (!inblk) { bad=1; next } split($0, kv, "="); c[kv[1]]++ } END { if (n==0 || (inblk && !full())) bad=1; exit bad }' .specify/specs/120-pinning-methodology/verification.md` exit 0（每个 `## Red-run record — ` 块恰含五键各一次、无块外键、至少一块）；(B) `grep -cE '^red_run_exit_code='` 与 `grep -cE '^red_run_exit_code=[1-9][0-9]*$'` 计数相等；(C) `grep -cE '^red_run_failing_count='` 与 `grep -cE '^red_run_failing_count=[1-9][0-9]*$'` 计数相等；(D) 每条 `grep -oE '^red_run_evidence_path=.*'` 的值指向存在且非空的文件；(E) `grep -cE '^red_run_command='` 与 `grep -cE '^red_run_command=.+'` 计数相等（命令值非空）；随后 RUN→READ 确认失败名条目数与计数相等（或 `none reported:` 哨兵 + 依据）、每条 red-first 声称引用的标签存在且覆盖同一测试集合，并在失败时点名缺失或无效要素；缺失或无效即本项失败并阻断收口（条件集 owner：`shared/workflow/acceptance-hardening.md` § Verification Vocabulary；本行只给检查，不复制 schema）。
-- GATE-6: 分发与零新增机制 — check: `python3 .specify/scripts/python/sync-mirrors.py --check` 相对 T002 冻结基线无新增漂移，且 § Mirror Obligations 的每对被触达文件 `cmp` 相同；`python3 scripts/python/regen-command-copies.py --check` rc 0；`python3 skills/external/improve-skills/scripts/skill-shape.py skills/external/create-skills/SKILL.md --quiet` exit 0；`tests/contract/test_fast_fail_discipline.py` 与 `test_instructions_section_propagation.py` 经唯一入口全绿；容器审计五份清单允许差异集为空（T007 的审计腿）。
+- GATE-6: 分发与零新增机制 — check: `python3 .specify/scripts/python/sync-mirrors.py --check` 相对 T002 冻结基线无新增漂移，且 § Mirror Obligations 的每对被触达文件 `cmp` 相同；`python3 scripts/python/regen-command-copies.py --check` rc 0；`python3 skills/external/improve-skills/scripts/skill-shape.py skills/external/create-skills/SKILL.md --quiet` exit 0；`tests/contract/test_fast_fail_discipline.py` 与 `test_instructions_section_propagation.py` 经唯一入口全绿；容器审计对 FR-019 成员集允许差异集为空（T007 的审计腿，C-41）。
 - GATE-7: 无未完成任务 — check: `grep -cE '^- \[[ >]\]' .specify/specs/120-pinning-methodology/tasks.md` 返回 0。
 
 ## Environment Prerequisites
@@ -50,7 +50,7 @@
 - **[Story]**: 用户故事标签（`[US1]`…`[US5]`），只出现在用户故事阶段的任务行；Setup / Foundational / Polish 阶段零 `[US` 标记。
 - **[blockedBy: T001,T002]**: 显式依赖标签；被列任务全 `[X]` 前不得开始本行。仅阶段顺序关系时不写。
 - **[green: <contract>#<clause>]**: 绿点认领——本行是该条款首次转绿的验证行；契约路径相对本文件目录解析。44 条分区：owner-page C-01…C-11 与 layer-model C-12…C-17 加 boundaries 内容条款 C-23/C-26/C-27/C-28 → T012（21 条）；guidance-patterns C-18/C-19 → T016、C-20/C-22 → T019、C-21 → T029；boundaries 的 109 容器条款 C-24/C-25 与 guards C-42 → T032；distribution C-29…C-35 与 guards C-37/C-38/C-40/C-41 → T029、C-36 → T035；guards C-39 → T012、C-43/C-44 → T033。测试编写行（T006/T007/T008）不携带 `[green:]`；每条恰一行认领。
-- **已知 WARN 裁定**（`validate-tasks.py` 的 `green-cross-phase`，三分区、逐条裁定记录在 `test-evidence/tasks-validator.txt`）：(1) guidance-patterns 的 C-21 由全量指针解析器认领，必须等 wiring 全部落盘（T029），晚于同契约 C-22（T019）；(2) boundaries 的 C-24/C-25 依赖 109 侧 US5 编辑（T032），晚于 US1 即转绿的 C-26/C-27/C-28（T012）；(3) guards 的 C-37/C-38 需全模块运行（T029），晚于 C-39 的计数单位扫描首绿（T012）。三处均为依赖驱动的分区形态，不声称逐契约单调。
+- **已知 WARN 裁定**（`validate-tasks.py` 的 `green-cross-phase`，三分区、逐条裁定记录在 `test-evidence/tasks-validator.txt`）：(1) guidance-patterns 的 C-21 由全量指针解析器认领，必须等 wiring 全部落盘（T029），晚于同契约 C-22（T019）；(2) boundaries 的 C-24/C-25 依赖 109 侧 US5 编辑（T032），晚于 US1 即转绿的 C-26/C-27/C-28（T012）；(3) guards 的 C-37/C-38 的模块运行面除 US5 的 containment/second-evaluation 两腿（T032）外由 T029 覆盖，晚于 C-39 的计数单位扫描首绿（T012）。三处均为依赖驱动的分区形态，不声称逐契约单调。
 - 每行必须单行完成（含文件路径与全部标签），不得换行续写。
 
 ### Task State Sigil (REQUIRED)
@@ -61,7 +61,7 @@
 
 - **框架源（编辑面）**: `shared/definitions/`、`shared/guidelines/`、`shared/patterns/`、`templates/instructions-template.md`、`templates/commands/`、`skills/external/`、`tests/`（新增守卫）。
 - **生成面（MUST NOT 手改）**: `.specify/shared/**`、`.specify/templates/**`、`.specify/skills/**`（由 `sync-mirrors.py` 投影）；`.specify/instructions.md`（由 `generate-instructions.sh` 生成）；每工具命令副本（由 `regen-command-copies.py` 再生成）。
-- **证据落点（本特性）**: `.specify/specs/120-pinning-methodology/notes/` 下的 `red-first-evidence.md`、`pre-change-measurements.md`、`quickstart-run.md`；`test-evidence/` 下的各证据文件与 `container-baseline/` 五份冻结清单、`prompt-adherence-baseline.txt`；`coverage-baseline.txt`（tasks 生成时冻结）。
+- **证据落点（本特性）**: `.specify/specs/120-pinning-methodology/notes/` 下的 `red-first-evidence.md`、`pre-change-measurements.md`、`quickstart-run.md`；`test-evidence/` 下的各证据文件与 `container-baseline/` 冻结清单集（C-41）、`prompt-adherence-baseline.txt`；`coverage-baseline.txt`（tasks 生成时冻结）。
 - **只读面（零修改）**: `.specify/specs/120-pinning-methodology/{requirements.md,plan.md,data-model.md,contracts/,quickstart.md,research.md,feature-ref.md}`（plan-owned；本阶段不触碰）；`docs/`（不在交付面）。
 - **共享写入面（串行）**: 各证据 sink 与本 `tasks.md`——同一文件永不由两行并行写。
 
@@ -81,11 +81,11 @@
 |----|------|
 | SC-001 | T012, T013 |
 | SC-002 | T006, T012, T013 |
-| SC-003 | T016, T019 |
-| SC-004 | T002, T020, T021, T028, T029 |
-| SC-005 | T005, T030, T032 |
+| SC-003 | T016, T019, T029 |
+| SC-004 | T002, T020, T021, T028, T029, T034 |
+| SC-005 | T005, T030, T032, T034 |
 | SC-006 | T003, T006, T029, T033 |
-| SC-007 | T007, T029 |
+| SC-007 | T007, T029, T034 |
 | SC-008 | T001, T035 |
 
 **Process-support rows（反向图同样闭合的显式登记）**: T004 — 核读 GATE-3 的条款覆盖基线（冻结与重读），服务本文件的覆盖门禁本身，不归属单一 FR/SC；在此显式登记，使 task→requirement 反向图无未映射行。
@@ -132,7 +132,7 @@
 | `contracts/distribution.contract.md` | C-34 | `tests/integration/test_pinning_fresh_init.py` 两腿 | T029 |
 | `contracts/distribution.contract.md` | C-35 | `test_pinning_distribution.py::test_container_audit_empty_delta` | T029 |
 | `contracts/distribution.contract.md` | C-36 | docs-sync 评估记录（无 `docs/` 变更，A-07） | T035 |
-| `contracts/guards.contract.md` | C-37 | 三模块存在 + `pytestmark`；全量运行 | T029 |
+| `contracts/guards.contract.md` | C-37 | 三模块存在 + `pytestmark`；模块运行（除 US5 两腿外） | T029 |
 | `contracts/guards.contract.md` | C-38 | 各模块参数化逆样本腿（T029 运行主集；containment / second-evaluation 腿由 T032 运行） | T029 |
 | `contracts/guards.contract.md` | C-39 | `test_pinning_owner_page.py::test_no_second_definition_scan` | T012 |
 | `contracts/guards.contract.md` | C-40 | `test_pinning_distribution.py::test_all_new_pointers_resolve`（+ 死指针逆样本） | T029 |
@@ -172,7 +172,7 @@
 
 - [ ] T001 Create the runtime-evidence landing points under `.specify/specs/120-pinning-methodology/notes/` — `red-first-evidence.md`（每个计划红先测试组一槽：owner 面 / 闭集与计数单位 / 指导分支 / 模式集 / 分发接线 / 109 包含性 / fresh-init / 容器审计；每槽记录红跑发生时刻的三元素捕获，按 owner `shared/workflow/acceptance-hardening.md` § Verification Vocabulary 的指针表述，不复述 schema）、`pre-change-measurements.md` 与 `quickstart-run.md` 的空骨架（FR-018, SC-008）。
 - [ ] T002 [P] [blockedBy: T001] Capture the pre-change side of every diff premise in `.specify/specs/120-pinning-methodology/notes/pre-change-measurements.md` — implement 起始提交（`git rev-parse HEAD`）、镜像基线（`python3 .specify/scripts/python/sync-mirrors.py --check` 的逐对文件数）、`python3 scripts/python/regen-command-copies.py --check` rc 0、instructions 双侧小节计数 41/42 与唯一 live-only 标题、`tests/contract/test_fast_fail_discipline.py` 的 `TPL_EXPECTED` / `LIVE_EXPECTED` 行、109 owner 文件的 `## Entry(入口)` 起始行与总行数、四处接线锚点行（see `skills/external/create-skills/SKILL.md`、`skills/external/improve-skills/references/constraint-placement.md`、`templates/commands/skills.md`、`templates/commands/instructions.md`）、glossary 恰一行、三份 pinning 文档与三个守卫模块的缺席、`skills/external/improve-skills/scripts/skill-shape.py` 对 create-skills 的退出码、inventory coverage 行——每行带命令、读数与 ISO 日期（FR-017, FR-018; SC-004, SC-006; GATE-6）。
-- [ ] T003 [P] Freeze the five container-audit baselines into `.specify/specs/120-pinning-methodology/test-evidence/container-baseline/` — one file each: `inventory.txt`（`python3 scripts/python/surface-interface-check.py --action inventory` 输出，删去唯一易变行 `generated_at:`、其余逐行保留）、`scanners.txt`（scanner 形脚本路径：`scripts/python/*check*.py`、`scripts/python/*scan*.py`、`skills/external/*/scripts/*check*.py`、`skills/internal/*/scripts/*check*.py`）、`network.txt`（`scripts/` 下导入 `httpx` / `requests` / `socket` / `urllib.request` 的脚本路径）、`stores.txt`（`shared/declarations/facts/runtime-store-layout.yaml` 声明的 store 名）、`gate-hits.txt`（`python3 scripts/python/scan-confirmation-gates.py --json` 的逐条 finding 输出）；记录每条派生命令与日期（FR-018, C-41; SC-006）。
+- [ ] T003 [P] Freeze the container-audit baselines into `.specify/specs/120-pinning-methodology/test-evidence/container-baseline/` — one file each per C-41: `inventory.txt`（`python3 scripts/python/surface-interface-check.py --action inventory` 输出，删去唯一易变行 `generated_at:`、其余逐行保留）、`scanners.txt`（scanner 形脚本路径：`scripts/python/*check*.py`、`scripts/python/*scan*.py`、`skills/external/*/scripts/*check*.py`、`skills/internal/*/scripts/*check*.py`）、`network.txt`（`scripts/` 下导入 `httpx` / `requests` / `socket` / `urllib.request` 的脚本路径）、`stores.txt`（`shared/declarations/facts/runtime-store-layout.yaml` 声明的 store 名）、`executables.txt`（`tests/` 之外的可执行文件路径集：`scripts/`、`skills/`、`src/` 下的 `*.py` / `*.sh`，排除 `__pycache__`——采集点 / 评分面 / 调度器的机械判据）、`runtime-dirs.txt`（store 根目录集与 `.specify/.gitignore` 的非注释规则行）、`gate-hits.txt`（`python3 scripts/python/scan-confirmation-gates.py --json` 的逐条 finding 输出）；记录每条派生命令与日期（FR-018, C-41; SC-006）。
 - [ ] T004 [blockedBy: T002] Verify the frozen clause coverage baseline `.specify/specs/120-pinning-methodology/coverage-baseline.txt`（tasks 生成时冻结；本 lane 只核读，不作 SC 声称）— re-run `python3 scripts/python/account-clause-coverage.py .specify/specs/120-pinning-methodology --freeze > <scratch>`，与冻结文件比较时排除 `base-sha` 头行（该头行嵌入当次 HEAD，永不与冻结值相等），把命令、读数与日期追加到 `notes/pre-change-measurements.md`；实现预检按 `/speckit.implement` 的 `**Test runs**` owner 重新捕获并分类任何差异——MUST NOT 伪造空基线（GATE-3）。
 - [ ] T005 [P] Freeze the Feature 109 containment baseline — copy the implementation-entry content of the framework source `shared/definitions/prompt-adherence-definitions.md` to `.specify/specs/120-pinning-methodology/test-evidence/prompt-adherence-baseline.txt` and record its `sha256sum`；本行 MUST 先于任何对该文件的编辑执行（FR-009; C-24）。
 
@@ -186,8 +186,8 @@
 
 **CRITICAL**: 本阶段完成前，任何用户故事不得开始。
 
-- [ ] T006 Author the structural guard `tests/contract/test_pinning_owner_page.py` with the 29 planned test functions and one parametrized inverse-sample leg per check（`tmp_path` 拷贝真实文件 → 删除/弱化/种入 → 断言红 → 复原 → 断言绿；形态 see `tests/contract/test_decision_tension_validator.py`）— owner declaration、object/definition、disclosure/precedence、emphasis、anti-pattern closed list、observability、counting unit、no-second-definition scan、bilingual/disambiguation、glossary single entry、threshold absence、dated records、layer tokens closed set、no mechanism restatement、pin forms closed set、form rank、growth rule、token projection、guidance branches、guidance no-restatement、pattern set structure、pattern no closed-set inline、boundary pointers（109 / re-anchoring / one-source）、disambiguation anchors、glossary senses；计数单位从 owner 页自身解析（C-08），机制 owner 与范例路径按 `§` 锚解析（FR-001…FR-014, FR-018, FR-020, FR-021; C-37, C-38）。
-- [ ] T007 [P] Author the structural guard `tests/contract/test_pinning_distribution.py` with the 10 planned test functions — ambient section both sides、section-count literals、skill surface pointers、command template pointers、framework map rows、mirror pair identity、all-new-pointers resolver（本特性文档与四处接线指针；死指针逆样本）、109 containment（基线 + 「当前文件减恰一行 == 基线」+ 第二行逆样本）、no second evaluation surface、container audit（五份冻结清单，允许差异集为空，虚构成员逆样本）；109 基线读取 `test-evidence/prompt-adherence-baseline.txt`、容器审计读取 `test-evidence/container-baseline/`（FR-009, FR-017, FR-018, FR-019, FR-021; C-37, C-38, C-40, C-41, C-42）。
+- [ ] T006 Author the structural guard `tests/contract/test_pinning_owner_page.py` with the 29 planned test functions and one parametrized inverse-sample leg per check（`tmp_path` 拷贝真实文件 → 删除/弱化/种入 → 断言红 → 复原 → 断言绿；形态 see `tests/contract/test_decision_tension_validator.py`）— owner declaration、object/definition、owner mirror identity、disclosure/precedence（含 precedence-no-voting-rule 腿）、emphasis、anti-pattern closed list、observability、counting unit、no-second-definition scan、bilingual/disambiguation、glossary single entry、threshold absence、dated records、layer tokens closed set、no mechanism restatement、pin forms closed set、form rank、growth rule、token projection、guidance branches、guidance no-restatement、pattern set structure、pattern no closed-set inline、boundary pointers（109 / re-anchoring / one-source）、disambiguation anchors、glossary senses；计数单位从 owner 页自身解析（C-08），机制 owner 与范例路径按 `§` 锚解析（FR-001…FR-014, FR-018, FR-020, FR-021; C-37, C-38）。
+- [ ] T007 [P] Author the structural guard `tests/contract/test_pinning_distribution.py` with the 10 planned test functions — ambient section both sides、section-count literals、skill surface pointers、command template pointers、framework map rows、mirror pair identity、all-new-pointers resolver（本特性文档与四处接线指针；死指针逆样本）、109 containment（基线 + 「当前文件减恰一行 == 基线」+ 第二行逆样本）、no second evaluation surface、container audit（C-41 的冻结清单集覆盖 FR-019 成员集，允许差异集为空，虚构成员逆样本）；109 基线读取 `test-evidence/prompt-adherence-baseline.txt`、容器审计读取 `test-evidence/container-baseline/`（FR-009, FR-017, FR-018, FR-019, FR-021; C-37, C-38, C-40, C-41, C-42）。
 - [ ] T008 [P] Author the integration guard `tests/integration/test_pinning_fresh_init.py` with the 2 planned test functions — fresh `copy_local_templates`（`get_resource_path` monkeypatched to the repository root）installs the three methodology documents byte-identically；the generator leg（`git init` + `run_generate_instructions` from `tests/script_api.py`）emits the `## Pinning (钉住)` section and its pointers in the fresh tree — precedent see `tests/integration/test_context_management_init.py`（FR-017; C-34, C-38）。
 - [ ] T009 [blockedBy: T006,T007,T008] Run the three new modules through the single entry (see § Environment Prerequisites) before any story implementation — first assert collection is non-zero, then run `tests/contract/test_pinning_owner_page.py` `tests/contract/test_pinning_distribution.py` `tests/integration/test_pinning_fresh_init.py`；expect the artifact assertions RED；capture full stdout/stderr and exit status to `.specify/specs/120-pinning-methodology/test-evidence/red-first-guard-run.txt`，并在同一时刻把红跑三元组写入 `notes/red-first-evidence.md` 的本特性带标签 red-run 块（label + STR-001…STR-004，证据路径指向该捕获文件）——执行时捕获，MUST NOT 事后补写（FR-018; DoD-6, GATE-5）。
 
@@ -203,7 +203,7 @@
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] [blockedBy: T009] Author the owner page `shared/definitions/pinning-definitions.md` — opening owner declaration naming all ten owned faces；pinned object and definition（pin 永不充当首个定义；无 owner 先指定 owner）；closed pin-layer token set 7/4（每族带机制 owner 指针、零机制复述）；closed pin-form set 4（准入判据 + 形态次序 + 内容复制不可准入）；disclosure / precedence 语义（owner 语句高于一切钉；形态次序裁决；分歧层转指针；无按出现次数投票）；emphasis = 问题时刻契约句重述（证据仅按路径引用，不复述数值表）；AP-01…AP-05 三段式反模式（repair 指向模式集）；observability 合成（109 读数 + 四个既有门路径；缺席读 `Unobserved`；零新评分/存储）；与 109 / XIV / XXII 的边界（仅指针）；双语概念 `Pinning（钉住）` 与五项消歧；增长规则；dated 记录不动；零阈值字面量；definition-vs-mention 计数单位（FR-001…FR-011, FR-020; C-01…C-17, C-23, C-26…C-28）。
+- [ ] T010 [US1] [blockedBy: T009] Author the owner page `shared/definitions/pinning-definitions.md` — opening owner declaration naming all ten owned faces；pinned object and definition（pin 永不充当首个定义；无 owner 先指定 owner）；closed pin-layer token set 7/4（每族带机制 owner 指针、零机制复述）；closed pin-form set 4（准入判据 + 形态次序 + 内容复制不可准入）；disclosure / precedence 语义（owner 语句高于一切钉；形态次序裁决；分歧层转指针；无按出现次数投票）；emphasis = 问题时刻契约句重述（证据仅按路径引用，不复述数值表）；AP-01…AP-05 三段式反模式（repair 指向模式集）；observability 合成（109 读数 + 四个既有门路径；缺席按 109 owner 的读取状态推导、只留路径指针、绝不复述四分法、绝不读成成功；零新评分/存储）；与 109 / XIV / XXII 的边界（仅指针）；双语概念 `Pinning（钉住）` 与五项消歧；增长规则；dated 记录不动；零阈值字面量；definition-vs-mention 计数单位（FR-001…FR-011, FR-020; C-01…C-17, C-23, C-26…C-28）。
 - [ ] T011 [US1] [blockedBy: T010] Mirror the US1 pair — `python3 .specify/scripts/python/sync-mirrors.py --write --only shared` then `--check --only shared`（相对 T002 基线无新增漂移）；`cmp shared/definitions/pinning-definitions.md .specify/shared/definitions/pinning-definitions.md` → identical；记录输出（FR-017; C-33 partial — 完整认领在 T029）。
 - [ ] T012 [US1] [blockedBy: T011] Run the US1 verification through the single entry (see § Environment Prerequisites) against `tests/contract/test_pinning_owner_page.py` with the owner-core selection（`-k "not guidance and not pattern"`，覆盖 owner 面、闭集、计数单位、边界指针与消歧腿）；record the turning-green readings in `notes/red-first-evidence.md` and `test-evidence/us1-green.txt`；capture the counting-unit scan (second-definition duplicates = 0, planted-duplicate inverse leg green) into `test-evidence/sc002-scan.txt`。 [green: contracts/owner-page.contract.md#C-01] [green: contracts/owner-page.contract.md#C-02] [green: contracts/owner-page.contract.md#C-03] [green: contracts/owner-page.contract.md#C-04] [green: contracts/owner-page.contract.md#C-05] [green: contracts/owner-page.contract.md#C-06] [green: contracts/owner-page.contract.md#C-07] [green: contracts/owner-page.contract.md#C-08] [green: contracts/owner-page.contract.md#C-09] [green: contracts/owner-page.contract.md#C-10] [green: contracts/owner-page.contract.md#C-11] [green: contracts/layer-model.contract.md#C-12] [green: contracts/layer-model.contract.md#C-13] [green: contracts/layer-model.contract.md#C-14] [green: contracts/layer-model.contract.md#C-15] [green: contracts/layer-model.contract.md#C-16] [green: contracts/layer-model.contract.md#C-17] [green: contracts/boundaries.contract.md#C-23] [green: contracts/boundaries.contract.md#C-26] [green: contracts/boundaries.contract.md#C-27] [green: contracts/boundaries.contract.md#C-28] [green: contracts/guards.contract.md#C-39]
 - [ ] T013 [US1] [blockedBy: T012] Mutation drill for SC-001 and SC-002 — on a scratch copy delete or weaken one owner face at a time（at minimum：object/definition 句、层令牌表一行、钉形态准入判据、AP 条目、observability 合成）and run the corresponding owner-core legs to record the RED verdict；restore by exact reverse substitution（断言恢复后的字面量计数与 `git diff` 为空），re-run and record the GREEN verdict；also record the planted-duplicate inverse sample（SC-002）；both runs（command, output, exit status）into `test-evidence/sc001-sc002-mutation-drill.txt`（SC-001, SC-002）。
@@ -271,7 +271,7 @@
 
 **Goal**: 109 的 owner 页获得恰一条指向钉住 owner 的互引指针；包含性变更以「当前文件减该行 == 实现入口基线」判定；两侧互不重定义。
 
-**Independent Test**: 对两侧跑互引守卫：钉住 owner 对 109 的指针解析成功；109 侧恰一条互引且逐字节包含性成立；109 既有契约测试保持绿。
+**Independent Test**: 对两侧跑互引守卫：钉住 owner 对 109 的指针解析成功；109 侧恰一条互引且逐字节包含性成立；109 既有契约测试相对实现入口失败名基线零新增。
 
 ### Implementation for User Story 5
 
@@ -279,7 +279,7 @@
 - [ ] T031 [US5] [blockedBy: T030] Mirror the 109 pair — `python3 .specify/scripts/python/sync-mirrors.py --write --only shared` then `--check --only shared`（相对 T002 基线无新增漂移）；`cmp shared/definitions/prompt-adherence-definitions.md .specify/shared/definitions/prompt-adherence-definitions.md` → identical（安装副本随既有镜像投影派生，永不手改）（FR-009, FR-017）。
 - [ ] T032 [US5] [blockedBy: T031] Run the US5 verification through the single entry (see § Environment Prerequisites) — the boundary and containment legs of the two guard modules（`-k "boundary or disambiguation or glossary_senses or containment or second_evaluation"`）plus 109's existing contract suites as a targeted selection（see `tests/contract/test_prompt_adherence_declarations.py`、see `test_prompt_adherence_engine.py`、see `test_prompt_adherence_owner.py`、see `test_prompt_adherence_readonly.py`、see `tests/integration/test_prompt_adherence_init.py`）；assert the byte diff is exactly the one added line and the second-line inverse leg is red；record in `test-evidence/us5-green.txt`（FR-009, FR-010, FR-011; C-24, C-25, C-42）。 [green: contracts/boundaries.contract.md#C-24] [green: contracts/boundaries.contract.md#C-25] [green: contracts/guards.contract.md#C-42]
 
-**Checkpoint**: 109 侧恰一行互引且包含性成立；两侧既有断言保持绿。
+**Checkpoint**: 109 侧恰一行互引且包含性成立；两侧既有断言零新增失败。
 
 ---
 
@@ -376,5 +376,5 @@ Task: "Register three rows in shared/definitions/framework-map.md"
 - **变异演练恢复纪律**（T013）：精确反向替换复原，断言恢复字面量计数为 1 且该文件 `git diff` 为空，再重跑取证；MUST NOT 以 `cp` 退出码充当复原证明。
 - **门禁绑定引文**（T001/T009）：`notes/red-first-evidence.md` 中绑定门禁的槽位必须逐字引用本文件 GATE-5 行（id + 名称 + 检查命令），不得只写 id。
 - **109 包含性纪律**（T030/T032）：只允许恰一条新增互引指针行；其余内容逐字节一致；不得改写既有信号目录、盲区登记或红线；安装副本永不手改。
-- **容器审计口径**（T003/T029）：比较单元 = 五份冻结清单（inventory 输出减 `generated_at`、scanner 路径、network 脚本、store 名、门禁 finding 输出），允许差异集 = 空集；分类变化按全部非 `generated_at` 行计数。
+- **容器审计口径**（T003/T029）：比较单元 = C-41 的冻结清单集（覆盖 FR-019 成员集），允许差异集 = 空集；分类变化按全部非 `generated_at` 行计数。
 - **计划外观察（已披露）**：无。本阶段未触碰 plan-owned 制品（plan.md / data-model.md / contracts/ / quickstart.md / research.md / feature-ref.md）。

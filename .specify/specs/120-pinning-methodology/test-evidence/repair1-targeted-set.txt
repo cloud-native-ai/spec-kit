@@ -1,0 +1,46 @@
+# Targeted-set-v1 selection — repair1 stage — 2026-12-03
+# stage_base=2cc157ad8   HEAD=2cc157ad8 (this stage makes uncommitted working-tree changes only)
+
+## input: git diff --name-only --diff-filter=ACMR 2cc157ad8..HEAD
+(end — empty; no commits between stage_base and HEAD)
+
+## input: git status --porcelain (pre-existing paths noted, not this stage's writes)
+ M .specify/trigger/index.json                              (pre-existing dirty; predates stage_base)
+ ?? .specify/exec-quant/records/20261203T031927171260Z-*.json (analyze wrap-up record; predates this stage)
+ ?? .specify/feedback/20261203T031932Z-speckit-analyze.md     (analyze wrap-up; predates this stage)
+ ?? .specify/session/20261203T031922Z-run-determination-*.md  (analyze wrap-up; predates this stage)
+ ?? .specify/specs/120-pinning-methodology/test-evidence/analyze-report.md        (analyze stage product; predates this stage)
+ ?? .specify/specs/120-pinning-methodology/test-evidence/analyze-stage-status.jsonl (analyze E3 row; predates this stage)
+(end)
+
+## stage-owned changed_paths[] (writes of this stage; docs only — .md / .txt / .jsonl)
+.specify/specs/120-pinning-methodology/requirements.md
+.specify/specs/120-pinning-methodology/plan.md
+.specify/specs/120-pinning-methodology/research.md
+.specify/specs/120-pinning-methodology/data-model.md
+.specify/specs/120-pinning-methodology/contracts/owner-page.contract.md
+.specify/specs/120-pinning-methodology/contracts/layer-model.contract.md
+.specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md
+.specify/specs/120-pinning-methodology/contracts/boundaries.contract.md
+.specify/specs/120-pinning-methodology/contracts/distribution.contract.md
+.specify/specs/120-pinning-methodology/contracts/guards.contract.md
+.specify/specs/120-pinning-methodology/quickstart.md
+.specify/specs/120-pinning-methodology/feature-ref.md
+.specify/specs/120-pinning-methodology/tasks.md
+.specify/specs/120-pinning-methodology/test-evidence/repair1-requirements-validator.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair1-tasks-validator.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair1-decision-tensions.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair1-pre-analyze-requirements.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair1-pre-analyze-tasks.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair1-coverage.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair1-targeted-set.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair1-stage-status.jsonl
+.specify/features.md
+.specify/features/120-pinning-methodology.md
+(end)
+
+## executable-surface selection
+changed executable / test / fixture paths = 0 (every stage-owned path is Markdown, TXT or JSONL under the spec dir or the feature registry)
+branch (a): changed non-test paths vs existing test_*.py — no executable path changed, so no test selection is derivable; planned pinning test modules do not exist yet (verified: ls → No such file or directory)
+branch (b): feature short name 'pinning-methodology' in tests/contract + tests/integration — 0 files (modules are implementation outputs)
+→ selection = empty; docs-only stage → status=not-run-docs-only (no pytest run; no --full slot consumed)
