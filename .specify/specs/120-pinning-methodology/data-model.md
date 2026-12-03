@@ -151,13 +151,13 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-04 | pin forms closed at 4; admission criteria present; content-copy not admitted | closed-set guard | FR-004 |
 | V-05 | precedence text present（owner > pins; form rank; loser → pointer） | owner-page face assertion | FR-005 |
 | V-06 | emphasis definition + evidence pointer resolve; no duplication wording | face assertion + pointer resolver | FR-006 |
-| V-07 | anti-pattern list closed at AP-01…AP-05 with three parts | closed-set guard | FR-007 |
+| V-07 | anti-pattern list closed at AP-01…AP-05 with three parts; 「散文钉」 carried via the FR-007(5) definition reference（pointer form）with no second definition; AP-05 repair = L3 executable pin, at most a contract line + pointer（Pattern A / D） | closed-set guard | FR-007 |
 | V-08 | observability references 109 + the four gate paths; no new member of FR-019's closed member set（pointer; not re-enumerated） | face assertion + container audit | FR-008, FR-019 |
 | V-09 | 109 containment（baseline + exactly one line） | `test_pinning_distribution.py` + inverse sample | FR-009 |
 | V-10 | boundaries to XXII / XIV resolve; no restated tiers or duplicate forms | face assertion + pointer resolver | FR-010 |
 | V-11 | bilingual form + five disambiguations; glossary single entry | face assertion + glossary check | FR-011 |
-| V-12 | guidance branches present, each terminating in an action; no literal restatement | guidance guard | FR-012 |
-| V-13 | five patterns present with applicability + example + owner pointer; examples resolve; the owner page declares the five-name membership with a resolving pattern-file pointer | pattern guard + inverse sample（C-20 两半） | FR-013, FR-020 |
+| V-12 | guidance branches present, each terminating in an action; branch (a) carries the FR-007(5) definition reference and leaves at most a contract line + pointer in prose; no literal restatement | guidance guard | FR-012 |
+| V-13 | five patterns present with applicability + non-applicability + example + owner pointer; examples resolve; the owner page declares the five-name membership with a resolving pattern-file pointer | pattern guard + inverse sample（C-20 两半） | FR-013, FR-020 |
 | V-14 | ambient section exactly once on both sides; no closed-set restatement | distribution guard | FR-014 |
 | V-15 | four wiring pointers present and resolving; `SKILL.md` shape gate exit 0 | distribution guard | FR-015, FR-016 |
 | V-16 | framework map rows; mirrors byte-identical; no-mirror surfaces registered（C-33 / SC-004(d)）; fresh init carries docs + section | distribution + fresh-init guards | FR-017 |

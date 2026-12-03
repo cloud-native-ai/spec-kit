@@ -29,7 +29,7 @@
 | C-03 | FR-005 | `::test_disclosure_and_precedence_present` |
 | C-04 | FR-005 | `::test_precedence_no_voting_rule` |
 | C-05 | FR-006 | `::test_emphasis_definition_and_evidence_pointer` |
-| C-06 | FR-007, FR-020 | `::test_anti_pattern_closed_list`（AP-01…AP-05 五条、三段式、repair 指向 STR-003） |
+| C-06 | FR-007, FR-020 | `::test_anti_pattern_closed_list`（AP-01…AP-05 五条、三段式、repair 指向 STR-003；「散文钉」经 FR-007(5) 定义指针形态在场且不重复定义；AP-05 修复方向 = L3 可执行钉 + 至多契约行+指针（Pattern A / D、修复后不再是散文钉）） |
 | C-07 | FR-008 | `::test_observability_composition`（109 + 四门路径解析；无新评分措辞断言） |
 | C-08 | A-10, FR-018 | `::test_counting_unit_declared`; `::test_no_second_definition_scan`（含逆样本） |
 | C-09 | FR-011 | `::test_bilingual_and_disambiguation`（五项近邻；钉住层令牌与 109 层令牌分名）; `::test_glossary_single_entry`（含词条指针目标解析） |
@@ -40,6 +40,7 @@
 
 - C-01's declaration is a face-presence assertion over the owner file's opening block; the mirror half is covered by `sync-mirrors.py --check --only shared` plus a per-pair `cmp`.
 - C-02…C-07 are content assertions: each named face MUST be found by its heading or declared anchor; a mutation drill deletes or weakens one face in a `tmp_path` copy and asserts the corresponding assertion fails, then restores and asserts green（SC-001 变异腿）.
+- C-06's anti-pattern leg additionally asserts the repaired normative form at both loci: the 「散文钉」 definition reached by the FR-007(5) reference（an FR-007(5) reference carrying a short one-line definition gloss is the accepted contract-line pin form — user adjudication 2026-12-03T11:49Z; the clause MUST NOT carry a second definition）and AP-05's repair direction（L3 executable pin; at most a contract line + pointer in prose; Pattern A / D）. Deleting either element from the `tmp_path` copy turns this leg red; restoring turns it green.
 - C-08's counting-unit scan reads the three tables' header rows and key cells from the owner page at test time（it MUST NOT hard-code the key list or the header rows a second time）. Its inverse sample plants one duplicated key row under a copied declared header in a `tmp_path` scan root and asserts red; a companion inverse sample plants a same-named key cell under a different header row and asserts it is not counted.
 - C-09's glossary leg reads `.specify/glossary.md` through the glossary engine's row model（no substring match）and asserts exactly one `Pinning (钉住)` row, and asserts the row's target pointer resolves to the owner page at the time the owner page lands（FR-021's declared proposed forward-pointer exception: the resolution obligation starts when the page lands）.
 - C-11's check compares the current content of the frozen dated-records list（`test-evidence/dated-records.txt`）against its implementation-entry baseline and asserts an empty difference set.

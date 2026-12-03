@@ -18,7 +18,7 @@
 
 | 条款 | FR | 计划测试 |
 |------|-----|----------|
-| C-18 | FR-012 | `test_pinning_owner_page.py::test_guidance_decision_branches`（六分支在场且各终结于动作） |
+| C-18 | FR-012 | `test_pinning_owner_page.py::test_guidance_decision_branches`（六分支在场且各终结于动作；分支 (a) 的「散文钉」经 FR-007(5) 定义指针形态在场、机械可判者走 L3 且散文至多留契约行+指针） |
 | C-19 | FR-012 | `::test_guidance_no_literal_restatement`（复用计数单位；逆样本） |
 | C-20 | FR-013, FR-020 | `::test_pattern_set_five_patterns`（A–E；四要素齐备；恰五节断言兼作增删腿；owner 页成员半逐名断言） |
 | C-21 | FR-013, FR-021 | `test_pinning_distribution.py::test_all_new_pointers_resolve`（含死指针逆样本） |
@@ -26,7 +26,7 @@
 
 ## 守卫义务
 
-- C-18's branches are asserted by heading/anchor presence and by a terminal-action sentence per branch; a missing branch or a branch ending in description only turns the guard red.
+- C-18's branches are asserted by heading/anchor presence and by a terminal-action sentence per branch; branch (a)'s assertion additionally requires the 「散文钉」 FR-007(5) definition reference（pointer form; an FR-007(5) reference carrying a short one-line definition gloss is the accepted contract-line pin form — user adjudication 2026-12-03T11:49Z）and the L3 route that leaves at most a contract line + pointer in prose; a missing branch, a branch ending in description only, or a branch (a) lacking either element turns the guard red.
 - C-20's five patterns are asserted by section presence and by the four element labels per section（适用判据 / 不适用判据 / 本仓范例 / owner 指针）. The owner-page membership half is asserted by the five-name declaration and its resolving pattern-file pointer.
 - C-21's resolver extracts every repository-relative path + `§` anchor written in the two documents and asserts resolution; its inverse sample writes a dead pointer into a `tmp_path` copy and asserts red（SC-007）.
 - The fixture application from US2/US3（a high-risk ignored rule routed to a problem-time contract line; a fully mechanical rule routed to an L3 pin）is exercised in `quickstart.md` S-5 as an authoring walk-through, not as a machine assertion.
