@@ -1,4 +1,4 @@
-"""Positive/negative cases for scripts/check-readback-contract.py.
+"""Positive/negative cases for .specify/scripts/check-readback-contract.py.
 
 Per-engine native-readback.py files are supplied by the engine workers; this
 common probe owns only the interface. The tests therefore use mock
@@ -8,7 +8,7 @@ that accepts unknown flags and a mock that misstates the source hash, and
 (c) reports an unexecuted run as not_evaluated instead of a pass.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/tests/test_readback_contract.py -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/tests/test_readback_contract.py -q
 """
 
 from __future__ import annotations

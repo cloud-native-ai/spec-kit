@@ -10,7 +10,7 @@ geometry; broken semantics (unknown endpoint, duplicate id, counts mismatch) and
 overwrite attempts are refused.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/tests/test_scripts.py -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/tests/test_scripts.py -q
 """
 
 from __future__ import annotations

@@ -19,7 +19,7 @@ EPS = 1e-6
 MAX_GRID = 160000
 MAX_BYTES = 10000000
 SIDES = {"left": (-1, 0), "right": (1, 0), "top": (0, -1), "bottom": (0, 1)}
-DEFAULTS = {"clearance": 8, "edgeSpacing": 10, "bendPenalty": 30, "crossingPenalty": 120, "collinearPenalty": 5, "fontFamily": "Arial, Microsoft YaHei, sans-serif"}
+DEFAULTS = {"clearance": 8, "edgeSpacing": 10, "bendPenalty": 30, "crossingPenalty": 120, "collinearPenalty": 5, "maxDetourRatio": 2.0, "maxDetourExtra": 120, "fontFamily": "Arial, Microsoft YaHei, sans-serif"}
 
 
 class DiagramError(ValueError):
@@ -146,8 +146,9 @@ class Model:
             if key == "fontFamily":
                 require(bool(text(value)) and not any(c in value for c in ";=\n\r"), "invalid fontFamily")
             else:
-                number(value, True)
+                number(value, key != "maxDetourExtra")
         self.uncertain = data.get("uncertain", [])
+        self.detour_relaxations = []
         require(isinstance(self.uncertain, list), "uncertain must be a list")
         try:
             json.dumps(self.uncertain, ensure_ascii=False, allow_nan=False).encode("utf-8")
@@ -318,7 +319,7 @@ def route_warnings(routes, spacing):
     return {"metrics": metrics, "warnings": warnings}
 
 
-def shortest_path(start, finish, obstacles, occupied, model, initial_axis=0, final_axis=0, overlap_scale=1.0):
+def shortest_path(start, finish, obstacles, occupied, model, initial_axis=0, final_axis=0, overlap_scale=1.0, crossing_scale=1.0):
     gap = model.style["edgeSpacing"]
     xs, ys = {0, model.canvas[2], start[0], finish[0]}, {0, model.canvas[3], start[1], finish[1]}
     for _, rect in obstacles:
@@ -359,7 +360,7 @@ def shortest_path(start, finish, obstacles, occupied, model, initial_axis=0, fin
                     penalty = 0
                     for c, d in occupied:
                         crossing, collinear, near = interaction(a, b, c, d, gap)
-                        penalty += crossing * model.style["crossingPenalty"] + (collinear + near) * model.style["collinearPenalty"] * overlap_scale
+                        penalty += crossing * model.style["crossingPenalty"] * crossing_scale + (collinear + near) * model.style["collinearPenalty"] * overlap_scale
                     segment_cache[key] = distance(a, b) + penalty
             step = segment_cache[key]
             if step is None:
@@ -393,11 +394,22 @@ def route_relation(model, ident, ports, occupied, overlap_scale=1.0):
             require(not any(hits(ends[index], stub, rect) for name, rect in obstacles if name != terminal), "blocked terminal escape: " + ident)
             stubs.append(stub)
         anchors = [stubs[0]] + via + [stubs[1]]
-        route = [ends[0], stubs[0]]
-        for index, (start, finish) in enumerate(zip(anchors, anchors[1:])):
-            part = shortest_path(start, finish, obstacles, occupied, model, axis(route[-2], route[-1]) if len(route) > 1 else 0, axis(stubs[1], ends[1]) if index == len(anchors) - 2 else 0, overlap_scale)
-            route.extend(part[1:])
-        route.append(ends[1])
+        def build(crossing_scale=1.0):
+            candidate = [ends[0], stubs[0]]
+            for index, (start, finish) in enumerate(zip(anchors, anchors[1:])):
+                part = shortest_path(start, finish, obstacles, occupied, model, axis(candidate[-2], candidate[-1]) if len(candidate) > 1 else 0, axis(stubs[1], ends[1]) if index == len(anchors) - 2 else 0, overlap_scale, crossing_scale)
+                candidate.extend(part[1:])
+            candidate.append(ends[1])
+            return candidate
+        route = build()
+        direct = sum(distance(a, b) for a, b in zip([ends[0]] + via + [ends[1]], ([ends[0]] + via + [ends[1]])[1:]))
+        limit = model.style["maxDetourRatio"] * direct + model.style["maxDetourExtra"]
+        if sum(distance(a, b) for a, b in zip(route, route[1:])) > limit + EPS:
+            relaxed = build(crossing_scale=0.0)
+            require(sum(distance(a, b) for a, b in zip(relaxed, relaxed[1:])) <= limit + EPS, "excessive detour remains after crossing relaxation: " + ident)
+            route = relaxed
+            if ident not in model.detour_relaxations:
+                model.detour_relaxations.append(ident)
     errors = path_errors(model, row, route)
     require(not errors, "unsafe route " + ident + ": " + json.dumps(errors, ensure_ascii=False))
     return route
@@ -921,6 +933,7 @@ def compile_diagram(data):
         ports = model.ports()
         xml = xml_diagram(model, route_all(model, ports), ports)
         report = validate_diagram(data, xml)
+        report["routing_relaxations"] = list(model.detour_relaxations)
         return (xml if report["status"] == "pass" else None), report
     except (DiagramError, RecursionError) as exc:
         report["errors"].append(str(exc))

@@ -49,6 +49,9 @@ CARRY_KEYS = (
     "fidelity_intent",
     "layout_authorization",
     "layout_intent",
+    "layout_blueprint",
+    "encoding_plan",
+    "legend_plan",
     "auto_layout_intent",
     "style_intent",
     "weight_plan",
@@ -163,10 +166,10 @@ def build_sds(data, engine, policy, dropped):
             "generate_geometry": "engine"
             if policy == "optimize"
             else "caller (this handoff carries no geometry; supply a measured SDS before drawing)",
-            "required_artifacts": ["native-source", "real-export(svg|png)", "manifest(checked by scripts/check-manifest.py)"],
+            "required_artifacts": ["native-source", "real-export(svg|png)", "manifest(checked by .specify/scripts/check-manifest.py)"],
             "engine_entry": f"references/types/{engine}/{engine}.md",
             "quality_gate": "references/quality-gate.md",
-            "manifest_checker": "scripts/check-manifest.py",
+            "manifest_checker": ".specify/scripts/check-manifest.py",
         },
     }
     for key in CARRY_KEYS:
@@ -227,7 +230,7 @@ def main(argv=None):
                 engine: {
                     "sds": f"sds-{engine}.json",
                     "engine_entry": f"references/types/{engine}/{engine}.md",
-                    "required_artifacts": ["native-source", "real-export(svg|png)", "manifest(checked by scripts/check-manifest.py)"],
+                    "required_artifacts": ["native-source", "real-export(svg|png)", "manifest(checked by .specify/scripts/check-manifest.py)"],
                 }
                 for engine in engines
             },

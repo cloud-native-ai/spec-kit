@@ -11,7 +11,7 @@ label binding, legend-like extra text, unsupported SVG geometry, unsupported
 source constructs, overwrite refusal and unknown-flag rejection.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/references/types/mermaid/tests/ -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/references/types/mermaid/tests/ -q
 """
 
 from __future__ import annotations

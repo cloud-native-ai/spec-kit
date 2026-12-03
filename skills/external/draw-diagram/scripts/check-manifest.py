@@ -120,9 +120,34 @@ def check_schema(manifest, violations):
             fail(violations, "schema-missing", f"missing required field: {key}")
         elif not isinstance(manifest[key], kind):
             fail(violations, "schema-type", f"{key}: expected {kind.__name__}")
-    extra = sorted(set(manifest) - set(required))
+    extra = sorted(set(manifest) - set(required) - {"visual_encoding"})
     if extra:
         fail(violations, "schema-extra", f"unknown fields (closed set): {extra}")
+    if "visual_encoding" in manifest and not isinstance(manifest["visual_encoding"], dict):
+        fail(violations, "schema-type", "visual_encoding: expected dict")
+
+
+def check_visual_encoding(manifest, manifest_dir, violations):
+    v = manifest.get("visual_encoding")
+    if v is None:
+        return
+    allowed = {"legend_required", "legend_plan", "legend_svg", "semantic_color_count", "coverage"}
+    extra = sorted(set(v) - allowed)
+    if extra:
+        fail(violations, "schema-extra", f"visual_encoding: unknown fields {extra}")
+    count = v.get("semantic_color_count")
+    if not isinstance(count, int) or not 0 <= count <= 5:
+        fail(violations, "legend-colors", "visual_encoding.semantic_color_count must be an integer 0..5")
+    required = v.get("legend_required")
+    if not isinstance(required, bool):
+        fail(violations, "schema-type", "visual_encoding.legend_required must be boolean")
+    if required or (isinstance(count, int) and count > 0):
+        if v.get("coverage") != "complete":
+            fail(violations, "legend-coverage", "visual_encoding.coverage must be complete when legend is required")
+        for key in ("legend_plan", "legend_svg"):
+            path = relative_path(manifest_dir, v.get(key), f"visual_encoding.{key}", violations)
+            if path is not None and (not path.is_file() or path.stat().st_size == 0):
+                fail(violations, "legend-missing", f"visual_encoding.{key} file missing or empty")
 
 
 def check_runtime(manifest, violations):
@@ -382,6 +407,7 @@ def run(manifest_path):
     check_readback(manifest, violations)
     check_axes(manifest, usable, violations)
     check_crossings(manifest, manifest_dir, violations)
+    check_visual_encoding(manifest, manifest_dir, violations)
     check_user_evaluation(manifest, violations)
     native = "not_supported"
     if manifest.get("engine") == "drawio" and source_path is not None:

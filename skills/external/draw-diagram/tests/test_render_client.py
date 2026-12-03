@@ -1,4 +1,4 @@
-"""Positive/negative cases for scripts/render-client.py (safe render transport).
+"""Positive/negative cases for .specify/scripts/render-client.py (safe render transport).
 
 A local in-process HTTP server stands in for the render service; the client is
 exercised as a real subprocess. Positive cases cover GET/POST, verbatim body
@@ -8,7 +8,7 @@ content/magic/size failures and the timeout bound. No engine protocol is
 implemented here and no business fixture is used.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/tests/test_render_client.py -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/tests/test_render_client.py -q
 """
 
 from __future__ import annotations

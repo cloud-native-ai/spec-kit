@@ -6,7 +6,7 @@ Negative cases: retired wording must not come back; no engine may carry this
 case's instance statistics as generic limits.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/tests/test_contract_invariants.py -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/tests/test_contract_invariants.py -q
 """
 
 from __future__ import annotations
@@ -85,7 +85,7 @@ class ExecutableLayerInvariants(unittest.TestCase):
     def test_scripts_answer_help_and_version(self):
         for name in ("check-manifest.py", "handoff.py"):
             script = SCRIPTS / name
-            self.assertTrue(script.is_file(), f"missing executable: scripts/{name}")
+            self.assertTrue(script.is_file(), f"missing executable: .specify/scripts/{name}")
             for flag in ("--help", "--version"):
                 proc = subprocess.run(
                     [sys.executable, str(script), flag],

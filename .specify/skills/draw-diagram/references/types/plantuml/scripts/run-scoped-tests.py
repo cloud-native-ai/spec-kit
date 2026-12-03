@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """run-scoped-tests.py - capture complete evidence for one scoped test run.
 
-Runs the repository's canonical test entry (`scripts/bash/run-tests.sh`) with the
+Runs the repository's canonical test entry (`.specify/scripts/bash/run-tests.sh`) with the
 caller's explicit test paths, and writes one JSON evidence record containing the
 exact command, environment additions, exit code, wall-clock duration, and the
 complete stdout/stderr. It never invokes pytest directly, never deletes anything,
@@ -39,13 +39,13 @@ def find_repo_root(start: Path) -> Path:
         if current.parent == current:
             break
         current = current.parent
-    raise SystemExit("error: cannot locate repository root containing scripts/bash/run-tests.sh")
+    raise SystemExit("error: cannot locate repository root containing .specify/scripts/bash/run-tests.sh")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="run-scoped-tests.py",
-        description="Run scripts/bash/run-tests.sh for explicit test paths and capture one "
+        description="Run .specify/scripts/bash/run-tests.sh for explicit test paths and capture one "
                     "complete evidence record (command, stdout, stderr, exit code, duration).",
         epilog="Exit codes: 0 tests passed, 1 tests failed (evidence written), 2 usage/IO error.",
     )

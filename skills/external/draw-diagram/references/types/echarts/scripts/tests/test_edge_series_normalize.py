@@ -1,7 +1,7 @@
 """Positive/negative cases for references/types/echarts/scripts/normalize-edge-series.py.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/references/types/echarts/scripts/tests/ -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/references/types/echarts/scripts/tests/ -q
 """
 
 from __future__ import annotations

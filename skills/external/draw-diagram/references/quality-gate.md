@@ -22,6 +22,8 @@
 5. **交叉/共线可追踪**：量化并单列（数量 + 清单或报告路径 + 测量口径）；不可消除的交叉如实保留，**不得**靠删边、合并不同关系、加中转业务实体或事后手改 PNG 来消除。
 6. **限制显式**：无法验证或不可消除的项写入 `unresolved`；引擎条目「已知限制与返修判据」小节给出的限制必须被逐条回应（修复 / 保留并说明 / 标 N/A）。
 7. **构图检查**：顶层分区填满画布、同分区元素上网格且尺寸相近、颜色 ≤ 5 种且一色一义、虚线/图标只表达一个大类（owner：semantic-model.md § 构图与样式五则）；复刻类按源图保留，偏离须声明——不满足计 visual partial。
+8. **布局先于连线**：复杂架构图的 `layout_blueprint` 存在且区域顺序/槽位覆盖完整；连线几何在区域与成员布局之后生成。用 `scripts/check-visual-encoding.py check` 校验，失败不得进入视觉 pass。
+9. **图例覆盖**：`encoding_plan` 中每个颜色/线型/形状编码在 `legend_plan` 恰好一项；语义色 ≤5 且取固定 RGB 色板。原生图例或同 figure 的 `legend.svg` 必须在真实渲染中可见且未裁切；缺图例、图例与图不一致均计 visual partial。
 
 复用各引擎已有脚本作为回读/几何检查入口（如 drawio 的 `architecture.py validate`、echarts 的 `verify-deliverable.mjs`/`check-layout.mjs`、mermaid/plantuml 的 `measure-svg-layout.py`、d3js 的 `sds-realization.md` 校验三关）；脚本不具备的能力用该引擎条目声明的只读回读方式补足，不另建跨引擎框架。
 
@@ -33,7 +35,7 @@
 
 ## 执行记录与验收分离（run record）
 
-一次绘图运行至少留下五条互不替代的记录轴；任何一轴的完成/pass 都不得写成另一轴，`scripts/check-run-record.py` 机械校验这一封闭结构。
+一次绘图运行至少留下五条互不替代的记录轴；任何一轴的完成/pass 都不得写成另一轴，`.specify/scripts/check-run-record.py` 机械校验这一封闭结构。
 
 | 轴 | 记录什么（字段） | 不得代替 |
 |----|------------------|----------|
@@ -61,7 +63,7 @@ python3 references/types/<engine>/scripts/native-readback.py \
 - 退出码语义由引擎条目写死并遵守共同下限：`0` 仅当全部已评估项通过；硬差异必须非零；partial/unsupported/not_evaluated 不得记 pass；参数错误用 `2`（`check-readback-contract.py` 按 `2` 校验未知选项与缺参）。
 - 报告是单个自足 JSON，至少含 `engine`、`source{path,sha256}`、`actual`（实际抽取的 records）、`semantic{status,diff}`、`visual{checks,issues,limitations}`、`overall`、`unsupported`、`not_evaluated`。`actual` 必须来自原生文件/渲染产物，不得回填期望语义；`source.sha256` 必须等于实际文件哈希。
 - 解析器不支持的语法写 `unsupported/partial`，不得伪造成完整覆盖，也不得据此判图损坏；穿框、交叉、标签落点等几何量是该引擎的几何证据，不是输入断言。
-- 接口一致性用 `scripts/check-readback-contract.py` 验证（真实夹具由调用方提供）；无真实夹具时运行项记 `not_evaluated`，不算通过。
+- 接口一致性用 `.specify/scripts/check-readback-contract.py` 验证（真实夹具由调用方提供）；无真实夹具时运行项记 `not_evaluated`，不算通过。
 
 ## 共享渲染访问（render-client.py）
 
@@ -83,7 +85,7 @@ python3 "${SKILL_HOME}/scripts/render-client.py" \
 
 ## 结果 manifest（每次交付一份，随产物同盘）
 
-**格式：JSON**（`manifest.json`，字段封闭、值与类型由 `scripts/check-manifest.py` 机械校验）。文件名由调用方指定，不与既有产物同名；文件内路径一律相对 manifest 所在目录，**拒绝绝对路径与 `..`**。
+**格式：JSON**（`manifest.json`，字段封闭、值与类型由 `.specify/scripts/check-manifest.py` 机械校验）。文件名由调用方指定，不与既有产物同名；文件内路径一律相对 manifest 所在目录，**拒绝绝对路径与 `..`**。
 
 | 字段 | 类型 / 取值 | 含义 |
 |------|-------------|------|
@@ -100,6 +102,7 @@ python3 "${SKILL_HOME}/scripts/render-client.py" \
 | `hard_failures` | 字符串数组 | 硬失败清单（出现即不可被其它轴抵消） |
 | `unresolved` | 字符串数组 | 未解决项 |
 | `user_evaluation` | `not_available` 或 `provided:<摘要>` | 无评价=未评价；裸写「满意/通过」被拒绝 |
+| `visual_encoding`（有视觉编码时必填） | `{legend_required, legend_plan, legend_svg, semantic_color_count: 0..5, coverage: complete}` | 图例声明、可见 SVG 与覆盖证据；路径相对交付目录，文件须在盘 |
 
 **检查器强制的语义不变量**（不是风格建议）：
 

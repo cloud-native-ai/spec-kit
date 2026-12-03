@@ -1,4 +1,4 @@
-"""Positive/negative cases for scripts/check-run-record.py.
+"""Positive/negative cases for .specify/scripts/check-run-record.py.
 
 The checker exists so that transport completion, runtime identity, permission
 events, required steps and business results stay distinct. Positive cases show
@@ -9,7 +9,7 @@ code. The checker is exercised as a subprocess; no business content or user
 path is embedded.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/tests/test_run_record.py -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/tests/test_run_record.py -q
 """
 
 from __future__ import annotations
