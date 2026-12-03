@@ -209,7 +209,7 @@
 - **SC-001 Source**: 结构契约测试的退出码与断言输出（经 `scripts/bash/run-tests.sh` 运行）；变异演练的前后两次运行记录落 `test-evidence/`。
 - **SC-002 Source**: 守卫测试的扫描输出（按 owner 声明的计量单位）+ 种入/删除复制的前后运行记录，落 `test-evidence/`。
 - **SC-003 Source**: 指导页与模式集的结构断言结果、范例指针解析清单，落 `test-evidence/`。
-- **SC-004 Source**: 模板与 live 文件的逐字断言、`diff -rq` 或既有 mirror-parity 检查输出、fresh-init 夹具的运行记录，落 `test-evidence/`。
+- **SC-004 Source**: 模板与 live 文件的逐字断言、`diff -rq` 或既有 mirror-parity 检查输出、`test_pinning_distribution.py::test_framework_map_rows`（framework-map 三行登记 + 无镜像面登记腿）、fresh-init 夹具的运行记录，落 `test-evidence/`。
 - **SC-005 Source**: 互引指针解析断言；109 既有契约测试的运行结果（`scripts/bash/run-tests.sh` 的选定集，失败名相对实现入口基线零新增）。
 - **SC-006 Source**: 容器审计输出（成员集归 FR-019、机械判据与冻结清单归 C-41；本行不复述成员）与 `scan-confirmation-gates.py` 等既有扫描的相对基线读数；`skill-shape.py` 退出码；instructions 守卫结果。
 - **SC-007 Source**: 指针解析清单与死指针逆样本的前后运行记录，落 `test-evidence/`。
@@ -221,7 +221,7 @@
 |-----------|------------------|-------------|
 | `STR-001` | `shared/definitions/pinning-definitions.md` | FR-001, FR-009, FR-014, FR-015, FR-016, 守卫测试 |
 | `STR-002` | `shared/guidelines/pinning-guidelines.md` | FR-012, FR-014, FR-015, FR-016, 守卫测试 |
-| `STR-003` | `shared/patterns/` | FR-013, FR-014, FR-017, 守卫测试 |
+| `STR-003` | `shared/patterns/` | FR-013, FR-014, FR-017, FR-020, 守卫测试 |
 | `STR-004` | `## Pinning (钉住)` | FR-014, 守卫测试 |
 
 **Citation convention**: 下游制品以 `[[STR-NNN]]` 引用本表行；契约与测试 MUST 解析到本表，不得复制字面量。
