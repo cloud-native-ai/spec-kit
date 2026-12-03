@@ -6,10 +6,10 @@ feature: "120-pinning-methodology"
 tags: ["run-determination", "r20261202t111000z-120a-analyze5"]
 title: "run-determination /speckit.analyze r20261202T111000Z-120a-analyze5"
 created: "2026-12-03T09:05:35Z"
-summary: "/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluated elapsed=regressed artifact=not_evaluated satisfaction=not_evaluated"
+summary: "/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluated elapsed=regressed artifact=not_evaluated satisfaction=accepted"
 ---
 
-/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluated elapsed=regressed artifact=not_evaluated satisfaction=not_evaluated
+/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluated elapsed=regressed artifact=not_evaluated satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ summary: "/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluat
   "feature": "120-pinning-methodology",
   "feature_id": "120",
   "determined_at": "2026-12-03T09:05:35Z",
-  "settled_at": null,
+  "settled_at": "2026-12-03T11:42:26Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -87,9 +87,9 @@ summary: "/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluat
       "evidence_refs": []
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "unknown",
         "source": "undeclared"
@@ -162,18 +162,6 @@ summary: "/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluat
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -188,11 +176,6 @@ summary: "/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluat
       },
       {
         "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
