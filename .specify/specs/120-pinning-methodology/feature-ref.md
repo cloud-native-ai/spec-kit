@@ -53,16 +53,16 @@ Distribution to downstream projects rides the existing publish → install → `
 | FR-008 observability criterion | owner-page C-07 |
 | FR-009 109 division + one-line containment | boundaries C-23, C-24, C-25；guards C-42 |
 | FR-010 XXII/XIV boundaries | boundaries C-26, C-27 |
-| FR-011 bilingual + disambiguation + glossary | owner-page C-09；boundaries C-28 |
+| FR-011 bilingual + disambiguation + glossary | owner-page C-09；layer-model C-12；boundaries C-28 |
 | FR-012 guidance | owner-page C-10；guidance-patterns C-18, C-19 |
 | FR-013 pattern set | guidance-patterns C-20, C-21, C-22 |
 | FR-014 ambient section + guard literals | distribution C-29, C-30 |
 | FR-015 skills surfaces + shape gate | distribution C-31 |
 | FR-016 command templates + copies | distribution C-32 |
 | FR-017 framework map + mirrors + fresh init | distribution C-33, C-34 |
-| FR-018 guards with inverse samples | guards C-37…C-44；owner-page C-08 |
+| FR-018 guards with inverse samples | guards C-37, C-38, C-39, C-41, C-42, C-43, C-44；owner-page C-08（C-40 归 FR-021 行） |
 | FR-019 zero new machinery | owner-page C-10；distribution C-35, C-36；guards C-41 |
-| FR-020 closed sets growth rule | layer-model C-16, C-17；owner-page C-11 |
+| FR-020 closed sets growth rule | layer-model C-16, C-17；owner-page C-06, C-11；guidance-patterns C-20 |
 | FR-021 pointer resolvability | guidance-patterns C-21；guards C-40 |
 
 ## SC → evidence map
@@ -80,4 +80,4 @@ Distribution to downstream projects rides the existing publish → install → `
 
 ## Out of scope（unchanged）
 
-No new `/speckit.*` command, skill, store, collector, score, scanner or network face（FR-019）；no change to 109's reading semantics beyond the single pointer line；no `docs/` site content；dated records untouched.
+Zero new members of FR-019's closed member set（the enumeration is owned by FR-019）；no change to 109's reading semantics beyond the single pointer line；no `docs/` site content；dated records untouched.

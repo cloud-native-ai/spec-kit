@@ -106,7 +106,7 @@ Each pattern section in `shared/patterns/pinning-pattern.md` carries: `applicabi
 | adherence reading | `shared/definitions/prompt-adherence-definitions.md`（per-run / longitudinal readings owned by Feature 109） | absent readings are derived per the 109 owner's reading-status rules（path pointer only — `§ Observation state derivation(观察状态推导)`）, never success |
 | deterministic gates | `skills/external/improve-skills/scripts/skill-shape.py`, `skills/external/improve-skills/scripts/redline-check.py`, existing contract tests, `scripts/python/surface-interface-check.py` | a missing gate reading is not green |
 
-No new sensor, store, collector, composite score or ranking exists; 109's red lines hold unchanged（FR-008, FR-019）.
+No member of FR-019's closed member set is added（the enumeration is owned by FR-019 and is not restated here）; 109's red lines hold unchanged（FR-008, FR-019）.
 
 ## Relationships
 
@@ -133,7 +133,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 - **I-07** Emphasis is problem-time restatement of the concrete contract sentence; content duplication is an anti-pattern — FR-006.
 - **I-08** An executable pin implements the owner's criterion and is pinned by a test literal（legitimate duplicate #2）— FR-004, FR-018.
 - **I-09** The anti-pattern list is closed at AP-01…AP-05, each with symptom / cause / repair — FR-007, FR-020.
-- **I-10** Observability composes 109 readings + existing gates; absence follows the 109 owner's reading-status derivation（pointer only, never restated）; no new sensor/store/score — FR-008, FR-019.
+- **I-10** Observability composes 109 readings + existing gates; absence follows the 109 owner's reading-status derivation（pointer only, never restated）; no new member of FR-019's closed member set — FR-008, FR-019.
 - **I-11** No second functional definition: the counting unit is the owner-declared anchored forms; prose mentions and pointers do not count — FR-018, A-10.
 - **I-12** Every new pointer is repository-relative (+ `§` anchor) and resolves at landing; dead pointer = red — FR-021.
 - **I-13** Framework source and `.specify/` mirrors are byte-identical; the framework map registers the three new documents; fresh init carries them and the ambient section — FR-017.
@@ -164,4 +164,4 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-17 | counting-unit scan = 0 duplicates; inverse sample red | owner-page guard | FR-018（A-10） |
 | V-18 | container audit over the C-41 frozen lists covering FR-019's member set, allowed delta empty; inverse sample red | distribution guard | FR-018 |
 | V-19 | all new pointers resolve; dead-pointer inverse sample red | distribution guard | FR-021 |
-| V-20 | no new command/skill/store/scanner/network face | container audit | FR-019 |
+| V-20 | no new member of FR-019's closed member set | container audit | FR-019 |
