@@ -1,0 +1,102 @@
+# repair4 fix verification — 2026-12-03 (grep at the repaired loci; all paths repo-relative to the spec dir unless noted)
+
+## F-01 (HIGH) — EC3/FR-012 prose qualifier + L3 route; C-18/T014 aligned
+requirements.md:139:- **规则本身「位置免疫」**（判据：属于放置实测中不随位置变化的规则类别；类别与数值归 `skills/external/improve-skills/references/constraint-placement.md`，只按路径引用、不复述类别）：不以散文钉（散文钉只消耗预算而不改变行为）；可完全机械判定者改走 L3 可执行钉（限定词同 FR-007(5)，路由见 FR-012）。
+requirements.md:162:- **FR-012**: 框架 MUST 发布 authoring 指导页 `shared/guidelines/pinning-guidelines.md`（[[STR-002]]；+ 镜像），给出可执行行为指导：何时该钉（先有观测症状；无症状不钉；位置免疫的琐碎规则不以散文钉——限定词与 L3 路由见 Edge Cases 第 3 条）、在哪一层钉（按规则类型与消费时刻选层）、钉几次（单一 owner 语句 + 决策点重述的形态；不以数量代替形态）、如何验证未被忽略（引用 FR-008 的可观测判据）、如何与 L1 预算共存（细节下推 L2/L3 并留指针；形状门按 owner 裁决）、何时改判为脚本 / 结构约束（可完全机械判定的规则走 L3，Program-First）。指导页对语义与阈值 MUST 引用 owner，MUST NOT 复述闭集或字面量。
+tasks.md:223:- [ ] T014 [US2] [blockedBy: T013] Author the guidance page `shared/guidelines/pinning-guidelines.md` — six decision branches, each ending in an executable outcome：何时该钉（证据先于缺陷；无观测症状不钉；位置免疫的琐碎规则不以散文钉——可完全机械判定者走 L3）、在哪一层钉（按规则类型与消费时刻选层，层令牌经 owner 指针抵达）、钉几次（单一 owner 语句 + 决策点重述，不以数量代替形态）、如何验证不再被忽略（按指针到 owner 页的可观测判据）、如何与 L1 预算共存（细节下推 L2/L3 并留指针，以形状门 owner 收口）、何时改判为 L3 可执行钉（可完全机械判定的规则走 Program-First）；零闭集复述、零阈值字面量（FR-012; C-18, C-19）。
+11:- **C-18** (guidance decision branches): `shared/guidelines/pinning-guidelines.md` MUST carry six decision branches, each terminating in an executable outcome: (a) when to pin — evidence first, no observed symptom means no pin, position-immune trivial rules are not pinned in prose（fully mechanical ones route to the L3 executable pin of branch (f)）; (b) which layer — selected by rule type and consumption moment using the layer tokens by pointer; (c) how many times — a single owner statement plus decision-point restatement, never quantity stacking; (d) how to verify "no longer ignored" — by reference to the observability criterion; (e) how to co-exist with the L1 budget — push detail to L2/L3 and keep a pointer, closing with the shape gate owner; (f) when to switch to an L3 executable pin — fully mechanical rules go to Program-First. (FR-012)
+  (FR-007(5) prose qualifier pre-existing; US2-AS2 L3 route pre-existing)
+7
+
+## F-02 (HIGH) — pattern-set membership face in FR-001/SC-001/C-01/I-01/V-01/T010
+requirements.md:151:- **FR-001**: 框架 MUST 建立唯一 owner 页 `shared/definitions/pinning-definitions.md`（[[STR-001]]；框架源；安装副本为
+requirements.md:198:- **SC-001**: owner 页单一定义齐备：FR-001 列举的全部事实面（对象、层模型、钉形态、披露/优先级、强调边界、反模式、模式集成员、可观测判据、相邻边界、术语消歧、计量单位）均在
+data-model.md:127:- **I-01** The owner page declares every fact face it owns in its opening（object/definition, layer model, pin forms, discl
+contracts/owner-page.contract.md:11:- **C-01** (single owner and declaration): the pinning methodology MUST be defined exactly once, in `sha
+data-model.md:148:| V-01 | owner page exists; opening declares all eleven faces | `test_pinning_owner_page.py` face pres
+tasks.md:206:- [ ] T010 [US1] [blockedBy: T009] Author the owner page `shared/definitions/pinning-definitions.md` — open
+
+## E-11 (HIGH) — T010 authors the C-20 owner-page membership; guard leg asserts it
+206:- [ ] T010 [US1] [blockedBy: T009] Author the owner page `shared/definitions/pinning-definitions.md` — opening owner declaration naming all eleven owned faces；pinned object and definition（pin 永不充当首个定义；无 owner 先指定 owner）；closed pin-layer token set 7/4（每族带机制 owner 指针、零机制复述）；closed pin-form set 4（准入判据 + 形态次序 + 内容复制不可准入）；disclosure / precedence 语义（owner 语句高于一切钉；形态次序裁决；分歧层转指针；无按出现次数投票）；emphasis = 问题时刻契约句重述（证据仅按路径引用，不复述数值表）；AP-01…AP-05 三段式反模式（repair 指向模式集）；模式集成员声明（五个模式名称 + 指向模式文件的指针，C-20）；observability 合成（109 读数 + 四个既有门路径；缺席按 109 owner 的读取状态推导、只留路径指针、绝不复述四分法、绝不读成成功；零新增机制按 FR-019 指针、不局部枚举，判据按 C-07）；与 109 / XIV / XXII 的边界（仅指针）；双语概念 `Pinning（钉住）` 与五项消歧；增长规则；dated 记录不动；零阈值字面量；definition-vs-mention 计数单位（FR-001…FR-011, FR-020; C-01…C-17, C-20（成员声明半）, C-23, C-26…C-28）。
+209:- [ ] T013 [US1] [blockedBy: T012] Mutation drill for SC-001 and SC-002 — on a scratch copy delete or weaken one owner face at a time（at minimum：object/definition 句、层令牌表一行、钉形态准入判据、AP 条目、模式集成员声明、observability 合成）and run the corresponding owner-core legs to record the RED verdict；restore by exact reverse substitution（断言恢复后的字面量计数与 `git diff` 为空），re-run and record the GREEN verdict；also record the planted-duplicate inverse sample（SC-002）；both runs（command, output, exit status）into `test-evidence/sc001-sc002-mutation-drill.txt`（SC-001, SC-002）。
+tasks.md:118:| `contracts/guidance-patterns.contract.md` | C-20 | `test_pinning_owner_page.py::test_pattern_set_five_patterns`（A–E 四要素齐备；own
+contracts/guidance-patterns.contract.md:23:| C-20 | FR-013, FR-020 | `::test_pattern_set_five_patterns`（A–E；四要素齐备；恰五节断言兼作增删腿；owner 页成员半逐名断言）
+13:- **C-20** (pattern set): `shared/patterns/pinning-pattern.md` MUST carry exactly five pattern sections A–E — (A) L1 contract line + L2 anchor + L3 script; (
+30:- C-20's five patterns are asserted by section presence and by the four element labels per section（适用判据 / 不适用判据 / 本仓范例 / owner 指针）. The owner-page membership
+77:| FR-006 | T006, T010, T012 | FR-013 | T006, T017, T019 | FR-020 | T006, T010, T012, T017, T019 |
+
+## E-12 (HIGH) — no-mirror registration tests//test-evidence//notes/ (C-33 + feature-ref + plan + T007)
+contracts/distribution.contract.md:15:- **C-33** (framework map and mirrors): each new `shared/` document MUST have one row in `shared/defin
+contracts/distribution.contract.md:38:- C-33's mirror leg uses `sync-mirrors.py --check --only <pair>` and per-pair `cmp`; the criterion is 
+feature-ref.md:38:| `tests/`, `test-evidence/`, `notes/` | none — no mirror / no distribution duty（SC-004(d)） | not distributed; registered 
+feature-ref.md:75:| SC-004 distribution landed | final | ambient both sides, four wiring pointers, per-file mirror parity, fresh-init fixtur
+plan.md:175:| `tests/`, `test-evidence/`, `notes/` | none — no mirror / no distribution duty（SC-004(d)） | no mirror duty — registered as no-
+131:| `contracts/distribution.contract.md` | C-33 | `test_pinning_distribution.py::test_framework_map_rows`（三行登记 + 无镜像面登
+190:- [ ] T007 [P] Author the structural guard `tests/contract/test_pinning_distribution.py` with the 10 planned test fu
+
+## F-03 (HIGH) — C-25 cross-page anchor mode parsed from the 109 page; 109→pinning under C-08 full rule
+13:- **C-25** (no second evaluation surface): the pinning page MUST NOT define a second adherence score, signal catalog or blind-spot table; the 109 side MUST NOT restate pinning rules. 109's red line
+32:- C-25's second half re-runs 109's existing contract suites as a targeted selection; zero new failures is the criterion（baseline recorded at implementation entry）. The pinning→109 leg parses its an
+
+## F-04 (HIGH) — C-11 dated-record file set narrowed; freeze file named; T002 freeze row
+contracts/owner-page.contract.md:21:- **C-11** (dated records untouched): historical documents that already use 「钉住」 in another sense MUST NOT be rewritten; they remain dated recor
+contracts/owner-page.contract.md:45:- C-11's check compares the current content of the frozen dated-records list（`test-evidence/dated-records.txt`）against its implementation-entry 
+tasks.md:174:- [ ] T002 [P] [blockedBy: T001] Capture the pre-change side of every diff premise in `.specify/specs/120-pinning-methodology/notes/pre-change-measurements.md` — imple
+  tracked files with the literal at HEAD: 359
+  of which under the dated-record trees: 42
+
+## F-05 (MEDIUM) — T032 carries the --names-out + comm -13 comparison for the 109 suites
+35:- GATE-6: 分发与零新增机制 — check: `python3 .specify/scripts/python/sync-mirrors.py --check` 相对 T002 冻结基线无新增漂移，且 § Mirror Obligations 的每对被触达文件 `cmp` 相同；`python3 scr
+280:- [ ] T032 [US5] [blockedBy: T031] Run the US5 verification through the single entry (see § Environment Prerequisites) — the boundary and containment legs o
+290:- [ ] T033 [blockedBy: T029,T032] Re-run the touched existing guards through the single entry (see § Environment Prerequisites) — see `tests/contract/test_f
+
+## F-06 (MEDIUM) — layer-model header gains FR-011
+4:**FR 覆盖**: FR-003, FR-004, FR-005, FR-011, FR-020
+
+## F-07 (MEDIUM) — quickstart S-7 baseline path under the spec directory
+78:diff <(sed '/pinning-definitions\.md/d' shared/definitions/prompt-adherence-definitions.md) .specify/specs/120-pinning-methodology/test-evidence/prompt-adher
+
+## C-02 (MEDIUM) — C-16 detection domain declared (differently-headed mapping tables count)
+15:- **C-16** (growth rule): adding or removing a layer token or a pin form MUST be one owner-page revision plus a same-batch guard update; no second "rule → layer" mapping table or registry
+34:- C-16's no-second-map leg scans outside the owner page for mapping-shaped tables（differently-headed headers included — the detection domain is the mapping shape, not C-08's declared-head
+
+## A-13 (MEDIUM) — PA5 no longer partially re-enumerates FR-019 classes
+35:- **PA5 — Container-audit baseline frozen at implementation entry**: `test-evidence/container-baseline/` captures the frozen lists declared in `guards.contract.md` C-41 (one file each), covering FR
+53:| M-07 | `surface-interface-check.py --action inventory` | `surfaces=94 commands=33 skills=61 external=51 internal=43`; one `generated_at` line | Container-audit baseline excludes only `generated_a
+
+## G-06 (MEDIUM) — registry stage records for analyze3 / analyze4 (+ repair4)
+grep -c 'analyze3' ../../features.md -> 1
+grep -c 'analyze4' ../../features.md -> 1
+grep -c 'repair4'  ../../features.md -> 2 (stage record + Latest Review/Status row)
+detail Status Tracking new rows -> 3 (analyze3 / analyze4 / repair4)
+../../features/120-pinning-methodology.md:80:| 2026-12-03 | analyze3 | Planned | round 3 (full re-check) strictly read-only — ...
+
+## H-02 (MEDIUM) — sixth-sense exclusion recorded (A-06 + C-09)
+44:- **A-06 概念新颖性与术语消歧**：`Pinning（钉住）` 是本仓**新概念**——经检索，`shared/definitions/`、`shared/guidelines/`、`shared/patterns/` 无既有 owner 页（grep 证据见本阶段
+19:- **C-09** (bilingual form and disambiguation): the page MUST carry the bilingual concept form `Pinning（钉住）` and MUST disambiguate five n
+
+## A-12 (MEDIUM) — C-09 no longer restates the 109 layer-token member values
+  host-prompt|project-rules occurrences in live spec artifacts: 0
+19:- **C-09** (bilingual form and disambiguation): the page MUST carry the bilingual concept form `Pinning（钉住）` and MUST disambiguate five n
+
+## F-08 (LOW) — C-41 traceability row aligned to scripts/+skills/+src/
+28:| C-41 | FR-018, FR-019, SC-006 | `::test_container_audit_empty_delta`（七清单覆盖 FR-019 成员集：inventory 输出减 `generated_at`、scanner 路径、network 脚
+
+## G-07 (LOW) — canonical term 「提示遵从度评价」 in live titles + US5 (verbatim Input quote untouched)
+# Requirements Specification: Pinning Methodology — 钉住方法论（钉住 × 提示遵从度评价统一）
+# Implementation Plan: Pinning Methodology — 钉住方法论（钉住 × 提示遵从度评价统一）
+# Tasks: Pinning Methodology — 钉住方法论（钉住 × 提示遵从度评价统一）
+1:# Requirements Specification: Pinning Methodology — 钉住方法论（钉住 × 提示遵从度评价统一）
+17:把「钉住（Pinning）」从散落于既有 skill 实践中的隐性做法，显性化为一套正规、可判定的方法论，并与既有「提示遵从度评价」（Feature 109）统一于一个明确分工：**本方法论定义「怎么钉」，109 定义「怎么评价遵从度
+119:### User Story 5 - 与提示遵从度评价的边界两侧互引、互不重定义 (Priority: P2)
+123:**Why this priority**: 用户明确要求与「提示遵从度评价」（Feature 109）统一考虑；边界若不清，二者会互相漂移成第二真源，违反 XIV。
+  remaining 指令遵从度 outside the verbatim Input quote: 0
+
+## A-14 (LOW) — research R-08 seven-list definitions pointer-ized
+72:**Decision**: freeze at implementation entry, under `test-evidence/container-baseline/`, the seven frozen lists declared in `guards.contract.md` C-41（the lis
+
+## overflow LOW×4
+21:| 5. Surface wiring and registration | `contracts/distribution.contract.md` C-31, C-32（接线）；C-33, C-34（登记 / 镜像 / fresh-init） | `create-skills/SKILL.md`, `cons
+150:| 计划测试函数 | `grep -ohE 'test_[a-z_0-9]+' contracts/*.md \| sort -u` | owner-page 模块 29 个（含 guidance/pattern/boundary 腿）、distribution 模块 10 个、fresh-init 模块 2 
+57:| FR-012 guidance | owner-page C-10（阈值字面量禁令面，A-04）；guidance-patterns C-18, C-19 |
+176:- [ ] T004 [blockedBy: T002] Verify the frozen clause coverage baseline `.specify/specs/120-pinning-methodology/coverage-baseline.txt`（tasks 生成时冻结；本 lane 只核
