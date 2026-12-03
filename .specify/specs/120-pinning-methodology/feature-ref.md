@@ -60,7 +60,7 @@ Distribution to downstream projects rides the existing publish → install → `
 | FR-015 skills surfaces + shape gate | distribution C-31 |
 | FR-016 command templates + copies | distribution C-32 |
 | FR-017 framework map + mirrors + fresh init | distribution C-33, C-34 |
-| FR-018 guards with inverse samples | guards C-37, C-38, C-39, C-41, C-42, C-43, C-44；owner-page C-08（C-40 归 FR-021 行） |
+| FR-018 guards with inverse samples | guards C-37, C-38, C-39, C-40, C-41, C-42, C-43, C-44；owner-page C-08 |
 | FR-019 zero new machinery | owner-page C-10；distribution C-35, C-36；guards C-41 |
 | FR-020 closed sets growth rule | layer-model C-16, C-17；owner-page C-06, C-11；guidance-patterns C-20 |
 | FR-021 pointer resolvability | guidance-patterns C-21；guards C-40 |

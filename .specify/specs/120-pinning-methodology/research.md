@@ -75,7 +75,7 @@ Measured at plan time: `surfaces=94 commands=33 skills=61 external=51 internal=4
 
 ### R-09 — Definition-vs-mention measurement unit (A-10 / SC-002)
 
-**Decision**: the owner page declares the counting unit mechanically: the anchored key cells of its three closed-set tables — layer tokens, pin forms, anti-pattern ids (`AP-01`…`AP-05`) — plus the bilingual concept line `Pinning（钉住）`. The unit is bounded to the owner page's own declared table mode（`owner-page.contract.md` C-08）：the page declares each table's header row, and only cells inside a table whose header row exactly equals a declared header row count. The guard parses those keys and header rows **from the owner page itself**, then scans the framework source (`shared/`, `skills/`, `templates/`) for re-anchored copies of those keys outside the owner page, its `.specify` mirror, and dated records. Prose mentions and path pointers do not count. Inverse sample: plant one duplicated key row under a declared header in a tmp scan root → red; a same-named key cell under a different header is not counted.
+**Decision**: the owner page declares the counting unit mechanically, and the unit's table mode, key sets and matching rules are owned by `owner-page.contract.md` C-08 — this record does not re-enumerate them; the unit is deliberately narrower than FR-020's four closed sets（a copied pattern-set roster is guarded by C-20's owner-page membership leg, not by this scan）. The guard parses the keys and header rows **from the owner page itself**, then scans the framework source (`shared/`, `skills/`, `templates/`) for re-anchored copies of those keys outside the owner page, its `.specify` mirror, and dated records. Prose mentions and path pointers do not count. Inverse sample: plant one duplicated key row under a declared header in a tmp scan root → red; a same-named key cell under a different header is not counted.
 
 ### R-10 — Guard modules and fresh-init fixture（FR-017 / FR-018 / F-08）
 
@@ -83,7 +83,7 @@ Measured at plan time: `surfaces=94 commands=33 skills=61 external=51 internal=4
 
 | Module | Covers |
 |---|---|
-| `tests/contract/test_pinning_owner_page.py` | owner-page self-declaration, closed sets (7 tokens / 4 forms / 5 anti-patterns), emphasis + observability + boundaries presence, measurement-unit scan with mutation legs |
+| `tests/contract/test_pinning_owner_page.py` | owner-page self-declaration over FR-001 / SC-001's eleven-face roster, the closed sets of FR-020（members owned by the owner page / C-12 / C-14 / C-06 / C-20; not re-enumerated here）, emphasis + observability + boundaries presence, measurement-unit scan（unit owned by C-08）with mutation legs |
 | `tests/contract/test_pinning_distribution.py` | ambient section both sides, four wiring pointers, pointer resolver with dead-pointer inverse sample, 109 containment, per-file mirror parity, command-copy check, container audit |
 | `tests/integration/test_pinning_fresh_init.py` | fresh `copy_local_templates` install carries the three docs byte-identically; generator run produces the live ambient section — precedent `tests/integration/test_context_management_init.py` (`run_generate_instructions` from `tests/script_api.py`) |
 

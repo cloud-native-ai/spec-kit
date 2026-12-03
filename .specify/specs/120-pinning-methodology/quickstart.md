@@ -44,7 +44,7 @@ Premises measured here: the live file is generated, the template/live pair diffe
 python3 scripts/python/surface-interface-check.py --action inventory | head -4
 ```
 
-Expected / observed（M-07 / EP-007）: `mode: framework-source`, `roots: …`, `generated_at: <timestamp>`, and a `coverage:` line reading `surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0 …`. The container audit compares the inventory output **excluding the volatile `generated_at:` line**（all other lines, member rows and `coverage:` included）；C-41 declares the remaining frozen lists（one file each under `test-evidence/container-baseline/`），covering FR-019's member set — including the `tests/`-exterior executable path set and the runtime-directory list. A classification-only change is therefore counted identically under every reading.
+Expected / observed（M-07 / EP-007）: `mode: framework-source`, `roots: …`, `generated_at: <timestamp>`, and a `coverage:` line reading `surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0 …`. The container audit compares the inventory output **excluding the volatile `generated_at:` line**（all other lines, member rows and `coverage:` included）；C-41 declares the remaining frozen lists（one file each under `test-evidence/container-baseline/`），covering FR-019's member set — including the three-tree executable path set（`scripts/` + `skills/` + `src/` per C-41 list (5)）and the runtime-directory list. A classification-only change is therefore counted identically under every reading.
 
 ## S-4 — The plan-stage gates read clean (executed)
 
@@ -60,7 +60,7 @@ Premises measured here: the plan's fidelity to its own gates; the advisory set i
 
 ## S-5 — An author walks a rule through the guidance (disclaimed; pinned by the guidance/pattern guards)
 
-Scenario: a high-risk rule keeps being ignored at a difficult decision point; the author applies `shared/guidelines/pinning-guidelines.md` C-18's branches and must land on **a problem-time restatement of the concrete contract sentence plus an owner pointer**（not a generalized reminder, not copies）. A second fixture: a fully mechanical rule（enumeration/format/count）routes to **an L3 executable pin**, leaving one contract line and a pointer in prose.
+Scenario: a high-risk rule keeps being ignored at a difficult decision point; the author applies `shared/guidelines/pinning-guidelines.md` C-18's branches and must land on **a problem-time restatement of the concrete contract sentence plus an owner pointer**（not a generalized reminder, not copies）. A second fixture: a fully mechanical rule（enumeration/format/count）routes to **an L3 executable pin**, leaving one contract line and a pointer in prose — a contract line is an admissible FR-004 pin form, not the 「散文钉」 FR-007(5) defines（prose as the sole pin）.
 
 State: **disclaimed** — the guidance page is an implementation output. Pinned by `contracts/guidance-patterns.contract.md` C-18/C-19/C-20 and the planned guard `tests/contract/test_pinning_owner_page.py::test_guidance_decision_branches` / `::test_pattern_set_five_patterns`. Premises: the six branches and five patterns will exist at the declared paths after implementation; the fixture walk-through is a narrative test（US2/US3 独立测试的夹具应用），not a CLI run.
 

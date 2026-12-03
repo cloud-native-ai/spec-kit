@@ -81,7 +81,7 @@ A composition of placements over one rule: the rule's single `owner-statement` P
 | AP-02 | Emphasis-as-bloat（强调即膨胀） | repeated blocks push the L1 body past budget | repetition adds tokens without decision-point proximity | Pattern B / D |
 | AP-03 | Generic reminder（泛化提醒） | a pointer-only reminder with no concrete sentence at the decision point | generalized reminders are measured as no-ops | Pattern C |
 | AP-04 | Pin without owner（无 owner 的钉） | a pin is the rule's first/only definition | later readers cannot tell which copy is current | designate the owner first（one-source-of-truth first act）; then place via `shared/patterns/pinning-pattern.md` Pattern B（pointer-form placement over the owner statement） |
-| AP-05 | Pinning a position-immune or fully mechanical rule in prose | trivial format/word/enum rules pinned as prose | position-immune by rule class（the measured classes live in `skills/external/improve-skills/references/constraint-placement.md`, reached by path only）; prose adds budget without behavior change | switch to an L3 executable pin（Program-First）; Pattern A / D |
+| AP-05 | Pinning a position-immune or fully mechanical rule in prose（「散文钉」 = prose as the sole pin — no concrete contract line, no owner pointer; definition once in FR-007(5)；contract-line / pointer are admissible FR-004 forms and are not prose pins） | trivial format/word/enum rules pinned as prose | position-immune by rule class（the measured classes live in `skills/external/improve-skills/references/constraint-placement.md`, reached by path only）; prose adds budget without behavior change | switch to an L3 executable pin（Program-First）, leaving at most a contract line + pointer in prose（Pattern A / D — the repaired state is not a prose pin） |
 
 **Closed-set rule**: additions/deletions are one owner-page revision + same-batch guard update（FR-020）; each entry always carries the three-part form（symptom / cause / repair）.
 
@@ -136,7 +136,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 - **I-10** Observability composes 109 readings + existing gates; absence follows the 109 owner's reading-status derivation（pointer only, never restated）; no new member of FR-019's closed member set — FR-008, FR-019.
 - **I-11** No second functional definition: the counting unit is the owner-declared anchored forms; prose mentions and pointers do not count — FR-018, A-10.
 - **I-12** Every new pointer is repository-relative (+ `§` anchor) and resolves at landing; dead pointer = red — FR-021.
-- **I-13** Framework source and `.specify/` mirrors are byte-identical; the framework map registers the three new documents; fresh init carries them and the ambient section — FR-017.
+- **I-13** Framework source and `.specify/` mirrors are byte-identical; the framework map registers the three new documents; the no-mirror surfaces（`tests/` / `test-evidence/` / `notes/`）are registered as no-mirror / non-distributed duties（SC-004(d)；`distribution.contract.md` C-33）; fresh init carries them and the ambient section — FR-017.
 - **I-14** Zero new machinery over FR-019's closed nine-member set（the member enumeration lives only in FR-019; this line MUST NOT re-enumerate）; container audit allowed delta = empty over the frozen lists of `guards.contract.md` C-41 — FR-018, FR-019.
 - **I-15** Feature 109 receives exactly one added pointer line; the rest of its owner page is byte-identical to the implementation-entry baseline — FR-009.
 - **I-16** The glossary carries one `Pinning (钉住)` entry pointing at the owner; the five disambiguations keep distinct meanings — FR-011.
@@ -160,7 +160,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-13 | five patterns present with applicability + example + owner pointer; examples resolve; the owner page declares the five-name membership with a resolving pattern-file pointer | pattern guard + inverse sample（C-20 两半） | FR-013, FR-020 |
 | V-14 | ambient section exactly once on both sides; no closed-set restatement | distribution guard | FR-014 |
 | V-15 | four wiring pointers present and resolving; `SKILL.md` shape gate exit 0 | distribution guard | FR-015, FR-016 |
-| V-16 | framework map rows; mirrors byte-identical; fresh init carries docs + section | distribution + fresh-init guards | FR-017 |
+| V-16 | framework map rows; mirrors byte-identical; no-mirror surfaces registered（C-33 / SC-004(d)）; fresh init carries docs + section | distribution + fresh-init guards | FR-017 |
 | V-17 | counting-unit scan under C-08's table mode（declared header rows + key cells）= 0 re-anchored duplicates; inverse sample red | owner-page guard | FR-018（A-10） |
 | V-18 | container audit over the C-41 frozen lists covering FR-019's member set, allowed delta empty; inverse sample red | distribution guard | FR-018 |
 | V-19 | all new pointers resolve; dead-pointer inverse sample red | distribution guard | FR-021 |
