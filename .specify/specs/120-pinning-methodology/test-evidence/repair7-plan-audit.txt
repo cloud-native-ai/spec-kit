@@ -1,0 +1,57 @@
+{
+  "base": "e3377209004fe98c7309abf606013a103d7c9928",
+  "head": "bb6fd624e55085922fcceb4ffe3b82f46b55c5e5",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/120-pinning-methodology/contracts/guards.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+    ".specify/specs/120-pinning-methodology/data-model.md",
+    ".specify/specs/120-pinning-methodology/plan.md",
+    ".specify/specs/120-pinning-methodology/research.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: contracts/owner-page.contract.md — C-08 计量单位按 user adjudication #3 (B-01 (ii)) 收窄：删除双语概念行 `Pinning（钉住）` 项、只数三个闭集表的锚定键单元并显式声明概念行为命名声明不计；C-08 守卫义务同步声明概念行不扫描（两读法歧义的缺陷修复，口径即裁定原文；无 scope / FR / SC 变化）；分类=minor",
+    "PLAN-EDIT: contracts/guards.contract.md — C-39 守卫面同步：扫描仅覆盖三个闭集表、双语概念行作为命名声明不计数（对齐 C-08 裁定口径；缺陷修复）；分类=minor",
+    "PLAN-EDIT: data-model.md — V-17 同步：计量单位扫描限三闭集表、概念行不计数（对齐 C-08）；分类=minor",
+    "PLAN-EDIT: research.md — R-09 / R-10 同步：计量单位限三闭集表、概念行为命名声明不计数（对齐 C-08 裁定口径）；分类=minor",
+    "PLAN-EDIT: plan.md — PA6 补一句排除口径（三闭集表、概念行不计数；对齐 C-08）；Summary 仅指针提及计数单位（A-10 / C-08）、无组成陈述，核对无漂移不改写；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/guards.contract.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/data-model.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/plan.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/research.md",
+      "added": 2,
+      "deleted": 2
+    }
+  ]
+}
