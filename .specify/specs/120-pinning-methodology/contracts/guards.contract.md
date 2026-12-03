@@ -25,7 +25,7 @@
 | C-38 | FR-018, SC-001…SC-007 | 各模块的 `INVERSE_SAMPLES` 参数化腿 |
 | C-39 | FR-018, SC-002 | `test_pinning_owner_page.py::test_no_second_definition_scan`（+ 种入逆样本） |
 | C-40 | FR-021, SC-007 | `test_pinning_distribution.py::test_all_new_pointers_resolve`（+ 死指针逆样本） |
-| C-41 | FR-018, FR-019, SC-006 | `::test_container_audit_empty_delta`（七清单覆盖 FR-019 成员集：inventory 输出减 `generated_at`、scanner 路径、network 脚本、store 名、`tests/` 外可执行文件集、运行时目录、门禁 finding 输出；+ 虚构成员逆样本） |
+| C-41 | FR-018, FR-019, SC-006 | `::test_container_audit_empty_delta`（七清单覆盖 FR-019 成员集：inventory 输出减 `generated_at`、scanner 路径、network 脚本、store 名、`scripts/`+`skills/`+`src/` 可执行文件集、运行时目录、门禁 finding 输出；+ 虚构成员逆样本） |
 | C-42 | FR-009, FR-018, SC-005 | `::test_prompt_adherence_containment`（+ 第二行逆样本） |
 | C-43 | FR-018, SC-004, SC-006 | 定向集运行记录（stage-status E3 行）；`skill-shape.py` 退出码；既有守卫零新失败 |
 | C-44 | FR-018 | 证据中的 command 列恒为 `bash scripts/bash/run-tests.sh …` |

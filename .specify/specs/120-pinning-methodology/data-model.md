@@ -124,7 +124,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 
 ## Invariants
 
-- **I-01** The owner page declares every fact face it owns in its opening（object/definition, layer model, pin forms, disclosure/priority, emphasis, anti-patterns, observability, boundaries, disambiguation, counting unit）— FR-001.
+- **I-01** The owner page declares every fact face it owns in its opening（object/definition, layer model, pin forms, disclosure/priority, emphasis, anti-patterns, pattern-set membership, observability, boundaries, disambiguation, counting unit）— FR-001, FR-020.
 - **I-02** A pin requires a pre-existing owner statement; a pin MUST NOT be a rule's first definition（AP-04）— FR-002, FR-007.
 - **I-03** The layer-token set is closed at 7 tokens / 4 families; growth is one owner revision + same-batch guard update — FR-003, FR-020.
 - **I-04** The pin-form set is closed at 4 admissible forms; content-form restatement is never admissible — FR-004, FR-020.
@@ -145,7 +145,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 
 | Rule | Assertion | Guard (planned) | FR |
 |------|-----------|-----------------|----|
-| V-01 | owner page exists; opening declares all ten faces | `test_pinning_owner_page.py` face presence + mutation legs | FR-001 |
+| V-01 | owner page exists; opening declares all eleven faces | `test_pinning_owner_page.py` face presence + mutation legs | FR-001 |
 | V-02 | pin-before-owner prohibited（rule text or guard assertion） | owner-page face + test clause | FR-002, FR-007 |
 | V-03 | layer tokens closed at 7/4; each family points at its mechanism owner; paths resolve | closed-set guard | FR-003, FR-020 |
 | V-04 | pin forms closed at 4; admission criteria present; content-copy not admitted | closed-set guard | FR-004 |
@@ -157,7 +157,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-10 | boundaries to XXII / XIV resolve; no restated tiers or duplicate forms | face assertion + pointer resolver | FR-010 |
 | V-11 | bilingual form + five disambiguations; glossary single entry | face assertion + glossary check | FR-011 |
 | V-12 | guidance branches present, each terminating in an action; no literal restatement | guidance guard | FR-012 |
-| V-13 | five patterns present with applicability + example + owner pointer; examples resolve | pattern guard + inverse sample | FR-013 |
+| V-13 | five patterns present with applicability + example + owner pointer; examples resolve; the owner page declares the five-name membership with a resolving pattern-file pointer | pattern guard + inverse sample（C-20 两半） | FR-013, FR-020 |
 | V-14 | ambient section exactly once on both sides; no closed-set restatement | distribution guard | FR-014 |
 | V-15 | four wiring pointers present and resolving; `SKILL.md` shape gate exit 0 | distribution guard | FR-015, FR-016 |
 | V-16 | framework map rows; mirrors byte-identical; fresh init carries docs + section | distribution + fresh-init guards | FR-017 |

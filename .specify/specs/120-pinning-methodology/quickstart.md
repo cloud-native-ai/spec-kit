@@ -75,7 +75,7 @@ State: **disclaimed** — the three modules are implementation outputs. Pinned b
 ## S-7 — The Feature 109 containment diff is exactly one line (disclaimed; implementation-time)
 
 ```bash
-diff <(sed '/pinning-definitions\.md/d' shared/definitions/prompt-adherence-definitions.md) test-evidence/prompt-adherence-baseline.txt
+diff <(sed '/pinning-definitions\.md/d' shared/definitions/prompt-adherence-definitions.md) .specify/specs/120-pinning-methodology/test-evidence/prompt-adherence-baseline.txt
 ```
 
 State: **disclaimed** — the pointer line and the frozen baseline are implementation outputs. Pinned by `contracts/boundaries.contract.md` C-24 and `test_pinning_distribution.py::test_prompt_adherence_containment`. Premises: the baseline is captured from the implementation-entry commit before any edit；the allowed line is the file's only line containing the path segment `pinning-definitions.md`（a path pointer to `shared/definitions/pinning-definitions.md` placed at the end of `## Entry(入口)`）；deleting that unique line from the current file reproduces the baseline byte-for-byte.

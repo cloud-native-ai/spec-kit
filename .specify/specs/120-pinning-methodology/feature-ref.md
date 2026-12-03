@@ -18,7 +18,7 @@
 | 2. Guidance | `contracts/guidance-patterns.contract.md` C-18/C-19 | `shared/guidelines/pinning-guidelines.md`（+ mirror） |
 | 3. Pattern set A–E | `contracts/guidance-patterns.contract.md` C-20…C-22 | `shared/patterns/pinning-pattern.md`（+ mirror） |
 | 4. Ambient section | `contracts/distribution.contract.md` C-29/C-30 | `templates/instructions-template.md` + generated `.specify/instructions.md` |
-| 5. Surface wiring | `contracts/distribution.contract.md` C-31…C-34 | `create-skills/SKILL.md`, `constraint-placement.md`, `commands/skills.md`, `commands/instructions.md` + per-tool copies |
+| 5. Surface wiring and registration | `contracts/distribution.contract.md` C-31, C-32（接线）；C-33, C-34（登记 / 镜像 / fresh-init） | `create-skills/SKILL.md`, `constraint-placement.md`, `commands/skills.md`, `commands/instructions.md` + per-tool copies |
 | 6. Boundary and guards | `contracts/boundaries.contract.md` + `contracts/guards.contract.md` | exactly one line in the 109 owner page; three new test modules |
 
 ## Delivery surfaces and mirror map
@@ -35,7 +35,7 @@
 | `skills/external/create-skills/SKILL.md` | `.specify/skills/create-skills/SKILL.md` | `sync-mirrors.py`（pair `skills/external`） |
 | `skills/external/improve-skills/references/constraint-placement.md` | `.specify/skills/improve-skills/references/constraint-placement.md` | same |
 | `templates/commands/skills.md`, `templates/commands/instructions.md` | per-tool copies（`.claude/commands/`, `.qoder/commands/`, `.github/prompts/`, `.opencode/command/`, …） | `regen-command-copies.py`（no `.specify/templates/commands/` mirror — retired） |
-| `tests/contract/*`, `tests/integration/*` | none | not distributed |
+| `tests/`, `test-evidence/`, `notes/` | none — no mirror / no distribution duty（SC-004(d)） | not distributed; registered as no-mirror surfaces |
 
 Distribution to downstream projects rides the existing publish → install → `specify init` / refresh flow（A-07 / FR-017）；the fresh-init fixture is `tests/integration/test_pinning_fresh_init.py`.
 
@@ -54,7 +54,7 @@ Distribution to downstream projects rides the existing publish → install → `
 | FR-009 109 division + one-line containment | boundaries C-23, C-24, C-25；guards C-42 |
 | FR-010 XXII/XIV boundaries | boundaries C-26, C-27 |
 | FR-011 bilingual + disambiguation + glossary | owner-page C-09；layer-model C-12；boundaries C-28 |
-| FR-012 guidance | owner-page C-10；guidance-patterns C-18, C-19 |
+| FR-012 guidance | owner-page C-10（阈值字面量禁令面，A-04）；guidance-patterns C-18, C-19 |
 | FR-013 pattern set | guidance-patterns C-20, C-21, C-22 |
 | FR-014 ambient section + guard literals | distribution C-29, C-30 |
 | FR-015 skills surfaces + shape gate | distribution C-31 |
@@ -72,7 +72,7 @@ Distribution to downstream projects rides the existing publish → install → `
 | SC-001 owner page single definition with mutation legs | final | `test_pinning_owner_page.py` per-face assertions + mutation drills, recorded in `test-evidence/`（SC-001 Source） |
 | SC-002 no second functional definition + inverse sample | final | counting-unit scan（C-08/C-39）+ planted-duplicate inverse sample |
 | SC-003 guidance + patterns usable | final | C-18…C-22 assertions + example pointer resolution |
-| SC-004 distribution landed | final | ambient both sides, four wiring pointers, per-file mirror parity, fresh-init fixture（C-29…C-34） |
+| SC-004 distribution landed | final | ambient both sides, four wiring pointers, per-file mirror parity, fresh-init fixture, no-mirror registrations（C-29…C-34；C-33 含 (d) 三面登记） |
 | SC-005 boundary mutual reference | supporting | 109 containment guard（C-24/C-42）+ 109's existing suites with zero new failures against the implementation-entry failed-name baseline（C-43 criterion） |
 | SC-006 zero new machinery | supporting | container audit covering FR-019's member set（C-41 frozen lists, empty allowed delta）+ shape gate + instructions guards |
 | SC-007 pointers resolvable | supporting | C-40 resolver + dead-pointer inverse sample |
