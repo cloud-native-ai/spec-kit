@@ -9,13 +9,13 @@ This file resolves the plan-stage unknowns and records the measurements they res
 
 ### R-01 — Layer model: compose four mechanism families into one closed token set（FR-003 / A-03）
 
-**Decision**: the owner page declares a closed **pin-layer token set（钉住层令牌）** of **7 tokens in 4 families**, each family carrying a path-only pointer to its mechanism owner. The name is qualified because prompt adherence already owns a different layer-token value domain（`host-prompt` / `project-rules`，owner `shared/declarations/facts/prompt-adherence-layers.yaml`）; the owner page's disambiguation section keeps the two sets distinct（new fifth sense; see `owner-page.contract.md` C-09）:
+**Decision**: the owner page declares a closed **pin-layer token set（钉住层令牌）** of **7 tokens in 4 families**, each family carrying a path-only pointer to its mechanism owner. The name is qualified because prompt adherence already owns a different layer-token value domain（owner `shared/declarations/facts/prompt-adherence-layers.yaml`；成员值域不复述）; the qualification and the fifth disambiguation are defined once in `owner-page.contract.md` C-09（boundary side: `boundaries.contract.md` C-28）:
 
 | Family | Tokens | Mechanism owner (referenced, never restated) |
 |---|---|---|
 | skill disclosure ladder | `skill-l0` (frontmatter description), `skill-l1` (`SKILL.md` body), `skill-l2` (`references/`), `skill-l3` (`scripts/`) | `skills/external/improve-skills/references/skill-slimming-principles.md`（L0–L3 阶梯）；预算与形状门 `skills/external/improve-skills/scripts/skill-shape.py` |
 | project instructions ambient | `instructions-ambient` | `shared/workflow/symlink-model.md` + `skills/internal/manage-instructions/` |
-| concept owner page | `owner-page` | the definitions / guidelines / patterns documents themselves（owner 即事实本身） |
+| concept owner page | `owner-page` | `shared/definitions/` + `shared/guidelines/` + `shared/patterns/`（the definitions / guidelines / patterns documents themselves；树路径可解析） |
 | command template body | `command-template` | `templates/commands/` + `scripts/python/regen-command-copies.py` |
 
 **Rationale**: the requirement forbids inventing a ladder (A-03) and each family already has a mechanism owner that this page must not restate. A closed token set makes the layer face guard-assertable while leaving every mechanism rule at its existing owner.
@@ -26,7 +26,7 @@ This file resolves the plan-stage unknowns and records the measurements they res
 
 **Decision**: closed set of **4 forms**: `pointer`（path (+ `§` anchor); carries no normativity）、`contract-line`（one concrete normative sentence + owner path; the acting reader still must open the owner）、`executable-pin`（a deterministic check implementing the owner's criterion, the criterion pinned by a test literal — legitimate duplicate #2）、`regenerated-copy`（mirror / per-tool copy; never hand-edited; drift-checked）。**Content-form restatement (owner tables, thresholds, enumerations) is not admissible.**
 
-Precedence: the owner statement outranks every pin; among pins the FR-004 form order decides (`contract-line` > `executable-pin` > `regenerated-copy`; `pointer` carries no normativity and never wins); a disagreement converts the losing layer into a pointer (XIV repair direction).
+Precedence: the owner statement outranks every pin; among pins the form order the owner page MUST declare decides（FR-005；`layer-model.contract.md` C-15）(`contract-line` > `executable-pin` > `regenerated-copy`; `pointer` carries no normativity and never wins); a disagreement converts the losing layer into a pointer (XIV repair direction).
 
 **Rationale**: the four forms are exactly those the requirement enumerates; the priority rule is the requirement's own FR-005 wording「钉之间按 owner 页声明的形态次序判定」. Fixing tokens now makes the closed-set guard possible.
 
@@ -46,7 +46,7 @@ Precedence: the owner statement outranks every pin; among pins the FR-004 form o
 | B — cross-layer pointer-form repetition, single source | `shared/guidelines/one-source-of-truth.md` → `templates/instructions-template.md` `## One Source Of Truth`(L59) → `tests/contract/test_one_source_of_truth.py` |
 | C — problem-time pointer | `shared/definitions/re-anchoring-definitions.md` → `templates/instructions-template.md` `## Re-Anchoring (不忘初心 · 温故而知新)`(L112) → `tests/contract/test_reanchoring_contract.py` |
 | D — contract-inline vs descendable-content decision | `skills/external/improve-skills/references/pushdown-optimization.md` `## The ladder — one question per content chunk`(L24) / `## Pass 1 — L1 → L2 (the push)`(L48) |
-| E — anti-patterns and repairs | `skills/external/improve-skills/references/constraint-placement.md` `## Fix ladder (apply in order, minimally)`(L32) + this feature's own dogfooding triad (SC-008) |
+| E — anti-patterns and repairs | `skills/external/improve-skills/references/constraint-placement.md` `## Fix ladder (apply in order, minimally)`(L32) + this feature's own four-surface dogfooding (SC-008) |
 
 ### R-05 — Ambient section placement and the guard literals it moves（FR-014）
 
@@ -82,7 +82,7 @@ Allowed delta = empty set on every list. The guard re-runs each derivation and c
 
 ### R-09 — Definition-vs-mention measurement unit (A-10 / SC-002)
 
-**Decision**: the owner page declares the counting unit mechanically: the anchored key cells of its three closed-set tables — layer tokens, pin forms, anti-pattern ids (`AP-01`…`AP-05`) — plus the bilingual concept line `Pinning（钉住）`. The guard parses those keys **from the owner page itself**, then scans the framework source (`shared/`, `skills/`, `templates/`) for re-anchored copies of those keys outside the owner page, its `.specify` mirror, and dated records. Prose mentions and path pointers do not count. Inverse sample: plant one duplicated key row in a tmp scan root → red.
+**Decision**: the owner page declares the counting unit mechanically: the anchored key cells of its three closed-set tables — layer tokens, pin forms, anti-pattern ids (`AP-01`…`AP-05`) — plus the bilingual concept line `Pinning（钉住）`. The unit is bounded to the owner page's own declared table mode（`owner-page.contract.md` C-08）：the page declares each table's header row, and only cells inside a table whose header row exactly equals a declared header row count. The guard parses those keys and header rows **from the owner page itself**, then scans the framework source (`shared/`, `skills/`, `templates/`) for re-anchored copies of those keys outside the owner page, its `.specify` mirror, and dated records. Prose mentions and path pointers do not count. Inverse sample: plant one duplicated key row under a declared header in a tmp scan root → red; a same-named key cell under a different header is not counted.
 
 ### R-10 — Guard modules and fresh-init fixture（FR-017 / FR-018 / F-08）
 

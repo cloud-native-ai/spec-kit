@@ -76,7 +76,7 @@ Distribution to downstream projects rides the existing publish → install → `
 | SC-005 boundary mutual reference | supporting | 109 containment guard（C-24/C-42）+ 109's existing suites with zero new failures against the implementation-entry failed-name baseline（C-43 criterion） |
 | SC-006 zero new machinery | supporting | container audit covering FR-019's member set（C-41 frozen lists, empty allowed delta）+ shape gate + instructions guards |
 | SC-007 pointers resolvable | supporting | C-40 resolver + dead-pointer inverse sample |
-| SC-008 dogfooding self-proof | supporting | this feature's own owner → ambient → wiring → guard triad, recorded in `test-evidence/` |
+| SC-008 dogfooding self-proof | supporting | this feature's own four linked surfaces（owner → ambient → wiring → guard）, recorded in `test-evidence/` |
 
 ## Out of scope（unchanged）
 

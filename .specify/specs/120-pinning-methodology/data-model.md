@@ -11,7 +11,7 @@ A single cross-layer placement act: "rule R is carried at layer L in form F at l
 | Field | Name | Content | Source |
 |-------|------|---------|--------|
 | rule owner | `rule_owner` | Path (+ `§` anchor) of the definitions/guidelines/patterns page that owns the normative statement | FR-002, FR-004 |
-| layer token | `layer_token` | One member of the closed layer-token set (E-3); `-` for an `executable-pin` whose carrier is an existing gate/test mechanism（executable pins carry no disclosure layer — FR-018 confines them to existing gates/tests） | FR-003, FR-005 |
+| layer token | `layer_token` | One member of the closed layer-token set (E-3); `-` for an `executable-pin` whose carrier is an existing gate/test mechanism（executable pins carry no disclosure layer — FR-019 confines them to existing gate/test mechanisms; `distribution.contract.md` C-35） | FR-003, FR-005 |
 | pin form | `pin_form` | One member of the closed pin-form set (E-4) | FR-004, FR-005 |
 | carrier locator | `carrier_locator` | Repository-relative path (+ `§` anchor where the carrier is a section) where the placement physically lands | FR-021 |
 | emphasis role | `emphasis_role` | `owner-statement` \| `ambient-summary` \| `decision-point-restatement` \| `none`（E-5）；`owner-statement` ⇒ this Placement is the definition site, not a pin | FR-006 |
@@ -35,7 +35,7 @@ The normative statement (rule / contract line) owned by an existing owner page a
 
 ## E-3 PinLayerToken — closed set of 7 pin-layer tokens（钉住层令牌）in 4 families
 
-The name is qualified on purpose: prompt adherence owns its own layer-token value domain（`host-prompt` / `project-rules`，owner `shared/declarations/facts/prompt-adherence-layers.yaml`）. The two closed sets are different facts and MUST NOT share the bare term or each other's members.
+The name is qualified on purpose; the token-set qualification and the fifth disambiguation（prompt-adherence layer tokens vs pin-layer tokens）are defined once in `owner-page.contract.md` C-09 and asserted boundary-side by `boundaries.contract.md` C-28 — this entity does not restate them.
 
 | Family | Tokens | Mechanism owner (pointer only) | Disclosure moment |
 |---|---|---|---|
@@ -44,7 +44,7 @@ The name is qualified on purpose: prompt adherence owns its own layer-token valu
 | skill disclosure ladder | `skill-l2` | same | same |
 | skill disclosure ladder | `skill-l3` | same | same |
 | project instructions ambient | `instructions-ambient` | `shared/workflow/symlink-model.md` + `skills/internal/manage-instructions/` | resident in every session's instruction file |
-| concept owner page | `owner-page` | the definitions / guidelines / patterns document itself | when the reader opens the owner |
+| concept owner page | `owner-page` | `shared/definitions/` + `shared/guidelines/` + `shared/patterns/`（the concept-owner family — the definitions / guidelines / patterns documents themselves, whose trees resolve as paths） | when the reader opens the owner |
 | command template body | `command-template` | `templates/commands/` + `scripts/python/regen-command-copies.py` | when the command runs |
 
 **Closed-set rule**: membership changes are one owner-page revision plus a same-batch guard update（FR-020）; there is no second "rule → layer" map.
@@ -95,7 +95,7 @@ Each pattern section in `shared/patterns/pinning-pattern.md` carries: `applicabi
 | B | Cross-layer pointer-form repetition（emphasis, single source） | `shared/guidelines/one-source-of-truth.md` → `templates/instructions-template.md` `## One Source Of Truth` → `tests/contract/test_one_source_of_truth.py` |
 | C | Problem-time pointer（decision-point restatement + owner pointer） | `shared/definitions/re-anchoring-definitions.md` → `templates/instructions-template.md` `## Re-Anchoring (不忘初心 · 温故而知新)` → `tests/contract/test_reanchoring_contract.py` |
 | D | Contract-inline vs descendable-content decision | `skills/external/improve-skills/references/pushdown-optimization.md` `## The ladder — one question per content chunk` / `## Pass 1 — L1 → L2 (the push)` |
-| E | Anti-patterns and repairs | `skills/external/improve-skills/references/constraint-placement.md` `## Fix ladder (apply in order, minimally)` + this feature's own dogfooding triad（SC-008） |
+| E | Anti-patterns and repairs | `skills/external/improve-skills/references/constraint-placement.md` `## Fix ladder (apply in order, minimally)` + this feature's own four-surface dogfooding（SC-008） |
 
 ## E-8 ObservabilityReading — external composition, not a new score
 
@@ -152,7 +152,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-05 | precedence text present（owner > pins; form rank; loser → pointer） | owner-page face assertion | FR-005 |
 | V-06 | emphasis definition + evidence pointer resolve; no duplication wording | face assertion + pointer resolver | FR-006 |
 | V-07 | anti-pattern list closed at AP-01…AP-05 with three parts | closed-set guard | FR-007 |
-| V-08 | observability references 109 + the four gate paths; no new score/store | face assertion + container audit | FR-008, FR-019 |
+| V-08 | observability references 109 + the four gate paths; no new member of FR-019's closed member set（pointer; not re-enumerated） | face assertion + container audit | FR-008, FR-019 |
 | V-09 | 109 containment（baseline + exactly one line） | `test_pinning_distribution.py` + inverse sample | FR-009 |
 | V-10 | boundaries to XXII / XIV resolve; no restated tiers or duplicate forms | face assertion + pointer resolver | FR-010 |
 | V-11 | bilingual form + five disambiguations; glossary single entry | face assertion + glossary check | FR-011 |
@@ -161,7 +161,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-14 | ambient section exactly once on both sides; no closed-set restatement | distribution guard | FR-014 |
 | V-15 | four wiring pointers present and resolving; `SKILL.md` shape gate exit 0 | distribution guard | FR-015, FR-016 |
 | V-16 | framework map rows; mirrors byte-identical; fresh init carries docs + section | distribution + fresh-init guards | FR-017 |
-| V-17 | counting-unit scan = 0 duplicates; inverse sample red | owner-page guard | FR-018（A-10） |
+| V-17 | counting-unit scan under C-08's table mode（declared header rows + key cells）= 0 re-anchored duplicates; inverse sample red | owner-page guard | FR-018（A-10） |
 | V-18 | container audit over the C-41 frozen lists covering FR-019's member set, allowed delta empty; inverse sample red | distribution guard | FR-018 |
 | V-19 | all new pointers resolve; dead-pointer inverse sample red | distribution guard | FR-021 |
 | V-20 | no new member of FR-019's closed member set | container audit | FR-019 |
