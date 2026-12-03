@@ -161,7 +161,7 @@ ObservabilityReading (E-8) n ──── 1 PinnedRule (observation, never a def
 | V-14 | ambient section exactly once on both sides; no closed-set restatement | distribution guard | FR-014 |
 | V-15 | four wiring pointers present and resolving; `SKILL.md` shape gate exit 0 | distribution guard | FR-015, FR-016 |
 | V-16 | framework map rows; mirrors byte-identical; no-mirror surfaces registered（C-33 / SC-004(d)）; fresh init carries docs + section | distribution + fresh-init guards | FR-017 |
-| V-17 | counting-unit scan under C-08's table mode（declared header rows + key cells）= 0 re-anchored duplicates; inverse sample red | owner-page guard | FR-018（A-10） |
+| V-17 | counting-unit scan under C-08's table mode（declared header rows + key cells of the three closed-set tables only; the bilingual concept line is a naming declaration and is not counted）= 0 re-anchored duplicates; inverse sample red | owner-page guard | FR-018（A-10） |
 | V-18 | container audit over the C-41 frozen lists covering FR-019's member set, allowed delta empty; inverse sample red | distribution guard | FR-018 |
 | V-19 | all new pointers resolve; dead-pointer inverse sample red | distribution guard | FR-021 |
 | V-20 | no new member of FR-019's closed member set | container audit | FR-019 |
