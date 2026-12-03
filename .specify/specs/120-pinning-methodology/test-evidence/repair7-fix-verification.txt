@@ -1,0 +1,57 @@
+# Repair7 fix-locus verification — 2026-12-03 (grep readings against the current spec tree)
+
+## B-01 — owner-page C-08 no longer carries the concept-line addend (expect 0)
+0
+## B-01 — owner-page C-08 narrowed unit (expect 1) + adjudication reference (expect 2: clause + guard duty)
+1
+2
+## B-01 — owner-page C-08 guard duty declares the concept line unscanned (expect 1)
+1
+## B-01 — guards C-39 synced (expect 1)
+1
+## B-01 — data-model V-17 synced (expect 1)
+1
+## B-01 — research R-09 / R-10 synced (expect 2)
+2
+## B-01 — plan PA6 synced (expect 1); plan Summary left pointer-only (expect 1 pointer mention)
+1
+1
+## B-01 — tasks Notes measuring-trap line synced (expect 1)
+1
+## B-01 — stale counting addend gone from live artifacts (expect 0)
+0
+
+## E-01 — T012 selector precise (expect 1); old loose selector gone (expect 0)
+1
+0
+## E-01 — T019 selector narrowed (expect 1); old bare selector gone (expect 0)
+1
+0
+## E-01 — selector landing simulation over the 29 contract-named owner-page functions (pytest ident = substring containment; module tokens and other-module names excluded)
+owner-page function set size: 29
+T012 selects (25): ['test_anti_pattern_closed_list', 'test_bilingual_and_disambiguation', 'test_boundary_109_pointer', 'test_boundary_one_source_compatibility', 'test_boundary_reanchoring_pointer', 'test_counting_unit_declared', 'test_dated_records_untouched', 'test_disambiguation_anchors_resolve', 'test_disclosure_and_precedence_present', 'test_emphasis_definition_and_evidence_pointer', 'test_form_rank_and_conflict_rule', 'test_glossary_senses_separate', 'test_glossary_single_entry', 'test_growth_rule_stated', 'test_layer_section_has_no_mechanism_restatement', 'test_layer_tokens_closed_set', 'test_no_second_definition_scan', 'test_no_threshold_literals', 'test_object_and_definition_present', 'test_observability_composition', 'test_owner_declares_all_faces', 'test_owner_mirror_identity', 'test_pin_forms_closed_set', 'test_precedence_no_voting_rule', 'test_token_projection_paths_resolve']
+T019 selects (2): ['test_pattern_no_closed_set_inline', 'test_pattern_set_five_patterns']
+T016 selects (2): ['test_guidance_decision_branches', 'test_guidance_no_literal_restatement']
+C-06 test in T012: True
+C-06 test in T019: False
+partition overlap T012&T019: []
+unselected residue: []
+
+## C-01 — STR-003 Consumed-by carries FR-020 (expect 1)
+1
+## C-02 — T007 per-check inverse-sample declaration (expect 2: phrase in T007 + T008)
+2
+2
+## F-01 — registry wording corrected (expect index 1 / detail 2); misclassification phrase gone (expect 0/0)
+/storage/project/cloud-native-ai/spec-kit/.specify/features.md:1
+/storage/project/cloud-native-ai/spec-kit/.specify/features/120-pinning-methodology.md:2
+/storage/project/cloud-native-ai/spec-kit/.specify/features.md:0
+/storage/project/cloud-native-ai/spec-kit/.specify/features/120-pinning-methodology.md:0
+## E-02 — SC-004 Source names the framework-map leg (expect 1)
+1
+## F-02 — measurement premise reproducible wording (expect 1)
+1
+
+## Stage record — analyze7 / repair7 appended to the registry (expect 1 each)
+1
+1

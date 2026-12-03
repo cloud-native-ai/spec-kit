@@ -1,0 +1,41 @@
+# Targeted-set-v1 selection — repair7 stage — 2026-12-03
+# stage_base=e33772090   HEAD=03c18b4cc at selection time (this stage writes the working tree; artifact commits follow)
+
+## input: git diff --name-only --diff-filter=ACMR e33772090..HEAD
+  .specify/exec-quant/records/20261203T115532702045Z-5dc99b5d.json
+  .specify/exec-quant/records/20261203T121924694307Z-76514c46.json
+  .specify/feedback/20261203T115535Z-skill-analyze-artifacts.md
+  .specify/feedback/20261203T121927Z-speckit-analyze.md
+  .specify/retention/closeout/20261203T115538Z-r20261202T111000Z-120a-repair6.md
+  .specify/retention/closeout/20261203T122112Z-r20261202T111000Z-120a-analyze7.md
+  .specify/session/20261203T112152Z-run-determination-skill-analyze-artifacts-r20261202t111000z.md
+  .specify/session/20261203T114226Z-run-determination-speckit-analyze-r20261202t111000z-120a-ana.md
+  .specify/session/20261203T115526Z-run-determination-skill-analyze-artifacts-r20261202t111000z.md
+  .specify/session/20261203T121921Z-run-determination-speckit-analyze-r20261202t111000z-120a-ana.md
+  .specify/specs/120-pinning-methodology/test-evidence/analyze7-report.md
+  .specify/specs/120-pinning-methodology/test-evidence/analyze7-stage-status.jsonl
+  .specify/specs/120-pinning-methodology/test-evidence/repair6-plan-audit.txt
+  (every committed path since stage_base is a record, report or evidence file under .specify/ — documentation/bookkeeping only)
+
+## input: git status --porcelain (this stage's writes + pre-existing dirty)
+   M .specify/features.md                                                 (registry stage records + F-01 wording correction)
+   M .specify/features/120-pinning-methodology.md                         (registry stage records + F-01 wording correction)
+   M .specify/specs/120-pinning-methodology/requirements.md               (C-01 STR-003 -> FR-020; E-02 SC-004 Source)
+   M .specify/specs/120-pinning-methodology/plan.md                       (PA6 B-01 sync; minor)
+   M .specify/specs/120-pinning-methodology/contracts/owner-page.contract.md  (C-08 + guard duty: B-01 narrowing)
+   M .specify/specs/120-pinning-methodology/contracts/guards.contract.md      (C-39: B-01 sync)
+   M .specify/specs/120-pinning-methodology/data-model.md                (V-17: B-01 sync)
+   M .specify/specs/120-pinning-methodology/research.md                  (R-09 / R-10: B-01 sync)
+   M .specify/specs/120-pinning-methodology/tasks.md                     (E-01 T012/T019 selectors; C-02 T007; F-02 premise; B-01 notes)
+   M .specify/trigger/index.json                                          (pre-existing dirty; predates stage_base; never staged or restored)
+   ?? .specify/specs/120-pinning-methodology/test-evidence/repair7-*     (this stage's evidence files)
+
+## candidate executable surface
+  tests/{unit,contract,integration,scenarios}: 1276 files
+  changed-path hits: 0
+  feature-short-name hits ('pinning-methodology'): 0
+
+## conclusion
+  The executable-surface selection is empty: every stage-owned path is .md / .txt / .jsonl (documentation or
+  bookkeeping) and no executable, test or fixture path changed. No pytest run is applicable; no --full slot consumed.
+  E3 row recorded as status=not-run-docs-only.
