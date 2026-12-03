@@ -1,0 +1,75 @@
+# Fix verification — repair5 — 2026-12-03
+# Each blocking finding from analyze round 5 re-read at its locus after the fix;
+# "NEW-HIT" = the fixed phrase found by the command shown; "OLD-GONE" = the stale phrase no longer present.
+# D=.specify/specs/120-pinning-methodology
+
+## B-01 (HIGH, user adjudication definition (i): 「散文钉」 = 以散文为唯一钉——无具体契约句、无 owner 指针)
+$ grep -n "散文钉」在此定义" $D/requirements.md
+requirements.md:157: ... **「散文钉」在此定义（本特性唯一处的定义声明，其他位点只作指针）：以散文为唯一钉——既无具体契约句、也无 owner 指针；契约行与指针是 FR-004 的合法钉形态，不属于散文钉。** ...   NEW-HIT (single declaration, FR-007(5))
+$ grep -n "定义见 FR-007(5)：以散文为唯一钉" $D/requirements.md
+requirements.md:139: ... 不以散文钉（定义见 FR-007(5)：以散文为唯一钉、无具体契约句与 owner 指针；只消耗预算而不改变行为）...   NEW-HIT (Edge Case 3 = pointer)
+$ grep -n "不以散文钉（定义见 FR-007(5)）" $D/requirements.md
+requirements.md:162: ... 位置免疫的琐碎规则不以散文钉（定义见 FR-007(5)）——限定词与 L3 路由见 Edge Cases 第 3 条 ...   NEW-HIT (FR-012 = pointer)
+$ grep -n "不构成 FR-007(5) 定义的「散文钉」" $D/requirements.md
+requirements.md:79: ... 散文只留契约行与指针（契约行是 FR-004 的合法钉形态，不构成 FR-007(5) 定义的「散文钉」）。   NEW-HIT (US2-AS2 synced: contract line no longer conflicts)
+$ grep -c "where 「散文钉」(prose pin) is defined once, in FR-007(5)" $D/contracts/owner-page.contract.md
+1   NEW-HIT (C-06 = pointer; AP-05 repair now "L3 executable pin, leaving at most a contract line + pointer（Pattern A / D — the repaired state is no longer a prose pin）")
+$ grep -c "「散文钉」 is defined once in FR-007(5)" $D/contracts/guidance-patterns.contract.md
+1   NEW-HIT (C-18 branch (a) = pointer + residual contract line allowed)
+$ grep -c "definition once in FR-007(5)" $D/data-model.md
+1   NEW-HIT (E-6 AP-05 row carries the definition pointer and the Pattern A / D repair direction)
+$ grep -c "not the 「散文钉」 FR-007(5) defines" $D/quickstart.md
+1   NEW-HIT (S-5 second fixture: residual contract line is an admissible FR-004 form)
+
+## B-02 (HIGH, one-sentence subject fix)
+$ grep -n "human sampling is advisory only" $D/contracts/guidance-patterns.contract.md
+guidance-patterns.contract.md:12: ... the mechanical scan reuses the counting unit of `owner-page.contract.md` C-08 with an inverse sample — the mechanical scan is the acceptance evidence; human sampling is advisory only（requirements US2 Independent Test / clarify ruling 2026-12-02）.   NEW-HIT
+$ grep -n "sampling only as advisory" $D/contracts/guidance-patterns.contract.md
+OLD-GONE
+
+## C-01 (MEDIUM, validated downgrade) — three-closed-sets / nine-face model → pointers to FR-020 / FR-001 / SC-001 / C-08
+$ grep -c "three closed-set tables" $D/plan.md
+0   OLD-GONE (PA6 now uses the C-08-owned unit by pointer; Summary no longer counts nine faces)
+$ grep -n "eleven-face roster" $D/plan.md
+plan.md:11: ... defines the fact faces of FR-001 / SC-001's eleven-face roster（the roster is owned there and not re-counted here）...   NEW-HIT (Summary enumerates all eleven faces; PA6 records the narrower scan unit and the C-20 membership leg)
+$ grep -c "this record does not re-enumerate them" $D/research.md
+1   NEW-HIT (R-09 pointer-ized to C-08; narrower-than-FR-020 statement kept)
+$ grep -c "FR-001 / SC-001's eleven-face roster" $D/research.md
+1   NEW-HIT (R-10 module row aligned)
+# C-08 / C-39 unchanged (the counting unit's own owner declares the three tables; that is the owner, not a stale copy)
+
+## F-01 (MEDIUM) — quickstart S-3 executable set aligned to C-41 list (5)
+$ grep -c "three-tree executable path set" $D/quickstart.md
+1   NEW-HIT
+$ grep -n 'tests/`-exterior' $D/quickstart.md
+OLD-GONE
+
+## F-02 (MEDIUM) — data-model registers the C-33 no-mirror surfaces
+$ grep -c "no-mirror surfaces" $D/data-model.md
+2   NEW-HIT (I-13 + V-16)
+
+## E-01 (LOW) — C-40 traceability includes FR-018
+$ grep -c "C-40 | FR-018, FR-021, SC-007" $D/contracts/guards.contract.md
+1   NEW-HIT (trace row; the clause's own FR annotation also reads "(FR-018, FR-021)")
+$ grep -c "guards C-37, C-38, C-39, C-40, C-41" $D/feature-ref.md
+1   NEW-HIT (FR-018 row no longer excludes C-40)
+
+## G-01 (MEDIUM) — detail Related Files evidence span
+$ grep -c "analyze rounds 1–5 / repair loops 1–5" .specify/features/120-pinning-methodology.md
+1   NEW-HIT
+
+## G-02 (LOW) — stage ledger order
+$ grep -n "| analyze3 | Planned |" .specify/features/120-pinning-methodology.md   → line 80
+$ grep -n "| repair3 | Planned |"  .specify/features/120-pinning-methodology.md   → line 81
+$ grep -n "| analyze5 | Planned |" .specify/features/120-pinning-methodology.md   → line 84
+$ grep -n "| repair5 | Planned |"  .specify/features/120-pinning-methodology.md   → line 85
+features.md row 120: analyze3_before_repair3=True, analyze5_before_repair5=True   NEW-HIT (both carriers in chronological order)
+
+## Deterministic gates (full readings in the sibling repair5-*.txt files)
+- validate-requirements: status ok 0/0（256 lines, 29 definition rows, 4 shared strings）   → repair5-requirements-validator.txt
+- validate-tasks: PASS with warnings — 0 error / 3 adjudicated green-cross-phase WARN（exactly the three recorded）   → repair5-tasks-validator.txt
+- validate-decision-tensions: status ok 0/0, 2 records, channel high=0   → repair5-decision-tensions.txt
+- account-clause-coverage: status ok — FR 21/21, claimed 44, uncovered-beyond-baseline 0; pre-stored `clause-unparsable` 111 warning unchanged   → repair5-coverage.txt
+- pre-analyze --stage requirements: decision=pass errors=0 advisories=101   → repair5-pre-analyze-requirements.txt
+- pre-analyze --stage tasks: decision=pass errors=0 advisories=101   → repair5-pre-analyze-tasks.txt
+  (advisory count 102 → 101: research.md:78 no longer carries the two AP-key mentions; owner-page.contract.md:16 now carries AP-05 one extra time — all advisories remain planned-path / external-namespace notices)
