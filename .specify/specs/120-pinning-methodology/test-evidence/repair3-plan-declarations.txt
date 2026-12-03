@@ -1,0 +1,8 @@
+PLAN-EDIT: research.md — R-01 109 令牌值域不复述（C-09/C-28 指针）且机制 owner 族路径可解析；R-02 形态次序归 FR-005/C-15；R-04 SC-008 四表面措辞；R-09 计数单位补表模式；分类=minor
+PLAN-EDIT: data-model.md — E-1 可执行钉 confine→FR-019/C-35；E-3 第五消歧→C-09/C-28 指针 + 概念 owner 族路径可解析；E-7 SC-008 四表面；V-08 零新增成员→FR-019 指针；V-17 表模式计数口径；分类=minor
+PLAN-EDIT: contracts/owner-page.contract.md — C-08 计量单位限定 owner 页声明表模式；C-09 glossary 词条指针目标解析断言；C-11 dated 记录包含性可判定（基线/文件集/空差集）；C-06 追溯行补 FR-020；分类=minor
+PLAN-EDIT: contracts/layer-model.contract.md — C-12 第五消歧→C-09/C-28 指针 + 概念 owner 族路径可解析；C-12 追溯行补 FR-011；分类=minor
+PLAN-EDIT: contracts/guidance-patterns.contract.md — 头 FR 覆盖补 FR-020；C-20 明确 pattern 文件与 owner 页的修订分工（B-27）；分类=minor
+PLAN-EDIT: contracts/boundaries.contract.md — C-25 109 红线复述→owner 指针；分类=minor
+PLAN-EDIT: contracts/guards.contract.md — C-39 计数单位同步 C-08 表模式；C-42 追溯行补 FR-018；分类=minor
+PLAN-EDIT: feature-ref.md — SC-008 四表面措辞（triad→four linked surfaces）；分类=minor

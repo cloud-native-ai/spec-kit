@@ -1,0 +1,79 @@
+# Targeted-set-v1 selection — repair3 stage — 2026-12-03
+# stage_base=25c8add00   HEAD=ad4d40a28 (this stage writes the working tree; artifact commits follow)
+
+## input: git diff --name-only --diff-filter=ACMR 25c8add00..HEAD
+  .specify/exec-quant/records/20261203T041328120501Z-3c401910.json
+  .specify/exec-quant/records/20261203T042307639366Z-cb38ebd5.json
+  .specify/exec-quant/records/20261203T045341156976Z-f4deca70.json
+  .specify/feedback/20261203T041338Z-speckit-analyze.md
+  .specify/feedback/20261203T042318Z-skill-analyze-artifacts.md
+  .specify/feedback/20261203T045346Z-speckit-analyze.md
+  .specify/retention/closeout/20261203T042324Z-r20261202T111000Z-120a-repair2.md
+  .specify/retention/closeout/20261203T045927Z-r20261202T111000Z-120a-analyze3.md
+  .specify/session/20261203T031922Z-run-determination-speckit-analyze-r20261202t111000z-120a.md
+  .specify/session/20261203T041324Z-run-determination-speckit-analyze-r20261202t111000z-120a-ana.md
+  .specify/session/20261203T042305Z-run-determination-skill-analyze-artifacts-r20261202t111000z.md
+  .specify/session/20261203T045335Z-run-determination-speckit-analyze-r20261202t111000z-120a-ana.md
+  .specify/specs/120-pinning-methodology/test-evidence/analyze3-report.md
+  .specify/specs/120-pinning-methodology/test-evidence/analyze3-stage-status.jsonl
+  .specify/specs/120-pinning-methodology/test-evidence/repair2-plan-audit.txt
+  (every committed path since stage_base is a record, report or evidence file under .specify/ — documentation/bookkeeping only)
+
+## input: git status --porcelain (pre-existing paths noted, not this stage's writes)
+   M .specify/features.md
+   M .specify/features/120-pinning-methodology.md
+   M .specify/specs/120-pinning-methodology/contracts/boundaries.contract.md
+   M .specify/specs/120-pinning-methodology/contracts/guards.contract.md
+   M .specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md
+   M .specify/specs/120-pinning-methodology/contracts/layer-model.contract.md
+   M .specify/specs/120-pinning-methodology/contracts/owner-page.contract.md
+   M .specify/specs/120-pinning-methodology/data-model.md
+   M .specify/specs/120-pinning-methodology/feature-ref.md
+   M .specify/specs/120-pinning-methodology/requirements.md
+   M .specify/specs/120-pinning-methodology/research.md
+   M .specify/specs/120-pinning-methodology/tasks.md
+   M .specify/trigger/index.json
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-coverage.txt
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-decision-tensions.txt
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-fix-verification.txt
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-pre-analyze-requirements.txt
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-pre-analyze-tasks.txt
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-requirements-validator.txt
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-targeted-set.txt
+  ?? .specify/specs/120-pinning-methodology/test-evidence/repair3-tasks-validator.txt
+
+## stage-owned changed_paths[] (writes of this stage; docs only — .md / .txt / .jsonl)
+  .specify/features.md
+  .specify/features/120-pinning-methodology.md
+  .specify/specs/120-pinning-methodology/contracts/boundaries.contract.md
+  .specify/specs/120-pinning-methodology/contracts/guards.contract.md
+  .specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md
+  .specify/specs/120-pinning-methodology/contracts/layer-model.contract.md
+  .specify/specs/120-pinning-methodology/contracts/owner-page.contract.md
+  .specify/specs/120-pinning-methodology/data-model.md
+  .specify/specs/120-pinning-methodology/feature-ref.md
+  .specify/specs/120-pinning-methodology/requirements.md
+  .specify/specs/120-pinning-methodology/research.md
+  .specify/specs/120-pinning-methodology/tasks.md
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-coverage.txt
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-decision-tensions.txt
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-fix-verification.txt
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-pre-analyze-requirements.txt
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-pre-analyze-tasks.txt
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-requirements-validator.txt
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-targeted-set.txt
+  .specify/specs/120-pinning-methodology/test-evidence/repair3-tasks-validator.txt
+  (end — no executable, test or fixture path)
+
+## candidate set: 1276 files under tests/{unit,contract,integration,scenarios}
+
+## (a) changed-path hits — full repo-relative path and module stem (stem only where non-generic):
+  (no hits — every stage-owned path is a .md/.txt/.jsonl document or bookkeeping file)
+
+## (b) feature-short-name hits — short name derived from the spec dir name minus the numeric prefix: `pinning-methodology`
+  (no hits — no test file contains the feature short name; the feature's planned delivery surfaces (pinning documents/tests) do not exist yet, they are implementation outputs)
+
+## (c) fixture changes: none (no changed path under tests/fixtures/ or the test roots)
+
+## RESULT: executable-surface selection is EMPTY
+## disposition: status=not-run-docs-only (six reduced fields; no pytest run; no --full slot consumed)
