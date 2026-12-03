@@ -1,0 +1,41 @@
+$ grep -rlE 'import (httpx|requests|socket|urllib\.request)|from (httpx|requests|socket|urllib)' --include='*.py' scripts/ skills/ src/ | sort
+scripts/python/derive-utils.py
+scripts/python/exec-quant.py
+skills/external/document-utils/scripts/office/soffice.py
+skills/external/document-utils/scripts/pptx/ooxml_parts.py
+skills/external/draw-diagram/references/types/excalidraw/scripts/render-client.py
+skills/external/draw-diagram/references/types/plantuml/scripts/render-native.py
+skills/external/draw-diagram/scripts/render-client.py
+skills/external/sdd-loop-driver/scripts/line-registry.py
+skills/internal/archive-session/scripts/export.py
+src/specify_cli/__init__.py
+
+## classification (network I/O vs pure parsing):
+[scripts/python/derive-utils.py]
+41:import urllib.error
+42:import urllib.request
+[scripts/python/exec-quant.py]
+48:from urllib.parse import urlparse
+[skills/external/document-utils/scripts/office/soffice.py]
+29:import socket
+[skills/external/document-utils/scripts/pptx/ooxml_parts.py]
+36:from urllib.parse import unquote
+[skills/external/draw-diagram/references/types/excalidraw/scripts/render-client.py]
+37:import urllib.error
+38:import urllib.request
+[skills/external/draw-diagram/references/types/plantuml/scripts/render-native.py]
+34:import urllib.error
+35:import urllib.request
+[skills/external/draw-diagram/scripts/render-client.py]
+53:import urllib.error
+54:import urllib.parse
+55:import urllib.request
+[skills/external/sdd-loop-driver/scripts/line-registry.py]
+27:import socket
+[skills/internal/archive-session/scripts/export.py]
+113:    from urllib.parse import quote
+[src/specify_cli/__init__.py]
+43:import httpx
+
+## true network-face files (httpx/requests/socket/urllib.request(-error), urllib.parse-only excluded): 7 — scripts/python/derive-utils.py; skills/external/document-utils/scripts/office/soffice.py; skills/external/draw-diagram/references/types/excalidraw/scripts/render-client.py; skills/external/draw-diagram/references/types/plantuml/scripts/render-native.py; skills/external/draw-diagram/scripts/render-client.py; skills/external/sdd-loop-driver/scripts/line-registry.py; src/specify_cli/__init__.py
+## urllib.parse-only (not counted): scripts/python/exec-quant.py; skills/external/document-utils/scripts/pptx/ooxml_parts.py; skills/internal/archive-session/scripts/export.py
