@@ -1,0 +1,31 @@
+# Repair6 fix-locus verification — 2026-12-03 (grep readings against the current spec tree)
+
+## E-01 — owner-page C-06 trace row (FR-007(5) + AP-05 direction)
+1
+## E-01 — owner-page C-06 guard duty (adjudication reference + red leg)
+1
+1
+## E-01 — guidance-patterns C-18 trace row
+1
+## E-01 — guidance-patterns C-18 guard duty (branch (a) leg)
+1
+## E-01 — data-model V-07 / V-12 (FR-007(5) reference form)
+1
+1
+## E-01 / F-01 — tasks T010 / T014 (FR-007(5) pointer + AP-05 direction)
+1
+1
+## C-01 — tasks T008 generator-leg inverse sample (per-check)
+1
+1
+## ANOMALY-2 (ii) — requirements A-08 / clarify row point at SC-007
+1
+1
+## C-03 — STR-001 Consumed-by includes FR-009
+1
+## F-03 — data-model V-13 non-applicability
+1
+## G-02 — features.md double-slash literal eliminated
+0
+## ANOMALY-1 (ii) — dated adjudication entry present
+1
