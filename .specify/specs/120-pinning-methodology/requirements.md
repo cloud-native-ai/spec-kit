@@ -1,4 +1,4 @@
-# Requirements Specification: Pinning Methodology — 钉住方法论（钉住 × 指令遵从度统一）
+# Requirements Specification: Pinning Methodology — 钉住方法论（钉住 × 提示遵从度评价统一）
 
 **Requirement Branch**: `120-pinning-methodology`  
 **Created**: 2026-12-02  
@@ -41,7 +41,7 @@
 - **A-03 钉住层级模型组合既有 owner**：层级模型不新造阶梯，而是组合并引用既有层：skill 披露阶梯 L0–L3（owner: `skill-slimming-principles.md`）、项目级 instructions 常驻层（owner: `shared/workflow/symlink-model.md` + manage-instructions）、概念 owner 页层（definitions/guidelines/patterns 自身）、命令模板躯体层（owner: `templates/commands/` 的再生成机制）。钉住 owner 只声明层令牌闭集与语义，不复述各层机制。
 - **A-04 预算 owner 不变**：L1 预算与形状门归 `skill-shape.py` + `skill-slimming-principles.md`；instructions 的字节预算与小节守卫归 manage-instructions 与既有生成/守卫机制。本方法论只引用这些 owner，不携带阈值字面量；被触达的 `SKILL.md` MUST 让形状门保持 exit 0（或按 improve-skills Hard Constraint 3 记录例外）。
 - **A-05 可观测判据复用而不新造**：`钉住是否生效` 由 109 的只读读数（按运行/纵向）与既有确定性门合成；缺席 MUST 按 109 owner 的读取状态推导（路径指针：`shared/definitions/prompt-adherence-definitions.md` § Observation state derivation(观察状态推导)），任何推导结果绝不读成成功，本方法论 MUST NOT 复述该推导规则；不新增任何机制（「零新增机制」的成员集归 FR-019，机械判据归容器审计契约 C-41；109 红线原样保留）。
-- **A-06 概念新颖性与术语消歧**：`Pinning（钉住）` 是本仓**新概念**——经检索，`shared/definitions/`、`shared/guidelines/`、`shared/patterns/` 无既有 owner 页（grep 证据见本阶段调研）。必须与五个近邻消歧：Anchor（行动级目标档案，`shared/definitions/anchor-definitions.md`）、Re-Anchoring（运行内规则重读，`shared/definitions/re-anchoring-definitions.md`）、依赖版本钉住（version pinning，工具/依赖面）、Seal Record 的「钉住提交」（pinned commit；词汇表该行已在用「钉住」字面）、prompt-adherence 层令牌（owner: `shared/declarations/facts/prompt-adherence-layers.yaml`；成员值域不复述；与本特性的钉住层令牌是两个封闭集，不得共用裸词）。术语提案在 wrap-up 以 `origin=auto` / `status=proposed` 登记，含义指向新 owner 页。
+- **A-06 概念新颖性与术语消歧**：`Pinning（钉住）` 是本仓**新概念**——经检索，`shared/definitions/`、`shared/guidelines/`、`shared/patterns/` 无既有 owner 页（grep 证据见本阶段调研）。必须与五个近邻消歧：Anchor（行动级目标档案，`shared/definitions/anchor-definitions.md`）、Re-Anchoring（运行内规则重读，`shared/definitions/re-anchoring-definitions.md`）、依赖版本钉住（version pinning，工具/依赖面）、Seal Record 的「钉住提交」（pinned commit；词汇表该行已在用「钉住」字面）、prompt-adherence 层令牌（owner: `shared/declarations/facts/prompt-adherence-layers.yaml`；成员值域不复述；与本特性的钉住层令牌是两个封闭集，不得共用裸词）。术语提案在 wrap-up 以 `origin=auto` / `status=proposed` 登记，含义指向新 owner 页。第六候选义项——既有 owner 文本中「钉住」的动词用法（test-pinned literal / guard copy；如 `shared/guidelines/closed-set-claims.md`、`shared/workflow/expression-gates.md`、`shared/definitions/harness-triple-definitions.md` 的既有表述）——显式不列入消歧近邻：它是本方法论 placement act 的一个实例形态（FR-004 的可执行钉：以确定性检查实现 owner 判据、由测试字面量钉住该判据），与本概念同义而非异义，不构成需要分名的近邻；此即 CHK023 第六义项的需求级回答。
 - **A-07 Two Hats 口径**：全部编辑落框架源（`shared/`、`skills/`、`templates/`），`templates/commands/` 经既有 `regen-command-copies.py` 再生成副本；`.specify/` 对应文件是生成镜像，不手改；分发经 publish → install → `specify init`。`docs/` 站内容不属于交付面（仅做 docs-sync 评估）。
 - **A-08 「通过命令/技能/instruction 落地」的读法**：采用既有分发面，不新增命令或技能——技能创作/改进面（`skills/external/create-skills/`、`skills/external/improve-skills/`）、指令面（`templates/instructions-template.md` + live 常驻节 + `manage-instructions`）、命令模板（`templates/commands/skills.md`、`templates/commands/instructions.md`）、框架地图与镜像/init。plan 可增选其他**既有**消费面，但 MUST NOT 以本特性为由发明新命令/技能/运行时（宪法 IX/YAGNI）；实际增选面 MUST 逐一列入 SC-004 的交付面断言（本 plan 已固定：常驻节、两处技能面、两个命令模板 + 每工具副本、framework-map 三行）。任何增选面 MUST NOT 引入 FR-019 成员集的任何成员。
 - **A-09 范例必须真实存在**：模式与指导中引用的每个「本仓范例」MUST 是已存在且路径/节锚可解析的载体；不得引用发明出来的文件或路径（本 spec 的「证据锚」表即首批候选）。
@@ -120,7 +120,7 @@
 
 一名读者从 109 的遵从度评价出发，或从钉住方法论出发，都能找到另一侧的边界声明：109 定义「怎么评价遵从度」，本方法论定义「怎么钉」；钉住的「是否生效」通过 109 的既有读数观察；两侧以指针互引，彼此都不复述对方的目录、盲区或规则。
 
-**Why this priority**: 用户明确要求与「指令遵从度」特性统一考虑；边界若不清，二者会互相漂移成第二真源，违反 XIV。
+**Why this priority**: 用户明确要求与「提示遵从度评价」（Feature 109）统一考虑；边界若不清，二者会互相漂移成第二真源，违反 XIV。
 
 **Independent Test**: 对两侧跑互引守卫：钉住 owner 页对 109 owner 的指针解析成功；109 侧恰有一条互引指针且 109 的既有契约测试相对实现入口失败名基线零新增；两侧均无对方的目录/阈值复述（按 109 守卫与钉住守卫的计量单位分别检查）。
 
@@ -136,7 +136,7 @@
 
 - **规则尚无 owner**：钉住不得成为首个定义；先指定并声明 owner（one-source-of-truth 第一动作），再钉。
 - **两个候选 owner 同时声称同一规则**：按 owner-selection order（code → 生成物 →  authored 文档）裁定唯一 owner；另一处转成指针；本特性 MUST NOT 产生第二份定义页。
-- **规则本身「位置免疫」**（判据：属于放置实测中不随位置变化的规则类别；类别与数值归 `skills/external/improve-skills/references/constraint-placement.md`，只按路径引用、不复述类别）：不钉；钉它只消耗预算而不改变行为。
+- **规则本身「位置免疫」**（判据：属于放置实测中不随位置变化的规则类别；类别与数值归 `skills/external/improve-skills/references/constraint-placement.md`，只按路径引用、不复述类别）：不以散文钉（散文钉只消耗预算而不改变行为）；可完全机械判定者改走 L3 可执行钉（限定词同 FR-007(5)，路由见 FR-012）。
 - **L1 已超预算仍被要求内联**：先下推细节至 L2/L3 并保留契约行与指针；不可下推者按形状门 owner 记录例外（含前后数值），不得静默超预算。
 - **用户明确要求「复制到多处」**：把要求转译为指针形态的强调 + 决策点重述；若用户坚持内容复制，MUST 显式呈报与 XIV 的冲突并给出最接近的合规实现——用户坚持也不得复制：呈报后要么落到合规替代（指针形态 + 问题时刻重述），要么停下等待用户裁决；不静默遵从、不静默丢弃。
 - **指针指向被重命名的标题**：标题是地址面；重命名 MUST 在同批更新全部引用（owner: pushdown-optimization § Pass 2）；守卫以「解析失败即红」检查。
@@ -148,7 +148,7 @@
 
 ### Functional Requirements
 
-- **FR-001**: 框架 MUST 建立唯一 owner 页 `shared/definitions/pinning-definitions.md`（[[STR-001]]；框架源；安装副本为 `.specify/shared/definitions/` 镜像），并在开头声明它拥有的事实面：钉住的对象与定义、层级模型、钉形态、披露与优先级语义、重复与强调边界、反模式清单、可观测判据、与相邻纪律（XIV / XXII / 109）的边界、术语消歧、定义 vs 提及的计量单位（A-10）。任何其他表面 MUST 以「路径（+ 节锚）」引用本页，MUST NOT 复述其闭集、表格或阈值。
+- **FR-001**: 框架 MUST 建立唯一 owner 页 `shared/definitions/pinning-definitions.md`（[[STR-001]]；框架源；安装副本为 `.specify/shared/definitions/` 镜像），并在开头声明它拥有的事实面：钉住的对象与定义、层级模型、钉形态、披露与优先级语义、重复与强调边界、反模式清单、模式集成员（五个模式的封闭名册及指向模式文件的指针；FR-020）、可观测判据、与相邻纪律（XIV / XXII / 109）的边界、术语消歧、定义 vs 提及的计量单位（A-10）。任何其他表面 MUST 以「路径（+ 节锚）」引用本页，MUST NOT 复述其闭集、表格或阈值。
 - **FR-002**: owner 页 MUST 定义钉住的对象为某个既有 owner 页所拥有的规范性语句（规则 / 契约行——即可被确定性守卫断言或被执行者遵循的陈述，其 owner 页以定义形态承载），并把「钉住（Pinning）」定义为：为决定该规则 (a) 在消费链的哪些时刻被披露、(b) 多处承载时何者为准，而对该规则所做的跨层放置行为。钉住 MUST NOT 成为规则的首个或唯一定义；无 owner 的规则 MUST 先按 one-source-of-truth 的 owner-selection order（code → 生成物 → authored 文档）指定其 owner、把规则先落到该 owner 页，再钉。
 - **FR-003**: owner 页 MUST 声明封闭的钉住层级模型，至少组合四族既有层级且逐族以路径引用其机制 owner、不复述机制：skill 逐层披露阶梯 L0–L3（owner: `skills/external/improve-skills/references/skill-slimming-principles.md`）、项目级 instructions 常驻层（owner: `shared/workflow/symlink-model.md` 与 `skills/internal/manage-instructions/`）、概念 owner 页层（definitions / guidelines / patterns 自身）、命令模板躯体层（owner: `templates/commands/` 的副本再生成机制）。层令牌集合封闭；增删层 MUST 是一次 owner 修订且同批更新守卫。
 - **FR-004**: owner 页 MUST 声明封闭的钉形态集与其准入判据：指针（路径 + 节锚；不携带新规范）、摘要指针 / 契约行（一句规范性提示 + owner 路径；意图行动的读者仍 MUST 打开 owner）、可执行钉（以确定性检查实现 owner 判据，并由测试字面量钉住该判据）、机器再生成副本（镜像 / 每工具副本；永不手改，带漂移检查）。内容形态复述（owner 的表、阈值、枚举）MUST NOT 是可准入的钉形态。
@@ -159,7 +159,7 @@
 - **FR-009**: owner 页 MUST 声明与 109 的分工边界：109 拥有「怎么评价遵从度」（只读、确定、离线、只消费既有传感器），本方法论拥有「怎么钉」；两侧 MUST 互引——本页（即 [[STR-001]] 所在页面）以路径引用 109 owner，109 侧 MUST 在框架源 `shared/definitions/prompt-adherence-definitions.md` 上获得恰一条指向本页的互引指针（安装副本 `.specify/shared/definitions/prompt-adherence-definitions.md` 随既有镜像投影派生，永不手改）。该 109 侧修改 MUST 是可判定的包含性变更：基线 = 本特性实现入口提交上的该框架源文件，比较单元 = 该文件逐字节 diff，允许差异集 = 恰一条新增的互引指针行（内容为指向 [[STR-001]] 的路径引用），其余部分逐字节一致，且该指针行解析成功（结构不变量）。本页 MUST NOT 定义第二个遵从度评分、信号目录或盲区表；109 侧 MUST NOT 复述钉住规则。
 - **FR-010**: owner 页 MUST 声明与 Re-Anchoring（宪法 XXII）的边界：重锚拥有运行时重读环及其 T0/T1/T2 分层（owner: `shared/definitions/re-anchoring-definitions.md`），钉住拥有跨层放置；本页 MUST 以路径引用该 owner、MUST NOT 复述其分层或方向问句。与 One Source of Truth（宪法 XIV）的相容形态由 FR-004 / FR-005 定义，并 MUST 以路径引用 `shared/guidelines/one-source-of-truth.md`，MUST NOT 另造「合法重复」的第四种形态。
 - **FR-011**: owner 页 MUST 以双语形态（`Pinning（钉住）`）声明该概念，并消歧五个近邻：Anchor（行动级目标档案，owner: `shared/definitions/anchor-definitions.md`）、Re-Anchoring（owner: `shared/definitions/re-anchoring-definitions.md`）、依赖版本钉住（version pinning，工具 / 依赖面；路径锚：`pyproject.toml` 的依赖声明）、Seal Record 的「钉住提交」（pinned commit；owner: `scripts/python/seal-utils.py` 的封装回执 schema，`pinned_commit` 字段）、prompt-adherence 层令牌（owner: `shared/declarations/facts/prompt-adherence-layers.yaml`；成员值域不复述；与本特性的钉住层令牌是两个封闭集，不得共用裸词）。词汇表侧 MUST 以 `origin=auto` / `status=proposed` 提案登记 Pinning 词条，并在含义中指向本 owner（该词条为 `proposed` forward-pointer，解析时点的例外按 FR-021 声明）；同一「钉住」字面的不同含义 MUST NOT 被合并为同义。
-- **FR-012**: 框架 MUST 发布 authoring 指导页 `shared/guidelines/pinning-guidelines.md`（[[STR-002]]；+ 镜像），给出可执行行为指导：何时该钉（先有观测症状；无症状不钉；位置免疫的琐碎规则不钉——位置免疫判据见 Edge Cases 第 3 条）、在哪一层钉（按规则类型与消费时刻选层）、钉几次（单一 owner 语句 + 决策点重述的形态；不以数量代替形态）、如何验证未被忽略（引用 FR-008 的可观测判据）、如何与 L1 预算共存（细节下推 L2/L3 并留指针；形状门按 owner 裁决）、何时改判为脚本 / 结构约束（可完全机械判定的规则走 L3，Program-First）。指导页对语义与阈值 MUST 引用 owner，MUST NOT 复述闭集或字面量。
+- **FR-012**: 框架 MUST 发布 authoring 指导页 `shared/guidelines/pinning-guidelines.md`（[[STR-002]]；+ 镜像），给出可执行行为指导：何时该钉（先有观测症状；无症状不钉；位置免疫的琐碎规则不以散文钉——限定词与 L3 路由见 Edge Cases 第 3 条）、在哪一层钉（按规则类型与消费时刻选层）、钉几次（单一 owner 语句 + 决策点重述的形态；不以数量代替形态）、如何验证未被忽略（引用 FR-008 的可观测判据）、如何与 L1 预算共存（细节下推 L2/L3 并留指针；形状门按 owner 裁决）、何时改判为脚本 / 结构约束（可完全机械判定的规则走 L3，Program-First）。指导页对语义与阈值 MUST 引用 owner，MUST NOT 复述闭集或字面量。
 - **FR-013**: 框架 MUST 在既有 patterns 层（[[STR-003]]；`shared/patterns/`，+ 镜像）发布可复用模式集，至少覆盖：(A) L1 契约行 + L2 锚点 + L3 脚本；(B) 跨层指针化重复（强调但单一事实源）；(C) 问题时刻指针（problem-time routing：在决策点重述具体契约语句并指回 owner）；(D) 契约钉死 vs 可下推内容的判定；(E) 反模式与修复（复制式重复、膨胀式强调等）。每个模式 MUST 含适用 / 不适用判据、一个本仓已存在且路径可解析的范例、以及对定义 owner 的指针；模式集 MUST NOT 内联定义层的闭集或阈值。
 - **FR-014**: instructions 模板（`templates/instructions-template.md`）与生成的 live 文件（`.specify/instructions.md`）MUST 各携带一个 `## Pinning (钉住)` 常驻小节（[[STR-004]]），形态为摘要 + 指针（指向 [[STR-001]] / [[STR-002]] / [[STR-003]]），并 MUST 遵守 instructions 的字节预算与既有小节计数守卫；计数守卫的字面量随本变更同批更新（它们是 guard copy，不是第二真源）。该小节 MUST NOT 复述层模型、钉形态或阈值。
 - **FR-015**: 技能创作 / 改进面 MUST 接入本方法论：`skills/external/create-skills/SKILL.md` 与 `skills/external/improve-skills/references/constraint-placement.md` MUST 各增一条入口指针（指向 [[STR-001]] / [[STR-002]]），供作者在放置决策点抵达；既有事实 owner 不变（L0–L3 阶梯、放置实测、下推程序仍归 improve-skills 的参考文件）。被触达的 `SKILL.md` MUST 通过 `skills/external/improve-skills/scripts/skill-shape.py` exit 0，或按 improve-skills Hard Constraint 3 记录例外；MUST NOT 以本特性为由重构其工作流。
@@ -195,7 +195,7 @@
 
 ### Measurable Outcomes
 
-- **SC-001**: owner 页单一定义齐备：FR-001 列举的全部事实面（对象、层模型、钉形态、披露/优先级、强调边界、反模式、可观测判据、相邻边界、术语消歧、计量单位）均在唯一 owner 页内以可判定规则存在；结构契约测试逐面断言，且每个必备面有变异腿（删除或弱化 → 红；复原 → 绿），未修复的变异腿数 = 0。 **Path**: final
+- **SC-001**: owner 页单一定义齐备：FR-001 列举的全部事实面（对象、层模型、钉形态、披露/优先级、强调边界、反模式、模式集成员、可观测判据、相邻边界、术语消歧、计量单位）均在唯一 owner 页内以可判定规则存在；结构契约测试逐面断言，且每个必备面有变异腿（删除或弱化 → 红；复原 → 绿），未修复的变异腿数 = 0。 **Path**: final
 - **SC-002**: 无第二份功能定义：按 owner 声明的计量单位对框架源扫描，锚定定义重复数 = 0；种入一份锚定复制时守卫转红、删除后转绿（逆样本成立）。 **Path**: final
 - **SC-003**: 指导与模式可用：指导页覆盖 FR-012 的全部决定点；模式集覆盖 FR-013 的五个模式；每个模式含适用/不适用判据、真实范例与 owner 指针，且全部范例路径与节锚解析成功；结构守卫带逆样本。 **Path**: final
 - **SC-004**: 分发落地成立（按产物类断言）：(a) 镜像对——本特性改动的每个有镜像的文件（`shared/`、`templates/`、`skills/external/` 源）与其 `.specify/` 副本逐字节一致；(b) 生成物——常驻小节在 instructions 模板与 live 双侧各恰一处，每工具命令副本经既有再生成后与模板一致（`regen-command-copies.py --check` rc 0）；(c) 框架面登记——framework-map 三行在场；(d) 无镜像面——`tests/`、`test-evidence/`、`notes/` 显式登记为无镜像 / 分发义务；(e) fresh-init 夹具携带全部新增文档与常驻小节。 **Path**: final
