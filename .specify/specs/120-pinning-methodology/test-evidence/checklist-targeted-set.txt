@@ -1,0 +1,51 @@
+# Targeted-set-v1 selection — checklist stage — 2026-12-03
+# stage_base=ff92bccd0   HEAD=ff92bccd0
+
+## input: git diff --name-only --diff-filter=ACMR ff92bccd0..HEAD
+(end)
+
+## input: git status --porcelain (pre-existing dirty path noted)
+ M .specify/trigger/index.json
+?? .specify/specs/120-pinning-methodology/checklists/requirements-quality-2026-12-03.md
+?? .specify/specs/120-pinning-methodology/test-evidence/checklist-detection-record.md
+?? .specify/specs/120-pinning-methodology/test-evidence/checklist-requirements-validator.txt
+?? .specify/specs/120-pinning-methodology/test-evidence/checklist-selfcheck.txt
+?? .specify/specs/120-pinning-methodology/test-evidence/checklist-spec-readings.txt
+?? .specify/specs/120-pinning-methodology/test-evidence/checklist-targeted-set.txt
+(end)
+
+## stage-owned changed_paths[] (writes of this stage; docs only)
+.specify/specs/120-pinning-methodology/checklists/requirements-quality-2026-12-03.md
+.specify/specs/120-pinning-methodology/test-evidence/checklist-requirements-validator.txt
+.specify/specs/120-pinning-methodology/test-evidence/checklist-spec-readings.txt
+.specify/specs/120-pinning-methodology/test-evidence/checklist-detection-record.md
+.specify/specs/120-pinning-methodology/test-evidence/checklist-selfcheck.txt
+.specify/specs/120-pinning-methodology/test-evidence/checklist-targeted-set.txt
+.specify/specs/120-pinning-methodology/test-evidence/checklist-stage-status.jsonl
+(end)
+
+note: .specify/trigger/index.json is a pre-existing dirty file (present before stage_base);
+      per the stage brief it is neither committed nor restored and is not a change of this stage.
+
+## branch (a): changed paths outside test_roots — content matches among test_*.py
+candidate_files=621
+path=.specify/specs/120-pinning-methodology/checklists/requirements-quality-2026-12-03.md hits=0
+path=.specify/specs/120-pinning-methodology/test-evidence/checklist-requirements-validator.txt hits=0
+path=.specify/specs/120-pinning-methodology/test-evidence/checklist-spec-readings.txt hits=0
+path=.specify/specs/120-pinning-methodology/test-evidence/checklist-detection-record.md hits=0
+path=.specify/specs/120-pinning-methodology/test-evidence/checklist-selfcheck.txt hits=0
+
+## branch (b): feature short name 'pinning-methodology' in contract/integration tests
+short_name_hits=0
+
+## branch (c): changed paths under test_roots / tests/fixtures
+none (no test or fixture path changed)
+
+## selected_paths[]
+(empty)
+
+## verdict
+status=not-run-docs-only
+sufficiency: every stage-owned change is Markdown under .specify/specs/120-pinning-methodology/
+(checklist + stage evidence). No executable surface, test path or fixture changed; the
+executable-surface selection is empty by construction, not an empty-selection-escalated case.
