@@ -43,7 +43,7 @@
 - **A-05 可观测判据复用而不新造**：`钉住是否生效` 由 109 的只读读数（按运行/纵向）与既有确定性门合成；缺席 MUST 按 109 owner 的读取状态推导（路径指针：`shared/definitions/prompt-adherence-definitions.md` § Observation state derivation(观察状态推导)），任何推导结果绝不读成成功，本方法论 MUST NOT 复述该推导规则；不新增任何机制（「零新增机制」的成员集归 FR-019，机械判据归容器审计契约 C-41；109 红线原样保留）。
 - **A-06 概念新颖性与术语消歧**：`Pinning（钉住）` 是本仓**新概念**——经检索，`shared/definitions/`、`shared/guidelines/`、`shared/patterns/` 无既有 owner 页（grep 证据见本阶段调研）。必须与五个近邻消歧：Anchor（行动级目标档案，`shared/definitions/anchor-definitions.md`）、Re-Anchoring（运行内规则重读，`shared/definitions/re-anchoring-definitions.md`）、依赖版本钉住（version pinning，工具/依赖面）、Seal Record 的「钉住提交」（pinned commit；词汇表该行已在用「钉住」字面）、prompt-adherence 层令牌（owner: `shared/declarations/facts/prompt-adherence-layers.yaml`；成员值域不复述；与本特性的钉住层令牌是两个封闭集，不得共用裸词）。术语提案在 wrap-up 以 `origin=auto` / `status=proposed` 登记，含义指向新 owner 页。第六候选义项——既有 owner 文本中「钉住」的动词用法（test-pinned literal / guard copy；如 `shared/guidelines/closed-set-claims.md`、`shared/workflow/expression-gates.md`、`shared/definitions/harness-triple-definitions.md` 的既有表述）——显式不列入消歧近邻：它是本方法论 placement act 的一个实例形态（FR-004 的可执行钉：以确定性检查实现 owner 判据、由测试字面量钉住该判据），与本概念同义而非异义，不构成需要分名的近邻；此即 CHK023 第六义项的需求级回答。
 - **A-07 Two Hats 口径**：全部编辑落框架源（`shared/`、`skills/`、`templates/`），`templates/commands/` 经既有 `regen-command-copies.py` 再生成副本；`.specify/` 对应文件是生成镜像，不手改；分发经 publish → install → `specify init`。`docs/` 站内容不属于交付面（仅做 docs-sync 评估）。
-- **A-08 「通过命令/技能/instruction 落地」的读法**：采用既有分发面，不新增命令或技能——技能创作/改进面（`skills/external/create-skills/`、`skills/external/improve-skills/`）、指令面（`templates/instructions-template.md` + live 常驻节 + `manage-instructions`）、命令模板（`templates/commands/skills.md`、`templates/commands/instructions.md`）、框架地图与镜像/init。plan 可增选其他**既有**消费面，但 MUST NOT 以本特性为由发明新命令/技能/运行时（宪法 IX/YAGNI）；实际增选面 MUST 逐一列入 SC-004 的交付面断言（本 plan 已固定：常驻节、两处技能面、两个命令模板 + 每工具副本、framework-map 三行）。任何增选面 MUST NOT 引入 FR-019 成员集的任何成员。
+- **A-08 「通过命令/技能/instruction 落地」的读法**：采用既有分发面，不新增命令或技能——技能创作/改进面（`skills/external/create-skills/`、`skills/external/improve-skills/`）、指令面（`templates/instructions-template.md` + live 常驻节 + `manage-instructions`）、命令模板（`templates/commands/skills.md`、`templates/commands/instructions.md`）、框架地图与镜像/init。plan 可增选其他**既有**消费面，但 MUST NOT 以本特性为由发明新命令/技能/运行时（宪法 IX/YAGNI）；实际增选面 MUST 逐一纳入交付断言面（本 plan 已固定：常驻节、两处技能面、两个命令模板 + 每工具副本、framework-map 三行）；两处技能面入口指针的断言形态 = 在场 + 路径可解析——可解析性由 SC-007 承载，SC-004 不字面承载该面（避免同一事实的第二定义点，XIV）。任何增选面 MUST NOT 引入 FR-019 成员集的任何成员。
 - **A-09 范例必须真实存在**：模式与指导中引用的每个「本仓范例」MUST 是已存在且路径/节锚可解析的载体；不得引用发明出来的文件或路径（本 spec 的「证据锚」表即首批候选）。
 - **A-10 复述守卫的计量单位**：仿 116 的「定义 vs 提及」先例（见 `.specify/specs/116-red-run-evidence/requirements.md` 的 `FR-009`），「第二份功能定义」只按 owner 页声明的**锚定定义形态**（闭集令牌行、层表、钉形态表等）计量；散文提及与指针行不计数。计量单位本身由钉住 owner 页声明，守卫按该声明执行。
 
@@ -219,7 +219,7 @@
 
 | String ID | Value (verbatim) | Consumed by |
 |-----------|------------------|-------------|
-| `STR-001` | `shared/definitions/pinning-definitions.md` | FR-001, FR-014, FR-015, FR-016, 守卫测试 |
+| `STR-001` | `shared/definitions/pinning-definitions.md` | FR-001, FR-009, FR-014, FR-015, FR-016, 守卫测试 |
 | `STR-002` | `shared/guidelines/pinning-guidelines.md` | FR-012, FR-014, FR-015, FR-016, 守卫测试 |
 | `STR-003` | `shared/patterns/` | FR-013, FR-014, FR-017, 守卫测试 |
 | `STR-004` | `## Pinning (钉住)` | FR-014, 守卫测试 |
@@ -241,7 +241,7 @@
 
 - Q: `Related Feature` 的 `Need clarification` 如何落定？ → A: 按 A-01 新建 Feature **120「Pinning Methodology（钉住方法论）」**（`Draft`）。编号沿用本仓 spec / branch 共享编号空间（116 先例；并行线 115 / 117 / 118 / 119 已占用对应编号，故不采用「features.md 下一个空闲号」读法）；index 行、详情文件 `.specify/features/120-pinning-methodology.md` 与本节同批落盘，`Spec Path` 指向本 spec。邻接 Feature 109 不在其详情文件内做反向交叉引用（独立特性、非切片；框架源侧的互引义务由 FR-009 的恰一条指针承载；本阶段写入面按派发约束仅限本特性产物）。
 - Q: FR-009 的 109 侧包含性变更以哪个文件为比较单元？ → A: 仅框架源 `shared/definitions/prompt-adherence-definitions.md`（恰一条新增互引指针行；安装副本随既有镜像投影派生、永不手改；逐字节 diff 的基线为该文件在实现入口提交上的版本）。
-- Q: FR-015 的 improve-skills 侧入口指针落在哪个参考文件？ → A: `skills/external/improve-skills/references/constraint-placement.md`（放置 / 约束决策点）；SC-004 的「两处技能面」计数不变（create-skills `SKILL.md` 一处 + 本文件一处）。
+- Q: FR-015 的 improve-skills 侧入口指针落在哪个参考文件？ → A: `skills/external/improve-skills/references/constraint-placement.md`（放置 / 约束决策点）；「两处技能面」的成员数不变（create-skills `SKILL.md` 一处 + 本文件一处），其入口指针按「在场 + 路径可解析」断言，可解析性由 SC-007 承载（SC-004 不字面承载该面；用户裁定 2026-12-03T11:49Z）。
 - Q: US2 独立测试的「抽查无外部 owner 的字面量复述」如何成为可判定验收？ → A: 以 SC-002 的计量单位（owner 页声明的锚定定义形态）对指导页做机械扫描断言并带逆样本；人工抽查仅作辅助，不作验收证据。
 - Q: SC-006 / FR-018 的「容器审计」比较单元是什么？ → A: 成员集归 FR-019；比较单元（逐成员的机械派生清单）与冻结清单集归容器审计契约 C-41（`contracts/guards.contract.md`）；允许差异集 = 空集（本特性新增成员数 = 0）。本行不复述成员或清单。
 
