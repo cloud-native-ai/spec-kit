@@ -1,0 +1,43 @@
+{
+  "base": "4522cce7b3226102bc884821c8690a9e58ef47ff",
+  "head": "e3377209004fe98c7309abf606013a103d7c9928",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+    ".specify/specs/120-pinning-methodology/data-model.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: contracts/owner-page.contract.md — C-06 追溯行与守卫义务补断言形态：散文钉经 FR-007(5) 定义指针形态在场且不重复定义、AP-05 修复方向 = L3 可执行钉 + 至多契约行+指针（Pattern A / D）（E-01 断言面同批同步）；分类=minor",
+    "PLAN-EDIT: contracts/guidance-patterns.contract.md — C-18 追溯行与守卫义务补分支 (a) 的 FR-007(5) 定义指针形态与 L3 残余契约行+指针断言（E-01 断言面同批同步）；分类=minor",
+    "PLAN-EDIT: data-model.md — V-07 / V-12 补散文钉 FR-007(5) 指针形态、AP-05 修复方向与分支 (a) 断言（E-01）；V-13 补 non-applicability（C-20 四要素；F-03）；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+      "added": 2,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/data-model.md",
+      "added": 3,
+      "deleted": 3
+    }
+  ]
+}
