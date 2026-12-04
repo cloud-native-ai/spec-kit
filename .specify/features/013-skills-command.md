@@ -5,7 +5,7 @@
 **Description**: Create, improve, merge, coach, and run skills with a two-layer installation model.
 **Status**: Implemented  
 **Created**: 2026-02-10  
-**Last Updated**: 2026-11-22
+**Last Updated**: 2026-12-04
 
 ## Overview
 
@@ -115,6 +115,10 @@
 - Feature Index: .specify/features.md
 - Feature Detail: .specify/features/013-skills-command.md
 - Cross-reference: Feature 057（命令技能化分解补全，`.specify/features/057-decompose-command-skills.md`）——新增 run-skills 承载 /speckit.skills 的 run 语义；当前 modify 族由 improve-skills、merge-skills 与 coaching-skills 承载。
+
+### Related Specifications
+
+- `.specify/specs/121-stateful-skills/requirements.md` — 技能生命周期的状态性迭代（Draft；2026-12-04 clarify 绑定）：定义「有状态的技能」概念与三问判定、frontmatter `stateful` 属性（默认无状态）、create/improve/merge/run 与模板/清单的感知义务，以及执行末尾的 STATE-SYNC 同步提示。绑定理由：与 007/008/012/013/017/030 同属技能生命周期管理演进（reuse-first + binding-precedent）；父状态保持 `Implemented`，不回退。
 
 ## Status Tracking
 
