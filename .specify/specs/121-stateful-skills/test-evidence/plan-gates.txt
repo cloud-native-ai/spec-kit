@@ -1,0 +1,38 @@
+== validate-decision-tensions ==
+spec: .specify/specs/121-stateful-skills
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 195 lines, 1 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+rc=0
+
+== validate-requirements ==
+  [path-marker] pass (0)
+scanned: 242 lines, 20 definition rows, 3 shared strings
+0 error(s), 0 warning(s)
+
+== doc-consistency structure (execution class) ==
+status: not-applicable
+two-way: not-run
+files_scanned: 1
+not-applicable: 结构门禁只适用于表达类；已检视 1 个文件，未做结构判定
+rc=0
+
+== decomposition --mode plan ==
+{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 13, "task_count": null, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-04T05:24:29Z"}
+rc=0
+
+== sync-mirrors --check --only shared ==
+scope --only: shared
+ok    shared/ == .specify/shared/ (137 files, byte-identical)
+rc=0
+
+== probe-utils --action handlers --validate ==
+Handler binding valid: 12 handlers, 59 bindings
+rc=0
