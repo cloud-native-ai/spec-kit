@@ -1,6 +1,8 @@
 # Feature Detail — 121-stateful-skills
 
-**Status**: Implemented
+**Status**: Ready for Review
+
+**Status transition**: 2026-12-04 — basis: review.md four segments pass / code gate `allow` / ARC `accept` / P0×0. This transition does not change the parent Feature 013 status, which remains `Implemented`.
 
 **Feature**: Stateful Skills（有状态的技能）
 
