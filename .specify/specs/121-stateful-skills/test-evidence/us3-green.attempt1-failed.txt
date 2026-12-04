@@ -1,0 +1,162 @@
+# T025 US3 static verification (notice guard) @ 2026-12-04T12:50:42Z
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_stateful_skill_notice.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [18 items]
+
+.............FFFFF                                                       [100%]
+=================================== FAILURES ===================================
+______________________ test_fourth_cell_no_carrier_skill _______________________
+[gw10] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_fourth_cell_no_carrier_skill():
+        text = _read(MANAGE_ANCHOR)
+>       assert "## Wrap-up" not in text and not re.search(r"(?m)^## Feedback$", text), (
+            "the fourth-cell baseline changed: manage-anchor now carries a final section")
+E       AssertionError: the fourth-cell baseline changed: manage-anchor now carries a final section
+E       assert ('## Wrap-up' not in '---\nname: ...it.anchor`\n'
+E         
+E         '## Wrap-up' is contained here:
+E           ces, the `## Wrap-up` lifecycle, and handoffs (team binding
+E         ?           ++++++++++
+E           via `/speckit.team`) stay in the command template — they are command lifecycle, not anchor
+E           operations.
+E           ...
+E         
+E         ...Full output truncated (6 lines hidden), use '-vv' to show)
+
+tests/contract/test_stateful_skill_notice.py:421: AssertionError
+______________ test_inverse_samples[fourth-cell-planted-stateful] ______________
+[gw17] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_fourth_cell at 0x7f557a0f5260>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26270/popen-gw17/test_inverse_samples_fourth_ce0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26270/popen-gw17/test_inverse_samples_fourth_ce0')
+
+    @_case("fourth-cell-planted-stateful")
+    def _inv_fourth_cell(tmp_path: Path) -> None:
+        source = _read(MANAGE_ANCHOR)
+        _carrier_obligation(source, "skills/internal/manage-anchor/SKILL.md")
+        planted = source.replace("classification: internal",
+                                 "classification: internal\nstateful: true", 1)
+        assert planted != source, "mutation failed: the attribute was not planted"
+>       with pytest.raises(AssertionError):
+E       Failed: DID NOT RAISE <class 'AssertionError'>
+
+tests/contract/test_stateful_skill_notice.py:516: Failed
+____________________ test_inverse_samples[template-pointer] ____________________
+[gw16] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_template at 0x7f86c99a53a0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26270/popen-gw16/test_inverse_samples_template_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26270/popen-gw16/test_inverse_samples_template_0')
+
+    @_case("template-pointer")
+    def _inv_template(tmp_path: Path) -> None:
+        strings = shared_strings()
+        source = _read(TEMPLATE)
+        _check_template_pointer(source, strings["STR-002"])
+        mutated = source.replace("stateful-skill-definitions.md", "other-page.md", 1)
+>       with pytest.raises(AssertionError):
+E       Failed: DID NOT RAISE <class 'AssertionError'>
+
+tests/contract/test_stateful_skill_notice.py:505: Failed
+_________________ test_compiled_skill_faces_are_registry_owned _________________
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_compiled_skill_faces_are_registry_owned():
+        faces = skill_faces()
+>       assert len(faces) == 60, (
+            f"expected 60 compiled skill faces, found {len(faces)}")
+E       AssertionError: expected 60 compiled skill faces, found 61
+E       assert 61 == 60
+E        +  where 61 = len([PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/skills/external/coaching-skills/SKILL.md'), PosixPath('/home/...ils/SKILL.md'), PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/skills/external/document-utils/SKILL.md'), ...])
+
+tests/contract/test_stateful_skill_notice.py:394: AssertionError
+___________________ test_inverse_samples[hand-edited-banner] ___________________
+[gw14] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_banner at 0x7f56ce5951c0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26270/popen-gw14/test_inverse_samples_hand_edit0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_notice.py:485: in _inv_banner
+    _check_banners([target], fingerprint)
+tests/contract/test_stateful_skill_notice.py:296: in _check_banners
+    bad.append(str(path.relative_to(ROOT)))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-agent/pytest-26270/popen-gw14/test_inverse_samples_hand_edit0/face.md')
+other = (PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills'),)
+parts = ['/', 'tmp', 'pytest-of-agent', 'pytest-26270', 'popen-gw14', 'test_inverse_samples_hand_edit0', ...]
+drv = '', root = '/'
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: '/tmp/pytest-of-agent/pytest-26270/popen-gw14/test_inverse_samples_hand_edit0/face.md' is not in the subpath of '/home/agent/tmp/spec-kit/121-stateful-skills' OR one path is relative and the other is absolute.
+
+/usr/lib64/python3.11/pathlib.py:730: ValueError
+=========================== short test summary info ============================
+FAILED tests/contract/test_stateful_skill_notice.py::test_fourth_cell_no_carrier_skill
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[fourth-cell-planted-stateful]
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[template-pointer]
+FAILED tests/contract/test_stateful_skill_notice.py::test_compiled_skill_faces_are_registry_owned
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[hand-edited-banner]
+========================= 5 failed, 13 passed in 6.28s =========================
+us3_run_rc=1

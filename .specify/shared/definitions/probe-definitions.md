@@ -236,6 +236,7 @@ MUST 由本文件重建」这条判据。表头与目录章的形态是解析面
 | h-token-reflection | agent | Reflection procedure (the embedded step points here) | non-blocking | 40 | shared/workflow/feedback-step.md |
 | h-docs-sync-eval | agent | Evaluation procedure (the embedded step points here) | non-blocking | 50 | shared/workflow/docs-step.md |
 | h-closeout | agent | The `## Close-out` step | non-blocking | 60 | shared/workflow/artifact-commit-step.md |
+| h-state-sync-notice | agent | State-Sync Notice at Execution End | non-blocking | 70 | shared/definitions/stateful-skill-definitions.md |
 | h-situation-assess | engine | assess | non-blocking | 10 | scripts/python/trigger-utils.py |
 | h-git-workflow-observe | engine | observe | non-blocking | 20 | scripts/python/git-workflow-observe.py |
 | h-team-phase-summary | agent | Summary Refresh (all patterns) | non-blocking | 20 | skills/internal/create-team/SKILL.md |
@@ -284,6 +285,7 @@ MUST 由本文件重建」这条判据。表头与目录章的形态是解析面
 | h-threshold-notice | @point:wrap-up | all | 消费 h-run-determination 判定结果(order 10 → 30 次序约束 FR-008/FR-014) |
 | h-token-reflection | @point:wrap-up | all | owner 链:Token 效率自评在 Reflection procedure step 2 |
 | h-closeout | @point:wrap-up | all | 091 收口步骤:每单元 wrap-up 在 Run Determination / exec-quant / Feedback 与 Documentation 步骤之后执行提交-合并-推送序列,行为归 artifact-commit-step.md § Close-out |
+| h-state-sync-notice | @point:wrap-up | skills | 121 状态同步提示:每个已编译技能面在收口步骤之后渲染一行指向 owner 页提示节的纯指针行;命令面不订阅 |
 | h-docs-sync-eval | @point:wrap-up | skill-humanize-wrapup | humanize 技能的 Documentation 面(062;技能侧首个 docs 绑定) |
 | h-docs-sync-eval | @point:wrap-up | speckit-anchor-wrapup | /speckit.anchor 的 Documentation 面 |
 | h-docs-sync-eval | @point:wrap-up | speckit-analyze-wrapup | /speckit.analyze 的 Documentation 面(T019 矩阵;正枚举,免扣减语义) |
