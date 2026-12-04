@@ -1,0 +1,7 @@
+scripts/python/derive-utils.py
+skills/external/document-utils/scripts/office/soffice.py
+skills/external/draw-diagram/references/types/excalidraw/scripts/render-client.py
+skills/external/draw-diagram/references/types/plantuml/scripts/render-native.py
+skills/external/draw-diagram/scripts/render-client.py
+skills/external/sdd-loop-driver/scripts/line-registry.py
+src/specify_cli/__init__.py
