@@ -6,10 +6,10 @@ feature: "109-prompt-adherence"
 tags: ["run-determination", "r20261127t053750z-109a"]
 title: "run-determination /speckit.implement r20261127T053750Z-109a"
 created: "2026-11-27T07:04:44Z"
-summary: "/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated"
+summary: "/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted"
 ---
 
-/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated
+/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ summary: "/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elap
   "feature": "109-prompt-adherence",
   "feature_id": "109",
   "determined_at": "2026-11-27T07:04:44Z",
-  "settled_at": null,
+  "settled_at": "2026-12-04T14:02:42Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -85,9 +85,9 @@ summary: "/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elap
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "true",
         "source": "engine_nonzero_exit"
@@ -162,18 +162,6 @@ summary: "/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elap
           ".specify/specs/109-prompt-adherence/notes/red-first-evidence.md"
         ],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=true adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -193,11 +181,6 @@ summary: "/speckit.implement run=r20261127T053750Z-109a token=not_evaluated elap
       },
       {
         "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=true adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
