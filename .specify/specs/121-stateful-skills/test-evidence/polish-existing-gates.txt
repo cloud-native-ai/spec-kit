@@ -1,0 +1,959 @@
+# T032 touched existing guards through the single entry @ 2026-12-04T13:52:22Z
+# selection: the guards that assert the surfaces this feature touched (60 compiled faces, registry rows, command copies, creation skills, framework-map, pinning distribution)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_feedback_step_reference_form.py tests/contract/test_git_closeout_contract.py tests/contract/test_mirror_parity_suite.py tests/contract/test_handler_registry.py tests/contract/test_feedback_probe_registry.py tests/contract/test_compile_embeds.py tests/contract/test_compile_propagation_order.py tests/contract/test_compile_reconcile_guards.py tests/contract/test_feedback_skill_conformance.py tests/contract/test_engine_face_contract.py tests/contract/test_skill_reference_command_surface.py tests/contract/test_skill_reference_matrix.py tests/contract/test_run_skills_wiring.py tests/contract/test_pinning_distribution.py tests/contract/test_mechanism_policy_skill_wiring.py tests/contract/test_mechanism_policy_ownership.py tests/contract/test_stage_class_wiring.py tests/contract/test_humanize_command_surface.py tests/contract/test_team_view_degradation_contract.py tests/contract/test_review_feedback_boundary.py tests/contract/test_wrap_up_line_budget.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1618 items]
+
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 80%]
+................................................................F......F [ 84%]
+F.FFF..F.FFF...F...F......F............................................. [ 88%]
+......................................F................................. [ 93%]
+..FF...F................................................................ [ 97%]
+.............F.......FF.F.F.......                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_compile_embeds_check_clean_and_drift ___________________
+[gw135] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw135/test_compile_embeds_check_clea0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f7a96691190>
+
+    @pytest.mark.contract
+    def test_compile_embeds_check_clean_and_drift(tmp_path, capsys):
+        ws = _build_workspace(tmp_path, _REGISTRY.read_text(encoding="utf-8"))
+>       rc, _ = _run(ws, capsys)
+                ^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_embeds.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f7a9c8e1a90>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+__________________ test_c12_no_duplicate_semantic_skill_dirs ___________________
+[gw155] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c12_no_duplicate_semantic_skill_dirs():
+        external = sorted(p.name for p in (REPO_ROOT / "skills" / "external").iterdir() if p.is_dir())
+        internal = sorted(p.name for p in (REPO_ROOT / "skills" / "internal").iterdir() if p.is_dir())
+        assert external == sorted(BASELINE_EXTERNAL), (
+            f"external layer changed unexpectedly: {set(external) ^ set(BASELINE_EXTERNAL)}"
+        )
+        expected_internal = sorted(
+            BASELINE_INTERNAL + ["run-skills", "run-team", "seal-artifact", "debt-audit", "view-team"]
+        )
+>       assert internal == expected_internal, (
+            f"internal layer delta unexpected: {set(internal) ^ set(expected_internal)}"
+        )
+E       AssertionError: internal layer delta unexpected: {'decide-batch'}
+E       assert ['analyze-art...e-agent', ...] == ['analyze-art...e-agent', ...]
+E         
+E         At index 13 diff: 'decide-batch' != 'derive-architecture'
+E         Left contains one more item: 'view-team'
+E         Use -v to get more diff
+
+tests/contract/test_run_skills_wiring.py:230: AssertionError
+______________________ test_wording_hit_refuses_the_write ______________________
+[gw128] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw128/test_wording_hit_refuses_the_w0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7fca324b4e10>
+
+    @pytest.mark.contract
+    def test_wording_hit_refuses_the_write(tmp_path, capsys):
+        # A registry whose rendered line would carry blocking wording: the sandbox owner
+        # gains a lowercase blocking heading, an agent handler anchors on it.
+        registry = REGISTRY_TEXT.replace(
+            "| h-run-determination | engine | determine | non-blocking | 10 | "
+            "scripts/python/run-determination.py |",
+            "| h-run-determination | engine | determine | non-blocking | 10 | "
+            "scripts/python/run-determination.py |\n"
+            "| h-stop-and-confirm | agent | stop and confirm the draft | non-blocking "
+            "| 25 | shared/workflow/feedback-step.md |")
+        # Anchor at the table header separator: inserting mid-row (substring inside a
+        # row carrying a 覆盖说明 cell) would corrupt the row's cells.
+        registry = registry.replace(
+            "| handler_id | selector | scope | 覆盖说明 |\n"
+            "|------------|----------|-------|----------|",
+            "| handler_id | selector | scope | 覆盖说明 |\n"
+            "|------------|----------|-------|----------|\n"
+            "| h-stop-and-confirm | @point:wrap-up | all | wording-gate drill row |")
+        ws = CE._build_workspace(tmp_path, registry)
+        owner = ws / "shared" / "workflow" / "feedback-step.md"
+        owner.write_text(
+            owner.read_text(encoding="utf-8")
+            + "\n## stop and confirm the draft\n\nDrill heading.\n",
+            encoding="utf-8")
+        rc = probe_utils.main(["--action", "compile-embeds",
+                               "--workspace-root", str(ws)])
+        assert rc == 2, "generated wording hitting BLOCKING_PATTERNS must refuse (exit 2)"
+        err = capsys.readouterr().err
+>       assert "wording gate" in err, f"the refusal must name the wording gate: {err}"
+E       AssertionError: the refusal must name the wording gate: error: compile-embeds refused:
+E         - handler 'h-closeout': behavior_owner unreachable: shared/workflow/artifact-commit-step.md
+E         - handler 'h-state-sync-notice': behavior_owner unreachable: shared/definitions/stateful-skill-definitions.md
+E         - handler 'h-git-workflow-observe': behavior_owner unreachable: scripts/python/git-workflow-observe.py
+E         
+E       assert 'wording gate' in "error: compile-embeds refused:\n- handler 'h-closeout': behavior_owner unreachable: shared/workflow/artifact-commit-s...finitions.md\n- handler 'h-git-workflow-observe': behavior_owner unreachable: scripts/python/git-workflow-observe.py\n"
+
+tests/contract/test_compile_reconcile_guards.py:182: AssertionError
+_________________ test_compile_embeds_zero_handler_no_section __________________
+[gw68] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw68/test_compile_embeds_zero_handl0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f20e7cb0990>
+
+    @pytest.mark.contract
+    def test_compile_embeds_zero_handler_no_section(tmp_path, capsys):
+        # Re-scope the four all-rows to an object no sandbox unit owns: sandbox
+        # units get zero effective handlers at the wrap-up point.
+        registry = _REGISTRY.read_text(encoding="utf-8").replace(
+            "| @point:wrap-up | all |", "| @point:wrap-up | speckit-analyze-wrapup |")
+        ws = _build_workspace(tmp_path, registry)
+>       rc, payload = _run(ws, capsys)
+                      ^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_embeds.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f20edef9fd0>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+_______________________ test_compile_embeds_determinism ________________________
+[gw124] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw124/test_compile_embeds_determinis0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f07bf6f11d0>
+
+    @pytest.mark.contract
+    def test_compile_embeds_determinism(tmp_path, capsys):
+        ws = _build_workspace(tmp_path, _REGISTRY.read_text(encoding="utf-8"))
+>       rc1, p1 = _run(ws, capsys)
+                  ^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_embeds.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f07c59bdad0>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+________________ test_orphan_handler_line_is_structural_exit_2 _________________
+[gw175] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw175/test_orphan_handler_line_is_st0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f040c718590>
+
+    @pytest.mark.contract
+    def test_orphan_handler_line_is_structural_exit_2(tmp_path, capsys):
+>       ws = _compile(tmp_path, capsys)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_reconcile_guards.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_reconcile_guards.py:43: in _compile
+    rc, _ = CE._run(ws, capsys)
+            ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f040edff390>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+________________ test_missing_handler_line_is_structural_exit_2 ________________
+[gw169] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw169/test_missing_handler_line_is_s0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7fadf05b47d0>
+
+    @pytest.mark.contract
+    def test_missing_handler_line_is_structural_exit_2(tmp_path, capsys):
+>       ws = _compile(tmp_path, capsys)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_reconcile_guards.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_reconcile_guards.py:43: in _compile
+    rc, _ = CE._run(ws, capsys)
+            ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7fadf3a94610>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+_________________________ test_compiled_form_contract __________________________
+[gw116] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw116/test_compiled_form_contract0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7ff74f8d4990>
+
+    @pytest.mark.contract
+    def test_compiled_form_contract(tmp_path, capsys):
+        ws = _build_workspace(tmp_path, _REGISTRY.read_text(encoding="utf-8"))
+>       rc, _ = _run(ws, capsys)
+                ^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_embeds.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7ff7561f4c90>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+______________ test_stale_render_after_registry_change_is_exit_1 _______________
+[gw136] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw136/test_stale_render_after_regist0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f43695c4d50>
+
+    @pytest.mark.contract
+    def test_stale_render_after_registry_change_is_exit_1(tmp_path, capsys):
+        """The lifecycle's exit-1 leg: a registry edit makes the artifact a stale render —
+        regenerable, recompile fixes it; it must NOT be classified structural."""
+>       ws = _compile(tmp_path, capsys)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_reconcile_guards.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_reconcile_guards.py:43: in _compile
+    rc, _ = CE._run(ws, capsys)
+            ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f436be5bb50>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+__________________ test_illegal_action_exits_2_naming_handler __________________
+[gw139] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw139/test_illegal_action_exits_2_na0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7fbeda4b4f10>
+
+    @pytest.mark.contract
+    def test_illegal_action_exits_2_naming_handler(tmp_path, capsys):
+>       ws = _compile(tmp_path, capsys)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_reconcile_guards.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_reconcile_guards.py:43: in _compile
+    rc, _ = CE._run(ws, capsys)
+            ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7fbee06d1a90>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+______________ test_c22_missing_manifest_fails_the_compile_loudly ______________
+[gw143] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw143/test_c22_missing_manifest_fail0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f0ad30dcb50>
+
+    @pytest.mark.contract
+    def test_c22_missing_manifest_fails_the_compile_loudly(tmp_path, capsys):
+        registry = REGISTRY.read_text(encoding="utf-8")
+        ws = CE._build_workspace(tmp_path, registry)
+        engine = ws / "scripts" / "python" / "run-determination.py"
+        stripped = engine.read_text(encoding="utf-8").replace(
+            '"args-manifest"', '"args-manifest-disabled"')
+        assert stripped != engine.read_text(encoding="utf-8"), (
+            "mutation must actually strip the manifest action"
+        )
+        engine.write_text(stripped, encoding="utf-8")
+        rc = probe_utils.main(["--action", "compile-embeds",
+                               "--workspace-root", str(ws), "--format", "json"])
+        assert rc == 2, (
+            f"an engine/action pair without a manifest MUST fail the compile loudly "
+            f"(rc=2), got rc={rc}"
+        )
+        err = capsys.readouterr().err
+>       assert "h-run-determination" in err, (
+            f"the refusal MUST name the handler: {err[:400]}"
+        )
+E       AssertionError: the refusal MUST name the handler: error: compile-embeds refused:
+E         - handler 'h-closeout': behavior_owner unreachable: shared/workflow/artifact-commit-step.md
+E         - handler 'h-state-sync-notice': behavior_owner unreachable: shared/definitions/stateful-skill-definitions.md
+E         - handler 'h-git-workflow-observe': behavior_owner unreachable: scripts/python/git-workflow-observe.py
+E         
+E       assert 'h-run-determination' in "error: compile-embeds refused:\n- handler 'h-closeout': behavior_owner unreachable: shared/workflow/artifact-commit-s...finitions.md\n- handler 'h-git-workflow-observe': behavior_owner unreachable: scripts/python/git-workflow-observe.py\n"
+
+tests/contract/test_engine_face_contract.py:316: AssertionError
+________________________ test_clean_tree_check_is_green ________________________
+[gw161] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw161/test_clean_tree_check_is_green0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f87161247d0>
+
+    @pytest.mark.contract
+    def test_clean_tree_check_is_green(tmp_path, capsys):
+>       ws = _compile(tmp_path, capsys)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_reconcile_guards.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_reconcile_guards.py:43: in _compile
+    rc, _ = CE._run(ws, capsys)
+            ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f871c9a0c90>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+_________________________ test_order_conflict_exits_2 __________________________
+[gw160] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw160/test_order_conflict_exits_20')
+capsys = <_pytest.capture.CaptureFixture object at 0x7fbf95ee4950>
+
+    @pytest.mark.contract
+    def test_order_conflict_exits_2(tmp_path, capsys):
+>       ws = _compile(tmp_path, capsys)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_compile_reconcile_guards.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_compile_reconcile_guards.py:43: in _compile
+    rc, _ = CE._run(ws, capsys)
+            ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7fbf9c0d9a90>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+_______________ test_c20_convention_line_rendered_once_verbatim ________________
+[gw171] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw171/test_c20_convention_line_rende0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f82f4c0c890>
+
+    @pytest.mark.contract
+    def test_c20_convention_line_rendered_once_verbatim(tmp_path, capsys):
+>       face = _sandbox_face(tmp_path, capsys)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_engine_face_contract.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_engine_face_contract.py:163: in _sandbox_face
+    rc, payload = CE._run(ws, capsys)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f82f7490c90>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+__________ test_c20_no_placeholder_free_section_carries_no_convention __________
+[gw142] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw142/test_c20_no_placeholder_free_s0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f2c5df68a90>
+
+    @pytest.mark.contract
+    def test_c20_no_placeholder_free_section_carries_no_convention(tmp_path, capsys):
+        # Agent-only wrap-up projection: no engine line, no placeholder, no convention.
+        registry = "\n".join(
+            line for line in REGISTRY.read_text(encoding="utf-8").splitlines()
+            if not re.match(r"^\|\s*h-(run-determination|exec-quant|feedback-record)\s*\|",
+                            line))
+        assert "h-run-determination | engine" not in registry
+>       face = _sandbox_face(tmp_path, capsys, registry)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_engine_face_contract.py:249: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_engine_face_contract.py:163: in _sandbox_face
+    rc, payload = CE._run(ws, capsys)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f2c65450610>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+____________ test_c20_face_renders_required_and_source_placeholders ____________
+[gw174] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw174/test_c20_face_renders_required0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f8e9260c890>
+
+    @pytest.mark.contract
+    def test_c20_face_renders_required_and_source_placeholders(tmp_path, capsys):
+>       face = _sandbox_face(tmp_path, capsys)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_engine_face_contract.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_engine_face_contract.py:163: in _sandbox_face
+    rc, payload = CE._run(ws, capsys)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f8e99b10610>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+_____________ test_c21_rendered_flags_are_exactly_the_manifest_set _____________
+[gw190] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26353/popen-gw190/test_c21_rendered_flags_are_ex0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f6315254810>
+
+    @pytest.mark.contract
+    def test_c21_rendered_flags_are_exactly_the_manifest_set(tmp_path, capsys):
+        """Bidirectional C-21 pin: per (engine, action) the rendered flag set is
+        exactly the manifest's required ∪ source (minus the identity pair the base
+        call line already carries with real values) — nothing extra (a non-accepted
+        argument never renders), nothing missing."""
+>       face = _sandbox_face(tmp_path, capsys)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_engine_face_contract.py:266: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_engine_face_contract.py:163: in _sandbox_face
+    rc, payload = CE._run(ws, capsys)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/contract/test_compile_embeds.py:157: in _run
+    return rc, json.loads(out)
+               ^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f6317adcc90>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib64/python3.11/json/decoder.py:355: JSONDecodeError
+________________________ test_c06_registry_rows_resolve ________________________
+[gw181] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c06_registry_rows_resolve():
+        # 2026-10-31 (080 renumber): Feature 062's Spec Path moved from the retired
+        # 062-humanize-command spec to its extension spec. Resolve the row's current
+        # cell instead of pinning the retired path.
+>       assert FEATURE_DETAILS.is_file(), f"feature details file missing: {FEATURE_DETAILS}"
+E       AssertionError: feature details file missing: /home/agent/tmp/spec-kit/121-stateful-skills/.specify/memory/features/062.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/.specify/memory/features/062.md').is_file
+
+tests/contract/test_humanize_command_surface.py:220: AssertionError
+______________________ test_wc10_feature_062_status_held _______________________
+[gw21] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_wc10_feature_062_status_held():
+>       detail = _read(FEATURE_DETAILS)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_humanize_command_surface.py:1772: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_humanize_command_surface.py:100: in _read
+    return path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/.specify/memory/features/062.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/agent/tmp/spec-kit/121-stateful-skills/.specify/memory/features/062.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+____________________ test_wc11_feature_row_name_description ____________________
+[gw182] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_wc11_feature_row_name_description():
+>       cells = _feature_row_062()
+                ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_humanize_command_surface.py:1789: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_humanize_command_surface.py:1681: in _feature_row_062
+    for line in _read(REGISTRY).splitlines():
+                ^^^^^^^^^^^^^^^
+tests/contract/test_humanize_command_surface.py:100: in _read
+    return path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/.specify/memory/features.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/agent/tmp/spec-kit/121-stateful-skills/.specify/memory/features.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+__________________ test_c9_compile_embeds_zero_drift_75_units __________________
+[gw82] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c9_compile_embeds_zero_drift_75_units():
+        # Stale-pin update (2026-11-06, Feature 087 second slice): 77 -> 79 units —
+        # `/speckit.status` and `/speckit.measure` each carry a compiled `## Wrap-up`
+        # face (`speckit-measure-wrapup` is registered in the probe registry; both
+        # templates carry the AUTO-GENERATED embed), so the compile census grows by
+        # two while the zero-drift property is unchanged. Source of the reading: the
+        # engine's own `compile-embeds --check --format json` `units` field.
+        # Stale-pin update (2026-11-10, research/study fusion): 79 -> 81 units —
+        # study-online and study-kb each ship a compiled Wrap-up embed.
+        # Stale-pin update (2026-11-05, improve-skills ssh-utils): 76 -> 77 units —
+        # the ssh-utils skill ships its own compiled Wrap-up embed, so the compile
+        # census grows by one while the zero-drift property is unchanged.
+        # Stale-pin update (2026-11-03, Feature 081c df9bbe0e): 75 -> 76 units — the
+        # review-feature-quality skill ships its own compiled Wrap-up embed, so the
+        # compile census grows by one while the zero-drift property is unchanged.
+        # Stale-pin update (2026-11-11, Feature 099): 81 -> 83 units — the `/speckit.seal`
+        # command template and the `seal-artifact` skill each ship a compiled Wrap-up
+        # embed, so the compile census grows by two while the zero-drift property is unchanged.
+        # Stale-pin update (2026-11-11, harness binding): 83 -> 84 units — the debt-audit
+        # skill ships its own compiled Wrap-up embed; zero-drift unchanged.
+        # Stale-pin update (2026-11-12, Feature 101): 84 -> 85 units — the `/speckit.anchor`
+        # command template carries its own compiled Wrap-up embed; zero-drift unchanged.
+        # Stale-pin update (2026-11-24, Feature 103): 85 -> 86 units — the `view-team`
+        # skill ships its own compiled Wrap-up embed; zero-drift unchanged.
+        out = subprocess.run(
+            ["python3", "scripts/python/probe-utils.py", "--action", "compile-embeds", "--check"],
+            cwd=REPO_ROOT, capture_output=True, text=True,
+        )
+        combined = out.stdout + out.stderr
+        assert out.returncode == 0, f"compile-embeds --check not clean:\n{combined[-800:]}"
+>       assert "86 units" in combined, f"expected 86 units, got: {combined[-400:]}"
+E       AssertionError: expected 86 units, got: compile-embeds --check: 87 units, zero drift
+E         
+E       assert '86 units' in 'compile-embeds --check: 87 units, zero drift\n'
+
+tests/contract/test_run_skills_wiring.py:190: AssertionError
+_______________________ test_container_audit_empty_delta _______________________
+[gw165] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_container_audit_empty_delta():
+>       _container_audit(ROOT, CONTAINER)
+
+tests/contract/test_pinning_distribution.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills')
+frozen_dir = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/.specify/specs/120-pinning-methodology/test-evidence/container-baseline')
+overrides = {}
+
+    def _container_audit(root: Path, frozen_dir: Path, overrides: dict | None = None) -> None:
+        overrides = overrides or {}
+        problems = []
+        for name, derive in DERIVATIONS.items():
+            frozen_file = Path(frozen_dir) / name
+            assert frozen_file.is_file(), f"missing frozen container list: {frozen_file}"
+            frozen = [
+                line for line in frozen_file.read_text(encoding="utf-8").splitlines() if line.strip()
+            ]
+            derived = overrides.get(name) or derive(root)
+            delta = sorted(set(derived) ^ set(frozen))
+            if delta:
+                problems.append(f"{name}: {len(delta)} unexpected entries, first: {delta[:3]}")
+>       assert not problems, f"container audit found a non-empty allowed delta: {problems}"
+E       AssertionError: container audit found a non-empty allowed delta: ["scanners.txt: 4 unexpected entries, first: ['skills/external/draw-diagram/scripts/check-routes.py', 'skills/external/draw-diagram/scripts/check-routing-space.py', 'skills/external/draw-diagram/scripts/check-visual-encoding.py']", "executables.txt: 11 unexpected entries, first: ['skills/external/draw-diagram/scripts/canonicalize-readback.py', 'skills/external/draw-diagram/scripts/check-routes.py', 'skills/external/draw-diagram/scripts/check-routing-space.py']"]
+E       assert not ["scanners.txt: 4 unexpected entries, first: ['skills/external/draw-diagram/scripts/check-routes.py', 'skills/external...skills/external/draw-diagram/scripts/check-routes.py', 'skills/external/draw-diagram/scripts/check-routing-space.py']"]
+
+tests/contract/test_pinning_distribution.py:438: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_compile_embeds.py::test_compile_embeds_check_clean_and_drift
+FAILED tests/contract/test_run_skills_wiring.py::test_c12_no_duplicate_semantic_skill_dirs
+FAILED tests/contract/test_compile_reconcile_guards.py::test_wording_hit_refuses_the_write
+FAILED tests/contract/test_compile_embeds.py::test_compile_embeds_zero_handler_no_section
+FAILED tests/contract/test_compile_embeds.py::test_compile_embeds_determinism
+FAILED tests/contract/test_compile_reconcile_guards.py::test_orphan_handler_line_is_structural_exit_2
+FAILED tests/contract/test_compile_reconcile_guards.py::test_missing_handler_line_is_structural_exit_2
+FAILED tests/contract/test_compile_embeds.py::test_compiled_form_contract - j...
+FAILED tests/contract/test_compile_reconcile_guards.py::test_stale_render_after_registry_change_is_exit_1
+FAILED tests/contract/test_compile_reconcile_guards.py::test_illegal_action_exits_2_naming_handler
+FAILED tests/contract/test_engine_face_contract.py::test_c22_missing_manifest_fails_the_compile_loudly
+FAILED tests/contract/test_compile_reconcile_guards.py::test_clean_tree_check_is_green
+FAILED tests/contract/test_compile_reconcile_guards.py::test_order_conflict_exits_2
+FAILED tests/contract/test_engine_face_contract.py::test_c20_convention_line_rendered_once_verbatim
+FAILED tests/contract/test_engine_face_contract.py::test_c20_no_placeholder_free_section_carries_no_convention
+FAILED tests/contract/test_engine_face_contract.py::test_c20_face_renders_required_and_source_placeholders
+FAILED tests/contract/test_engine_face_contract.py::test_c21_rendered_flags_are_exactly_the_manifest_set
+FAILED tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+FAILED tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+FAILED tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+FAILED tests/contract/test_run_skills_wiring.py::test_c9_compile_embeds_zero_drift_75_units
+FAILED tests/contract/test_pinning_distribution.py::test_container_audit_empty_delta
+======================= 22 failed, 1596 passed in 9.04s ========================
+# failed-name list written: .specify/specs/121-stateful-skills/test-evidence/current-failed.txt (22 entries) passes=1
+t032_run_rc=1
+## name-level diff vs baseline-failed.txt (comm -13 = NEW failures only)
+new_failures_end
+# counts: baseline=228 current=22

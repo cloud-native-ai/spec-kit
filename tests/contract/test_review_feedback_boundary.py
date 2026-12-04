@@ -135,7 +135,12 @@ COMMAND_CLOSING_STEPS = (
 #: what a *skill* face rendered before 091. 091's `h-closeout` binds every wrap-up unit, so a skill
 #: face carries six: the same five plus the close-out step. The subset relation is preserved —
 #: this is still `COMMAND_CLOSING_STEPS` minus the gate-class step — never a hand-written list.
-SKILL_CLOSING_STEPS = tuple(s for s in COMMAND_CLOSING_STEPS if s != "Docs Sync Eval")
+#: 121 appended one skills-scoped wrap-up handler (`h-state-sync-notice`, order 70), so every
+#: skill face renders the notice step after Closeout while command faces do not (the binding
+#: scope is `skills`); the tuple follows the compiled output, same shape as the 091 append above.
+SKILL_CLOSING_STEPS = tuple(s for s in COMMAND_CLOSING_STEPS if s != "Docs Sync Eval") + (
+    "State Sync Notice",
+)
 
 #: The six-level code vocabulary, owned by the code-review skill's own contract.
 CODE_SEVERITIES = ("blocking", "important", "suggestion", "nitpick", "question", "praise")

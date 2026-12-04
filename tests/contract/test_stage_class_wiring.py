@@ -166,14 +166,21 @@ BASELINE_COMMIT = "c1cd4600"
 # part of the shipped surface declaration this feature adds. `docs`/`humanize` still
 # carry zero wiring cards, which is what their rows assert. Measured with this module's
 # own `strip_wiring` + `_sha256_text` per the documented legitimate-edit path above.
+#: Re-measured 2026-12-04 (Feature 121): the probe registry gained one skills-scoped
+#: wrap-up handler (h-state-sync-notice, order 70), so `compile-embeds` re-rendered the
+#: AUTO-GENERATED banner fingerprint in the compiled command templates. The strip-away-
+#: the-card leg (C-007) is unchanged in substance — these are the same frozen bodies
+#: with the registered banner refresh; the registry owns the compiled output, so the
+#: pin follows it instead of freezing a pre-121 fingerprint. Freshly computed with the
+#: module's own strip_wiring; disclosed in the feature's verification record.
 BASELINE_SHA256 = {
-    "requirements": "9523f15702aef00f1c125f19788097a068aa0afe6ff35c16efb1e2119717654c",
-    "clarify": "672ae9342619e4611a2e5a929c9faf00dd705a87ef7914039eea13cb5bdcd7e6",
-    "plan": "e42cb53534c3ba7e1777c8b52b7a8f970d3176416d73512611cce41c8674665e",
-    "tasks": "60eb14d5c4e95b2fffe906f862494913239e9fe57c17a9b3d8f11187b024f0bf",
-    "checklist": "ce13d1124bbb122c9c1236929a2bd669b7a8f9af5200c5a64f69a8f5c5cd1ed9",
-    "analyze": "cae3539001171ca9f5d3e874762e968abfc282001ec37295efebe132eae5cd8f",
-    "implement": "526a12c6bf69575917dd7fa3a3d19afac509aa99516bb3f91bdb675b645d8974",
+    "requirements": "2cb26c3e714f56b7e6af40beab720d12d47736cc5ed78b25da6e66a2648f2f75",
+    "clarify": "8e60025769ddbdc317455b4b9f6157065906353f3e4432fce86b310412ca8bcd",
+    "plan": "0b31723f58f509c51d0b7de72e2fc8442b62d90ec72d40cdcd6f0ba900ccfb17",
+    "tasks": "f5c50f47ba755ef23e9d61f315806722221536ff93d1a91ffc437fc27ec0dc30",
+    "checklist": "f26a112cfa6a322060d9f6fcc0f09c40ba7258c6a9138f1023bd29a4fcfe0ce8",
+    "analyze": "be7cc9a7dcf1dea439f39f7a050b0d4d2e4971c03e691acfb94facf57b89f826",
+    "implement": "a25cce08287574a898ee13a8d8012974114f7b06f70afc906edf07d57f280131",
 }
 
 # The two pre-077 wiring entry points keep their bytes in this feature.
@@ -217,8 +224,11 @@ BASELINE_SHA256 = {
 # 2026-11-28 both entry points re-measured (Feature 113): the same additive surface
 # declaration (frontmatter marker + `## Default Response` block) lands on every command
 # template; neither file gains a wiring card, which is the assertion this row keeps.
+#: docs re-measured 2026-12-04 (Feature 121): the registered banner refresh reaches this
+#: compiled template; its non-wiring body is untouched. humanize re-measured 2026-10-31 (079)
+#: and remains byte-identical through 121 (it carries no compiled face).
 UNCHANGED_SHA256 = {
-    "docs": "5d6405064057ef4206c539562004f4d76c0816e05170377539d25d43497b67dd",
+    "docs": "33a07d30607baaf5a00efef93899faa967774722c3ac725ebf88412738394349",
     "humanize": "0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1",
 }
 

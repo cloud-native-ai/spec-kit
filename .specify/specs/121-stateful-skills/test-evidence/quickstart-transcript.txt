@@ -1,0 +1,94 @@
+# T034 quickstart transcript @ 2026-12-04T13:52:41Z
+## S-1 mirror check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (137 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+S1_rc=0
+## S-2 compile-embeds check
+compile-embeds --check: 87 units, zero drift
+S2_rc=0
+## S-3 registry + handlers
+Probe registry valid: 11 classes, 131 internal + 0 external objects
+S3a_rc=0
+Handler binding valid: 13 handlers, 60 bindings
+S3b_rc=0
+## S-4 attribute guard
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_stateful_skill_attribute.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+...............                                                          [100%]
+15 passed in 6.25s
+S4_rc=0
+## S-5 definition guard
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_stateful_skill_definition.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+............................                                             [100%]
+28 passed in 6.26s
+S5_rc=0
+## S-6 notice guard
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_stateful_skill_notice.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..................                                                       [100%]
+18 passed in 6.25s
+S6_rc=0
+## S-7 surfaces guard
+# test runner: /usr/local/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_stateful_skill_surfaces.py -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+................                                                         [100%]
+16 passed in 0.72s
+S7_rc=0
+## S-8 command copies + fresh init
+OK: all per-tool command copies match the source templates.
+S8a_rc=0
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/integration/test_stateful_skill_fresh_init.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+....                                                                     [100%]
+4 passed in 7.41s
+S8b_rc=0
+## S-9 drill record
+-rw------- 1 agent agent 3674 Dec  4 20:52 .specify/specs/121-stateful-skills/test-evidence/stateful-notice-drill.md
+S9_rc=0
+## S-10 teardown
+ M .specify/shared/definitions/framework-map.md
+ M .specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt
+ M .specify/trigger/index.json
+ M shared/definitions/framework-map.md
+ M tests/contract/test_review_feedback_boundary.py
+ M tests/contract/test_stage_class_wiring.py
+ M tests/contract/test_team_view_degradation_contract.py
+ M tests/contract/test_wrap_up_line_budget.py
+?? .specify/specs/121-stateful-skills/test-evidence/current-failed.txt
+?? .specify/specs/121-stateful-skills/test-evidence/implement-targeted-failed.txt
+?? .specify/specs/121-stateful-skills/test-evidence/implement-targeted-run.txt
+?? .specify/specs/121-stateful-skills/test-evidence/polish-existing-gates.txt
+?? .specify/specs/121-stateful-skills/test-evidence/post-slim-recheck.txt
+?? .specify/specs/121-stateful-skills/test-evidence/quickstart-transcript.txt
+?? .specify/specs/121-stateful-skills/test-evidence/sc005-container-audit.txt
+?? .specify/specs/121-stateful-skills/test-evidence/scanner-comparison-t031.txt
+?? .specify/specs/121-stateful-skills/test-evidence/shape-gate.txt
+?? .specify/specs/121-stateful-skills/test-evidence/us4-fanout.txt
+?? .specify/specs/121-stateful-skills/test-evidence/us4-fresh-init.txt
+?? .specify/specs/121-stateful-skills/test-evidence/us4-surfaces.attempt1-failed.txt
+?? .specify/specs/121-stateful-skills/test-evidence/us4-surfaces.txt
+S10_rc=0
