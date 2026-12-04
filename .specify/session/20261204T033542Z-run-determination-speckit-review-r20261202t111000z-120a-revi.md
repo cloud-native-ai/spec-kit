@@ -21,7 +21,7 @@ summary: "/speckit.review run=r20261202T111000Z-120a-review2 token=not_evaluated
   "feature": "120-pinning-methodology",
   "feature_id": "120",
   "determined_at": "2026-12-04T03:35:42Z",
-  "settled_at": null,
+  "settled_at": "2026-12-04T14:46:06Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -92,7 +92,7 @@ summary: "/speckit.review run=r20261202T111000Z-120a-review2 token=not_evaluated
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -164,8 +164,8 @@ summary: "/speckit.review run=r20261202T111000Z-120a-review2 token=not_evaluated
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -190,7 +190,7 @@ summary: "/speckit.review run=r20261202T111000Z-120a-review2 token=not_evaluated
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
