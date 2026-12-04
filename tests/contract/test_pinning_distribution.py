@@ -628,7 +628,8 @@ def _inv_pointer_resolver(tmp_path: Path) -> None:
 @_case("adherence-containment")
 def _inv_containment(tmp_path: Path) -> None:
     baseline = _read(BASELINE)
-    current = baseline + "\n- 钉住方法论 owner: `shared/definitions/pinning-definitions.md`。\n"
+    current = baseline.rstrip("\n") + (
+        "\n- 钉住方法论 owner: `shared/definitions/pinning-definitions.md`。\n")
     _containment(current, baseline, ROOT)
     second = current + "- see also `shared/definitions/pinning-definitions.md` again\n"
     with pytest.raises(AssertionError):
