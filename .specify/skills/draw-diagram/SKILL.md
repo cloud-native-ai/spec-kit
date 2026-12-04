@@ -107,7 +107,7 @@ classification: external
 1. 分派引擎：读 `references/types/<engine>/<engine>.md`，以 **SDS+[交付契约](./references/delivery-contract.md)+[质量门](./references/quality-gate.md)** 分派；只加载该引擎层。
 2. 只做风格（布局/对齐/留白/配色/字体/连线），**严格服从阶段 1 语义与探针结构**，不确认，按 preset 自优化。
 3. `layout_policy`：`preserve`（缺省，循原图）/ `optimize`（须阶段 1 授权）；复刻 `reproduction` 不得以布局优化改语义。
-4. **视觉契约**：默认样式/绘制顺序/说明层隔离/同层对齐/走线空间/线线不重叠——见 [Document Map](#document-map)。
+4. **视觉契约**：样式/层序/说明层隔离/同层对齐/走线空间（demand 须实测）/线线不重叠——见 [Document Map](#document-map)。
 5. 交付三元组 = 原生源 + 导出图 + manifest；`check-manifest.py` 见质量门。
 
 ### Step 5: 验收与回报 + 宿主交接

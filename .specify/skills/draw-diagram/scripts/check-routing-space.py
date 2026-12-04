@@ -239,12 +239,15 @@ def check(model, tier, strict_gutter=False):
                                  'demand': total, 'lateral': lateral,
                                  'why': f'该缝 {total} 条线中 {lateral} 条需横移，'
                                         f'需 {need}px（基本 {base} + 横移通道 {need-base}）'})
-                elif lateral == 0 and gap > base * 2:
+                elif gap > need * 1.15 and gap - need > 8:
+                    # 无论有无横移，实测缝宽超过需求 1.5 倍即浪费——
+                    # 原实现只查 lateral==0，导致"有横移但留过多"静默通过
+                    # （实测反例：p3↔p4 需 100px 却留 140px，lateral=2 因此从未被报）。
                     rec = {'rule': 'gutter-oversize', 'between': [a, b],
                            'actual': round(gap, 1), 'need': need,
-                           'demand': total, 'lateral': 0,
-                           'why': f'{total} 条线均为直穿、无横移，却留了 {gap:.0f}px'
-                                  f'（基本间隙 {base}px 即可）'}
+                           'demand': total, 'lateral': lateral,
+                           'why': f'{total} 条线中 {lateral} 条横移，需 {need}px，'
+                                  f'却留了 {gap:.0f}px（多 {gap-need:.0f}px）'}
                     (errs if strict_gutter else warns).append(rec)
                 continue
             # 纵向重叠 → 横向通道

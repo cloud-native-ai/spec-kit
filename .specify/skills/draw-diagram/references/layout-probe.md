@@ -88,6 +88,26 @@ PlantUML 的 graphviz 后端把这些算好了。**先让它排一遍，再照�
 | `manual` | SDS 里的人工 `box{x,y,w,h}` | 复刻（`reproduction`）、用户指定精确布局 |
 | `none` | 由目标引擎自动布局 | 引擎本身是 auto-layout（mermaid/plantuml 目标） |
 
+### 探针必须真正被消费（否则等于没做）
+
+**最容易发生的失效**：阶段 1 跑了探针、存了 `layout-probe.json`，但阶段 2 的生成器
+根本不读它 —— 探针沦为形式。实测反例：某生成器全文件 `grep probe` 命中 0 次，
+说明所谓"继承了 PlantUML 布局"完全没发生。
+
+必须做**结构对账**（不是坐标对账）：
+
+```bash
+python3 "${SKILL_HOME}/scripts/probe-conformance.py" \
+  --probe layout-probe.json --drawio final.drawio --report conform.json
+```
+
+四条判据：C1 最终叶子数覆盖探针实体数、C2 容器数与 cluster 同量级、
+C3 边数不少于探针跨区关系数、C4 顶层分区数 ≥5。
+
+**不要照抄 probe 坐标**（见下）。graphviz 的自由布局与人类阅读的架构图形态差异极大：
+实测同一骨架，graphviz 给出 `206050×23087` 的横条（加 `left to right` 则是
+`46900×99537` 的竖条），而架构图需要的是分区分层堆叠。
+
 **继承而非复制**：probe 的坐标是"结构参照"，不是最终坐标。阶段 2 要做的是：
 
 1. **保留结构关系**：cluster 的嵌套层次、entity 的相对次序与聚集（谁和谁近）。
