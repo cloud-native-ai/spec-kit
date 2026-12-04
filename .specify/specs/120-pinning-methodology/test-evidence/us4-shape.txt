@@ -1,0 +1,13 @@
+# T022 shape gate on the touched SKILL.md (after the one-line pointer edit; minimal pointer form)
+# command: python3 skills/external/improve-skills/scripts/skill-shape.py skills/external/create-skills/SKILL.md --quiet
+# at: 2026-12-04T02:39:26Z
+# baseline controllable (HEAD, before edit): 4978 / 5000
+# exit=0 (expected 0)
+SKILL.md 形态检查 — skills/external/create-skills/SKILL.md
+  判定        pass
+  正文估算     ≈4996 tokens 可控 / 预算 5000（181 行）
+  代码围栏     1 段 / 7 行 = 4%，其中非图示超 5 行 0 段
+  最大章节     Workflow
+  发现：
+    ! [oversized-section] Workflow=120行（单章节建议上限 40 行；工作流骨架可适当超出，但应检查是否夹带手册内容）
+    ! [flags-outside-contract] 24 个具体 CLI flag 出现在非约束章节：Workflow(1)；Wrap-up(23)

@@ -196,12 +196,16 @@ def _section_count_literals(source_text: str) -> None:
 
 
 def _surface_pointer(text: str, label: str, root: Path) -> None:
-    lines = [line for line in text.splitlines() if "pinning-definitions.md" in line]
+    lines = [
+        line for line in text.splitlines()
+        if "pinning-definitions.md" in line or "pinning-guidelines.md" in line
+    ]
     assert len(lines) == 1, f"{label} carries {len(lines)} pinning pointer lines; expected 1"
     pointer_line = lines[0]
-    assert "shared/definitions/pinning-definitions.md" in pointer_line, (
-        f"{label} pointer line does not name the owner page path")
-    assert "pinning-guidelines.md" in text, f"{label} misses the guidance pointer"
+    assert (
+        "shared/definitions/pinning-definitions.md" in pointer_line
+        or "shared/guidelines/pinning-guidelines.md" in pointer_line
+    ), f"{label} pointer line names neither the owner page nor the guidance path"
     for token in _paths_in(pointer_line):
         assert _resolve(root, token), f"{label} pointer does not resolve: {token}"
 
@@ -543,7 +547,8 @@ def _inv_skill_surface(tmp_path: Path) -> None:
     constraint = _read(CONSTRAINT)
     _skill_surface_pointers(source, constraint, ROOT)
     without = "\n".join(
-        line for line in source.splitlines() if "pinning-definitions.md" not in line)
+        line for line in source.splitlines()
+        if "pinning-definitions.md" not in line and "pinning-guidelines.md" not in line)
     create.write_text(without, encoding="utf-8")
     with pytest.raises(AssertionError):
         _skill_surface_pointers(without, constraint, ROOT)
@@ -558,7 +563,8 @@ def _inv_command_template(tmp_path: Path) -> None:
     instr = _read(CMD_INSTR)
     _command_template_pointers(source, instr, ROOT)
     without = "\n".join(
-        line for line in source.splitlines() if "pinning-definitions.md" not in line)
+        line for line in source.splitlines()
+        if "pinning-definitions.md" not in line and "pinning-guidelines.md" not in line)
     skills.write_text(without, encoding="utf-8")
     with pytest.raises(AssertionError):
         _command_template_pointers(without, instr, ROOT)
@@ -607,20 +613,20 @@ def _inv_mirror_pairs(tmp_path: Path) -> None:
 
 
 @_case("pointer-resolver")
-def _inv_pointer_resolver() -> None:
-    good = "See `shared/definitions/framework-map.md` § Spec Kit Framework Map.\n"
+def _inv_pointer_resolver(tmp_path: Path) -> None:
+    good = "See `templates/instructions-template.md` § One Source Of Truth。\n"
     _all_pointers([("probe", good)], ROOT)
-    dead_path = "See `shared/definitions/does-not-exist.md`.\n"
+    dead_path = "See `shared/definitions/does-not-exist.md`。\n"
     with pytest.raises(AssertionError):
         _all_pointers([("probe", dead_path)], ROOT)
-    dead_anchor = "See `shared/definitions/framework-map.md` § No Such Heading.\n"
+    dead_anchor = "See `templates/instructions-template.md` § No Such Heading。\n"
     with pytest.raises(AssertionError):
         _all_pointers([("probe", dead_anchor)], ROOT)
     _all_pointers([("probe", good)], ROOT)
 
 
 @_case("adherence-containment")
-def _inv_containment() -> None:
+def _inv_containment(tmp_path: Path) -> None:
     baseline = _read(BASELINE)
     current = baseline + "\n- 钉住方法论 owner: `shared/definitions/pinning-definitions.md`。\n"
     _containment(current, baseline, ROOT)

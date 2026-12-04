@@ -76,9 +76,11 @@ DISAMBIGUATION_PATHS = (
 
 _SCAN_TREES = ("shared", "skills", "templates")
 # A threshold literal is a keyword directly attached to a number, or a number carrying a
-# budget unit — never a bare identifier such as FR-004 / AP-01 / L3.
+# budget unit — never a bare identifier such as FR-004 / AP-01 / L3. Identifier tokens are
+# stripped before the number-adjacency test so "L1 budget" stays a name, not a literal.
 _THRESHOLD_LITERAL = re.compile(
     r"(?i)(?:budget|threshold|预算|阈值|字节|bytes)\D{0,12}\d+|\d+\s*(?:bytes?|tokens?|kb|mb|%)")
+_IDENTIFIER_TOKEN = re.compile(r"(?<![A-Za-z0-9])(?:[A-Z]{1,5}-\d+|L\d+)(?![0-9A-Za-z])")
 
 
 # --------------------------------------------------------------------------- #
@@ -167,7 +169,11 @@ def _resolve(root: Path, token: str) -> Path | None:
 
 
 def _threshold_hits(text: str) -> list[str]:
-    return [line.strip() for line in _lines(text) if _THRESHOLD_LITERAL.search(line)]
+    hits = []
+    for line in _lines(text):
+        if _THRESHOLD_LITERAL.search(_IDENTIFIER_TOKEN.sub(" ", line)):
+            hits.append(line.strip())
+    return hits
 
 
 def _declared_headers(owner_text: str) -> list[str]:

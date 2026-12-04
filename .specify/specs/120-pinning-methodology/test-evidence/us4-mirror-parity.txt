@@ -1,0 +1,25 @@
+# T028 US4 — mirror and command-copy parity
+# at: 2026-12-04T02:39:34Z
+# command: python3 .specify/scripts/python/sync-mirrors.py --check --only shared --only templates --only skills/external
+scope --only: shared, templates, skills/external
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (456 files, byte-identical)
+ok    shared/ == .specify/shared/ (137 files, byte-identical)
+# sync check rc=0
+# per-pair cmp:
+# cmp OK shared/definitions/pinning-definitions.md == .specify/shared/definitions/pinning-definitions.md
+# cmp OK shared/guidelines/pinning-guidelines.md == .specify/shared/guidelines/pinning-guidelines.md
+# cmp OK shared/patterns/pinning-pattern.md == .specify/shared/patterns/pinning-pattern.md
+# cmp OK shared/definitions/framework-map.md == .specify/shared/definitions/framework-map.md
+# cmp OK shared/definitions/prompt-adherence-definitions.md == .specify/shared/definitions/prompt-adherence-definitions.md
+# cmp OK templates/instructions-template.md == .specify/templates/instructions-template.md
+# cmp OK skills/external/create-skills/SKILL.md == .specify/skills/create-skills/SKILL.md
+# cmp OK skills/external/improve-skills/references/constraint-placement.md == .specify/skills/improve-skills/references/constraint-placement.md
+# command: python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+# regen check rc=0
+# touched-template copy pointer lines:
+# .qoder/commands/speckit.skills.md: 1 pointer line(s)
+# .qoder/commands/speckit.instructions.md: 1 pointer line(s)
+# .claude/commands/speckit.skills.md: 1 pointer line(s)
+# .github/prompts/speckit.skills.prompt.md: 1 pointer line(s)

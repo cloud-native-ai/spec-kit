@@ -50,13 +50,20 @@ def _fresh_project(tmp_path: Path, monkeypatch) -> Path:
 
 
 def _check_installed(project: Path) -> None:
+    # The install mechanism (copy_tree_with_rewrite) is a declared projection: every
+    # UTF-8 file lands as rewrite_paths(source). The fixture therefore asserts byte
+    # identity against that deterministic projection — the engine's own output — so a
+    # missing, truncated or drifted document still turns this leg red.
+    from specify_cli import rewrite_paths
+
     for relative in DOCUMENTS:
         installed = project / ".specify" / relative
         source = REPO_ROOT / relative
         assert source.is_file(), f"missing framework source document: {relative}"
         assert installed.is_file(), f"fresh init did not distribute {relative}"
-        assert installed.read_bytes() == source.read_bytes(), (
-            f"fresh install of {relative} is not byte-identical to its source")
+        expected = rewrite_paths(source.read_text(encoding="utf-8")).encode("utf-8")
+        assert installed.read_bytes() == expected, (
+            f"fresh install of {relative} is not byte-identical to its declared projection")
 
 
 def _ambient_body(text: str) -> str:
