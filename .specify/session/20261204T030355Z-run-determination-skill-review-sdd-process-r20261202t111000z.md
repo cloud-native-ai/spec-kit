@@ -6,10 +6,10 @@ feature: "120-pinning-methodology"
 tags: ["run-determination", "r20261202t111000z-120a-review"]
 title: "run-determination skill:review-sdd-process r20261202T111000Z-120a-review"
 created: "2026-12-04T03:03:55Z"
-summary: "skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=not_evaluated"
+summary: "skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=accepted"
 ---
 
-skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=not_evaluated
+skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated e
   "feature": "120-pinning-methodology",
   "feature_id": "120",
   "determined_at": "2026-12-04T03:03:55Z",
-  "settled_at": null,
+  "settled_at": "2026-12-04T03:16:02Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -91,9 +91,9 @@ skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated e
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "false",
         "source": "none"
@@ -160,18 +160,6 @@ skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated e
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -186,11 +174,6 @@ skill:review-sdd-process run=r20261202T111000Z-120a-review token=not_evaluated e
       },
       {
         "observation": "elapsed not_evaluated via source=caller_declared_ms: current=623000 baseline=None reason=not_comparable",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
