@@ -15,16 +15,64 @@ red_run_evidence_path=.specify/specs/120-pinning-methodology/test-evidence/red-f
 red_first_labels=rf-owner-guards, rf-guidance-guards, rf-pattern-guards, rf-distribution-guards, rf-109-containment-guards, rf-fresh-init-guards
 red_first_note=All 81 collected tests ran in one batch; the 73 failures are the artifact assertions (missing owner/guidance/pattern pages, missing wiring, absent ambient section, absent 109 pointer). The 8 greens are the sensitivity legs and the two already-satisfied policy checks (dated records, glossary senses, container baseline), enumerated in notes/red-first-evidence.md.
 
-## Success Criteria — status (implement close-out, 2026-12-04)
+## Success Criteria — status (implement close-out, 2026-12-04; canonical carrier rows added at repair8, 2026-12-04)
 
-- **SC-001** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "(not guidance and not pattern) or anti_pattern"` (49 passed) · evidence=`test-evidence/us1-green.txt`, `test-evidence/sc001-sc002-mutation-drill.txt`
-- **SC-002** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "second_definition_scan or second-definition-scan"` (2 passed) · evidence=`test-evidence/sc002-scan.txt`
-- **SC-003** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "guidance"` (4 passed) and `-k "pattern and not anti_pattern"` (5 passed) · evidence=`test-evidence/us2-green.txt`, `test-evidence/us3-green.txt`, `test-evidence/sc003-example-pointers.txt`
-- **SC-004** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py -k "not containment and not second_evaluation"` (76 passed) + `bash scripts/bash/run-tests.sh tests/integration/test_pinning_fresh_init.py` (2 passed) · smoke_command=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q · smoke_exit_code=0 · smoke_evidence_path=.specify/specs/120-pinning-methodology/test-evidence/smoke.txt · evidence=`test-evidence/us4-green.txt`, `test-evidence/us4-instructions.txt`, `test-evidence/us4-mirror-parity.txt`
-- **SC-005** · **Path**: supporting · **Status**: pass · command=`bash scripts/bash/run-tests.sh ... -k "boundary or disambiguation or glossary_senses or containment or second_evaluation"` (14 passed) + 109 suites (77 passed, 0 new failure names) · evidence=`test-evidence/us5-green.txt`, `test-evidence/us5-109-failed.txt`
-- **SC-006** · **Path**: supporting · **Status**: pass · command=container audit re-derivation (seven lists, delta 0) + `skill-shape.py` exit 0 + section guards · evidence=`test-evidence/sc006-container-audit.txt`, `test-evidence/us4-shape.txt`, `test-evidence/polish-existing-gates.txt`
-- **SC-007** · **Path**: supporting · **Status**: pass · command=`-k "not containment and not second_evaluation"` (76 passed; resolver + dead-pointer inverse leg) · evidence=`test-evidence/us4-green.txt` (0 unresolved), `test-evidence/sc003-example-pointers.txt`
-- **SC-008** · **Path**: supporting · **Status**: pass · command=self-scan zero duplicates (SC-002 command) · evidence=`test-evidence/sc008-dogfooding.txt`, `test-evidence/sc002-scan.txt`
+<!-- The key=value block is the record (owner: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary;
+     the closure judgement `scripts/python/closure-acceptance-check.py` parses these lines and nothing else).
+     The human-readable view below is rendered FROM the block and must agree with it; where they disagree,
+     the block wins and the view is stale. -->
+
+SC-001_status=pass
+SC-001_value=owner-core selection 49 passed; 6-face mutation drill (delete/weaken -> red, exact-reverse -> green), unrepaired mutation legs 0
+SC-001_note=the owner page carries every FR-001 fact face as a decidable rule; evidence test-evidence/us1-green.txt, test-evidence/sc001-sc002-mutation-drill.txt
+
+SC-002_status=pass
+SC-002_value=anchored-definition duplicate count 0; planted duplication turns the guard red, removal turns it green
+SC-002_note=second-definition scan uses the owner page's counting unit; evidence test-evidence/sc002-scan.txt
+
+SC-003_status=pass
+SC-003_value=guidance legs 4 passed; pattern-set legs 5 passed; example pointer list 0 unresolved
+SC-003_note=FR-012 decision branches and the five patterns each carry criteria, a real example and an owner pointer; evidence test-evidence/us2-green.txt, test-evidence/us3-green.txt, test-evidence/sc003-example-pointers.txt
+
+SC-004_status=pass
+SC-004_value=distribution legs 76 passed + fresh-init 2 passed; mirror pairs cmp-identical; regen --check rc 0; framework-map 3 rows
+SC-004_note=all product classes asserted (mirror pairs / generated artifacts / framework registration / no-mirror registration / fresh-init); evidence test-evidence/us4-green.txt, test-evidence/us4-instructions.txt, test-evidence/us4-mirror-parity.txt
+
+SC-005_status=pass
+SC-005_value=boundary/disambiguation/glossary/containment/second-evaluation legs 14 passed; 109 suites 77 passed with zero new failure names
+SC-005_note=the 109-side byte diff is exactly the one added pointer line; evidence test-evidence/us5-green.txt, test-evidence/us5-109-failed.txt
+
+SC-006_status=pass
+SC-006_value=container audit delta 0 across the seven frozen lists; skill-shape exit 0; instructions section guards green; existing scanner findings zero new
+SC-006_note=zero new member of FR-019's closed member set; evidence test-evidence/sc006-container-audit.txt, test-evidence/us4-shape.txt, test-evidence/polish-existing-gates.txt
+
+SC-007_status=pass
+SC-007_value=resolver legs 76 passed; unresolved pointers 0; dead-pointer inverse leg red
+SC-007_note=every pointer added by this feature resolves at landing time; evidence test-evidence/us4-green.txt, test-evidence/sc003-example-pointers.txt
+
+SC-008_status=pass
+SC-008_value=self-scan zero anchored duplicates (SC-002 command); four surfaces present and pointer-connected
+SC-008_note=dogfooding record per surface in test-evidence/sc008-dogfooding.txt; evidence test-evidence/sc008-dogfooding.txt, test-evidence/sc002-scan.txt
+
+smoke_command=bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q
+smoke_exit_code=0
+smoke_evidence_path=.specify/specs/120-pinning-methodology/test-evidence/smoke.txt
+
+RS-004_joint_acceptance=pass
+RS-005_joint_acceptance=pass
+
+### Human view (rendered from the block above)
+
+- **SC-001** · Path: final · Status: pass — 49 passed; mutation drill 6/6 with exact-reverse restoration; evidence `test-evidence/us1-green.txt`, `test-evidence/sc001-sc002-mutation-drill.txt`.
+- **SC-002** · Path: final · Status: pass — duplicate count 0; planted-duplication inverse leg (red → green on removal); evidence `test-evidence/sc002-scan.txt`.
+- **SC-003** · Path: final · Status: pass — guidance 4 passed + pattern 5 passed; example pointers 0 unresolved; evidence `test-evidence/us2-green.txt`, `test-evidence/us3-green.txt`, `test-evidence/sc003-example-pointers.txt`.
+- **SC-004** · Path: final · Status: pass — 76 passed + fresh-init 2 passed; mirrors byte-identical, `regen-command-copies.py --check` rc 0, framework-map 3 rows; evidence `test-evidence/us4-green.txt`, `test-evidence/us4-instructions.txt`, `test-evidence/us4-mirror-parity.txt`. The smoke record above is the three-module run over the feature's main flow; the executed run used the pinned interpreter via `SPECKIT_PYTHON` per § Environment Prerequisites (`tasks.md`), captured in `test-evidence/smoke.txt` (81 passed, rc 0).
+- **SC-005** · Path: supporting · Status: pass — 14 passed + 109 suites 77 passed with 0 new failure names; evidence `test-evidence/us5-green.txt`, `test-evidence/us5-109-failed.txt`.
+- **SC-006** · Path: supporting · Status: pass — seven-list container audit delta 0; `skill-shape.py` exit 0; section guards green; evidence `test-evidence/sc006-container-audit.txt`, `test-evidence/us4-shape.txt`, `test-evidence/polish-existing-gates.txt`.
+- **SC-007** · Path: supporting · Status: pass — 76 passed with resolver + dead-pointer inverse leg; 0 unresolved; evidence `test-evidence/us4-green.txt`, `test-evidence/sc003-example-pointers.txt`.
+- **SC-008** · Path: supporting · Status: pass — self-scan zero duplicates; per-surface record; evidence `test-evidence/sc008-dogfooding.txt`, `test-evidence/sc002-scan.txt`.
+- **RS-004** joint acceptance: pass — the guards pass through the single test entry on CPython 3.11.11 (declared `>=3.8`); mirror pairs and the fresh-init fixture prove the delivery surface complete.
+- **RS-005** joint acceptance: pass — `regen-command-copies.py --check` rc 0; fresh-init fixture 2 passed.
 
 ## Implementation Checkpoints
 
