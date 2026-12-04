@@ -20,7 +20,7 @@ skill:sdd-loop-driver run=113-sdd-run-20261128 token=not_evaluated elapsed=not_e
   "feature": null,
   "feature_id": null,
   "determined_at": "2026-11-28T05:16:51Z",
-  "settled_at": null,
+  "settled_at": "2026-12-04T06:46:18Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -83,7 +83,7 @@ skill:sdd-loop-driver run=113-sdd-run-20261128 token=not_evaluated elapsed=not_e
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -159,8 +159,8 @@ skill:sdd-loop-driver run=113-sdd-run-20261128 token=not_evaluated elapsed=not_e
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -190,7 +190,7 @@ skill:sdd-loop-driver run=113-sdd-run-20261128 token=not_evaluated elapsed=not_e
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
