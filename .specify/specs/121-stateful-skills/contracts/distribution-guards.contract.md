@@ -29,7 +29,7 @@
 
 ## C-084 — Fresh-init fixture
 
-fresh-init 夹具 MUST 证明安装副本携带 owner 页与模板/清单接线：经 `copy_local_templates`（`src/specify_cli/__init__.py:2441` 起）初始化临时项目后，`.specify/shared/definitions/stateful-skill-definitions.md` 存在且与源逐字节一致；`.specify/templates/skills-template.md` 含可选属性注释；`.specify/skills/create-skills/references/skill-anatomy.md` 含可选键指针；`.specify/skills/create-skills/references/skill-creation-quality-checklist.md` 含状态性检查项指针。逆样本：从夹具树删除 owner 页 → 腿转红。
+fresh-init 夹具 MUST 证明安装副本携带 owner 页与模板/清单接线：经 `copy_local_templates`（`src/specify_cli/__init__.py:2441` 起）初始化临时项目后，`.specify/shared/definitions/stateful-skill-definitions.md` 存在，且与源按 init 的 `rewrite_paths` 投影后逐字节一致（投影为恒等时即与源逐字节一致）；`.specify/templates/skills-template.md` 含可选属性注释；`.specify/skills/create-skills/references/skill-anatomy.md` 含可选键指针；`.specify/skills/create-skills/references/skill-creation-quality-checklist.md` 含状态性检查项指针；`.specify/skills/improve-skills/references/skill-quality-checklist.md` 含状态性检查项指针。逆样本：从夹具树删除 owner 页 → 腿转红。
 
 引用组: (FR-011)
 
@@ -57,7 +57,7 @@ fresh-init 夹具 MUST 证明安装副本携带 owner 页与模板/清单接线�
 
 ## C-089 — Literal pin and Shared Strings
 
-守卫 MUST 从 `requirements.md` § Shared Strings 解析 `STR-001` / `STR-002` / `STR-003` 并断言 owner 页、注册表行、frontmatter 键与共享字符串一致；测试内复制字面量仅作为 guard copy（One Source of Truth 允许）。
+守卫 MUST 从 `requirements.md` § Shared Strings 解析 `STR-001` / `STR-002` / `STR-003` 作为 guard copy，并断言 owner 页、注册表行、frontmatter 键与该解析值一致（值权威归各 STR 的 owner——`STR-002` 归 owner 页提示节，C-040；测试内复制字面量仅作为 guard copy，One Source of Truth 允许）。
 
 引用组: (FR-010)
 
@@ -75,6 +75,6 @@ C-064 的清单 MUST 覆盖：owner 页全部外部指针、三创作面义务�
 
 ## C-092 — Container audit: zero new mechanism
 
-对 FR-012 封闭成员集逐项证明新增数 = 0——**成员集以 FR-012 为唯一枚举，本条款不复述其成员**。本条款只定义比较机制：比较单元 = 实现入口树（基线 `311e9778e`）与实现后树的 `git ls-tree -r --name-only` 逐路径差集；派生 = 对差集中每条路径按 FR-012 成员的定义判定是否落入其任一成员类（分类谓词归实现阶段容器审计契约，与比较单元、基线一并落定）；允许差异集 = 空集；输出落 `test-evidence/`。本特性合法新增（owner 页、五个守卫、夹具、证据、spec 制品）MUST NOT 落入任何成员类。
+对 FR-012 封闭成员集逐项证明新增数 = 0——**成员集以 FR-012 为唯一枚举，本条款不复述其成员**。本条款只定义比较机制：比较单元 = 实现入口树与实现后树的 `git ls-tree -r --name-only` 逐路径差集。基线 = implement 入口的 `git rev-parse HEAD`（T002 执行时冻结为 `test-evidence/container-baseline-<entry-sha>.txt`；`311e9778e` 是 Phase 0 研究基线，不是容器审计基线）；实现后树 = 容器审计执行时刻（T031）的 HEAD 树，工作树若另有未提交变更，以 `git status --porcelain` 逐条披露后并入差集。派生 = 对差集中每条路径按 FR-012 成员的定义判定是否落入其任一成员类（定义 owner = `requirements.md` FR-012；判定程序由 `tests/contract/test_stateful_skill_surfaces.py` 实现，T008 落定）；允许差异集 = 空集；输出落 `test-evidence/`。本特性合法新增（owner 页、五个守卫、夹具、证据、spec 制品）MUST NOT 落入任何成员类。
 
 引用组: (FR-012)

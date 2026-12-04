@@ -9,7 +9,7 @@
 
 | # | 成员 | 义务（指针落点） |
 |---|------|------------------|
-| CS-1 | `create-skills` | 判定 + 登记 + 报告（C-026）；`skills/external/create-skills/SKILL.md` Step 2 / Step 6 / Step 8 |
+| CS-1 | `create-skills` | 判定 + 登记 + 报告（C-026）；`skills/external/create-skills/SKILL.md` Step 2 / Step 3 / Step 6 / Step 8 |
 | CS-2 | `improve-skills` | 重判 + 同批更新（C-027）；`skills/external/improve-skills/SKILL.md` Workflow |
 | CS-3 | `merge-skills` | 重判 + 不迁移 + 报告义务（C-028）；`skills/external/merge-skills/SKILL.md` § 8 |
 | CS-4 | `run-skills` | 保留转述提示（C-048）；`skills/internal/run-skills/SKILL.md` § 3 / Boundaries |

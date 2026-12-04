@@ -10,7 +10,7 @@
 
 ## Summary
 
-把「有状态的技能」落成框架一等概念：一份唯一 owner 页（`shared/definitions/stateful-skill-definitions.md`，[[STR-001]]）承载三问判定、状态种类闭集（feedback 条目 / 学习到的知识 / 记住的记忆）、状态/包边界与四类 store 边界、SSOT 问题与「不提供统一方案」裁决、`stateful` 属性（[[STR-003]]）与状态声明文法、执行末尾提示规则（字面量 [[STR-002]]）、感知面封闭名册、六近邻消歧与第二份功能定义计量单位。创作面（create / improve / merge / run-skills）、模板/清单、命令模板与形状门以**指针**履行判定与登记义务；提示经既有 probe 编译链扩展一条 handler/binding 行，渲染进每个**已编译**技能的现有 `## Wrap-up`（未编译形态由模板 Feedback 指针承接，standalone 由技能正文的反向门自包含块承载）。零新增机制：无新命令、技能、store、扫描器、采集点、评分面、网络面、调度器、运行时目录（FR-012）；守卫全部落既有 `tests/` 层并逐项带逆样本；全部接线随既有镜像、命令副本再生成与 `specify init` 分发。
+把「有状态的技能」落成框架一等概念：一份唯一 owner 页（`shared/definitions/stateful-skill-definitions.md`，[[STR-001]]）承载三问判定、状态种类闭集（feedback 条目 / 学习到的知识 / 记住的记忆）、状态/包边界与四类 store 边界、SSOT 问题与「不提供统一方案」裁决、`stateful` 属性（[[STR-003]]）与状态声明文法、执行末尾提示规则（字面量 [[STR-002]]）、感知面封闭名册、六近邻消歧与第二份功能定义计量单位。创作面（create / improve / merge / run-skills）、模板/清单、命令模板与形状门以**指针**履行判定与登记义务；提示经既有 probe 编译链扩展一条 handler/binding 行，渲染进每个**已编译**技能的现有 `## Wrap-up`（未编译形态由模板 Feedback 指针承接，standalone 由技能正文的反向门自包含块承载）。零新增机制（成员集以 FR-012 为唯一枚举，本摘要不复述）；守卫全部落既有 `tests/` 层并逐项带逆样本；全部接线随既有镜像、命令副本再生成与 `specify init` 分发。
 
 ## Technical Context
 
@@ -42,10 +42,10 @@
 | VIII | Code as the Single Source of Truth | ✅ Pass | B-1…B-10 全部 file:line 实读（`research.md`）；引擎行为以代码为准 |
 | IX | Framework Scope Discipline (No Over-Engineering) | ✅ Pass | 文档/指针/测试；无运行时平台、同步器或网络面（FR-006 裁决） |
 | X | Documentation Naming & Location Conventions | ✅ Pass | 小写 kebab-case 新页；`SKILL.md` 强制名不改；`index.md` 规则不触发 |
-| XI | Dogfooding (Self-Application) | ✅ Pass | Two Hats 声明：全部编辑落框架源，`.specify/` 为生成镜像；机制修复（注册表 + 重编译） |
+| XI | Dogfooding (Self-Application) | ✅ Pass | Two Hats 声明：框架面编辑全部落框架源（`shared/`、`skills/`、`templates/`、`tests/`），`.specify/` 生成镜像不手改；spec 制品与证据落 `.specify/specs/121-stateful-skills/`（规划/证据面）；机制修复（注册表 + 重编译） |
 | XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 5 个既有引擎/运行器；零新脚本（FR-012） |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Learning Capture 维度（状态同步告知）；无评分/成熟度机制 |
-| XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | owner 页唯一；其余全指针；字面量值权威 = requirements § Shared Strings、规则载体 = owner 页、standalone 块 = 机器校验副本（C-040/C-045）；允许复制枚举（`data-model.md` INV-N3）；计量单位 owner = owner 页 § Counting Unit（`data-model.md` E-8 为投影） |
+| XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | owner 页唯一；其余全指针；字面量值权威 = owner 页提示节（requirements § Shared Strings 的 `STR-002` 行为规格引用锚点，C-040）；standalone 块 = 测试钉住的字面量（合法重复 #2；owner 变更即守卫红，C-045）；允许复制枚举（`data-model.md` INV-N3）；计量单位 owner = owner 页 § Counting Unit（`data-model.md` E-8 为投影） |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | owner 页/报告文案按纪律；提示为 agent 面，人类转述时适用（Edge Case） |
 | XVI | Fast Fail (Surface Load-Bearing Anomalies, Repair the Rest) | ✅ Pass | `run-skills` 路径纠偏按「纠正」就地修复并披露（`research.md` R-6）；无静默裁定 |
 | XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 无新顶层目录；`tests/fixtures/stateful-skills/` 落既有 fixtures 约定；临时物用既有 gitignore 根 |
@@ -105,7 +105,7 @@
 shared/definitions/stateful-skill-definitions.md    # NEW — 概念 owner 页（C-001…C-012）
 shared/definitions/probe-definitions.md             # +1 agent-handler 行 +1 HandlerBinding 行（C-043）
 shared/definitions/framework-map.md                 # +1 登记行（C-083）
-skills/external/create-skills/SKILL.md              # Step 2/6/8 判定·登记·报告义务（C-026）
+skills/external/create-skills/SKILL.md              # Step 2/3/6/8 判定·登记·声明写入·报告义务（C-026）
 skills/external/create-skills/references/skill-anatomy.md            # 可选键指针（C-029）
 skills/external/create-skills/references/skill-creation-quality-checklist.md   # 状态性检查项（C-027）
 skills/external/create-skills/references/creation-playbook.md        # 报告字段（C-026）
@@ -154,7 +154,7 @@ tests/fixtures/stateful-skills/                     # NEW 夹具（有状态/无
 |----|---------|----------|--------|----------|
 | EP-001 | probe 编译机能把 kind=agent handler 渲染为「owner 路径 § 标题」行，并校验 action 为 owner 文件真实 `##` 标题；label 由 handler_id 自动派生 | `scripts/python/probe-utils.py:721-782, 933-936, 1014-1047, 1168-1188` | verified | — |
 | EP-002 | 编译单元发现 = `templates/commands/*.md` + `skills/**/SKILL.md`，基线 87 单元零漂移 | B-4（`compile-embeds --check: 87 units, zero drift`） | verified | — |
-| EP-003 | 六镜像对在基线逐字节一致；`shared/`、`skills/`、`templates/` 均在 `MIRROR_PAIRS` | B-1；`scripts/python/sync-mirrors.py:93-100` | verified | — |
+| EP-003 | 六镜像对在基线零漂移（其中 `scripts` 对含 6 个投影文件——`PROJECTED_FILES`，按 `mirror == project(source)` 判定并各自命名 kind；其余 131 个文件逐字节一致）；`shared/`、`skills/`、`templates/` 均在 `MIRROR_PAIRS` | B-1；`scripts/python/sync-mirrors.py:93-131` | verified | — |
 | EP-004 | per-tool 命令副本在基线一致；现役目录 = `.claude`/`.github`/`.opencode`/`.qoder` | B-2；`scripts/python/regen-command-copies.py:47-64` | verified | — |
 | EP-005 | 唯一测试入口可运行新增契约/集成测试；本环境缺省 `python3` 无 pytest，须经 `SPECKIT_PYTHON=<带 pytest 的解释器>` 传参（本环境实测 `/usr/local/bin/python3`，属环境观测不构成版本下限） | `test-evidence/plan-registry-guards.txt`（6 passed rc=0）、`quickstart.md` S-0 实测 | verified | — |
 | EP-006 | `stateful` 键为全新占用（仅 2 处无关散文命中） | B-6 | verified | — |
@@ -192,4 +192,4 @@ tests/fixtures/stateful-skills/                     # NEW 夹具（有状态/无
 
 **Drift from Phase 0 expectation**: 无实体/条款数量级漂移；唯一设计增补是 C-053（未编译技能的模板 Feedback 纯指针载体）——在 C-047 的互斥矩阵中发现「编译前技能形态」缺口后补入，已被 `feature-ref.md` 披露第 6 条覆盖。
 
-**Same-author audit (delegated, 2026-12-04) applied**: 两份全新上下文的只读审计（宪法合规复核 / 生成后质量门复核）独立出具发现后，以下修复已落地：C-047 载体矩阵第四格（两者皆无的技能形态）与 `manage-anchor` 事实核实；C-040 值权威方向（Shared Strings 表为值权威、owner 页为规则载体）；C-002/C-012 的复制例外与计量单位 owner 归属；C-045 standalone 块的机器校验副本 + 漂移守卫；全仓计数口径修正（61 个 `SKILL.md` / 60 个编译技能面；33 个命令模板 / 27 个编译面）；EP-010 证据锚补全路径。审计记录见 `test-evidence/plan-audit.md`。
+**Same-author audit (delegated, 2026-12-04) applied**: 两份全新上下文的只读审计（宪法合规复核 / 生成后质量门复核）独立出具发现后，以下修复已落地：C-047 载体矩阵第四格（两者皆无的技能形态）与 `manage-anchor` 事实核实；C-040 值权威方向（Shared Strings 表为值权威、owner 页为规则载体）；C-002/C-012 的复制例外与计量单位 owner 归属；C-045 standalone 块的机器校验副本 + 漂移守卫；全仓计数口径修正（61 个 `SKILL.md` / 60 个编译技能面；33 个命令模板 / 27 个编译面）；EP-010 证据锚补全路径。审计记录见 `test-evidence/plan-audit.md`。**修订（用户裁定 #1，2026-12-04T07:33Z）**：上述 C-040 值权威方向与 C-045 复制分类已被裁定取代——值权威改归 owner 页（requirements `STR-002` 行为规格引用锚点，C-040），standalone 块改归类为测试钉住的字面量（合法重复 #2，C-045）；本节保留为日期化审计记录。

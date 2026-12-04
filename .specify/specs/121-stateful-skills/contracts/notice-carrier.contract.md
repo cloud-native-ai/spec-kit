@@ -5,7 +5,7 @@
 
 ## C-040 — Literal authority and its single rule carrier
 
-[[STR-002]] 的值 MUST 逐字为 `STATE-SYNC: 当前技能有状态修改，需要进行同步`。**值权威** = `requirements.md` § Shared Strings 的 `STR-002` 行（本规格已核准的字符串表，守卫从该表解析）；**规则载体** = owner 页的提示节，MUST 携带该字面量一次（规范性出现）。测试内钉住为 guard copy（SSOT 允许）。两处不一致 = 守卫红，修复方向是把 owner 页与任何下游出现点对齐到 STR 表的值；owner 页之外的其余出现点受 `data-model.md` E-5 INV-N3 约束。
+[[STR-002]] 的值 MUST 逐字为 `STATE-SYNC: 当前技能有状态修改，需要进行同步`。**值权威** = owner 页的提示节（`shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End），该节 MUST 携带该字面量一次（规范性出现）；`requirements.md` § Shared Strings 的 `STR-002` 行是**规格引用锚点**（citation only，不拥有规则——与 FR-001(f) 一致）。守卫以测试钉住（guard copy，SSOT 允许）比对 owner 页与任何下游出现点；两处不一致 = 守卫红，修复方向 = 对齐到 owner 页的值；owner 页之外的其余出现点受 `data-model.md` E-5 INV-N3 约束。
 
 引用组: (FR-008)
 
@@ -37,7 +37,7 @@
 
 ## C-045 — Standalone carrier: inverse-gated in-body block
 
-有状态技能正文 MUST 携带自包含块，模板由 owner 页拥有，含：反向 runtime-mode 门（`${SKILL_WORKDIR:-.}/.specify/` 不存在时适用，与 `shared/workflow/runtime-mode.md` § Detection rule 的规范形式一致）、C-041 触发谓词与 C-040 字面量、C-046 禁令。该块是 FR-008 明示的运行期载体（standalone 无共享文档），也是本特性声明的**机器校验副本**：owner 页的块模板为源，每个有状态技能的块为副本，守卫 MUST 对两者做规范化比对（必需行：反向门、字面量、禁令），任一实质差异转红——漂移由守卫承接，不靠人眼。
+有状态技能正文 MUST 携带自包含块，模板由 owner 页拥有，含：反向 runtime-mode 门（`${SKILL_WORKDIR:-.}/.specify/` 不存在时适用，与 `shared/workflow/runtime-mode.md` § Detection rule 的规范形式一致）、C-041 触发谓词与 C-040 字面量、C-046 禁令。该块是 FR-008 明示的运行期载体（standalone 无共享文档），并按本规格的复制分类归类为**测试钉住的字面量（合法重复 #2）**：守卫把 [[STR-002]]、触发谓词与禁令钉在每个有状态技能的块上，以 owner 页块模板为比对源做规范化比对（必需行：反向门、字面量、禁令），任一实质差异转红——owner 变更即红，漂移由守卫承接，不靠人眼。
 
 引用组: (FR-008)
 

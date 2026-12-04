@@ -1,6 +1,6 @@
 # Contract — Owner Page（概念 owner 页结构面）
 
-**Spec**: `requirements.md` FR-001 / FR-002 / FR-003 / FR-004 / FR-005 / FR-006 / FR-007 / FR-013 | **Plan**: `plan.md`
+**Spec**: `requirements.md` FR-001 / FR-002 / FR-003 / FR-004 / FR-005 / FR-006 / FR-007 / FR-009 / FR-013 | **Plan**: `plan.md`
 **Verification surface**: `tests/contract/test_stateful_skill_definition.py`（每条款至少一条正向断言 + 一条删除/弱化变异腿）；页面路径 `shared/definitions/stateful-skill-definitions.md`（[[STR-001]]）。
 
 ## C-001 — Page exists, self-declares, and names what it owns
@@ -11,7 +11,7 @@ Owner 页 MUST 存在于 `shared/definitions/stateful-skill-definitions.md`，�
 
 ## C-002 — Reference, never copy
 
-owner 页之外的任何表面 MUST 以「路径（+ 节锚）」引用本页；MUST NOT 复述其闭集、判据或字面量。合法复制只有两类：(a) `shared/guidelines/one-source-of-truth.md` 的三类合法重复（机器再生成副本、测试钉住、日期化记录）；(b) 本规格 FR-008 明示的 standalone 运行期块——它是**机器校验副本**（owner 页块模板为源，守卫比对，见 `contracts/notice-carrier.contract.md` C-045）。本规格的全部出现点枚举于 `data-model.md` E-5 INV-N3；该枚举是投影，规则 owner 是 One Source of Truth 指南。
+owner 页之外的任何表面 MUST 以「路径（+ 节锚）」引用本页；MUST NOT 复述其闭集、判据或字面量。合法复制只有两类：(a) `shared/guidelines/one-source-of-truth.md` 的三类合法重复（机器再生成副本、测试钉住、日期化记录）；(b) 本规格 FR-008 明示的 standalone 运行期块——它归类为**测试钉住的字面量（合法重复 #2）**：守卫把 [[STR-002]] 与触发谓词钉在有状态技能正文的块上，以 owner 页块模板为比对源，owner 变更即守卫红，漂移由守卫承接（见 `contracts/notice-carrier.contract.md` C-045）。本规格的全部出现点枚举于 `data-model.md` E-5 INV-N3；该枚举是投影，规则 owner 是 One Source of Truth 指南。
 
 引用组: (FR-001)
 

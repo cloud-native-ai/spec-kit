@@ -45,7 +45,7 @@ python3 .specify/scripts/python/probe-utils.py --action handlers --validate
 SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_stateful_skill_attribute.py -q
 ```
 
-**状态**：当前不可执行（守卫文件由本特性实现阶段创建）。**前提**：owner 页已落盘；扫描单元 = `skills/` + `.specify/skills/`（排除 `.specify/.tmp/`、`.specify/archive/`、worktree 副本）。**预期**：rc=0；逆样本夹具（`stateful: maybe` / `stateful:` / 重复键 / `stateful: "true"` / 有声明无属性 / 有属性无声明）逐例转红后复原转绿。
+**状态**：当前不可执行（守卫文件由本特性实现阶段创建）。**前提**：owner 页已落盘；扫描单元 = `skills/` + `.specify/skills/`（排除 `.specify/.tmp/`、`.specify/archive/`、worktree 副本）。**预期**：rc=0；`tests/fixtures/stateful-skills/` 夹具对承载正向成对腿（`stateful-skill` 声明与属性成对成立、`stateless-skill` 缺省不携带）；逆样本夹具（`stateful: maybe` / `stateful:` / 重复键 / `stateful: "true"` / 有声明无属性 / 有属性无声明 / 有状态缺 standalone 块）逐例转红后复原转绿。
 
 ## S-5 — owner 页结构守卫（route b：将钉于 `tests/contract/test_stateful_skill_definition.py`）
 
@@ -69,7 +69,7 @@ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contr
 SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_stateful_skill_surfaces.py -q
 ```
 
-**状态**：当前不可执行。**前提**：八成员义务指针与 framework-map 行已落；容器审计基线 = `311e9778e`。**预期**：rc=0；死指针与锚定复制逆样本转红；九类成员新增数 = 0。
+**状态**：当前不可执行。**前提**：八成员义务指针与 framework-map 行已落；容器审计基线 = 实现入口树（T002 冻结的 `git rev-parse HEAD` 与 `test-evidence/container-baseline-<entry-sha>.txt`；`311e9778e` 是 Phase 0 研究基线，不是容器审计基线）。**预期**：rc=0；死指针与锚定复制逆样本转红；九类成员新增数 = 0。
 
 ## S-8 — fresh-init 与命令副本（route b：将钉于 `tests/integration/test_stateful_skill_fresh_init.py`；命令副本 route a 已执行）
 
@@ -78,11 +78,11 @@ python3 scripts/python/regen-command-copies.py --check
 SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/integration/test_stateful_skill_fresh_init.py -q
 ```
 
-**副本基线实测**：rc=0（`OK: all per-tool command copies match the source templates.`）。**fresh-init 状态**：当前不可执行；**前提**：init 经 `copy_local_templates` 安装 shared/templates/skills；**预期**：临时项目内 owner 页逐字节一致、模板含可选属性注释、create-skills anatomy 含键指针；删除 owner 页 → 红。
+**副本基线实测**：rc=0（`OK: all per-tool command copies match the source templates.`）。**fresh-init 状态**：当前不可执行；**前提**：init 经 `copy_local_templates` 安装 shared/templates/skills；**预期**：临时项目内 owner 页按 `rewrite_paths` 投影后逐字节一致、模板含可选属性注释、create-skills anatomy 含键指针、两份质量清单（create-skills / improve-skills）含状态性检查项指针；删除 owner 页 → 红。
 
 ## S-9 — 运行面执行演练（route b：实现阶段由 agent 执行并记录，非 pytest）
 
-**剧本**：有状态夹具 ×（命中已声明写入点 / 未命中）+ 无状态夹具 ×（有状态样写入 / 无写入）。**预期**：仅「有状态 × 命中」剧本的 agent 上下文恰含一行 `STATE-SYNC: 当前技能有状态修改，需要进行同步`；其余三剧本零行。**记录**：`test-evidence/stateful-notice-drill.md`（四象限逐条含夹具路径、剧本、观测行）。**前提**：夹具位于 `tests/fixtures/stateful-skills/`；项目模式载体 = 编译面，standalone 剧本用内联块；不新增传感器。
+**剧本**：有状态夹具 ×（命中已声明写入点 / 未命中）+ 无状态夹具 ×（有状态样写入 / 无写入）。**预期**：仅「有状态 × 命中」剧本的 agent 上下文恰含一行 `STATE-SYNC: 当前技能有状态修改，需要进行同步`；其余三剧本零行。**记录**：`test-evidence/stateful-notice-drill.md`（四象限逐条含夹具路径、剧本、观测行）。**前提**：夹具位于 `tests/fixtures/stateful-skills/`；项目模式载体 = 编译面（已编译技能）或模板 Feedback 指针链（未编译技能，C-053），standalone 剧本用内联块；不新增传感器。
 
 ## S-10 — 清理（teardown，与 setup 同标准）
 

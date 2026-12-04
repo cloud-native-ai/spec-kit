@@ -42,7 +42,7 @@
 | SC-002 | final | `test_stateful_skill_attribute.py` 扫描 + 非法值夹具前后记录；三创作面指针解析清单 |
 | SC-003 | final | `test_stateful_skill_notice.py`（静态）+ `test-evidence/stateful-notice-drill.md`（四象限演练） |
 | SC-004 | final | mirror `--check` 输出、`regen-command-copies.py --check`、`test_stateful_skill_fresh_init.py`、形状门退出码 |
-| SC-005 | supporting | 容器审计输出（C-092，基线 `311e9778e`）；既有扫描器相对基线读数 |
+| SC-005 | supporting | 容器审计输出（C-092，基线 = 实现入口树，T002 冻结）；既有扫描器相对基线读数 |
 | SC-006 | supporting | 边界/消歧指针解析清单；`test_stateful_skill_surfaces.py` 单一定义计数 + 种植逆样本 |
 | SC-007 | supporting | 指针解析清单与死指针逆样本记录 |
 

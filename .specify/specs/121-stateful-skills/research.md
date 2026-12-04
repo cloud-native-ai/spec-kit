@@ -108,7 +108,7 @@
 
 ## R-11 容器审计比较单元（FR-012 / SC-005）
 
-**Decision**: 成员集以 FR-012 为唯一枚举（本决策不复述其成员）；比较单元 = 基线实现入口树（`311e9778e`）与实现后树的 `git ls-tree -r --name-only` 逐路径差集；派生 = 差集中每条路径按 FR-012 成员定义归类（路径谓词与基线、派生命令一并归实现阶段容器审计契约）；允许差异集 = 空集。本特性新增的合法路径（owner 页、测试、夹具、证据、spec 制品）不落入任何成员类。
+**Decision**: 成员集以 FR-012 为唯一枚举（本决策不复述其成员）；比较单元 = 实现入口树（implement 入口的 `git rev-parse HEAD`，T002 冻结；`311e9778e` 是 Phase 0 研究基线，不是容器审计基线）与实现后树（容器审计执行时刻的 HEAD 树）的 `git ls-tree -r --name-only` 逐路径差集；派生 = 差集中每条路径按 FR-012 成员定义归类（定义 owner = FR-012；判定程序由 `tests/contract/test_stateful_skill_surfaces.py` 实现）；允许差异集 = 空集。本特性新增的合法路径（owner 页、测试、夹具、证据、spec 制品）不落入任何成员类。
 
 ## R-12 Phase 0 期望的再测量清单（交 tasks / implement）
 

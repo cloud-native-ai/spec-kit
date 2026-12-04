@@ -1,6 +1,6 @@
 # Contract — Attribute & State Declaration（属性与状态声明语法面）
 
-**Spec**: `requirements.md` FR-004 / FR-007 / FR-010 | **Owner**: `shared/definitions/stateful-skill-definitions.md` § Statefulness Attribute / § State Declaration
+**Spec**: `requirements.md` FR-004 / FR-007 / FR-009 / FR-010 | **Owner**: `shared/definitions/stateful-skill-definitions.md` § Statefulness Attribute / § State Declaration
 **Verification surface**: `tests/contract/test_stateful_skill_attribute.py`（扫描 + 逆样本夹具）。
 
 ## C-020 — Key, closed values, default
@@ -57,7 +57,7 @@ frontmatter 键逐字 `stateful`（[[STR-003]]）；合法取值 = 原始文本�
 
 ## C-028 — Merge duty (merge-skills)
 
-`skills/external/merge-skills/SKILL.md` § 8（Report）MUST 增加「合并后重新判定目标技能并登记」义务；合并 MUST NOT 迁移源技能的状态数据；合并报告 MUST NOT 宣称目标继承或丢弃了状态能力（该句为 review 段判读的散文义务，不新增报告字段）。
+`skills/external/merge-skills/SKILL.md` § 8（Report）MUST 增加「合并后重新判定目标技能并登记」义务指针（指向 [[STR-001]]，不复述判据）；合并 MUST NOT 迁移源技能的状态数据；合并报告 MUST NOT 宣称目标继承或丢弃了状态能力（该句为 review 段判读的散文义务，不新增报告字段）。
 
 引用组: (FR-009)
 

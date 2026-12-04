@@ -69,20 +69,20 @@
 
 **INV-N1**: 载体矩阵互斥——项目模式 + 已编译技能走编译行、项目模式 + 未编译但带 `## Feedback` 的技能走模板 Feedback 指针、standalone 走反向门自包含块；两者皆无的技能形态：声明 stateful 即非合规（守卫红），无状态则无义务；同一次执行至多一条（A-05；`contracts/notice-carrier.contract.md` C-047）。
 **INV-N2**: 提示不改变既有 wrap-up 步骤的顺序、语义或引擎调用（A-09）。
-**INV-N3**: 字面量出现点允许清单（治理对象 = **交付面**：`shared/`、`skills/`、`templates/` 及其镜像；plan 阶段 spec 制品 `.specify/specs/<key>/` 是规划记录，可引用该字面量，不属本清单治理对象）：owner 页（规范性规则载体）、requirements § Shared Strings 行（**值权威**，守卫解析基准）、测试钉住（guard copy）、有状态技能 standalone 块（FR-008 明示的运行期副本，owner 模板为源、守卫规范化比对承接漂移）、演练记录（dated record）。owner 页与任何下游出现点不一致时，修复方向 = 对齐到 STR 表的值（`contracts/notice-carrier.contract.md` C-040）。
+**INV-N3**: 字面量出现点允许清单（治理对象 = **交付面**：`shared/`、`skills/`、`templates/` 及其镜像；plan 阶段 spec 制品 `.specify/specs/<key>/` 是规划记录，可引用该字面量，不属本清单治理对象）：owner 页提示节（**值权威**与规范性规则载体，C-040）、requirements § Shared Strings 行（**规格引用锚点**，citation only）、测试钉住（guard copy）、有状态技能 standalone 块（**测试钉住的字面量（合法重复 #2）**：owner 模板为比对源、owner 变更即守卫红）、演练记录（dated record）。owner 页与任何下游出现点不一致时，修复方向 = 对齐到 owner 页的值（`contracts/notice-carrier.contract.md` C-040）。
 
 ## E-6 Consumer Surface（感知面，封闭名册）
 
 | id | 面 | 义务 |
 |----|----|------|
-| CS-1 | `create-skills` | 创建时判定（三问）、登记属性/声明、报告写明判定、质量清单增检查项 |
+| CS-1 | `create-skills` | 创建时判定（三问）、登记属性/声明与 standalone 提示块、报告写明判定、质量清单增检查项 |
 | CS-2 | `improve-skills` | 每次优化重判、同批更新属性/声明/standalone 块；被触达 `SKILL.md` 形状门 exit 0 |
 | CS-3 | `merge-skills` | 合并后重判目标并登记；不迁移状态数据；报告不宣称继承/丢弃状态能力 |
 | CS-4 | `run-skills` | 转述目标产出时保留提示；不吞掉、不伪造；解析与失败语义不变 |
 | CS-5 | `templates/skills-template.md`（+ `scripts/bash/create-new-skill.sh` 渲染链） | 登记可选属性与缺省；脚手架产物默认无状态 |
 | CS-6 | `skills/external/improve-skills/scripts/skill-shape.py` | 兼容性：合规声明不改变判定；MUST NOT 新增 frontmatter 规则 |
 | CS-7 | `templates/commands/skills.md` | 一条指向 owner 页的入口指针；per-tool 副本经既有再生成 |
-| CS-8 | 执行末尾链 | FR-008 的两个载体（E-5） |
+| CS-8 | 执行末尾链 | FR-008 的三个载体形态（E-5：`carrier.project` 编译行 / `carrier.project.precompile` 模板 Feedback 指针 / `carrier.standalone` 自包含块） |
 
 **INV-R1**: 名册封闭；`coaching-skills`（不编辑技能定义）与命令面（不承载技能执行提示）不入册，理由记录在 owner 页名册节。
 **INV-R2**: 增删成员 = 一次 owner 修订 + 同批守卫更新。
@@ -121,7 +121,7 @@
 | 属性取值合法/缺省 | FR-007 | `test_stateful_skill_attribute.py` |
 | 声明成对成立 | FR-007 | 同上 |
 | owner 页面齐备 | FR-001 | `test_stateful_skill_definition.py` |
-| 提示两载体与互斥 | FR-008 | `test_stateful_skill_notice.py` |
+| 提示三载体形态与互斥 | FR-008 | `test_stateful_skill_notice.py` |
 | 名册义务与指针 | FR-009 | `test_stateful_skill_surfaces.py` |
 | 第二份定义 = 0 | FR-010 / SC-006 | 同上 |
 | 分发落地 | FR-011 | mirror suite + `test_stateful_skill_fresh_init.py` |
