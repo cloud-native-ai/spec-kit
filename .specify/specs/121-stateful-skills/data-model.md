@@ -91,7 +91,7 @@
 
 | Field | Type | Rule |
 |-------|------|------|
-| `contents` | closed | `SKILL.md` + `references/` + `scripts/` + `assets/` |
+| `contents` | boundary | 技能目录整体：`SKILL.md` 与该目录下的全部分发内容（顶层内容种类 `references/` / `scripts/` / `assets/` / `templates/` / `themes/` / `docs/` / `tests/` / `schema/` 及顶层文件为事实读数，不作封闭成员集） |
 | `distribution` | property | 可分发工件；编辑 = 定义变更（非状态） |
 | `state` | exclusion | 状态数据 MUST NOT 位于包内 |
 

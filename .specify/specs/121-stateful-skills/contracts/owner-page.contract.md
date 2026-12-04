@@ -1,6 +1,6 @@
 # Contract — Owner Page（概念 owner 页结构面）
 
-**Spec**: `requirements.md` FR-001 / FR-002 / FR-003 / FR-004 / FR-005 / FR-006 / FR-013 | **Plan**: `plan.md`
+**Spec**: `requirements.md` FR-001 / FR-002 / FR-003 / FR-004 / FR-005 / FR-006 / FR-007 / FR-013 | **Plan**: `plan.md`
 **Verification surface**: `tests/contract/test_stateful_skill_definition.py`（每条款至少一条正向断言 + 一条删除/弱化变异腿）；页面路径 `shared/definitions/stateful-skill-definitions.md`（[[STR-001]]）。
 
 ## C-001 — Page exists, self-declares, and names what it owns
@@ -37,7 +37,7 @@ owner 页之外的任何表面 MUST 以「路径（+ 节锚）」引用本页；
 
 ## C-006 — State is not part of the skill package
 
-页面 MUST 声明：技能包（`SKILL.md` + `references/` + `scripts/` + `assets/`）是可分发工件；对包的编辑是**定义变更**，不是状态；状态数据 MUST NOT 存放在技能目录内；镜像、安装与 `specify init` 只分发技能包。状态落点 MUST 是运行期策略（owner: `shared/definitions/mechanism-policy-definitions.md` § Consumption Contract）；技能 MUST NOT 硬编码 store 路径；策略缺失 MUST 停下并询问。
+页面 MUST 声明：技能包 = **技能目录整体**（`SKILL.md` 与该目录下的全部分发内容；顶层内容种类是事实读数，不作封闭成员集）是可分发工件；对包的编辑是**定义变更**，不是状态；状态数据 MUST NOT 存放在技能目录内；镜像、安装与 `specify init` 只分发技能包。状态落点 MUST 是运行期策略（owner: `shared/definitions/mechanism-policy-definitions.md` § Consumption Contract）；技能 MUST NOT 硬编码 store 路径；策略缺失 MUST 停下并询问。
 
 引用组: (FR-004)
 

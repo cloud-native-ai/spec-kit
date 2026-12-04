@@ -1,6 +1,6 @@
 # Contract — Distribution & Guards（分发落地与零新增机制）
 
-**Spec**: `requirements.md` FR-010 / FR-011 / FR-012 / SC-004 / SC-005 / SC-006 / SC-007
+**Spec**: `requirements.md` FR-010 / FR-011 / FR-012 / FR-013 / SC-004 / SC-005 / SC-006 / SC-007
 **Verification surfaces**: `tests/integration/test_stateful_skill_fresh_init.py`、既有 `tests/contract/test_mirror_parity_suite.py`、`tests/contract/test_stateful_skill_surfaces.py`。
 
 ## C-080 — Mirror pairs, byte-identical, no NEW drift
@@ -29,7 +29,7 @@
 
 ## C-084 — Fresh-init fixture
 
-fresh-init 夹具 MUST 证明安装副本携带 owner 页与模板/清单接线：经 `copy_local_templates`（`src/specify_cli/__init__.py:2441` 起）初始化临时项目后，`.specify/shared/definitions/stateful-skill-definitions.md` 存在且与源逐字节一致；`.specify/templates/skills-template.md` 含可选属性注释；`.specify/skills/create-skills/references/skill-anatomy.md` 含可选键指针。逆样本：从夹具树删除 owner 页 → 腿转红。
+fresh-init 夹具 MUST 证明安装副本携带 owner 页与模板/清单接线：经 `copy_local_templates`（`src/specify_cli/__init__.py:2441` 起）初始化临时项目后，`.specify/shared/definitions/stateful-skill-definitions.md` 存在且与源逐字节一致；`.specify/templates/skills-template.md` 含可选属性注释；`.specify/skills/create-skills/references/skill-anatomy.md` 含可选键指针；`.specify/skills/create-skills/references/skill-creation-quality-checklist.md` 含状态性检查项指针。逆样本：从夹具树删除 owner 页 → 腿转红。
 
 引用组: (FR-011)
 

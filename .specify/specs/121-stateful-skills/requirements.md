@@ -34,7 +34,7 @@
 | `shared/definitions/framework-map.md` | `shared/` 新增文档的登记面 | FR-011 |
 | `templates/commands/skills.md` | `/speckit.skills` 的 create / improve / merge / coach / run 路由入口 | FR-009 |
 
-**边界与口径**：本特性只新增一份概念 owner 页、一个 frontmatter 属性、既有创作面的判定与登记义务、既有最终小节链上的一条提示接线、既有模板/清单/地图的指针，以及 `tests/` 层守卫。不新增命令、技能、store、扫描器、采集点、评分面、网络面、调度器或运行时目录（成员集归 FR-012）；不改 feedback / memory / history / probe 的既有语义；不重构既有技能工作流。
+**边界与口径**：本特性只新增一份概念 owner 页、一个 frontmatter 属性、既有创作面的判定与登记义务、既有最终小节链上的一条提示接线、既有模板/清单/地图的指针，以及 `tests/` 层守卫。不新增 FR-012 封闭成员集中的任何成员；不改 feedback / memory / history / probe 的既有语义；不重构既有技能工作流。
 
 ## Assumptions & Decisions *(adjudicated here, not asked)*
 
@@ -55,7 +55,7 @@
 
 ### User Story 1 - 打开一页即可判定「有状态的技能」是什么、状态包含什么 (Priority: P1)
 
-一名框架维护者、技能作者或 agent 需要判断某个技能是否有状态时，只打开概念的唯一 owner 页，即可得到一组可判定的答案：有状态/无状态的判据（三问判定）、状态种类的封闭集（feedback / 学习到的知识 / 记住的记忆）、状态与技能包本体的边界、与既有 store（feedback / memory / knowledge / history）及 probe 的关系、状态 SSOT 问题的陈述与「无统一方案」的裁决、以及被本概念感知的流程名册。其他表面只以路径 + 节锚指向本页。
+一名框架维护者、技能作者或 agent 需要判断某个技能是否有状态时，只打开概念的唯一 owner 页，即可得到一组可判定的答案：有状态/无状态的判据（三问判定）、状态种类的封闭集（feedback 条目 / 学习到的知识 / 记住的记忆）、状态与技能包本体的边界、与既有 store（feedback / memory / knowledge / history）及 probe 的关系、状态 SSOT 问题的陈述与「无统一方案」的裁决、以及被本概念感知的流程名册。其他表面只以路径 + 节锚指向本页。
 
 **Why this priority**: 没有唯一且可判定的定义，「有状态的技能」就退化为形容词；属性、提示与守卫全部失去判据来源。
 
@@ -142,12 +142,12 @@
 - **FR-001**: 框架 MUST 建立唯一 owner 页 `shared/definitions/stateful-skill-definitions.md`（[[STR-001]]；框架源；安装副本为 `.specify/shared/definitions/` 镜像），并在开头声明它拥有的事实面：(a) 有状态/无状态定义与三问判定程序（FR-002）；(b) 状态种类闭集（FR-003）；(c) 状态与技能包本体的边界及与既有 store 的关系（FR-004 / FR-005）；(d) 状态性属性（[[STR-003]]）的键、闭合取值、缺省与状态声明形态（FR-007）；(e) 状态 SSOT 问题陈述与「无统一方案」裁决（FR-006）；(f) 运行时同步提示的字面量（[[STR-002]]）、触发谓词、形态、落点与禁令（FR-008）；(g) 被本概念感知的流程名册（FR-009）与术语消歧（FR-013）；(h) 「第二份功能定义数 = 0」的锚定定义计量单位（FR-010 / SC-006）。任何其他表面 MUST 以「路径（+ 节锚）」引用本页，MUST NOT 复述其闭集、判据或字面量。
 - **FR-002**: owner 页 MUST 定义可判定的三问判定程序：技能为**有状态**当且仅当同时满足 —— (1) 其声明的能力读取或产生至少一个状态种类（闭集成员）；(2) 该数据跨执行持久存在，且落在技能包之外的外部 store（落点为运行期策略）；(3) 后续执行的行为或输出可以因该数据而不同。任一不满足即**无状态**（缺省）。判定 MUST NOT 计入以下非状态输入：框架级簿记（该单元 wrap-up 的反馈条目、运行判定记录、exec-quant 记录）、Execution Subject 身份、分发副本数量、一次性交付产物。判定 MUST 可在不执行技能的前提下于创建/优化时完成。
 - **FR-003**: owner 页 MUST 以封闭集声明状态种类，至少含 feedback 条目、学习到的知识、记住的记忆三类；每个成员 MUST 有一句可判定的含义与至少一个示例落点（按路径引用既有 store/owner，不复述其 schema 或规则）；增删成员 MUST 是一次 owner 修订并同批更新守卫。一个**状态实例**是某技能在某 store 中的一条持续记录；状态种类是语义分类，不是路径清单。
-- **FR-004**: owner 页 MUST 声明「状态不是技能包的一部分」：技能包（`SKILL.md` + `references/` + `scripts/` + `assets/`）是可分发工件；对包的编辑是**定义变更**（自我提升/版本化编辑），不是状态；状态数据 MUST NOT 存放在技能目录内；镜像、安装与 `specify init` 只分发技能包，MUST NOT 分发状态。状态落点 MUST 是运行期策略（owner: `shared/definitions/mechanism-policy-definitions.md`）；技能 MUST NOT 硬编码 store 路径；策略缺失时 MUST 停下并询问，MUST NOT 以默认路径填充。
+- **FR-004**: owner 页 MUST 声明「状态不是技能包的一部分」：技能包 = **技能目录整体**（`SKILL.md` 与该目录下的全部分发内容；实仓现存的顶层内容种类含 `references/`、`scripts/`、`assets/`、`templates/`、`themes/`、`docs/`、`tests/`、`schema/` 与若干顶层文件——该枚举是当前事实读数，不充当封闭成员集）是可分发工件；对包的编辑是**定义变更**（自我提升/版本化编辑），不是状态；状态数据 MUST NOT 存放在技能目录内；镜像、安装与 `specify init` 只分发技能包，MUST NOT 分发状态。状态落点 MUST 是运行期策略（owner: `shared/definitions/mechanism-policy-definitions.md`）；技能 MUST NOT 硬编码 store 路径；策略缺失时 MUST 停下并询问，MUST NOT 以默认路径填充。
 - **FR-005**: owner 页 MUST 声明与既有 store / 机制的四条边界，每条以路径引用其 owner：`.specify/feedback/` 是反馈 store（owner: `shared/workflow/feedback-step.md` + `scripts/python/feedback-utils.py`），技能自身能力产生或消费的条目可以是其 feedback 状态，框架簿记条目不是（FR-002）；`.specify/session/` + `.specify/knowledge/` 是记忆层（取值域 owner: `shared/declarations/facts/memory-types.yaml`，引擎 `scripts/python/memory-utils.py`），可承载记忆/学习知识状态；`.specify/history/` 是项目级时间轴知识库（owner: `/speckit.history` + `scripts/python/history-utils.py`），不是技能状态落点，其存在不使技能有状态；Probe 注册表（`shared/definitions/probe-definitions.md`）是观测基础设施定义，不是状态。
 - **FR-006**: owner 页 MUST 定义**有状态技能的 SSOT 问题**（同一技能以无状态包分发多份 → 各环境生成不同状态 → 相同技能表现不一致；包同步不携带状态，因此状态分歧不会被分发机制消除），并 MUST 裁决：本特性**不提供统一同步方案**——不新增同步器、合并器、传输、状态 schema、版本化或存储；唯一规范手段是 FR-008 的执行末尾提示。页面 MAY 描述推荐的人工处置方式（由 agent/用户决定是否同步、以何种方式同步），但 MUST NOT 将其写成自动机制或新流程。
 - **FR-007**: 状态性 MUST 由技能 frontmatter 的显式属性标识：键 `stateful`（[[STR-003]]），闭合取值 `true` / `false`，缺省（键缺席）读作无状态。`stateful: true` 的技能 MUST 在自身正文携带**状态声明**：至少一个 FR-003 闭集成员，并为每个成员点名写入该状态的工作流点；`false` 或缺省的技能 MUST NOT 携带状态声明。属性语义由 owner 页（[[STR-001]]）拥有；既有 frontmatter 面（`skills/external/create-skills/references/skill-anatomy.md` § Optional Frontmatter、`skills/external/create-skills/references/skill-creation-quality-checklist.md` § Metadata & Frontmatter、`templates/skills-template.md`）MUST 以指针登记该键与缺省，MUST NOT 复制其判据；`classification` 的取值、语义与 checker 不变；MUST NOT 新增第二套分类轴。属性取值 MUST 可被既有守卫机制（`tests/` 层）机械校验；MUST NOT 为此新增扫描器。
 - **FR-008**: 每个技能执行末尾 MUST 遵守一条可判定的同步提示规则：当且仅当（a）被执行技能声明为有状态，且（b）本次执行执行了该技能状态声明中至少一个状态写入工作流点，则 agent 上下文 MUST 出现**恰好一行**规范提示 `STATE-SYNC: 当前技能有状态修改，需要进行同步`（[[STR-002]]）；任一条件不满足时 MUST NOT 出现。提示 MUST 是告知性的：MUST NOT 触发自动同步、网络传输、新存储、引擎调用或阻塞等待；MUST NOT 改变既有 wrap-up 步骤的顺序或语义。载体 MUST 复用既有运行期分面：Spec Kit 项目模式下由既有最终小节链（`shared/workflow/feedback-step.md` + probe registry 编译的 `## Wrap-up`，owner: `shared/definitions/probe-definitions.md`）以指针承载一次，MUST NOT 逐技能手写规则副本；standalone 模式下由有状态技能正文的自包含块承载（runtime-mode owner: `shared/workflow/runtime-mode.md`）；两侧 MUST 以 runtime-mode 门控互斥，使一次执行至多出现一条提示。触发谓词的判据归 owner 页（A-06）。
-- **FR-009**: owner 页 MUST 以封闭名册声明被本概念感知的流程面，且每个面 MUST 履行其义务：(1) `create-skills`——创建时判定（FR-002）、登记（FR-007）、按结果写入状态声明与提示步骤（FR-008），并在质量清单中增加对应检查项；(2) `improve-skills`——每次优化重新判定并在同批更新属性/声明/提示步骤；被触达 `SKILL.md` 形状门 exit 0；(3) `merge-skills`——合并后重新判定目标并登记，不迁移状态数据、不静默继承或丢弃状态能力；(4) `run-skills`——转述目标产出时保留目标技能的提示，不吞掉、不伪造，解析与失败语义不变；(5) `templates/skills-template.md` + `scripts/bash/create-new-skill.sh`——登记可选属性与缺省，脚手架产物默认无状态；(6) 技能形状门 `skills/external/improve-skills/scripts/skill-shape.py`——兼容性验证：合规的有状态声明 MUST NOT 改变其判定结果，MUST NOT 向其中新增 frontmatter 规则（A-11）；(7) `templates/commands/skills.md`——携带一条指向 [[STR-001]] 的入口指针并经既有 `scripts/python/regen-command-copies.py` 再生成每工具副本；(8) 执行末尾链（FR-008 载体）。名册为封闭集：`coaching-skills` 经核对不编辑技能定义、命令面不承载技能执行提示，均不入册；增删名册 MUST 是一次 owner 修订并同批更新守卫。
+- **FR-009**: owner 页 MUST 以封闭名册声明被本概念感知的流程面，且每个面 MUST 履行其义务：(1) `create-skills`——创建时判定（FR-002）、登记（FR-007）、按结果写入状态声明与 standalone 自包含提示块（FR-008），并在质量清单中增加对应检查项；(2) `improve-skills`——每次优化重新判定并在同批更新属性/声明/提示步骤；被触达 `SKILL.md` 形状门 exit 0；(3) `merge-skills`——合并后重新判定目标并登记，不迁移状态数据、不静默继承或丢弃状态能力；(4) `run-skills`——转述目标产出时保留目标技能的提示，不吞掉、不伪造，解析与失败语义不变；(5) `templates/skills-template.md` + `scripts/bash/create-new-skill.sh`——登记可选属性与缺省，脚手架产物默认无状态；(6) 技能形状门 `skills/external/improve-skills/scripts/skill-shape.py`——兼容性验证：合规的有状态声明 MUST NOT 改变其判定结果，MUST NOT 向其中新增 frontmatter 规则（A-11）；(7) `templates/commands/skills.md`——携带一条指向 [[STR-001]] 的入口指针并经既有 `scripts/python/regen-command-copies.py` 再生成每工具副本；(8) 执行末尾链（FR-008 载体）。名册为封闭集：`coaching-skills` 经核对不编辑技能定义、命令面不承载技能执行提示，均不入册；增删名册 MUST 是一次 owner 修订并同批更新守卫。
 - **FR-010**: 本特性 MUST 交付确定性守卫（既有 `tests/` 层），至少断言：owner 页（[[STR-001]]）存在并自声明（FR-001）；状态种类与属性取值两个闭集齐备（FR-003 / FR-007）；技能分发面（框架源 `skills/` + 安装镜像 `.specify/skills/`；排除 `.specify/.tmp/`、`.specify/archive/` 与 worktree 副本，镜像一致性由 FR-011 单独承接）内每个 `SKILL.md` 的属性（[[STR-003]]）取值合法且缺省读作无状态，有状态者声明 ≥1 闭集成员与写入点、无状态者无声明（FR-007）；三创作面与 `run-skills` 的义务指针在场且可解析（FR-009）；提示字面量（[[STR-002]]）与两个 mode 载体接线互斥（FR-008）；镜像一致、framework-map 登记、fresh-init 夹具（FR-011）；无第二份功能定义（计量单位由 owner 页声明）；零新增机制（FR-012）。每个新检查 MUST 带逆样本（弄坏输入使守卫转红、复原转绿）；守卫 MUST 是只读的，MUST NOT 新增扫描器或修改既有扫描器模式。
 - **FR-011**: owner 页与全部接线 MUST 经既有分发机制到达下游：框架源 [[STR-001]] 与其 `.specify/` 镜像逐字节一致（`scripts/python/sync-mirrors.py`）；`shared/definitions/framework-map.md` 登记该页；`templates/commands/skills.md` 的每工具副本经既有再生成与模板一致；fresh-init 夹具 MUST 证明安装副本携带 owner 页与模板/清单接线；MUST NOT 新增 store 或运行时目录（成员集归 FR-012）、MUST NOT 新增 `.gitignore` 规则或交付面。
 - **FR-012**: 本特性 MUST NOT 新增以下封闭成员集中的任何成员：命令、技能、store、扫描器、采集点、评分面、网络面、调度器、运行时目录。成员集是本特性唯一的成员枚举（其他行——FR-010、SC-005、契约与容器审计——MUST 引用本行，MUST NOT 另行枚举）。比较单元、基线（实现入口树）与派生命令归实现阶段的容器审计契约，允许差异集 = 空集。对既有机制的**扩展性使用**不是新成员：一个 frontmatter 键、probe registry 的一条 HandlerBinding 行、既有创作面与清单的指针、`tests/` 层的守卫。
@@ -157,7 +157,7 @@
 
 - **Stateful Skill（有状态的技能）**：满足 FR-002 三问判定的技能；其能力依赖跨执行的外部状态数据，表现可因环境而异。
 - **Stateless Skill（无状态技能）**：不满足三问判定（缺省）的技能；分发副本之间行为一致，除非定义本身不同。
-- **State kind（状态种类）**：FR-003 闭集成员（feedback / learned knowledge / memory 及后续 owner 修订加入者）；语义分类，不是路径。
+- **State kind（状态种类）**：FR-003 闭集成员（feedback 条目 / 学习到的知识 / 记住的记忆 及后续 owner 修订加入者）；语义分类，不是路径。
 - **State instance（状态实例）**：某技能在某外部 store 中的一条持续记录；跨执行存在并可能影响后续行为。
 - **Statefulness attribute（状态性属性）**：frontmatter 键 [[STR-003]]（`stateful`），闭合两值，缺省读作无状态。
 - **State declaration（状态声明）**：有状态技能正文中的紧凑声明——闭集成员 + 每个成员的状态写入工作流点。
@@ -181,9 +181,9 @@
 
 - **SC-001**: owner 页（[[STR-001]]）单一定义齐备：FR-001 的 (a)–(h) 全部事实面在唯一 owner 页内以可判定规则存在；判定程序对一份有状态夹具与一份无状态夹具给出确定且相反的结论；逐面的删除/弱化变异腿全部使守卫转红、复原转绿，未修复变异腿数 = 0。 **Path**: final
 - **SC-002**: 属性回环成立：技能分发面（`skills/` + `.specify/skills/`）扫描中 [[STR-003]] 只出现合法闭合值或缺失（缺失读作无状态），非法值夹具使守卫转红；每个 `stateful: true` 技能携带 ≥1 个 FR-003 闭集成员与对应状态写入点，`false`/缺省者不携带；`create-skills` / `improve-skills` / `merge-skills` 三面的判定与登记职责指针在场且路径解析成功。 **Path**: final
-- **SC-003**: 提示可判定：(a) 静态面（守卫）：规范字面量（[[STR-002]]）与 Shared Strings 一致；Spec Kit 与 standalone 两个载体各自接线且 runtime-mode 互斥（一次执行至多一条）；载体含触发谓词与「不触发自动同步、网络、新存储或引擎调用」的禁令；删除字面量或载体指针使守卫转红（逆样本成立）。(b) 运行面（记录在案的执行演练）：有状态夹具技能命中写入点剧本恰得一行 [[STR-002]]、未命中剧本得无；无状态技能两个剧本均得无；四象限由 (a) 的静态规则与 (b) 的演练记录合并成立；不新增传感器。 **Path**: final
+- **SC-003**: 提示可判定，按载体分别断言（两载体不同构，任一侧的断言不得用于推断另一侧）：(a) 静态面（守卫）：(a1) 规范字面量（[[STR-002]]）与 Shared Strings 一致，且规则正文（字面量、触发谓词、禁令）在 owner 页提示节在位；(a2) standalone 载体——有状态技能正文的自包含块携带反向 runtime-mode 门、[[STR-002]] 字面量、触发谓词与「不触发自动同步、网络、新存储或引擎调用」的禁令，并与 owner 页块模板规范化比对一致；(a3) project 模式载体——probe 注册表 handler + binding 两行在位并经既有 `compile-embeds` 渲染为**纯指针编译行**（指向 owner 页提示节，不承载字面量、触发谓词细则或禁令），`compile-embeds --check` 零漂移；(a4) 两载体由同一 runtime-mode 检测规则门控互斥（一次执行至多一条）；删除字面量、owner 页提示节、注册表行或载体指针使对应守卫腿转红（逆样本成立）。(b) 运行面（记录在案的执行演练）：有状态夹具技能命中写入点剧本恰得一行 [[STR-002]]、未命中剧本得无；无状态技能两个剧本均得无；四象限由 (a) 的静态规则与 (b) 的演练记录合并成立；不新增传感器。 **Path**: final
 - **SC-004**: 分发落地成立：(a) 本特性改动的每个有镜像文件与其 `.specify/` 副本逐字节一致；(b) `framework-map` 对 [[STR-001]] 的登记行在场；(c) `templates/commands/skills.md` 每工具副本经既有再生成与模板一致；(d) fresh-init 夹具携带 owner 页与模板/清单接线；(e) 被触达 `SKILL.md` 形状门 exit 0（或按 gate owner 记录例外）。 **Path**: final
-- **SC-005**: 零新增机制：容器审计对 FR-012 封闭成员集逐项证明新增数 = 0（基线 = 实现入口树；比较单元与派生命令归实现阶段容器审计契约；允许差异集 = 空集）；既有扫描器 finding 输出相对冻结基线零新增。 **Path**: supporting
+- **SC-005**: 零新增机制：容器审计对 FR-012 封闭成员集逐项证明新增数 = 0（基线 = 实现入口树；比较单元与派生命令归实现阶段容器审计契约；允许差异集 = 空集）；既有扫描器集（封闭三成员：`scripts/python/scan-confirmation-gates.py`（`--root . --summary`）、`scripts/python/surface-interface-check.py`（`--action check --repo .`）、`scripts/python/script-interface-check.py`（`--root .`））的逐条 finding 输出相对冻结基线工件 `test-evidence/scanner-baseline.txt` 零新增：基线在实现入口树冻结（命令、逐字输出与日期），比较单元 = 每个扫描器的逐条 finding 输出行，实现后复跑同一组命令的 finding 行差集 = 空集。 **Path**: supporting
 - **SC-006**: 边界与单一定义成立：FR-005 的四类 store/机制边界与 FR-013 的六个消歧近邻全部以路径指针解析；按 owner 页声明的锚定定义计量单位，第二份功能定义数 = 0；种入一份锚定复制使守卫转红、删除后转绿。 **Path**: supporting
 - **SC-007**: 指针可解析：本特性新增的全部指针（owner 页内、创作面、命令模板、模板/清单、framework-map、词汇表提案）100% 解析成功；植入一个死指针使守卫转红（逆样本成立）。 **Path**: supporting
 
@@ -193,7 +193,7 @@
 - **SC-002 Source**: 技能分发面（`skills/` + `.specify/skills/`）属性扫描与非法值夹具的前后运行记录；三创作面指针解析清单；落 `test-evidence/`。
 - **SC-003 Source**: 静态面——两载体接线断言与逆样本的前后运行记录；运行面——执行演练记录（有状态/无状态夹具 × 命中/未命中剧本）；落 `test-evidence/`。
 - **SC-004 Source**: 模板/live 逐字断言、镜像 parity 检查输出、`regen-command-copies.py --check`、fresh-init 夹具运行记录、形状门退出码；落 `test-evidence/`。
-- **SC-005 Source**: 容器审计输出（成员集归 FR-012，机械判据与冻结清单归实现阶段契约）与既有扫描器相对基线读数；落 `test-evidence/`。
+- **SC-005 Source**: 容器审计输出（成员集归 FR-012，机械判据与冻结清单归实现阶段契约）与扫描器三命令的逐条 finding 行相对 `test-evidence/scanner-baseline.txt` 的比较读数；落 `test-evidence/`。
 - **SC-006 Source**: 边界与消歧指针解析清单、单一定义扫描输出与逆样本记录；落 `test-evidence/`。
 - **SC-007 Source**: 指针解析清单与死指针逆样本的前后运行记录；落 `test-evidence/`。
 
@@ -233,7 +233,7 @@
 ## Out of Scope
 
 - 状态 SSOT 的统一同步方案（同步器、合并器、传输、状态 schema、版本化、统一存储）。
-- 新增命令、技能、store、扫描器、采集点、评分面、网络面、调度器或运行时目录（成员集归 FR-012）。
+- 新增 FR-012 封闭成员集中的任何成员。
 - 合并或下线时的状态数据迁移；源技能遗留状态的自动处置。
 - 修改 feedback / memory / history / probe 的既有语义、schema、阈值或红线（只做边界声明与指针）。
 - 把 `.specify/history/` 定义为技能状态落点。

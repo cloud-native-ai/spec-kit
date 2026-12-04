@@ -1,6 +1,6 @@
 # Contract — Attribute & State Declaration（属性与状态声明语法面）
 
-**Spec**: `requirements.md` FR-007 | **Owner**: `shared/definitions/stateful-skill-definitions.md` § Statefulness Attribute / § State Declaration
+**Spec**: `requirements.md` FR-004 / FR-007 / FR-010 | **Owner**: `shared/definitions/stateful-skill-definitions.md` § Statefulness Attribute / § State Declaration
 **Verification surface**: `tests/contract/test_stateful_skill_attribute.py`（扫描 + 逆样本夹具）。
 
 ## C-020 — Key, closed values, default
@@ -45,7 +45,7 @@ frontmatter 键逐字 `stateful`（[[STR-003]]）；合法取值 = 原始文本�
 
 ## C-026 — Creation duty (create-skills)
 
-`skills/external/create-skills/SKILL.md` Step 2（metadata 判定）MUST 增加「按 owner 页三问判定状态性」义务指针；Step 6 校验清单 MUST 引用质量清单中新增的状态性检查项；Step 8 报告的完成报告字段 MUST 增加「状态性判定（stateful/stateless；有状态时列出声明的种类）」。判定结果 MUST 写入该次运行报告。
+`skills/external/create-skills/SKILL.md` Step 2（metadata 判定）MUST 增加「按 owner 页三问判定状态性」义务指针；Step 3（正文规格）MUST 增加「判定为有状态时写入 `## State Declaration` 与 standalone 自包含提示块（FR-008），无状态不携带」义务；Step 6 校验清单 MUST 引用质量清单中新增的状态性检查项；Step 8 报告的完成报告字段 MUST 增加「状态性判定（stateful/stateless；有状态时列出声明的种类）」。判定结果 MUST 写入该次运行报告。
 
 引用组: (FR-009)
 

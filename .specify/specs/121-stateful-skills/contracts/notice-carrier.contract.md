@@ -1,6 +1,6 @@
 # Contract — Notice Carrier（提示可判定与 runtime-mode 互斥）
 
-**Spec**: `requirements.md` FR-008 | **Owner**: `shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End
+**Spec**: `requirements.md` FR-008 / FR-009 / FR-012 | **Owner**: `shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End
 **Verification surfaces**: `tests/contract/test_stateful_skill_notice.py`（静态面 + 逆样本）；执行演练记录 `test-evidence/stateful-notice-drill.md`（运行面四象限）。
 
 ## C-040 — Literal authority and its single rule carrier
