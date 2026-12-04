@@ -1,0 +1,4 @@
+== decomposition-check --mode tasks (generation time 2026-12-04) ==
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/121-stateful-skills/requirements.md --tasks .specify/specs/121-stateful-skills/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 13, "task_count": 35, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-04T05:42:25Z"}
+rc=0

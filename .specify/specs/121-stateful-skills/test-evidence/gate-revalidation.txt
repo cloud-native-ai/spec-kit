@@ -1,0 +1,13 @@
+# GATE re-validation 2026-12-04T13:54:01Z
+## GATE-1 validate-tasks
+PASS: .specify/specs/121-stateful-skills/tasks.md — 0 error(s), 0 warning(s)
+gate1_rc=0
+## GATE-2 pre-analyze tasks
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=3 waived=0
+{"stage": "tasks", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 146, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 63, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/distribution-guards.contract.md", "line": 20, "message": "path does not exist under the repo: .specify/templates/commands/"}], "summary": {"errors": 0, "advisories": 3, "waived": 0, "fr": 13, "sc": 7, "tasks": 35, "clauses": 57, "files": 14}, "checked_at": "2026-12-04T13:54:01Z"}
+gate2_rc=0
+## GATE-3 clause coverage
+coverage_freeze_rc=0
+0
+0
+0

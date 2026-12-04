@@ -1,0 +1,31 @@
+# T014 SC-001/SC-006 mutation drill @ 2026-12-04T12:48:31Z
+# SC-001 / SC-006 mutation drill — owner page shared/definitions/stateful-skill-definitions.md
+# original sha256: ab5a496ba5bceca7fec041b58471c263e0ace537ddf72cfcccaf0c5742c767b9
+# scratch copy: /home/agent/tmp/spec-kit/121-stateful-skills/.specify/.tmp/121-stateful-skills/mutation-drill/owner-mutated.md
+
+RED    three-question sentence: mutated -> three-question test misses '行为或输出'
+GREEN  three-question sentence: restored (sha256 match) and all twelve face checks pass
+RED    state-kind closed-set row: mutated -> state-kind ids are ['feedback-entry', 'learned-knowledge'], expected the closed three
+GREEN  state-kind closed-set row: restored (sha256 match) and all twelve face checks pass
+RED    package-boundary sentence: mutated -> package boundary misses 'MUST NOT 存放在技能目录内'
+GREEN  package-boundary sentence: restored (sha256 match) and all twelve face checks pass
+RED    store-boundary pointer: mutated -> expected four boundary rows, found 3
+GREEN  store-boundary pointer: restored (sha256 match) and all twelve face checks pass
+RED    attribute default sentence: mutated -> attribute semantics misses '键缺席'
+GREEN  attribute default sentence: restored (sha256 match) and all twelve face checks pass
+RED    declaration grammar row: mutated -> the row grammar token is missing
+GREEN  declaration grammar row: restored (sha256 match) and all twelve face checks pass
+RED    SSOT ruling sentence: mutated -> SSOT ruling misses '状态分歧不会被分发机制消除'
+GREEN  SSOT ruling sentence: restored (sha256 match) and all twelve face checks pass
+RED    roster member row: mutated -> roster member CS-4 is missing
+GREEN  roster member row: restored (sha256 match) and all twelve face checks pass
+RED    six-neighbour pointer: mutated -> the glossary proposed-entry neighbours are missing
+GREEN  six-neighbour pointer: restored (sha256 match) and all twelve face checks pass
+RED    counting-unit exclusion: mutated -> counting unit misses 'guard copy'
+GREEN  counting-unit exclusion: restored (sha256 match) and all twelve face checks pass
+RED    declaration-write-point obligation: mutated -> the declaration-does-not-widen-the-package rule is missing
+GREEN  declaration-write-point obligation: restored (sha256 match) and all twelve face checks pass
+
+# git diff -- shared/definitions/stateful-skill-definitions.md: exit=0 bytes=0 (real tree untouched)
+# mutations=11 errors=0
+drill_rc=0

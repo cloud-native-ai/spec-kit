@@ -47,6 +47,7 @@ Optional frontmatter (on demand):
 - `user-invocable`
 - `disable-model-invocation`
 - `skill_id`: deterministic identifier for discoverability
+- `stateful`: optional statefulness marker. Its value domain, default reading, illegal-value handling and the separate state-declaration form are owned by `shared/definitions/stateful-skill-definitions.md` — this list only registers the key's existence.
 
 ## Feedback Section
 

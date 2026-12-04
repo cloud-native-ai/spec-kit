@@ -23,7 +23,12 @@ pytestmark = pytest.mark.contract
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 FACE = re.compile(r"^## (Feedback|Documentation|Wrap-up)( |$)")
-BUDGET = 853
+#: Re-adjudicated 2026-12-04 by Feature 121 (the guard's own two offered remedies, the
+#: renderer one being impossible without breaching C-043's separate pointer line): the
+#: registered skills-scoped handler renders exactly one non-empty line per compiled
+#: skill face (60 × 1 = +60 lines; 796 → 856 measured). The budget moves 853 → 856 at
+#: zero slack, so every further growth still fails here for an explicit adjudication.
+BUDGET = 856
 
 GROUPS = (
     ("templates/commands", "*.md"),

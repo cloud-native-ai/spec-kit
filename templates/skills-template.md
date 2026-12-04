@@ -8,6 +8,10 @@ skill_id: "{{SKILL_ID}}"
 # shared/definitions/surface-interface-definitions.md; a missing or invalid value
 # makes the Skill non-conformant (the surface-interface checker names it).
 classification: <external|internal>
+# OPTIONAL — statefulness marker. The value domain, the default reading (the key
+# absent) and the separate state-declaration form are owned by
+# shared/definitions/stateful-skill-definitions.md; scaffolded skills ship
+# WITHOUT an active key.
 ---
 
 <!--
@@ -74,5 +78,7 @@ SKILL_WORKDIR="${SKILL_WORKDIR:-$(pwd -P)}"
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is
 running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills
 directory) — skip this entire Feedback step: no engine call, no feedback entry.
+
+**State-sync pointer.** When this skill is stateful and this run executed a write point named in `## State Declaration`, follow `shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End. This line is a pure pointer: it carries no literal, no trigger detail and no prohibition list.
 
 At wrap-up, run the feedback self-reflection step per the canonical convention in `.specify/shared/workflow/feedback-step.md`: agent self-reflection only — **never** solicit feedback content from the user; skip trivial or no-op runs; keep strictly to this skill's scope; persist one entry via `feedback-utils.py --action record --unit-id "skill:{{SKILL_NAME}}" --unit-type skill`. Non-blocking (非阻塞) and never any 自动传输 — delivery stays manual. That file owns every rule of this step — reflection, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.

@@ -9,6 +9,7 @@ Use this checklist to validate a newly created Skill before reporting completion
 - [ ] `description` does NOT summarize the workflow body — capability + triggers only (a workflow summary invites agents to skip loading the body)
 - [ ] `skill_id` is present and records the Skill's **resolved** path in the `<SKILL:…>/SKILL.md` format (Spec Kit installs record `.specify/skills/<name>/SKILL.md`)
 - [ ] Optional frontmatter fields (`argument-hint`, `user-invocable`, `disable-model-invocation`) are only present when needed
+- [ ] Statefulness was judged and registered as the optional `stateful` key per `shared/definitions/stateful-skill-definitions.md` (the owner page owns the criteria and the declaration form; this checklist only asks that the judgment happened)
 
 ## Self-Improvement
 

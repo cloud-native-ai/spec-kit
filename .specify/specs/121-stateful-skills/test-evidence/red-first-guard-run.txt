@@ -1,0 +1,1576 @@
+# T010 collect-only (assert non-zero collection) @ 2026-12-04T12:47:26Z
+# test runner exceptions: 16 declared serial test(s)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_stateful_skill_definition.py tests/contract/test_stateful_skill_attribute.py tests/contract/test_stateful_skill_notice.py tests/contract/test_stateful_skill_surfaces.py tests/integration/test_stateful_skill_fresh_init.py --collect-only -q
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+tests/contract/test_stateful_skill_definition.py::test_owner_declares_all_faces
+tests/contract/test_stateful_skill_definition.py::test_owner_reference_not_copy
+tests/contract/test_stateful_skill_definition.py::test_owner_three_question_test
+tests/contract/test_stateful_skill_definition.py::test_owner_stateless_default
+tests/contract/test_stateful_skill_definition.py::test_owner_state_kinds_closed_set
+tests/contract/test_stateful_skill_definition.py::test_owner_package_boundary
+tests/contract/test_stateful_skill_definition.py::test_owner_store_boundaries_resolve
+tests/contract/test_stateful_skill_definition.py::test_owner_attribute_semantics
+tests/contract/test_stateful_skill_definition.py::test_owner_declaration_grammar
+tests/contract/test_stateful_skill_definition.py::test_owner_ssot_ruling
+tests/contract/test_stateful_skill_definition.py::test_owner_roster_closed
+tests/contract/test_stateful_skill_definition.py::test_owner_terminology_and_counting_unit
+tests/contract/test_stateful_skill_definition.py::test_owner_mirror_identical
+tests/contract/test_stateful_skill_definition.py::test_decision_program_three_roles
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[page-self-declaration]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[reference-not-copy]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[three-question-test]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[stateless-default]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[state-kinds]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[package-boundary]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[store-boundaries]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[attribute-semantics]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[declaration-grammar]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[ssot-ruling]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[roster]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[terminology-and-counting]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[owner-mirror-identity]
+tests/contract/test_stateful_skill_definition.py::test_inverse_samples[decision-program]
+tests/contract/test_stateful_skill_attribute.py::test_every_distributed_skill_carries_a_legal_value
+tests/contract/test_stateful_skill_attribute.py::test_scan_unit_exclusions
+tests/contract/test_stateful_skill_attribute.py::test_fixture_pair_positive_legs
+tests/contract/test_stateful_skill_attribute.py::test_creation_surfaces_carry_the_pointer
+tests/contract/test_stateful_skill_attribute.py::test_template_registers_the_key_without_an_active_value
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[value-maybe]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[value-empty]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[value-quoted]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[value-number]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[value-cased-boolean]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[duplicate-key]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[attribute-without-declaration]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[declaration-without-attribute]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[unresolvable-write-point]
+tests/contract/test_stateful_skill_attribute.py::test_inverse_samples[missing-standalone-block]
+tests/contract/test_stateful_skill_notice.py::test_shared_strings_parse
+tests/contract/test_stateful_skill_notice.py::test_owner_notice_section
+tests/contract/test_stateful_skill_notice.py::test_owner_heading_is_the_handler_action
+tests/contract/test_stateful_skill_notice.py::test_registry_carrier_rows
+tests/contract/test_stateful_skill_notice.py::test_registry_order
+tests/contract/test_stateful_skill_notice.py::test_standalone_block_matches_fixture
+tests/contract/test_stateful_skill_notice.py::test_compiled_skill_faces_are_registry_owned
+tests/contract/test_stateful_skill_notice.py::test_command_faces_carry_no_notice
+tests/contract/test_stateful_skill_notice.py::test_template_feedback_pointer
+tests/contract/test_stateful_skill_notice.py::test_run_skills_relay_obligation
+tests/contract/test_stateful_skill_notice.py::test_fourth_cell_no_carrier_skill
+tests/contract/test_stateful_skill_notice.py::test_carrier_gates_are_opposite
+tests/contract/test_stateful_skill_notice.py::test_inverse_samples[owner-literal-deleted]
+tests/contract/test_stateful_skill_notice.py::test_inverse_samples[registry-row-deleted]
+tests/contract/test_stateful_skill_notice.py::test_inverse_samples[hand-edited-banner]
+tests/contract/test_stateful_skill_notice.py::test_inverse_samples[hand-edited-wrap-up]
+tests/contract/test_stateful_skill_notice.py::test_inverse_samples[template-pointer]
+tests/contract/test_stateful_skill_notice.py::test_inverse_samples[fourth-cell-planted-stateful]
+tests/integration/test_stateful_skill_fresh_init.py::test_fresh_init_installs_the_owner_page
+tests/integration/test_stateful_skill_fresh_init.py::test_fresh_init_carries_the_pointer_wiring
+tests/integration/test_stateful_skill_fresh_init.py::test_inverse_samples[installed-owner-page]
+tests/integration/test_stateful_skill_fresh_init.py::test_inverse_samples[installed-pointer-wiring]
+
+65/81 tests collected (16 deselected) in 0.11s
+tests/contract/test_stateful_skill_surfaces.py::test_roster_pointers
+tests/contract/test_stateful_skill_surfaces.py::test_framework_map_registration
+tests/contract/test_stateful_skill_surfaces.py::test_roster_non_members_and_reasons
+tests/contract/test_stateful_skill_surfaces.py::test_shape_gate_fixture_compatibility
+tests/contract/test_stateful_skill_surfaces.py::test_command_copies_carry_the_pointer
+tests/contract/test_stateful_skill_surfaces.py::test_glossary_entry_is_a_pointer_proposal
+tests/contract/test_stateful_skill_surfaces.py::test_feature_binding_status_held
+tests/contract/test_stateful_skill_surfaces.py::test_shared_string_consistency
+tests/contract/test_stateful_skill_surfaces.py::test_attribute_scan_unit_legality
+tests/contract/test_stateful_skill_surfaces.py::test_second_definition_count_is_zero
+tests/contract/test_stateful_skill_surfaces.py::test_second_definition_planted_inverse
+tests/contract/test_stateful_skill_surfaces.py::test_dead_pointer_inverse
+tests/contract/test_stateful_skill_surfaces.py::test_guard_inventory
+tests/contract/test_stateful_skill_surfaces.py::test_guards_are_read_only
+tests/contract/test_stateful_skill_surfaces.py::test_container_audit_zero_new_members
+tests/contract/test_stateful_skill_surfaces.py::test_container_audit_registry_deltas_are_only_the_two_rows
+
+16/81 tests collected (65 deselected) in 0.11s
+# collect_exit=0
+
+# T010 red run (expect artifact assertions RED) @ 2026-12-04T12:47:28Z
+# test runner exceptions: 16 declared serial test(s)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_stateful_skill_definition.py tests/contract/test_stateful_skill_attribute.py tests/contract/test_stateful_skill_notice.py tests/contract/test_stateful_skill_surfaces.py tests/integration/test_stateful_skill_fresh_init.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [65 items]
+
+.................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF        [100%]
+=================================== FAILURES ===================================
+___________________________ test_owner_roster_closed ___________________________
+[gw10] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_roster_closed():
+>       _roster(_read(OWNER))
+                ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:378: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+___________ test_template_registers_the_key_without_an_active_value ____________
+[gw32] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_template_registers_the_key_without_an_active_value():
+        text = _read(TEMPLATE)
+        block = _frontmatter_block(text)
+        assert block is not None, "the skills template lost its frontmatter block"
+        joined = "\n".join(block)
+>       assert "stateful" in joined, "the template comment does not register the key"
+E       AssertionError: the template comment does not register the key
+E       assert 'stateful' in 'name: {{SKILL_NAME}}\ndescription: |\n  {{DESCRIPTION}}\nskill_id: "{{SKILL_ID}}"\n# REQUIRED — one of: external (hum...value\n# makes the Skill non-conformant (the surface-interface checker names it).\nclassification: <external|internal>'
+
+tests/contract/test_stateful_skill_attribute.py:239: AssertionError
+_________________________ test_owner_mirror_identical __________________________
+[gw12] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_mirror_identical():
+        mirror = ROOT / ".specify" / OWNER_REL
+>       assert mirror.is_file(), f"missing owner mirror: {mirror}"
+E       AssertionError: missing owner mirror: /home/agent/tmp/spec-kit/121-stateful-skills/.specify/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/.specify/shared/definitions/stateful-skill-definitions.md').is_file
+
+tests/contract/test_stateful_skill_definition.py:387: AssertionError
+___________________ test_creation_surfaces_carry_the_pointer ___________________
+[gw31] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_creation_surfaces_carry_the_pointer():
+        create = _read(ROOT / "skills" / "external" / "create-skills" / "SKILL.md")
+        step2 = _slice(create, "### 2. Determine SKILL_HOME and metadata", "### 3.")
+        step3 = _slice(create, "### 3. Structure the Skill", "### 4.")
+        step6 = _slice(create, "### 6. Validate the Skill", "### 6.5")
+        step8 = _slice(create, "### 8. Report completion", "### 9.")
+        for label, chunk in (("Step 2", step2), ("Step 3", step3),
+                             ("Step 6", step6), ("Step 8", step8)):
+>           assert "stateful-skill-definitions.md" in chunk, (
+                f"create-skills {label} lost its owner-page pointer")
+E           AssertionError: create-skills Step 2 lost its owner-page pointer
+E           assert 'stateful-skill-definitions.md' in '\n- **skill name** determines `SKILL_HOME`. Example: `name = "testing"` → `SKILL_HOME = <skills-root>/testing/` (root...ntime/user-facing path the new Skill reads or writes (inputs in the user\'s project, outputs delivered to the user).\n'
+
+tests/contract/test_stateful_skill_attribute.py:195: AssertionError
+_________________________ test_owner_package_boundary __________________________
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_package_boundary():
+>       _package_boundary(_read(OWNER))
+                          ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:358: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+___________________ test_owner_terminology_and_counting_unit ___________________
+[gw11] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_terminology_and_counting_unit():
+>       _terminology_and_counting(_read(OWNER), ROOT)
+                                  ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:382: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+________________________ test_owner_declares_all_faces _________________________
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_declares_all_faces():
+>       _page_self_declaration(_read(OWNER))
+                               ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+______________________ test_owner_state_kinds_closed_set _______________________
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_state_kinds_closed_set():
+>       _state_kinds(_read(OWNER), ROOT)
+                     ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:354: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+_____________________ test_owner_store_boundaries_resolve ______________________
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_store_boundaries_resolve():
+>       _store_boundaries(_read(OWNER), ROOT)
+                          ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:362: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+_________________ test_inverse_samples[page-self-declaration] __________________
+[gw14] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_faces at 0x7fd6c5b0a660>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw14/test_inverse_samples_page_self0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:443: in _inv_faces
+    _text_case(tmp_path, _page_self_declaration,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+___________________ test_inverse_samples[reference-not-copy] ___________________
+[gw15] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_reference at 0x7f836c33a700>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw15/test_inverse_samples_reference0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:449: in _inv_reference
+    _text_case(tmp_path, _reference_not_copy,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+______________________ test_inverse_samples[state-kinds] _______________________
+[gw18] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_state_kinds at 0x7fec76c568e0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw18/test_inverse_samples_state_kin0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:467: in _inv_state_kinds
+    _text_case(tmp_path, lambda text: _state_kinds(text, ROOT),
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+_________________________ test_inverse_samples[roster] _________________________
+[gw24] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_roster at 0x7ff26cc3eca0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw24/test_inverse_samples_roster_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:509: in _inv_roster
+    _text_case(tmp_path, _roster,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+________________________ test_owner_three_question_test ________________________
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_three_question_test():
+>       _three_question_test(_read(OWNER))
+                             ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:346: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+____________________ test_inverse_samples[package-boundary] ____________________
+[gw19] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_package_boundary at 0x7fe7538d2980>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw19/test_inverse_samples_package_b0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:476: in _inv_package_boundary
+    _text_case(tmp_path, _package_boundary,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+___________________ test_inverse_samples[stateless-default] ____________________
+[gw17] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_stateless_default at 0x7efc3fa4e840>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw17/test_inverse_samples_stateless0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:461: in _inv_stateless_default
+    _text_case(tmp_path, _stateless_default,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+_________________________ test_owner_stateless_default _________________________
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_stateless_default():
+>       _stateless_default(_read(OWNER))
+                           ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+____________________ test_standalone_block_matches_fixture _____________________
+[gw48] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_standalone_block_matches_fixture():
+        strings = shared_strings()
+>       template = _block_lines(_read(OWNER))
+                                ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_notice.py:383: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_notice.py:45: AssertionError
+__________________ test_inverse_samples[attribute-semantics] ___________________
+[gw21] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_attribute_semantics at 0x7f86503d2ac0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw21/test_inverse_samples_attribute0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:491: in _inv_attribute_semantics
+    _text_case(tmp_path, _attribute_semantics,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+________________________ test_owner_declaration_grammar ________________________
+[gw8] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_declaration_grammar():
+>       _declaration_grammar(_read(OWNER))
+                             ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+____________________________ test_owner_ssot_ruling ____________________________
+[gw9] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_ssot_ruling():
+>       _ssot_ruling(_read(OWNER))
+                     ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+__________________________ test_registry_carrier_rows __________________________
+[gw46] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_registry_carrier_rows():
+>       _check_registry(_read(REGISTRY), shared_strings())
+
+tests/contract/test_stateful_skill_notice.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Probe Definitions(全框架探测点真源·伞形)\n\n> **Single source of truth** for Probe(探测点)definitions across the whole\n> framew...kage` 100% 排除,见 contracts/engine-cli.md C-4)。\n- 校验:`--action probes --validate` 覆盖本文件 Classes/Objects 与外部 probe 文件。\n'
+strings = {'STR-001': 'shared/definitions/stateful-skill-definitions.md', 'STR-002': 'STATE-SYNC: 当前技能有状态修改，需要进行同步', 'STR-003': 'stateful'}
+
+    def _check_registry(text: str, strings: dict) -> None:
+        handlers = _table_rows(text, "Handler")
+        rows = [h for h in handlers if h.get("handler_id") == HANDLER]
+>       assert len(rows) == 1, f"handler {HANDLER} must appear exactly once"
+E       AssertionError: handler h-state-sync-notice must appear exactly once
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_stateful_skill_notice.py:171: AssertionError
+___________________ test_owner_heading_is_the_handler_action ___________________
+[gw45] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_heading_is_the_handler_action():
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_notice.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_notice.py:45: AssertionError
+__________________________ test_owner_notice_section ___________________________
+[gw44] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_notice_section():
+        strings = shared_strings()
+>       _check_owner_notice(_read(OWNER), strings["STR-002"])
+                            ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_notice.py:363: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_notice.py:45: AssertionError
+____________________ test_inverse_samples[store-boundaries] ____________________
+[gw20] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_store_boundaries at 0x7fc06d9e6a20>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw20/test_inverse_samples_store_bou0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:482: in _inv_store_boundaries
+    _text_case(tmp_path, lambda text: _store_boundaries(text, ROOT),
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+______________________ test_inverse_samples[ssot-ruling] _______________________
+[gw23] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_ssot_ruling at 0x7fa1370e2c00>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw23/test_inverse_samples_ssot_ruli0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:503: in _inv_ssot_ruling
+    _text_case(tmp_path, _ssot_ruling,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+________________ test_inverse_samples[terminology-and-counting] ________________
+[gw25] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_terminology_counting at 0x7faa598ead40>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw25/test_inverse_samples_terminolo0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:518: in _inv_terminology_counting
+    _text_case(tmp_path, lambda text: _terminology_and_counting(text, ROOT),
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+_______________________ test_carrier_gates_are_opposite ________________________
+[gw54] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_carrier_gates_are_opposite():
+>       owner_section = _section(_read(OWNER), f"## {ACTION}")
+                                 ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_notice.py:427: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_notice.py:45: AssertionError
+__________________ test_inverse_samples[registry-row-deleted] __________________
+[gw56] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_registry_row at 0x7fd02929f1a0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw56/test_inverse_samples_registry_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_notice.py:465: in _inv_registry_row
+    _check_registry(source, strings)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Probe Definitions(全框架探测点真源·伞形)\n\n> **Single source of truth** for Probe(探测点)definitions across the whole\n> framew...kage` 100% 排除,见 contracts/engine-cli.md C-4)。\n- 校验:`--action probes --validate` 覆盖本文件 Classes/Objects 与外部 probe 文件。\n'
+strings = {'STR-001': 'shared/definitions/stateful-skill-definitions.md', 'STR-002': 'STATE-SYNC: 当前技能有状态修改，需要进行同步', 'STR-003': 'stateful'}
+
+    def _check_registry(text: str, strings: dict) -> None:
+        handlers = _table_rows(text, "Handler")
+        rows = [h for h in handlers if h.get("handler_id") == HANDLER]
+>       assert len(rows) == 1, f"handler {HANDLER} must appear exactly once"
+E       AssertionError: handler h-state-sync-notice must appear exactly once
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_stateful_skill_notice.py:171: AssertionError
+______________________ test_fourth_cell_no_carrier_skill _______________________
+[gw53] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_fourth_cell_no_carrier_skill():
+        text = _read(MANAGE_ANCHOR)
+>       assert "## Wrap-up" not in text and not re.search(r"(?m)^## Feedback$", text), (
+            "the fourth-cell baseline changed: manage-anchor now carries a final section")
+E       AssertionError: the fourth-cell baseline changed: manage-anchor now carries a final section
+E       assert ('## Wrap-up' not in '---\nname: ...it.anchor`\n'
+E         
+E         '## Wrap-up' is contained here:
+E           ces, the `## Wrap-up` lifecycle, and handoffs (team binding
+E         ?           ++++++++++
+E           via `/speckit.team`) stay in the command template — they are command lifecycle, not anchor
+E           operations.
+E           ...
+E         
+E         ...Full output truncated (6 lines hidden), use '-vv' to show)
+
+tests/contract/test_stateful_skill_notice.py:421: AssertionError
+_____________________________ test_registry_order ______________________________
+[gw47] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_registry_order():
+>       _check_order(_wrap_up_orders(_read(REGISTRY)))
+
+tests/contract/test_stateful_skill_notice.py:378: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+orders = {'h-closeout': 60, 'h-docs-sync-eval': 50, 'h-exec-quant': 15, 'h-feedback-record': 20, ...}
+
+    def _check_order(orders: dict) -> None:
+>       assert orders.get(HANDLER) == 70
+E       AssertionError: assert None == 70
+E        +  where None = <built-in method get of dict object at 0x7f1a4e3bf580>('h-state-sync-notice')
+E        +    where <built-in method get of dict object at 0x7f1a4e3bf580> = {'h-closeout': 60, 'h-docs-sync-eval': 50, 'h-exec-quant': 15, 'h-feedback-record': 20, ...}.get
+
+tests/contract/test_stateful_skill_notice.py:199: AssertionError
+_______________________ test_run_skills_relay_obligation _______________________
+[gw52] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_run_skills_relay_obligation():
+>       _check_run_skills(_read(RUN_SKILLS))
+
+tests/contract/test_stateful_skill_notice.py:416: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: run-skills\ndescription: 运行一个未被宿主 agent 注册(发现面不可直呼)的技能——按工作区位置解析、加载并遵照其 SKILL.md 执行,转述产出;适用于技能刚创建尚未同步、或宿主只...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+
+    def _check_run_skills(text: str) -> None:
+        for needle in ("stateful-skill-definitions.md", "保留", "吞掉", "伪造"):
+>           assert needle in text, f"run-skills relay obligation misses {needle!r}"
+E           AssertionError: run-skills relay obligation misses 'stateful-skill-definitions.md'
+E           assert 'stateful-skill-definitions.md' in '---\nname: run-skills\ndescription: 运行一个未被宿主 agent 注册(发现面不可直呼)的技能——按工作区位置解析、加载并遵照其 SKILL.md 执行,转述产出;适用于技能刚创建尚未同步、或宿主只...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+
+tests/contract/test_stateful_skill_notice.py:317: AssertionError
+_________________ test_inverse_samples[owner-mirror-identity] __________________
+[gw26] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_mirror at 0x7fcc31a6ade0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw26/test_inverse_samples_owner_mir0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:524: in _inv_mirror
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+________________________ test_owner_reference_not_copy _________________________
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_reference_not_copy():
+>       _reference_not_copy(_read(OWNER))
+                            ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+______________ test_inverse_samples[fourth-cell-planted-stateful] ______________
+[gw60] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_fourth_cell at 0x7f67e6e23420>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw60/test_inverse_samples_fourth_ce0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw60/test_inverse_samples_fourth_ce0')
+
+    @_case("fourth-cell-planted-stateful")
+    def _inv_fourth_cell(tmp_path: Path) -> None:
+        source = _read(MANAGE_ANCHOR)
+        _carrier_obligation(source, "skills/internal/manage-anchor/SKILL.md")
+        planted = source.replace("classification: internal",
+                                 "classification: internal\nstateful: true", 1)
+        assert planted != source, "mutation failed: the attribute was not planted"
+>       with pytest.raises(AssertionError):
+E       Failed: DID NOT RAISE <class 'AssertionError'>
+
+tests/contract/test_stateful_skill_notice.py:516: Failed
+____________________ test_inverse_samples[template-pointer] ____________________
+[gw59] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_template at 0x7f84f8d8f380>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw59/test_inverse_samples_template_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_notice.py:503: in _inv_template
+    _check_template_pointer(source, strings["STR-002"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: {{SKILL_NAME}}\ndescription: |\n  {{DESCRIPTION}}\nskill_id: "{{SKILL_ID}}"\n# REQUIRED — one of: external...n, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.\n'
+literal = 'STATE-SYNC: 当前技能有状态修改，需要进行同步'
+
+    def _check_template_pointer(text: str, literal: str) -> None:
+        section = _section(text, "## Feedback")
+>       assert "stateful-skill-definitions.md" in section, (
+            "the template Feedback section lost its owner pointer")
+E       AssertionError: the template Feedback section lost its owner pointer
+E       assert 'stateful-skill-definitions.md' in '\n**Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is\nrunning in standalone mode (a...ion, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.'
+
+tests/contract/test_stateful_skill_notice.py:306: AssertionError
+________________________ test_template_feedback_pointer ________________________
+[gw51] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_template_feedback_pointer():
+        strings = shared_strings()
+>       _check_template_pointer(_read(TEMPLATE), strings["STR-002"])
+
+tests/contract/test_stateful_skill_notice.py:412: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: {{SKILL_NAME}}\ndescription: |\n  {{DESCRIPTION}}\nskill_id: "{{SKILL_ID}}"\n# REQUIRED — one of: external...n, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.\n'
+literal = 'STATE-SYNC: 当前技能有状态修改，需要进行同步'
+
+    def _check_template_pointer(text: str, literal: str) -> None:
+        section = _section(text, "## Feedback")
+>       assert "stateful-skill-definitions.md" in section, (
+            "the template Feedback section lost its owner pointer")
+E       AssertionError: the template Feedback section lost its owner pointer
+E       assert 'stateful-skill-definitions.md' in '\n**Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is\nrunning in standalone mode (a...ion, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.'
+
+tests/contract/test_stateful_skill_notice.py:306: AssertionError
+________________________ test_owner_attribute_semantics ________________________
+[gw7] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_attribute_semantics():
+>       _attribute_semantics(_read(OWNER))
+                             ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_definition.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+__________________ test_inverse_samples[three-question-test] ___________________
+[gw16] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_three_question at 0x7f22f68767a0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw16/test_inverse_samples_three_que0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:455: in _inv_three_question
+    _text_case(tmp_path, _three_question_test,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+__________________ test_inverse_samples[hand-edited-wrap-up] ___________________
+[gw58] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_face at 0x7f65254fb2e0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw58/test_inverse_samples_hand_edit0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_notice.py:493: in _inv_face
+    _check_skill_face(source, "copy")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: coaching-skills\ndescription: |\n  Coach a Skill or a slash-command (the Trainee) through one real work it...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+label = 'copy'
+
+    def _check_skill_face(text: str, label: str) -> None:
+        section = _wrap_up_section(text)
+        assert len(section.encode("utf-8")) < MAX_SECTION_BYTES, (
+            f"{label}: the wrap-up section is {len(section.encode('utf-8'))} B — "
+            f"under {MAX_SECTION_BYTES} B is the standing guard")
+        notice = [line for line in section.splitlines() if "State Sync Notice — " in line]
+>       assert len(notice) == 1, f"{label}: expected exactly one notice line, found {len(notice)}"
+E       AssertionError: copy: expected exactly one notice line, found 0
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_stateful_skill_notice.py:271: AssertionError
+_________________ test_inverse_samples[owner-literal-deleted] __________________
+[gw55] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_owner_literal at 0x7fa206c5b100>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw55/test_inverse_samples_owner_lit0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_notice.py:454: in _inv_owner_literal
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_notice.py:45: AssertionError
+__________________ test_inverse_samples[declaration-grammar] ___________________
+[gw22] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_declaration_grammar at 0x7f024e61ab60>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw22/test_inverse_samples_declarati0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_definition.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_definition.py:497: in _inv_declaration_grammar
+    _text_case(tmp_path, _declaration_grammar,
+tests/contract/test_stateful_skill_definition.py:420: in _text_case
+    source = _read(OWNER)
+             ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_definition.py:42: AssertionError
+_________________ test_compiled_skill_faces_are_registry_owned _________________
+[gw49] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_compiled_skill_faces_are_registry_owned():
+        faces = skill_faces()
+>       assert len(faces) == 60, (
+            f"expected 60 compiled skill faces, found {len(faces)}")
+E       AssertionError: expected 60 compiled skill faces, found 61
+E       assert 61 == 60
+E        +  where 61 = len([PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/skills/external/coaching-skills/SKILL.md'), PosixPath('/home/...ils/SKILL.md'), PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/skills/external/document-utils/SKILL.md'), ...])
+
+tests/contract/test_stateful_skill_notice.py:394: AssertionError
+___________________ test_inverse_samples[hand-edited-banner] ___________________
+[gw57] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_banner at 0x7fa0a90df240>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw57/test_inverse_samples_hand_edit0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_stateful_skill_notice.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_notice.py:485: in _inv_banner
+    _check_banners([target], fingerprint)
+tests/contract/test_stateful_skill_notice.py:296: in _check_banners
+    bad.append(str(path.relative_to(ROOT)))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw57/test_inverse_samples_hand_edit0/face.md')
+other = (PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills'),)
+parts = ['/', 'tmp', 'pytest-of-agent', 'pytest-26266', 'popen-gw57', 'test_inverse_samples_hand_edit0', ...]
+drv = '', root = '/'
+
+    def relative_to(self, *other):
+        """Return the relative path to another path identified by the passed
+        arguments.  If the operation is not possible (because this is not
+        a subpath of the other path), raise ValueError.
+        """
+        # For the purpose of this method, drive and root are considered
+        # separate parts, i.e.:
+        #   Path('c:/').relative_to('c:')  gives Path('/')
+        #   Path('c:/').relative_to('/')   raise ValueError
+        if not other:
+            raise TypeError("need at least one argument")
+        parts = self._parts
+        drv = self._drv
+        root = self._root
+        if root:
+            abs_parts = [drv, root] + parts[1:]
+        else:
+            abs_parts = parts
+        to_drv, to_root, to_parts = self._parse_args(other)
+        if to_root:
+            to_abs_parts = [to_drv, to_root] + to_parts[1:]
+        else:
+            to_abs_parts = to_parts
+        n = len(to_abs_parts)
+        cf = self._flavour.casefold_parts
+        if (root or drv) if n == 0 else cf(abs_parts[:n]) != cf(to_abs_parts):
+            formatted = self._format_parsed_parts(to_drv, to_root, to_parts)
+>           raise ValueError("{!r} is not in the subpath of {!r}"
+                    " OR one path is relative and the other is absolute."
+                             .format(str(self), str(formatted)))
+E           ValueError: '/tmp/pytest-of-agent/pytest-26266/popen-gw57/test_inverse_samples_hand_edit0/face.md' is not in the subpath of '/home/agent/tmp/spec-kit/121-stateful-skills' OR one path is relative and the other is absolute.
+
+/usr/lib64/python3.11/pathlib.py:730: ValueError
+__________________ test_fresh_init_carries_the_pointer_wiring __________________
+[gw62] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw62/test_fresh_init_carries_the_po0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f93b3fd3950>
+
+    def test_fresh_init_carries_the_pointer_wiring(tmp_path, monkeypatch):
+        fresh = _fresh_project(tmp_path, monkeypatch)
+>       _check_installed_pointers(fresh)
+
+tests/integration/test_stateful_skill_fresh_init.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+project = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw62/test_fresh_init_carries_the_po0/fresh')
+
+    def _check_installed_pointers(project: Path) -> None:
+        for rel, needles in POINTER_CHECKS:
+            path = project / rel
+            assert path.is_file(), f"fresh init did not distribute {rel}"
+            text = path.read_text(encoding="utf-8")
+            for needle in needles:
+>               assert needle in text, f"{rel}: installed copy lost the {needle!r} pointer"
+E               AssertionError: .specify/templates/skills-template.md: installed copy lost the 'stateful' pointer
+E               assert 'stateful' in '---\nname: {{SKILL_NAME}}\ndescription: |\n  {{DESCRIPTION}}\nskill_id: "{{SKILL_ID}}"\n# REQUIRED — one of: external...n, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.\n'
+
+tests/integration/test_stateful_skill_fresh_init.py:68: AssertionError
+___________________ test_fresh_init_installs_the_owner_page ____________________
+[gw61] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw61/test_fresh_init_installs_the_o0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6e567a74d0>
+
+    def test_fresh_init_installs_the_owner_page(tmp_path, monkeypatch):
+        fresh = _fresh_project(tmp_path, monkeypatch)
+>       _check_installed_document(fresh)
+
+tests/integration/test_stateful_skill_fresh_init.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+project = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw61/test_fresh_init_installs_the_o0/fresh')
+
+    def _check_installed_document(project: Path) -> None:
+        from specify_cli import rewrite_paths
+    
+        source = REPO_ROOT / DOCUMENT
+        installed = project / ".specify" / DOCUMENT
+>       assert source.is_file(), f"missing framework source document: {DOCUMENT}"
+E       AssertionError: missing framework source document: shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+
+tests/integration/test_stateful_skill_fresh_init.py:55: AssertionError
+__________________ test_inverse_samples[installed-owner-page] __________________
+[gw63] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_document at 0x7f578ff99c60>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw63/test_inverse_samples_installed0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f578ffd6610>
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path, monkeypatch):
+>       case(tmp_path, monkeypatch)
+
+tests/integration/test_stateful_skill_fresh_init.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_stateful_skill_fresh_init.py:84: in _inv_document
+    _check_installed_document(fresh)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+project = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw63/test_inverse_samples_installed0/fresh')
+
+    def _check_installed_document(project: Path) -> None:
+        from specify_cli import rewrite_paths
+    
+        source = REPO_ROOT / DOCUMENT
+        installed = project / ".specify" / DOCUMENT
+>       assert source.is_file(), f"missing framework source document: {DOCUMENT}"
+E       AssertionError: missing framework source document: shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+
+tests/integration/test_stateful_skill_fresh_init.py:55: AssertionError
+________________ test_inverse_samples[installed-pointer-wiring] ________________
+[gw64] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_pointers at 0x7f1856dfdd00>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw64/test_inverse_samples_installed0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1856e3bcd0>
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path, monkeypatch):
+>       case(tmp_path, monkeypatch)
+
+tests/integration/test_stateful_skill_fresh_init.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_stateful_skill_fresh_init.py:97: in _inv_pointers
+    _check_installed_pointers(fresh)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+project = PosixPath('/tmp/pytest-of-agent/pytest-26266/popen-gw64/test_inverse_samples_installed0/fresh')
+
+    def _check_installed_pointers(project: Path) -> None:
+        for rel, needles in POINTER_CHECKS:
+            path = project / rel
+            assert path.is_file(), f"fresh init did not distribute {rel}"
+            text = path.read_text(encoding="utf-8")
+            for needle in needles:
+>               assert needle in text, f"{rel}: installed copy lost the {needle!r} pointer"
+E               AssertionError: .specify/templates/skills-template.md: installed copy lost the 'stateful' pointer
+E               assert 'stateful' in '---\nname: {{SKILL_NAME}}\ndescription: |\n  {{DESCRIPTION}}\nskill_id: "{{SKILL_ID}}"\n# REQUIRED — one of: external...n, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.\n'
+
+tests/integration/test_stateful_skill_fresh_init.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_roster_closed
+FAILED tests/contract/test_stateful_skill_attribute.py::test_template_registers_the_key_without_an_active_value
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_mirror_identical
+FAILED tests/contract/test_stateful_skill_attribute.py::test_creation_surfaces_carry_the_pointer
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_package_boundary
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_terminology_and_counting_unit
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_declares_all_faces
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_state_kinds_closed_set
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_store_boundaries_resolve
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[page-self-declaration]
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[reference-not-copy]
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[state-kinds]
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[roster]
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_three_question_test
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[package-boundary]
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[stateless-default]
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_stateless_default
+FAILED tests/contract/test_stateful_skill_notice.py::test_standalone_block_matches_fixture
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[attribute-semantics]
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_declaration_grammar
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_ssot_ruling
+FAILED tests/contract/test_stateful_skill_notice.py::test_registry_carrier_rows
+FAILED tests/contract/test_stateful_skill_notice.py::test_owner_heading_is_the_handler_action
+FAILED tests/contract/test_stateful_skill_notice.py::test_owner_notice_section
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[store-boundaries]
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[ssot-ruling]
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[terminology-and-counting]
+FAILED tests/contract/test_stateful_skill_notice.py::test_carrier_gates_are_opposite
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[registry-row-deleted]
+FAILED tests/contract/test_stateful_skill_notice.py::test_fourth_cell_no_carrier_skill
+FAILED tests/contract/test_stateful_skill_notice.py::test_registry_order - As...
+FAILED tests/contract/test_stateful_skill_notice.py::test_run_skills_relay_obligation
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[owner-mirror-identity]
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_reference_not_copy
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[fourth-cell-planted-stateful]
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[template-pointer]
+FAILED tests/contract/test_stateful_skill_notice.py::test_template_feedback_pointer
+FAILED tests/contract/test_stateful_skill_definition.py::test_owner_attribute_semantics
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[three-question-test]
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[hand-edited-wrap-up]
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[owner-literal-deleted]
+FAILED tests/contract/test_stateful_skill_definition.py::test_inverse_samples[declaration-grammar]
+FAILED tests/contract/test_stateful_skill_notice.py::test_compiled_skill_faces_are_registry_owned
+FAILED tests/contract/test_stateful_skill_notice.py::test_inverse_samples[hand-edited-banner]
+FAILED tests/integration/test_stateful_skill_fresh_init.py::test_fresh_init_carries_the_pointer_wiring
+FAILED tests/integration/test_stateful_skill_fresh_init.py::test_fresh_init_installs_the_owner_page
+FAILED tests/integration/test_stateful_skill_fresh_init.py::test_inverse_samples[installed-owner-page]
+FAILED tests/integration/test_stateful_skill_fresh_init.py::test_inverse_samples[installed-pointer-wiring]
+======================== 48 failed, 17 passed in 7.65s =========================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 81 items / 65 deselected / 16 selected
+
+tests/contract/test_stateful_skill_surfaces.py FFF.F..F..FF.F.F          [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_roster_pointers _____________________________
+
+    def test_roster_pointers():
+>       _cs1(_read(ROOT / "skills" / "external" / "create-skills" / "SKILL.md"))
+
+tests/contract/test_stateful_skill_surfaces.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: create-skills\ndescription: This skill can create new Spec Kit Skills from user input or conversation hist...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+
+    def _cs1(text: str) -> None:
+        step2 = _slice(text, "### 2. Determine SKILL_HOME and metadata", "### 3.")
+        step3 = _slice(text, "### 3. Structure the Skill", "### 4.")
+        step6 = _slice(text, "### 6. Validate the Skill", "### 6.5")
+        step8 = _slice(text, "### 8. Report completion", "### 9.")
+        for label, chunk in (("Step 2", step2), ("Step 3", step3),
+                             ("Step 6", step6), ("Step 8", step8)):
+>           assert "stateful-skill-definitions.md" in chunk, (
+                f"create-skills {label} lost its owner-page pointer")
+E           AssertionError: create-skills Step 2 lost its owner-page pointer
+E           assert 'stateful-skill-definitions.md' in '\n- **skill name** determines `SKILL_HOME`. Example: `name = "testing"` → `SKILL_HOME = <skills-root>/testing/` (root...ntime/user-facing path the new Skill reads or writes (inputs in the user\'s project, outputs delivered to the user).\n'
+
+tests/contract/test_stateful_skill_surfaces.py:145: AssertionError
+_______________________ test_framework_map_registration ________________________
+
+    def test_framework_map_registration():
+        framework_map = ROOT / "shared" / "definitions" / "framework-map.md"
+        rows = [row for table in _tables(_read(framework_map)) for row in table["rows"]]
+        hits = [
+            row for row in rows
+            if any(cell.strip().strip("`").strip()
+                   == ".specify/shared/definitions/stateful-skill-definitions.md"
+                   for cell in row)
+        ]
+>       assert len(hits) == 1, (
+            f"the framework-map registration row is missing or duplicated: {len(hits)}")
+E       AssertionError: the framework-map registration row is missing or duplicated: 0
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_stateful_skill_surfaces.py:221: AssertionError
+_____________________ test_roster_non_members_and_reasons ______________________
+
+    def test_roster_non_members_and_reasons():
+>       owner = _read(OWNER)
+                ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_surfaces.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_surfaces.py:69: AssertionError
+____________________ test_command_copies_carry_the_pointer _____________________
+
+    def test_command_copies_carry_the_pointer():
+        for rel in sorted(COPY_DIRS):
+            path = ROOT / rel
+            assert path.is_file(), f"missing per-tool copy: {rel}"
+>           assert "stateful-skill-definitions.md" in _read(path), (
+                f"{rel}: the concept entry pointer did not reach the copy")
+E           AssertionError: .claude/commands/speckit.skills.md: the concept entry pointer did not reach the copy
+E           assert 'stateful-skill-definitions.md' in '<!-- AUTO-GENERATED from templates/commands/skills.md — do not edit; edit the source template, then run scripts/pytho...): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。\n- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。'
+E            +  where '<!-- AUTO-GENERATED from templates/commands/skills.md — do not edit; edit the source template, then run scripts/pytho...): 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。\n- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。' = _read(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/.claude/commands/speckit.skills.md'))
+
+tests/contract/test_stateful_skill_surfaces.py:265: AssertionError
+________________________ test_shared_string_consistency ________________________
+
+    def test_shared_string_consistency():
+        notice = _load_sibling("test_stateful_skill_notice")
+        strings = notice.shared_strings()
+        assert strings["STR-001"] == OWNER_REL
+>       assert_owner = _read(OWNER)
+                       ^^^^^^^^^^^^
+
+tests/contract/test_stateful_skill_surfaces.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md').is_file
+E        +      where PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md') = Path(PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'))
+
+tests/contract/test_stateful_skill_surfaces.py:69: AssertionError
+____________________ test_second_definition_planted_inverse ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26267/test_second_definition_planted0')
+
+    def test_second_definition_planted_inverse(tmp_path: Path):
+        notice = _load_sibling("test_stateful_skill_notice")
+        strings = notice.shared_strings()
+        scan_root = tmp_path / "scan"
+        (scan_root / "shared").mkdir(parents=True)
+        assert definition_occurrences(scan_root, strings["STR-002"]) == []
+        planted = scan_root / "shared" / "planted.md"
+        planted.write_text("# planted\n\n- `learned-knowledge` — written at: § X\n", encoding="utf-8")
+>       assert definition_occurrences(scan_root, strings["STR-002"]), (
+            "the planted anchored copy was not detected")
+E       AssertionError: the planted anchored copy was not detected
+E       assert []
+E        +  where [] = definition_occurrences(PosixPath('/tmp/pytest-of-agent/pytest-26267/test_second_definition_planted0/scan'), 'STATE-SYNC: 当前技能有状态修改，需要进行同步')
+
+tests/contract/test_stateful_skill_surfaces.py:383: AssertionError
+__________________________ test_dead_pointer_inverse ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26267/test_dead_pointer_inverse0')
+
+    def test_dead_pointer_inverse(tmp_path: Path):
+        source = _read(ROOT / "skills" / "external" / "create-skills" / "SKILL.md")
+>       _check_roster(source)
+
+tests/contract/test_stateful_skill_surfaces.py:395: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_surfaces.py:191: in _check_roster
+    _cs1(text)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: create-skills\ndescription: This skill can create new Spec Kit Skills from user input or conversation hist...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+
+    def _cs1(text: str) -> None:
+        step2 = _slice(text, "### 2. Determine SKILL_HOME and metadata", "### 3.")
+        step3 = _slice(text, "### 3. Structure the Skill", "### 4.")
+        step6 = _slice(text, "### 6. Validate the Skill", "### 6.5")
+        step8 = _slice(text, "### 8. Report completion", "### 9.")
+        for label, chunk in (("Step 2", step2), ("Step 3", step3),
+                             ("Step 6", step6), ("Step 8", step8)):
+>           assert "stateful-skill-definitions.md" in chunk, (
+                f"create-skills {label} lost its owner-page pointer")
+E           AssertionError: create-skills Step 2 lost its owner-page pointer
+E           assert 'stateful-skill-definitions.md' in '\n- **skill name** determines `SKILL_HOME`. Example: `name = "testing"` → `SKILL_HOME = <skills-root>/testing/` (root...ntime/user-facing path the new Skill reads or writes (inputs in the user\'s project, outputs delivered to the user).\n'
+
+tests/contract/test_stateful_skill_surfaces.py:145: AssertionError
+__________________________ test_guards_are_read_only ___________________________
+
+    def test_guards_are_read_only():
+        products = [
+            OWNER,
+            REGISTRY,
+            ROOT / "templates" / "skills-template.md",
+            ROOT / "skills" / "internal" / "run-skills" / "SKILL.md",
+            ROOT / "skills" / "external" / "create-skills" / "SKILL.md",
+            FIXTURES / "stateful-skill" / "SKILL.md",
+            FIXTURES / "stateless-skill" / "SKILL.md",
+        ]
+    
+        def snapshot() -> dict:
+            return {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                    for path in products}
+    
+>       before = snapshot()
+                 ^^^^^^^^^^
+
+tests/contract/test_stateful_skill_surfaces.py:433: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_stateful_skill_surfaces.py:430: in snapshot
+    return {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+tests/contract/test_stateful_skill_surfaces.py:430: in <dictcomp>
+    return {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                                      ^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/agent/tmp/spec-kit/121-stateful-skills/shared/definitions/stateful-skill-definitions.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+__________ test_container_audit_registry_deltas_are_only_the_two_rows __________
+
+    def test_container_audit_registry_deltas_are_only_the_two_rows():
+        notice = _load_sibling("test_stateful_skill_notice")
+        probe = notice._load_probe()
+        text = _read(REGISTRY)
+        handlers = probe._table_rows(text, "Handler")
+        bindings = probe._table_rows(text, "HandlerBinding")
+>       assert len(handlers) == 13, f"handler rows are {len(handlers)}, expected 13 (12 + 1)"
+E       AssertionError: handler rows are 12, expected 13 (12 + 1)
+E       assert 12 == 13
+E        +  where 12 = len([{'action': 'determine', 'behavior_owner': 'scripts/python/run-determination.py', 'handler_id': 'h-run-determination',...here)', 'behavior_owner': 'shared/workflow/docs-step.md', 'handler_id': 'h-docs-sync-eval', 'kind': 'agent', ...}, ...])
+
+tests/contract/test_stateful_skill_surfaces.py:527: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_roster_pointers
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_framework_map_registration
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_roster_non_members_and_reasons
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_command_copies_carry_the_pointer
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_shared_string_consistency
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_second_definition_planted_inverse
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_dead_pointer_inverse
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_guards_are_read_only
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_container_audit_registry_deltas_are_only_the_two_rows
+================== 9 failed, 7 passed, 65 deselected in 0.50s ==================
+# failed-name list written: .specify/specs/121-stateful-skills/test-evidence/red-first-guard-failed.txt (57 entries) passes=2
+# red_run_exit=1

@@ -1,0 +1,26 @@
+# test runner exceptions: 16 declared serial test(s)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_stateful_skill_definition.py tests/contract/test_stateful_skill_attribute.py tests/contract/test_stateful_skill_notice.py tests/contract/test_stateful_skill_surfaces.py tests/integration/test_stateful_skill_fresh_init.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [65 items]
+
+.................................................................        [100%]
+============================== 65 passed in 7.59s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 81 items / 65 deselected / 16 selected
+
+tests/contract/test_stateful_skill_surfaces.py ................          [100%]
+
+====================== 16 passed, 65 deselected in 0.80s =======================
+smoke_rc=0

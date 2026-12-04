@@ -1,0 +1,21 @@
+== tasks-stage environment probe transcript (2026-12-04) ==
+
+$ python3 --version
+Python 3.11.11
+$ /usr/local/bin/python3 --version
+Python 3.11.11
+$ bash --version | head -1
+GNU bash, version 4.4.20(1)-release (x86_64-koji-linux-gnu)
+$ git --version
+git version 2.43.5
+
+$ bash scripts/bash/run-tests.sh tests/contract/test_feedback_step_reference_form.py --collect-only -q
+error: no interpreter with pytest found (tried SPECKIT_PYTHON, .venv/bin/python, python3, python)
+rc=1
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_feedback_step_reference_form.py --collect-only -q
+
+273 tests collected in 0.05s
+rc=0
+
+container runtime / registry / live cluster / external network: none required (local text reads/writes, git, CPython, existing CLI)

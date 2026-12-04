@@ -1,0 +1,51 @@
+# T031 container audit (FR-012 member set; comparison unit = git ls-tree path-set diff vs implement-entry baseline) @ 2026-12-04T12:54:14Z
+# baseline: .specify/specs/121-stateful-skills/test-evidence/container-baseline-6ad89a0311499ba528d83cae08f91fa7d3e58109.txt
+# test runner: /usr/local/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_stateful_skill_surfaces.py -s -k container_audit -v
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items / 14 deselected / 2 selected
+
+tests/contract/test_stateful_skill_surfaces.py::test_container_audit_zero_new_members container-audit: baseline=container-baseline-6ad89a0311499ba528d83cae08f91fa7d3e58109.txt diff_paths=32
+container-audit: legal              .specify/shared/definitions/stateful-skill-definitions.md
+container-audit: legal              .specify/specs/121-stateful-skills/baseline-failed.txt
+container-audit: legal              .specify/specs/121-stateful-skills/notes/plan-edits.md
+container-audit: legal              .specify/specs/121-stateful-skills/notes/pre-change-measurements.md
+container-audit: legal              .specify/specs/121-stateful-skills/notes/quickstart-run.md
+container-audit: legal              .specify/specs/121-stateful-skills/notes/red-first-evidence.md
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/baseline-full-suite.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/container-baseline-6ad89a0311499ba528d83cae08f91fa7d3e58109.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/red-first-guard-failed.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/red-first-guard-run.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/sc001-mutation-drill.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/sc005-container-audit.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/stateful-notice-drill.md
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us1-green.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us2-green.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us2-mirror.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us3-fanout.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us3-green.attempt1-failed.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us3-green.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us4-fanout.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us4-fresh-init.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us4-surfaces.attempt1-failed.txt
+container-audit: legal              .specify/specs/121-stateful-skills/test-evidence/us4-surfaces.txt
+container-audit: legal              .specify/specs/121-stateful-skills/verification.md
+container-audit: legal              shared/definitions/stateful-skill-definitions.md
+container-audit: legal              tests/contract/test_stateful_skill_attribute.py
+container-audit: legal              tests/contract/test_stateful_skill_definition.py
+container-audit: legal              tests/contract/test_stateful_skill_notice.py
+container-audit: legal              tests/contract/test_stateful_skill_surfaces.py
+container-audit: legal              tests/fixtures/stateful-skills/stateful-skill/SKILL.md
+container-audit: legal              tests/fixtures/stateful-skills/stateless-skill/SKILL.md
+container-audit: legal              tests/integration/test_stateful_skill_fresh_init.py
+PASSED
+tests/contract/test_stateful_skill_surfaces.py::test_container_audit_registry_deltas_are_only_the_two_rows PASSED
+
+======================= 2 passed, 14 deselected in 0.13s =======================
+container_audit_rc=0

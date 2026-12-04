@@ -1,0 +1,12 @@
+# T033 shape gate on the four touched distribution SKILL.md @ 2026-12-04T13:52:35Z
+path=skills/external/create-skills/SKILL.md exit_code=0
+path=skills/external/improve-skills/SKILL.md exit_code=10
+path=skills/external/merge-skills/SKILL.md exit_code=0
+path=skills/internal/run-skills/SKILL.md exit_code=0
+
+# named exception (SC-004(e) five fields)
+path=skills/external/improve-skills/SKILL.md
+exit_code=10
+owner=skills/external/improve-skills/references/skill-slimming-principles.md (L1 progressive-disclosure budget)
+reason=pre-existing over-budget at the implement-entry baseline (HEAD 6ad89a031: controllable body ≈5654 tokens > 5000; the feature's pointer addition moves it to ≈5724). The file's slimming is a dedicated optimization task; this feature may not rewrite the improve-skills normative body to buy budget.
+reopen_condition=a dedicated slimming pass of improve-skills lands (or the L1 budget policy changes); re-run skill-shape.py and require exit 0 or a new dated exception.

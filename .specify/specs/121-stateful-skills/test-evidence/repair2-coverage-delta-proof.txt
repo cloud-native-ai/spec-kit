@@ -1,0 +1,17 @@
+# repair2 coverage delta proof — 2026-12-04T08:XX Z (run at 2026-12-04T08:09:52Z)
+# reading: account-clause-coverage.py reports 'uncovered beyond baseline: 3' (repair2-coverage.txt)
+# delta names:
+  088-speckit-visualization/contracts/efficiency-element.contract.md#C-68
+  088-speckit-visualization/contracts/measure-report.contract.md#C-56
+  088-speckit-visualization/contracts/measure-report.contract.md#C-57
+# attribution: all three names live in .specify/specs/088-speckit-visualization/contracts/ (external concurrent line)
+# HEAD 088 tasks.md claims (git show HEAD:... | grep):
+  measure-report.contract.md#C-56 -> 1 claim(s)
+  measure-report.contract.md#C-57 -> 1 claim(s)
+  efficiency-element.contract.md#C-68 -> 1 claim(s)
+# working-tree 088 tasks.md (dirty, uncommitted external line edit) claims:
+  measure-report.contract.md#C-56 -> 0 claim(s)
+  measure-report.contract.md#C-57 -> 0 claim(s)
+  efficiency-element.contract.md#C-68 -> 0 claim(s)
+# conclusion: delta is caused by the external 088 line's uncommitted tasks.md edit (green claims temporarily renumbered/withdrawn); repair2 did not touch 088 or any contract outside .specify/specs/121-stateful-skills/
+# 121-scope check: 121 claimed clauses unchanged (57) — see repair2-coverage.txt 'claimed:' line

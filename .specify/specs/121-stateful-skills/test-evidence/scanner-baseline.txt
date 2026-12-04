@@ -1,0 +1,63 @@
+# SC-005 scanner baseline — frozen at the implement-entry tree
+# captured: 2026-12-04 @ implement entry (HEAD 6ad89a0311499ba528d83cae08f91fa7d3e58109)
+# comparison units: gates[] items by id (all fields) / lines starting with 'finding: ' / script-interface violation+finding lines
+# method: the third command ran against a byte-identical quiescent snapshot
+#   (~/tmp/spec-kit/121-quiet-scan-tree; same HEAD, same branch, identical `git status --porcelain`).
+#   The live clone is disturbed by the host platform-tracking automation, which creates new refs and
+#   .specify/specs/<line> dirs every ~10 min; the scanner's escape assertion (refs+branch+specs) then
+#   reports probe-escaped (the attempt-4 in-tree reading is preserved in the scratch dir as
+#   scriptcheck-baseline.attempt4-escaped.txt). --budget-seconds 3600 is required: the 900 s default
+#   exhausts the probe phase on this corpus and makes the unprobed set wall-clock dependent (F-37).
+#   The T031 rerun compares the same units and uses the same quiescent-snapshot method.
+
+## command: python3 .specify/scripts/python/scan-confirmation-gates.py --root . --json
+# units: 30 (gates[].id present on every item; total=30)
+{"action_class": "governance_kept", "evidence": "治理保留清单(路径命中)", "file": "templates/commands/session.md", "id": "gate-001", "line": 58, "trigger": "Same-name conflict: if `.session-export/<name>/` already exists, refuse by default. Override (覆盖) only through an **inte", "verdict": "keep_gate"}
+{"action_class": "governance_kept", "evidence": "治理保留清单(路径命中)", "file": "templates/commands/tools.md", "id": "gate-002", "line": 51, "trigger": "6. **invoke** → follow the **preview → confirm → execute** gate below.", "verdict": "keep_gate"}
+{"action_class": "governance_kept", "evidence": "治理保留清单(路径命中)", "file": "templates/commands/tools.md", "id": "gate-003", "line": 85, "trigger": "### Invoke Mode (preview → confirm → execute)", "verdict": "keep_gate"}
+{"action_class": "governance_kept", "evidence": "治理保留清单(路径命中)", "file": "templates/commands/tools.md", "id": "gate-004", "line": 88, "trigger": "Invocation is gated. The command MUST NOT execute a tool before explicit user confirmation:", "verdict": "keep_gate"}
+{"action_class": "governance_kept", "evidence": "治理保留清单(路径命中)", "file": "templates/commands/tools.md", "id": "gate-005", "line": 93, "trigger": "3. **Confirmation gate** — prompt `Proceed with execution? (yes/no)` and execute **only** on an explicit `yes`. On anyth", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/external/create-docs/SKILL.md", "id": "gate-006", "line": 97, "trigger": "### Tiered Confirmation（分级确认门禁）", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/external/create-docs/SKILL.md", "id": "gate-007", "line": 115, "trigger": "- **R4 写作计划 (inline)**: per document — target path, doc type, title, outline, and the diagram its plan names (R2). Pure-", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/external/git-utils/SKILL.md", "id": "gate-008", "line": 40, "trigger": "**分级确认门禁**：", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/external/git-utils/SKILL.md", "id": "gate-009", "line": 74, "trigger": "当托管块已填写且有操作参数时进入：用户指令并入期望态，按下列操作收敛；写远端/直接合入遵循 Overview 的分级确认门禁。命令见 [execute-commands.md](./references/execute-commands.m", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "破坏性清单关键词:push", "file": "skills/external/sdd-loop-driver/SKILL.md", "id": "gate-010", "line": 186, "trigger": "- 合并/push 维持确认门控破坏性分类：缺省本地合并；push 须经入口显式授权。", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/external/sdd-loop-driver/references/cli/index.md", "id": "gate-011", "line": 77, "trigger": "- A profile update MUST NOT change sentinel semantics, the watcher 判定 state machine or 退出码 (exit codes), 确认门 (confirmati", "verdict": "keep_gate"}
+{"action_class": "reversible", "evidence": "两级判据:可逆动作自动执行", "file": "skills/external/sdd-loop-driver/references/dispatch-recipes.md", "id": "gate-012", "line": 190, "trigger": "- **回环规则（两门同构，一轮有界）**：门发现的问题回上游阶段修复（checklist 项失败 → 重派 plan 或 tasks；analyze CRITICAL/HIGH → 重派 requirements/plan/tasks 对", "verdict": "auto_execute"}
+{"action_class": "destructive", "evidence": "破坏性清单关键词:推送", "file": "skills/external/sdd-loop-driver/references/dispatch-recipes.md", "id": "gate-013", "line": 191, "trigger": "- **合并收尾（git 状态判定，不设哨兵）**：本步即收口的执行侧——提交 / 合并 / 推送的**步骤与报告字段**由 `.specify/shared/workflow/artifact-commit-step.md` § Clos", "verdict": "keep_gate"}
+{"action_class": "governance_kept", "evidence": "治理保留清单(路径命中)", "file": "skills/internal/create-team/references/operating-loops.md", "id": "gate-014", "line": 40, "trigger": "- 「分级确认门禁」（人在场）≠「成熟度 + kill-switch」（可无人值守）", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "破坏性清单关键词:删除", "file": "skills/internal/create-team/references/summary-mapping.md", "id": "gate-015", "line": 216, "trigger": "被调技能默认有四道逐层交互确认门禁;团队触发是自动流程,故 MUST 以**非交互模式**调用,并在报告 `## 元信息` 标注该事实。装载用 `--load`(每次从台账重建)而非 `--update`:累积状态的权威在团队台账,不在派生", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/create-tools/SKILL.md", "id": "gate-016", "line": 66, "trigger": "- **Never execute the tool while defining it.** Authoring is a write-a-record operation. Invocation is a separate mode b", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/debt-audit/SKILL.md", "id": "gate-017", "line": 56, "trigger": "On user authorization: data reclamation goes to `/speckit.sanitize` (its lanes and confirmation gates own the execution)", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/implement-feature/SKILL.md", "id": "gate-018", "line": 71, "trigger": "- If genuinely unresolved items remain: STOP, show table, ask **\"Proceed anyway? (yes/no)\"**.", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/improve-tools/SKILL.md", "id": "gate-019", "line": 52, "trigger": "- **Never invoke the tool to \"test\" an improvement.** Verification is limited to checking that the source resolves. Actu", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/manage-features/SKILL.md", "id": "gate-020", "line": 68, "trigger": "backward (e.g. Implemented → Draft) without explicit user confirmation. Narrow", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "破坏性清单关键词:delete", "file": "skills/internal/manage-history/SKILL.md", "id": "gate-021", "line": 229, "trigger": "5. **The seam writes only after confirmation**: Steps 0 and A leave the working tree byte-identical, the execute segment", "verdict": "keep_gate"}
+{"action_class": "governance_kept", "evidence": "治理保留清单(路径命中)", "file": "skills/internal/run-interview/SKILL.md", "id": "gate-022", "line": 114, "trigger": "| **Exit gate** | Per-mode convergence criterion above → present the consolidated understanding → **explicit user confir", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "破坏性清单关键词:delete", "file": "skills/internal/sanitize-materials/SKILL.md", "id": "gate-023", "line": 3, "trigger": "description: Framework material hygiene governance for the Spec Kit workspace — scan framework-owned materials (parked i", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/summarize-project/SKILL.md", "id": "gate-024", "line": 81, "trigger": "四项核心内容各设门禁，按序逐层确认：起草 → 呈现 → 等待确认（通过/修改/跳过）。门禁 1 项目概览（含 `### 整体进度摘要`）；门禁 2 项目里程碑（跟踪表格 + 条件出图的里程碑视图 `happens` 条目 + 锚定 + 进度", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/summarize-project/references/data-model.md", "id": "gate-025", "line": 28, "trigger": "- 结构在上下文中定稿后进入确认门禁；门禁通过即冻结，所有派生物（图表、叙述）必须与冻结的结构逐字一致。", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "skills/internal/summarize-project/references/degradation.md", "id": "gate-026", "line": 196, "trigger": "**门禁仍走**：概览/里程碑/WBS/甘特四道确认门禁不跳过；但退化章节向用户呈现的是\"降级形态 + 材料声明\"，用户确认的是\"这些内容确实无材料、如实声明\"，而非确认一份编造内容。里程碑/甘特门禁在完全缺失时呈现的即\"本节不出图 + 声", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "shared/definitions/tool-definitions.md", "id": "gate-027", "line": 123, "trigger": "Prompt: `Proceed with execution? (yes/no)`", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "shared/guidelines/task-complexity-rubric.md", "id": "gate-028", "line": 14, "trigger": "| **High-stakes / Ambiguous** | High blast radius (shared infra, data migration, security, public API); hard or irrevers", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "破坏性清单关键词:push", "file": "shared/patterns/unattended-loop-pattern.md", "id": "gate-029", "line": 61, "trigger": "The stage prompt skeleton carries the unattended-safe defaults, each owned by an existing discipline (referenced, not re", "verdict": "keep_gate"}
+{"action_class": "destructive", "evidence": "存疑从严(无可逆动作上下文)", "file": "shared/workflow/glossary.md", "id": "gate-030", "line": 82, "trigger": "without explicit user confirmation. The engine refuses an `auto` write over a `user` entry", "verdict": "keep_gate"}
+
+## command: python3 .specify/scripts/python/surface-interface-check.py --action check --repo .
+# units: 0
+# (none)
+result: findings=0 red_kind=none
+
+## command: python3 .specify/scripts/python/script-interface-check.py --root .
+# units: 9
+scripts/bash/run-tests-shards.sh: probe-inconclusive
+scripts/python/non-disposable-check.py: probe-inconclusive
+scripts/python/search-todo.py: probe-inconclusive
+probe-inconclusive: candidate not evaluated: the classification run timed out after 20s
+probe-inconclusive: candidate not evaluated: the classification run timed out after 20s
+probe-inconclusive: candidate not evaluated: the classification run timed out after 20s
+probe-unavailable: candidate not evaluated: the classification run timed out after 20s
+probe-unavailable: candidate not evaluated: the classification run timed out after 20s
+probe-unavailable: candidate not evaluated: the classification run timed out after 20s
+candidates=1262 applicable=637 exempt=1234 violations=3
+script_rc=1

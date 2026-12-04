@@ -1,0 +1,38 @@
+# T029 US4 fan-out @ 2026-12-04T12:52:39Z
+## regen-command-copies (write)
+Regenerated command copies for 4 tools.
+Fixed drift:
+  .github/prompts/speckit.skills.prompt.md
+  .claude/commands/speckit.skills.md
+  .opencode/command/speckit.skills.md
+  .qoder/commands/speckit.skills.md
+regen_write_rc=0
+## sync-mirrors --write --only shared
+scope --only: shared
+DIFF .specify/shared/definitions/framework-map.md
+sync  shared/ -> .specify/shared/ (1 files)
+sync_write_rc=0
+## closure readings
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (137 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+mirror_check_rc=0
+cmp_framework_map_rc=0
+OK: all per-tool command copies match the source templates.
+regen_check_rc=0
+pointer ok: .claude/commands/speckit.skills.md
+pointer ok: .github/prompts/speckit.skills.prompt.md
+pointer ok: .opencode/command/speckit.skills.md
+pointer ok: .qoder/commands/speckit.skills.md
+compile-embeds --check: 87 units, zero drift
+compile_check_rc=0

@@ -278,6 +278,18 @@ def _without_surface_contract_block(text: str) -> str:
     return re.sub(r"\n## Programmatic Contract\n.*?(?=\n## |\Z)", "", text, flags=re.S)
 
 
+def _without_generated_wrap_up(text: str) -> str:
+    """Drop the registry-rendered `## Wrap-up` section before the byte comparison.
+
+    121 appended one skills-scoped wrap-up handler and every registered registry change
+    re-renders the AUTO-GENERATED banner + steps into each compiled face. That section is
+    machine-owned (its content is verified by the notice guard), not part of the report
+    naming/owner/schema claim this test inherits; the non-generated body must still match
+    the baseline byte for byte.
+    """
+    return re.sub(r"\n## Wrap-up\n.*?(?=\n## |\Z)", "", text, flags=re.S)
+
+
 def test_report_naming_owner_and_schema_unchanged_since_baseline():
     exists = git("cat-file", "-e", BASELINE_COMMIT)
     assert exists.returncode == 0, "baseline commit object %s is missing" % BASELINE_COMMIT
@@ -287,9 +299,9 @@ def test_report_naming_owner_and_schema_unchanged_since_baseline():
     ):
         shown = git("show", "%s:%s" % (BASELINE_COMMIT, path))
         assert shown.returncode == 0, "git show failed for %s" % path
-        live = _without_surface_contract_block(
-            (REPO_ROOT / path).read_text(encoding="utf-8"))
-        assert live == shown.stdout, (
+        live = _without_generated_wrap_up(_without_surface_contract_block(
+            (REPO_ROOT / path).read_text(encoding="utf-8")))
+        assert live == _without_generated_wrap_up(shown.stdout), (
             "no-shape-change claim broken: %s differs from the baseline object" % path)
     assert team_view.classify_run_file("20260101T000000Z-report.md")["kind"] == "report", (
         "a previously conforming compact report name no longer classifies as a run report")

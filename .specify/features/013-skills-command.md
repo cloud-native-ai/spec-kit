@@ -5,13 +5,19 @@
 **Description**: Create, improve, merge, coach, and run skills with a two-layer installation model.
 **Status**: Implemented  
 **Created**: 2026-02-10  
-**Last Updated**: 2026-11-22
+**Last Updated**: 2026-12-04
 
 ## Overview
 
 `/speckit.skills` routes create, improve, merge, coach, and run intents to the owning skills. Creation supports Spec Kit and standalone targets; run resolution prefers canonical sources, enforces trust boundaries, and applies the runtime-mode gate. Installation exposes external skills through the flat discovery surface and internal skills through explicit nested paths.
 
 ## Latest Review
+
+- **2026-12-04 — review (stage executor, direct)**: four segments in the fixed order process → artifact → implementation → code, then the Acceptance Reality Check; interval `6ad89a031`…`74f81f9a8` (333 changed files; judged 333/333, 0 skipped, 0 gaps); smoke re-run at the review head 65 + 16 passed rc 0 (`test-evidence/review-smoke.txt`); targeted-set-v1 re-run reproduces the implement reading — 227 failed / 10634 passed, the same 3 new-vs-baseline names all clone-topology, 4 baseline names now passing. Verdicts: process P0×0 / P1×1 / P2×4 (F1 gate-forced maintenance has no task row; F2 E2 baseline vs executing clone topology; F3 review brief counts `contracts/` ×6; F4 two unlabeled residual-failure readings; F5 unrequested skill-body slimming); artifact `pass` 12/12 (F4); implementation `pass` (F5); code `pass` (0 blocking / 0 important / 2 suggestion / 1 praise; gate `allow`). ARC: checker `accept`, `final_path` pass 4 · blocked 0 · deferred 0 · partial 0 · fail 0 · unknown 0 · total 4 → comparison `agree`. `Implemented → Ready for Review` conditions hold — eligible; the status is left `Implemented` (the review judges, the flow advances). REC-121-01…04 registered in the same commit. Report `review.md`; code record `code-review.md`; E3 row `test-evidence/review-stage-status.jsonl`; no push; pre-existing dirty files untouched.
+
+2026-12-04 implement audit (121-stateful-skills): implementation delivered across eight commits — the owner page `shared/definitions/stateful-skill-definitions.md` (framework source and `.specify/` mirror), the frontmatter `stateful` attribute and state declaration, the end-of-execution STATE-SYNC notice carrier (probe handler + binding registered; `compile-embeds` recompiled), the create/improve/merge/run awareness surfaces, five guard modules with their fixtures and the fresh-init leg; `verification.md` SC-001…SC-007 pass and `closure-acceptance-check` verdict `accept`. Status held at `Implemented` — no status transition.
+
+2026-12-04 checklist audit (121-stateful-skills): the requirements-quality checklist `121-stateful-skills/checklists/requirements-quality-2026-12-04.md` landed — 40 CHK items (FR 13/13 and SC 7/7 covered; 40/40 traceable anchors), stage record in `121-stateful-skills/test-evidence/checklist.jsonl` (E3 `not-run-docs-only`, `stage_base=822b9bcf9`); `validate-requirements` ok 0/0. Status held at `Implemented` — a pre-implement checklist initiates no status transition.
 
 2026-11-22 implementation audit: the current command routes create, improve, merge, coach, and run intents; `run-skills` and the two-layer installation model are current behavior, while `030-summarize-project` is only one historical consumer. The active specification is `057-decompose-command-skills`. Recent `document-utils` and `database-utils` rewrites are in-house MIT implementations with current unit coverage; they remain bundled skill capabilities rather than new command-routing features.
 
@@ -116,6 +122,10 @@
 - Feature Detail: .specify/features/013-skills-command.md
 - Cross-reference: Feature 057（命令技能化分解补全，`.specify/features/057-decompose-command-skills.md`）——新增 run-skills 承载 /speckit.skills 的 run 语义；当前 modify 族由 improve-skills、merge-skills 与 coaching-skills 承载。
 
+### Related Specifications
+
+- `.specify/specs/121-stateful-skills/requirements.md` — 技能生命周期的状态性迭代（2026-12-04 clarify 绑定、plan 完成；evolution spec 无独立 Feature 状态行，父状态保持 `Implemented`）：定义「有状态的技能」概念与三问判定、frontmatter `stateful` 属性（默认读法与取值域由 owner 页拥有）、create/improve/merge/run 与模板/清单的感知义务，以及执行末尾的 STATE-SYNC 同步提示。绑定理由：与 007/008/012/013/017/030 同属技能生命周期管理演进（reuse-first + binding-precedent）；父状态保持 `Implemented`，不回退。Plan（2026-12-04）：产物集 `plan.md` / `research.md` / `data-model.md` / `contracts/`（5 文件 57 条款）/ `quickstart.md` / `feature-ref.md` 落盘；提示载体 = probe 注册表 1 handler + 1 binding + 既有 `compile-embeds` 重编译（决定记录 T-001）；Feature 状态不变。Tasks（2026-12-04）：`tasks.md` 落盘（35 任务 / 4 用户故事 / 57 条款逐条认领 / 5 守卫模块 + `tests/fixtures/stateful-skills/` 夹具；Tests Mode ON——template-only 结构契约测试）；入口前提重测与覆盖基线冻结（`coverage-baseline.txt`）；五个契约补齐条款引用组（`引用组: (FR-xxx)`，minor plan-artifact metadata fix，映射取自 `feature-ref.md`）；validate-tasks 0/0、decomposition proceed、pre-analyze `--stage tasks` pass、coverage accountant rc 0；Feature 状态不变。
+
 ## Status Tracking
 
 - **Draft**: Concept defined.
@@ -125,3 +135,6 @@
 - **Completed**: Merged and available.
 
 - 2026-11-09 consolidation: spec dir(s) archived to `.specify/archive/specs/` — 007-skill-install-layout, 008-create-skills-skill, 017-consolidate-draft-skills (see `.specify/archive/specs/CONSOLIDATION-LEDGER.md`).
+- 2026-12-04 checklist (121-stateful-skills): requirements-quality checklist landed — 40 CHK (FR 13/13, SC 7/7 covered; 40/40 traceable anchors), stage record `121-stateful-skills/test-evidence/checklist.jsonl` (E3 `not-run-docs-only`, `stage_base=822b9bcf9`); status held at `Implemented`.
+- 2026-12-04 implement (121-stateful-skills): implementation delivered — owner page `shared/definitions/stateful-skill-definitions.md`, frontmatter `stateful` attribute and state declaration, STATE-SYNC notice carrier, create/improve/merge/run awareness surfaces, five guard modules and fresh-init leg; `verification.md` SC-001…SC-007 pass, `closure-acceptance-check` accept; status held at `Implemented`.
+- 2026-12-04 review (121-stateful-skills): four segments + ARC over `6ad89a031`…`74f81f9a8` (333/333 judged; process P0×0/P1×1/P2×4, artifact `pass` 12/12, implementation `pass`, code `pass` with gate `allow`); ARC `accept` (final_path pass=4 · unknown=0) → comparison `agree`; `Implemented → Ready for Review` conditions hold — eligible, status held at `Implemented` by this stage's read-only boundary; REC-121-01…04 registered; E3 row `121-stateful-skills/test-evidence/review-stage-status.jsonl`; no push.
