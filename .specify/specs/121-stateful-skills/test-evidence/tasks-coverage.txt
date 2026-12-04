@@ -1,0 +1,12 @@
+== account-clause-coverage (generation time 2026-12-04, after tasks claims) ==
+$ python3 scripts/python/account-clause-coverage.py .specify/specs/121-stateful-skills
+rc=0
+FR claimed: 13
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 13 of 13 FRs cited from citation groups
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+status: ok
+
+$ UNCOVERED delta vs coverage-baseline.txt (LC_ALL=C comm -13, headers excluded)
+0
+(0 = no uncovered item beyond the frozen baseline)

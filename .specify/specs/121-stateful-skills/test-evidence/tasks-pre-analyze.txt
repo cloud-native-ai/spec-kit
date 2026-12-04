@@ -1,0 +1,21 @@
+== pre-analyze-check --stage tasks (generation time 2026-12-04) ==
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/121-stateful-skills --stage tasks --repo .
+{
+ "stage": "tasks",
+ "decision": "pass",
+ "summary": {
+  "errors": 0,
+  "advisories": 72,
+  "waived": 0,
+  "fr": 13,
+  "sc": 7,
+  "tasks": 35,
+  "clauses": 57,
+  "files": 13
+ },
+ "advisory_check_types": [
+  "missing-path"
+ ]
+}
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=72 waived=0
+rc=0

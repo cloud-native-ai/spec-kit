@@ -1,0 +1,4 @@
+== validate-tasks (generation time 2026-12-04; final read) ==
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/121-stateful-skills/tasks.md
+PASS: .specify/specs/121-stateful-skills/tasks.md — 0 error(s), 0 warning(s)
+rc=0

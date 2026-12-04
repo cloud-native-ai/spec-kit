@@ -118,7 +118,7 @@
 
 ### Related Specifications
 
-- `.specify/specs/121-stateful-skills/requirements.md` — 技能生命周期的状态性迭代（2026-12-04 clarify 绑定、plan 完成；evolution spec 无独立 Feature 状态行，父状态保持 `Implemented`）：定义「有状态的技能」概念与三问判定、frontmatter `stateful` 属性（默认无状态）、create/improve/merge/run 与模板/清单的感知义务，以及执行末尾的 STATE-SYNC 同步提示。绑定理由：与 007/008/012/013/017/030 同属技能生命周期管理演进（reuse-first + binding-precedent）；父状态保持 `Implemented`，不回退。Plan（2026-12-04）：产物集 `plan.md` / `research.md` / `data-model.md` / `contracts/`（5 文件 57 条款）/ `quickstart.md` / `feature-ref.md` 落盘；提示载体 = probe 注册表 1 handler + 1 binding + 既有 `compile-embeds` 重编译（决定记录 T-001）；Feature 状态不变。
+- `.specify/specs/121-stateful-skills/requirements.md` — 技能生命周期的状态性迭代（2026-12-04 clarify 绑定、plan 完成；evolution spec 无独立 Feature 状态行，父状态保持 `Implemented`）：定义「有状态的技能」概念与三问判定、frontmatter `stateful` 属性（默认无状态）、create/improve/merge/run 与模板/清单的感知义务，以及执行末尾的 STATE-SYNC 同步提示。绑定理由：与 007/008/012/013/017/030 同属技能生命周期管理演进（reuse-first + binding-precedent）；父状态保持 `Implemented`，不回退。Plan（2026-12-04）：产物集 `plan.md` / `research.md` / `data-model.md` / `contracts/`（5 文件 57 条款）/ `quickstart.md` / `feature-ref.md` 落盘；提示载体 = probe 注册表 1 handler + 1 binding + 既有 `compile-embeds` 重编译（决定记录 T-001）；Feature 状态不变。Tasks（2026-12-04）：`tasks.md` 落盘（35 任务 / 4 用户故事 / 57 条款逐条认领 / 5 守卫模块 + `tests/fixtures/stateful-skills/` 夹具；Tests Mode ON——template-only 结构契约测试）；入口前提重测与覆盖基线冻结（`coverage-baseline.txt`）；五个契约补齐条款引用组（`引用组: (FR-xxx)`，minor plan-artifact metadata fix，映射取自 `feature-ref.md`）；validate-tasks 0/0、decomposition proceed、pre-analyze `--stage tasks` pass、coverage accountant rc 0；Feature 状态不变。
 
 ## Status Tracking
 
