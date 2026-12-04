@@ -1,0 +1,2 @@
+overlap-check: current=121-stateful-skills checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "121-stateful-skills", "checked_specs": ["121-stateful-skills"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-04T04:47:19Z"}

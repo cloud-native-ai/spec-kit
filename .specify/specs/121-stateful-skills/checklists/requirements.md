@@ -23,7 +23,7 @@
 - [x] Success criteria measurable — SC-001…SC-007 每条带 `Path` 与 Measurement Source
 - [x] Success criteria technology-agnostic — 以结构契约测试、镜像 parity、fresh-init 夹具、形状门退出码与逆样本表达；本特性的验收 oracle 即机器判定面（交付价值本身），非实现泄漏
 - [x] All acceptance scenarios defined — 4 条故事共 14 条 Given/When/Then
-- [x] Edge cases identified — 12 条（有/无状态迁移、合并携带、无写入、框架簿记、非法值、standalone、多副本、落点缺失、run-skills 转述、用户要求自动同步、人类可见性）
+- [x] Edge cases identified — 13 条（有/无状态迁移、合并携带、无写入、无状态有写入、框架簿记、非法值、standalone、多副本、落点缺失、run-skills 转述、用户要求自动同步、人类可见性）
 - [x] Scope bounded — § Out of Scope、A-08（不新增 instructions 常驻节）、A-11（守卫落点）、FR-012（零新增机制）
 - [x] Dependencies and assumptions identified — A-01…A-12；Runtime Stack 5 行（3 signed-contract + 2 in-scope）
 
@@ -40,8 +40,10 @@
 - **Stage gate**: `pre-analyze-check.py --spec-dir .specify/specs/121-stateful-skills --stage requirements --repo .` → `decision=pass errors=0 advisories=2 waived=0`；`fr=13 sc=7`；两条 advisory 均为 `missing-path`，指向本特性计划内交付物 `shared/definitions/stateful-skill-definitions.md`（FR-001 的实现产物），属交付前置的合法 advisory；逐字输出 `../test-evidence/pre-analyze-requirements.txt`。
 - **Decomposition gate**: `decomposition-check.py --mode plan --requirements .specify/specs/121-stateful-skills/requirements.md` → `decision=proceed`（fr_count=13，ceiling=120）；逐字输出 `../test-evidence/decomposition-check-requirements.txt`。
 - **Flow-class lookup**: `flow-class-check.py --action lookup --unit-id "spec:121-stateful-skills"` → `flow_class: execution` / `flow_type: -`（来源：声明行，exit 0）；逐字输出 `../test-evidence/flow-class-lookup.txt`；既有 requirements 门禁集保持不变。
-- **Feature binding posture**: `Related Feature` 按协议保持 `Need clarification`；reuse-first 裁决（推荐绑定 Feature 013，030 先例）与理由已记录在 § Assumptions & Decisions A-01，注册行与详情文件的写入留给 clarify 检查点执行（owner: `shared/workflow/feature-integration.md` § Feature Binding Rules / § Status State Machine）。
+- **Feature binding（clarify 后）**: `Related Feature` = 013 Skills Command；reuse-first 裁决（兄弟规格 007/008/012/013-portable/017/030 六个迭代绑定 013；057 自身绑定 057 不计入）与绑定义务执行记录见 § Clarifications › Session 2026-12-04（clarify）、`.specify/features/013-skills-command.md` 与索引行；状态保持 `Implemented`（owner: `shared/workflow/feature-integration.md` § Feature Binding Rules / § Status State Machine）。
 - **Test budget**: 本阶段为 docs-only 改动；E3 `stage-status` 行以 `not-run-docs-only` 六项缩减字段记录于 `../test-evidence/requirements.jsonl`。
+- **Clarify recheck（2026-12-04）**: `validate-requirements.py` → `status: ok`，`0 error(s), 0 warning(s)`；scanned **242 lines, 20 definition rows, 3 shared strings**（逐字 `../test-evidence/clarify-validator.txt`）；`pre-analyze-check.py --stage requirements` → `decision=pass errors=0 advisories=4`（四条 `missing-path` 均指向计划内交付物 `shared/definitions/stateful-skill-definitions.md`；逐字 `../test-evidence/clarify-pre-analyze.txt`）；`overlap-check.py` → `decision=clear`（note: no declaration artifact；逐字 `../test-evidence/clarify-overlap.txt`）；`glossary-utils.py --action validate` → `valid`；registry guards `test_spec_feature_binding_integrity.py` + `test_registry_completeness.py` → 6 passed / rc 0（逐字 `../test-evidence/clarify-registry-guards.txt`）；同作者检测记录 `../test-evidence/clarify-detection-record.md`。
+- **Clarify test budget（2026-12-04）**: `targeted-set-v1` with `stage_base=f22aaf4b1` — the changed set is spec/registry/glossary documents, so the executable-surface selection is empty (docs-only); an auxiliary targeted selection runs the two guards that assert the edited registry carriers; E3 `stage-status` row `status=ran` in `../test-evidence/clarify.jsonl`（6 passed / rc 0 / new failures []）。
 - **Evidence anchoring**: § Overview 的证据锚表把用户前提逐项对回本仓实读载体；A-10 明确框架簿记（wrap-up 反馈、运行判定、exec-quant）不构成技能状态；A-09 明确执行末尾的两种运行模式载体。
 - **Deferred to plan**: owner 页各节结构与令牌集、契约条款编号、夹具文件、提示载体的精确落位（probe registry 行 / feedback-step 指针节）、守卫测试文件组织。
 - **No failing items; zero remaining validation iterations.**
