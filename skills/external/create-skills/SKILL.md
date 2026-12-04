@@ -11,7 +11,7 @@ classification: external
 
 ## Goal
 
-Create a high-quality Skill (for a Spec Kit project or any host application) from explicit user input or by distilling reusable workflows from the current conversation. The expected result is a well-structured `SKILL.md` with valid frontmatter, clear trigger descriptions, appropriate resource organization, and a deterministic `skill_id`.
+Create a high-quality Skill (for a Spec Kit project or any host application) from explicit user input or by distilling reusable workflows from the current conversation. The expected result is a well-structured `SKILL.md`.
 
 ## Workflow
 
@@ -45,6 +45,7 @@ If the description is missing, derive it from the current conversation or ask on
 
 - **skill name** determines `SKILL_HOME`. Example: `name = "testing"` → `SKILL_HOME = <skills-root>/testing/` (root resolved per Step 0: `.specify/skills/` in a Spec Kit project; the project `skills/` root or the host skills directory otherwise).
 - **description** must include keywords and trigger scenarios; avoid vague descriptions.
+- **Statefulness**: judge per `shared/definitions/stateful-skill-definitions.md`; record optional `stateful` (absent = stateless).
 - **Both layers before any write**: read the policy items this creation needs (where the new skill's runtime inputs come from, where its outputs land), then judge them with the owner's read-judge-stop check (§ Consumption Contract of `shared/definitions/mechanism-policy-definitions.md`), and stop on any item that has no value or two readings. A policy item the user did not state is **missing**, not a default to be invented. This check runs **before** the writability touch-test below and before the first file of § 3 — the touch-test writes a probe file, so a stop leaves no half product behind. **Policy missing** vs **environment error** are different wordings with different follow-ups (the user never said which one / the user named it but the path cannot be read): never report one as the other. A new skill is **named**, never resolved from a reference form — the naming grammar belongs to the skill-reference owner cited in § 1 and is not restated here.
 - **Writability pre-flight (fail fast)**: before drafting any content, touch-test the parent directory of `SKILL_HOME` (e.g. `mkdir -p "$SKILL_HOME" && touch "$SKILL_HOME/.wtest"`). **Do not delete the probe file** — on hosts enforcing file protection, `rm` can trip `SAFE_DELETE_REQUIRED` and the cleanup becomes the failure; later probes overwrite it in place. Report an unwritable target up front instead of discovering it at the first write; the ownership causes and the `sudo chown` remedy are in [`./references/standalone-mode.md`](./references/standalone-mode.md) `## Host-directory ownership`.
 
@@ -91,6 +92,7 @@ Resource directory layout, the progressive-disclosure ladder, the content NOT to
 - Resource references (use relative paths: `./scripts/x.py`, `./references/details.md`)
 - A `## Self-Improvement Contract` immediately before Feedback. In a Spec Kit project the form is owned by `.specify/shared/workflow/self-improvement-workflow.md` Create-Flow Integration (reference it, never copy its steps); standalone deployments carry an equivalent embedded contract.
 - A `## Feedback` section as the final workflow section (mandatory) — the runtime-mode gate, the skill reference form for Spec Kit project mode and the self-contained standalone variant are specified in [`./references/skill-anatomy.md`](./references/skill-anatomy.md) `## Feedback Section`; a Skill lacking the section is **non-conformant** and MUST fail validation.
+- Stateful per Step 2: one `## State Declaration` + the owner page's standalone state-sync block (owner: `shared/definitions/stateful-skill-definitions.md`); stateless carries neither.
 
 **Size control**: Keep `SKILL.md` under 500 lines. Move large details into `./references/`.
 
@@ -116,6 +118,7 @@ Run quality checks before reporting completion. The metadata / frontmatter, body
 - [ ] Standalone mode only: format is consistent with sibling skills in the host directory, and no `.specify/**` path is referenced
 - [ ] Spec Kit project mode: **run the existing skill-conformance contract suite** (`bash scripts/bash/run-tests.sh tests/contract/ -q -k "skill or runtime_mode"`) before reporting completion — new skills are subject to ALL pre-existing conformance contracts (runtime-mode gate, feedback-section shape); a later full-suite regression is the wrong place to discover a miss. **Fallback**: if the project has no `tests/` or `tests/contract/` directory, the suite is not applicable — verify conformance via the manual checklist items above (frontmatter / Feedback section / registry / size) and state "contract suite not applicable" explicitly in the completion report; do not spin on the missing suite or report it as a failure
 - [ ] Spec Kit project mode: **attribute every red before reporting it** — when that suite is red, re-run it with `--tb=line` (`bash scripts/bash/run-tests.sh tests/contract/ --tb=line -k "skill or runtime_mode"`) and read, per failing assertion, **which skill it names**; then split the failures into **pre-existing debt** (skills this run never touched — an unsynced `.specify/skills/**` mirror is the common case) and **this new Skill's regression**. Quote the attribution command and that split in the completion report. A bare pass/fail count attributes nothing: while several skills of one family are edited in parallel, an unattributed red cannot be routed back to its author
+- [ ] Statefulness: carriers agree with Step 2 (owner: `shared/definitions/stateful-skill-definitions.md`).
 - [ ] **Mechanism / policy separation**: for each added line, answer the boundary test — does the skill body or `references/` hard-code an environment path, a user directory name or a default output location (policy written into the mechanism), or does reusable logic (a rule, a step order, a branch) live in the run-environment notes instead (mechanism left in the policy side)? Continue to judge the other side after a hit; on a hit name the file and the line or quoted sentence, and refuse to report completion until it is corrected. Judgement method: [mechanism-policy-check.md](./references/mechanism-policy-check.md); criteria owner: `shared/definitions/mechanism-policy-definitions.md` § Misplacement Symptoms
 
 ### 6.5 Pressure Test (RED-GREEN)
@@ -137,6 +140,8 @@ Before writing the report, re-read this creation's policy items and judge them o
 
 Summarize: the items are listed in [`./references/creation-playbook.md`](./references/creation-playbook.md) `## Completion report content (Step 8)`.
 
+- Statefulness decision per `shared/definitions/stateful-skill-definitions.md`.
+
 ### 9. Report the feedback-driven changes
 
 - Summarize the driving evidence, list changed files and the behavior expected to improve, and note unresolved feedback that needs another real execution to validate.
@@ -156,9 +161,8 @@ The anti-pattern catalogue and the description rules behind it are owned by [the
 
 ## Self-Improvement Integration
 
-A created Skill is an Execution Subject: add a compact `## Self-Improvement Contract` immediately before `## Feedback` — what it MUST identify is owned by [the quality checklist](./references/skill-creation-quality-checklist.md) `## Self-Improvement`. Follow the framework's Create-Flow Integration (`.specify/shared/workflow/self-improvement-workflow.md` and `.specify/shared/guidelines/self-improvement.md`, when present; standalone deployments keep an equivalent embedded contract); do not copy their workflow or evidence-state definitions into the generated Skill. The current creation run establishes capability only—it is not evidence that the new Skill has improved.
+A created Skill is an Execution Subject; the contract's placement is required by § 3 (Body) and its content is owned by the [quality checklist](./references/skill-creation-quality-checklist.md) `## Self-Improvement` and `shared/workflow/self-improvement-workflow.md` — do not copy their definitions into the generated Skill.
 
-This `create-skills` Skill is itself an Execution Subject: its own qualified run evidence routes through `improve-skills`, with the same canonical-owner and outcome-pending rules.
 
 ## Default Response
 - `no_args` (session-or-status-summary): 以自然语言给出「This skill can create new Spec Kit Skills from user input or conversation history.」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。
@@ -167,7 +171,7 @@ This `create-skills` Skill is itself an Execution Subject: its own qualified run
 
 ## Wrap-up
 
-<!-- AUTO-GENERATED by probe-utils.py --action compile-embeds — truth source: .specify/shared/definitions/probe-definitions.md (## Handler / ## HandlerBinding) — fingerprint: 2845f5641171 — do not edit; edit the registry, then recompile -->
+<!-- AUTO-GENERATED by probe-utils.py --action compile-embeds — truth source: .specify/shared/definitions/probe-definitions.md (## Handler / ## HandlerBinding) — fingerprint: 92309d9f2697 — do not edit; edit the registry, then recompile -->
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
@@ -178,3 +182,4 @@ This `create-skills` Skill is itself an Execution Subject: its own qualified run
 4. Threshold Notice — `.specify/shared/workflow/feedback-step.md` § "Threshold prompt protocol (canonical semantics for step 6)"
 5. Token Reflection — `.specify/shared/workflow/feedback-step.md` § "Reflection procedure (the embedded step points here)"
 6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"
+7. State Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"

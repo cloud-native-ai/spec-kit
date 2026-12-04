@@ -1,0 +1,25 @@
+# T019 mirror fan-out @ 2026-12-04T12:49:38Z
+scope --only: skills/external, templates
+DIFF .specify/templates/skills-template.md
+sync  templates/ -> .specify/templates/ (1 files)
+DIFF .specify/skills/create-skills/SKILL.md
+DIFF .specify/skills/create-skills/references/creation-playbook.md
+DIFF .specify/skills/create-skills/references/skill-anatomy.md
+DIFF .specify/skills/create-skills/references/skill-creation-quality-checklist.md
+DIFF .specify/skills/improve-skills/SKILL.md
+DIFF .specify/skills/improve-skills/references/skill-quality-checklist.md
+DIFF .specify/skills/merge-skills/SKILL.md
+sync  skills/external/ -> .specify/skills/ (7 files)
+write_rc=0
+scope --only: skills/external, templates
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+check_rc=0
+cmp ok: skills/external/create-skills/SKILL.md
+cmp ok: skills/external/create-skills/references/skill-anatomy.md
+cmp ok: skills/external/create-skills/references/skill-creation-quality-checklist.md
+cmp ok: skills/external/create-skills/references/creation-playbook.md
+cmp ok: skills/external/improve-skills/SKILL.md
+cmp ok: skills/external/improve-skills/references/skill-quality-checklist.md
+cmp ok: skills/external/merge-skills/SKILL.md
+cmp ok: templates/skills-template.md

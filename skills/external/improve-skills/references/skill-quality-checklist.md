@@ -49,6 +49,7 @@ Use this checklist when improving a Skill after a real execution. The focus is e
 - `description` is changed only when real trigger/discovery feedback shows it is needed.
 - Optional fields are absent unless they change real behavior.
 - `skill_id`, when present, points to the canonical resolved path path.
+- Statefulness was re-judged this round and the carriers agree — the `stateful` key, the `## State Declaration` section and the standalone state-sync block, per `shared/definitions/stateful-skill-definitions.md`.
 
 ## Discoverability
 
