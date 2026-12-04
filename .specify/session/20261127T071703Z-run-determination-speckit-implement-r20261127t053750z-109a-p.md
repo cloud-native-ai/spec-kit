@@ -6,10 +6,10 @@ feature: "109-prompt-adherence"
 tags: ["run-determination", "r20261127t053750z-109a-p2"]
 title: "run-determination /speckit.implement r20261127T053750Z-109a-p2"
 created: "2026-11-27T07:17:03Z"
-summary: "/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated"
+summary: "/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted"
 ---
 
-/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated
+/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ summary: "/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated e
   "feature": "109-prompt-adherence",
   "feature_id": "109",
   "determined_at": "2026-11-27T07:17:03Z",
-  "settled_at": null,
+  "settled_at": "2026-12-04T02:49:33Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -85,9 +85,9 @@ summary: "/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated e
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "unknown",
         "source": "undeclared"
@@ -164,18 +164,6 @@ summary: "/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated e
           ".specify/specs/109-prompt-adherence/notes/red-first-evidence.md"
         ],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -195,11 +183,6 @@ summary: "/speckit.implement run=r20261127T053750Z-109a-p2 token=not_evaluated e
       },
       {
         "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=1 collected=None reason=no_baseline",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
