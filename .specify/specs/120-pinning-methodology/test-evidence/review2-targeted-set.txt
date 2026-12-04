@@ -1,0 +1,439 @@
+# Targeted-set-v1 selection — review2 stage — 2026-12-04
+# stage_base=2fff18337   HEAD=955d3fbbc at selection time (working tree carries this stage writes)
+
+## input: git diff --name-only --diff-filter=ACMR 2fff18337..HEAD
+.claude/commands/speckit.instructions.md
+.claude/commands/speckit.skills.md
+.github/prompts/speckit.instructions.prompt.md
+.github/prompts/speckit.skills.prompt.md
+.opencode/command/speckit.instructions.md
+.opencode/command/speckit.skills.md
+.qoder/commands/speckit.instructions.md
+.qoder/commands/speckit.skills.md
+.specify/exec-quant/records/20261204T024939848507Z-fc6a30a3.json
+.specify/exec-quant/records/20261204T030358972491Z-3b8216ce.json
+.specify/exec-quant/records/20261204T030359301697Z-eee8f0e7.json
+.specify/exec-quant/records/20261204T030359607516Z-4753a9a9.json
+.specify/exec-quant/records/20261204T030359915202Z-0d18cef0.json
+.specify/exec-quant/records/20261204T031605010322Z-37cbcb8a.json
+.specify/features.md
+.specify/features/120-pinning-methodology.md
+.specify/feedback/20261204T024939Z-speckit-implement.md
+.specify/feedback/20261204T030411Z-skill-code-review.md
+.specify/feedback/20261204T030411Z-skill-review-feature-quality.md
+.specify/feedback/20261204T030411Z-skill-review-sdd-process.md
+.specify/feedback/20261204T030411Z-speckit-review.md
+.specify/feedback/20261204T031621Z-skill-review-sdd-process.md
+.specify/instructions.md
+.specify/register.md
+.specify/retention/closeout/20261204T025200Z-r20261202T111000Z-120a-implement.md
+.specify/retention/closeout/20261204T030451Z-r20261202T111000Z-120a-review.md
+.specify/retention/closeout/20261204T031630Z-r20261202T111000Z-120a-repair8.md
+.specify/session/20261127T071703Z-run-determination-speckit-implement-r20261127t053750z-109a-p.md
+.specify/session/20261128T040352Z-run-determination-speckit-implement-r20261128t040300z-113-im.md
+.specify/session/20261201T164903Z-run-determination-speckit-review-r20261129t183000z-116b-revi.md
+.specify/session/20261201T164906Z-run-determination-skill-code-review-r20261129t183000z-116b-r.md
+.specify/session/20261201T164906Z-run-determination-skill-review-feature-quality-r20261129t183.md
+.specify/session/20261201T164906Z-run-determination-skill-review-sdd-process-r20261129t183000z.md
+.specify/session/20261204T024933Z-run-determination-speckit-implement-r20261202t111000z-120a-i.md
+.specify/session/20261204T030338Z-run-determination-speckit-review-r20261202t111000z-120a-revi.md
+.specify/session/20261204T030355Z-run-determination-skill-code-review-r20261202t111000z-120a-r.md
+.specify/session/20261204T030355Z-run-determination-skill-review-feature-quality-r20261202t111.md
+.specify/session/20261204T030355Z-run-determination-skill-review-sdd-process-r20261202t111000z.md
+.specify/session/20261204T031602Z-run-determination-skill-review-sdd-process-r20261202t111000z.md
+.specify/shared/definitions/framework-map.md
+.specify/shared/definitions/pinning-definitions.md
+.specify/shared/definitions/prompt-adherence-definitions.md
+.specify/shared/guidelines/pinning-guidelines.md
+.specify/shared/patterns/pinning-pattern.md
+.specify/skills/create-skills/SKILL.md
+.specify/skills/improve-skills/references/constraint-placement.md
+.specify/specs/120-pinning-methodology/baseline-failed.txt
+.specify/specs/120-pinning-methodology/checklists/requirements-quality-2026-12-03.md
+.specify/specs/120-pinning-methodology/checklists/requirements.md
+.specify/specs/120-pinning-methodology/code-review.md
+.specify/specs/120-pinning-methodology/data-model.md
+.specify/specs/120-pinning-methodology/notes/pre-change-measurements.md
+.specify/specs/120-pinning-methodology/notes/quickstart-run.md
+.specify/specs/120-pinning-methodology/notes/red-first-evidence.md
+.specify/specs/120-pinning-methodology/plan.md
+.specify/specs/120-pinning-methodology/research.md
+.specify/specs/120-pinning-methodology/review.md
+.specify/specs/120-pinning-methodology/tasks.md
+.specify/specs/120-pinning-methodology/test-evidence/closure-acceptance.txt
+.specify/specs/120-pinning-methodology/test-evidence/container-baseline/executables.txt
+.specify/specs/120-pinning-methodology/test-evidence/container-baseline/gate-hits.txt
+.specify/specs/120-pinning-methodology/test-evidence/container-baseline/inventory.txt
+.specify/specs/120-pinning-methodology/test-evidence/container-baseline/network.txt
+.specify/specs/120-pinning-methodology/test-evidence/container-baseline/runtime-dirs.txt
+.specify/specs/120-pinning-methodology/test-evidence/container-baseline/scanners.txt
+.specify/specs/120-pinning-methodology/test-evidence/container-baseline/stores.txt
+.specify/specs/120-pinning-methodology/test-evidence/current-failed.txt
+.specify/specs/120-pinning-methodology/test-evidence/dated-records.sha256
+.specify/specs/120-pinning-methodology/test-evidence/dated-records.txt
+.specify/specs/120-pinning-methodology/test-evidence/implement-full-baseline.txt
+.specify/specs/120-pinning-methodology/test-evidence/implement-plan-audit.txt
+.specify/specs/120-pinning-methodology/test-evidence/implement-plan-declarations.txt
+.specify/specs/120-pinning-methodology/test-evidence/implement-stage-status.jsonl
+.specify/specs/120-pinning-methodology/test-evidence/polish-existing-gates.txt
+.specify/specs/120-pinning-methodology/test-evidence/prompt-adherence-baseline.sha256
+.specify/specs/120-pinning-methodology/test-evidence/prompt-adherence-baseline.txt
+.specify/specs/120-pinning-methodology/test-evidence/red-first-guard-names-semicolon.txt
+.specify/specs/120-pinning-methodology/test-evidence/red-first-guard-names.txt
+.specify/specs/120-pinning-methodology/test-evidence/red-first-guard-run.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair8-current-failed.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair8-stage-status.jsonl
+.specify/specs/120-pinning-methodology/test-evidence/repair8-targeted-run.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair8-targeted-set.txt
+.specify/specs/120-pinning-methodology/test-evidence/repair8-tasks-validator.txt
+.specify/specs/120-pinning-methodology/test-evidence/review-current-failed.txt
+.specify/specs/120-pinning-methodology/test-evidence/review-smoke.txt
+.specify/specs/120-pinning-methodology/test-evidence/review-stage-status.jsonl
+.specify/specs/120-pinning-methodology/test-evidence/review-targeted-run.txt
+.specify/specs/120-pinning-methodology/test-evidence/sc001-sc002-mutation-drill.txt
+.specify/specs/120-pinning-methodology/test-evidence/sc002-scan.txt
+.specify/specs/120-pinning-methodology/test-evidence/sc003-example-pointers.txt
+.specify/specs/120-pinning-methodology/test-evidence/sc006-container-audit.txt
+.specify/specs/120-pinning-methodology/test-evidence/sc008-dogfooding.txt
+.specify/specs/120-pinning-methodology/test-evidence/smoke.txt
+.specify/specs/120-pinning-methodology/test-evidence/us1-green.txt
+.specify/specs/120-pinning-methodology/test-evidence/us2-green.txt
+.specify/specs/120-pinning-methodology/test-evidence/us3-green.txt
+.specify/specs/120-pinning-methodology/test-evidence/us4-green.txt
+.specify/specs/120-pinning-methodology/test-evidence/us4-instructions.txt
+.specify/specs/120-pinning-methodology/test-evidence/us4-mirror-parity.txt
+.specify/specs/120-pinning-methodology/test-evidence/us4-shape.txt
+.specify/specs/120-pinning-methodology/test-evidence/us5-109-failed.txt
+.specify/specs/120-pinning-methodology/test-evidence/us5-green.txt
+.specify/specs/120-pinning-methodology/test-evidence/verification-input.md
+.specify/specs/120-pinning-methodology/verification.md
+.specify/templates/instructions-template.md
+shared/definitions/framework-map.md
+shared/definitions/pinning-definitions.md
+shared/definitions/prompt-adherence-definitions.md
+shared/guidelines/pinning-guidelines.md
+shared/patterns/pinning-pattern.md
+skills/external/create-skills/SKILL.md
+skills/external/improve-skills/references/constraint-placement.md
+templates/commands/instructions.md
+templates/commands/skills.md
+templates/instructions-template.md
+tests/contract/test_fast_fail_discipline.py
+tests/contract/test_pinning_distribution.py
+tests/contract/test_pinning_owner_page.py
+tests/integration/test_pinning_fresh_init.py
+
+## input: git status --porcelain (working tree)
+ M .specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt
+ M .specify/trigger/index.json
+?? .specify/specs/120-pinning-methodology/test-evidence/review2-targeted-set.txt
+
+## selection program (targeted-set-v1; algorithm owner contracts/test-budget.md TB-05)
+candidate executable surface (test_*.py under the four test roots): 624 files
+
+### (a) changed-path coverage (repo-relative path fixed-string match; module stem leg for .py paths)
+shared/definitions/framework-map.md -> tests/contract/test_directory_governance.py
+shared/definitions/framework-map.md -> tests/contract/test_dogfooding_practice.py
+shared/definitions/framework-map.md -> tests/contract/test_framework_map_archive_row.py
+shared/definitions/framework-map.md -> tests/contract/test_pinning_distribution.py
+shared/definitions/framework-map.md -> tests/contract/test_prompt_adherence_owner.py
+shared/definitions/framework-map.md -> tests/contract/test_store_layout_live_refs.py
+shared/definitions/framework-map.md -> tests/contract/test_superagent_zero_mechanism.py
+shared/definitions/pinning-definitions.md -> tests/contract/test_pinning_distribution.py
+shared/definitions/pinning-definitions.md -> tests/contract/test_pinning_owner_page.py
+shared/definitions/pinning-definitions.md -> tests/integration/test_pinning_fresh_init.py
+shared/definitions/prompt-adherence-definitions.md -> tests/contract/test_pinning_distribution.py
+shared/definitions/prompt-adherence-definitions.md -> tests/contract/test_pinning_owner_page.py
+shared/definitions/prompt-adherence-definitions.md -> tests/contract/test_prompt_adherence_declarations.py
+shared/definitions/prompt-adherence-definitions.md -> tests/contract/test_prompt_adherence_owner.py
+shared/definitions/prompt-adherence-definitions.md -> tests/integration/test_prompt_adherence_init.py
+shared/guidelines/pinning-guidelines.md -> tests/contract/test_pinning_distribution.py
+shared/guidelines/pinning-guidelines.md -> tests/contract/test_pinning_owner_page.py
+shared/guidelines/pinning-guidelines.md -> tests/integration/test_pinning_fresh_init.py
+shared/patterns/pinning-pattern.md -> tests/contract/test_pinning_distribution.py
+shared/patterns/pinning-pattern.md -> tests/contract/test_pinning_owner_page.py
+shared/patterns/pinning-pattern.md -> tests/integration/test_pinning_fresh_init.py
+skills/external/create-skills/SKILL.md -> tests/contract/test_expression_compatibility.py
+skills/external/create-skills/SKILL.md -> tests/contract/test_improve_team_presence.py
+skills/external/create-skills/SKILL.md -> tests/contract/test_mechanism_policy_ownership.py
+skills/external/create-skills/SKILL.md -> tests/contract/test_mechanism_policy_skill_wiring.py
+skills/external/create-skills/SKILL.md -> tests/contract/test_pinning_distribution.py
+skills/external/create-skills/SKILL.md -> tests/contract/test_skill_reference_consumers.py
+skills/external/improve-skills/references/constraint-placement.md -> tests/contract/test_pinning_distribution.py
+skills/external/improve-skills/references/constraint-placement.md -> tests/contract/test_pinning_owner_page.py
+.specify/features.md -> tests/contract/test_agents_run_scope_contract.py
+.specify/features.md -> tests/contract/test_anchor_layout_migrate.py
+.specify/features.md -> tests/contract/test_closure_acceptance_check.py
+.specify/features.md -> tests/contract/test_live_semantic_residue.py
+.specify/features.md -> tests/contract/test_non_disposable_check.py
+.specify/features.md -> tests/contract/test_non_disposable_contract.py
+.specify/features.md -> tests/contract/test_non_disposable_seam.py
+.specify/features.md -> tests/contract/test_no_organize_agents_refs.py
+.specify/features.md -> tests/contract/test_registry_completeness.py
+.specify/features.md -> tests/contract/test_seal_archive_plan.py
+.specify/features.md -> tests/contract/test_seal_boundaries.py
+.specify/features.md -> tests/contract/test_seal_seal.py
+.specify/features.md -> tests/integration/test_ai_tools_instruction_preservation.py
+.specify/features.md -> tests/integration/test_migrate_us2_safety.py
+.specify/features.md -> tests/integration/test_seal_archive_round.py
+.specify/features.md -> tests/unit/test_initialization_result_summary.py
+.specify/features.md -> tests/unit/test_renumber_engine.py
+.specify/features.md -> tests/unit/test_seal_archive_classify.py
+.specify/instructions.md -> tests/contract/test_directory_governance.py
+.specify/instructions.md -> tests/contract/test_docs_command_template.py
+.specify/instructions.md -> tests/contract/test_docs_target_structure_declaration.py
+.specify/instructions.md -> tests/contract/test_expression_compatibility.py
+.specify/instructions.md -> tests/contract/test_instructions_budget_superagent_section.py
+.specify/instructions.md -> tests/contract/test_instructions_section_propagation.py
+.specify/instructions.md -> tests/contract/test_line_registration_wiring.py
+.specify/instructions.md -> tests/contract/test_no_retired_draw_skill_refs.py
+.specify/instructions.md -> tests/contract/test_reanchoring_contract.py
+.specify/instructions.md -> tests/contract/test_review_p1_review_loop.py
+.specify/instructions.md -> tests/contract/test_script_interface_contract.py
+.specify/instructions.md -> tests/contract/test_specify_gitignore_template.py
+.specify/instructions.md -> tests/contract/test_store_layout_live_refs.py
+.specify/instructions.md -> tests/contract/test_summarize_project_prompt_assets.py
+.specify/instructions.md -> tests/contract/test_superagent_zero_mechanism.py
+.specify/instructions.md -> tests/contract/test_test_entry_guard.py
+.specify/instructions.md -> tests/contract/test_user_facing_comprehension_section.py
+.specify/instructions.md -> tests/integration/test_ai_tools_instruction_preservation.py
+.specify/instructions.md -> tests/integration/test_ai_tools_validation_summary.py
+.specify/instructions.md -> tests/integration/test_context_management_init.py
+.specify/instructions.md -> tests/integration/test_decision_governance_migrate_dryrun.py
+.specify/instructions.md -> tests/integration/test_feedback_exec_quant_channel.py
+.specify/instructions.md -> tests/integration/test_pinning_fresh_init.py
+.specify/instructions.md -> tests/unit/test_claude_ignore_policy.py
+.specify/instructions.md -> tests/unit/test_core_workspace_asset_preservation.py
+.specify/instructions.md -> tests/unit/test_initialization_result_summary.py
+.specify/instructions.md -> tests/unit/test_migrate_planner.py
+.specify/register.md -> tests/contract/test_client_guard_sweep.py
+.specify/register.md -> tests/contract/test_decision_governance_contracts.py
+.specify/register.md -> tests/contract/test_seal_archive_plan.py
+.specify/register.md -> tests/contract/test_seal_boundaries.py
+.specify/register.md -> tests/integration/test_decision_governance_migrate_dryrun.py
+.specify/register.md -> tests/unit/test_decision_batch_engine.py
+.specify/register.md -> tests/unit/test_renumber_engine.py
+.specify/register.md -> tests/unit/test_seal_archive_classify.py
+.specify/register.md -> tests/unit/test_seal_archive_schema.py
+.specify/shared/definitions/framework-map.md -> tests/contract/test_pinning_distribution.py
+.specify/shared/definitions/pinning-definitions.md -> tests/contract/test_pinning_distribution.py
+.specify/shared/definitions/pinning-definitions.md -> tests/contract/test_pinning_owner_page.py
+.specify/shared/definitions/pinning-definitions.md -> tests/integration/test_pinning_fresh_init.py
+.specify/shared/definitions/prompt-adherence-definitions.md -> tests/contract/test_pinning_distribution.py
+.specify/shared/definitions/prompt-adherence-definitions.md -> tests/contract/test_prompt_adherence_owner.py
+.specify/shared/definitions/prompt-adherence-definitions.md -> tests/integration/test_prompt_adherence_init.py
+.specify/shared/guidelines/pinning-guidelines.md -> tests/contract/test_pinning_distribution.py
+.specify/shared/guidelines/pinning-guidelines.md -> tests/integration/test_pinning_fresh_init.py
+.specify/shared/patterns/pinning-pattern.md -> tests/contract/test_pinning_distribution.py
+.specify/shared/patterns/pinning-pattern.md -> tests/integration/test_pinning_fresh_init.py
+.specify/skills/create-skills/SKILL.md -> tests/contract/test_pinning_distribution.py
+.specify/skills/improve-skills/references/constraint-placement.md -> tests/contract/test_pinning_distribution.py
+.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt -> tests/integration/test_acceptance_smoke.py
+.specify/templates/instructions-template.md -> tests/contract/test_glossary_mechanism.py
+.specify/templates/instructions-template.md -> tests/contract/test_pinning_distribution.py
+.specify/templates/instructions-template.md -> tests/integration/test_decision_governance_migrate_dryrun.py
+.specify/trigger/index.json -> tests/integration/test_trigger_telemetry.py
+templates/commands/instructions.md -> tests/contract/test_expression_compatibility.py
+templates/commands/instructions.md -> tests/contract/test_pinning_distribution.py
+templates/commands/skills.md -> tests/contract/test_coaching_wiring_contract.py
+templates/commands/skills.md -> tests/contract/test_delegation_classes.py
+templates/commands/skills.md -> tests/contract/test_expression_compatibility.py
+templates/commands/skills.md -> tests/contract/test_pinning_distribution.py
+templates/commands/skills.md -> tests/contract/test_portable_skill_creation.py
+templates/commands/skills.md -> tests/contract/test_skill_reference_command_surface.py
+templates/commands/skills.md -> tests/contract/test_skill_reference_matrix.py
+templates/instructions-template.md -> tests/contract/test_ask_record_repeat.py
+templates/instructions-template.md -> tests/contract/test_bilingual_expression.py
+templates/instructions-template.md -> tests/contract/test_closed_set_claims.py
+templates/instructions-template.md -> tests/contract/test_context_management_owner.py
+templates/instructions-template.md -> tests/contract/test_decision_governance_contracts.py
+templates/instructions-template.md -> tests/contract/test_directory_governance.py
+templates/instructions-template.md -> tests/contract/test_dogfooding_practice.py
+templates/instructions-template.md -> tests/contract/test_fast_fail_discipline.py
+templates/instructions-template.md -> tests/contract/test_glossary_mechanism.py
+templates/instructions-template.md -> tests/contract/test_instructions_budget_superagent_section.py
+templates/instructions-template.md -> tests/contract/test_instructions_section_propagation.py
+templates/instructions-template.md -> tests/contract/test_knowledge_promotion.py
+templates/instructions-template.md -> tests/contract/test_line_registration_wiring.py
+templates/instructions-template.md -> tests/contract/test_pinning_distribution.py
+templates/instructions-template.md -> tests/contract/test_problem_solving_naming.py
+templates/instructions-template.md -> tests/contract/test_reanchoring_contract.py
+templates/instructions-template.md -> tests/contract/test_review_p1_review_loop.py
+templates/instructions-template.md -> tests/contract/test_run_determination_passive_wiring.py
+templates/instructions-template.md -> tests/contract/test_script_interface_contract.py
+templates/instructions-template.md -> tests/contract/test_superagent_zero_mechanism.py
+templates/instructions-template.md -> tests/contract/test_temp_directory_discipline.py
+templates/instructions-template.md -> tests/contract/test_tools_inventory_ownership.py
+templates/instructions-template.md -> tests/contract/test_user_facing_comprehension_section.py
+templates/instructions-template.md -> tests/contract/test_user_facing_output.py
+templates/instructions-template.md -> tests/contract/test_validate_tasks_parallel_safety.py
+templates/instructions-template.md -> tests/integration/test_decision_governance_migrate_dryrun.py
+### (b) delivery-surface contract tests (feature short name / driver surface paths)
+docs/reference/skills/sdd-loop-driver.md -> tests/contract/test_loop_state_contract.py
+docs/reference/skills/sdd-loop-driver.md -> tests/contract/test_sdd_loop_driver_skill.py
+docs/reference/skills/sdd-loop-driver.md -> tests/contract/test_sdd_loop_driver_wrapup_accounting.py
+pinning-methodology -> tests/contract/test_pinning_distribution.py
+pinning-methodology -> tests/contract/test_pinning_owner_page.py
+skills/external/sdd-loop-driver -> tests/contract/test_acceptance_premises.py
+skills/external/sdd-loop-driver -> tests/contract/test_acceptance_state_machine.py
+skills/external/sdd-loop-driver -> tests/contract/test_binding_model.py
+skills/external/sdd-loop-driver -> tests/contract/test_checkpoint_protocol.py
+skills/external/sdd-loop-driver -> tests/contract/test_client_guard_sweep.py
+skills/external/sdd-loop-driver -> tests/contract/test_concurrency_disposal.py
+skills/external/sdd-loop-driver -> tests/contract/test_concurrency_high_order.py
+skills/external/sdd-loop-driver -> tests/contract/test_criterion_vocabulary_scan.py
+skills/external/sdd-loop-driver -> tests/contract/test_decision_governance_contracts.py
+skills/external/sdd-loop-driver -> tests/contract/test_declaration_facts.py
+skills/external/sdd-loop-driver -> tests/contract/test_directory_governance.py
+skills/external/sdd-loop-driver -> tests/contract/test_expression_compatibility.py
+skills/external/sdd-loop-driver -> tests/contract/test_harness_triple_structure.py
+skills/external/sdd-loop-driver -> tests/contract/test_help_body_preservation.py
+skills/external/sdd-loop-driver -> tests/contract/test_line_registration_wiring.py
+skills/external/sdd-loop-driver -> tests/contract/test_line_state_blocked.py
+skills/external/sdd-loop-driver -> tests/contract/test_loop_state_contract.py
+skills/external/sdd-loop-driver -> tests/contract/test_non_regression_064.py
+skills/external/sdd-loop-driver -> tests/contract/test_non_regression_070.py
+skills/external/sdd-loop-driver -> tests/contract/test_no_spec_local_writes.py
+skills/external/sdd-loop-driver -> tests/contract/test_sdd_carrier_contract.py
+skills/external/sdd-loop-driver -> tests/contract/test_sdd_diffusion.py
+skills/external/sdd-loop-driver -> tests/contract/test_sdd_loop_driver_efficiency.py
+skills/external/sdd-loop-driver -> tests/contract/test_sdd_loop_driver_skill.py
+skills/external/sdd-loop-driver -> tests/contract/test_sdd_observer_lifecycle.py
+skills/external/sdd-loop-driver -> tests/contract/test_settlement_preservation.py
+skills/external/sdd-loop-driver -> tests/contract/test_shipped_surface_client_neutrality.py
+skills/external/sdd-loop-driver -> tests/contract/test_superagent_zero_mechanism.py
+skills/external/sdd-loop-driver -> tests/contract/test_validation_carrier_contract.py
+skills/external/sdd-loop-driver -> tests/integration/test_expression_line_pilot.py
+skills/external/sdd-loop-driver -> tests/integration/test_sdd_loop_efficiency_runner.py
+skills/external/sdd-loop-driver -> tests/integration/test_temp_team_worktree_queue.py
+skills/external/sdd-loop-driver -> tests/unit/test_admission_check.py
+skills/external/sdd-loop-driver -> tests/unit/test_audit_plan_changes.py
+skills/external/sdd-loop-driver -> tests/unit/test_audit_test_budget.py
+skills/external/sdd-loop-driver -> tests/unit/test_derive_live_log.py
+skills/external/sdd-loop-driver -> tests/unit/test_isomorphism_checker.py
+skills/external/sdd-loop-driver -> tests/unit/test_status_digest_unit.py
+skills/external/sdd-loop-driver -> tests/unit/test_wp_gate_085.py
+### (c) test-root / fixture changes
+tests/contract/test_fast_fail_discipline.py -> tests/contract/test_fast_fail_discipline.py (itself)
+tests/contract/test_pinning_distribution.py -> tests/contract/test_pinning_distribution.py (itself)
+tests/contract/test_pinning_owner_page.py -> tests/contract/test_pinning_owner_page.py (itself)
+tests/integration/test_pinning_fresh_init.py -> tests/integration/test_pinning_fresh_init.py (itself)
+
+### selected set (sorted, unique)
+tests/contract/test_acceptance_premises.py
+tests/contract/test_acceptance_state_machine.py
+tests/contract/test_agents_run_scope_contract.py
+tests/contract/test_anchor_layout_migrate.py
+tests/contract/test_ask_record_repeat.py
+tests/contract/test_bilingual_expression.py
+tests/contract/test_binding_model.py
+tests/contract/test_checkpoint_protocol.py
+tests/contract/test_client_guard_sweep.py
+tests/contract/test_closed_set_claims.py
+tests/contract/test_closure_acceptance_check.py
+tests/contract/test_coaching_wiring_contract.py
+tests/contract/test_concurrency_disposal.py
+tests/contract/test_concurrency_high_order.py
+tests/contract/test_context_management_owner.py
+tests/contract/test_criterion_vocabulary_scan.py
+tests/contract/test_decision_governance_contracts.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_delegation_classes.py
+tests/contract/test_directory_governance.py
+tests/contract/test_docs_command_template.py
+tests/contract/test_docs_target_structure_declaration.py
+tests/contract/test_dogfooding_practice.py
+tests/contract/test_expression_compatibility.py
+tests/contract/test_fast_fail_discipline.py
+tests/contract/test_framework_map_archive_row.py
+tests/contract/test_glossary_mechanism.py
+tests/contract/test_harness_triple_structure.py
+tests/contract/test_help_body_preservation.py
+tests/contract/test_improve_team_presence.py
+tests/contract/test_instructions_budget_superagent_section.py
+tests/contract/test_instructions_section_propagation.py
+tests/contract/test_knowledge_promotion.py
+tests/contract/test_line_registration_wiring.py
+tests/contract/test_line_state_blocked.py
+tests/contract/test_live_semantic_residue.py
+tests/contract/test_loop_state_contract.py
+tests/contract/test_mechanism_policy_ownership.py
+tests/contract/test_mechanism_policy_skill_wiring.py
+tests/contract/test_no_organize_agents_refs.py
+tests/contract/test_no_retired_draw_skill_refs.py
+tests/contract/test_no_spec_local_writes.py
+tests/contract/test_non_disposable_check.py
+tests/contract/test_non_disposable_contract.py
+tests/contract/test_non_disposable_seam.py
+tests/contract/test_non_regression_064.py
+tests/contract/test_non_regression_070.py
+tests/contract/test_pinning_distribution.py
+tests/contract/test_pinning_owner_page.py
+tests/contract/test_portable_skill_creation.py
+tests/contract/test_problem_solving_naming.py
+tests/contract/test_prompt_adherence_declarations.py
+tests/contract/test_prompt_adherence_owner.py
+tests/contract/test_reanchoring_contract.py
+tests/contract/test_registry_completeness.py
+tests/contract/test_review_p1_review_loop.py
+tests/contract/test_run_determination_passive_wiring.py
+tests/contract/test_script_interface_contract.py
+tests/contract/test_sdd_carrier_contract.py
+tests/contract/test_sdd_diffusion.py
+tests/contract/test_sdd_loop_driver_efficiency.py
+tests/contract/test_sdd_loop_driver_skill.py
+tests/contract/test_sdd_loop_driver_wrapup_accounting.py
+tests/contract/test_sdd_observer_lifecycle.py
+tests/contract/test_seal_archive_plan.py
+tests/contract/test_seal_boundaries.py
+tests/contract/test_seal_seal.py
+tests/contract/test_settlement_preservation.py
+tests/contract/test_shipped_surface_client_neutrality.py
+tests/contract/test_skill_reference_command_surface.py
+tests/contract/test_skill_reference_consumers.py
+tests/contract/test_skill_reference_matrix.py
+tests/contract/test_specify_gitignore_template.py
+tests/contract/test_store_layout_live_refs.py
+tests/contract/test_summarize_project_prompt_assets.py
+tests/contract/test_superagent_zero_mechanism.py
+tests/contract/test_temp_directory_discipline.py
+tests/contract/test_test_entry_guard.py
+tests/contract/test_tools_inventory_ownership.py
+tests/contract/test_user_facing_comprehension_section.py
+tests/contract/test_user_facing_output.py
+tests/contract/test_validate_tasks_parallel_safety.py
+tests/contract/test_validation_carrier_contract.py
+tests/integration/test_acceptance_smoke.py
+tests/integration/test_ai_tools_instruction_preservation.py
+tests/integration/test_ai_tools_validation_summary.py
+tests/integration/test_context_management_init.py
+tests/integration/test_decision_governance_migrate_dryrun.py
+tests/integration/test_expression_line_pilot.py
+tests/integration/test_feedback_exec_quant_channel.py
+tests/integration/test_migrate_us2_safety.py
+tests/integration/test_pinning_fresh_init.py
+tests/integration/test_prompt_adherence_init.py
+tests/integration/test_sdd_loop_efficiency_runner.py
+tests/integration/test_seal_archive_round.py
+tests/integration/test_temp_team_worktree_queue.py
+tests/integration/test_trigger_telemetry.py
+tests/unit/test_admission_check.py
+tests/unit/test_audit_plan_changes.py
+tests/unit/test_audit_test_budget.py
+tests/unit/test_claude_ignore_policy.py
+tests/unit/test_core_workspace_asset_preservation.py
+tests/unit/test_decision_batch_engine.py
+tests/unit/test_derive_live_log.py
+tests/unit/test_initialization_result_summary.py
+tests/unit/test_isomorphism_checker.py
+tests/unit/test_migrate_planner.py
+tests/unit/test_renumber_engine.py
+tests/unit/test_seal_archive_classify.py
+tests/unit/test_seal_archive_schema.py
+tests/unit/test_status_digest_unit.py
+tests/unit/test_wp_gate_085.py
+
+## conclusion
+  Selection is non-empty (the fixed base spans the full feature delivery, so the delivered executable
+  surface is selected per (b)/(c)); the stage MUST run exactly this set through the single entry and
+  record the E3 row as status=executed-pytest. No other set; no --full slot consumed.

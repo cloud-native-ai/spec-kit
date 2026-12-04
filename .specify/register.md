@@ -294,3 +294,5 @@
 | REC-120-01 | GATE-4 以 closure checker 命令为可执行检查；implement Pre-Status-Flip 步把 checker 的 JSON payload 落证据，缺 payload 禁止状态翻转与 IMPLEMENT-DONE（清偿 open REC-113-01 / REC-114-01） | `.specify/specs/120-pinning-methodology/review.md` § 5.2（源 F1, F2） | open |
 | REC-120-02 | verification.md 的 SC/RS 键块由确定性 seed 步从 requirements 机械生成后再填值（人读表为派生视图），杜绝自创格式；同批补 `RS-NNN_joint_acceptance=` 行（清偿 open REC-113-03 / REC-113-04） | `.specify/specs/120-pinning-methodology/review.md` § 5.3（源 F2, F3） | open |
 | REC-120-03 | checklist 标题的特性名从 registry/detail 派生并与绑定特性记录一致，不手写别名 | `.specify/specs/120-pinning-methodology/review.md` § 5.4（源 F5） | open |
+| REC-120-04 | test-budget 审计读取实际落盘的 stage-status 约定：`load_evidence` 接受 `<stage>.jsonl` 与 `<stage>-stage-status.jsonl` 两种命名（或按行内 `stage` 解析），`stage_status_complete` 接受实际发出的运行状态词（`ran` / `executed-pytest`），并加双形态单测（与 open REC-071-04 同族、不重复） | `.specify/specs/120-pinning-methodology/review2.md` § 5.3（源 F6） | open |
+| REC-120-05 | review 派发强制选择器转录：E3 证据须携带 `targeted-set-v1` 的 stage_base 命令行与输出（或哈希），非程序输出的 `selection_basis` 判为不合格行（与 open REC-084-12 相邻、不重复） | `.specify/specs/120-pinning-methodology/review2.md` § 5.2（源 F7） | open |
