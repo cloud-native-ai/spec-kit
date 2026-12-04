@@ -84,7 +84,7 @@ Measured at plan time: `surfaces=94 commands=33 skills=61 external=51 internal=4
 | Module | Covers |
 |---|---|
 | `tests/contract/test_pinning_owner_page.py` | owner-page self-declaration over FR-001 / SC-001's eleven-face roster, the closed sets of FR-020（members owned by the owner page / C-12 / C-14 / C-06 / C-20; not re-enumerated here）, emphasis + observability + boundaries presence, measurement-unit scan（unit owned by C-08; three closed-set tables only — the bilingual concept line is not counted）with mutation legs |
-| `tests/contract/test_pinning_distribution.py` | ambient section both sides, four wiring pointers, pointer resolver with dead-pointer inverse sample, 109 containment, per-file mirror parity, command-copy check, container audit |
+| `tests/contract/test_pinning_distribution.py` | ambient section both sides, four wiring pointers, pointer resolver with dead-pointer inverse sample, framework-map three rows + the no-mirror registrations（C-33 / SC-004(d)）, 109 containment, per-file mirror parity, command-copy check, container audit |
 | `tests/integration/test_pinning_fresh_init.py` | fresh `copy_local_templates` install carries the three docs byte-identically; generator run produces the live ambient section — precedent `tests/integration/test_context_management_init.py` (`run_generate_instructions` from `tests/script_api.py`) |
 
 All mutation drills copy the real file into `tmp_path` and delete/replace one face; the restored copy must pass. The only guard-literal updates outside these modules are the two section-count pins (R-05).

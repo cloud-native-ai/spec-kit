@@ -112,7 +112,7 @@ No member of FR-019's closed member set is added（the enumeration is owned by F
 
 ```text
 Placement (E-1) n ──── 1 PinnedRule (E-2)        [one placement carries one rule's statement]
-Placement (E-1) n ──── 1 LayerToken (E-3)
+Placement (E-1) n ──── 0..1 LayerToken (E-3)   [an executable-pin carries the `-` sentinel, no layer token]
 Placement (E-1) n ──── 1 PinForm (E-4)
 Placement(emphasis_role = owner-statement) = the rule's definition site (E-2), never a pin
 Placement(emphasis_role ∈ {ambient-summary, decision-point-restatement, none}) = a Pin
