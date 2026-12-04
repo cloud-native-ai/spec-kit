@@ -296,3 +296,7 @@
 | REC-120-03 | checklist 标题的特性名从 registry/detail 派生并与绑定特性记录一致，不手写别名 | `.specify/specs/120-pinning-methodology/review.md` § 5.4（源 F5） | open |
 | REC-120-04 | test-budget 审计读取实际落盘的 stage-status 约定：`load_evidence` 接受 `<stage>.jsonl` 与 `<stage>-stage-status.jsonl` 两种命名（或按行内 `stage` 解析），`stage_status_complete` 接受实际发出的运行状态词（`ran` / `executed-pytest`），并加双形态单测（与 open REC-071-04 同族、不重复） | `.specify/specs/120-pinning-methodology/review2.md` § 5.3（源 F6） | open |
 | REC-120-05 | review 派发强制选择器转录：E3 证据须携带 `targeted-set-v1` 的 stage_base 命令行与输出（或哈希），非程序输出的 `selection_basis` 判为不合格行（与 open REC-084-12 相邻、不重复） | `.specify/specs/120-pinning-methodology/review2.md` § 5.2（源 F7） | open |
+| REC-121-01 | 门禁逼出的附带维护成为计划内任务类：plan 触达编译面或接近 L1 预算的技能时，任务图必须携带一行维护任务（点名将移动的守卫字节钉与预算裁定），implement 在专设披露位记录该批编辑 | `.specify/specs/121-stateful-skills/review.md` § 5.2（源 F1, F5） | open |
+| REC-121-02 | E2 基线在执行的同一工作树内捕获；执行拓扑与捕获拓扑不同时，将拓扑相关测试名作为预分类排除清单钉在基线旁 | `.specify/specs/121-stateful-skills/review.md` § 5.3（源 F2） | open |
+| REC-121-03 | 派发简报的产物与条款计数从 spec 目录机械派生，不手写；与树不符的计数即生成缺陷 | `.specify/specs/121-stateful-skills/review.md` § 5.4（源 F3） | open |
+| REC-121-04 | 残差失败读数一次一条并带运行身份；永久记录只承载最终 E3 读数 | `.specify/specs/121-stateful-skills/review.md` § 5.4（源 F4） | open |
