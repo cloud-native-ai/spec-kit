@@ -1,0 +1,69 @@
+# T031 surfaces verification @ 2026-12-04T12:52:56Z
+# test runner exceptions: 16 declared serial test(s)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_stateful_skill_surfaces.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [0 items]
+
+
+============================ no tests ran in 6.42s =============================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/agent/tmp/spec-kit/121-stateful-skills
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 16 items
+
+tests/contract/test_stateful_skill_surfaces.py ..F.......F.....          [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_roster_non_members_and_reasons ______________________
+
+    def test_roster_non_members_and_reasons():
+        owner = _read(OWNER)
+        roster = _section(owner, "## Perceived Flow Roster (Closed)")
+        assert "coaching-skills" in roster and "不编辑技能定义" in roster
+        assert "命令面" in roster and "不承载技能执行提示" in roster
+        # the non-members must not be required to carry the duty
+        coaching = ROOT / "skills" / "external" / "coaching-skills" / "SKILL.md"
+>       assert "stateful-skill-definitions.md" not in _read(coaching), (
+            "coaching-skills must not be pressed into the roster duty")
+E       AssertionError: coaching-skills must not be pressed into the roster duty
+E       assert 'stateful-sk...finitions.md' not in '---\nname: ...ution End"\n'
+E         
+E         'stateful-skill-definitions.md' is contained here:
+E           finitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"
+E         ?           +++++++++++++++++++++++++++++
+
+tests/contract/test_stateful_skill_surfaces.py:235: AssertionError
+____________________ test_second_definition_planted_inverse ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26275/test_second_definition_planted0')
+
+    def test_second_definition_planted_inverse(tmp_path: Path):
+        notice = _load_sibling("test_stateful_skill_notice")
+        strings = notice.shared_strings()
+        scan_root = tmp_path / "scan"
+        (scan_root / "shared").mkdir(parents=True)
+        assert definition_occurrences(scan_root, strings["STR-002"]) == []
+        planted = scan_root / "shared" / "planted.md"
+        planted.write_text("# planted\n\n- `learned-knowledge` — written at: § X\n", encoding="utf-8")
+>       assert definition_occurrences(scan_root, strings["STR-002"]), (
+            "the planted anchored copy was not detected")
+E       AssertionError: the planted anchored copy was not detected
+E       assert []
+E        +  where [] = definition_occurrences(PosixPath('/tmp/pytest-of-agent/pytest-26275/test_second_definition_planted0/scan'), 'STATE-SYNC: 当前技能有状态修改，需要进行同步')
+
+tests/contract/test_stateful_skill_surfaces.py:383: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_roster_non_members_and_reasons
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_second_definition_planted_inverse
+========================= 2 failed, 14 passed in 0.75s =========================
+us4_surfaces_rc=1

@@ -1,0 +1,15 @@
+# T031 scanner comparison (final) @ 2026-12-04T13:52:18Z
+# T031 scanner comparison — per-scanner comparison units vs the frozen baseline
+# baseline: .specify/specs/121-stateful-skills/test-evidence/scanner-baseline.txt
+- gates: baseline_units=30 fresh_units=30 removed=0 added=0
+- surface: baseline_units=0 fresh_units=0 removed=0 added=0
+- script: baseline_units=9 fresh_units=9 removed=0 added=0
+
+PASS — difference set empty for all three scanners
+compare_rc=0
+
+# post reading provenance
+- gates: run on the post snapshot 2026-12-04T13:20Z (30 units; identical to baseline)
+- surface: run on the post snapshot 2026-12-04T13:20Z (0 findings)
+- script: run on the committed post snapshot at HEAD f27ba63ed (started 13:28:23Z, elapsed 1428s, snapshot_escape=0); candidates=1267 applicable=637 exempt=1239 violations=3 — the +5 candidates are the feature's tracked pytest modules (exempt); the 9 comparison units reproduce the baseline set exactly
+# note: the snapshot predates the T032 test-side maintenance edits (pin/budget/set-comparison refreshes); those files are pytest modules outside the scanner's applicable set, so the comparison units are unaffected
