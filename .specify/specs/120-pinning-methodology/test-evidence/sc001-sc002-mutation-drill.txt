@@ -1,0 +1,74 @@
+# SC-001 / SC-002 mutation drill — owner page faces (T013)
+# at: 2026-12-04T02:33:12Z
+# discipline: exact reverse substitution; restoration proof = anchor literal count back to 1 AND `git diff` exit 0 (empty) — never a cp exit code
+# runner: bash scripts/bash/run-tests.sh (SPECKIT_PYTHON=/usr/local/bin/python3)
+
+## Case — object/definition sentence (red: mutation; green: restored)
+# baseline command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_object_and_definition_present -q --tb=line
+# baseline exit: 0 (expected 0)
+# mutated command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_object_and_definition_present -q --tb=line
+# mutated exit: 1 (expected non-zero = RED)
+# out: 1 failed in 6.53s
+# out: # test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k test_object_and_definition_present -q --tb=line
+# out: # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+# restored anchor count: 1 (expected 1); git diff exit: 0 (0 = empty)
+# re-run after restore exit: 0 (expected 0 = GREEN)
+
+## Case — layer-token table row (red: mutation; green: restored)
+# baseline command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_layer_tokens_closed_set -q --tb=line
+# baseline exit: 0 (expected 0)
+# mutated command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_layer_tokens_closed_set -q --tb=line
+# mutated exit: 1 (expected non-zero = RED)
+# out: 1 failed in 6.23s
+# out: # test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k test_layer_tokens_closed_set -q --tb=line
+# out: # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+# restored anchor count: 1 (expected 1); git diff exit: 0 (0 = empty)
+# re-run after restore exit: 0 (expected 0 = GREEN)
+
+## Case — pin-form admission criterion (emptied cell) (red: mutation; green: restored)
+# baseline command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_pin_forms_closed_set -q --tb=line
+# baseline exit: 0 (expected 0)
+# mutated command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_pin_forms_closed_set -q --tb=line
+# mutated exit: 1 (expected non-zero = RED)
+# out: 1 failed in 7.04s
+# out: # test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k test_pin_forms_closed_set -q --tb=line
+# out: # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+# restored anchor count: 1 (expected 1); git diff exit: 0 (0 = empty)
+# re-run after restore exit: 0 (expected 0 = GREEN)
+
+## Case — anti-pattern entry (red: mutation; green: restored)
+# baseline command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_anti_pattern_closed_list -q --tb=line
+# baseline exit: 0 (expected 0)
+# mutated command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_anti_pattern_closed_list -q --tb=line
+# mutated exit: 1 (expected non-zero = RED)
+# out: 1 failed in 6.27s
+# out: # test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k test_anti_pattern_closed_list -q --tb=line
+# out: # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+# restored anchor count: 1 (expected 1); git diff exit: 0 (0 = empty)
+# re-run after restore exit: 0 (expected 0 = GREEN)
+
+## Case — observability composition (red: mutation; green: restored)
+# baseline command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_observability_composition -q --tb=line
+# baseline exit: 0 (expected 0)
+# mutated command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_observability_composition -q --tb=line
+# mutated exit: 1 (expected non-zero = RED)
+# out: 1 failed in 6.27s
+# out: # test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k test_observability_composition -q --tb=line
+# out: # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+# restored anchor count: 1 (expected 1); git diff exit: 0 (0 = empty)
+# re-run after restore exit: 0 (expected 0 = GREEN)
+
+# pattern-membership leg: deferred to T019 (its consumer test needs the pattern file, authored at T017); the leg lands in this same file there.
+
+## Case — pattern-set membership declaration (red: mutation; green: restored)
+# at: 2026-12-04T02:36:47Z (appended at T019: the consumer test needs the pattern file, authored at T017)
+# selection: test_pattern_set_five_patterns
+# baseline command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_pattern_set_five_patterns -q --tb=line
+# baseline exit: 0 (expected 0)
+# mutated command: bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k test_pattern_set_five_patterns -q --tb=line
+# mutated exit: 1 (expected non-zero = RED)
+# out: 1 failed in 6.18s
+# out: # test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k test_pattern_set_five_patterns -q --tb=line
+# out: # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+# restored anchor count: 1 (expected 1); git diff exit: 0 (0 = empty)
+# re-run after restore exit: 0 (expected 0 = GREEN)
