@@ -3,7 +3,7 @@
 **Feature ID**: 120
 **Name**: Pinning Methodology（钉住方法论）
 **Description**: 把「钉住（Pinning）」从散落于既有 skill 实践中的隐性做法显性化为正规、可判定的方法论（definitions → guidelines → patterns 三层成文），并与 Feature 109 的提示遵从度评价以边界互引统一：本特性定义「怎么钉」，109 定义「怎么评价」；经既有分发面（技能创作 / 改进面、instructions 常驻节、命令模板、框架地图、镜像与 init）落地，零新增机制（「零新增机制」的成员集归 FR-019）。
-**Status**: Implemented
+**Status**: Ready for Review
 **Created**: 2026-12-02
 **Last Updated**: 2026-12-04
 
@@ -99,3 +99,4 @@ Binding adjudication (recorded in `requirements.md` § Assumptions & Decisions A
 | 2026-12-04 | implement | Implemented | 35/35 tasks closed; three guard modules red-first (73/81 red → green), smoke 81 passed rc 0; SC-001…SC-004 final `pass` with the smoke record, SC-005…SC-008 supporting `pass`; mirrors/copies parity, container audit delta 0, 109 containment exactly one line, touched guards zero new failures; quickstart S-1…S-8 executed; `Planned → Implemented` |
 | 2026-12-04 | repair8 | Implemented | review 修复回环 1 — F3 `verification.md` canonical 载体（8 条 `SC-NNN_status=pass` + value/note、三 smoke 键、RS-004/005 joint acceptance）→ closure checker `accept`（冻结 `test-evidence/closure-acceptance.txt`）；F4 由 checker accept 关闭（状态保持 `Implemented`）；F2 GATE-4 载体子句 + checker 命令（validate-tasks 重跑 0 error / 3 既有 WARN）；F5 checklist 标题规范名；F1 流程偏差记录（根因 GATE-4 载体缺失；纠正已执行；机制建议 REC-120-01/02）；E3 targeted-set-v1 定向行 |
 | 2026-12-04 | review2 | Implemented | 复审轮（`2fff18337`…`955d3fbbc`，120 files）— F1–F5 全部 `fixed`（证据位点见 `review2.md` § 3.1）；四段 `pass` + ARC `accept`/`agree`（final_path pass=4 · unknown=0）；`Implemented → Ready for Review` permitted（状态保持，由流程推进）；新发现 F6/P1（audit-test-budget 读不到本线 E3 约定）与 F7/P2（round-1 E3 手选 11 路径 vs 机械 112），REC-120-04/05 登记；E3 targeted-set-v1 112 文件 39 failed 全在 E2 基线内（零新增）；报告 `review2.md`；不 push |
+| 2026-12-04 | review2 → driver | Ready for Review | review2 permitted `Implemented → Ready for Review`（四段 pass + ARC accept，checker final_path 4/4）；driver 落双载状态：registry 行与本文档 Status = `Ready for Review`；记录 `review2.md` + `0cc813d0f` 收据；未 push |
