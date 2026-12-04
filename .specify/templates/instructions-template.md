@@ -66,6 +66,10 @@ Every fact — meaning, rule, threshold, enumeration, configuration value, count
 
 Owner-selection order, duplicate conditions, counts/enumerations rules and the disagreement procedure: `.specify/shared/guidelines/one-source-of-truth.md`.
 
+## Pinning (钉住)
+
+Rules survive the progressive disclosure chain only when placed deliberately: a pin decides at which moments a rule's text is disclosed and which carrying copy wins, and emphasis is a problem-time restatement of the concrete contract sentence — never content duplication. Full methodology: `.specify/shared/definitions/pinning-definitions.md`; authoring guidance: `.specify/shared/guidelines/pinning-guidelines.md`; reusable placement patterns A–E: `.specify/shared/patterns/pinning-pattern.md`.
+
 ## Closed-Set Claims (封闭清单声明)
 
 A requirement, success criterion, DoD item or verification task that asserts a machine-produced surface "changes only within …" or that anything "unaffected" stays identical is a **containment claim**, and MUST be decidable. Full discipline — claim taxonomy, required elements, void conditions, repair procedure: `.specify/shared/guidelines/closed-set-claims.md` (do NOT copy its rules; reference the file).

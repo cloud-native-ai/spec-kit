@@ -1,0 +1,21 @@
+# Registry guards — targeted set (plan stage)
+# date: 2026-12-02T11:44Z  stage base: 5c553c575
+# why: this stage edited the two feature-registry carriers (.specify/features.md and
+#      .specify/features/120-pinning-methodology.md: 120 Draft → Planned). targeted-set-v1
+#      selects no test for a docs-only change set, so this is an auxiliary targeted
+#      selection: exactly the two guards that assert those carriers, matching the
+#      clarify stage's same-suite reading.
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_spec_feature_binding_integrity.py tests/contract/test_registry_completeness.py -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_spec_feature_binding_integrity.py tests/contract/test_registry_completeness.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+......                                                                   [100%]
+6 passed in 6.28s
+
+exit: 0
+baseline (clarify, same suites, same interpreter): 6 passed in 6.28s
+  source: .specify/specs/120-pinning-methodology/test-evidence/clarify-registry-guards.txt
+new_failures: []

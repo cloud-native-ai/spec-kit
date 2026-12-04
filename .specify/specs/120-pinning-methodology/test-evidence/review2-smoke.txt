@@ -1,0 +1,11 @@
+# review2 smoke re-run — 2026-12-04T03:27:39Z — HEAD 955d3fbbc7faa497a9cb3054b3177b8ebd812f26
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed in 13.25s
+# exit=0 elapsed=15s

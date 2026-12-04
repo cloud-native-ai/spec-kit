@@ -1,0 +1,11 @@
+# T019 US3 verification — pattern legs
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "pattern and not anti_pattern" -q
+# at: 2026-12-04T02:36:28Z
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k pattern and not anti_pattern -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.....                                                                    [100%]
+5 passed in 6.21s
+# rc=0

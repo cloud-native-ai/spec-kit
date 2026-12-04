@@ -1,0 +1,185 @@
+---
+id: "20261203T090535Z-run-determination-speckit-analyze-r20261202t111000z-120a-ana"
+scope: "session"
+source: "/speckit.analyze"
+feature: "120-pinning-methodology"
+tags: ["run-determination", "r20261202t111000z-120a-analyze5"]
+title: "run-determination /speckit.analyze r20261202T111000Z-120a-analyze5"
+created: "2026-12-03T09:05:35Z"
+summary: "/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluated elapsed=regressed artifact=not_evaluated satisfaction=accepted"
+---
+
+/speckit.analyze run=r20261202T111000Z-120a-analyze5 token=not_evaluated elapsed=regressed artifact=not_evaluated satisfaction=accepted
+
+```json
+{
+  "kind": "speckit.run-determination",
+  "schema_version": 1,
+  "unit_id": "/speckit.analyze",
+  "unit_type": "command",
+  "run_id": "r20261202T111000Z-120a-analyze5",
+  "feature": "120-pinning-methodology",
+  "feature_id": "120",
+  "determined_at": "2026-12-03T09:05:35Z",
+  "settled_at": "2026-12-03T11:42:26Z",
+  "complexity": "complex",
+  "qualification": "qualified",
+  "axes": {
+    "token_consumption": {
+      "verdict": "not_evaluated",
+      "reason": "source_unavailable",
+      "signal": {
+        "key": "token_consumption",
+        "direction": "reduce"
+      },
+      "measurement": {
+        "source": "unavailable",
+        "input_tokens": null,
+        "output_tokens": null,
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null,
+        "total_tokens": null,
+        "proxy_lines": null,
+        "proxy_bytes": null,
+        "note": "not_evaluated/source_unavailable"
+      },
+      "baseline": null,
+      "evidence_refs": []
+    },
+    "elapsed": {
+      "verdict": "regressed",
+      "reason": null,
+      "signal": {
+        "key": "elapsed",
+        "direction": "reduce"
+      },
+      "measurement": {
+        "source": "caller_declared_ms",
+        "ms": 1302812,
+        "note": "measured from stage_started_at 2026-12-03T08:43:49Z to wrap-up invocation"
+      },
+      "baseline": {
+        "run_id": "r20261202T111000Z-120a",
+        "source": "caller_declared_ms",
+        "value": 1149000
+      },
+      "evidence_refs": []
+    },
+    "artifact_correctness": {
+      "verdict": "not_evaluated",
+      "reason": "no_declared_checks",
+      "signal": {
+        "key": "artifact_correctness",
+        "direction": "improve"
+      },
+      "declared_checks": null,
+      "collected": null,
+      "failed_set_diff": {
+        "status": "not_evaluated",
+        "added": [],
+        "added_count": null,
+        "truncated": false
+      },
+      "green_evidence": {
+        "status": "not_evaluated",
+        "uncovered": []
+      },
+      "evidence_refs": []
+    },
+    "satisfaction": {
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
+      "unresolved_red": {
+        "present": "unknown",
+        "source": "undeclared"
+      },
+      "adjacent": false,
+      "signal": {
+        "key": "satisfaction",
+        "direction": "improve"
+      }
+    }
+  },
+  "provenance": {
+    "engine": "scripts/python/run-determination.py",
+    "declared_by_caller": [
+      "complexity",
+      "user_turn_class",
+      "unresolved_red",
+      "qualification",
+      "elapsed_ms",
+      "feature"
+    ],
+    "lanes_read": {
+      "session": "available",
+      "user_input": "in_context",
+      "evidence": "unavailable"
+    },
+    "evidence_digests": [],
+    "honesty_boundary": [
+      "the unresolved-red state is declared by the caller, never derived (§ 5.4)",
+      "a wrap-up that never called determine leaves no trace: absence of a record is not evidence of a clean run (§ 4)"
+    ],
+    "red_state_input": "caller-declaration"
+  },
+  "change_point": {
+    "id": "cp-r20261202T111000Z-120a-analyze5",
+    "clean": false,
+    "findings": [
+      {
+        "axis": "token_consumption",
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+        "signal": {
+          "key": "token_consumption",
+          "direction": "reduce"
+        },
+        "evidence_refs": [],
+        "status": "observed"
+      },
+      {
+        "axis": "elapsed",
+        "verdict": "regressed",
+        "reason": null,
+        "observation": "elapsed regressed via source=caller_declared_ms: current=1302812 baseline=1149000",
+        "signal": {
+          "key": "elapsed",
+          "direction": "reduce"
+        },
+        "evidence_refs": [],
+        "status": "observed"
+      },
+      {
+        "axis": "artifact_correctness",
+        "verdict": "not_evaluated",
+        "reason": "no_declared_checks",
+        "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+        "signal": {
+          "key": "artifact_correctness",
+          "direction": "improve"
+        },
+        "evidence_refs": [],
+        "status": "observed"
+      }
+    ]
+  },
+  "passive_trigger": {
+    "trigger_feedback": false,
+    "composes_with_should_prompt": true,
+    "out_of_scope": [
+      {
+        "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+        "parked_via": "none",
+        "ref": null
+      },
+      {
+        "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+        "parked_via": "none",
+        "ref": null
+      }
+    ]
+  }
+}
+```

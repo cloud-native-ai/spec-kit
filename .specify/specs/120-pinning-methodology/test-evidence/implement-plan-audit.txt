@@ -1,0 +1,20 @@
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/120-pinning-methodology/data-model.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/plan.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/research.md",
+      "added": 1,
+      "deleted": 1
+    }
+  ]
+}

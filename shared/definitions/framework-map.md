@@ -62,6 +62,9 @@ This is a **map, not a manual**: it tells you *what* exists and *where* it lives
 | Best-practices module | `.specify/shared/best-practices/` | 随框架分发的通用最佳实践内容模块 — closed four-category practice library (编程语言 / 系统接口 / 编程框架 / 编程工具) with one owner file per category; manifest `README.md` owns the category table, the entry shape and the 逐步积累机制 (progressive accumulation); owner: `Feature 111` (framework source: `shared/best-practices/`) |
 | Feature specs | `.specify/specs/<ID>-<slug>/` | requirements / plan / tasks / verification per feature; a split parent MAY hold `slices/<slice-dir>/` — archived split-slice trees kept as data inside the parent spec (never a spec candidate; move and record owned by `/speckit.seal`'s `archive-apply` plus the parent's `archive-manifest.json`); no goal/team subdirectory — the definition kinds live in the archive layers above |
 | Canonical AI instructions | `.specify/instructions.md` | single source of truth for project-level AI instructions; per-tool files are symlinks (see `workflow/symlink-model.md`) |
+| Pinning methodology owner page | `.specify/shared/definitions/pinning-definitions.md` | 钉住方法论的唯一 owner——被钉对象与定义、层令牌闭集、钉形态闭集、披露与优先级、强调边界、反模式清单、模式集成员、可观测判据、相邻边界、术语消歧与计量单位 (framework source: `shared/definitions/`) |
+| Pinning methodology guidance | `.specify/shared/guidelines/pinning-guidelines.md` | authoring 指导——六条决策分支,每条终结于一个可执行动作;语义与阈值只引用 owner (framework source: `shared/guidelines/`) |
+| Pinning pattern set | `.specify/shared/patterns/pinning-pattern.md` | 五个可复用放置模式 A–E,各带适用 / 不适用判据、本仓范例与 owner 指针 (framework source: `shared/patterns/`) |
 | [Other project-specific location] | [Path] | [What lives there] |
 
 > Agent layer taxonomy (Template → Instance → Execution) is defined once in `.specify/shared/definitions/agent-definitions.md` — consult it before creating/refining/running agents.

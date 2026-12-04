@@ -21,7 +21,7 @@ summary: "/speckit.checklist run=r20261128T022821Z-113-checklist token=not_evalu
   "feature": "113-surface-interface-classification",
   "feature_id": "113",
   "determined_at": "2026-11-28T02:28:21Z",
-  "settled_at": null,
+  "settled_at": "2026-12-03T02:57:29Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -88,7 +88,7 @@ summary: "/speckit.checklist run=r20261128T022821Z-113-checklist token=not_evalu
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -166,8 +166,8 @@ summary: "/speckit.checklist run=r20261128T022821Z-113-checklist token=not_evalu
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -197,7 +197,7 @@ summary: "/speckit.checklist run=r20261128T022821Z-113-checklist token=not_evalu
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }

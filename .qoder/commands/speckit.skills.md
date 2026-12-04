@@ -16,6 +16,8 @@ Process `$ARGUMENTS` per the [User Input Protocol](.specify/shared/workflow/user
 
 ## Delegation
 
+- **Pinning methodology（钉住方法论）**: when the task is where a rule text is pinned across layers, the decision belongs to the pinning methodology — owner page `.specify/shared/definitions/pinning-definitions.md`, guidance `.specify/shared/guidelines/pinning-guidelines.md`; this command delegates to it and restates neither.
+
 ### Routing
 
 1. **Parse the target Skill** — use the name the user gave; if empty, infer from the conversation or ask one targeted question.

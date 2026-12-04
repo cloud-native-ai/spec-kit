@@ -1,0 +1,30 @@
+# T032 US5 — 109 containment and boundary legs (final green reading; exactly one added line)
+# at: 2026-12-04T02:43:45Z
+# byte-diff check: diff <(sed '/pinning-definitions\.md/d' shared/definitions/prompt-adherence-definitions.md) test-evidence/prompt-adherence-baseline.txt
+# diff: empty (exactly one added line)
+# pointer line count: 1 (expected 1)
+# git numstat: 1	0	shared/definitions/prompt-adherence-definitions.md
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py -k "boundary or disambiguation or glossary_senses or containment or second_evaluation" -q
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py -k boundary or disambiguation or glossary_senses or containment or second_evaluation -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..............                                                           [100%]
+14 passed in 6.31s
+# guard legs rc=0
+# 109 existing suites — targeted selection vs the implementation-entry failed-name baseline
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_prompt_adherence_declarations.py tests/contract/test_prompt_adherence_engine.py tests/contract/test_prompt_adherence_owner.py tests/contract/test_prompt_adherence_readonly.py tests/integration/test_prompt_adherence_init.py --names-out .specify/specs/120-pinning-methodology/test-evidence/us5-109-failed.txt -q
+# at: 2026-12-04T02:43:58Z
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_prompt_adherence_declarations.py tests/contract/test_prompt_adherence_engine.py tests/contract/test_prompt_adherence_owner.py tests/contract/test_prompt_adherence_readonly.py tests/integration/test_prompt_adherence_init.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 93%]
+.....                                                                    [100%]
+77 passed in 7.76s
+# failed-name list written: .specify/specs/120-pinning-methodology/test-evidence/us5-109-failed.txt (0 entries) passes=1
+# 109 suites rc=0
+# new failures (comm -13 baseline us5-109-failed):
+# comm done (empty above = zero new failures)

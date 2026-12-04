@@ -209,3 +209,4 @@
 | 提示遵从度 (Prompt Adherence) | prompt adherence, 提示遵从度评价, prompt adherence evaluation | 只读、确定、可离线的提示遵从度评价机制:只消费既有传感器,读时派生按运行与纵向两种读取;双层模型 + 六行信号目录 + 六类盲区 + 机器可检覆盖图;零新增存储/评分;owner: shared/definitions/prompt-adherence-definitions.md | auto | proposed |
 | 宿主提示层 (Host Prompt Layer) | host prompt layer, 宿主提示层, host-prompt | 运行期拥有的提示面——宿主系统提示加用户直接提示,不由本框架编写;原始文本从不被读取(隐私红线);层令牌 host-prompt;含义 owner: shared/definitions/prompt-adherence-definitions.md | auto | proposed |
 | 项目规则文件层 (Project Rule File Layer) | project rule file layer, 项目规则文件层, project-rules | 本框架发布的指令面:.specify/instructions.md 及其 AGENTS.md / CLAUDE.md / QODER.md / .github/copilot-instructions.md 兼容符号链接;层令牌 project-rules;指令面事实 owner 仍为 .specify/shared/workflow/symlink-model.md | auto | proposed |
+| Pinning (钉住) | pinning, 钉住 | 把规则的具体契约语句按披露层放置的 authoring 方法论:决定披露时刻与优先级,重复只在指针或问题时刻重述形态下合法;对象/层模型/钉形态/反模式/可观测判据 owner: shared/definitions/pinning-definitions.md;评价面归 提示遵从度 (109) | auto | proposed |

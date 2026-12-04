@@ -1,0 +1,101 @@
+# Plan-stage measurements — 120-pinning-methodology
+# date: 2026-12-02T11:34:22Z  base commit: 5c553c575
+
+== M-01 flow-class lookup ==
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:120-pinning-methodology"
+unit_id: spec:120-pinning-methodology
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit: 0
+
+== M-02 no existing pinning owner ==
+$ ls shared/definitions/ | grep -i pin; ls shared/guidelines/ | grep -i pin; ls shared/patterns/ | grep -i pin
+exit: 1
+
+== M-03 glossary entry ==
+$ grep -n "Pinning" .specify/glossary.md
+212:| Pinning (钉住) | pinning, 钉住 | 把规则的具体契约语句按披露层放置的 authoring 方法论:决定披露时刻与优先级,重复只在指针或问题时刻重述形态下合法;对象/层模型/钉形态/反模式/可观测判据 owner: shared/definitions/pinning-definitions.md;评价面归 提示遵从度 (109) | auto | proposed |
+exit: 0
+
+== M-04 instructions section counts ==
+$ grep -c "^## " templates/instructions-template.md; grep -c "^## " .specify/instructions.md
+41
+42
+$ diff template-vs-live headings
+38a39
+> ## Recurring Operational Lessons
+diff_exit: 1
+
+== M-05 mirror baseline (check mode) ==
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (456 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (137 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+exit: 0
+
+== M-06 command-copy baseline (check mode) ==
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+exit: 0
+
+== M-07 surface inventory baseline ==
+$ python3 scripts/python/surface-interface-check.py --action inventory | head -30
+mode: framework-source
+roots: templates/commands, skills/external, skills/internal
+generated_at: 2026-12-02T11:34:26Z
+coverage: surfaces=94 commands=33 skills=61 external=51 internal=43 unclassified=0 gaps=0 by_kind=command:33,skill:61 by_layer=commands:33,skills-external:18,skills-internal:43
+surface: /speckit.agents | kind=command | layer=commands | classification=external | path=templates/commands/agents.md | human_entry=-
+surface: /speckit.analyze | kind=command | layer=commands | classification=external | path=templates/commands/analyze.md | human_entry=-
+surface: /speckit.anchor | kind=command | layer=commands | classification=external | path=templates/commands/anchor.md | human_entry=-
+surface: /speckit.checklist | kind=command | layer=commands | classification=external | path=templates/commands/checklist.md | human_entry=-
+surface: /speckit.clarify | kind=command | layer=commands | classification=external | path=templates/commands/clarify.md | human_entry=-
+surface: /speckit.constitution | kind=command | layer=commands | classification=external | path=templates/commands/constitution.md | human_entry=-
+surface: /speckit.decide | kind=command | layer=commands | classification=external | path=templates/commands/decide.md | human_entry=-
+surface: /speckit.derive | kind=command | layer=commands | classification=external | path=templates/commands/derive.md | human_entry=-
+surface: /speckit.docs | kind=command | layer=commands | classification=external | path=templates/commands/docs.md | human_entry=-
+surface: /speckit.feature | kind=command | layer=commands | classification=external | path=templates/commands/feature.md | human_entry=-
+surface: /speckit.feedback | kind=command | layer=commands | classification=external | path=templates/commands/feedback.md | human_entry=-
+surface: /speckit.goal | kind=command | layer=commands | classification=external | path=templates/commands/goal.md | human_entry=-
+surface: /speckit.history | kind=command | layer=commands | classification=external | path=templates/commands/history.md | human_entry=-
+surface: /speckit.humanize | kind=command | layer=commands | classification=external | path=templates/commands/humanize.md | human_entry=-
+surface: /speckit.implement | kind=command | layer=commands | classification=external | path=templates/commands/implement.md | human_entry=-
+surface: /speckit.improve | kind=command | layer=commands | classification=external | path=templates/commands/improve.md | human_entry=-
+surface: /speckit.instructions | kind=command | layer=commands | classification=external | path=templates/commands/instructions.md | human_entry=-
+surface: /speckit.interview | kind=command | layer=commands | classification=external | path=templates/commands/interview.md | human_entry=-
+surface: /speckit.measure | kind=command | layer=commands | classification=external | path=templates/commands/measure.md | human_entry=-
+surface: /speckit.migrate | kind=command | layer=commands | classification=external | path=templates/commands/migrate.md | human_entry=-
+surface: /speckit.plan | kind=command | layer=commands | classification=external | path=templates/commands/plan.md | human_entry=-
+surface: /speckit.requirements | kind=command | layer=commands | classification=external | path=templates/commands/requirements.md | human_entry=-
+surface: /speckit.research | kind=command | layer=commands | classification=external | path=templates/commands/research.md | human_entry=-
+surface: /speckit.review | kind=command | layer=commands | classification=external | path=templates/commands/review.md | human_entry=-
+surface: /speckit.sanitize | kind=command | layer=commands | classification=external | path=templates/commands/sanitize.md | human_entry=-
+surface: /speckit.seal | kind=command | layer=commands | classification=external | path=templates/commands/seal.md | human_entry=-
+exit: 0
+
+== M-08 skill-shape baseline on the touched SKILL.md ==
+$ python3 skills/external/improve-skills/scripts/skill-shape.py skills/external/create-skills/SKILL.md --quiet; echo exit
+exit: 0
+
+== M-09 touchpoint sizes ==
+$ wc -lc shared/definitions/prompt-adherence-definitions.md templates/commands/skills.md templates/commands/instructions.md skills/external/create-skills/SKILL.md skills/external/improve-skills/references/constraint-placement.md shared/definitions/framework-map.md
+  186 20601 shared/definitions/prompt-adherence-definitions.md
+   95  8751 templates/commands/skills.md
+   80  8821 templates/commands/instructions.md
+  178 20212 skills/external/create-skills/SKILL.md
+   48  5453 skills/external/improve-skills/references/constraint-placement.md
+   69 17035 shared/definitions/framework-map.md
+  656 80873 total

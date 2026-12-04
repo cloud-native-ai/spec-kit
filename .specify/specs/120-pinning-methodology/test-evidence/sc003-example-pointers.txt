@@ -1,0 +1,24 @@
+# SC-003 example pointer resolution list — pattern set A–E (T019)
+# at: 2026-12-04T02:37:17Z
+# rule: repository-relative path must resolve; each § anchor must reproduce the target heading exactly
+path: shared/definitions/pinning-definitions.md -> OK
+path: shared/guidelines/pinning-guidelines.md -> OK
+path: skills/external/improve-skills/SKILL.md -> OK
+path: skills/external/improve-skills/references/skill-slimming-principles.md -> OK
+path: skills/external/improve-skills/scripts/skill-shape.py -> OK
+anchor: skills/external/improve-skills/SKILL.md § Hard Constraints -> OK
+path: shared/guidelines/one-source-of-truth.md -> OK
+path: templates/instructions-template.md -> OK
+path: tests/contract/test_one_source_of_truth.py -> OK
+anchor: templates/instructions-template.md § One Source Of Truth -> OK
+path: shared/definitions/re-anchoring-definitions.md -> OK
+path: templates/instructions-template.md -> OK
+path: tests/contract/test_reanchoring_contract.py -> OK
+anchor: templates/instructions-template.md § Re-Anchoring (不忘初心 · 温故而知新) -> OK
+path: skills/external/improve-skills/references/pushdown-optimization.md -> OK
+anchor: skills/external/improve-skills/references/pushdown-optimization.md § The ladder — one question per content chunk -> OK
+path: skills/external/improve-skills/references/pushdown-optimization.md -> OK
+anchor: skills/external/improve-skills/references/pushdown-optimization.md § Pass 1 — L1 → L2 (the push) -> OK
+path: skills/external/improve-skills/references/constraint-placement.md -> OK
+anchor: skills/external/improve-skills/references/constraint-placement.md § Fix ladder (apply in order, minimally) -> OK
+# summary: 0 unresolved (expected 0)

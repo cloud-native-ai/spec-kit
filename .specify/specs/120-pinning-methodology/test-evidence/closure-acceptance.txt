@@ -1,0 +1,61 @@
+# closure-acceptance-check — Feature 120-pinning-methodology — frozen at repair8 — 2026-12-04T03:14:45Z
+# command: python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/120-pinning-methodology --repo . --feature-detail .specify/features/120-pinning-methodology.md --feature-registry .specify/features.md
+
+## run 1 (human report)
+verdict: accept
+spec_dir: /storage/project/cloud-native-ai/spec-kit/.specify/specs/120-pinning-methodology
+flow_class: execution
+claimed_status: Implemented
+final_path: pass=4 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=4
+reason: none
+exit=0
+
+## run 2 (human report, repeatability)
+verdict: accept
+spec_dir: /storage/project/cloud-native-ai/spec-kit/.specify/specs/120-pinning-methodology
+flow_class: execution
+claimed_status: Implemented
+final_path: pass=4 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=4
+reason: none
+exit=0
+
+## run 3 (machine payload)
+{
+  "claimed_status": "Implemented",
+  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/features/120-pinning-methodology.md",
+  "completion_conditions": {
+    "every_final_path_pass": true,
+    "no_open_rows": true,
+    "smoke_record_pass": true,
+    "status_row_per_criterion": true
+  },
+  "final_path": {
+    "blocked": 0,
+    "deferred": 0,
+    "fail": 0,
+    "partial": 0,
+    "pass": 4,
+    "total": 4,
+    "unknown": 0
+  },
+  "flow_class": "execution",
+  "reasons": [],
+  "smoke": {
+    "command": "bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q",
+    "evidence_exists": true,
+    "evidence_path": ".specify/specs/120-pinning-methodology/test-evidence/smoke.txt",
+    "exit_code": "0",
+    "present": true,
+    "records": 1
+  },
+  "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/specs/120-pinning-methodology",
+  "tasks": {
+    "closed": 35,
+    "deferred": 0,
+    "in_progress": 0,
+    "open": 0
+  },
+  "verdict": "accept",
+  "waived": []
+}
+exit=0

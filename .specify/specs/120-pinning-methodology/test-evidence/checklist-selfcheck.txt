@@ -1,0 +1,40 @@
+# Checklist self-check — 120-pinning-methodology (2026-12-03)
+# file: .specify/specs/120-pinning-methodology/checklists/requirements-quality-2026-12-03.md
+
+item_count: 40
+numbering: CHK001…CHK040, contiguous=yes
+traceable_items: 40/40 (100%) — floor 80%
+question_form: 40/40 contain '？'
+forbidden_opener_hits: 0 (Verify/Test/Confirm/Check)
+problems: none
+
+## section counts
+- 一、定义、owner 面与唯一性（Definition / owner faces / uniqueness）: 3
+- 二、层令牌、钉形态与优先级闭集（Layer tokens / pin forms / precedence）: 4
+- 三、强调边界与反模式（Emphasis boundary / anti-patterns）: 5
+- 四、指针、地址面与范例（Pointers / address surface / examples）: 4
+- 五、可观测判据与 109 边界（Observability / 109 boundary）: 5
+- 六、相邻纪律边界与术语消歧（Adjacent disciplines / disambiguation）: 4
+- 七、分发面与 instructions（Distribution surfaces / instructions）: 5
+- 八、守卫、逆样本与容器审计（Guards / inverse samples / container audit）: 5
+- 九、假设、依赖与覆盖（Assumptions / dependencies / coverage）: 5
+- Notes: 0
+
+## primary-dimension histogram (first tag of the trailing bracket)
+- Measurability: 9
+- Clarity: 7
+- Ambiguity: 7
+- Conflict: 6
+- Consistency: 3
+- Coverage: 3
+- Completeness: 2
+- Gap: 2
+- Assumption: 1
+
+## coverage
+FR covered: 21/21; missing: none
+SC covered: 8/8; missing: none
+A covered: 10/10; missing: none
+
+## soft cap
+soft_cap_40_exceeded: no

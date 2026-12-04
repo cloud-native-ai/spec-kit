@@ -1,0 +1,24 @@
+# SC-002 counting-unit scan — second-definition duplicates = 0 + planted-duplicate inverse leg
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "second_definition_scan or second-definition-scan" -v
+# at: 2026-12-04T02:29:13Z
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k second_definition_scan or second-definition-scan -v
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /storage/project/cloud-native-ai/spec-kit
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+scheduling tests via LoadScheduling
+
+tests/contract/test_pinning_owner_page.py::test_inverse_samples[second-definition-scan] 
+tests/contract/test_pinning_owner_page.py::test_no_second_definition_scan 
+[gw1] [ 50%] PASSED tests/contract/test_pinning_owner_page.py::test_inverse_samples[second-definition-scan] 
+[gw0] [100%] PASSED tests/contract/test_pinning_owner_page.py::test_no_second_definition_scan 
+
+============================== 2 passed in 6.27s ===============================
+# rc=0

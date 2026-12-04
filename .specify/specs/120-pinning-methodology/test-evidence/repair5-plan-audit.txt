@@ -1,0 +1,78 @@
+{
+  "base": "30d359d90736352aca6577d67f19bf46f7e62231",
+  "head": "4522cce7b3226102bc884821c8690a9e58ef47ff",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/120-pinning-methodology/contracts/guards.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+    ".specify/specs/120-pinning-methodology/data-model.md",
+    ".specify/specs/120-pinning-methodology/feature-ref.md",
+    ".specify/specs/120-pinning-methodology/plan.md",
+    ".specify/specs/120-pinning-methodology/quickstart.md",
+    ".specify/specs/120-pinning-methodology/research.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: plan.md — Summary 名册补模式集成员与计数单位两面（对齐 FR-001/SC-001 十一面，C-01）；PA6 计量单位改指针至 C-08（单位故意窄于 FR-020 四闭集；名册由 C-20 成员腿守卫，C-01）；分类=minor",
+    "PLAN-EDIT: research.md — R-09 计数单位指针化至 C-08 并记明窄于 FR-020 四闭集；R-10 owner-page 模块行改十一面名册 + FR-020 四闭集成员指针（C-01）；分类=minor",
+    "PLAN-EDIT: data-model.md — E-6 AP-05 补「散文钉」定义指针与残余契约行+指针的修复形态（Pattern A / D，B-01）；I-13 / V-16 补 C-33 无镜像面登记（F-02）；分类=minor",
+    "PLAN-EDIT: contracts/owner-page.contract.md — C-06 AP-05 补「散文钉」单一定义指针（FR-007(5)）与 repair 方向（L3 可执行钉 + 至多契约行+指针，Pattern A / D，B-01）；分类=minor",
+    "PLAN-EDIT: contracts/guidance-patterns.contract.md — C-18 分支 (a) 补「散文钉」定义指针与残余契约行（B-01）；C-19 补主语（机械扫描为验收证据、human sampling is advisory only，B-02）；分类=minor",
+    "PLAN-EDIT: contracts/guards.contract.md — C-40 条款与追溯行补 FR-018（E-01）；分类=minor",
+    "PLAN-EDIT: quickstart.md — S-3 可执行路径集改 C-41 list (5) 三树口径（F-01）；S-5 第二夹具补契约行不构成散文钉的限定（B-01）；分类=minor",
+    "PLAN-EDIT: feature-ref.md — FR-018 行纳入 C-40（E-01）；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/guards.contract.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/data-model.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/feature-ref.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/plan.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/quickstart.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/research.md",
+      "added": 2,
+      "deleted": 2
+    }
+  ]
+}

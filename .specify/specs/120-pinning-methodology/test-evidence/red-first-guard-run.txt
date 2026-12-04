@@ -1,0 +1,1959 @@
+# T009 red run — three pinning guard modules before any story implementation
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q --names-out .specify/specs/120-pinning-methodology/test-evidence/red-first-guard-names.txt
+# at: 2026-12-04T02:26:19Z
+# HEAD: 2fff18337a440182aca049c3e861d7b4ef8e0a09
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.....FFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 88%]
+FFFFF..FF                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ test_owner_mirror_identity __________________________
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_mirror_identity():
+>       _mirror_identical(OWNER, MIRROR)
+
+tests/contract/test_pinning_owner_page.py:608: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner_path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+mirror_path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/shared/definitions/pinning-definitions.md')
+
+    def _mirror_identical(owner_path: Path, mirror_path: Path) -> None:
+>       assert Path(owner_path).is_file(), f"missing owner page: {owner_path}"
+E       AssertionError: missing owner page: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:233: AssertionError
+______________________ test_object_and_definition_present ______________________
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_object_and_definition_present():
+>       _object_definition(_read(OWNER))
+                           ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:612: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_______________________ test_form_rank_and_conflict_rule _______________________
+[gw17] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_form_rank_and_conflict_rule():
+>       _form_rank(_read(OWNER))
+                   ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:672: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+____________________ test_inverse_samples[pointer-resolver] ____________________
+[gw75] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_pointer_resolver at 0x7f76aead14e0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw75/test_inverse_samples_pointer_r0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+E       TypeError: _inv_pointer_resolver() takes 0 positional arguments but 1 was given
+
+tests/contract/test_pinning_distribution.py:663: TypeError
+_________________ test_inverse_samples[adherence-containment] __________________
+[gw76] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_containment at 0x7f09c7125580>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw76/test_inverse_samples_adherence0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+E       TypeError: _inv_containment() takes 0 positional arguments but 1 was given
+
+tests/contract/test_pinning_distribution.py:663: TypeError
+_____________________ test_section_count_literals_updated ______________________
+[gw59] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_section_count_literals_updated():
+>       _section_count_literals(_read(FAST_FAIL_GUARD))
+
+tests/contract/test_pinning_distribution.py:446: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source_text = '"""Contract tests for the Fast Fail discipline (Feature 052).\n\nSingle guard for five contract documents under\n``.s...n            f"G-17: {mirror.relative_to(ROOT)} was hand-edited or is stale vs {src.relative_to(ROOT)}"\n        )\n\n'
+
+    def _section_count_literals(source_text: str) -> None:
+        tpl = re.search(r"(?m)^\s*TPL_EXPECTED = (\d+)", source_text)
+        live = re.search(r"(?m)^\s*LIVE_EXPECTED = (\d+)", source_text)
+        assert tpl and live, "the section-count guard literals are not found"
+>       assert tpl.group(1) == "42", f"TPL_EXPECTED is {tpl.group(1)}, expected 42"
+E       AssertionError: TPL_EXPECTED is 41, expected 42
+E       assert '41' == '42'
+E         
+E         - 42
+E         + 41
+
+tests/contract/test_pinning_distribution.py:194: AssertionError
+_________________ test_inverse_samples[object-and-definition] __________________
+[gw31] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_object_definition at 0x7ff1b54ed440>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw31/test_inverse_samples_object_an0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:783: in _inv_object_definition
+    _text_case(tmp_path, OWNER_REL, _object_definition,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_prompt_adherence_containment _______________________
+[gw66] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_prompt_adherence_containment():
+>       _containment(_read(ADHERENCE), _read(BASELINE), ROOT)
+
+tests/contract/test_pinning_distribution.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current_text = '# Prompt Adherence Definitions(提示遵从度评价定义·真源)\n\n> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Eval...shared/definitions/script-interface-definitions.md`)。发现性是框架地图的两行(owner 文档行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。\n'
+baseline_text = '# Prompt Adherence Definitions(提示遵从度评价定义·真源)\n\n> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Eval...shared/definitions/script-interface-definitions.md`)。发现性是框架地图的两行(owner 文档行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。\n'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _containment(current_text: str, baseline_text: str, root: Path) -> None:
+        segment = "pinning-definitions.md"
+        lines = current_text.splitlines()
+        hits = [line for line in lines if segment in line]
+>       assert len(hits) == 1, (
+            f"the 109 owner page carries {len(hits)} lines naming {segment}; exactly one is allowed")
+E       AssertionError: the 109 owner page carries 0 lines naming pinning-definitions.md; exactly one is allowed
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:282: AssertionError
+___________________________ test_framework_map_rows ____________________________
+[gw62] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_framework_map_rows():
+>       _framework_map_rows(_read(FRAMEWORK_MAP))
+
+tests/contract/test_pinning_distribution.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+map_text = '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+
+    def _framework_map_rows(map_text: str) -> None:
+        for path in (
+            ".specify/shared/definitions/pinning-definitions.md",
+            ".specify/shared/guidelines/pinning-guidelines.md",
+            ".specify/shared/patterns/pinning-pattern.md",
+        ):
+            lines = [line for line in map_text.splitlines() if path in line and line.strip().startswith("|")]
+>           assert len(lines) == 1, f"framework map carries {len(lines)} rows for {path}; expected 1"
+E           AssertionError: framework map carries 0 rows for .specify/shared/definitions/pinning-definitions.md; expected 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:226: AssertionError
+_______________ test_inverse_samples[second-evaluation-surface] ________________
+[gw77] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_second_evaluation at 0x7f1180b61620>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw77/test_inverse_samples_second_ev0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:663: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:636: in _inv_second_evaluation
+    pinning = _read(ROOT / OWNER_REL)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_distribution.py:83: AssertionError
+_______________________ test_ambient_section_both_sides ________________________
+[gw58] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_ambient_section_both_sides():
+>       _ambient_both_sides(_read(TEMPLATE), _read(LIVE), ROOT)
+
+tests/contract/test_pinning_distribution.py:442: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+template_text = '# Project Instructions for AI Agents\n\n## Project Overview\n[Brief summary of what the LLM need to know, key informa...ew anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.\n'
+live_text = '## Project Overview\n**Spec Kit (spec-kit)** is an SDD-oriented CLI toolkit: it uses templates and scripts to generat...ew anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.\n'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _ambient_both_sides(template_text: str, live_text: str, root: Path) -> None:
+        bodies = []
+        for label, text in (("template", template_text), ("live", live_text)):
+            count = sum(1 for line in text.splitlines() if line.strip() == AMBIENT_HEADING)
+>           assert count == 1, f"{label} carries {count} {AMBIENT_HEADING!r} sections; expected 1"
+E           AssertionError: template carries 0 '## Pinning (钉住)' sections; expected 1
+E           assert 0 == 1
+
+tests/contract/test_pinning_distribution.py:172: AssertionError
+_________________ test_inverse_samples[section-count-literals] _________________
+[gw69] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_section_count at 0x7fbed47ad120>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw69/test_inverse_samples_section_c0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:663: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:529: in _inv_section_count
+    _section_count_literals(source)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source_text = '"""Contract tests for the Fast Fail discipline (Feature 052).\n\nSingle guard for five contract documents under\n``.s...n            f"G-17: {mirror.relative_to(ROOT)} was hand-edited or is stale vs {src.relative_to(ROOT)}"\n        )\n\n'
+
+    def _section_count_literals(source_text: str) -> None:
+        tpl = re.search(r"(?m)^\s*TPL_EXPECTED = (\d+)", source_text)
+        live = re.search(r"(?m)^\s*LIVE_EXPECTED = (\d+)", source_text)
+        assert tpl and live, "the section-count guard literals are not found"
+>       assert tpl.group(1) == "42", f"TPL_EXPECTED is {tpl.group(1)}, expected 42"
+E       AssertionError: TPL_EXPECTED is 41, expected 42
+E       assert '41' == '42'
+E         
+E         - 42
+E         + 41
+
+tests/contract/test_pinning_distribution.py:194: AssertionError
+________________ test_inverse_samples[owner-declares-all-faces] ________________
+[gw29] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_faces at 0x7fa3f8d35300>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw29/test_inverse_samples_owner_dec0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:762: in _inv_faces
+    _text_case(tmp_path, OWNER_REL, _faces,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________________ test_pattern_set_five_patterns ________________________
+[gw22] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_pattern_set_five_patterns():
+>       _pattern_set(_read(PATTERN), _read(OWNER))
+                     ^^^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:692: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________________ test_owner_declares_all_faces _________________________
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_declares_all_faces():
+>       _faces(_read(OWNER))
+               ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_no_second_evaluation_surface _______________________
+[gw67] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_no_second_evaluation_surface():
+>       _no_second_evaluation(_read(ROOT / OWNER_REL), _read(ADHERENCE))
+                              ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_pinning_distribution.py:486: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_distribution.py:83: AssertionError
+_____________________ test_token_projection_paths_resolve ______________________
+[gw19] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_token_projection_paths_resolve():
+>       _token_projection(_read(OWNER))
+                          ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:680: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+__________________________ test_no_threshold_literals __________________________
+[gw12] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_no_threshold_literals():
+>       _no_threshold_literals(_read(OWNER))
+                               ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:652: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________________ test_command_template_pointers ________________________
+[gw61] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_command_template_pointers():
+>       _command_template_pointers(_read(CMD_SKILLS), _read(CMD_INSTR), ROOT)
+
+tests/contract/test_pinning_distribution.py:454: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:215: in _command_template_pointers
+    _surface_pointer(skills_text, "templates/commands/skills.md", root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\ndescription: Create Agent Skills\nshort-description: 技能管理编排入口：委托创建或优化对应技能\nclassification: external\nhandoffs:\n... 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。\n- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。\n'
+label = 'templates/commands/skills.md'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _surface_pointer(text: str, label: str, root: Path) -> None:
+        lines = [line for line in text.splitlines() if "pinning-definitions.md" in line]
+>       assert len(lines) == 1, f"{label} carries {len(lines)} pinning pointer lines; expected 1"
+E       AssertionError: templates/commands/skills.md carries 0 pinning pointer lines; expected 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:200: AssertionError
+__________________________ test_pin_forms_closed_set ___________________________
+[gw16] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_pin_forms_closed_set():
+>       _pin_forms(_read(OWNER))
+                   ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:668: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+___________________ test_inverse_samples[framework-map-rows] ___________________
+[gw72] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_framework_map at 0x7f2ccaf3d300>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw72/test_inverse_samples_framework0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:663: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:573: in _inv_framework_map
+    _framework_map_rows(source)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+map_text = '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+
+    def _framework_map_rows(map_text: str) -> None:
+        for path in (
+            ".specify/shared/definitions/pinning-definitions.md",
+            ".specify/shared/guidelines/pinning-guidelines.md",
+            ".specify/shared/patterns/pinning-pattern.md",
+        ):
+            lines = [line for line in map_text.splitlines() if path in line and line.strip().startswith("|")]
+>           assert len(lines) == 1, f"framework map carries {len(lines)} rows for {path}; expected 1"
+E           AssertionError: framework map carries 0 rows for .specify/shared/definitions/pinning-definitions.md; expected 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:226: AssertionError
+___________________________ test_growth_rule_stated ____________________________
+[gw18] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_growth_rule_stated():
+>       _growth_rule(_read(OWNER), ROOT)
+                     ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:676: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________________ test_mirror_pairs_identical __________________________
+[gw63] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_mirror_pairs_identical():
+>       _mirror_pairs(ROOT, MIRROR_PAIRS)
+
+tests/contract/test_pinning_distribution.py:463: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+pairs = (('shared/definitions/pinning-definitions.md', '.specify/shared/definitions/pinning-definitions.md'), ('shared/guideli...adherence-definitions.md'), ('templates/instructions-template.md', '.specify/templates/instructions-template.md'), ...)
+
+    def _mirror_pairs(root: Path, pairs) -> None:
+        for source_rel, mirror_rel in pairs:
+            source = Path(root) / source_rel
+            mirror = Path(root) / mirror_rel
+>           assert source.is_file(), f"missing mirror-pair source: {source_rel}"
+E           AssertionError: missing mirror-pair source: shared/definitions/pinning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+
+tests/contract/test_pinning_distribution.py:240: AssertionError
+________________________ test_observability_composition ________________________
+[gw7] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_observability_composition():
+>       _observability(_read(OWNER))
+                       ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:632: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_______________ test_layer_section_has_no_mechanism_restatement ________________
+[gw15] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_layer_section_has_no_mechanism_restatement():
+>       _layer_no_restatement(_read(OWNER))
+                              ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:664: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+__________________________ test_boundary_109_pointer ___________________________
+[gw24] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_boundary_109_pointer():
+>       _boundary_109(_read(OWNER))
+                      ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:700: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________________ test_all_new_pointers_resolve _________________________
+[gw64] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_all_new_pointers_resolve():
+        _all_pointers(
+            [
+>               ("owner", _read(ROOT / OWNER_REL)),
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+                ("guidance", _read(ROOT / GUIDANCE_REL)),
+                ("pattern", _read(ROOT / PATTERN_REL)),
+            ],
+            ROOT,
+        )
+
+tests/contract/test_pinning_distribution.py:469: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_distribution.py:83: AssertionError
+________________ test_emphasis_definition_and_evidence_pointer _________________
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_emphasis_definition_and_evidence_pointer():
+>       _emphasis(_read(OWNER))
+                  ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:624: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+____________________ test_inverse_samples[ambient-section] _____________________
+[gw68] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_ambient at 0x7fa48ec39080>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw68/test_inverse_samples_ambient_s0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:663: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:515: in _inv_ambient
+    _ambient_both_sides(source, live, ROOT)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+template_text = '# Project Instructions for AI Agents\n\n## Project Overview\n[Brief summary of what the LLM need to know, key informa...ew anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.\n'
+live_text = '# Project Instructions for AI Agents\n\n## Project Overview\n[Brief summary of what the LLM need to know, key informa...ew anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.\n'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _ambient_both_sides(template_text: str, live_text: str, root: Path) -> None:
+        bodies = []
+        for label, text in (("template", template_text), ("live", live_text)):
+            count = sum(1 for line in text.splitlines() if line.strip() == AMBIENT_HEADING)
+>           assert count == 1, f"{label} carries {count} {AMBIENT_HEADING!r} sections; expected 1"
+E           AssertionError: template carries 0 '## Pinning (钉住)' sections; expected 1
+E           assert 0 == 1
+
+tests/contract/test_pinning_distribution.py:172: AssertionError
+________________________ test_anti_pattern_closed_list _________________________
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_anti_pattern_closed_list():
+>       _anti_patterns(_read(OWNER))
+                       ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:628: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_______________________ test_guidance_decision_branches ________________________
+[gw20] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_guidance_decision_branches():
+>       _guidance_branches(_read(GUIDANCE))
+                           ^^^^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:684: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_bilingual_and_disambiguation _______________________
+[gw10] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_bilingual_and_disambiguation():
+>       _bilingual_disambiguation(_read(OWNER))
+                                  ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:644: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________________ test_no_second_definition_scan ________________________
+[gw9] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_no_second_definition_scan():
+>       _second_definition_scan(_read(OWNER), ROOT)
+                                ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:640: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_____________________ test_guidance_no_literal_restatement _____________________
+[gw21] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_guidance_no_literal_restatement():
+>       _guidance_no_restatement(_read(GUIDANCE), _read(OWNER))
+                                 ^^^^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:688: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+__________________________ test_glossary_single_entry __________________________
+[gw11] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_glossary_single_entry():
+>       _glossary_single_entry(_read(GLOSSARY), ROOT)
+
+tests/contract/test_pinning_owner_page.py:648: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+glossary_text = '# Project Glossary (项目词汇表)\n\n> **Note**: This file is initialized by `/speckit.instructions` and lives beside `const...时刻重述形态下合法;对象/层模型/钉形态/反模式/可观测判据 owner: shared/definitions/pinning-definitions.md;评价面归 提示遵从度 (109) | auto | proposed |\n'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _glossary_single_entry(glossary_text: str, root: Path) -> None:
+        rows = [
+            table["rows"] for table in _tables(glossary_text)
+        ]
+        hits = []
+        for group in rows:
+            for row in group:
+                if row and _norm(row[0]) == "Pinning (钉住)":
+                    hits.append(row)
+        assert len(hits) == 1, f"glossary must carry exactly one Pinning (钉住) row, found {len(hits)}"
+        row_text = " | ".join(hits[0])
+        assert "shared/definitions/pinning-definitions.md" in row_text, (
+            "the glossary row must point at the owner page")
+>       assert _resolve(root, "shared/definitions/pinning-definitions.md"), (
+            "the glossary row's target does not resolve")
+E       AssertionError: the glossary row's target does not resolve
+E       assert None
+E        +  where None = _resolve(PosixPath('/storage/project/cloud-native-ai/spec-kit'), 'shared/definitions/pinning-definitions.md')
+
+tests/contract/test_pinning_owner_page.py:361: AssertionError
+_________________ test_inverse_samples[second-definition-scan] _________________
+[gw38] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_second_definition_scan at 0x7f5fb8a598a0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw38/test_inverse_samples_second_de0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:828: in _inv_second_definition_scan
+    owner_text = _read(OWNER)
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________ test_inverse_samples[pattern-no-closed-set] __________________
+[gw52] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_pattern_no_closed_set at 0x7f85a8aca160>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw52/test_inverse_samples_pattern_n0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:964: in _inv_pattern_no_closed_set
+    owner_text = _read(OWNER)
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_____________________ test_inverse_samples[skill-surface] ______________________
+[gw70] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_skill_surface at 0x7f9132a991c0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw70/test_inverse_samples_skill_sur0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:663: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:544: in _inv_skill_surface
+    _skill_surface_pointers(source, constraint, ROOT)
+tests/contract/test_pinning_distribution.py:210: in _skill_surface_pointers
+    _surface_pointer(create_text, "create-skills SKILL.md", root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: create-skills\ndescription: This skill can create new Spec Kit Skills from user input or conversation hist...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+label = 'create-skills SKILL.md'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _surface_pointer(text: str, label: str, root: Path) -> None:
+        lines = [line for line in text.splitlines() if "pinning-definitions.md" in line]
+>       assert len(lines) == 1, f"{label} carries {len(lines)} pinning pointer lines; expected 1"
+E       AssertionError: create-skills SKILL.md carries 0 pinning pointer lines; expected 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:200: AssertionError
+______________________ test_inverse_samples[pattern-set] _______________________
+[gw51] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_pattern_set at 0x7f6ba60320c0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw51/test_inverse_samples_pattern_s0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:956: in _inv_pattern_set
+    owner_text = _read(OWNER)
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________________ test_counting_unit_declared __________________________
+[gw8] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_counting_unit_declared():
+>       _counting_unit(_read(OWNER))
+                       ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:636: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_pattern_no_closed_set_inline _______________________
+[gw23] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_pattern_no_closed_set_inline():
+>       _pattern_no_closed_set_inline(_read(PATTERN), _read(OWNER))
+                                      ^^^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:696: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/patterns/pinning-pattern.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+____________________ test_inverse_samples[token-projection] ____________________
+[gw48] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_token_projection at 0x7f53741f9ee0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw48/test_inverse_samples_token_pro0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:934: in _inv_token_projection
+    _text_case(tmp_path, OWNER_REL, _token_projection,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_____________________ test_disambiguation_anchors_resolve ______________________
+[gw27] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_disambiguation_anchors_resolve():
+>       _disambiguation_anchors(_read(OWNER), ROOT)
+                                ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:712: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+____________________ test_boundary_one_source_compatibility ____________________
+[gw26] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_boundary_one_source_compatibility():
+>       _boundary_one_source(_read(OWNER))
+                             ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:708: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_____________________ test_inverse_samples[observability] ______________________
+[gw36] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_observability at 0x7f4cf7c8d760>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw36/test_inverse_samples_observabi0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:816: in _inv_observability
+    _text_case(tmp_path, OWNER_REL, _observability,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_inverse_samples[growth-rule] _______________________
+[gw47] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_growth_rule at 0x7f1307695e40>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw47/test_inverse_samples_growth_ru0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:919: in _inv_growth_rule
+    owner_text = _read(OWNER)
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_______________ test_inverse_samples[disclosure-and-precedence] ________________
+[gw32] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_disclosure_priority at 0x7f04f77194e0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw32/test_inverse_samples_disclosur0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:789: in _inv_disclosure_priority
+    _text_case(tmp_path, OWNER_REL, _disclosure_priority,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_______________________ test_inverse_samples[form-rank] ________________________
+[gw46] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_form_rank at 0x7f904b2adda0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw46/test_inverse_samples_form_rank0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:913: in _inv_form_rank
+    _text_case(tmp_path, OWNER_REL, _form_rank,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________ test_inverse_samples[bilingual-and-disambiguation] ______________
+[gw39] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_bilingual at 0x7f3505e39940>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw39/test_inverse_samples_bilingual0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:845: in _inv_bilingual
+    _text_case(tmp_path, OWNER_REL, _bilingual_disambiguation,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_______________________ test_inverse_samples[pin-forms] ________________________
+[gw45] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_pin_forms at 0x7fe40d7a5d00>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw45/test_inverse_samples_pin_forms0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:904: in _inv_pin_forms
+    _text_case(tmp_path, OWNER_REL, _pin_forms,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________________ test_inverse_samples[emphasis] ________________________
+[gw34] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_emphasis at 0x7fcb10335620>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw34/test_inverse_samples_emphasis_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:801: in _inv_emphasis
+    _text_case(tmp_path, OWNER_REL, _emphasis,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+__________________ test_inverse_samples[boundary-reanchoring] __________________
+[gw54] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_boundary_reanchoring at 0x7f89403722a0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw54/test_inverse_samples_boundary_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:980: in _inv_boundary_reanchoring
+    _text_case(tmp_path, OWNER_REL, _boundary_reanchoring,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________ test_inverse_samples[guidance-no-restatement] _________________
+[gw50] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_guidance_no_restatement at 0x7fe90624a020>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw50/test_inverse_samples_guidance_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:946: in _inv_guidance_no_restatement
+    owner_text = _read(OWNER)
+                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+___________________ test_inverse_samples[guidance-branches] ____________________
+[gw49] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_guidance_branches at 0x7fd54b12df80>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw49/test_inverse_samples_guidance_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:940: in _inv_guidance_branches
+    _text_case(tmp_path, GUIDANCE_REL, _guidance_branches,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/guidelines/pinning-guidelines.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+___________________ test_inverse_samples[threshold-literals] ___________________
+[gw41] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_threshold_literals at 0x7f920e6c5a80>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw41/test_inverse_samples_threshold0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:866: in _inv_threshold_literals
+    _text_case(tmp_path, OWNER_REL, _no_threshold_literals,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+__________________ test_inverse_samples[boundary-one-source] ___________________
+[gw55] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_boundary_one_source at 0x7fdfc04b6340>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw55/test_inverse_samples_boundary_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:986: in _inv_boundary_one_source
+    _text_case(tmp_path, OWNER_REL, _boundary_one_source,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+__________________ test_inverse_samples[layer-no-restatement] __________________
+[gw44] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_layer_no_restatement at 0x7f390898dc60>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw44/test_inverse_samples_layer_no_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:898: in _inv_layer_no_restatement
+    _text_case(tmp_path, OWNER_REL, _layer_no_restatement,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________ test_inverse_samples[anti-pattern-closed-list] ________________
+[gw35] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_anti_patterns at 0x7f77d23f56c0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw35/test_inverse_samples_anti_patt0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:807: in _inv_anti_patterns
+    _text_case(tmp_path, OWNER_REL, _anti_patterns,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_inverse_samples[boundary-109] ______________________
+[gw53] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_boundary_109 at 0x7f1614bf2200>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw53/test_inverse_samples_boundary_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:974: in _inv_boundary_109
+    _text_case(tmp_path, OWNER_REL, _boundary_109,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_inverse_samples[layer-tokens] ______________________
+[gw43] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_layer_tokens at 0x7f5e50bd5bc0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw43/test_inverse_samples_layer_tok0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:889: in _inv_layer_tokens
+    _text_case(tmp_path, OWNER_REL, lambda text: _layer_tokens(text, ROOT),
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+______________________ test_boundary_reanchoring_pointer _______________________
+[gw25] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_boundary_reanchoring_pointer():
+>       _boundary_reanchoring(_read(OWNER))
+                              ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:704: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________ test_inverse_samples[owner-mirror-identity] __________________
+[gw30] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_mirror_identity at 0x7f9e247813a0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw30/test_inverse_samples_owner_mir0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:768: in _inv_mirror_identity
+    source = (ROOT / OWNER_REL).read_text(encoding="utf-8")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+_________________ test_inverse_samples[glossary-single-entry] __________________
+[gw40] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_glossary_single_entry at 0x7ff02ebb59e0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw40/test_inverse_samples_glossary_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:855: in _inv_glossary_single_entry
+    checker(target.read_text(encoding="utf-8"))
+tests/contract/test_pinning_owner_page.py:854: in <lambda>
+    checker = lambda text: _glossary_single_entry(text, ROOT)  # noqa: E731
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+glossary_text = '# Project Glossary (项目词汇表)\n\n> **Note**: This file is initialized by `/speckit.instructions` and lives beside `const...时刻重述形态下合法;对象/层模型/钉形态/反模式/可观测判据 owner: shared/definitions/pinning-definitions.md;评价面归 提示遵从度 (109) | auto | proposed |\n'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _glossary_single_entry(glossary_text: str, root: Path) -> None:
+        rows = [
+            table["rows"] for table in _tables(glossary_text)
+        ]
+        hits = []
+        for group in rows:
+            for row in group:
+                if row and _norm(row[0]) == "Pinning (钉住)":
+                    hits.append(row)
+        assert len(hits) == 1, f"glossary must carry exactly one Pinning (钉住) row, found {len(hits)}"
+        row_text = " | ".join(hits[0])
+        assert "shared/definitions/pinning-definitions.md" in row_text, (
+            "the glossary row must point at the owner page")
+>       assert _resolve(root, "shared/definitions/pinning-definitions.md"), (
+            "the glossary row's target does not resolve")
+E       AssertionError: the glossary row's target does not resolve
+E       assert None
+E        +  where None = _resolve(PosixPath('/storage/project/cloud-native-ai/spec-kit'), 'shared/definitions/pinning-definitions.md')
+
+tests/contract/test_pinning_owner_page.py:361: AssertionError
+____________________ test_inverse_samples[command-template] ____________________
+[gw71] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_command_template at 0x7fba019a1260>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw71/test_inverse_samples_command_t0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:663: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:559: in _inv_command_template
+    _command_template_pointers(source, instr, ROOT)
+tests/contract/test_pinning_distribution.py:215: in _command_template_pointers
+    _surface_pointer(skills_text, "templates/commands/skills.md", root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\ndescription: Create Agent Skills\nshort-description: 技能管理编排入口：委托创建或优化对应技能\nclassification: external\nhandoffs:\n... 只提出一个能区分意图的具体问题（对象或范围二选一），不猜测执行；回答后按本命令的常规入口继续。\n- `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。\n'
+label = 'templates/commands/skills.md'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _surface_pointer(text: str, label: str, root: Path) -> None:
+        lines = [line for line in text.splitlines() if "pinning-definitions.md" in line]
+>       assert len(lines) == 1, f"{label} carries {len(lines)} pinning pointer lines; expected 1"
+E       AssertionError: templates/commands/skills.md carries 0 pinning pointer lines; expected 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:200: AssertionError
+_____________________ test_inverse_samples[counting-unit] ______________________
+[gw37] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_counting_unit at 0x7f1898b7d800>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw37/test_inverse_samples_counting_0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:822: in _inv_counting_unit
+    _text_case(tmp_path, OWNER_REL, _counting_unit,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+__________________ test_inverse_samples[precedence-no-voting] __________________
+[gw33] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_precedence_no_voting at 0x7f1b1e3e1580>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw33/test_inverse_samples_precedenc0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:795: in _inv_precedence_no_voting
+    _text_case(tmp_path, OWNER_REL, _precedence_no_voting,
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________ test_inverse_samples[disambiguation-anchors] _________________
+[gw56] linux -- Python 3.11.11 /usr/local/bin/python3
+
+case = <function _inv_disambiguation_anchors at 0x7f5f8c17e3e0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw56/test_inverse_samples_disambigu0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_owner_page.py:1012: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_owner_page.py:992: in _inv_disambiguation_anchors
+    _text_case(tmp_path, OWNER_REL, lambda text: _disambiguation_anchors(text, ROOT),
+tests/contract/test_pinning_owner_page.py:731: in _text_case
+    source = _read(ROOT / rel)
+             ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________________ test_skill_surface_pointers __________________________
+[gw60] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_skill_surface_pointers():
+>       _skill_surface_pointers(_read(SKILL_CREATE), _read(CONSTRAINT), ROOT)
+
+tests/contract/test_pinning_distribution.py:450: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:210: in _skill_surface_pointers
+    _surface_pointer(create_text, "create-skills SKILL.md", root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: create-skills\ndescription: This skill can create new Spec Kit Skills from user input or conversation hist...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+label = 'create-skills SKILL.md'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit')
+
+    def _surface_pointer(text: str, label: str, root: Path) -> None:
+        lines = [line for line in text.splitlines() if "pinning-definitions.md" in line]
+>       assert len(lines) == 1, f"{label} carries {len(lines)} pinning pointer lines; expected 1"
+E       AssertionError: create-skills SKILL.md carries 0 pinning pointer lines; expected 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:200: AssertionError
+____________________ test_disclosure_and_precedence_present ____________________
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_disclosure_and_precedence_present():
+>       _disclosure_priority(_read(OWNER))
+                             ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:616: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+________________________ test_precedence_no_voting_rule ________________________
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_precedence_no_voting_rule():
+>       _precedence_no_voting(_read(OWNER))
+                              ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:620: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________________ test_layer_tokens_closed_set _________________________
+[gw14] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_layer_tokens_closed_set():
+>       _layer_tokens(_read(OWNER), ROOT)
+                      ^^^^^^^^^^^^
+
+tests/contract/test_pinning_owner_page.py:660: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md'))
+
+tests/contract/test_pinning_owner_page.py:87: AssertionError
+_________________ test_fresh_init_installs_the_three_documents _________________
+[gw79] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw79/test_fresh_init_installs_the_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff6b6813b10>
+
+    def test_fresh_init_installs_the_three_documents(tmp_path, monkeypatch):
+        fresh = _fresh_project(tmp_path, monkeypatch)
+>       _check_installed(fresh)
+
+tests/integration/test_pinning_fresh_init.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+project = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw79/test_fresh_init_installs_the_t0/fresh')
+
+    def _check_installed(project: Path) -> None:
+        for relative in DOCUMENTS:
+            installed = project / ".specify" / relative
+            source = REPO_ROOT / relative
+>           assert source.is_file(), f"missing framework source document: {relative}"
+E           AssertionError: missing framework source document: shared/definitions/pinning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/shared/definitions/pinning-definitions.md').is_file
+
+tests/integration/test_pinning_fresh_init.py:56: AssertionError
+_____________ test_fresh_init_generator_emits_the_ambient_section ______________
+[gw80] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw80/test_fresh_init_generator_emit0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdce3583810>
+
+    def test_fresh_init_generator_emits_the_ambient_section(tmp_path, monkeypatch):
+        fresh = _fresh_project(tmp_path, monkeypatch)
+        subprocess.run(["git", "init", "-q"], cwd=fresh, check=True)
+        result = run_generate_instructions(fresh)
+        assert result.returncode == 0, (
+            f"the instructions generator must succeed in the fresh tree:\n"
+            f"stdout={result.stdout}\nstderr={result.stderr}")
+>       _check_generated(fresh)
+
+tests/integration/test_pinning_fresh_init.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+project = PosixPath('/tmp/pytest-of-agent/pytest-25668/popen-gw80/test_fresh_init_generator_emit0/fresh')
+
+    def _check_generated(project: Path) -> None:
+        live = project / ".specify" / "instructions.md"
+        assert live.is_file(), "the generator did not produce .specify/instructions.md"
+        text = live.read_text(encoding="utf-8")
+>       assert AMBIENT_HEADING in text.splitlines(), (
+            "the ambient section heading must appear verbatim in the fresh tree's instructions")
+E       AssertionError: the ambient section heading must appear verbatim in the fresh tree's instructions
+E       assert '## Pinning (钉住)' in ['# Project Instructions for AI Agents', '', '## Project Overview', '[Brief summary of what the LLM need to know, key ... '', '> **Note**: This file is generated by `/speckit.instructions`. Custom content is preserved during updates.', ...]
+E        +  where ['# Project Instructions for AI Agents', '', '## Project Overview', '[Brief summary of what the LLM need to know, key ... '', '> **Note**: This file is generated by `/speckit.instructions`. Custom content is preserved during updates.', ...] = <built-in method splitlines of str object at 0x55c08b47dc00>()
+E        +    where <built-in method splitlines of str object at 0x55c08b47dc00> = '# Project Instructions for AI Agents\n\n## Project Overview\n[Brief summary of what the LLM need to know, key informa...ew anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.\n'.splitlines
+
+tests/integration/test_pinning_fresh_init.py:83: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_pinning_owner_page.py::test_owner_mirror_identity
+FAILED tests/contract/test_pinning_owner_page.py::test_object_and_definition_present
+FAILED tests/contract/test_pinning_owner_page.py::test_form_rank_and_conflict_rule
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[pointer-resolver]
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[adherence-containment]
+FAILED tests/contract/test_pinning_distribution.py::test_section_count_literals_updated
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[object-and-definition]
+FAILED tests/contract/test_pinning_distribution.py::test_prompt_adherence_containment
+FAILED tests/contract/test_pinning_distribution.py::test_framework_map_rows
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[second-evaluation-surface]
+FAILED tests/contract/test_pinning_distribution.py::test_ambient_section_both_sides
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[section-count-literals]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[owner-declares-all-faces]
+FAILED tests/contract/test_pinning_owner_page.py::test_pattern_set_five_patterns
+FAILED tests/contract/test_pinning_owner_page.py::test_owner_declares_all_faces
+FAILED tests/contract/test_pinning_distribution.py::test_no_second_evaluation_surface
+FAILED tests/contract/test_pinning_owner_page.py::test_token_projection_paths_resolve
+FAILED tests/contract/test_pinning_owner_page.py::test_no_threshold_literals
+FAILED tests/contract/test_pinning_distribution.py::test_command_template_pointers
+FAILED tests/contract/test_pinning_owner_page.py::test_pin_forms_closed_set
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[framework-map-rows]
+FAILED tests/contract/test_pinning_owner_page.py::test_growth_rule_stated - A...
+FAILED tests/contract/test_pinning_distribution.py::test_mirror_pairs_identical
+FAILED tests/contract/test_pinning_owner_page.py::test_observability_composition
+FAILED tests/contract/test_pinning_owner_page.py::test_layer_section_has_no_mechanism_restatement
+FAILED tests/contract/test_pinning_owner_page.py::test_boundary_109_pointer
+FAILED tests/contract/test_pinning_distribution.py::test_all_new_pointers_resolve
+FAILED tests/contract/test_pinning_owner_page.py::test_emphasis_definition_and_evidence_pointer
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[ambient-section]
+FAILED tests/contract/test_pinning_owner_page.py::test_anti_pattern_closed_list
+FAILED tests/contract/test_pinning_owner_page.py::test_guidance_decision_branches
+FAILED tests/contract/test_pinning_owner_page.py::test_bilingual_and_disambiguation
+FAILED tests/contract/test_pinning_owner_page.py::test_no_second_definition_scan
+FAILED tests/contract/test_pinning_owner_page.py::test_guidance_no_literal_restatement
+FAILED tests/contract/test_pinning_owner_page.py::test_glossary_single_entry
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[second-definition-scan]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[pattern-no-closed-set]
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[skill-surface]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[pattern-set]
+FAILED tests/contract/test_pinning_owner_page.py::test_counting_unit_declared
+FAILED tests/contract/test_pinning_owner_page.py::test_pattern_no_closed_set_inline
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[token-projection]
+FAILED tests/contract/test_pinning_owner_page.py::test_disambiguation_anchors_resolve
+FAILED tests/contract/test_pinning_owner_page.py::test_boundary_one_source_compatibility
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[observability]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[growth-rule]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[disclosure-and-precedence]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[form-rank]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[bilingual-and-disambiguation]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[pin-forms]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[emphasis]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[boundary-reanchoring]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[guidance-no-restatement]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[guidance-branches]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[threshold-literals]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[boundary-one-source]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[layer-no-restatement]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[anti-pattern-closed-list]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[boundary-109]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[layer-tokens]
+FAILED tests/contract/test_pinning_owner_page.py::test_boundary_reanchoring_pointer
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[owner-mirror-identity]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[glossary-single-entry]
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[command-template]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[counting-unit]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[precedence-no-voting]
+FAILED tests/contract/test_pinning_owner_page.py::test_inverse_samples[disambiguation-anchors]
+FAILED tests/contract/test_pinning_distribution.py::test_skill_surface_pointers
+FAILED tests/contract/test_pinning_owner_page.py::test_disclosure_and_precedence_present
+FAILED tests/contract/test_pinning_owner_page.py::test_precedence_no_voting_rule
+FAILED tests/contract/test_pinning_owner_page.py::test_layer_tokens_closed_set
+FAILED tests/integration/test_pinning_fresh_init.py::test_fresh_init_installs_the_three_documents
+FAILED tests/integration/test_pinning_fresh_init.py::test_fresh_init_generator_emits_the_ambient_section
+73 failed, 8 passed in 9.54s
+# failed-name list written: .specify/specs/120-pinning-methodology/test-evidence/red-first-guard-names.txt (73 entries) passes=1
+# rc=1
+# finished: 2026-12-04T02:26:31Z

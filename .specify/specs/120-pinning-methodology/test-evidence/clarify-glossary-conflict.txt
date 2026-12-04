@@ -1,0 +1,19 @@
+# Glossary conflict re-check — Pinning (钉住), clarify stage 2026-12-02
+## (1) engine detect-conflict (raw)
+$ python3 .specify/scripts/python/glossary-utils.py --action detect-conflict --canonical "Pinning (钉住)" --variants "pinning, 钉住"
+{
+  "conflict": true,
+  "kind": "same-term-diff-meaning",
+  "collidesWith": [
+    "Pinning (钉住)"
+  ]
+}
+exit: 0
+
+## (2) interpretation: the engine reports an identical-canonical hit as a conflict on its ADD path, where action_add excludes the existing entry itself before judging collisions (glossary-utils.py L287). The self-hit above is therefore the expected re-run shape for an already-registered term, not a collision with another entry.
+
+## (3) read-only binding scan (same parser as the engine): entries whose canonical or variants bind pinning/钉住
+entries_total=188
+pinning_binding_entries=1
+canonical='Pinning (钉住)' origin=auto status=proposed variants=['pinning', '钉住']
+exit: 0

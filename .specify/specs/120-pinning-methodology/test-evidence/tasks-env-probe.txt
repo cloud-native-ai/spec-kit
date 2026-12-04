@@ -1,0 +1,18 @@
+# Environment probe transcript — tasks stage, 2026-12-03
+$ python3 --version
+Python 3.11.11
+$ /usr/local/bin/python3 --version
+Python 3.11.11
+$ bash --version | head -1
+GNU bash, version 4.4.20(1)-release (x86_64-koji-linux-gnu)
+$ git --version
+git version 2.43.5
+$ bash scripts/bash/run-tests.sh tests/contract/test_fast_fail_discipline.py --collect-only -q
+error: no interpreter with pytest found (tried SPECKIT_PYTHON, .venv/bin/python, python3, python)
+exit: 1
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_fast_fail_discipline.py --collect-only -q
+
+104 tests collected in 0.15s
+exit: 0
+$ docker info 2>&1 | head -1
+Client:

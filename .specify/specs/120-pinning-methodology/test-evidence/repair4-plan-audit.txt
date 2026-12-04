@@ -1,0 +1,99 @@
+{
+  "base": "a6f0b735c0c4cc48901d13ebd61f966fd49f82a7",
+  "head": "30d359d90736352aca6577d67f19bf46f7e62231",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/120-pinning-methodology/contracts/boundaries.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/distribution.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/guards.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/layer-model.contract.md",
+    ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+    ".specify/specs/120-pinning-methodology/data-model.md",
+    ".specify/specs/120-pinning-methodology/feature-ref.md",
+    ".specify/specs/120-pinning-methodology/plan.md",
+    ".specify/specs/120-pinning-methodology/quickstart.md",
+    ".specify/specs/120-pinning-methodology/research.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: plan.md — PA5 停止局部复枚举 FR-019 成员类（改成员集/清单集/判据指针，A-13）；Mirror Obligations 增补 tests//test-evidence//notes/ 无镜像面登记行（E-12，SC-004(d)）；标题术语对齐「提示遵从度评价」（G-07）；分类=minor",
+    "PLAN-EDIT: research.md — R-08 七清单定义指针化（清单集/派生规则/比较单元归 C-41；保留 dated 测量读数，A-14）；分类=minor",
+    "PLAN-EDIT: data-model.md — I-01/V-01 名册补模式集成员面（十面→十一面，F-02）；V-13 补 owner 页成员半断言（E-11）；分类=minor",
+    "PLAN-EDIT: contracts/owner-page.contract.md — C-01 声明名册补模式集成员面（F-02）；C-09 删除 109 层令牌成员值（yaml 指针 + 成员值域不复述，A-12）并记录第六义项同义排除（H-02）；C-11 dated 记录文件集收窄为 dated-record 树集并命名冻结文件（F-04）；分类=minor",
+    "PLAN-EDIT: contracts/layer-model.contract.md — 头 FR 覆盖补 FR-011（F-06）；C-16 声明「第二张规则→层映射表」的检测域并改用异表头逆样本（C-02）；分类=minor",
+    "PLAN-EDIT: contracts/guidance-patterns.contract.md — C-18 分支 (a) 补散文限定与 L3 路由（F-01）；C-20 守卫补 owner 页成员半断言（E-11）；分类=minor",
+    "PLAN-EDIT: contracts/boundaries.contract.md — C-25 pinning→109 腿锚表头改为自 109 页解析、109→pinning 腿适用 C-08 全规则（F-03）；分类=minor",
+    "PLAN-EDIT: contracts/distribution.contract.md — C-33 增补无镜像面登记义务与登记腿断言（E-12，SC-004(d)）；分类=minor",
+    "PLAN-EDIT: contracts/guards.contract.md — C-41 追溯行可执行文件集口径对齐正文 scripts/+skills/+src/（F-08）；分类=minor",
+    "PLAN-EDIT: quickstart.md — S-7 基线路径改为 spec 目录下的 test-evidence/（与 T005 冻结路径一致，F-07）；分类=minor",
+    "PLAN-EDIT: feature-ref.md — 交付面行/SC-004 证据行补无镜像面登记（E-12）；C-31…C-34 映射面拆分接线与登记（overflow）；FR-012→C-10 标注阈值字面量禁令面（overflow）；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/boundaries.contract.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/distribution.contract.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/guards.contract.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/guidance-patterns.contract.md",
+      "added": 4,
+      "deleted": 4
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/layer-model.contract.md",
+      "added": 4,
+      "deleted": 4
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/contracts/owner-page.contract.md",
+      "added": 4,
+      "deleted": 4
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/data-model.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/feature-ref.md",
+      "added": 4,
+      "deleted": 4
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/plan.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/quickstart.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/120-pinning-methodology/research.md",
+      "added": 3,
+      "deleted": 10
+    }
+  ]
+}

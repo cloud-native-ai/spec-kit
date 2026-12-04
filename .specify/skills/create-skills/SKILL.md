@@ -143,6 +143,8 @@ Summarize: the items are listed in [`./references/creation-playbook.md`](./refer
 
 ## Design Principles
 
+- **Pinning methodology**: `shared/definitions/pinning-definitions.md`.
+
 ### Manage Degrees of Freedom
 
 - **High / medium / low freedom** — the three tiers and the operations each fits: [`./references/skill-anatomy.md`](./references/skill-anatomy.md) `## Degrees of Freedom`.

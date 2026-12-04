@@ -1,0 +1,76 @@
+# T021 US4 — template mirror then live instructions regeneration
+# command: python3 .specify/scripts/python/sync-mirrors.py --write --only templates
+# then: bash .specify/scripts/bash/generate-instructions.sh
+# at: 2026-12-04T02:37:53Z
+[info] Generating tool JSON manifests...
+[info] Backing up existing instructions to .specify/instructions.md-2026-12-04-103754
+[info] Existing instructions kept as the refresh base (not overwritten).
+[info] Injected missing template section(s): Pinning (钉住)
+[info] The /speckit.instructions command reconciles each section against current
+[info] project state and the latest template, and can recover content dropped by
+[info] older versions from the .specify/instructions.md-* backup history.
+[info] Instructions size: 41841 B (budget 43008 B, 1167 B headroom). Section table, largest first:
+| section                                         | live B | tmpl B | delta | placeholder | project-owned |
+|-------------------------------------------------|--------|--------|-------|-------------|---------------|
+| Documentation Map                               | 4945   | 2705   | +2240 | yes         | no            |
+| Tech Stack & Resources                          | 2141   | 854    | +1287 | yes         | no            |
+| Fast Fail Discipline                            | 1993   | 1993   | 0     | no          | no            |
+| Progress Reporting Discipline                   | 1921   | 1921   | 0     | no          | no            |
+| User-Facing Comprehension                       | 1353   | 1353   | 0     | no          | no            |
+| Run Determination                               | 1351   | 1351   | 0     | no          | no            |
+| Concurrent Development Safety (并发开发安全)          | 1337   | 1337   | 0     | no          | no            |
+| Test Execution Efficiency (测试执行效率)              | 1328   | 1328   | 0     | no          | no            |
+| Two Hats: Framework Source vs Client Runtime    | 1315   | 1315   | 0     | no          | no            |
+| Ask, Record, Repeat                             | 1281   | 1281   | 0     | no          | no            |
+| Decision Items（决策项）                             | 1276   | 1276   | 0     | no          | no            |
+| Proactive Flow Trigger                          | 1129   | 1129   | 0     | no          | no            |
+| SDD Routing Decision (SDD 分流裁决)                 | 1124   | 1124   | 0     | no          | no            |
+| Task Complexity Rubric                          | 996    | 996    | 0     | no          | no            |
+| Suggested Tooling Scope (High-Level)            | 981    | 981    | 0     | no          | no            |
+| Re-Anchoring (不忘初心 · 温故而知新)                     | 976    | 648    | +328  | no          | no            |
+| One Source Of Truth                             | 967    | 967    | 0     | no          | no            |
+| Fact, Correctness & Logic Checks (Input Sanity) | 955    | 955    | 0     | no          | no            |
+| Temporary Directory Discipline                  | 929    | 929    | 0     | no          | no            |
+| Single-Run Evidence Discipline                  | 901    | 901    | 0     | no          | no            |
+| Token Efficiency Discipline                     | 880    | 880    | 0     | no          | no            |
+| Dogfooding Practice                             | 810    | 810    | 0     | no          | no            |
+| ID Register (编号登记)                              | 807    | 807    | 0     | no          | no            |
+| Surface Interface Classification (表面接口分类)       | 786    | 786    | 0     | no          | no            |
+| Git Workflow                                    | 683    | 683    | 0     | no          | no            |
+| Agent Anti-Patterns (agent 反模式)                 | 678    | 678    | 0     | yes         | no            |
+| Recurring Operational Lessons                   | 646    | 0      | +646  | no          | yes           |
+| Root-Cause Problem Solving                      | 637    | 637    | 0     | no          | no            |
+| Self-Explanatory Structure (不言自明)               | 618    | 618    | 0     | no          | no            |
+| Spec Kit Framework Map                          | 575    | 575    | 0     | no          | no            |
+| Spec Kit Runtime & Symlink Model                | 541    | 541    | 0     | no          | no            |
+| Pinning (钉住)                                    | 522    | 522    | 0     | no          | no            |
+| Grounded Naming                                 | 518    | 518    | 0     | no          | no            |
+| Script Interface Contract                       | 488    | 488    | 0     | no          | no            |
+| Skills & Tools                                  | 461    | 462    | -1    | no          | no            |
+| Closed-Set Claims (封闭清单声明)                      | 456    | 456    | 0     | no          | no            |
+| Project Overview                                | 436    | 236    | +200  | yes         | no            |
+| AI Tool Compatibility                           | 374    | 228    | +146  | no          | no            |
+| Bilingual Expression (双语表述)                     | 372    | 372    | 0     | no          | no            |
+| Knowledge Recording & Promotion                 | 364    | 691    | -327  | no          | no            |
+| Context Management(上下文管理)                       | 363    | 363    | 0     | no          | no            |
+| Super Agent (相对逻辑角色)                            | 333    | 333    | 0     | no          | no            |
+| User-Facing Output                              | 294    | 294    | 0     | no          | no            |
+[info] Ensured project glossary at .specify/glossary.md (non-destructive)
+[info] Updating symlinks for AI tools...
+[success] Instructions generated/updated at .specify/instructions.md
+# generator rc=0
+# template section count: 1
+# live section count: 1
+# template ## total: 42
+# live ## total: 43
+# section-count + propagation guards after T021 regeneration
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_fast_fail_discipline.py tests/contract/test_instructions_section_propagation.py -k "c7 or c1_live or c1" -q
+# at: 2026-12-04T02:38:07Z
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_fast_fail_discipline.py tests/contract/test_instructions_section_propagation.py -k c7 or c1 -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.................                                                        [100%]
+17 passed in 10.25s
+# rc=0

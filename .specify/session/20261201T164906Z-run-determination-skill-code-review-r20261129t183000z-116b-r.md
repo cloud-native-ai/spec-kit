@@ -6,10 +6,10 @@ feature: "116-red-run-evidence"
 tags: ["run-determination", "r20261129t183000z-116b-review"]
 title: "run-determination skill:code-review r20261129T183000Z-116b-review"
 created: "2026-12-01T16:49:06Z"
-summary: "skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=not_evaluated"
+summary: "skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=accepted"
 ---
 
-skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=not_evaluated
+skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=not_evaluated artifact=ok satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=
   "feature": "116-red-run-evidence",
   "feature_id": "116",
   "determined_at": "2026-12-01T16:49:06Z",
-  "settled_at": null,
+  "settled_at": "2026-12-04T03:03:55Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -87,9 +87,9 @@ skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "unknown",
         "source": "undeclared"
@@ -155,18 +155,6 @@ skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -181,11 +169,6 @@ skill:code-review run=r20261129T183000Z-116b-review token=not_evaluated elapsed=
       },
       {
         "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }

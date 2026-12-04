@@ -25,6 +25,8 @@ When processing the user input:
 
 ## Skill Delegation
 
+- **Pinning methodology（钉住方法论）**: rule placement across layers is owned by `.specify/shared/definitions/pinning-definitions.md` with its guidance `.specify/shared/guidelines/pinning-guidelines.md`; this command does not restate the methodology.
+
 The executable core of this command is the **`manage-instructions`** skill (`.specify/skills/internal/manage-instructions/SKILL.md`): a non-destructive reconcile engine that generates or updates `.specify/instructions.md` and its per-tool compatibility symlinks. This template keeps entry, user-input handling, and the wrap-up lifecycle only.
 
 - **Inputs**: the processed `$ARGUMENTS` intent — empty → full reconcile, content → targeted partial update (section-level requests, supplemental context, preserve/exclude constraints); the frontmatter `scripts:` setup run establishes the directory structure, `.copilotignore`, compatibility symlinks, the skills/tools discovery docs, and the timestamped backup of an existing instructions file.

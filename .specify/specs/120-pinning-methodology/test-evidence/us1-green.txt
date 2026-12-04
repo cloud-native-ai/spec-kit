@@ -1,0 +1,11 @@
+# T012 US1 verification — owner-core selection (final green reading)
+# command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "(not guidance and not pattern) or anti_pattern" -q
+# at: 2026-12-04T02:28:50Z
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pinning_owner_page.py -k (not guidance and not pattern) or anti_pattern -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.................................................                        [100%]
+49 passed in 6.29s
+# rc=0
