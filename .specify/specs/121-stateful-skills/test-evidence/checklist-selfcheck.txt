@@ -1,0 +1,51 @@
+file=.specify/specs/121-stateful-skills/checklists/requirements-quality-2026-12-04.md
+sha256=e3f9f51c4031298785a07cafa15b7769a0f8b28cb8b448f06da65aac27599ace
+items=40 first=CHK001 last=CHK040
+numbering_contiguous=True
+numbering_unique=True
+soft_cap_40=PASS
+traceable=40/40 (100%) >=80%: PASS
+prohibited_prefix_items=0 []
+## Dimension counts (primary tag == first tag of the trailing dimension bracket)
+  Completeness: 10  (CHK001, CHK005, CHK011, CHK019, CHK022, CHK024, CHK025, CHK026, CHK031, CHK033)
+  Clarity: 9  (CHK002, CHK003, CHK004, CHK007, CHK013, CHK015, CHK016, CHK029, CHK036)
+  Consistency: 6  (CHK008, CHK009, CHK012, CHK014, CHK027, CHK030)
+  Ambiguity: 5  (CHK018, CHK020, CHK035, CHK038, CHK039)
+  Gap: 4  (CHK006, CHK017, CHK023, CHK034)
+  Measurability: 3  (CHK021, CHK028, CHK032)
+  Traceability: 2  (CHK010, CHK037)
+  Assumption: 1  (CHK040)
+dimension_sum=40
+## FR -> items (anchors inside the dimension bracket)
+  FR-001: CHK001, CHK004, CHK035, CHK037
+  FR-002: CHK002, CHK003
+  FR-003: CHK005, CHK006, CHK007, CHK008, CHK025
+  FR-004: CHK009, CHK010
+  FR-005: CHK006, CHK008, CHK011, CHK012
+  FR-006: CHK013, CHK014, CHK015
+  FR-007: CHK016, CHK017, CHK018, CHK019
+  FR-008: CHK018, CHK020, CHK021, CHK022, CHK023, CHK024
+  FR-009: CHK021, CHK023, CHK025, CHK026, CHK027, CHK028
+  FR-010: CHK007, CHK010, CHK017, CHK033
+  FR-011: CHK023, CHK029, CHK030, CHK032
+  FR-012: CHK012, CHK014, CHK030, CHK036
+  FR-013: CHK012, CHK031, CHK032
+## SC -> items
+  SC-001: CHK001
+  SC-002: CHK034
+  SC-003: CHK021, CHK024, CHK038
+  SC-004: CHK029, CHK030, CHK039
+  SC-005: CHK036
+  SC-006: CHK035
+  SC-007: CHK032
+## Section counts
+  一、概念定义与三问判定（Concept definition & tri-question decision）: 4
+  二、状态种类闭集与状态实例（State kinds & instances）: 4
+  三、状态与技能包边界、四类 store 边界（Package & store boundaries）: 4
+  四、SSOT 问题与「无统一方案」裁决（SSOT problem & non-solution ruling）: 3
+  五、`stateful` 属性与状态声明语法（Attribute & declaration grammar）: 4
+  六、执行末尾提示规则（Execution-end notice rule）: 5
+  七、感知面封闭名册与逐面义务（Consumer-surface roster）: 4
+  八、分发、单一定义与术语（Distribution, single definition & terms）: 4
+  九、守卫、逆样本与零新增机制（Guards, inverse samples & zero-new-mechanism）: 4
+  十、可测量性、追溯、边界案例与假设（Measurability, traceability, edges & assumptions）: 4
