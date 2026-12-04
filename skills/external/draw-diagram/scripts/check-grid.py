@@ -239,6 +239,74 @@ def check(model, tolerance, align="both"):
                                f'{spread:.0%}，应等高对齐（align-height）',
                     })
 
+    # G7 文字溢出：估算文字所需宽度 > 实际宽度 → 文字装不下（应换档或改 full 通栏）
+    import re as _re
+
+    def _plain(t):
+        return _re.sub(r'<[^>]+>', '', t or '')
+
+    def _need_w(t):
+        # 中文 12px/字、英文数字 6.5px/字 + 左右内边距 14
+        # 多行文本（<br/> 或换行）按"最长行"判定，不是把全部文字当一行累加——
+        # 否则 3~4 行的说明块会被误判为溢出（实测反例：图例块 h=78 被判超 113%）。
+        raw = _re.sub(r'<br\s*/?>', '\n', t or '')
+        lines = [ln for ln in (_plain(raw)).split('\n')]
+        if not lines:
+            return 14
+        return max(sum(12 if ord(ch) > 127 else 6.5 for ch in ln) for ln in lines) + 14
+
+    def _has_children(cid):
+        # 兼容 drawio(Element) 与 mxjson(dict) 两种载体
+        for c in model.cells.values():
+            par = c.get('parent') if hasattr(c, 'get') else None
+            if par == cid:
+                return True
+        return False
+
+    for cid in verts:
+        # 只有"真的装着子图元的容器"才跳过；无子元素的文本块（swimlane 但实为多行说明）
+        # 仍要检查文字装不装得下——实测反例：n131/n146/n148 是文本块却被当容器绕过。
+        if model.is_zone(cid) or (model.is_container(cid) and _has_children(cid)):
+            continue
+        r = model.rel(cid)
+        if not r or r[2] <= 0:
+            continue
+        need = _need_w(model.label.get(cid, ''))
+        # 自动换行块（whiteSpace=wrap / html=1）只要"换行后总行高装得下"即可，
+        # 不能只按单行宽度判定——否则合法的多行说明会被误报。
+        st = model.style.get(cid, {})
+        wrap = str(st.get('whiteSpace', '')).lower() == 'wrap' or st.get('html') == '1'
+        if wrap and r[3] > 0:
+            # 估算某行宽度容量（扣内边距），算出所需行数，再与可用行数比较
+            cap = max(r[2] - 14, 12)
+            plain = _plain(_re.sub(r'<br\s*/?>', '\n', model.label.get(cid, '')))
+            total_lines = 0
+            for seg in plain.split('\n'):
+                wsum = sum(12 if ord(ch) > 127 else 6.5 for ch in seg)
+                total_lines += max(1, int(-(-wsum // cap)))
+            line_h = 16.0
+            need_h = total_lines * line_h + 8
+            if need_h <= r[3] * 1.05:
+                continue          # 换行后装得下 → 合规
+            worst.append({
+                'rule': 'G7-text-overflow', 'cell': cid,
+                'label': plain.replace('\n', ' ')[:30],
+                'width': round(r[2], 1), 'need_width': round(need, 1),
+                'ratio': round(need_h / r[3], 2),
+                'why': f'换行需 {total_lines} 行（约 {need_h:.0f}px 高）但框高仅 {r[3]:.0f}px，'
+                       f'应加大高度或缩短文本',
+            })
+            continue
+        if need > r[2] * 1.10:      # 单行块：超 10% 即判定装不下
+            worst.append({
+                'rule': 'G7-text-overflow', 'cell': cid,
+                'label': _plain(model.label.get(cid, ''))[:30],
+                'width': round(r[2], 1), 'need_width': round(need, 1),
+                'ratio': round(need / r[2], 2),
+                'why': f'文字需 {need:.0f}px 但框宽仅 {r[2]:.0f}px（超 {need/r[2]-1:.0%}），'
+                       f'应升档位或改 full 通栏',
+            })
+
     report_errs = errs + worst
     return report_errs, warns, {
         'containers': len(groups),

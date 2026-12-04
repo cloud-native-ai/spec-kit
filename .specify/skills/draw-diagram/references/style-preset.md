@@ -129,3 +129,19 @@ python3 "${SKILL_HOME}/scripts/check-edge-overlap.py" <artifact> \
 ```
 
 检测 O1 共线重叠 / O2 平行过近 / O3 交叉（O3 只统计不失败）。
+
+### 共线车道自动拆分（布线器之后）
+
+A* 布线器会把多条跨区长边都贴到"最省成本"的同一条 x 上（通常是画布左缘），
+造成完全共线。检测到共线后按车道平移竖段即可消除：
+
+```bash
+python3 "${SKILL_HOME}/scripts/split-collinear-lanes.py" <in.drawio> <out.drawio> \
+  --report <lane-report.json> [--min-overlap 40] [--lane-min 40 --lane-max 300]
+```
+
+只平移**竖段**、不动横段，因此不改变拓扑与穿框关系。`--lane-min/--lane-max` 要落在
+分区左侧的真实空白通道内（先查该分区成员的最小 x，把车道限制在它左侧），
+否则平移后的车道会落到图元上，反而制造新的穿框。
+
+实测效果：58 条边共线 7621pt → 456pt（-94%），错误 16 → 3。

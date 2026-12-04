@@ -215,6 +215,7 @@ def main():
     ap.add_argument('src')
     ap.add_argument('dst')
     ap.add_argument('--step', type=int, default=8)
+    ap.add_argument('--force', action='store_true', help='忽略已有路点强制重算')
     ap.add_argument('--margin', type=int, default=5)
     args = ap.parse_args()
 
