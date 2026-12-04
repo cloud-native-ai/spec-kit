@@ -777,9 +777,13 @@ def test_a7_section_counts_20_to_21_and_21_to_22():
     `## Surface Interface Classification (表面接口分类)` pointer section is added to
     the template and carried into live in the same change (40 -> 41 template,
     41 -> 42 live).
+
+    Bump (2026-12-04, Feature 120 pinning methodology): the `## Pinning (钉住)`
+    ambient section is added to the template and carried into live by the T021
+    regeneration (41 -> 42 template, 42 -> 43 live).
     """
-    TPL_EXPECTED = 41  # 2026-11-28 surface interface classification: +1 ambient section
-    LIVE_EXPECTED = 42  # the reconcile carries that same section into the live file
+    TPL_EXPECTED = 42  # 2026-12-04 pinning methodology: +1 ambient section
+    LIVE_EXPECTED = 43  # the reconcile carries that same section into the live file
     tpl = sum(1 for line in _lines(INSTR) if line.startswith("## "))
     live = sum(1 for line in _lines(INSTR_LIVE) if line.startswith("## "))
     assert tpl == TPL_EXPECTED, (

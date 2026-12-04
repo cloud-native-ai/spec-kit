@@ -37,6 +37,8 @@ A fourth, scoping finding: **gains concentrate on high-difficulty constraints** 
 4. **Pair every prohibition with the required alternative.** “Do not use vague durations — give a specific week count” instead of a bare “no vague wording”, to avoid negation-priming toward the banned behavior.
 5. **Make completion conditions objective.** Replace subjective adverbs (“carefully”, “thoroughly”) with checkable outputs: named sections present, a table used, a count given, a command exit code. Objective conditions are what a rule-based validation or the next improvement loop can actually verify.
 
+**Cross-layer placement**: when the decision outgrows this single-document ladder, the pinning methodology owns the cross-layer definitions and decision branches — owner page `shared/definitions/pinning-definitions.md`, guidance `shared/guidelines/pinning-guidelines.md`. This reference does not restate them.
+
 ## Verifying the fix
 
 - Re-run (or trace) against the case that previously violated the rule; expect the **previously failing high-difficulty constraints** to pass. Do not claim success from position-immune easy rules.
