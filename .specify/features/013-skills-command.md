@@ -13,6 +13,8 @@
 
 ## Latest Review
 
+2026-12-04 checklist audit (121-stateful-skills): the requirements-quality checklist `121-stateful-skills/checklists/requirements-quality-2026-12-04.md` landed — 40 CHK items (FR 13/13 and SC 7/7 covered; 40/40 traceable anchors), stage record in `121-stateful-skills/test-evidence/checklist.jsonl` (E3 `not-run-docs-only`, `stage_base=822b9bcf9`); `validate-requirements` ok 0/0. Status held at `Implemented` — a pre-implement checklist initiates no status transition.
+
 2026-11-22 implementation audit: the current command routes create, improve, merge, coach, and run intents; `run-skills` and the two-layer installation model are current behavior, while `030-summarize-project` is only one historical consumer. The active specification is `057-decompose-command-skills`. Recent `document-utils` and `database-utils` rewrites are in-house MIT implementations with current unit coverage; they remain bundled skill capabilities rather than new command-routing features.
 
 ## Key Changes
@@ -129,3 +131,4 @@
 - **Completed**: Merged and available.
 
 - 2026-11-09 consolidation: spec dir(s) archived to `.specify/archive/specs/` — 007-skill-install-layout, 008-create-skills-skill, 017-consolidate-draft-skills (see `.specify/archive/specs/CONSOLIDATION-LEDGER.md`).
+- 2026-12-04 checklist (121-stateful-skills): requirements-quality checklist landed — 40 CHK (FR 13/13, SC 7/7 covered; 40/40 traceable anchors), stage record `121-stateful-skills/test-evidence/checklist.jsonl` (E3 `not-run-docs-only`, `stage_base=822b9bcf9`); status held at `Implemented`.
