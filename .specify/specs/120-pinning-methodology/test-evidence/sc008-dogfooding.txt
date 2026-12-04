@@ -1,0 +1,32 @@
+# SC-008 dogfooding self-proof — this feature as a Pattern B instance (four linked surfaces)
+# at: 2026-12-04T02:46:03Z
+
+## Surface 1 — owner page (the single definition point)
+owner: shared/definitions/pinning-definitions.md
+mirror: .specify/shared/definitions/pinning-definitions.md (byte-identical; cmp in us4-mirror-parity.txt)
+evidence: test_pinning_owner_page.py 29 checks + 29 inverse legs (us1-green.txt, sc002-scan.txt)
+
+## Surface 2 — ambient summary + pointer section (contract-line shape)
+template: templates/instructions-template.md § Pinning (钉住) (mirror .specify/templates/instructions-template.md)
+live: .specify/instructions.md § Pinning (钉住) (generated)
+evidence: us4-instructions.txt (1/1 headings; 42/43 totals); test_ambient_section_both_sides (us4-green.txt)
+
+## Surface 3 — decision-point entry pointers (wiring)
+skills/external/create-skills/SKILL.md § Design Principles (one pointer line)
+skills/external/improve-skills/references/constraint-placement.md § Fix ladder (one pointer sentence)
+templates/commands/skills.md § Delegation and templates/commands/instructions.md § Skill Delegation (one pointer bullet each + per-tool copies)
+shared/definitions/framework-map.md (three rows)
+evidence: us4-mirror-parity.txt (cmp + regen --check rc 0), us4-green.txt (pointer tests + resolution list)
+
+## Surface 4 — deterministic guard (drift detection)
+tests/contract/test_pinning_owner_page.py (29 checks, 29 inverse legs)
+tests/contract/test_pinning_distribution.py (10 checks, 11 inverse legs)
+tests/integration/test_pinning_fresh_init.py (2 legs with inline inverse samples)
+evidence: smoke.txt (81 passed, rc 0); red-first batch 73/81 red (red-first-guard-run.txt)
+
+## Self-scan — no content duplication introduced
+command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "second_definition_scan or second-definition-scan" -q
+result: 2 passed (scan zero duplicates; planted-duplicate inverse leg red then restored green) — see sc002-scan.txt
+
+## Docs-sync evaluation (C-36 / A-07)
+evaluation: no docs/ change is owed — docs/ site content is outside the delivery surface for this feature (requirements A-07), and no FR requires a docs/ edit; recorded as the evaluation only.

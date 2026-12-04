@@ -15,6 +15,24 @@ red_run_evidence_path=.specify/specs/120-pinning-methodology/test-evidence/red-f
 red_first_labels=rf-owner-guards, rf-guidance-guards, rf-pattern-guards, rf-distribution-guards, rf-109-containment-guards, rf-fresh-init-guards
 red_first_note=All 81 collected tests ran in one batch; the 73 failures are the artifact assertions (missing owner/guidance/pattern pages, missing wiring, absent ambient section, absent 109 pointer). The 8 greens are the sensitivity legs and the two already-satisfied policy checks (dated records, glossary senses, container baseline), enumerated in notes/red-first-evidence.md.
 
+## Success Criteria — status (implement close-out, 2026-12-04)
+
+- **SC-001** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "(not guidance and not pattern) or anti_pattern"` (49 passed) · evidence=`test-evidence/us1-green.txt`, `test-evidence/sc001-sc002-mutation-drill.txt`
+- **SC-002** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "second_definition_scan or second-definition-scan"` (2 passed) · evidence=`test-evidence/sc002-scan.txt`
+- **SC-003** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py -k "guidance"` (4 passed) and `-k "pattern and not anti_pattern"` (5 passed) · evidence=`test-evidence/us2-green.txt`, `test-evidence/us3-green.txt`, `test-evidence/sc003-example-pointers.txt`
+- **SC-004** · **Path**: final · **Status**: pass · command=`bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py -k "not containment and not second_evaluation"` (76 passed) + `bash scripts/bash/run-tests.sh tests/integration/test_pinning_fresh_init.py` (2 passed) · smoke_command=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/integration/test_pinning_fresh_init.py -q · smoke_exit_code=0 · smoke_evidence_path=.specify/specs/120-pinning-methodology/test-evidence/smoke.txt · evidence=`test-evidence/us4-green.txt`, `test-evidence/us4-instructions.txt`, `test-evidence/us4-mirror-parity.txt`
+- **SC-005** · **Path**: supporting · **Status**: pass · command=`bash scripts/bash/run-tests.sh ... -k "boundary or disambiguation or glossary_senses or containment or second_evaluation"` (14 passed) + 109 suites (77 passed, 0 new failure names) · evidence=`test-evidence/us5-green.txt`, `test-evidence/us5-109-failed.txt`
+- **SC-006** · **Path**: supporting · **Status**: pass · command=container audit re-derivation (seven lists, delta 0) + `skill-shape.py` exit 0 + section guards · evidence=`test-evidence/sc006-container-audit.txt`, `test-evidence/us4-shape.txt`, `test-evidence/polish-existing-gates.txt`
+- **SC-007** · **Path**: supporting · **Status**: pass · command=`-k "not containment and not second_evaluation"` (76 passed; resolver + dead-pointer inverse leg) · evidence=`test-evidence/us4-green.txt` (0 unresolved), `test-evidence/sc003-example-pointers.txt`
+- **SC-008** · **Path**: supporting · **Status**: pass · command=self-scan zero duplicates (SC-002 command) · evidence=`test-evidence/sc008-dogfooding.txt`, `test-evidence/sc002-scan.txt`
+
 ## Implementation Checkpoints
 
-(pending — filled per story)
+- Setup (T001–T005): evidence landing points created; mirror/copy/section/anchor baselines, the 109 containment baseline, the 46-file dated-record freeze and the seven container-audit lists frozen at the implementation entry (`8f8780fd9`).
+- Foundational (T006–T009): three guard modules authored; red-first batch 73/81 red captured in one run (`de91c00f2`).
+- US1 (T010–T013): owner page + mirror; owner-core selection 49 passed; SC-001/SC-002 mutation drill (6 faces) with exact-reverse restoration proof (`041256027`, `cc42ee33f`).
+- US2 (T014–T016): guidance page + mirror; guidance legs green (`7e19e69cb`).
+- US3 (T017–T019): pattern set + mirror; pattern legs green; example pointer list 0 unresolved (`be20b6cc6`).
+- US4 (T020–T029): ambient section both sides (42/43), four wiring pointers + per-tool copies, framework-map three rows, mirror parity, fresh-init legs, container audit delta 0 (`eab74a06e`, `8851e9827`).
+- US5 (T030–T032): exactly one added line in the 109 owner page (numstat 1/0; removal reproduces the baseline), mirror parity, boundary/containment legs green, 109 suites zero new failures (`85fcb365b`, `7ec5ab0e6`).
+- Polish (T033–T035): touched existing guards zero new failures; quickstart S-1…S-8 executed; smoke rc 0; verification input assembled.
