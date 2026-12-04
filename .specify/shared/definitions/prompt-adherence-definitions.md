@@ -184,3 +184,4 @@ python3 .specify/scripts/python/prompt-adherence.py
 ```
 
 框架源是 `scripts/python/prompt-adherence.py`,安装副本是 `.specify/scripts/python/prompt-adherence.py`。裸调用打印默认范围的按运行读取;`--run <run-id>` 钉住运行身份;`--since` / `--until` 请求纵向读取;`--json` 输出机器可读形态;`--workspace-root PATH` 选择项目;`--check-coverage` 运行 § Premise Chain & Coverage Map 的覆盖检查。`-h` / `--help` / `--version` 按脚本接口契约(owner:`shared/definitions/script-interface-definitions.md`)。发现性是框架地图的两行(owner 文档行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。
+钉住方法论(怎么把规则跨层钉住,与本评价的分工边界):`shared/definitions/pinning-definitions.md`。
