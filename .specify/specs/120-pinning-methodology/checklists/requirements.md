@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Pinning Methodology — 钉住方法论（钉住 × 指令遵从度统一）
+# Specification Quality Checklist: Pinning Methodology — 钉住方法论（钉住 × 提示遵从度评价统一）
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-12-02

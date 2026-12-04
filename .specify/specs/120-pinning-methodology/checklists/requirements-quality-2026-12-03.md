@@ -1,4 +1,4 @@
-# Requirements-Quality Checklist: Pinning Methodology — 钉住方法论（钉住 × 指令遵从度统一）
+# Requirements-Quality Checklist: Pinning Methodology — 钉住方法论（钉住 × 提示遵从度评价统一）
 
 **Purpose**: 检验 Feature 120 需求文本（**21 FR / 8 SC / 4 STR / 10 条 A 裁定 / 5 用户故事 / 18 条验收场景 / 9 条边界情形**）在 requirements → clarify → plan → tasks 之后的**写作质量**——钉住定义与被钉对象是否唯一且可判定、层令牌 / 钉形态 / 反模式是否封闭且带准入判据、强调边界与内容复制是否可分、指针与地址面是否可解析、可观测判据是否复用 109 与既有门且缺席不冒充成功、分发面是否逐项被要求、与 109 / XIV / XXII / Anchor / version pinning / Seal 的边界与消歧是否齐备、守卫逆样本与容器审计是否可判定、假设与口径是否一致。每条都是对需求文本（或它点名的 owner 行 / plan 前提 / 契约条款）的提问，**不是**对实现行为的检验：凡只有跑一遍产品才能回答的条目，本身就是本清单的缺陷。
 **Created**: 2026-12-03
