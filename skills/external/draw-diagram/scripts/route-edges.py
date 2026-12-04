@@ -109,7 +109,7 @@ class Router:
     def free_near(self, blocked, ij, radius=3):
         """若锚点落在障碍上，找最近的空格。"""
         i0, j0 = ij
-        if not blocked[j0 * self.nx + i0]:
+        if blocked[j0 * self.nx + i0] != 1:
             return ij
         best = None
         for r in range(1, radius + 1):
@@ -117,7 +117,7 @@ class Router:
                 for di in range(-r, r + 1):
                     i, j = i0 + di, j0 + dj
                     if 0 <= i < self.nx and 0 <= j < self.ny:
-                        if not blocked[j * self.nx + i]:
+                        if blocked[j * self.nx + i] != 1:
                             d = di * di + dj * dj
                             if best is None or d < best[0]:
                                 best = (d, (i, j))
@@ -125,7 +125,23 @@ class Router:
                 return best[1]
         return None
 
-    def route(self, blocked, start, goal, turn_penalty=6.0):
+    def mark_used(self, blocked, used_pts, radius=1):
+        """把已布线路径标为"高代价"而非"阻塞"：避免共线，但不至于不可达。
+
+        用 2 表示高代价格（走一次 +PENALTY），与原 blocked=1 区分。
+        """
+        for (px, py) in used_pts:
+            ci = int(round((px - self.gx0) / self.step))
+            cj = int(round((py - self.gy0) / self.step))
+            for dj in range(-radius, radius + 1):
+                for di in range(-radius, radius + 1):
+                    i, j = ci + di, cj + dj
+                    if 0 <= i < self.nx and 0 <= j < self.ny:
+                        k = j * self.nx + i
+                        if blocked[k] == 0:
+                            blocked[k] = 2
+
+    def route(self, blocked, start, goal, turn_penalty=6.0, used_penalty=120.0):
         s = self.free_near(blocked, self.snap(start))
         g = self.free_near(blocked, self.snap(goal))
         if s is None or g is None:
@@ -149,9 +165,9 @@ class Router:
                 ni, nj = i + di, j + dj
                 if not (0 <= ni < self.nx and 0 <= nj < self.ny):
                     continue
-                if blocked[nj * self.nx + ni]:
+                if blocked[nj * self.nx + ni] == 1:
                     continue
-                step_cost = 1.0
+                step_cost = used_penalty if blocked[nj * self.nx + ni] == 2 else 1.0
                 if dr != -1 and nd != dr:
                     if (nd - dr) % 2 == 0:
                         continue  # 禁止 180 度掉头
@@ -224,6 +240,7 @@ def main():
     all_obst = [(cid, r) for cid, r in rects.items() if not m.is_part(cid)]
 
     edge_cells = [c for c in m.cells.values() if c.get('edge') == '1']
+    USED_PTS = []
     ok = fail = 0
     for c in edge_cells:
         eid = c.get('id')
@@ -236,6 +253,8 @@ def main():
         rel_set = m.ancestors(s) | m.ancestors(t)
         obstacles = [r for cid, r in all_obst if cid not in rel_set]
         blocked = router.build_grid(obstacles, bbox)
+        # 跨边累积"已布线"位置，抑制新线与旧线共线
+        router.mark_used(blocked, USED_PTS, radius=1)
         path = router.route(blocked, p0, p1)
         g = c.find('mxGeometry')
         if g is None:
@@ -263,6 +282,9 @@ def main():
                 mp.set('x', f'{wx:.0f}')
                 mp.set('y', f'{wy:.0f}')
                 mp.set('as', 'waypoint')
+        # 记录本边路径点，供后续边避让
+        for (wx, wy) in path:
+            USED_PTS.append((wx, wy))
         ok += 1
 
     m.tree.write(args.dst, encoding='utf-8', xml_declaration=True)

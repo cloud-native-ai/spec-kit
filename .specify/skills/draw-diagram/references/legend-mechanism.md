@@ -63,6 +63,6 @@ python3 "$S" check --semantics <sds.json> --legend-svg <legend.svg> --output <ne
 python3 "$S" render --semantics <sds.json> --output <new-legend.svg>
 ```
 
-**图例必须与业务图元视觉隔离**（不同形状/填充/边框/字号），否则读者会把图例当组件——隔离手段见 [visual-layering.md §3](./visual-layering.md)。
+**说明层（图例+约束+注释）必须与业务图元全维隔离**：形状/填充/边框/字号/位置**全部**不同，且不得复用业务填充色、不得与业务图元同处分区。部分满足等于未满足。判据与校验见 [visual-layering.md §3](./visual-layering.md) + `scripts/check-legend-isolation.py`。
 
 校验：语义色 ≤5、色板合法、一色一义、图例覆盖完整、SVG 非空。渲染器只画已声明条目，不推断含义。视觉验收还须实际检查图例未被裁切、未压住业务图元。

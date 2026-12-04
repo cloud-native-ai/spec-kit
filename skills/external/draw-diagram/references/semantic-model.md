@@ -177,6 +177,51 @@ relations:
 | 3 | **内部元素上网格**：同一分区内元素按同一列宽/行高与等距间隙排布，大小相近（只有语义权重或标签长度需要时才允许差异），对齐方式一致 | `zones[].layout: grid/columns/stack`、`elements[].box`、`auto_layout_intent` | 同一分区内元素宽高极差 ≤ 20%（最长标签除外）；中心线或边缘落在同一网格线 |
 | 4 | **颜色是一个信息维度**：每种颜色只代表一种含义（语义类别或路径），全图语义颜色 **≤ 5**，从基础 RGB 色板 red/blue/green/orange/purple 取值；超过即拆图或合并类别，不得用相近色制造新维度 | `encoding_plan.colors`、`legend_plan.entries` | 语义色可数且 ≤ 5；每个语义色在图例中有且只有一个含义；无含义来源时不臆造 |
 | 5 | **虚实与图标只做大类区分**：虚线/实线与图标风格各自只能表达一个粗粒度类别（如「逻辑边界 vs 部署边界」「外部 vs 自建」），不得用来表达精确含义（数值、顺序、版本），也不得一个通道承载两种类别 | `weight_plan.tiers`（虚实实现）、`elements[].kind`（图标实现） | 每种线型/图标族在图例中只对应一个类别标签；同一图内不出现「虚线既表示可选又表示外部」 |
+| 6 | **语义定位置，几何只是兑现**：结构关系先决定"谁挨着谁、谁在里谁在外"，再算坐标。三条结构性指导见下节 § 结构布局指导 | `relations[].kind`、`zones[].parent`、`elements[].layer(interface/impl)` | 每条 relation 能回答"为什么这两个元素相邻"；对外接口元素位于容器边界层，内部实现元素在其内侧 |
+
+## 结构布局指导（语义阶段必须产出，不只"画什么"还要"怎么摆"）
+
+阶段 1 除了元素/关系清单，**必须给出结构性布局意图**。这三条是判据，不是建议：
+
+### S1 交互邻近（coupling proximity）
+
+**交互频繁的组件要靠近。** 若 A 与 B 之间有多条 relation（调用、数据流、授权），
+它们应在同一容器内或相邻槽位；不要一个放最左一个放最右再拉长线。
+
+- 判据：同一对元素的 relation 数 ≥2 时，二者距离应小于"该容器内平均元素间距"。
+- 落地字段：`relations[].kind` 计数 → `zones[].layout` 的槽位安排。
+
+### S2 接口外置、实现内收（interface out, implementation in）
+
+**对外接口放在容器边界层，内部实现收在内部。** 外部系统需要触碰的入口
+（API 网关、Service API、CNI 插件入口、Device Plugin 接口）排在容器外沿；
+只为内部服务的实现（内部代理、辅助组件、私有实现）排在靠里的位置。
+
+- 判据：`elements[].layer = interface | impl` 必填；同一容器内 interface 元素的
+  边界坐标应比 impl 更靠外（按容器主轴判断）。
+- 效果：外部调用线只扫过容器外沿，不深入内部，交叉数量显著下降。
+- 与本条配套：见 [layout-blueprint](./layout-blueprint.md) § 表达优先级（嵌套 > 相邻 > 连线）。
+
+### S3 减少交叉（crossing minimization）
+
+**交叉是布局问题，不是走线问题。** 先按 S1/S2 排位，再画线；
+若仍大量交叉，说明结构意图没落实，不要靠调线掩盖。
+
+- 判据：`check-edge-overlap.py` 的 `crossings` 计数应在结构重排后明显下降；
+  同区内部交叉数 > 该区元素数 × 0.5 时，判定布局需重排而非调线。
+
+### 三条指导的产出形态
+
+在 SDS 里显式写出（示例）：
+
+```yaml
+layout_guidance:
+  coupling_pairs:                       # S1
+    - { a: terway, b: cni-service, relations: 3, place: adjacent }
+  interface_elements: [unified-webhook, cni-service]   # S2 外沿
+  impl_elements: [terway-ctrlplane, terway-热插]        # S2 内收
+  expected_max_crossings: 40            # S3 期望值，验收时对照实测
+```
 
 第 2/3 则在 `layout_policy=optimize` 下作为约束交给引擎、冻结后回读验收；第 4/5 则的绝对色值与线型由各引擎「强弱实现 / 样式实现」小节落实，前门只声明语义。
 

@@ -36,11 +36,10 @@ classification: external
 
 ## Goal
 
-- 用户只面对一个绘图入口；引擎差异由路由矩阵吸收
-- 六引擎各自强调**独特能力**（独占图种、产物形态）
-- 绘图走**两阶段多迭代**：先语义（带确认门）再风格（自治美化）；预算开工即规划；风格阶段守图层/线宽/图例/走线空间四项视觉契约
-- 产物对照 LDM 验收（元素/关系/分组/产物形态覆盖）
-- 现有图先经 Reading Model 校验再建模
+- 单一入口；引擎差异由路由矩阵吸收
+- 六引擎各强调**独特能力**（独占图种、产物形态）
+- 两阶段：语义阶段先出 **PlantUML 布局探针**，风格阶段继承其布局再改造
+- 产物对照 LDM 验收；现有图先经 Reading Model 校验再建模
 
 ## Existing Diagram Reading（现有图读取）
 
@@ -85,7 +84,7 @@ classification: external
 
 ### Step 1: 素材收集
 
-1. 现有图先 [读图](#existing-diagram-reading现有图读取) 并校验 DRM；文档素材先抽带出处摘要。
+1. 现有图先 [读图](#existing-diagram-reading现有图读取) 校验 DRM；文档素材先抽摘要。
 2. 素材不足先补再建模，不臆造。
 
 ### Step 2:（可选）选型与路由
@@ -99,20 +98,21 @@ classification: external
 
 1. 按 [semantic-model.md § 构建纪律](./references/semantic-model.md) 建 LDM：**只从摘要与素材构建，不臆造元素**。
 2. 多层结构填 `weight_plan`；复杂图先填 [`layout_blueprint`](./references/layout-blueprint.md)；颜色承载含义时填 `encoding_plan`+`legend_plan`（[legend-mechanism](./references/legend-mechanism.md)）。
-3. 每轮产出可检查的语义清单（元素/关系/分组 + 来源），**间隙把语义问题合并成一次提问**；不为美观改语义。
+3. 每轮产出可检查的语义清单（元素/关系/分组+来源），**间隙把语义问题合并成一次提问**；不为美观改语义。
+   **阶段末跑布局探针**（骨架 .puml→渲染→抽 probe，见 [layout-probe](./references/layout-probe.md)）。
 4. **阶段末确认门**：汇总未决语义问题向用户确认，全部解决后写 `semantic-freeze.json` 才进阶段 2（two-phase-loop §3）。
 
 ### Step 4: 阶段 2 · 风格（自治）
 
-1. 消费冻结产物分派引擎：读 `references/types/<engine>/<engine>.md`，以 **SDS + [交付契约](./references/delivery-contract.md) + [质量门](./references/quality-gate.md)** 分派；只加载该引擎层。
-2. 只做风格维度（布局/对齐/留白/配色/字体/连线走向与粗细），**严格服从阶段 1 语义**，不确认，按 preset 自优化。
-3. `layout_policy`：`preserve`（缺省，循原图）/ `optimize`（须阶段 1 授权）；复刻 `fidelity_intent=reproduction` 不得以布局优化改语义。
-4. **视觉契约**：绘制顺序（分区→容器→叶子→连线）、线宽仅 1/2pt 实虚四档、图例隔离（[visual-layering](./references/visual-layering.md) + `check-zorder.py`）；**大图先算走线预算再定画布**，分区缝 ≥140px，宁放大画布不压间距（[routing-space](./references/routing-space.md) + `check-routing-space.py`）。
-5. 交付三元组 = **原生源 + 真实导出图 + manifest**；`check-manifest.py` 门禁见质量门。
+1. 分派引擎：读 `references/types/<engine>/<engine>.md`，以 **SDS+[交付契约](./references/delivery-contract.md)+[质量门](./references/quality-gate.md)** 分派；只加载该引擎层。
+2. 只做风格（布局/对齐/留白/配色/字体/连线），**严格服从阶段 1 语义与探针结构**，不确认，按 preset 自优化。
+3. `layout_policy`：`preserve`（缺省，循原图）/ `optimize`（须阶段 1 授权）；复刻 `reproduction` 不得以布局优化改语义。
+4. **视觉契约**：默认样式/绘制顺序/说明层隔离/同层对齐/走线空间/线线不重叠——见 [Document Map](#document-map)。
+5. 交付三元组 = 原生源 + 导出图 + manifest；`check-manifest.py` 见质量门。
 
 ### Step 5: 验收与回报 + 宿主交接
 
-1. 按 [quality-gate.md](./references/quality-gate.md) 四轴独立验收；语义轴此时应零变化；对照交付契约 D6 逐项自检。
+1. 按 [quality-gate.md](./references/quality-gate.md) 四轴独立验收；语义轴应零变化；对照交付契约 D6 自检。
 2. 回报：产物路径、选定引擎层 + 路由理由、LDM 摘要、运行时条件；manifest 未过不得声称交付完成。
 3. **宿主交接**：产物交 `dingtalk-workspace`/`yuque-workspace` 写原生可编辑卡片（网页更新由 profiles-browsers）；本技能不操作宿主，验收归宿主技能。
 
@@ -123,10 +123,11 @@ classification: external
 | 问题 | 读哪里 |
 |------|--------|
 | 两阶段迭代与确认门 | [two-phase-loop.md](./references/two-phase-loop.md) |
-| 视觉契约：图层·线宽·图例·走线空间 | [visual-layering.md](./references/visual-layering.md)·[routing-space.md](./references/routing-space.md) |
+| **布局探针**（PlantUML 布局→阶段 2 输入） | [layout-probe.md](./references/layout-probe.md) + `extract-svg-layout.py` |
+| 默认样式·图层·说明层·对齐·走线·**线不重叠** | [style-preset.md](./references/style-preset.md)(含 `line.minGap`/`labelFill`)·[visual-layering.md](./references/visual-layering.md)·[grid-and-size.md](./references/grid-and-size.md)·[routing-space.md](./references/routing-space.md)；校验 scripts/ 下同名 check-*.py |
 | 现有图读取 / 视觉兜底 | [./references/diagram-reading.md](./references/diagram-reading.md) + `scripts/read-diagram.py` |
 | 独占登记 / 图类矩阵 / tie-break / 比较模式 | [./references/routing-matrix.md](./references/routing-matrix.md) |
-| LDM schema / 构建纪律 / `weight_plan` / 构图五则 / 覆盖检查 | [./references/semantic-model.md](./references/semantic-model.md) |
+| LDM schema / 构建纪律 / `weight_plan` / 构图六则 / **结构布局指导(S1 交互邻近·S2 接口外置/实现内收·S3 减少交叉)** | [./references/semantic-model.md](./references/semantic-model.md) |
 | 复杂图布局蓝图；跨引擎颜色语义与标准图例 | [./references/layout-blueprint.md](./references/layout-blueprint.md)；[./references/legend-mechanism.md](./references/legend-mechanism.md) + `scripts/check-visual-encoding.py` |
 | 可交互图表；交付形态与面向用户的文字规则 | [./references/semantic-model.md](./references/semantic-model.md) § 交互语义与验收；[./references/delivery-contract.md](./references/delivery-contract.md) |
 | 质量门（四轴 / 硬失败 / manifest / 记录 / 回读 / 传输） | [./references/quality-gate.md](./references/quality-gate.md) |
