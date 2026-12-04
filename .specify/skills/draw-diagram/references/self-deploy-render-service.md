@@ -283,7 +283,7 @@ k8s: `kubectl logs deploy/render`；裸机: 对应 systemd/journal 或 stdout �
 ## 11. 红线（MUST NOT）
 
 - **禁止公网渲染（用户裁定 2026-11-27）**：任何引擎不得把图源、渲染请求或交付页资源发往公网；渲染后端只允许
-  `xuanji-render.aliyun-inc.com`、私有地址或 localhost——三个渲染脚本与 `scripts/render-client.py` 对非内网地址
+  `xuanji-render.aliyun-inc.com`、私有地址或 localhost——三个渲染脚本与 `.specify/scripts/render-client.py` 对非内网地址
   直接拒绝（exit 2 / usage error）；echarts 交付页只加载本地 `vendor/echarts.min.js`，缺失即报错，**不得回退 CDN**。
 - 后端不可达时**不得**静默降级为「用本地 mermaid-cli / plantuml.jar 即兴自渲染」绕过——这会脱离统一渲染后端、
   产物不可对照契约验收。正确做法：preflight 失败 → 提示用户并中断 → 提供自部署选项。

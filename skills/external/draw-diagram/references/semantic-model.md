@@ -14,11 +14,28 @@ relations:           # 有向边
 zones:               # 分区/分组/泳道
   - { id, label, members: [id], layout: equal-height|stack|grid|free }
 layout_intent:   scattered | columns | hierarchical | cycle | grid | free
+layout_blueprint:  # 复杂架构图必填；先区域/阅读顺序，后连线几何。契约见 references/layout-blueprint.md
+  canvas: landscape | portrait | square | free   # 可扩展为 {orientation, w, h}，见 routing-space.md §4
+  zone_order: [zone-id]
+  reading_order: [zone-id 或 element-id]
+  zone_layouts: { zone-id: { slot: [column,row], columns: N, gap: N } }
+  routing: orthogonal | straight | engine-default
+  source_alignment: exact | relative | authorized-relayout | not-applicable
+  planned_before_edges: true
 auto_layout_intent:   # auto-layout 引擎降级意图（无法兑现精确 x/y 时的逼近依据；可选，建议 geometry 类 SDS 填写）
   fallback_rank_order: { <zone-id>: [label] }   # 每 zone 内元素的降级秩序（rank 逼近顺序）
   routing_intent: straight-segments            # 直线段优先，禁止 zigzag elbow
   equal_height_priority: low | medium | high   # 分区等高优先于元素精确位置
 style_intent:    monochrome | hand-drawn | theme-color | brand
+encoding_plan:   # 颜色/线型/形状承载业务含义时必填；色板与 ≤5 色约束见 references/legend-mechanism.md
+  colors: [{ id, palette: red|blue|green|orange|purple, meaning, targets: [id] }]
+  lines:  [{ id, style: solid|dashed|dotted, meaning, targets: [id] }]
+  shapes: [{ id, shape, meaning, targets: [id] }]
+legend_plan:     # 有 encoding_plan 时 required=true；每个 encoding id 恰好一个 entries 项
+  required: true | false
+  title: 图例
+  placement: top-right | bottom-right | top-left | bottom-left
+  entries: [{ encoding_id, label }]
 weight_plan:     # 语义视觉强弱（注意力层级）：大模块边界 > 小模块边界 > 数据流
   tiers:         # 粗细+深浅编码权重；色相只编码语义路径（≤5 种、一色一义，§ 构图与样式五则），不编码权重
     - { t: T1, targets: zone-borders }        # 大区/顶层分区边界：最粗最深
@@ -73,6 +90,8 @@ uncertain?:[...], style?:{...}
 4. **产物意图显式**：用户没说的 artifact_intent 按 tie-break 默认并在回报中声明假设
 5. **强弱计划必做**：含多层结构的图（zones 非空或元素 >15）必须填 `weight_plan`——委派前把每个 zone/子容器/叶元素/边族分配到 T1–T4；**前门只决定「什么该更显眼」，引擎技能决定「怎么画粗」**（各引擎「强弱实现」小节）
 6. **层级先于布局**：先确定 zones 的包含/并列与上下游层级，再规划几何；构图纪律（层级 → 框架填满 → 网格 → 颜色 → 虚实/图标）见下文 § 构图与样式五则；全图单一线宽/单一边框粗细判不合格
+7. **复杂图先布局后连线**：复杂架构图先填 `layout_blueprint`（区域槽位、阅读顺序、区域网格、走线），再生成 anchor/via；复刻默认遵循原图，新图同样先整体布局后连线，契约见 [layout-blueprint.md](./layout-blueprint.md)
+8. **视觉编码与图例同源**：颜色/线型/形状的业务含义写入 `encoding_plan`，`legend_plan` 逐项覆盖；最多 5 个基础 RGB 语义色，跨引擎图例按 [legend-mechanism.md](./legend-mechanism.md) 兑现，不在 HTML 正文补解释
 
 ## 交互语义与验收（interactivity_intent —— 可交互图表的前门规约）
 
@@ -156,7 +175,7 @@ relations:
 | 1 | **层级先行**：先弄清元素之间的层级（谁包含谁、谁并列、谁在上游/下游），再谈布局；层级来自带出处摘要，不从位置反推 | `zones`（嵌套/并列）、`layout_intent`、`relations.kind=contains` | 每个 zone 的父子关系与并列关系在 SDS 中显式；没有「画在一起但无层级说明」的元素 |
 | 2 | **最外层框架填满画布**：顶层分区盒铺满整张图（边缘对齐画布、分区之间无大块空白），分区边界对齐成整齐的行/列 | `canvas`、顶层 `zones[].box`、`layout_policy` | 顶层 zone 盒并集覆盖 ≥ 画布的 95%（留边距）；相邻顶层 zone 的边共线 |
 | 3 | **内部元素上网格**：同一分区内元素按同一列宽/行高与等距间隙排布，大小相近（只有语义权重或标签长度需要时才允许差异），对齐方式一致 | `zones[].layout: grid/columns/stack`、`elements[].box`、`auto_layout_intent` | 同一分区内元素宽高极差 ≤ 20%（最长标签除外）；中心线或边缘落在同一网格线 |
-| 4 | **颜色是一个信息维度**：每种颜色只代表一种含义（语义类别或路径），全图颜色种类 **≤ 5**；超过即拆图或合并类别，不得用相近色制造新维度 | `weight_plan.key_paths`、`style_intent` | 色相数可数且 ≤ 5；每个色相在图例中有且只有一个含义 |
+| 4 | **颜色是一个信息维度**：每种颜色只代表一种含义（语义类别或路径），全图语义颜色 **≤ 5**，从基础 RGB 色板 red/blue/green/orange/purple 取值；超过即拆图或合并类别，不得用相近色制造新维度 | `encoding_plan.colors`、`legend_plan.entries` | 语义色可数且 ≤ 5；每个语义色在图例中有且只有一个含义；无含义来源时不臆造 |
 | 5 | **虚实与图标只做大类区分**：虚线/实线与图标风格各自只能表达一个粗粒度类别（如「逻辑边界 vs 部署边界」「外部 vs 自建」），不得用来表达精确含义（数值、顺序、版本），也不得一个通道承载两种类别 | `weight_plan.tiers`（虚实实现）、`elements[].kind`（图标实现） | 每种线型/图标族在图例中只对应一个类别标签；同一图内不出现「虚线既表示可选又表示外部」 |
 
 第 2/3 则在 `layout_policy=optimize` 下作为约束交给引擎、冻结后回读验收；第 4/5 则的绝对色值与线型由各引擎「强弱实现 / 样式实现」小节落实，前门只声明语义。

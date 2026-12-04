@@ -4,15 +4,17 @@
 
 把**已经定好的**图表语义兑现为 draw.io / mxGraph 产物（`.drawio`，未压缩 mxGraph XML），并按需导出 SVG/PNG/PDF。本技能是 draw.io / mxGraph 的**实现层**：产物格式、XML 结构、渲染与导出。它不做语义判断、不选图类、不选引擎。
 
+受前门委派时先兑现 [布局蓝图](../../layout-blueprint.md)，颜色/线型/形状语义与图例按 [标准图例机制](../../legend-mechanism.md)：优先用画布内 cell 图例，否则同 figure 放 `legend.svg`。**走线空间按 [routing-space.md](../../routing-space.md) 预留**（分区间缝/列间缝/画布尺寸），写后跑 `check-routing-space.py`。
+
 ## Ownership Boundary（只给指针，不复写）
 
 本技能 MUST NOT 内联任何语义层内容。「这张图该表达什么、该是什么结构、该长什么样、该由哪个引擎画」一律回下列 owner：
 
 | 问题 | Owner（打开它；不要从这里复制） |
 |------|--------------------------------|
-| 语义模型（实体、层级、结构、关联；SDS/LDM schema） | `skills/external/draw-diagram/references/semantic-model.md`（**现存**） |
-| **引擎选择**——含本引擎与他引擎的取舍、`drawio` ↔ `excalidraw` 可判优先序、独占登记、tie-break、反路由红线 | `skills/external/draw-diagram/references/routing-matrix.md`（**现存**：§0 能力轴层 / §1 独占 / §2 图类矩阵 / §3 tie-break / §4 红线） |
-| 语义分析、图类选择、版面规划、样式配色、内容措辞、类专属约定 | 前门 `skills/external/draw-diagram/SKILL.md`（**现存**）。这些问题的**专章参考文件**（`references/howto/*`、`references/guide/*`、`references/document/*`）由 stage S1d 规划、**尚未落盘**——今日该 `references/` 树下只有上两行那两个文件。故此处**不预建具体路径**；在专章落盘前一律回前门 `SKILL.md`，不在本技能内自答 |
+| 语义模型（实体、层级、结构、关联；SDS/LDM schema） | `.specify/skills/draw-diagram/references/semantic-model.md`（**现存**） |
+| **引擎选择**——含本引擎与他引擎的取舍、`drawio` ↔ `excalidraw` 可判优先序、独占登记、tie-break、反路由红线 | `.specify/skills/draw-diagram/references/routing-matrix.md`（**现存**：§0 能力轴层 / §1 独占 / §2 图类矩阵 / §3 tie-break / §4 红线） |
+| 语义分析、图类选择、版面规划、样式配色、内容措辞、类专属约定 | 前门 `.specify/skills/draw-diagram/SKILL.md`（**现存**）。这些问题的**专章参考文件**（`references/howto/*`、`references/guide/*`、`references/document/*`）由 stage S1d 规划、**尚未落盘**——今日该 `references/` 树下只有上两行那两个文件。故此处**不预建具体路径**；在专章落盘前一律回前门 `SKILL.md`，不在本技能内自答 |
 
 > **本技能不含任何路由叙事。** 「何时该选我而不选别的引擎」属引擎选择策略，owner 是 `routing-matrix.md`。绕开前门直接调用本技能不在其职责范围内。
 
@@ -45,7 +47,7 @@
 
 ## 本地编译与回读校验
 
-资源：`scripts/architecture.py`（Python ≥3.8 标准库）及 `scripts/tests/test_architecture.py`。输入契约归 [semantic-model.md](../../semantic-model.md)「固定几何架构 JSON」；不是渲染器，不依赖也不冒充 ELK/libavoid。
+资源：`.specify/scripts/architecture.py`（Python ≥3.8 标准库）及 `.specify/scripts/tests/test_architecture.py`。输入契约归 [semantic-model.md](../../semantic-model.md)「固定几何架构 JSON」；不是渲染器，不依赖也不冒充 ELK/libavoid。
 
 ```bash
 python3 "${SKILL_HOME}/references/types/drawio/scripts/architecture.py" compile --input architecture.json --output architecture.drawio --report compile-report.json
@@ -53,10 +55,10 @@ python3 "${SKILL_HOME}/references/types/drawio/scripts/architecture.py" validate
 ```
 
 - 所有路径由调用方指定，父目录必须已存在，输出必须为新文件；拒绝覆盖输入、已有产物、符号链接及同名 report。退出 `0` 为通过、`1` 为输入/几何/走线验收失败、`2` 为参数或输出 I/O 错误；失败不生成伪安全直线。先检查报告，再导出。
-- `optimize` 只整理走线，不移动 box。按稳定 ID 排序，使用稀疏正交可见网格与带方向 Dijkstra，成本含长度、弯折、交叉、共线及过近平行段；避开节点、无关分区与所有分区标题。算法是确定性逐边贪心，不保证全图最优或零交叉；无可用路由、资源上限或端口空间不足时明确失败。
+- `optimize` 只整理走线，不移动 box。按稳定 ID 排序，使用稀疏正交可见网格与带方向 Dijkstra，成本含长度、弯折、交叉、共线及过近平行段；避开节点、无关分区与所有分区标题。算法是确定性逐边贪心，不保证全图最优或零交叉；无可用路由、资源上限或端口空间不足时明确失败。路径超过 `maxDetourRatio × 直接距离 + maxDetourExtra` 时，以降低交叉惩罚重试一次并记录 `routing_relaxations`；仍超限则失败，禁止用超远绕行或直线兜底冒充通过。
 - 贪心结束后运行**有界冲突修复**（最多 2 轮）：对端点互不相同的两条关系，若其简化路线存在共线重叠，则以 8× 共线代价重路由较晚的一条；仅当全图共线总长严格下降、交叉数增加不超过 1（以一次交叉换掉一段共享线，且每轮至多一次）、近平行长度不变差时采纳，否则保留原路线。修复只换走线，不移动 box；仍无法避免的共线/交叉照实报告，不冒充已消除。
 - side 缺省按中心主方向确定；同侧端口按边 ID 等分，平行端口预留间距。容器左右端口避开标题。`preserve` 必须逐边提供两个 side 与完整 `via`（允许空数组表示直连），原样检查，不自动绕障；其端口仍按该确定性分配规则生成，不能表达任意实测端口比例。`optimize` 的 via 为必须经过的绝对锚点。
-- `style` 只接受 `clearance`、`edgeSpacing`、`bendPenalty`、`crossingPenalty`、`collinearPenalty`、`fontFamily`；默认值以脚本 `DEFAULTS` 为准。均须正值，字体不能携带样式分隔符。矩形元素与水平标题容器是唯一形状子集；标题高度由 `title_height()` 决定，不提供自动文本测量。
+- `style` 只接受 `clearance`、`edgeSpacing`、`bendPenalty`、`crossingPenalty`、`collinearPenalty`、`maxDetourRatio`、`maxDetourExtra`、`fontFamily`；除 `maxDetourExtra` 可为 0 外均须正值，字体不能携带样式分隔符。矩形元素与水平标题容器是唯一形状子集；标题高度由 `title_height()` 决定，不提供自动文本测量。
 - 边标签固定为水平 16px、白底与 4px 留白；按路段长度、节点/标题/分区边框/全部路线/已放标签的估算边界确定性择位（除垂直偏移外也枚举沿路线位移，短段无法容纳时仍可把标签整体移出边框），写入原生 `mxGeometry x/y` 与 `mxPoint as="offset"`，不增加节点或边。**分区边框（任一 zone 外框线穿过标签内部）同属冲突**：自动择位不得跨越，显式位置跨越即失败。自动无安全位置保留文字并报告 `label_unresolved`，不冒称视觉通过。可选 `relations[].label_position:{x,offset:{x,y}}`：x 是沿路径的归一化位置（-1..1），offset 是画布像素位移向量，不是父容器坐标；显式位置碰撞或读回偏离即失败。
 - 原生 `jumpStyle=arc;jumpSize=6;jumpLayers=1` 来自官方 style-reference §4.4；仍报告原交叉/共线及线段内部 `proper_crossings`，不把接触或共线当作已解决的跨线。导出后可在 validate 命令追加 `--rendered-svg <existing.svg>`，只读核对 SVG 的 data-cell-id、实际字号、祖先 transform、白底留白和位置/碰撞。支持原生 SVG text/rect、平移及正轴缩放；HTML/栅格标签或不支持的变换明确失败。SVG 检查与曲线路径数量都不等于完整视觉验收或每一处跨线已验证；本工具不渲染。
 - 编译结果是未压缩原生 XML，节点/容器位置与边方向不增删；父坐标换算按 `mxgraph-format.md` §5。validate 只验本编译器的单页、直接 mxCell 子集，不是任意 draw.io 文件/XSD 校验器。报告含期望/实际三类计数、语义差异、重叠/包含/标题/正交/穿框错误，以及交叉和共线长度 warning；warning 不等于消除。
@@ -64,7 +66,7 @@ python3 "${SKILL_HOME}/references/types/drawio/scripts/architecture.py" validate
 
 ## 原生回读与渲染核对（native-readback.py）
 
-资源：`scripts/native-readback.py`（Python ≥3.8 标准库）。独立读取**实际产物**（不是输入副本），并在给出 `--svg` 时核对实际渲染。
+资源：`.specify/scripts/native-readback.py`（Python ≥3.8 标准库）。独立读取**实际产物**（不是输入副本），并在给出 `--svg` 时核对实际渲染。
 
 ```bash
 python3 "${SKILL_HOME}/references/types/drawio/scripts/native-readback.py" \
@@ -118,7 +120,7 @@ python3 "${SKILL_HOME}/references/types/drawio/scripts/native-readback.py" \
 - **几何事实**：`.drawio` 格式自身**不做任何布局计算**——vertex 必须携带显式 `x/y/width/height`。但布局与走线 pass 是**可选叠加**的：默认内建 router 很基础（直线或简单直角，**无避障**，连线会直接穿过中间的形状）。
 - **三个 pass 的调用面尚未确证**：`routing=libavoid` / `postLayout=elk` / `applyLayouts` 在官方文档中是 **MCP server `create_diagram` 的参数名**；其在 Desktop CLI 上的等价开关**只确证了 `--layout`**。首次真实出图前不得把这三者当作 CLI 开关直接调用——详见 `./references/render-and-export.md` §4 未决项 9。
 
-> **轴②「渲染位置」不在本技能内声明。** 渲染方式（本地 / 远端 / 共享渲染服务）正在另一条流程中重新裁定；本文件与其 references 只登记**引擎能力事实**，不声明本套件采用哪条渲染路径。选路判据的 owner 是 `skills/external/draw-diagram/references/routing-matrix.md` §0。
+> **轴②「渲染位置」不在本技能内声明。** 渲染方式（本地 / 远端 / 共享渲染服务）正在另一条流程中重新裁定；本文件与其 references 只登记**引擎能力事实**，不声明本套件采用哪条渲染路径。选路判据的 owner 是 `.specify/skills/draw-diagram/references/routing-matrix.md` §0。
 
 ## 交付形态（Delivery）
 

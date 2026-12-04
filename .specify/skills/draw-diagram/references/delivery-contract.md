@@ -39,6 +39,7 @@ HTML 是**入口**，不是唯一产物。同一次交付 MUST 在**同一目录
 **通用要求**：
 
 - 源文件 MUST 保留「以供未来编辑」——不得只交图片而丢掉可再生成的源。
+- **宿主文档内的图表 MUST 保持可编辑（用户红线，2026-12-02/03）**：把图交付到外部文档宿主（钉钉/语雀等）时，必须经宿主侧适配器写入**原生可编辑卡片**（钉钉 hetu / 语雀 board），**禁止用 PNG/SVG 图片顶替图表本体**；渲染图只作额外预览。宿主侧写入与验收归对应 workspace 技能（dingtalk-workspace flowchart 铁律 / yuque-workspace diagram 铁律），本技能只负责 `.drawio` 产物本身。
 - HTML 内若附「复现性附录」（可折叠 `<details>`），其中的源码 MUST 与磁盘上**实际用于渲染的那份源文件逐字节一致**（含脚本注入的样式块），不得凭记忆重写。
 - 图片与 HTML **同目录**、相对路径引用；嵌入 Markdown 文档时 PNG 与 SVG 的引用**须走同一机制**（各引擎「输出要求」已给出具体写法）。
 
@@ -63,7 +64,7 @@ HTML 是**入口**，不是唯一产物。同一次交付 MUST 在**同一目录
 
 **理由**：这类文字与图**冗余**，读者要在图与文字之间来回对照，反而增加理解成本；且一旦图改动，这类描述立刻过期。
 
-**例外与归位**：某种视觉编码确实不自明、不说明就会误读时 → 把说明做进**图内的 legend**（图例块），让解释与图同生共死；**不写进 HTML 正文**。legend 的画法 owner 是各引擎的 guide（如 `large-diagram-playbook.md` 的「legend 作单一细节仓」）。
+**例外与归位**：某种视觉编码确实不自明、不说明就会误读时 → 把说明做进**图内的 legend**（图例块），让解释与图同生共死；**不写进 HTML 正文**。统一 `encoding_plan` / `legend_plan`、六引擎内嵌或同 figure `legend.svg` 的 owner 是 [legend-mechanism.md](./legend-mechanism.md)，不再各引擎各写一套语义。
 
 ## D5 正文说明 MUST 用用户原始上下文的术语描述架构或流程
 
@@ -94,6 +95,7 @@ HTML 说明文字讲的是**系统本身**，不是**这张图**：
 | 12 | **渲染证据几何**：无头截图的窗口高 = 内容高 + **≥100px 余量**，或先读回绘制 bbox 再判裁切。理由：无头 Chrome 的布局视口比 `--window-size` 的声明值矮 ~87–88px（两个引擎各自实测 88px / 87px），窗口高只等于内容高时底部被**静默裁掉**，而「截图存在且非空白」这一关照样通过 —— 故非空白**不构成**渲染证据 |
 | 13 | **仅交互交付**（`interactivity_intent.level ≠ none`）：JS 资产策略与声明一致——声明内联则无外部 JS 引用、声明本地 vendor 则库文件在盘且非空、声明 CDN 则为含版本号的固定 URL；交互逻辑（事件处理 + 状态更新）内联在 HTML 内（D7.1） |
 | 14 | **仅交互交付**：逐声明 form 复现一次「输入 → 可见变化」通过，或注明以代码证据口径替代（判据 owner：`semantic-model.md` § 交互语义与验收；交付侧义务见 D7.3） |
+| 15 | **视觉编码**：`encoding_plan` 所有条目被图例逐项覆盖；图例内嵌于源或同 figure 的 `legend.svg` 在盘且真实可见，语义色 ≤5；校验报告通过 [legend-mechanism.md](./legend-mechanism.md) |
 
 ## D7 交互式网页交付（`interactivity_intent.level ≠ none` 时适用）
 
@@ -134,9 +136,10 @@ HTML 说明文字讲的是**系统本身**，不是**这张图**：
 | 几何、`weight_plan` 档位、偏离声明 | `semantic-model.md` + 各引擎「SDS 实现与强弱落地」小节与 `references/sds-realization.md` |
 | 交互形式分类、档位/默认值、逐 form 验收判据 | `semantic-model.md` § 交互语义与验收 |
 | 四轴验收、硬失败、原生源回读、结果 manifest、视觉 partial 返修 | `quality-gate.md`（交付形态之外的验收判据唯一 owner；本契约 D6 仍是交付前自检清单） |
-| 远端渲染请求怎样安全发出（服务 URL 由调用方提供） | `quality-gate.md` § 共享渲染访问 + `scripts/render-client.py` |
-| 执行记录怎样与验收分轴、引擎回读入口怎样验收 | `quality-gate.md` § 执行记录与验收分离 / 原生回读入口契约 + `scripts/check-run-record.py` / `scripts/check-readback-contract.py` |
+| 远端渲染请求怎样安全发出（服务 URL 由调用方提供） | `quality-gate.md` § 共享渲染访问 + `.specify/scripts/render-client.py` |
+| 执行记录怎样与验收分轴、引擎回读入口怎样验收 | `quality-gate.md` § 执行记录与验收分离 / 原生回读入口契约 + `.specify/scripts/check-run-record.py` / `.specify/scripts/check-readback-contract.py` |
 | 各交互形式在引擎内的实现（事件/组件/产物形态） | 各引擎层「交互实现」小节（当前 d3js / echarts 设有） |
 | HTML 模板、渲染脚本、嵌入 Markdown 的具体写法、有效字号量测 | 各引擎 SKILL.md「输出要求 / Output Requirements」与其 `references/howto/*rendering-and-output*.md` |
 | 引擎选择、图类选择 | `routing-matrix.md`；图类专章见各引擎 `references/{howto,document}/` |
-| 大图拆分、legend 画法 | 各引擎 `references/guide/large-diagram-playbook.md` |
+| 大图拆分 | 各引擎 `references/guide/large-diagram-playbook.md` |
+| 标准图例、RGB 语义色板与跨引擎兑现 | [legend-mechanism.md](./legend-mechanism.md) |

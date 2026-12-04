@@ -532,6 +532,25 @@ class ArchitectureTests(unittest.TestCase):
         finally:
             self.arch.route_relation = original
 
+    def test_excessive_detour_relaxes_crossing_penalty(self):
+        self.data["relations"] = [self.data["relations"][0]]
+        self.data["style"] = {"maxDetourRatio": 1.6, "maxDetourExtra": 0}
+        model = self.arch.Model(self.data)
+        original = self.arch.shortest_path
+        try:
+            scales = []
+            def detouring(start, finish, obstacles, occupied, model_arg, initial_axis=0, final_axis=0, overlap_scale=1.0, crossing_scale=1.0):
+                scales.append(crossing_scale)
+                middle_y = 500 if crossing_scale == 1.0 else 195
+                return [start, (start[0], middle_y), (finish[0], middle_y), finish]
+            self.arch.shortest_path = detouring
+            route = self.arch.route_relation(model, "ab", model.ports(), [])
+            self.assertEqual(scales, [1.0, 0.0])
+            self.assertEqual(model.detour_relaxations, ["ab"])
+            self.assertLess(sum(self.arch.distance(a, b) for a, b in zip(route, route[1:])), 500)
+        finally:
+            self.arch.shortest_path = original
+
     def test_compiled_plan_has_no_shared_segments_or_border_labels(self):
         xml, report = self.arch.compile_diagram(self.data)
         self.assertIsNotNone(xml)

@@ -9,7 +9,7 @@ Covers the generation-layer contract:
 - reusable sources contain no private business data, user paths or server addresses.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/references/types/d3js/scripts/tests/test_build_native.py -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/references/types/d3js/scripts/tests/test_build_native.py -q
 """
 from __future__ import annotations
 

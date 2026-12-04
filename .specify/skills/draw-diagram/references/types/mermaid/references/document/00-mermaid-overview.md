@@ -32,6 +32,6 @@
 
 ## 4. 本技能使用的工具链
 
-- 渲染：`scripts/render-mermaid.sh`（服务器后端（mermaid.ink 兼容）+ 本地 mmdc）；
-- 量测：`scripts/measure-svg-layout.py`（WBS/甘特版面三判据）；
-- 兜底：`scripts/svg-to-png-cjk.cjs`（SVG→PNG，CJK 字体与内容裁剪）；
+- 渲染：`.specify/scripts/render-mermaid.sh`（服务器后端（mermaid.ink 兼容）+ 本地 mmdc）；
+- 量测：`.specify/scripts/measure-svg-layout.py`（WBS/甘特版面三判据）；
+- 兜底：`.specify/scripts/svg-to-png-cjk.cjs`（SVG→PNG，CJK 字体与内容裁剪）；

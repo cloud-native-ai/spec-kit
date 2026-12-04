@@ -24,7 +24,7 @@ description: |
   "项目计划图", "进度图", "mindmap", "脑图", "实体关系图", "数据库设计", "数据建模", "表结构", "ERD",
   "entity relationship", "crow's foot", "C4", "C4图", "C4模型", "context diagram",
   "container diagram", "UI原型", "wireframe", "界面原型", "界面草图", "图片转图", "replicate diagram",
-  "redraw", "image to diagram", "plantuml", "JSON可视化", "JSON数据图", "json diagram", "YAML可视化",
+  "读取架构图", "读图", "分析现有图", "redraw", "image to diagram", "plantuml", "JSON可视化", "JSON数据图", "json diagram", "YAML可视化",
   "YAML显示", "yaml diagram", "配置可视化", "数据结构图", "salt", "图片转UML", "image to UML".
 skill_id: "<SKILL:.specify/skills/draw-diagram/SKILL.md>"
 classification: external
@@ -32,13 +32,21 @@ classification: external
 
 # 统一绘图入口（draw-diagram）
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 ## Goal
 
 - 用户只面对一个绘图入口；引擎差异由路由矩阵吸收
-- 六个引擎层各自强调**独特能力**（独占图种、产物形态），不再追求全面性
-- 产物可对照 LDM 验收（元素/关系/分组/产物形态覆盖）
+- 六引擎各自强调**独特能力**（独占图种、产物形态）
+- 绘图走**两阶段多迭代**：先语义（带确认门）再风格（自治美化）；预算开工即规划；风格阶段守图层/线宽/图例/走线空间四项视觉契约
+- 产物对照 LDM 验收（元素/关系/分组/产物形态覆盖）
+- 现有图先经 Reading Model 校验再建模
+
+## Existing Diagram Reading（现有图读取）
+
+- 已有图先产出并校验 `diagram-reading.json`（DRM），再构建 LDM；模型统一承载元素、关系、分组、几何、样式、证据、置信度与覆盖率。
+- 六种原生格式用 `scripts/read-diagram.py`；图片、视觉型 SVG/PDF、原生失败或 partial 走多模态候选兜底。
+- 不确定项只进 `ambiguities`；完整读取未通过不得保真复刻。契约、格式矩阵与命令见 [diagram-reading.md](./references/diagram-reading.md)。
 
 ## Dispatch Contract
 
@@ -48,8 +56,8 @@ classification: external
 
 **例外——共享渲染后端（环境特定）**：六引擎共用的渲染服务（`xuanji-render.aliyun-inc.com:9696-9701`）
 是**跨引擎共享基础设施**，不属于任何单一引擎层，因此其**可用性 preflight 与自部署回退**由前门统一持有
-（见 Step 2.5 + [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md)）。
-前门仍**不渲染**——请求经 `scripts/render-client.py` 发出（客户端契约见 quality-gate.md § 共享渲染访问）。
+（见 Workflow Step 2 preflight + [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md)）。
+前门仍**不渲染**——请求经 `.specify/scripts/render-client.py` 发出（客户端契约见 quality-gate.md § 共享渲染访问）。
 
 ## Engine Layers（六个内置引擎层）
 
@@ -63,50 +71,50 @@ classification: external
 | `plantuml` | [./references/types/plantuml/plantuml.md](./references/types/plantuml/plantuml.md) |
 
 各引擎层的独占长处与选型判据（独占登记、图类矩阵、tie-break）见 [./references/routing-matrix.md](./references/routing-matrix.md)；
-每个引擎层内部自带 `references/`（L5）、`scripts/`、`assets/`，相对路径与自定位脚本按引擎层根目录解释。
+每个引擎层内部自带 `references/`（L5）、`.specify/scripts/`、`assets/`，相对路径与自定位脚本按引擎层根目录解释。
 一次绘图请求按 L1→L5 五层推进，**每层只读它需要的那一层**（五层定义与当前落地状态见 [./references/progressive-disclosure.md](./references/progressive-disclosure.md)）。
 
 ## Workflow
 
-### Step 1:  intake 与语义建模
+顶层五段：意图识别 → 素材收集 →（可选）选型 → 两阶段绘制 → 最终输出；绘制段两阶段多迭代，细则见 [two-phase-loop.md](./references/two-phase-loop.md)。
 
-1. 按 [semantic-model.md § 构建纪律](./references/semantic-model.md) 建模：带出处的上下文摘要先行，LDM 只从摘要与用户意图构建（**不臆造元素**）；schema 与覆盖检查见该文件 § Schema
-2. 含多层结构的图**必须填 `weight_plan`**（档位与语义见该文件 § Visual Weights）；`interactivity_intent` 按 § 交互语义与验收落为 level + forms
-3. 几何归属按 `layout_policy` 分流（owner：该文件 § 几何归属）；构图按 § 构图与样式五则
-4. 复刻类请求保持 `fidelity_intent=reproduction`；`layout_policy` 与它独立（缺省 `preserve`，授权与冻结验收见该文件 § 布局授权）。不得改用 `fresh` 绕开语义保真，`optimize` 也不得改变复刻语义
+### Step 0: 意图识别 + 迭代预算
 
-### Step 2: 路由
+1. 判意图（新建/改图/复刻/比较）与宿主；缺目标先问一句。
+2. **开工即规划迭代预算**：用户指定直接遵循，否则按复杂度×重要度选 preset（quick/medium/deep）并报一句；轮次上限/提前收敛/用尽即停见 two-phase-loop §2。
 
-1. **比较/探索模式先行**：用户要求「多引擎比较 / 各引擎各画一版 / 探索风格」→ 按 [routing-matrix.md](./references/routing-matrix.md) §5 的固定执行序进比较模式
-2. **单引擎**：按 [routing-matrix.md](./references/routing-matrix.md) §0.3 的固定执行序（§0 轴剪枝 → §1 独占登记 → §2 图类矩阵 → §3 tie-break → §4 红线）；§1 命中即定引擎，不再比较
-3. 仍歧义 → 一轮 `AskUserQuestion`（≤4 问）附推荐项；不得静默猜
-4. **Preflight**：选定引擎（比较模式下为每个引擎）的入口文档存在（`references/types/<engine>/<engine>.md`）；缺失即响亮失败并列出可用引擎，不得即兴自渲染
+### Step 1: 素材收集
 
-### Step 2.5: 共享渲染后端 preflight 与自部署回退（环境特定）
+1. 现有图先 [读图](#existing-diagram-reading现有图读取) 并校验 DRM；文档素材先抽带出处摘要。
+2. 素材不足先补再建模，不臆造。
 
-> **⚠️ 环境特定**：本节的后端只存在于特定执行环境（消费方契约名 `xuanji-render.aliyun-inc.com`），**并非所有执行环境都能访问**；完整契约（端口、endpoint、preflight）、部署形态分析与逐步自部署流程的 owner：
-> [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md) § 2 / § 3，本节不复述。
+### Step 2:（可选）选型与路由
 
-> **硬规则（用户裁定 2026-11-27）：禁止公网渲染。** 任何引擎不得把图源、渲染请求或交付页资源发往公网：
-> 渲染后端只允许 `xuanji-render.aliyun-inc.com`、私有地址或 localhost；共享后端不可达时唯一出路是自部署。
-> 拒绝与禁用规则的执行细节见 self-deploy-render-service.md § 11。
+1. **比较/探索模式先行**：用户要求多引擎比较 → 按 [routing-matrix.md](./references/routing-matrix.md) §5 固定执行序。
+2. **单引擎**：按同文件 §0.3 固定执行序；§1 命中即定引擎。
+3. 仍歧义 → 一轮 `AskUserQuestion`（≤4 问）附推荐项；不得静默猜。
+4. **Preflight**：引擎入口文档必须存在；缺失即响亮失败。共享渲染后端 preflight 见 [self-deploy-render-service.md](./references/self-deploy-render-service.md)（仅内部地址，禁公网渲染）。
 
-1. 委派引擎渲染前按 [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md) § 2 的单条 preflight 命令探测（比较模式逐引擎）；**纯 HTML 交互交付不经此后端**（交付契约 § D7.2）。
-2. **可用** → 进入 Step 3；**不可用** → 按 § 2 提示并中断渲染委派，附「要不要考虑自部署?」；自部署按 § 3 选型、§ 8 写 hosts 收尾，此后从 preflight 直接命中。
+### Step 3: 阶段 1 · 语义（带确认门）
 
-### Step 3: 分派到引擎层
+1. 按 [semantic-model.md § 构建纪律](./references/semantic-model.md) 建 LDM：**只从摘要与素材构建，不臆造元素**。
+2. 多层结构填 `weight_plan`；复杂图先填 [`layout_blueprint`](./references/layout-blueprint.md)；颜色承载含义时填 `encoding_plan`+`legend_plan`（[legend-mechanism](./references/legend-mechanism.md)）。
+3. 每轮产出可检查的语义清单（元素/关系/分组 + 来源），**间隙把语义问题合并成一次提问**；不为美观改语义。
+4. **阶段末确认门**：汇总未决语义问题向用户确认，全部解决后写 `semantic-freeze.json` 才进阶段 2（two-phase-loop §3）。
 
-- 读选定引擎的入口文档 `references/types/<engine>/<engine>.md`，按其自身流程渲染；交接 payload = **SDS 文件路径** + 目标/输出要求 + **交付契约** + **质量门**（[delivery-contract.md](./references/delivery-contract.md) / [quality-gate.md](./references/quality-gate.md)），尽量 file-path-only handoff。**`weight_plan` 与 `interactivity_intent` 随 SDS 传递**（`level: none` 零交互义务），由引擎「强弱实现 / 交互实现」小节落地
-- `layout_policy=optimize` 的 SDS **不带元素 box**；生成、冻结回填（注明引擎与版本）与 `preserve` 零偏离兑现见 [semantic-model.md § 几何归属](./references/semantic-model.md)
-- 引擎脚本路径形如 `${SKILL_HOME}/references/types/<engine>/scripts/<script>`；交付三元组（**原生源** + **真实导出图** + **结果 manifest**）与 manifest 判据 owner：quality-gate.md；交付前跑 `python3 "${SKILL_HOME}/scripts/check-manifest.py" --manifest <交付目录>/manifest.json`，退出 0 才算 manifest 合格
-- 比较模式按引擎单元各自执行（[routing-matrix.md](./references/routing-matrix.md) §5）；前门不渲染、不手改引擎产物、不改引擎脚本（**只加载选定引擎那一层**，不把其它引擎层文档读进上下文）
+### Step 4: 阶段 2 · 风格（自治）
 
-### Step 4: 验收与回报
+1. 消费冻结产物分派引擎：读 `references/types/<engine>/<engine>.md`，以 **SDS + [交付契约](./references/delivery-contract.md) + [质量门](./references/quality-gate.md)** 分派；只加载该引擎层。
+2. 只做风格维度（布局/对齐/留白/配色/字体/连线走向与粗细），**严格服从阶段 1 语义**，不确认，按 preset 自优化。
+3. `layout_policy`：`preserve`（缺省，循原图）/ `optimize`（须阶段 1 授权）；复刻 `fidelity_intent=reproduction` 不得以布局优化改语义。
+4. **视觉契约**：绘制顺序（分区→容器→叶子→连线）、线宽仅 1/2pt 实虚四档、图例隔离（[visual-layering](./references/visual-layering.md) + `check-zorder.py`）；**大图先算走线预算再定画布**，分区缝 ≥140px，宁放大画布不压间距（[routing-space](./references/routing-space.md) + `check-routing-space.py`）。
+5. 交付三元组 = **原生源 + 真实导出图 + manifest**；`check-manifest.py` 门禁见质量门。
 
-1. **四轴分开验收，任一轴的 pass 不得代替另一轴**（最小检查集、硬失败、partial 返修上限与 manifest 的 owner：[quality-gate.md](./references/quality-gate.md) § 轴①–④ / § 最小质量门 / § 硬失败与返修）
-2. **对照交付契约做验收**（[delivery-contract.md](./references/delivery-contract.md) 的 D6 自检表逐项；任一项不过 = 不覆盖）
-3. 回报：产物路径、**选定引擎层** + 路由理由、LDM 摘要、**运行时条件**（未提供写「未提供」，不猜、不读凭据）；**manifest 未过 `check-manifest.py` 不得声称交付完成**
-4. **执行记录与验收分轴**（denial 保留 `blocked_by_permission`）：运行记录用 `scripts/check-run-record.py` 校验，引擎回读入口用 `scripts/check-readback-contract.py` 验证（记录轴契约 owner：quality-gate.md § 执行记录与验收分离）
+### Step 5: 验收与回报 + 宿主交接
+
+1. 按 [quality-gate.md](./references/quality-gate.md) 四轴独立验收；语义轴此时应零变化；对照交付契约 D6 逐项自检。
+2. 回报：产物路径、选定引擎层 + 路由理由、LDM 摘要、运行时条件；manifest 未过不得声称交付完成。
+3. **宿主交接**：产物交 `dingtalk-workspace`/`yuque-workspace` 写原生可编辑卡片（网页更新由 profiles-browsers）；本技能不操作宿主，验收归宿主技能。
 
 > **Fast Fail 实例指针**:本文件中"即停 / 即中止 / 不得静默降级"一类规则是快速失败纪律的既有**实例**;其判据与两份清单的唯一真源是 `.specify/shared/guidelines/fast-fail.md`(本文件引用它,MUST NOT 复述它)。
 
@@ -114,8 +122,12 @@ classification: external
 
 | 问题 | 读哪里 |
 |------|--------|
+| 两阶段迭代与确认门 | [two-phase-loop.md](./references/two-phase-loop.md) |
+| 视觉契约：图层·线宽·图例·走线空间 | [visual-layering.md](./references/visual-layering.md)·[routing-space.md](./references/routing-space.md) |
+| 现有图读取 / 视觉兜底 | [./references/diagram-reading.md](./references/diagram-reading.md) + `scripts/read-diagram.py` |
 | 独占登记 / 图类矩阵 / tie-break / 比较模式 | [./references/routing-matrix.md](./references/routing-matrix.md) |
 | LDM schema / 构建纪律 / `weight_plan` / 构图五则 / 覆盖检查 | [./references/semantic-model.md](./references/semantic-model.md) |
+| 复杂图布局蓝图；跨引擎颜色语义与标准图例 | [./references/layout-blueprint.md](./references/layout-blueprint.md)；[./references/legend-mechanism.md](./references/legend-mechanism.md) + `scripts/check-visual-encoding.py` |
 | 可交互图表；交付形态与面向用户的文字规则 | [./references/semantic-model.md](./references/semantic-model.md) § 交互语义与验收；[./references/delivery-contract.md](./references/delivery-contract.md) |
 | 质量门（四轴 / 硬失败 / manifest / 记录 / 回读 / 传输） | [./references/quality-gate.md](./references/quality-gate.md) |
 | 渲染后端 preflight / 自部署（环境特定） | [./references/self-deploy-render-service.md](./references/self-deploy-render-service.md) |
@@ -134,12 +146,12 @@ classification: external
 
 ## Self-Improvement Contract
 
-- Canonical owner: `skills/external/draw-diagram/`（镜像 `.specify/skills/draw-diagram/` 由 sync-mirrors 生成，不手改）
+- Canonical owner: `.specify/skills/draw-diagram/`（镜像 `.specify/skills/draw-diagram/` 由 sync-mirrors 生成，不手改）
 - Own-run observation: 每次分派的路由命中（独占/矩阵/tie-break/问用户）、验收覆盖结果、重渲染次数
 - Mutation route: `improve-skills`（路由错配、矩阵缺口、LDM 字段不足、引擎层语法/坑位均走此路由修订本技能）
 - Validation route: 路由判定用 arena 账本历史案例回放；纪律类修订按 create-skills 压力测试法 RED-GREEN；
   **合并无损性**用 `references/merge-provenance.md` 首行的复核命令（退出 0 = 六引擎能力与事实仍在本技能内）
-- Comparison signal: 同类请求的"问用户次数 ↓、重渲染次数 ↓、验收一次通过率 ↑"
+- Comparison signal: 同类请求的"问用户次数 ↓、重渲染次数 ↓、验收一次通过率 ↑"；语义确认一次通过率、阶段 2 语义零变化率、迭代预算遵守率
 - Escalation boundary: 引擎渲染缺陷不再外移到独立技能——记入 `skill:draw-diagram` 反馈单元，
   并在条目中**点名引擎层**（如 `engine: plantuml`），以便处置时定位到 `references/types/<engine>/`
 
@@ -149,7 +161,7 @@ classification: external
 
 **运行模式门。** 若 `${SKILL_WORKDIR}/.specify/` 不存在（standalone 模式）：本节保留交付时的一次性非阻塞征询与「无评价 = 未评价」规则，但**跳过全部反馈引擎读写**——不执行本节 probe 记录与 `--action list` 查询，用户评价仅保留在当次运行报告中；Spec Kit 项目模式按本节原文执行。
 
-**触发与一次性征询。** 仅在 Step 4 已验收并回报实际交付的产物路径、选定引擎层、路由理由和 LDM 摘要之后，随该次交付附上一句非阻塞征询：`已交付渲染结果（引擎:<engine>）；如愿意，请评价这张结果是否准确、清晰且适合用途，或说明希望调整之处。` 不得在路由、渲染开始或中间结果时征询；不得等待回复、重复询问或因沉默降低交付结果。
+**触发与一次性征询。** 仅在 Step 5 已验收并回报实际交付的产物路径、选定引擎层、路由理由和 LDM 摘要之后，随该次交付附上一句非阻塞征询：`已交付渲染结果（引擎:<engine>）；如愿意，请评价这张结果是否准确、清晰且适合用途，或说明希望调整之处。` 不得在路由、渲染开始或中间结果时征询；不得等待回复、重复询问或因沉默降低交付结果。
 
 **无评价 = 未评价。** 用户没有给出评价时，本次绘制的「用户评价」维度记为**未评价**——不得推导为满意、不创建评价条目、不调用反馈引擎，也不在后续回合追问；客观质量以 Step 4 的四轴结果为准。
 

@@ -11,7 +11,7 @@ Covers the repaired defects and the interface contract:
 - --help/--version/unknown flags/overwrite refusal and partial outcomes.
 
 Run through the repository runner:
-    bash scripts/bash/run-tests.sh skills/external/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py -q
+    bash .specify/scripts/bash/run-tests.sh .specify/skills/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py -q
 """
 from __future__ import annotations
 

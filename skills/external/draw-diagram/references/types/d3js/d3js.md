@@ -2,6 +2,8 @@
 
 Create interactive data visualizations using D3.js (Data-Driven Documents), output as a self-contained HTML file that can be opened directly in any modern browser.
 
+受前门委派时先兑现 [布局蓝图](../../layout-blueprint.md)，颜色/线型/形状语义与图例按 [标准图例机制](../../legend-mechanism.md)：优先 SVG 内 `<g data-legend>`，否则同 figure 放 `legend.svg`。
+
 ## SDS 实现与强弱落地
 
 本技能是 draw-* 家族的**语法层**：语义层 `draw-diagram` 拥有 SDS（Semantic Drawing Spec = 逻辑模型 + 几何 + `weight_plan` 档位 + typography 层级），本技能只拥有 **D3 语法、SDS 实现、渲染质量实践、偏离逼近**。
@@ -34,8 +36,8 @@ d3js 的生成与回读由本引擎子树内的两个脚本承担；业务排序
 
 | 脚本 | 用途 |
 |------|------|
-| `scripts/build-native.py` | SDS → 原生 HTML：确定性布局、正交路由（走廊车道 + 障碍回退）、冲突感知标签、vendor-first D3、逐字节内联 `delivery.css`；同时写 `<stem>.sds.json`（冻结几何）与 `<stem>.layout-report.json`（交叉/共线/标签碰撞/长线/门户间距）。`--layout-plan` 承接列/带排布、每区元素顺序与列数、子区排布、分区填充；未给 plan 时按分区级关系 DAG 的最长路径分列。 |
-| `scripts/native-readback.py` | 共享回读接口：`--source <native> --semantics <json> [--svg <svg>] --output <new.json>`；退出码 `0` 通过 / `1` 硬差异 / `3` partial 或 unsupported / `2` 用法或 I/O（含拒绝覆盖）。 |
+| `.specify/scripts/build-native.py` | SDS → 原生 HTML：确定性布局、正交路由（走廊车道 + 障碍回退）、冲突感知标签、vendor-first D3、逐字节内联 `delivery.css`；同时写 `<stem>.sds.json`（冻结几何）与 `<stem>.layout-report.json`（交叉/共线/标签碰撞/长线/门户间距）。`--layout-plan` 承接列/带排布、每区元素顺序与列数、子区排布、分区填充；未给 plan 时按分区级关系 DAG 的最长路径分列。 |
+| `.specify/scripts/native-readback.py` | 共享回读接口：`--source <native> --semantics <json> [--svg <svg>] --output <new.json>`；退出码 `0` 通过 / `1` 硬差异 / `3` partial 或 unsupported / `2` 用法或 I/O（含拒绝覆盖）。 |
 
 生成与回读契约（本引擎的稳定接口）：
 
@@ -46,7 +48,7 @@ d3js 的生成与回读由本引擎子树内的两个脚本承担；业务排序
 5. **生成质量**：跨区走廊先分车道；走廊穿过组件卡片时先对齐门户/端点，仍不行改用带障碍的 A*；相邻锚点 stub 共线时做 4px 级错位；标签在「卡片 / 分区标题 / 图例 / 其它标签 / 其它边」约束下选位。交叉、共线、标签碰撞与长线统计写入 layout report；不得声称零交叉。
 6. **回读边界**：SVG 路径解析支持绝对 `M/L/H/V/Q`，其它命令显式记 unsupported；交叉/共线只在原生正交路线上计算（每方法口径，不跨引擎排名）。
 
-引擎局部正反例：`references/types/d3js/scripts/tests/`（经 `bash scripts/bash/run-tests.sh <paths> -q` 执行）。
+引擎局部正反例：`references/types/d3js/scripts/tests/`（经 `bash .specify/scripts/bash/run-tests.sh <paths> -q` 执行）。
 
 ## 交互实现（interactivity_intent → D3 交互）
 
@@ -236,7 +238,7 @@ For multi-chart dashboards:
 ## Output Requirements
 
 - **Delivery contract (read first; rules owned by the front door)**: [../draw-diagram/references/delivery-contract.md](../../delivery-contract.md) — D1/D2 delivery form, D3–D5 user-facing text rules (**in-chart labels and the HTML prose obey the same rules**), D6 pre-delivery self-check. **The rule text and its examples live only in the contract; they are not restated here.** The items below are this engine's **mechanics**; the contract wins on conflict.
-- **最短可运行链路**：写 HTML/JS（或由 `scripts/build-native.py` 生成）→ 浏览器实际打开后回读 DOM/SVG（与 `references/sds-realization.md` 校验三关对应）→ 用页面导出按钮或浏览器导出 SVG/PNG → `scripts/native-readback.py` 复核 → 公共 `scripts/check-manifest.py`。共享渲染服务的 d3 端口只提供 served-HTML，**没有图像端点**，不猜 `GET /png`；端口与请求 shape 的 owner 是 [self-deploy-render-service.md](../../self-deploy-render-service.md)，此处不复述。
+- **最短可运行链路**：写 HTML/JS（或由 `.specify/scripts/build-native.py` 生成）→ 浏览器实际打开后回读 DOM/SVG（与 `references/sds-realization.md` 校验三关对应）→ 用页面导出按钮或浏览器导出 SVG/PNG → `.specify/scripts/native-readback.py` 复核 → 公共 `.specify/scripts/check-manifest.py`。共享渲染服务的 d3 端口只提供 served-HTML，**没有图像端点**，不猜 `GET /png`；端口与请求 shape 的 owner 是 [self-deploy-render-service.md](../../self-deploy-render-service.md)，此处不复述。
 - Output as a **single `.html` file** by default (self-contained; D3.js v7 via the render-service asset). Split mode is allowed when maintainability or offline reproducibility requires it: local `data.js`/`data.json` and/or a vendored local D3.js (`vendor/d3.v7.min.js`), all referenced by relative paths
 - D3.js version: v7.9.0 (via `http://xuanji-render.aliyun-inc.com:9701/d3.v7.min.js`, or the same bundle vendored as `vendor/d3.v7.min.js`)
 - SVG-based rendering (not Canvas, unless specifically requested for performance)
