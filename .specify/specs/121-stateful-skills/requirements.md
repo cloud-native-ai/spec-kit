@@ -181,9 +181,9 @@
 
 - **SC-001**: owner 页（[[STR-001]]）单一定义齐备：FR-001 的 (a)–(h) 全部事实面在唯一 owner 页内以可判定规则存在；判定程序对一份有状态夹具与一份无状态夹具给出确定且相反的结论；逐面的删除/弱化变异腿全部使守卫转红、复原转绿，未修复变异腿数 = 0。 **Path**: final
 - **SC-002**: 属性回环成立：技能分发面（`skills/` + `.specify/skills/`）扫描中 [[STR-003]] 只出现合法闭合值或缺失（缺失读作无状态），非法值夹具使守卫转红；声明成对的正向载体 = `tests/fixtures/stateful-skills/` 夹具对（`stateful-skill/SKILL.md` 携带 ≥1 个 FR-003 闭集成员与可解析写入点，`stateless-skill/SKILL.md` 不携带；夹具位于分发扫描单元之外，C-022），分发面内每个 `stateful: true` 技能同样携带 ≥1 闭集成员与对应状态写入点、`false`/缺省者不携带；`create-skills` / `improve-skills` / `merge-skills` 三面的判定与登记职责指针在场且路径解析成功。 **Path**: final
-- **SC-003**: 提示可判定，按载体形态分别断言（三形态——standalone 自包含块 / 项目模式编译行 / 项目模式模板 Feedback 指针——不同构，任一形态的断言不得用于推断另一形态）：(a) 静态面（守卫）：(a1) 规范字面量（[[STR-002]]）与 owner 页提示节一致（值权威归 owner 页；requirements `STR-002` 行是规格引用锚点，守卫以其为 guard copy 比对——C-040），且规则正文（字面量、触发谓词、禁令）在 owner 页提示节在位；(a2) standalone 载体——有状态技能正文的自包含块携带反向 runtime-mode 门、[[STR-002]] 字面量、触发谓词与「不触发自动同步、网络、新存储或引擎调用」的禁令，并与 owner 页块模板规范化比对一致；(a3) 项目模式已编译载体——probe 注册表 handler + binding 两行在位并经既有 `compile-embeds` 渲染为**纯指针编译行**（指向 owner 页提示节，不承载字面量、触发谓词细则或禁令），`compile-embeds --check` 零漂移；(a4) 项目模式未编译载体——`templates/skills-template.md` 的 `## Feedback` 节一条纯指针行（C-053，不承载字面量、触发谓词细则或禁令）；(a5) 三形态由同一 runtime-mode 检测规则与最终小节形态（`## Feedback` vs 编译 `## Wrap-up`）门控互斥（一次执行至多一条）；删除字面量、owner 页提示节、注册表行、模板 Feedback 指针或载体指针使对应守卫腿转红（逆样本成立）。(b) 运行面（记录在案的执行演练）：有状态夹具技能命中写入点剧本恰得一行 [[STR-002]]、未命中剧本得无；无状态技能两个剧本均得无；四象限由 (a) 的静态规则与 (b) 的演练记录合并成立；不新增传感器。 **Path**: final
+- **SC-003**: 提示可判定，按载体形态分别断言（三形态——standalone 自包含块 / 项目模式编译行 / 项目模式模板 Feedback 指针——不同构，任一形态的断言不得用于推断另一形态）：(a) 静态面（守卫）：(a1) 规范字面量（[[STR-002]]）与 owner 页提示节一致（值权威归 owner 页；requirements `STR-002` 行是规格引用锚点，守卫以其为 guard copy 比对——C-040），且规则正文（字面量、触发谓词、禁令）在 owner 页提示节在位；(a2) standalone 载体——有状态技能正文的自包含块携带反向 runtime-mode 门、[[STR-002]] 字面量、触发谓词与「不触发自动同步、网络传输、新存储、引擎调用或阻塞等待」的禁令，并与 owner 页块模板规范化比对一致；(a3) 项目模式已编译载体——probe 注册表 handler + binding 两行在位并经既有 `compile-embeds` 渲染为**纯指针编译行**（指向 owner 页提示节，不承载字面量、触发谓词细则或禁令），`compile-embeds --check` 零漂移；(a4) 项目模式未编译载体——`templates/skills-template.md` 的 `## Feedback` 节一条纯指针行（C-053，不承载字面量、触发谓词细则或禁令）；(a5) 三形态由同一 runtime-mode 检测规则与最终小节形态（`## Feedback` vs 编译 `## Wrap-up`）门控互斥（一次执行至多一条）；删除字面量、owner 页提示节、注册表行、模板 Feedback 指针或载体指针使对应守卫腿转红（逆样本成立）。(b) 运行面（记录在案的执行演练）：有状态夹具技能命中写入点剧本恰得一行 [[STR-002]]、未命中剧本得无；无状态技能两个剧本均得无；四象限由 (a) 的静态规则与 (b) 的演练记录合并成立；不新增传感器。 **Path**: final
 - **SC-004**: 分发落地成立：(a) 本特性改动的每个有镜像文件与其 `.specify/` 副本逐字节一致；(b) `framework-map` 对 [[STR-001]] 的登记行在场；(c) `templates/commands/skills.md` 每工具副本经既有再生成与模板一致；(d) fresh-init 夹具携带 owner 页与模板/清单接线；(e) 被触达 `SKILL.md` 形状门 exit 0；例外仅当以五字段具名记录（`path` / `exit_code` / `owner` / `reason` / `reopen_condition`）落 `test-evidence/shape-gate.txt`，缺记录的失败即本项不成立。 **Path**: final
-- **SC-005**: 零新增机制：容器审计对 FR-012 封闭成员集逐项证明新增数 = 0（基线 = 实现入口树；比较单元、分类谓词与允许差异集归 `contracts/distribution-guards.contract.md` C-092；允许差异集 = 空集）；既有扫描器集（封闭三成员，命令根统一为 `.specify/scripts/python/`）：`python3 .specify/scripts/python/scan-confirmation-gates.py --root . --json`（比较单元 = JSON `gates` 数组的逐条 finding，以 `id` 识别并全字段比较）、`python3 .specify/scripts/python/surface-interface-check.py --action check --repo .`（比较单元 = 以 `finding: ` 开头的逐条输出行）、`python3 .specify/scripts/python/script-interface-check.py --root .`（比较单元 = 逐条违规/发现行）相对冻结基线工件 `test-evidence/scanner-baseline.txt` 零新增：基线在实现入口树冻结（命令、逐条比较单元输出与日期），实现后复跑同一组命令的比较单元差集 = 空集。 **Path**: supporting
+- **SC-005**: 零新增机制：容器审计对 FR-012 封闭成员集逐项证明新增数 = 0（基线 = 实现入口树；比较单元与允许差异集归 `contracts/distribution-guards.contract.md` C-092，分类谓词的定义 owner 为 FR-012、判定程序由守卫落定（C-092）；允许差异集 = 空集）；既有扫描器集（封闭三成员，命令根统一为 `.specify/scripts/python/`）：`python3 .specify/scripts/python/scan-confirmation-gates.py --root . --json`（比较单元 = JSON `gates` 数组的逐条 finding，以 `id` 识别并全字段比较）、`python3 .specify/scripts/python/surface-interface-check.py --action check --repo .`（比较单元 = 以 `finding: ` 开头的逐条输出行）、`python3 .specify/scripts/python/script-interface-check.py --root .`（比较单元 = 逐条违规/发现行）相对冻结基线工件 `test-evidence/scanner-baseline.txt` 零新增：基线在实现入口树冻结（命令、逐条比较单元输出与日期），实现后复跑同一组命令的比较单元差集 = 空集。 **Path**: supporting
 - **SC-006**: 边界与单一定义成立：FR-005 的四类 store/机制边界与 FR-013 的六个消歧近邻全部以路径指针解析；按 owner 页声明的锚定定义计量单位，第二份功能定义数 = 0；种入一份锚定复制使守卫转红、删除后转绿。 **Path**: supporting
 - **SC-007**: 指针可解析：本特性新增的全部指针（owner 页内、创作面、命令模板、模板/清单、framework-map、词汇表提案）100% 解析成功；植入一个死指针使守卫转红（逆样本成立）。 **Path**: supporting
 
@@ -193,7 +193,7 @@
 - **SC-002 Source**: 技能分发面（`skills/` + `.specify/skills/`）属性扫描与非法值夹具的前后运行记录；`tests/fixtures/stateful-skills/` 夹具对的正向成对运行记录；三创作面指针解析清单；落 `test-evidence/`。
 - **SC-003 Source**: 静态面——三形态接线断言（standalone 块 / 编译行 / 模板 Feedback 指针）与逆样本的前后运行记录；运行面——执行演练记录（有状态/无状态夹具 × 命中/未命中剧本）；落 `test-evidence/`。
 - **SC-004 Source**: 模板/live 逐字断言、镜像 parity 检查输出、`regen-command-copies.py --check`、fresh-init 夹具运行记录、形状门退出码；落 `test-evidence/`。
-- **SC-005 Source**: 容器审计输出（成员集归 FR-012；比较单元、分类谓词与允许差异集归 `contracts/distribution-guards.contract.md` C-092）与扫描器三命令的比较单元相对 `test-evidence/scanner-baseline.txt` 的比较读数；落 `test-evidence/`。
+- **SC-005 Source**: 容器审计输出（成员集归 FR-012；比较单元与允许差异集归 `contracts/distribution-guards.contract.md` C-092；分类谓词定义 owner = FR-012、判定程序由守卫落定）与扫描器三命令的比较单元相对 `test-evidence/scanner-baseline.txt` 的比较读数；落 `test-evidence/`。
 - **SC-006 Source**: 边界与消歧指针解析清单、单一定义扫描输出与逆样本记录；落 `test-evidence/`。
 - **SC-007 Source**: 指针解析清单与死指针逆样本的前后运行记录；落 `test-evidence/`。
 
@@ -202,8 +202,8 @@
 | String ID | Value (verbatim) | Consumed by |
 |-----------|------------------|-------------|
 | `STR-001` | `shared/definitions/stateful-skill-definitions.md` | FR-001, FR-007, FR-009, FR-010, FR-011, FR-013, SC-001, SC-004 |
-| `STR-002` | `STATE-SYNC: 当前技能有状态修改，需要进行同步` | FR-008, FR-010, SC-003 |
-| `STR-003` | `stateful` | FR-007, FR-010, SC-002 |
+| `STR-002` | `STATE-SYNC: 当前技能有状态修改，需要进行同步` | FR-001, FR-008, FR-010, SC-003 |
+| `STR-003` | `stateful` | FR-001, FR-007, FR-010, SC-002 |
 
 **Citation convention**: 下游制品以 `[[STR-NNN]]` 引用本表行；契约与测试 MUST 解析到本表，不得复制字面量（测试内钉住字面量属 One Source of Truth 允许的 guard copy）。**引用归属（D-02）**：本表行是规格引用锚点（citation anchor），不是值权威——`STR-002` 的值权威归 owner 页提示节（FR-001(f)；`contracts/notice-carrier.contract.md` C-040），`STR-001`/`STR-003` 的值权威归其定义 owner（路径面 / 属性语义面，owner 页）；解析本表是守卫的 guard copy 机制。
 
@@ -232,7 +232,7 @@
 
 ## Out of Scope
 
-- 状态 SSOT 的统一同步方案（同步器、合并器、传输、状态 schema、版本化、统一存储）。
+- 状态 SSOT 的统一同步方案（成员枚举以 FR-006 为唯一 owner，本行不复述；裁决 = 本特性不提供统一方案）。
 - 新增 FR-012 封闭成员集中的任何成员。
 - 合并或下线时的状态数据迁移；源技能遗留状态的自动处置。
 - 修改 feedback / memory / history / probe 的既有语义、schema、阈值或红线（只做边界声明与指针）。

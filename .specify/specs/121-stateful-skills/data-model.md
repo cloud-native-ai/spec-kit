@@ -65,7 +65,7 @@
 | `carrier.project` | compiled row | probe registry handler `h-state-sync-notice` 经 `compile-embeds` 渲染进每个技能 `## Wrap-up`；命令面不订阅 |
 | `carrier.project.precompile` | template pointer | `templates/skills-template.md` 的 `## Feedback` 节一条纯指针（未编译技能的项目模式最终小节；编译迁移后由 Wrap-up 接替） |
 | `carrier.standalone` | in-body block | 有状态技能正文自包含块，含反向 runtime-mode 门 |
-| `effects` | closed | 告知性：无自动同步/网络/新存储/引擎调用/阻塞等待 |
+| `effects` | closed | 告知性：无自动同步/网络传输/新存储/引擎调用/阻塞等待（五成员，与 FR-008 同数同词） |
 
 **INV-N1**: 载体矩阵互斥——项目模式 + 已编译技能走编译行、项目模式 + 未编译但带 `## Feedback` 的技能走模板 Feedback 指针、standalone 走反向门自包含块；两者皆无的技能形态：声明 stateful 即非合规（守卫红），无状态则无义务；同一次执行至多一条（A-05；`contracts/notice-carrier.contract.md` C-047）。
 **INV-N2**: 提示不改变既有 wrap-up 步骤的顺序、语义或引擎调用（A-09）。

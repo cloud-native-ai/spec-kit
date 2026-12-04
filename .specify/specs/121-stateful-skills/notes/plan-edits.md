@@ -1,0 +1,13 @@
+# Plan-edit declarations — 121-stateful-skills implement
+
+Plan constraint active since 2026-12-04T05:26:00Z (plan_commit=318f92bb3; approved baseline=6cebb9ea8). Every touch of a plan-stage-owned artifact is declared below exactly as the dispatch requires. All seven edits are the analyze3 **offered minimal fixes** (gate DISPOSED at round 3); each is a citation/pointer/cardinality repair with no semantic change to any requirement, criterion or contract obligation.
+
+PLAN-EDIT: .specify/specs/121-stateful-skills/requirements.md — A-05/F-23/A-07: Out of Scope pointer-ized to FR-006 as the single member enumeration owner; STR-002/STR-003 consumed-by rows aligned to FR-001 attribution (F-31/F-33); SC-003(a2) prohibition list aligned to the five-member wording; SC-005 attribution split (classifier owner = FR-012, deciding program = guard per C-092). 分类=minor
+PLAN-EDIT: .specify/specs/121-stateful-skills/data-model.md — F-32/E-5: effects row aligned to the five-member prohibition wording (same count as FR-008). 分类=minor
+PLAN-EDIT: .specify/specs/121-stateful-skills/contracts/owner-page.contract.md — F-23/C-010: SSOT statement pointer-ized to FR-006 (no restated member enumeration) plus the two required links (distribution does not remove divergence; single normative means = FR-008 notice). 分类=minor
+PLAN-EDIT: .specify/specs/121-stateful-skills/contracts/notice-carrier.contract.md — F-29/F-32/C-040: literal cardinality fixed to exactly twice (rule line + standalone block template); F-32/C-046 five-member prohibition list aligned with FR-008; F-35/C-051 qualified to allow the owner page's own mirror projection under `.specify/`. 分类=minor
+PLAN-EDIT: .specify/specs/121-stateful-skills/contracts/consumer-surfaces.contract.md — F-46/C-060: Step-2/3/6/8 assertion granularity for CS-1 made task-level; F-30/CS-8 wording fixed to the three carrier forms. 分类=minor
+PLAN-EDIT: .specify/specs/121-stateful-skills/tasks.md — F-36/F-46/F-29/F-32/F-31: T007/T011 cardinality wording, T008 Step-3 granularity, T031 blockedBy T020,T030 dependency closure, scanner-baseline wording aligned to the SC-005 comparison units. 分类=minor
+PLAN-EDIT: .specify/features/013-skills-command.md — F-22: the "default stateless" live restatement pointer-ized to the owner page (feature-detail row only; Feature status unchanged). 分类=minor
+
+No substantive edit was made or is proposed in this stage. Any future touch of a plan-owned artifact will be declared in the same form before the edit lands.

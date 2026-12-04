@@ -5,7 +5,7 @@
 
 ## C-040 — Literal authority and its single rule carrier
 
-[[STR-002]] 的值 MUST 逐字为 `STATE-SYNC: 当前技能有状态修改，需要进行同步`。**值权威** = owner 页的提示节（`shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End），该节 MUST 携带该字面量一次（规范性出现）；`requirements.md` § Shared Strings 的 `STR-002` 行是**规格引用锚点**（citation only，不拥有规则——与 FR-001(f) 一致）。守卫以测试钉住（guard copy，SSOT 允许）比对 owner 页与任何下游出现点；两处不一致 = 守卫红，修复方向 = 对齐到 owner 页的值；owner 页之外的其余出现点受 `data-model.md` E-5 INV-N3 约束。
+[[STR-002]] 的字面量以 `requirements.md` § Shared Strings 的 `STR-002` 行为规格引用锚点解析（契约解析该表，不复制字面量）。**值权威** = owner 页的提示节（`shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End），该节 MUST 携带该字面量恰两次——一次作为规范性规则行，一次位于 standalone 块模板内（块模板是测试钉住的字面量，C-045）；该节之外 owner 页 MUST NOT 再出现该字面量。守卫以测试钉住（guard copy，SSOT 允许）比对 owner 页与任何下游出现点；两处不一致 = 守卫红，修复方向 = 对齐到 owner 页的值；owner 页之外的其余出现点受 `data-model.md` E-5 INV-N3 约束。
 
 引用组: (FR-008)
 
@@ -49,7 +49,7 @@
 
 ## C-046 — No automatic effects
 
-提示 MUST 是告知性的：MUST NOT 触发自动同步、合并、网络传输、新存储写入、引擎调用或阻塞等待；MUST NOT 改变既有 wrap-up 步骤的顺序或语义。用户要求「自动同步」时 MUST 说明本特性不提供统一方案并给出合规替代。
+提示 MUST 是告知性的：MUST NOT 触发自动同步、网络传输、新存储、引擎调用或阻塞等待（五成员禁令与 FR-008 逐字同数）；MUST NOT 改变既有 wrap-up 步骤的顺序或语义。用户要求「自动同步」时 MUST 说明本特性不提供统一方案并给出合规替代。
 
 引用组: (FR-008)
 
@@ -79,7 +79,7 @@ owner 页 MUST 携带 `## State-Sync Notice at Execution End` 节，标题逐字
 
 ## C-051 — No new handler kind, scanner, or gate script
 
-本契约的接线 delta MUST 恰为：注册表 1 个 agent-handler 行 + 1 个 binding 行 + 一次既有 `compile-embeds` 重编译 + owner 页一节。MUST NOT 新增 handler kind、engine action、扫描器、gate 脚本或 `.specify/` 文件。
+本契约的接线 delta MUST 恰为：注册表 1 个 agent-handler 行 + 1 个 binding 行 + 一次既有 `compile-embeds` 重编译 + owner 页一节。MUST NOT 新增 handler kind、engine action、扫描器或 gate 脚本；`.specify/` 下唯一允许的新增是由既有镜像机制对 owner 页的投影（`sync-mirrors.py` 生成的 `.specify/shared/definitions/stateful-skill-definitions.md`）与既有编译/再生成机制更新的副本，MUST NOT 新增其他 `.specify/` 文件。
 
 引用组: (FR-012)
 

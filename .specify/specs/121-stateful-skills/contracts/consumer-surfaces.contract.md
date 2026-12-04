@@ -5,7 +5,7 @@
 
 ## C-060 — Eight-member roster, closed
 
-名册 MUST 恰为八成员（`data-model.md` E-6 CS-1…CS-8），且每成员 MUST 履行下列义务；名册为封闭集，增删 MUST 是一次 owner 修订并同批更新守卫。
+名册 MUST 恰为八成员（`data-model.md` E-6 CS-1…CS-8），且每成员 MUST 履行下列义务；名册为封闭集，增删 MUST 是一次 owner 修订并同批更新守卫。守卫对 CS-1 的断言粒度 MUST 覆盖 Step 2 / Step 3 / Step 6 / Step 8 各一条（含 Step 3 的状态声明与 standalone 块写入义务），删任一句即转红（C-026 / F-46）。
 
 | # | 成员 | 义务（指针落点） |
 |---|------|------------------|
@@ -16,7 +16,7 @@
 | CS-5 | `templates/skills-template.md` + `scripts/bash/create-new-skill.sh` | 登记可选属性与缺省；脚手架默认无状态（C-030） |
 | CS-6 | `skills/external/improve-skills/scripts/skill-shape.py` | 兼容性：合规声明不改变判定；MUST NOT 新增 frontmatter 规则 |
 | CS-7 | `templates/commands/skills.md` | 一条指向 owner 页的入口指针；per-tool 副本再生成（C-065） |
-| CS-8 | 执行末尾链 | 两个载体（`contracts/notice-carrier.contract.md`） |
+| CS-8 | 执行末尾链 | 三形态载体（standalone 块 / 编译行 / 模板 Feedback 指针，见 `contracts/notice-carrier.contract.md`） |
 
 引用组: (FR-009)
 
