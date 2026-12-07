@@ -1,0 +1,346 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_closure_hard_gate.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [16 items]
+
+..FFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+______________________ test_u4_additive_readings_present _______________________
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_u4_additive_readings_present():
+        text = _text(DRIVER)
+        index_114 = text.find(DRIVER_114_MARK)
+        index_115 = text.find(DRIVER_PARAGRAPH_MARK)
+        print("driver marks: 114 at %d, 115 at %d" % (index_114, index_115))
+>       assert index_115 >= 0, (
+            "stage-prompts.md § Independent Verification must carry a `%s` paragraph (C-107)"
+            % DRIVER_PARAGRAPH_MARK
+        )
+E       AssertionError: stage-prompts.md § Independent Verification must carry a `**阶段增补读数（115）**` paragraph (C-107)
+E       assert -1 >= 0
+
+tests/contract/test_closure_hard_gate.py:591: AssertionError
+----------------------------- Captured stdout call -----------------------------
+driver marks: 114 at 6534, 115 at -1
+_______________ test_owner_subsection_present_with_four_elements _______________
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_subsection_present_with_four_elements():
+        text = _text(OWNER)
+        headings = [line for line in text.splitlines() if line.strip() == OWNER_HEADING]
+        _report("owner heading occurrences in the owner page", [(OWNER_REL, len(headings))])
+>       assert len(headings) == 1, (
+            "%s § Feature Status must carry exactly one `%s` heading; found %d"
+            % (OWNER_REL, OWNER_HEADING, len(headings))
+        )
+E       AssertionError: shared/workflow/acceptance-hardening.md § Feature Status must carry exactly one `### The record-based hard gate at implement close-out` heading; found 0
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_closure_hard_gate.py:433: AssertionError
+----------------------------- Captured stdout call -----------------------------
+owner heading occurrences in the owner page: 0 hit(s) in 1 file(s)
+  shared/workflow/acceptance-hardening.md: 0
+__________________ test_block_forbids_flip_and_signal_clause ___________________
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_block_forbids_flip_and_signal_clause():
+        body = "\n".join(_section_body(_text(OWNER), OWNER_HEADING))
+        required = {
+            "a block verdict forbids writing Implemented on either carrier": ("block", "Implemented", "任一载体"),
+            "a block verdict forbids the completion signal": ("block", "完成信号"),
+            "the stage returns an explicit anomaly line naming the payload and the reasons": (
+                "ANOMALY:", "理由"),
+            "a text-only claim without a payload file is not a reading": ("文字声称", "载荷文件"),
+        }
+        missing = {
+            element: [token for token in tokens if token not in body]
+            for element, tokens in required.items()
+        }
+        missing = {element: tokens for element, tokens in missing.items() if tokens}
+        print("block-clause tokens missing: %r" % (missing,))
+>       assert not missing, (
+            "the owner subsection must carry the C-104 block clause in full; missing tokens: %r"
+            % (missing,)
+        )
+E       AssertionError: the owner subsection must carry the C-104 block clause in full; missing tokens: {'a block verdict forbids writing Implemented on either carrier': ['block', 'Implemented', '任一载体'], 'a block verdict forbids the completion signal': ['block', '完成信号'], 'the stage returns an explicit anomaly line naming the payload and the reasons': ['ANOMALY:', '理由'], 'a text-only claim without a payload file is not a reading': ['文字声称', '载荷文件']}
+E       assert not {'a block verdict forbids the completion signal': ['block', '完成信号'], 'a block verdict forbids writing Implemented on e... ['文字声称', '载荷文件'], 'the stage returns an explicit anomaly line naming the payload and the reasons': ['ANOMALY:', '理由']}
+
+tests/contract/test_closure_hard_gate.py:576: AssertionError
+----------------------------- Captured stdout call -----------------------------
+block-clause tokens missing: {'a block verdict forbids writing Implemented on either carrier': ['block', 'Implemented', '任一载体'], 'a block verdict forbids the completion signal': ['block', '完成信号'], 'the stage returns an explicit anomaly line naming the payload and the reasons': ['ANOMALY:', '理由'], 'a text-only claim without a payload file is not a reading': ['文字声称', '载荷文件']}
+_______________________ test_declared_fanout_containment _______________________
+[gw14] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_declared_fanout_containment():
+>       base, end = _sha_rows()
+                    ^^^^^^^^^^^
+
+tests/contract/test_closure_hard_gate.py:794: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _sha_rows() -> tuple[str, str]:
+        """`HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` from `verification.md` — loud when absent."""
+        text = _text(VERIFICATION)
+        base = re.search(r"(?m)^HARD_GATE_BASE_SHA=([0-9a-f]{40})\s*$", text)
+        end = re.search(r"(?m)^HARD_GATE_END_SHA=([0-9a-f]{40})\s*$", text)
+>       assert base and end, (
+            "verification.md must carry both recorded bounds — HARD_GATE_BASE_SHA=<40-hex> and "
+            "HARD_GATE_END_SHA=<40-hex>. The containment judgement MUST NOT degrade to base..HEAD "
+            "(C-204). Present: base=%s end=%s" % (bool(base), bool(end))
+        )
+E       AssertionError: verification.md must carry both recorded bounds — HARD_GATE_BASE_SHA=<40-hex> and HARD_GATE_END_SHA=<40-hex>. The containment judgement MUST NOT degrade to base..HEAD (C-204). Present: base=False end=False
+E       assert (None)
+
+tests/contract/test_closure_hard_gate.py:289: AssertionError
+_________________________ test_u4_failure_modes_named __________________________
+[gw7] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_u4_failure_modes_named():
+        body = "\n".join(_driver_paragraph())
+        modes = {
+            "payload missing / empty / unparsable": ("缺失", "为空", "不可解析"),
+            "reading identity absent or mismatched": ("身份行缺失", "不匹配"),
+            "payload verdict not accept": ("非 `accept`",),
+            "re-run verdict not accept": ("复跑", "非 `accept`"),
+            "the two verdicts disagree": ("verdict 不一致",),
+            "the waiver set cannot be reproduced": ("无法复现",),
+            "the post-close-out containment reading missing or not green": (
+                "收口后包含性读数", "非绿"),
+            "the stage is incomplete and the next stage is not dispatched": (
+                "未完成", "不派发"),
+        }
+        missing = {
+            mode: [token for token in tokens if token not in body]
+            for mode, tokens in modes.items()
+        }
+        missing = {mode: tokens for mode, tokens in missing.items() if tokens}
+        print("U4 failure-mode tokens missing: %r" % (missing,))
+>       assert not missing, (
+            "every refusal branch of C-108 must be named in the driver paragraph; missing tokens: %r"
+            % (missing,)
+        )
+E       AssertionError: every refusal branch of C-108 must be named in the driver paragraph; missing tokens: {'payload missing / empty / unparsable': ['缺失', '为空', '不可解析'], 'reading identity absent or mismatched': ['身份行缺失', '不匹配'], 'payload verdict not accept': ['非 `accept`'], 're-run verdict not accept': ['复跑', '非 `accept`'], 'the two verdicts disagree': ['verdict 不一致'], 'the waiver set cannot be reproduced': ['无法复现'], 'the post-close-out containment reading missing or not green': ['收口后包含性读数', '非绿'], 'the stage is incomplete and the next stage is not dispatched': ['未完成', '不派发']}
+E       assert not {'payload missing / empty / unparsable': ['缺失', '为空', '不可解析'], 'payload verdict not accept': ['非 `accept`'], 're-run verdict not accept': ['复跑', '非 `accept`'], 'reading identity absent or mismatched': ['身份行缺失', '不匹配'], ...}
+
+tests/contract/test_closure_hard_gate.py:654: AssertionError
+----------------------------- Captured stdout call -----------------------------
+U4 failure-mode tokens missing: {'payload missing / empty / unparsable': ['缺失', '为空', '不可解析'], 'reading identity absent or mismatched': ['身份行缺失', '不匹配'], 'payload verdict not accept': ['非 `accept`'], 're-run verdict not accept': ['复跑', '非 `accept`'], 'the two verdicts disagree': ['verdict 不一致'], 'the waiver set cannot be reproduced': ['无法复现'], 'the post-close-out containment reading missing or not green': ['收口后包含性读数', '非绿'], 'the stage is incomplete and the next stage is not dispatched': ['未完成', '不派发']}
+___________________ test_execution_side_obligations_present ____________________
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_execution_side_obligations_present():
+        body = "\n".join(_section_body(_text(OWNER), OWNER_HEADING))
+        required = {
+            "the engine runs on the exact tree before either carrier and before the signal": (
+                "scripts/python/closure-acceptance-check.py", "确切树", "任一载体", "完成信号"),
+            "the payload lands through --json-out at the fixed file in the stage evidence dir": (
+                "--json-out", FIXED_NAME, "EVIDENCE_DIR"),
+            "the stage return names the payload path and the verdict": ("载荷路径", "verdict"),
+            "exit 2 is an input defect, repaired and re-run, never accept, and writes no payload": (
+                "退出码 2", "输入缺陷", "重跑", "不写载荷"),
+            "the exact tree is the candidate close-out tree": (
+                "产物定稿", "工作树干净", "Planned"),
+            "a stale payload is not read as this close-out's reading": ("读数身份", "CLOSURE_READING_COMMIT"),
+        }
+        missing = {
+            element: [token for token in tokens if token not in body]
+            for element, tokens in required.items()
+        }
+        missing = {element: tokens for element, tokens in missing.items() if tokens}
+        print("execution-side obligation tokens missing: %r" % (missing,))
+>       assert not missing, (
+            "the owner subsection must carry the execution-side obligations (C-103 / C-105 / C-106); "
+            "missing tokens: %r" % (missing,)
+        )
+E       AssertionError: the owner subsection must carry the execution-side obligations (C-103 / C-105 / C-106); missing tokens: {'the engine runs on the exact tree before either carrier and before the signal': ['scripts/python/closure-acceptance-check.py', '确切树', '任一载体', '完成信号'], 'the payload lands through --json-out at the fixed file in the stage evidence dir': ['--json-out', 'closure-verdict.json', 'EVIDENCE_DIR'], 'the stage return names the payload path and the verdict': ['载荷路径', 'verdict'], 'exit 2 is an input defect, repaired and re-run, never accept, and writes no payload': ['退出码 2', '输入缺陷', '重跑', '不写载荷'], 'the exact tree is the candidate close-out tree': ['产物定稿', '工作树干净', 'Planned'], "a stale payload is not read as this close-out's reading": ['读数身份', 'CLOSURE_READING_COMMIT']}
+E       assert not {"a stale payload is not read as this close-out's reading": ['读数身份', 'CLOSURE_READING_COMMIT'], 'exit 2 is an input de...check.py', '确切树', '任一载体', '完成信号'], 'the exact tree is the candidate close-out tree': ['产物定稿', '工作树干净', 'Planned'], ...}
+
+tests/contract/test_closure_hard_gate.py:534: AssertionError
+----------------------------- Captured stdout call -----------------------------
+execution-side obligation tokens missing: {'the engine runs on the exact tree before either carrier and before the signal': ['scripts/python/closure-acceptance-check.py', '确切树', '任一载体', '完成信号'], 'the payload lands through --json-out at the fixed file in the stage evidence dir': ['--json-out', 'closure-verdict.json', 'EVIDENCE_DIR'], 'the stage return names the payload path and the verdict': ['载荷路径', 'verdict'], 'exit 2 is an input defect, repaired and re-run, never accept, and writes no payload': ['退出码 2', '输入缺陷', '重跑', '不写载荷'], 'the exact tree is the candidate close-out tree': ['产物定稿', '工作树干净', 'Planned'], "a stale payload is not read as this close-out's reading": ['读数身份', 'CLOSURE_READING_COMMIT']}
+____________________ test_pointer_lines_reach_owner_anchor _____________________
+[gw9] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_pointer_lines_reach_owner_anchor():
+        surfaces = {
+            COMMAND_REL: _text(COMMAND),
+            SKILL_REL: _text(SKILL),
+        }
+        for rel, text in surfaces.items():
+            lines = [line for line in text.splitlines() if OWNER_ANCHOR in line]
+            _report("pointer lines carrying the owner anchor in %s" % rel, [(rel, len(lines))])
+>           assert len(lines) == 1, (
+                "%s must carry exactly one pointer line reaching the owner subsection (C-109); "
+                "found %d" % (rel, len(lines))
+            )
+E           AssertionError: templates/commands/implement.md must carry exactly one pointer line reaching the owner subsection (C-109); found 0
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_closure_hard_gate.py:683: AssertionError
+----------------------------- Captured stdout call -----------------------------
+pointer lines carrying the owner anchor in templates/commands/implement.md: 0 hit(s) in 1 file(s)
+  templates/commands/implement.md: 0
+_______________________ test_waiver_reproduction_clause ________________________
+[gw8] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_waiver_reproduction_clause():
+        body = "\n".join(_driver_paragraph())
+        required = ("waived", "--waive", "CODE:TARGET", "相同豁免集", "无法复现")
+        missing = [token for token in required if token not in body]
+        print("waiver-reproduction tokens missing: %r" % (missing,))
+>       assert not missing, (
+            "the driver paragraph must carry the C-112 waiver-reproduction clause; missing tokens: %r"
+            % (missing,)
+        )
+E       AssertionError: the driver paragraph must carry the C-112 waiver-reproduction clause; missing tokens: ['waived', '--waive', 'CODE:TARGET', '相同豁免集', '无法复现']
+E       assert not ['waived', '--waive', 'CODE:TARGET', '相同豁免集', '无法复现']
+
+tests/contract/test_closure_hard_gate.py:665: AssertionError
+----------------------------- Captured stdout call -----------------------------
+waiver-reproduction tokens missing: ['waived', '--waive', 'CODE:TARGET', '相同豁免集', '无法复现']
+_______________________ test_zero_change_boundary_names ________________________
+[gw13] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_zero_change_boundary_names():
+>       base, end = _sha_rows()
+                    ^^^^^^^^^^^
+
+tests/contract/test_closure_hard_gate.py:770: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _sha_rows() -> tuple[str, str]:
+        """`HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` from `verification.md` — loud when absent."""
+        text = _text(VERIFICATION)
+        base = re.search(r"(?m)^HARD_GATE_BASE_SHA=([0-9a-f]{40})\s*$", text)
+        end = re.search(r"(?m)^HARD_GATE_END_SHA=([0-9a-f]{40})\s*$", text)
+>       assert base and end, (
+            "verification.md must carry both recorded bounds — HARD_GATE_BASE_SHA=<40-hex> and "
+            "HARD_GATE_END_SHA=<40-hex>. The containment judgement MUST NOT degrade to base..HEAD "
+            "(C-204). Present: base=%s end=%s" % (bool(base), bool(end))
+        )
+E       AssertionError: verification.md must carry both recorded bounds — HARD_GATE_BASE_SHA=<40-hex> and HARD_GATE_END_SHA=<40-hex>. The containment judgement MUST NOT degrade to base..HEAD (C-204). Present: base=False end=False
+E       assert (None)
+
+tests/contract/test_closure_hard_gate.py:289: AssertionError
+___________________ test_owner_states_not_a_fifth_condition ____________________
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_states_not_a_fifth_condition():
+        body = "\n".join(_section_body(_text(OWNER), OWNER_HEADING))
+        disclaimers = ("第五条件", "第二判据", "新状态值", "第二计数器")
+        present = [token for token in disclaimers if token in body]
+        print("owner non-claim tokens present: %r" % (present,))
+>       assert len(present) == len(disclaimers), (
+            "the subsection must state that the gate is a reading/evidence obligation and not a fifth "
+            "condition, a second verdict, a new status value or a second counter (C-101); missing: %r"
+            % ([token for token in disclaimers if token not in body],)
+        )
+E       AssertionError: the subsection must state that the gate is a reading/evidence obligation and not a fifth condition, a second verdict, a new status value or a second counter (C-101); missing: ['第五条件', '第二判据', '新状态值', '第二计数器']
+E       assert 0 == 4
+E        +  where 0 = len([])
+E        +  and   4 = len(('第五条件', '第二判据', '新状态值', '第二计数器'))
+
+tests/contract/test_closure_hard_gate.py:494: AssertionError
+----------------------------- Captured stdout call -----------------------------
+owner non-claim tokens present: []
+______________________ test_in_set_structural_invariants _______________________
+[gw15] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_in_set_structural_invariants():
+>       base, end = _sha_rows()
+                    ^^^^^^^^^^^
+
+tests/contract/test_closure_hard_gate.py:859: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _sha_rows() -> tuple[str, str]:
+        """`HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` from `verification.md` — loud when absent."""
+        text = _text(VERIFICATION)
+        base = re.search(r"(?m)^HARD_GATE_BASE_SHA=([0-9a-f]{40})\s*$", text)
+        end = re.search(r"(?m)^HARD_GATE_END_SHA=([0-9a-f]{40})\s*$", text)
+>       assert base and end, (
+            "verification.md must carry both recorded bounds — HARD_GATE_BASE_SHA=<40-hex> and "
+            "HARD_GATE_END_SHA=<40-hex>. The containment judgement MUST NOT degrade to base..HEAD "
+            "(C-204). Present: base=%s end=%s" % (bool(base), bool(end))
+        )
+E       AssertionError: verification.md must carry both recorded bounds — HARD_GATE_BASE_SHA=<40-hex> and HARD_GATE_END_SHA=<40-hex>. The containment judgement MUST NOT degrade to base..HEAD (C-204). Present: base=False end=False
+E       assert (None)
+
+tests/contract/test_closure_hard_gate.py:289: AssertionError
+_________________________ test_single_definition_scan __________________________
+[gw11] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_single_definition_scan():
+        heading_hits = _heading_hits(OWNER_HEADING)
+        _report("owner subsection heading lines in the scan domain", heading_hits)
+>       assert len(heading_hits) == 1 and heading_hits[0] == (OWNER_REL, 1), (
+            "the obligation is defined once: the heading must appear as a heading line exactly once, "
+            "in the owner page (C-203); found %r" % (heading_hits,)
+        )
+E       AssertionError: the obligation is defined once: the heading must appear as a heading line exactly once, in the owner page (C-203); found []
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+tests/contract/test_closure_hard_gate.py:727: AssertionError
+----------------------------- Captured stdout call -----------------------------
+owner subsection heading lines in the scan domain: 0 hit(s) in 0 file(s)
+__________________ test_payload_fixed_name_at_declared_sites ___________________
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_payload_fixed_name_at_declared_sites():
+        hits = _scan(FIXED_NAME)
+        _report("fixed payload file name in the framework-source scan domain", hits)
+>       assert len(hits) == 2, (
+            "the fixed file name must appear at exactly its two declared sites (C-110); hits: %r"
+            % (hits,)
+        )
+E       AssertionError: the fixed file name must appear at exactly its two declared sites (C-110); hits: []
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+tests/contract/test_closure_hard_gate.py:543: AssertionError
+----------------------------- Captured stdout call -----------------------------
+fixed payload file name in the framework-source scan domain: 0 hit(s) in 0 file(s)
+_________________________ test_fixed_name_site_census __________________________
+[gw10] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_fixed_name_site_census():
+        hits = _scan(FIXED_NAME)
+        rendered = _report("fixed payload file name census (shared/, skills/, templates/)", hits)
+>       assert sum(count for _path, count in hits) == 2, (
+            "the fixed file name must occur exactly twice across the framework-source scan domain "
+            "(C-110 / C-203); census:\n%s" % rendered
+        )
+E       AssertionError: the fixed file name must occur exactly twice across the framework-source scan domain (C-110 / C-203); census:
+E         fixed payload file name census (shared/, skills/, templates/): 0 hit(s) in 0 file(s)
+E       assert 0 == 2
+E        +  where 0 = sum(<generator object test_fixed_name_site_census.<locals>.<genexpr> at 0x7f81a7754820>)
+
+tests/contract/test_closure_hard_gate.py:706: AssertionError
+----------------------------- Captured stdout call -----------------------------
+fixed payload file name census (shared/, skills/, templates/): 0 hit(s) in 0 file(s)
+=========================== short test summary info ============================
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+FAILED tests/contract/test_closure_hard_gate.py::test_owner_subsection_present_with_four_elements
+FAILED tests/contract/test_closure_hard_gate.py::test_block_forbids_flip_and_signal_clause
+FAILED tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_failure_modes_named
+FAILED tests/contract/test_closure_hard_gate.py::test_execution_side_obligations_present
+FAILED tests/contract/test_closure_hard_gate.py::test_pointer_lines_reach_owner_anchor
+FAILED tests/contract/test_closure_hard_gate.py::test_waiver_reproduction_clause
+FAILED tests/contract/test_closure_hard_gate.py::test_zero_change_boundary_names
+FAILED tests/contract/test_closure_hard_gate.py::test_owner_states_not_a_fifth_condition
+FAILED tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+FAILED tests/contract/test_closure_hard_gate.py::test_single_definition_scan
+FAILED tests/contract/test_closure_hard_gate.py::test_payload_fixed_name_at_declared_sites
+FAILED tests/contract/test_closure_hard_gate.py::test_fixed_name_site_census
+========================= 14 failed, 2 passed in 6.27s =========================

@@ -1,0 +1,116 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_stage_class_wiring.py tests/contract/test_humanize_command_surface.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [172 items]
+
+........................................................................ [ 41%]
+..............................................F......................... [ 83%]
+......................F...FF                                             [100%]
+=================================== FAILURES ===================================
+________________________ test_c06_registry_rows_resolve ________________________
+[gw76] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c06_registry_rows_resolve():
+        # 2026-10-31 (080 renumber): Feature 062's Spec Path moved from the retired
+        # 062-humanize-command spec to its extension spec. Resolve the row's current
+        # cell instead of pinning the retired path.
+>       assert FEATURE_DETAILS.is_file(), f"feature details file missing: {FEATURE_DETAILS}"
+E       AssertionError: feature details file missing: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/.specify/memory/features/062.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/.specify/memory/features/062.md').is_file
+
+tests/contract/test_humanize_command_surface.py:220: AssertionError
+_________________________ test_wc07_skill_body_budget __________________________
+[gw157] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_wc07_skill_body_budget():
+        script = REPO_ROOT / "skills" / "external" / "improve-skills" / "scripts" / "skill-shape.py"
+        out = run_engine_in_process(script, [str(SKILL_SRC), "--json"])
+>       assert out.returncode == 0, f"skill-shape.py failed (WC-07): {out.stderr[-800:]}"
+E       AssertionError: skill-shape.py failed (WC-07): 
+E       assert 10 == 0
+E        +  where 10 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-ga...y/.tmp/sdd-loop/worktrees/115-closure-hard-gate/skills/external/humanize-conclusion/SKILL.md', '--json'] returncode=10>.returncode
+
+tests/contract/test_humanize_command_surface.py:1732: AssertionError
+______________________ test_wc10_feature_062_status_held _______________________
+[gw160] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_wc10_feature_062_status_held():
+>       detail = _read(FEATURE_DETAILS)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_humanize_command_surface.py:1772: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_humanize_command_surface.py:100: in _read
+    return path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/.specify/memory/features/062.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/.specify/memory/features/062.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+____________________ test_wc11_feature_row_name_description ____________________
+[gw161] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_wc11_feature_row_name_description():
+>       cells = _feature_row_062()
+                ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_humanize_command_surface.py:1789: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_humanize_command_surface.py:1681: in _feature_row_062
+    for line in _read(REGISTRY).splitlines():
+                ^^^^^^^^^^^^^^^
+tests/contract/test_humanize_command_surface.py:100: in _read
+    return path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/.specify/memory/features.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/.specify/memory/features.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+FAILED tests/contract/test_humanize_command_surface.py::test_wc07_skill_body_budget
+FAILED tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+FAILED tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+======================== 4 failed, 168 passed in 6.69s =========================

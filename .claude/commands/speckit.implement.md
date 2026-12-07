@@ -16,6 +16,7 @@ Process `$ARGUMENTS` per the [User Input Protocol](.specify/shared/workflow/user
 - **两分支**：解析为**表达类**时，本阶段按门禁 owner § 阶段算子表执行本阶段登记的行；其余情形（含未声明按默认）保持既有门禁集**逐字不变**——零新增阻断项、零新增必填章节。
 - **降级可见**：读取报 `owner-unavailable`（退出码 2：引擎缺席、owner 不可解析或输入非法）时，原样显示该标签并保持既有门禁集，不中断本阶段、不转绿、不切换门禁集。
 - **作者输入错误即停**：解析以退出码 1 报作者输入错误（取值越界或声明行形态不合规）时，本阶段停下，以阶段协议异常行 `ANOMALY: <一句话事实>` 作为最后一行输出并点名文件与行号；MUST NOT 落入上一条「既有门禁集逐字不变」那一支继续执行——那一支只适用于退出码 0 的未声明与降级路径。
+- **Owner of the record-based close-out gate**: the obligation that binds this command's transition is owned by `.specify/shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out — reach it by pointer; this command restates none of it.
 
 ## Glossary
 

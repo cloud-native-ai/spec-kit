@@ -1,0 +1,12 @@
+# Run Determination — checklist stage (2026-11-30)
+# command: python3 .specify/scripts/python/run-determination.py --action determine --unit-id skill:create-checklist --unit-type skill --run-id r20261130T101800Z-115c --complexity complex --feature 115-closure-hard-gate --feature-id 115 --declared-check validate-requirements --green-check validate-requirements --declared-check checklist-selfcheck --green-check checklist-selfcheck --prev-user-turn-class no_user_input --unresolved-red unknown --red-source undeclared
+# rc: 0
+unit: skill:create-checklist   run: r20261130T101800Z-115c
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              not_evaluated (source_unavailable)
+  artifact_correctness not_evaluated (no_baseline)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261130T101800Z-115c clean=false findings=4
+persisted: .specify/session/20261130T101804Z-run-determination-skill-create-checklist-r20261130t101800z-1.md
+settled previous run r20261127T070000Z-110a: not_evaluated

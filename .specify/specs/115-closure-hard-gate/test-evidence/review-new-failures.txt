@@ -1,0 +1,3 @@
+tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment
+tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[implement]

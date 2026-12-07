@@ -1,0 +1,26 @@
+# Review-stage working-tree side effect — observed 2026-12-07
+
+The review stage's targeted-set-v1 run (409 paths, stage_base=d916a57ec) executed
+tests/integration/test_acceptance_smoke.py, which WRITES a tracked file belonging to another spec:
+.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt
+
+Its module docstring claims 'two runs of this module write a byte-identical file'; the committed
+content is stale relative to the current framework, so the run rewrote it and dirtied the tree.
+
+The review stage restored the file to HEAD (git checkout --) after capturing this diff.
+
+```diff
+diff --git a/.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt b/.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt
+index 6277b6999..d27520a40 100644
+--- a/.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt
++++ b/.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt
+@@ -5,7 +5,7 @@
+ sub-check 1 — specify init builds a `.specify/` tree from the checkout's own templates
+   $ specify init smoke-081 --ai claude --no-git --script sh --ignore-agent-tools   # cwd: <tmp_path>
+   exit 0
+-  generated: .specify/.gitignore, .specify/agents, .specify/constitution.md, .specify/features, .specify/features.md, .specify/memory, .specify/scripts, .specify/shared, .specify/skills, .specify/source.json, .specify/templates, .specify/tools.md, .specify/workflow
++  generated: .specify/.gitignore, .specify/agents, .specify/constitution.md, .specify/features, .specify/features.md, .specify/knowledge, .specify/scripts, .specify/session, .specify/shared, .specify/skills, .specify/source.json, .specify/templates, .specify/tools.md, .specify/workflow
+ 
+ 
+ sub-check 2 — the closure checker on both fixture sets
+```

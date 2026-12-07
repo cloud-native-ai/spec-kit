@@ -1,0 +1,124 @@
+# Checklist self-check reading (2026-11-30)
+# command: python3 .specify/.tmp/checklist-115/selfcheck.py .specify/specs/115-closure-hard-gate/checklists/requirements-quality-2026-11-30.md   (exit 0)
+# scratch program text appended at end of this file for reproducibility
+
+file: .specify/specs/115-closure-hard-gate/checklists/requirements-quality-2026-11-30.md
+item_count: 40
+sequence_ok: True (expected CHK001..CHK040)
+duplicate_ids: none
+soft_cap_40_ok: True
+traceability: 40/40 (100.0%)
+unanchored_items: none
+prohibited_openings: none
+non_question_items: none
+
+fr_coverage (id: items):
+  FR-001: CHK001,CHK005,CHK006,CHK011,CHK015,CHK016,CHK023,CHK025,CHK027,CHK029,CHK031,CHK035,CHK040
+  FR-002: CHK001,CHK010,CHK015,CHK038
+  FR-003: CHK002,CHK008,CHK009,CHK013,CHK014,CHK023,CHK025,CHK038,CHK040
+  FR-004: CHK009,CHK020,CHK036,CHK037
+  FR-005: CHK020,CHK022
+  FR-006: CHK003,CHK004,CHK030,CHK035
+sc_coverage (id: items):
+  SC-001: CHK012,CHK016,CHK017,CHK024,CHK026,CHK034,CHK035
+  SC-002: CHK013,CHK018
+  SC-003: CHK019,CHK032
+  SC-004: CHK020,CHK037
+  SC-005: CHK021,CHK034,CHK035,CHK039
+str_mentions: {'STR-001': 0, 'STR-002': 1, 'STR-003': 1, 'STR-004': 1}
+clause_cited: {'C-101': 2, 'C-102': 1, 'C-103': 1, 'C-104': 1, 'C-105': 1, 'C-106': 3, 'C-107': 2, 'C-108': 1, 'C-109': 1, 'C-110': 1, 'C-111': 1, 'C-112': 1, 'C-202': 1, 'C-203': 1, 'C-204': 2, 'C-205': 1, 'C-206': 1}
+clause_not_cited: ['C-201', 'C-207', 'C-208']
+
+section_counts: {'一、义务完整性（Completeness）': 5, '二、表述清晰与可判定（Clarity & Decidability）': 6, '三、一致性（Consistency）': 5, '四、可测量性与验收质量（Measurability & Acceptance Quality）': 6, '五、场景与边界覆盖（Scenario & Edge-Case Coverage）': 7, '六、非功能与依赖（Non-Functional & Dependencies）': 5, '七、可追溯与单一所有者（Traceability & Single Ownership）': 6, 'Notes': 0}
+primary_dimension_counts: {'Completeness': 5, 'Clarity': 4, 'Ambiguity': 3, 'Consistency': 4, 'Coverage': 4, 'Measurability': 6, 'Gap': 1, 'Edge Case': 3, 'NFR': 1, 'Dependency': 4, 'Assumption': 1, 'Traceability': 3, 'Conflict': 1}
+
+## Reproducible program (scratch file .specify/.tmp/checklist-115/selfcheck.py, removed after the stage)
+# #!/usr/bin/env python3
+# """Deterministic self-check for the 115 checklist artifact (scratch, spec .tmp)."""
+# import re
+# import sys
+# from collections import Counter, OrderedDict
+# 
+# path = sys.argv[1]
+# text = open(path, encoding="utf-8").read()
+# lines = text.splitlines()
+# 
+# item_re = re.compile(r"^- \[([ xX])\] (CHK\d{3}) (.*)$")
+# items = []
+# section = None
+# section_counts = OrderedDict()
+# for line in lines:
+#     if line.startswith("## "):
+#         section = line[3:].strip()
+#         section_counts.setdefault(section, 0)
+#         continue
+#     m = item_re.match(line)
+#     if m:
+#         items.append((m.group(2), m.group(3), line))
+#         if section is not None:
+#             section_counts[section] += 1
+# 
+# ids = [i[0] for i in items]
+# expected = [f"CHK{n:03d}" for n in range(1, len(items) + 1)]
+# sequence_ok = ids == expected
+# dup_ids = [k for k, v in Counter(ids).items() if v > 1]
+# 
+# anchor_re = re.compile(r"(Req §|contracts §|plan §|tasks §|data-model §|quickstart §)")
+# marker_re = re.compile(r"\[(Gap|Ambiguity|Conflict|Assumption)\b")
+# unanchored = [i[0] for i in items if not anchor_re.search(i[1]) and not marker_re.search(i[1])]
+# trace_count = len(items) - len(unanchored)
+# 
+# prohibited_re = re.compile(r"^- \[[ xX]\] CHK\d{3} (Verify|Test|Confirm|Check)\b")
+# prohibited = [i[0] for i in items if re.match(r"^(Verify|Test|Confirm|Check)\b", i[1])]
+# 
+# question_re = re.compile(r"？\s*\[")
+# non_question = [i[0] for i in items if not question_re.search(i[1])]
+# 
+# def count_refs(prefix, numbers):
+#     out = OrderedDict()
+#     for n in numbers:
+#         token = f"{prefix}-{n:03d}"
+#         out[token] = [i[0] for i in items if token in i[1]]
+#     return out
+# 
+# fr_cov = count_refs("FR", range(1, 7))
+# sc_cov = count_refs("SC", range(1, 6))
+# str_cov = count_refs("STR", range(1, 5))
+# clause_ids = [f"C-{n}" for n in range(101, 113)] + [f"C-{n}" for n in range(201, 209)]
+# clause_cov = OrderedDict()
+# for cid in clause_ids:
+#     hits = sum(1 for i in items if re.search(rf"\b{re.escape(cid)}\b", i[1]))
+#     clause_cov[cid] = hits
+# 
+# primary = []
+# for _, body, _ in items:
+#     brackets = re.findall(r"\[([^\[\]]+)\]", body)
+#     if not brackets:
+#         primary.append("?")
+#         continue
+#     first = brackets[-1].split(",")[0].strip()
+#     primary.append(first.split("/")[0].strip())
+# dim_counts = Counter(primary)
+# 
+# print("file:", path)
+# print("item_count:", len(items))
+# print("sequence_ok:", sequence_ok, "(expected CHK001..%s)" % (expected[-1] if expected else "CHK000"))
+# print("duplicate_ids:", dup_ids or "none")
+# print("soft_cap_40_ok:", len(items) <= 40)
+# print("traceability:", f"{trace_count}/{len(items)}", "(%.1f%%)" % (100.0 * trace_count / max(len(items), 1)))
+# print("unanchored_items:", unanchored or "none")
+# print("prohibited_openings:", prohibited or "none")
+# print("non_question_items:", non_question or "none")
+# print("")
+# print("fr_coverage (id: items):")
+# for k, v in fr_cov.items():
+#     print(" ", k + ":", ",".join(v) if v else "NONE")
+# print("sc_coverage (id: items):")
+# for k, v in sc_cov.items():
+#     print(" ", k + ":", ",".join(v) if v else "NONE")
+# print("str_mentions:", {k: len(v) for k, v in str_cov.items()})
+# print("clause_cited:", {k: v for k, v in clause_cov.items() if v})
+# print("clause_not_cited:", [k for k, v in clause_cov.items() if not v] or "none")
+# print("")
+# print("section_counts:", dict(section_counts))
+# print("primary_dimension_counts:", dict(dim_counts))

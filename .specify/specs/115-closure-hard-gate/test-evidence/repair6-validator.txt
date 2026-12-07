@@ -1,0 +1,160 @@
+# Repair 6 — validator readings (analyze round 4 repair: N-01 HIGH; user-adjudicated scope simplification)
+
+- Date: 2026-12-07 (UTC)
+- Worktree: `.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate` · branch `115-closure-hard-gate`
+- Trigger: `test-evidence/analyze4-report.md` — 1 HIGH (**N-01**, new, validated confirm) + 37 MEDIUM / 18 LOW.
+- Adjudication: **用户裁定（2026-12-07）——简化设计范围后收敛**：不再做「全过程尾部仍受包含」类断言；把包含性声明缩减为本 spec 自身终态判据可判定的有界集合。
+- Shape: one bounded-scope simplification of the single object N-01 names — **the containment claim's upper bound**. The unbounded tail `end..HEAD` is removed everywhere; the judged range is the closed interval `base..end`; in-set classes and per-class structural invariants are untouched; an explicit "后续变更不受本门约束" declaration replaces the tail.
+
+## What changed (write set)
+
+- `requirements.md` — SC-005 (tail sentence → one-shot bounded declaration), FR-001 (terminal bound sentence), FR-005 (bounded-assertion duty: MUST NOT use `HEAD` or any unrecorded upper bound), FR-006 (later changes not bound; guard MUST NOT go red on them), new `### Session 2026-12-07（repair6；用户裁定：简化范围，无提问）`.
+- `contracts/stability-boundary.contract.md` — C-204: the `**收尾后尾段**` clause removed and replaced by `**一次性有界判定（用户裁定 2026-12-07）**`; the `MUST NOT 退化为 base..HEAD` discipline now stated for the whole claim.
+- `contracts/hard-gate-obligations.contract.md` — C-107 element (6): `收尾后尾段读数` dropped from the recorded readings; the element now states the judged range is exactly `base..end` and that nothing after `end` is in scope.
+- `data-model.md` — E-4 `containment` cell, E-7 preamble, I-11: tail assertion removed; the false "covered by the tail assertion" member (N-03) is gone with it.
+- `tasks.md` — T005 (guard asserts nothing after `end`), T021 (authoritative bound captured after close-out; no range beyond `end`), T022 (tail reading dropped from the recorded readings), § 收口后读数 steps 2–3 + closing bounded-scope paragraph.
+- `quickstart.md` — S-6 `Pinned by` line.
+- `.specify/features/115-closure-hard-gate.md` — `**Last Updated**`, `## Latest Review` (repair6 entry + the previously unrecorded round-3 analyze / repair5 / round-4 analyze events, N-16), and the stale identity equation (N-04) corrected to "first parent of".
+- `.specify/features.md` — row 115 `Last Updated` cell only (permitted by C-205).
+- This evidence file.
+
+## validate-requirements
+
+CMD=python3 scripts/python/validate-requirements.py .specify/specs/115-closure-hard-gate/requirements.md
+RC=0
+
+```text
+file: .specify/specs/115-closure-hard-gate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 183 lines, 12 definition rows, 4 shared strings
+0 error(s), 0 warning(s)
+```
+
+## validate-tasks
+
+CMD=python3 scripts/python/validate-tasks.py .specify/specs/115-closure-hard-gate/tasks.md
+RC=0
+
+```text
+WARN  156: green-cross-phase: T006 … claims contracts/stability-boundary.contract.md#C-206 while the later T017 … claims #C-203 …
+WARN  206: green-cross-phase: T017 … claims contracts/stability-boundary.contract.md#C-203 while the later T019 … claims #C-202 …
+PASS (with warnings): .specify/specs/115-closure-hard-gate/tasks.md — 0 error(s), 2 warning(s)
+```
+
+Both warnings are the pre-adjudicated `green-cross-phase` rows (C-206→C-203 at T006/T017; C-203→C-202 at T017/T019), unchanged from the tasks stage.
+
+## pre-analyze gates (plan + tasks)
+
+CMD=python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/115-closure-hard-gate --stage plan --repo .
+RC=0 · `pre-analyze-check: stage=plan decision=pass errors=0 advisories=46 waived=0`
+
+CMD=python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/115-closure-hard-gate --stage tasks --repo .
+RC=0 · `pre-analyze-check: stage=tasks decision=pass errors=0 advisories=46 waived=0`
+
+All 46 advisories are the expected `missing-path` class (the guard module `tests/contract/test_closure_hard_gate.py`, `verification.md`, `.specify/state/`, `.specify/.tmp/*` scratch, `.specify/templates/commands/` — none of them exist before implement). Count moved 45 → 46 because FR-005 now names `verification.md` (a T020 deliverable).
+
+## clause coverage accountant
+
+CMD=python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/115-closure-hard-gate
+RC=0
+
+```text
+claimed clauses (this feature): 20
+baseline: .specify/specs/115-closure-hard-gate/coverage-baseline.txt (785 names)
+  [fr-uncovered] pass (0) — 6 of 6 FRs cited from citation groups
+  [clause-unparsable] fail (111) — corpus-wide, baseline behaviour
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+```
+
+No clause was added, removed or re-partitioned; the 20 claims and their green points are unchanged.
+
+## Bounded-guard preview (守卫模块预演)
+
+The guard module `tests/contract/test_closure_hard_gate.py` **does not exist** — it is T005's implement-stage deliverable and has never been authored (verified: `ls` fails, `git log -- tests/contract/test_closure_hard_gate.py` empty). The preview therefore exercises the *shape* the repaired design declares, using C-204's class predicate (edited sources / generated copies / new test / spec directory / status carriers / declaration-driven stage accounting read from `shared/declarations/facts/runtime-store-layout.yaml` + `.specify/state/`).
+
+Script (scratch, sanctioned temp root, untracked): `.specify/.tmp/repair6-guard-preview/preview.py`
+
+CMD=python3 .specify/.tmp/repair6-guard-preview/preview.py 6a8757bea6fc619dc914fc9fcb9267b554b23198 0577bd8de445645f436b07bec0ca39b21c060197 1d35003e6b1216eee2373596ebcc753269d684e1 7ba2351b2420fde438a15052daae5425753a1495
+RC=0
+
+```text
+declared stage-accounting roots (14): .specify/coaching/ .specify/evidence/ .specify/exec-quant/ .specify/feedback/ .specify/housekeeping/ .specify/knowledge/ .specify/migrate/ .specify/renumber/ .specify/retention/ .specify/sanitize/ .specify/session/ .specify/todo/ .specify/tools/ .specify/trigger/
+
+[BOUNDED base..end] range 6a8757bea6..0577bd8de4
+  judged entries: 101
+  per class: spec-directory=53, stage-accounting=46, status-carriers=2
+  out-of-class: 0
+  verdict: GREEN
+
+bounded judgement is a pure function of the two recorded SHAs:
+[BOUNDED base..end (re-execution)] range 6a8757bea6..0577bd8de4
+  judged entries: 101
+  per class: spec-directory=53, stage-accounting=46, status-carriers=2
+  out-of-class: 0
+  verdict: GREEN
+  reproducibility: same verdict
+
+counterfactual — what the REMOVED tail assertion `end..HEAD` would judge
+[REMOVED-TAIL (not judged by the repaired design)] range 1d35003e6b..7ba2351b24
+  judged entries: 95
+  per class: edited-sources=1, generated-copies=1, stage-accounting=39, status-carriers=1
+  out-of-class: 53
+    OUT .specify/features/114-driver-stability-hardening.md
+    OUT .specify/register.md
+    OUT .specify/skills/draw-diagram/SKILL.md
+    OUT .specify/skills/draw-diagram/references/quality-gate.md
+    OUT .specify/skills/draw-diagram/references/semantic-model.md
+    OUT .specify/skills/sdd-loop-driver/references/dispatch-recipes.md
+    OUT .specify/skills/sdd-loop-driver/references/state-awareness.md
+    OUT .specify/skills/sdd-loop-driver/references/watch-model.md
+    OUT .specify/skills/sdd-loop-driver/scripts/stage-runner.sh
+    OUT .specify/specs/114-driver-stability-hardening/checklists/requirements.md
+  verdict: RED
+  the repaired guard asserts nothing about this range.
+```
+
+Readings:
+
+1. **Bounded form is green and self-decidable.** `base..end` (base = clarify close-out `6a8757bea`, end = the line tip standing in for the close-out commit) judges 101 entries, 0 out of class; two independent executions produce the same verdict (判据 1 of `closed-set-claims.md`), because both bounds are named recorded SHAs (要件 1).
+2. **The removed tail is what went red.** The counterfactual range is a real later feature's change set: 95 entries, **53 out of class** — reproducing analyze4's measurement independently. Under the repaired design that range is simply not judged.
+3. **Green after unrelated changes.** See the post-commit addendum below: the same bounded judgement over the same recorded `end` is re-run after later commits land and returns the identical verdict.
+
+## Adjudications recorded this repair
+
+1. **N-01 closed by scope simplification, not by a second pinned SHA.** analyze4 offered two repairs (delete the tail, or bound it with a third recorded SHA). The user adjudicated the first, plus the explicit declaration that later changes are not bound by this gate. The result has one judged interval and no `HEAD` anywhere in the claim.
+2. **In-set classes and invariants untouched.** The six declared classes, the derivation equalities and the per-class structural invariants (copy parity, driver-reference literals, new-test name set, status-carrier cells, spec-directory slice incl. `tasks.md` sigil-only changes, stage-accounting shapes) are exactly as repair5 left them — repair5's readings made them true and this repair does not re-open them.
+3. **The guard's own writes are contained by the range definition.** `tests/contract/test_closure_hard_gate.py` (T005) and the two in-stage transcripts (T022/T023) land before the close-out commit, hence inside `base..end` — no tail is needed to cover them. What remains outside (`end`-rewrite commit, U4 transcript, Wrap-up bookkeeping) is explicitly not claimed.
+4. **N-03 closed as a consequence.** `data-model.md` E-4's false member ("this reading's own transcript … covered by the tail assertion") disappeared together with the tail; the cell now states the transcript is not judged.
+5. **No new mechanism.** N-02 (nothing binds the committed `end` to the flip commit) and the remaining MEDIUM / LOW drift rows are **out of the adjudicated scope** and are left for a later repair round; this repair adds no clause, no test name, no task and no task-order change. The 16-name test set, the 20 clause claims and the T001…T024 topology are unchanged.
+6. **N-04 and N-16 closed in passing** in the registry carriers this repair already had to write (the detail file's `## Latest Review` / `**Last Updated**` and the index row's `Last Updated` cell).
+
+## Addendum — post-commit re-reading (green after a later commit)
+
+Recorded after the artifact commit `b8f155737` landed, to show the bounded verdict does not move when commits land after `end`.
+
+CMD=python3 .specify/.tmp/repair6-guard-preview/preview.py 6a8757bea6fc619dc914fc9fcb9267b554b23198 0577bd8de445645f436b07bec0ca39b21c060197
+RC=0
+
+```text
+[BOUNDED base..end] range 6a8757bea6..0577bd8de4
+  judged entries: 101
+  per class: spec-directory=53, stage-accounting=46, status-carriers=2
+  out-of-class: 0
+  verdict: GREEN
+  reproducibility: same verdict
+```
+
+Identical to the pre-commit reading (101 entries, 0 out of class, GREEN) although `HEAD` has moved from `0577bd8de` to `b8f155737`. This is the property the removed tail lacked: with `end` recorded, the verdict is a function of two SHAs and cannot be turned red by later work. For completeness, judging up to the new tip is also green (`base..b8f155737`: 102 entries, spec-directory=54, stage-accounting=46, status-carriers=2, 0 out of class) — but that is not what the gate claims.
+
+## Read-only / write proof
+
+- Artifact writes in this repair: `requirements.md`, `contracts/stability-boundary.contract.md`, `contracts/hard-gate-obligations.contract.md`, `data-model.md`, `tasks.md`, `quickstart.md`, `.specify/features/115-closure-hard-gate.md`, `.specify/features.md` (row 115 only), this evidence file.
+- No engine, sentinel, test, fixture or framework-source file was touched; no push. Scratch lives only under `.specify/.tmp/` (gitignored).
