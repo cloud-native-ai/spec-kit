@@ -1,0 +1,53 @@
+# Containment & name-level evidence — Feature 119 (T033)
+
+## 1. Gate evidence set + containment test (one reading)
+
+Command:
+SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/unit/test_pre_analyze_clause_form.py tests/unit/test_pre_analyze_check.py \
+  tests/contract/test_verifier_dispatch_death.py tests/contract/test_driver_stability_process.py tests/contract/test_sdd_loop_driver_watch_iteration.py \
+  tests/contract/test_dispatch_recipes_tdd_segment.py tests/contract/test_sdd_loop_driver_skill.py \
+  tests/unit/test_audit_budget_authorizations.py tests/unit/test_audit_test_budget.py tests/contract/test_loop_state_contract.py \
+  tests/contract/test_checkpoint_recurrence.py tests/integration/test_checkpoint_recurrence_flow.py tests/contract/test_checkpoint_protocol.py \
+  tests/contract/test_driver_gate_batch_containment.py \
+  --names-out .specify/specs/119-driver-gate-batch/final-failed.txt -q
+
+Result tail (rc=1; the one failure is the PRE-EXISTING baseline failure
+tests/contract/test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged,
+present with the same name in baseline-failed.txt; cause: decomposition-model.md §22 title drift at 1d6a6a8e9):
+
+FAILED tests/contract/test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged
+1 failed, 179 passed in 10.08s
+.                                                                        [100%]
+1 passed, 180 deselected in 17.81s
+# failed-name list written: .specify/specs/119-driver-gate-batch/final-failed.txt (1 entries) passes=2
+
+final-failed.txt (1 entry):
+tests/contract/test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged
+
+Name-level comparison: comm -13 baseline-failed.txt final-failed.txt
+(empty — zero NEW failed test names)
+
+## 2. Mirror check
+Command: python3 scripts/python/sync-mirrors.py --check
+Exit: 0. Key lines:
+ok    skills/external/ == .specify/skills/ (440 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+
+## 3. Confirmation-gate scan (reading; pinned equation stays with its guard)
+Command: python3 scripts/python/scan-confirmation-gates.py --summary
+Exit: 0. Output:
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+
+## 4. Containment diff capture
+Command: git diff --name-status 1d6a6a8e9..HEAD > test-evidence/containment-diff.txt
+Rows: 144.
+The drift test (tests/contract/test_driver_gate_batch_containment.py) reads the same
+diff: under the six source roots only the seven declared owner surfaces changed;
+under tests/ only additions plus the declared edit tests/unit/test_pre_analyze_check.py;
+the seven guard suites are byte-identical to 1d6a6a8e9; the added driver text has zero
+scan-confirmation-gates blocking-pattern hits (in-test assertions).
