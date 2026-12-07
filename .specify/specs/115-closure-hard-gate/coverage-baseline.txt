@@ -1,7 +1,7 @@
-# CMD=python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/115-closure-hard-gate --freeze
-# DATE=2026-11-30T13:07Z (analyze repair round; engine never writes, redirected here)
+# CMD=python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/115-closure-hard-gate --freeze  (the engine never writes; redirected into this file)
+# DATE=2026-12-07T12:17Z (implement entry, T003)
 # coverage-baseline: frozen UNCOVERED clause names, codepoint-sorted, one per line; compare with `LC_ALL=C comm -13 <this file> <live uncovered>` — the LC_ALL=C is load-bearing: glibc collation ignores # / and . at the first level, so under a UTF-8 locale these header lines sort AFTER the names, comm reports 'file 1 is not in sorted order' and then echoes all of file 2 as the delta
-# frozen-from: .specify/specs/*/contracts/* excluding 115-closure-hard-gate | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 11aeaf770b9a | files: 367 (parsed 256 + named 111)
+# frozen-from: .specify/specs/*/contracts/* excluding 115-closure-hard-gate | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: d916a57ecb8a | files: 367 (parsed 256 + named 111)
 006-add-qoder-support/contracts/qoder-support.openapi.yaml#get
 006-add-qoder-support/contracts/qoder-support.openapi.yaml#post
 009-claude-code-support/contracts/claude-code-support.openapi.yaml#get

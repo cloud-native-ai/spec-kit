@@ -1,0 +1,532 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_closure_acceptance_check.py tests/contract/test_gate_wiring_081.py tests/contract/test_acceptance_review_composition.py tests/contract/test_sealed_status_domain.py tests/contract/test_acceptance_schema_ownership.py tests/unit/test_loop_state_engine.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [154 items]
+
+.........................................................F.............. [ 46%]
+....F....F..............................F.....F.FFFFF.F................F [ 93%]
+....FF.FF.                                                               [100%]
+=================================== FAILURES ===================================
+_ test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode _
+[gw22] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw22/test_audit_skips_a_row_whose_s0')
+
+    def test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode(tmp_path):
+        """A registry row that claims `Implemented` but names no spec dir is reported, not obeyed.
+    
+        The real registry carries such rows (a feature implemented before the `Spec Path` column
+        existed). Turning one into an input error would end the audit of an entire repository over a
+        fact about a single row; silently skipping it would be the false green C-02 exists to remove.
+        The audit reports the row as not judged, with the reason, and keeps exit 0.
+        """
+        case = tmp_path / "audit-history"
+        shutil.copytree(AUDIT_ROOT, case)
+        registry = case / ".specify" / "features.md"
+        registry.write_text(
+>           registry.read_text(encoding="utf-8").replace(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                ".specify/specs/901-audit-blocked/requirements.md", "-"
+            ),
+            encoding="utf-8",
+        )
+
+tests/contract/test_closure_acceptance_check.py:618: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw22/test_audit_skips_a_row_whose_s0/audit-history/.specify/features.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-agent/pytest-26867/popen-gw22/test_audit_skips_a_row_whose_s0/audit-history/.specify/features.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+_ test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason __
+[gw18] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason():
+        """C-12: the list is readable without re-running the checker.
+    
+        901 is the case's would-become-`Blocked` subject: its claim (`Implemented`) exceeds its
+        evidence under the new rules, so the report carries the claimed status, the computed verdict
+        and **every** reason — the zero-pass refusal and the claim-exceeds-evidence refusal, both —
+        rather than a count or a single representative line.
+        """
+>       proc, payload = _run_audit_json("--repo", str(AUDIT_ROOT))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_closure_acceptance_check.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('--repo', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/tests/fixtures/acceptance-hardening/audit-history')
+proc = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n')
+@py_assert1 = ''
+@py_assert3 = <built-in method strip of str object at 0x7f8b574c3a60>
+
+    def _run_audit_json(*args):
+        proc = _run_audit("--json", *args)
+>       assert proc.stdout.strip(), "no audit payload on stdout:\n%s\n%s" % (proc.stdout, proc.stderr)
+E       AssertionError: no audit payload on stdout:
+E         
+E         closure-acceptance-check: input error: audit registry not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/tests/fixtures/acceptance-hardening/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f8b574c3a60>()
+E        +    where <built-in method strip of str object at 0x7f8b574c3a60> = ''.strip
+E        +      where '' = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').stdout
+
+tests/contract/test_closure_acceptance_check.py:466: AssertionError
+_ test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding _
+[gw19] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding():
+        """C-10: findings do not change the exit code — 0 whenever the inputs parse.
+    
+        902 is the case's unaffected subject: the same `Implemented` claim, but with the evidence the
+        rules demand, so the audit judges it `accept`. An audit that reported every enumerated row, or
+        one that turned a finding into a non-zero exit, would be a verdict engine wearing an audit's
+        name — the mode's exit code reflects input validity only.
+        """
+>       proc, payload = _run_audit_json("--repo", str(AUDIT_ROOT))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_closure_acceptance_check.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('--repo', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/tests/fixtures/acceptance-hardening/audit-history')
+proc = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n')
+@py_assert1 = ''
+@py_assert3 = <built-in method strip of str object at 0x7f1131988a60>
+
+    def _run_audit_json(*args):
+        proc = _run_audit("--json", *args)
+>       assert proc.stdout.strip(), "no audit payload on stdout:\n%s\n%s" % (proc.stdout, proc.stderr)
+E       AssertionError: no audit payload on stdout:
+E         
+E         closure-acceptance-check: input error: audit registry not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/tests/fixtures/acceptance-hardening/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f1131988a60>()
+E        +    where <built-in method strip of str object at 0x7f1131988a60> = ''.strip
+E        +      where '' = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').stdout
+
+tests/contract/test_closure_acceptance_check.py:466: AssertionError
+________ test_trailing_anomaly_line_with_live_process_is_watch_not_done ________
+[gw148] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw148/test_trailing_anomaly_line_wit0')
+
+    def test_trailing_anomaly_line_with_live_process_is_watch_not_done(tmp_path):
+        """FR-004 sentinel rule: an earlier sentinel followed by ANOMALY: is not DONE."""
+        ws = Workspace(tmp_path)
+        ws.write_artifact("tasks.md")
+        ws.write_spine(started_at=NOW - 100)
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+        ws.write_log(["TASKS-DONE", "ANOMALY: subagent returned malformed tasks"])
+    
+        env = _snap_json(ws)
+    
+        assert env["evidence"]["log"]["sentinel_present"] is False
+        assert env["evidence"]["log"]["anomaly"] is True
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'ANOMALY' == 'RUNNING'
+E         
+E         - RUNNING
+E         + ANOMALY
+
+tests/unit/test_loop_state_engine.py:1445: AssertionError
+_________ test_state_dir_falls_back_to_home_when_runtime_env_is_absent _________
+[gw100] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw100/test_state_dir_falls_back_to_h0')
+
+    def test_state_dir_falls_back_to_home_when_runtime_env_is_absent(tmp_path):
+        """R-02 level 4: with no --state-dir, no Registry and no
+        `SPECIFY_LINE_RUNTIME_DIR`, `$HOME` is the last resort. The fixture points
+        HOME at a temp dir, so the real home is neither read nor written."""
+        ws = Workspace(tmp_path)  # no registry entry
+        ws.write_spine(state="running")
+        home_pid = ws.home / ("pid-%s-%s" % (ws.line, ws.stage))
+        home_pid.write_text(
+            "pid=%d start=424242 at=%d line=%s stage=%s event=pid\n"
+            % (os.getpid(), NOW, ws.line, ws.stage), encoding="utf-8")
+        (ws.home / ("heartbeat-%s-%s.log" % (ws.line, ws.stage))).write_text(
+            "at=%d line=%s stage=%s event=heartbeat\n" % (NOW, ws.line, ws.stage),
+            encoding="utf-8")
+    
+        env = _snap_json(ws, state_dir=False, unset=["SPECIFY_LINE_RUNTIME_DIR"])
+    
+        assert env["paths"]["state_dir"] == str(ws.home)
+        assert env["paths"]["state_dir"] != str(Path.home()), "real home must stay out"
+        assert env["evidence"]["pid"]["status"] == "present"
+        assert env["evidence"]["pid"]["path"] == str(home_pid)
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:431: AssertionError
+_______ test_derived_deadline_overrun_with_live_process_is_timeout_watch _______
+[gw134] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw134/test_derived_deadline_overrun_0')
+
+    def test_derived_deadline_overrun_with_live_process_is_timeout_watch(tmp_path):
+        """FR-004 rule (5) + IA-17: a live TIMEOUT is watched, never killed."""
+        ws = Workspace(tmp_path)
+        ws.write_spine(started_at=NOW - 900, deadline=NOW - 100)
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws)
+    
+>       assert env["loop_state"] == "TIMEOUT"
+E       AssertionError: assert 'DEAD' == 'TIMEOUT'
+E         
+E         - TIMEOUT
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:1086: AssertionError
+_________________ test_sentinel_must_be_the_last_nonempty_line _________________
+[gw112] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw112/test_sentinel_must_be_the_last0')
+
+    def test_sentinel_must_be_the_last_nonempty_line(tmp_path):
+        ws = Workspace(tmp_path)
+        ws.write_spine()
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+        ws.write_log(["TASKS-DONE", "", "still working"])
+    
+        env = _snap_json(ws)
+    
+        assert env["evidence"]["log"]["sentinel_present"] is False
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:632: AssertionError
+__________________ test_missing_registry_continues_evaluation __________________
+[gw101] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw101/test_missing_registry_continue0')
+
+    def test_missing_registry_continues_evaluation(tmp_path):
+        ws = Workspace(tmp_path)
+        ws.write_spine(state="running")
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws)
+    
+        assert env["registry"]["status"] == "missing"
+        assert env["registry"]["stage"] is None
+        assert env["spine"]["status"] == "present"
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:445: AssertionError
+____________ test_unwatched_detector_positive_expired_and_negative _____________
+[gw135] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw135/test_unwatched_detector_positi0')
+
+    def test_unwatched_detector_positive_expired_and_negative(tmp_path):
+        """C-40: watchbeat missing/expired reports unwatched; fresh or sentinel does not."""
+        # Test-local isolation fix (T027 triage, 2026-10-22): the fresh/expired boundary
+        # cases anchor to call time instead of module-import NOW. NOW binds at
+        # collection; in a full suite the unit tier runs >300 s later, so an at=NOW
+        # marker already sits past its own 300 s window and the "fresh" branch becomes
+        # unreachable. Assertions and branch coverage are unchanged.
+        now = int(time.time())
+        ws = Workspace(tmp_path)
+        ws.write_spine(started_at=now - 100)
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws)
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:1114: AssertionError
+_________________ test_state_dir_falls_back_to_runtime_dir_env _________________
+[gw99] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw99/test_state_dir_falls_back_to_r0')
+
+    def test_state_dir_falls_back_to_runtime_dir_env(tmp_path):
+        """R-02 level 3: with no --state-dir and no Registry `status_path`, the
+        `SPECIFY_LINE_RUNTIME_DIR` convention the runner writes to is used, so the
+        four-piece evidence is still found instead of leaving `state_dir` null."""
+        ws = Workspace(tmp_path)  # no registry entry -> level 2 cannot fire
+        ws.write_spine(state="running")
+        pid = ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws, state_dir=False)  # --spine stays explicit
+    
+        assert env["registry"]["status"] == "missing"
+        assert env["paths"]["state_dir"] == str(ws.state_dir)
+        assert env["evidence"]["pid"]["status"] == "present"
+        assert env["evidence"]["pid"]["path"] == str(pid)
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:408: AssertionError
+__________________________ test_audit_writes_nothing ___________________________
+[gw17] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw17/test_audit_writes_nothing0')
+
+    def test_audit_writes_nothing(tmp_path):
+        """C-11, under the contract's own test name: the audit reports and writes nothing.
+    
+        Two subjects, because neither alone proves the whole claim. The **fixture copy** under
+        `tmp_path` is a tree an implementation actually could modify — a recursive content hash before
+        and after the run fails the moment the audit caches, locks, or rewrites anything under the
+        root it reads. The **`git status --porcelain`** pair is C-11's named verification, observed
+        over the repository this test runs in: it is attributed to the tree it actually observes (the
+        checkout), which is why the copy lives outside it — the fixture and the status read never
+        share a root, so neither assertion silently stands in for the other.
+        """
+        case = tmp_path / "audit-history"
+        shutil.copytree(AUDIT_ROOT, case)
+        before_hash = _tree_hash(case)
+        before_status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=str(ROOT), capture_output=True, text=True
+        ).stdout
+    
+        proc = _run_audit("--repo", str(case))
+    
+        after_hash = _tree_hash(case)
+        after_status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=str(ROOT), capture_output=True, text=True
+        ).stdout
+    
+>       assert proc.returncode == 0, proc.stdout + proc.stderr
+E       AssertionError: closure-acceptance-check: input error: audit registry not found: /tmp/pytest-of-agent/pytest-26867/popen-gw17/test_audit_writes_nothing0/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').returncode
+
+tests/contract/test_closure_acceptance_check.py:511: AssertionError
+____________________ test_dead_no_exit_record_is_never_done ____________________
+[gw136] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw136/test_dead_no_exit_record_is_ne0')
+
+    def test_dead_no_exit_record_is_never_done(tmp_path):
+        """C-41: dead pid without an exit record is never DONE; live adds no stop."""
+        ws = Workspace(tmp_path)
+        ws.write_artifact("tasks.md")
+        ws.write_spine(started_at=NOW - 100)
+        ws.write_pid(pid=_dead_pid())
+    
+        env = _snap_json(ws)
+        assert env["loop_state"] == "DEAD"
+        assert _find(env, "dead-no-exit-record")
+        assert env["recovery_action"] != "verify"
+    
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+        env = _snap_json(ws)
+>       assert _find(env, "dead-no-exit-record") == [], (
+            "a live process must not be reported as dead-no-exit-record"
+        )
+E       AssertionError: a live process must not be reported as dead-no-exit-record
+E       assert [{'detail': '...exit-record'}] == []
+E         
+E         Left contains one more item: {'detail': 'pid record exists, the process is gone and no exit record was written', 'detector': '065a', 'evidence': [{...ead_no_exit_record_is_ne0/state/demo-line/status-demo-line-tasks', 'signal': 'status'}], 'form': 'dead-no-exit-record'}
+E         Use -v to get more diff
+
+tests/unit/test_loop_state_engine.py:1146: AssertionError
+___________________ test_derived_dead_no_signal_and_running ____________________
+[gw133] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw133/test_derived_dead_no_signal_an0')
+
+    def test_derived_dead_no_signal_and_running(tmp_path):
+        """FR-004 rules (4), (6), (7)."""
+        ws = Workspace(tmp_path)
+        ws.write_spine(started_at=NOW - 100)
+        ws.write_pid(pid=_dead_pid())
+    
+        env = _snap_json(ws)
+        assert env["loop_state"] == "DEAD"
+        assert env["loop_state_reason"] == "dead-no-exit-record"
+        assert env["recovery_action"] == "retry"
+    
+        (ws.state_dir / ("pid-%s-%s" % (ws.line, ws.stage))).unlink()
+        env = _snap_json(ws)
+        assert env["loop_state"] == "NO_SIGNAL"
+        assert env["loop_state_reason"] == "no-signal"
+    
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+        env = _snap_json(ws)
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:1073: AssertionError
+________________ test_a_passing_line_merges_and_records_merged _________________
+[gw42] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw42/test_a_passing_line_merges_and0')
+
+    def test_a_passing_line_merges_and_records_merged(tmp_path):
+        """The positive side of the same gate: a passing feature merges and is recorded merged.
+    
+        Without this leg the negative leg could pass for the wrong reason — a pipeline that cannot
+        merge at all also refuses. Here the gate passes, the merge lands on trunk, and the record
+        carries `merged` with the real commit.
+        """
+        repo, wt = _make_line_repo(tmp_path, "pos", "081-pos",
+                                   spec_cell=".specify/specs/081-pos/requirements.md", fixture="positive")
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        line_id = _register_line(reg, repo, wt, "081-pos")
+        proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+    
+>       assert proc.returncode == 0, "a passing feature must merge:\n%s%s" % (proc.stdout, proc.stderr)
+E       AssertionError: a passing feature must merge:
+E         {"archive_calls": 0, "failed": 1, "mirror_calls": 0, "ok": false, "results": [{"archive_calls": 0, "detail": "feature registry not found: /tmp/pytest-of-agent/pytest-26867/popen-gw42/test_a_passing_line_merges_and0/wt-pos/.specify/features.md", "line_id": "line081-20261207T121736Z-bed6", "reason": "closure-input-error", "status": "failed"}], "trunk": "main"}
+E         
+E       assert 3 == 0
+E        +  where 3 = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor..."line081-20261207T121736Z-bed6", "reason": "closure-input-error", "status": "failed"}], "trunk": "main"}\n', stderr='').returncode
+
+tests/contract/test_gate_wiring_081.py:675: AssertionError
+_________________ test_a_block_lands_blocked_after_the_record __________________
+[gw40] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw40/test_a_block_lands_blocked_aft0')
+
+    def test_a_block_lands_blocked_after_the_record(tmp_path):
+        """GW-03's verdict, on a real line: the failed result is recorded, then the line lands blocked.
+    
+        GATE-5 reads this leg: the gate is the default (no `--gate-cmd` given), the fixture blocks,
+        the line carries `integration_result.status=failed` with the `closure-blocked` reason, its
+        state is `blocked` — and no `--result merged` follows, because a `blocked` line is
+        structurally out of the integration queue (A6 item 5).
+        """
+        repo, wt = _make_line_repo(tmp_path, "neg", "081-neg",
+                                   spec_cell=".specify/specs/081-neg/requirements.md", fixture="negative")
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        line_id = _register_line(reg, repo, wt, "081-neg")
+        proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+    
+        assert proc.returncode != 0, "a blocked feature must refuse the merge:\n%s" % proc.stdout
+        row = _result_for(summary, line_id)
+>       assert row["status"] == "failed" and row["reason"] == "closure-blocked", (
+            "the block must be recorded with the closure reason, not the override's `quality-gate`: "
+            "%r" % (row,)
+        )
+E       AssertionError: the block must be recorded with the closure reason, not the override's `quality-gate`: {'archive_calls': 0, 'detail': 'feature registry not found: /tmp/pytest-of-agent/pytest-26867/popen-gw40/test_a_block_lands_blocked_aft0/wt-neg/.specify/features.md', 'line_id': 'line081-20261207T121736Z-1ab5', 'reason': 'closure-input-error', 'status': 'failed'}
+E       assert ('failed' == 'failed'
+E         
+E           failed and 'closure-input-error' == 'closure-blocked'
+E         
+E         - closure-blocked
+E         + closure-input-error)
+
+tests/contract/test_gate_wiring_081.py:608: AssertionError
+__ test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir __
+[gw43] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26867/popen-gw43/test_the_resolution_input_erro0')
+
+    def test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir(tmp_path):
+        """The four GW-03 shapes are input errors (exit-2 class), each naming its subject.
+    
+        Per shape, the whole pipeline runs on its own worktree: the resolution refuses, the reason is
+        `closure-input-error`, the line keeps its `completed` state and no merge follows. The branches
+        below are the shapes the live registry actually exposes (most lines carry a branch with no
+        three-digit prefix), which is why a silent skip would have made the gate a no-op for most of
+        the fleet.
+        """
+        shapes = [
+            # (name, branch, features rows, expected subject fragment)
+            ("branchless", "feature-no-id", [("081", ".specify/specs/081/requirements.md")], "branch"),
+            ("no-row", "081-norow", [("999", ".specify/specs/999/requirements.md")], "081"),
+            ("dash-cell", "081-dash", [("081", "-")], "Spec Path"),
+            ("missing-dir", "081-missing", [("081", ".specify/specs/999-absent/requirements.md")],
+             "999-absent"),
+        ]
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        for name, branch, rows, subject in shapes:
+            repo, wt = _make_line_repo(tmp_path, name, branch,
+                                       spec_cell=".specify/specs/unused/requirements.md",
+                                       fixture=None, features_rows=rows)
+            line_id = _register_line(reg, repo, wt, branch)
+            proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+            assert proc.returncode != 0, "%s: an unresolvable spec dir must refuse the merge" % name
+            row = _result_for(summary, line_id)
+            assert row["reason"] == "closure-input-error", (
+                "%s: the shape is an input error, not a block and not a `quality-gate`: %r"
+                % (name, row)
+            )
+>           assert subject in row.get("detail", ""), (
+                "%s: the refusal must name its subject %r; got %r" % (name, subject, row.get("detail"))
+            )
+E           AssertionError: no-row: the refusal must name its subject '081'; got 'feature registry not found: /tmp/pytest-of-agent/pytest-26867/popen-gw43/test_the_resolution_input_erro0/wt-no-row/.specify/features.md'
+E           assert '081' in 'feature registry not found: /tmp/pytest-of-agent/pytest-26867/popen-gw43/test_the_resolution_input_erro0/wt-no-row/.specify/features.md'
+E            +  where 'feature registry not found: /tmp/pytest-of-agent/pytest-26867/popen-gw43/test_the_resolution_input_erro0/wt-no-row/.specify/features.md' = <built-in method get of dict object at 0x7f362b632840>('detail', '')
+E            +    where <built-in method get of dict object at 0x7f362b632840> = {'archive_calls': 0, 'detail': 'feature registry not found: /tmp/pytest-of-agent/pytest-26867/popen-gw43/test_the_reso...rro0/wt-no-row/.specify/features.md', 'line_id': 'line081-20261207T121736Z-f671', 'reason': 'closure-input-error', ...}.get
+
+tests/contract/test_gate_wiring_081.py:715: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding
+FAILED tests/unit/test_loop_state_engine.py::test_trailing_anomaly_line_with_live_process_is_watch_not_done
+FAILED tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_home_when_runtime_env_is_absent
+FAILED tests/unit/test_loop_state_engine.py::test_derived_deadline_overrun_with_live_process_is_timeout_watch
+FAILED tests/unit/test_loop_state_engine.py::test_sentinel_must_be_the_last_nonempty_line
+FAILED tests/unit/test_loop_state_engine.py::test_missing_registry_continues_evaluation
+FAILED tests/unit/test_loop_state_engine.py::test_unwatched_detector_positive_expired_and_negative
+FAILED tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_runtime_dir_env
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_writes_nothing
+FAILED tests/unit/test_loop_state_engine.py::test_dead_no_exit_record_is_never_done
+FAILED tests/unit/test_loop_state_engine.py::test_derived_dead_no_signal_and_running
+FAILED tests/contract/test_gate_wiring_081.py::test_a_passing_line_merges_and_records_merged
+FAILED tests/contract/test_gate_wiring_081.py::test_a_block_lands_blocked_after_the_record
+FAILED tests/contract/test_gate_wiring_081.py::test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir
+======================== 16 failed, 138 passed in 7.12s ========================
+# failed-name list written: .specify/specs/115-closure-hard-gate/test-evidence/suite-baseline-names.txt (16 entries) passes=1
