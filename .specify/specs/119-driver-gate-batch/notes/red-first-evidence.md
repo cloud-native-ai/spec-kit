@@ -55,3 +55,22 @@ FAILED tests/contract/test_verifier_dispatch_death.py::test_no_signal_sending_ca
 The 2 green rows are the containment scanner's negative control (the scanner can go
 red on synthetic signal-sending samples) and the four-existing-conditions verbatim row
 (untouched text) — the expected red leaves them green.
+
+## US3 — `tests/contract/test_dispatch_recipes_tdd_segment.py` (T017, red at 2026-12-07, before T018)
+
+Command:
+`SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_dispatch_recipes_tdd_segment.py -q`
+
+Result: **3 failed, 4 passed** (exit 1). Failed (red) rows — the rule does not exist yet
+(`the segment rule must be exactly one bullet in the section, found 0`):
+
+```text
+FAILED tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_puts_the_package_boundary_between_test_writing_and_implementation
+FAILED tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_marker_appears_once_across_the_driver_references
+FAILED tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order
+```
+
+The 4 green rows are the pre-change readings the suite pins as unchanged (stage
+constant + package-boundary literals in the section; the stricter decomposition bound
+still in `wp-gate.py` and absent from the section; zero `scripts/`+`agents/` diff since
+`1d6a6a8e9`; source/mirror byte parity) — the expected red for an additive document rule.
