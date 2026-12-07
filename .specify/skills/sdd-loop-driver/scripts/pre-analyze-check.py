@@ -227,6 +227,31 @@ def declared_check(key):
     return key
 
 
+#: Per-check severity and strict-exemption policy (C-109), declared once in the roster. A check
+#: whose severity is not declared keeps its call site's literal; a missing strict exemption leaves
+#: the pre-existing `--strict` escalation untouched. An unreadable roster degrades with a label
+#: (FR-012), never silently.
+DECLARED_SEVERITIES = {
+    str(key): str(value)
+    for key, value in (GATE_ROSTER.get("severities") or {}).items()
+} if isinstance(GATE_ROSTER.get("severities"), dict) else {}
+STRICT_EXEMPT = {
+    str(name) for name in (GATE_ROSTER.get("strict_exempt") or ())
+} if isinstance(GATE_ROSTER.get("strict_exempt"), (list, tuple)) else set()
+
+
+def declared_severity(check, fallback):
+    """The roster-declared severity of one check, or the call site's fallback (labelled)."""
+    if check in DECLARED_SEVERITIES:
+        return DECLARED_SEVERITIES[check]
+    note = "%s: severity of check %r is not declared; using the call-site fallback" % (
+        GATE_ROSTER_FACT, check)
+    if note not in _LABELLED:
+        _LABELLED.add(note)
+        sys.stderr.write("pre-analyze-check: %s\n" % note)
+    return fallback
+
+
 # ---------------------------------------------------------------------------
 # Opt-in delegation: the declaration layer's judging engine
 # (`C-040`, plan D8, decision tension `T-003`)
@@ -563,6 +588,113 @@ def check_paths(files, findings, spec_dir, repo):
                     continue
                 add(findings, declared_check("missing-path"), "advisory", rel, number,
                     "path does not exist under the repo: %s" % token)
+
+
+# --- Gate ① `clause-form` (Feature 119, C-101…C-108) ------------------------------------------
+# One advisory per `md-none` / zero-extractable-clause contract, scanned only at the `plan` and
+# `tasks` stages. The form judgement is `clause_extract.form_of()` — the one implementation
+# (A-02); the local marker probe below is a *gap probe* only: it locates the deterministic
+# waiver line and the legacy namespace prefix, never a second form reading.
+
+CLAUSE_EXTRACT_REL = os.path.join("scripts", "python", "clause_extract.py")
+#: The call site's key; the rendering and the severity/strict policy come from the roster.
+CHECK_CLAUSE_FORM = "clause-form"
+CLAUSE_FORM_SCAN_STAGES = ("plan", "tasks")
+
+
+def clause_extract_entry():
+    """The clause-form implementation belonging to *this* copy of the gate.
+
+    Same three-copy walk as `declaration_entry()`: the framework source, this repository's
+    mirror and a client project's `.specify/` copy each resolve to their own layer. Read-only;
+    `None` when no copy carries the module (the caller labels the degraded read).
+    """
+    here = os.path.dirname(os.path.realpath(__file__))
+    while here:
+        candidate = os.path.join(here, CLAUSE_EXTRACT_REL)
+        if os.path.isfile(candidate):
+            directory = os.path.dirname(candidate)
+            if directory not in sys.path:
+                sys.path.insert(0, directory)
+            import clause_extract
+            return clause_extract
+        parent = os.path.dirname(here)
+        if parent == here:
+            return None
+        here = parent
+    return None
+
+
+CLAUSE_EXTRACT = clause_extract_entry()
+
+#: Definition-marker probe (canonical + legacy prefixes) for the waiver line, and the legacy
+#: non-`C-` namespace probe for the read-gap message (C-107). Neither judges a form.
+CLAUSE_DEF_LINE = re.compile(r"^\s*(?:[-*+]\s+)?\*\*(?:[A-Z]{2,4}-\d{2}|C-\d+(?:\.\d+)*)\b")
+CLAUSE_HEADING_LINE = re.compile(r"^#{1,6}\s+(?:[A-Z]{2,4}-\d{2}|C-\d+(?:\.\d+)*)\b")
+CLAUSE_TABLE_LINE = re.compile(r"^\s*\|\s*\*\*(?:[A-Z]{2,4}-\d{2}|C-\d+(?:\.\d+)*)\*\*\s*\|")
+LEGACY_DEF = re.compile(r"^\s*(?:[-*+]\s+)?\*\*([A-Z]{2,4})-\d{2}\b")
+LEGACY_HEADING = re.compile(r"^#{1,6}\s+([A-Z]{2,4})-\d{2}\b")
+LEGACY_TABLE = re.compile(r"^\s*\|\s*\*\*([A-Z]{2,4})-\d{2}\*\*\s*\|")
+
+
+def contract_probe(path):
+    """`(first definition line or 1, first legacy namespace prefix or "")` for one contract."""
+    first_line = None
+    legacy_prefix = ""
+    for number, line in enumerate(read_file(path).splitlines(), 1):
+        if first_line is None and (CLAUSE_DEF_LINE.match(line)
+                                   or CLAUSE_HEADING_LINE.match(line)
+                                   or CLAUSE_TABLE_LINE.match(line)):
+            first_line = number
+        if not legacy_prefix:
+            match = (LEGACY_DEF.match(line) or LEGACY_HEADING.match(line)
+                     or LEGACY_TABLE.match(line))
+            if match and match.group(1) not in NON_CLAUSE_PREFIXES:
+                legacy_prefix = match.group(1)
+    return first_line or 1, legacy_prefix
+
+
+def check_contract_clause_form(spec_dir, stage, findings):
+    """Emit one `clause-form` advisory per deficient contract (C-101, C-102, C-107, C-108).
+
+    Applicability is positional: `contracts/` is scanned only when the stage is `plan` or
+    `tasks`; a missing or empty directory yields nothing. An unreadable contract keeps the
+    gate's input-error semantics (exit 2, C-103) — it is never downgraded to an advisory.
+    """
+    if stage not in CLAUSE_FORM_SCAN_STAGES:
+        return
+    contracts_dir = os.path.join(spec_dir, "contracts")
+    if not os.path.isdir(contracts_dir):
+        return
+    if CLAUSE_EXTRACT is None:
+        label_absent(CLAUSE_EXTRACT_REL)
+        return
+    owner = "skills/external/sdd-loop-driver/references/efficiency-model.md § 6.6"
+    for name in sorted(os.listdir(contracts_dir)):
+        path = os.path.join(contracts_dir, name)
+        if not os.path.isfile(path):
+            continue
+        rel = "contracts/" + name
+        try:
+            form = CLAUSE_EXTRACT.form_of(path)
+            clause_count = len(CLAUSE_EXTRACT.extract_clauses(path))
+        except OSError as exc:
+            raise InputError("cannot read contract %s: %s" % (rel, exc))
+        if form != "md-none" and clause_count:
+            continue
+        line, legacy_prefix = contract_probe(path)
+        if form == "md-none" and not clause_count and legacy_prefix:
+            message = (
+                "%s reads form=md-none with %d extractable clauses while carrying legacy "
+                "namespace %s clause definitions — a namespace read gap, not a form gap; "
+                "migration owner .specify/register.md REC-080-03; escalation conditions are "
+                "owned by %s" % (rel, clause_count, legacy_prefix, owner))
+        else:
+            message = (
+                "%s reads form=%s with %d extractable clauses; escalation conditions are "
+                "owned by %s" % (rel, form, clause_count, owner))
+        add(findings, declared_check(CHECK_CLAUSE_FORM),
+            declared_severity(CHECK_CLAUSE_FORM, "advisory"), rel, line, message)
 
 
 def line_cells(line):
@@ -1282,6 +1414,8 @@ def run(args):
     check_blocked_by(spec_dir, tasks, findings)
     check_counts(files, fr, sc, tasks, findings, spec_dir)
     check_paths(files, findings, spec_dir, repo)
+    # Gate ① (Feature 119): stage-positional, additive; changes no existing finding.
+    check_contract_clause_form(spec_dir, args.stage, findings)
 
     # The ownership checks read `plan.md` and `tasks.md` as *stage inputs*, not as formal files:
     # `verification.md` and the dependency artifacts are read directly and never join the
@@ -1313,7 +1447,8 @@ def run(args):
     blocking = [f for f in findings
                 if not f.get("waived")
                 and (f["severity"] == "error"
-                     or (args.strict and f["severity"] == "advisory"))]
+                     or (args.strict and f["severity"] == "advisory"
+                         and f["check"] not in STRICT_EXEMPT))]
     errors = sum(1 for f in blocking if f["severity"] == "error")
     advisories = sum(1 for f in findings
                      if f["severity"] == "advisory" and not f.get("waived"))

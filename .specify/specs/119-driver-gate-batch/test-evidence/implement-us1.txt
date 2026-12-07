@@ -1,0 +1,11 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_pre_analyze_clause_form.py tests/unit/test_pre_analyze_check.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+...............................                                          [100%]
+31 passed in 6.54s
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=2 waived=0
+decision= pass
+clause-form advisory contracts/legacy-namespace.contract.md 3 | contracts/legacy-namespace.contract.md reads form=md-none with 0 extractable clauses while carrying legacy namespace AB clause definitions — a namespace read gap, not a form gap; migration owner .specify/register.md REC-080-03; escalation conditions are owned by skills/external/sdd-loop-driver/references/efficiency-model.md § 6.6
+clause-form advisory contracts/md-none.contract.md 1 | contracts/md-none.contract.md reads form=md-none with 0 extractable clauses; escalation conditions are owned by skills/external/sdd-loop-driver/references/efficiency-model.md § 6.6
