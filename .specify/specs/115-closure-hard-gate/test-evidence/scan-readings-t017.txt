@@ -1,0 +1,29 @@
+# test runner: /usr/local/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_closure_hard_gate.py::test_pointer_lines_reach_owner_anchor tests/contract/test_closure_hard_gate.py::test_fixed_name_site_census tests/contract/test_closure_hard_gate.py::test_payload_fixed_name_at_declared_sites tests/contract/test_closure_hard_gate.py::test_single_definition_scan -s
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 4 items
+
+tests/contract/test_closure_hard_gate.py pointer lines carrying the owner anchor in templates/commands/implement.md: 1 hit(s) in 1 file(s)
+  templates/commands/implement.md: 1
+pointer lines carrying the owner anchor in skills/internal/implement-feature/SKILL.md: 1 hit(s) in 1 file(s)
+  skills/internal/implement-feature/SKILL.md: 1
+.fixed payload file name census (shared/, skills/, templates/): 2 hit(s) in 2 file(s)
+  shared/workflow/acceptance-hardening.md: 1
+  skills/external/sdd-loop-driver/references/stage-prompts.md: 1
+.fixed payload file name in the framework-source scan domain: 2 hit(s) in 2 file(s)
+  shared/workflow/acceptance-hardening.md: 1
+  skills/external/sdd-loop-driver/references/stage-prompts.md: 1
+occurrences inside the owner subsection: 1
+occurrences inside the driver U4 paragraph: 1
+.owner subsection heading lines in the scan domain: 1 hit(s) in 1 file(s)
+  shared/workflow/acceptance-hardening.md: 1
+second-definition probe (the owner's four-condition block): 1 hit(s) in 1 file(s)
+  shared/workflow/acceptance-hardening.md: 1
+.
+
+============================== 4 passed in 0.19s ===============================

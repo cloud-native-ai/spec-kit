@@ -50,3 +50,44 @@ EXIT=0
 
 Reading: exactly one pair changed (the driver reference and its `.specify/` mirror). No NEW drift
 against the recorded baseline.
+
+## T016 — per-tool command copies + implement-feature SKILL mirror (Mirror Obligations rows 3–4) — 2026-12-07T12:36Z
+
+```text
+CMD=python3 scripts/python/regen-command-copies.py
+Fixed drift:
+  .github/prompts/speckit.implement.prompt.md
+  .claude/commands/speckit.implement.md
+  .opencode/command/speckit.implement.md
+  .qoder/commands/speckit.implement.md
+EXIT=0
+```
+
+```text
+CMD=python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+EXIT=0
+```
+
+Pointer line present in each generated copy (`grep -c 'The record-based hard gate at implement close-out'`):
+
+```text
+.claude/commands/speckit.implement.md: 1
+.github/prompts/speckit.implement.prompt.md: 1
+.qoder/commands/speckit.implement.md: 1
+.opencode/command/speckit.implement.md: 1
+```
+
+```text
+CMD=python3 scripts/python/sync-mirrors.py
+DIFF .specify/skills/internal/implement-feature/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+EXIT=0
+
+CMD=cmp skills/internal/implement-feature/SKILL.md .specify/skills/internal/implement-feature/SKILL.md
+CMP-IDENTICAL
+EXIT=0
+```
+
+Reading: four per-tool copies regenerated in place and `--check` clean; one SKILL mirror pair
+synced and byte-identical. No NEW drift against the recorded baseline.

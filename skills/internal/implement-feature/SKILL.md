@@ -338,6 +338,8 @@ honest `partial`).
   `Implemented`; on `accept`, continue with the gate below. Exit `2` is an input defect in the
   artifacts: repair it and re-run, and never read it as `accept`.
 
+- **Owner of the record-based close-out gate**: the obligation that binds this step's transition is owned by `shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out — this step reaches it by pointer and restates none of it.
+
 
 > Gate probe: gate-implement-evidence-binding — after populating the evidence
 > records, run the binding check per the template's declared rules: every sample

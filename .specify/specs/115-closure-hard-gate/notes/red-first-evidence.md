@@ -129,3 +129,66 @@ EXIT=0
 
 Zero failed names — the additive owner subsection and the additive U4 paragraph disturb no existing
 guard.
+
+### T017 — pointer, fixed-name census and single-definition guards turn green (C-109, C-110, C-203) — 2026-12-07T12:38Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_pointer_lines_reach_owner_anchor tests/contract/test_closure_hard_gate.py::test_fixed_name_site_census tests/contract/test_closure_hard_gate.py::test_payload_fixed_name_at_declared_sites tests/contract/test_closure_hard_gate.py::test_single_definition_scan
+DATE=2026-12-07T12:38Z
+============================== 4 passed in 6.25s ===============================
+EXIT=0
+```
+
+Hit paths and counts, captured with `--serial … -s` (full transcript
+`test-evidence/scan-readings-t017.txt`):
+
+```text
+pointer lines carrying the owner anchor in templates/commands/implement.md: 1 hit(s) in 1 file(s)
+  templates/commands/implement.md: 1
+pointer lines carrying the owner anchor in skills/internal/implement-feature/SKILL.md: 1 hit(s) in 1 file(s)
+  skills/internal/implement-feature/SKILL.md: 1
+fixed payload file name census (shared/, skills/, templates/): 2 hit(s) in 2 file(s)
+  shared/workflow/acceptance-hardening.md: 1
+  skills/external/sdd-loop-driver/references/stage-prompts.md: 1
+occurrences inside the owner subsection: 1
+occurrences inside the driver U4 paragraph: 1
+owner subsection heading lines in the scan domain: 1 hit(s) in 1 file(s)
+  shared/workflow/acceptance-hardening.md: 1
+second-definition probe (the owner's four-condition block): 1 hit(s) in 1 file(s)
+  shared/workflow/acceptance-hardening.md: 1
+```
+
+The fixed-name census moved from the recorded baseline of **0** to exactly **2**, at the two
+declared sites and nowhere else. Green points claimed by this row: C-109, C-110, C-203.
+
+One in-passing module correction, disclosed: the pointer line's forbidden-token list carried the
+bare words `accept` / `block`, and `accept` is a substring of the owner path itself
+(`acceptance-hardening.md`) — the check forbade the very path a pointer must carry. The two value
+tokens are now pinned in their backticked spelling (`` `accept` `` / `` `block` ``); the other
+forbidden tokens (fixed file name, condition table, reason set, threshold, exit-code value) are
+unchanged.
+
+### T018 — the zero-change guards (C-111) — 2026-12-07T12:39Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_engine_and_sentinel_byte_identity tests/contract/test_closure_hard_gate.py::test_owner_four_conditions_and_transitions_untouched tests/contract/test_closure_hard_gate.py::test_zero_change_boundary_names
+DATE=2026-12-07T12:39Z
+========================= 1 failed, 2 passed in 6.26s =========================
+EXIT=1
+```
+
+- `test_engine_and_sentinel_byte_identity` — **green**: both C-201 SHA-256 pins hold.
+- `test_owner_four_conditions_and_transitions_untouched` — **green**: the four conditions and the
+  four `Blocked` transitions are byte-identical to their pinned text after the owner edit.
+- `test_zero_change_boundary_names` — **red**, cause: `verification.md must carry both recorded
+  bounds — HARD_GATE_BASE_SHA=<40-hex> and HARD_GATE_END_SHA=<40-hex>`. This is the guard's
+  declared loud failure for an absent bound, not a boundary violation.
+
+**Ordering transient, attributed** (owner: `skills/internal/implement-feature/SKILL.md` §
+Commit discipline › Legitimate-transient exception): `test_zero_change_boundary_names` judges the
+recorded range `base..end`, and both SHA rows are deliverables of T020 (base) and T021 (end). The
+guard cannot be green at T018 under any ordering that keeps the tasks file's own phase sequence —
+T005 already declares "`verification.md` SHA rows absent" as one of the four red causes of the red
+leg. The C-111 boundary reading therefore lands green in the full-module run of T023; this row
+records the two guards that are green at T018 and the transient of the third, and no claim of a
+green C-111 is made here.

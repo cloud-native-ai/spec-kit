@@ -123,6 +123,9 @@ ZERO_CHANGE_SURFACES = (
 )
 
 #: A pointer line carries the path and the section anchor, and nothing else (C-109 / C-110).
+#: The value tokens are pinned in their backticked spelling: the bare word `accept` is a substring
+#: of the owner path itself (`acceptance-hardening.md`), so a bare-word check would forbid the very
+#: path the pointer must carry.
 POINTER_FORBIDDEN = (
     FIXED_NAME,
     "四条件",
@@ -133,8 +136,8 @@ POINTER_FORBIDDEN = (
     "threshold",
     "退出码",
     "exit code",
-    "accept",
-    "block",
+    "`accept`",
+    "`block`",
 )
 
 
