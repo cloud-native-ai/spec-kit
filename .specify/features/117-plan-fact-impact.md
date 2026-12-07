@@ -3,9 +3,9 @@
 **Feature ID**: 117
 **Name**: Plan Fact Impact Sweep & Expected Artifact Set（计划期事实影响清扫与预期制品集）
 **Description**: plan 期把本特性会改动的既有事实（token/字面量、计数/数字、措辞/短语）在测试树中强制清扫，逐条点名受影响的 pinned 测试与预期 re-pin 行（100 REC-T1）；同时在 plan 检查点定稿预期制品集（090/099 REC-T1），tasks 消费两项结果，feature detail 只投影指针。稳定优先：模板与技能文本加法，不改既有 plan 门判据、扫描器模式或任务行格式。
-**Status**: Planned
+**Status**: Implemented
 **Created**: 2026-11-30
-**Last Updated**: 2026-11-30
+**Last Updated**: 2026-12-07
 
 ## Overview
 
@@ -25,6 +25,8 @@ Binding (recorded in `requirements.md` § Clarifications › Session 2026-11-30�
 
 - **2026-11-30 — tasks (Tasks stage)**: `tasks.md` landed — 33 dependency-ordered rows (Setup 3 / Foundational 6 / US1 4 / US2 5 / US3 4 / Polish 11), Tests Mode ON (Principle IV "Test-First & Contract-Driven Implementation" plus the Principle VII template-only gate; structural contract tests, not runtime tests), 43 contract clauses partitioned exactly once and monotonically (T013 12 / T018 14 / T022 7 / T026 5 / T027 2 / T028 1 / T029 2), 12/12 FR and 6/6 SC in the coverage map, and a 38-member Plan-Derived Coverage map (11 standard-spec-stage + 25 feature-delivery + 2 lifecycle-target; the affected-pinned-test source is an explicit zero — the plan's sweep records `affected` = 0). Gates: `validate-tasks.py` PASS (0 error / 0 warning); `pre-analyze-check.py --stage tasks` `decision=pass` (errors=0 / 72 expected advisories: 4 external-namespace QA-10 mentions + 68 not-yet-created paths); `account-clause-coverage.py` `status: ok` (claimed 43, FR 12/12, 785 baseline-internal uncovered) with `coverage-baseline.txt` frozen at `f2f8504c4`. Status remains `Planned` — `Implemented` belongs to `/speckit.implement`. Evidence: `.specify/specs/117-plan-fact-impact/test-evidence/tasks-validator.txt`, `pre-analyze-tasks.txt`, `coverage-baseline.txt`.
 
+- **2026-12-07 — implement (`/speckit.implement`, Planned → Implemented)**: all 33 task rows `[X]` with `deferred_tasks=` empty; the four structural contract modules were authored red before the template/skill text landed (11/11/6/4 failing legs recorded in `notes/red-first-evidence.md`) and turned green (16/19/9/4 passed; 48/48 across the four modules). Deliverables: `## Fact Impact Sweep` and `### Expected Artifact Set` in `templates/plan-template.md`, `## Plan-Derived Coverage` in `templates/tasks-template.md`, `## Planned Delivery` in `templates/feature-details-template.md`, `### Step 4.6` in `skills/internal/create-plan/SKILL.md`; all four mirrors byte-identical. Seeded fixture 3 passed; SC-002 rehearsal applied the declared 3/3 re-pins to a temp copy (3 passed, 0 task rows added, 0 unplanned re-pins); stability readings: scanner total 30 / violations 0 equal before and after, four mirror pairs zero drift, containment holds (41 frozen members, 0 changed paths outside the allowed set, 0 deletions, owner edits pure insertions); `pre-analyze-check.py --stage plan` re-read `decision=pass` (advisories 32 → 6 as the missing deliverable paths now exist); `closure-acceptance-check.py --spec-dir .specify/specs/117-plan-fact-impact` → **verdict: accept** (`final_path: pass=2`, reason none); `verification.md` carries SC-001…SC-006 `pass` with evidence rows and the smoke record. Evidence: `.specify/specs/117-plan-fact-impact/{verification.md, test-evidence/, notes/}`.
+
 ## Key Changes
 
 1. Plan template gains the mandatory [[STR-001]] section: every class of fact the feature changes (token/literal, count/number, wording/phrase at minimum) with its search pattern and the test-tree scope (FR-001).
@@ -34,6 +36,11 @@ Binding (recorded in `requirements.md` § Clarifications › Session 2026-11-30�
 5. The plan declares its complete expected artifact set in [[STR-002]] inside § Project Structure: standard spec-stage members, feature-specific deliveries, every pinned test file whose assertions the sweep classifies `affected`, and the repo's standard lifecycle target — or a reduced set with per-item reasons; the declaration is settled before the plan checkpoint (FR-005, FR-006, FR-007).
 6. The feature-details template gains a mandatory [[STR-004]] projection: pointer lines for the expected set and the sweep result (`no hits` written explicitly), never a copy of members, hits, assertion text or counts (FR-009).
 7. The create-plan skill carries both obligations as mandatory workflow steps and reports their readings at the plan checkpoint; existing plan-stage gate criteria and verdicts are untouched (FR-010, FR-011, FR-012).
+
+## Planned Delivery
+
+- Expected artifact set: `.specify/specs/117-plan-fact-impact/plan.md` § `### Expected Artifact Set` — form `standard`
+- Fact impact sweep: `.specify/specs/117-plan-fact-impact/plan.md` § `## Fact Impact Sweep` — `affected: 0`
 
 ## Implementation Notes
 
@@ -66,6 +73,8 @@ Binding (recorded in `requirements.md` § Clarifications › Session 2026-11-30�
   - ai-harness `.ah/specs/{090,099,100}-*/review.md` — 证据源（只读，非运行时依赖）。
 
 ## Status Tracking
+
+**Current status**: `Implemented` (flipped by `/speckit.implement` 2026-12-07 — the four conjunctive conditions hold: zero open task rows; a `SC-NNN_status=` row per criterion; SC-001/SC-002 (`final`) `pass`; the smoke record `pass` with exit code 0 and a non-empty evidence path; `closure-acceptance-check.py` verdict `accept`).
 
 - **Draft**: 2026-11-30 — requirements + clarify complete; index row and this detail file landed (clarify does not advance the lifecycle).
 - **Planned**: `/speckit.plan` — `plan.md`, `data-model.md`, `contracts/` and `quickstart.md` exist for the bound requirement, and the Constitution Check has no unjustified Fail rows.
