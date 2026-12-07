@@ -15,6 +15,7 @@ the tree it describes, so it cannot name its own commit.
 ## Recorded bounds (C-204)
 
 HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198
+HARD_GATE_END_SHA=bfeac954bfa0ef2b3288cf6726071f66f2822792
 
 The `base` bound is this feature's clarify close-out records commit. The `HARD_GATE_END_SHA` row is
 written by T021 with the last content commit (the pre-flight reading's `end`) and rewritten by the
