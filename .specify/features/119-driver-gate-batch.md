@@ -3,7 +3,7 @@
 **Feature ID**: 119
 **Name**: Driver Gate Batch（驱动门批）
 **Description**: 把五条具名评审建议收敛为 sdd-loop-driver 的门级义务：plan/tasks 的 `clause-form` advisory、TDD 切段规则、验证器派发墙钟/无进展判死（不杀进程）、预算授权序列与检查点复发计数；稳定优先的加法读数与加法记录。
-**Status**: Implemented
+**Status**: Ready for Review
 **Created**: 2026-11-30
 **Last Updated**: 2026-12-07
 
@@ -17,7 +17,16 @@ Stability posture: no change to the stage sequence, sentinel literals, watcher v
 
 ## Latest Review
 
-- None yet — not yet reviewed. Implement closed 2026-12-07: closure-acceptance-check verdict `accept` (final_path 2/2 pass, four completion conditions true); review belongs to `/speckit.review`.
+- 2026-12-07 — `/speckit.review` round 2 over `cc909e99c..be7a4177c`: process segment pass (0 P0 / 10 P1 / 8 P2);
+  artifact segment pass (10/10 expected members, 0 P0 — round 1's A1 P0 on the red-first record's timing and
+  provenance claims is repaired and was re-verified by an independent fresh-context validator; 2 P1 and 5 P2
+  remain open, including round 1's A6 second half); implementation segment pass (I1 repaired by a net-zero
+  revert, I2 repaired by labelling, regression clean over 314 selected files / 5809 passed + 118 failed with
+  zero new failed names against the frozen 226-name baseline, smoke exit 0 `26 passed`); code segment
+  `not-evaluated` (0 blocking, 3 important each answered, 8 suggestion, 1 praise; receipt 92 changed / 10 judged /
+  82 skipped / 0 gap; gate `allow`); Acceptance Reality Check agree (pass 2 · blocked 0 · deferred 0 · partial 0 ·
+  fail 0 · unknown 0 · total 2). Transition conditions (a)–(d) all satisfied; **Implemented → Ready for Review**
+  applied. Round 1's record is archived at `.specify/specs/119-driver-gate-batch/review-20261207T112058Z.md`.
 
 ## Key Changes
 
