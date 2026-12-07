@@ -1,0 +1,12 @@
+# review-stage smoke re-check — 2026-12-07T10:17:54Z at HEAD 6e2a7493a5dd766785c92ef5d898656543fb5e5b
+# command: env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_plan_fact_impact_contract.py tests/fixtures/plan-fact-impact/seeded/tracked/test_feature.py -q
+# --- begin output ---
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_plan_fact_impact_contract.py tests/fixtures/plan-fact-impact/seeded/tracked/test_feature.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+...................                                                      [100%]
+19 passed in 6.25s
+# --- end output ---
+# exit_code=0

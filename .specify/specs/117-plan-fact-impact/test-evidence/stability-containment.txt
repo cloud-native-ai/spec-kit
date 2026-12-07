@@ -1,0 +1,110 @@
+# Stability read C — SC-005 containment (T029)
+
+Captured 2026-12-07 from the worktree at HEAD `41c1211fe`; baseline `3c66a23db274261895ac49a3c4f48037bda2c5e0` (T001 baseline SHA).
+
+## Allowed difference set
+
+The frozen plan `### Expected Artifact Set` members (membership frozen at T001; fingerprint re-derived now and identical) plus this spec directory, `.specify/features.md` and `.specify/features/117-plan-fact-impact.md`:
+
+- membership count: **41** (the plan's own table already includes the two lifecycle-target files, so the union stays 41)
+- membership fingerprint (data-model I-13 serialization: `LC_ALL=C sort`, one repo-relative path per LF-terminated line, sha256 over UTF-8 bytes):
+
+```console
+$ awk '/^### Expected Artifact Set/{f=1;next} f&&/^### /{exit} f&&/^\| `[^`]+` \|/' plan.md | sed -E 's/^\| `([^`]+)` \|.*/\1/' | LC_ALL=C sort | sha256sum
+e899e9883c503e38b5d1742f8856efb5ed0a738aee385f924279e87f282f4467  -
+```
+
+T001 recorded the same digest beside the same sorted 41-line list: **membership unchanged, no E-11 waiver needed**.
+
+## Actual difference path set vs the allowed set
+
+```console
+$ git diff --name-only <baseline>..HEAD | sort -u | wc -l
+27
+$ comm -23 <changed> <allowed>        # changed paths outside the allowed set
+(no output — 0 paths)
+$ git status --porcelain | awk '$1=="??"{print $2}' | awk '$1 !~ /^\.specify\/specs\/117-plan-fact-impact\//'
+(no output — every untracked record path is inside this spec directory)
+```
+
+The 27 changed tracked paths (all allowed):
+
+```text
+M .specify/skills/internal/create-plan/SKILL.md
+M .specify/templates/feature-details-template.md
+M .specify/templates/plan-template.md
+M .specify/templates/tasks-template.md
+M skills/internal/create-plan/SKILL.md
+M templates/feature-details-template.md
+M templates/plan-template.md
+M templates/tasks-template.md
+A tests/contract/test_expected_artifact_set_contract.py
+A tests/contract/test_plan_fact_impact_contract.py
+A tests/contract/test_plan_stage_workflow_contract.py
+A tests/contract/test_planned_delivery_projection_contract.py
+A tests/fixtures/plan-fact-impact/feature-details/no-hits.feature-detail.md
+A tests/fixtures/plan-fact-impact/feature-details/with-hits.feature-detail.md
+A tests/fixtures/plan-fact-impact/fixture_support.py
+A tests/fixtures/plan-fact-impact/lifecycle/plan-no-target.md
+A tests/fixtures/plan-fact-impact/lifecycle/plan-with-target.md
+A tests/fixtures/plan-fact-impact/lifecycle/registry-fixture.md
+A tests/fixtures/plan-fact-impact/lifecycle/tasks-with-registration.tasks.md
+A tests/fixtures/plan-fact-impact/plans/missing-declaration.plan.md
+A tests/fixtures/plan-fact-impact/plans/reduced-set.plan.md
+A tests/fixtures/plan-fact-impact/plans/standard-set.plan.md
+A tests/fixtures/plan-fact-impact/seeded/tracked/feature.py
+A tests/fixtures/plan-fact-impact/seeded/tracked/test_feature.py
+A tests/fixtures/plan-fact-impact/tasks/reduced-set.tasks.md
+A tests/fixtures/plan-fact-impact/tasks/standard-set.tasks.md
+A tests/fixtures/plan-fact-impact/tasks/unclaimed-member.tasks.md
+```
+
+Path presence note: `.specify/specs/117-plan-fact-impact/*` record files are untracked at this reading; they are inside the spec-directory allowance and were enumerated by the `git status` check above. The one pre-existing test side effect (`.specify/specs/081-acceptance-hardening/test-evidence/smoke-081.txt`, rewritten by `tests/integration/test_acceptance_smoke.py` during the single full-suite baseline run) was restored to its baseline bytes before the implementation commits — it is not part of the change set.
+
+## Byte-identity outside the allowed set
+
+Every path in the baseline tree that is absent from the allowed set does not appear in `git diff --name-only <baseline>..HEAD` (0 changed paths outside the set, measured above), so every path present in both trees outside the set is byte-identical by construction: a path whose bytes differ would appear in the changed-path set. No deletion (`D`) entries appear in the name-status output.
+
+## No deletion or rewrite inside the set of gate criteria / scanner patterns / row-format rules
+
+```console
+$ git diff --numstat <baseline>..HEAD -- templates/plan-template.md templates/tasks-template.md \
+    templates/feature-details-template.md skills/internal/create-plan/SKILL.md \
+    .specify/templates/plan-template.md .specify/templates/tasks-template.md \
+    .specify/templates/feature-details-template.md .specify/skills/internal/create-plan/SKILL.md
+9	0	.specify/skills/internal/create-plan/SKILL.md
+9	0	.specify/templates/feature-details-template.md
+47	0	.specify/templates/plan-template.md
+13	0	.specify/templates/tasks-template.md
+9	0	skills/internal/create-plan/SKILL.md
+9	0	templates/feature-details-template.md
+47	0	templates/plan-template.md
+13	0	templates/tasks-template.md
+```
+
+All four owners (and their four mirrors) are **pure insertions, zero deletions** — no gate criterion, scanner pattern, verdict text or task-row-format rule is deleted or rewritten. The scanner source diff is empty (`stability-boundaries.txt`), and the plan-stage gate re-read on the same input is `decision=pass` both before (T001 / `plan-pre-analyze.txt`: errors=0 advisories=32) and after (`post-plan-gate.txt`: errors=0 advisories=6) — the decision is identical; the advisory delta is the disappearance of the missing-deliverable-path advisories, which now resolve because the deliverables exist.
+
+## Post-close re-read
+
+Re-derived after the records commits (the only subsequent commits are confined to `.specify/specs/117-plan-fact-impact/`, inside the allowed set): the changed-path set remains a subset of the allowed set, and the four mirror pairs stay byte-identical. The re-read output is appended below by the wrap-up.
+
+<!-- post-close re-read appended at wrap-up -->
+## Post-close re-read — 2026-12-07T10:14Z at HEAD 94abfd5bb (records commits tracked; the spec-directory allowance applied)
+
+The allowed difference set is the frozen 41 plan members plus the files under this spec directory (the allowance the contract grants wholesale) — every record path added by the records commits is inside it.
+
+```console
+allowed_members=41  allowed_prefix=.specify/specs/117-plan-fact-impact/
+changed_tracked=65
+changed_outside_allowed=0
+changed_paths_outside=
+untracked_outside_spec_dir=0
+deletions_in_diff=0
+owner_deletion_lines=0
+mirror_check_rc=0
+scanner_diff_rc=0
+```
+
+Per-path classification (measured): of the 65 changed tracked paths, 29 lie outside the spec directory and all 29 are members of the frozen 41 (4 template sources + 4 template mirrors + 2 skill copies + 4 contract-test modules + 15 fixture files); the remaining 36 path changes lie under the spec-directory prefix (the 12 in-directory members of the frozen 41 plus the records added by the records commits). `comm -23` over the member set alone reports the 36 in-directory paths, which is why the prefix allowance is applied and reported separately; with the prefix applied the outside count is 0. No deletion appears; the four owners' deletion-line count stays 0; the scanner source diff stays empty; mirrors stay byte-identical.
+
+Post-close verdict: the records commits stay inside the allowed difference set; no drift introduced.

@@ -1,0 +1,20 @@
+# Spec readings — Feature 117 (machine-derived 2026-11-30T09:17Z)
+# commands run from repo root; f=requirements.md
+FR rows: 12
+SC rows: 6
+STR rows: 4
+A rows: 7
+User stories: 3
+Edge cases: 8
+RS rows: 4
+Clarification sessions: 3
+contracts clause markers per file:
+  expected-artifact-set.contract.md: 14
+  fact-impact-sweep.contract.md: 12
+  planned-delivery-projection.contract.md: 7
+  plan-stage-workflow.contract.md: 10
+tasks task rows: 33
+plan EP rows: 8
+data-model entities: 10
+quickstart scenarios: 7
+plan EAS member rows: 38

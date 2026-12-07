@@ -1,0 +1,164 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_planned_delivery_projection_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+...FFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+____ TestProjectionTemplateSection.test_c301_exactly_one_mandatory_section _____
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_planned_delivery_projection_contract.TestProjectionTemplateSection object at 0x7f466a4a27d0>
+
+    def test_c301_exactly_one_mandatory_section(self):
+        text = read(TEMPLATE)
+>       assert h2_headings(text).count(SECTION) == 1, (
+            "C-301: exactly one `## Planned Delivery` section is required"
+        )
+E       AssertionError: C-301: exactly one `## Planned Delivery` section is required
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7f466a5114c0>('## Planned Delivery')
+E        +    where <built-in method count of list object at 0x7f466a5114c0> = ['## Overview', '## Latest Review', '## Key Changes', '## Implementation Notes', '## Future Evolution Suggestions', '## Related Files', ...].count
+E        +      where ['## Overview', '## Latest Review', '## Key Changes', '## Implementation Notes', '## Future Evolution Suggestions', '## Related Files', ...] = h2_headings('<!--\n  Do NOT remove placeholder tokens. Each [TOKEN] must be replaced during feature instantiation.\n  This templat...ts.md\n  Quality Checklist: .specify/specs/[REQUIREMENTS_KEY]/checklists/requirements.md\n\n<!-- End of template -->\n')
+
+tests/contract/test_planned_delivery_projection_contract.py:90: AssertionError
+_ TestProjectionTemplateSection.test_c307_existing_sections_and_state_machine_untouched _
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_planned_delivery_projection_contract.TestProjectionTemplateSection object at 0x7fb8e82e9ad0>
+
+    def test_c307_existing_sections_and_state_machine_untouched(self):
+        headings = h2_headings(read(TEMPLATE))
+>       assert headings == FEATURE_DETAIL_H2_SEQUENCE, (
+            "C-307: the feature-details H2 sequence must be unchanged apart from the "
+            "inserted projection section; found %r" % headings
+        )
+E       AssertionError: C-307: the feature-details H2 sequence must be unchanged apart from the inserted projection section; found ['## Overview', '## Latest Review', '## Key Changes', '## Implementation Notes', '## Future Evolution Suggestions', '## Related Files', '## Status Tracking', '## Placeholder Glossary', '## Replacement Rules', '## Validation Checklist (To be removed after instantiation)', '## Related Specifications/Requirements']
+E       assert ['## Overview...d Files', ...] == ['## Overview...estions', ...]
+E         
+E         At index 3 diff: '## Implementation Notes' != '## Planned Delivery'
+E         Right contains one more item: '## Related Specifications/Requirements'
+E         Use -v to get more diff
+
+tests/contract/test_planned_delivery_projection_contract.py:147: AssertionError
+_ TestProjectionTemplateSection.test_c302_two_pointer_lines_with_forms_and_results _
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_planned_delivery_projection_contract.TestProjectionTemplateSection object at 0x7f30d3344210>
+
+    def test_c302_two_pointer_lines_with_forms_and_results(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_planned_delivery_projection_contract.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_planned_delivery_projection_contract.py:84: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '<!--\n  Do NOT remove placeholder tokens. Each [TOKEN] must be replaced during feature instantiation.\n  This templat...ts.md\n  Quality Checklist: .specify/specs/[REQUIREMENTS_KEY]/checklists/requirements.md\n\n<!-- End of template -->\n'
+heading = '## Planned Delivery'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Planned Delivery' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+____________ TestProjectionTemplateSection.test_c303_zero_copy_rule ____________
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_planned_delivery_projection_contract.TestProjectionTemplateSection object at 0x7f7b05d64b50>
+
+    def test_c303_zero_copy_rule(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_planned_delivery_projection_contract.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_planned_delivery_projection_contract.py:84: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '<!--\n  Do NOT remove placeholder tokens. Each [TOKEN] must be replaced during feature instantiation.\n  This templat...ts.md\n  Quality Checklist: .specify/specs/[REQUIREMENTS_KEY]/checklists/requirements.md\n\n<!-- End of template -->\n'
+heading = '## Planned Delivery'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Planned Delivery' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+_____ TestProjectionTemplateSection.test_c304_pointer_paths_name_the_plan ______
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_planned_delivery_projection_contract.TestProjectionTemplateSection object at 0x7f5af804ce50>
+
+    def test_c304_pointer_paths_name_the_plan(self):
+>       body = template_section()
+               ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_planned_delivery_projection_contract.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_planned_delivery_projection_contract.py:84: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '<!--\n  Do NOT remove placeholder tokens. Each [TOKEN] must be replaced during feature instantiation.\n  This templat...ts.md\n  Quality Checklist: .specify/specs/[REQUIREMENTS_KEY]/checklists/requirements.md\n\n<!-- End of template -->\n'
+heading = '## Planned Delivery'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Planned Delivery' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+___ TestProjectionTemplateSection.test_c305_zero_hit_feature_writes_no_hits ____
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_planned_delivery_projection_contract.TestProjectionTemplateSection object at 0x7f08595c5150>
+
+    def test_c305_zero_hit_feature_writes_no_hits(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_planned_delivery_projection_contract.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_planned_delivery_projection_contract.py:84: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '<!--\n  Do NOT remove placeholder tokens. Each [TOKEN] must be replaced during feature instantiation.\n  This templat...ts.md\n  Quality Checklist: .specify/specs/[REQUIREMENTS_KEY]/checklists/requirements.md\n\n<!-- End of template -->\n'
+heading = '## Planned Delivery'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Planned Delivery' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+=========================== short test summary info ============================
+FAILED tests/contract/test_planned_delivery_projection_contract.py::TestProjectionTemplateSection::test_c301_exactly_one_mandatory_section
+FAILED tests/contract/test_planned_delivery_projection_contract.py::TestProjectionTemplateSection::test_c307_existing_sections_and_state_machine_untouched
+FAILED tests/contract/test_planned_delivery_projection_contract.py::TestProjectionTemplateSection::test_c302_two_pointer_lines_with_forms_and_results
+FAILED tests/contract/test_planned_delivery_projection_contract.py::TestProjectionTemplateSection::test_c303_zero_copy_rule
+FAILED tests/contract/test_planned_delivery_projection_contract.py::TestProjectionTemplateSection::test_c304_pointer_paths_name_the_plan
+FAILED tests/contract/test_planned_delivery_projection_contract.py::TestProjectionTemplateSection::test_c305_zero_hit_feature_writes_no_hits
+6 failed, 3 passed in 6.26s
+# failed-name list written: .specify/specs/117-plan-fact-impact/test-evidence/red-t019-names.txt (6 entries) passes=1

@@ -1,0 +1,9 @@
+Full-suite baseline — Feature 117 plan stage (2026-11-30)
+
+command: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --names-out .specify/specs/117-plan-fact-impact/test-evidence/plan-full-failed-names.txt -q
+selection: runner default fast tier (slow-marked tests excluded); the runner's own second pass (marker selection) reported: 1 passed, 10792 deselected, 18.77s
+pytest summary: 223 failed, 10559 passed, 3 skipped, 1539 warnings in 80.56s
+exit: pytest exit 1 (failures present); the background wrapper that also ran tail/wc exited 0, so this line is the authoritative status
+complete stdout/stderr: the SDD runtime log .specify/.tmp/sdd-loop/tmp/117-plan-fact-impact/log-117-plan-fact-impact-plan.log (ignored runtime record; this summary plus plan-full-failed-names.txt are the filtered durable views)
+
+context: the 223-name set is environment-sensitive pre-existing debt — Feature 114 recorded 229 / 236 / 220 for the same suite on 2026-11-28. No failure message names this feature's spec or feature-detail artifacts (grep of the transcript).

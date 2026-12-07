@@ -1,0 +1,18 @@
+command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/117-plan-fact-impact/requirements.md
+captured: 2026-12-07T09:22:06Z
+file: .specify/specs/117-plan-fact-impact/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 193 lines, 18 definition rows, 4 shared strings
+0 error(s), 0 warning(s)
+exit: 0
+
+command: python3 .specify/scripts/python/validate-tasks.py .specify/specs/117-plan-fact-impact/tasks.md
+captured: 2026-12-07T09:22:06Z
+PASS: .specify/specs/117-plan-fact-impact/tasks.md — 0 error(s), 0 warning(s)
+exit: 0

@@ -300,3 +300,16 @@
 | REC-121-02 | E2 基线在执行的同一工作树内捕获；执行拓扑与捕获拓扑不同时，将拓扑相关测试名作为预分类排除清单钉在基线旁 | `.specify/specs/121-stateful-skills/review.md` § 5.3（源 F2） | open |
 | REC-121-03 | 派发简报的产物与条款计数从 spec 目录机械派生，不手写；与树不符的计数即生成缺陷 | `.specify/specs/121-stateful-skills/review.md` § 5.4（源 F3） | open |
 | REC-121-04 | 残差失败读数一次一条并带运行身份；永久记录只承载最终 E3 读数 | `.specify/specs/121-stateful-skills/review.md` § 5.4（源 F4） | open |
+| REC-117-01 | 修复 analyze 固定覆盖步骤的陈旧 `--spec` 指针：六处活副本改为引擎声明的 `--spec-dir` 并重生 per-tool 命令副本 | `.specify/specs/117-plan-fact-impact/review.md` § 5.1（源 F3） | open |
+| REC-117-02 | 调和清扫「三类事实必填」措辞与 data-model V-1 的条件读法，并使 `## Plan-Derived Coverage` 列集等于 `COVERAGE_ROW_RE` 可解析的形状 | `.specify/specs/117-plan-fact-impact/review.md` § 5.1（源 § 2.3 P1 行 2、行 3） | open |
+| REC-117-03 | 并行检测器各自带不相交 ID 前缀；装配期只重编号、不合并 | `.specify/specs/117-plan-fact-impact/review.md` § 5.2（源 F8） | open |
+| REC-117-04 | 闭集包含性声明获得确定性引擎 `containment-check.py`（`--baseline-sha --allowed-members-file --allowed-prefix`），GATE-9 指向它而非散文 | `.specify/specs/117-plan-fact-impact/review.md` § 5.3（源 F2） | open |
+| REC-117-05 | 新增契约测试：命令模板与内部技能中引用的每个 `scripts/python/*.py` 调用，其旗标必须落在引擎声明的选项集内 | `.specify/specs/117-plan-fact-impact/review.md` § 5.3（源 F3） | open |
+| REC-117-06 | 清扫判定辅助函数接受显式零命中形态、事实解析限定 `### ` 事实标题，并补一条零命中 fixture 腿 | `.specify/specs/117-plan-fact-impact/review.md` § 5.3（源 § 2.3 P1 行 1） | open |
+| REC-117-07 | 评审区间两侧强制（承接 REC-114-03）：implement 记录必带 `REVIEW_BASE`/`REVIEW_HEAD`，review U4 缺一即 fail-closed，派发载荷拒绝无法从 implement 记录读到的值 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F4） | open |
+| REC-117-08 | 门禁誊录一次写入：每次运行只追加，纠正即新日期文件而非编辑；每条 `## Completion Gate` 行一节，缺节即失败 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F1） | open |
+| REC-117-09 | 同作者门禁给出多代理单线运行的显式裁定（同一无人值守线的阶段执行体计为同作者），不触发主张必须引用 owner 条款 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F6） | open |
+| REC-117-10 | analyze 收尾记录以报告文件存在为前提，或在 closeout 回执写 `status=aborted`，使无报告的记录可机读区分 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F7） | open |
+| REC-117-11 | 检测派发简报必须写明并发上限为硬帽、合法临时根 `.specify/.tmp/<run>/` 与重派发命名约定 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F9） | open |
+| REC-117-12 | E2 基线行的 owner 指向已版本化的证据文件；驱动拒绝不存在的状态脊路径 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F5） | open |
+| REC-117-13 | 冻结成员清单按 `LC_ALL=C` 顺序输出，使记录的摘要可由打印清单复算；否则 I-13 停止声称「无需重算即可复核」 | `.specify/specs/117-plan-fact-impact/review.md` § 5.5（源 § 2.2 P1 行 3） | open |

@@ -137,6 +137,15 @@ The plan stage is an execution body under the framework concurrency obligation (
 - **Default concurrent**: independent units with file-level, pairwise-disjoint write domains run concurrently whenever a legal process carrier is available and the budget allows (the fork/subprocess carriers defined in the obligation's owner; the host-internal in-process path is not a carrier). A serial shape MUST name a reason code from `shared/declarations/facts/serial-reason.yaml` with its declared evidence form.
 - **Record the reading**: the stage records its own `requested` / `effective` / `effective_reason` triple in the plan's execution record (`not_evaluated` where intervals are absent). The fields, the codes and the slot/reserve values live in `shared/declarations/facts/` — read them, never restate them here.
 
+### Step 4.6 — Plan-period declarations (mandatory)
+
+Two declarations are mandatory before this skill reaches the integrity gate in Step 5:
+
+- **Fact Impact Sweep (before the plan is finalized)**: enumerate every fact class this feature changes (token/literal, count/number, wording/phrase at minimum); for each fact, execute one search against the test tree and record into the plan's `## Fact Impact Sweep` section the exact pattern, the scope with the command's own filter, the executed command, the complete hits, and the per-hit classification (`affected` / `coincidental`). Zero-hit facts stay listed with an explicit zero-hit reading. A fact pinned in both a source and a mirrored copy is listed once per location.
+- **Expected Artifact Set (at the plan checkpoint)**: finalize the plan's `### Expected Artifact Set` inside `## Project Structure` before the plan is complete: the standard spec-stage members, the feature deliveries, every `affected` pinned test file from the sweep, and the repository's standard lifecycle target with its registration rule (or the explicit `none` reading). A deliberately omitted standard member turns the declaration into the `reduced` form with one reason per omitted member.
+
+The completion report MUST give both readings: the sweep result (`affected: <n>` or `no hits`) and the expected-artifact-set reading (declaration form `standard`/`reduced` plus the lifecycle-target reading `present`/`none`). This step adds no command, entry or orchestration surface; Step 5's gate criteria and verdict text are unchanged.
+
 ### Step 5 — Plan integrity gate + stop and report
 
 Before finishing, verify the filled IMPL_PLAN contains (a) **no** residual

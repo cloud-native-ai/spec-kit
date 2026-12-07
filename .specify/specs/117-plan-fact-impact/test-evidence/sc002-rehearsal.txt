@@ -1,0 +1,22 @@
+# SC-002 rehearsal — T030 (2026-12-07)
+
+Command sequence (temp workdir: .specify/.tmp/rehearsal-117, inside the sanctioned temp root):
+
+1. cp the seeded pair + the fixture plan + the fixture tasks into the temp workdir (live tree untouched).
+2. python3 (helper): parse the plan sweep affected entries (3), apply each current→expected re-pin to the COPIED test only (each current text must occur exactly once), and apply the three declared member updates to the COPIED feature.py (token x→y, count 3→5, wording exhausted→exceeded).
+3. SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh <reh>/tracked/test_feature.py -q
+
+Real output:
+
+applied re-pins: 3
+applied source updates: 3
+rc=0
+3 passed in 6.21s
+
+Applied-set equality: the declared re-pin set (3 affected entries parsed from the fixture plan) equals the applied re-pin set (3, each substituted exactly once; diff over the copied test shows exactly 3 changed lines — 6 +/- lines).
+Unplanned changes: 0 — the copied source diff shows exactly the 3 declared member-update lines; no other line in either copy changed.
+Task rows added for already-declared members: 0 — the tasks fixture checksum is unchanged (sha256 -c OK) and it still carries its 9 task rows / 10 coverage rows.
+
+Teardown:
+rm -rf .specify/.tmp/rehearsal-117
+

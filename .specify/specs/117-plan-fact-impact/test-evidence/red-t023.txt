@@ -1,0 +1,118 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_plan_stage_workflow_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___ TestSkillObligationStep.test_c401_c402_one_step_carries_both_obligations ___
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_stage_workflow_contract.TestSkillObligationStep object at 0x7fa34aeec310>
+
+    def test_c401_c402_one_step_carries_both_obligations(self):
+        text = read(SKILL)
+        headings = step_headings(text)
+>       assert headings.count("### Step 4.6 — Plan-period declarations (mandatory)") == 1, (
+            "C-401/C-402: one mandatory step must carry both obligations"
+        )
+E       AssertionError: C-401/C-402: one mandatory step must carry both obligations
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7fa34a32d840>('### Step 4.6 — Plan-period declarations (mandatory)')
+E        +    where <built-in method count of list object at 0x7fa34a32d840> = ['### Step 1 — Setup', '### Step 2 — Analyze and process user input', '### Step 3 — Load context', '### Step 4 — Imple... '### Step 4.5 — Concurrency of this stage (default-concurrent)', '### Step 5 — Plan integrity gate + stop and report'].count
+
+tests/contract/test_plan_stage_workflow_contract.py:78: AssertionError
+___ TestSkillObligationStep.test_c403_completion_report_gives_both_readings ____
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_stage_workflow_contract.TestSkillObligationStep object at 0x7f6ac43f8e90>
+
+    def test_c403_completion_report_gives_both_readings(self):
+>       body = norm(step_body(read(SKILL), "### Step 4.6"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_stage_workflow_contract.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: create-plan\ndescription: Fill a validated requirements spec into the implementation planning artifacts — ...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+heading_prefix = '### Step 4.6'
+
+    def step_body(text: str, heading_prefix: str) -> str:
+        lines = text.splitlines()
+        start = None
+        for index, line in enumerate(lines):
+            if line.startswith(heading_prefix):
+                start = index
+                break
+>       assert start is not None, f"missing step heading: {heading_prefix}"
+E       AssertionError: missing step heading: ### Step 4.6
+E       assert None is not None
+
+tests/contract/test_plan_stage_workflow_contract.py:65: AssertionError
+___ TestSkillObligationStep.test_c404_inside_the_existing_workflow_structure ___
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_stage_workflow_contract.TestSkillObligationStep object at 0x7fb040f05910>
+
+    def test_c404_inside_the_existing_workflow_structure(self):
+        text = read(SKILL)
+        headings = step_headings(text)
+>       assert len(headings) == len(EXISTING_STEP_HEADINGS) + 1, (
+            "C-404: exactly one step is added to the existing sequence; found %r" % headings
+        )
+E       AssertionError: C-404: exactly one step is added to the existing sequence; found ['### Step 1 — Setup', '### Step 2 — Analyze and process user input', '### Step 3 — Load context', '### Step 4 — Implement plan workflow', '### Step 4.5 — Concurrency of this stage (default-concurrent)', '### Step 5 — Plan integrity gate + stop and report']
+E       assert 6 == (6 + 1)
+E        +  where 6 = len(['### Step 1 — Setup', '### Step 2 — Analyze and process user input', '### Step 3 — Load context', '### Step 4 — Imple... '### Step 4.5 — Concurrency of this stage (default-concurrent)', '### Step 5 — Plan integrity gate + stop and report'])
+E        +  and   6 = len(['### Step 1 — Setup', '### Step 2 — Analyze and process user input', '### Step 3 — Load context', '### Step 4 — Imple... '### Step 4.5 — Concurrency of this stage (default-concurrent)', '### Step 5 — Plan integrity gate + stop and report'])
+
+tests/contract/test_plan_stage_workflow_contract.py:120: AssertionError
+__ TestSkillObligationStep.test_c405_existing_gate_and_verdict_text_unchanged __
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_stage_workflow_contract.TestSkillObligationStep object at 0x7f5f2f379690>
+
+    def test_c405_existing_gate_and_verdict_text_unchanged(self):
+        body = step_body(read(SKILL), "### Step 5")
+        assert "**no** residual" in body, (
+            "C-405: Step 5's placeholder check must stay byte-unchanged"
+        )
+        assert "`[UPPER_SNAKE_CASE]` placeholder tokens" in body, (
+            "C-405: Step 5's placeholder literal must stay byte-unchanged"
+        )
+        assert "**exactly one** top-level" in body, (
+            "C-405: Step 5's single-heading check must stay byte-unchanged"
+        )
+        assert "**Requirement → Feature**" in body, (
+            "C-405: Step 5's requirement-stamp check must stay byte-unchanged"
+        )
+        whole = norm(read(SKILL))
+>       assert "pre-analyze" not in norm(step_body(read(SKILL), "### Step 4.6")).lower(), (
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "C-405: the new step must not redefine the plan-stage gate"
+        )
+
+tests/contract/test_plan_stage_workflow_contract.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\nname: create-plan\ndescription: Fill a validated requirements spec into the implementation planning artifacts — ...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'
+heading_prefix = '### Step 4.6'
+
+    def step_body(text: str, heading_prefix: str) -> str:
+        lines = text.splitlines()
+        start = None
+        for index, line in enumerate(lines):
+            if line.startswith(heading_prefix):
+                start = index
+                break
+>       assert start is not None, f"missing step heading: {heading_prefix}"
+E       AssertionError: missing step heading: ### Step 4.6
+E       assert None is not None
+
+tests/contract/test_plan_stage_workflow_contract.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_plan_stage_workflow_contract.py::TestSkillObligationStep::test_c401_c402_one_step_carries_both_obligations
+FAILED tests/contract/test_plan_stage_workflow_contract.py::TestSkillObligationStep::test_c403_completion_report_gives_both_readings
+FAILED tests/contract/test_plan_stage_workflow_contract.py::TestSkillObligationStep::test_c404_inside_the_existing_workflow_structure
+FAILED tests/contract/test_plan_stage_workflow_contract.py::TestSkillObligationStep::test_c405_existing_gate_and_verdict_text_unchanged
+4 failed in 6.25s
+# failed-name list written: .specify/specs/117-plan-fact-impact/test-evidence/red-t023-names.txt (4 entries) passes=1

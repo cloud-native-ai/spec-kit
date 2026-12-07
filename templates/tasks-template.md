@@ -83,6 +83,19 @@ description: "Task list template for feature implementation"
 - GATE-4: Every `final`-path success criterion is `pass` **and** the feature's smoke record is present — check: in `verification.md`, every criterion whose `**Path**` marker reads `final` has `SC-NNN_status=pass`, and `smoke_command=`, `smoke_exit_code=0` and `smoke_evidence_path=` (a path that exists and is non-empty) are all present. A `final`-path criterion in `blocked` / `deferred` / `fail` fails this gate unless an explicit user waiver names that criterion. Condition set owner: `shared/workflow/acceptance-hardening.md` § Gates — this row carries the check, not a second schema
 - GATE-5: Red-run record complete and valid — check: conditional row — emit only when the feature claims red-first; a feature making no claim deletes this row. Over the feature's `verification.md`: (A) block scan `awk 'function full() { return c["red_run_command"]==1 && c["red_run_exit_code"]==1 && c["red_run_failing_count"]==1 && c["red_run_failing_names"]==1 && c["red_run_evidence_path"]==1 } /^## / { if (n>0 && !full()) bad=1; if ($0 ~ /^## Red-run record — /) { n++; delete c; inblk=1 } else { inblk=0 } next } /^red_run_(command|exit_code|failing_count|failing_names|evidence_path)=/ { if (!inblk) { bad=1; next } split($0, kv, "="); c[kv[1]]++ } END { if (n==0 || (inblk && !full())) bad=1; exit bad }' verification.md` exits 0 (each `## Red-run record — ` block carries each of the five keys exactly once, no key outside a labeled block, at least one block); (B) `grep -cE '^red_run_exit_code=' verification.md` equals `grep -cE '^red_run_exit_code=[1-9][0-9]*$' verification.md`; (C) `grep -cE '^red_run_failing_count=' verification.md` equals `grep -cE '^red_run_failing_count=[1-9][0-9]*$' verification.md`; (D) every `grep -oE '^red_run_evidence_path=.*' verification.md` value resolves to an existing, non-empty file (`test -s`); (E) `grep -cE '^red_run_command=' verification.md` equals `grep -cE '^red_run_command=.+' verification.md`; then RUN→READ: confirm the names/count agreement (or the `none reported:` sentinel with its basis) and that every red-first claim cites a label that exists and covers the same test set, naming the missing or invalid element on failure — a missing or invalid record fails this item and blocks implement closure, never downgraded to a self-disclosure. Condition-set owner: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary — this row carries the check, not a second schema.
 
+## Plan-Derived Coverage
+
+*Every affected pinned test and every expected-artifact-set member maps to at least one owning task row. This map consumes exactly the plan's two declarations — it introduces no third enumeration.*
+
+| # | Source | Entry | Action | Owning task(s) | Note |
+|---|--------|-------|--------|----------------|------|
+| [<ordinal>] | [affected-pinned-test | expected-artifact] | [<the plan-side locator or member path, verbatim>] | [produce | update | execute re-pin] | [<task id(s)>] | [<one line>] |
+
+- **Sources**: exactly the plan's `## Fact Impact Sweep` affected entries and the plan's `### Expected Artifact Set` members. A row naming an entry the plan does not carry is an orphan and MUST NOT be written; this map is never a third membership enumeration.
+- **Actions**: `produce` the artifact, `update` it, or `execute re-pin` for an affected pinned test.
+- Every affected entry and every member MUST be claimed by at least one row whose owning task performs that action.
+- An unclaimed affected entry or an uncovered member blocks this tasks document from being judged complete; the remedy is to add the owning row, never to drop the entry.
+
 ## Environment Prerequisites
 
 <!--

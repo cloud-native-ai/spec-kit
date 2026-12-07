@@ -1,0 +1,8 @@
+$ grep -rn "Fact Impact Sweep" tests/ --include=*.py --include=*.md --include=*.sh
+exit=1
+$ grep -rn "Expected Artifact Set" tests/ --include=*.py --include=*.md --include=*.sh
+exit=1
+$ grep -rn "Plan-Derived Coverage" tests/ --include=*.py --include=*.md --include=*.sh
+exit=1
+$ grep -rn "Planned Delivery" tests/ --include=*.py --include=*.md --include=*.sh
+exit=1
