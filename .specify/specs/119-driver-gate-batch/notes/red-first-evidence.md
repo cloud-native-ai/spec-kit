@@ -97,3 +97,25 @@ stdout='slots=baseline:1 closure:1 reruns=0 exceptions=0 unknown=0 environment_f
 stages=6 complete=6 status=ok'` — the legacy verdict is green pre-change (the one green
 row is the unchanged exit-2 input-error reading), which is exactly the property C-404
 requires the implementation to preserve.
+
+## US5 — `tests/contract/test_checkpoint_recurrence.py` + `tests/integration/test_checkpoint_recurrence_flow.py` (T028, red at 2026-12-07, before T029)
+
+Command:
+`SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_checkpoint_recurrence.py tests/integration/test_checkpoint_recurrence_flow.py -q`
+
+Result: **5 failed, 5 passed** (exit 1). Failed (red) rows — every protocol-section
+reading (`the new '##' section is missing`):
+
+```text
+FAILED tests/contract/test_checkpoint_recurrence.py::test_the_section_is_a_new_h2_after_the_published_state_check_not_a_sixth_part
+FAILED tests/contract/test_checkpoint_recurrence.py::test_the_entry_shape_and_identity_rule_are_declared_once
+FAILED tests/contract/test_checkpoint_recurrence.py::test_counting_scope_and_legacy_readings_are_declared
+FAILED tests/contract/test_checkpoint_recurrence.py::test_the_disposition_obligation_and_validity_predicate_are_stated
+FAILED tests/contract/test_checkpoint_recurrence.py::test_report_rows_are_advisory_and_share_one_shape
+```
+
+The 5 green rows are the fixture-derived walkthrough (the reader applies the section's
+declared rules — identity normalization matches the pair across differing whitespace,
+legacy reads 1 with bytes unchanged, the missing-disposition and identity-less cases
+produce their named report rows) plus the SKILL.md / existing-guard byte readings —
+the expected red for a new document section.
