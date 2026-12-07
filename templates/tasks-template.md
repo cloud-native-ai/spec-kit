@@ -82,6 +82,19 @@ description: "Task list template for feature implementation"
 - GATE-3: No `[ ]` or `[>]` task rows remain — check: `grep -cE '^- \[[ >]\]' tasks.md` returns 0
 - GATE-4: Every `final`-path success criterion is `pass` **and** the feature's smoke record is present — check: in `verification.md`, every criterion whose `**Path**` marker reads `final` has `SC-NNN_status=pass`, and `smoke_command=`, `smoke_exit_code=0` and `smoke_evidence_path=` (a path that exists and is non-empty) are all present. A `final`-path criterion in `blocked` / `deferred` / `fail` fails this gate unless an explicit user waiver names that criterion. Condition set owner: `shared/workflow/acceptance-hardening.md` § Gates — this row carries the check, not a second schema
 
+## Plan-Derived Coverage
+
+*Every affected pinned test and every expected-artifact-set member maps to at least one owning task row. This map consumes exactly the plan's two declarations — it introduces no third enumeration.*
+
+| # | Source | Entry | Action | Owning task(s) | Note |
+|---|--------|-------|--------|----------------|------|
+| [<ordinal>] | [affected-pinned-test | expected-artifact] | [<the plan-side locator or member path, verbatim>] | [produce | update | execute re-pin] | [<task id(s)>] | [<one line>] |
+
+- **Sources**: exactly the plan's `## Fact Impact Sweep` affected entries and the plan's `### Expected Artifact Set` members. A row naming an entry the plan does not carry is an orphan and MUST NOT be written; this map is never a third membership enumeration.
+- **Actions**: `produce` the artifact, `update` it, or `execute re-pin` for an affected pinned test.
+- Every affected entry and every member MUST be claimed by at least one row whose owning task performs that action.
+- An unclaimed affected entry or an uncovered member blocks this tasks document from being judged complete; the remedy is to add the owning row, never to drop the entry.
+
 ## Environment Prerequisites
 
 <!--

@@ -143,6 +143,26 @@ existing container-image factory by adding two new snippets under
 `script/snippets/docker/config/users/` and weaving them into 19 daemon images") and
 reference the real directories captured above. Explicitly note any new top-level dir.]
 
+### Expected Artifact Set
+
+*Finalized at the plan checkpoint, before the plan is complete: enumerate every artifact this spec creates or modifies. This declaration MUST NOT be deferred to review or to implementation.*
+
+**Declaration form**: [standard | reduced]
+
+| Member (repo-relative path) | Category | Action | Note |
+|-----------------------------|----------|--------|------|
+| [<whole-file repo-relative path>] | [standard-spec-stage | feature-delivery | pinned-test | lifecycle-target] | [create | modify] | [<one line>] |
+
+- One row per member, whole-file paths only. The category set is closed: `standard-spec-stage`, `feature-delivery`, `pinned-test`, `lifecycle-target`; the action is `create` or `modify`.
+- The set covers this spec's standard spec-stage members, its feature deliveries (sources, tests, fixtures, mirrors, documents), every pinned test file the fact-impact sweep classified `affected` (a `coincidental` hit is never a member), and the repository's standard lifecycle target.
+- Deliberately omitting a standard member switches the declaration to `reduced`: give one reason per omitted member, and tasks then generates no row for it.
+- **Lifecycle target**: [present — name the surface every feature must create or update, with its registration rule | none — the literal reading when the repository declares no such surface]. Silence never stands in for `none`.
+- The declaration is an input to the review-side derivation rule owned by `shared/workflow/acceptance-hardening.md` § Review Composition; that owner keeps the derivation, and this section MUST NOT restate its enumeration or introduce a second derivation.
+
+**Omitted standard members** (reduced form only; one reason each):
+
+- [<omitted member path>]: [<reason it is deliberately not produced>]
+
 ### Mirror Obligations *(mandatory when any changed file has mirrors or generated copies)*
 
 <!--
@@ -170,6 +190,33 @@ reference the real directories captured above. Explicitly note any new top-level
 | Source file (edited) | Mirror / generated copies (must land identically) | Verify |
 |----------------------|---------------------------------------------------|--------|
 | [e.g. `templates/commands/x.md`] | [e.g. `.claude/commands/speckit.x.md`; `.github/prompts/speckit.x.prompt.md`; `.qoder/commands/speckit.x.md`; `.opencode/command/speckit.x.md` — per-tool copies via regen-command-copies.py; NO `.specify/templates/commands/` mirror (retired)] | [e.g. `diff -q` on the pairs touched here, judged against the baseline measured before the edit — "no NEW drift"; regenerated copies contain the edit. Never a pre-written exit code] |
+
+## Fact Impact Sweep
+
+*Mandatory before the plan is finalized. The plan author executes one search per changed fact against the test tree and records the result here; this section MUST NOT be deferred to review or to implementation. A feature that changes no pinnable fact still lists its candidate fact classes with explicit zero-hit readings.*
+
+**Record shape**: this section carries one instance of the fact-impact-sweep record; the feature spec's `contracts/` record-shape contract and `data-model.md` E-1…E-4 refine the per-fact and per-hit field sets. Do not define a second shape.
+
+**Scope**: [<the test-tree path or subtree this sweep searched>] — each fact records the exact filter its command applies; a scope MUST NOT be recorded wider than the command's coverage.
+**Reading**: [hits | no hits]
+
+- One entry per changed fact class. At minimum the three mandatory classes — **token** (literal strings), **count** (numbers), **wording** (phrases); add same-kind classes when the feature changes more.
+- Each entry records its exact search pattern and the test-tree scope, the exact command actually executed, and the complete hit list. An unexecuted, unrecorded or non-reproducible search is not a sweep.
+- Every hit is enumerated and classified exactly once: `affected` (its assertion must be re-pinned) or `coincidental` (a named reason says why no assertion changes). No hit may be dropped.
+- An `affected` entry carries the repo-relative test path (a node id when the runner can select it), the current pinned text and the expected re-pin line.
+- A fact searched to zero hits keeps its entry with the pattern and the executed command and writes the explicit zero-hit reading; an empty section is never read as "no impact".
+- A fact pinned by a test in both a source and a mirrored copy is listed once per location, and each affected entry's re-pin covers its own side.
+- The recorded commands MUST be re-runnable against the recorded scope and yield the same hit set; record command and scope repo-root-relative.
+- This obligation adds no search engine, no validator, no gate and no store — the commands and their results live in the plan itself.
+
+### [<fact id — fact class: one-line fact>]
+
+- **pattern**: `[<exact search pattern, quoted so it can be re-run>]`
+- **scope**: `[<repo-relative test path or subtree>]`（[<the executed filter, e.g. --include=*.py>]）
+- **command**: `[<the exact command executed, repo-root-relative>]`
+- **hits**:
+  - affected `[<repo-relative test path, plus node id when the runner can select it>]` — current: `[<current pinned text>]` — expected re-pin: `[<post-change pinned text>]`
+  - coincidental `[<repo-relative path>]` — reason: [<why no assertion changes>]
 
 ## Execution Premises
 
