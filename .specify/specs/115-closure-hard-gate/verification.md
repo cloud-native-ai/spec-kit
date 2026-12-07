@@ -15,12 +15,58 @@ the tree it describes, so it cannot name its own commit.
 ## Recorded bounds (C-204)
 
 HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198
-HARD_GATE_END_SHA=bfeac954bfa0ef2b3288cf6726071f66f2822792
+HARD_GATE_END_SHA=18ff1bb7819d9edd53ef93a2025847c654c65b1d
 
-The `base` bound is this feature's clarify close-out records commit. The `HARD_GATE_END_SHA` row is
-written by T021 with the last content commit (the pre-flight reading's `end`) and rewritten by the
-driver U4 to the implement close-out commit before the authoritative reading. A missing row is the
-guard's declared loud failure — it MUST NOT degrade to `base..HEAD`.
+The `base` bound is this feature's clarify close-out records commit. The `HARD_GATE_END_SHA` row was
+written by T021 with the last content commit (the pre-flight reading's `end`, `bfeac954b…`) and is
+rewritten here by the driver U4 to the implement close-out commit itself
+(`18ff1bb7819d9edd53ef93a2025847c654c65b1d` — the flip commit carrying the payload, the reading
+identity rows and both carriers) before the authoritative reading. `end^` is therefore
+`3acc79123a6ef6e6a11a1f275986ea350ea489b0`, the tree named by `CLOSURE_READING_COMMIT` in
+`test-evidence/stage-evidence-index.md`, which is what the guard's end-binding conjunct (N-02)
+requires. A missing row is the guard's declared loud failure — it MUST NOT degrade to `base..HEAD`.
+
+## Evidence records
+
+One record per recorded `pass`, shape owned by `templates/verification-log-template.md` § Evidence
+records. `evidence_sha256` is SHA-256 over the archived file's bytes at the time of this repair
+(`sha256sum`-compatible); `evidence_path` is repo-relative.
+
+sample_id=SC-001
+evidence_path=.specify/specs/115-closure-hard-gate/test-evidence/smoke-closure-verdict.json
+evidence_sha256=d70576979fe5a3ae9d9283ba360ef896a6ca41655fa677141fa4d1efcccad168
+verdict=pass
+
+sample_id=SC-002
+evidence_path=.specify/specs/115-closure-hard-gate/notes/red-first-evidence.md
+evidence_sha256=71c07d01c12196896159450747a581988ec9ee3d02a55bedf8f77dc88a28b608
+verdict=pass
+
+sample_id=SC-003
+evidence_path=.specify/specs/115-closure-hard-gate/test-evidence/suite-comparison.txt
+evidence_sha256=5bcc293e7cc91aca027269d785979f0c8e3c5a6c64c92364d029ab5cd22be5ac
+verdict=pass
+
+sample_id=SC-004
+evidence_path=.specify/specs/115-closure-hard-gate/test-evidence/scan-readings-t017.txt
+evidence_sha256=261453d5ddac06c493ab1e6a5be032f4f5fe901d33c52039d27149cd1efc3f7d
+verdict=pass
+
+sample_id=SC-005
+evidence_path=.specify/specs/115-closure-hard-gate/test-evidence/repair7-guard-run.txt
+evidence_sha256=4b16749c161a9d91cc9fbc279bd840ab0ce8a676ec0b98f9df597350c1aaeb56
+verdict=pass
+
+sample_id=SC-006
+evidence_path=.specify/specs/115-closure-hard-gate/test-evidence/guard-full-run.txt
+evidence_sha256=50497feede3cd4c4950848311d4eec1c99cc9aa5781136c8615de1814bfa2d10
+verdict=pass
+
+SC-005's binding is the authoritative post-close-out containment reading (driver U4 element (6)):
+the guard module run over `base..end` with `end` = the implement close-out commit, exit 0, 16
+passed. SC-006's binding is the implement-stage full-module green run; the red leg that precedes it
+stays recorded in `notes/red-first-evidence.md` (bound above as SC-002's evidence, since the same
+record carries the T013 row that pins SC-002's three named tests).
 
 ## Success criteria readings
 
@@ -41,7 +87,7 @@ SC-004_value=pass — the owner subsection heading appears as a heading line exa
 SC-004_note=supporting path; C-109 / C-110 / C-203
 
 SC-005_status=pass
-SC-005_value=pass — the declared fan-out containment guard and the six in-set structural invariant classes are green over the recorded range base..end; the pre-flight readings are test-evidence/fanout-guard-run.txt and test-evidence/guard-full-run.txt, and the authoritative reading over the close-out range is the driver U4's (C-107 element 6).
+SC-005_value=pass — the declared fan-out containment guard and the six in-set structural invariant classes are green over the recorded range base..end; the pre-flight readings are test-evidence/fanout-guard-run.txt and test-evidence/guard-full-run.txt, and the authoritative reading over the close-out range is the driver U4's (C-107 element 6), recorded at test-evidence/repair7-guard-run.txt with `end` = 18ff1bb7819d9edd53ef93a2025847c654c65b1d and `end^` = 3acc79123a6ef6e6a11a1f275986ea350ea489b0 = `CLOSURE_READING_COMMIT` (the N-02 end-binding conjunct applies and holds).
 SC-005_note=supporting path; one-shot and bounded — the claim's judged range is exactly base..end, and no commit after end is judged by this gate
 
 SC-006_status=pass
@@ -110,14 +156,18 @@ comparison above, not that wider set.
 
 ## Disclosed residuals
 
-- **No `sample_id` / `evidence_path` / `evidence_sha256` evidence rows.** The template's
-  evidence-binding section requires a complete row per recorded `pass`, and two of this feature's
-  `pass` rows (SC-005, SC-006) bind to transcripts that are produced by T022 / T023 — after this file
-  is finalised and after T021 records the `HARD_GATE_END_SHA` row. Binding a hash to a file that does
-  not exist yet would be a false binding, so the rows are omitted and the evidence is carried by the
-  `SC-NNN_value` pointers above, following the Feature 114 precedent.
+- **Evidence rows landed at repair7.** The `sample_id` / `evidence_path` / `evidence_sha256` /
+  `verdict` rows above were omitted at implement time on the ground that SC-005's and SC-006's
+  transcripts are produced after this file is finalised; both files now exist and are archived, so
+  the rows are bound to their real bytes. The template's evidence-binding rule is still not enforced
+  by `closure-acceptance-check.py` (which reads `SC-NNN_status=` only) — the binding is therefore a
+  recorded obligation, not a mechanical gate, and review round 1's F2 stands as a framework finding.
 - **C-111's guard test is green in T023's full-module run, not at T018.** Its reachability (the two
   recorded SHA rows) lands at T020 / T021; the ordering transient is attributed in
   `notes/red-first-evidence.md`.
-- **N-02** (analyze5 MEDIUM) is landed as a conjunct inside `test_declared_fanout_containment`; the
-  plan-owned carriers are unedited. See `notes/n02-disposition.md`.
+- **N-02** (analyze5 MEDIUM) is landed as a conjunct inside `test_declared_fanout_containment`; at
+  repair7 its clause authority was written back into `contracts/stability-boundary.contract.md`
+  (§ 声明扇出包含性, the `end` 绑定义务 paragraph) and `requirements.md` SC-005, so the guard's
+  carriers now state what the guard enforces. The conjunct's pre-flight applicability is still
+  inferred from the absence of the identity row (review round 1 P1) — that inference is untouched
+  here. See `notes/n02-disposition.md`.

@@ -20,7 +20,7 @@
 - DoD-6: 声明扇出包含性守卫绿——实现阶段前哨读数（T022/T023）与驱动 U4 的收口后判定读数（§ 收口后读数（驱动 U4，非任务行））双绿；集合之内的六类结构不变量（C-205：副本内容相等、驱动参考字面量、新增测试名集合、状态载体单元格、spec 目录 implement 切片含 `tasks.md` 标记变化、阶段记账形态）全绿；三处 `.specify/` 镜像与四个 per-tool 副本相对基线零新增漂移；集合之外（含判定引擎脚本、哨兵声明与任何既有测试/夹具）零变更。
 - DoD-7: SC-001…SC-006 在 `verification.md` 逐条记录状态与证据指针；`final` 路径判据记 `pass` 并带 smoke 记录（`smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=` 存在且非空）；本特性自身收尾按新门执行——`verification.md` 记录的 `test-evidence/closure-verdict.json` 载荷 `verdict: accept` 先于两载体翻转与 `IMPLEMENT-DONE`。
 
-**DoD Status**: pending
+**DoD Status**: green
 
 ## Completion Gate
 

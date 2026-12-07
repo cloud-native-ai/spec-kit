@@ -61,6 +61,16 @@ Rendered by enumerating every `### <numeral>. <name>` heading of `.specify/const
 
 **Re-check after Phase 1**: 2026-11-30 — design artefacts (`data-model.md`, `contracts/hard-gate-obligations.contract.md`, `contracts/stability-boundary.contract.md`, `quickstart.md`, `feature-ref.md`) landed; the table above re-read against them, no row changed. Same-author scoring was delegated to fresh-context read-only subagents (`research.md` § Design decisions D-1…D-8 provide the evidence anchors; verdict of the delegated pass recorded at backfill in § Phase 1: Design Artifacts Summary).
 
+## Post-Tasks Mechanism Sync（设计记录同步，repair7 / 2026-12-07）
+
+本节把 tasks 之后落地的三处机制变更回写进设计记录；`plan.md` 在 implement 切片内是只读面，这三处变更原先只存在于守卫模块与证据中（review 第 1 轮 P1-a）。本节只记录**已落地**的形态，判据与阈值仍归各自 owner，本节不复述。
+
+1. **读数身份行（reading identity）**——`EVIDENCE_DIR/stage-evidence-index.md` 新增 `CLOSURE_READING_COMMIT=<40-hex>` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT` / `closure_reading_*` 读数块，命名被测量的候选树；`verification.md` 因此不写 `post_change_commit`（该文件是被描述树的一部分，不能命名自身提交）。条款 authority：C-105 / C-106；判据 owner：SC-002。
+2. **`HARD_GATE_END_SHA` 的两段取值与重写义务**——implement 阶段以最后一次内容提交写入收尾前值（前哨读数用），驱动 U4 在收尾提交落账后 MUST 把它重写为收尾提交本身（判定读数用）。该行缺失即守卫响亮失败，MUST NOT 退化为 `base..HEAD`。条款 authority：C-204 / C-107 要素 (6)；判据 owner：SC-005。
+3. **包含性守卫的有界化与 `end` 绑定**——包含性主张恰以 `base..end` 闭区间为全部判定范围，`end` 之后的提交不受本门约束（用户裁定 2026-12-07，尾段断言整体移除）；同时守卫断言 `end^` 逐字等于 `CLOSURE_READING_COMMIT`、且 `end` 提交携带载荷 / 阶段证据索引 / 两状态载体（N-02 合取）。条款 authority：C-204；判据 owner：SC-005。
+
+`grep -c CLOSURE_READING plan.md` 与 `grep -c HARD_GATE plan.md` 自本节起非零——设计记录与守卫形态不再漂移。
+
 ## Decision Tensions
 
 N/A — 四类承重触发均不成立，逐项理由如下（门槛 owner：`.specify/shared/guidelines/decision-tension.md` § 承重门槛）。

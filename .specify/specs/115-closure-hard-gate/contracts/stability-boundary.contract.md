@@ -28,6 +28,8 @@
 
 集合之外的路径一旦出现在 diff 中即失败——首要是判定引擎脚本、哨兵声明与任何既有测试 / 夹具（含 `tests/fixtures/acceptance-hardening/**`）。 (SC-005)
 
+**`end` 绑定义务（N-02，承 C-204 的条款 authority）**：本条款对 `end` 的定义不止于「收尾提交在场」，而是把 `end` **绑定**到被测量的候选树——守卫 MUST 断言 `verification.md` 记录的 `HARD_GATE_END_SHA` 的第一父提交（`end^`）逐字等于 `EVIDENCE_DIR/stage-evidence-index.md` 记录的 `CLOSURE_READING_COMMIT`，且该 `end` 提交本身 MUST 携带载荷 `closure-verdict.json`、阶段证据索引与两状态载体（C-105 / C-106）；`end^` 与读数身份行不相等、或收尾提交缺上述任一文件，即判失败并点名两值。读数身份行缺席时本合取不适用（前哨读数形态），但一旦身份行在场则 MUST 适用，MUST NOT 因「前哨已绿」而跳过。 (SC-005)
+
 **C-205** 集合之内的结构不变量 MUST 被守卫逐类断言，MUST 全部为程序判定、MUST NOT 由模型判断：
 - **生成副本（派生与副本）**：三处 `.specify/` 镜像与各自源逐字节一致（复用 `sync-mirrors.py --check` 或逐对 `sha256`）；四个 per-tool 副本 MUST 与 `regen-command-copies.py` 对 `templates/commands/implement.md` 的当前生成输出逐字节相等（复用 `--check` 或逐对 `cmp`——「生成且在场」不构成内容相等）；owner 小节四条件与四转换的原文本仍在场；消费面新增内容仅为指针行（C-203 覆盖）。
 - **被编辑源**：四个成员在 `base..end` 内各自满足其消费面角色的不变量——owner 页 `shared/workflow/acceptance-hardening.md` 的四条件与四转换原文本仍在场；驱动参考 `skills/external/sdd-loop-driver/references/stage-prompts.md` 保留 `四条件同时成立` 字面量、MUST NOT 出现 `三条件同时成立`，且新增内容 MUST 仅为 C-107 声明的 `**阶段增补读数（115）**` 段与指向 C-101 小节的指针行；`templates/commands/implement.md` 与 `skills/internal/implement-feature/SKILL.md` 各新增恰一行指针，MUST NOT 复述条件表、理由集、阈值或退出码取值（C-109 / C-110）。
