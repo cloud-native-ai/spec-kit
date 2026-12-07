@@ -3,7 +3,7 @@
 Baseline: `notes/pre-change-measurements.md` (implement entry, 2026-12-07T12:16:20Z) — every pair
 byte-identical, zero drift. The criterion for every later reading is **no NEW drift**.
 
-## T008 — owner page mirror pair (Mirror Obligations row 1) — 2026-12-07T12:27Z
+## T008 — owner page mirror pair (Mirror Obligations row 1) — 2026-12-07T12:26Z
 
 ```text
 CMD=python3 scripts/python/sync-mirrors.py
@@ -27,7 +27,7 @@ EXIT=0
 Reading: exactly one pair changed (the owner page and its `.specify/` mirror); every other pair
 reports byte-identical. No NEW drift against the recorded baseline.
 
-## T012 — driver reference mirror pair (Mirror Obligations row 2) — 2026-12-07T12:31Z
+## T012 — driver reference mirror pair (Mirror Obligations row 2) — 2026-12-07T12:28Z
 
 ```text
 CMD=python3 scripts/python/sync-mirrors.py
@@ -51,7 +51,7 @@ EXIT=0
 Reading: exactly one pair changed (the driver reference and its `.specify/` mirror). No NEW drift
 against the recorded baseline.
 
-## T016 — per-tool command copies + implement-feature SKILL mirror (Mirror Obligations rows 3–4) — 2026-12-07T12:36Z
+## T016 — per-tool command copies + implement-feature SKILL mirror (Mirror Obligations rows 3–4) — 2026-12-07T12:30Z
 
 ```text
 CMD=python3 scripts/python/regen-command-copies.py

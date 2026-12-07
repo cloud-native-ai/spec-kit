@@ -13,7 +13,7 @@ ISO date (UTC) of the run. The payloads this run produces are kept at
 ## Rows
 
 <!-- rows appended below, oldest first -->
-### T010 — S-1…S-3 executed — 2026-12-07T12:29Z
+### T010 — S-1…S-3 executed — 2026-12-07T12:27Z (payload mtime)
 
 #### S-1 — accept fixture
 

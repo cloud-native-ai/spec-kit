@@ -1,0 +1,68 @@
+# SC-003 module-set comparison — Feature 115 (C-202)
+
+**Criterion** (owner: `contracts/stability-boundary.contract.md` C-202): the six-module set runs through
+`scripts/bash/run-tests.sh` and its failed **names** are compared against the baseline frozen at
+implement entry — zero NEW failed names. A fixed failure count is NOT a criterion.
+
+**Frozen baseline**: `test-evidence/suite-baseline-names.txt` (captured at implement entry,
+2026-12-07T12:17:28Z, 16 entries; transcript `test-evidence/suite-baseline-run.txt`).
+
+## T019 reading — 2026-12-07T12:32:06Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_acceptance_check.py tests/contract/test_gate_wiring_081.py tests/contract/test_acceptance_review_composition.py tests/contract/test_sealed_status_domain.py tests/contract/test_acceptance_schema_ownership.py tests/unit/test_loop_state_engine.py --names-out .specify/specs/115-closure-hard-gate/test-evidence/suite-current-names.txt
+DATE=2026-12-07T12:32:06Z
+======================== 16 failed, 138 passed in 7.11s ========================
+EXIT=1
+```
+
+Transcripts: `test-evidence/suite-current-run.txt`; names: `test-evidence/suite-current-names.txt`
+(16 entries).
+
+## Name-level comparison
+
+```text
+CMD=LC_ALL=C comm -13 test-evidence/suite-baseline-names.txt test-evidence/suite-current-names.txt
+(no output)
+CMD=diff test-evidence/suite-baseline-names.txt test-evidence/suite-current-names.txt
+IDENTICAL
+```
+
+**Zero NEW failed names.** The 16 current names are the same 16 names as the frozen baseline, name for
+name — no addition and no disappearance.
+
+## The pre-existing failed names (both cause classes named)
+
+| # | Failed name | Cause class |
+|---|-------------|-------------|
+| 1 | `tests/contract/test_closure_acceptance_check.py::test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding` | (a) stale audit-fixture registry path |
+| 2 | `tests/contract/test_closure_acceptance_check.py::test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason` | (a) |
+| 3 | `tests/contract/test_closure_acceptance_check.py::test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode` | (a) |
+| 4 | `tests/contract/test_closure_acceptance_check.py::test_audit_writes_nothing` | (a) |
+| 5 | `tests/contract/test_gate_wiring_081.py::test_a_block_lands_blocked_after_the_record` | (a) |
+| 6 | `tests/contract/test_gate_wiring_081.py::test_a_passing_line_merges_and_records_merged` | (a) |
+| 7 | `tests/contract/test_gate_wiring_081.py::test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir` | (a) |
+| 8 | `tests/unit/test_loop_state_engine.py::test_dead_no_exit_record_is_never_done` | (b) host-dependent loop-state start token |
+| 9 | `tests/unit/test_loop_state_engine.py::test_derived_deadline_overrun_with_live_process_is_timeout_watch` | (b) |
+| 10 | `tests/unit/test_loop_state_engine.py::test_derived_dead_no_signal_and_running` | (b) |
+| 11 | `tests/unit/test_loop_state_engine.py::test_missing_registry_continues_evaluation` | (b) |
+| 12 | `tests/unit/test_loop_state_engine.py::test_sentinel_must_be_the_last_nonempty_line` | (b) |
+| 13 | `tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_home_when_runtime_env_is_absent` | (b) |
+| 14 | `tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_runtime_dir_env` | (b) |
+| 15 | `tests/unit/test_loop_state_engine.py::test_trailing_anomaly_line_with_live_process_is_watch_not_done` | (b) |
+| 16 | `tests/unit/test_loop_state_engine.py::test_unwatched_detector_positive_expired_and_negative` | (b) |
+
+**(a) 7 stale audit-fixture registry paths** — the tracked fixture
+`tests/fixtures/acceptance-hardening/audit-history/` stores its registry at
+`.specify/memory/features.md`, while the engine's audit mode reads `<root>/.specify/features.md`;
+the fixture predates the registry-path move and fails repo-wide.
+
+**(b) 9 host-dependent loop-state start-token fixtures** — the fixtures write `start=424242` while on
+Linux `/proc/<pid>/stat` field 22 returns the real numeric starttime, so the start-identity comparison
+reads a numeric mismatch (PID reuse → `DEAD`); on macOS the platform token is a formatted
+`ps -o lstart=` string, so the identity stays `unknown` and the tests pass.
+
+Both classes are pre-existing on this host, predate this feature, and are **not** repaired here:
+FR-006 forbids any engine change and SC-005 forbids edits to existing tests or fixtures. The
+EP-007 fallback (frozen baseline + name-level comparison) is the operative criterion and is
+re-disclosed in `verification.md`.

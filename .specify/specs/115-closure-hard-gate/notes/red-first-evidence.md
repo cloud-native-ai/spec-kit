@@ -77,11 +77,11 @@ existing-behaviour guards are green. No source edit had been made at either read
 red-before-implementation obligation of C-206 holds for both. Full transcript:
 `test-evidence/red-leg-run.txt` (this second reading is the file's current content).
 
-### T009 — owner + execution-side groups turn green (C-101 … C-106) — 2026-12-07T12:28Z
+### T009 — owner + execution-side groups turn green (C-101 … C-106) — 2026-12-07T12:27Z
 
 ```text
 CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_owner_subsection_present_with_four_elements tests/contract/test_closure_hard_gate.py::test_owner_four_conditions_and_transitions_untouched tests/contract/test_closure_hard_gate.py::test_owner_states_not_a_fifth_condition tests/contract/test_closure_hard_gate.py::test_execution_side_obligations_present tests/contract/test_closure_hard_gate.py::test_block_forbids_flip_and_signal_clause
-DATE=2026-12-07T12:28Z
+DATE=2026-12-07T12:27Z
 ============================== 5 passed in 6.27s ===============================
 EXIT=0
 ```
@@ -102,11 +102,11 @@ Two in-passing module corrections landed between the red leg and this reading, b
 `test_payload_fixed_name_at_declared_sites` stays red at this point by design — its second declared
 site is the driver paragraph, which T011 lands (green point T017).
 
-### T013 — driver U4 group turns green (C-107, C-108, C-112) — 2026-12-07T12:33Z
+### T013 — driver U4 group turns green (C-107, C-108, C-112) — 2026-12-07T12:29Z
 
 ```text
 CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present tests/contract/test_closure_hard_gate.py::test_u4_failure_modes_named tests/contract/test_closure_hard_gate.py::test_waiver_reproduction_clause
-DATE=2026-12-07T12:33Z
+DATE=2026-12-07T12:29Z
 ============================== 3 passed in 6.25s ===============================
 EXIT=0
 ```
@@ -122,7 +122,7 @@ Neighbouring guards over the two edited documents, run as a targeted set through
 
 ```text
 CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_status_gate_owner.py tests/contract/test_harness_triple_structure.py tests/contract/test_review_code_composition.py tests/contract/test_acceptance_review_composition.py --names-out .specify/.tmp/implement-115-driver-neighbours.txt
-DATE=2026-12-07T12:33Z
+DATE=2026-12-07T12:29Z
 ============================= 172 passed in 7.10s ==============================
 EXIT=0
 ```
@@ -130,11 +130,11 @@ EXIT=0
 Zero failed names — the additive owner subsection and the additive U4 paragraph disturb no existing
 guard.
 
-### T017 — pointer, fixed-name census and single-definition guards turn green (C-109, C-110, C-203) — 2026-12-07T12:38Z
+### T017 — pointer, fixed-name census and single-definition guards turn green (C-109, C-110, C-203) — 2026-12-07T12:30Z
 
 ```text
 CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_pointer_lines_reach_owner_anchor tests/contract/test_closure_hard_gate.py::test_fixed_name_site_census tests/contract/test_closure_hard_gate.py::test_payload_fixed_name_at_declared_sites tests/contract/test_closure_hard_gate.py::test_single_definition_scan
-DATE=2026-12-07T12:38Z
+DATE=2026-12-07T12:30Z
 ============================== 4 passed in 6.25s ===============================
 EXIT=0
 ```
@@ -168,11 +168,11 @@ tokens are now pinned in their backticked spelling (`` `accept` `` / `` `block` 
 forbidden tokens (fixed file name, condition table, reason set, threshold, exit-code value) are
 unchanged.
 
-### T018 — the zero-change guards (C-111) — 2026-12-07T12:39Z
+### T018 — the zero-change guards (C-111) — 2026-12-07T12:31Z
 
 ```text
 CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_engine_and_sentinel_byte_identity tests/contract/test_closure_hard_gate.py::test_owner_four_conditions_and_transitions_untouched tests/contract/test_closure_hard_gate.py::test_zero_change_boundary_names
-DATE=2026-12-07T12:39Z
+DATE=2026-12-07T12:31Z
 ========================= 1 failed, 2 passed in 6.26s =========================
 EXIT=1
 ```
@@ -192,3 +192,12 @@ T005 already declares "`verification.md` SHA rows absent" as one of the four red
 leg. The C-111 boundary reading therefore lands green in the full-module run of T023; this row
 records the two guards that are green at T018 and the transient of the third, and no claim of a
 green C-111 is made here.
+
+### Timestamp correction (disclosed) — 2026-12-07T12:33Z
+
+The `DATE=` values of the T009 / T013 / T017 / T018 rows above, the T010 row of
+`notes/quickstart-run.md` and the T008 / T012 / T016 headings of `test-evidence/mirror-parity.txt`
+were first written as estimates. They have been corrected to **measured** values taken from the
+mtime of the artifact each row produced (the run transcript, the payload file, or the synced
+mirror/copy), per the framework's "measured, not invented" discipline. The commands, outputs, exit
+codes and counts in those rows are unchanged; only the timestamps were wrong.
