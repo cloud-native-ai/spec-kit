@@ -1,0 +1,6 @@
+# pre-analyze-check.py — analyze repair round 1 (2026-11-30, final)
+# cmd: python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/119-driver-gate-batch --stage {plan,tasks}
+== stage=plan ==
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=22 waived=0
+== stage=tasks ==
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=22 waived=0

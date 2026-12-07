@@ -1,0 +1,10 @@
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_dispatch_recipes_tdd_segment.py tests/contract/test_sdd_loop_driver_skill.py -q
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+................................                                         [100%]
+32 passed in 6.29s
+.                                                                        [100%]
+1 passed, 32 deselected in 17.31s

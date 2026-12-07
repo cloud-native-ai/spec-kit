@@ -1,0 +1,1 @@
+tests/contract/test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged

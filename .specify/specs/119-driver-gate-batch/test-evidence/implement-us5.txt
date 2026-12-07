@@ -1,0 +1,61 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_checkpoint_recurrence.py tests/integration/test_checkpoint_recurrence_flow.py tests/contract/test_checkpoint_protocol.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..............F.                                                         [100%]
+=================================== FAILURES ===================================
+_ test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged _
+[gw15] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged():
+        protocol = _text(PROTOCOL)
+        skill = _text(SKILL)
+    
+        # The goal/team sentences are written in the binding model's vocabulary.
+        assert "goal_slug" in protocol, "the goal sentence names the goal by its binding identity"
+        assert "`goal_slug`" in skill, "the driver writes the new spine key"
+    
+        # The retired scope syntax appears nowhere in the driver's protocol or manual.
+        for text, name in ((protocol, "checkpoint-protocol.md"), (skill, "SKILL.md")):
+            for retired in RETIRED_SCOPE_SYNTAX:
+                assert retired not in text, (
+                    f"{name} still carries the retired scope syntax {retired!r}")
+    
+        # The legacy spine keys survive only as a read-only alias statement, never as a
+        # write instruction: the driver's write rule names the new keys.
+        assert "origin_spec_dir" in skill, "the new spine key set is complete"
+        assert "MUST 只落新键" in skill or "writes the new keys only" in skill, (
+            "the driver states the new keys are the only write targets")
+    
+        # Preserved: the stage chain and the completion-sentinel authority.
+        assert STAGE_CHAIN in skill, "the stage chain literal is unchanged"
+        assert "sentinel" in protocol, "the sentinel remains the completion authority"
+        assert "### 5. Direction audit" in protocol, (
+            "the direction audit stays a mandatory checkpoint part")
+    
+        # Preserved: the five parts stay in order and no new part is inserted.
+        headings = [line for line in protocol.splitlines() if line.startswith("### ")]
+        numbered = headings[:5]
+        assert [h.split()[1] for h in numbered] == ["1.", "2.", "3.", "4.", "5."], (
+            f"the checkpoint part sequence changed: {numbered}")
+    
+        # Decomposition §22 is retitled to the binding model, not the retired scope.
+        decomposition = (
+            ROOT / "skills/external/sdd-loop-driver/references/decomposition-model.md"
+        ).read_text(encoding="utf-8")
+>       assert "## 22. Team mode (a goal-bound team)" in decomposition
+E       AssertionError: assert '## 22. Team mode (a goal-bound team)' in '# Decomposition Model — Runtime Owner (Parts 1–5)\n\n**Feature**: 070 — Task Decomposition & Team Coordination for Su...declarations/facts/concurrency-slot-and-reserve.yaml`; this file carries no ceiling and no cap number (C-082/C-083).\n'
+
+tests/contract/test_checkpoint_protocol.py:107: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged
+1 failed, 15 passed in 6.30s
+
+# NOTE (disclosure, 2026-12-07): the single failure above is
+# tests/contract/test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged
+# — a PRE-EXISTING baseline failure, present with the same name in baseline-failed.txt.
+# Cause (verified at 1d6a6a8e9): decomposition-model.md §22 reads "Team mode (scope = spec)"
+# while the guard expects "Team mode (a goal-bound team)"; unrelated to feature 119. All of
+# the guard's checkpoint-protocol assertions (five-part sequence, stage chain, keys) are
+# green in this reading; the guard file itself is byte-identical to the baseline.

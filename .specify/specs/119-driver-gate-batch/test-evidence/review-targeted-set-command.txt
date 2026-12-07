@@ -1,0 +1,38 @@
+# Review stage — targeted-set-v1 selection + run record (E3 evidence)
+stage=review
+stage_base=cc909e99c24a176bb4a3fcb8b890bcad5983839d
+spec_dir=.specify/specs/119-driver-gate-batch
+algorithm_owner=.specify/specs/075-sdd-loop-efficiency/contracts/test-budget.md TB-05 (carrier: skills/external/sdd-loop-driver/references/efficiency-model.md §2.3)
+
+## selection command (verbatim, one line)
+STAGE_BASE=cc909e99c; SPEC_DIR=.specify/specs/119-driver-gate-batch; TEST_ROOTS="tests/unit tests/contract tests/integration tests/scenarios"; CANDS=$(find $TEST_ROOTS -type f -name "test_*.py" | LC_ALL=C sort); CHANGED=$( { git diff --name-only --diff-filter=ACMR $STAGE_BASE..HEAD; git status --porcelain | sed "s/^...//" | sed "s/.* -> //"; } | LC_ALL=C sort -u ); SEL=""; for p in $CHANGED; do case "$p" in tests/unit/*|tests/contract/*|tests/integration/*|tests/scenarios/*) SEL="$SEL$p\n";; tests/fixtures/*) SEL="$SEL$(grep -lF "$p" $CANDS 2>/dev/null)\n";; *) stem=$(basename "$p"); stem="${stem%.*}"; SEL="$SEL$(grep -lF "$p" $CANDS 2>/dev/null)\n$(grep -lF "$stem" $CANDS 2>/dev/null)\n";; esac; done; SHORT=$(basename "$SPEC_DIR" | sed "s/^[0-9]*-//"); for f in $(find tests/contract tests/integration -type f -name "test_*.py" | LC_ALL=C sort); do if grep -qF "$SHORT" "$f" || grep -qF "skills/external/sdd-loop-driver" "$f" || grep -qF "docs/reference/skills/sdd-loop-driver.md" "$f"; then SEL="$SEL$f\n"; fi; done; printf "$SEL" | sed "/^\$/d" | LC_ALL=C sort -u > $SPEC_DIR/test-evidence/review-targeted-set.txt
+
+## selection output
+output_path=.specify/specs/119-driver-gate-batch/test-evidence/review-targeted-set.txt
+selected_count=258
+candidate_count=627
+output_sha256=88ddb70aa5d34c8a447239da4f403f3e5f3eed192c79b756d9e3791219ad0231
+
+## run command (verbatim)
+SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --names-out .specify/specs/119-driver-gate-batch/test-evidence/review-targeted-failed.txt $(cat .specify/specs/119-driver-gate-batch/test-evidence/review-targeted-set.txt | tr '\n' ' ')
+
+## run reading
+at_start=2026-12-07T10:22:07Z
+at_end=2026-12-07T10:23:56Z
+rc=1
+passed=4911
+failed=101
+skipped=4
+runner_second_pass=1 passed (declared serial test)
+runner_tier=fast excluded_slow=7
+failed_names_path=.specify/specs/119-driver-gate-batch/test-evidence/review-targeted-failed.txt
+evidence_ptr=.specify/specs/119-driver-gate-batch/test-evidence/review-targeted-run.log
+baseline=.specify/specs/119-driver-gate-batch/baseline-failed.txt
+name_level_comparison=LC_ALL=C comm -13 <sorted baseline> <sorted review run> -> empty
+new_failures=0
+
+## smoke re-verification (implementation segment)
+smoke_command=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_pre_analyze_clause_form.py tests/contract/test_verifier_dispatch_death.py -q
+smoke_rc=0
+smoke_reading=26 passed in 6.61s
+smoke_evidence_ptr=.specify/specs/119-driver-gate-batch/test-evidence/review-smoke-rerun.log

@@ -143,8 +143,11 @@ def test_non_concrete_blocked_by_is_advisory(tmp_path):
     proc = _run(spec)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     record = _record(proc)
-    assert record["summary"]["advisories"] == 1
-    assert record["findings"][0]["severity"] == "advisory"
+    # Two advisories since Feature 119: the blocked-by placeholder plus the additive
+    # `clause-form` advisory on this fixture's legacy `AB-` contract (C-112).
+    assert record["summary"]["advisories"] == 2
+    assert any(f["check"] == "blocked-by" and f["severity"] == "advisory"
+               for f in record["findings"])
 
 
 def test_local_clause_dangling_fails(tmp_path):

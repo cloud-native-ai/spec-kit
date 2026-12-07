@@ -1,0 +1,38 @@
+{
+  "stage": "implement",
+  "wall_clock_cap_minutes": 12,
+  "dispatches": [
+    {
+      "dispatch": 1,
+      "requested_wall_clock": 12,
+      "wall_clock_start": "2026-12-07T10:00:00Z",
+      "elapsed": 12.5,
+      "events_since_verdict": 3,
+      "outcome": "dead",
+      "cause": "wall-clock",
+      "fallback": "validated: direct re-read",
+      "evidence_ptr": "test-evidence/implement.jsonl#verifier-dispatch-1",
+      "events": [
+        {"seq": 1, "verdict": false, "offset_minutes": 1.0},
+        {"seq": 2, "verdict": false, "offset_minutes": 6.0},
+        {"seq": 3, "verdict": false, "offset_minutes": 12.5}
+      ]
+    },
+    {
+      "dispatch": 2,
+      "requested_wall_clock": 12,
+      "wall_clock_start": "2026-12-07T10:20:00Z",
+      "elapsed": 8.0,
+      "events_since_verdict": 2,
+      "outcome": "verdict",
+      "cause": "na",
+      "fallback": "na",
+      "evidence_ptr": "test-evidence/implement.jsonl#verifier-dispatch-2",
+      "events": [
+        {"seq": 1, "verdict": false, "offset_minutes": 2.0},
+        {"seq": 2, "verdict": false, "offset_minutes": 5.0},
+        {"seq": 3, "verdict": true, "offset_minutes": 7.0}
+      ]
+    }
+  ]
+}

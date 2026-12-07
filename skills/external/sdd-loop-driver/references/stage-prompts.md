@@ -91,6 +91,8 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 
 **阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成并点名载体与当前值。review 的 U4 MUST 读取 review 记录中的评审区间，并与 implement 记录携带的 `REVIEW_BASE`/`REVIEW_HEAD` 比对；不一致即判未完成。
 
+**验证器派发判死读数（119）**：每次验证器子派发 MUST 携带两项判死读数并首先核验，任一触发即判该次派发死亡——墙钟上限 **12 分钟** 与「自上一次 verdict 起连续 **20** 个验证器事件仍无 verdict」。四项事件模型一并声明一次：**验证器事件单位** = 该次子派发自身事件流中的一行事件；**verdict 事件定义** = 携带该次校验结论的事件；**事件流来源** = 该次验证器子派发自身的 stream（不是阶段 watcher 流）；**墙钟的起点** = 该次派发开始时记录的 `wall_clock_start`。两项读数只作用于验证器子派发层：watcher 判定/退出码与 § U5 的阶段 deadline 与重试上限逐字不变。判死后驱动 MUST 直接进入既有 U5 停环动作（状态脊 `stalled` + 四要素上送件；其余动作归 § U5 owner）：该停线 MUST NOT 消耗阶段重试计数，U5 步骤 1–2 对既有终止判定的重试路由逐字不变，MUST NOT 新增 Registry 转态；MUST NOT 向验证器进程发出任何 kill/terminate 信号。判死后验证 MUST 回退为直接重读（由 U4 执行者在该次判死处置内、停线上送之前完成），记录基础短语 `validated: direct re-read`（owner：`skills/internal/analyze-artifacts/references/validation-and-report.md` § 5.5；评审侧同形引用 `skills/internal/review-sdd-process/SKILL.md` § 5；驱动只引用基础短语，判死原因记录在驱动自有的派发行）。判死原因 `wall-clock` / `no-progress` 记入该派发行的 `cause` 字段。每次派发的读数在该阶段证据记录文件 `test-evidence/<stage>.jsonl` 中追加一行 `row_type: verifier-dispatch`，携带请求的墙钟上限、墙钟起点、实际经过时间、自上次 verdict 起的事件数、结果（`verdict` / `dead`）、原因（`wall-clock` / `no-progress` / `na`）、死亡时的回退行与证据指针。fallback 率 = 判死并回退的派发数 / 该阶段验证器派发总数，由这些行复算；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值。边界：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。
+
 **表达类的四项增补校验（全部 blocking）**：类别只改变两件事——用哪套算子证明同一不变量、预算槽位里装什么。MUST NOT 因类别改变阶段序列、哨兵字面量、watcher 判定与退出码、卡死处置、快车道判据或 analyze / review 的调用率（两者保持 100%）。表达类特性线的 U4 在既有四条件之外 MUST 全部通过以下四项，任一项不成立即判未完成：
 
 - **(a) 算子结果齐备**：本阶段**在门禁 owner 阶段算子表中登记的 blocking 行**各有一条结果记录，且无 `not-evaluated`——**计数分母只取该表**：表达类 implement 为 1 行（`G-implement-structure`）；四个 CLI 输出面 MUST NOT 各自被当作算子重复计入。站点构建检查并入同一算子的 `face=build` **子行**，不另立算子、不另占 `operator_id`（`face_scope` 三值：`gate` / `cli` 只出现在算子级行，`sub` 只出现在面级解释行）。
@@ -179,6 +181,8 @@ out-of-slot-exception with a reason and evidence. Intermediate verification uses
 targeted-set-v1 (efficiency-model §2.3) and leaves an E3 stage-status row in
 EVIDENCE_DIR.
 ```
+
+**授权追加（119）**：预算放宽时，在同一个 `<!-- test-budget:begin/end -->` 围栏内**追加**一条授权行——判别键 `kind: authorizations`，携带 `seq`（正整数、在授权行之间严格递增）、`date`（ISO-8601）、`scope`（其 `selection` 为非空的测试选择面）、`slots`（封闭槽位集内的非空数组）与 `source`；审计按 `seq` 严格最大的最新一条授权判定。若保留遗留 `test_budget_after_baseline` 字段，其所在行 MUST 带 `legacy: true` 与 `derived_from_seq: <n>` 派生标记；不新增围栏、槽位值或台账。
 
 ### implement 证据面（表达类，C-017…C-019）
 

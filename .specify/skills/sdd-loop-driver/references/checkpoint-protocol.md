@@ -144,6 +144,53 @@ a residue row is the defect this section exists to forbid.
 before the last correction of the run. A residue that is still open at closure is named in closure, and it is the
 one thing an "everything closed" closure sentence is not allowed to hide.
 
+## Observations and recurrence (119)
+
+**What this section owns.** The observation entry shape and the recurrence count over one
+line's own checkpoint sequence. It is not a sixth agenda part: parts 1–5, `## Rules` and
+the minimal shape are unchanged, and a checkpoint that reports no observation carries no
+`## Observations` block.
+
+**Entry shape (`## Observations` block of a checkpoint file).** One entry per observation,
+each with all five fields:
+
+- `statement` — the observation as one normalized line;
+- `framework_location` — the path plus the section anchor where the pattern lives;
+- `recurrence:` — an integer ≥ 1: the count of this observation in this line's checkpoint sequence;
+- `disposition` — `promoted <id>` (an existing `.specify/register.md` row id) or
+  `parked <todo path>` (an existing file under `.specify/todo/`); `none` is legal only
+  at recurrence 1;
+- `evidence` — the pointer that shows the observation.
+
+**Identity (declared once, here).** Two entries are the same observation when their
+normalized statement — trimmed, internal whitespace collapsed to one space, compared
+case-sensitively — and their framework location are equal. Counting scope is this line's
+own checkpoint sequence, each line counting from 1; a cross-line reference may be cited
+as evidence but is never auto-accumulated.
+
+**Legacy readings.** A checkpoint without `recurrence:` — including a free-text
+`observations:` line — reads as recurrence = 1; a history file is never rewritten.
+
+**Disposition obligation at recurrence ≥ 2.** The entry MUST record its disposition on
+the entry itself: promoted as a registered row of `.specify/register.md` whose one-line
+meaning names the owner and the target (a newly minted id keeps the
+`<PREFIX>-<feature>-NN` shape, e.g. `REC-119-NN`), or parked through the existing
+`.specify/todo/` store. Validity is decided only here: `promoted <id>` must resolve to an
+existing register row, `parked <todo path>` must exist, and `none` is legal only at
+recurrence = 1. The observation MUST NOT continue as an undisposed new observation.
+
+**Report rows (advisory).** The next U4 checkpoint step reads the sequence and reports one
+line per problem, in one shape: `<statement> — <problem>`. A recurrence ≥ 2 entry whose
+disposition fails the validity predicate is reported as a violation naming the
+observation; an entry that cannot establish identity (no framework location, or no
+normalizable statement) is never counted toward recurrence and is reported as a
+malformed entry in the same row shape. These rows are advisory: they do not block the
+stage advance and do not change the existing sentinel judgment.
+
+**No new stores.** Promotion and parking reuse the existing stores only
+(`.specify/register.md`, `.specify/todo/`); no new store, scheduler or second ledger is
+introduced.
+
 ## Rules
 
 - All five parts are present. An inapplicable part carries `n/a` and a reason; omission is a defect.

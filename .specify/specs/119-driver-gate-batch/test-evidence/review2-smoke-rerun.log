@@ -1,0 +1,14 @@
+# capture: review stage round 2 smoke re-run
+# capture: at_start=2026-12-07T11:20:17Z
+# capture: command=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_pre_analyze_clause_form.py tests/contract/test_verifier_dispatch_death.py -q
+# capture: command source=.specify/specs/119-driver-gate-batch/verification.md smoke_command
+# capture: everything below this line is the runner output verbatim (stdout+stderr)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_pre_analyze_clause_form.py tests/contract/test_verifier_dispatch_death.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..........................                                               [100%]
+26 passed in 6.59s
+# capture: exit_status=0
+# capture: at_end=2026-12-07T11:20:25Z

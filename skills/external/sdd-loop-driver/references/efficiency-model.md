@@ -337,7 +337,7 @@ analyze 是跨产物一致性的最后防线，不是第一次检查。requireme
 
 ### 6.2 检查项
 
-> **检查名封闭集与每阶段必需文件集的 owner 是 `shared/declarations/facts/driver-gate-roster.yaml#/statement`**（`checks` / `stages`），引擎经共享读取入口取用；下表只描述各判据的内容与严重度，不复述该集合的所有权，新增/改名以声明为准。
+> **检查名封闭集、每阶段必需文件集、以及检查严重度与 strict 豁免策略的 owner 是 `shared/declarations/facts/driver-gate-roster.yaml#/statement`**（`checks` / `stages` / `severities` / `strict_exempt`），引擎经共享读取入口取用；下表只描述各判据的内容与严重度，不复述该集合的所有权，新增/改名以声明为准。
 
 | 检查 | 判据 | 严重度 |
 |------|------|--------|
@@ -361,13 +361,20 @@ pre-analyze-check.py --spec-dir D --stage requirements|plan|tasks --repo R \
 ### 6.4 修复与豁免
 
 1. error 级 finding MUST 在所属制品修复后重跑预检；连续两轮仍失败按 stall 纪律处理。
-2. advisory 默认不阻挡；`--strict` 把它们升级为阻挡，用于收口前加固。
+2. advisory 默认不阻挡；`--strict` 把它们升级为阻挡（`shared/declarations/facts/driver-gate-roster.yaml` 的 `strict_exempt` 声明豁免的检查除外），用于收口前加固。
 3. 豁免 MUST 使用 `--waive check:path:line` 精确到行，并在状态脊记录理由；MUST NOT 用宽泛豁免掩盖整类漂移。
 4. 预检 MUST NOT 替代 analyze：预检只处理机械可判定项，语义/覆盖/宪法冲突仍由 analyze 判定，analyze 的 CRITICAL/HIGH 归零判据不削弱。
 
 ### 6.5 钉住
 
 行为由 `tests/unit/test_pre_analyze_check.py` 覆盖；脚本接口与 owner 文档由 `tests/contract/test_sdd_loop_driver_gates.py` 钉住。
+
+### 6.6 `clause-form` advisory 的两个具名升级条件
+
+`clause-form` 发现（`shared/declarations/facts/driver-gate-roster.yaml` 声明）以 advisory 起步，本文件是其升级条件的唯一 owner。升级 MUST NOT 自动发生：只有下列条件之一成立后、由一次具名后续变更把该检查升级为 blocking。
+
+- **E1 `recurrence-two-lines`**：同一缺口类别（namespace 读取缺口 / 无条款形态 / 零可抽取条款）在本特性落地后连续两条 SDD 线复现。E1 以 SDD 线为单位计数：同一条线内 plan/tasks 各发射一次只计该线 1 次；跨线按类别比较，不要求同一路径。
+- **E2 `downstream-anomaly-attribution`**：后续阶段的 ANOMALY 或门失败记录显式引用已发出的 `clause-form` advisory（路径 + 消息摘录）——该记录的作者即归因者，引用发生方可计数。
 
 ## 7. 跨特性重叠预检（Cross-Feature Overlap Pre-check）
 

@@ -1,0 +1,7 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_audit_budget_authorizations.py tests/unit/test_audit_test_budget.py tests/contract/test_loop_state_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+....................................................................     [100%]
+68 passed in 9.37s
