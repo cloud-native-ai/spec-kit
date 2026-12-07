@@ -1,0 +1,303 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_plan_fact_impact_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.....FFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+_____ TestTemplateSectionShape.test_c109_placement_after_project_structure _____
+[gw8] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7f3fed366c90>
+
+    def test_c109_placement_after_project_structure(self):
+        headings = h2_headings(read(TEMPLATE))
+>       assert headings.count(SECTION) == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7f3fed649680>('## Fact Impact Sweep')
+E        +    where <built-in method count of list object at 0x7f3fed649680> = ['## Summary', '## Technical Context', '## Constitution Check', '## Decision Tensions', '## Project Structure', '## Execution Premises', ...].count
+
+tests/contract/test_plan_fact_impact_contract.py:143: AssertionError
+_______ TestTemplateSectionShape.test_c101_exactly_one_mandatory_section _______
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7f3351a28c90>
+
+    def test_c101_exactly_one_mandatory_section(self):
+        text = read(TEMPLATE)
+>       assert h2_headings(text).count(SECTION) == 1, (
+            "C-101: the plan template must carry exactly one %r section" % SECTION
+        )
+E       AssertionError: C-101: the plan template must carry exactly one '## Fact Impact Sweep' section
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7f33515ed9c0>('## Fact Impact Sweep')
+E        +    where <built-in method count of list object at 0x7f33515ed9c0> = ['## Summary', '## Technical Context', '## Constitution Check', '## Decision Tensions', '## Project Structure', '## Execution Premises', ...].count
+E        +      where ['## Summary', '## Technical Context', '## Constitution Check', '## Decision Tensions', '## Project Structure', '## Execution Premises', ...] = h2_headings('# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n')
+
+tests/contract/test_plan_fact_impact_contract.py:65: AssertionError
+____ TestTemplateSectionShape.test_c103_executed_command_and_complete_hits _____
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7fc373014250>
+
+    def test_c103_executed_command_and_complete_hits(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+_ TestTemplateSectionShape.test_c105_closed_classification_with_no_dropped_hits _
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7f83d82e4750>
+
+    def test_c105_closed_classification_with_no_dropped_hits(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+_______ TestTemplateSectionShape.test_c107_source_and_mirror_double_pin ________
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7f8313bfda10>
+
+    def test_c107_source_and_mirror_double_pin(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+__ TestTemplateSectionShape.test_c111_commands_reproducible_in_repo_root_form __
+[gw10] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7fb08c5b3e10>
+
+    def test_c111_commands_reproducible_in_repo_root_form(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+_________ TestTemplateSectionShape.test_c104_explicit_zero_hit_reading _________
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7f3a69014e90>
+
+    def test_c104_explicit_zero_hit_reading(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+_____________ TestTemplateSectionShape.test_c110_no_new_machinery ______________
+[gw9] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7f4ab01cf3d0>
+
+    def test_c110_no_new_machinery(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+___ TestTemplateSectionShape.test_c108_record_shape_pointer_no_second_shape ____
+[gw7] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7efddf409b90>
+
+    def test_c108_record_shape_pointer_no_second_shape(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+_ TestTemplateSectionShape.test_c102_three_fact_classes_with_pattern_and_filtered_scope _
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7fe46a5f24d0>
+
+    def test_c102_three_fact_classes_with_pattern_and_filtered_scope(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+______________ TestTemplateSectionShape.test_c106_per_hit_fields _______________
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_plan_fact_impact_contract.TestTemplateSectionShape object at 0x7fea33ce55d0>
+
+    def test_c106_per_hit_fields(self):
+>       body = norm(template_section())
+                    ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_plan_fact_impact_contract.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_plan_fact_impact_contract.py:59: in template_section
+    return fx.h2_section(read(TEMPLATE), SECTION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Implementation Plan: [SPEC]\n\n**Branch**: `[###-spec-name]` | **Date**: [DATE] | **Spec**: [link]\n**Requirement →...n| [e.g. Contracts] | [`contracts/`] | [N files: names] |\n| [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |\n'
+heading = '## Fact Impact Sweep'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Fact Impact Sweep' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+=========================== short test summary info ============================
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c109_placement_after_project_structure
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c101_exactly_one_mandatory_section
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c103_executed_command_and_complete_hits
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c105_closed_classification_with_no_dropped_hits
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c107_source_and_mirror_double_pin
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c111_commands_reproducible_in_repo_root_form
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c104_explicit_zero_hit_reading
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c110_no_new_machinery
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c108_record_shape_pointer_no_second_shape
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c102_three_fact_classes_with_pattern_and_filtered_scope
+FAILED tests/contract/test_plan_fact_impact_contract.py::TestTemplateSectionShape::test_c106_per_hit_fields
+11 failed, 5 passed in 6.28s
+# failed-name list written: .specify/specs/117-plan-fact-impact/test-evidence/red-t010-names.txt (11 entries) passes=1

@@ -1,1 +1,3 @@
-PASS: .specify/specs/117-plan-fact-impact/tasks.md — 0 error(s), 0 warning(s)
+GATE-1 reading (2026-12-07, implement close-out):
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/117-plan-fact-impact/tasks.md
+PASS: .specify/specs/117-plan-fact-impact/tasks.md — 0 error(s), 0 warning(s)  (exit 0; 0 WARN to adjudicate)

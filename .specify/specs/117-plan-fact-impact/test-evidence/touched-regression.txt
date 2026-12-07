@@ -1,0 +1,589 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_acceptance_schema_ownership.py tests/contract/test_decision_tension_contract.py tests/contract/test_document_structure_gate.py tests/contract/test_user_facing_comprehension_doc.py tests/contract/test_acceptance_state_machine.py tests/contract/test_green_point_claim.py tests/contract/test_neutrality_budget.py tests/contract/test_validate_tasks_green_semantics.py tests/contract/test_code_review_skill_contract.py tests/contract/test_expression_compatibility.py tests/contract/test_gate_wiring_081.py tests/contract/test_review_p1_review_loop.py tests/contract/test_seal_boundaries.py tests/contract/test_sealed_status_domain.py tests/contract/test_status_gate_owner.py tests/contract/test_stage_class_wiring.py tests/contract/test_migration_distribution.py tests/contract/test_run_skills_wiring.py tests/contract/test_skill_layer_visibility_guards.py tests/contract/test_objective_analysis_gate.py tests/contract/test_self_improvement_conformance.py tests/contract/test_surface_interface_contract.py tests/unit/test_surface_interface_check.py tests/contract/test_validate_tasks_parallel_safety.py tests/contract/test_plan_fact_impact_contract.py tests/contract/test_expected_artifact_set_contract.py tests/contract/test_planned_delivery_projection_contract.py tests/contract/test_plan_stage_workflow_contract.py tests/fixtures/plan-fact-impact/seeded/tracked/test_feature.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+.....F....................FF............................................ [ 36%]
+................F....................................................... [ 49%]
+......F...................................F............................F [ 61%]
+............................F.F..F...................................... [ 73%]
+........................................................................ [ 85%]
+.......................F.............................F......F.F...F..F.. [ 98%]
+FF.......F.                                                              [100%]
+=================================== FAILURES ===================================
+__________________________ test_c1_zero_new_commands ___________________________
+[gw107] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c1_zero_new_commands():
+        template_files = sorted(COMMANDS_DIR.glob("*.md"))
+        stems = sorted(path.stem for path in template_files)
+>       assert stems == sorted(FROZEN_COMMANDS), (
+            "command template name set drifted (C-1: zero new / renamed / deleted "
+            "commands). expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_COMMANDS),
+                len(stems),
+                sorted(set(stems) ^ set(FROZEN_COMMANDS)),
+            )
+        )
+E       AssertionError: command template name set drifted (C-1: zero new / renamed / deleted commands). expected 32, found 33; symmetric difference: ['decide']
+E       assert ['agents', 'a...itution', ...] == ['agents', 'a...itution', ...]
+E         
+E         At index 6 diff: 'decide' != 'derive'
+E         Left contains one more item: 'tools'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:447: AssertionError
+______________ test_c5_non_wiring_files_keep_their_frozen_hashes _______________
+[gw108] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c5_non_wiring_files_keep_their_frozen_hashes():
+>       manifest = _hash_manifest()
+                   ^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_compatibility.py:1028: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expression_compatibility.py:399: in _hash_manifest
+    text = _read(HASH_MANIFEST)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/117-plan-fact-impact/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), "expected file missing: %s" % path.relative_to(REPO_ROOT)
+E       AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/117-plan-fact-impact/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt').is_file
+
+tests/contract/test_expression_compatibility.py:325: AssertionError
+__________ test_the_directory_registry_difference_is_fully_classified __________
+[gw139] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_the_directory_registry_difference_is_fully_classified():
+        diff = _audit_difference()
+>       assert diff["unregistered_live"] == sorted(UNREGISTERED_LIVE_SPECS), (
+            "C-036: a live spec directory without a registry row is a difference entry; "
+            "a new one MUST be registered or pinned here with its reason. Ungoverned: "
+            f"{diff['unregistered_live']}"
+        )
+E       AssertionError: C-036: a live spec directory without a registry row is a difference entry; a new one MUST be registered or pinned here with its reason. Ungoverned: ['067', '104']
+E       assert ['067', '104'] == ['067', '075', '080']
+E         
+E         At index 1 diff: '104' != '075'
+E         Right contains one more item: '080'
+E         Use -v to get more diff
+
+tests/contract/test_seal_boundaries.py:772: AssertionError
+_______ TestScenarioFTerminologyZeroHit.test_a3_alias_list_still_exists ________
+[gw21] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_decision_tension_contract.TestScenarioFTerminologyZeroHit object at 0x7fd0dfe5a390>
+
+    def test_a3_alias_list_still_exists(self):
+        aliases = a3_aliases()
+        assert aliases == EXPECTED_ALIASES, (
+            "the positive control failed: A3's alias list was renamed, reordered or emptied "
+            f"({aliases!r}); the zero-hit scan below would otherwise look for nothing"
+        )
+        assert len(set(aliases)) == len(aliases) == 5, (
+            f"A3 must enumerate five distinct aliases; got {aliases!r}"
+        )
+        # The ruling still declares the whitelist as exactly two places and names the second.
+        line = a3_line()
+        assert "白名单只有两处" in line, (
+            "A3 must keep declaring a two-place whitelist; a widened whitelist is a contract "
+            "change, not a wording tweak"
+        )
+>       assert ".specify/features/076-decision-tension-contract.md" in line, (
+            "A3 must keep naming the feature-detail appendix as the second whitelisted place"
+        )
+E       AssertionError: A3 must keep naming the feature-detail appendix as the second whitelisted place
+E       assert '.specify/features/076-decision-tension-contract.md' in '- **A3（术语裁决）**：对外一律工程词——DTR、反题（antithesis）、反指标（落在 `expected_sacrifice`）、判别性证据（`discriminating_evidence`）、重开条件（`revisi...tures/076.md` § 附「内部别名映射（仅供理解，不进用户界面）」；该文件是 Feature 详情，不在 `shared/`、`templates/`、`skills/` 三棵分发面内，因此不参与 SC-007 的零命中计数。'
+
+tests/contract/test_decision_tension_contract.py:1865: AssertionError
+_ TestScenarioBAnalyzeStructuralChannel.test_channel_only_add_allowed_delta_enumeration _
+[gw14] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_decision_tension_contract.TestScenarioBAnalyzeStructuralChannel object at 0x7f748c71cc50>
+
+    def test_channel_only_add_allowed_delta_enumeration(self):
+        detection = read(ANALYZE_DETECTION)
+    
+        # (1) The count heading changes by exactly one, and the new channel letter is unique.
+        count_headings = [line for line in detection.splitlines()
+                          if line.startswith("## The ") and line.endswith("passes")]
+        assert count_headings == ["## The eight passes"], (
+            "C-5: the count heading must carry the new channel; found "
+            f"{count_headings!r}"
+        )
+        subsections = [line for line in detection.splitlines()
+                       if re.match(r"^### [A-Z]\. ", line)]
+        letters = [re.match(r"^### ([A-Z])\. ", line).group(1) for line in subsections]
+        assert letters == ["A", "B", "C", "D", "E", "F", "G", "I"], (
+            f"C-5: the channel letters must be A-G plus I (H is the checklist pass); {letters!r}"
+        )
+        assert len(set(letters)) == len(letters), f"C-5: a channel letter repeats: {letters!r}"
+    
+        # (2) The declared allowed delta is exactly 「the new channel section + the count line」.
+        removed, added = diff_lines(ANALYZE_DETECTION)
+        assert removed == ["## The seven passes"], (
+            "C-5: the delta set declares ZERO deleted or rewritten lines outside the count "
+            f"line; removed {removed!r}"
+        )
+        assert added == ["## The eight passes"] + channel_section_lines(), (
+            "C-5: every added line must belong to the new channel section or be the count "
+            "heading; the comparison unit is 「existing paragraph / new paragraph」"
+        )
+    
+        # (3) SKILL.md is a pointer update OUTSIDE the containment claim: its only
+        # deltas are the pass-enumeration paragraph, the `## Rounds` section (added by
+        # Feature 081c, f892c8a8, 2026-11-03 — the two-round adjudication; see
+        # rounds_section_lines), the compiled Wrap-up banner (see compiled_banner_delta
+        # below) and the compiled close-out step line (added by Feature 091, the
+        # singular close-out that appended one wrap-up handler row to the registry this
+        # face is compiled from; see closeout_step_delta below — both machine-owned).
+        # The added-line multiset must equal paragraph-delta ∪ Rounds-section ∪
+        # banner-line ∪ close-out-line exactly (hunk order is file order, so the
+        # comparison is order-free); any fifth delta stays red.
+        old_paragraph = pointer_paragraph(git_show(ANALYZE_SKILL))
+        new_paragraph = pointer_paragraph(read(ANALYZE_SKILL))
+        old_banner, new_banner = compiled_banner_delta(ANALYZE_SKILL)
+        _, closeout_step = closeout_step_delta(ANALYZE_SKILL)
+        removed_skill, added_skill = diff_lines(ANALYZE_SKILL)
+>       assert removed_skill == (
+            [line for line in old_paragraph if line not in new_paragraph]
+            + [old_banner]
+        ), (
+            "C-5: SKILL.md must change only inside its pass-enumeration paragraph and its "
+            f"compiled Wrap-up banner; removed {removed_skill!r}"
+        )
+E       AssertionError: C-5: SKILL.md must change only inside its pass-enumeration paragraph and its compiled Wrap-up banner; removed ['Canonical extraction source: `templates/commands/analyze.md` § Execution Steps 1–7,', 'Operating Principles, and the do-not-flag list. The command template keeps entry +', 'delegation only.', '- **Constitution authority**: `.specify/memory/constitution.md` is non-negotiable in this', '`.specify/memory/features.md` (if present); `FEATURE_DETAILS_DIR` =', '`.specify/memory/features/` (if present) — the index rows live in `features.md`, the', 'matching detail file at `features/<ID>.md`, and the install-shipped sample at', '| constitution | `.specify/memory/constitution.md` for principle validation |', 'Seven passes (A duplication · B ambiguity · C underspecification · D constitution alignment', '· E coverage gaps · F inconsistency · G feature relevance & accuracy) plus one checklist', 'pass (H), the same-author delegation rule, the stale-copy decision test, and the', 'do-not-flag noise floor:', '<!-- AUTO-GENERATED by probe-utils.py --action compile-embeds — truth source: .specify/shared/definitions/probe-definitions.md (## Handler / ## HandlerBinding) — fingerprint: 7877db82c58c — do not edit; edit the registry, then recompile -->']
+E       assert ['Canonical e...d`, the', ...] == ['Seven passe...ecompile -->']
+E         
+E         At index 0 diff: 'Canonical extraction source: `templates/commands/analyze.md` § Execution Steps 1–7,' != 'Seven passes (A duplication · B ambiguity · C underspecification · D constitution alignment'
+E         Left contains 8 more items, first extra item: '`.specify/memory/features/` (if present) — the index rows live in `features.md`, the'
+E         Use -v to get more diff
+
+tests/contract/test_decision_tension_contract.py:1151: AssertionError
+______________________ test_c1_skill_inventory_is_frozen _______________________
+[gw107] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c1_skill_inventory_is_frozen():
+        found = sorted(
+            "%s/%s" % (layer, directory.name)
+            for layer in ("external", "internal")
+            for directory in (SKILLS_DIR / layer).iterdir()
+            if directory.is_dir() and (directory / "SKILL.md").is_file()
+        )
+>       assert found == sorted(FROZEN_SKILLS), (
+            "skill inventory drifted (C-1: zero new / renamed / deleted skills). "
+            "expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_SKILLS),
+                len(found),
+                sorted(set(found) ^ set(FROZEN_SKILLS)),
+            )
+        )
+E       AssertionError: skill inventory drifted (C-1: zero new / renamed / deleted skills). expected 60, found 61; symmetric difference: ['internal/decide-batch']
+E       assert ['external/co...t-utils', ...] == ['external/co...t-utils', ...]
+E         
+E         At index 31 diff: 'internal/decide-batch' != 'internal/derive-architecture'
+E         Left contains one more item: 'internal/view-team'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:473: AssertionError
+______________ test_c6_feedback_step_edit_is_additive_single_line ______________
+[gw114] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c6_feedback_step_edit_is_additive_single_line():
+        proc = _git("diff", "-U0", PRE_CHANGE_HEAD, "--", "shared/workflow/feedback-step.md")
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        removed: list[str] = []
+        added: list[str] = []
+        for line in proc.stdout.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+            if line.startswith("-"):
+                removed.append(line)
+            elif line.startswith("+") and line[1:].strip():
+                added.append(line[1:])
+        declared_removals = {
+            text for texts in C6_LATER_REMOVALS.values() for text in texts
+        }
+        undeclared = [line for line in removed if line[1:] not in declared_removals]
+>       assert not undeclared, (
+            "C-6: the existing complexity criterion and red-line paragraphs must stay "
+            "byte-identical — undeclared removed lines: %r (declared: %r)"
+            % (undeclared, sorted(declared_removals))
+        )
+E       AssertionError: C-6: the existing complexity criterion and red-line paragraphs must stay byte-identical — undeclared removed lines: ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.specify/memory/trigger/telemetry.jsonl` MUST NOT be read', '-mutation authority, and it is never written under `.specify/memory/feedback/`. It feeds', '-   The engine zips all pending entries into `.specify/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`'] (declared: ['  (`--threshold` / `SPECKIT_FEEDBACK_THRESHOLD`).', '- The engine store lives at `.specify/feedback/`; threshold defaults to `10`'])
+E       assert not ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.sp...fy/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`']
+
+tests/contract/test_expression_compatibility.py:1495: AssertionError
+_______________ test_flat_discovery_surfaces_external_layer_only _______________
+[gw80] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_flat_discovery_surfaces_external_layer_only():
+        seen, offenders = flat_discovery_offenders(RUNTIME_SKILLS, EXTERNAL_SKILLS)
+        # Sentinels: the face is non-empty and the exclusion is meaningful.
+        assert len(seen) == 18, (
+            f"flat discovery saw {len(seen)} skills, expected exactly the 18 external "
+            f"ones — a count both proves non-vacuity and pins the split: {seen}"
+        )
+        internal_dir = RUNTIME_SKILLS / "internal"
+        assert internal_dir.is_dir(), "internal/ subtree missing — guard 1's exclusion is vacuous"
+        internal_nested = [d for d in internal_dir.iterdir() if (d / "SKILL.md").is_file()]
+        # 2026-11-11：Feature 099 新增 internal/seal-artifact（`/speckit.seal` 内部技能），内部 38 -> 39
+        # 2026-11-12：Feature 101 新增 internal/manage-anchor（`/speckit.anchor` 七模式内部技能），39 -> 40
+        # （101 之后又有若干内部单元落地，磁盘实测为 41；本行按实测重新锚定。）
+        # 2026-11-24：Feature 103 新增 internal/view-team（`/speckit.team view` 只读呈现技能），41 -> 42
+>       assert len(internal_nested) == 42, (
+            f"internal subtree carries {len(internal_nested)} skills, expected 42 — "
+            f"guard 1 only proves something when internal skills actually exist"
+        )
+E       AssertionError: internal subtree carries 43 skills, expected 42 — guard 1 only proves something when internal skills actually exist
+E       assert 43 == 42
+E        +  where 43 = len([PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/117-plan-fact-impact/.specify/s...native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/117-plan-fact-impact/.specify/skills/internal/seal-artifact'), ...])
+
+tests/contract/test_skill_layer_visibility_guards.py:123: AssertionError
+__________________ test_c12_no_duplicate_semantic_skill_dirs ___________________
+[gw54] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c12_no_duplicate_semantic_skill_dirs():
+        external = sorted(p.name for p in (REPO_ROOT / "skills" / "external").iterdir() if p.is_dir())
+        internal = sorted(p.name for p in (REPO_ROOT / "skills" / "internal").iterdir() if p.is_dir())
+        assert external == sorted(BASELINE_EXTERNAL), (
+            f"external layer changed unexpectedly: {set(external) ^ set(BASELINE_EXTERNAL)}"
+        )
+        expected_internal = sorted(
+            BASELINE_INTERNAL + ["run-skills", "run-team", "seal-artifact", "debt-audit", "view-team"]
+        )
+>       assert internal == expected_internal, (
+            f"internal layer delta unexpected: {set(internal) ^ set(expected_internal)}"
+        )
+E       AssertionError: internal layer delta unexpected: {'decide-batch'}
+E       assert ['analyze-art...e-agent', ...] == ['analyze-art...e-agent', ...]
+E         
+E         At index 13 diff: 'decide-batch' != 'derive-architecture'
+E         Left contains one more item: 'view-team'
+E         Use -v to get more diff
+
+tests/contract/test_run_skills_wiring.py:230: AssertionError
+_______________________ test_c5_wiring_surface_is_closed _______________________
+[gw109] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c5_wiring_surface_is_closed():
+        offenders: list[str] = []
+        for path in sorted(COMMANDS_DIR.glob("*.md")):
+            if path.name in WIRING_TEMPLATES + POST_077_WIRING_TEMPLATES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (path.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+        for skill_file in sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        ):
+            if skill_file.relative_to(REPO_ROOT).as_posix() in WIRING_SKILLS:
+                continue
+            text = skill_file.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (skill_file.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+>       assert not offenders, (
+            "C-5: wiring is closed to W1-W4; extra references found:\n- "
+            + "\n- ".join(offenders)
+        )
+E       AssertionError: C-5: wiring is closed to W1-W4; extra references found:
+E         - templates/commands/feedback.md -> flow-class-check.py
+E         - skills/internal/create-team/SKILL.md -> flow-class-check.py
+E       assert not ['templates/commands/feedback.md -> flow-class-check.py', 'skills/internal/create-team/SKILL.md -> flow-class-check.py']
+
+tests/contract/test_expression_compatibility.py:1203: AssertionError
+_________ test_c4_budget_total_and_violations_after_the_feature_landed _________
+[gw75] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c4_budget_total_and_violations_after_the_feature_landed():
+        total, violations, out = _summary()
+>       assert total == GATE_TOTAL, (
+            f"the feature changed the blocking-gate total from {GATE_TOTAL} to {total}; the "
+            f"integer headroom is zero so this is a violation, not a rounding: {out}"
+        )
+E       AssertionError: the feature changed the blocking-gate total from 27 to 30; the integer headroom is zero so this is a violation, not a rounding: blocking confirmation gates: 30
+E           destructive: 22
+E           governance_kept: 7
+E           reversible: 1
+E         violations (reversible gates still blocking): 0
+E         
+E       assert 30 == 27
+
+tests/contract/test_neutrality_budget.py:176: AssertionError
+_____________________ test_gn_c2_gate_scan_total_unchanged _____________________
+[gw46] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    @pytest.mark.contract
+    def test_gn_c2_gate_scan_total_unchanged():
+        """Run the real scanner and assert equality — not <=, per the clause."""
+        proc = run_engine_in_process(SCANNER, ["--root", str(ROOT), "--json"])
+        assert proc.returncode == 0, proc.stderr
+        payload = json.loads(proc.stdout)
+>       assert payload["total"] == 27, (
+            f"gate total moved to {payload['total']}; the recorded budget is 27 and the integer "
+            "headroom is 0, so any new BLOCKING_RE hit in scan scope lands here"
+        )
+E       AssertionError: gate total moved to 30; the recorded budget is 27 and the integer headroom is 0, so any new BLOCKING_RE hit in scan scope lands here
+E       assert 30 == 27
+
+tests/contract/test_user_facing_comprehension_doc.py:569: AssertionError
+_________________ test_registries_and_ledgers_are_single_files _________________
+[gw135] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_registries_and_ledgers_are_single_files():
+        registries, registers = [], []
+        for path in ROOT.rglob("*"):
+            relative = str(path.relative_to(ROOT))
+            if not path.is_file() or relative.startswith((".git/", ".specify/.tmp/")):
+                continue
+            if relative.startswith(("tests/", "docs/")):
+                continue
+            if path.name == "features.md":
+                registries.append(relative)
+            if path.name == "register.md":
+                registers.append(relative)
+>       assert sorted(registries) == [".specify/features.md", "memory/features.md"], (
+            "C-036: the live registry is `.specify/features.md`; `memory/features.md` is "
+            f"the shipped placeholder. Found {sorted(registries)}"
+        )
+E       AssertionError: C-036: the live registry is `.specify/features.md`; `memory/features.md` is the shipped placeholder. Found ['.specify/features.md', 'seed/features.md']
+E       assert ['.specify/fe.../features.md'] == ['.specify/fe.../features.md']
+E         
+E         At index 1 diff: 'seed/features.md' != 'memory/features.md'
+E         Use -v to get more diff
+
+tests/contract/test_seal_boundaries.py:593: AssertionError
+__________________ test_c9_compile_embeds_zero_drift_75_units __________________
+[gw13] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c9_compile_embeds_zero_drift_75_units():
+        # Stale-pin update (2026-11-06, Feature 087 second slice): 77 -> 79 units —
+        # `/speckit.status` and `/speckit.measure` each carry a compiled `## Wrap-up`
+        # face (`speckit-measure-wrapup` is registered in the probe registry; both
+        # templates carry the AUTO-GENERATED embed), so the compile census grows by
+        # two while the zero-drift property is unchanged. Source of the reading: the
+        # engine's own `compile-embeds --check --format json` `units` field.
+        # Stale-pin update (2026-11-10, research/study fusion): 79 -> 81 units —
+        # study-online and study-kb each ship a compiled Wrap-up embed.
+        # Stale-pin update (2026-11-05, improve-skills ssh-utils): 76 -> 77 units —
+        # the ssh-utils skill ships its own compiled Wrap-up embed, so the compile
+        # census grows by one while the zero-drift property is unchanged.
+        # Stale-pin update (2026-11-03, Feature 081c df9bbe0e): 75 -> 76 units — the
+        # review-feature-quality skill ships its own compiled Wrap-up embed, so the
+        # compile census grows by one while the zero-drift property is unchanged.
+        # Stale-pin update (2026-11-11, Feature 099): 81 -> 83 units — the `/speckit.seal`
+        # command template and the `seal-artifact` skill each ship a compiled Wrap-up
+        # embed, so the compile census grows by two while the zero-drift property is unchanged.
+        # Stale-pin update (2026-11-11, harness binding): 83 -> 84 units — the debt-audit
+        # skill ships its own compiled Wrap-up embed; zero-drift unchanged.
+        # Stale-pin update (2026-11-12, Feature 101): 84 -> 85 units — the `/speckit.anchor`
+        # command template carries its own compiled Wrap-up embed; zero-drift unchanged.
+        # Stale-pin update (2026-11-24, Feature 103): 85 -> 86 units — the `view-team`
+        # skill ships its own compiled Wrap-up embed; zero-drift unchanged.
+        out = subprocess.run(
+            ["python3", "scripts/python/probe-utils.py", "--action", "compile-embeds", "--check"],
+            cwd=REPO_ROOT, capture_output=True, text=True,
+        )
+        combined = out.stdout + out.stderr
+        assert out.returncode == 0, f"compile-embeds --check not clean:\n{combined[-800:]}"
+>       assert "86 units" in combined, f"expected 86 units, got: {combined[-400:]}"
+E       AssertionError: expected 86 units, got: compile-embeds --check: 87 units, zero drift
+E         
+E       assert '86 units' in 'compile-embeds --check: 87 units, zero drift\n'
+
+tests/contract/test_run_skills_wiring.py:190: AssertionError
+_________________ test_c5_the_cap_leaves_zero_integer_headroom _________________
+[gw75] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_c5_the_cap_leaves_zero_integer_headroom():
+        baseline = json.loads(
+            (ROOT / ".specify" / "specs" / "044-reduce-confirmation-flows" / "baseline.json")
+            .read_text(encoding="utf-8"))
+        assert baseline["total"] == CAP_BASELINE_TOTAL, (
+            f"the cap's frozen baseline moved; the derived cap and every pin keyed on it must be "
+            f"re-derived together, not adjusted to fit: {baseline['total']}"
+        )
+        cap = baseline["total"] * CAP_FACTOR
+        assert cap == 23.25, cap
+        total, _violations, _out = _summary()
+>       assert total <= cap, f"over cap: {total} > {cap}"
+E       AssertionError: over cap: 30 > 23.25
+E       assert 30 <= 23.25
+
+tests/contract/test_neutrality_budget.py:194: AssertionError
+_________________ test_a_block_lands_blocked_after_the_record __________________
+[gw123] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26702/popen-gw123/test_a_block_lands_blocked_aft0')
+
+    def test_a_block_lands_blocked_after_the_record(tmp_path):
+        """GW-03's verdict, on a real line: the failed result is recorded, then the line lands blocked.
+    
+        GATE-5 reads this leg: the gate is the default (no `--gate-cmd` given), the fixture blocks,
+        the line carries `integration_result.status=failed` with the `closure-blocked` reason, its
+        state is `blocked` — and no `--result merged` follows, because a `blocked` line is
+        structurally out of the integration queue (A6 item 5).
+        """
+        repo, wt = _make_line_repo(tmp_path, "neg", "081-neg",
+                                   spec_cell=".specify/specs/081-neg/requirements.md", fixture="negative")
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        line_id = _register_line(reg, repo, wt, "081-neg")
+        proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+    
+        assert proc.returncode != 0, "a blocked feature must refuse the merge:\n%s" % proc.stdout
+        row = _result_for(summary, line_id)
+>       assert row["status"] == "failed" and row["reason"] == "closure-blocked", (
+            "the block must be recorded with the closure reason, not the override's `quality-gate`: "
+            "%r" % (row,)
+        )
+E       AssertionError: the block must be recorded with the closure reason, not the override's `quality-gate`: {'archive_calls': 0, 'detail': 'feature registry not found: /tmp/pytest-of-agent/pytest-26702/popen-gw123/test_a_block_lands_blocked_aft0/wt-neg/.specify/features.md', 'line_id': 'line081-20261207T100551Z-39b8', 'reason': 'closure-input-error', 'status': 'failed'}
+E       assert ('failed' == 'failed'
+E         
+E           failed and 'closure-input-error' == 'closure-blocked'
+E         
+E         - closure-blocked
+E         + closure-input-error)
+
+tests/contract/test_gate_wiring_081.py:608: AssertionError
+__ test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir __
+[gw125] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26702/popen-gw125/test_the_resolution_input_erro0')
+
+    def test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir(tmp_path):
+        """The four GW-03 shapes are input errors (exit-2 class), each naming its subject.
+    
+        Per shape, the whole pipeline runs on its own worktree: the resolution refuses, the reason is
+        `closure-input-error`, the line keeps its `completed` state and no merge follows. The branches
+        below are the shapes the live registry actually exposes (most lines carry a branch with no
+        three-digit prefix), which is why a silent skip would have made the gate a no-op for most of
+        the fleet.
+        """
+        shapes = [
+            # (name, branch, features rows, expected subject fragment)
+            ("branchless", "feature-no-id", [("081", ".specify/specs/081/requirements.md")], "branch"),
+            ("no-row", "081-norow", [("999", ".specify/specs/999/requirements.md")], "081"),
+            ("dash-cell", "081-dash", [("081", "-")], "Spec Path"),
+            ("missing-dir", "081-missing", [("081", ".specify/specs/999-absent/requirements.md")],
+             "999-absent"),
+        ]
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        for name, branch, rows, subject in shapes:
+            repo, wt = _make_line_repo(tmp_path, name, branch,
+                                       spec_cell=".specify/specs/unused/requirements.md",
+                                       fixture=None, features_rows=rows)
+            line_id = _register_line(reg, repo, wt, branch)
+            proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+            assert proc.returncode != 0, "%s: an unresolvable spec dir must refuse the merge" % name
+            row = _result_for(summary, line_id)
+            assert row["reason"] == "closure-input-error", (
+                "%s: the shape is an input error, not a block and not a `quality-gate`: %r"
+                % (name, row)
+            )
+>           assert subject in row.get("detail", ""), (
+                "%s: the refusal must name its subject %r; got %r" % (name, subject, row.get("detail"))
+            )
+E           AssertionError: no-row: the refusal must name its subject '081'; got 'feature registry not found: /tmp/pytest-of-agent/pytest-26702/popen-gw125/test_the_resolution_input_erro0/wt-no-row/.specify/features.md'
+E           assert '081' in 'feature registry not found: /tmp/pytest-of-agent/pytest-26702/popen-gw125/test_the_resolution_input_erro0/wt-no-row/.specify/features.md'
+E            +  where 'feature registry not found: /tmp/pytest-of-agent/pytest-26702/popen-gw125/test_the_resolution_input_erro0/wt-no-row/.specify/features.md' = <built-in method get of dict object at 0x7fb71356b300>('detail', '')
+E            +    where <built-in method get of dict object at 0x7fb71356b300> = {'archive_calls': 0, 'detail': 'feature registry not found: /tmp/pytest-of-agent/pytest-26702/popen-gw125/test_the_res...rro0/wt-no-row/.specify/features.md', 'line_id': 'line081-20261207T100551Z-d750', 'reason': 'closure-input-error', ...}.get
+
+tests/contract/test_gate_wiring_081.py:715: AssertionError
+________________ test_a_passing_line_merges_and_records_merged _________________
+[gw124] linux -- Python 3.11.11 /usr/local/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-26702/popen-gw124/test_a_passing_line_merges_and0')
+
+    def test_a_passing_line_merges_and_records_merged(tmp_path):
+        """The positive side of the same gate: a passing feature merges and is recorded merged.
+    
+        Without this leg the negative leg could pass for the wrong reason — a pipeline that cannot
+        merge at all also refuses. Here the gate passes, the merge lands on trunk, and the record
+        carries `merged` with the real commit.
+        """
+        repo, wt = _make_line_repo(tmp_path, "pos", "081-pos",
+                                   spec_cell=".specify/specs/081-pos/requirements.md", fixture="positive")
+        reg = tmp_path / "reg"
+        reg.mkdir()
+        line_id = _register_line(reg, repo, wt, "081-pos")
+        proc, summary = _run_integrator(tmp_path, repo, reg, line_id)
+    
+>       assert proc.returncode == 0, "a passing feature must merge:\n%s%s" % (proc.stdout, proc.stderr)
+E       AssertionError: a passing feature must merge:
+E         {"archive_calls": 0, "failed": 1, "mirror_calls": 0, "ok": false, "results": [{"archive_calls": 0, "detail": "feature registry not found: /tmp/pytest-of-agent/pytest-26702/popen-gw124/test_a_passing_line_merges_and0/wt-pos/.specify/features.md", "line_id": "line081-20261207T100551Z-3e03", "reason": "closure-input-error", "status": "failed"}], "trunk": "main"}
+E         
+E       assert 3 == 0
+E        +  where 3 = CompletedProcess(args=['/usr/local/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/wor..."line081-20261207T100551Z-3e03", "reason": "closure-input-error", "status": "failed"}], "trunk": "main"}\n', stderr='').returncode
+
+tests/contract/test_gate_wiring_081.py:675: AssertionError
+__________ test_the_audit_report_is_complete_and_optionally_recorded ___________
+[gw139] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_the_audit_report_is_complete_and_optionally_recorded():
+>       report = _audit_report()
+                 ^^^^^^^^^^^^^^^
+
+tests/contract/test_seal_boundaries.py:847: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_seal_boundaries.py:831: in _audit_report
+    ", ".join("%s (%s)" % (key, UNREGISTERED_LIVE_SPECS[key])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7f8f55e301c0>
+
+>           ", ".join("%s (%s)" % (key, UNREGISTERED_LIVE_SPECS[key])
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      for key in diff["unregistered_live"]) or "-"),
+        "Unregistered archived specs: %s" % (
+            ", ".join("%s (%s)" % (key, UNREGISTERED_ARCHIVED_SPECS[key])
+                      for key in diff["unregistered_archived"]) or "-"),
+        "Detail-only rows: %s" % ", ".join(diff["detail_only"]),
+        "Orphan slices: %s" % (", ".join(diff["orphan_slices"]) or "none"),
+        "Shared mutable aggregates introduced by seal: none (seal.md and "
+        "merge-manifest.json are per-spec single files)",
+        "",
+        "Verdict: clean",
+    ]
+E   KeyError: '104'
+
+tests/contract/test_seal_boundaries.py:831: KeyError
+=========================== short test summary info ============================
+FAILED tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+FAILED tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+FAILED tests/contract/test_seal_boundaries.py::test_the_directory_registry_difference_is_fully_classified
+FAILED tests/contract/test_decision_tension_contract.py::TestScenarioFTerminologyZeroHit::test_a3_alias_list_still_exists
+FAILED tests/contract/test_decision_tension_contract.py::TestScenarioBAnalyzeStructuralChannel::test_channel_only_add_allowed_delta_enumeration
+FAILED tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+FAILED tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+FAILED tests/contract/test_skill_layer_visibility_guards.py::test_flat_discovery_surfaces_external_layer_only
+FAILED tests/contract/test_run_skills_wiring.py::test_c12_no_duplicate_semantic_skill_dirs
+FAILED tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+FAILED tests/contract/test_neutrality_budget.py::test_c4_budget_total_and_violations_after_the_feature_landed
+FAILED tests/contract/test_user_facing_comprehension_doc.py::test_gn_c2_gate_scan_total_unchanged
+FAILED tests/contract/test_seal_boundaries.py::test_registries_and_ledgers_are_single_files
+FAILED tests/contract/test_run_skills_wiring.py::test_c9_compile_embeds_zero_drift_75_units
+FAILED tests/contract/test_neutrality_budget.py::test_c5_the_cap_leaves_zero_integer_headroom
+FAILED tests/contract/test_gate_wiring_081.py::test_a_block_lands_blocked_after_the_record
+FAILED tests/contract/test_gate_wiring_081.py::test_the_resolution_input_error_shapes_refuse_without_inventing_a_spec_dir
+FAILED tests/contract/test_gate_wiring_081.py::test_a_passing_line_merges_and_records_merged
+FAILED tests/contract/test_seal_boundaries.py::test_the_audit_report_is_complete_and_optionally_recorded
+19 failed, 568 passed in 9.98s
+# failed-name list written: .specify/specs/117-plan-fact-impact/test-evidence/current-touched-failed-names.txt (19 entries) passes=1

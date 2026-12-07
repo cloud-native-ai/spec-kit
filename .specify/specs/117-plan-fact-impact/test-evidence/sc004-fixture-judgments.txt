@@ -1,0 +1,13 @@
+# SC-004 evidence — fixture judgments (2026-12-07)
+standard_set_problems= []
+reduced_set_problems= []
+missing_declaration_problems= ["expected exactly one '### Expected Artifact Set' subsection, found 0"]
+standard_tasks_problems= []
+unclaimed_member_problems= ['uncovered expected artifact member: .specify/features/900-fixture-feature.md']
+reduced_tasks_problems= []
+reduced_tasks_has_omitted_row= False
+lifecycle_with_target= present
+lifecycle_registration_row= True
+lifecycle_no_target= none
+verdict: standard/reduced accepted, missing-declaration red, unclaimed red, reduced tasks clean, lifecycle present+none correct
+exit=0

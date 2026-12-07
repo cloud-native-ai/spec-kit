@@ -1,0 +1,14 @@
+# SC-005 evidence — containment verdict (T029 read, 2026-12-07, HEAD 41c1211fe)
+baseline=3c66a23db274261895ac49a3c4f48037bda2c5e0
+allowed_set_count=41
+membership_fingerprint=e899e9883c503e38b5d1742f8856efb5ed0a738aee385f924279e87f282f4467
+changed_tracked_count=27
+changed_outside_allowed=0
+changed_paths_outside=
+untracked_count=28
+untracked_outside_spec_dir=0
+deleted_paths=0
+owner_numstat_deletions=0
+mirror_check_rc=0
+scanner_diff_rc=0
+verdict: actual diff subset of allowed (0 outside), 0 deletions, owner edits pure-insertion, mirrors ok

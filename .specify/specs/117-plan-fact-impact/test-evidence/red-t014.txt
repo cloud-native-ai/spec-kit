@@ -1,0 +1,324 @@
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_expected_artifact_set_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........FFFFFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+_ TestPlanTemplateDeclaration.test_c201_exactly_one_declaration_inside_project_structure _
+[gw0] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestPlanTemplateDeclaration object at 0x7f0c16037d90>
+
+    def test_c201_exactly_one_declaration_inside_project_structure(self):
+        text = read(PLAN_TEMPLATE)
+        project = fx.h2_section(text, "## Project Structure")
+        headings = [line.strip() for line in project.splitlines()
+                    if line.startswith("### ")]
+>       assert headings.count("### Expected Artifact Set") == 1, (
+            "C-201: exactly one `### Expected Artifact Set` must sit inside `## Project Structure`"
+        )
+E       AssertionError: C-201: exactly one `### Expected Artifact Set` must sit inside `## Project Structure`
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7f0c1601d340>('### Expected Artifact Set')
+E        +    where <built-in method count of list object at 0x7f0c1601d340> = ['### Documentation (this spec)', '### Source Code (repository root)', '### Mirror Obligations *(mandatory when any changed file has mirrors or generated copies)*'].count
+
+tests/contract/test_expected_artifact_set_contract.py:86: AssertionError
+_ TestTasksTemplateCoverage.test_c209_exactly_one_section_directly_after_completion_gate _
+[gw7] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestTasksTemplateCoverage object at 0x7ff4829ea850>
+
+    def test_c209_exactly_one_section_directly_after_completion_gate(self):
+        text = read(TASKS_TEMPLATE)
+        headings = h2_headings(text)
+>       assert headings.count("## Plan-Derived Coverage") == 1, (
+            "C-209: exactly one `## Plan-Derived Coverage` section is required"
+        )
+E       AssertionError: C-209: exactly one `## Plan-Derived Coverage` section is required
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7ff482cc0f00>('## Plan-Derived Coverage')
+E        +    where <built-in method count of list object at 0x7ff482cc0f00> = ['## Definition of Done (DoD)', '## Completion Gate', '## Environment Prerequisites', '## Format: `[ID] [P?] [Story] Description`', '## Path Conventions', '## Phase 1: Setup (Shared Infrastructure)', ...].count
+
+tests/contract/test_expected_artifact_set_contract.py:166: AssertionError
+_ TestPlanTemplateDeclaration.test_c201_h2_sequence_unchanged_except_the_sweep_section _
+[gw1] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestPlanTemplateDeclaration object at 0x7f29f4f5ca10>
+
+    def test_c201_h2_sequence_unchanged_except_the_sweep_section(self):
+        headings = h2_headings(read(PLAN_TEMPLATE))
+>       assert headings == PLAN_H2_SEQUENCE, (
+            "C-201: the plan template H2 sequence must stay unchanged "
+            "(the only new H2 is `## Fact Impact Sweep`); found %r" % headings
+        )
+E       AssertionError: C-201: the plan template H2 sequence must stay unchanged (the only new H2 is `## Fact Impact Sweep`); found ['## Summary', '## Technical Context', '## Constitution Check', '## Decision Tensions', '## Project Structure', '## Execution Premises', '## Inherited Blockers', '## Document Structure', '## Complexity Tracking', '## Phase 1: Design Artifacts Summary']
+E       assert ['## Summary'...remises', ...] == ['## Summary'...t Sweep', ...]
+E         
+E         At index 5 diff: '## Execution Premises' != '## Fact Impact Sweep'
+E         Right contains one more item: '## Phase 1: Design Artifacts Summary'
+E         Use -v to get more diff
+
+tests/contract/test_expected_artifact_set_contract.py:92: AssertionError
+_______ TestTasksTemplateCoverage.test_c211_unclaimed_blocks_completion ________
+[gw9] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestTasksTemplateCoverage object at 0x7f4c98d90050>
+
+    def test_c211_unclaimed_blocks_completion(self):
+>       body = norm(tasks_section())
+                    ^^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:77: in tasks_section
+    return fx.coverage_section(read(TASKS_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:370: in coverage_section
+    return h2_section(tasks_text, COVERAGE_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\n\ndescription: "Task list template for feature implementation"\n---\n\n# Tasks: [REQUIREMENT NAME]\n\n**Requirem..." — `[~]` is a deliberate handoff with a recorded reason, while `[ ]` blocks completion and signals unfinished work.\n'
+heading = '## Plan-Derived Coverage'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Plan-Derived Coverage' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+__________ TestPlanTemplateDeclaration.test_c204_reduced_form_reasons __________
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestPlanTemplateDeclaration object at 0x7f4577bf5a50>
+
+    def test_c204_reduced_form_reasons(self):
+>       body = norm(plan_section())
+                    ^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:73: in plan_section
+    return fx.declaration_section(read(PLAN_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:109: in declaration_section
+    return h3_section(project, DECLARATION_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+section_text = '\n### Documentation (this spec)\n\n```text\n.specify/specs/[REQUIREMENTS_KEY]/\n├── plan.md              # This file ...e measured before the edit — "no NEW drift"; regenerated copies contain the edit. Never a pre-written exit code] |\n\n'
+heading = '### Expected Artifact Set'
+
+    def h3_section(section_text: str, heading: str) -> str:
+        bodies = h3_bodies(section_text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} subsection, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '### Expected Artifact Set' subsection, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:97: LookupError
+_____ TestPlanTemplateDeclaration.test_c203_member_fields_and_closed_sets ______
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestPlanTemplateDeclaration object at 0x7f354ef61050>
+
+    def test_c203_member_fields_and_closed_sets(self):
+>       body = norm(plan_section())
+                    ^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:73: in plan_section
+    return fx.declaration_section(read(PLAN_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:109: in declaration_section
+    return h3_section(project, DECLARATION_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+section_text = '\n### Documentation (this spec)\n\n```text\n.specify/specs/[REQUIREMENTS_KEY]/\n├── plan.md              # This file ...e measured before the edit — "no NEW drift"; regenerated copies contain the edit. Never a pre-written exit code] |\n\n'
+heading = '### Expected Artifact Set'
+
+    def h3_section(section_text: str, heading: str) -> str:
+        bodies = h3_bodies(section_text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} subsection, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '### Expected Artifact Set' subsection, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:97: LookupError
+___ TestTasksTemplateCoverage.test_c212_no_third_enumeration_or_orphan_rows ____
+[gw10] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestTasksTemplateCoverage object at 0x7f9ec0a141d0>
+
+    def test_c212_no_third_enumeration_or_orphan_rows(self):
+>       body = norm(tasks_section())
+                    ^^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:77: in tasks_section
+    return fx.coverage_section(read(TASKS_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:370: in coverage_section
+    return h2_section(tasks_text, COVERAGE_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\n\ndescription: "Task list template for feature implementation"\n---\n\n# Tasks: [REQUIREMENT NAME]\n\n**Requirem..." — `[~]` is a deliberate handoff with a recorded reason, while `[ ]` blocks completion and signals unfinished work.\n'
+heading = '## Plan-Derived Coverage'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Plan-Derived Coverage' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+_ TestPlanTemplateDeclaration.test_c206_c207_lifecycle_target_as_standard_member _
+[gw6] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestPlanTemplateDeclaration object at 0x7f6e650b6a90>
+
+    def test_c206_c207_lifecycle_target_as_standard_member(self):
+>       body = norm(plan_section())
+                    ^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:73: in plan_section
+    return fx.declaration_section(read(PLAN_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:109: in declaration_section
+    return h3_section(project, DECLARATION_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+section_text = '\n### Documentation (this spec)\n\n```text\n.specify/specs/[REQUIREMENTS_KEY]/\n├── plan.md              # This file ...e measured before the edit — "no NEW drift"; regenerated copies contain the edit. Never a pre-written exit code] |\n\n'
+heading = '### Expected Artifact Set'
+
+    def h3_section(section_text: str, heading: str) -> str:
+        bodies = h3_bodies(section_text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} subsection, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '### Expected Artifact Set' subsection, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:97: LookupError
+__ TestTasksTemplateCoverage.test_c210_two_sources_actions_and_per_row_fields __
+[gw8] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestTasksTemplateCoverage object at 0x7f2d3afbac10>
+
+    def test_c210_two_sources_actions_and_per_row_fields(self):
+>       body = norm(tasks_section())
+                    ^^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:77: in tasks_section
+    return fx.coverage_section(read(TASKS_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:370: in coverage_section
+    return h2_section(tasks_text, COVERAGE_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '---\n\ndescription: "Task list template for feature implementation"\n---\n\n# Tasks: [REQUIREMENT NAME]\n\n**Requirem..." — `[~]` is a deliberate handoff with a recorded reason, while `[ ]` blocks completion and signals unfinished work.\n'
+heading = '## Plan-Derived Coverage'
+
+    def h2_section(text: str, heading: str) -> str:
+        bodies = h2_bodies(text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} section, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '## Plan-Derived Coverage' section, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:80: LookupError
+____ TestPlanTemplateDeclaration.test_c202_checkpoint_finalization_mandate _____
+[gw2] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestPlanTemplateDeclaration object at 0x7f861740cb90>
+
+    def test_c202_checkpoint_finalization_mandate(self):
+>       body = norm(plan_section())
+                    ^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:73: in plan_section
+    return fx.declaration_section(read(PLAN_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:109: in declaration_section
+    return h3_section(project, DECLARATION_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+section_text = '\n### Documentation (this spec)\n\n```text\n.specify/specs/[REQUIREMENTS_KEY]/\n├── plan.md              # This file ...e measured before the edit — "no NEW drift"; regenerated copies contain the edit. Never a pre-written exit code] |\n\n'
+heading = '### Expected Artifact Set'
+
+    def h3_section(section_text: str, heading: str) -> str:
+        bodies = h3_bodies(section_text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} subsection, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '### Expected Artifact Set' subsection, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:97: LookupError
+_ TestPlanTemplateDeclaration.test_c205_c208_pointer_only_relation_to_the_derivation_owner _
+[gw5] linux -- Python 3.11.11 /usr/local/bin/python3
+
+self = <contract.test_expected_artifact_set_contract.TestPlanTemplateDeclaration object at 0x7fd203969bd0>
+
+    def test_c205_c208_pointer_only_relation_to_the_derivation_owner(self):
+>       body = norm(plan_section())
+                    ^^^^^^^^^^^^^^
+
+tests/contract/test_expected_artifact_set_contract.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expected_artifact_set_contract.py:73: in plan_section
+    return fx.declaration_section(read(PLAN_TEMPLATE))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/fixtures/plan-fact-impact/fixture_support.py:109: in declaration_section
+    return h3_section(project, DECLARATION_HEADING)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+section_text = '\n### Documentation (this spec)\n\n```text\n.specify/specs/[REQUIREMENTS_KEY]/\n├── plan.md              # This file ...e measured before the edit — "no NEW drift"; regenerated copies contain the edit. Never a pre-written exit code] |\n\n'
+heading = '### Expected Artifact Set'
+
+    def h3_section(section_text: str, heading: str) -> str:
+        bodies = h3_bodies(section_text, heading)
+        if len(bodies) != 1:
+>           raise LookupError(
+                f"expected exactly one {heading!r} subsection, found {len(bodies)}"
+            )
+E           LookupError: expected exactly one '### Expected Artifact Set' subsection, found 0
+
+tests/fixtures/plan-fact-impact/fixture_support.py:97: LookupError
+=========================== short test summary info ============================
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestPlanTemplateDeclaration::test_c201_exactly_one_declaration_inside_project_structure
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestTasksTemplateCoverage::test_c209_exactly_one_section_directly_after_completion_gate
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestPlanTemplateDeclaration::test_c201_h2_sequence_unchanged_except_the_sweep_section
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestTasksTemplateCoverage::test_c211_unclaimed_blocks_completion
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestPlanTemplateDeclaration::test_c204_reduced_form_reasons
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestPlanTemplateDeclaration::test_c203_member_fields_and_closed_sets
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestTasksTemplateCoverage::test_c212_no_third_enumeration_or_orphan_rows
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestPlanTemplateDeclaration::test_c206_c207_lifecycle_target_as_standard_member
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestTasksTemplateCoverage::test_c210_two_sources_actions_and_per_row_fields
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestPlanTemplateDeclaration::test_c202_checkpoint_finalization_mandate
+FAILED tests/contract/test_expected_artifact_set_contract.py::TestPlanTemplateDeclaration::test_c205_c208_pointer_only_relation_to_the_derivation_owner
+11 failed, 8 passed in 6.26s
+# failed-name list written: .specify/specs/117-plan-fact-impact/test-evidence/red-t014-names.txt (11 entries) passes=1

@@ -1,0 +1,65 @@
+# Stability reads A and B — Feature 117 (T027 / T028)
+
+Captured 2026-12-07 from the worktree at HEAD `41c1211fe` (implementation commits on top of baseline `3c66a23db274261895ac49a3c4f48037bda2c5e0` = the T001 baseline SHA).
+
+## Read A — scanner patterns/exemptions/scan surface and runner/watcher/row-format rules untouched (C-406 / C-407)
+
+Existence check (both paths must exist before the quiet diff):
+
+```console
+$ ls scripts/python/scan-confirmation-gates.py .specify/scripts/python/scan-confirmation-gates.py
+scripts/python/scan-confirmation-gates.py
+.specify/scripts/python/scan-confirmation-gates.py
+```
+
+```console
+$ git diff --quiet 3c66a23db274261895ac49a3c4f48037bda2c5e0..HEAD -- scripts/python/scan-confirmation-gates.py .specify/scripts/python/scan-confirmation-gates.py
+exit 0        # both copies byte-unchanged: BLOCKING_PATTERNS, DESTRUCTIVE_KEYWORDS, SELF_REL, POLICY_DOCS and the scan surface are untouched
+```
+
+Live reading vs the two recorded baselines (T001 capture and plan-time record `test-evidence/plan-baseline-scanner.txt` — equal to each other):
+
+```console
+$ python3 .specify/scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+```
+
+T001 capture: total 30 (22 / 7 / 1), violations 0. Plan-time record: the same triple. The three readings are equal; no difference to adjudicate.
+
+Runner / watcher / task-row-format rule check over the full change set:
+
+```console
+$ git diff --name-only 3c66a23db274261895ac49a3c4f48037bda2c5e0..HEAD | grep -Ei 'run-tests|watch-target|create-tasks'
+(no output)   # exit 1: no runner, watcher or task-row-format owner appears in the diff
+```
+
+The complete `git diff --name-status` of the change set is recorded in `stability-containment.txt`; it names none of `scripts/bash/run-tests.sh` (or its mirror), the driver watcher, or the task-row-format owners (`templates/tasks-template.md` § Format rules and `skills/internal/create-tasks/SKILL.md` — the template file is modified, but only by inserting the new `## Plan-Derived Coverage` section above `## Environment Prerequisites`, outside the `## Format:` block; the diff is pure insertion, 13 added lines, 0 deleted).
+
+## Read B — mirror pairs zero drift (C-408)
+
+```console
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (440 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (137 files, byte-identical)
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+exit 0
+```
+
+The four touched pairs, byte-identical:
+
+```console
+$ diff -q templates/plan-template.md .specify/templates/plan-template.md                     -> equal
+$ diff -q templates/tasks-template.md .specify/templates/tasks-template.md                   -> equal
+$ diff -q templates/feature-details-template.md .specify/templates/feature-details-template.md -> equal
+$ diff -q skills/internal/create-plan/SKILL.md .specify/skills/internal/create-plan/SKILL.md -> equal
+```
+
+No NEW drift against the T001 zero-drift baseline on any pair.
