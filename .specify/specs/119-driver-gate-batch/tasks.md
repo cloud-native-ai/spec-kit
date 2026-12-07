@@ -2,7 +2,7 @@
 
 **Requirement ID**: 119
 **Requirement Key**: `119-driver-gate-batch`
-**Related Feature**: 119 — Driver Gate Batch（驱动门批）(`.specify/features.md` row 119, status `Planned`)
+**Related Feature**: 119 — Driver Gate Batch（驱动门批）(`.specify/features.md` row 119, status `Implemented`)
 **Input**: Design documents from `.specify/specs/119-driver-gate-batch/` — plan.md, requirements.md, data-model.md, contracts/ ×6, quickstart.md, feature-ref.md
 **Prerequisites**: plan.md (required), requirements.md (required), contracts/ (required), data-model.md, quickstart.md, feature-ref.md
 
@@ -15,7 +15,7 @@
 ## Definition of Done (DoD)
 
 - DoD-1: Every contract clause (C-101…C-608 across the six files in `contracts/`) is claimed exactly once by its green-point row and that row's check is green; every FR-001…FR-022 and SC-001…SC-008 is covered per § Requirement Coverage Map.
-- DoD-2: All new and edited tests are green through `scripts/bash/run-tests.sh`; the failed-test NAME set shows zero new names versus the frozen baseline (`comm -13` empty), compared per the owner cited in **Test entry** above.
+- DoD-2: All new and edited tests are green through `scripts/bash/run-tests.sh`; the failed-test NAME set shows zero new names versus the frozen baseline (`comm -13` empty), compared per the owner cited in **Test entry** above. The recorded comparison is the same 14-file / 180-test local subset GATE-1 discloses, not a whole-tree reading.
 - DoD-3: Every plan.md § Mirror Obligations pair is byte-identical after `sync-mirrors.py --write`; `python3 scripts/python/sync-mirrors.py --check` exits 0.
 - DoD-4: Stability containment holds: the seven named guard suites are byte-identical to `1d6a6a8e9`; `loop-state.py` is byte-identical; watcher verdicts/exit codes, stage sequence and sentinel literals, retry/stall handling, decomposition and fast-lane semantics, the budget slot set and existing check severities are unchanged; no kill/terminate call face (signal-sending form invocation) is introduced in the driver references — the reading is T013's containment assertion, never a token count.
 - DoD-5: `verification.md` carries one status row per SC-001…SC-008 and the acceptance smoke record for the `final`-path criteria (SC-001, SC-003); no `[ ]` or `[>]` rows remain in this file.
@@ -24,7 +24,7 @@
 
 ## Completion Gate
 
-- GATE-1: Full suite has zero NEW failed test names vs the frozen baseline — check: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --names-out .specify/specs/119-driver-gate-batch/final-failed.txt` then `comm -13 .specify/specs/119-driver-gate-batch/baseline-failed.txt .specify/specs/119-driver-gate-batch/final-failed.txt` prints nothing.
+- GATE-1: Full suite has zero NEW failed test names vs the frozen baseline — check: `SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/119-driver-gate-batch/final-failed.txt` then `comm -13 .specify/specs/119-driver-gate-batch/baseline-failed.txt .specify/specs/119-driver-gate-batch/final-failed.txt` prints nothing. **Scope disclosure (review round 1 repair, finding A2): this gate was NOT executed as declared on this line.** The reading recorded in `test-evidence/implement-containment.txt` is a **local subset** — a 14-file / 180-test targeted run (`tier=fast`, rc=1, 1 failed / 179 passed, the one name frozen in `baseline-failed.txt`, `comm -13` empty). An earlier version of this row omitted `--full` from the check command, so even executed literally it could only have produced a `tier=fast` reading; the command above is corrected. The whole-tree property this row declares is therefore **unverified** in this run — the closure slot's `--full` reading is the driver's post-review obligation (`efficiency-model.md` §2.1), and `final-failed.txt` holds the targeted subset reading, not a closure reading (see `verification.md` § Notes).
 - GATE-2: Every plan.md § Mirror Obligations pair is byte-identical — check: `python3 scripts/python/sync-mirrors.py --check` exits 0.
 - GATE-3: No open or claimed task rows remain — check: `grep -cE '^- \[[ >]\]' .specify/specs/119-driver-gate-batch/tasks.md` returns 0.
 - GATE-4: Every `final`-path success criterion is `pass` **and** the feature's smoke record is present — check: in `.specify/specs/119-driver-gate-batch/verification.md`, the SC-001 and SC-003 rows read `SC-00N_status=pass`, and `smoke_command=`, `smoke_exit_code=0` and `smoke_evidence_path=` (a path that exists and is non-empty) are all present. A `final`-path criterion in `blocked`/`deferred`/`fail` fails this gate unless an explicit user waiver names it. Condition set owner: `shared/workflow/acceptance-hardening.md` § Gates — this row carries the check, not a second schema.

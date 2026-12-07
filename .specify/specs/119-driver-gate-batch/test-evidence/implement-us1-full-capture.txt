@@ -1,0 +1,11 @@
+# capture: re-run of the command recorded in implement-us1.txt, executed 2026-12-07T10:53:58Z at HEAD f4d1ce0ff
+# capture: SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_pre_analyze_clause_form.py tests/unit/test_pre_analyze_check.py -q
+# capture: exit_status=0
+# capture: everything below this line is the runner output verbatim (stdout+stderr)
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_pre_analyze_clause_form.py tests/unit/test_pre_analyze_check.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+...............................                                          [100%]
+31 passed in 6.54s

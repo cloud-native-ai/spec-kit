@@ -40,10 +40,16 @@ modified any file. Dispatched 2026-12-07 on commit `b71f23d20`.
 ## Reconciliation
 
 - **Both verdicts: PASS — no verdict divergence; the closure gate (C-608) holds.**
-- The only cross-review discrepancy is a counting slip in Reviewer A's prose
-  ("27 `A`" versus Reviewer B's "28 additions"); the verified count is **28 A + 1 M**
-  (`git diff --name-status 1d6a6a8e9..HEAD -- tests/`), matching Reviewer B and the
-  containment evidence. It does not touch either verdict.
+- **No cross-review discrepancy exists in either recorded section.** Reviewer A records
+  leg (c) without a count; Reviewer B records 28 additions + exactly 1 `M`. An earlier
+  version of this reconciliation attributed a `"27 A"` quotation to Reviewer A that appears
+  nowhere in Reviewer A's recorded section; that attribution is withdrawn.
+- The verified count at the reviewed tree `b71f23d20` is **28 A + 1 M**
+  (`git diff --name-status 1d6a6a8e9..b71f23d20 -- tests/`), matching Reviewer B. The
+  tracked capture `containment-diff.txt` was taken when HEAD was `46abf9463`, so it records
+  144 rows overall and 27 A + 1 M under `tests/`; it is stale against the reviewed tree
+  (148 rows) and against this repair's HEAD `f4d1ce0ff` (176 rows). No verdict depends on
+  the count.
 - Both reviewers independently reached the same divergence list: the drift test is
   only stricter than the contract (it treats `A` under the six roots as out-of-scope
   and asserts mirror equality for every declared surface), and C-605's name-level
