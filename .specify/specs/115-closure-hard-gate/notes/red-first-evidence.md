@@ -13,3 +13,42 @@ and comparison form are owned by `skills/internal/implement-feature/SKILL.md` §
 ## Rows
 
 <!-- rows appended below, oldest first -->
+### T006 — the red leg (C-206), before any source edit — 2026-12-07T12:24:28Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py
+DATE=2026-12-07T12:24:28Z
+========================= 14 failed, 2 passed in 6.27s =========================
+EXIT=1
+```
+
+No collection error, no import error (`ERROR` lines: 0) — every one of the 14 failures is a content
+assertion on its missing subject.
+
+The two existing-behaviour guards are green from authoring, as expected:
+
+- `test_engine_and_sentinel_byte_identity` — the C-201 SHA-256 pins hold on the unchanged tree
+- `test_owner_four_conditions_and_transitions_untouched` — the four conditions and the four
+  `Blocked` transitions are byte-identical to their pinned text
+
+Per-test red causes (verbatim assertion lines from the transcript):
+
+| Test | Red cause |
+|------|-----------|
+| `test_owner_subsection_present_with_four_elements` | `shared/workflow/acceptance-hardening.md § Feature Status must carry exactly one `### The record-based hard gate at implement close-out` heading; found 0` — owner subsection absent |
+| `test_owner_states_not_a_fifth_condition` | `the subsection must state that the gate is a reading/evidence obligation and not a fifth condition, a second verdict, a new status value or a second counter (C-101)` — owner subsection absent |
+| `test_execution_side_obligations_present` | `the owner subsection must carry the execution-side obligations (C-103 / C-105 / C-106)` — owner subsection absent |
+| `test_block_forbids_flip_and_signal_clause` | `the owner subsection must carry the C-104 block clause in full` — owner subsection absent |
+| `test_payload_fixed_name_at_declared_sites` | `the fixed file name must appear at exactly its two declared sites (C-110); hits: []` — neither site exists yet |
+| `test_u4_additive_readings_present` | `stage-prompts.md § Independent Verification must carry a `**阶段增补读数（115）**` paragraph (C-107)` — driver paragraph absent |
+| `test_u4_failure_modes_named` | `every refusal branch of C-108 must be named in the driver paragraph` — driver paragraph absent |
+| `test_waiver_reproduction_clause` | `the driver paragraph must carry the C-112 waiver-reproduction clause; missing tokens: ['waived', '--waive', 'CODE:TARGET', '相同豁免集', '无法复现']` — driver paragraph absent |
+| `test_pointer_lines_reach_owner_anchor` | `templates/commands/implement.md must carry exactly one pointer line reaching the owner subsection (C-109); found 0` — pointer lines absent |
+| `test_fixed_name_site_census` | `the fixed file name must occur exactly twice across the framework-source scan domain (C-110 / C-203)` — census is 0 |
+| `test_single_definition_scan` | `the obligation is defined once: the heading must appear as a heading line exactly once, in the owner page (C-203); found []` — owner subsection absent |
+| `test_zero_change_boundary_names` | `verification.md must carry both recorded bounds — HARD_GATE_BASE_SHA=<40-hex> and HARD_GATE_END_SHA=<40-hex>` — the SHA rows do not exist yet |
+| `test_declared_fanout_containment` | same — `verification.md` SHA rows absent |
+| `test_in_set_structural_invariants` | same — `verification.md` SHA rows absent |
+
+The four red-cause classes are exactly those T006 names: owner subsection absent, driver paragraph
+absent, pointer lines absent, `verification.md` SHA rows absent.
