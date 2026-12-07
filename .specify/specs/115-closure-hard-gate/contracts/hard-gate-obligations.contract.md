@@ -15,15 +15,15 @@
 
 **C-104** 载荷 `verdict` 为 `block` 时，阶段 MUST NOT 在任一载体写入 `Implemented`、MUST NOT 发出 `IMPLEMENT-DONE`，MUST 以行首 `ANOMALY:` 异常行回传载荷指针与引擎发出的 reasons。只含文字声称「checker accept」而阶段证据无载荷文件的收尾不构成读数，MUST NOT 据此闭合。 (FR-001)
 
-**C-105** 退出码 2（输入缺失或不可解析，owner：§ Closure Verdict § The three exit codes）MUST 按输入缺陷处理：修复输入、在同一棵树上重跑；MUST NOT 记录、转述或读作 `accept`；该分支不写载荷文件，MUST NOT 被当作 `block` 裁决。目标固定文件若已存在旧载荷，该旧载荷 MUST NOT 被读作本次收尾的读数——修复后在同一棵树上重跑并以闭合用读数覆盖，方可闭合。 (FR-001)
+**C-105** 退出码 2（输入缺失或不可解析，owner：§ Closure Verdict § The three exit codes）MUST 按输入缺陷处理：修复输入、在同一棵树上重跑；MUST NOT 记录、转述或读作 `accept`；该分支不写载荷文件，MUST NOT 被当作 `block` 裁决。目标固定文件若已存在旧载荷，该旧载荷 MUST NOT 被读作本次收尾的读数——修复后在同一棵树上重跑并以闭合用读数覆盖，方可闭合。陈旧载荷的机械判据是读数身份：本次闭合用读数 MUST 与载荷同批在阶段证据索引（`test-evidence/stage-evidence-index.md`）写入 `CLOSURE_READING_COMMIT=<40-hex>`（本次收尾提交，与 `HARD_GATE_END_SHA` 同一提交）、`CLOSURE_READING_TREE_STATE=candidate-close-out-tree` 与 `CLOSURE_READING_AT=<ISO-8601 UTC>`；未写出载荷的尝试 MUST NOT 写身份行；身份行缺席或 commit 不等于被校验的收尾提交的载荷即非本次读数。 (FR-001)
 
 **C-106** 确切树 = 全部 implement 产物定稿（任务行、`SC-NNN_status` 行、smoke 记录、阶段证据）、两状态载体尚未写入 `Implemented` 的候选收尾树；更早的读数不构成对该树的测量。固定载荷文件承载**最后一次（闭合用）读数**；更早的 `block` 结论留在执行侧回传与阶段证据索引（路径与形态：requirements A-03）中，MUST NOT 静默丢弃。 (FR-001)
 
 ## 驱动独立校验（FR-003）
 
-**C-107** `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification MUST 增加 `**阶段增补读数（115）**` 段，携带 implement 的 U4 读数程序：(1) 读取 `$EVIDENCE_DIR/closure-verdict.json`（缺失、为空或不可解析即判未完成并具名）；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集复现（C-112）；复跑 `verdict` 非 `accept` 即判未完成；复跑 MUST NOT 以 `--json-out` 指向固定文件 `closure-verdict.json`——其读数捕获通道为独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出，MUST NOT 覆盖执行侧载荷；(4) 两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有阶段状态记录约定留痕。该段 MUST 以路径 + 章节锚指向 C-101 的小节。 (FR-003)
+**C-107** `skills/external/sdd-loop-driver/references/stage-prompts.md` § Independent Verification MUST 增加 `**阶段增补读数（115）**` 段，携带 implement 的 U4 读数程序：(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 与其读数身份行（阶段证据索引中的 `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`；载荷缺失、为空或不可解析，或身份行缺失、不可解析、`CLOSURE_READING_COMMIT` 不等于被校验的收尾提交，即判未完成并具名）；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集复现（C-112）；复跑 `verdict` 非 `accept` 即判未完成；复跑 MUST NOT 以 `--json-out` 指向固定文件 `closure-verdict.json`——其读数捕获通道为独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出，MUST NOT 覆盖执行侧载荷；(4) 读数身份匹配是可比性前置条件；身份匹配后，两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有 `stage-status` 行约定留痕（owner：`skills/external/sdd-loop-driver/references/efficiency-model.md` § 2.4；行落 `EVIDENCE_DIR`）。该段 MUST 以路径 + 章节锚指向 C-101 的小节。 (FR-003)
 
-**C-108** U4 任一读数缺失、为空、不可解析、非 `accept`，或两读数 `verdict` 不一致时，阶段 MUST 判未完成并点名缺失项或读数与载荷指针；下一阶段 MUST NOT 派发。 (FR-003)
+**C-108** U4 任一读数缺失、为空、不可解析、读数身份缺失或与收尾提交不匹配、非 `accept`，或两读数 `verdict` 不一致时，阶段 MUST 判未完成并点名缺失项或读数与载荷指针；下一阶段 MUST NOT 派发。 (FR-003)
 
 ## 指针纪律（FR-004）
 

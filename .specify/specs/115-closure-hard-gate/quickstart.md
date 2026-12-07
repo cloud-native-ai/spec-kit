@@ -132,7 +132,8 @@ Reading: exit `2` writes **no** payload file and is an input defect (C-105) — 
 This is a driver procedure, not a single CLI call: it reads the payload S-1/S-2 produced and re-runs the engine on the implement close-out commit.
 
 ```bash
-# (1) read the recorded payload
+# (1) read the recorded payload and its reading identity
+grep -E 'CLOSURE_READING_(COMMIT|TREE_STATE|AT)' "$EVIDENCE_DIR/stage-evidence-index.md"
 cat "$EVIDENCE_DIR/closure-verdict.json"
 # (2) independent re-run on the exact tree of the implement close-out commit.
 #     The driver's U4 runs with the close-out commit as the checked-out tree;
@@ -144,10 +145,10 @@ python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/<ke
 #     --waive CODE:TARGET (one flag per recorded entry)
 ```
 
-Premises (not runnable at plan time — no implement close-out exists yet): a payload at `$EVIDENCE_DIR/closure-verdict.json` written by the execution side; a commit representing the implement close-out tree; the recorded `waived` set; the unchanged engine (C-201). `EVIDENCE_DIR` = `<spec-dir>/test-evidence` (driver skeleton definition: `stage-prompts.md:20`). The re-run's capture channel is a distinct path (`$EVIDENCE_DIR/u4-rerun.json` below) or stdout — never the fixed payload file (C-107 element 3).
-Pinned by: `tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present` — asserts the driver paragraph carries the C-107 elements (1)–(5): payload read (missing / empty / unparsable), verdict check, independent re-run with waiver reproduction, verdict-only comparison, and the U4 reading record — plus the owner pointer (C-107/C-112).
+Premises (not runnable at plan time — no implement close-out exists yet): a payload at `$EVIDENCE_DIR/closure-verdict.json` written by the execution side, with its reading identity rows (`CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`) in `$EVIDENCE_DIR/stage-evidence-index.md`; a commit representing the implement close-out tree; the recorded `waived` set; the unchanged engine (C-201). `EVIDENCE_DIR` = `<spec-dir>/test-evidence` (driver skeleton definition: `stage-prompts.md:20`). The re-run's capture channel is a distinct path (`$EVIDENCE_DIR/u4-rerun.json` below) or stdout — never the fixed payload file (C-107 element 3).
+Pinned by: `tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present` — asserts the driver paragraph carries the C-107 elements (1)–(5): payload read with its identity check (missing / empty / unparsable / identity-absent-or-mismatched), verdict check, independent re-run with waiver reproduction, identity-matched verdict-only comparison, and the U4 reading record — plus the owner pointer (C-107/C-112).
 
-Reading: either reading missing, empty, unparsable, non-`accept`, or the two verdicts disagreeing ⇒ stage incomplete, named, next stage not dispatched (C-108).
+Reading: either reading missing, empty, unparsable, identity-absent-or-mismatched, non-`accept`, or the two verdicts disagreeing ⇒ stage incomplete, named, next stage not dispatched (C-108).
 
 ## S-5 — Stability checks: mirrors and per-tool copies (route a: executed baseline)
 
@@ -195,7 +196,7 @@ bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py -q
 ```
 
 Premises (not runnable at plan time — the guard module does not exist yet): `verification.md` carries `HARD_GATE_BASE_SHA=6a8757bea6fc619dc914fc9fcb9267b554b23198` (clarify close-out) and `HARD_GATE_END_SHA=<implement close-out>`; the declared fan-out classes are C-204's (with the derivation equality of C-205).
-Pinned by: `tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment` — reads both SHA rows, computes `git diff --name-status <base>..<end>`, and fails loudly if either row is missing (never degrades to the live worktree).
+Pinned by: `tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment` — reads both SHA rows, computes `git diff --name-status <base>..<end>`, and fails loudly if either row is missing (never degrades to the live worktree). The in-set invariants pinned by `test_in_set_structural_invariants` additionally read `HARD_GATE_IMPLEMENT_ENTRY_SHA` from `notes/pre-change-measurements.md` (loud failure when absent) for the spec-directory implement-slice invariant (C-205).
 
 Reading: a path outside the declared classes (first of all the engine script, the sentinel declaration, or any existing test/fixture) fails the guard; a clean run prints the judged entry count and the declared set size.
 

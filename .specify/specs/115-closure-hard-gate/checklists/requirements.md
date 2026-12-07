@@ -42,6 +42,6 @@
 - **Stage gate**: `pre-analyze-check.py --spec-dir .specify/specs/115-closure-hard-gate --stage requirements --repo .` → `decision=pass errors=0 advisories=0`（fr=6 sc=5）；输出 `../test-evidence/pre-analyze-requirements.json`。**analyze 修复轮复跑**（`--stage plan` / `--stage tasks`）：`decision=pass errors=0 advisories=38`（fr=6 sc=6；advisory 全为预期 missing-path——守卫模块与临时目录尚未落盘）；输出 `../test-evidence/analyze-repair-pre-analyze-plan.txt` / `../test-evidence/analyze-repair-pre-analyze-tasks.txt`。
 - **Decomposition gate**: `decomposition-check.py --mode plan --requirements ...` → `decision=proceed`（fr_count=6，ceiling=120）；输出 `../test-evidence/decomposition-plan.json`。
 - **Evidence anchoring**: § Overview 的证据锚表把义务指到 REC-114-01 及其源发现（F1/A1/A3/I2）与 REC-113-01 复发记录，满足来源可追溯。
-- **Stability posture**: 只增加读数与证据义务；零脚本改动；唯一新增产物为既有证据目录内的载荷文件；不新增存储/台账/派发机制。
+- **Stability posture**: 只增加读数与证据义务；零脚本改动；唯一新增**运行时**产物为既有证据目录内的载荷文件（契约测试模块 `tests/contract/test_closure_hard_gate.py` 与红腿记录 `notes/red-first-evidence.md` 是验证载体，位于运行时产物面之外）；不新增存储/台账/派发机制。
 - **Deferred to plan**: 各义务的精确段落落点（§ Feature Status 内新增段、§ Independent Verification 内增补读数的位置与措辞）、契约条款编号、漂移守卫的枚举形式与测试文件。
 - **No failing items; zero remaining validation iterations.**

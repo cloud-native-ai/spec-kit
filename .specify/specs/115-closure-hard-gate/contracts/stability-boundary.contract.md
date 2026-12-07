@@ -28,7 +28,13 @@
 
 集合之外的路径一旦出现在 diff 中即失败——首要是判定引擎脚本、哨兵声明与任何既有测试 / 夹具（含 `tests/fixtures/acceptance-hardening/**`）。 (SC-005)
 
-**C-205** 集合之内的结构不变量 MUST 被守卫断言：三处 `.specify/` 镜像与各自源逐字节一致（由 `sync-mirrors.py` 映射派生，判定复用 `--check` 或逐对 `sha256`）；四个 per-tool 副本由 `regen-command-copies.py` 生成并在场；owner 小节四条件与四转换的原文本仍在场；消费面新增内容仅为指针行（C-203 覆盖）。声明类别的**派生等式** MUST 同时被断言：生成副本类 MUST 等于映射引擎（`sync-mirrors.py` 的 `MIRROR_PAIRS`、`regen-command-copies.py` 的副本映射）对四个被编辑源推导出的目标集合；阶段记账类 MUST 等于 `runtime-store-layout.yaml` 的 store 根集加 `.specify/state/`；声明集与推导集不相等即判失败（声明漂移）。结构不变量 MUST NOT 由模型判断，MUST 全部为程序判定。 (FR-005, FR-006, SC-005)
+**C-205** 集合之内的结构不变量 MUST 被守卫逐类断言，MUST 全部为程序判定、MUST NOT 由模型判断：
+- **派生与副本**：三处 `.specify/` 镜像与各自源逐字节一致（复用 `sync-mirrors.py --check` 或逐对 `sha256`）；四个 per-tool 副本 MUST 与 `regen-command-copies.py` 对 `templates/commands/implement.md` 的当前生成输出逐字节相等（复用 `--check` 或逐对 `cmp`——「生成且在场」不构成内容相等）；owner 小节四条件与四转换的原文本仍在场；消费面新增内容仅为指针行（C-203 覆盖）。
+- **状态载体**：`.specify/features.md` 的变更只涉及 Feature 115 一行，行内只允许 Status 与 Last Updated 两个单元格变化；`.specify/features/115-closure-hard-gate.md` 只允许 `**Status**`、`**Last Updated**` 行值、`## Latest Review` 的追加与 `## Status Tracking` 记项的更新（`### Canonical Status State Machine` 投影块逐字节不变）；两处 Status 取值 MUST 落在 `templates/feature-details-template.md` § Canonical Status State Machine 声明的封闭状态域。
+- **本特性 spec 目录**：变更路径 MUST 全部属于本特性声明的制品（`requirements.md`、`plan.md`、`research.md`、`data-model.md`、`quickstart.md`、`feature-ref.md`、`tasks.md`、`verification.md`、`coverage-baseline.txt`，以及 `checklists/`、`contracts/`、`notes/`、`test-evidence/` 四个目录前缀），MUST NOT 出现删除或重命名；implement 切片（`HARD_GATE_IMPLEMENT_ENTRY_SHA`..`HARD_GATE_END_SHA`）内的变更 MUST 仅限 `verification.md`、`coverage-baseline.txt`、`notes/` 与 `test-evidence/`——入口 SHA 由 implement 起点的测量行（`git rev-parse HEAD`，记入 `notes/pre-change-measurements.md`）提供，缺失 MUST 响亮失败。
+- **阶段记账**：每条新增记录 MUST 为单条目、非空文件，MUST NOT 命中其 store 在 `runtime-store-layout.yaml` 声明的 `non_content` 名单；JSON 型 store 的记录经 `json.load` 可解析，Markdown/YAML 型 store 的记录以该 store 既有记录同形的首部起文（`---` front-matter 块或 `#` 标题行）；既有记录 MUST NOT 被删除。
+
+声明类别的**派生等式** MUST 同时被断言：生成副本类 MUST 等于映射引擎（`sync-mirrors.py` 的 `MIRROR_PAIRS`、`regen-command-copies.py` 的副本映射）对四个被编辑源推导出的目标集合；阶段记账类 MUST 等于 `runtime-store-layout.yaml` 的 store 根集加 `.specify/state/`；声明集与推导集不相等即判失败（声明漂移）。 (FR-005, FR-006, SC-005)
 
 ## 测试先行与执行（FR-005）
 

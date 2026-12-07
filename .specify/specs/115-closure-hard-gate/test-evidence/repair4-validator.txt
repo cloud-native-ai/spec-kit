@@ -1,0 +1,84 @@
+# Repair 4 — validator readings (analyze round 2 repair: I-01 / I-09 / I-10 / U-05)
+
+- Date: 2026-12-07 (UTC)
+- Worktree: `.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate` · branch `115-closure-hard-gate`
+- Trigger: `test-evidence/analyze2-report.md` — 3 HIGH (I-01 carried, I-09/I-10 new, all validated-confirm) + U-05 MEDIUM.
+
+## validate-requirements
+
+CMD=python3 scripts/python/validate-requirements.py .specify/specs/115-closure-hard-gate/requirements.md
+RC=0
+
+```text
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 177 lines, 12 definition rows, 4 shared strings
+0 error(s), 0 warning(s)
+```
+
+## validate-tasks
+
+CMD=python3 scripts/python/validate-tasks.py .specify/specs/115-closure-hard-gate/tasks.md
+RC=0
+
+```text
+PASS (with warnings): .specify/specs/115-closure-hard-gate/tasks.md — 0 error(s), 2 warning(s)
+```
+
+Both warnings are the pre-adjudicated `green-cross-phase` rows (C-206→C-203 at T006/T017; C-203→C-202 at T017/T019), unchanged from the tasks stage — contract ordinals group by topic, not delivery time.
+
+## pre-analyze gates (plan + tasks)
+
+CMD=python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/115-closure-hard-gate --stage plan --repo .
+RC=0 · pre-analyze-check: stage=plan decision=pass errors=0 advisories=40 waived=0 · summary fr=6 sc=6 tasks=24 clauses=20 files=11
+
+CMD=python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/115-closure-hard-gate --stage tasks --repo .
+RC=0 · pre-analyze-check: stage=tasks decision=pass errors=0 advisories=40 waived=0 · same summary
+
+All 40 advisories are `missing-path` entries for not-yet-created paths (the guard module, `.specify/state/`, temp roots, the retired `.specify/templates/commands/`, the 069a evidence path) — the adjudicated advisory class; zero errors.
+
+## clause coverage
+
+CMD=python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/115-closure-hard-gate
+RC=0 · status: ok · 0 error(s), 1 warning(s)
+
+```text
+companion (must be non-empty on a green run): claimed clauses 20, scanned files 369, clause universe 2781, FR universe 6
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 6 of 6 FRs cited from citation groups
+  [clause-unparsable] fail (111) — 111 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+```
+
+The single warning is the corpus-wide `clause-unparsable` reading (111 files, baseline behavior); claimed 20/20 and FR 6/6 unchanged.
+
+## decision tensions
+
+CMD=python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/115-closure-hard-gate
+RC=0 · status: ok
+
+## structure spot checks
+
+```text
+grep -cE '^\*\*C-[0-9]+' contracts/hard-gate-obligations.contract.md contracts/stability-boundary.contract.md
+hard-gate-obligations.contract.md:12
+stability-boundary.contract.md:8
+```
+
+20 clause definitions total (12 + 8), unchanged; clause coverage claims 20/20.
+
+## Adjudications recorded this repair
+
+1. **I-01 spec-directory invariant referent.** The round-2 shorthand "the spec directory is unchanged except verification/test-evidence additions" cannot be judged against the recorded containment base (clarify close-out `6a8757bea`): the plan / tasks / checklist / analyze artifact stages legitimately change the spec directory inside `base..END` (measured: 49 spec-dir paths in the current `base..HEAD` diff). The repair therefore states two decidable halves: (i) over `base..END`, every spec-dir change is a declared artifact path with zero deletion / rename / foreign path; (ii) over the implement slice `HARD_GATE_IMPLEMENT_ENTRY_SHA..HARD_GATE_END_SHA`, only `verification.md`, `coverage-baseline.txt`, `notes/` and `test-evidence/` change. The report's "verification/test-evidence" pair is the incomplete form: tasks T001/T003 also write `notes/` and `coverage-baseline.txt` at implement entry. The entry SHA is a measurement row captured at implement entry (T002, `git rev-parse HEAD`) and read by T022 / `test_in_set_structural_invariants` — a reading, not a new mechanism.
+2. **I-10 identity form.** Chose a commit-SHA reading identity (`CLOSURE_READING_COMMIT`, with `CLOSURE_READING_TREE_STATE=candidate-close-out-tree` and `CLOSURE_READING_AT`) recorded beside the payload in the stage evidence index, instead of the report's alternative "invalidate/clear the fixed file before each run": invalidation would alter the execution-side payload lifecycle, while the identity row is a pure reading (FR-006 posture). The task allowed "run id 或 commit SHA"; the commit SHA is the value U4 can verify independently against the commit under verification. Identity rows are written only when a payload was written, so an exit-2 attempt leaves the previous payload with its stale identity and is rejected mechanically.
+3. **U-05 owner.** The named convention is the E3 `stage-status` row: owner `skills/external/sdd-loop-driver/references/efficiency-model.md` § 2.4 (E3 证据字段与完整性), row lands in `EVIDENCE_DIR`.
+
+## Read-only / write proof
+
+- Artifact writes in this repair: requirements.md, checklists/requirements.md, contracts ×2, data-model.md, tasks.md, quickstart.md, feature-ref.md, feature detail, features.md row (Last Updated cell), this evidence file.
+- No engine, sentinel, test, fixture or framework-source file was touched; no push.

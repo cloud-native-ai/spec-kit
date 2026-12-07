@@ -11,6 +11,7 @@ The deterministic judgement's complete JSON record for one tree, written by the 
 |--------|-------|-------|
 | Produced by | `scripts/python/closure-acceptance-check.py` (unchanged) | engine |
 | Field set (consumed, not redefined) | `verdict`, `reasons`, `waived`, `final_path`, `flow_class`, `claimed_status`, `claimed_status_source`, `tasks`, `smoke`, `completion_conditions`, `spec_dir` | engine; semantics per § Closure Verdict |
+| Reading identity (recorded beside the payload — never an engine field) | `CLOSURE_READING_COMMIT` (40-hex: this close-out's commit, the same commit as `HARD_GATE_END_SHA`), `CLOSURE_READING_TREE_STATE` (fixed literal `candidate-close-out-tree`: every product final, both carriers `Planned`), `CLOSURE_READING_AT` (ISO-8601 UTC) | this spec; written to the stage evidence index (A-03), not inside the payload |
 | `verdict` domain | `accept` \| `block` (binary; no third value) | § Closure Verdict |
 | `reasons` | closed set of templates emitted on `block` | § Closure Verdict |
 | `waived` | list of `{code, target}`; non-empty only when `--waive` removed a blocking reason | § Closure Verdict |
@@ -26,6 +27,7 @@ The deterministic judgement's complete JSON record for one tree, written by the 
 | Writer | the engine only, through `--json-out` (the flag triggers the write) |
 | Reader | driver U4 (payload reading) and any consumer the owner admits |
 | Nature | per-close-out evidence, **not** a store: no index, no ledger, no dispatch mechanism |
+| Reading identity companion | recorded in `test-evidence/stage-evidence-index.md` (same `EVIDENCE_DIR`, not a sidecar file); written only together with a payload write — an exit-2 attempt or any attempt that writes no payload writes no identity row |
 
 ## E-3 — Execution-side close-out reading
 
@@ -38,6 +40,7 @@ The reading the dispatched implement stage takes before it claims closure.
 | `exit_code` | `0` / `1` / `2` | `2` = input defect, never `accept` (I-3) |
 | `verdict` | read from the payload | `accept` → may proceed to flip + completion signal; `block` → must not (I-2) |
 | `payload_pointer` | path named in the stage return | returned with the `verdict` in every outcome |
+| `reading_identity` | `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT` recorded beside the payload in the stage evidence index | written only when the payload is written; the stale-payload discriminator (I-3) |
 
 ## E-4 — U4 closure reading
 
@@ -45,9 +48,9 @@ The independent verification's double reading of the same close-out.
 
 | Field | Meaning | Constraint |
 |-------|---------|------------|
-| `payload_reading` | read of E-2: present, non-empty, parsable, `verdict` = `accept` | missing / empty / unparsable / non-`accept` → stage incomplete, named (I-1, I-8) |
+| `payload_reading` | read of E-2 and its recorded identity: present, non-empty, parsable, identity row present with `CLOSURE_READING_COMMIT` equal to the commit under verification, `verdict` = `accept` | missing / empty / unparsable / identity-absent-or-mismatched / non-`accept` → stage incomplete, named (I-1, I-3, I-8) |
 | `rerun` | independent execution of the same engine on the implement close-out commit; its reading is captured on a distinct path (e.g. `u4-rerun.json`) or stdout, never overwriting E-2 | waiver set reproduced when `waived` non-empty (I-7) |
-| `compare` | the two `verdict`s compared — and only the verdicts | `claimed_status` difference is expected, not an inconsistency (I-6) |
+| `compare` | the payload identity matched first (commit equality, tree-state literal, parsable timestamp); then the two `verdict`s compared — and only the verdicts | `claimed_status` difference is expected, not an inconsistency; an identity mismatch is a stale reading, not a verdict axis (I-3, I-6) |
 | `record` | `(command, exit_code, verdict, payload_pointer)` per the existing stage-status convention | not a second ledger |
 
 ## E-5 — Hard-gate obligation entry
@@ -72,7 +75,7 @@ The single definition of the gate, carried by one owner subsection (`### The rec
 
 ## E-7 — Declared change-set (fan-out)
 
-The containment guard's subject (`contracts/stability-boundary.contract.md` C-204). Classes are declared and their members mechanically derived — never hand-listed; C-205 pins the equality between declaration and derivation. The guard reads `verification.md` for `HARD_GATE_BASE_SHA` (`6a8757bea6fc619dc914fc9fcb9267b554b23198`, clarify close-out) and `HARD_GATE_END_SHA` (implement close-out).
+The containment guard's subject (`contracts/stability-boundary.contract.md` C-204). Classes are declared and their members mechanically derived — never hand-listed; C-205 pins the equality between declaration and derivation. The guard reads `verification.md` for `HARD_GATE_BASE_SHA` (`6a8757bea6fc619dc914fc9fcb9267b554b23198`, clarify close-out) and `HARD_GATE_END_SHA` (implement close-out). The spec-directory class additionally uses `HARD_GATE_IMPLEMENT_ENTRY_SHA` — captured at implement entry into `notes/pre-change-measurements.md` — as the referent of its implement-slice invariant (only `verification.md`, `coverage-baseline.txt`, `notes/` and `test-evidence/` may change between it and `HARD_GATE_END_SHA`; a missing row fails loudly).
 
 | Class | Members |
 |-------|---------|
@@ -91,17 +94,17 @@ The containment guard's subject (`contracts/stability-boundary.contract.md` C-20
 |----|-----------|--------|
 | I-1 | If the implement close-out commit claims `Implemented` on either carrier or emitted the completion signal, E-2 exists for that close-out with `verdict: accept`. A text-only "checker accept" is not a reading. | FR-001, SC-001 |
 | I-2 | `verdict: block` ⇒ no carrier written `Implemented`, no completion signal, explicit anomaly line with the payload pointer and reasons. | FR-001, SC-001 |
-| I-3 | Exit code 2 is an input defect: repaired and re-run on the same tree; never recorded or read as `accept` (and it writes no payload; a pre-existing payload is not read as this close-out's reading). | FR-001, edge case |
+| I-3 | Exit code 2 is an input defect: repaired and re-run on the same tree; never recorded or read as `accept` (and it writes no payload; a pre-existing payload is not read as this close-out's reading because the reading identity is absent or its `CLOSURE_READING_COMMIT` does not equal the close-out commit). | FR-001, edge case |
 | I-4 | The execution-side reading measures the candidate close-out tree (all products final, carriers still `Planned`); earlier readings do not substitute. | FR-001, A-07 |
 | I-5 | E-2 holds exactly one closure-use reading; earlier conclusions remain in the stage return and the stage evidence index (`test-evidence/stage-evidence-index.md`, path and shape per A-03) — never silently discarded. | A-03, edge case |
-| I-6 | The U4 comparison is on `verdict` only; `claimed_status` `Planned` (execution-side) vs `Implemented` (U4) is expected. | FR-003, A-02 |
+| I-6 | The payload's recorded identity is a comparability precondition; once it matches, the U4 comparison is on `verdict` only — `claimed_status` `Planned` (execution-side) vs `Implemented` (U4) is expected. | FR-003, A-02 |
 | I-7 | When `waived` is non-empty, the U4 re-run reproduces the same waiver set; otherwise the readings are incomparable and the stage is incomplete. | A-04 |
-| I-8 | Any U4 reading missing, empty, unparsable, non-`accept`, or verdict-inconsistent ⇒ stage incomplete, named; next stage not dispatched. | FR-003, SC-002 |
+| I-8 | Any U4 reading missing, empty, unparsable, identity-absent-or-mismatched, non-`accept`, or verdict-inconsistent ⇒ stage incomplete, named; next stage not dispatched. | FR-003, SC-002 |
 | I-9 | The obligation's definition appears once (owner subsection); consumption surfaces carry pointers only; the fixed file name appears exactly at its two declared sites. | FR-004, SC-004 |
 | I-10 | `scripts/python/closure-acceptance-check.py` and `shared/declarations/facts/driver-completion-sentinels.yaml` are byte-identical to their frozen SHA-256 pins; four conditions and four transitions keep their text; no fifth condition, status, verdict or counter exists. | FR-002, FR-006, SC-003 |
-| I-11 | The tracked change set between the clarify close-out and the implement close-out is a subset of E-7's declared classes; paths outside fail the guard, and the declaration-driven classes must equal their mechanical derivation (C-205). | SC-005 |
+| I-11 | The tracked change set between the clarify close-out and the implement close-out is a subset of E-7's declared classes; paths outside fail the guard, and the declaration-driven classes must equal their mechanical derivation (C-205). Every declared class also passes its in-set structural invariant (C-205): mirrors and per-tool copies byte-equal their generator outputs; the status carriers change only Feature 115's Status / Last Updated cells and the detail's `Latest Review` / `Status Tracking` records (its canonical state-machine projection block byte-identical), with values in the closed status domain; this spec directory changes only within its declared artifact vocabulary with no deletion or rename, and inside the implement slice (`HARD_GATE_IMPLEMENT_ENTRY_SHA`..`HARD_GATE_END_SHA`) only `verification.md`, `coverage-baseline.txt`, `notes/` and `test-evidence/` change; stage-accounting records are single-entry, non-empty and parse per their store's declared content class. | SC-005 |
 | I-12 | The added obligation creates no store, index, registry, ledger or dispatch mechanism; E-2 is per-run evidence. | FR-006 |
 
 ## State notes
 
-No feature-status value, transition or counter is added (I-10). The only state-like flow is the per-close-out file lifecycle inside EVIDENCE_DIR: `absent → written(accept|block) → (on block repair) overwritten by the next closure-use reading`; an exit-2 attempt writes nothing and any pre-existing file stays in place but is never read as the current close-out's reading (I-3). This lifecycle is evidence rotation for one close-out, not a state machine.
+No feature-status value, transition or counter is added (I-10). The only state-like flow is the per-close-out file lifecycle inside EVIDENCE_DIR: `absent → written(accept|block) with its identity row → (on block repair) overwritten by the next closure-use reading, whose identity row is rewritten in the same step`; an exit-2 attempt writes neither payload nor identity, and any pre-existing file stays in place with its stale identity — never read as the current close-out's reading because `CLOSURE_READING_COMMIT` does not match the close-out commit (I-3). This lifecycle is evidence rotation for one close-out, not a state machine.
