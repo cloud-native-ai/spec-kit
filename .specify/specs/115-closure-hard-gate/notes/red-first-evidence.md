@@ -76,3 +76,28 @@ EXIT=1
 existing-behaviour guards are green. No source edit had been made at either reading, so the
 red-before-implementation obligation of C-206 holds for both. Full transcript:
 `test-evidence/red-leg-run.txt` (this second reading is the file's current content).
+
+### T009 — owner + execution-side groups turn green (C-101 … C-106) — 2026-12-07T12:28Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_owner_subsection_present_with_four_elements tests/contract/test_closure_hard_gate.py::test_owner_four_conditions_and_transitions_untouched tests/contract/test_closure_hard_gate.py::test_owner_states_not_a_fifth_condition tests/contract/test_closure_hard_gate.py::test_execution_side_obligations_present tests/contract/test_closure_hard_gate.py::test_block_forbids_flip_and_signal_clause
+DATE=2026-12-07T12:28Z
+============================== 5 passed in 6.27s ===============================
+EXIT=0
+```
+
+Green points claimed by this row: C-101, C-102, C-103, C-104, C-105, C-106.
+
+Two in-passing module corrections landed between the red leg and this reading, both disclosed:
+
+1. The owner-group token assertions were written against Chinese tokens; the owner page
+   `shared/workflow/acceptance-hardening.md` is an English document, so the assertions were
+   re-expressed in the surface's own language. The element set and its strength are unchanged —
+   the same four C-101 elements, the same four C-104 clause parts, the same six execution-side
+   obligations.
+2. Token checks now read a whitespace-normalised body (`_flat`), because an authored paragraph
+   hard-wraps and a sentence such as "not a fifth condition" may straddle a line break. No
+   assertion was weakened or dropped.
+
+`test_payload_fixed_name_at_declared_sites` stays red at this point by design — its second declared
+site is the driver paragraph, which T011 lands (green point T017).

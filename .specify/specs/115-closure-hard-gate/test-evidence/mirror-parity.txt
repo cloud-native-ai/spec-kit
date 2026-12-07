@@ -1,0 +1,28 @@
+# Mirror / per-tool copy parity readings — Feature 115
+
+Baseline: `notes/pre-change-measurements.md` (implement entry, 2026-12-07T12:16:20Z) — every pair
+byte-identical, zero drift. The criterion for every later reading is **no NEW drift**.
+
+## T008 — owner page mirror pair (Mirror Obligations row 1) — 2026-12-07T12:27Z
+
+```text
+CMD=python3 scripts/python/sync-mirrors.py
+DIFF .specify/shared/workflow/acceptance-hardening.md
+sync  shared/ -> .specify/shared/ (1 files)
+EXIT=0
+```
+
+```text
+CMD=python3 scripts/python/sync-mirrors.py --check
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
+EXIT=0
+```
+
+```text
+CMD=cmp shared/workflow/acceptance-hardening.md .specify/shared/workflow/acceptance-hardening.md
+CMP-IDENTICAL
+EXIT=0
+```
+
+Reading: exactly one pair changed (the owner page and its `.specify/` mirror); every other pair
+reports byte-identical. No NEW drift against the recorded baseline.

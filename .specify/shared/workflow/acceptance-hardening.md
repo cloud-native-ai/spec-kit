@@ -57,6 +57,40 @@ All four MUST hold. Three of four is `Blocked`.
 | `Blocked` | `Ready for Review` | **no — illegal** | a blocked feature has not earned review; it must re-enter through `Implemented` |
 | `Implemented` | `Blocked` | yes, narrow | **audit correction only**, and it MUST cite the evidence that makes the claim false |
 
+### The record-based hard gate at implement close-out
+
+The driver-dispatched implement stage owes four **reading and evidence obligations** at close-out. This
+subsection is their only owner.
+
+- **The judgement runs on the exact tree being closed, before the flip and before the completion
+  signal.** Before writing `Implemented` on either carrier and before emitting the completion signal, the
+  stage MUST run `scripts/python/closure-acceptance-check.py` on the exact tree being closed. The exact
+  tree is the candidate close-out tree: every implement product final (task rows, `SC-NNN_status` rows,
+  the smoke record, the stage evidence), a clean working tree (`git status --porcelain` empty), and both
+  carriers still `Planned`. An earlier reading is not a measurement of this tree.
+- **The complete payload goes through `--json-out` to the fixed file in the stage evidence directory.**
+  The stage MUST persist the engine's complete payload through its declared `--json-out` to the fixed
+  file `closure-verdict.json` inside the stage evidence directory the dispatching skeleton declares
+  (`EVIDENCE_DIR`), and its return MUST name the payload path and the `verdict`. The reading's identity
+  (`CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`) MUST be recorded
+  beside it in the stage evidence index, in the same batch as the payload; an attempt that writes no
+  payload writes no identity row.
+- **A `block` verdict forbids the flip and the completion signal.** When the payload's `verdict` is
+  `block`, the stage MUST NOT write `Implemented` on either carrier and MUST NOT emit the completion
+  signal; it MUST return a leading `ANOMALY:` line naming the payload pointer and the reasons the engine
+  emitted. A close-out whose report carries only a textual claim that the checker accepted, while the
+  stage evidence holds no payload file, is not a reading and MUST NOT close the feature.
+- **Exit code 2 is an input defect, never a verdict.** It MUST be repaired and re-run on the same tree,
+  MUST NOT be recorded, relayed or read as `accept`, and it writes no payload file — a pre-existing
+  payload at the fixed file MUST NOT be read as this close-out's reading (its reading identity is absent,
+  or its `CLOSURE_READING_COMMIT` is not the first parent of this close-out commit). No commit may land
+  between the reading and the flip: the payload, the identity rows and the flip on both carriers MUST
+  land in the single implement close-out commit.
+
+This gate is a reading and evidence obligation over the existing deterministic judgement. It is **not a
+fifth condition**, not a second verdict, not a new status value and not a second counter; the verdict's
+ownership, the closed reason set and the exit codes stay where § Closure Verdict puts them.
+
 ### Never regress — two narrow audit corrections
 
 Every backward transition stays illegal, with exactly two exceptions, each an audit correction that cites its

@@ -150,6 +150,11 @@ def _text(path: Path) -> str:
         return ""
 
 
+def _flat(text: str) -> str:
+    """Whitespace-normalised text — an authored paragraph wraps, a token check must not."""
+    return re.sub(r"\s+", " ", text)
+
+
 def _bytes(path: Path) -> bytes:
     try:
         return path.read_bytes()
@@ -436,7 +441,7 @@ def test_owner_subsection_present_with_four_elements():
     )
 
     body = _section_body(text, OWNER_HEADING)
-    body_text = "\n".join(body)
+    body_text = _flat("\n".join(body))
     index_transitions = text.find("### The four `Blocked` transitions")
     index_never = text.find("### Never regress")
     index_owner = text.find(OWNER_HEADING)
@@ -448,11 +453,11 @@ def test_owner_subsection_present_with_four_elements():
 
     required = {
         "(a) the exact tree before the flip and the completion signal": (
-            "确切树", "翻转", "完成信号"),
+            "exact tree", "flip", "completion signal"),
         "(b) the payload through --json-out to the fixed file in EVIDENCE_DIR": (
             "--json-out", FIXED_NAME, "EVIDENCE_DIR"),
         "(d) exit code 2 is an input defect, never accept": (
-            "退出码 2", "输入缺陷", "accept"),
+            "Exit code 2", "input defect", "accept"),
     }
     missing = {
         element: [token for token in tokens if token not in body_text]
@@ -487,8 +492,8 @@ def test_owner_four_conditions_and_transitions_untouched():
 
 
 def test_owner_states_not_a_fifth_condition():
-    body = "\n".join(_section_body(_text(OWNER), OWNER_HEADING))
-    disclaimers = ("第五条件", "第二判据", "新状态值", "第二计数器")
+    body = _flat("\n".join(_section_body(_text(OWNER), OWNER_HEADING)))
+    disclaimers = ("fifth condition", "second verdict", "new status value", "second counter")
     present = [token for token in disclaimers if token in body]
     print("owner non-claim tokens present: %r" % (present,))
     assert len(present) == len(disclaimers), (
@@ -496,7 +501,7 @@ def test_owner_states_not_a_fifth_condition():
         "condition, a second verdict, a new status value or a second counter (C-101); missing: %r"
         % ([token for token in disclaimers if token not in body],)
     )
-    assert "不是第五条件" in body or "并非第五条件" in body, (
+    assert "not a fifth condition" in body, (
         "the non-claim must be stated as a sentence, not left to inference"
     )
     numbered = [line for line in body.splitlines() if re.match(r"^\s*\d+\.\s", line)]
@@ -512,18 +517,20 @@ def test_owner_states_not_a_fifth_condition():
 # --------------------------------------------------------------------------- #
 
 def test_execution_side_obligations_present():
-    body = "\n".join(_section_body(_text(OWNER), OWNER_HEADING))
+    body = _flat("\n".join(_section_body(_text(OWNER), OWNER_HEADING)))
     required = {
         "the engine runs on the exact tree before either carrier and before the signal": (
-            "scripts/python/closure-acceptance-check.py", "确切树", "任一载体", "完成信号"),
+            "scripts/python/closure-acceptance-check.py", "exact tree", "either carrier",
+            "completion signal"),
         "the payload lands through --json-out at the fixed file in the stage evidence dir": (
             "--json-out", FIXED_NAME, "EVIDENCE_DIR"),
-        "the stage return names the payload path and the verdict": ("载荷路径", "verdict"),
+        "the stage return names the payload path and the verdict": ("payload path", "verdict"),
         "exit 2 is an input defect, repaired and re-run, never accept, and writes no payload": (
-            "退出码 2", "输入缺陷", "重跑", "不写载荷"),
+            "Exit code 2", "input defect", "re-run", "writes no payload"),
         "the exact tree is the candidate close-out tree": (
-            "产物定稿", "工作树干净", "Planned"),
-        "a stale payload is not read as this close-out's reading": ("读数身份", "CLOSURE_READING_COMMIT"),
+            "every implement product final", "clean working tree", "Planned"),
+        "a stale payload is not read as this close-out's reading": (
+            "identity", "CLOSURE_READING_COMMIT"),
     }
     missing = {
         element: [token for token in tokens if token not in body]
@@ -544,8 +551,8 @@ def test_payload_fixed_name_at_declared_sites():
         "the fixed file name must appear at exactly its two declared sites (C-110); hits: %r"
         % (hits,)
     )
-    owner_body = "\n".join(_section_body(_text(OWNER), OWNER_HEADING))
-    driver_body = "\n".join(_driver_paragraph())
+    owner_body = _flat("\n".join(_section_body(_text(OWNER), OWNER_HEADING)))
+    driver_body = _flat("\n".join(_driver_paragraph()))
     print("occurrences inside the owner subsection: %d" % owner_body.count(FIXED_NAME))
     print("occurrences inside the driver U4 paragraph: %d" % driver_body.count(FIXED_NAME))
     assert owner_body.count(FIXED_NAME) == 1, (
@@ -559,13 +566,15 @@ def test_payload_fixed_name_at_declared_sites():
 
 
 def test_block_forbids_flip_and_signal_clause():
-    body = "\n".join(_section_body(_text(OWNER), OWNER_HEADING))
+    body = _flat("\n".join(_section_body(_text(OWNER), OWNER_HEADING)))
     required = {
-        "a block verdict forbids writing Implemented on either carrier": ("block", "Implemented", "任一载体"),
-        "a block verdict forbids the completion signal": ("block", "完成信号"),
+        "a block verdict forbids writing Implemented on either carrier": (
+            "block", "Implemented", "either carrier"),
+        "a block verdict forbids the completion signal": ("block", "completion signal"),
         "the stage returns an explicit anomaly line naming the payload and the reasons": (
-            "ANOMALY:", "理由"),
-        "a text-only claim without a payload file is not a reading": ("文字声称", "载荷文件"),
+            "ANOMALY:", "reasons"),
+        "a text-only claim without a payload file is not a reading": (
+            "textual claim", "payload file"),
     }
     missing = {
         element: [token for token in tokens if token not in body]
@@ -601,7 +610,7 @@ def test_u4_additive_readings_present():
         "nothing may sit between the 114 paragraph and the 115 paragraph; found %r" % (between,)
     )
 
-    body = "\n".join(_driver_paragraph())
+    body = _flat("\n".join(_driver_paragraph()))
     required = {
         "(1) read the recorded payload and its reading identity": (
             FIXED_NAME, "CLOSURE_READING_COMMIT", "CLOSURE_READING_TREE_STATE",
@@ -632,7 +641,7 @@ def test_u4_additive_readings_present():
 
 
 def test_u4_failure_modes_named():
-    body = "\n".join(_driver_paragraph())
+    body = _flat("\n".join(_driver_paragraph()))
     modes = {
         "payload missing / empty / unparsable": ("缺失", "为空", "不可解析"),
         "reading identity absent or mismatched": ("身份行缺失", "不匹配"),
@@ -658,7 +667,7 @@ def test_u4_failure_modes_named():
 
 
 def test_waiver_reproduction_clause():
-    body = "\n".join(_driver_paragraph())
+    body = _flat("\n".join(_driver_paragraph()))
     required = ("waived", "--waive", "CODE:TARGET", "相同豁免集", "无法复现")
     missing = [token for token in required if token not in body]
     print("waiver-reproduction tokens missing: %r" % (missing,))
