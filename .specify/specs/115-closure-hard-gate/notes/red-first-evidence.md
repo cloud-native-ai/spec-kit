@@ -101,3 +101,31 @@ Two in-passing module corrections landed between the red leg and this reading, b
 
 `test_payload_fixed_name_at_declared_sites` stays red at this point by design — its second declared
 site is the driver paragraph, which T011 lands (green point T017).
+
+### T013 — driver U4 group turns green (C-107, C-108, C-112) — 2026-12-07T12:33Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present tests/contract/test_closure_hard_gate.py::test_u4_failure_modes_named tests/contract/test_closure_hard_gate.py::test_waiver_reproduction_clause
+DATE=2026-12-07T12:33Z
+============================== 3 passed in 6.25s ===============================
+EXIT=0
+```
+
+Green points claimed by this row: C-107, C-108 (and C-112's clause text, whose whole-module
+attestation row is T023).
+
+One in-passing module correction landed and is disclosed: two `test_u4_failure_modes_named` tokens
+were re-pinned to the paragraph's literal spelling (`` `verdict` 不一致 `` and `MUST NOT 派发`).
+Both branches remain asserted; no refusal branch was dropped.
+
+Neighbouring guards over the two edited documents, run as a targeted set through the single entry:
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_status_gate_owner.py tests/contract/test_harness_triple_structure.py tests/contract/test_review_code_composition.py tests/contract/test_acceptance_review_composition.py --names-out .specify/.tmp/implement-115-driver-neighbours.txt
+DATE=2026-12-07T12:33Z
+============================= 172 passed in 7.10s ==============================
+EXIT=0
+```
+
+Zero failed names — the additive owner subsection and the additive U4 paragraph disturb no existing
+guard.

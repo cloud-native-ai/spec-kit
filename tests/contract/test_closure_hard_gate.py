@@ -647,12 +647,12 @@ def test_u4_failure_modes_named():
         "reading identity absent or mismatched": ("身份行缺失", "不匹配"),
         "payload verdict not accept": ("非 `accept`",),
         "re-run verdict not accept": ("复跑", "非 `accept`"),
-        "the two verdicts disagree": ("verdict 不一致",),
+        "the two verdicts disagree": ("`verdict` 不一致",),
         "the waiver set cannot be reproduced": ("无法复现",),
         "the post-close-out containment reading missing or not green": (
             "收口后包含性读数", "非绿"),
         "the stage is incomplete and the next stage is not dispatched": (
-            "未完成", "不派发"),
+            "未完成", "MUST NOT 派发"),
     }
     missing = {
         mode: [token for token in tokens if token not in body]

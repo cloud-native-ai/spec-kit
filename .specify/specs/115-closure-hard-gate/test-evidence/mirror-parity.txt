@@ -26,3 +26,27 @@ EXIT=0
 
 Reading: exactly one pair changed (the owner page and its `.specify/` mirror); every other pair
 reports byte-identical. No NEW drift against the recorded baseline.
+
+## T012 — driver reference mirror pair (Mirror Obligations row 2) — 2026-12-07T12:31Z
+
+```text
+CMD=python3 scripts/python/sync-mirrors.py
+DIFF .specify/skills/sdd-loop-driver/references/stage-prompts.md
+sync  skills/external/ -> .specify/skills/ (1 files)
+EXIT=0
+```
+
+```text
+CMD=python3 scripts/python/sync-mirrors.py --check
+ok    skills/external/ == .specify/skills/ (440 files, byte-identical)
+EXIT=0
+```
+
+```text
+CMD=cmp skills/external/sdd-loop-driver/references/stage-prompts.md .specify/skills/sdd-loop-driver/references/stage-prompts.md
+CMP-IDENTICAL
+EXIT=0
+```
+
+Reading: exactly one pair changed (the driver reference and its `.specify/` mirror). No NEW drift
+against the recorded baseline.
