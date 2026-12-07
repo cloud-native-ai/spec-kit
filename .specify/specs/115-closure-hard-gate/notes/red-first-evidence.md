@@ -52,3 +52,27 @@ Per-test red causes (verbatim assertion lines from the transcript):
 
 The four red-cause classes are exactly those T006 names: owner subsection absent, driver paragraph
 absent, pointer lines absent, `verification.md` SHA rows absent.
+
+### T006 (in-passing correction) — the second-definition probe re-pinned, red leg re-run — 2026-12-07T12:25:29Z
+
+The first authored `test_single_definition_scan` probed the four-condition **preamble**
+(`All four MUST hold. Three of four is `Blocked`.`) as its second-definition signal. That string
+is owned by the conditions themselves and is legitimately projected into
+`templates/feature-details-template.md` (line 86), so the probe could never pass — a guard that
+cannot go green is not a guard. The probe was re-pinned to the owner's **four-condition block**
+(`FOUR_CONDITIONS`), which carries the heading line and is therefore owner-only by construction; a
+projection that restates the conditions in its own words stays legal, a copy of the owner's block
+does not.
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py
+DATE=2026-12-07T12:25:29Z
+========================= 14 failed, 2 passed in 6.27s =========================
+EXIT=1
+```
+
+`ERROR` lines: 0. The same 14 content assertions fail on the same four missing subjects
+(owner subsection, driver paragraph, pointer lines, `verification.md` SHA rows); the same two
+existing-behaviour guards are green. No source edit had been made at either reading, so the
+red-before-implementation obligation of C-206 holds for both. Full transcript:
+`test-evidence/red-leg-run.txt` (this second reading is the file's current content).

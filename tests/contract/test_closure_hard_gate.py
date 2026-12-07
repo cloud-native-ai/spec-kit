@@ -728,11 +728,14 @@ def test_single_definition_scan():
         "the obligation is defined once: the heading must appear as a heading line exactly once, "
         "in the owner page (C-203); found %r" % (heading_hits,)
     )
-    definition_hits = _scan("All four MUST hold. Three of four is `Blocked`.")
-    _report("second-definition probe (the four-condition preamble)", definition_hits)
+    # The probe is the pinned block itself: it carries the heading line, so a projection that
+    # restates the conditions in its own words (as `templates/feature-details-template.md` does)
+    # is not a second definition, while a copy of the owner's block would be.
+    definition_hits = _scan(FOUR_CONDITIONS)
+    _report("second-definition probe (the owner's four-condition block)", definition_hits)
     assert len(definition_hits) == 1 and definition_hits[0][0] == OWNER_REL, (
-        "no consumption surface may carry a second definition of the conditions (C-203); found %r"
-        % (definition_hits,)
+        "no consumption surface may carry a second copy of the owner's four-condition block "
+        "(C-203); found %r" % (definition_hits,)
     )
     for rel in (COMMAND_REL, SKILL_REL):
         text = _text(ROOT / rel)
