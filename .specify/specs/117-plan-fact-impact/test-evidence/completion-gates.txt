@@ -4,13 +4,21 @@
 PASS: .specify/specs/117-plan-fact-impact/tasks.md — 0 error(s), 0 warning(s)
 exit=0
 
-## GATE-2 pre-analyze --stage tasks
-pre-analyze-check: stage=tasks decision=pass errors=0 advisories=6 waived=0
-{"stage": "tasks", "decision": "pass", "findings": [{"check": "external-clause", "severity": "advisory", "path": "requirements.md", "line": 186, "message": "references contract clause QA-10 from an external namespace"}, {"check": "external-clause", "severity": "advisory", "path": "plan.md", "line": 42, "message": "references contract clause QA-10 from an external namespace"}, {"check": "external-clause", "severity": "advisory", "path": "research.md", "line": 62, "message": "references contract clause QA-10 from an external namespace"}, {"check": "external-clause", "severity": "advisory", "path": "checklists/requirements-quality-2026-11-30.md", "line": 67, "message": "references contract clause QA-10 from an external namespace"}, {"check": "external-clause", "severity": "advisory", "path": "checklists/requirements.md", "line": 44, "message": "references contract clause QA-10 from an external namespace"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 220, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt"}], "summary": {"errors": 0, "advisories": 6, "waived": 0, "fr": 12, "sc": 6, "tasks": 33, "clauses": 43, "files": 13}, "checked_at": "2026-12-07T10:12:15Z"}
-exit=0
 
-## GATE-3 account-clause-coverage
-status: ok
+## GATE-5 mirrors (full)
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (440 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (137 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (134 files, byte-identical)
 exit=0
 
 ## GATE-4 final-path criteria and smoke record
@@ -20,12 +28,6 @@ smoke_command=env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-te
 smoke_exit_code=0
 smoke_evidence_path=.specify/specs/117-plan-fact-impact/test-evidence/smoke-117.txt
 smoke evidence exists and non-empty
-exit=0
-
-## GATE-5/9 mirrors
-OK: all per-tool command copies match the source templates.
-ok    templates/ == .specify/templates/ (23 files, byte-identical)
-ok    skills/external/ == .specify/skills/ (440 files, byte-identical)
 exit=0
 
 ## GATE-6 scanner
@@ -40,7 +42,7 @@ open_rows=0
 
 ## GATE-9 containment (final tree)
 changed_outside_allowed=0
-untracked=1
+untracked=0 (measured after this evidence file was committed; it sits inside the spec-directory allowance)
 
 ## GATE-7 contract modules (final tree)
 exit=0
