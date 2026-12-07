@@ -56,7 +56,7 @@ Two plan-period declarations become mandatory, additive obligations: a **fact-im
 ## Decision Tensions
 
 N/A — 四类承重触发均不成立，逐项理由如下。
-- **不可逆**：全部改动是模板/技能文本加法、契约测试与 fixture；每一处都可由单次 `git revert` 完整回退，没有数据迁移、格式升级或对外接口破坏。
+- **不可逆**：生产面改动是模板/技能文本加法及其镜像，SC-003/SC-004 的契约测试与 fixture 是位于该生产面之外的验证载体；每一处都可由单次 `git revert` 完整回退，没有数据迁移、格式升级或对外接口破坏。
 - **跨团队**：模板新增段是给后续 plan 产物的说明性义务，不改变任何既有消费面（review 派生规则、plan 门禁、任务行格式）的语义；开发者与代理读取的字面量集合只增不减。
 - **高爆炸半径**：FR-011/FR-012 的稳定边界把影响限制在四处 owner 及其镜像，扫描器 total 与模式不变、任务行格式不变、既有 plan 门 verdict 不变（C-405…C-410 逐条给出读数）。
 - **与宪法原则相关**：本特性执行既有原则（IV 测试先行、XIV 单一真源、XVI 快速失败），不新增、不改写任何宪法 MUST 条款；宪法文件本身不在差异集中。
@@ -269,7 +269,7 @@ Findings and decisions are recorded in `research.md` (D-1…D-8, open risks R-1�
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| Principle IV (Test-First & Contract-Driven) judged **Partial** rather than Pass | This feature ships zero executable runtime code: the deliverable is three template sections, one skill step, four contract test modules and fixtures; no script, store or runtime path changes (FR-011, A-01). Principle VII's template-only gate prescribes exactly this judgment — "features with no executable runtime code judge Test-First as Partial (justified) — 'tests' verify template content, canonical paths, and structure instead". Red-first is still honored: the four contract modules are authored red before the template/skill text lands, and SC-003 requires the two-phase record. | Forcing runtime-style TDD onto Markdown template prose would fabricate assertions about static text and contradict Principle IX (no over-engineering); the structural contract tests are the faithful minimum. |
+| Principle IV (Test-First & Contract-Driven) judged **Partial** rather than Pass | This feature ships zero executable runtime code: the deliverable is three template sections and one skill step on the production surface, plus four contract test modules and a fixture tree as verification carriers outside it; no production-surface script, store or runtime path changes (FR-011, A-01). Principle VII's template-only gate prescribes exactly this judgment — "features with no executable runtime code judge Test-First as Partial (justified) — 'tests' verify template content, canonical paths, and structure instead". Red-first is still honored: the four contract modules are authored red before the template/skill text lands, and SC-003 requires the two-phase record. | Forcing runtime-style TDD onto Markdown template prose would fabricate assertions about static text and contradict Principle IX (no over-engineering); the structural contract tests are the faithful minimum. |
 
 ## Phase 1: Design Artifacts Summary
 

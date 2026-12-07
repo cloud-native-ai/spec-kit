@@ -146,7 +146,7 @@
 | `contracts/plan-stage-workflow.contract.md` | C-408 | 1 | T028 |
 | `contracts/plan-stage-workflow.contract.md` | C-409, C-410 | 2 | T029 |
 
-## Measured Premises (re-measured at generation time 2026-11-30, HEAD f2f8504c4; the EAS member count and the fixture count re-measured 2026-11-30 after the analyze repair, HEAD cc6d5448f)
+## Measured Premises (re-measured at generation time 2026-11-30, HEAD f2f8504c4; the EAS member count and the fixture count re-measured 2026-11-30 after the analyze repair, HEAD 935093941)
 
 | Premise | Re-derivation command | Real output |
 |---------|-----------------------|-------------|
@@ -372,7 +372,7 @@ Task: "Create lifecycle fixtures in tests/fixtures/plan-fact-impact/lifecycle/"
 ## Notes
 
 - **`[green:]` 分区**：43 条全部由验证行认领（T013 12 条、T018 14 条、T022 7 条、T026 5 条、T027 2 条、T028 1 条、T029 2 条）；测试编写行不带 `[green:]`；`validate-tasks.py` 的 green 检查应零 ERROR，出现的 WARN 逐条裁定并记录在 `test-evidence/tasks-validator.txt`。
-- **测量陷阱**：条款计数单位是行首 `**C-NNN**` 定义行（对 `contracts/` 全量 `grep -o` 得 47 个 distinct id / 82 次出现，不是 43）；预期制品集成员数须以 `### Mirror Obligations` 为界（不设界直接数 plan.md 表格行得 42）。
+- **测量陷阱**：条款计数单位是行首 `**C-NNN**` 定义行（对 `contracts/` 全量 `grep -o` 得 47 个 distinct id / 82 次出现，不是 43）；预期制品集成员数须以 `### Mirror Obligations` 为界（不设界直接数 plan.md 表格行得 45）。
 - **稳定边界**：零脚本改动、零新门禁、零新存储；扫描器模式与豁免集不动、total 与 T001 基线相等；四处 owner 的新增文本须零新增阻塞命中，且保持项目中立（EP-005）；既有 pinned 字面量（EP-006）与任务行格式规则逐字节保留。
 - **失败名基线**：改前定向子集 6 条失败名（3 条 27 vs 30 的陈旧 total 钉、2 条 decision-tension 术语钉、1 条 flat-discovery 名单钉）记录在 `test-evidence/plan-baseline-failed-names.txt`；全量 223 条（环境敏感）在 `test-evidence/plan-full-failed-names.txt`。实现阶段的比较按 `/speckit.implement` 的 `**Test runs**` owner 以名称级 diff 进行；出现 NEW 名即回归。
 - **`[P]` 与写目标**：`[P]` 只用于写目标逐行不同的 fixture / 证据行；四处 owner、镜像 fan-out、共享测试文件与共享证据 sink 一律按行序串行。

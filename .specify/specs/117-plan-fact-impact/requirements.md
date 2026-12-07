@@ -27,7 +27,7 @@
 
 ## Assumptions & Decisions *(adjudicated here, not asked)*
 
-- **A-01 稳定优先面**：改动限于四处 owner（`templates/plan-template.md`、`templates/tasks-template.md`、`templates/feature-details-template.md`、`skills/internal/create-plan/SKILL.md`）及其运行时镜像；零脚本改动、零新门禁、零新存储或注册表。
+- **A-01 稳定优先面**：受约束的**生产面**限于四处 owner（`templates/plan-template.md`、`templates/tasks-template.md`、`templates/feature-details-template.md`、`skills/internal/create-plan/SKILL.md`）及其运行时镜像——生产面内零脚本改动、零新门禁、零新存储或注册表；SC-003/SC-004 要求的契约测试模块（`tests/contract/`）与 fixture 树（`tests/fixtures/plan-fact-impact/`）是新增的验证载体，不在该生产面限制之内。
 - **A-02 义务形态**：制品类义务由模板段落承载并由契约测试钉住；行为类义务（plan 作者执行清扫）由 create-plan 技能的强制步骤承载，并以 fixture 痕迹取证。不新增自动 grep 引擎——清扫命令与结果随计划落盘，遵守单一运行证据纪律。
 - **A-03 预期制品集的单一派生规则**：`stage 规则 ∪ plan.md § Project Structure` 的 owner 仍是 `shared/workflow/acceptance-hardening.md` § Review Composition；本特性只把声明写在**该规则读取的位置**（§ Project Structure 内），不复制枚举、不建第二派生规则。
 - **A-04 清扫范围**：当前仓库的测试树（`tests/`），不是本次测试预算的选中子集；pattern 与命令随计划落盘，使清扫可复跑、可复核。
@@ -113,7 +113,7 @@ plan 在完成前定稿本特性的完整预期制品集：标准 spec 阶段成
 - **FR-008**: tasks 模板 MUST 要求从每个预期制品集成员到至少一个 owning 任务行的覆盖映射（段名 [[STR-003]]；映射动作 = 生产、更新或执行其 re-pin）；存在未覆盖成员时，tasks 生成 MUST NOT 判完成。
 - **FR-009**: feature-details 模板 MUST 携带强制的「计划交付」投影段（段名 [[STR-004]]），以指针形态投影 plan 的预期制品集与事实影响清扫：指针路径加声明形态（标准集/缩减集）与清扫结果（已有 affected 条目/`no hits`）；该段 MUST NOT 复述成员清单、命中清单、测试断言文本或计数。
 - **FR-010**: create-plan 技能 MUST 把两项义务作为强制工作流步骤：清扫在 plan 定稿前执行，预期制品集在 plan 检查点定稿；plan 阶段的完成报告 MUST 给出这两项读数。既有 plan 阶段门禁的判据与 verdict MUST 保持不变。
-- **FR-011**: 稳定边界：本特性 MUST NOT 修改既有 plan 阶段门禁判据或 verdict（`pre-analyze-check.py --stage plan`、Constitution Check）、确认门禁扫描器的模式或其 total、runner/watcher 语义、任务行格式规则。全部改动 MUST 是模板/技能文本的加法及其镜像。
+- **FR-011**: 稳定边界：本特性 MUST NOT 修改既有 plan 阶段门禁判据或 verdict（`pre-analyze-check.py --stage plan`、Constitution Check）、确认门禁扫描器的模式或其 total、runner/watcher 语义、任务行格式规则。生产面的全部改动 MUST 是模板/技能文本的加法及其镜像；SC-003/SC-004 要求的契约测试模块与 fixture 树是位于该生产面之外的验证载体。
 - **FR-012**: 四处 owner 及其镜像的新增文本 MUST 以零新增阻塞命中设计：`scan-confirmation-gates.py` 的实测 total MUST 与改动前基线相等，扫描器模式与豁免集 MUST NOT 被修改。
 
 ### Key Entities
