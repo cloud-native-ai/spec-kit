@@ -392,3 +392,150 @@ The two `blocking` entries and their one-line repairs:
 2. `templates/commands/implement.md:62` — re-measure `BASELINE_SHA256["implement"]` in `tests/contract/test_stage_class_wiring.py` in a commit after `end` (the documented WC-13 path), or move the pointer line inside the wiring card.
 
 Both repairs lie outside this stage's write surface, which is `review.md`, this stage's evidence, the wrap-up records and the status transition.
+
+---
+
+# Review Round 2 — 复审记录（2026-12-07）
+
+| 属性 | 值 |
+|------|-----|
+| 评审区间 base | `d916a57ecb8aa7faab7efd1b3acfd18da17c8fd3` (`d916a57ec`) |
+| 评审区间 head | `7ee18691d362501a03e8eb3ada47c0708a2a54c3` (`7ee18691d`) |
+| 基准来源 | `explicit`（`git rev-parse HEAD` 复核实值，与声明区间一致） |
+| 上轮结论 | **refused** — `blocking-unresolved`（2 `blocking` + 4 条产物段 P1） |
+| 本轮对象 | repair7 两次提交：`2cd30c155`（制品修复）+ `7ee18691d`（记录） |
+| 测试预算 | `targeted-set-v1`（409 路径，set sha256 `2b719a156940a72b1ccc3b5584714e397c9684372ef49c8b23e89a38f3df39b5`，与上轮同一集合）+ smoke 复核；**未跑全量套件** |
+| 唯一写面 | `review.md`、本阶段证据、Wrap-up 记账、状态迁移 |
+| 证据落点 | `test-evidence/review2-*.txt` |
+
+本轮按固定顺序执行四段（过程 → 产物 → 实现 → 代码）加验收现实检查。每一条上轮发现都**重新实测**，不以 repair7 的自述为据。
+
+## R2.1 上轮 P0 / P1 逐条复核（本轮强制项）
+
+| ID | 上轮发现 | 本轮实测 | 处置 |
+|----|---------|---------|------|
+| **P0-a** | `verification.md` 六条 `SC-NNN_status=pass` 无证据绑定行 | 六条 `sample_id` / `evidence_path` / `evidence_sha256` / `verdict` 行在场；本轮逐条以 `sha256sum` 重算真实文件字节，六条**全部逐字命中**：SC-001 `d7057697…`、SC-002 `71c07d01…`、SC-003 `5bcc293e…`、SC-004 `261453d5…`、SC-005 `4b16749c…`、SC-006 `50497fee…` | **FIXED** |
+| **P0-b** | 守卫模块在 HEAD 处红（`HARD_GATE_END_SHA` 陈旧，`end^` ≠ `CLOSURE_READING_COMMIT`） | 经唯一入口实跑 `tests/contract/test_closure_hard_gate.py`：**16 passed，exit 0**。判定区间 `6a8757bea…18ff1bb78`（144 条）。**N-02 合取已适用而非被跳过**：读数打印 `end=18ff1bb78… end^=3acc79123… CLOSURE_READING_COMMIT=3acc79123…`，且收尾提交携带四条必需路径。上一轮认证陈旧树为绿的前哨静默通过分支**不再触发** | **FIXED** |
+| **P0-c** | `templates/commands/implement.md` 指针行落在接线卡之外，剥离后不再还原冻结基线字节，两条既有契约测试变红 | 以该模块自身的 `strip_wiring()` + `_sha256_text()` 独立重测：剥离后字节 = `526a12c6bf69575917dd7fa3a3d19afac509aa99516bb3f91bdb675b645d8974` = `BASELINE_SHA256["implement"]` 钉值，**逐字节相等**。指针行现位于卡内（`implement.md:35`），钉值**未被重新测量**。两条契约测试实跑 **8 passed，exit 0**；两个名字均不在本轮失败名集合内 | **FIXED** |
+| **P1-a** | `plan.md` 设计记录未吸收读数身份行 / END 重写 / 包含性守卫（两处 grep 均为 0） | 新增 § Post-Tasks Mechanism Sync 逐条吸收三处机制变更；`grep -c CLOSURE_READING plan.md` = 3、`grep -c HARD_GATE plan.md` = 2（原为 0 / 0） | **FIXED**（残留措辞见 R2.3） |
+| **P1-b** | `end` 绑定义务（N-02）只存在于守卫合取，契约与 `requirements.md` SC-005 均沉默 | `contracts/stability-boundary.contract.md:31` 现以 C-204 条款 authority 完整陈述该义务（含 `end^` 逐字等于 `CLOSURE_READING_COMMIT`、收尾提交携带三文件、身份行在场即 MUST 适用）；`requirements.md:139` SC-005 同步陈述 | **FIXED** |
+| **P1-c** | `stage-evidence-index.md` 七行中两行无提交（`checklist` 与 analyze 合并行） | `checklist` 行现为 `8f7b4a5d7`；analyze 拆为五行（round 1–5 各带提交链） | **FIXED** |
+| **P1-d** | `tasks.md` `**DoD Status**: pending` 而 24 行全 `[X]`、两载体读 `Implemented` | `tasks.md:23` 现为 `**DoD Status**: green`；任务行 24 `[X]` / 0 `[ ]` / 0 `[~]` / 0 `[>]` | **FIXED** |
+
+**DoD green 复核（不止字面量）**：DoD-1 24/24 闭合；DoD-2 / DoD-3 由守卫读数覆盖（owner 小节标题 1 处、固定文件名普查恰 2、两个消费面各恰 1 条指针行、第二定义探针 1 处）；DoD-4 16 支测试经唯一入口全绿且红腿先于源编辑；DoD-5 C-201 两处字节钉命中、SC-003 六模块集失败名与冻结基线**逐名相同**（零新增）；DoD-6 包含性守卫在 `base..end` 上绿且六类 in-set 结构不变量全绿；DoD-7 `closure-verdict.json` 载荷 `verdict: accept`、smoke 三元组在场。
+
+## R2.2 过程段
+
+上轮过程段 8 条发现（F1–F8：P0 2 / P1 3 / P2 3）是**框架级**发现，判定的对象是 SDD 过程而非本特性的代码。本轮不重新评级，只记录处置变化：
+
+- **F1**（驱动 U4 要素 (6) 无可履行它的阶段）——本轮**已被履行**：`2cd30c155` 落下 END 重写并复跑守卫。发现本身（缺一个在派发前核对该义务的机制）仍开放。
+- **F2**（证据绑定规则无强制程序）——本轮六条绑定已落地且经本轮独立重算命中，但 `closure-acceptance-check.py` 仍只读 `SC-NNN_status=`，绑定仍是**记录义务而非机械门**。发现仍开放，已在 `verification.md` § Disclosed residuals 具名披露。
+- **F3 / F4 / F5 / F6 / F7 / F8** 未处置，保持开放。**F8 与本轮代码段裁决直接相关**（见 R2.5）：它正是「诚实记录必然携带合法跳过、而唯一通往 `pass` 的路线是把 markdown 与生成转录谎称为已审」这一结构性事实的发现。
+
+过程段不产生本轮的状态迁移条件。
+
+## R2.3 产物段
+
+| 字段 | 值 |
+|------|-----|
+| 期望集（分母） | `requirements.md`、`plan.md`、`research.md`、`data-model.md`、`quickstart.md`、`contracts/`、`feature-ref.md`、`tasks.md`、`verification.md` |
+| 覆盖线 | **9 / 9** |
+| 缺项 | `none` |
+| 段裁决 | `pass` |
+
+上轮 1 条 P0 + 4 条 P1 全部关闭（R2.1）。上轮 2 条 P2 与实现段 3 条 P2 **按 `notes/repair7-adjudications.md` A-4 的声明处置保持开放**——A-4 明确记录该轮修复范围排除它们，且排除理由成立（改动守卫模块形态会触及 C-205 钉住的声明测试名集合）。逐条现状：
+
+| 严重度 | 路径 | 现状 |
+|--------|------|------|
+| P2 | `feature-ref.md:4` | 仍写 `this plan advances Draft → Planned`，而两载体读 `Implemented`。**开放** |
+| P2 | `verification.md:78` | `SC-002_value` 仍称段落点名「the release condition」，而交付段落只给出六条正读数加封闭拒绝枚举，放行条件仅以拒绝补集形式在场。**开放**（守卫文本断言本身为绿，故属措辞对齐而非交付缺口） |
+| P2 | `test-evidence/full-suite-baseline-run.txt` | 7,712 行转录仍未在 `tasks.md` § 证据落点具名。**开放** |
+| P2 | `notes/red-first-evidence.md` | 红腿（14 failed / 2 passed）之后落在判定区间内的模块编辑仍未披露。**开放** |
+| P2 | `test-evidence/suite-comparison.txt:55` | 成因类 (a) 仍题为「7 stale audit-fixture registry paths」，而审计夹具只解释四条 `test_closure_acceptance_check.py` 行，另三条 `test_gate_wiring_081.py` 行落在不同载体上。**开放** |
+
+本轮**新增一条产物观察（不阻塞）**：`plan.md:11` § Summary 仍称 U4「gains two independent readings」，而 U4 现携带第三个读数（收口后包含性读数，由同文件新增章节第 2、3 项记录）。该句不假（载荷读数与复跑确为两个读数），但计数相对本文件自身的设计记录已陈旧。已作为 `suggestion` 落入代码段记录。
+
+**本轮曾疑为缺陷、经核实后撤回的一项**：`test-evidence/repair7-names-comparison.txt` 是 0 字节的受跟踪文件。它不是残留——`LC_ALL=C comm -13` 在**零新增名**时正确输出为空。本轮独立复算确认：`repair7-failed-names.txt` 的 4 个名字全部命中 `full-suite-baseline-names.txt`，`comm -13` 输出为空。收尾回执 `.specify/retention/closeout/20261207T131500Z-…-115r7-….md` 对「empty」的披露与实测一致。**不构成发现。**
+
+## R2.4 实现段
+
+| 字段 | 值 |
+|------|-----|
+| 基准 / 目标 | `d916a57ec` / `7ee18691d` |
+| Smoke 命令 | `python3 scripts/python/closure-acceptance-check.py --spec-dir tests/fixtures/acceptance-hardening/positive --json-out …`（逐字，取自 `verification.md`） |
+| Smoke 退出码 | `0`（`verdict: accept`） |
+| Smoke 证据 | 本轮**重跑写入独立路径** `test-evidence/review2-smoke-closure-verdict.json`，以免覆盖 SC-001 已绑定的载荷；重跑产物 sha256 = `d70576979fe5a3ae9d9283ba360ef896a6ca41655fa677141fa4d1efcccad168`，与 SC-001 绑定文件**逐字节相同** |
+| 范围与回归裁决 | **regression: no** |
+| 段裁决 | `pass` |
+
+**回归裁决的实测依据**（本阶段自己的定向集运行，`stage_base=d916a57ec`，409 路径，集合 sha256 与上轮相同，exit 1）：
+
+| | 上轮（`18ff1bb78`） | 本轮（`7ee18691d`） |
+|---|---|---|
+| 失败名数 | 174 | **171** |
+| 逐名差异 | — | **FIXED 3 条 / NEW 0 条** |
+
+`FIXED` 三条恰为上轮三条新增失败名：`test_closure_hard_gate.py::test_declared_fanout_containment`、`test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured`、`test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[implement]`。**零新增失败名**，比较证据 `test-evidence/review2-targeted-comparison.txt`，转录 `test-evidence/review2-targeted-run.txt`。
+
+上轮实现段的 2 条 P0 已关闭（R2.1）。上轮实现段 P1（N-02 合取从身份行**缺席**推断自身适用性）**按 A-4 声明处置保持开放**，本轮在代码段记录中**逐条回应**（见 R2.5）。
+
+## R2.5 代码段
+
+五步非交互路径，经 `skills/internal/code-review/scripts/git-delta-review.sh` 全程执行（`base` → `start` → `note` ×4 → `receipt` → `report --summary` → `capture`），无一步由 agent 手写记录。
+
+| 字段 | 值 |
+|------|-----|
+| 基准 / 目标 | `d916a57ec` / `7ee18691d` |
+| 基准来源 | `explicit` |
+| 渲染模式 | `renderer: text` |
+| 适用性 | `triage=run`（`changed_files=77`） |
+| 变更 / 判定 / 跳过 / 缺口 | **77 / 18 / 59 / 0** |
+| 增删行 | +2427 / −28 |
+| `blocking_entries` | **0** |
+| 段裁决 | `not-evaluated` |
+| 合入门禁 | `gate=allow`（exit 0） |
+| 记录 | `.specify/specs/115-closure-hard-gate/code-review.md` |
+| 归档 | `.specify/specs/115-closure-hard-gate/code-review-20261207T132724Z.md`（上轮记录） |
+| 客户采集 | `capture: skipped hat=framework basis=root owns framework source directories (templates/skills/shared/scripts/src/specify_cli); owner=.specify/shared/definitions/dogfooding-definitions.md § 2.1; triage=run` |
+
+**意见分布**：`blocking` 0 · `important` 1 · `suggestion` 1 · `nitpick` 0 · `question` 0 · `praise` 2。
+
+**段裁决 `not-evaluated` 的来源与披露（门禁第 8 项）**：回执的段裁决由 `skipped_files > 0` 判为 `not-evaluated`（C-37：跳过不计覆盖信用），而非 `pass`——`pass` 的唯一路线是把 markdown 与生成转录谎称为已审，那正是回执存在要防止的失实（上轮 F8 已把这一结构记为框架发现）。59 条跳过全部带法定理由：31 份阶段证据转录与机器记录（`generated`）、三处 `.specify/` 镜像与四个 per-tool 副本（`generated`，其与源的逐字节相等由守卫另行断言）、`.specify/session/` · `feedback/` · `exec-quant/records/` · `retention/closeout/` 的记账记录（`generated`）、三份本轮未判定的说明性笔记（`non-code-file`）。缺口为 0。**按状态机门禁第 8 项，`not-evaluated` 不阻塞迁移，且必须披露于两个可核载体**——本节与特性详情 `## Latest Review` 条目。
+
+**对唯一 `important` 条目的回应（门禁第 4 项要求逐条回应）**：`tests/contract/test_closure_hard_gate.py:853` —— N-02 合取仍从身份行**缺席**推断自身适用性，缺席时打印「前哨读数」并通过。**本轮回应：同意，且不阻塞本次迁移。** 不阻塞的理由是实测的而非假定的：在本 head 的权威读数中，合取走的是**适用**分支（`end^` 逐字等于 `CLOSURE_READING_COMMIT` 被断言、收尾提交四条路径被断言），因此静默通过分支不在认证已闭合树的那条路径上。残余风险是未来某次运行因前哨以外的原因缺失身份行时仍会静默通过；修复仍是把前哨形态做成显式声明输入，而非从缺席推断。该回应已写入代码段记录本身。
+
+两条 `praise` 记录的是上轮两条 `blocking` 的**解决方式**而非解决这一事实：指针行移入卡内而非重新测量钉值（保留冻结基线的含义）；守卫在全 head 上绿且 N-02 走适用分支而非被跳过。
+
+## R2.6 验收现实检查（ARC）
+
+| 字段 | 值 |
+|------|-----|
+| 声称状态（只读） | `Implemented` |
+| `final_path` 记录（逐字抄录） | pass 2 · blocked 0 · deferred 0 · partial 0 · fail 0 · unknown 0 · total 2 |
+| 比较裁决 | `agree` |
+| 失败条件 | `none` |
+| 修正项 | `none`（`F-ACCEPTANCE` 未触发） |
+
+ARC 自身裁决 `accept`，且不是本轮任何结论的来源。四个 `completion_conditions` 全真；`tasks` closed 24 / deferred 0 / in_progress 0 / open 0。
+
+## R2.7 状态迁移 — 本轮判定的门
+
+本轮恰好判定一次迁移 `Implemented → Ready for Review`，条件归 `templates/feature-details-template.md` § Canonical Status State Machine 所有。
+
+| 条件 | 读数 |
+|------|------|
+| (a) 每个 `[~]` 延期任务已解决或显式豁免 | **成立** — `tasks.md` 24 `[X]`、0 `[~]`；ARC `deferred 0` |
+| (b) 评审证据已产出 | **成立** — 本报告的 round-2 记录 + 新的 `.specify/specs/115-closure-hard-gate/code-review.md` |
+| (c) 当前代码段记录不含 `blocking` 条目 | **成立** — `blocking_entries=0`，`report --summary --file <record>` 返回 `gate=allow`（exit 0）。按门禁第 2 项，这是对**当前记录**的存在性判定：上轮记录已由 `start` 轮转归档为 `code-review-20261207T132724Z.md`，归档件不计入本门 |
+| (d) 无 `final` 路径判据落在 `blocked` / `deferred` / `fail` 且无显式用户豁免 | **成立** — `verification.md` 记录 `SC-001_status=pass` 与 `SC-002_status=pass`（两条 `final` 路径判据） |
+
+**处置：允许迁移。** 四条件合取成立；唯一 `important` 条目已按第 4 项逐条回应（同意 + 理由）；代码段 `not-evaluated` 段裁决按第 8 项不阻塞且已披露于两个载体；第 9 项的「两段完成后一次性判定」已满足（`review.md` 与 `code-review.md` 均在翻转前落盘）。
+
+状态由 `Implemented` 迁移至 `Ready for Review`，写入两个载体：`.specify/features.md` 第 115 行的 Status 单元格与 `Last Updated` 单元格，以及 `.specify/features/115-closure-hard-gate.md` 的 `**Status**` 行与 `## Latest Review` 评审记录条目。
+
+上轮两条 `blocking` 的一行修复与本轮实测的对应关系：
+
+1. `tests/contract/test_closure_hard_gate.py` —— 落下驱动 U4 要素 (6) 的 `HARD_GATE_END_SHA` 重写并复跑守卫。**已落**（`2cd30c155`），本轮实测 16 passed 且 N-02 走适用分支。
+2. `templates/commands/implement.md` —— 在 `end` 之后的提交里按文档化的 WC-13 路径重新测量 `BASELINE_SHA256["implement"]`，或把指针行移入接线卡。**已落**（`2cd30c155`，采纳后者），本轮实测剥离后字节逐字等于钉值。
+
+本轮不合并、不推送。

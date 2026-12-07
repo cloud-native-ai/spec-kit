@@ -1,0 +1,11 @@
+# round-2 targeted-set name-level comparison
+round1_failed=174 (REVIEW_HEAD=18ff1bb7819d9edd53ef93a2025847c654c65b1d)
+round2_failed=171 (REVIEW_HEAD=7ee18691d362501a03e8eb3ada47c0708a2a54c3)
+comparison=LC_ALL=C comm on name-sorted sets; a fixed failure count is not a criterion
+---
+## FIXED (present at round 1, absent at round 2)
+tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment
+tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[implement]
+## NEW (absent at round 1, present at round 2)
+## END

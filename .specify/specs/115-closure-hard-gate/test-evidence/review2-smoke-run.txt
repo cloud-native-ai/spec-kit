@@ -1,0 +1,7 @@
+verdict: accept
+spec_dir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate/tests/fixtures/acceptance-hardening/positive
+flow_class: execution
+claimed_status: Planned
+final_path: pass=1 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=1
+reason: none
+EXIT=0
