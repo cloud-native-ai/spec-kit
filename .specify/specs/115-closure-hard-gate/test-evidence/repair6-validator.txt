@@ -136,6 +136,24 @@ Readings:
 5. **No new mechanism.** N-02 (nothing binds the committed `end` to the flip commit) and the remaining MEDIUM / LOW drift rows are **out of the adjudicated scope** and are left for a later repair round; this repair adds no clause, no test name, no task and no task-order change. The 16-name test set, the 20 clause claims and the T001…T024 topology are unchanged.
 6. **N-04 and N-16 closed in passing** in the registry carriers this repair already had to write (the detail file's `## Latest Review` / `**Last Updated**` and the index row's `Last Updated` cell).
 
+## Addendum — post-commit re-reading (green after a later commit)
+
+Recorded after the artifact commit `b8f155737` landed, to show the bounded verdict does not move when commits land after `end`.
+
+CMD=python3 .specify/.tmp/repair6-guard-preview/preview.py 6a8757bea6fc619dc914fc9fcb9267b554b23198 0577bd8de445645f436b07bec0ca39b21c060197
+RC=0
+
+```text
+[BOUNDED base..end] range 6a8757bea6..0577bd8de4
+  judged entries: 101
+  per class: spec-directory=53, stage-accounting=46, status-carriers=2
+  out-of-class: 0
+  verdict: GREEN
+  reproducibility: same verdict
+```
+
+Identical to the pre-commit reading (101 entries, 0 out of class, GREEN) although `HEAD` has moved from `0577bd8de` to `b8f155737`. This is the property the removed tail lacked: with `end` recorded, the verdict is a function of two SHAs and cannot be turned red by later work. For completeness, judging up to the new tip is also green (`base..b8f155737`: 102 entries, spec-directory=54, stage-accounting=46, status-carriers=2, 0 out of class) — but that is not what the gate claims.
+
 ## Read-only / write proof
 
 - Artifact writes in this repair: `requirements.md`, `contracts/stability-boundary.contract.md`, `contracts/hard-gate-obligations.contract.md`, `data-model.md`, `tasks.md`, `quickstart.md`, `.specify/features/115-closure-hard-gate.md`, `.specify/features.md` (row 115 only), this evidence file.
