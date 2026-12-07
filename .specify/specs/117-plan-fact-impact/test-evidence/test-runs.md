@@ -14,6 +14,10 @@ Every middle verification run below is `selection_basis=targeted-set-v1` and goe
 | 9 | t022-green | implement | targeted-set-v1 | `run-tests.sh tests/contract/test_planned_delivery_projection_contract.py -q` | 0 | 9/0 | — | `test-evidence/us3-green.txt` |
 | 10 | t026-green | implement | targeted-set-v1 | `run-tests.sh tests/contract/test_plan_stage_workflow_contract.py -q` | 0 | 4/0 | — | `test-evidence/us-workflow-green.txt` |
 | 11 | touched-regression | implement | targeted-set-v1 | `run-tests.sh <29 paths: 24 existing owner-referencing modules + 4 new contract modules + seeded fixture test> -q --names-out …/current-touched-failed-names.txt` | 1 | 568/19 | `test-evidence/current-touched-failed-names.txt` | `test-evidence/touched-regression.txt` |
+| 12 | review-smoke | review | targeted-set-v1 | `env SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_plan_fact_impact_contract.py tests/fixtures/plan-fact-impact/seeded/tracked/test_feature.py -q` | 0 | 19/0 | — | `test-evidence/review-smoke.txt` |
+| 13 | review-touched-regression | review | targeted-set-v1 | `run-tests.sh <same 29 paths as row 11> -q --names-out …/review-touched-failed-names.txt` | 1 | 568/19 | `test-evidence/review-touched-failed-names.txt` | `test-evidence/review-touched-regression.txt` |
+
+Rows 12–13 are the review stage's own re-measurement at HEAD `6e2a7493a` (`stage_base=3c66a23db`). Row 12 re-runs the feature's recorded smoke command verbatim; row 13 re-runs row 11's exact 29-path selection so the regression reading is re-measured rather than assumed unchanged. Row 13's failing-name set is byte-identical to row 11's (`diff` on the two sorted lists is empty) and `comm -13 baseline-failed.txt review-touched-failed-names.txt` is empty — 0 new names against the same 226-name E2 baseline.
 
 Row 2/4/5/6 are the red phases (test modules authored before the implementation edits; the template/skill sections and step were absent). Rows 7–10 are the green phases that claim the green points.
 
