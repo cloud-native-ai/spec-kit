@@ -30,6 +30,15 @@
 
 <!-- Add or remove items as needed; keep numbered list contiguous -->
 
+## Planned Delivery
+
+*Mandatory once the plan is finalized: two pointer lines only. This section points at the plan; it never copies the facts.*
+
+- **Expected artifact set**: `<repo-relative plan path, e.g. .specify/specs/<key>/plan.md>` § `### Expected Artifact Set` — form `<standard | reduced>`
+- **Fact impact sweep**: `<repo-relative plan path, e.g. .specify/specs/<key>/plan.md>` § `## Fact Impact Sweep` — `<affected: <n> | no hits>`
+
+The pointers stay valid when the plan's contents change because they carry no copy of it. Do not restate member lists, hit lists, assertion text or counts here; a zero-hit feature writes the literal `no hits` on the sweep line.
+
 ## Implementation Notes
 
 - [IMPLEMENTATION_NOTE_1]
