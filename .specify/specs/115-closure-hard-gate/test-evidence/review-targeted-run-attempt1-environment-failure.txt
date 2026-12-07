@@ -1,0 +1,7 @@
+CMD=bash scripts/bash/run-tests.sh $(cat .specify/.tmp/review-115/targeted-set.txt) --names-out .specify/.tmp/review-115/targeted-failed-names.txt
+STAGE_BASE=d916a57ecb8aa7faab7efd1b3acfd18da17c8fd3
+SELECTION=targeted-set-v1 (TB-05) — 409 paths, sha256 2b719a156940a72b1ccc3b5584714e397c9684372ef49c8b23e89a38f3df39b5
+DATE=2026-12-07T12:46:46Z
+---
+error: no interpreter with pytest found (tried SPECKIT_PYTHON, .venv/bin/python, python3, python)
+EXIT=1

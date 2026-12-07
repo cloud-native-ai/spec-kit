@@ -287,3 +287,11 @@
 | REC-114-07 | 验证证据行点名比较基线文件的 repo-relative 路径（不止特性号） | `.specify/specs/114-driver-stability-hardening/review.md` § 5.1（源 A8） | open |
 | REC-114-08 | 启用 future-annotations lint 规则，守住 `requires-python >=3.8` 对测试套件为真 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.3（源 code important） | open |
 | REC-114-09 | 派发简报不发空读数槽：「已知证据」要么逐字引用记录的判决并附 payload 路径，要么省略该子句 | `.specify/specs/114-driver-stability-hardening/review.md` § 5.4（源 F8） | open |
+| REC-115-01 | 校验 `tasks.md` 的 `**DoD Status**` 字面量：落在封闭域内且与任务行集合一致 | `.specify/specs/115-closure-hard-gate/review.md` § 5.1（源 F6） | open |
+| REC-115-02 | 阶段骨架携带 `SPECKIT_PYTHON`，使非 implement 阶段不再以 `environment-failure` 开场 | `.specify/specs/115-closure-hard-gate/review.md` § 5.2（源 F4） | open |
+| REC-115-03 | 证据绑定规则机械化：记录 `pass` 而无完整证据行时，闭合判定引擎具名报因 | `.specify/specs/115-closure-hard-gate/review.md` § 5.3（源 F2） | open |
+| REC-115-04 | 验收 smoke 集成测试不再改写另一 spec 的受管证据文件（写临时路径后比较，或刷新已提交基线） | `.specify/specs/115-closure-hard-gate/review.md` § 5.3（源 F5） | open |
+| REC-115-05 | 覆盖率回执把变更集限定到代码路径（`is_code_path`），非代码余量单独披露 | `.specify/specs/115-closure-hard-gate/review.md` § 5.3（源 F8） | open |
+| REC-115-06 | 收口后包含性读数获得可执行的归属者：派发 review 前断言 `HARD_GATE_END_SHA == <收尾提交>` 且守卫绿 | `.specify/specs/115-closure-hard-gate/review.md` § 5.4（源 F1） | open |
+| REC-115-07 | 设计记录可吸收 tasks 之后的机制变更（plan 小修通道），或 plan 只读时 analyze 把设计漂移升为 HIGH | `.specify/specs/115-closure-hard-gate/review.md` § 5.4（源 F3） | open |
+| REC-115-08 | SC-002 的判据值与交付段落对齐：补放行条款，或改述为拒绝分支的补集 | `.specify/specs/115-closure-hard-gate/review.md` § 5.5（源 F7） | open |
