@@ -13,6 +13,12 @@ for unaccounted full runs, and per-stage ``stage-status`` completeness over the
 full applicable-stage denominator (a missing or empty evidence file stays in the
 denominator and reports ``unknown``).
 
+Budget authorizations: ``kind: authorizations`` rows inside the same fence form
+an append-only sequence with its own strictly-increasing ``seq`` space; the
+audit judges ledger rows by the latest strictly-greatest ``seq``, names every
+malformed member, reads a legacy-only record as one implicit non-restrictive
+grant, and reports one additive ``<count> latest=<seq|implicit|none>`` line.
+
 Command recognition: only the tokens a runner command carries are inspected, and
 every value-carrying flag contributes no positional argument. That includes the
 parallel switches (``-n`` / ``--numprocesses`` / ``--dist`` / ``--maxprocesses``,
@@ -50,6 +56,9 @@ VALUE_FLAGS = ("--names-out", "-m", "-k", "--maxfail", "-p", "--rootdir", "-c",
 # parallel full run into a "targeted" run against a path named `4` or `auto`
 # (086 FR-024/FR-025, C-017/C-018).
 ATTACHED_VALUE_FLAGS = ("-n", "--numprocesses", "--dist", "--maxprocesses")
+AUTHORIZATION_KIND = "authorizations"
+LEGACY_FIELD = "test_budget_after_baseline"
+DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}(?:[T ].*)?$")
 
 
 class InputError(Exception):
@@ -96,6 +105,106 @@ def read_fence(path):
             raise InputError("ledger line %d is not a JSON object" % line_number)
         rows.append(row)
     return text, rows
+
+
+def partition_rows(rows):
+    """Split fence rows: authorization members carry their own ``seq`` space, so
+    they never enter the execution-row ledger checks (C-401)."""
+    authorizations = []
+    ledger_rows = []
+    for row in rows:
+        if row.get("kind") == AUTHORIZATION_KIND:
+            authorizations.append(row)
+        else:
+            ledger_rows.append(row)
+    return authorizations, ledger_rows
+
+
+def _authorization_problems(row):
+    problems = []
+    date = row.get("date")
+    if not (isinstance(date, str) and DATE_PATTERN.match(date.strip())):
+        problems.append("missing date")
+    scope = row.get("scope")
+    if not isinstance(scope, dict):
+        problems.append("missing scope")
+    else:
+        selection = scope.get("selection")
+        if not (isinstance(selection, str) and selection.strip()):
+            problems.append("empty scope.selection")
+    slots = row.get("slots")
+    if not (isinstance(slots, list) and slots):
+        problems.append("missing slots")
+    else:
+        for slot in slots:
+            if slot not in SLOTS:
+                problems.append("slot %r is outside the closed slot set" % (slot,))
+                break
+    source = row.get("source")
+    if not (isinstance(source, str) and source.strip()):
+        problems.append("missing source")
+    return problems
+
+
+def check_authorizations(authorizations, ledger_rows, violations):
+    """Judge the append-only authorization sequence (C-401…C-407).
+
+    Returns ``(count, latest_label)`` for the additive summary line. The latest
+    grant is the unique strictly-greatest ``seq``; a duplicate maximum names the
+    conflict and judges nothing (never a fallback to an earlier grant).
+    """
+    if not authorizations:
+        if any(LEGACY_FIELD in row for row in ledger_rows):
+            return 1, "implicit"
+        return 0, "none"
+
+    seen = set()
+    previous = 0
+    for row in authorizations:
+        seq = as_int(row.get("seq"))
+        if seq is None or seq <= 0:
+            violations.append("authorization seq ?: seq missing or not positive")
+            continue
+        for problem in _authorization_problems(row):
+            violations.append("authorization seq %d: %s" % (seq, problem))
+        if seq in seen:
+            violations.append("authorization seq %d: duplicate seq" % seq)
+        elif seq <= previous:
+            violations.append(
+                "authorization seq %d: not strictly increasing (after seq %d)"
+                % (seq, previous))
+        seen.add(seq)
+        if seq > previous:
+            previous = seq
+
+    latest_label = "none"
+    latest_slots = None
+    positive = [as_int(row.get("seq")) for row in authorizations
+                if as_int(row.get("seq")) is not None and as_int(row.get("seq")) > 0]
+    if positive:
+        max_seq = max(positive)
+        latest_label = str(max_seq)
+        top = [row for row in authorizations if as_int(row.get("seq")) == max_seq]
+        if len(top) == 1 and not _authorization_problems(top[0]):
+            latest_slots = top[0]["slots"]
+
+    for index, row in enumerate(ledger_rows, 1):
+        if LEGACY_FIELD in row:
+            marked = (row.get("legacy") is True
+                      and as_int(row.get("derived_from_seq")) is not None)
+            if not marked:
+                violations.append(
+                    "row %d: %s beside authorizations lacks the legacy marker "
+                    "(legacy: true and derived_from_seq)" % (index, LEGACY_FIELD))
+    if latest_slots is not None:
+        for index, row in enumerate(ledger_rows, 1):
+            slot = row.get("slot")
+            if slot not in latest_slots:
+                violations.append(
+                    "row %d: slot %r is outside the latest authorization seq %s "
+                    "(slots: %s)" % (index, slot, latest_label,
+                                     ", ".join(latest_slots)))
+    return len(authorizations), latest_label
 
 
 def parse_admission(text):
@@ -429,9 +538,12 @@ def main(argv=None):
 
     violations = []
     unknown = [0]
-    counts = check_ledger(rows, args.stage_check, violations, unknown)
+    authorizations, ledger_rows = partition_rows(rows)
+    counts = check_ledger(ledger_rows, args.stage_check, violations, unknown)
+    auth_count, auth_latest = check_authorizations(
+        authorizations, ledger_rows, violations)
     if args.logs_dir:
-        scan_logs(args.logs_dir, rows, violations, unknown)
+        scan_logs(args.logs_dir, ledger_rows, violations, unknown)
     evidence = load_evidence(args.spec_dir, violations, unknown)
     stages, complete = check_stages(evidence, spine_text, violations, unknown)
 
@@ -440,6 +552,7 @@ def main(argv=None):
               counts["baseline"], counts["closure"], counts["reruns"],
               counts["exceptions"], unknown[0], counts["environment_failures"]))
     print("stages=%d complete=%d" % (stages, complete))
+    print("%d latest=%s" % (auth_count, auth_latest))
     if violations:
         print("status=fail")
         for violation in violations:

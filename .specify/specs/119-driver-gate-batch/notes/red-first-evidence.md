@@ -74,3 +74,26 @@ The 4 green rows are the pre-change readings the suite pins as unchanged (stage
 constant + package-boundary literals in the section; the stricter decomposition bound
 still in `wp-gate.py` and absent from the section; zero `scripts/`+`agents/` diff since
 `1d6a6a8e9`; source/mirror byte parity) — the expected red for an additive document rule.
+
+## US4 — `tests/unit/test_audit_budget_authorizations.py` (T022, red at 2026-12-07, before T023)
+
+Command:
+`SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_audit_budget_authorizations.py -q`
+
+Result: **6 failed, 1 passed** (exit 1). Failed (red) rows — every sequence reading
+(the summary line does not exist yet; authorization rows are still read as ledger rows):
+
+```text
+FAILED tests/unit/test_audit_budget_authorizations.py::test_malformed_members_are_named_one_by_one
+FAILED tests/unit/test_audit_budget_authorizations.py::test_legacy_beside_authorizations_without_the_marker_is_named
+FAILED tests/unit/test_audit_budget_authorizations.py::test_row_outside_the_latest_grant_is_named_with_row_and_latest_seq
+FAILED tests/unit/test_audit_budget_authorizations.py::test_two_grants_are_judged_by_the_latest_grant
+FAILED tests/unit/test_audit_budget_authorizations.py::test_legacy_only_reads_as_one_implicit_grant_with_the_unchanged_verdict
+FAILED tests/unit/test_audit_budget_authorizations.py::test_no_sequence_and_no_legacy_reads_none
+```
+
+Representative red assertion: `authorization summary line missing;
+stdout='slots=baseline:1 closure:1 reruns=0 exceptions=0 unknown=0 environment_failures=0
+stages=6 complete=6 status=ok'` — the legacy verdict is green pre-change (the one green
+row is the unchanged exit-2 input-error reading), which is exactly the property C-404
+requires the implementation to preserve.

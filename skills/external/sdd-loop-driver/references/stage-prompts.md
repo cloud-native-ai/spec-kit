@@ -182,6 +182,8 @@ targeted-set-v1 (efficiency-model §2.3) and leaves an E3 stage-status row in
 EVIDENCE_DIR.
 ```
 
+**授权追加（119）**：预算放宽时，在同一个 `<!-- test-budget:begin/end -->` 围栏内**追加**一条授权行——判别键 `kind: authorizations`，携带 `seq`（正整数、在授权行之间严格递增）、`date`（ISO-8601）、`scope`（其 `selection` 为非空的测试选择面）、`slots`（封闭槽位集内的非空数组）与 `source`；审计按 `seq` 严格最大的最新一条授权判定。若保留遗留 `test_budget_after_baseline` 字段，其所在行 MUST 带 `legacy: true` 与 `derived_from_seq: <n>` 派生标记；不新增围栏、槽位值或台账。
+
 ### implement 证据面（表达类，C-017…C-019）
 
 表达类特性线的 implement 按 plan 的章节树落文，并在 U4 通过以下 blocking 判定（缺一即该阶段未完成）：
