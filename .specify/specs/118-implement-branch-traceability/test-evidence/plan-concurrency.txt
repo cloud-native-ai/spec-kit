@@ -1,0 +1,9 @@
+== plan-stage concurrency record (final) 2026-11-30T09:05:58Z ==
+class: concurrent-by-default (skills root; concurrency-check.py classify --repo . decision=pass)
+requested: 2
+unit research (Explore, read-only): dispatched_at <=2026-11-30T08:52Z, settled_at ~2026-11-30T08:56Z (runner-reported duration 217s)
+unit constitution-audit (read-only): dispatched_at ~2026-11-30T08:58Z, settled_at ~2026-11-30T09:04Z (runner-reported duration 339s)
+unit quality-audit (read-only): dispatched_at ~2026-11-30T08:58Z, settled_at ~2026-11-30T09:01Z (runner-reported duration 141s)
+overlap: constitution-audit x quality-audit overlap fully (max simultaneous = 2)
+effective: 2
+effective_reason: dependency-edge (authoring -> audits -> fixes); the audit pair ran concurrently within that constraint

@@ -1,0 +1,12 @@
+# Concurrency reading — tasks stage, line 118-implement-branch-traceability
+
+- class: concurrent-by-default (skills; `shared/declarations/facts/concurrency-class.yaml`)
+- representable unit set (one-shot assessment, before the first real action):
+  1. independent read-only probes (runner interface, mirror baseline, premise counts) — parallelizable;
+  2. artifact authoring (`tasks.md`) — single write target;
+  3. structural/gate validations — dependency-edge on (2);
+  4. wrap-up record engines — distinct files, small, dependency-edge on (2) and the artifact commit.
+- requested=2 (units 1 and 2 are independent; the probe lane needs no authoring result)
+- effective=2 — the read-only probe lane ran as parallel tool batches (runner probe ∥ mirror probe; premise counts ∥ clause counts) while authoring was prepared from the already-read inputs
+- effective_reason: write-conflict — unit 2 has one write target (`tasks.md`), so the authoring lane is serial=1; dependency-edge — units 3 and 4 consume the authored file. No interval instrumentation was needed (no two long-running units).
+- date: 2026-11-30

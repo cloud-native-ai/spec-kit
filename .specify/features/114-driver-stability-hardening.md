@@ -64,6 +64,7 @@ No change to the stage chain, sentinel literals, watcher verdicts/exit codes, re
 
 - `.specify/specs/114-driver-stability-hardening/requirements.md`
 - Evidence corpus: ai-harness `.ah/specs/{089,090,099,100}-*/review.md` (read-only; not a runtime dependency)
+- Reverse cross-reference: Feature 118 Implement Declared-Branch Traceability — `.specify/features/118-implement-branch-traceability.md` (takes the 100 REC-W1 implement-gate deferral recorded in `test-evidence/introspection-coverage.md`; 114's scope and status unchanged)
 
 ## Status Criteria
 

@@ -313,3 +313,10 @@
 | REC-117-11 | 检测派发简报必须写明并发上限为硬帽、合法临时根 `.specify/.tmp/<run>/` 与重派发命名约定 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F9） | open |
 | REC-117-12 | E2 基线行的 owner 指向已版本化的证据文件；驱动拒绝不存在的状态脊路径 | `.specify/specs/117-plan-fact-impact/review.md` § 5.4（源 F5） | open |
 | REC-117-13 | 冻结成员清单按 `LC_ALL=C` 顺序输出，使记录的摘要可由打印清单复算；否则 I-13 停止声称「无需重算即可复核」 | `.specify/specs/117-plan-fact-impact/review.md` § 5.5（源 § 2.2 P1 行 3） | open |
+| A-01…G-02@118 | 118-implement-branch-traceability 的 analyze 第 1 轮发现（A-01 受保护面枚举多版本无 owner、B-01 「门址报告」全仓无定义、C-01 FR-002 锚—分支理由无字段、C-02…C-07 读数载体缺口、E-01 T018 绿点未执行其契约测试、E-02…E-04 载体未执行、F-01…F-07 跨层漂移、G-01/G-02 注册表阶段记录滞后）。**2026-11-30 analyze 修复轮全部处置**：HIGH 3 与可机械修复的 MEDIUM/LOW 就地修复（B-01 弃词、C-01 `justification` 字段 + C-107、E-01 T018 契约腿部、DM-002 值域、DM-006 exit-2/锚语法、注册表阶段记录等）；无残余留项，实现期义务由既有任务行承接 | 发现原文 `.specify/specs/118-implement-branch-traceability/test-evidence/analyze-report.md`；修复账 `.specify/specs/118-implement-branch-traceability/notes/analyze-round1-repair.md`（门禁捕获同目录 `analyze-repair-*.txt`） | closed(2026-11-30)（analyze repair round 1） |
+| REC-118-01 | 运行判定的 settle 腿写自己的逐线/逐轮记录，绝不就地改写另一特性的 session 记录（跳过跨特性目标，交由其所有者线路结算） | `.specify/specs/118-implement-branch-traceability/review.md` § 5.3（源 F1） | open |
+| REC-118-02 | `run-tests.sh --names-out` 直接产出比较就绪的失败名单（`LC_ALL=C sort -u` 归一），GATE-1 不再由执行者另行归一 | `.specify/specs/118-implement-branch-traceability/review.md` § 5.3（源 F2） | open |
+| REC-118-03 | status-digest 确定性用例在比较投影中剥离或冻结 `age_seconds`，比较渲染而非墙钟 | `.specify/specs/118-implement-branch-traceability/review.md` § 5.3（源 F3） | open |
+| REC-118-04 | full-tier 门读数只在已提交的洁净树上取；fast-tier 保留为进行态形态（或让树敏感测试从 HEAD 派生夹具） | `.specify/specs/118-implement-branch-traceability/review.md` § 5.4（源 F4） | open |
+| REC-118-05 | 镜像写入保留源文件的可执行位（修复现有三处 100755→100644 漂移），`--check` 一并比较 mode | `.specify/specs/118-implement-branch-traceability/review.md` § 5.3（源 F5） | open |
+| REC-118-06 | tasks 模板的 Related Feature 行只携带 id 与名称，不复制特性状态字面量（状态归特性详情） | `.specify/specs/118-implement-branch-traceability/review.md` § 5.1（源 A-F2） | open |

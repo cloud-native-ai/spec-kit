@@ -1,0 +1,11 @@
+$ python3 scripts/python/declared-branch-check.py derive --repo <fixture-repo> --feature-dir spec --baseline e59abb042fdbe45b0077f7eb015d722a76174173   # run 1
+declared_branch_counts=declared=1 traced=1 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=0
+
+$ ... # run 2 (same tree)
+declared_branch_counts=declared=1 traced=1 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=0

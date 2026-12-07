@@ -1,0 +1,9 @@
+{
+  "id": "20261130T083505Z-speckit-requirements",
+  "path": ".specify/feedback/20261130T083505Z-speckit-requirements.md",
+  "duplicate": false,
+  "count_since_submission": 672,
+  "threshold": 10,
+  "should_prompt": true,
+  "migrated": false
+}

@@ -1,0 +1,73 @@
+=== T019 guard drill: temporarily delete the reading marker line from the owner skill ===
+
+$ git status --porcelain -- skills/internal/implement-feature/SKILL.md
+(empty = committed and clean before the drill)
+
+drill: deleted 1 line(s) carrying the reading marker; remaining marker occurrences:
+0
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_declared_branch_traceability.py -q   # expect RED
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_declared_branch_traceability.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_existing_gate_literals_preserved _____________________
+[gw3] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_existing_gate_literals_preserved():
+        skill = _skill_text()
+        for literal in EXISTING_SKILL_LITERALS:
+            assert literal in skill, (
+                "the existing gate literal %r was removed or rewritten — new readings must be "
+                "additive only (C-304(c)/C-308)" % literal
+            )
+    
+>       assert skill.count(READING_MARKER) == 1, (
+            "the structural invariant `the reading marker appears exactly once in the owner "
+            "skill` MUST hold (C-304(c)); found %d occurrence(s)" % skill.count(READING_MARKER)
+        )
+E       AssertionError: the structural invariant `the reading marker appears exactly once in the owner skill` MUST hold (C-304(c)); found 0 occurrence(s)
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x55ea09ddc6b0>('Declared-branch traceability reading (声明分支追溯读数)')
+E        +    where <built-in method count of str object at 0x55ea09ddc6b0> = '---\nname: implement-feature\ndescription: Execute the current feature\'s implementation end to end — verify project ...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'.count
+
+tests/contract/test_declared_branch_traceability.py:301: AssertionError
+_______________ test_owner_single_declaration_and_mirror_parity ________________
+[gw4] linux -- Python 3.11.11 /usr/local/bin/python3
+
+    def test_owner_single_declaration_and_mirror_parity():
+        skill = _skill_text()
+>       assert skill.count(READING_MARKER) == 1, (
+            "the reading obligation MUST be declared exactly once in the owner skill, found %d "
+            "occurrence(s) of %r (C-306/SC-007)" % (skill.count(READING_MARKER), READING_MARKER)
+        )
+E       AssertionError: the reading obligation MUST be declared exactly once in the owner skill, found 0 occurrence(s) of 'Declared-branch traceability reading (声明分支追溯读数)' (C-306/SC-007)
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x563f9da86800>('Declared-branch traceability reading (声明分支追溯读数)')
+E        +    where <built-in method count of str object at 0x563f9da86800> = '---\nname: implement-feature\ndescription: Execute the current feature\'s implementation end to end — verify project ...ded step points here)"\n6. Closeout — `.specify/shared/workflow/artifact-commit-step.md` § "The `## Close-out` step"\n'.count
+
+tests/contract/test_declared_branch_traceability.py:333: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_declared_branch_traceability.py::test_existing_gate_literals_preserved
+FAILED tests/contract/test_declared_branch_traceability.py::test_owner_single_declaration_and_mirror_parity
+2 failed, 3 passed in 6.28s
+EXIT=1 (expected non-zero)
+
+$ git checkout -- skills/internal/implement-feature/SKILL.md   # teardown
+CHECKOUT-EXIT=0
+$ git diff --stat -- skills/internal/implement-feature/SKILL.md
+(empty = restored exactly)
+restored marker occurrences: 1
+
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_declared_branch_traceability.py -q   # expect GREEN
+# test runner: /usr/local/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_declared_branch_traceability.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+.....                                                                    [100%]
+5 passed in 6.28s
+EXIT=0

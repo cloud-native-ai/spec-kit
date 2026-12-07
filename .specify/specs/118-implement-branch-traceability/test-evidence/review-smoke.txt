@@ -1,0 +1,5 @@
+$ python3 scripts/python/declared-branch-check.py derive --baseline 4435bb2e1ddce67b00c6c2b7d4a1dc82b7dc6114 --feature-dir .specify/specs/118-implement-branch-traceability
+declared_branch_counts=declared=89 traced=89 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=.specify/specs/118-implement-branch-traceability/test-evidence/declared-branches.json
+EXIT=0

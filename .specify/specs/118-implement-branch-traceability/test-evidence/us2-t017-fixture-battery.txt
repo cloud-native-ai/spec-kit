@@ -1,0 +1,52 @@
+$ derive --repo <fixture:unanchored-red> --feature-dir spec --baseline 9ba3665eb95c180cfc214c3d69f8de1bf69a367d
+declared_branch_counts=declared=1 traced=0 untraceable=1
+declared_branch_untraceable=DB-d3bbec08d1c5@src/demo.py:7 (adds the non-positive render path)
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=1 (expected 1)
+[inventory] counts={"declared": 1, "traced": 0, "untraceable": 1} moved=0 excluded=0 untraceable=1
+
+$ derive --repo <fixture:dangling-anchor> --feature-dir spec --baseline 9ba3665eb95c180cfc214c3d69f8de1bf69a367d
+declared_branch_counts=declared=1 traced=0 untraceable=1
+declared_branch_untraceable=DB-d3bbec08d1c5@src/demo.py:7 (adds the non-positive render path, anchors: FR-999)
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=1 (expected 1)
+[inventory] counts={"declared": 1, "traced": 0, "untraceable": 1} moved=0 excluded=0 untraceable=1
+
+$ derive --repo <fixture:anchored-green> --feature-dir spec --baseline 9ba3665eb95c180cfc214c3d69f8de1bf69a367d
+declared_branch_counts=declared=1 traced=1 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=0 (expected 0)
+[inventory] counts={"declared": 1, "traced": 1, "untraceable": 0} moved=0 excluded=0 untraceable=0
+
+$ derive --repo <fixture:moved-row> --feature-dir spec --baseline 9ba3665eb95c180cfc214c3d69f8de1bf69a367d
+declared_branch_counts=declared=0 traced=0 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=0 (expected 0)
+[inventory] counts={"declared": 0, "traced": 0, "untraceable": 0} moved=1 excluded=0 untraceable=0
+
+$ derive --repo <fixture:excluded-row> --feature-dir spec --baseline 045365bf357c4895e8eca35fd4870862ccbcb2f9
+declared_branch_counts=declared=0 traced=0 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=0 (expected 0)
+[inventory] counts={"declared": 0, "traced": 0, "untraceable": 0} moved=0 excluded=1 untraceable=0
+
+$ derive --repo <fixture:zero-branch> --feature-dir spec --baseline 045365bf357c4895e8eca35fd4870862ccbcb2f9
+declared_branch_counts=declared=0 traced=0 untraceable=0
+declared_branch_untraceable=none
+declared_branch_inventory=spec/test-evidence/declared-branches.json
+EXIT=0 (expected 0)
+[inventory] counts={"declared": 0, "traced": 0, "untraceable": 0} moved=0 excluded=0 untraceable=0
+
+$ derive --repo <fixture:capture-dirty> --feature-dir spec --baseline 045365bf357c4895e8eca35fd4870862ccbcb2f9
+declared_branch_counts=not-evaluated (first-capture-failure: baseline_tree_clean=dirty — the entry tree was not clean, so the change set cannot be trusted)
+[stderr] declared-branch-check: first-capture-failure: baseline_tree_clean=dirty — the entry tree was not clean, so the change set cannot be trusted
+EXIT=2 (expected 2)
+[inventory] written=False
+
+$ derive --repo <fixture:missing-baseline-row> --feature-dir spec --baseline 045365bf357c4895e8eca35fd4870862ccbcb2f9
+declared_branch_counts=not-evaluated (first-capture-failure: verification.md carries no baseline_commit row)
+[stderr] declared-branch-check: first-capture-failure: verification.md carries no baseline_commit row
+EXIT=2 (expected 2)

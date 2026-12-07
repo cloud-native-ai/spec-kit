@@ -1,0 +1,5 @@
+inventory-a generated_at: 2026-11-30T10:39:03Z
+inventory-b generated_at: 2026-11-30T10:39:03Z
+comparable projection equality (all fields except generated_at): True
+counts: {"declared": 1, "traced": 1, "untraceable": 0}
+new_rows: 1 | moved_rows: 0 | excluded_rows: 0 | untraceable: 0

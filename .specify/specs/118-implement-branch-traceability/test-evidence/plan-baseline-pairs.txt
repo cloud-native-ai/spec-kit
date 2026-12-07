@@ -1,0 +1,14 @@
+== plan-stage git and pair baseline 2026-11-30T08:50:42Z ==
+HEAD=bce68ea1d71fe201b083fc51778ed41e3b7bdc8c
+BRANCH=118-implement-branch-traceability
+IDENTICAL skills/internal/implement-feature/SKILL.md <-> .specify/skills/internal/implement-feature/SKILL.md
+IDENTICAL templates/verification-log-template.md <-> .specify/templates/verification-log-template.md
+--- run-tests names-out support ---
+12:#     a serial run, which is why --names-out stays the comparison surface.
+29:# --names-out <file>: additionally write the sorted, de-duplicated FAILED test-id list to
+43:# `--names-out` / a flag is forwarded to pytest, so a token like `-q` is an OPERAND of this
+52:        usage="[--names-out <file>] [--full] [pytest arguments...]" \
+53:        effects="runs pytest in the caller's tree with the fast tier by default (slow-marked tests excluded; a caller -m owns its selection); with --names-out also writes the sorted FAILED test-id list to that file; the flags write nothing" \
+--- run-tests SPECKIT_PYTHON ladder ---
+65:    for candidate in "${SPECKIT_PYTHON:-}" "$repo_venv" ".venv/bin/python" "python3" "python"; do
+74:    echo "error: no interpreter with pytest found (tried SPECKIT_PYTHON, .venv/bin/python, python3, python)" >&2

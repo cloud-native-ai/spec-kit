@@ -1,0 +1,8 @@
+unit: /speckit.clarify   run: r20261130T083645Z-0a95
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              regressed
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261130T083645Z-0a95 clean=false findings=4
+persisted: .specify/session/20261130T084420Z-run-determination-speckit-clarify-r20261130t083645z-0a95.md

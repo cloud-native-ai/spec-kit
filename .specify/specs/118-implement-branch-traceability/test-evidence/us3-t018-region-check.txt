@@ -1,0 +1,5 @@
+owner skill: added lines 57-66 -> inside of declared regions 42-66, 265-352
+owner skill: added lines 277-297 -> inside of declared regions 42-66, 265-352
+verification template: added lines 100-104 -> inside of declared regions 95-112, 177-186
+verification template: added lines 177-186 -> inside of declared regions 95-112, 177-186
+VERDICT: every added line of the two edited sources lands inside its declared insertion region

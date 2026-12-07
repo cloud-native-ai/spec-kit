@@ -1,0 +1,13 @@
+# Clean-tree re-run of the full-tier-only names (after commit 1027ec4c4; capture written to an ignored path to avoid racing tree-sensitive tests)
+$ SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --full <five ids> -q
+            f"notes/clause-form-census.md and move this pin in the same commit: {p['scanned']['per_form']}"
+        )
+E       AssertionError: OpenAPI operation total moved off the census value; re-derive notes/clause-form-census.md and move this pin in the same commit: {'md-bold-closed': {'files': 172, 'clauses': 2114}, 'md-bold-paren': {'files': 5, 'clauses': 53}, 'md-heading': {'files': 76, 'clauses': 604}, 'yaml-openapi': {'files': 6, 'clauses': 30}, 'yaml-assertions': {'files': 1, 'clauses': 6}, 'md-none': {'files': 110, 'clauses': 0}}
+E       assert 30 == 39
+tests/contract/test_clause_coverage.py:446: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_clause_coverage.py::test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census
+1 failed, 4 passed in 50.51s
+
+# VERDICT: c20 / t089 / c15 / containment pass on the clean tree (their dirty-tree failures were artifacts of the in-flight run);
+# c10 fails identically pre-edit (pre-existing slow-tier corpus drift, attributed in t022-full-tier-attribution.txt).

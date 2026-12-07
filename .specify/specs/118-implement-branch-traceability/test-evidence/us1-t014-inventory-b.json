@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "e59abb042fdbe45b0077f7eb015d722a76174173",
+  "counts": {
+    "declared": 1,
+    "traced": 1,
+    "untraceable": 0
+  },
+  "excluded_rows": [],
+  "feature": "spec",
+  "generated_at": "2026-11-30T10:39:03Z",
+  "moved_rows": [],
+  "new_rows": [
+    {
+      "anchors": [
+        {
+          "kind": "clause",
+          "resolved": true,
+          "token": "C-101"
+        }
+      ],
+      "candidate_id": "DB-d3bbec08d1c5",
+      "justification": "The added conditional realizes the demo's declared first behavior (fixture clause).",
+      "line": 7,
+      "path": "src/demo.py",
+      "pattern_family": "code-conditional",
+      "reason": "adds the non-positive render path to the demo subject",
+      "snippet": "if VALUE > 0:",
+      "surface_class": "code"
+    }
+  ],
+  "schema": "declared-branches/1",
+  "skipped_files": [],
+  "untraceable": []
+}

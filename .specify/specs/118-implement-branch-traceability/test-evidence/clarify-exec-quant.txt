@@ -1,0 +1,1 @@
+exec-quant: recorded /speckit.clarify run=r20261130T083645Z-0a95 resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/118-implement-branch-traceability/.specify/exec-quant/records/20261130T084431128123Z-a7d8f793.json

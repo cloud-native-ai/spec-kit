@@ -1,0 +1,36 @@
+# Analyze Round 1 — Repair Record (2026-11-30)
+
+**Input**: `../test-evidence/analyze-report.md` (round 1; 22 findings — CRITICAL 0 / HIGH 3 / MEDIUM 15 / LOW 4; gate verdict NOT CLEAN).
+**Round**: analyze repair round 1 (remediation of the report's findings, applied to the artifacts it names).
+**Gates after repair** (verbatim captures in `../test-evidence/`): `validate-requirements.py` `status: ok` 0 error / 0 warning; `validate-tasks.py` PASS 0 error / 0 warning; `pre-analyze --stage plan` and `--stage tasks` `decision=pass` 0 error / 22 expected missing-path advisories (deliverables land at implement); `validate-decision-tensions.py` `status: ok`, all six labels 0.
+
+## Dispositions
+
+| ID | Severity | Disposition | Where the repair landed |
+|----|----------|-------------|-------------------------|
+| A-01 | MEDIUM | **fixed** — one owner for the protected-existing-surface enumeration: FR-006 owns it; FR-005, the Overview, A-01, US3, C-304(a) and C-308 now reference it instead of restating variants | `requirements.md` Overview/A-01/FR-005/FR-006/US3; `contracts/containment-guards.contract.md` C-304(a)/C-308 |
+| B-01 | **HIGH** | **fixed** — 「门址报告」 retired (no such artifact exists; the term is kept only in the retirement note); the `verification.md` DM-006 reading is the sole escalation carrier | `requirements.md` A-05/US2/FR-004; `contracts/gate-reading.contract.md` C-204; `research.md` F-1 |
+| C-01 | **HIGH** | **fixed** — explicit `justification` field added to DM-003 entries and DM-004 `new_rows[]` (anchor–branch justification, REQUIRED non-empty on `new` rows; `reason` stays the classification reason); C-107 validates it; task rows name the leg | `data-model.md` DM-003/DM-004; `contracts/checker-interface.contract.md` C-107; `tasks.md` T005/T009/T014; `plan.md` T-001; `research.md` D-4; `feature-ref.md` FR-002 |
+| C-02 | MEDIUM | **fixed** — DM-006 untraceable-entry grammar carries `, anchors: <token>…` when cited-but-unresolvable anchors exist; I-7 updated; SC-004 names the anchor element | `data-model.md` DM-006/I-7; `requirements.md` SC-004 |
+| C-03 | MEDIUM | **fixed** — the 「读数备注」 obligation was removed (sanctioned option): the modified-existing-branch boundary is carried by the spec's Out of Scope section; no notes key is added | `requirements.md` Edge Cases / Out of Scope |
+| C-04 | MEDIUM | **fixed** — deleted paths are recorded in `skipped_files[]` with `skip_reason` (`deleted` \| `binary` \| `undeclared-extension`) and never become candidates; `deleted/` fixture overlay added and named in the test/verification rows | `contracts/checker-interface.contract.md` C-104; `data-model.md` DM-004; `tasks.md` T004/T005/T008/T013 |
+| C-05 | MEDIUM | **fixed** — DM-002 declares the `surface_class` derivation (`.py`/`.sh` → `code`, `.md` → `text`; other extensions skip) and the closed `pattern_family` set; C-105 points at DM-002; T008 cites the domains | `data-model.md` DM-002; `contracts/checker-interface.contract.md` C-105; `tasks.md` T008 |
+| C-06 | LOW | **fixed** — FR-005 and A-01 name `templates/verification-log-template.md` and its mirror instead of the slot-level phrase | `requirements.md` A-01/FR-005 |
+| C-07 | MEDIUM | **fixed** — `not-evaluated (<named cause>)` covers every `derive` exit-2 cause (first-capture failure, ledger error, parameter/baseline error); C-205 fails the gate item on any exit-2 cause; quickstart scenario 7 records the cause | `data-model.md` DM-006; `contracts/gate-reading.contract.md` C-205; `quickstart.md` scenario 7 |
+| E-01 | **HIGH** | **fixed** — T018 now runs its contract-named carriers: `test_allowed_set_drift_guard`, `test_existing_gate_literals_preserved`, `test_owner_single_declaration_and_mirror_parity` and `sync-mirrors.py --check`, alongside the diff evidence; T007 (red-first) stays out of green accounting; no `[green:]` claims moved | `tasks.md` T018 |
+| E-02 | MEDIUM | **fixed** — T015 and T017 run `test_reading_slots_and_gate_semantics` (C-203 / C-205 legs); T017 also runs `test_untraceable_named_escalation` (C-204's contract-named carrier) | `tasks.md` T015/T017 |
+| E-03 | MEDIUM | **fixed** — `excluded/` and `zero-branch/` overlays added; T017 executes all C-206 limbs (moved / excluded / zero-branch) through the named tests and readings | `tasks.md` T004/T005/T017 |
+| E-04 | MEDIUM | **fixed** — the `text-conditional/` overlay family is named in `test_candidate_enumeration_and_id_stability` (T005) and in the T013 verification row | `tasks.md` T005/T013 |
+| F-01 | MEDIUM | **fixed** — clause resolution recognizes all six owner forms (canonical, legacy, YAML) read-only; authoring stays canonical | `data-model.md` § Anchor resolution sources; `contracts/checker-interface.contract.md` C-108; `research.md` F-6 |
+| F-02 | MEDIUM | **fixed** — C-206's `excluded` example is now a non-behavior candidate the enumeration produces (pure format); pure-test code is never a candidate per C-104 | `contracts/gate-reading.contract.md` C-206 |
+| F-03 | MEDIUM | **fixed** — plan § Inherited Blockers premise corrected: Feature 114's `verification.md` carries seven `pass` SC rows and no `blocked`/`deferred`/`partial` rows; the extraction set stays empty | `plan.md` § Inherited Blockers |
+| F-04 | MEDIUM | **fixed** — wording corrected to “8 implementation-time scenarios + 2 plan-time sanity checks” | `plan.md` (structure tree, Phase 1 summary); `quickstart.md` header; registry row |
+| F-05 | LOW | **fixed** — T020's FR-008 attribution dropped (scenario 8's steps are carried by T019/T021/T022); the Requirement Coverage Map is unchanged | `tasks.md` T020 |
+| F-06 | LOW | **fixed** — git prerequisite affected list completed (T001, T007–T009, T013–T022); pytest list now includes T018 | `tasks.md` § Environment Prerequisites |
+| F-07 | LOW | **fixed** — research F-4 attribution corrected: the `parents[2]` + `.specify`-guard root pattern lives in `closure-acceptance-check.py:278–281`; surface-interface-check resolves `--repo` or cwd | `research.md` F-4 |
+| G-01 | MEDIUM | **fixed** — dated tasks-stage and checklist-stage (plus analyze-round-1 + repair) records added to the registry row and the feature detail; status stays `Planned` | `.specify/features.md`; `.specify/features/118-implement-branch-traceability.md` |
+| G-02 | MEDIUM | **fixed** — plan-stage pre-analyze advisory note corrected to 6 (the pre-audit capture read 5) in both carriers | `.specify/features.md`; `.specify/features/118-implement-branch-traceability.md` |
+
+**Residue**: none of the 22 findings is left unaddressed by this round; all mechanical repairs are artifact-side. Implementation-time obligations implied by the repaired clauses (checker fields, fixtures, test legs) remain carried by the existing task rows — no new tasks were added and no clause/green partition changed.
+
+**Round-2 note**: a rerun of analyze must re-adjudicate the report's findings against this record; where a finding's fix is artifact-only (no code yet), the rerun judges the artifact text, not a runtime behavior.

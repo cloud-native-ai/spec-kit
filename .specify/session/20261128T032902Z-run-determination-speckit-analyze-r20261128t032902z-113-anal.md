@@ -21,7 +21,7 @@ summary: "/speckit.analyze run=r20261128T032902Z-113-analyze3 token=not_evaluate
   "feature": "113-surface-interface-classification",
   "feature_id": "113",
   "determined_at": "2026-11-28T03:29:02Z",
-  "settled_at": null,
+  "settled_at": "2026-11-30T10:01:13Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -88,7 +88,7 @@ summary: "/speckit.analyze run=r20261128T032902Z-113-analyze3 token=not_evaluate
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "false",
@@ -154,8 +154,8 @@ summary: "/speckit.analyze run=r20261128T032902Z-113-analyze3 token=not_evaluate
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -180,7 +180,7 @@ summary: "/speckit.analyze run=r20261128T032902Z-113-analyze3 token=not_evaluate
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }

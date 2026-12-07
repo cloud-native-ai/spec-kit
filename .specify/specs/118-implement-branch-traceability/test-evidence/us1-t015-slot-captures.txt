@@ -1,0 +1,13 @@
+$ grep -n "baseline_tree_clean" .specify/templates/verification-log-template.md   # template mirror
+104:baseline_tree_clean=[clean|dirty]
+
+$ grep -nE "^declared_branch_(counts|untraceable|inventory)=" .specify/templates/verification-log-template.md   # template mirror, three DM-006 keys
+183:declared_branch_counts=[declared=N traced=N untraceable=N | not-evaluated (<named cause>)]
+184:declared_branch_untraceable=[none | <id>@<path>:<line> (<reason>[, anchors: <token>...])]
+185:declared_branch_inventory=[REPO_RELATIVE_INVENTORY_PATH | none]
+
+$ grep -c "Declared-branch traceability reading (声明分支追溯读数)" skills/internal/implement-feature/SKILL.md   # reading marker, exactly once
+1
+
+$ diff -q skills/internal/implement-feature/SKILL.md .specify/skills/internal/implement-feature/SKILL.md; diff -q templates/verification-log-template.md .specify/templates/verification-log-template.md
+PARITY-EXIT=0

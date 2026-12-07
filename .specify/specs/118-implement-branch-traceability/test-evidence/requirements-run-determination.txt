@@ -1,0 +1,9 @@
+unit: /speckit.requirements   run: r20261129T183000Z-118d
+  token_consumption    not_evaluated (source_unavailable)
+  elapsed              improved
+  artifact_correctness not_evaluated (no_declared_checks)
+  satisfaction         not_evaluated (pending_next_turn)
+trigger_feedback: false
+change_point: cp-r20261129T183000Z-118d clean=false findings=3
+persisted: .specify/session/20261130T083452Z-run-determination-speckit-requirements-r20261129t183000z-118.md
+settled previous run r20261127T081500Z-112a: not_evaluated

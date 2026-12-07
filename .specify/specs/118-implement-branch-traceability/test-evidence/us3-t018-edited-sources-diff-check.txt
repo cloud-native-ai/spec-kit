@@ -1,0 +1,2 @@
+$ git diff 4435bb2e1ddce67b00c6c2b7d4a1dc82b7dc6114 -- skills/internal/implement-feature/SKILL.md templates/verification-log-template.md scripts/python/declared-branch-check.py   (deleted/rewritten lines: none expected)
+REMOVED-LINES-END

@@ -1,0 +1,16 @@
+file: .specify/specs/118-implement-branch-traceability/checklists/requirements-quality-2026-11-30.md
+items: 39
+ids contiguous 001..039: True
+ids unique: True
+items with >=1 trace anchor: 39 / 39 => 100%
+items missing trace anchor: none
+items with >=1 known dimension tag: 39 / 39
+items missing dimension tag: none
+prohibited starts: none
+dimension histogram (tag occurrences): {'Ambiguity': 6, 'Assumption': 1, 'Clarity': 5, 'Completeness': 7, 'Conflict': 1, 'Consistency': 4, 'Coverage': 5, 'Dependency': 2, 'Edge Case': 4, 'Gap': 7, 'Measurability': 9, 'Non-Functional': 2}
+FR coverage across item lines: {'FR-001': 10, 'FR-002': 4, 'FR-003': 7, 'FR-004': 3, 'FR-005': 4, 'FR-006': 1, 'FR-007': 2, 'FR-008': 1}
+SC coverage across item lines: {'SC-001': 1, 'SC-002': 1, 'SC-003': 1, 'SC-004': 1, 'SC-005': 2, 'SC-006': 1, 'SC-007': 1}
+FRs uncovered: none
+SCs uncovered: none
+requirements-stage checklist present (untouched): True | items: 19
+sections: ['## 一、候选派生与分类完备性 (Requirement Completeness)', '## 二、概念与措辞清晰度 (Requirement Clarity)', '## 三、需求内部一致性 (Requirement Consistency)', '## 四、验收标准可测性 (Acceptance Criteria Quality)', '## 五、场景与异常流覆盖 (Scenario Coverage)', '## 六、边界与数据形态 (Edge Case Coverage)', '## 七、非功能性 (Non-Functional Requirements)', '## 八、依赖与假设 (Dependencies & Assumptions)', '## 九、歧义与冲突 (Ambiguities & Conflicts)', '## Notes']

@@ -54,6 +54,16 @@ MUST be reported explicitly; you MUST NOT guess between the three attributed
 classes. A missing baseline file is handled as a first capture with its
 provenance recorded — never as zero drift.
 
+**Entry-baseline capture (declared-branch reading).** Before the first task, also capture this
+run's entry baseline into `<spec-dir>/verification.md` — create it from
+`.specify/templates/verification-log-template.md` when absent — as `baseline_commit` =
+`git rev-parse HEAD`, `baseline_tree_clean` = `clean` when `git status --porcelain` is empty
+and `dirty` otherwise, plus `baseline_date` and `baseline_branch`. This is a fresh capture,
+not a re-capture of a frozen file; it is the declared-branch reading's only reference point
+(the driver state spine's test-budget baseline is not a tree baseline). A missing capture or a
+`dirty` tree is a named **first-capture failure** for that reading and MUST NOT be read as
+zero branches.
+
 ### Step 1 — Prerequisites and paths
 
 Run `{SCRIPT}` from repo root; parse `REQUIREMENTS_DIR` and `AVAILABLE_DOCS`. All paths
@@ -271,6 +281,27 @@ All tasks `[X]` or `[~]` (no `[ ]` remaining). Features match spec. Tests pass.
   **run scope** — it resets to zero at the start of every run (it is never a cross-run
   total), and its current value is written into `verification.md` so a resumed run reads
   the real count instead of inheriting a stale one.
+- **Declared-branch traceability reading (声明分支追溯读数)**: every Completion Gate
+  re-validation MUST re-derive the run's declared-branch inventory from the current tree —
+  `collect` → classify every candidate → `derive` through
+  `python3 scripts/python/declared-branch-check.py` — and MUST NOT trust an earlier round's
+  or the plan-stage inventory and reading. Every `new` row cites at least one resolvable
+  anchor (this feature's FR id, a contract clause id, or a `DM-NNN` data-model branch id)
+  plus one anchor–branch justification; an untraceable branch is escalated in the same named
+  shape as a NEW test name (§ Test runs and `shared/guidelines/fast-fail.md` own the
+  mechanism): `id@path:line (reason[, anchors: …])`, counted, never silently absorbed.
+  `moved` and `excluded` rows are listed separately and stay outside the three counts; zero
+  new branches MUST read `declared=0 traced=0 untraceable=0` in place, never an absent
+  slot. The reading — the three counts, the named untraceable list and the inventory path
+  (the DM-006 slots) — lands in `verification.md` § Declared-branch traceability reading.
+  When `tasks.md` carries a `## Completion Gate` section, the reading is re-validated as one
+  of its items: `untraceable ≥ 1` or any `derive` exit-2 cause (first-capture failure,
+  parameter/baseline error, missing or illegal ledger, unclassified candidate) makes that
+  item fail, with `declared_branch_counts=not-evaluated (<named cause>)` recorded — never
+  zero — and the run MUST NOT claim completion. When the section is absent the reading is
+  still written but is not a completion condition. This bullet adds observation only: it
+  MUST NOT rewrite, tighten or loosen any existing Completion Gate item, sentinel, exit code
+  or state-machine rule.
 - **Closure verdict re-validation** (the status-liberating judgement): re-run
   `python3 scripts/python/closure-acceptance-check.py --spec-dir <REQUIREMENTS_DIR>` against the
   tree this gate is about to close, exactly as Step 9 states it. A verdict read earlier in the run
