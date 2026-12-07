@@ -1,0 +1,50 @@
+# Independent containment review — Feature 119 (T034, C-608 / SC-008)
+
+Two fresh-context, strictly read-only reviewers each re-derived the containment
+verdict from the same declaration (`contracts/stability-containment.contract.md`
+C-601…C-607) and the same drift test (`tests/contract/test_driver_gate_batch_containment.py`)
+against baseline commit `1d6a6a8e9`. Neither was the author of the test and neither
+modified any file. Dispatched 2026-12-07 on commit `b71f23d20`.
+
+## Reviewer A — VERDICT: PASS
+
+- Derived changed set under the six source roots: 7 paths, all `M`, all declared
+  (roster; four references; two gate engines). Non-empty; nothing outside;
+  `git status --porcelain` under those roots empty; all seven `.specify/` mirrors
+  byte-identical.
+- Leg (a): all seven C-603 guard suites byte-identical to `git show 1d6a6a8e9:<path>`.
+- Leg (c) tests/: additions plus one `M` = `tests/unit/test_pre_analyze_check.py`;
+  no other M/D/R.
+- C-607: scanner `BLOCKING_RE` over the added driver-reference lines → 0 hits;
+  scanner and its guard byte-identical.
+- Divergences (non-blocking, all tightenings or contract-routed): test leg (b) also
+  flags `A` under the six roots; test asserts mirror equality for all seven pairs
+  (contract names the roster mirror explicitly); C-605's name-level comparison is
+  routed to the runner, not this test.
+- `未发现异常`
+
+## Reviewer B — VERDICT: PASS
+
+- Leg (a): all seven C-603 guard suites byte-identical to the baseline.
+- Leg (b): derived set exactly the seven declared owner surfaces, no more, no less;
+  non-empty; working tree clean under the six roots; all seven source/mirror pairs
+  byte-identical.
+- Leg (c): 28 additions + exactly 1 `M` (`tests/unit/test_pre_analyze_check.py`);
+  no deletions/renames.
+- Contract vs test: sets match exactly (7 guards, 7 surfaces, correct mirrors);
+  C-607 zero-hit reading holds over the added driver text.
+- Divergences (tightening only): `A` flagged under the six roots although C-602
+  names modify/delete; C-605's name-level comparison is not in this test.
+- `未发现异常`
+
+## Reconciliation
+
+- **Both verdicts: PASS — no verdict divergence; the closure gate (C-608) holds.**
+- The only cross-review discrepancy is a counting slip in Reviewer A's prose
+  ("27 `A`" versus Reviewer B's "28 additions"); the verified count is **28 A + 1 M**
+  (`git diff --name-status 1d6a6a8e9..HEAD -- tests/`), matching Reviewer B and the
+  containment evidence. It does not touch either verdict.
+- Both reviewers independently reached the same divergence list: the drift test is
+  only stricter than the contract (it treats `A` under the six roots as out-of-scope
+  and asserts mirror equality for every declared surface), and C-605's name-level
+  comparison is owned by the runner reading recorded in `implement-containment.txt`.

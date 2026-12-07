@@ -3,9 +3,9 @@
 **Feature ID**: 119
 **Name**: Driver Gate Batch（驱动门批）
 **Description**: 把五条具名评审建议收敛为 sdd-loop-driver 的门级义务：plan/tasks 的 `clause-form` advisory、TDD 切段规则、验证器派发墙钟/无进展判死（不杀进程）、预算授权序列与检查点复发计数；稳定优先的加法读数与加法记录。
-**Status**: Planned
+**Status**: Implemented
 **Created**: 2026-11-30
-**Last Updated**: 2026-11-30
+**Last Updated**: 2026-12-07
 
 ## Overview
 
@@ -17,7 +17,7 @@ Stability posture: no change to the stage sequence, sentinel literals, watcher v
 
 ## Latest Review
 
-- None yet — Draft; registered at clarify (Mode A) with eleven self-adjudicated clarifications recorded in `requirements.md` § Clarifications (Session 2026-11-30).
+- None yet — not yet reviewed. Implement closed 2026-12-07: closure-acceptance-check verdict `accept` (final_path 2/2 pass, four completion conditions true); review belongs to `/speckit.review`.
 
 ## Key Changes
 
@@ -47,6 +47,7 @@ Stability posture: no change to the stage sequence, sentinel literals, watcher v
 
 - `.specify/specs/119-driver-gate-batch/requirements.md` — this feature's spec
 - `.specify/specs/119-driver-gate-batch/checklists/requirements.md` — requirements quality checklist
+- `.specify/specs/119-driver-gate-batch/checklists/driver-gates.md` — driver-gate requirements-quality checklist
 - `skills/external/sdd-loop-driver/references/{stage-prompts,dispatch-recipes,checkpoint-protocol,efficiency-model}.md` — driver reference surfaces
 - `skills/external/sdd-loop-driver/scripts/pre-analyze-check.py`, `skills/external/sdd-loop-driver/scripts/audit-test-budget.py` — gate engines
 - `shared/declarations/facts/driver-gate-roster.yaml` — closed check-name owner
@@ -58,6 +59,7 @@ Stability posture: no change to the stage sequence, sentinel literals, watcher v
 - **2026-11-30 — clarify (Mode A)**: Feature 119 created as Draft; `Related Feature` bound; eleven self-adjudicated clarifications recorded; validator and pre-analyze readings saved under `test-evidence/`.
 - **2026-11-30 — plan**: `plan.md` + six contract files (58 clauses, C-101…C-608), `data-model.md` (5 entities + 10 invariants), `quickstart.md` (10 scenarios), `feature-ref.md` (22 FR + 8 SC); Constitution Check 24/24 Pass after a delegated same-author re-check (downgrade rate 4/24, all resolved); two decision tensions recorded (T-001 advisory-vs-blocking, T-002 stop-line-vs-kill); containment referent `1d6a6a8e9`; feature advanced `Draft → Planned`.
 - **2026-11-30 — tasks**: `tasks.md` — 36 tasks across 7 phases (Setup 3 · US1 8 · US2 5 · US3 4 · US4 6 · US5 5 · Polish 5), one green row per contract and 58/58 clauses claimed exactly once; `validate-tasks.py` PASS 0 error / 0 warning; pre-analyze `--stage tasks` decision `pass` 0 errors (advisories only: not-yet-created paths + the spec's own WG-09 citations); decomposition `proceed` (22 FR / 36 tasks, ceilings 120/160); status maintained `Planned` (tasks phase does not advance it); Feature list reviewed — no new or invalidated Feature discovered.
+- **2026-12-07 — implement**: 36/36 tasks closed; gates ①–⑤: `clause-form` advisory (pre-analyze-check.py + roster), TDD segment rule (dispatch-recipes.md), verifier-dispatch death readings (stage-prompts.md), budget authorization sequence (audit-test-budget.py + stage prompts), checkpoint recurrence section (checkpoint-protocol.md); every story landed red-first tests, fixtures, mirror regeneration and a green evidence row (`test-evidence/implement-us1…us5.txt`); combined gate reading 180 tests with zero NEW failed names vs the frozen baseline; containment per `1d6a6a8e9` green and independently reproduced by two fresh-context read-only reviewers (`test-evidence/containment-review.txt`); closure verdict `accept` (final_path 2/2 pass); Feature 119 `Planned → Implemented`.
 
 ## Related Specifications/Requirements
 
