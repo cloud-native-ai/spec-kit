@@ -1,0 +1,56 @@
+{
+  "stage": "review",
+  "wall_clock_cap_minutes": 12,
+  "dispatches": [
+    {
+      "dispatch": 1,
+      "requested_wall_clock": 12,
+      "wall_clock_start": "2026-12-07T11:00:00Z",
+      "elapsed": 9.0,
+      "events_since_verdict": 20,
+      "outcome": "dead",
+      "cause": "no-progress",
+      "fallback": "validated: direct re-read",
+      "evidence_ptr": "test-evidence/review.jsonl#verifier-dispatch-1",
+      "events": [
+        {"seq": 1, "verdict": true, "offset_minutes": 1.0},
+        {"seq": 2, "verdict": false, "offset_minutes": 1.4},
+        {"seq": 3, "verdict": false, "offset_minutes": 1.8},
+        {"seq": 4, "verdict": false, "offset_minutes": 2.2},
+        {"seq": 5, "verdict": false, "offset_minutes": 2.6},
+        {"seq": 6, "verdict": false, "offset_minutes": 3.0},
+        {"seq": 7, "verdict": false, "offset_minutes": 3.4},
+        {"seq": 8, "verdict": false, "offset_minutes": 3.8},
+        {"seq": 9, "verdict": false, "offset_minutes": 4.2},
+        {"seq": 10, "verdict": false, "offset_minutes": 4.6},
+        {"seq": 11, "verdict": false, "offset_minutes": 5.0},
+        {"seq": 12, "verdict": false, "offset_minutes": 5.4},
+        {"seq": 13, "verdict": false, "offset_minutes": 5.8},
+        {"seq": 14, "verdict": false, "offset_minutes": 6.2},
+        {"seq": 15, "verdict": false, "offset_minutes": 6.6},
+        {"seq": 16, "verdict": false, "offset_minutes": 7.0},
+        {"seq": 17, "verdict": false, "offset_minutes": 7.4},
+        {"seq": 18, "verdict": false, "offset_minutes": 7.8},
+        {"seq": 19, "verdict": false, "offset_minutes": 8.2},
+        {"seq": 20, "verdict": false, "offset_minutes": 8.6},
+        {"seq": 21, "verdict": false, "offset_minutes": 9.0}
+      ]
+    },
+    {
+      "dispatch": 2,
+      "requested_wall_clock": 12,
+      "wall_clock_start": "2026-12-07T11:15:00Z",
+      "elapsed": 5.0,
+      "events_since_verdict": 2,
+      "outcome": "verdict",
+      "cause": "na",
+      "fallback": "na",
+      "evidence_ptr": "test-evidence/review.jsonl#verifier-dispatch-2",
+      "events": [
+        {"seq": 1, "verdict": false, "offset_minutes": 2.0},
+        {"seq": 2, "verdict": false, "offset_minutes": 3.0},
+        {"seq": 3, "verdict": true, "offset_minutes": 4.0}
+      ]
+    }
+  ]
+}

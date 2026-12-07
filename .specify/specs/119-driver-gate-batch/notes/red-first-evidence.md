@@ -29,3 +29,29 @@ an unreadable `.md` contract already exits 2 through the gate's input-error
 path; the root-guard meta row). Representative red assertion: the waiver case
 received zero `clause-form` findings (`assert 0 == 1`), i.e. the engine emits
 nothing yet — the expected red for an additive check.
+## US2 — `tests/contract/test_verifier_dispatch_death.py` (T013, red at 2026-12-07T09:52Z)
+
+Command:
+`SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_verifier_dispatch_death.py -q`
+
+Result: **11 failed, 2 passed** (exit 1). Failed (red) rows — every paragraph-dependent
+reading, the marker guard, the corpus containment (the ban sentence does not exist yet:
+`assert 0 >= 1` on `ban_lines`) and all four seeded-stream derivations:
+
+```text
+FAILED tests/contract/test_verifier_dispatch_death.py::test_the_paragraph_declares_the_two_readings_inside_their_ranges
+FAILED tests/contract/test_verifier_dispatch_death.py::test_the_unique_marker_appears_once_across_the_driver_references
+FAILED tests/contract/test_verifier_dispatch_death.py::test_the_fallback_literal_and_owner_pointers_are_present
+FAILED tests/contract/test_verifier_dispatch_death.py::test_the_paragraph_keeps_scope_stop_actions_and_the_no_kill_ban
+FAILED tests/contract/test_verifier_dispatch_death.py::test_the_four_event_model_declarations_appear_once_each
+FAILED tests/contract/test_verifier_dispatch_death.py::test_no_progress_stream_derives_death_by_consecutive_events
+FAILED tests/contract/test_verifier_dispatch_death.py::test_zero_dispatches_reads_not_evaluated
+FAILED tests/contract/test_verifier_dispatch_death.py::test_boundary_verdict_precedes_the_wall_clock_death
+FAILED tests/contract/test_verifier_dispatch_death.py::test_the_dispatch_row_carrier_is_declared
+FAILED tests/contract/test_verifier_dispatch_death.py::test_wall_clock_exceeded_stream_derives_death_and_rate_from_the_paragraph
+FAILED tests/contract/test_verifier_dispatch_death.py::test_no_signal_sending_call_face_exists_in_the_driver_references
+```
+
+The 2 green rows are the containment scanner's negative control (the scanner can go
+red on synthetic signal-sending samples) and the four-existing-conditions verbatim row
+(untouched text) — the expected red leaves them green.
