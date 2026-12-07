@@ -105,6 +105,6 @@ mirror_check_rc=0
 scanner_diff_rc=0
 ```
 
-Per-path classification: the 65 changed tracked paths are 27 implementation paths (all members of the frozen 41) plus 38 record paths (all under the spec-directory prefix). `comm -23` over the member set alone reports the 38 record paths, which is why the prefix allowance is applied and reported separately here; with the prefix applied the outside count is 0. No deletion appears; the four owners' deletion-line count stays 0; the scanner source diff stays empty; mirrors stay byte-identical.
+Per-path classification (measured): of the 65 changed tracked paths, 29 lie outside the spec directory and all 29 are members of the frozen 41 (4 template sources + 4 template mirrors + 2 skill copies + 4 contract-test modules + 15 fixture files); the remaining 36 path changes lie under the spec-directory prefix (the 12 in-directory members of the frozen 41 plus the records added by the records commits). `comm -23` over the member set alone reports the 36 in-directory paths, which is why the prefix allowance is applied and reported separately; with the prefix applied the outside count is 0. No deletion appears; the four owners' deletion-line count stays 0; the scanner source diff stays empty; mirrors stay byte-identical.
 
 Post-close verdict: the records commits stay inside the allowed difference set; no drift introduced.
