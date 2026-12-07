@@ -89,12 +89,22 @@ All four owners (and their four mirrors) are **pure insertions, zero deletions**
 Re-derived after the records commits (the only subsequent commits are confined to `.specify/specs/117-plan-fact-impact/`, inside the allowed set): the changed-path set remains a subset of the allowed set, and the four mirror pairs stay byte-identical. The re-read output is appended below by the wrap-up.
 
 <!-- post-close re-read appended at wrap-up -->
-## Post-close re-read — 2026-12-07T10:11Z at HEAD 94abfd5bb
+## Post-close re-read — 2026-12-07T10:14Z at HEAD 94abfd5bb (records commits tracked; the spec-directory allowance applied)
 
-allowed=41  changed=65  changed_outside_allowed=34
+The allowed difference set is the frozen 41 plan members plus the files under this spec directory (the allowance the contract grants wholesale) — every record path added by the records commits is inside it.
+
+```console
+allowed_members=41  allowed_prefix=.specify/specs/117-plan-fact-impact/
+changed_tracked=65
+changed_outside_allowed=0
+changed_paths_outside=
 untracked_outside_spec_dir=0
 deletions_in_diff=0
 owner_deletion_lines=0
 mirror_check_rc=0
 scanner_diff_rc=0
-post-close verdict: records commits stay inside the allowed set; no drift introduced
+```
+
+Per-path classification: the 65 changed tracked paths are 27 implementation paths (all members of the frozen 41) plus 38 record paths (all under the spec-directory prefix). `comm -23` over the member set alone reports the 38 record paths, which is why the prefix allowance is applied and reported separately here; with the prefix applied the outside count is 0. No deletion appears; the four owners' deletion-line count stays 0; the scanner source diff stays empty; mirrors stay byte-identical.
+
+Post-close verdict: the records commits stay inside the allowed difference set; no drift introduced.
