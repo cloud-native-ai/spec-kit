@@ -393,6 +393,8 @@ def _status_domain() -> set[str]:
         if not stripped.startswith("|"):
             continue
         cells = [cell.strip().strip("`").strip("*") for cell in stripped.strip("|").split("|")]
+        if cells[:2] == ["From", "To"]:
+            continue  # the projection block's own header row is not a status
         for cell in cells[:2]:
             if re.fullmatch(r"[A-Z][A-Za-z ]*", cell or ""):
                 domain.add(cell)
@@ -407,7 +409,12 @@ def _in_sections(text: str, line: str, headings: tuple[str, ...]) -> bool:
 
 
 def _contract_test_names() -> set[str]:
-    """The guard-test names the two contracts' traceability tables declare."""
+    """The guard-test names the two contracts' traceability tables declare.
+
+    Only backtick-delimited names count: the table header also names the module path
+    (`` `tests/contract/test_closure_hard_gate.py` ``), whose stem would otherwise be read as a
+    test function and make the equality impossible.
+    """
     names: set[str] = set()
     for path in sorted((SPEC / "contracts").glob("*.md")):
         text = _text(path)
@@ -417,7 +424,7 @@ def _contract_test_names() -> set[str]:
         tail = text[start:]
         nxt = re.search(r"(?m)^##\s", tail[3:])
         body = tail[: nxt.start() + 3] if nxt else tail
-        names.update(re.findall(r"test_[a-z0-9_]+", body))
+        names.update(re.findall(r"`(test_[a-z0-9_]+)`", body))
     return names
 
 
@@ -1103,13 +1110,13 @@ def test_in_set_structural_invariants():
             str(ROOT), "runtime-store-layout")["body"]["statement"]
     finally:
         sys.path.pop(0)
-    added_records = [(status, path) for status, path in rows if status.startswith("A")]
     accounting = [
         (status, path) for status, path in rows
         if any(path.startswith(root) for root in DECLARED_ACCOUNTING_ROOTS)
     ]
-    readings.append("stage-accounting entries %d (added %d)"
-                    % (len(accounting), len(added_records)))
+    added_total = sum(1 for status, _path in rows if status.startswith("A"))
+    readings.append("stage-accounting entries %d of %d judged entries (added entries in range %d)"
+                    % (len(accounting), len(rows), added_total))
     deleted = [(status, path) for status, path in accounting if status.startswith("D")]
     assert not deleted, "no existing record may be deleted (C-205); deleted: %r" % (deleted,)
     for status, path in accounting:

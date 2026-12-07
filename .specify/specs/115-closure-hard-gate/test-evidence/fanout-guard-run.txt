@@ -1,0 +1,41 @@
+# test runner: /usr/local/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants -s
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 2 items
+
+tests/contract/test_closure_hard_gate.py judged range 6a8757bea6fc619dc914fc9fcb9267b554b23198..bfeac954bfa0ef2b3288cf6726071f66f2822792 — 140 entry/entries
+declared classes and judged member counts: {'generated-copy': 7, 'stage-accounting': 54, 'status-carrier': 2, 'spec-dir': 72, 'edited-source': 4, 'new-test': 1}
+paths outside the declared fan-out: 0 hit(s) in 0 file(s)
+declared copies 7 / derived copies 7
+declared accounting roots 15 / derived accounting roots 15
+closure reading identity rows are absent — this is the pre-flight reading; the end-binding conjunct is not applied
+.in-set structural invariant readings:
+  mirror shared/workflow/acceptance-hardening.md == .specify/shared/workflow/acceptance-hardening.md: True
+  mirror skills/external/sdd-loop-driver/references/stage-prompts.md == .specify/skills/sdd-loop-driver/references/stage-prompts.md: True
+  mirror skills/internal/implement-feature/SKILL.md == .specify/skills/internal/implement-feature/SKILL.md: True
+  sync-mirrors --check rc=0
+  regen-command-copies --check rc=0
+  driver added lines 2 / removed 0 / stray 0
+  templates/commands/implement.md added 1 (pointer 1) / removed 0
+  skills/internal/implement-feature/SKILL.md added 2 (pointer 1) / removed 0
+  test-class paths: ['tests/contract/test_closure_hard_gate.py']
+  declared guard-test names 16 / module test names 16
+  registry rows changed: ['115']
+  registry row 115 differing columns: ['Status', 'Last Updated']
+  detail status 'Planned' in domain ['Blocked', 'Completed', 'Draft', 'Implemented', 'Planned', 'Ready for Review', 'Sealed']
+  canonical projection block identical: True
+  H2 sections removed: []
+  detail implement-slice changed lines 0 / illegal 0
+  spec-directory entries 72 / undeclared 0
+  implement-slice spec entries 19 / illegal 0
+  tasks.md slice lines changed 20 / rewritten 0
+  stage-accounting entries 54 of 140 judged entries (added entries in range 122)
+declared copies 7 / accounting roots 15 / judged entries 140
+.
+
+============================== 2 passed in 0.91s ===============================

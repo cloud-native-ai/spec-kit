@@ -1,3 +1,16 @@
 WARN  153: green-cross-phase: T006 (line 153, `## Phase 2: Foundational (Blocking Prerequisites)`, order 6) claims contracts/stability-boundary.contract.md#C-206 while the later T017 (line 203, `## Phase 5: User Story 3 - 单一所有者与零判定变更：既有 closure 判定不被改写 (Pr`, order 17) claims #C-203 — the clause order runs backwards against the row order, so T006 cannot leave that contract green at its own phase; move the earlier clause's row up or re-cut the partition
 WARN  203: green-cross-phase: T017 (line 203, `## Phase 5: User Story 3 - 单一所有者与零判定变更：既有 closure 判定不被改写 (Pr`, order 17) claims contracts/stability-boundary.contract.md#C-203 while the later T019 (line 214, `## Phase 6: Polish & Cross-Cutting Concerns`, order 19) claims #C-202 — the clause order runs backwards against the row order, so T017 cannot leave that contract green at its own phase; move the earlier clause's row up or re-cut the partition
 PASS (with warnings): .specify/specs/115-closure-hard-gate/tasks.md — 0 error(s), 2 warning(s)
+
+# -- implement stage re-run (GATE-1) — 2026-12-07T12:37Z --
+CMD=python3 .specify/scripts/python/validate-tasks.py .specify/specs/115-closure-hard-gate/tasks.md
+EXIT=0
+WARN  156: green-cross-phase: T006 claims contracts/stability-boundary.contract.md#C-206 while the later T017 claims #C-203
+WARN  206: green-cross-phase: T017 claims contracts/stability-boundary.contract.md#C-203 while the later T019 claims #C-202
+PASS (with warnings): .specify/specs/115-closure-hard-gate/tasks.md — 0 error(s), 2 warning(s)
+
+Adjudication (unchanged from the tasks stage): both WARNs are the same `green-cross-phase` pair the
+tasks stage adjudicated — the contract ordinals group clauses by topic, not by delivery time, and the
+true green points are kept where the delivery actually happens (C-206 red-leg before any
+implementation; C-203 after the driver paragraph lands). No error, no new warning; the implement
+stage changed only task-row sigils, which the validator does not warn on.

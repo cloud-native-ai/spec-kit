@@ -201,3 +201,79 @@ were first written as estimates. They have been corrected to **measured** values
 mtime of the artifact each row produced (the run transcript, the payload file, or the synced
 mirror/copy), per the framework's "measured, not invented" discipline. The commands, outputs, exit
 codes and counts in those rows are unchanged; only the timestamps were wrong.
+
+### T022 — pre-flight declared fan-out containment + in-set invariants (C-204, C-205) — 2026-12-07T12:41Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_closure_hard_gate.py::test_declared_fanout_containment tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants -s
+DATE=2026-12-07T12:41Z
+============================== 2 passed in 0.91s ===============================
+EXIT=0
+```
+
+Transcript: `test-evidence/fanout-guard-run.txt`. Readings:
+
+```text
+judged range 6a8757bea6fc619dc914fc9fcb9267b554b23198..bfeac954bfa0ef2b3288cf6726071f66f2822792 — 140 entry/entries
+declared classes and judged member counts: {'generated-copy': 7, 'stage-accounting': 54, 'status-carrier': 2, 'spec-dir': 72, 'edited-source': 4, 'new-test': 1}
+paths outside the declared fan-out: 0 hit(s) in 0 file(s)
+declared copies 7 / derived copies 7
+declared accounting roots 15 / derived accounting roots 15
+closure reading identity rows are absent — this is the pre-flight reading; the end-binding conjunct is not applied
+mirror shared/workflow/acceptance-hardening.md == .specify/shared/workflow/acceptance-hardening.md: True
+mirror skills/external/sdd-loop-driver/references/stage-prompts.md == .specify/skills/sdd-loop-driver/references/stage-prompts.md: True
+mirror skills/internal/implement-feature/SKILL.md == .specify/skills/internal/implement-feature/SKILL.md: True
+sync-mirrors --check rc=0
+regen-command-copies --check rc=0
+driver added lines 2 / removed 0 / stray 0
+templates/commands/implement.md added 1 (pointer 1) / removed 0
+skills/internal/implement-feature/SKILL.md added 2 (pointer 1) / removed 0
+test-class paths: ['tests/contract/test_closure_hard_gate.py']
+declared guard-test names 16 / module test names 16
+registry rows changed: ['115']
+registry row 115 differing columns: ['Status', 'Last Updated']
+detail status 'Planned' in domain ['Blocked', 'Completed', 'Draft', 'Implemented', 'Planned', 'Ready for Review', 'Sealed']
+canonical projection block identical: True
+H2 sections removed: []
+detail implement-slice changed lines 0 / illegal 0
+spec-directory entries 72 / undeclared 0
+implement-slice spec entries 19 / illegal 0
+tasks.md slice lines changed 20 / rewritten 0
+stage-accounting entries 54 of 140 judged entries (added entries in range 122)
+declared copies 7 / accounting roots 15 / judged entries 140
+```
+
+**The `end` this reading used**: `bfeac954bfa0ef2b3288cf6726071f66f2822792` (T021's pre-close-out
+record). This is a **pre-flight self-check**, not SC-005's judged range; the authoritative reading is
+the driver U4's over the close-out commit, after it rewrites the `HARD_GATE_END_SHA` row (C-107
+element 6). The end-binding conjunct (N-02) is not applied in this reading because the closure
+reading identity rows do not exist yet.
+
+Three in-passing module corrections landed before this reading, all disclosed:
+
+1. `_contract_test_names` matched the module path's stem (`test_closure_hard_gate.py`) as a test
+   function, making the name-set equality impossible; it now reads backtick-delimited names only.
+2. `_status_domain` admitted the projection block's own `From` / `To` header cells as statuses; the
+   header row is now skipped, so the domain is exactly the seven declared status values.
+3. The stage-accounting reading printed "added 122", which counted every added entry in the range
+   rather than the accounting subset; the label now names both numbers and what they count.
+
+### T023 — full guard module (C-112, C-207, C-208) — 2026-12-07T12:42Z
+
+```text
+CMD=SPECKIT_PYTHON=/usr/local/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_closure_hard_gate.py -s
+DATE=2026-12-07T12:42Z
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================== 16 passed in 1.07s ==============================
+EXIT=0
+```
+
+Transcript: `test-evidence/guard-full-run.txt`. All 16 declared tests pass; `FAILED` / `ERROR` lines: 0.
+
+Green points claimed by this row: C-112 (the waiver-reproduction clause, attested over the whole
+module), C-207 (every judgement in the module is a deterministic program — path comparison, counting,
+SHA-256 and `git diff` name lists), C-208 (the module requires no change to any existing test or
+fixture; the containment and new-test-class invariants prove it over the judged range).
+
+The two range tests read the pre-close-out `end` in this in-stage run; the authoritative full reading
+over the close-out range is the driver U4's.
