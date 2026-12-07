@@ -1,0 +1,120 @@
+# Repair 5 — validator readings (analyze round 3 repair: I-01 / I-10 / I-17 / I-18 + I-19 / I-20)
+
+- Date: 2026-12-07 (UTC)
+- Worktree: `.specify/.tmp/sdd-loop/worktrees/115-closure-hard-gate` · branch `115-closure-hard-gate`
+- Trigger: `test-evidence/analyze3-report.md` — 4 HIGH (I-01, I-10 carried; I-17, I-18 new; all validated-confirm) + I-19 / I-20 (MEDIUM, low-cost).
+- Shape: one coherent redesign of the single design object the four HIGHs share — **硬门测量范围与次序** (what the containment range bounds, and in which order the reading identity is written and verified).
+
+## validate-requirements
+
+CMD=python3 scripts/python/validate-requirements.py .specify/specs/115-closure-hard-gate/requirements.md
+RC=0
+
+```text
+file: .specify/specs/115-closure-hard-gate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 177 lines, 12 definition rows, 4 shared strings
+0 error(s), 0 warning(s)
+```
+
+## validate-tasks
+
+CMD=python3 scripts/python/validate-tasks.py .specify/specs/115-closure-hard-gate/tasks.md
+RC=0
+
+```text
+PASS (with warnings): .specify/specs/115-closure-hard-gate/tasks.md — 0 error(s), 2 warning(s)
+```
+
+Both warnings are the pre-adjudicated `green-cross-phase` rows (C-206→C-203 at T006/T017; C-203→C-202 at T017/T019), unchanged from the tasks stage.
+
+## pre-analyze gates (plan + tasks)
+
+CMD=python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/115-closure-hard-gate --stage plan --repo .
+RC=0 · `pre-analyze-check: stage=plan decision=pass errors=0 advisories=45 waived=0`
+
+CMD=… --stage tasks --repo .
+RC=0 · `pre-analyze-check: stage=tasks decision=pass errors=0 advisories=45 waived=0`
+
+Advisory count moved 40 → 45: the five new entries are the same adjudicated `missing-path` class (the not-yet-created guard module `tests/contract/test_closure_hard_gate.py` and `.specify/state/`), now referenced from the new C-107 element (6), the C-205 new-test bullet and the tasks' post-close-out section. Zero errors.
+
+## clause coverage
+
+CMD=python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/115-closure-hard-gate
+RC=0 · `status: ok` · 0 error(s), 1 warning(s)
+
+```text
+companion (must be non-empty on a green run): claimed clauses 20, scanned files 369, clause universe 2781, FR universe 6
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 6 of 6 FRs cited from citation groups
+  [clause-unparsable] fail (111) — 111 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+```
+
+The single warning is the corpus-wide `clause-unparsable` reading (111 files, baseline behaviour); claimed 20/20 and FR 6/6 unchanged.
+
+## decision tensions
+
+CMD=python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/115-closure-hard-gate
+RC=0 · `status: ok` · `scanned: 164 lines, 0 record(s)`
+
+## structure spot checks
+
+```text
+grep -cE '^\*\*C-[0-9]+' contracts/hard-gate-obligations.contract.md contracts/stability-boundary.contract.md
+hard-gate-obligations.contract.md:12
+stability-boundary.contract.md:8
+```
+
+20 clause definitions (12 + 8), unchanged; `tasks.md` heading structure unchanged (the post-close-out section was added as a `###` under Phase 6, not as a task row).
+
+## `test_in_set_structural_invariants` — dry run (预演)
+
+The guard module does not exist in this tree (pre-implement), so the module cannot be executed. The dry run below executes the **predicates the repaired C-204/C-205 declare**, read-only, against the current tree and the five carriers. 20 checks, 0 FAIL.
+
+```text
+PASS  in-set invariant exists for every declared class (C-204 -> C-205) — classes=6 bullets=6 missing=[]
+PASS  every 被编辑源 member is named by a C-205 invariant — members=4 uncovered=[]
+PASS  new-test class name set equals the contracts' traceability tables (16 names) — tasks=16 contracts=16 diff=[]
+PASS  driver-reference literal invariant holds on the current tree
+PASS  tasks.md slice invariant is decidable (24 unique rows, sigil-strippable) — rows=24
+PASS  no carrier equates CLOSURE_READING_COMMIT with END or with the close-out commit — []
+PASS  requirements: identity is the close-out commit's first parent
+PASS  data-model: identity is the close-out commit's first parent
+PASS  obligations: identity is the close-out commit's first parent
+PASS  tasks: identity is the close-out commit's first parent
+PASS  C-204 states the two-value END row, the judged range and the tail assertion
+PASS  C-107 carries the post-close-out containment reading (element 6)
+PASS  tasks.md declares the non-row post-close-out reading
+PASS  C-205: implement-slice whitelist admits tasks.md with a decidable invariant
+PASS  SC-005: implement-slice whitelist admits tasks.md with a decidable invariant
+PASS  I-11: implement-slice whitelist admits tasks.md with a decidable invariant
+PASS  E-7: implement-slice whitelist admits tasks.md with a decidable invariant
+PASS  T022: implement-slice whitelist admits tasks.md with a decidable invariant
+PASS  SC-005 / SC-003 Source judge <base>..<end> read from verification.md
+PASS  SC-004 and feature-ref use the three-way wording
+
+PREVIEW-SUMMARY: 20 checks, 0 FAIL
+```
+
+Two dry-run findings were repaired in this pass before the final reading: (a) the C-205 bullet for the generated-copies class was titled `派生与副本`, which no class-name mapping could resolve — renamed `生成副本（派生与副本）`; (b) the 被编辑源 bullet named only the driver reference, leaving three of four members unnamed — it now names all four with their per-role invariant.
+
+## Adjudications recorded this repair
+
+1. **The structural constraint that forced the redesign (measured, not assumed).** A reading whose range must contain the `Planned → Implemented` flip cannot be an implement task row: the flip requires `tasks.md` to have zero open rows (owner page § Feature Status condition 1; `shared/workflow/feature-integration.md` § Pre-Status-Flip Gate item 2; engine `completion_conditions.no_open_rows` feeding `R_CLAIMED`), and the flip is the stage's single closing commit. Therefore the containment reading over `base..end` is a **driver U4** obligation (new C-107 element (6)), and the implement stage keeps only a **pre-flight reading** over the pre-close-out value. This is the one place the redesign adds an obligation; no store, registry, ledger, field or engine surface was added.
+2. **I-10 — one ordering, stated everywhere.** Kept the ordering the driver U4 program runs (U4 reads after the close-out, re-runs on the close-out commit's tree where both carriers are `Implemented`, and `claimed_status` `Planned` vs `Implemented` stays an expected difference). The unwritable value was fixed by re-pointing `CLOSURE_READING_COMMIT` to `git rev-parse HEAD` **at the reading** — the measured tree's commit, i.e. the close-out commit's **first parent** — so the identity rows still ship with the payload, the value exists when written, and U4 can verify it mechanically (`git rev-parse <close-out>^`). The other ordering's expressions ("与 `HARD_GATE_END_SHA` 同一提交" / "等于被校验的收尾提交") were deleted from requirements, both contracts, data-model and tasks.
+3. **I-17 — the range now bounds the subject it names.** `HARD_GATE_END_SHA` is one row written twice: the implement stage writes the last content commit (pre-flight), the driver U4 rewrites it to the close-out commit before the authoritative reading. The judged range therefore contains the carrier flip, the payload, the identity rows and both in-stage guard transcripts. The END record commit and the U4 reading's own transcript fall outside by construction; the tail `end..HEAD` at reading time is asserted against the same class table, so nothing lands unjudged.
+4. **I-18 — `tasks.md` is an allowed slice member with a decidable invariant.** The slice whitelist now admits `tasks.md` in all four carriers (C-205 / SC-005 / I-11 / E-7) with the invariant that each changed line must equal its base line once the task-row sigil and a `[~]` row's trailing `<!-- deferred: <reason> -->` comment are stripped — no added or removed task row, no rewrite of descriptions, clause citations, phase structure, DoD / Completion Gate items or `## ` headings.
+5. **I-01 — the new-test class now carries an in-set invariant**, and the driver-reference member of 被编辑源 gained one as well: the class is exactly one module whose test-name set equals the two contracts' traceability tables name-by-name (measured 16 = 16), with no edit to any existing test or fixture.
+6. **I-19 / I-20** — SC-005 and SC-003 Source now measure `<base>..<end>` with both rows read from `verification.md` and a loud failure when either is missing; SC-004 and `feature-ref.md:49` use the US3 AS-1 three-way wording.
+
+## Read-only / write proof
+
+- Artifact writes in this repair: requirements.md, contracts ×2, data-model.md, tasks.md, quickstart.md, feature-ref.md, this evidence file.
+- No engine, sentinel, test, fixture or framework-source file was touched; no push.
