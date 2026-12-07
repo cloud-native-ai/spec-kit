@@ -6,10 +6,10 @@ feature: "108-team-view-degradation"
 tags: ["run-determination", "r20261126t071500z-108a"]
 title: "run-determination skill:implement-feature r20261126T071500Z-108a"
 created: "2026-11-26T12:55:19Z"
-summary: "skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=regressed artifact=ok satisfaction=not_evaluated"
+summary: "skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=regressed artifact=ok satisfaction=accepted"
 ---
 
-skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=regressed artifact=ok satisfaction=not_evaluated
+skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=regressed artifact=ok satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=r
   "feature": "108-team-view-degradation",
   "feature_id": "108",
   "determined_at": "2026-11-26T12:55:19Z",
-  "settled_at": null,
+  "settled_at": "2026-12-07T10:08:38Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -91,9 +91,9 @@ skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=r
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "false",
         "source": "none"
@@ -166,18 +166,6 @@ skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=r
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -187,11 +175,6 @@ skill:implement-feature run=r20261126T071500Z-108a token=not_evaluated elapsed=r
     "out_of_scope": [
       {
         "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
