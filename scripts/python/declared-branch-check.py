@@ -139,7 +139,7 @@ def _git(repo, *args):
 
 def _script_repo_root():
     root = Path(__file__).resolve().parents[2]
-    # Guard: through the `.specify/scripts/python/` mirror, parents[2] is `.specify`; a
+    # Guard: through the `scripts/python/` mirror, parents[2] is `.specify`; a
     # directory named `.specify` is never a repository root.
     if root.name == ".specify":
         root = root.parent

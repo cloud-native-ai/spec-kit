@@ -52,7 +52,7 @@ Optional frontmatter (on demand):
 ## Feedback Section
 
 The `## Feedback` section is the final workflow section (mandatory). In Spec Kit project
-mode, copy the **skill reference form** from `.specify/shared/workflow/feedback-step.md`
+mode, copy the **skill reference form** from `shared/workflow/feedback-step.md`
 § *Embedded reference forms* **when those shared docs are present** (it begins with the
 runtime-mode gate), substituting only `skill:<name>`. That form is a pointer plus the unit
 id, so the section MUST NOT restate the owner's reflection rules, submission-prompt

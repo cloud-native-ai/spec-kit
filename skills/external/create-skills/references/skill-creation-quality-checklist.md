@@ -14,7 +14,7 @@ Use this checklist to validate a newly created Skill before reporting completion
 ## Self-Improvement
 
 - [ ] The generated Skill contains `## Self-Improvement Contract` exactly once, immediately before `## Feedback`.
-- [ ] The contract identifies the canonical Skill directory, own-run observation sources, `improve-skills` as the mutation route, the validation/pressure-test route, the later comparison signal and the escalation boundary, by referencing the framework owner (`.specify/shared/workflow/self-improvement-workflow.md` when present) rather than copying it.
+- [ ] The contract identifies the canonical Skill directory, own-run observation sources, `improve-skills` as the mutation route, the validation/pressure-test route, the later comparison signal and the escalation boundary, by referencing the framework owner (`shared/workflow/self-improvement-workflow.md` when present) rather than copying it.
 - [ ] It does not authorize same-run self-editing, permission expansion, or an outcome claim before comparison.
 
 ## Structure & Sizing
@@ -45,7 +45,7 @@ Use this checklist to validate a newly created Skill before reporting completion
 - [ ] Steps are executable (not just context/background)
 - [ ] Resource paths are consistent and point to existing files
 
-## Token Efficiency (discipline owner: `.specify/shared/guidelines/token-efficiency.md`, when present)
+## Token Efficiency (discipline owner: `shared/guidelines/token-efficiency.md`, when present)
 
 - [ ] Deterministic steps go to programs (token-efficiency program-first): every fixed-rule text/data judgment in the workflow (pattern match, structural validation, counting, dedup, diff) is delegated to a script/engine step, not the LLM
 - [ ] Data access is summary-level (token-efficiency summary-first): no step instructs injecting a machine-managed data file whole into LLM context; digests/projections/excerpts are used, with escalation per the discipline doc
