@@ -16,6 +16,8 @@ import json
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 LATERAL_MIN_SHIFT = 40.0
 
 
@@ -69,14 +71,18 @@ def main():
             p = cells[p].get("parent")
         return (x, y, w, h)
 
-    # 分区：最外层 dashed+swimlane 的顶点，按 y 排序
     zones = []
     for cid, c in cells.items():
         st = parse_style(c.get("style"))
-        if st.get("swimlane") and st.get("dashed") == "1":
-            b = absbox(cid)
-            if b and b[2] > 500:      # 只取整幅宽的分区带
-                zones.append((b[1], cid, b))
+        role = architecture_role(st)
+        if role is not None:
+            if role != 'zone' or c.get('vertex') != '1':
+                continue
+        elif not (st.get('swimlane') and st.get('dashed') == '1'):
+            continue
+        b = absbox(cid)
+        if b and (role == 'zone' or b[2] > 500):
+            zones.append((b[1], cid, b))
     zones.sort()
     bands = [(cid, b) for _, cid, b in zones]
 

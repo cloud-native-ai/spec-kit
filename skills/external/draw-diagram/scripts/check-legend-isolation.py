@@ -12,7 +12,7 @@
   R5 co-locate  说明层不得与业务图元同处一个父容器（须独立成区或图外）
   R6 layer-size 说明层字号须小于业务图元标签字号
 
-说明层识别：value 含「图例/legend/约束/注/待确认/说明」，或显式 --legend-id 指定。
+说明项优先按 architectureRole=annotation 识别；无角色时用 --legend-id 或图例/legend/约束标记词。
 
 退出码：0 通过 · 1 存在混淆 · 2 参数/IO 错误
 """
@@ -21,6 +21,8 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+
+from architecture_roles import architecture_role
 
 # 只认明确的说明层标记词（词头），避免把业务框里的'注：/待确认'误判为说明层
 LEGEND_HINTS = ('图例', 'legend', 'Legend', '约束')
@@ -107,10 +109,16 @@ class Model:
 
 def is_zone(m, cid):
     st = m.style_of.get(cid, {})
+    role = architecture_role(st)
+    if role is not None:
+        return role == 'zone'
     return bool(st.get('swimlane')) and st.get('dashed') == '1' and str(st.get('strokeWidth')) == '2'
 
 
 def is_legend(m, cid, explicit):
+    role = architecture_role(m.style_of.get(cid))
+    if role is not None:
+        return role == 'annotation'
     if cid in explicit:
         return True
     if is_zone(m, cid):

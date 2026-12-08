@@ -9,6 +9,7 @@ diagram_class: topology | uml-component | uml-deployment | uml-sequence | uml-cl
                | flowchart | state | er | gantt | wbs | mindmap | dataviz | wireframe | freeform
 elements:            # 节点/组件/步骤
   - { id, label, kind: node|service|data|actor|step, zone? }
+component_notes: {}  # 可选；业务 ID → 带出处的说明。不拼回 label，交付时按 ID 生成配套正文。
 relations:           # 有向边
   - { from, to, kind: depends|flows|calls|contains, label?, }
 zones:               # 分区/分组/泳道
@@ -29,7 +30,8 @@ auto_layout_intent:   # auto-layout 引擎降级意图（无法兑现精确 x/y 
 style_intent:    monochrome | hand-drawn | theme-color | brand
 encoding_plan:   # 颜色/线型/形状承载业务含义时必填；色板与 ≤5 色约束见 references/legend-mechanism.md
   colors: [{ id, palette: red|blue|green|orange|purple, meaning, targets: [id] }]
-  lines:  [{ id, style: solid|dashed|dotted, meaning, targets: [id] }]
+  # 自定义架构记号必须声明 stroke_axis（全图统一或一个有据的分类维度；含边框与关系；见 legend-mechanism）。
+  lines:  [{ id, style: solid|dashed, meaning, targets: [id] }]  # 标准记号按其规范
   shapes: [{ id, shape, meaning, targets: [id] }]
 legend_plan:     # 有 encoding_plan 时 required=true；每个 encoding id 恰好一个 entries 项
   required: true | false
@@ -85,7 +87,7 @@ uncertain?:[...], style?:{...}
 ## 构建纪律
 
 1. **带出处摘要先行**：富上下文（文档/代码/目标图）先产出摘要（组件、关系、分区、核心流程，逐条标出处），LDM 只从摘要 + 用户意图构建
-2. **不臆造**：摘要没有的元素/关系不得进入 LDM；目标图看不清的结构标 `uncertain` 并在委派时声明
+2. **不臆造**：摘要没有的元素/关系不得进入 LDM；目标图看不清的结构标 `uncertain` 并在委派时声明。架构图先冻结图内 `label`（实体名称／动作），再按稳定 ID 将原文、角色、实现、版本及型号映射到配套说明；校验标签与说明合起来保留原意。复杂目录树归独立文件视图，不进架构图。例见 [交付契约 D3](./delivery-contract.md)。
 3. **语义保真与布局权限分离**：`fidelity_intent=reproduction` 不因版面优化改变；独立 `layout_policy` 的授权、缺省与验收以本文件「布局授权」为准
 4. **产物意图显式**：用户没说的 artifact_intent 按 tie-break 默认并在回报中声明假设
 5. **强弱计划必做**：含多层结构的图（zones 非空或元素 >15）必须填 `weight_plan`——委派前把每个 zone/子容器/叶元素/边族分配到 T1–T4；**前门只决定「什么该更显眼」，引擎技能决定「怎么画粗」**（各引擎「强弱实现」小节）
@@ -176,7 +178,7 @@ relations:
 | 2 | **最外层框架填满画布**：顶层分区盒铺满整张图（边缘对齐画布、分区之间无大块空白），分区边界对齐成整齐的行/列 | `canvas`、顶层 `zones[].box`、`layout_policy` | 顶层 zone 盒并集覆盖 ≥ 画布的 95%（留边距）；相邻顶层 zone 的边共线 |
 | 3 | **内部元素上网格**：同一分区内元素按同一列宽/行高与等距间隙排布，大小相近（只有语义权重或标签长度需要时才允许差异），对齐方式一致 | `zones[].layout: grid/columns/stack`、`elements[].box`、`auto_layout_intent` | 同一分区内元素宽高极差 ≤ 20%（最长标签除外）；中心线或边缘落在同一网格线 |
 | 4 | **颜色是一个信息维度**：每种颜色只代表一种含义（语义类别或路径），全图语义颜色 **≤ 5**，从基础 RGB 色板 red/blue/green/orange/purple 取值；超过即拆图或合并类别，不得用相近色制造新维度 | `encoding_plan.colors`、`legend_plan.entries` | 语义色可数且 ≤ 5；每个语义色在图例中有且只有一个含义；无含义来源时不臆造 |
-| 5 | **虚实与图标只做大类区分**：虚线/实线与图标风格各自只能表达一个粗粒度类别（如「逻辑边界 vs 部署边界」「外部 vs 自建」），不得用来表达精确含义（数值、顺序、版本），也不得一个通道承载两种类别 | `weight_plan.tiers`（虚实实现）、`elements[].kind`（图标实现） | 每种线型/图标族在图例中只对应一个类别标签；同一图内不出现「虚线既表示可选又表示外部」 |
+| 5 | **虚实与图标只做大类区分**：虚线/实线与图标风格各自只能表达一个粗粒度类别（如「逻辑边界 vs 部署边界」「外部 vs 自建」），不得用来表达精确含义（数值、顺序、版本），也不得一个通道承载两种类别 | `encoding_plan.stroke_axis` / `lines`（自定义架构图框与边共用）、`elements[].kind`（图标实现） | 每种线型/图标族在图例中只对应一个类别标签；同一图内不出现「虚线既表示可选又表示外部」 |
 | 6 | **语义定位置，几何只是兑现**：结构关系先决定"谁挨着谁、谁在里谁在外"，再算坐标。三条结构性指导见下节 § 结构布局指导 | `relations[].kind`、`zones[].parent`、`elements[].layer(interface/impl)` | 每条 relation 能回答"为什么这两个元素相邻"；对外接口元素位于容器边界层，内部实现元素在其内侧 |
 
 ## 结构布局指导（语义阶段必须产出，不只"画什么"还要"怎么摆"）

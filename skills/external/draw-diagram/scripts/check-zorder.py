@@ -18,12 +18,14 @@ import json
 import sys
 import xml.etree.ElementTree as ET
 
-PART_HINT = ("swimlane", "strokeWidth=2")
-CONTAINER_HINT = ("swimlane", "container=1")
+from architecture_roles import architecture_role
 
 
 def kind_of(style):
     """粗分类：edge / part / box / leaf。"""
+    role = architecture_role(style)
+    if role is not None:
+        return {'zone':'part', 'container':'box', 'node':'leaf', 'annotation':'leaf'}[role]
     s = style or ""
     if "swimlane" in s or "container=1" in s:
         # 分区框：虚线 + 粗边框；普通容器：有标题栏
@@ -64,9 +66,9 @@ def load_mxjson(path):
     for cid in lst:
         cell = m.get(cid) or {}
         label = str(cell.get("value") or "").strip()
-        if cell.get("edge") == "1":
+        if cell.get("edge") in ("1", 1, True):
             seq.append((cid, "edge", label))
-        elif cell.get("vertex") == "1":
+        elif cell.get("vertex") in ("1", 1, True):
             seq.append((cid, kind_of(cell.get("style")), label))
     return seq
 

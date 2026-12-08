@@ -23,7 +23,8 @@
 6. **限制显式**：无法验证或不可消除的项写入 `unresolved`；引擎条目「已知限制与返修判据」小节给出的限制必须被逐条回应（修复 / 保留并说明 / 标 N/A）。
 7. **构图检查**：顶层分区填满画布、同分区元素上网格且尺寸相近、颜色 ≤ 5 种且一色一义、虚线/图标只表达一个大类（owner：semantic-model.md § 构图与样式五则）；复刻类按源图保留，偏离须声明——不满足计 visual partial。
 8. **布局先于连线**：复杂架构图的 `layout_blueprint` 存在且区域顺序/槽位覆盖完整；连线几何在区域与成员布局之后生成。用 `scripts/check-visual-encoding.py check` 校验，失败不得进入视觉 pass。
-9. **图例覆盖**：`encoding_plan` 中每个颜色/线型/形状编码在 `legend_plan` 恰好一项；语义色 ≤5 且取固定 RGB 色板。原生图例或同 figure 的 `legend.svg` 必须在真实渲染中可见且未裁切；缺图例、图例与图不一致均计 visual partial。
+9. **架构图三项复核（发布前）**：① 按 [探针交接](layout-probe.md) 在最终原生源定位对应父级、关键通道与流向，并在最终渲染上检查独立编排的对齐、字号和空隙；数量对上不证明沿用了布局，换色也不等于重排。② 按 [D3 图文分工](delivery-contract.md) 逐 ID 比对短标签和独立说明，不得嵌入复杂文件树；drawio 另运行 `check-preset.py <source> --architecture-labels --report <report>`，未人工对账说明不得标为完整通过。③ 自定义架构图先冻结虚实字典，再按 [框线与连线回读](legend-mechanism.md#架构图虚实的源文件验收) 检查真实边框、连线、图例；对支持的 drawio，执行 `check-visual-encoding.py check --semantics <SDS> --drawio <source> --output <新报告>`，退出 0 且 `stroke_readback=verified` 才算通过。不能核验的维度标未验证；映射矛盾、详情丢失、目录树混入或将初稿直接当终稿均须返修，不能用其他检查抵销。
+10. **图例覆盖**：`encoding_plan` 中每个颜色/线型/形状编码在 `legend_plan` 恰好一项；语义色 ≤5 且取固定 RGB 色板。原生图例或同 figure 的 `legend.svg` 必须在真实渲染中可见且未裁切；缺图例、图例与图不一致均计 visual partial。
 
 复用各引擎已有脚本作为回读/几何检查入口（如 drawio 的 `architecture.py validate`、echarts 的 `verify-deliverable.mjs`/`check-layout.mjs`、mermaid/plantuml 的 `measure-svg-layout.py`、d3js 的 `sds-realization.md` 校验三关）；脚本不具备的能力用该引擎条目声明的只读回读方式补足，不另建跨引擎框架。
 

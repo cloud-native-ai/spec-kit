@@ -16,6 +16,8 @@ import statistics
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 
 def rel_geo(cell):
     g = cell.find('mxGeometry')
@@ -67,11 +69,17 @@ class Model:
 
     def is_zone(self, cid):
         st = self.style.get(cid, {})
+        role = architecture_role(st)
+        if role is not None:
+            return role == 'zone'
         return bool(st.get('swimlane')) and st.get('dashed') == '1' \
             and str(st.get('strokeWidth')) == '2'
 
     def is_container(self, cid):
         st = self.style.get(cid, {})
+        role = architecture_role(st)
+        if role is not None:
+            return role == 'container'
         return bool(st.get('swimlane')) and not self.is_zone(cid)
 
     def rel(self, cid):

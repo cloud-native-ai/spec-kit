@@ -33,7 +33,7 @@
 |---|---|---|
 | `line.width` | **1pt** | 默认线宽；强调用 2pt |
 | `line.width.max` | **2pt** | 线宽上限，禁止更粗 |
-| `line.style` | solid | 实线默认；异步/授权用 dashed |
+| `line.style` | solid | 自定义架构图的边框与连线默认同为实线；只按全图共享的 `stroke_axis` 改虚实。异步、授权、技术分区、图例便签均不自动触发虚线；标准 UML 原生记号不受本预设覆盖 |
 | `line.dash` | `6 4` | 虚线段长 |
 | `line.arrow` | block | 默认箭头形状 |
 | `line.labelFill` | **none** | 边标签背景：**无填充**，不得用不透明白底 |
@@ -99,7 +99,7 @@ style_preset:
 
 | 关系 | 说明 |
 |---|---|
-| 与 `visual-layering.md` | 预设给线宽默认 1pt；visual-layering 给"四档"选择范围。预设是默认，visual-layering 是可选集合 |
+| 与 `visual-layering.md` | 自定义架构图全图只用一个虚实判别维度，也可全实线。宽度只强调；独立的颜色、线宽均不能抵消框/边虚实与图例不符 |
 | 与 `routing-space.md` | 预设给 `gap.zone` 基本值；routing-space 按横移需求在其上加宽 |
 | 与 `grid-and-size.md` | 预设给叶子默认尺寸；grid-and-size 管同层等宽/等高与槽位 |
 | 优先级 | 预设默认 < 本图 `overrides` < 阶段 2 的局部风格决策 |

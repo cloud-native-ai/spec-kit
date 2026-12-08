@@ -36,10 +36,8 @@ classification: external
 
 ## Goal
 
-- 单一入口；引擎差异由路由矩阵吸收
-- 六引擎各强调**独特能力**（独占图种、产物形态）
-- 两阶段：语义阶段先出 **PlantUML 布局探针**，风格阶段继承其布局再改造
-- 产物对照 LDM 验收；现有图先经 Reading Model 校验再建模
+- 六引擎统一路由；现有图先读，成图对照 LDM。
+- PlantUML 初稿只提供语义、相对布局与走线依据，不作终稿视觉模板。
 
 ## Existing Diagram Reading（现有图读取）
 
@@ -89,15 +87,15 @@ classification: external
 
 ### Step 2:（可选）选型与路由
 
-1. **比较/探索模式先行**：用户要求多引擎比较 → 按 [routing-matrix.md](./references/routing-matrix.md) §5 固定执行序。
+1. **比较/探索模式先行**：独占登记不排斥比较；多引擎比较按 [routing-matrix.md](./references/routing-matrix.md) §5 执行。
 2. **单引擎**：按同文件 §0.3 固定执行序；§1 命中即定引擎。
 3. 仍歧义 → 一轮 `AskUserQuestion`（≤4 问）附推荐项；不得静默猜。
 4. **Preflight**：引擎入口文档必须存在；缺失即响亮失败。共享渲染后端 preflight 见 [self-deploy-render-service.md](./references/self-deploy-render-service.md)（仅内部地址，禁公网渲染）。
 
 ### Step 3: 阶段 1 · 语义（带确认门）
 
-1. 按 [semantic-model.md § 构建纪律](./references/semantic-model.md) 建 LDM：**只从摘要与素材构建，不臆造元素**。
-2. 多层结构填 `weight_plan`；复杂图先填 [`layout_blueprint`](./references/layout-blueprint.md)；颜色承载含义时填 `encoding_plan`+`legend_plan`（[legend-mechanism](./references/legend-mechanism.md)）。
+1. 依 [构建纪律](./references/semantic-model.md) 从素材建 LDM。架构图：框只命名、边标动作；说明按 ID 外置；复杂文件树不入图。
+2. 多层填 `weight_plan`，复杂图填 [`layout_blueprint`](./references/layout-blueprint.md)。颜色及框线/连线的虚实按[同一图例](./references/legend-mechanism.md)冻结。
 3. 每轮产出可检查的语义清单（元素/关系/分组+来源），**间隙把语义问题合并成一次提问**；不为美观改语义。
    **阶段末跑布局探针**（骨架 .puml→渲染→抽 probe，见 [layout-probe](./references/layout-probe.md)）。
 4. **阶段末确认门**：汇总未决语义问题向用户确认，全部解决后写 `semantic-freeze.json` 才进阶段 2（two-phase-loop §3）。
@@ -105,14 +103,14 @@ classification: external
 ### Step 4: 阶段 2 · 风格（自治）
 
 1. 分派引擎：读 `references/types/<engine>/<engine>.md`，以 **SDS+[交付契约](./references/delivery-contract.md)+[质量门](./references/quality-gate.md)** 分派；只加载该引擎层。
-2. 只做风格（布局/对齐/留白/配色/字体/连线），**严格服从阶段 1 语义与探针结构**，不确认，按 preset 自优化。
-3. `layout_policy`：`preserve`（缺省，循原图）/ `optimize`（须阶段 1 授权）；复刻 `reproduction` 不得以布局优化改语义。
+2. 按目标引擎重排网格、字号、配色、箭头与留白。继承已确认的结构和路由意图，不描摹初稿；按 preset 自主迭代。
+3. `layout_policy`：`preserve`（默认保留原图）/ `optimize`（仅用户明示授权）；复刻不得改语义。
 4. **视觉契约**：样式/层序/说明层隔离/同层对齐/走线空间（demand 须实测）/线线不重叠——见 [Document Map](#document-map)。
 5. 交付三元组 = 原生源 + 导出图 + manifest；`check-manifest.py` 见质量门。
 
 ### Step 5: 验收与回报 + 宿主交接
 
-1. 按 [quality-gate.md](./references/quality-gate.md) 四轴独立验收；语义轴应零变化；对照交付契约 D6 自检。
+1. 按 [./references/quality-gate.md](./references/quality-gate.md) 四轴、架构三项和 D6 验收；不以数量通过代替实物回读。
 2. 回报：产物路径、选定引擎层 + 路由理由、LDM 摘要、运行时条件；manifest 未过不得声称交付完成。
 3. **宿主交接**：产物交 `dingtalk-workspace`/`yuque-workspace` 写原生可编辑卡片（网页更新由 profiles-browsers）；本技能不操作宿主，验收归宿主技能。
 

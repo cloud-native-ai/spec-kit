@@ -19,6 +19,8 @@ import json
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 # 间距档位（像素下限），与 references/routing-space.md §2 一致
 TIERS = {
     # zone_gutter / col_gutter 是「基本布局间隙」——与有没有连线无关（routing-space.md §2）
@@ -84,17 +86,23 @@ class Model:
         return (x, y, g[2], g[3]) if g else None
 
     def vertices(self):
-        return [cid for cid, c in self.cells.items() if c.get('vertex') == '1']
+        return [cid for cid, c in self.cells.items() if c.get('vertex') in ('1', 1, True)]
 
     def parent_of(self, cid):
         return self.cells[cid].get('parent')
 
     def is_zone(self, cid):
         st = self.cells[cid].get('style') or ''
+        role = architecture_role(st)
+        if role is not None:
+            return role == 'zone'
         return 'swimlane' in st and 'dashed=1' in st and 'strokeWidth=2' in st
 
     def is_container(self, cid):
         st = self.cells[cid].get('style') or ''
+        role = architecture_role(st)
+        if role is not None:
+            return role == 'container'
         return 'swimlane' in st and not self.is_zone(cid)
 
 

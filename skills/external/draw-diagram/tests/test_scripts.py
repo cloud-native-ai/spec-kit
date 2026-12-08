@@ -264,6 +264,23 @@ def run_handoff(tmp_path: Path, semantics: dict, *extra: str) -> tuple[int, str]
 
 
 class HandoffPositive(unittest.TestCase):
+    def test_short_name_notes_and_route_survive_engine_handoff(self):
+        import tempfile
+        data = json.loads(json.dumps(SEMANTICS))
+        data['elements'][0]['label'] = 'vmoc-lite'
+        eid = data['elements'][0]['id']
+        data['component_notes'] = {eid: '实现：物理机 + 软件 vMOC；版本：v52 / v62 / v72；机型：F72M1S2。'}
+        data['layout_guidance'] = {'interface_elements': [eid]}
+        with tempfile.TemporaryDirectory() as raw:
+            d = Path(raw)
+            rc, msg = run_handoff(d, data)
+            self.assertEqual(rc, 0, msg)
+            for path in (d / 'out').glob('sds-*.json'):
+                sds = json.loads(path.read_text())
+                self.assertEqual(sds['elements'][0]['label'], 'vmoc-lite')
+                self.assertEqual(sds['component_notes'], data['component_notes'])
+                self.assertEqual(sds['layout_guidance'], data['layout_guidance'])
+
     def test_cold_start_strips_geometry_and_writes_per_engine_sds(self):
         import tempfile
 
@@ -292,6 +309,13 @@ class HandoffPositive(unittest.TestCase):
 
 
 class HandoffNegatives(unittest.TestCase):
+    def test_orphan_explanation_is_refused(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as raw:
+            rc, msg = run_handoff(Path(raw), dict(SEMANTICS, component_notes={'absent': '无对应实体'}))
+            self.assertEqual(rc, 1, msg)
+            self.assertIn('unknown ID', msg)
+
     def test_unknown_relation_endpoint_is_refused(self):
         import tempfile
 
@@ -341,6 +365,39 @@ class HandoffNegatives(unittest.TestCase):
             self.assertEqual(second, 1, output)
             self.assertIn("refusing to overwrite", output)
 
+
+class ArchitectureTextTests(unittest.TestCase):
+    def audit(self, *labels, architecture=True):
+        import tempfile
+        import xml.etree.ElementTree as ET
+        with tempfile.TemporaryDirectory() as raw:
+            d = Path(raw)
+            graph = ET.fromstring(DRAWIO_XML)
+            for (cid, label) in labels:
+                graph.find(f".//mxCell[@id='{cid}']").set('value', label)
+            path, report = d / 'diagram.drawio', d / 'report.json'
+            ET.ElementTree(graph).write(path, encoding='utf-8')
+            cmd = [sys.executable, str(SCRIPTS_TEXT), str(path), '--report', str(report)]
+            if architecture:
+                cmd.append('--architecture-labels')
+            run = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertTrue(report.exists(), run.stderr)
+            return run.returncode, [e['cell'] for e in json.loads(report.read_text())['errors']
+                                    if e['rule'] == 'D3-architecture-text']
+
+    def test_overloaded_label_and_tree_fail(self):
+        rc, hits = self.audit(('a', 'vmoc-lite（物理机 + 软件 vMOC）· v52 / v62 / v72 · F72M1S2'),
+                              ('b', 'src/<br/>├── runtime/<br/>│   └── guest.py'))
+        self.assertEqual((rc, hits), (1, ['a', 'b']))
+
+    def test_name_path_and_action_are_not_prose(self):
+        self.assertEqual(self.audit(('a', 'vmoc-lite'), ('b', '/dev/nvme0n1'), ('r1', '挂载')), (0, []))
+
+    def test_dedicated_file_view_not_subject_to_architecture_rule(self):
+        self.assertEqual(self.audit(('a', 'src/<br/>└── lib/'), architecture=False), (0, []))
+
+
+SCRIPTS_TEXT = SKILL_ROOT / 'scripts' / 'check-preset.py'
 
 if __name__ == "__main__":
     unittest.main()

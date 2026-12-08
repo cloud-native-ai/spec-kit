@@ -17,6 +17,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 
 # ---------- 几何 ----------
 def rel_geo(cell):
@@ -69,6 +71,9 @@ class Model:
 
     def is_part(self, cid):
         st = self.cells[cid].get('style') or ''
+        role = architecture_role(st)
+        if role is not None:
+            return role == 'zone'
         return 'swimlane' in st and 'dashed=1' in st and 'strokeWidth=2' in st
 
 

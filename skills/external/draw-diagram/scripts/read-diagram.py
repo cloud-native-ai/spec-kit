@@ -16,6 +16,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 ENGINES = ("drawio", "mermaid", "plantuml", "excalidraw", "echarts", "d3js")
 VISUAL_FORMATS = {"png", "jpg", "jpeg", "webp", "gif", "bmp", "pdf", "svg"}
 SKILL_HOME = Path(__file__).resolve().parent.parent
@@ -151,6 +153,8 @@ def read_drawio(source):
                 result["y"] += number(geometry.get("y"))
             parent = by_id[parent].get("parent")
         return result
+    parent_vertices = {c.get('parent') for c in cells if c.get('vertex') == '1' and
+                       (c.find('mxGeometry') is None or c.find('mxGeometry').get('relative') != '1')}
     for cid, cell in by_id.items():
         if cid in structural:
             continue
@@ -173,12 +177,20 @@ def read_drawio(source):
         style = style_dict(cell.get("style"))
         box = absolute_box(cid)
         record = {**common, "kind": "node", "bounds": box, "style": style}
-        is_group = "group" in style.get("tokens", []) or style.get("container") == "1" or style.get("dashed") == "1" or "swimlane" in style.get("tokens", [])
-        if is_group:
-            record["kind"] = "group" if "group" in style.get("tokens", []) else "zone"
+        role = architecture_role(cell.get('style'))
+        tokens = style.get('tokens', [])
+        if role is not None:
+            record['kind'] = 'group' if role == 'container' else role
+        elif 'group' in tokens:
+            record['kind'] = 'group'
+        elif 'swimlane' in tokens or style.get('shape') == 'swimlane' or style.get('container') == '1':
+            record['kind'] = 'zone'
+        elif cid in parent_vertices:
+            record['kind'] = 'group'
+        if record['kind'] in ('group', 'zone'):
             reading["groups"].append(record)
         else:
-            if box is not None and box["w"] == 0 and box["h"] == 0:
+            if role is None and box is not None and box["w"] == 0 and box["h"] == 0:
                 record["kind"] = "marker"
             reading["elements"].append(record)
     reading["coverage"]["native_cells"] = len(by_id) - len(structural)

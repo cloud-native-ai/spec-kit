@@ -13,6 +13,7 @@
 退出码：0 通过 · 1 存在越界 · 2 参数/IO 错误
 """
 import argparse
+from html import unescape
 import json
 import re
 import sys
@@ -246,6 +247,28 @@ def check(model, preset):
     return errs, warns, stats
 
 
+def architecture_label_issues(model):
+    """High-confidence D3 violations only. This does not assess natural language or the companion notes."""
+    issues = []
+    folders = {cid for cid in model.vertices() if model.style[cid].get('shape') == 'folder'}
+    for cid in model.vertices() + model.edges():
+        raw = re.sub(r'<(?:br\b[^>]*|/div|/p)>', '\n', model.label[cid], flags=re.I)
+        text = unescape(re.sub(r'<[^>]+>', '', raw)).strip()
+        reason = None
+        # Check even annotations: a directory listing inside the picture is not an appendix.
+        if (re.search(r'(?:^|\n)[\s│|]*(?:[├└╰][─━-]+|[|`]--)', text)
+                or (cid in folders and model.parent(cid) in folders
+                    and any(model.parent(k) == cid for k in model.vertices()))):
+            reason = '复杂文件树应放入独立文件视图；主图只保留有架构含义的实体。'
+        elif model.style[cid].get('architectureRole') != 'annotation' and (
+                re.search(r'\bv\d+(?:\.\d+)*\s*[/、,，]\s*v\d+\b', text, re.I)
+                or re.search(r'(?:同左|同上)(?:[：:，（(]|$)', text)):
+            reason = '使用独立可辨认的名称或动作，版本清单与实现说明按稳定 ID 移到说明区。'
+        if reason:
+            issues.append({'rule': 'D3-architecture-text', 'cell': cid, 'label': text[:96], 'why': reason})
+    return issues
+
+
 def main():
     ap = argparse.ArgumentParser(
         description='校验产物是否套用默认样式预设（style-preset.md）',
@@ -253,6 +276,7 @@ def main():
     ap.add_argument('source', help='.drawio 或 mxjson 文件路径')
     ap.add_argument('--format', choices=['drawio', 'mxjson'], default='drawio')
     ap.add_argument('--preset', default='', help='覆盖预设的 YAML/键值文件')
+    ap.add_argument('--architecture-labels', action='store_true', help='架构图 D3：检查显式目录树、版本清单和位置指代')
     ap.add_argument('--report', required=True, help='输出 JSON 报告路径')
     args = ap.parse_args()
 
@@ -264,6 +288,10 @@ def main():
         return 2
 
     errs, warns, stats = check(model, preset)
+    if args.architecture_labels:
+        text_issues = architecture_label_issues(model)
+        stats['architecture_label_issues'] = len(text_issues)
+        errs.extend(text_issues)
     report = {'source': args.source, 'format': args.format,
               'verdict': 'pass' if not errs else 'off-preset',
               'preset': {k: v for k, v in preset.items()},

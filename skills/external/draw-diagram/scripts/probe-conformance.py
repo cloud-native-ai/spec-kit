@@ -15,6 +15,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 
 def main():
     ap = argparse.ArgumentParser(description="探针 vs .drawio 结构对账")
@@ -40,14 +42,14 @@ def main():
     for k, v in cells.items():
         if v.get("vertex") == "1":
             kids.setdefault(v.get("parent"), []).append(k)
-    containers = [k for k in verts if kids.get(k)]
-    leaves = [k for k in verts if not kids.get(k)]
-
-    # 顶层分区（swimlane + dashed）
-    zones = []
+    containers, leaves, zones = [], [], []
     for k in verts:
-        st = cells[k].get("style") or ""
-        if "swimlane" in st and "dashed=1" in st:
+        st = cells[k].get('style') or ''
+        role = architecture_role(st)
+        is_container = role in ('zone','container') if role is not None else bool(kids.get(k))
+        (containers if is_container else leaves).append(k)
+        is_zone = role == 'zone' if role is not None else 'swimlane' in st and 'dashed=1' in st
+        if is_zone:
             zones.append(k)
 
     report = {
