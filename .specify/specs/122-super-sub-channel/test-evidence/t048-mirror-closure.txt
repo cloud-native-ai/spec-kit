@@ -1,0 +1,49 @@
+$ python3 scripts/python/sync-mirrors.py --write --only shared --only scripts --only skills/internal --only skills/external
+scope --only: shared, scripts, skills/internal, skills/external
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+write_rc=0
+
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+check_rc=0
+
+# T048 — plan.md § Mirror Obligations 逐对 diff -q（8 对）
+pair1 src=shared/definitions/superagent-definitions.md dst=.specify/shared/definitions/superagent-definitions.md diff_rc=0 
+pair2 src=shared/definitions/subagent-definitions.md dst=.specify/shared/definitions/subagent-definitions.md diff_rc=0 
+pair3 src=scripts/python/channel-probe.py dst=.specify/scripts/python/channel-probe.py diff_rc=0 
+pair4 src=skills/internal/run-agent/SKILL.md dst=.specify/skills/internal/run-agent/SKILL.md diff_rc=0 
+pair5 src=skills/internal/run-agent/references/dispatch-preflight.md dst=.specify/skills/internal/run-agent/references/dispatch-preflight.md diff_rc=0 
+pair6 src=skills/internal/create-team/scripts/dispatch.sh dst=.specify/skills/internal/create-team/scripts/dispatch.sh diff_rc=0 
+pair7 src=skills/external/sdd-loop-driver/scripts/stage-runner.sh dst=.specify/skills/sdd-loop-driver/scripts/stage-runner.sh diff_rc=0 
+pair8 src=skills/external/sdd-loop-driver/references/dispatch-recipes.md dst=.specify/skills/sdd-loop-driver/references/dispatch-recipes.md diff_rc=0 
+
+# 相对 notes/baseline-mirror-check.txt 的 NEW drift 判定
+baseline summary:
+$ python3 scripts/python/sync-mirrors.py --check
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (138 files, byte-identical)
+ok    shared/ == .specify/shared/ (138 files, byte-identical)

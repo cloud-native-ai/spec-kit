@@ -212,3 +212,63 @@ NEW DIRS (change set):
 
 - SC-010（两顶帽子 + 镜像一致）：本节 §1 与 T010 / T017 的镜像读数、`notes/baseline-mirror-check.txt`（基线 ∅）合并成立；全量收口归 T048。
 - FR-024 / FR-025 的读数为本节 §2 / §3（非盲种子见 T034 契约测试）。
+
+# T048 — 全量镜像收口（GATE-2 / DoD-6 / FR-026 收口行）
+
+**Date (UTC)**: 2026-12-09
+**Task**: T048（Polish；GATE-2、DoD-6、FR-026、SC-010 的全量收口）
+**命令与完整输出**: `test-evidence/t048-mirror-closure.txt`（写入、检查与逐对 diff 的单次全量捕获）
+
+## 1. 全量写入
+
+```
+$ python3 scripts/python/sync-mirrors.py --write --only shared --only scripts --only skills/internal --only skills/external
+scope --only: shared, scripts, skills/internal, skills/external
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+projected[bash-version-guard] … ok（3 行）
+projected[python-version-bridge] … ok（3 行）
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+write_rc=0
+```
+
+全部 pair 已是 `byte-identical`，写入为零改动（本阶段前序镜像同步已落位）。
+
+## 2. 全量检查（判据：相对 `notes/baseline-mirror-check.txt` 零 NEW drift）
+
+```
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+projected[…] … ok（6 行）
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+check_rc=0
+```
+
+- `HEAD` 失败对集合 = **∅**；`BASELINE`（`notes/baseline-mirror-check.txt`，T002 冻结）失败对集合 = **∅**；逐对相同 → **零 NEW drift**。
+- `scripts/` 文件数 138 → 139 的唯一差异是本特性新增的 `scripts/python/channel-probe.py`（已同步）；文件数不是漂移判据，失败对集合是。
+
+## 3. plan.md § Mirror Obligations 逐对 `diff -q`（8 对）
+
+| # | 源 | 镜像 | `diff -q` |
+|---|----|------|-----------|
+| 1 | `shared/definitions/superagent-definitions.md` | `.specify/shared/definitions/superagent-definitions.md` | exit 0 |
+| 2 | `shared/definitions/subagent-definitions.md` | `.specify/shared/definitions/subagent-definitions.md` | exit 0 |
+| 3 | `scripts/python/channel-probe.py` | `.specify/scripts/python/channel-probe.py` | exit 0 |
+| 4 | `skills/internal/run-agent/SKILL.md` | `.specify/skills/internal/run-agent/SKILL.md` | exit 0 |
+| 5 | `skills/internal/run-agent/references/dispatch-preflight.md` | `.specify/skills/internal/run-agent/references/dispatch-preflight.md` | exit 0 |
+| 6 | `skills/internal/create-team/scripts/dispatch.sh` | `.specify/skills/internal/create-team/scripts/dispatch.sh` | exit 0 |
+| 7 | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | `.specify/skills/sdd-loop-driver/scripts/stage-runner.sh` | exit 0 |
+| 8 | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `.specify/skills/sdd-loop-driver/references/dispatch-recipes.md` | exit 0 |
+
+`docs/`、`tests/`、`test-evidence/` 无镜像义务（plan.md § Mirror Obligations 末段）；本行 T047 触及的 `docs/reference/agents/design.md` 不产生镜像对。
+
+## 4. 消费行
+
+- **GATE-2 / DoD-6 / SC-010**：§2 的零 NEW drift + §3 的 8/8 `diff -q` exit 0 即全量收口。
+- 本行是两顶帽子（FR-026）的收官读数；前序分阶段读数见本文件 §T010 / §T017 / §T025 / §T042。
