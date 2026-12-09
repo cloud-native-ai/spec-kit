@@ -1,6 +1,6 @@
 # Super Agent Definitions Reference
 
-This file is the **single owner** of the **super agent** concept — the parent-side **relative** logical role that a dispatch edge assigns to its two endpoints. It owns the role definition and its set semantics, the edge predicate and its four closed violation kinds, role depth, the super↔sub protocol, the dispatch settlement contract (§ Termination: the closed settlement values, the per-value evidence requirement, the reactions, the version/legacy rule and the three settlement violation kinds), the closed `role-transition` injection, the state-sync/recovery mapping, the visualization mapping, the zero-second-mechanism boundary, and the terminology boundary. Every other surface reaches this page by pointer: `agent-definitions.md`, `subagent-definitions.md` and `framework-map.md` carry one pointer line / row each, and the dispatch and digest surfaces reference the model without restating it. The role acts on the existing three-layer Agent taxonomy owned by `agent-definitions.md` and adds no fourth layer, no entity type and no runtime.
+This file is the **single owner** of the **super agent** concept — the parent-side **relative** logical role that a dispatch edge assigns to its two endpoints. It owns the role definition and its set semantics, the edge predicate and its four closed violation kinds, role depth, the super↔sub protocol, the dispatch settlement contract (§ Termination: the closed settlement values, the per-value evidence requirement, the reactions, the version/legacy rule and the three settlement violation kinds), the closed `role-transition` injection, the state-sync/recovery mapping, the visualization mapping, the zero-second-mechanism boundary, the communication channel classification and selection rule (§ Communication Channel), and the terminology boundary. Every other surface reaches this page by pointer: `agent-definitions.md`, `subagent-definitions.md` and `framework-map.md` carry one pointer line / row each, and the dispatch and digest surfaces reference the model without restating it. The role acts on the existing three-layer Agent taxonomy owned by `agent-definitions.md` and adds no fourth layer, no entity type and no runtime.
 
 ## The Relative Role (相对角色)
 
@@ -58,6 +58,67 @@ When an executor enters the SDD carrying chain, the three conditions, the three 
 **Authorization.** What an edge may do is decided only by `sdd-route.py --action authorize` together with the recorded routing verdict and the team territory; message content never widens permission; a refusal produces the existing named refusal record; resume or retry re-validates before acting.
 
 **Termination.** Edge end is written into the edge's existing carrier, so the parent can judge it; silent orphaning is a defect. The settlement value set, the per-value evidence requirement, the reactions, the version/legacy rule and the closed settlement violation kinds are owned by § Termination (终止与结算) and are reached only by pointer.
+
+## Communication Channel (通信通道)
+
+**Owner.** This section is the single normative definition of the super↔sub **communication channel** (通信通道): the closed channel classification, the channel-selection rule, the capability reading with its named failure readings, and the carrier-shape descriptor set. Every other surface reaches this section by path and MUST NOT restate its member sets or semantics. The canonical term is 通信通道（Communication Channel） and it MUST NOT be conflated with the glossary term 反馈通道（Feedback Channel） — the packaged-return path of a different feature — nor with the "transport or notification channel" member named in § Zero Second Mechanism; three different objects.
+
+**Closed classification.** The channel classification has exactly two machine identifiers: `protocol` (协议通道) and `stdio` (标准流通道). The set is closed — adding a member MUST be done by revising this page, and an implementation MUST NOT extend the set on its own.
+
+**Scope boundary.** The channel governs only the carrier of structured returns and message classification. The completion decision path — the completion sentinel literal, the "last non-empty line" judgement and the exit record — is independent of the channel and MUST be present unchanged on both channels. A protocol shape that would remove or replace that completion decision path MUST NOT be adopted; it falls back by name (reading `unsupported`, reason `transport-conflicts-completion-path`).
+
+**Selection rule (single owner, mechanically decidable).** Channel selection is decided here and nowhere else. The inputs are the capability reading and the dispatch declaration `channel_preference`; the outputs are the channel identity and `channel_reason`. Selection MUST NOT be decided by an executor's self-description, executor type, model, tool list or prompt wording. `channel_preference` takes the closed two values `auto` (the default reading) and `stdio-only`, and is set by the dispatching parent; its named definition and setter obligation are owned by the carrying feature's requirements (FR-003). The judgement runs in two fixed steps — the dispatch-declaration gate first, the reading gate second — and the second MUST NOT override the first:
+
+1. **Dispatch-declaration gate.** `channel_preference = stdio-only` selects `stdio` with the non-empty named reason `declared-stdio-only`. This step suppresses any capability reading, including a supported reading with an admissible carrier shape.
+2. **Reading gate (only when `channel_preference = auto`).** A `supported` reading whose carrier shape is admissible selects `protocol` with reason `capability-supported`; an `unsupported` reading, an `undetermined` reading, or a `supported` reading whose carrier shape is inadmissible selects `stdio` with the matching named reason below. A dispatch declaration MUST NOT promote an `unsupported` or `undetermined` reading to the protocol channel.
+
+The closed projection (no cell may be added or removed):
+
+| `channel_preference` | capability reading | carrier shape | channel | `channel_reason` |
+|---|---|---|---|---|
+| `stdio-only` | any | any | `stdio` | `declared-stdio-only` |
+| `auto` | `supported` | admissible | `protocol` | `capability-supported` |
+| `auto` | `supported` | inadmissible | `stdio` | `capability-unsupported` (`capability_reason` names the carrier-shape reason) |
+| `auto` | `unsupported` | — | `stdio` | `capability-unsupported` |
+| `auto` | `undetermined` | — | `stdio` | `capability-undetermined-conservative` |
+
+`channel_reason` is closed at exactly these four values: `declared-stdio-only`, `capability-supported`, `capability-unsupported`, `capability-undetermined-conservative`.
+
+**Capability readings (closed).** A capability reading is exactly one of `supported`, `unsupported` or `undetermined`. `undetermined` takes the conservative fallback: the dispatch selects `stdio` and records the reason; it MUST NOT block dispatch and MUST NOT be guessed as `supported`.
+
+**Named readings (closed).** Every probe outcome has a named reading; a silent default MUST NOT stand in for one. The reason domain is closed at exactly eight values: `cli-not-found`, `no-protocol-surface-declared`, `transport-conflicts-completion-path`, `envelope-requires-port`, `admissible-carrier-declared`, `envelope-unverifiable`, `surface-unreadable`, `surface-timeout`.
+
+**Protocol descriptor sets and carrier-shape decision (two closed tables, only these two).**
+
+Table 1 — protocol descriptor sets (keyed by protocol identifier; marker sets are conjunctive):
+
+| protocol identifier | conjunctive marker set | carrier shape the protocol's specification prescribes |
+|---|---|---|
+| `acp` | `session/prompt` ∧ `session/new` ∧ `agentCapabilities` ∧ `authMethods` | `stdio-protocol` |
+| `a2a` | `agent-card.json` ∧ `A2A-Version` ∧ `SendStreamingMessage` | `http-port-protocol` |
+
+Table 2 — carrier-shape decision (keyed by carrier shape):
+
+| carrier shape | reading | reason |
+|---|---|---|
+| `stdio-protocol` | `unsupported` | `transport-conflicts-completion-path` |
+| `http-port-protocol` | `unsupported` | `envelope-requires-port` |
+| `local-socket-protocol` | `supported` | `admissible-carrier-declared` |
+| `undeclared-carrier` | `undetermined` | `envelope-unverifiable` |
+
+`local-socket-protocol` (a local socket or fd pair that lives and dies with the dispatch and leaves no cross-run persistent state) is the **reserved admissible shape**: no known inter-agent protocol prescribes it today, so no Table-1 row maps to it; a protocol that lands on it registers by one revision of this page. Table 2's `supported` row corresponds only to admissible carrier shapes: a `supported` reading requires the matched protocol surface neither to remove nor to replace the completion decision path and to fall into none of the "zero new mechanism" closed members the carrying feature's FR-021 forbids. Table 2 therefore MUST NOT carry a `supported` row for a shape that removes or replaces the completion decision path or falls into that closed member set. Protocol facts (official spelling, prescribed transport) are owned by the carrying feature's `research.md`; this page MUST NOT form a second protocol-fact table.
+
+**Reading source (single).** A `supported` reading comes only from the deterministic probe. A pre-existing declared capability fact (for example the `CAPABILITY_MATRIX` in `scripts/python/execution-config.py`) is only a probe input or candidate surface; it MUST NOT by itself constitute a `supported` reading, and when it disagrees with the probe the probe wins and the disagreement is recorded by name.
+
+**Additive fields (not an eighth role field).** The channel identity and selection reason land as additive fields on the existing carrier records named in § Carrier Evidence; no second state surface, second registry or second storage root is created, and the existing record formats are unchanged and remain readable. The probe record is one per-entry file written by the caller into the existing dispatch log directory — never a channel-specific log root. The channel fields MUST NOT become an eighth role field beyond the seven downlink fields owned by § The super↔sub Protocol, and they MUST NOT rename or overwrite that block's existing return-channel field. The field-level record shape is projected by the carrying feature's design record; it is not restated here.
+
+**Pointers, not copies.** This section reaches the existing semantics by path only: the seven downlink role fields, the four named injections and the uplink elements (§ The super↔sub Protocol), the four message classes (the Message classes paragraph above), the seven settlement values with their per-value evidence (§ Termination) and the closed carrier-evidence table (§ Carrier Evidence). None of their member sets is copied into this section.
+
+**Zero-second-mechanism reconciliation.** This channel dimension adds no member forbidden by § Zero Second Mechanism, and that section needs no revision for it. The `channel` token in this feature's field names denotes the communication-channel classification members (`protocol` / `stdio`); it is not the "transport or notification channel" that § Zero Second Mechanism forbids — different objects under a shared word. Vocabulary governance: the "zero new mechanism" closed member set of the carrying feature's FR-021 is the sole audit authority; § Zero Second Mechanism's member names carry a compatibility duty and do not enter that audit. For this change the two vocabularies judge identically — no opposite judgement (one forbidding, one permitting) arises; if a future change did produce one, FR-021 would prevail and the difference MUST be recorded here by name. If an actual protocol carrier is ever introduced, its form and boundary MUST be settled by an explicit, evidence-backed revision of this page — never by "implemented without revision".
+
+**Probe owner and host surface.** The probe's input, judgement and failure readings are owned by this section. Its executable form is `scripts/python/channel-probe.py` (read-only). Its pre-dispatch host surface is the additive section of `skills/internal/run-agent/references/dispatch-preflight.md`, reached by pointer to `contracts/capability-probe.contract.md` C-031 of the carrying feature; the probe is an independent pre-dispatch judgement, not a member of the existing five-family pre-dispatch check table. No registry or second capability surface is created.
+
+**`carrier` vs `carrier_shape`.** `carrier` — the C1–C6-derived vocabulary of § Carrier Evidence — and `carrier_shape` — the carrier-shape key set of Table 2 above — are **orthogonal**: their value domains are disjoint, they may coexist on one record, and neither overwrites the other.
 
 ## Termination (终止与结算)
 
@@ -203,5 +264,6 @@ Gaining the superagent role grants no new capacity: slots and reserves stay with
 | **dual-role** | The output-only marker of the both-roles set state (`role_set_marker`); never a third role value and never a carrier declaration value | here |
 | **role edge** | One dispatch's directed parent → child relation, record kind `role-edge` | here |
 | **role-transition** | The stable identifier of the injection a dispatch-duty grant carries | here |
+| **通信通道（Communication Channel）** | The super↔sub channel classification and its selection rule — two closed machine members; not the glossary's Feedback Channel and not a transport / notification channel | here (§ Communication Channel) |
 
 The role is **not a fourth layer**: it acts on the three-layer Agent taxonomy owned by `shared/definitions/agent-definitions.md`, and this page MUST NOT be read as a new entity type, a new Agent category or a new owner for subagent behaviour. The parent-side role is owned here; the child side stays with `subagent-definitions.md`.
