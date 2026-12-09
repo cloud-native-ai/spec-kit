@@ -1,0 +1,61 @@
+tasks 上游修复门读数 — 122-super-sub-channel
+================================================
+
+- line `122-super-sub-channel` / run `r20261209T035636Z-122a` / stage `tasks`（上游修复）
+- 写面：`tasks.md` + 本文件（未改 `requirements.md`、plan 产物集、`contracts/`、`shared/`、`skills/`、`scripts/`、`tests/`、`docs/`）
+- 基线：requirements 提交 `670e51165`（FR 35 / SC 13）+ plan 重审提交 `e14962e04`（contracts 82 条款）
+- 权威输入：`test-evidence/analyze/merged-report.md`（§0 汇总 / §3 wp03 / §7.4 任务侧覆盖 / §10 Unmapped Tasks / §16 ID 对照表）
+- 记录时间：2026-12-09（UTC 06:4x）
+
+## 1. 命令与退出码（修复后实测）
+
+| # | 命令 | exit | 读数 |
+|---|------|------|------|
+| 1 | `python3 .specify/scripts/python/validate-tasks.py .specify/specs/122-super-sub-channel/tasks.md` | 0 | `PASS: … — 0 error(s), 0 warning(s)` |
+| 2 | `python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/122-super-sub-channel/requirements.md --tasks .specify/specs/122-super-sub-channel/tasks.md` | 0 | `decision=proceed`；`fr_count=35`、`task_count=62`、`fr_ceiling=120`、`task_ceiling=160`、`reasons=[]` |
+| 3 | `python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/122-super-sub-channel --stage tasks --repo .` | 0 | `decision=pass errors=0 advisories=65 waived=0`；`fr=35 sc=13 tasks=62 clauses=82 files=15` |
+
+（修复前基线：命令 1 → 0 error / 0 warning；命令 2 → `proceed`（task_count=58）；命令 3 → `decision=pass errors=0 advisories=62`。）
+
+advisories 由 62 增至 65：新增任务行 T059…T063 引用了 implement 阶段才产出的测试路径与脚本路径（`missing-path` advisory），与既有 58 行的同类 advisory 同性质，不构成 error。
+
+## 2. 任务行读数
+
+| 项 | 修复前 | 修复后 |
+|----|--------|--------|
+| 任务行（窄模式 `^- [ ] T[0-9]{3}`） | 58（T001…T058） | **62** |
+| 新增任务 | — | T059（pytest 解释器解析 / analyze `E-17`）、T060（FR-032 / C-080）、T061（FR-034 / C-081）、T062（FR-035 / C-082）、T063（FR-033 / C-040） |
+| 删除任务 | — | T004（`notes/red-first-evidence.md` 骨架；analyze `A-04` 的第二承载文件） |
+| 重编号 | — | 无（T001…T058 编号稳定；新增自 T059 起） |
+| 任务上限 | ≤160 | 62 ≤ 160（未触发 `split-required`） |
+| tests mode | ON | **ON**（判定未变；理由见 `tasks.md` § 任务修复裁定记录 §7） |
+
+## 3. 契约条款 `[green:]` 覆盖读数（82 条款）
+
+| 通道 | 读数 |
+|------|------|
+| 契约条款定义数（6 份契约，`- **C-NNN**` 形态） | **82**（channel-owner 20 / capability-probe 15 / channel-selection 12 / carrier-and-settlement 10 / engineering-discipline 16 / research 9） |
+| `[green:]` 认领 tag 数 | **82** |
+| 不同 `(契约, 条款)` 数 | **82** |
+| uncovered（定义但未认领） | **0** |
+| dangling（认领但未定义） | **0** |
+| collision（一条条款被两行认领） | **0** |
+| `green-cross-phase`（同契约条款序倒退） | **0**（C-080 追加在 T053 的 C-001…C-019 之后；C-081 / C-082 追加在 T055 的 C-035…C-044 之后，序单调） |
+| `green-path-divergence` | **0** |
+
+## 4. §10 Unmapped Tasks 处置后读数
+
+| 项 | 读数 |
+|----|------|
+| 修复前无需求侧锚点的行 | 5（T001 / T002 / T003 / T004 / T048） |
+| 处置 | T001 / T002 / T003 / T048 就地补需求侧锚点（`DoD-n` / `GATE-n` / `FR-NNN`）；T004 删除 |
+| 修复后无锚点行（按报告 §10 的判据复算） | **0** |
+
+## 5. analyze 条目处置计数
+
+| 类别 | 条数 | 处置 |
+|------|------|------|
+| §3 wp03 CRITICAL/HIGH | 5 | 全部就地修复（`F-22` / `F-23` / `B-16` / `F-24` / `A-02`） |
+| §3 wp03 MEDIUM/LOW | 16 | 14 条有 tasks 侧动作（12 条就地修复 + `A-03` / `A-05` / `A-06` 的 tasks 侧独立可验证性收敛，其中 `A-05` / `A-06` 的契约整段重述不改）；2 条（`F-25` / `E-16`）纯契约写域、已由 plan 重审修复，具名登记不改 |
+| 新基线 / plan 重审落在 tasks 写域 | 9 组 | FR-032…FR-035 承载行、82 条款绿点、可追溯性同步、`E-12`、`A-11`、`A-12`、`E-01`、SC-003 族、度量口径 |
+| 误判判定 | **0** | 逐条核对后无一条被判为误判（记录见 `tasks.md` § 任务修复裁定记录 §1） |
