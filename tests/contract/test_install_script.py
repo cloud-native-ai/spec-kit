@@ -185,8 +185,6 @@ if args[:2] == ["-m", "pip"]:
         if "--ignore-installed" in args:
             marker.write_text(" ".join(args), encoding="utf-8")
             sys.exit(0)
-        if marker.exists():
-            sys.exit(0)
         sys.stderr.write(
             "error: uninstall-no-record-file\\n"
             "\\u00d7 Cannot uninstall typing_extensions 4.15.0\\n"
@@ -202,10 +200,11 @@ sys.exit(0)
     return py
 
 
-def test_uninstall_no_record_is_repaired_and_retried(tmp_path):
-    """A RECORD-less preexisting package must not abort the install: pip's own
-    remedy (--ignore-installed --no-deps reinstall) runs, then the install is
-    retried and succeeds without falling back to another source."""
+def test_uninstall_no_record_retries_with_ignore_installed(tmp_path):
+    """A RECORD-less preexisting package must not abort the install: the run
+    is retried once with --ignore-installed (fresh install, no uninstall
+    step) and succeeds without falling back to another source. The parsed
+    package name must not carry pip's sentence-ending period."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     marker = tmp_path / "repaired"
@@ -219,11 +218,11 @@ def test_uninstall_no_record_is_repaired_and_retried(tmp_path):
         cwd=tmp_path,
     )
     assert result.returncode == 0, result.stderr
-    repaired = marker.read_text(encoding="utf-8")
-    assert "--ignore-installed" in repaired and "--no-deps" in repaired
-    assert "typing_extensions" in repaired
+    retried = marker.read_text(encoding="utf-8")
+    assert "--ignore-installed" in retried
     assert "no RECORD file was found for typing_extensions" in result.stderr
-    assert "Retrying install after repairing" in result.stderr
+    assert "existing 'typing_extensions' has no RECORD file" in result.stderr
+    assert "retrying with --ignore-installed" in result.stderr
     assert "gitee.com" not in result.stderr  # no cross-source fallback happened
 
 
