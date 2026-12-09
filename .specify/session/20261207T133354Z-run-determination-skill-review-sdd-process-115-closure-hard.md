@@ -6,10 +6,10 @@ feature: "115-closure-hard-gate"
 tags: ["run-determination", "115-closure-hard-gate-review-r2b-20261207t133000z"]
 title: "run-determination skill:review-sdd-process 115-closure-hard-gate-review-r2b-20261207T133000Z"
 created: "2026-12-07T13:33:54Z"
-summary: "skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated"
+summary: "skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted"
 ---
 
-skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated
+skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z t
   "feature": "115-closure-hard-gate",
   "feature_id": "115",
   "determined_at": "2026-12-07T13:33:54Z",
-  "settled_at": null,
+  "settled_at": "2026-12-09T15:41:40Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -83,14 +83,14 @@ skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z t
       "evidence_refs": []
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "topic_change",
       "unresolved_red": {
         "present": "false",
         "source": "none"
       },
-      "adjacent": false,
+      "adjacent": true,
       "signal": {
         "key": "satisfaction",
         "direction": "improve"
@@ -157,18 +157,6 @@ skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z t
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -188,11 +176,6 @@ skill:review-sdd-process run=115-closure-hard-gate-review-r2b-20261207T133000Z t
       },
       {
         "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }

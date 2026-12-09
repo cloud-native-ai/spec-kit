@@ -6,10 +6,10 @@ feature: "115-closure-hard-gate"
 tags: ["run-determination", "115-closure-hard-gate-review-r2-20261207t133000z"]
 title: "run-determination /speckit.review 115-closure-hard-gate-review-r2-20261207T133000Z"
 created: "2026-12-07T13:32:47Z"
-summary: "/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated"
+summary: "/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted"
 ---
 
-/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated
+/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ summary: "/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z t
   "feature": "115-closure-hard-gate",
   "feature_id": "115",
   "determined_at": "2026-12-07T13:32:47Z",
-  "settled_at": null,
+  "settled_at": "2026-12-09T15:41:27Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -90,14 +90,14 @@ summary: "/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z t
       ]
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "topic_change",
       "unresolved_red": {
         "present": "false",
         "source": "none"
       },
-      "adjacent": false,
+      "adjacent": true,
       "signal": {
         "key": "satisfaction",
         "direction": "improve"
@@ -173,18 +173,6 @@ summary: "/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z t
           ".specify/specs/115-closure-hard-gate/notes/red-first-evidence.md"
         ],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -204,11 +192,6 @@ summary: "/speckit.review run=115-closure-hard-gate-review-r2-20261207T133000Z t
       },
       {
         "observation": "artifact_correctness not_evaluated: failed-set diff empty added=0, green evidence absent uncovered=2 declared_checks=2 collected=None reason=green_unproven",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
