@@ -220,7 +220,7 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-cha
 - **Red-first 原因判定**: 失败原因全部为**制品缺失**而非断言写错——2 条为通道节缺失（`AssertionError: artifact missing: the owner page carries no '## Communication Channel (通信通道)' section`）；1 条为同一缺失在读法断言处的表现（`assert 'completion sentinel literal' in ''`）；3 条为规格制品缺失（`AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE … cannot be resolved`）；1 条为写入端附加字段缺失（`AssertionError: assert {'capability_…','channel'…} <= {'attempt_id'…}`）。无收集错误、无 import 错误。
 - **失败名与计数一致性**: 名单文件 7 行 = `red_run_failing_count=7`；测试集为 `tests/contract/test_carrier_and_settlement.py` 的 14 个计划测试函数中按预期红的 7 个；其余 7 个（C-013+C-045 / C-040 / C-046 / C-047 / C-048 / C-050 / C-052 的承载断言）钉的是改前即存在的既有对象（载体表、结算契约、引擎、既有记录与 stdio 单侧结算），在改前树与当前树均绿。
 
-red_run_command=git worktree add --detach .specify/.tmp/pkg4/baseline-tree 1b1174e5fc33ef437a4692daba9cdf46609b8b76 && cp tests/contract/test_carrier_and_settlement.py .specify/.tmp/pkg4/baseline-tree/tests/contract/ && (cd .specify/.tmp/pkg4/baseline-tree && SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_carrier_and_settlement.py --names-out /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-carrier-and-settlement-names.txt > /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-carrier-and-settlement.txt 2>&1)
+red_run_command=git worktree add --detach .specify/.tmp/pkg4/red-final/baseline-tree 1b1174e5fc33ef437a4692daba9cdf46609b8b76 && cp tests/contract/test_carrier_and_settlement.py .specify/.tmp/pkg4/red-final/baseline-tree/tests/contract/ && (cd .specify/.tmp/pkg4/red-final/baseline-tree && SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_carrier_and_settlement.py --names-out /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-carrier-and-settlement-names.txt > /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-carrier-and-settlement.txt 2>&1)
 red_run_exit_code=1
 red_run_failing_count=7
 red_run_failing_names=tests/contract/test_carrier_and_settlement.py::test_additive_fields_ignored_by_engine,tests/contract/test_carrier_and_settlement.py::test_completion_path_identical_on_both_channels,tests/contract/test_carrier_and_settlement.py::test_conditional_revision_duty_preserved,tests/contract/test_carrier_and_settlement.py::test_existing_runners_still_judge,tests/contract/test_carrier_and_settlement.py::test_legacy_records_untouched,tests/contract/test_carrier_and_settlement.py::test_uplink_and_message_classes_identical,tests/contract/test_carrier_and_settlement.py::test_zero_second_mechanism_reconciliation
@@ -236,3 +236,35 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-car
 ```
 
 **退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
+
+## T033 — US4 全绿跑、引擎零新增读数与 SC-008 not-applicable 记录
+
+- **Green-run（T029–T032 之后）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_carrier_and_settlement.py --names-out .specify/specs/122-super-sub-channel/test-evidence/t033-green.names.txt`
+  - rc = `0`；pytest 摘要（逐字）：`14 passed in 6.86s`；failed-name 列表 0 entries。
+  - 证据：`.specify/specs/122-super-sub-channel/test-evidence/t033-green.txt`（命令、runner 模式行、完整输出与退出码全量捕获；其后附引擎读数与 SC-008 计数）。
+- **判定引擎动作集 / 退出码 / 违例种类读数（零新增；`python3 scripts/python/role-edge-check.py --help` 与模块常量）**：
+  - 动作集（argparse `--action` choices）：`{report, query, settle}` —— 与本特性引入前同一集合，零新增动作。
+  - 退出码：`0`（每个 attempt 均已判定，含正确导出的 `silent-end`）/ `1`（发现结算违例）/ `2`（`unknown` findings；不可读证据或缺失起点记录）—— 与引入前同义，零新增退出码。帮助面逐字含 `Exit codes: 0 judged clean …; 1 violations found; 2 unreadable or malformed input (settlement: unknown findings).`
+  - 违例种类：边违例 **4** 种（`self-dispatch` / `dangling-parent` / `unbacked-role-claim` / `depth-inconsistent`）；结算违例 **3** 种（`settlement-unrecorded` / `settlement-out-of-set` / `settlement-unbacked`）—— 两个集合零新增。
+  - 结算值域 **7** 值（`completed` / `failed` / `anomaly` / `cancelled` / `running` / `silent-end` / `unknown`）；载体清单 **4** 项（`c1-fork` / `c2-subprocess` / `c3-team-seat` / `c4-native`）—— 零新增。
+  - 引擎 `sha256 = 7a65358e4061bb39666402512681bd095e69a9e9fcbd7d1c3bb9e352791e0aa7`，与 T001 冻结值逐字相等（C-048 的文件级判据）。
+- **stdio 通道单侧结算读数（SC-005）**：同一夹具（C2 载体、`channel = stdio`、completed）一次结算得到 `verdict = completed`、`class = terminal`、所需正证据类型 `start` + `terminal`×2 + `claim`（`claim_mechanism = return-record`）、`consistent = true`、`violations = []`；与不带通道附加字段的改前双胞胎**逐值一致**（T031 的 `per-value identical … True`）。定义源唯一性：变更集内上行五要素与四类消息的第二份定义性正文文件计数 = **0**（T031 的 9 个扫描文件、`offenders=[]`）。跨通道比对与协议侧条件义务「未执行 + 理由」已如实记录于 `notes/two-channel-settlement.md`。
+- **SC-008 记录（not-applicable + 副本计数）**：SC-008 的前件是「引入新回传载体」——本线**不引入**任何新回传载体（§ Carrier Evidence 行集仍为 C1…C6、判定引擎载体清单仍为上述 4 项，见 T029 / C-045 读数），前件不成立，故该条按 `not-applicable` 记录。按 repo scan 计数的读数（判别器 = 已提交契约测试模块的 `_carrier_copy_text` / `_settlement_copy_text`，例外集 (i)–(iv) 生效）：承载载体表或结算值表的定义性正文**除 owner 页外 = 0**（扫描 3518 个文件；`second carrier table files: []`、`second settlement copy files: []`；期望 0）。
+- **SC-009 读数（迁移与兼容）**：既有/legacy 记录在 `BASELINE..HEAD` 的 diff 为空且仍可读、不推断通道；`Action = modify` 的既有记录文件交集计数 = 0；既有 runner（`stage-runner.sh` / `run-stage.sh` / `dispatch.sh`）与既有线的一次完成判定读数与变更前一致（见 `notes/legacy-and-runner.md`）。
+- **结论**：SC-005（完成判定与结算语义同一 + 引擎契约读数零新增 + 第二份定义性正文计数 0）、SC-008（前件不成立按 `not-applicable` + 副本计数 0）、SC-009（迁移与兼容读数）在本行取得可复算读数；US4 契约测试 14 条全绿。
+
+## T063 — FR-033 承载与验证：中途失效不得被推断为取消（C-040；SC-005）
+
+- **产出路径（在位核对）**：
+  - 断言：`tests/contract/test_carrier_and_settlement.py::test_disconnect_is_not_cancellation`（由 T027 写作）——两半断言：① `§ Termination` 的 `### Cancellation (取消)` 段逐字含 `dropped connection MUST NOT be inferred as cancellation`；② 行为读数：断连（起点记录在、主体已消失、无任何终止证据、无取消记录）判 `silent-end` 而非 `cancelled`，仅母方显式取消记录判 `cancelled`；通道附加字段双胞胎得到同一读数。
+  - 引擎零改动读数：T029 落盘的 `scripts/python/role-edge-check.py` `sha256 = 7a65358e…0aa7`（与改前基线逐字相等）。
+- **唯一入口验证（全绿）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh "tests/contract/test_carrier_and_settlement.py::test_disconnect_is_not_cancellation"`
+  - rc = `0`；pytest 摘要（逐字）：`1 passed in 6.26s`；failed-name 列表 0 entries。
+  - 证据：`.specify/specs/122-super-sub-channel/test-evidence/t063-disconnect.txt`（命令、完整输出与退出码；其后附同一夹具的直接读数）。
+- **直接读数（同一夹具，`tests/fixtures/settlement/builders.py`）**：
+  - `dropped-connection: verdict=silent-end detail=pid-gone claim=none evidence_kinds=['lack', 'lack', 'start']` —— 断连未被推断为取消，结算按既有契约从既有证据导出（起点记录 + 主体消失 + 无终止证据）。
+  - `explicit-cancel: verdict=cancelled detail=cancellation-record claim=cancelled` —— 只有母方显式取消记录产生 `cancelled`。结算 `rc=0`。
+- **通道维度未引入第二套判定**：引擎动作集 `{report, query, settle}`、退出码 `0/1/2`、违例种类（边 4 + 结算 3）与结算值域 7 值**零新增**（T033 读数，帮助面逐字 + 模块常量）；引擎文件字节与改前一致（T029）。通道附加字段双胞胎（`test_disconnect_is_not_cancellation` 的第二组断言）与不带附加字段的读数逐值相同。
+- **结论**：FR-033 / C-040 的承载与验证成立——中途失效按既有结算契约从既有证据判定，断连不被推断为取消，通道维度没有引入第二套判定（SC-005 的 FR-033 侧读数）。

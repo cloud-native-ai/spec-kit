@@ -1,0 +1,69 @@
+== command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_carrier_and_settlement.py --names-out .specify/specs/122-super-sub-channel/test-evidence/t033-green.names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_carrier_and_settlement.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [14 items]
+
+..............                                                           [100%]
+============================== 14 passed in 6.86s ==============================
+# failed-name list written: .specify/specs/122-super-sub-channel/test-evidence/t033-green.names.txt (0 entries) passes=1
+green rc=0
+
+== engine --help (逐字)
+usage: role-edge-check.py [-h] [--version] [--action {report,query,settle}]
+                          [--parent PARENT] [--child CHILD]
+                          [--state-dir STATE_DIR] [--teams-dir TEAMS_DIR]
+                          [--logs-dir LOGS_DIR] [--registry-dir REGISTRY_DIR]
+                          [--live-window LIVE_WINDOW]
+                          [--wait-deadline WAIT_DEADLINE]
+                          [--start-grace START_GRACE] [--format {json,text}]
+
+Read-only role-edge judgement over existing run records: edge existence, per-edge roles, role sets, depth and the closed four violation kinds.
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --action {report,query,settle}
+  --parent PARENT       query: parent identity
+  --child CHILD         query: child identity
+  --state-dir STATE_DIR
+  --teams-dir TEAMS_DIR
+  --logs-dir LOGS_DIR
+  --registry-dir REGISTRY_DIR
+                        line-registry cross-check root (default: the owning
+                        engine's resolution)
+  --live-window LIVE_WINDOW
+                        settle: liveness window in seconds (positive integer)
+  --wait-deadline WAIT_DEADLINE
+                        settle: pid-less wait deadline in seconds (positive
+                        integer)
+  --start-grace START_GRACE
+                        settle: process start grace in seconds (positive
+                        integer)
+  --format {json,text}
+
+Side effects: read-only; no file is written and no temporary file is created.
+Exit codes: 0 judged clean (an empty edge set is explicitly summarized; a settlement run judged every attempt, a correctly derived silent-end included); 1 violations found; 2 unreadable or malformed input (settlement: unknown findings).
+help rc=0
+
+== engine constants
+actions: report, query, settle (argparse choices)
+edge violation kinds: 4 ('self-dispatch', 'dangling-parent', 'unbacked-role-claim', 'depth-inconsistent')
+settlement violation kinds: 3 ('settlement-unrecorded', 'settlement-out-of-set', 'settlement-unbacked')
+settlement values: 7 ('completed', 'failed', 'anomaly', 'cancelled', 'running', 'silent-end', 'unknown')
+settle carriers: ('c1-fork', 'c2-subprocess', 'c3-team-seat', 'c4-native')
+engine sha256: 7a65358e4061bb39666402512681bd095e69a9e9fcbd7d1c3bb9e352791e0aa7
+
+== SC-008 repo-scan counts (carrier table / settlement copy)
+repo-scan files considered: 3518
+owner page carries carrier table: True
+owner page carries settlement value table: True
+second carrier table files (outside owner): []
+second settlement copy files (outside owner): []
+SC-008 copy count: 0

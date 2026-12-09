@@ -488,10 +488,25 @@ def _record_exempt(rel: str) -> bool:
             ".specify/feedback/",
             ".specify/anchoring/",
             ".specify/teams/",
+            ".specify/exec-quant/",
         )
     ):
         return True
     return "test-evidence/" in rel
+
+
+def _mirror_source_candidates(rel: str) -> list[str]:
+    """Source paths a runtime mirror projection may be generated from (pair layouts)."""
+    if not rel.startswith(".specify/"):
+        return []
+    stripped = rel[len(".specify/") :]
+    for root in ("shared", "scripts", "templates", "agents"):
+        if stripped.startswith(root + "/"):
+            return [stripped]
+    if stripped.startswith("skills/"):
+        rest = stripped[len("skills/") :]
+        return [f"skills/internal/{rest}", f"skills/external/{rest}", stripped]
+    return []
 
 
 def _mirror_of(rel: str) -> str | None:
@@ -501,25 +516,22 @@ def _mirror_of(rel: str) -> str | None:
     return None
 
 
-def _mirror_source(rel: str) -> str | None:
-    if not rel.startswith(".specify/"):
-        return None
-    stripped = rel[len(".specify/") :]
-    if any(stripped.startswith(root + "/") for root in SCAN_ROOTS):
-        return stripped
-    return None
-
-
 def _mirror_identical(rel: str) -> bool:
-    """Exception (i): a byte-identical mirror projection is the same defining body."""
-    source_rel = _mirror_of(rel) or _mirror_source(rel)
-    if source_rel is None:
+    """Exception (i): a byte-identical mirror projection is the same defining body.
+
+    Applies to the runtime mirror path only (``.specify/…``); a framework source file is
+    always the defining body candidate, never excused by the existence of its mirror.
+    """
+    if not rel.startswith(".specify/"):
         return False
-    source = REPO_ROOT / source_rel
     mirror = REPO_ROOT / rel
-    if not source.is_file() or not mirror.is_file():
+    if not mirror.is_file():
         return False
-    return mirror.read_bytes() == source.read_bytes()
+    for source_rel in _mirror_source_candidates(rel):
+        source = REPO_ROOT / source_rel
+        if source.is_file() and source.read_bytes() == mirror.read_bytes():
+            return True
+    return False
 
 
 def _carrier_copy_text(text: str) -> bool:
@@ -1250,8 +1262,8 @@ def test_uplink_and_message_classes_identical():
     change = _change_set()
     scanned = set()
     for rel in change:
-        in_scope = any(rel.startswith(root + "/") for root in SCAN_ROOTS) or (
-            _mirror_source(rel) is not None
+        in_scope = any(rel.startswith(root + "/") for root in SCAN_ROOTS) or rel.startswith(
+            ".specify/"
         )
         if not in_scope:
             continue
