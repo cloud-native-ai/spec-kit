@@ -1,0 +1,25 @@
+# plan 重审门读数 — 122-super-sub-channel / run r20261209T035636Z-122a
+
+采集时间：2026-12-09（本次重审，requirements 基线 35 FR / 13 SC，契约 82 条款）
+
+## 1. pre-analyze-check.py --stage plan
+命令：`python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/122-super-sub-channel --stage plan --repo .`
+退出码：0
+读数：`decision=pass errors=0 advisories=62 waived=0`；`fr=35 sc=13 tasks=58 clauses=82 files=15`
+advisory 构成：61 条 `missing-path`（implement 阶段将创建的测试 / 脚本 / 夹具 / 镜像路径）+ 1 条 `external-clause`（`tasks.md:39` 引用外部命名空间条款 `GATE-10`，属 tasks 阶段写域）。
+重审过程记录：首次运行 `decision=fail errors=9`（8 条 `dangling-id`——重审裁定记录中的两位 analyze ID `C-NN` 被读作契约条款 ID；1 条 `count-claim`——正文写「31 FR」与制品定义的 35 冲突）；两者均已就地修复后复跑为 pass。
+
+## 2. overlap-check.py
+命令：`python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/122-super-sub-channel --repo .`
+退出码：1（引擎文档：1 = 文档化的检查未通过）
+读数：`decision=overlap`；`current=122-super-sub-channel checked=104 overlaps=64`
+与 plan 阶段 checkpoint（`checkpoints/03-plan.md`）的读数逐项相同（64 处 / 104 specs），本次重审未改动交付面范围。
+具名重叠分布（按对方 spec 计）：117-plan-fact-impact 5 · 089-script-interface-contract 4 · 093-concurrency-by-default 4 · 106-background-silent-failure 4 · 060-decompose-subagent-dispatch 3 · 061-subagent-cli-config 3 · 067-loop-efficiency-hardening 3 · 085-sdd-temporary-goal-team 3 · 088-speckit-visualization 3 · 095-superagent-role 3 · 107-decision-governance 3 · 056-probe-handler-system 2 · 075-sdd-loop-efficiency 2 · 091-auto-git-closeout 2 · 104-agents-run 2 · 114-driver-stability-hardening 2 · 其余 9 个 spec 各 1。
+关系构成：`same-path` 与 `nested-path`（目录级）两类；本线 9 个交付根路径未变。
+**本阶段不自行改范围**：重叠裁决沿用 `checkpoints/03-plan.md` § overlap 裁决（重叠全部指向已终态 / 历史交付面或目录级 nested；本线是这些路径当前唯一活写者）。
+
+## 3. validate-decision-tensions.py
+命令：`python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/122-super-sub-channel`
+退出码：0
+读数：`status: ok`；`scanned: 446 lines, 4 record(s)`；六个标签（`dtr-anchor` / `dtr-section-missing` / `dtr-record-incomplete` / `dtr-tension-id` / `dtr-rejected-form` / `expected-sacrifice-unmapped`）全部 `pass (0)`；`channel: value_domain=HIGH-or-0, high=0`；`0 error(s), 0 warning(s)`
+重审过程记录：T-003 / T-004 的 `discriminating_evidence` 与 `expected_sacrifice` 已按 analyze `wp02-F022`…`wp02-F025` 重写；首次运行 `expected-sacrifice-unmapped` fail(1)（T-004 的牺牲句绑定 3 个 SC 标识符），已改写为绑定恰好一个来源后复跑为 0 error。

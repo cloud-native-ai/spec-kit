@@ -1,7 +1,7 @@
 # Contract: 协议调研（research）
 
 **Feature**: 122-super-sub-channel → Feature 122 Super↔Sub Communication Channel（协议优先 + stdio 回退）
-**FR 覆盖**: FR-029, FR-030
+**FR 覆盖**: FR-008, FR-021, FR-029, FR-030
 **载体**: `.specify/specs/122-super-sub-channel/research.md`（plan 阶段 Phase 0 产物）
 
 本契约规定 `research.md` 必须承载的内容、证据形态与冲突处理规则。调研方法 owner 是既有 study-online / research 技能；本契约不复制其方法。
@@ -14,7 +14,7 @@
 
 - **C-073** (协议事实维度): 对 A2A 与 ACP MUST 各自覆盖：传输层、消息模型、能力发现 / agent card、任务生命周期、流式与取消、鉴权、与 MCP 的关系、成熟度与治理状态。 (FR-030)
 
-- **C-074** (可表示性与缺口): `research.md` MUST 给出每种协议映射到本框架 super↔sub 语义时的可表示性与缺口，映射对象按路径引用 `shared/definitions/superagent-definitions.md` 的下行七字段、上行五要素、四类消息、结算七值与载体证据封闭表；MUST NOT 在 `research.md` 复制这些表。 (FR-030)
+- **C-074** (可表示性与缺口): `research.md` MUST 给出每种协议映射到本框架 super↔sub 语义时的可表示性与缺口，映射对象按路径引用 `shared/definitions/superagent-definitions.md` 的下行角色字段块、上行回传要素、消息类封闭集、结算值域与 § Carrier Evidence 封闭表；MUST NOT 在 `research.md` 复制这些表，MUST NOT 复述其成员名或成员计数。 (FR-030)
 
 - **C-075** (缺口处置): 每个缺口 MUST 给出处置读法之一：扩展、映射为既有消息类、或判为不可表示而不采用。判为不可表示的 MUST 说明它落在哪一条约束上。 (FR-030)
 
@@ -43,6 +43,6 @@
 ## 守卫义务
 
 - C-072 的检查是**结构**检查（每条外部事实行是否带齐三元组），不判断事实真伪；事实真伪由来源与冲突记录承担。
-- C-074 的「不复制」判据是：`research.md` 中不得出现下行七字段、上行五要素、四类消息、结算七值或载体证据表的**定义性正文**；出现路径引用是允许的。
+- C-074 的「不复制」判据是：`research.md` 中不得出现下行角色字段块、上行回传要素、消息类封闭集、结算值域或 § Carrier Evidence 表的**定义性正文**，也不得出现其成员名或成员计数的复述；出现路径引用是允许的。
 - C-077 的探测方法 MUST 与 `capability-probe.contract.md` 的阶梯一致；两者不一致时以 owner 页与探测契约为准，`research.md` 记录的是事实与实测读数，不是第二份判据。
 - C-078 的逆样本：在 `research.md` 出现「将为 X 适配协议通道」这类承诺句式 → 红。

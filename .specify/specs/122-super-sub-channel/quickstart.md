@@ -13,17 +13,19 @@
 
 **问题**：维护者拿到一条已发生的派发记录，如何判定它走的是协议通道还是 stdio 通道，依据是什么。
 
-**读法**：读该派发的**既有载体记录**（`data-model.md` E-3 的落点表），取三个字段：
+**读法**：读该派发的**既有载体记录**（`data-model.md` E-3 的落点），取五个字段（判据所需的输入与输出都在其中）：
 
 | 字段 | 期望 |
 |------|------|
 | `channel` | `protocol` 或 `stdio`，非空 |
 | `channel_reason` | 封闭四值之一，非空 |
+| `channel_preference` | `auto` 或 `stdio-only`（缺省读法 `auto`） |
+| `capability_reading` | `supported` / `unsupported` / `undetermined`，非空 |
 | `capability_probe_ref` | 指向一条可解析的探测记录 |
 
 **判据**：`channel = protocol` 当且仅当 `channel_preference = auto` 且 `capability_reading = supported`；其余每一格都落到 `stdio` 且 `channel_reason` 非空。不存在「`stdio` 且理由缺失」的记录。
 
-**本机实测读数**（2026-12-09）：`qodercli` 1.1.108 **确实**暴露一个 ACP v1 服务端面，但它的规范传输是 stdio，采用它会替换完成判定路径，因此读数不是「未声明协议面」而是**具名的载体不可采纳**：
+**本机实测读数（2026-12-09）**：`qodercli` 1.1.108 **确实**暴露一个 ACP v1 服务端面，但它的规范传输是 stdio，采用它会替换完成判定路径，因此读数不是「未声明协议面」而是**具名的载体不可采纳**：
 
 ```text
 $ command -v qodercli
@@ -33,12 +35,12 @@ $ qodercli --version
 1.1.108
 ```
 
-本线此后产生的每一条派发记录，其读数都会是：
+**本线此后的预期读数**（预测值，非 2026-12-09 实测；由实现阶段的探测记录回填）：
 
 | 字段 | 值 |
 |------|-----|
-| `matched_protocol` | `acp` |
-| `carrier_shape` | `stdio-protocol` |
+| `matched_protocol` | `acp`（取值域投影自 owner 页通道节的协议标识键集） |
+| `carrier_shape` | `stdio-protocol`（取值域投影自 owner 页通道节的载体形态键集；与既有 `carrier` 字段正交） |
 | `capability_reading` | `unsupported` |
 | `capability_reason` | `transport-conflicts-completion-path` |
 | `channel` | `stdio` |
@@ -58,11 +60,11 @@ $ qodercli --version
 
 **判据**（三条同时成立）：
 
-1. 同一 CLI 与同一输入连续探测 ≥3 次，输出与退出码逐字节相同。
-2. 探测前后工作树读数不变（无新增或改动文件）。
+1. 同一 CLI 与同一输入连续探测 ≥3 次，**探测脚本的 stdout 输出与退出码**逐字节相同（比较对象是探测输出，不是调用方写入的探测记录——后者含 `probed_at`，按构造不可逐字节相同，见 `data-model.md` E-4）。
+2. 探测前后工作树读数**不变**（两次 `git status --porcelain` 读数逐行相同即 delta 为空；MUST NOT 要求该读数本身为空）。
 3. 探测不启动任何进程、不绑定端口、不作为服务端接受连接。
 
-**当前实测读数**（2026-12-09，本机；证明该判据在真实 CLI 上可达成）：
+**当前实测读数**（2026-12-09，本机；证明该判据在真实 CLI 上可达成）。扫描对象是 `command -v qodercli` 解析到的可执行文件——`/home/agent/.local/bin/qodercli` 是指向 `/home/agent/.qoder/bin/qodercli/qodercli-1.1.108` 的符号链接（`research.md` § 本机实测），E-4 的 `cli_resolved_path` 与 `target_sha256` 使两者在记录上可区分：
 
 ```text
 $ B=/home/agent/.qoder/bin/qodercli/qodercli-1.1.108
@@ -93,7 +95,9 @@ $ for i in 1 2 3; do grep -a -o -F -e 'session/prompt' -e 'session/new' -e 'agen
 
 **判据**：六格逐格一致且理由非空；`undetermined` 永不产生 `protocol`，且不阻塞派发。
 
-**注意**：`undetermined` 与 `unsupported` 都回退，但**理由不同**——前者是「探测没读出来，按保守处理」，后者是「读出来了，不支持」。`unsupported` 内部还按 `capability_reason` 细分（无协议面 / 载体与完成判定路径冲突 / 需要端口），读者据此能定位到具体原因。
+**注意**：`undetermined` 与 `unsupported` 都回退，但**理由不同**——前者是「探测没读出来，按保守处理」，后者是「读出来了，不支持」。`unsupported` 内部还按 `capability_reason` 细分四类（目标 CLI 在 PATH 上不可解析 `cli-not-found` / 无协议面 / 载体与完成判定路径冲突 / 需要端口），读者据此能定位到具体原因。
+
+**载体形态不可采纳不构成第七格**（FR-032）：`supported` 读数只在载体形态可采纳时成立（`data-model.md` E-2 的可采纳性前提），因此不可采纳的协议面读数是 `unsupported` + 具名载体形态理由，落在这六格之内；任何不满足该前提的「支持」来源（声明事实、自述、措辞）MUST NOT 进入选择规则。
 
 ---
 
@@ -101,28 +105,32 @@ $ for i in 1 2 3; do grep -a -o -F -e 'session/prompt' -e 'session/new' -e 'agen
 
 **问题**：换通道会不会换掉完成判定或结算语义。
 
-**读法**：完成判定路径（完成哨兵字面量 + 「最后非空行」判定 + 退出记录）与通道无关，两条通道下同样在场且零改动；结算值域、每值正证据、反应与违例种类仍由 `shared/definitions/superagent-definitions.md` § Termination 与 `scripts/python/role-edge-check.py` 拥有。
+**读法**：完成判定路径（完成哨兵字面量 + 「最后非空行」判定 + 退出记录）与通道无关，两条通道下同样在场且零改动；结算值域、每值正证据、反应与违例种类仍由 `shared/definitions/superagent-definitions.md` § Termination 与 `scripts/python/role-edge-check.py` 拥有。协议通道在运行中途失效时 MUST NOT 被推断为取消，判定仍从既有证据推导（FR-033）。
 
-**判据**：
+**判据**（本线协议通道不实现，故只跑 stdio 通道；跨通道逐值比对属承载协议通道的后续特性，MUST NOT 以夹具替身冒充真实协议通道）：
 
-1. 同一夹具在两条通道下各执行一次结算，结算值与所需正证据类型逐值一致。
+1. 同一夹具在 **stdio 通道**执行一次结算，结算值与所需正证据类型与变更前逐值一致。
 2. 判定引擎的动作集、退出码与违例种类集合零新增。
-3. 哨兵字面量、watcher 判定表与退出码集合、阶段 deadline、确认门的变更前后 diff 为空。
+3. FR-015 的「既有判定纪律」封闭成员集（7 项，`requirements.md` FR-015 拥有）逐成员在 `BASELINE` 与 `HEAD` 之间的读数差异为空（比较单位是成员级规范化正文，MUST NOT 用整文件 diff 代替）。
 
-**当前实测读数**（2026-12-09，本机；本线类别解析）：
+**当前实测读数**（2026-12-09，本机；判据 2 的基线——引擎的动作集与退出码集合）：
 
 ```text
-$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:122-super-sub-channel"
-unit_id: spec:122-super-sub-channel
-flow_class: execution
-flow_type: -
-source: declaration
-marker: null
-basis: null
-neutral: false
+$ python3 .specify/scripts/python/role-edge-check.py --help
+usage: role-edge-check.py [-h] [--version] [--action {report,query,settle}]
+                          [--parent PARENT] [--child CHILD]
+                          [--state-dir STATE_DIR] [--teams-dir TEAMS_DIR]
+                          [--logs-dir LOGS_DIR] [--registry-dir REGISTRY_DIR]
+                          [--live-window LIVE_WINDOW]
+                          [--wait-deadline WAIT_DEADLINE]
+                          [--start-grace START_GRACE]
+                          [--format {json,text}]
+…
+Side effects: read-only; no file is written and no temporary file is created.
+Exit codes: 0 judged clean (…); 1 violations found; 2 unreadable or malformed input (…).
 ```
 
-本线为 `execution` 类，因此 plan 阶段按执行类门禁集校验；表达类的四项校验不适用。
+动作集 = `{report, query, settle}`，退出码集合 = `{0, 1, 2}`。实现阶段 MUST 以同一命令复采并断言零新增（SC-005 的证据指针之一）。判据 1 与判据 3 的读数由实现阶段经测试唯一入口采集后回填。
 
 ---
 

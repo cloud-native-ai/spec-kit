@@ -1,14 +1,14 @@
 # Contract: 工程纪律与迁移兼容（engineering-discipline）
 
 **Feature**: 122-super-sub-channel → Feature 122 Super↔Sub Communication Channel（协议优先 + stdio 回退）
-**FR 覆盖**: FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-031
+**FR 覆盖**: FR-015, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-029, FR-031
 **载体**: 框架源 `shared/`、`skills/`、`scripts/`；镜像经 `scripts/python/sync-mirrors.py` 与既有 publish → install → `specify init` 流程
 
 本契约规定本特性在工程纪律面上的可判定义务：零新增机制、并发安全、脚本接口、目录治理、命名、两顶帽子与迁移兼容。
 
 ## 条款
 
-- **C-055** (零新增机制): 变更集 MUST NOT 引入常驻服务、守护进程、调度器、第二 registry、第二状态面、集成队列或第二 ownership 模型。判据：变更集结构审计中该成员集计数全为 0。 (FR-021, FR-028)
+- **C-055** (零新增机制): 变更集 MUST NOT 引入 `requirements.md` FR-021 的「零新增机制」封闭成员集中的任一成员（该成员集由 FR-021 拥有，本契约按指针引用，MUST NOT 另立成员集——`channel-owner.contract.md` C-015 引用的是 owner 页 § Zero Second Mechanism 的成员名，两者不是同一词表）。判据：变更集结构审计中该成员集逐成员计数全为 0，计数单位为文件。 (FR-021, FR-028)
 
 - **C-056** (交付形态): 本特性的交付形态 MUST 落在提示词、脚本/配方与文档之内。`scripts/python/channel-probe.py` 是新增功能性脚本，受 C-058 约束。 (FR-021, FR-023)
 
@@ -26,7 +26,7 @@
 
 - **C-063** (不新增 instructions 常驻节): 本特性 MUST NOT 修改 `templates/instructions-template.md` 的 `## Super Agent (相对逻辑角色)` 指针节，也 MUST NOT 新增 instructions 常驻节。通道维度的可达性由 owner 页、派发前置检查与派发面承载。 (FR-026, FR-028)
 
-- **C-064** (既有判定纪律零改动): 哨兵字面量与「最后非空行」判定、watcher 判定与退出码、阶段 deadline、卡死处置、确认门 MUST 零改动。判据：逐项变更前后读数 diff 为空。 (FR-015, FR-028)
+- **C-064** (既有判定纪律零改动): `requirements.md` FR-015 的「既有判定纪律」封闭成员集（该成员集由 FR-015 拥有，本契约按指针引用，MUST NOT 另立成员集）MUST 逐成员零改动。判据：逐成员在 `BASELINE` 与 `HEAD` 之间的规范化正文读数 diff 为空，比较单位是成员级，MUST NOT 以整文件 diff 代替。 (FR-015, FR-028)
 
 - **C-065** (阶段链不变): 本特性 MUST NOT 改阶段链，MUST NOT 新建第二 runner：既有 runner 只接受附加字段写入与附加探测段的接线，MUST NOT 被替换或分叉。 (FR-027, FR-028)
 
@@ -63,7 +63,7 @@
 
 ## 守卫义务
 
-- C-055 的审计对象是变更集文件清单；成员集（常驻服务 / 守护 / 调度器 / 第二 registry / 第二状态面 / 集成队列 / 第二 ownership）逐项计数全为 0。逆样本：在变更集里种植一个带监听循环的脚本 → 红。
+- C-055 的审计对象是变更集文件清单；成员集按 `requirements.md` FR-021 的封闭成员集逐成员计数全为 0。逆样本：在变更集里种植一个带监听循环的脚本 → 红。
 - C-058 的判据是逐脚本三项读数（`--help` 退出码 0 且无写入、`--version` 退出码 0 且无写入、未声明选项非零退出被拒）。
 - C-062 的判据是 `scripts/python/sync-mirrors.py` 的镜像检查读数，且判据写成「本次触及的镜像对无**新增**漂移」——基线漂移 MUST 在编辑前实测并记录，MUST NOT 写成无法通过的绝对绿。
 - C-063 的判据是 `tests/contract/test_instructions_budget_superagent_section.py` 既有断言全部继续通过。

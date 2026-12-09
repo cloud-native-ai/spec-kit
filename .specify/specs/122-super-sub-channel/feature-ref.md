@@ -1,7 +1,7 @@
 # Feature Reference — 122-super-sub-channel → Feature 122 Super↔Sub Communication Channel（协议优先 + stdio 回退）
 
 **Branch**: `122-super-sub-channel` | **Date**: 2026-12-09
-**Spec**: `.specify/specs/122-super-sub-channel/requirements.md`（31 FR / 13 SC）
+**Spec**: `.specify/specs/122-super-sub-channel/requirements.md`（35 FR / 13 SC）
 **Registry row**: `.specify/features.md` · **Detail**: `.specify/features/122-super-sub-channel.md`（本阶段 `Draft → Planned`）
 
 ## Binding
@@ -12,21 +12,21 @@
 
 ## 共享交付根路径（跨特性重叠预检消费面）
 
-> **声明精度约定**：本文件的反引号路径**只用于实际交付面**（下表九项）。本特性消费但**不改动**的路径（镜像同步引擎、测试唯一入口、061 的能力矩阵、095 的判定引擎、instructions 模板）在下文一律以**非反引号纯文本**写出，使机器读取的交付声明与实际变更集一致——消费输入 MUST NOT 被读成交付物。
+> **声明精度约定**：本文件的反引号路径用于**本特性声明要改或要新建的路径**——下表九项交付根，以及下文「测试面」的八条测试路径（两者都是交付声明）。本特性**消费但不改**的路径（镜像同步引擎、测试唯一入口、061 的能力矩阵、095 的判定引擎、instructions 模板）在下文一律以**非反引号纯文本**写出，使机器读取的交付声明与实际变更集一致——消费输入 MUST NOT 被读成交付物。
 
 | 共享交付根路径 | 动作 | 归属 |
 |----------------|------|------|
 | `shared/definitions/superagent-definitions.md` | modify | 通道概念 / 封闭分类 / 选择规则 / 读数与理由域 / 载体形态描述符集的唯一 owner（就地扩展，A-01） |
 | `shared/definitions/subagent-definitions.md` | modify | 恰一条指向通道节的指针行 |
 | `scripts/python/channel-probe.py` | create | 派发前能力探测的可执行形态（只读；满足脚本接口契约） |
-| `skills/internal/run-agent/SKILL.md` | modify | 派发面通道选择与探测调用（按指针，不复制判据） |
-| `skills/internal/run-agent/references/dispatch-preflight.md` | modify | 探测的派发前宿主面（附加段；既有五族表零改动） |
-| `skills/internal/create-team/scripts/dispatch.sh` | modify | 通道附加字段写入既有 attempt 记录 |
+| `skills/internal/run-agent/SKILL.md` | modify | 派发面通道选择与探测调用（按指针，不复制判据）；**并把该文件 § Role-edge downlink 载荷块中逐字列出的下行角色字段标识符改为按路径引用 owner 页**（analyze `A-11`：该块自述「never copied here」却逐字列出了全集） |
+| `skills/internal/run-agent/references/dispatch-preflight.md` | modify | 探测的派发前宿主面（附加段；既有五族表零改动；结论按该文件既有记录面以 ≤3 行摘要写入调用方状态脊 / 派发凭证） |
+| `skills/internal/create-team/scripts/dispatch.sh` | modify | 通道附加字段写入既有 attempt 记录；**该文件既有 `carrier` 字面量 `c2-subprocess` 在 owner 页 § Carrier Evidence 无对应声明（analyze `A-12`），本线不改动该字面量，但实现阶段 MUST 在通道节写明 `carrier`（C1–C6 派生词表）与 `carrier_shape`（通道载体形态键集）正交、不互相覆盖** |
 | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | modify | 通道附加字段写入既有阶段 sidecar / attempt 记录 |
 | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | modify | 探测与通道记录的命令配方（按指针） |
 | `docs/reference/agents/design.md` | modify | 通道维度的用户面说明（按指针指向 owner 页） |
 
-**不新建**：上列七个交付根下**不新建任何平行定义页、第二能力面、第二 registry、第二状态面或新运行时目录**。唯一新建文件是上表第三行的探测脚本。
+**不新建**：上列**九个**交付根下**不新建任何平行定义页、第二能力面、第二 registry、第二状态面或新运行时目录**。唯一新建文件是上表第三行的探测脚本。
 
 **消费但不改（因此不在交付声明内）**：镜像同步引擎 scripts/python/sync-mirrors.py、测试唯一入口 scripts/bash/run-tests.sh、061 的能力矩阵宿主 scripts/python/execution-config.py、095 的判定引擎 scripts/python/role-edge-check.py 及其契约测试、instructions 模板 templates/instructions-template.md 与运行时 .specify/instructions.md。
 
@@ -45,7 +45,7 @@
 | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | .specify/skills/sdd-loop-driver/scripts/stage-runner.sh | 同上（pair skills/external） |
 | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | .specify/skills/sdd-loop-driver/references/dispatch-recipes.md | 同上 |
 | `docs/reference/agents/design.md` | — | 无镜像（docs/ 不随框架分发） |
-| tests/、test-evidence/ | — | 无镜像 / 无分发义务 |
+| tests/、.specify/specs/122-super-sub-channel/test-evidence/ | — | 无镜像 / 无分发义务 |
 
 instructions 模板与其运行时副本**不在本变更集内**（不新增 instructions 常驻节；既有指针节零改动）。
 
@@ -61,54 +61,60 @@ instructions 模板与其运行时副本**不在本变更集内**（不新增 in
 
 ## FR → 契约条款
 
-| FR | 条款 |
-|----|------|
-| FR-001 | C-001, C-002, C-009 |
-| FR-002 | C-001, C-018 |
-| FR-003 | C-005, C-006, C-009 |
-| FR-004 | C-011, C-044, C-049 |
-| FR-005 | C-013, C-014, C-045, C-046, C-047, C-050 |
-| FR-006 | C-012, C-046, C-050 |
-| FR-007 | C-015 |
-| FR-008 | C-020, C-021, C-022, C-025, C-077 |
-| FR-009 | C-007, C-008, C-009, C-016, C-024, C-026, C-027, C-034 |
-| FR-010 | C-007, C-027, C-028 |
-| FR-011 | C-010, C-022, C-023, C-025, C-026, C-029, C-030 |
-| FR-012 | C-016, C-031, C-032 |
-| FR-013 | C-006, C-035, C-038 |
-| FR-014 | C-006, C-036, C-037, C-038, C-039, C-044 |
-| FR-015 | C-003, C-004, C-039, C-040, C-041, C-064 |
-| FR-016 | C-013, C-040, C-041, C-047, C-048, C-049, C-052 |
-| FR-017 | C-051, C-052 |
-| FR-018 | C-042 |
-| FR-019 | C-043 |
-| FR-020 | C-013, C-045, C-049 |
-| FR-021 | C-015, C-022, C-044, C-055, C-056, C-079 |
-| FR-022 | C-057, C-069 |
-| FR-023 | C-033, C-056, C-058 |
-| FR-024 | C-059 |
-| FR-025 | C-017, C-060 |
-| FR-026 | C-018, C-019, C-061, C-062, C-063, C-070 |
-| FR-027 | C-031, C-053, C-054, C-065, C-068 |
-| FR-028 | C-055, C-063, C-064, C-065, C-070 |
-| FR-029 | C-067, C-078 |
-| FR-030 | C-009, C-071, C-072, C-073, C-074, C-075, C-076, C-077, C-079 |
-| FR-031 | C-066 |
+本表由六份契约的条款体逐条生成（每条条款末尾的 FR 引用），条款所属契约文件一并给出，定位无需另查区间声明。
+
+| FR | 条款（所属契约文件） |
+|----|----------------------|
+| FR-001 | `C-001`（channel-owner）, `C-002`（channel-owner）, `C-009`（channel-owner） |
+| FR-002 | `C-001`（channel-owner）, `C-018`（channel-owner） |
+| FR-003 | `C-005`（channel-owner）, `C-006`（channel-owner）, `C-009`（channel-owner） |
+| FR-004 | `C-011`（channel-owner）, `C-044`（channel-selection）, `C-049`（carrier-and-settlement） |
+| FR-005 | `C-013`（channel-owner）, `C-014`（channel-owner）, `C-045`（carrier-and-settlement）, `C-046`（carrier-and-settlement）, `C-047`（carrier-and-settlement）, `C-050`（carrier-and-settlement） |
+| FR-006 | `C-012`（channel-owner）, `C-046`（carrier-and-settlement）, `C-050`（carrier-and-settlement） |
+| FR-007 | `C-015`（channel-owner） |
+| FR-008 | `C-020`（capability-probe）, `C-021`（capability-probe）, `C-022`（capability-probe）, `C-025`（capability-probe）, `C-077`（research） |
+| FR-009 | `C-007`（channel-owner）, `C-008`（channel-owner）, `C-009`（channel-owner）, `C-016`（channel-owner）, `C-024`（capability-probe）, `C-026`（capability-probe）, `C-027`（capability-probe）, `C-034`（capability-probe） |
+| FR-010 | `C-007`（channel-owner）, `C-027`（capability-probe）, `C-028`（capability-probe） |
+| FR-011 | `C-010`（channel-owner）, `C-022`（capability-probe）, `C-023`（capability-probe）, `C-025`（capability-probe）, `C-026`（capability-probe）, `C-029`（capability-probe）, `C-030`（capability-probe） |
+| FR-012 | `C-016`（channel-owner）, `C-031`（capability-probe）, `C-032`（capability-probe） |
+| FR-013 | `C-006`（channel-owner）, `C-035`（channel-selection）, `C-038`（channel-selection） |
+| FR-014 | `C-006`（channel-owner）, `C-036`（channel-selection）, `C-037`（channel-selection）, `C-038`（channel-selection）, `C-039`（channel-selection）, `C-044`（channel-selection） |
+| FR-015 | `C-003`（channel-owner）, `C-004`（channel-owner）, `C-039`（channel-selection）, `C-040`（channel-selection）, `C-041`（channel-selection）, `C-064`（engineering-discipline） |
+| FR-016 | `C-013`（channel-owner）, `C-040`（channel-selection）, `C-041`（channel-selection）, `C-047`（carrier-and-settlement）, `C-048`（carrier-and-settlement）, `C-049`（carrier-and-settlement）, `C-052`（carrier-and-settlement） |
+| FR-017 | `C-051`（carrier-and-settlement）, `C-052`（carrier-and-settlement） |
+| FR-018 | `C-042`（channel-selection） |
+| FR-019 | `C-043`（channel-selection） |
+| FR-020 | `C-013`（channel-owner）, `C-045`（carrier-and-settlement）, `C-049`（carrier-and-settlement） |
+| FR-021 | `C-015`（channel-owner）, `C-022`（capability-probe）, `C-044`（channel-selection）, `C-055`（engineering-discipline）, `C-056`（engineering-discipline）, `C-079`（research） |
+| FR-022 | `C-057`（engineering-discipline）, `C-069`（engineering-discipline） |
+| FR-023 | `C-033`（capability-probe）, `C-034`（capability-probe）, `C-056`（engineering-discipline）, `C-058`（engineering-discipline） |
+| FR-024 | `C-059`（engineering-discipline） |
+| FR-025 | `C-017`（channel-owner）, `C-060`（engineering-discipline） |
+| FR-026 | `C-018`（channel-owner）, `C-019`（channel-owner）, `C-061`（engineering-discipline）, `C-062`（engineering-discipline）, `C-063`（engineering-discipline）, `C-070`（engineering-discipline） |
+| FR-027 | `C-032`（capability-probe）, `C-053`（carrier-and-settlement）, `C-054`（carrier-and-settlement）, `C-065`（engineering-discipline）, `C-068`（engineering-discipline） |
+| FR-028 | `C-055`（engineering-discipline）, `C-063`（engineering-discipline）, `C-064`（engineering-discipline）, `C-065`（engineering-discipline）, `C-070`（engineering-discipline） |
+| FR-029 | `C-067`（engineering-discipline）, `C-078`（research） |
+| FR-030 | `C-009`（channel-owner）, `C-071`（research）, `C-072`（research）, `C-073`（research）, `C-074`（research）, `C-075`（research）, `C-076`（research）, `C-077`（research）, `C-079`（research） |
+| FR-031 | `C-066`（engineering-discipline） |
+| FR-032 | `C-009`（channel-owner）, `C-035`（channel-selection）, `C-080`（channel-owner） |
+| FR-033 | `C-040`（channel-selection） |
+| FR-034 | `C-081`（channel-selection） |
+| FR-035 | `C-082`（channel-selection） |
 
 ## SC → 证据面
 
 | SC | Path | 证据面 |
 |----|------|--------|
-| SC-001 | final | 通道分类定义性正文全仓计数 = 1，其余为路径引用；`test_communication_channel.py::test_single_defining_body` + 种植逆样本 |
-| SC-002 | final | 本特性引入后产生的派发记录的 `channel` / `channel_reason` / `capability_probe_ref` 三字段非空可解析 |
-| SC-003 | final | 同一 CLI 连续 ≥3 次探测的输出与退出码逐字节相同 + 探测前后工作树读数为空（真实 CLI 与夹具各一次） |
-| SC-004 | final | 六格夹具矩阵逐格通道与理由一致且非空 + 「`stdio` 且理由缺失」记录计数 = 0 |
-| SC-005 | final | 同一夹具两条通道各一次结算的读数逐值一致 + 引擎动作集 / 退出码 / 违例种类零新增 |
-| SC-006 | final | 哨兵字面量、watcher 判定表与退出码集合、阶段 deadline、卡死处置与确认门的变更前后 diff 为空 |
-| SC-007 | final | 变更集结构审计的成员集计数全为 0 + 种植逆样本 |
-| SC-008 | supporting | 载体表与结算副本全仓计数 = 0 + 既有引擎契约测试通过 |
-| SC-009 | supporting | 既有 runner 完成判定读数一致 + 既有记录与 legacy 记录 diff 为空 |
-| SC-010 | supporting | 变更集清单无「只改运行时副本」的改动 + 镜像一致性检查读数（判据为「本次触及的镜像对无新增漂移」） |
+| SC-001 | final | 通道分类定义性正文计数 = 1（扫描范围按 C-001 声明的框架源树与镜像子树，`.specify/specs/**` 显式排除），其余为路径引用；`test_communication_channel.py::test_single_defining_body` + 种植逆样本 |
+| SC-002 | final | 本特性引入后产生的派发记录的 `channel` / `channel_reason` / `capability_probe_ref` 三字段非空可解析 + 父方与子方通道身份不一致时的具名冲突行读数（FR-034）+ 重试以新 label 为新尝试且旧尝试读数不被当作当前结果的读数（FR-035） |
+| SC-003 | final | 同一 CLI 连续 ≥3 次探测的**探测脚本 stdout 输出与退出码**逐字节相同 + 探测前后两次 `git status --porcelain` 读数逐行相同（delta 为空；MUST NOT 要求读数本身为空）；三次运行均未触发 `surface-timeout` 分支（触发时具名上报为环境异常，MUST NOT 重跑至绿）；真实 CLI 与夹具各一次 |
+| SC-004 | final | 六格夹具矩阵逐格通道与 `channel_reason` 一致且非空 + 「`stdio` 且理由缺失」记录计数 = 0 + 载体形态不可采纳时不产生 `protocol` 的逆样本读数（FR-032） |
+| SC-005 | final | 同一夹具在 **stdio 通道**执行一次结算的读数与变更前逐值一致 + 引擎动作集 / 退出码 / 违例种类零新增（`role-edge-check.py --help` 读数）+ 中途失效不被推断为取消的读数（FR-033）；跨通道逐值比对属后续特性，MUST NOT 以夹具替身冒充 |
+| SC-006 | final | FR-015 封闭成员集（7 项）逐成员在 `BASELINE` 与 `HEAD` 之间的规范化正文 diff 为空（成员级比较，MUST NOT 以整文件 diff 代替） |
+| SC-007 | final | 变更集结构审计中 FR-021 封闭成员集（8 项）逐成员文件计数全为 0 + 种植逆样本 |
+| SC-008 | supporting | 载体表与结算副本按 repo scan 计数 = 0 + 既有引擎契约测试通过；本线不引入新回传载体，前件不成立时按 `not-applicable` 记录并给出该读数 |
+| SC-009 | supporting | 既有 runner 完成判定读数一致 + 变更集内标记为 modify 的既有记录文件与 legacy 记录文件在 `BASELINE..HEAD` 区间的 `git diff` 为空 |
+| SC-010 | supporting | 变更集中每个 `.specify/` 运行时副本文件的改动逐个归入 ①（有对应框架源改动）或 ②（与框架源逐字节一致），无第三类 + 镜像一致性检查读数 |
 | SC-011 | supporting | 逐脚本 `--help` / `--version` / 未声明选项三项读数 |
 | SC-012 | supporting | 实现前红读数、实现后绿读数与测试唯一入口的运行命令记录 |
 | SC-013 | supporting | 本规格七条调研问题与 `research.md` 的逐条对照 + 事实三元组齐备性检查 |
