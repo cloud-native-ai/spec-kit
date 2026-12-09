@@ -83,7 +83,7 @@
 | Base source | `explicit` | `git-delta-review.sh base --since 15beae857 --head 2d30f1b41` |
 | Renderer mode | `renderer: text` | 记录头标记（agent 非交互调用，无 TTY） |
 | Changed / judged / skipped / gap files | 110 / 19 / 91 / 0 | 回执块逐字段抄录，未重算 |
-| Segment verdict | `not-evaluated` | 91 个跳过分（87 non-code/generated + 6 size-guard）不计覆盖信用（C-37）；0 blocking |
+| Segment verdict | `not-evaluated` | 91 个跳过分（77 non-code-file + 8 generated + 6 size-guard）不计覆盖信用（C-37）；0 blocking |
 | Gate verdict | `allow` | `report --summary --file ...` 退出 0（0 blocking / 0 important） |
 | Reason, when one applies | 6 个大型测试模块按 size-guard 聚焦未逐行读（各 507–1462 行），85 个 spec/证据/镜像文件按 non-code-file（77）或 generated（8）跳过；跳过合法但不构成覆盖信用（C-37），故段裁决为 `not-evaluated` 而非 `pass` | 回执 `file.NNN.reason` |
 | Uncommitted scope | 评审运行时工作树含 8 个未提交文件（本阶段证据 `review-targeted.*`、`review-hard-gate.*`、`review-smoke.json`、`review-closure-reading.json`、`review.jsonl`、`code-review.md` 等）；披露、不据此下结论 | 回执 `uncommitted_scope=8` |
