@@ -1,0 +1,34 @@
+members=32
+present  .specify/specs/122-super-sub-channel/plan.md
+present  .specify/specs/122-super-sub-channel/research.md
+present  .specify/specs/122-super-sub-channel/data-model.md
+present  .specify/specs/122-super-sub-channel/quickstart.md
+present  .specify/specs/122-super-sub-channel/contracts/channel-owner.contract.md
+present  .specify/specs/122-super-sub-channel/contracts/capability-probe.contract.md
+present  .specify/specs/122-super-sub-channel/contracts/channel-selection.contract.md
+present  .specify/specs/122-super-sub-channel/contracts/carrier-and-settlement.contract.md
+present  .specify/specs/122-super-sub-channel/contracts/engineering-discipline.contract.md
+present  .specify/specs/122-super-sub-channel/contracts/research.contract.md
+present  .specify/specs/122-super-sub-channel/feature-ref.md
+present  .specify/specs/122-super-sub-channel/verification.md
+present  .specify/specs/122-super-sub-channel/requirements.md
+present  shared/definitions/superagent-definitions.md
+present  shared/definitions/subagent-definitions.md
+present  scripts/python/channel-probe.py
+present  skills/internal/run-agent/SKILL.md
+present  skills/internal/run-agent/references/dispatch-preflight.md
+present  skills/internal/create-team/scripts/dispatch.sh
+present  skills/external/sdd-loop-driver/scripts/stage-runner.sh
+present  skills/external/sdd-loop-driver/references/dispatch-recipes.md
+present  docs/reference/agents/design.md
+present  tests/contract/test_communication_channel.py
+present  tests/contract/test_channel_probe.py
+present  tests/contract/test_channel_selection.py
+present  tests/contract/test_carrier_and_settlement.py
+present  tests/contract/test_channel_engineering.py
+present  tests/contract/test_research_artifact.py
+present  tests/integration/test_channel_fresh_init.py
+present  tests/fixtures/channel/
+present  .specify/features/122-super-sub-channel.md
+present  .specify/features.md
+missing_count=0

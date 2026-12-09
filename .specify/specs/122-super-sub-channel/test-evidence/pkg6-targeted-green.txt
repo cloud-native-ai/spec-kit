@@ -1,0 +1,27 @@
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_communication_channel.py tests/contract/test_channel_probe.py tests/contract/test_channel_selection.py tests/contract/test_carrier_and_settlement.py tests/contract/test_channel_engineering.py tests/contract/test_research_artifact.py tests/integration/test_channel_fresh_init.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [78 items]
+
+........................................................................ [ 92%]
+......                                                                   [100%]
+============================= 78 passed in 11.54s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 79 items / 78 deselected / 1 selected
+
+tests/contract/test_channel_probe.py .                                   [100%]
+
+======================= 1 passed, 78 deselected in 0.32s =======================
+# failed-name list written: .specify/specs/122-super-sub-channel/test-evidence/pkg6-targeted.names.txt (0 entries) passes=2

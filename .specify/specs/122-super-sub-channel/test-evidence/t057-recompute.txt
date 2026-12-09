@@ -1,0 +1,56 @@
+# T057 recompute — script interface / mirror / instructions budget / confirmation gate / audit
+date=2026-12-09T13:53:54Z
+
+## per-script interface readings (empty temp cwd; python for .py, bash for .sh)
+(empty temp cwd; python for .py, bash for .sh; script paths absolute)
+scripts/python/channel-probe.py help_rc=0 stdout_bytes=1398 stderr_bytes=0
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+scripts/python/channel-probe.py version_rc=0 stdout_bytes=24 stderr_bytes=0
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+scripts/python/channel-probe.py bogus_rc=2 stdout_bytes=0 stderr_bytes=56
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+skills/internal/create-team/scripts/dispatch.sh help_rc=0 stdout_bytes=398 stderr_bytes=0
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+skills/internal/create-team/scripts/dispatch.sh version_rc=0 stdout_bytes=19 stderr_bytes=0
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+skills/internal/create-team/scripts/dispatch.sh bogus_rc=2 stdout_bytes=0 stderr_bytes=454
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+skills/external/sdd-loop-driver/scripts/stage-runner.sh help_rc=0 stdout_bytes=1261 stderr_bytes=0
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+skills/external/sdd-loop-driver/scripts/stage-runner.sh version_rc=0 stdout_bytes=23 stderr_bytes=0
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+skills/external/sdd-loop-driver/scripts/stage-runner.sh bogus_rc=2 stdout_bytes=0 stderr_bytes=1317
+  cwd_after=['bogus.err', 'bogus.out', 'help.err', 'help.out', 'version.err', 'version.out']
+## instructions budget contract test (existing assertions keep passing)
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_instructions_budget_superagent_section.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [5 items]
+
+.....                                                                    [100%]
+============================== 5 passed in 6.24s ===============================
+# failed-name list written: .specify/.tmp/pkg6/t057/t057-instructions.names.txt (0 entries) passes=1
+instructions test rc=0
+
+## mirror consistency (--check; 判据 = 无新增漂移)
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+check_rc=0
+
+## confirmation gate scan (five touched declaration files; T001 baseline = 0/0/0/0/2)
+shared/definitions/superagent-definitions.md: 0
+shared/definitions/subagent-definitions.md: 0
+skills/internal/run-agent/SKILL.md: 0
+skills/internal/run-agent/references/dispatch-preflight.md: 0
+skills/external/sdd-loop-driver/references/dispatch-recipes.md: 2
+total: 30
+
+## worktree delta around the script-interface readings
+WORKTREE_DELTA=empty

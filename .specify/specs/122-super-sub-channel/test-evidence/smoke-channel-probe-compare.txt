@@ -1,0 +1,8 @@
+# smoke determinism comparison — three probe runs, byte-identical stdout, rc=0 each
+run1 rc=0
+23574a85290aa71acaf8a1f3371943082828575c7aeb2d99b6c4a986002d2766  .specify/.tmp/pkg6/smoke-1.json
+run2 rc=0
+23574a85290aa71acaf8a1f3371943082828575c7aeb2d99b6c4a986002d2766  .specify/.tmp/pkg6/smoke-2.json
+run3 rc=0
+23574a85290aa71acaf8a1f3371943082828575c7aeb2d99b6c4a986002d2766  .specify/.tmp/pkg6/smoke-3.json
+BYTE_IDENTICAL=yes
