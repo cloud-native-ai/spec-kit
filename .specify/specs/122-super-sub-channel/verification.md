@@ -634,3 +634,10 @@ sample_id=SC-013
 evidence_path=.specify/specs/122-super-sub-channel/test-evidence/t058-research-green.txt
 evidence_sha256=5b22c4a02a4e9d98d94dd495a235bf090032a0156f054bf81b0b940f9f6282d4
 verdict=pass
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=1b1174e5fc33ef437a4692daba9cdf46609b8b76
+HARD_GATE_END_SHA=5cf72e4aee76efdbdb273c108e3f2102a9abaa98
+
+`base` 取 `requirements.md` § Success Criteria 度量口径的 `BASELINE`（本规格 requirements.md 首次落盘提交 `d0a5cc745` 的第一父提交 `1b1174e5f`）。`end` 行由实现阶段写入**收尾提交之前**的候选树（`5cf72e4ae`，即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。

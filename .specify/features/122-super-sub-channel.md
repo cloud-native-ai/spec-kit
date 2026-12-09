@@ -3,9 +3,9 @@
 **Feature ID**: 122
 **Name**: Super↔Sub Communication Channel（协议优先 + stdio 回退）
 **Description**: 在 023 / 060 / 061 / 095 / 104 之上强化 super agent ↔ subagent 的通信通道：定义通道概念与封闭分类（成员集与语义的唯一 owner 为 `shared/definitions/superagent-definitions.md`），规定派发前的确定性零副作用能力探测，落实「支持协议则优先协议、不支持则回退 stdout/stderr」的判定链与具名回退记录，并要求两条通道下完成判定、结算语义、载体证据、上行五要素与四类消息保持同一语义；零新增机制（封闭成员集按 requirements FR-021 指针引用，不在此另立），新载体只以修订 `shared/definitions/superagent-definitions.md` 的方式落地。
-**Status**: Planned
+**Status**: Implemented
 **Created**: 2026-12-09
-**Last Updated**: 2026-12-09（implement 收口包：plan + tasks 事实同步；状态保持 `Planned`）
+**Last Updated**: 2026-12-09（implement 完成：`closure-acceptance-check` accept，`Planned → Implemented`）
 
 ## Overview
 
@@ -96,3 +96,4 @@ Plan-stage rulings carried into implementation:
 | 2026-12-09 | requirements（analyze 上游修复，run `r20261209T035636Z-122a`） | Planned | 按 analyze 合并报告修复 `requirements.md`（`§1` wp01 的 CRITICAL/HIGH 与指向 requirements 的槽位条目）：FR 由 31 增至 **35**（新增 FR-032…FR-035，只承载已写明的义务）、SC 保持 13（编号稳定）；门读数见 `test-evidence/requirements-repair2-gates.txt`（`validate-requirements` ok 0 error / 0 warning；`pre-analyze --stage requirements` `decision=pass errors=0`；`decomposition-check --mode plan` `proceed`）；状态读数与索引行统一为 `Planned`（本文件此前六处 `Draft` 断言已消除） |
 | 2026-12-09 | requirements（analyze 第 2 轮回环修复，run `r20261209T035636Z-122a` stage_attempt 2） | Planned | 按 analyze 合并报告 r2 修复 6 条新 HIGH + F-05 清单 part：F-34（`channel_preference` 两步判定规则收敛，FR-003 唯一 owner / FR-013 / SC-004 同源引用）、E-24（SC-002 判据扩三段以承载 FR-034/FR-035；SC-004 矩阵补「支持但载体形态不可采纳」维；SC-005 补定义源唯一性判据）、E-25（SC-003 补 FR-008 成员集 ②–⑤ 判据）、`r2-wp01-F004`（「规范性定义正文」判别规则与允许例外集，注册表描述改指针）、E-26（FR-012/022/024/025/029 各补验收场景出口：US2 AS5、US5 AS5–8）、`r2-wp01-F006`（SC-006/007/009/010 四项度量定义）、F-05（清单读数与覆盖声明按实测重章）；FR 保持 **35**、SC 保持 **13**（plan 侧「13 SC」live 计数断言不改）、验收场景 19 → **24**；门读数见 `test-evidence/requirements-repair3-gates.txt`（`validate-requirements` ok 0 error / 0 warning，408 行 / 48 definition rows；`pre-analyze --stage requirements` `decision=pass errors=0 advisories=65`；`decomposition-check --mode plan` `proceed`） |
 | 2026-12-09 | implement（收口包 pkg6 / T049 登记复核） | Planned | plan + tasks 事实同步：Key Changes 增补 plan（设计产物集 / 82 条款 / plan 裁决）与 tasks（62 任务行 / Tests Mode ON / 82 条款绿点）两条；Related Files 补齐 plan / research / data-model / quickstart / contracts / feature-ref / tasks；索引行 Last Updated 同步。状态保持 `Planned`——`Implemented` 迁移归 `/speckit.implement` 收口提交 |
+| 2026-12-09 | implement（收口包 pkg6 收尾提交） | Implemented | `closure-acceptance-check.py` 对候选收尾树复跑 `verdict=accept`（`final_path` 7/7 pass、四项完成条件全真、`waived` 空集）；payload `test-evidence/closure-verdict.json` + 读数身份行 `test-evidence/stage-evidence-index.md`（`CLOSURE_READING_COMMIT=5cf72e4aee76efdbdb273c108e3f2102a9abaa98`）与本翻转同批落账；62 任务行收口（61 `[X]` + T051 `[~]`，全量槽位归驱动 closure）；7 个测试模块 79/79 绿、7 个红跑块过 GATE-5；两载体同步 `Planned → Implemented` |
