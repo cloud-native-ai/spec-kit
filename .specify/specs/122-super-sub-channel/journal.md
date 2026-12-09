@@ -68,3 +68,15 @@
 | 58 | 2026-12-09T05:02:41Z | 2026-12-09T04:54:15Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/workspace-plan.json | - | persistent:commit:5876a488eb1513f84c1daad7413c7a346b5b4a90 |
 | 59 | 2026-12-09T05:02:41Z | 2026-12-09T04:54:23Z | - | commit | - | - | - | persistent:commit:0cb2b93f303498985238c3ab35e11b93aa2f5e98 |
 | 60 | 2026-12-09T05:02:41Z | 2026-12-09T04:59:47Z | - | commit | - | - | - | persistent:commit:44d2a2056eb0b288b322232e0005bc902dfd15cd |
+| 61 | 2026-12-09T05:14:38Z | 2026-12-09T05:11:35Z | tasks | stage-end | - | - | 0 | runtime:status:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/status-122-super-sub-channel-tasks |
+| 62 | 2026-12-09T05:14:38Z | 2026-12-09T05:11:35Z | tasks | stage-verdict | - | - | 0 | runtime:status:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/status-122-super-sub-channel-tasks; runtime:log:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/log-122-super-sub-channel-tasks.log |
+| 63 | 2026-12-09T05:14:38Z | 2026-12-09T05:13:51Z | checklist | stage-start | - | - | - | runtime:pid:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/pid-122-super-sub-channel-checklist |
+| 64 | 2026-12-09T05:14:38Z | - | checklist | dispatch | - | - | - | runtime:meta:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/prompt-122-super-sub-channel-checklist.md.meta.json |
+| 65 | 2026-12-09T05:14:38Z | - | tasks | checkpoint | - | .specify/specs/122-super-sub-channel/checkpoints/04-tasks.md | - | persistent:checkpoint:.specify/specs/122-super-sub-channel/checkpoints/04-tasks.md |
+| 66 | 2026-12-09T05:14:38Z | 2026-12-09T05:09:59Z | - | commit | - | - | - | persistent:commit:fd391a7e9e5512485025029f87ef08caf959694e |
+| 67 | 2026-12-09T05:14:38Z | 2026-12-09T05:09:59Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/tasks.md | - | persistent:commit:fd391a7e9e5512485025029f87ef08caf959694e |
+| 68 | 2026-12-09T05:14:38Z | 2026-12-09T05:09:59Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/tasks-gates.txt | - | persistent:commit:fd391a7e9e5512485025029f87ef08caf959694e |
+| 69 | 2026-12-09T05:14:38Z | 2026-12-09T05:09:59Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/tasks.jsonl | - | persistent:commit:fd391a7e9e5512485025029f87ef08caf959694e |
+| 70 | 2026-12-09T05:14:38Z | 2026-12-09T05:11:14Z | - | commit | - | - | - | persistent:commit:376fc9ed7c6263b2afe1edf8989a93ede4b0177e |
+| 71 | 2026-12-09T05:14:38Z | 2026-12-09T05:13:51Z | - | commit | - | - | - | persistent:commit:cbbfa4325e96c492e4a203e9032e99d6a4447b31 |
+| 72 | 2026-12-09T05:14:38Z | 2026-12-09T05:13:51Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/workspace-tasks.json | - | persistent:commit:cbbfa4325e96c492e4a203e9032e99d6a4447b31 |
