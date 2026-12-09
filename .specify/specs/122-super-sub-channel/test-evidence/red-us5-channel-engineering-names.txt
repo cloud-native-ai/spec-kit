@@ -1,0 +1,15 @@
+tests/contract/test_channel_engineering.py::test_confirmation_gate_scan_adds_no_hits
+tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+tests/contract/test_channel_engineering.py::test_existing_judgement_discipline_unchanged
+tests/contract/test_channel_engineering.py::test_grounded_naming
+tests/contract/test_channel_engineering.py::test_instructions_pointer_section_untouched
+tests/contract/test_channel_engineering.py::test_mirror_consistency
+tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+tests/contract/test_channel_engineering.py::test_no_new_directory
+tests/contract/test_channel_engineering.py::test_no_second_runner
+tests/contract/test_channel_engineering.py::test_one_file_per_entry
+tests/contract/test_channel_engineering.py::test_red_first_via_runner
+tests/contract/test_channel_engineering.py::test_script_interface_contract
+tests/contract/test_channel_engineering.py::test_two_hats_framework_source
+tests/contract/test_channel_engineering.py::test_two_writers_distinct_paths
+tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit

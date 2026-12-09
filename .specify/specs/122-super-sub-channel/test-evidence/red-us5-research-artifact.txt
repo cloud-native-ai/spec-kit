@@ -1,0 +1,250 @@
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_research_artifact.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [9 items]
+
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+_________________________ test_seven_questions_covered _________________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_seven_questions_covered():
+        """C-071: every question of the requirements has its own Q section."""
+>       questions = _research_questions()
+                    ^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:250: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:170: in _research_questions
+    text = _read(REQUIREMENTS)
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+____________________ test_qodercli_reading_and_probe_method ____________________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_qodercli_reading_and_probe_method():
+        """C-077: measured qodercli readings + a method consistent with C-024."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:554: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+________________________ test_every_gap_has_disposition ________________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_every_gap_has_disposition():
+        """C-075: three-way disposition on every gap; unrepresentable names a constraint."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:443: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+__________________________ test_no_adaptation_promise __________________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_adaptation_promise():
+        """C-078: host CLI facts are recorded; a promise sentence turns the check red."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:614: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+_________________________ test_form_boundary_explained _________________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_form_boundary_explained():
+        """C-079: FR-021 by pointer, probe boundaries, named fallback, no inline set."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:654: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+_______________________ test_conflicts_recorded_verbatim _______________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_conflicts_recorded_verbatim():
+        """C-076: every conflict subsection keeps both sides with each side's URL."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:491: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+_____________________ test_every_external_fact_has_triple ______________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_every_external_fact_has_triple():
+        """C-072: structure check only — each fact line carries the triple."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:274: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+____________________ test_representability_section_present _____________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_representability_section_present():
+        """C-074: the Q2 section reaches the owner tables by path and copies none."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:387: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+_______________________ test_protocol_dimension_coverage _______________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_protocol_dimension_coverage():
+        """C-073: each protocol section carries all eight dimension headings."""
+>       text = _research()
+               ^^^^^^^^^^^
+
+tests/contract/test_research_artifact.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_research_artifact.py:131: in _research
+    return _read(RESEARCH)
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_research_artifact.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_research_artifact.py::test_seven_questions_covered
+FAILED tests/contract/test_research_artifact.py::test_qodercli_reading_and_probe_method
+FAILED tests/contract/test_research_artifact.py::test_every_gap_has_disposition
+FAILED tests/contract/test_research_artifact.py::test_no_adaptation_promise
+FAILED tests/contract/test_research_artifact.py::test_form_boundary_explained
+FAILED tests/contract/test_research_artifact.py::test_conflicts_recorded_verbatim
+FAILED tests/contract/test_research_artifact.py::test_every_external_fact_has_triple
+FAILED tests/contract/test_research_artifact.py::test_representability_section_present
+FAILED tests/contract/test_research_artifact.py::test_protocol_dimension_coverage
+============================== 9 failed in 6.25s ===============================
+# failed-name list written: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-research-artifact-names.txt (9 entries) passes=1

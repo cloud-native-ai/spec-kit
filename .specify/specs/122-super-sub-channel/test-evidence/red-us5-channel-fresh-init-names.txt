@@ -1,0 +1,1 @@
+tests/integration/test_channel_fresh_init.py::test_fresh_init_carries_the_channel_section

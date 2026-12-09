@@ -268,3 +268,84 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-car
   - `explicit-cancel: verdict=cancelled detail=cancellation-record claim=cancelled` —— 只有母方显式取消记录产生 `cancelled`。结算 `rc=0`。
 - **通道维度未引入第二套判定**：引擎动作集 `{report, query, settle}`、退出码 `0/1/2`、违例种类（边 4 + 结算 3）与结算值域 7 值**零新增**（T033 读数，帮助面逐字 + 模块常量）；引擎文件字节与改前一致（T029）。通道附加字段双胞胎（`test_disconnect_is_not_cancellation` 的第二组断言）与不带附加字段的读数逐值相同。
 - **结论**：FR-033 / C-040 的承载与验证成立——中途失效按既有结算契约从既有证据判定，断连不被推断为取消，通道维度没有引入第二套判定（SC-005 的 FR-033 侧读数）。
+
+## Red-run record — tests/contract/test_channel_engineering.py
+
+> 门行逐字引用（GATE-5；`tasks.md` § Completion Gate）：
+> - GATE-5: Red-run record complete and valid — check: over `.specify/specs/122-super-sub-channel/verification.md`（该文件是 red-run record 的**唯一承载文件**；各红跑行 T007 / T013 / T020 / T028 / T037 直接把块写入该文件，MUST NOT 另建第二份同 schema 记录）：(A) block scan `awk 'function full() { return c["red_run_command"]==1 && c["red_run_exit_code"]==1 && c["red_run_failing_count"]==1 && c["red_run_failing_names"]==1 && c["red_run_evidence_path"]==1 } /^## / { if (n>0 && !full()) bad=1; if ($0 ~ /^## Red-run record — /) { n++; delete c; inblk=1 } else { inblk=0 } next } /^red_run_(command|exit_code|failing_count|failing_names|evidence_path)=/ { if (!inblk) { bad=1; next } split($0, kv, "="); c[kv[1]]++ } END { if (n==0 || (inblk && !full())) bad=1; exit bad }' .specify/specs/122-super-sub-channel/verification.md` exits 0；(B) `grep -cE '^red_run_exit_code=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_exit_code=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(C) `grep -cE '^red_run_failing_count=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_failing_count=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(D) every `grep -oE '^red_run_evidence_path=.*' .specify/specs/122-super-sub-channel/verification.md` value resolves to an existing, non-empty file (`test -s`)；(E) `grep -cE '^red_run_command=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_command=.+' .specify/specs/122-super-sub-channel/verification.md`；then RUN→READ：确认名字与计数一致、每条 red-first 声明引用的标签存在且覆盖同一测试集。Condition-set owner: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary — this row carries the check, not a second schema.
+
+- **Context**: T037（US5，blockedBy T034/T035/T036/T059）。US5 的测试作者行 T034–T036 在任务图中排在 US1–US4 之后，而本模块钉住的部分对象（通道节、探测脚本、附加字段、既有零改动面）已由 pkg1–pkg4 在作者行之前落位；为使 red-first 判据可如实复现，同一测试模块在 **BASELINE 的临时检出**（`git worktree add --detach … 1b1174e5f` + 拷入该模块）中运行——`BASELINE = 1b1174e5f` 是 `requirements.md` 首次落盘提交 `d0a5cc745` 的第一父提交（按 `requirements.md` § Success Criteria 的度量口径计算），该树恰好是「被断言的全部本特性制品均不存在」的改前树。临时检出在红跑证据全量捕获后已移除（`git worktree remove --force` + `prune`）。
+- **Date (UTC)**: 2026-12-09（T037 采集时点；基线检出 HEAD = `1b1174e5f`）
+- **Red-first 原因判定**: 失败原因全部为**制品缺失**而非断言写错——4 条为 `AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE … cannot be resolved`；3 条为 `AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md`；2 条为 `AssertionError: artifact missing: scripts/python/channel-probe.py`；各 1 条为 `verification.md` / `research.md` / `plan.md` / `notes/pre-change-measurements.md` / `notes/baseline-mirror-check.txt` 的具名缺件断言；另 1 条为派发面缺失的具名断言（`skills/internal/run-agent/SKILL.md no longer documents the per-entry probe record name`——该段落由本特性 T016/T021 写入，改前树不存在）。无收集错误、无 import 错误。
+- **失败名与计数一致性**: 名单文件 15 行 = `red_run_failing_count=15`；测试集为 `tests/contract/test_channel_engineering.py` 的全部 15 个计划测试函数（C-055…C-067、C-069、C-070 的承载断言）。
+
+red_run_command=git worktree add --detach .specify/.tmp/pkg5/red/baseline-tree 1b1174e5fc33ef437a4692daba9cdf46609b8b76 && cp tests/contract/test_channel_engineering.py .specify/.tmp/pkg5/red/baseline-tree/tests/contract/ && (cd .specify/.tmp/pkg5/red/baseline-tree && SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_engineering.py --names-out /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-engineering-names.txt > /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-engineering.txt 2>&1)
+red_run_exit_code=1
+red_run_failing_count=15
+red_run_failing_names=tests/contract/test_channel_engineering.py::test_confirmation_gate_scan_adds_no_hits,tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc,tests/contract/test_channel_engineering.py::test_existing_judgement_discipline_unchanged,tests/contract/test_channel_engineering.py::test_grounded_naming,tests/contract/test_channel_engineering.py::test_instructions_pointer_section_untouched,tests/contract/test_channel_engineering.py::test_mirror_consistency,tests/contract/test_channel_engineering.py::test_no_adaptation_promise,tests/contract/test_channel_engineering.py::test_no_new_directory,tests/contract/test_channel_engineering.py::test_no_second_runner,tests/contract/test_channel_engineering.py::test_one_file_per_entry,tests/contract/test_channel_engineering.py::test_red_first_via_runner,tests/contract/test_channel_engineering.py::test_script_interface_contract,tests/contract/test_channel_engineering.py::test_two_hats_framework_source,tests/contract/test_channel_engineering.py::test_two_writers_distinct_paths,tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit
+red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-engineering.txt
+
+**真实红输出（runner 与 pytest 摘要，逐字）**：
+
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_channel_engineering.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================== 15 failed in 6.70s ==============================
+# failed-name list written: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-engineering-names.txt (15 entries) passes=1
+```
+
+**退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
+
+## Red-run record — tests/integration/test_channel_fresh_init.py
+
+> 门行逐字引用（GATE-5；`tasks.md` § Completion Gate）：
+> - GATE-5: Red-run record complete and valid — check: over `.specify/specs/122-super-sub-channel/verification.md`（该文件是 red-run record 的**唯一承载文件**；各红跑行 T007 / T013 / T020 / T028 / T037 直接把块写入该文件，MUST NOT 另建第二份同 schema 记录）：(A) block scan `awk 'function full() { return c["red_run_command"]==1 && c["red_run_exit_code"]==1 && c["red_run_failing_count"]==1 && c["red_run_failing_names"]==1 && c["red_run_evidence_path"]==1 } /^## / { if (n>0 && !full()) bad=1; if ($0 ~ /^## Red-run record — /) { n++; delete c; inblk=1 } else { inblk=0 } next } /^red_run_(command|exit_code|failing_count|failing_names|evidence_path)=/ { if (!inblk) { bad=1; next } split($0, kv, "="); c[kv[1]]++ } END { if (n==0 || (inblk && !full())) bad=1; exit bad }' .specify/specs/122-super-sub-channel/verification.md` exits 0；(B) `grep -cE '^red_run_exit_code=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_exit_code=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(C) `grep -cE '^red_run_failing_count=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_failing_count=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(D) every `grep -oE '^red_run_evidence_path=.*' .specify/specs/122-super-sub-channel/verification.md` value resolves to an existing, non-empty file (`test -s`)；(E) `grep -cE '^red_run_command=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_command=.+' .specify/specs/122-super-sub-channel/verification.md`；then RUN→READ：确认名字与计数一致、每条 red-first 声明引用的标签存在且覆盖同一测试集。Condition-set owner: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary — this row carries the check, not a second schema.
+
+- **Context**: T037（US5，blockedBy T034/T035/T036/T059）。与上一条同批：在 BASELINE 临时检出中运行（通道节由 T008 才落地，改前树的框架源没有 `## Communication Channel (通信通道)`），red-first 的判据由此可如实复现。临时检出已移除。
+- **Date (UTC)**: 2026-12-09（T037 采集时点；基线检出 HEAD = `1b1174e5f`）
+- **Red-first 原因判定**: 失败原因为**制品缺失**——1 条 `AssertionError: artifact missing: the framework source shared/definitions/superagent-definitions.md carries no '## Communication Channel (通信通道)'`；无收集错误、无 import 错误。
+- **失败名与计数一致性**: 名单文件 1 行 = `red_run_failing_count=1`；测试集为 `tests/integration/test_channel_fresh_init.py` 的全部 1 个计划测试函数。
+
+red_run_command=git worktree add --detach .specify/.tmp/pkg5/red/baseline-tree 1b1174e5fc33ef437a4692daba9cdf46609b8b76 && mkdir -p .specify/.tmp/pkg5/red/baseline-tree/tests/integration && cp tests/integration/test_channel_fresh_init.py .specify/.tmp/pkg5/red/baseline-tree/tests/integration/ && (cd .specify/.tmp/pkg5/red/baseline-tree && SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/integration/test_channel_fresh_init.py --names-out /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-fresh-init-names.txt > /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-fresh-init.txt 2>&1)
+red_run_exit_code=1
+red_run_failing_count=1
+red_run_failing_names=tests/integration/test_channel_fresh_init.py::test_fresh_init_carries_the_channel_section
+red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-fresh-init.txt
+
+**真实红输出（runner 与 pytest 摘要，逐字）**：
+
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/integration/test_channel_fresh_init.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================== 1 failed in 6.21s ===============================
+# failed-name list written: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-fresh-init-names.txt (1 entries) passes=1
+```
+
+**退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
+
+## Red-run record — tests/contract/test_research_artifact.py
+
+> 门行逐字引用（GATE-5；`tasks.md` § Completion Gate）：
+> - GATE-5: Red-run record complete and valid — check: over `.specify/specs/122-super-sub-channel/verification.md`（该文件是 red-run record 的**唯一承载文件**；各红跑行 T007 / T013 / T020 / T028 / T037 直接把块写入该文件，MUST NOT 另建第二份同 schema 记录）：(A) block scan `awk 'function full() { return c["red_run_command"]==1 && c["red_run_exit_code"]==1 && c["red_run_failing_count"]==1 && c["red_run_failing_names"]==1 && c["red_run_evidence_path"]==1 } /^## / { if (n>0 && !full()) bad=1; if ($0 ~ /^## Red-run record — /) { n++; delete c; inblk=1 } else { inblk=0 } next } /^red_run_(command|exit_code|failing_count|failing_names|evidence_path)=/ { if (!inblk) { bad=1; next } split($0, kv, "="); c[kv[1]]++ } END { if (n==0 || (inblk && !full())) bad=1; exit bad }' .specify/specs/122-super-sub-channel/verification.md` exits 0；(B) `grep -cE '^red_run_exit_code=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_exit_code=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(C) `grep -cE '^red_run_failing_count=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_failing_count=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(D) every `grep -oE '^red_run_evidence_path=.*' .specify/specs/122-super-sub-channel/verification.md` value resolves to an existing, non-empty file (`test -s`)；(E) `grep -cE '^red_run_command=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_command=.+' .specify/specs/122-super-sub-channel/verification.md`；then RUN→READ：确认名字与计数一致、每条 red-first 声明引用的标签存在且覆盖同一测试集。Condition-set owner: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary — this row carries the check, not a second schema.
+
+- **Context**: T037（US5，blockedBy T034/T035/T036/T059）。与上两条同批：`research.md` 是 plan 阶段产物，在本特性的改前树（BASELINE）中不存在；在 BASELINE 临时检出中运行本模块，red-first 的判据由此可如实复现。临时检出已移除。
+- **Date (UTC)**: 2026-12-09（T037 采集时点；基线检出 HEAD = `1b1174e5f`）
+- **Red-first 原因判定**: 失败原因全部为**制品缺失**而非断言写错——8 条为 `AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md`；1 条为 `AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md`（问题清单提取在该树不可解析）。无收集错误、无 import 错误。
+- **失败名与计数一致性**: 名单文件 9 行 = `red_run_failing_count=9`；测试集为 `tests/contract/test_research_artifact.py` 的全部 9 个计划测试函数（C-071…C-079 的承载断言）。
+
+red_run_command=git worktree add --detach .specify/.tmp/pkg5/red/baseline-tree 1b1174e5fc33ef437a4692daba9cdf46609b8b76 && cp tests/contract/test_research_artifact.py .specify/.tmp/pkg5/red/baseline-tree/tests/contract/ && (cd .specify/.tmp/pkg5/red/baseline-tree && SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_research_artifact.py --names-out /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-research-artifact-names.txt > /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-research-artifact.txt 2>&1)
+red_run_exit_code=1
+red_run_failing_count=9
+red_run_failing_names=tests/contract/test_research_artifact.py::test_conflicts_recorded_verbatim,tests/contract/test_research_artifact.py::test_every_external_fact_has_triple,tests/contract/test_research_artifact.py::test_every_gap_has_disposition,tests/contract/test_research_artifact.py::test_form_boundary_explained,tests/contract/test_research_artifact.py::test_no_adaptation_promise,tests/contract/test_research_artifact.py::test_protocol_dimension_coverage,tests/contract/test_research_artifact.py::test_qodercli_reading_and_probe_method,tests/contract/test_research_artifact.py::test_representability_section_present,tests/contract/test_research_artifact.py::test_seven_questions_covered
+red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-us5-research-artifact.txt
+
+**真实红输出（runner 与 pytest 摘要，逐字）**：
+
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_research_artifact.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================== 9 failed in 6.25s ===============================
+# failed-name list written: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-research-artifact-names.txt (9 entries) passes=1
+```
+
+**退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。

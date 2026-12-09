@@ -1,0 +1,423 @@
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_channel_engineering.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [15 items]
+
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+___________________________ test_one_file_per_entry ____________________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27479/popen-gw2/test_one_file_per_entry0')
+
+    def test_one_file_per_entry(tmp_path):
+        """C-057: per-entry probe records, no shared mutable store, index on read."""
+        skill = _read(RUN_AGENT)
+        recipes_rel = "skills/external/sdd-loop-driver/references/dispatch-recipes.md"
+        recipes = _read(REPO_ROOT / recipes_rel)
+        for text, source in ((skill, RUN_AGENT_REL), (recipes, recipes_rel)):
+>           assert "<label>.channel-probe.json" in text, (
+                f"{source} no longer documents the per-entry probe record name"
+            )
+E           AssertionError: skills/internal/run-agent/SKILL.md no longer documents the per-entry probe record name
+E           assert '<label>.channel-probe.json' in '---\nname: run-agent\ndescription: Dispatch an existing Agent Instance or Template as a live subagent execution — res...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/contract/test_channel_engineering.py:545: AssertionError
+__________________________ test_red_first_via_runner ___________________________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_red_first_via_runner():
+        """C-066: every planned module has a valid red-run record through the runner."""
+>       text = _read(VERIFICATION)
+               ^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:1137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/verification.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/verification.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/verification.md').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+__________________________ test_no_adaptation_promise __________________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_adaptation_promise():
+        """C-067: no commitment to adapt the protocol channel for every host CLI."""
+>       research = _read(REPO_ROOT / SPEC_DIR_REL / "research.md")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:1212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/research.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/research.md').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+_______________________ test_two_writers_distinct_paths ________________________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27479/popen-gw13/test_two_writers_distinct_path0')
+
+    def test_two_writers_distinct_paths(tmp_path):
+        """C-069: two writers probing different labels land on disjoint path sets."""
+>       payload = _probe_payload()
+                  ^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:1241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cli = 'channel-fixture-acp'
+
+    def _probe_payload(cli: str = "channel-fixture-acp") -> dict:
+>       assert PROBE.is_file(), f"artifact missing: {PROBE_REL}"
+E       AssertionError: artifact missing: scripts/python/channel-probe.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/scripts/python/channel-probe.py').is_file
+
+tests/contract/test_channel_engineering.py:516: AssertionError
+________________________ test_script_interface_contract ________________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27479/popen-gw3/test_script_interface_contract0')
+
+    def test_script_interface_contract(tmp_path):
+        """C-058: --help / --version exit 0 without writes; unknown options rejected."""
+        for rel in FUNCTIONAL_SCRIPTS:
+            script = REPO_ROOT / rel
+            workdir = tmp_path / Path(rel).name
+            workdir.mkdir()
+    
+>           short = _run_script(script, ["-h"], workdir)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+script = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/scripts/python/channel-probe.py')
+args = ['-h']
+cwd = PosixPath('/tmp/pytest-of-agent/pytest-27479/popen-gw3/test_script_interface_contract0/channel-probe.py')
+env = None
+
+    def _run_script(script: Path, args: list[str], cwd: Path, env: dict | None = None) -> subprocess.CompletedProcess:
+>       assert script.is_file(), f"artifact missing: {script.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: scripts/python/channel-probe.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/scripts/python/channel-probe.py').is_file
+
+tests/contract/test_channel_engineering.py:278: AssertionError
+________________________ test_zero_new_machinery_audit _________________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_zero_new_machinery_audit():
+        """C-055: every FR-021 member counts zero introduced files; the seed turns red."""
+>       members = _fr021_members()
+                  ^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:457: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:297: in _fr021_members
+    text = _read(REQUIREMENTS)
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+_________________ test_existing_judgement_discipline_unchanged _________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_existing_judgement_discipline_unchanged():
+        """C-064: each FR-015 member's normalized owner text is identical BASE→HEAD."""
+>       members = _fr015_members()
+                  ^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:963: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:309: in _fr015_members
+    text = _read(REQUIREMENTS)
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+________________________ test_two_hats_framework_source ________________________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_two_hats_framework_source():
+        """C-061: every runtime-copy change is backed by the framework source."""
+>       pairs = _mirror_map()
+                ^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:795: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:751: in _mirror_map
+    text = _read(PLAN)
+           ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/plan.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/plan.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/plan.md').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+_____________________________ test_grounded_naming _____________________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_grounded_naming():
+        """C-060: official spellings only; the owner page stays the naming source."""
+>       members = _fr021_members()  # the audit's member set read at its owner stays readable
+                  ^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:700: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:297: in _fr021_members
+    text = _read(REQUIREMENTS)
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/requirements.md').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+_________________ test_instructions_pointer_section_untouched __________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_instructions_pointer_section_untouched():
+        """C-063: instructions files unchanged; the existing budget assertions pass."""
+>       base = _baseline_commit()
+               ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:880: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _baseline_commit() -> str:
+        proc = _git("log", "--format=%H", "--diff-filter=A", "--", REQUIREMENTS_REL)
+        assert proc.returncode == 0, proc.stderr
+        commits = [line for line in proc.stdout.splitlines() if line.strip()]
+>       assert commits, (
+            "artifact missing: .specify/specs/122-super-sub-channel/requirements.md has "
+            "not landed in this tree, so BASELINE (its first-add commit's first parent) "
+            "cannot be resolved"
+        )
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE (its first-add commit's first parent) cannot be resolved
+E       assert []
+
+tests/contract/test_channel_engineering.py:174: AssertionError
+____________________________ test_no_second_runner _____________________________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_second_runner():
+        """C-065: no second runner; the stage chain and run-stage.sh are untouched."""
+>       base = _baseline_commit()
+               ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:1043: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _baseline_commit() -> str:
+        proc = _git("log", "--format=%H", "--diff-filter=A", "--", REQUIREMENTS_REL)
+        assert proc.returncode == 0, proc.stderr
+        commits = [line for line in proc.stdout.splitlines() if line.strip()]
+>       assert commits, (
+            "artifact missing: .specify/specs/122-super-sub-channel/requirements.md has "
+            "not landed in this tree, so BASELINE (its first-add commit's first parent) "
+            "cannot be resolved"
+        )
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE (its first-add commit's first parent) cannot be resolved
+E       assert []
+
+tests/contract/test_channel_engineering.py:174: AssertionError
+____________________________ test_no_new_directory _____________________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_new_directory():
+        """C-059: no new runtime directory and no new top-level directory."""
+>       change = _change_set()
+                 ^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:667: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:185: in _change_set
+    base = _baseline_commit()
+           ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _baseline_commit() -> str:
+        proc = _git("log", "--format=%H", "--diff-filter=A", "--", REQUIREMENTS_REL)
+        assert proc.returncode == 0, proc.stderr
+        commits = [line for line in proc.stdout.splitlines() if line.strip()]
+>       assert commits, (
+            "artifact missing: .specify/specs/122-super-sub-channel/requirements.md has "
+            "not landed in this tree, so BASELINE (its first-add commit's first parent) "
+            "cannot be resolved"
+        )
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE (its first-add commit's first parent) cannot be resolved
+E       assert []
+
+tests/contract/test_channel_engineering.py:174: AssertionError
+_________________ test_delivery_form_within_prompt_script_doc __________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_delivery_form_within_prompt_script_doc():
+        """C-056: runtime deliverables are prompts, scripts/recipes or documents."""
+>       change = _change_set()
+                 ^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:494: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:185: in _change_set
+    base = _baseline_commit()
+           ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _baseline_commit() -> str:
+        proc = _git("log", "--format=%H", "--diff-filter=A", "--", REQUIREMENTS_REL)
+        assert proc.returncode == 0, proc.stderr
+        commits = [line for line in proc.stdout.splitlines() if line.strip()]
+>       assert commits, (
+            "artifact missing: .specify/specs/122-super-sub-channel/requirements.md has "
+            "not landed in this tree, so BASELINE (its first-add commit's first parent) "
+            "cannot be resolved"
+        )
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE (its first-add commit's first parent) cannot be resolved
+E       assert []
+
+tests/contract/test_channel_engineering.py:174: AssertionError
+___________________ test_confirmation_gate_scan_adds_no_hits ___________________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_confirmation_gate_scan_adds_no_hits():
+        """C-070: per-file gate hits do not exceed the T001 baseline."""
+        scanner = REPO_ROOT / ".specify" / "scripts" / "python" / "scan-confirmation-gates.py"
+        assert scanner.is_file(), "artifact missing: .specify/scripts/python/scan-confirmation-gates.py"
+        proc = subprocess.run(
+            [sys.executable, str(scanner), "--root", ".", "--json"],
+            capture_output=True,
+            text=True,
+            timeout=300,
+            cwd=str(REPO_ROOT),
+        )
+        assert proc.returncode == 0, (proc.stdout[-2000:], proc.stderr[-2000:])
+        payload = json.loads(proc.stdout)
+        counts: dict[str, int] = {rel: 0 for rel in GATE_SCAN_FILES}
+        for gate in payload["gates"]:
+            if gate["file"] in counts:
+                counts[gate["file"]] += 1
+    
+>       baseline = _baseline_gate_counts()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:1304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:1273: in _baseline_gate_counts
+    text = _read(PRE_CHANGE_NOTES)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/notes/pre-change-measurements.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/notes/pre-change-measurements.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/notes/pre-change-measurements.md').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+___________________________ test_mirror_consistency ____________________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mirror_consistency():
+        """C-062: the --check failure set equals the pre-change baseline (no new drift)."""
+        proc = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "python" / "sync-mirrors.py"), "--check"],
+            capture_output=True,
+            text=True,
+            timeout=300,
+            cwd=str(REPO_ROOT),
+        )
+        current = _mirror_failures(proc.stdout)
+>       baseline = _baseline_mirror_failures()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:855: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_channel_engineering.py:834: in _baseline_mirror_failures
+    text = _read(BASELINE_MIRROR_NOTES)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/notes/baseline-mirror-check.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"artifact missing: {path.relative_to(REPO_ROOT)}"
+E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/notes/baseline-mirror-check.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/.tmp/pkg5/red/baseline-tree/.specify/specs/122-super-sub-channel/notes/baseline-mirror-check.txt').is_file
+
+tests/contract/test_channel_engineering.py:144: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_channel_engineering.py::test_one_file_per_entry - ...
+FAILED tests/contract/test_channel_engineering.py::test_red_first_via_runner
+FAILED tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+FAILED tests/contract/test_channel_engineering.py::test_two_writers_distinct_paths
+FAILED tests/contract/test_channel_engineering.py::test_script_interface_contract
+FAILED tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit
+FAILED tests/contract/test_channel_engineering.py::test_existing_judgement_discipline_unchanged
+FAILED tests/contract/test_channel_engineering.py::test_two_hats_framework_source
+FAILED tests/contract/test_channel_engineering.py::test_grounded_naming - Ass...
+FAILED tests/contract/test_channel_engineering.py::test_instructions_pointer_section_untouched
+FAILED tests/contract/test_channel_engineering.py::test_no_second_runner - As...
+FAILED tests/contract/test_channel_engineering.py::test_no_new_directory - As...
+FAILED tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+FAILED tests/contract/test_channel_engineering.py::test_confirmation_gate_scan_adds_no_hits
+FAILED tests/contract/test_channel_engineering.py::test_mirror_consistency - ...
+============================== 15 failed in 6.70s ==============================
+# failed-name list written: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-us5-channel-engineering-names.txt (15 entries) passes=1

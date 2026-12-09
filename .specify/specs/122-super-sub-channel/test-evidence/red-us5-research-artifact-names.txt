@@ -1,0 +1,9 @@
+tests/contract/test_research_artifact.py::test_conflicts_recorded_verbatim
+tests/contract/test_research_artifact.py::test_every_external_fact_has_triple
+tests/contract/test_research_artifact.py::test_every_gap_has_disposition
+tests/contract/test_research_artifact.py::test_form_boundary_explained
+tests/contract/test_research_artifact.py::test_no_adaptation_promise
+tests/contract/test_research_artifact.py::test_protocol_dimension_coverage
+tests/contract/test_research_artifact.py::test_qodercli_reading_and_probe_method
+tests/contract/test_research_artifact.py::test_representability_section_present
+tests/contract/test_research_artifact.py::test_seven_questions_covered
