@@ -14,7 +14,20 @@
 **Feature ID**: 122
 **Feature Name**: Super↔Sub Communication Channel（协议优先 + stdio 回退）
 
-**Binding basis**: 本特性线由驱动在入口裁决时占用编号 `122`，并要求本阶段建立 `.specify/features.md` 的 `122` 行与 `.specify/features/122-super-sub-channel.md`（状态按 `.specify/shared/workflow/acceptance-hardening.md` § Feature Status 的取值域，requirements 阶段落 `Draft`）。**该绑定是派发简报的既定裁决，不是本阶段对 reuse-first 门的结论**：`/speckit.clarify` MUST 在 Mode A 按 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules 重新扫描候选（至少含 095 Super Agent Role 与 019 Agents Command），并裁定「保留新建 122」或「改绑既有 Feature」；改绑时本阶段的索引行与详情文件按该裁定处置，不留两行并存。
+**Binding basis**（clarify 2026-12-09 裁定：**保留新建 Feature 122，不改绑**）：requirements 阶段按派发简报建立 `.specify/features.md` 的 `122` 行与 `.specify/features/122-super-sub-channel.md`（状态按 `.specify/shared/workflow/acceptance-hardening.md` § Feature Status 的取值域落 `Draft`）。`/speckit.clarify` Mode A 已按 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules 重新扫描候选（按上下文扫 `.specify/features/*.md` 与索引行，按 ID 扫分支数字前缀 `122`），扫描读数如下：
+
+| 候选 | Status | 它拥有的东西 | 与本特性的关系 | 裁定 |
+|------|--------|--------------|----------------|------|
+| `095` Super Agent Role | Ready for Review | 角色/边/深度、super↔sub 协议、结算七值、载体证据 C1…C6、身份转变注入、§ Zero Second Mechanism、`role-edge-check.py` | 本特性的新载体只以修订该页落地（FR-005），不重定义其协议语义 | 不改绑 |
+| `019` Agents Command | Ready for Review | `/speckit.agents` 命令面（create / refine / run）；已吸收 003 / 014 / 022 / 023 / 104 五个同族 spec | 本特性不改 run 语法、呈现与输入输出契约 | 不改绑 |
+| `060` 「驱动子代理」机制技能化 | Implemented | 派发机制、五族前置检查与配方真源 | 本特性只在其派发承接面叠加通道选择与探测 | 不改绑 |
+| `061` 子代理 CLI 配置 | Implemented | 执行配置三层合并与 CLI 能力矩阵 | 只复用其能力事实作探测输入（见 A-03 裁定） | 不改绑 |
+| `023-agent-framework-redesign`（spec 目录） | 索引 `023` 行为 Prompt Template Quality（`Spec Path` 为 `-`） | agent 三层分类法与存储布局 | 继承术语，不改概念模型 | 不改绑 |
+| `104-agents-run` | 无独立索引行（clarify 已绑 019） | run 子命令、角色自动应用、多子代可见性 | 不改其输入输出契约 | 不改绑 |
+
+裁定理由（binding-precedent 判据）：无候选 Feature 以「super↔sub 通信通道」为范围。`095` 已吸收的唯一同族切片 `106` 是其自身 owner 页 § Termination 的结算契约细化（引擎加性 `--action settle`，不新增 owner 页、不新增机制、不新增单元），而本特性需要一次通道分类 owner 决定（见 A-01 裁定）、一个派发前能力探测的宿主面，并可能触及 `095` 的 § Zero Second Mechanism 边界（FR-007），超出「切片」形态；且 `095` 距终态 `Sealed` 仅一步，把一个依赖协议调研的 31 FR 特性挂在近终态父特性上会使其封存条件长期悬置。`019` 的同族 spec 全部落在命令面，本特性不改命令面。
+
+注册义务：索引 `122` 行与 `.specify/features/122-super-sub-channel.md` 已在位，状态保持 `Draft`（clarify 无状态迁移权），两处按本裁定补记 clarify 读数。**待办（越出本阶段写域）**：Mode A 新建分支要求在邻近特性详情文件中留下反向交叉引用（`095` / `019` 记「已扫描、未绑定」及理由），但 `.specify/features/095-superagent-role.md` 与 `.specify/features/019-agents-command.md` 不在本线 owned_paths 内，本阶段 MUST NOT 写入；该反向交叉引用作为待办交由 plan 阶段或驱动处置。
 
 ## Overview
 
@@ -42,7 +55,7 @@
 |-----------|--------------|--------------|
 | `023-agent-framework-redesign` | `/speckit.agents` 单一入口、Role / Stage / Type 三维模型、Team / Loop、持久化 agent 存储布局、模板归位与术语迁移 | **继承**其 agent 框架与术语；**不改**其概念模型、命令面与模板布局；**不重复拥有**三层分类法与 agent 定义存储 |
 | `060-decompose-subagent-dispatch` | 「驱动子代理」机制技能化（create-agent / improve-agent / run-agent 承接面）、五族前置检查与派发前自检、配方真源、反嵌套上收为公用派发义务、行为平价基线 | **在其派发承接面上叠加**通道选择与能力探测；**不改**派发机制本身、不搬动编排本体、不新建派发器；**不重复拥有**前置检查表与配方真源 |
-| `061-subagent-cli-config` | 执行配置三层合并与 `scripts/python/execution-config.py`、CLI 能力矩阵、配置快照与按派发量化记录 | **可复用**其 CLI 能力事实作为能力读数的来源之一；**不改**其字段集、schema、解析规则与量化记录；**不重复拥有**第二份 CLI 能力矩阵 |
+| `061-subagent-cli-config` | 执行配置三层合并与 `scripts/python/execution-config.py`、CLI 能力矩阵、配置快照与按派发量化记录 | **可复用**其 CLI 能力事实作为**探测输入或候选面**的来源之一（不作为「支持」读数本身，见 A-03 裁定）；**不改**其字段集、schema、解析规则与量化记录；**不重复拥有**第二份 CLI 能力矩阵 |
 | `095-superagent-role` | `shared/definitions/superagent-definitions.md`：相对角色、角色边与深度、super↔sub 协议、终止与结算、载体证据 C1…C6、身份转变注入、状态同步与可视化、零第二机制 | **不重定义**角色、边、深度、下行七字段、上行五要素、四类消息、结算七值与 C1…C6；**只在其协议与载体之上叠加通道维度**，并以修订该 owner 页的方式落新载体；**不重复拥有**任何协议语义或结算副本 |
 | `104-agents-run` | `/speckit.agents run` 显式子命令、派发时角色自动应用、多子代 label 与可见性、文档同源校正 | **不改** run 语法、呈现与角色自动性；通道选择在派发面叠加，**不改变** run 的输入输出契约；**不重复拥有**命令面与文档校正 |
 
@@ -141,6 +154,9 @@
 - 协议通道可用但既有 runner 不支持该形态 → 不得为此新建第二 runner；按回退处理并记录，或按 owner 页修订扩展既有 runner（由 plan 阶段裁定）。
 - legacy 记录没有通道字段 → 仍可读，按既有 legacy 规则处理，不得改写，也不得据此推断通道。
 - 两个并发写者各自产生通道记录 → 必须落在不同路径；派生索引即读即建。
+- 协议形态会移除或替换哨兵 + 退出记录的完成判定路径 → 该形态 MUST NOT 被采用，按具名回退处理并记录；通道分类只管辖结构化回传与消息分类的载体（FR-015）。
+- 协议通道需要随派发起止的一次性进程或本地套接字 → 仅当它随派发起止、不留跨运行持久状态、且不成为守护进程 / 调度器 / 队列 / 第二状态面时 admissible；探测本身仍 MUST 零副作用且 MUST NOT 占用端口；不满足时按具名回退处理（A-04、FR-021）。
+- 既有 owner 声明的能力事实（如 `061` 的 CLI 能力矩阵）声称支持协议面，但探测读数与之不一致 → 以探测读数为准，并具名记录该不一致；声明事实不得单独构成「支持」读数（A-03、FR-011）。
 
 ## Requirements *(mandatory)*
 
@@ -161,14 +177,14 @@
 - **FR-008**: 父方 MUST 在**派发前**确定子代理是否支持协议通道；探测 MUST 确定性、可复现，且 MUST 零副作用——不写工作树、不启动常驻进程、不改变子代理或宿主状态。
 - **FR-009**: 探测的输入、判定与失败读法 MUST 恰有一个 owner；每一种失败读法 MUST 有具名结果（至少区分「不支持」与「无法判定」），MUST NOT 以静默默认值代替。
 - **FR-010**: 读数「无法判定」MUST 按**保守回退**处理（回退到 stdio 通道并记录理由）；MUST NOT 阻塞派发，MUST NOT 猜测为支持。
-- **FR-011**: 探测 MUST NOT 引入跨运行的能力缓存、能力 registry、守护进程或端口占用；能力真相只来自确定性探测或既有 owner 声明的事实。
+- **FR-011**: 探测 MUST NOT 引入跨运行的能力缓存、能力 registry、守护进程或端口占用；能力读数 MUST 只来自确定性探测——既有 owner 声明的能力事实（如 `061` 的 CLI 能力矩阵）只能作为**探测输入或候选面**，MUST NOT 单独构成「支持」读数（A-03）。
 - **FR-012**: 探测 MUST 是既有派发前置检查的**附加项**；既有前置检查与派发前自检的判定 MUST 零改动。
 
 #### 优先级、回退与既有判定（US3）
 
 - **FR-013**: 子代理支持协议通道时 MUST 优先使用协议通道；不支持时 MUST 回退到 stdio 通道。
 - **FR-014**: 每一次回退 MUST 留下可判定记录——通道身份、具名回退理由与能力读数指针；回退是一次**具名降级**而不是失败，MUST NOT 静默回退。
-- **FR-015**: 两条通道 MUST 保持同一完成判定与结算语义：完成哨兵字面量与「最后非空行」判定、watcher 判定与退出码、阶段 deadline、卡死处置、结算值域与每值正证据要求、确认门 MUST 零改动；任何一项改动 MUST 作为一次有据修订记录，并同步其 owner 页与契约测试。
+- **FR-015**: 两条通道 MUST 保持同一完成判定与结算语义：完成哨兵字面量与「最后非空行」判定、watcher 判定与退出码、阶段 deadline、卡死处置、结算值域与每值正证据要求、确认门 MUST 零改动；任何一项改动 MUST 作为一次有据修订记录，并同步其 owner 页与契约测试。通道分类管辖的是**结构化回传与消息分类的载体**；完成判定路径（哨兵字面量 + 最后非空行 + 退出记录）与通道无关，在两条通道下 MUST 同样在场且零改动；会移除或替换该路径的协议形态 MUST NOT 被采用，按具名回退处理（FR-014）。
 - **FR-016**: 协议通道 MUST NOT 成为第二套判定：结算值、每值正证据、反应（report / retry / stop）与违例种类 MUST 仍由既有 owner 与既有判定引擎拥有；协议通道只提供载体证据。
 - **FR-017**: 上行五要素与四类消息在两条通道下 MUST 语义相同；协议通道 MUST NOT 使未分类进度上行，MUST NOT 绕过显式异常行。
 - **FR-018**: 通道选择与回退 MUST NOT 削弱并发义务、报告义务、快速失败注入与重锚定锚点；既有派发注入在两条通道下 MUST 同样物理在场。
@@ -177,7 +193,7 @@
 #### 载体证据、零新增机制与工程纪律（US4）
 
 - **FR-020**: 协议通道下的载体证据 MUST 能被既有判定引擎读取，且证据形态的 owner MUST 仍是既有 owner（runner / 派发配方 / run-agent）；MUST NOT 新增第二个证据目录根。
-- **FR-021**: 协议通道 MUST NOT 引入常驻服务、守护进程、调度器、第二 registry、第二状态面、集成队列或第二 ownership 模型；交付形态 MUST 落在提示词、既有脚本/配方与文档之内。
+- **FR-021**: 协议通道 MUST NOT 引入常驻服务、守护进程、调度器、第二 registry、第二状态面、集成队列或第二 ownership 模型；交付形态 MUST 落在提示词、脚本/配方与文档之内——新增功能性脚本受 FR-023 约束，不因「既有脚本」的字面读法被排除（否则 FR-023 为死条款）。随派发起止、不留跨运行持久状态的一次性进程或本地套接字对**通道**不在禁止之列（A-04），对**探测**不在允许之列（探测零副作用且 MUST NOT 占用端口，FR-011）。
 - **FR-022**: 记录类数据 MUST 一文一件；任何派生索引 MUST 即读即建；MUST NOT 引入两个并发写者会写同一路径的共享可变状态。
 - **FR-023**: 任何新增或修改的功能性脚本 MUST 满足脚本接口契约——`-h` / `--help` / `--version` 零副作用应答，且拒绝未声明选项。
 - **FR-024**: 新目录 MUST 有文档化含义并在同一变更中登记；临时数据 MUST 只进受 `.gitignore` 覆盖的受许根。
@@ -205,7 +221,7 @@
 
 ### Key Entities *(include if requirement involves data)*
 
-- **Channel（通信通道）**: super↔sub 之间承载下行载荷与上行回传的通道形态；属性含通道身份、选择理由、能力读数指针；分类成员集由唯一 owner 页拥有。
+- **Channel（通信通道 / Communication Channel）**: super↔sub 之间承载下行载荷与上行回传的通道形态；属性含通道身份、选择理由、能力读数指针；分类成员集由唯一 owner 页拥有。本词的规范形为「通信通道（Communication Channel）」，MUST NOT 与词汇表既有词「反馈通道（Feedback Channel）」（`.specify/glossary.md`，特性 068 的打包回传路径）混同；词汇表登记为待办（该文件在本线只读，由 plan 阶段或驱动处置）。
 - **Protocol Channel（协议通道）**: 以 agent 间通信协议承载下行/上行的通道形态；具体协议由 plan 阶段调研裁定，候选包含 A2A 与 ACP。
 - **stdio Channel（标准流通道）**: 以子进程标准输出/标准错误 + 完成哨兵 + 退出记录承载的既有通道形态；本特性后仍是默认回退形态。
 - **Capability Reading（能力读数）**: 派发前对子代理是否支持协议通道的确定性判定结果；属性含读数（支持 / 不支持 / 无法判定）、来源与失败读法。
@@ -214,12 +230,12 @@
 
 ### Assumptions（对输入中开放点的缺省裁决，clarify 阶段可推翻）
 
-- **A-01 通道分类与选择规则的 owner 页由 plan 阶段指定**：本阶段只要求「恰有一个 owner」，不预设具体页；优先在既有 `shared/definitions/superagent-definitions.md` 内扩展而非新建平行定义页（避免第二 owner）。
+- **A-01 通道分类与选择规则的 owner 页（clarify 2026-12-09 裁定）**：通道分类的成员集与语义、通道选择的判定规则，其唯一 owner 裁定为**既有 `shared/definitions/superagent-definitions.md` 就地扩展**；MUST NOT 新建平行定义页（那会在 super↔sub 语义旁造出第二 owner 面）。若 plan 阶段的调研显示该页无法承载通道维度，解决方式是对**该页**的一次显式有据修订（FR-007），仍 MUST NOT 另建页。探测的宿主面（输入、判定与失败读法的 owner，FR-009）由 plan 在**既有**派发前置检查 / 配置面中选定，MUST NOT 新建 registry 或第二能力面。
 - **A-02 本阶段不预设具体协议与探测形态**：协议选型、探测手段与能力事实来源由 plan 阶段调研与实测后裁定；本规格只规定探测的确定性、零副作用与失败读法要求。
-- **A-03 「支持」的判定来源**：读作用户诉求「子代理支持这种通信协议的情况下优先使用通信协议」——「支持」只来自确定性探测或既有 owner 声明的事实，不来自子代理自述、CLI 名称或提示词措辞。
-- **A-04 「不引入常驻服务」的读法**：禁止需要独立生命周期管理的进程、端口或守护；随派发起止、不留跨运行持久状态的一次性交互不在此禁止之列，但 plan 阶段 MUST 在 `research.md` 中说明所选形态如何满足该约束。
+- **A-03 「支持」的判定来源（clarify 2026-12-09 收窄）**：读作用户诉求「子代理支持这种通信协议的情况下优先使用通信协议」——「支持」读数**只来自确定性探测**；既有 owner 声明的能力事实（如 `061` 的 CLI 能力矩阵）只能作为**探测输入或候选面**，MUST NOT 单独构成「支持」读数（否则一份陈旧的声明事实就能把派发路由到实际不可用的通道，使 SC-003 的探测确定性判据落空）；子代理自述、CLI 名称与提示词措辞同样不构成依据（FR-003）。收窄理由：原句把「既有 owner 声明的事实」与探测并列为读数来源，与本规格边界表 `061` 行、FR-011 的零缓存要求及 SC-003 的可测量性互相牵制，须在 clarify 阶段定出优先级。
+- **A-04 「不引入常驻服务」的读法（clarify 2026-12-09 裁定）**：禁止需要独立生命周期管理的进程、端口或守护。对**通道**：随派发起止、不留跨运行持久状态、且不成为守护进程 / 调度器 / 队列 / 第二状态面的一次性进程或本地套接字**不在禁止之列**；对**探测**：零副作用是硬边界——探测 MUST NOT 占用端口、MUST NOT 启动任何常驻或一次性进程（FR-011）。plan 阶段 MUST 在 `research.md` 中说明所选形态如何满足该边界；不满足时按具名回退处理，不得以「协议通道需要」为由放宽。
 - **A-05 既有 stdio 通道形态零改动**：fork / subprocess 承载 + 哨兵 + 退出记录在本特性后仍是默认回退形态，其行为不变。
-- **A-06 特性绑定按派发简报新建 Feature 122**：`/speckit.clarify` MUST 按 reuse-first 门重新扫描候选（至少 095、019）并裁定保留或改绑；本阶段不预判该裁定。
+- **A-06 特性绑定（clarify 2026-12-09 已裁定）**：reuse-first 门已按 § Related Feature 的 Binding basis 表执行——候选 `095` / `019` / `060` / `061` / `023-agent-framework-redesign` / `104-agents-run` 逐条扫描后**保留新建 Feature 122**；索引行与详情文件保持 `Draft`，理由与待办（邻近特性反向交叉引用越出本阶段写域）见该节。
 - **A-07 本阶段为文档型阶段**：不跑测试，TEST BUDGET 记 `not-run-docs-only`。
 - **A-08 协议通道不改变许可链深度**：SDD 许可链深度 2 与三条禁止仍由既有 owner 拥有，通道维度与深度轴正交。
 
@@ -232,6 +248,8 @@
 5. 所选协议形态如何满足「不引入常驻服务、守护进程、调度器、第二 registry、第二状态面、集成队列」的约束？
 6. 若协议通道构成新回传载体，`shared/definitions/superagent-definitions.md` 的 § Carrier Evidence、§ Termination 与 § Zero Second Mechanism 各需如何修订，其判定引擎契约测试如何同步？
 7. 每条外部事实的证据三元组（URL、发布/更新日期、访问日期）如何采集，来源冲突如何记录？
+
+*（clarify 2026-12-09 复核：以上 7 条**全部**由 plan 阶段 `research.md` 承接，本阶段未落任何协议事实结论，SC-013 的逐条对应判据不变。第 3 条的探测方法还须满足 clarify 对「支持」读数附加的两条条件——读数只来自确定性探测（A-03、FR-011），且所选形态不破坏完成判定路径（FR-015）。）*
 
 ### Runtime Stack & Dependency Ownership
 
@@ -313,3 +331,12 @@
 - Q: 回退算失败吗？ → A: 不算。回退是一次具名降级，必须留下通道身份、具名理由与能力读数指针；零静默回退（FR-014）。
 - Q: 协议通道是否允许引入一个本地服务进程？ → A: 不允许常驻服务、守护进程、调度器、第二 registry、第二状态面与集成队列（FR-021）；随派发起止、不留跨运行持久状态的一次性交互不在禁止之列，但 plan 阶段须说明所选形态如何满足该约束（A-04）。
 - Q: 特性绑定如何处理？ → A: 按派发简报建立 Feature 122（索引行 + 详情文件，状态 `Draft`）；`/speckit.clarify` MUST 按 reuse-first 门重新扫描候选（至少 095、019）并裁定保留或改绑（A-06）。
+
+### Session 2026-12-09（无人值守 clarify 阶段，Mode A，自行裁决并记录）
+
+- Q: 特性绑定保留新建 122 还是改绑既有 Feature？ → A: **保留新建 Feature 122**。候选 `095` / `019` / `060` / `061` / `023-agent-framework-redesign` / `104-agents-run` 逐条扫描（读数与理由见 § Related Feature 的 Binding basis 表）；无候选以「super↔sub 通信通道」为范围，`095` 唯一吸收的切片 `106` 是其自身 owner 页的结算契约细化、不新增 owner 页与机制，本特性超出切片形态且 `095` 距终态 `Sealed` 仅一步。索引行与详情文件保持 `Draft`；邻近特性详情文件的反向交叉引用越出本阶段写域，记为待办（A-06）。
+- Q: 通道分类与通道选择规则的唯一 owner 页是哪一页（A-01）？ → A: **既有 `shared/definitions/superagent-definitions.md` 就地扩展**；MUST NOT 新建平行定义页。若调研显示该页无法承载通道维度，解决方式是对该页的一次显式有据修订（FR-007），仍不另建页。探测的宿主面由 plan 在既有派发前置检查 / 配置面中选定，不新建 registry（A-01）。
+- Q: 协议通道与既有完成判定路径（哨兵 + 最后非空行 + 退出记录）是什么关系？ → A: 通道分类只管辖**结构化回传与消息分类的载体**；完成判定路径与通道无关，在两条通道下 MUST 同样在场且零改动。会移除或替换该路径的协议形态 MUST NOT 被采用，按具名回退处理——否则 SC-006 的「变更前后读数差异为空」不可判定（FR-015 与新增 Edge Case）。
+- Q: 「支持」读数能否来自既有 owner 声明的能力事实（如 `061` 的 CLI 能力矩阵）？ → A: **不能单独构成读数**。读数只来自确定性探测；声明事实只能作为探测输入或候选面，与探测读数不一致时以探测为准并具名记录。理由：原句把声明事实与探测并列，会让陈旧声明把派发路由到实际不可用的通道，并使 SC-003 的探测确定性判据落空；据此收窄 A-03、FR-011 并修正边界表 `061` 行。
+- Q: 「不引入常驻服务」与 FR-021「交付形态落在既有脚本/配方与文档之内」的边界在哪里（A-04）？ → A: 新增功能性脚本受 FR-023 约束、属 admissible 交付形态（否则 FR-023 为死条款）；随派发起止、不留跨运行持久状态、且不成为守护进程 / 调度器 / 队列 / 第二状态面的一次性进程或本地套接字对**通道** admissible，对**探测**不 admissible（探测零副作用、MUST NOT 占用端口）。不满足时按具名回退处理，plan MUST 在 `research.md` 说明所选形态如何满足该边界（FR-021 与新增 Edge Case）。
+- （非提问的规范化动作）术语：本规格的「通道」规范形为**通信通道（Communication Channel）**，MUST NOT 与词汇表既有词「反馈通道（Feedback Channel）」（特性 068）混同；`.specify/glossary.md` 在本线只读，词汇表登记记为待办。
