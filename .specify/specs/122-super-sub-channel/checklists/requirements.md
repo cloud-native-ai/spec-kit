@@ -4,7 +4,7 @@
 **Created**: 2026-12-09
 **Feature**: `.specify/specs/122-super-sub-channel/requirements.md`
 
-**Checker run (source of every count below)**: `python3 .specify/scripts/python/validate-requirements.py .specify/specs/122-super-sub-channel/requirements.md` → `status: ok`, 0 error(s), 0 warning(s), `scanned: 408 lines, 48 definition rows, 0 shared strings`; transcript at `test-evidence/requirements-repair3-gates.txt`. This checklist was re-stamped **after** the analyze 第 2 轮回环修复（run `r20261209T035636Z-122a` stage_attempt 2，2026-12-09）：本轮对 `requirements.md` 的修复已落盘，因此下列计数按修复后的重跑读数更新；此前记录的 `scanned: 386 lines` 与「FR-012 / FR-022 / FR-024 / FR-025 / FR-029 无验收出口」读数已失效并被本行取代。
+**Checker run (source of every count below)**: `python3 .specify/scripts/python/validate-requirements.py .specify/specs/122-super-sub-channel/requirements.md` → `status: ok`, 0 error(s), 0 warning(s), `scanned: 417 lines, 48 definition rows, 0 shared strings`（417 = 当前 `wc -l` 416 + 1，校验器口径）; transcript at `test-evidence/requirements-repair4-gates.txt`. This checklist was re-stamped **after** the analyze 第 3 轮回环修复（run `r20261209T035636Z-122a` stage_attempt 3，2026-12-09）：本轮对 `requirements.md` 的修复已落盘，因此下列计数按修复后的重跑读数更新；此前记录的 `scanned: 408 lines`、`scanned: 386 lines` 与「FR-012 / FR-022 / FR-024 / FR-025 / FR-029 无验收出口」读数均已失效并被本行取代。
 
 ## Content Quality
 

@@ -1,9 +1,7 @@
 # 🌱 Spec Kit Feature Index
 
-**Last Updated**: 2026-12-09
+**Last Updated**: 2026-12-09（收敛依据：表头与数据行同趟编辑——数据行实测 117 条，与 `2026-12-09` 同组；此前并存的 `2026-12-07` + `111` 一组形成于 122 行登记之前，属过期读数，已移除）
 **Total Features**: 117
-**Last Updated**: 2026-12-07
-**Total Features**: 111
 
 ## Features
 

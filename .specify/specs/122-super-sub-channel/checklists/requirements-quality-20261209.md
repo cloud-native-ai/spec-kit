@@ -3,8 +3,8 @@
 **Purpose**: 检验 `requirements.md` 的**需求质量**——清晰度、完整性、可判定性、一致性——而不是实现行为。每一条都是关于「需求文本是否定义了 / 界定了 / 量化了 / 彼此一致」的问题；任何只能靠运行产品回答的条目都是本清单的缺陷。
 **Created**: 2026-12-09
 **Feature (Requirement Scope)**: `.specify/specs/122-super-sub-channel/`（Feature 122，状态 `Planned`）
-**Requirements (What)**: `.specify/specs/122-super-sub-channel/requirements.md`（343 行 / 31 FR / 13 SC / 19 验收场景 / 12 边界条目 / 8 Assumptions / 10 RS 行 / 7 EP 行 / 7 调研问题）
-**Specifications (How, context only)**: `plan.md`、`data-model.md`、`contracts/`（6 份 / 79 条款）、`tasks.md`（58 任务行 / 79 绿点）、`feature-ref.md`、`quickstart.md`、`research.md`
+**Requirements (What)**: `.specify/specs/122-super-sub-channel/requirements.md`（407 行为 analyze 第 3 轮复检读数；本轮修复落盘后实测 416 行 / 35 FR / 13 SC / 24 验收场景 / 13 边界条目 / 8 Assumptions / 10 RS 行 / 7 EP 行 / 7 调研问题）
+**Specifications (How, context only)**: `plan.md`、`data-model.md`、`contracts/`（6 份 / 82 条款）、`tasks.md`（62 任务行 / 82 绿点）、`feature-ref.md`、`quickstart.md`、`research.md`
 
 **Note**: 本清单由 `/speckit.checklist` 生成，只用于暴露**需求**的缺口、歧义、冲突与可判定性问题。它**不**评审 plan / tasks / contracts 的质量，也**不**验证实现行为；`plan.md` / `tasks.md` / `contracts/` 只作为「需求遗漏了什么」的对照面被读取。本清单**不修改** `requirements.md`，也**不**与既有 `checklists/requirements.md`（requirements 阶段产物）合并或覆盖——两份并存。
 
@@ -115,4 +115,4 @@
 - **范围外观察（不作为清单条目）**：`plan.md` § Phase 1 记 `research.md` 承载「43 条来源」，与 `research.md` `## 来源清单` 的 43 条编号条目一致；全文唯一 URL 数为 50（含「抓取失败」与「仅搜索结果摘要」两组明确标注为不作为证据的条目）。该差异属 plan 产物的表述精度，不属需求质量。
 - **本阶段为文档型阶段**：TEST BUDGET 记 `not-run-docs-only`（`test-evidence/checklist.jsonl`）。本阶段未写实现代码、未写测试、未改 `requirements.md` 的 FR/SC 语义、未触碰任何 plan 产物（`PLAN-EDIT` 声明为空）。
 - 本清单的条目数 40（软上限 40），可追溯率 100%——每条都带 `[Req §…]` 或 `[Gap]` / `[Conflict]` / `[Ambiguity]` / `[Dependency]` 标记。
-- Items marked incomplete require spec updates before `/speckit.analyze` / `/speckit.implement` — 全部 40 条均为未完成项。
+- Items marked incomplete require spec updates before `/speckit.analyze` / `/speckit.implement` — 本清单条目仍全部为未完成项（保持全未勾；条目行号锚点形成于旧版正文，使用前须按当前 `requirements.md` 重定位）。

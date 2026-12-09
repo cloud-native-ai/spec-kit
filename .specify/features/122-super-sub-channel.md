@@ -5,7 +5,7 @@
 **Description**: 在 023 / 060 / 061 / 095 / 104 之上强化 super agent ↔ subagent 的通信通道：定义通道概念与封闭分类（成员集与语义的唯一 owner 为 `shared/definitions/superagent-definitions.md`），规定派发前的确定性零副作用能力探测，落实「支持协议则优先协议、不支持则回退 stdout/stderr」的判定链与具名回退记录，并要求两条通道下完成判定、结算语义、载体证据、上行五要素与四类消息保持同一语义；零新增机制（封闭成员集按 requirements FR-021 指针引用，不在此另立），新载体只以修订 `shared/definitions/superagent-definitions.md` 的方式落地。
 **Status**: Planned
 **Created**: 2026-12-09
-**Last Updated**: 2026-12-09（requirements：analyze 第 2 轮回环修复）
+**Last Updated**: 2026-12-09（requirements：analyze 第 3 轮回环修复）
 
 ## Overview
 
@@ -28,7 +28,7 @@ No review yet — this feature is at the clarify stage. **Binding resolved (2026
 
 ## Planned Delivery
 
-Plan stage landed 2026-12-09. Design artifact set under `.specify/specs/122-super-sub-channel/`: `plan.md`、`research.md`（A2A / ACP 协议事实、可表示性与缺口、宿主 CLI 协议面、本机实测）、`data-model.md`（E-1…E-4）、`quickstart.md`（四个场景）、`contracts/`（六份，79 条款）、`feature-ref.md`（九个共享交付根 + 镜像映射 + 五项跨特性边界）。
+Plan stage landed 2026-12-09. Design artifact set under `.specify/specs/122-super-sub-channel/`: `plan.md`、`research.md`（A2A / ACP 协议事实、可表示性与缺口、宿主 CLI 协议面、本机实测）、`data-model.md`（E-1…E-4）、`quickstart.md`（四个场景）、`contracts/`（六份，82 条款）、`feature-ref.md`（九个共享交付根 + 镜像映射 + 五项跨特性边界）。
 
 Planned delivery surface（框架源，唯一新建文件是探测脚本）:
 
