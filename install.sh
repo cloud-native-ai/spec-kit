@@ -601,6 +601,16 @@ INSTALL_ARGS=(--timeout "${PIP_TIMEOUT}" --no-input --index-url "${INDEX_URL}")
 if [ -n "${TRUSTED_HOST}" ]; then
   INSTALL_ARGS+=(--trusted-host "${TRUSTED_HOST}")
 fi
+# PEP 668: an externally managed python (Debian/Ubuntu 23.04+, Homebrew)
+# refuses pip installs without --break-system-packages. The flag is a no-op
+# on unmanaged interpreters but unknown to pip < 23.0.1 (which would reject
+# it outright), so append it only when the pip in play advertises it.
+PIP_INSTALL_HELP="$("${PY_BIN}" -m pip install --help 2>/dev/null || true)"
+case "${PIP_INSTALL_HELP}" in
+  *--break-system-packages*)
+    INSTALL_ARGS+=(--break-system-packages)
+    ;;
+esac
 
 if [ "${OPT_USE_UV}" = true ]; then
   UV_CMD=(uv tool install --force --python "${PY_BIN}")
