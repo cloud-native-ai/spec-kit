@@ -108,6 +108,45 @@ owned by `.specify/shared/definitions/superagent-definitions.md`
 § Communication Channel (通信通道); the probe's closed ladder is owned by
 `contracts/capability-probe.contract.md` C-024 — both reached by pointer, never copied here.
 
+**Channel selection and named fallback (owner by pointer)**: after the probe and before
+the dispatch steps below, this parent applies the channel-selection rule owned by
+`.specify/shared/definitions/superagent-definitions.md` § Communication Channel (通信通道)
+— the two-step rule and its closed projection are reached by that path and are never
+copied here. The dispatch declaration is `channel_preference` (closed two values `auto`
+and `stdio-only`, default `auto`), set by this dispatching parent and never by a child
+self-description, executor type, model, tool list or prompt wording. The outcome lands as
+additive fields on the same attempt / sidecar record that carries `capability_probe_ref`:
+`channel`, `channel_reason`, `channel_preference`, `capability_reading`,
+`capability_reason` and `capability_probe_ref` are passed through the writer's declared
+environment interface (`dispatch.sh` for an external dispatch, `stage-runner.sh` for a
+driver stage; each script header owns its variable names). A fallback is a named
+degradation, never a failure, and a fallback MUST NOT be silent: a `stdio` selection
+without a non-empty `channel_reason` is a defect to surface, never a record to write.
+
+**Selection/actual divergence (owner by pointer)**: when the probe reading was
+`supported` but the protocol surface is unavailable at dispatch time, the parent MUST
+disclose the divergence by name on the existing explicit anomaly line and MUST NOT
+silently re-judge the attempt as completed or failed, nor rewrite the recorded channel
+identity to `stdio`. The anomaly-line form is owned by `shared/guidelines/fast-fail.md`.
+
+**Channel-identity conflict (owner by pointer)**: when the parent's record and the child's
+record disagree on the channel identity, the parent MUST produce a named conflict row
+naming the conflicting field and both record paths — it MUST NOT silently choose one side
+and MUST NOT rewrite one side's record with the other side's reading. The row rides the
+existing conflict handling; the channel rule itself stays owned by the channel section.
+
+**Channel retry semantics (owner by pointer)**: a retry is a new attempt under a new
+label; the old attempt's attempt record and probe record are kept — never rewritten,
+never deleted — and the old attempt's channel reading MUST NOT be taken as the current
+result. The late-return attribution rule is owned by the watch model.
+
+**Channel × dispatch discipline (owner by pointer)**: the four pre-existing injections —
+the fast-fail clause, the concurrency obligation, the reporting duty and the re-anchoring
+anchor digest — stay physically present on both channels, and channel selection /
+fallback MUST NOT weaken them. The protocol channel MUST NOT become a bypass around the
+pre-dispatch self-check; the anti-nesting and permission-chain discipline below holds
+unchanged on both channels.
+
 1. **Resolve the target agent** — per the Input Contract above.
 2. **Present & dispatch** — present the agent's `name`, `description`, and the task, then
    dispatch directly. The presentation is **disclosure, not a blocking gate**（用户可随时叫停）.
