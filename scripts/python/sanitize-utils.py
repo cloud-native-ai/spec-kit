@@ -562,6 +562,9 @@ def check_broken_symlinks(root: Path) -> list:
                     "broken-symlink", name,
                     f"兼容性符号链接 {name} 目标缺失(断链)——经 /speckit.instructions 再生成修复"))
         elif link.exists():
+            # R7：项目级技能接线面是「真实目录 + 逐技能符号链接」，不再是整目录符号链接。
+            if link.is_dir() and any(p.is_symlink() for p in link.iterdir()):
+                continue
             findings.append(_finding(
                 "broken-symlink", name,
                 f"{name} 已被普通文件替换(形态漂移)——经 /speckit.instructions 再生成修复"))
@@ -617,7 +620,7 @@ MIRROR_DIR_PAIRS = [
 # `internal` is the internal layer's RESERVED runtime namespace, nested inside
 # the external mirror root; that subtree is sibling-pair-owned, so it is never
 # rename residue (same release as sync-mirrors' exclude_parts).
-RESERVED_MIRROR_DIR_NAMES = {"internal"}
+RESERVED_MIRROR_DIR_NAMES = {"internal", "external", "installed", "customized"}
 
 
 def find_orphan_mirror_dirs(root: Path, registry: set) -> list:

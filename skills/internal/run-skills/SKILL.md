@@ -28,12 +28,15 @@ skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 
 1. `skills/internal/<name>/SKILL.md`(dev 规范层 internal)
 2. `skills/external/<name>/SKILL.md`(dev 规范层 external)
-3. `.specify/skills/internal/<name>/SKILL.md`(installed internal 镜像)
-4. `.specify/skills/<name>/SKILL.md`(installed external 镜像)
+3. `.specify/skills/internal/<name>/SKILL.md`(四桶 internal)
+4. `.specify/skills/external/<name>/SKILL.md`(四桶 external)
+5. `.specify/skills/installed/<name>/SKILL.md`(四桶 installed:自动化手段安装的外部技能)
+6. `.specify/skills/customized/<name>/SKILL.md`(四桶 customized:create-skills 创建的技能)
+7. `skills/<name>/SKILL.md`(自有/寄养全局技能,不经四桶)
 
 - **已裁定(2026-10-14)**:同名多命中时 dev 规范层(canonical)优先于 installed 镜像——canonical 是真源(镜像模型:`.specify/skills.md` § Mirrors),跑真源还能让镜像漂移显形。
 - **信任边界(已裁定)**:显式路径输入 MUST 落于上述位置集内;越界路径停在此处,输出可行动错误(路径 + 已知位置集),不猜测、不降级(快速失败纪律,真源 `.specify/shared/guidelines/fast-fail.md`)。
-- **零命中**:停在异常点,逐项列出上述 4 个已搜索位置,提示 create-skills 创建或核对名称。
+- **零命中**:停在异常点,逐项列出上述 7 个已搜索位置,提示 create-skills 创建或核对名称。
 - **无效制品**:`SKILL.md` 存在但 frontmatter 缺 `name`/`description` 或正文为空——停在异常点,指出路径与缺陷。
 
 ### 2. 注册状态提示(尽力检测,非阻断)
