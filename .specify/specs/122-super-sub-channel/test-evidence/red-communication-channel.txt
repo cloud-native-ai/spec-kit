@@ -1,0 +1,10 @@
+tests/contract/test_communication_channel.py::test_additive_fields_only
+tests/contract/test_communication_channel.py::test_channel_scope_boundary_stated
+tests/contract/test_communication_channel.py::test_closed_two_member_classification
+tests/contract/test_communication_channel.py::test_inadmissible_transport_named
+tests/contract/test_communication_channel.py::test_no_copied_protocol_semantics
+tests/contract/test_communication_channel.py::test_owner_page_existing_guards_unbroken
+tests/contract/test_communication_channel.py::test_pointer_surface
+tests/contract/test_communication_channel.py::test_selection_rule_single_owner
+tests/contract/test_communication_channel.py::test_single_defining_body
+tests/contract/test_communication_channel.py::test_terminology_boundary
