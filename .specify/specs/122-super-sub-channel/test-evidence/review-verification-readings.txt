@@ -4,3 +4,7 @@ review verification readings (unit /speckit.review, run r20261209T035636Z-122a, 
 - review-smoke: python3 scripts/python/channel-probe.py --cli qodercli -> rc=0; reading unsupported / transport-conflicts-completion-path (test-evidence/review-smoke.json)
 - review-mirrors: 8 mirror pairs diff -q rc=0; scripts/python/sync-mirrors.py --check rc=0
 - review-arc: closure-acceptance-check.py -> verdict=accept; final_path pass=7 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=7 (test-evidence/review-closure-reading.json)
+
+token-efficiency self-check (run r20261209T035636Z-122a, unit /speckit.review)
+- finding (token-efficiency): the review read the whole line state spine (529 lines, a machine-managed run record) into context; a bounded digest first (status-digest) and section-wise reads would have been cheaper. The other whole-file reads (requirements / verification / the test modules under review) are the review's own subject — the edit-target class exception — and are not counted as avoidable. No numeric token count is available; none is estimated.
+- constraint disclosed: the four feedback entries for this run were already recorded before this self-check; feedback-utils dedups on (unit_id, run_id) and returns duplicate:true, so the marker could not be appended to the unit's entry post hoc. It is carried here, in the stage evidence, so the observation stays attributable.
