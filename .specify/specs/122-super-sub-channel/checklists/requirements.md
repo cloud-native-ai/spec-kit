@@ -4,7 +4,7 @@
 **Created**: 2026-12-09
 **Feature**: `.specify/specs/122-super-sub-channel/requirements.md`
 
-**Checker run (source of every count below)**: `python3 scripts/python/validate-requirements.py .specify/specs/122-super-sub-channel/requirements.md` → `status: ok`, 0 error(s), 0 warning(s), `scanned: 281 lines, 44 definition rows, 0 shared strings`; transcript at `test-evidence/requirements-validator.txt`. This checklist was stamped **after** that run; no clarification write-back landed afterwards, so no re-run was required.
+**Checker run (source of every count below)**: `python3 .specify/scripts/python/validate-requirements.py .specify/specs/122-super-sub-channel/requirements.md` → `status: ok`, 0 error(s), 0 warning(s), `scanned: 386 lines, 48 definition rows, 0 shared strings`; transcript at `test-evidence/requirements-repair2-gates.txt`. This checklist was re-stamped **after** the analyze 上游修复（run `r20261209T035636Z-122a`，2026-12-09）：clarify 写回与本轮修复写回均已落盘，因此下列计数按修复后的重跑读数更新。此前记录的 `scanned: 281 lines` 与「no clarification write-back landed afterwards, so no re-run was required」声明已失效并被本行取代。
 
 ## Content Quality
 
@@ -16,7 +16,7 @@
 ## Requirement Completeness
 
 - [x] No [NEEDS CLARIFICATION] markers remain — 活跃标记计数 0（checker `marker-count` pass）；开放点以 8 条 Assumptions 与 Clarifications Session 2026-12-09 的自裁决记录承载
-- [x] Requirements are testable and unambiguous — 31 条 FR 均为 MUST 句式并给出可判定对象（owner 唯一性、字段非空、零副作用、零改动、计数为零）
+- [x] Requirements are testable and unambiguous — 35 条 FR 均为 MUST 句式并给出可判定对象（owner 唯一性、字段非空、零副作用、零改动、计数为零）
 - [x] Stability / containment claims name a baseline referent and a derivable allowed-delta set — 「零改动」「零新增」「计数为零」类声明均给出判据与证据指针（SC-006 / SC-007 / SC-008 / SC-009），baseline referent 为变更前读数与变更集清单
 - [x] Success criteria are measurable — 13 条 SC 各带判据与证据指针
 - [x] Success criteria are technology-agnostic (no implementation details) — SC 以读数、计数、diff 与记录字段判据表述，不指定协议、引擎或语言
@@ -27,7 +27,7 @@
 
 ## Feature Readiness
 
-- [x] All functional requirements have clear acceptance criteria — 每条 FR 归属一个用户故事分组，并被 SC-001…SC-013 的判据或故事场景覆盖
+- [x] All functional requirements have clear acceptance criteria — 每条 FR 归属一个分组（五个用户故事分组 + analyze 上游修复新增的「通道判定与记录的补充承载」分组），并被 SC-001…SC-013 的判据或故事场景显式引用覆盖
 - [x] User scenarios cover primary flows — 通道定义与选择（US1）、派发前探测（US2）、协议优先与回退（US3）、语义同一与载体证据（US4）、既有纪律与迁移兼容（US5）
 - [x] Feature meets measurable outcomes defined in Success Criteria — 7 条 `final` 路径（SC-001…SC-007）覆盖主旅程，6 条 `supporting` 覆盖纪律与兼容面
 - [x] No implementation details leak into specification — 协议名 A2A / ACP 只作为候选与调研对象出现，未指定采用哪一种
