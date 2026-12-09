@@ -29,3 +29,19 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-com
 ```
 
 **退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
+
+## T011 — US1 绿跑与通道分类的定义性正文计数读数
+
+- **Green-run（T008/T009/T010 之后）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_communication_channel.py --names-out .specify/.tmp/pkg1/t011.names.txt`
+  - rc = `0`；`10 passed in 6.33s`（与红跑同一测试集：10 个计划测试函数全部转绿）。
+- **定义性正文计数（SC-001 的支撑读数；扫描范围按 `contracts/channel-owner.contract.md` C-001：框架源树 `shared/`、`skills/`、`scripts/`、`templates/`、`agents/`、`src/`、`docs/` 及其 `.specify/` 镜像子树；`.specify/specs/**` 显式排除；例外 (i) 的逐字节镜像以哈希等同排除）**：
+  - 判别实现：`tests/contract/test_communication_channel.py` 的 `_defining_paragraphs` / `_defining_body_offenders`（C-001 成员级判别规则的机械形态；段落内同时出现 `protocol` 与 `stdio` 两个机器标识的枚举 + 规范语气词，且未在同段内让渡给 owner 页路径）。
+  - 读数命令：`/usr/bin/python3 - <<EOF`（导入该测试模块并调用 `_scan_sources()` + `_defining_body_offenders()`）。
+  - 读数：`scan_scope_files=951`；**`defining_body_count=1`**；`defining_body_files=['shared/definitions/superagent-definitions.md']`。
+  - 结论：通道分类的规范性定义正文**恰 1 处**（owner 页通道节）；其余出现位置均为路径引用或例外集成员（SC-001 判据满足）。
+- **种植逆样本（守卫不盲的实树演练）**：
+  1. 在扫描范围内种植 `shared/definitions/channel-second-copy-drill.md`（一份成员枚举）→ `tests/contract/test_communication_channel.py::test_single_defining_body` **转红**，失败信息逐字点名该文件：`the channel classification has a defining body outside the owner page: ['shared/definitions/channel-second-copy-drill.md']`（rc=1）。
+  2. 删除种植文件后复跑同一测试 → `1 passed`（rc=0）；`git status --porcelain` 无该文件的任何残留（恢复校验通过）。
+- **既有 owner 守卫合并读数（C-019 的不破佐证）**：`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_communication_channel.py tests/contract/test_superagent_definitions.py tests/contract/test_superagent_zero_mechanism.py tests/contract/test_instructions_budget_superagent_section.py tests/contract/test_role_transition_payload.py` → rc=0，`52 passed in 6.46s`。
+- **结论**：T011 的绿跑、计数读数与逆样本转红三项全部成立；本行读数支撑 SC-001 / SC-002 的后续采集（SC 矩阵的逐条 status 由 T052 认领）。
