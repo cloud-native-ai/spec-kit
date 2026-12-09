@@ -1,0 +1,38 @@
+requirements repair 1 — 补齐 § Runtime Stack & Dependency Ownership 与 § Execution Premises 后的门读数
+spec: .specify/specs/122-super-sub-channel
+branch: 122-super-sub-channel
+captured: 2026-12-09 (UTC, 本次修复后立即采集)
+
+[1] pre-analyze-check（requirements 阶段确定性门）
+command: python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/122-super-sub-channel --stage requirements --repo .
+exit_code: 0
+stdout:
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 31, "sc": 13, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-09T04:18:59Z"}
+key_reading: decision=pass / errors=0 / advisories=0 / fr=31 / sc=13
+（修复前同一命令：exit_code=2，`input error: requirements.md carries no § Runtime Stack & Dependency Ownership`）
+
+[2] validate-requirements（与 test-evidence/requirements-validator.txt 同源命令）
+command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/122-super-sub-channel/requirements.md
+exit_code: 0
+stdout:
+file: .specify/specs/122-super-sub-channel/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 316 lines, 44 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+key_reading: status=ok / 0 error(s) / 0 warning(s) / 44 definition rows（31 FR + 13 SC，与修复前一致）
+
+[3] decomposition-check（plan 入口分解门）
+command: python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode plan --requirements .specify/specs/122-super-sub-channel/requirements.md
+exit_code: 0
+stdout:
+{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 31, "task_count": null, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-09T04:18:59Z"}
+key_reading: decision=proceed / fr_count=31 / reasons=[]
+
+diff 形态（只增不改）：git diff --numstat → 35 insertions(+), 0 deletions(-)；无既有行被删除或改写。

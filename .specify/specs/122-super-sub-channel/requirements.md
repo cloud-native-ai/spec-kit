@@ -233,6 +233,41 @@
 6. 若协议通道构成新回传载体，`shared/definitions/superagent-definitions.md` 的 § Carrier Evidence、§ Termination 与 § Zero Second Mechanism 各需如何修订，其判定引擎契约测试如何同步？
 7. 每条外部事实的证据三元组（URL、发布/更新日期、访问日期）如何采集，来源冲突如何记录？
 
+### Runtime Stack & Dependency Ownership
+
+*Owner: `shared/workflow/acceptance-hardening.md` § Runtime Stack & Dependency Ownership（列集按列名读取；`Form` 封闭域为 `in-scope` / `signed-contract` / `user-waived`）。本特性为 `execution` 类，节与数据行均必填；`Premises` 列引用的 `EP-NNN` 见下一节。*
+
+| ID | Capability | Form | Owner | Pin | Contract | Joint acceptance | FR | Premises |
+|----|------------|------|-------|-----|----------|------------------|----|----------|
+| RS-001 | CPython `>=3.8` 标准库（既有只读判定引擎、探测实现与契约测试消费） | signed-contract | CPython 上游（本仓只消费） | `pyproject.toml` 既有 `requires-python = ">=3.8"`；零新增第三方依赖 | `pyproject.toml` | 新增与受影响测试经唯一入口运行，失败名零新增（SC-012） | FR-023, FR-031 | 无新增执行前提（既有解释器消费） |
+| RS-002 | `pytest` 运行器与唯一测试入口 `scripts/bash/run-tests.sh` | signed-contract | pytest 上游 / 本仓既有入口（本特性只消费） | 既有声明；零新增依赖；入口不变 | `scripts/bash/run-tests.sh` | 实现阶段的红/绿读数经该入口采集（SC-012） | FR-031 | 无新增执行前提（入口不变） |
+| RS-003 | POSIX `bash` 与既有派发 runner 的 fork 承载形态（提示词经 stdin、raw/log 派生、退出记录） | signed-contract | bash 上游 / 运行环境与既有 runner（本特性只消费，不新建第二 runner） | 不新增版本下限；既有 runner 形态不变 | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | 既有 runner 与既有线在通道引入后重跑，完成判定读数与变更前一致（SC-009） | FR-027, FR-029 | EP-003 |
+| RS-004 | 子代理 CLI `qodercli` 的既有子进程承载形态与派发配方面 | signed-contract | `qodercli` 上游（本仓只消费，不做适配承诺） | 既有承载形态；本阶段未探测其协议面，不声明任何版本下限 | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | 探测演练与派发演练经既有配方记录读数；未适配的 CLI 保持 stdio 通道（FR-029） | FR-008, FR-013, FR-029 | EP-001 |
+| RS-005 | 既有 super↔sub 协议语义与结算判定面（下行七字段、上行五要素、四类消息、结算七值、载体证据 C1…C6 与只读判定引擎） | signed-contract | Feature 095 的 owner 页（本特性只消费并按需修订，不重定义） | 该 owner 页与 `scripts/python/role-edge-check.py` 在位（2026-12-09 实测）；本特性不改其结算值域与判定动作集 | `shared/definitions/superagent-definitions.md` | 两条通道各一次结算的读数逐值一致，且引擎动作集、退出码与违例种类零新增（SC-005） | FR-005, FR-006, FR-016, FR-017, FR-020 | EP-003, EP-004 |
+| RS-006 | 既有完成判定与监听语义（完成哨兵字面量与「最后非空行」判定、watcher 判定状态机与退出码、阶段 deadline、卡死处置） | signed-contract | 驱动侧 owner（本特性只消费、零改动） | 该 owner 页在位（2026-12-09 实测）；本特性不改哨兵字面量与退出码集合 | `skills/external/sdd-loop-driver/references/watch-model.md` | 哨兵字面量、watcher 判定表与退出码集合、阶段 deadline 与确认门的变更前后 diff 为空（SC-006） | FR-015, FR-028 | EP-003 |
+| RS-007 | 通道概念、封闭通道分类、通道选择判定规则的唯一 owner 页，以及落在既有载体记录中的通道身份附加字段 | in-scope | 本特性 | 不适用（仓内实现；owner 页由 plan 阶段按 A-01 指定） | — | 全仓定义性正文计数为 1 且其余位置为路径引用，通道身份与选择理由字段非空可解析（SC-001、SC-002） | FR-001, FR-002, FR-003, FR-004 | EP-007 |
+| RS-008 | 派发前的确定性、零副作用能力探测及其具名失败读法（支持 / 不支持 / 无法判定） | in-scope | 本特性 | 不适用（仓内实现；探测形态由 plan 阶段按 A-02 裁定） | — | 同一 CLI 与同一输入连续 ≥3 次探测的输出与退出码逐字节相同，且探测前后 `git status --porcelain` 为空（SC-003） | FR-008, FR-009, FR-010, FR-011, FR-012 | EP-001, EP-002, EP-006 |
+| RS-009 | 协议优先 + 具名回退的判定链与回退记录（通道身份、具名理由、能力读数指针） | in-scope | 本特性 | 不适用（仓内实现） | — | 能力夹具矩阵逐格的通道与理由一致且非空，缺失理由记录计数为 0（SC-004） | FR-013, FR-014 | EP-001, EP-007 |
+| RS-010 | 通道维度在既有派发面与工程纪律上的接线（提示词、既有脚本与配方、文档；零新增机制；两顶帽子） | in-scope | 本特性（接线）与框架既有分发机制 | 不适用（复用既有机制，零新增 store、运行时目录与扫描器） | — | 变更集结构审计的成员集计数全为 0（SC-007）、镜像一致性检查通过（SC-010）、逐脚本接口读数成立（SC-011） | FR-018, FR-021, FR-022, FR-024, FR-025, FR-026 | EP-005, EP-006 |
+
+### Execution Premises
+
+*Owner: `shared/workflow/acceptance-hardening.md` § Execution Premises（列集、`Status` 封闭域 `verified` / `unverified` / `falsified`、`Decision` 仅在 `falsified` 时必填）。本节在 `requirements.md` 中只声明本特性所站立的 `EP-NNN` 及其陈述；这些 id 的 `Evidence` / `Status` / `Decision` 权威读数由 plan 阶段的 `plan.md` § Execution Premises 拥有并测量。*
+
+| ID | Premise | Evidence | Status | Decision |
+|----|---------|----------|--------|----------|
+| EP-001 | 目标子代理 CLI（以 `qodercli` 为例）是否暴露协议面在本阶段未探测；能力读数、探测手段与回退判据只能来自 plan 阶段的调研与实测 | 本规格「现状锚点」末条（2026-12-09 未探测）；FR-030 与调研问题 3 | unverified | — |
+| EP-002 | 本仓不存在任何协议面：`A2A` / `ACP` / `Agent2Agent` / `Agent Client Protocol` 在 `docs/`、`shared/`、`skills/` 及其 `.specify/` 运行时副本中的检索命中数为 0，协议通道是新增概念而非既有能力的接线 | 本规格「现状锚点」的实测条目（2026-12-09，可复算） | verified | — |
+| EP-003 | 既有 super↔sub 协议语义与结算 owner 页、子代理侧 owner 页、只读判定引擎与 watcher 完成判定模型在本仓在位，通道维度可叠加而不改动其判定 | `shared/definitions/superagent-definitions.md`、`shared/definitions/subagent-definitions.md`、`scripts/python/role-edge-check.py`、`skills/external/sdd-loop-driver/references/watch-model.md` 在位（2026-12-09 实测） | verified | — |
+| EP-004 | 协议通道若构成新的回传载体，其登记必须经 `shared/definitions/superagent-definitions.md` § Carrier Evidence 与 § Termination 的一次 owner 页修订，且不得违反该页 § Zero Second Mechanism 的「不新增 transport」边界；本阶段未裁定协议形态是否触发该修订 | FR-005、FR-007、A-01 与调研问题 6 | unverified | — |
+| EP-005 | 所选协议形态能满足「不引入常驻服务、守护进程、调度器、第二 registry、第二状态面、集成队列」的约束（随派发起止、不留跨运行持久状态的一次性交互不在禁止之列） | FR-021、A-04 与调研问题 5 | unverified | — |
+| EP-006 | 既有派发前置检查与派发前自检可附加一项零副作用探测而不改动其判定，且探测不引入跨运行能力缓存、能力 registry 或端口占用 | FR-011、FR-012；既有前置检查与配方真源归 060 / 061 | unverified | — |
+| EP-007 | 通道身份与回退记录可作为附加字段落在既有载体记录中，不新建第二状态面、第二 registry 或第二存储根，既有记录格式零改动且仍可读 | FR-004、FR-022 与 Edge Cases「legacy 记录没有通道字段」 | unverified | — |
+
+### Inherited Blockers
+
+本节是 plan 侧表，owner 为 `shared/workflow/acceptance-hardening.md` § Inherited Blockers；`requirements.md` 不建表、不抽取、不处置。plan 阶段 MUST 在 `plan.md` 的该节以 owner 的声明标记写出依赖集（候选为本规格「边界：与既有特性的关系」列出的 `023` / `060` / `061` / `095` / `104`），并按 owner 的三源抽取集逐条处置。
+
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
