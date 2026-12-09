@@ -1,0 +1,145 @@
+# T018 — US2 探测确定性与零副作用证据（SC-003 / GATE-10）
+
+**Date (UTC)**: 2026-12-09
+**Run id**: r20261209T035636Z-122a / implement / pkg2（本文件由该窗口一次性采集）
+**Task**: T018（US2 验证行；blockedBy T017）
+**对象**: 真实 CLI `qodercli`（`/home/agent/.local/bin/qodercli` → `qodercli-1.1.108`，210405552 B）与夹具 `tests/fixtures/channel/executables/channel-fixture-acp`；各连续探测 3 次。
+
+## 采集命令（逐字）
+
+```bash
+# 夹具（PATH 前置夹具目录）
+PATH="$(pwd)/tests/fixtures/channel/executables:$PATH" /usr/bin/python3 scripts/python/channel-probe.py --cli channel-fixture-acp
+# 真实 CLI
+/usr/bin/python3 scripts/python/channel-probe.py --cli qodercli
+# 工作树读数（探测组之前 / 之后各一次）
+git status --porcelain
+```
+
+## 工作树读数（delta 判据；两次读数逐行相同，读数本身非空——其内容是本窗口的未提交产物）
+
+**读数 1（探测组之前）**：
+
+```
+?? .specify/specs/122-super-sub-channel/test-evidence/us2-channel-probe-green.txt
+```
+
+**读数 2（探测组之后）**：
+
+```
+?? .specify/specs/122-super-sub-channel/test-evidence/us2-channel-probe-green.txt
+```
+
+**delta 比较**：`diff <read1> <read2>` 输出为空（`delta-empty`，exit 0）；未要求该读数本身为空。
+
+## 三次读数（每对象）
+
+### 夹具 `channel-fixture-acp`
+
+- 退出码：`0 0 0`（全部为 0）
+- 三次 stdout 的 sha256：
+```
+b31635518c48b807bec1f0b22e1c733b3db9dfd1db7128c7660a666da9fd8a8a  fx.1.out
+b31635518c48b807bec1f0b22e1c733b3db9dfd1db7128c7660a666da9fd8a8a  fx.2.out
+b31635518c48b807bec1f0b22e1c733b3db9dfd1db7128c7660a666da9fd8a8a  fx.3.out
+```
+- 逐字节比较：`cmp -s fx.1.out fx.2.out && cmp -s fx.1.out fx.3.out` → rc = 0（三次逐字节相同）。
+
+### 真实 CLI `qodercli`
+
+- 退出码：`0 0 0`（全部为 0）
+- 三次 stdout 的 sha256：
+```
+23574a85290aa71acaf8a1f3371943082828575c7aeb2d99b6c4a986002d2766  qc.1.out
+23574a85290aa71acaf8a1f3371943082828575c7aeb2d99b6c4a986002d2766  qc.2.out
+23574a85290aa71acaf8a1f3371943082828575c7aeb2d99b6c4a986002d2766  qc.3.out
+```
+- 逐字节比较：`cmp -s qc.1.out qc.2.out && cmp -s qc.1.out qc.3.out` → rc = 0（三次逐字节相同）。
+
+**比较对象声明**：上述比较对象是**探测脚本的 stdout 输出与退出码**，不是调用方写入的探测记录（后者含 `probed_at`，按构造不可逐字节相同）。
+
+## `surface-timeout` 分支读数（三次运行均未触发）
+
+对六个输出逐个 `grep -c surface-timeout` 的读数：`fx.1=0 fx.2=0 fx.3=0 qc.1=0 qc.2=0 qc.3=0`。即三次运行均未触发 `surface-timeout` 分支（声明常量 `SCAN_TIME_LIMIT_SECONDS = 5.0` 未被命中；单次探测实测远低于该上界，见下）。
+
+## 零进程 / 零端口审计（SC-003 成员 ② ③）
+
+审计命令（strace，system 级；`-f` 跟随线程，`-e trace=process,network`）：
+
+```bash
+strace -f -qq -e trace=process,network -o strace.log /usr/bin/python3 scripts/python/channel-probe.py --cli <对象>
+```
+
+**真实 CLI `qodercli` 的完整 trace**：
+
+```
+2456856 execve("/usr/bin/python3", ["/usr/bin/python3", "scripts/python/channel-probe.py", "--cli", "qodercli"], 0x7ffc6186ff38 /* 176 vars */) = 0
+2456856 exit_group(0)                   = ?
+```
+
+**夹具 `channel-fixture-acp` 的完整 trace**：
+
+```
+2465238 execve("/usr/bin/python3", ["/usr/bin/python3", "scripts/python/channel-probe.py", "--cli", "channel-fixture-acp"], 0x7ffcbe61f398 /* 176 vars */) = 0
+2465238 exit_group(0)                   = ?
+```
+
+读数：两次审计各只有 **1 条 execve**（strace 启动解释器自身的那一条）与 1 条 `exit_group(0)`；`clone|fork|socket|bind|listen|connect` 命中数 = **0**。即探测执行期间**新增子进程计数 = 0**、**监听/绑定套接字计数 = 0**。
+
+## 三次运行的完整输出（样本：各对象第 1 次）
+
+### 夹具 `channel-fixture-acp` — run 1（stdout 全文）
+
+```json
+{
+  "capability_reading": "unsupported",
+  "capability_reason": "transport-conflicts-completion-path",
+  "carrier_shape": "stdio-protocol",
+  "cli": "channel-fixture-acp",
+  "cli_resolved_path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/tests/fixtures/channel/executables/channel-fixture-acp",
+  "declared_fact": null,
+  "declared_fact_mismatch": null,
+  "marker_hits": [
+    "session/prompt",
+    "session/new",
+    "agentCapabilities",
+    "authMethods"
+  ],
+  "matched_protocol": "acp",
+  "probe_record_version": 1,
+  "scan_mode": "static-marker-scan",
+  "target_sha256": "aa99337d1f0d23a5d562f0d14d2d66fcba3b37e09c7d83dc4ccab4277e1b08e9"
+}
+```
+
+### 真实 CLI `qodercli` — run 1（stdout 全文）
+
+```json
+{
+  "capability_reading": "unsupported",
+  "capability_reason": "transport-conflicts-completion-path",
+  "carrier_shape": "stdio-protocol",
+  "cli": "qodercli",
+  "cli_resolved_path": "/home/agent/.local/bin/qodercli",
+  "declared_fact": null,
+  "declared_fact_mismatch": null,
+  "marker_hits": [
+    "session/prompt",
+    "session/new",
+    "agentCapabilities",
+    "authMethods"
+  ],
+  "matched_protocol": "acp",
+  "probe_record_version": 1,
+  "scan_mode": "static-marker-scan",
+  "target_sha256": "dd0cf583625f82126aa4c947ab3b027c521478a94de23f5d5051f33f517c2e32"
+}
+```
+
+## 结论
+
+- 同一 CLI 与同一输入连续 3 次探测：**stdout 与退出码逐字节相同**（对象 = 探测输出，非探测记录）。
+- 探测前后 `git status --porcelain` 两次读数**逐行相同**（delta 为空）。
+- 探测不启动任何进程（新增子进程计数 0）、不绑定端口、不打开监听套接字（strace 审计为零命中）。
+- 三次运行均未触发 `surface-timeout` 分支。
+- 读数落点：本文件（SC-003 证据指针）；命令与六份原始输出、两份 trace 的全量捕获在 `.specify/.tmp/pkg2/`（临时根，读完即弃）。

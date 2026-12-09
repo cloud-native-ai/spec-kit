@@ -72,3 +72,41 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-cha
 ```
 
 **退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
+
+## T018 — US2 全绿跑与探测确定性/零副作用读数（SC-003 / GATE-10）
+
+- **Green-run（T014–T017 之后）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_probe.py --names-out .specify/.tmp/pkg2/t018-green.names.txt`
+  - rc = `0`；pytest 摘要（逐字）：并行趟 `16 passed in 11.34s` + 串行趟 `1 passed, 16 deselected in 0.18s`（17 个计划测试函数全部转绿；failed-name 列表 0 entries）。
+  - 证据：`.specify/specs/122-super-sub-channel/test-evidence/us2-channel-probe-green.txt`（命令、完整输出与退出码全量捕获）。
+- **确定性（同一 CLI 与同一输入，各连续 3 次；比较对象 = 探测脚本的 stdout 与退出码，不是调用方写入的探测记录）**：
+  - 夹具 `channel-fixture-acp`：rc = `0/0/0`；三次 stdout 的 sha256 均为 `b31635518c48b807bec1f0b22e1c733b3db9dfd1db7128c7660a666da9fd8a8a`；`cmp -s` 两两比较 rc = 0（逐字节相同）。
+  - 真实 CLI `qodercli`：rc = `0/0/0`；三次 stdout 的 sha256 均为 `23574a85290aa71acaf8a1f3371943082828575c7aeb2d99b6c4a986002d2766`；`cmp -s` 两两比较 rc = 0（逐字节相同）。
+- **工作树 delta**：探测组前后两次 `git status --porcelain` 读数逐行相同（`diff` 空 = delta-empty；MUST NOT 要求该读数本身为空——本窗口读数内容为当时未提交的本特性产物）。
+- **零进程 / 零端口（SC-003 成员 ②③）**：对两个对象各做一次 `strace -f -qq -e trace=process,network` 审计——`clone|fork|socket|bind|listen|connect` 命中数 = **0**，trace 只含 strace 启动解释器的 1 条 execve 与 1 条 `exit_group(0)`；新增子进程计数 = 0、监听/绑定套接字计数 = 0。
+- **`surface-timeout` 分支未触发**：六份输出逐个 `grep -c surface-timeout` 均为 `0`（三次运行均未触发；如触发须按 fast-fail 具名上报，未发生）。
+- 证据：`.specify/specs/122-super-sub-channel/test-evidence/us2-probe-determinism.txt`（命令、六份原始输出摘要与全量样本、两份 trace 全文、两次工作树读数全文）。
+
+## T060 — FR-032 承载与验证：`supported` 读数的可采纳性前提（C-080 / SC-004）
+
+- **Owner 页表二读数（T008 落地；`## Communication Channel (通信通道)` 的载体形态判定表，逐字）**：
+
+```
+| carrier shape | reading | reason |
+|---|---|---|
+| `stdio-protocol` | `unsupported` | `transport-conflicts-completion-path` |
+| `http-port-protocol` | `unsupported` | `envelope-requires-port` |
+| `local-socket-protocol` | `supported` | `admissible-carrier-declared` |
+| `undeclared-carrier` | `undetermined` | `envelope-unverifiable` |
+```
+
+  判据：`supported` 行只对应**可采纳**载体形态（`local-socket-protocol`，保留形态）；移除/替换完成判定路径的形态（`stdio-protocol`）读数为 `unsupported` + 具名载体形态理由。表二无「读数 `supported` 但形态不可采纳」的行。
+- **探测脚本按 C-080 判定（T014 落地；逆样本 `channel-fixture-inadmissible-carrier`：命中 acp 合取标记、载体形态 `stdio-protocol`）**：
+  - 命令：`PATH=tests/fixtures/channel/executables:$PATH python3 scripts/python/channel-probe.py --cli channel-fixture-inadmissible-carrier --declared-fact <declared-fact.json>`（declared fact 声明 `capability_reading = supported`）。
+  - rc = `0`；读数 = `unsupported`；理由 = `transport-conflicts-completion-path`；`carrier_shape` = `stdio-protocol`；`matched_protocol` = `acp`；`capability_reading` **不是** `supported`；`declared_fact_mismatch` 具名（`source` + `declared_reading` / `probe_reading`）。
+  - 声明事实不提升读数（上一条的 mismatch 读数）；**CLI 名称**不提升读数（同内容以宣称性名称复探 → 同一读数与理由，`test_supported_requires_admissible_carrier` 断言）；**子代理自述 / 提示词措辞**无输入面（`--help` 的选项域只有 `--cli` / `--declared-fact` / `-h` / `--help` / `--version`，测试断言无其它选项）。
+  - 选择层不提升：owner 页选择投影表的 `protocol` 行以「读数 `supported` **且载体形态可采纳**」为前提；该夹具的探测读数在任何派发声明下都不是 `supported`，故按 C-006 只能落 `stdio`（选择层矩阵的逐格读数归 US3 T026；本行只承载探测层与 owner 页表二读数）。
+- **唯一入口验证**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_probe.py::test_supported_requires_admissible_carrier --names-out .specify/.tmp/pkg2/t060.names.txt`
+  - rc = `0`；pytest 摘要（逐字）：`1 passed in 6.28s`；failed-name 列表 0 entries。
+- **结论**：FR-032 / C-080 的探测层承载成立——`supported` 的可采纳性前提不可绕过，逆样本读数为 `unsupported` + 具名载体形态理由（SC-004 的探测侧读数）。
