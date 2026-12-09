@@ -1,0 +1,11 @@
+{
+ "guard": "tests/contract/test_closure_hard_gate.py",
+ "result": "15 passed, 1 failed",
+ "failed_test": "tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present",
+ "pre_existing_in_baseline": true,
+ "attribution": "pre-existing framework text drift (stage-prompts.md 114/115 paragraph adjacency), present in E2 baseline captured before any 122 artifact edit; NOT introduced by 122",
+ "base": "1b1174e5fc33ef437a4692daba9cdf46609b8b76",
+ "end": "2d30f1b415ae53a8f8a361e4cacf73d3dce53c51",
+ "commits_in_range": "54",
+ "closure_engine_u4_rerun": "test-evidence/u4-rerun.json verdict=accept claimed_status=Implemented waived=[]"
+}
