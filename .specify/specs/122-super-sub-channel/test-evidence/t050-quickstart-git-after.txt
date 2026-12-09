@@ -1,0 +1,6 @@
+ M .specify/features.md
+ M .specify/features/122-super-sub-channel.md
+ M .specify/specs/122-super-sub-channel/notes/two-hats-and-governance.md
+ M docs/reference/agents/design.md
+?? .specify/specs/122-super-sub-channel/test-evidence/pkg6-targeted.names.txt
+?? .specify/specs/122-super-sub-channel/test-evidence/t048-mirror-closure.txt

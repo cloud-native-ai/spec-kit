@@ -1,0 +1,19 @@
+{
+  "capability_reading": "unsupported",
+  "capability_reason": "transport-conflicts-completion-path",
+  "carrier_shape": "stdio-protocol",
+  "cli": "qodercli",
+  "cli_resolved_path": "/home/agent/.local/bin/qodercli",
+  "declared_fact": null,
+  "declared_fact_mismatch": null,
+  "marker_hits": [
+    "session/prompt",
+    "session/new",
+    "agentCapabilities",
+    "authMethods"
+  ],
+  "matched_protocol": "acp",
+  "probe_record_version": 1,
+  "scan_mode": "static-marker-scan",
+  "target_sha256": "dd0cf583625f82126aa4c947ab3b027c521478a94de23f5d5051f33f517c2e32"
+}

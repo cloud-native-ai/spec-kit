@@ -1,0 +1,42 @@
+$ command -v qodercli
+/home/agent/.local/bin/qodercli
+
+$ qodercli --version
+1.1.108
+
+$ python3 .specify/scripts/python/role-edge-check.py --help
+usage: role-edge-check.py [-h] [--version] [--action {report,query,settle}]
+                          [--parent PARENT] [--child CHILD]
+                          [--state-dir STATE_DIR] [--teams-dir TEAMS_DIR]
+                          [--logs-dir LOGS_DIR] [--registry-dir REGISTRY_DIR]
+                          [--live-window LIVE_WINDOW]
+                          [--wait-deadline WAIT_DEADLINE]
+                          [--start-grace START_GRACE] [--format {json,text}]
+
+Read-only role-edge judgement over existing run records: edge existence, per-edge roles, role sets, depth and the closed four violation kinds.
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --action {report,query,settle}
+  --parent PARENT       query: parent identity
+  --child CHILD         query: child identity
+  --state-dir STATE_DIR
+  --teams-dir TEAMS_DIR
+  --logs-dir LOGS_DIR
+  --registry-dir REGISTRY_DIR
+                        line-registry cross-check root (default: the owning
+                        engine's resolution)
+  --live-window LIVE_WINDOW
+                        settle: liveness window in seconds (positive integer)
+  --wait-deadline WAIT_DEADLINE
+                        settle: pid-less wait deadline in seconds (positive
+                        integer)
+  --start-grace START_GRACE
+                        settle: process start grace in seconds (positive
+                        integer)
+  --format {json,text}
+
+Side effects: read-only; no file is written and no temporary file is created.
+Exit codes: 0 judged clean (an empty edge set is explicitly summarized; a settlement run judged every attempt, a correctly derived silent-end included); 1 violations found; 2 unreadable or malformed input (settlement: unknown findings).
+help_rc=0
