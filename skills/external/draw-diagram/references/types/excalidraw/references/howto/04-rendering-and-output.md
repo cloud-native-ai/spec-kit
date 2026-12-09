@@ -41,7 +41,7 @@
 
 ## HTML 组装
 
-单文件 HTML，结构：
+单文件 HTML，结构（交付物只呈现主题；源码与渲染命令入源码包复现文档，D8）：
 
 ```html
 <!doctype html>
@@ -49,18 +49,23 @@
 <head><meta charset="utf-8"><title>图标题</title></head>
 <body>
   <h1>图标题</h1>
-  <p>一句话说明（这张图讲什么、为什么这么画）。</p>
+  <p>一句话说明（这张图讲什么主题）。</p>
   <a href="名称.svg" target="_blank" rel="noopener"><img src="名称.png" style="max-width:100%"></a>
-  <details>
-    <summary>复现性附录：场景源码与渲染命令</summary>
-    <p>渲染命令：<code>render-excalidraw.sh 名称.excalidraw ./ 名称</code>（EXCALIDRAW_SERVER=...）</p>
-    <pre>（粘贴与磁盘 .excalidraw 逐字节一致的场景 JSON）</pre>
-  </details>
 </body>
 </html>
 ```
 
-- PNG/SVG/HTML 同目录，相对路径引用。
+源码包复现文档（如 `source/repro.md`）承载：
+
+```html
+<details>
+  <summary>复现性附录：场景源码与渲染命令</summary>
+  <p>渲染命令：<code>render-excalidraw.sh 名称.excalidraw ./ 名称</code>（EXCALIDRAW_SERVER=...）</p>
+  <pre>（粘贴与磁盘 .excalidraw 逐字节一致的场景 JSON）</pre>
+</details>
+```
+
+- PNG/SVG/HTML 同目录（交付包根），相对路径引用；`.excalidraw` 与复现文档入 `source/`。
 - 附录源码必须与磁盘文件逐字节一致（直接复制，不手敲）。
 - 图集（多图）时每图一节，共享页头说明与编号。
 

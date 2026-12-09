@@ -121,6 +121,9 @@ python3 "${SKILL_HOME}/scripts/handoff.py" --semantics <shared-semantics.json> -
 # 交付前 manifest 检查：退出 0 通过 / 1 违规（列出 code）/ 2 参数或 I/O 错误
 python3 "${SKILL_HOME}/scripts/check-manifest.py" --manifest <交付目录>/manifest.json
 
+# 责任矩阵预设对账（diagram_class=ownership 必跑）：退出 0 通过 / 1 越界 / 2 参数或 I/O 错误
+python3 "${SKILL_HOME}/scripts/check-ownership.py" --semantics <ldm.json> [--drawio <artifact.drawio>] --output <新报告.json>
+
 # 渲染请求的安全传输入口：服务 URL 与 route 由调用方提供；不做引擎编码、布局或端点猜测
 python3 "${SKILL_HOME}/scripts/render-client.py" --service-url <url> --route <path> --expect <kind> --output <新文件> [--preflight-route /healthz --preflight-only]
 
@@ -133,6 +136,7 @@ python3 "${SKILL_HOME}/scripts/check-readback-contract.py" --script <references/
 
 - `handoff.py` 拒绝语义损坏（重复 ID、关系端点缺失、counts 不符），把元素 box、关系 via/anchor/端口等几何字段**剥除并记录**在 `handoff.json` 的 `dropped_geometry` 里——新绘图不继承任何一版的几何，由引擎按 `layout_policy` 自主规划。
 - `check-manifest.py` 的输出是确定性的 verdict（含 `native_recount`）；manifest 不合格不得声称交付完成，返修回生成源后重跑。
+- `check-ownership.py` 只对 `diagram_class=ownership` 生效：marks↔格标记一一对应、每行至少一标记、角色全图例、零边；契约真源是 [semantic-model.md](semantic-model.md) § 责任矩阵预设。
 - `render-client.py` 只搬运调用方给定的一个请求；它的 receipt 是 transport 证据，不是语义/视觉/交互/满意度验收，也不构成对任何引擎协议的二次实现。
 - `check-run-record.py` 只校验五轴记录的结构与相互矛盾；它不判断图本身，也不把 `blocked_by_permission`、exit 0 或 `unsupported` 改写成另一种状态。
 - `check-readback-contract.py` 不判断语义，只验证 CLI 契约与最小报告形状；`unsupported/partial` 与未运行项都不算 pass。

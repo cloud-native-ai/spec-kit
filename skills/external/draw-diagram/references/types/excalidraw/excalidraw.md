@@ -90,15 +90,15 @@ draw-diagram 委派时语义与几何以 **SDS 为准**——本步仅核对 SDS
 
 ### Step 7: 组装 HTML 输出
 
-按输出要求组装 HTML（渲染图为主体，场景 JSON 源码放可折叠「复现性附录」）。HTML 由 Agent 组装，渲染脚本只产 PNG/SVG。
+按输出要求组装 HTML（渲染图为主体；场景 JSON 源码**不进入交付 HTML**，入源码包复现文档，见 D8）。HTML 由 Agent 组装，渲染脚本只产 PNG/SVG。
 
 → [04-rendering-and-output.md §HTML 组装](references/howto/04-rendering-and-output.md)
 
 ## 输出要求
 
-- **交付契约（必读；规则 owner 在前门）**：[../draw-diagram/references/delivery-contract.md](../../delivery-contract.md) —— D1/D2 交付形态、D3–D5 面向用户的文字规则（**图内标签与 HTML 正文同规**）、D6 交付前自检。**条文与示例只存在于契约，本节不复写。**以下各条是本引擎的**机械落地**，与契约冲突时以契约为准。
+- **交付契约（必读；规则 owner 在前门）**：[../draw-diagram/references/delivery-contract.md](../../delivery-contract.md) —— D1/D2 交付形态、D3–D5 面向用户的文字规则（**图内标签与 HTML 正文同规**）、D6 交付前自检、D8 源码/交付物分包。**条文与示例只存在于契约，本节不复写。**以下各条是本引擎的**机械落地**，与契约冲突时以契约为准。
 - **最短可运行链路**：`generate-scene.py` 写 `.excalidraw` → `render-client.py`（共享契约 `POST /svg`、`POST /png`，body = scene JSON）→ `native-readback.py` 读回元素/绑定/端点/标签。`render-excalidraw.sh` 默认指向单引擎 8383 并探 `/health`（共享服务该路径为 405），共享服务走 `render-client.py`；端口与请求 shape 的 owner 是 [self-deploy-render-service.md](../../self-deploy-render-service.md)，此处不复述。
-- 输出为单个 HTML 文档：渲染图为主体；原始场景 JSON 不嵌入正文，仅放入可折叠「复现性附录」`<details>` 块（默认收起），附录内容必须与磁盘实际渲染的 `.excalidraw` 逐字节一致
+- 输出为单个 HTML 文档：渲染图为主体；原始场景 JSON **不进入交付 HTML**——源码与渲染命令入源码包复现文档（如 `source/repro.md`，D8），附录内容必须与磁盘实际渲染的 `.excalidraw` 逐字节一致
 - 图表通过 [render-excalidraw.sh](.specify/scripts/render-excalidraw.sh) 渲染，同时产出 PNG 与 SVG
 - **默认优先选用 PNG** 引用/嵌入图片；仅当图表过大需无损缩放时用 SVG
 - **嵌入 Markdown 文档时**：PNG 与 SVG 引用须用同一机制——首选全内联 HTML（`<a href=x.svg target=_blank rel=noopener><img src=x.png></a>`），渲染器剥 HTML 时回退全纯 Markdown

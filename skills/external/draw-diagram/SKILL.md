@@ -126,6 +126,7 @@ classification: external
 | 现有图读取 / 视觉兜底 | [./references/diagram-reading.md](./references/diagram-reading.md) + `scripts/read-diagram.py` |
 | 独占登记 / 图类矩阵 / tie-break / 比较模式 | [./references/routing-matrix.md](./references/routing-matrix.md) |
 | LDM schema / 构建纪律 / `weight_plan` / 构图六则 / **结构布局指导(S1 交互邻近·S2 接口外置/实现内收·S3 减少交叉)** | [./references/semantic-model.md](./references/semantic-model.md) |
+| 人↔事分工 / 责任矩阵（RACI）预设 | [./references/semantic-model.md](./references/semantic-model.md) § 责任矩阵预设 + `scripts/check-ownership.py` |
 | 复杂图布局蓝图；跨引擎颜色语义与标准图例 | [./references/layout-blueprint.md](./references/layout-blueprint.md)；[./references/legend-mechanism.md](./references/legend-mechanism.md) + `scripts/check-visual-encoding.py` |
 | 可交互图表；交付形态与面向用户的文字规则 | [./references/semantic-model.md](./references/semantic-model.md) § 交互语义与验收；[./references/delivery-contract.md](./references/delivery-contract.md) |
 | 质量门（四轴 / 硬失败 / manifest / 记录 / 回读 / 传输） | [./references/quality-gate.md](./references/quality-gate.md) |
@@ -156,7 +157,7 @@ classification: external
 
 ## Evaluation Form(绘制评价单)
 
-**定位与边界。** 本节承载用户对**已交付渲染结果**的 Evaluation Form(绘制评价单)，只处理用户主动给出的绘制评价；它不是 `## Feedback`，也不替代或改变该节的 agent 自省（完整边界与**引擎维度由条目内引擎名承载**的规则见 [./references/evaluation-form.md](./references/evaluation-form.md) § 定位与边界）。
+**定位与边界。** 本节只处理用户对已交付渲染结果的主动评价；不是 `## Feedback`、不替代 agent 自省；引擎维度由条目内引擎名承载（边界详见 [./references/evaluation-form.md](./references/evaluation-form.md) § 定位与边界）。
 
 **运行模式门。** 若 `${SKILL_WORKDIR}/.specify/` 不存在（standalone 模式）：本节保留交付时的一次性非阻塞征询与「无评价 = 未评价」规则，但**跳过全部反馈引擎读写**——不执行本节 probe 记录与 `--action list` 查询，用户评价仅保留在当次运行报告中；Spec Kit 项目模式按本节原文执行。
 
@@ -166,7 +167,7 @@ classification: external
 
 **有评价。** 用户一旦主动给出评价，保留其原意，将 review 内容标为 `## Evaluation Form`，**在 review 首行记明 `engine: <engine>`**（这是评价结论回用到对应引擎层的定位依据，缺失即无法回用），并从评价中提取至少一条评价要点；随后以本节的 probe 记录（不是以 `wrap-up` probe 记录）把评价条目写入 `.specify/feedback/`（命令形态与 probe 语义见 [./references/evaluation-form.md](./references/evaluation-form.md)）。不得把本节记录与同次运行的 `## Feedback` 自省共用 `run_id`，也不得把用户评价改写为 agent 自评。
 
-**处置、回用与传递边界。** 该条目进入既有的 `record→threshold→package→manual→mark-submitted` 链路，并由既有 feedback 处置流程持续标记为 `processed` 或 `ignored`；`processed` 时在 `disposition_reason` 中保留可执行结论。后续执行本技能前，查询本技能已处置的评价单并将适用结论用于语义建模、路由或验收（**含按引擎名筛选**；命令形态见 [./references/evaluation-form.md](./references/evaluation-form.md)）。
+**处置与回用。** 条目走既有 `record→threshold→package→manual→mark-submitted` 链路，处置标记 `processed`/`ignored`（`processed` 须在 `disposition_reason` 留可执行结论）；后续执行前查询已处置评价单并按引擎名筛选回用（命令见 [./references/evaluation-form.md](./references/evaluation-form.md)）。
 
 本节绝不自动发送任何内容。若记录结果的既有 threshold 机制要求提示，只能按既有协议给出一次非阻塞的手动打包/提交提示；本节自身的评价征询始终只有交付时的一次。
 
@@ -174,6 +175,10 @@ classification: external
 - `no_args` (session-or-status-summary): 以自然语言给出「Unified front door and single home of every diagram engine: builds a semantic logical-diag」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。
 - `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（目标或范围二选一），不猜测执行；回答后按本技能声明的入口继续。
 - `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。
+
+## 产出物规则
+
+源码≠交付物：交付物只呈现主题，源码/过程/待决说明入源码包，说明另出独立文档 → [D8/D5](./references/delivery-contract.md)。
 
 ## Wrap-up
 

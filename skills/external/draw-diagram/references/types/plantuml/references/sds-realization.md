@@ -155,7 +155,7 @@ PY
 - [ ] 复刻类：SDS 源图实测权重已覆盖默认档，且复量差值 ≤0.5px（否则进偏离表）
 - [ ] 几何残差已量测并写入偏离声明表（含"零偏离"也要给证据）
 - [ ] typography 层级按 SDS（相对层级）落实为绝对字号，跨图统一 16px 基线（渲染脚本注入）
-- [ ] 渲染走远端 server；本地产物含 SVG + PNG + `.puml` + HTML 复现性附录（见 [howto/12-rendering-and-output.md](howto/12-rendering-and-output.md)）
+- [ ] 渲染走远端 server；产物分包（D8）：交付包含 SVG + PNG + HTML，源码包含 `.puml` + 复现文档（见 [howto/12-rendering-and-output.md](howto/12-rendering-and-output.md)）
 
 ---
 

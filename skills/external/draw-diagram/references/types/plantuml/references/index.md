@@ -43,7 +43,7 @@ references/
 | 9 | [09-state-machine-diagram.md](howto/09-state-machine-diagram.md) | Step 3/6 | 状态机图——对象生命周期、状态转换、事件/守卫/动作、组合状态；**点名状态机时必须交付独立状态机图（note 摘要不算）** |
 | 10 | [10-layout-planning.md](howto/10-layout-planning.md) | Step 4 | 布局规划——多区域复杂布局、布局故障排除、CJK 渲染问题 |
 | 11 | [11-code-generation.md](howto/11-code-generation.md) | Step 6 | 代码生成——草拟流程、标签与注释规则（≤10 字符 + note）、配套文字准备 |
-| 12 | [12-rendering-and-output.md](howto/12-rendering-and-output.md) | Step 8 | 渲染、匹配验证与输出——SVG/PNG 渲染、HTML 组装、质量检查清单；**复现性附录（渲染命令 + puml 源码 + 依赖说明）** |
+| 12 | [12-rendering-and-output.md](howto/12-rendering-and-output.md) | Step 8 | 渲染、匹配验证与输出——SVG/PNG 渲染、HTML 组装、质量检查清单；**复现性附录（源码包复现文档：渲染命令 + puml 源码 + 依赖说明，D8）** |
 | 13 | [13-wbs-diagram.md](howto/13-wbs-diagram.md) | 专项 | WBS 工作分解结构——层级分解、左右方向、无框节点、算术记法、`<style>` 配色；状态色 + `\n【责任人】` + `◆Mn` 里程碑锚点的信息编码、内联「有效字号」分档规则 |
 | 14 | [14-gantt-diagram.md](howto/14-gantt-diagram.md) | 专项 | 甘特图——任务/工期/依赖、里程碑、完成度、颜色、分隔符、工作日历、今日标记、时间刻度；刻度/zoom 实测决策矩阵、里程碑视图写法、`on {}` 与依赖箭头对排期的实测影响、量测自检三判据 |
 | 15 | [15-mindmap-diagram.md](howto/15-mindmap-diagram.md) | 专项 | 思维导图——OrgMode/Markdown/算术三套写法、左右分支、无框节点、`<style>` 与命名样式类 |

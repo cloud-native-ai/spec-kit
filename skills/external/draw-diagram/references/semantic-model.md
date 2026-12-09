@@ -6,7 +6,14 @@
 
 ```yaml
 diagram_class: topology | uml-component | uml-deployment | uml-sequence | uml-class
-               | flowchart | state | er | gantt | wbs | mindmap | dataviz | wireframe | freeform
+               | flowchart | state | er | gantt | wbs | mindmap | dataviz | wireframe
+               | ownership | freeform
+ownership_matrix:    # diagram_class=ownership 必填；行=事、列=人、格=角色标记。契约见 § 责任矩阵预设
+  people: [{ id, label }]        # 列轴（人）
+  tasks:  [{ id, label, band }]  # 行轴（事）；band 引用 zones 中的行带
+  marks:  [{ task, person, role }]   # role 引用 encoding_plan.colors 的 id；未列出的格=无职责，留白
+  unowned: { task-id: 理由 }        # 可选；整行无「主责角色」标记的例外行（如跨团队挂名行），须显式声明理由
+  band_header: 事项               # 行带列头文字；人列表头=people.label
 elements:            # 节点/组件/步骤
   - { id, label, kind: node|service|data|actor|step, zone? }
 component_notes: {}  # 可选；业务 ID → 带出处的说明。不拼回 label，交付时按 ID 生成配套正文。
@@ -94,6 +101,37 @@ uncertain?:[...], style?:{...}
 6. **层级先于布局**：先确定 zones 的包含/并列与上下游层级，再规划几何；构图纪律（层级 → 框架填满 → 网格 → 颜色 → 虚实/图标）见下文 § 构图与样式五则；全图单一线宽/单一边框粗细判不合格
 7. **复杂图先布局后连线**：复杂架构图先填 `layout_blueprint`（区域槽位、阅读顺序、区域网格、走线），再生成 anchor/via；复刻默认遵循原图，新图同样先整体布局后连线，契约见 [layout-blueprint.md](./layout-blueprint.md)
 8. **视觉编码与图例同源**：颜色/线型/形状的业务含义写入 `encoding_plan`，`legend_plan` 逐项覆盖；最多 5 个基础 RGB 语义色，跨引擎图例按 [legend-mechanism.md](./legend-mechanism.md) 兑现，不在 HTML 正文补解释
+
+## 责任矩阵预设（ownership —— 人↔事双向查找）
+
+**适用判据**：信息本质是「谁负责什么」且要求双向索引——通过事找到人、通过人找到其全部事
+（团队分工、RACI、接口人台账、值班表）。这类信息**不是架构拓扑**：没有依赖/调用/数据流关系，
+用卡片堆叠+框内标注人名会丢失列向索引（2026-12-09 分工图反馈实证）。命中即 `diagram_class: ownership`，
+路由见 [routing-matrix.md](./routing-matrix.md) §2 责任分工行。
+
+**结构契约**（`ownership_matrix`，schema 见上）：
+
+1. **行=事、列=人**：每个 task 一行（按 band 分带，band 即 zones），每个 person 一列；
+   一格 = 一个 (task, person) 职责断言，格内放角色标记（如 主责/参与/挂名/支撑），
+   角色语义由 `encoding_plan.colors` 声明并进图例——一格一角色，多角色拆格注记不叠色。
+2. **双向查找由结构承载，不由连线承载**：`relations` 必须为空（零边）；
+   顺行读=事找人，顺列读=人找事。禁止用二分图连线替代（>20 格即不可读）。
+3. **未声明的格=无职责**：留白是语义，不是遗漏；marks 覆盖必须与素材逐条对账，不臆造职责。
+   每行至少一个标记；整行无主责角色的例外行（跨团队挂名等）用 `unowned` 显式声明理由，不静默留空。
+   主责角色 = `encoding_plan.colors` 中 `kind: owner` 的条目（缺省 id=owner）。
+4. **格 ID 规约**：`m-{task}-{person}`；行标签 cell ID = task id、列头 cell ID = person id、
+   行带 cell ID = band id——三者都进 `shared-semantics.json` 供回读。空白格**不单独造 cell**：
+   格线由标记格/行标签格的边框与行带底色承载（网格纸观感），避免计划外元件污染回读。
+5. **几何**：固定网格，行高一致、列宽一致；行带用 swimlane 或首列合并标签；
+   `weight_plan`：T1=表头与行带边界，T2=格线，T4=注记。色相只编码角色（≤5），不编码人。
+   表头/行带/格线用黑白灰结构色；标记格用白底+角色色文字与边框（保持全图填充色 ≤5 的样式底线）。
+   **样式偏离声明（随交付记录）**：矩阵格线天然相邻（间隙 0），P1 最小间隙对本图类不适用；
+   T1 行带边框按 weight_plan 可 >2pt（P2 记 warn）。二者须在验收回报中显式声明，不静默豁免。
+6. **样式默认**：表头深底白字；格线浅灰细线（结构线，不承载语义）；角色标记用色块/圆点+文字；
+   人名列头含花名与真名。人数 >8 或事项 >30 时改交互形态（echarts hover/click 双向高亮），
+   静态矩阵不再可读——此为预设的规模上限判据。
+7. **验收增项**：除四轴外，`check-ownership.py` 校验 marks↔格标记一一对应、
+   每行至少一个标记、角色全部有图例、relations 为空；视觉验收须逐行顺读+逐列顺读各一遍。
 
 ## 交互语义与验收（interactivity_intent —— 可交互图表的前门规约）
 
