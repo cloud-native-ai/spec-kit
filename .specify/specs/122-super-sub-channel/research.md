@@ -168,7 +168,7 @@
 | 本框架语义（owner 页按路径引用） | A2A 中的可表示性 | 缺口 | 处置 |
 |------------|------------------|------|------|
 | 下行角色字段块（该页 § The super↔sub Protocol 的下行部分） | **不可直接表示**：A2A `Message` 只有 `role` ∈ {`ROLE_USER`, `ROLE_AGENT`} 与 `parts`，没有该块的角色字段槽位 | 该块的全部字段无对应槽位 | **扩展**：只能放进 `Message.metadata`（协议未为其定义语义）；这会让本框架的角色语义变成 A2A 的实现私有约定 |
-| 上行回传要素（该页 § The super↔sub Protocol 的上行部分） | **部分可表示**：`Artifact` 可承载结果与交付路径；`metadata` 可承载证据指针与并发读数；`TaskStatus.message` 可承载异常文本 | 显式异常行没有协议级原语；「缺任一要素即回传不完整」的判定在协议层不可见 | **扩展 + 映射为既有消息类**：异常行映射为该页 § Message classes 中承载异常升级的那一类，其余放 `metadata` |
+| 上行回传要素（该页 § The super↔sub Protocol 的上行部分） | **部分可表示**：A2A 的 `Artifact` / `metadata` / `TaskStatus.message` 提供可承载槽位，但与该要素集不一一对应 | 该要素集在协议层无完整性原语——「缺任一要素即回传不完整」的判定在协议层不可见（具体成员按指针到 owner 页读取） | **扩展 + 映射为既有消息类**：该页 § Message classes 是分类 owner，协议事件只作载体；其余放 `metadata` |
 | 消息类封闭集（该页 § Message classes） | **部分可表示**：A2A 有 `Message` / `Artifact` / `TaskStatusUpdateEvent` / `TaskArtifactUpdateEvent`，但没有与该封闭集对应的分类 | 协议没有「未分类进度不得上行」的对应约束 | **映射为既有消息类**：以 owner 页的分类为准，协议事件只是载体；未分类进度由本框架侧拒绝上行 |
 | 结算值域（该页 § Termination） | **不可表示为判定**：A2A 的 `TaskState` 是**子方声明**的任务状态，与本框架「父方从正证据推导结算值」是不同轴 | 两侧的值域互不覆盖：A2A 有本框架没有的任务状态，本框架也有 A2A 没有的结算值 | **判为不可表示而不采用为判定**：A2A 的 task state 只能作为**载体证据**，结算值仍由该页 § Termination 与 `scripts/python/role-edge-check.py` 从正证据推导 |
 | 载体证据（该页 § Carrier Evidence 封闭表） | **不可表示**：A2A 的证据形态是 `Task` / `Artifact` / SSE 事件流，不是该表登记的证据形态 | 无对应 | **判为不可表示而不采用**：采用 A2A 承载即引入新的回传载体，必须走一次 owner 页修订 |
@@ -179,7 +179,7 @@
 | 本框架语义（owner 页按路径引用） | ACP 中的可表示性 | 缺口 | 处置 |
 |------------|------------------|------|------|
 | 下行角色字段块 | **不可直接表示**：`session/new` / `session/prompt` 的参数没有该块的角色字段槽位 | 该块的全部字段无对应槽位 | **扩展**：只能放进 `session/prompt` 的内容块或 `_meta`；语义成为实现私有约定 |
-| 上行回传要素 | **部分可表示**：`session/update` 的 `agent_message_chunk` / `session_message` 可承载结果文本；`tool_call_update` 可承载证据指针；stop reason 可承载终止类别 | 显式异常行没有协议级原语；并发读数无槽位 | **扩展 + 映射为既有消息类**：异常行映射为该页 § Message classes 中承载异常升级的那一类，其余放 `_meta` |
+| 上行回传要素 | **部分可表示**：`session/update` 的若干通知变体与 stop reason 提供可承载槽位，但与该要素集不一一对应 | 该要素集在协议层无完整性原语，且至少一个成员在 ACP 中无对应槽位（具体成员按指针到 owner 页读取） | **扩展 + 映射为既有消息类**：该页 § Message classes 是分类 owner；其余放 `_meta` |
 | 消息类封闭集 | **部分可表示**：`session/update` 的变体集合比该封闭集丰富得多（含 `plan`、`usage_update`、`notice`、`compaction_*` 等） | ACP 没有与该封闭集对应的分类；也没有「未分类进度不得上行」 | **映射为既有消息类**：owner 页分类为准；ACP 的 `notice` / `plan` / `usage_update` 等归为未分类进度，**不得上行** |
 | 结算值域 | **不可表示为判定**：ACP 的终止信号是 `session/prompt` 响应的 stop reason（`end_turn` / `max_tokens` / `max_turn_requests` / `refusal` / `cancelled`） | stop reason 是子方声明；两侧的值域互不覆盖 | **判为不可表示而不采用为判定**：stop reason 只能作为载体证据 |
 | 载体证据 | **不可表示**：ACP 的证据形态是 JSON-RPC 消息流 | 无对应 | **判为不可表示而不采用**：引入即新载体，须走 owner 页修订 |
@@ -249,7 +249,7 @@
 
 **新增字段与既有同名字段的边界**（三组，MUST NOT 混同）：
 
-1. `channel` / `channel_reason`（本线新增，落在既有 attempt / sidecar 记录的**附加字段**上）vs `return_channel`（`shared/definitions/superagent-definitions.md` § The super↔sub Protocol 下行角色字段块的字段之一，落在**派发载荷**上）。两者词根相同、语义不同：前者是本次派发**选中的通道身份**与其理由（值域归本线通道节），后者是下行载荷中**声明回传通道**的角色字段（值域归 owner 页既有节）。本线的通道字段 MUST NOT 进入下行角色字段块，也 MUST NOT 改名或覆盖 `return_channel`——否则该块即成为 owner 页 § The super↔sub Protocol 禁止的「第八个角色字段」。
+1. `channel` / `channel_reason`（本线新增，落在既有 attempt / sidecar 记录的**附加字段**上）vs `return_channel`（`shared/definitions/superagent-definitions.md` § The super↔sub Protocol 下行角色字段块的字段之一，落在**派发载荷**上）。两者词根相同、语义不同：前者是本次派发**选中的通道身份**与其理由（值域归 owner 页新增的 `## Communication Channel (通信通道)` 节，见 § Q6），后者是下行载荷中**声明回传通道**的角色字段（值域归 owner 页既有节）。本线的通道字段 MUST NOT 进入下行角色字段块，也 MUST NOT 改名或覆盖 `return_channel`——否则该块即成为 owner 页 § The super↔sub Protocol 禁止的「第八个角色字段」。
 2. `carrier_shape`（本线新增，值域是 C-009 表二的载体形态描述符）vs `carrier`（既有 attempt 记录字段，值域是 owner 页 § Carrier Evidence 的 C1–C6 派生词表，`skills/internal/create-team/scripts/dispatch.sh` 写入 `c2-subprocess`）。两者**正交**：`carrier` 回答「这次执行用哪种载体证据形态」，`carrier_shape` 回答「目标 CLI 的协议面以哪种传输形态承载」。两值域不交，同一条 attempt 记录上可并存，MUST NOT 互相覆盖或互作默认值。`carrier` 的字面量归 owner 页 § Carrier Evidence 与既有写入方，本线不改它。
 3. `channel`（本线新增的派发记录字段）vs `channel`（`scripts/python/validate-decision-tensions.py` 的 JSON 报告键，承载该校验器自身的严重级通道读数）。两者 artifact 不同、值域不同（`protocol` / `stdio` vs `{"value_domain": ..., "high": ...}`），MUST NOT 混同；本线的字段只出现在派发 attempt / sidecar 记录与探测记录中。
 
@@ -300,20 +300,22 @@
 
 **本特性的裁定：不引入新回传载体。** 通道维度只对既有载体形态分类，没有实现任何协议承载，因此：
 
+**新增节（唯一）**：除下表既有各节的修订判定外，本特性在 owner 页**新增恰一节** `## Communication Channel (通信通道)`，位置为 § The super↔sub Protocol 之后、§ Termination 之前；其内容与义务归 `contracts/channel-owner.contract.md` C-001…C-019 与 C-080。下表各行的「否，零改动」判定只指**既有节**。
+
 | owner 页节 / 框架文件 | 本特性是否修订 | 理由与显式裁定 |
 |------------|----------------|------|
-| § The super↔sub Protocol | **否，零改动** | 该节把下行封闭在角色字段块内，并显式规定该块「never an eighth role field」。**裁定**：本线的 `channel` / `channel_reason` / `channel_preference` / `capability_reading` / `capability_reason` / `capability_probe_ref` 全部落在**既有 attempt / sidecar 记录的附加字段**上，MUST NOT 进入派发载荷的下行角色字段块，MUST NOT 成为第八个角色字段，也 MUST NOT 改名或覆盖该块已有的 `return_channel`（边界见 § Q3.d 第 1 组） |
+| § The super↔sub Protocol | **否，零改动** | 该节把下行封闭在角色字段块内，并显式规定该块「never an eighth role field」。**裁定**：本线六个选择记录字段的落点、值域与 owner 均不在该节——`channel`（`protocol` / `stdio`）与 `channel_reason`（封闭四值）的值域与落点见 `data-model.md` E-3 / E-1 与 `contracts/channel-owner.contract.md` C-006；`capability_reading` / `capability_reason` 的值域见 `data-model.md` E-2，选择记录上的取值 MUST 与所引用探测记录（`data-model.md` E-4，由调用方写入既有派发日志目录的逐件文件、不是第二状态面）的同名读数一致；`channel_preference` 是派发声明输入，封闭两值 `auto` / `stdio-only`、缺省 `auto`，其具名定义与设定者的唯一 owner 是 `requirements.md` FR-003，落点同为 E-3 的既有记录附加字段（或派发配方）；`capability_probe_ref` 是指向 E-4 探测记录的仓库相对路径，非空且 MUST 可解析，形态归 `data-model.md` E-3 / E-4。六者全部落在**既有 attempt / sidecar 记录的附加字段**上，MUST NOT 进入派发载荷的下行角色字段块，MUST NOT 成为第八个角色字段，也 MUST NOT 改名或覆盖该块已有的 `return_channel`（边界见 § Q3.d 第 1 组） |
 | § Carrier Evidence | **否，零改动** | 没有新载体需要登记；C-009 表二的 `local-socket-protocol` 是**保留形态**，今天没有任何协议映射到它。**裁定**：探测记录 `<label>.channel-probe.json` 是**派发前**的记录，不是结算判定的正证据，因此不进入该表的证据形态列；它由调用方写入既有派发日志目录（§ Q3.c 的分工句），判定引擎按其已知后缀白名单扫描该目录时不会匹配到它（`scripts/python/role-edge-check.py` 的 `LOG_RECORD_SUFFIXES` 白名单读数），因此既不干扰结算，也不构成第二份载体证据 |
 | § Termination | **否，零改动** | 协议通道不构成第二套判定；结算仍由既有 owner 与既有引擎从正证据推导。**裁定**：该节 § Contract Version and Legacy 以 `settlement_version` 判定版本承载；本线向既有 `<label>.attempt` 追加的字段是**加性**的，既有记录与新增记录都仍带 `settlement_version: 1`，本线不引入新版本号、不改该节的版本判定；该节 § Settlement Violations 的「carrier-private judgment copy」禁令约束的是**判定副本**，探测记录只承载读数与理由、不承载任何结算判定，因此不落入该禁令 |
-| § Zero Second Mechanism | **否，零改动** | 通道维度分类载体形态，本身不是 transport；通道身份是既有载体记录上的附加字段，探测记录是既有派发日志目录下的逐件文件。**裁定**：本线新增字段的字面名含 `channel` 一词，但该词指**通信通道分类成员**（`protocol` / `stdio`），与该节禁止新增的「transport 或通知通道」不是同一对象；实现阶段在 owner 页通道节 MUST 写一句显式边界声明，使该消歧在 owner 页上可读（`requirements.md` § Key Entities 的 Channel 条目已登记三对象消歧） |
+| § Zero Second Mechanism | **否，零改动** | 通道维度分类载体形态，本身不是 transport；通道身份是既有载体记录上的附加字段，探测记录是既有派发日志目录下的逐件文件。**裁定**：本线新增字段的字面名含 `channel` 一词，但该词指**通信通道分类成员**（`protocol` / `stdio`），与该节禁止新增的「transport 或通知通道」不是同一对象；实现阶段在**新增的** `## Communication Channel (通信通道)` 节（见本节首段）MUST 写一句显式边界声明，使该消歧在 owner 页上可读（`requirements.md` § Key Entities 的 Channel 条目已登记三对象消歧） |
 | `scripts/python/role-edge-check.py` | **否，零改动** | 该引擎读取 attempt 载荷时只要求 `attempt_id` / `parent_identity` / `started_at`，其余字段按 `payload.get(...)` 取用；新增附加字段被忽略 |
 | `tests/contract/test_role_edge_engine.py` | **否，零改动** | 引擎动作集、退出码与违例种类集合零新增 |
-| `skills/internal/run-agent/references/dispatch-preflight.md` | **是，附加段** | 该文件自述是 preflight 的**唯一权威落点**（三技能侧仅存引用），其检查③已覆盖「子代理 CLI 可用性与版本」。能力探测 MUST 作为该表的一个**附加段**落在这里（`contracts/channel-owner.contract.md` C-016 / `contracts/capability-probe.contract.md` C-031 / C-032），既有五族表的行集、族编号、族名与失败处置链零改动。**记录面**：该文件规定检查结论以「每项 ≤3 行摘要」写入调用方的状态脊 / 派发凭证的前置检查段——探测段 MUST 遵守同一记录面（摘要进凭证），而完整探测记录另落既有派发日志目录的逐件文件（`data-model.md` E-4），两者是同一读数的两种粒度，MUST NOT 被读作两个记录面 |
+| `skills/internal/run-agent/references/dispatch-preflight.md` | **是，附加段（独立判定）** | 该文件自述是 preflight 的**唯一权威落点**（三技能侧仅存引用），其检查③已覆盖「子代理 CLI 可用性与版本」。能力探测以**独立附加段**落在该文件（`contracts/channel-owner.contract.md` C-016 / `contracts/capability-probe.contract.md` C-031 / C-032），**不是**五族前置检查的第五族或表内成员项；该文件「检查先于派发：任一项不通过，MUST NOT 进入派发」的通则以五族表项为范围、本特性零改动它——探测的 `unsupported` / `undetermined` 读数是**通道选择的输入**，按 `channel-owner.contract.md` C-006 / C-028 落 `stdio` 通道并具名回退，**不停线派发**，也不改变五族任一族的既有失败处置；探测入口不可用按 FR-009 记「无法判定」并同样保守回退。**记录面**：该文件规定检查结论以「每项 ≤3 行摘要」写入调用方的状态脊 / 派发凭证的前置检查段——探测段 MUST 遵守同一记录面（摘要进凭证），而完整探测记录另落既有派发日志目录的逐件文件（`data-model.md` E-4），两者是同一读数的两种粒度，MUST NOT 被读作两个记录面 |
 | `skills/internal/run-agent/SKILL.md` | **是，转引用** | 该文件 § Role-edge downlink 的载荷块逐字列出了下行角色字段块的全部标识符，同时在同一句中声明「never copied here」，构成自相矛盾的第二份枚举（analyze `A-11`）。本线改动面覆盖该文件，因此实现阶段 MUST 把该块改为按路径引用 owner 页 § The super↔sub Protocol，并保留「never copied here」的语义；本阶段不改该文件（框架源在本阶段写域之外） |
 
 **条件修订义务保留**（`contracts/channel-owner.contract.md` C-014）：若后续特性引入新的回传载体，其登记 MUST 经 § Carrier Evidence 与 § Termination 的一次显式有据修订，并同步判定引擎的契约测试；MUST NOT 在别处私建第二份载体表或第二份结算副本。本条款不授权本特性作该修订。
 
-**若未来真的引入协议承载，修订面将是**：§ Carrier Evidence 增加一行（该载体的证据形态与形态 owner）；§ Termination 的每值正证据表可能需要说明该载体如何提供 `completed` 的独立验证机制（是否落入封闭四机制之一）；§ Zero Second Mechanism 需要一次显式有据修订，把「不新增 transport」的边界与该承载的实际形态对齐；判定引擎的契约测试需要同步。本特性**不预判**这些修订的具体内容。
+**若未来真的引入协议承载，修订面将是**：§ Carrier Evidence 增加一行（该载体的证据形态与形态 owner）；§ Termination 的每值正证据要求可能需要说明该载体如何提供所需正证据（结算值域、每值正证据要求与其独立验证机制的封闭成员集均由该节拥有，本节不复述）；§ Zero Second Mechanism 需要一次显式有据修订，把「不新增 transport」的边界与该承载的实际形态对齐；判定引擎的契约测试需要同步。本特性**不预判**这些修订的具体内容。
 
 ---
 

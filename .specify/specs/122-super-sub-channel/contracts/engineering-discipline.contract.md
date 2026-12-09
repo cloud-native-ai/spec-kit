@@ -8,7 +8,7 @@
 
 ## 条款
 
-- **C-055** (零新增机制): 变更集 MUST NOT 引入 `requirements.md` FR-021 的「零新增机制」封闭成员集中的任一成员（该成员集由 FR-021 拥有，本契约按指针引用，MUST NOT 另立成员集——`channel-owner.contract.md` C-015 引用的是 owner 页 § Zero Second Mechanism 的成员名，两者不是同一词表）。判据：变更集结构审计中该成员集逐成员计数全为 0，计数单位为文件。 (FR-021, FR-028)
+- **C-055** (零新增机制): 变更集 MUST NOT 引入 `requirements.md` FR-021 的「零新增机制」封闭成员集中的任一成员。**词表治理**（消除三套词表并存时的裁定缺口）：① `requirements.md` FR-021 的成员集是**审计口径的唯一 owner**——本条判据、SC-007 的计数审计与全部契约测试一律以该成员集为准（`channel-owner.contract.md` C-015 引用的是 owner 页 § Zero Second Mechanism 的成员名，两者不是同一词表，且不构成第二套审计口径）；② owner 页 § Zero Second Mechanism 的成员名与边界由该节拥有，C-015 对它的和解义务是**兼容义务**（通道节 MUST 声明不新增该节所禁止的成员），不进入 SC-007 计数；③ 比对规则：实现前 MUST 逐成员对照——把 FR-021 的每个成员映射到 owner 页词表中语义最近的条目（或「无对应」）；映射为「无对应」的 FR-021 成员仍按 ① 计数审计；owner 页有而 FR-021 无的条目只按 ② 的兼容义务处理；同一次变更被两词表给出相反判定（一禁一允）时以 FR-021 为准，且 MUST 在 owner 页通道节具名记录该差异。判据：变更集结构审计中该成员集逐成员计数全为 0，计数单位为文件，「机制→文件」的二值判定方法按 `requirements.md` § Success Criteria 的度量口径（本契约不复述）。 (FR-021, FR-028)
 
 - **C-056** (交付形态): 本特性的交付形态 MUST 落在提示词、脚本/配方与文档之内。`scripts/python/channel-probe.py` 是新增功能性脚本，受 C-058 约束。 (FR-021, FR-023)
 
@@ -22,11 +22,11 @@
 
 - **C-061** (两顶帽子): 面向所有下游项目的改动 MUST 落在框架源（`skills/` / `shared/` / `scripts/` / `templates/` / `agents/` / `src/`），再经既有 publish → install → `specify init` / `scripts/python/sync-mirrors.py` 流程进入 `.specify/` 运行时副本；MUST NOT 只改 `.specify/` 实例副本。 (FR-026)
 
-- **C-062** (镜像一致): 变更集内 `.specify/` 运行时副本的每一处改动 MUST 有对应框架源改动，或由既有同步命令产生；镜像一致性检查 MUST 通过。 (FR-026)
+- **C-062** (镜像一致): 变更集内 `.specify/` 运行时副本的每一处改动 MUST 有对应框架源改动，或由既有同步命令产生；镜像一致性检查 MUST 通过——检查命令为 `python3 scripts/python/sync-mirrors.py --check`，判据是「无新增漂移」：`HEAD` 的失败对集合与编辑前实测并记录的 `BASELINE` 失败对集合逐对相同（失败对集合为空时该命令退出码 0；`BASELINE` 取法按 `requirements.md` 度量口径）。「对应框架源文件」的映射按 `plan.md` § Mirror Obligations 与 `feature-ref.md` § 镜像映射认定。 (FR-026)
 
 - **C-063** (不新增 instructions 常驻节): 本特性 MUST NOT 修改 `templates/instructions-template.md` 的 `## Super Agent (相对逻辑角色)` 指针节，也 MUST NOT 新增 instructions 常驻节。通道维度的可达性由 owner 页、派发前置检查与派发面承载。 (FR-026, FR-028)
 
-- **C-064** (既有判定纪律零改动): `requirements.md` FR-015 的「既有判定纪律」封闭成员集（该成员集由 FR-015 拥有，本契约按指针引用，MUST NOT 另立成员集）MUST 逐成员零改动。判据：逐成员在 `BASELINE` 与 `HEAD` 之间的规范化正文读数 diff 为空，比较单位是成员级，MUST NOT 以整文件 diff 代替。 (FR-015, FR-028)
+- **C-064** (既有判定纪律零改动): `requirements.md` FR-015 的「既有判定纪律」封闭成员集（该成员集由 FR-015 拥有，本契约按指针引用，MUST NOT 另立成员集）MUST 逐成员零改动。判据：逐成员在 `BASELINE` 与 `HEAD` 之间的规范化正文读数 diff 为空，比较对象是该成员在 `requirements.md` 度量口径的「FR-015 成员 → owner 文件映射」所载具名 owner 文件中的正文（该映射与 `BASELINE` 取法归 requirements 度量口径，本契约不复述），比较单位是成员级，MUST NOT 以整文件 diff 代替。 (FR-015, FR-028)
 
 - **C-065** (阶段链不变): 本特性 MUST NOT 改阶段链，MUST NOT 新建第二 runner：既有 runner 只接受附加字段写入与附加探测段的接线，MUST NOT 被替换或分叉。 (FR-027, FR-028)
 

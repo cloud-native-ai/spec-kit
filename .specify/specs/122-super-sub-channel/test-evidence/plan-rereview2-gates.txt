@@ -1,0 +1,132 @@
+# plan 重审第 2 次 · 门禁读数证据（122-super-sub-channel）
+
+- line `122-super-sub-channel` / run `r20261209T035636Z-122a` / stage `plan`（第 2 次重审）
+- date: 2026-12-09（Asia/Shanghai）
+- 工作目录: `.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel`
+- 对照需求基线: `requirements.md` 提交 `863ad2a3c`
+- 三门全部在**本提交的 plan 产物写完之后**、提交之前运行；命令与原始读数如下。
+
+## 1. pre-analyze-check.py --stage plan
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --repo . --spec-dir .specify/specs/122-super-sub-channel --stage plan
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=65 waived=0
+exit: 0
+```
+
+- decision: **pass**；errors **0**；advisories **65**；waived 0
+- 计数读数: FR **35** / SC **13** / tasks **62** / 契约条款 **82** / files 15
+- advisories 分项: `external-clause` **3**（全部为 tasks.md 的 `GATE-10` 外部命名空间引用，tasks 侧既有形态）；`missing-path` **62**（全部为 implement 阶段才创建的测试 / 夹具 / 探测脚本路径，或已 RETIRED 的 `.specify/templates/commands/`——均为既知、非本阶段可消除项）
+- 与重审前的差异: 首次运行有 2 条 `dangling-id` errors（重审裁定记录中引用了 analyze 两位数字 ID，与契约条款命名空间冲突）；按 `plan.md` § 重审裁定记录既有约定（两位数字 analyze ID 记其原 ID）改用 `r2-wp04-F003` 后 errors 归零，decision 由 fail 转 pass。
+
+## 2. overlap-check.py（如实记录，不阻断）
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --repo . --spec-dir .specify/specs/122-super-sub-channel
+overlap-check: current=122-super-sub-channel checked=104 overlaps=64 decision=overlap
+exit: 1（decision=overlap 的文档化退出码）
+```
+
+- decision: **overlap**；checked specs **104**；overlaps **64**（same-path 42 / nested-path 22）
+- 性质: 全部为**既有框架共享路径**的重叠读数（本特性声明要改的九项交付根与历史特性共用），跨特性语义边界已由 `feature-ref.md` § 与既有特性的边界逐条声明；本阶段无新增交付根（E-28 修复选择从 data-model 删除第四写入方声明，而非新增交付路径），因此重叠集相对重审前不变。
+
+| other_spec | relation | current_path | other_path |
+|---|---|---|---|
+| 025-agent-skill-enablement | same-path | `docs/reference/agents/design.md` | `docs/reference/agents/design.md` |
+| 027-feedback-mechanism | nested-path | `scripts/python/channel-probe.py` | `scripts/python` |
+| 033-docs-command | nested-path | `scripts/python/channel-probe.py` | `scripts/python` |
+| 038-goal-target | nested-path | `skills/internal/create-team/scripts/dispatch.sh` | `skills/internal/create-team` |
+| 039-session-export | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 052-fast-fail-principle | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 056-probe-handler-system | nested-path | `docs/reference/agents/design.md` | `docs/reference` |
+| 056-probe-handler-system | nested-path | `scripts/python/channel-probe.py` | `scripts/python` |
+| 058-sdd-loop-driver | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 059-exec-quant-recording | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 060-decompose-subagent-dispatch | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 060-decompose-subagent-dispatch | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 060-decompose-subagent-dispatch | same-path | `skills/internal/run-agent/references/dispatch-preflight.md` | `skills/internal/run-agent/references/dispatch-preflight.md` |
+| 061-subagent-cli-config | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 061-subagent-cli-config | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 061-subagent-cli-config | same-path | `skills/internal/run-agent/references/dispatch-preflight.md` | `skills/internal/run-agent/references/dispatch-preflight.md` |
+| 062-humanize-command | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 063-review-p1-governance | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 064-subagent-concurrency | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 065-loop-interruption-recovery | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 067-loop-efficiency-hardening | nested-path | `scripts/python/channel-probe.py` | `scripts/python` |
+| 067-loop-efficiency-hardening | nested-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver` |
+| 067-loop-efficiency-hardening | nested-path | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | `skills/external/sdd-loop-driver` |
+| 075-sdd-loop-efficiency | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 075-sdd-loop-efficiency | same-path | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` |
+| 085-sdd-temporary-goal-team | nested-path | `docs/reference/agents/design.md` | `docs/reference` |
+| 085-sdd-temporary-goal-team | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 085-sdd-temporary-goal-team | nested-path | `skills/internal/create-team/scripts/dispatch.sh` | `skills/internal/create-team` |
+| 088-speckit-visualization | nested-path | `scripts/python/channel-probe.py` | `scripts/python` |
+| 088-speckit-visualization | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 088-speckit-visualization | nested-path | `skills/internal/create-team/scripts/dispatch.sh` | `skills/internal/create-team` |
+| 089-script-interface-contract | nested-path | `docs/reference/agents/design.md` | `docs/reference` |
+| 089-script-interface-contract | nested-path | `scripts/python/channel-probe.py` | `scripts/python` |
+| 089-script-interface-contract | nested-path | `shared/definitions/subagent-definitions.md` | `shared/definitions` |
+| 089-script-interface-contract | nested-path | `shared/definitions/superagent-definitions.md` | `shared/definitions` |
+| 091-auto-git-closeout | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 091-auto-git-closeout | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 093-concurrency-by-default | nested-path | `scripts/python/channel-probe.py` | `scripts/python` |
+| 093-concurrency-by-default | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 093-concurrency-by-default | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 093-concurrency-by-default | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 095-superagent-role | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 095-superagent-role | same-path | `shared/definitions/superagent-definitions.md` | `shared/definitions/superagent-definitions.md` |
+| 095-superagent-role | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 099-speckit-seal | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 104-agents-run | same-path | `docs/reference/agents/design.md` | `docs/reference/agents/design.md` |
+| 104-agents-run | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 105-runtime-store-layout | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 106-background-silent-failure | same-path | `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` |
+| 106-background-silent-failure | same-path | `shared/definitions/superagent-definitions.md` | `shared/definitions/superagent-definitions.md` |
+| 106-background-silent-failure | same-path | `skills/internal/create-team/scripts/dispatch.sh` | `skills/internal/create-team/scripts/dispatch.sh` |
+| 106-background-silent-failure | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 107-decision-governance | same-path | `shared/definitions/superagent-definitions.md` | `shared/definitions/superagent-definitions.md` |
+| 107-decision-governance | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 107-decision-governance | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+| 114-driver-stability-hardening | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 114-driver-stability-hardening | same-path | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` |
+| 117-plan-fact-impact | nested-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external` |
+| 117-plan-fact-impact | nested-path | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | `skills/external` |
+| 117-plan-fact-impact | nested-path | `skills/internal/create-team/scripts/dispatch.sh` | `skills/internal` |
+| 117-plan-fact-impact | nested-path | `skills/internal/run-agent/SKILL.md` | `skills/internal` |
+| 117-plan-fact-impact | nested-path | `skills/internal/run-agent/references/dispatch-preflight.md` | `skills/internal` |
+| 119-driver-gate-batch | same-path | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` |
+| 121-stateful-skills | same-path | `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` |
+
+## 3. validate-decision-tensions.py
+
+```text
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/122-super-sub-channel
+spec: .specify/specs/122-super-sub-channel
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 466 lines, 4 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+exit: 0
+```
+
+- 判据: 六标签全 pass、records = 4、**0 error**、`channel.high = 0`。
+
+## 4. 条款形态读数（`clause_extract.py` 实跑，只读）
+
+```text
+capability-probe.contract.md      | form= md-bold-closed | count= 15 | C-020 … C-034
+carrier-and-settlement.contract.md| form= md-bold-closed | count= 10 | C-045 … C-054
+channel-owner.contract.md         | form= md-bold-closed | count= 20 | C-001 … C-080
+channel-selection.contract.md     | form= md-bold-closed | count= 12 | C-035 … C-082
+engineering-discipline.contract.md| form= md-bold-closed | count= 16 | C-055 … C-070
+research.contract.md              | form= md-bold-closed | count=  9 | C-071 … C-079
+TOTAL 82
+```
+
+- 结论: 条款总数 **82** 不变（20/15/12/10/16/9）；本次重审**未新增条款**（无 C-083 起条目），全部处置经既有条款体改写完成；条款编号稳定。

@@ -23,7 +23,7 @@
 | `capability_reading` | `supported` / `unsupported` / `undetermined`，非空 |
 | `capability_probe_ref` | 指向一条可解析的探测记录 |
 
-**判据**：`channel = protocol` 当且仅当 `channel_preference = auto` 且 `capability_reading = supported`；其余每一格都落到 `stdio` 且 `channel_reason` 非空。不存在「`stdio` 且理由缺失」的记录。
+**判据**：`channel = protocol` 当且仅当 `channel_preference = auto`、`capability_reading = supported` 且载体形态可采纳（`contracts/channel-owner.contract.md` C-080）；其余每一格都落到 `stdio` 且 `channel_reason` 非空。不存在「`stdio` 且理由缺失」的记录。
 
 **本机实测读数（2026-12-09）**：`qodercli` 1.1.108 **确实**暴露一个 ACP v1 服务端面，但它的规范传输是 stdio，采用它会替换完成判定路径，因此读数不是「未声明协议面」而是**具名的载体不可采纳**：
 
@@ -64,6 +64,8 @@ $ qodercli --version
 2. 探测前后工作树读数**不变**（两次 `git status --porcelain` 读数逐行相同即 delta 为空；MUST NOT 要求该读数本身为空）。
 3. 探测不启动任何进程、不绑定端口、不作为服务端接受连接。
 
+零副作用的封闭成员集（`requirements.md` FR-008 的 5 项）与成员 ①–⑤ 的逐成员判据按 `requirements.md` SC-003 指针引用（本文件不复述）；上面三条是其中可当场复核的三个读数，成员 ④（状态面）与成员 ⑤（跨运行持久文件）的读数由实现阶段按 SC-003 采集。
+
 **当前实测读数**（2026-12-09，本机；证明该判据在真实 CLI 上可达成）。扫描对象是 `command -v qodercli` 解析到的可执行文件——`/home/agent/.local/bin/qodercli` 是指向 `/home/agent/.qoder/bin/qodercli/qodercli-1.1.108` 的符号链接（`research.md` § 本机实测），E-4 的 `cli_resolved_path` 与 `target_sha256` 使两者在记录上可区分：
 
 ```text
@@ -82,22 +84,24 @@ $ for i in 1 2 3; do grep -a -o -F -e 'session/prompt' -e 'session/new' -e 'agen
 
 **问题**：支持则走协议、不支持则回退——回退如何与「出错」区分。
 
-**读法**：走 `contracts/channel-selection.contract.md` C-038 的六格夹具矩阵（3 读数 × 2 派发声明），逐格断言选中通道与理由。
+**读法**：走 `contracts/channel-selection.contract.md` C-038 的**八格**夹具矩阵（四个读数格 × 2 派发声明），逐格断言选中通道与理由。
 
-| `channel_preference` | `capability_reading` | `channel` | `channel_reason` |
+| `channel_preference` | 读数格 | `channel` | `channel_reason` |
 |---|---|---|---|
-| `auto` | `supported` | `protocol` | `capability-supported` |
+| `auto` | 支持且载体形态可采纳 | `protocol` | `capability-supported` |
+| `auto` | 支持但载体形态不可采纳 | `stdio` | `capability-unsupported`（`capability_reason` 点名载体形态理由） |
 | `auto` | `unsupported` | `stdio` | `capability-unsupported` |
 | `auto` | `undetermined` | `stdio` | `capability-undetermined-conservative` |
-| `stdio-only` | `supported` | `stdio` | `declared-stdio-only` |
+| `stdio-only` | 支持且载体形态可采纳 | `stdio` | `declared-stdio-only` |
+| `stdio-only` | 支持但载体形态不可采纳 | `stdio` | `declared-stdio-only` |
 | `stdio-only` | `unsupported` | `stdio` | `declared-stdio-only` |
 | `stdio-only` | `undetermined` | `stdio` | `declared-stdio-only` |
 
-**判据**：六格逐格一致且理由非空；`undetermined` 永不产生 `protocol`，且不阻塞派发。
+**判据**：八格逐格一致且理由非空；`undetermined` 永不产生 `protocol`，且不阻塞派发。
 
 **注意**：`undetermined` 与 `unsupported` 都回退，但**理由不同**——前者是「探测没读出来，按保守处理」，后者是「读出来了，不支持」。`unsupported` 内部还按 `capability_reason` 细分四类（目标 CLI 在 PATH 上不可解析 `cli-not-found` / 无协议面 / 载体与完成判定路径冲突 / 需要端口），读者据此能定位到具体原因。
 
-**载体形态不可采纳不构成第七格**（FR-032）：`supported` 读数只在载体形态可采纳时成立（`data-model.md` E-2 的可采纳性前提），因此不可采纳的协议面读数是 `unsupported` + 具名载体形态理由，落在这六格之内；任何不满足该前提的「支持」来源（声明事实、自述、措辞）MUST NOT 进入选择规则。
+**「支持但载体形态不可采纳」格就在矩阵之内**（FR-032）：探测层按 C-080 把该情形降级为 `unsupported` / `undetermined`，因此真实记录不会出现「读数 `supported` 而通道 `stdio`」；矩阵该格是选择规则层的夹具输入，期望通道为 `stdio` 且 `capability_reason` 点名载体形态理由；任何不满足可采纳前提的「支持」来源（声明事实、自述、措辞）MUST NOT 进入选择规则。
 
 ---
 

@@ -8,7 +8,7 @@
 
 ## 条款
 
-- **C-001** (owner 位置): 通道概念、封闭通道分类、通道选择判定规则、能力读数与其失败读法、载体形态描述符集，其规范性定义正文 MUST 恰有一处，位于框架源 `shared/definitions/superagent-definitions.md` 新增的 `## Communication Channel (通信通道)` 一节。该节 MUST NOT 在任何其他文件被复述；其余位置一律按路径引用。判据：对该节成员集做定义性正文计数，计数为 1。**扫描范围**（消除「全仓」与「整个 `.specify/`」两种读法）：框架源树与其运行时镜像子树——`shared/`、`skills/`、`scripts/`、`templates/`、`agents/`、`src/`、`docs/` 以及 `.specify/` 下与之对应的镜像子树；**`.specify/specs/**` 显式排除**，因为该目录是本线的规格制品目录，其中的契约与计划写的是「owner 页 MUST 拥有什么」的**要求**，不是定义性正文。**要求投影声明**：本契约 C-002 / C-009 中出现的成员集与表是**对 owner 页内容的要求投影**，owner 页是唯一定义性正文；实现后 MUST NOT 把本契约的枚举读作第二份定义。 (FR-001, FR-002)
+- **C-001** (owner 位置): 通道概念、封闭通道分类、通道选择判定规则、能力读数与其失败读法、载体形态描述符集，其规范性定义正文 MUST 恰有一处，位于框架源 `shared/definitions/superagent-definitions.md` 新增的 `## Communication Channel (通信通道)` 一节。该节 MUST NOT 在任何其他文件被复述；其余位置一律按路径引用。判据：对该节成员集做定义性正文计数，计数为 1；「规范性定义正文」的判别规则（含允许例外集）归 `requirements.md` § Success Criteria 的度量口径，本契约按指针引用、不复述。**扫描范围**（消除「全仓」与「整个 `.specify/`」两种读法）：框架源树与其运行时镜像子树——`shared/`、`skills/`、`scripts/`、`templates/`、`agents/`、`src/`、`docs/` 以及 `.specify/` 下与之对应的镜像子树；**`.specify/specs/**` 显式排除**，因为该目录是本线的规格制品目录，其中的契约与计划写的是「owner 页 MUST 拥有什么」的**要求**，不是定义性正文。**要求投影声明**：本契约 C-002 / C-009 中出现的成员集与表是**对 owner 页内容的要求投影**，owner 页是唯一定义性正文；实现后 MUST NOT 把本契约的枚举读作第二份定义。 (FR-001, FR-002)
 
 - **C-002** (封闭分类): 通道分类的成员集 MUST 恰为两个机器标识 `protocol`（协议通道）与 `stdio`（标准流通道）。新增成员 MUST 走 owner 页修订；实现侧 MUST NOT 自行扩集。 (FR-001)
 
@@ -18,7 +18,7 @@
 
 - **C-005** (选择规则唯一 owner 与机械可判定): 通道选择的判定规则 MUST 恰有一处 owner（同一节），且 MUST 机械可判定——输入为能力读数与派发声明，输出为通道身份与理由。规则 MUST NOT 由执行体自述、执行体类型、模型、工具清单或提示词措辞决定。 (FR-003)
 
-- **C-006** (选择规则封闭表): 判定规则 MUST 是下表的完整投影，不得增删格：`channel_preference = stdio-only` → `stdio` / `declared-stdio-only`（读数任意）；`channel_preference = auto` 且读数 `supported` → `protocol` / `capability-supported`；`auto` 且 `unsupported` → `stdio` / `capability-unsupported`；`auto` 且 `undetermined` → `stdio` / `capability-undetermined-conservative`。`channel_reason` 的封闭取值域恰为这四个值。 (FR-003, FR-013, FR-014)
+- **C-006** (选择规则封闭表): 判定规则 MUST 是 `requirements.md` FR-003 两步判定规则（第 1 步派发声明门先于第 2 步读数判定门，后步 MUST NOT 覆盖前步）的完整投影，不得增删格：`channel_preference = stdio-only` → `stdio` / `declared-stdio-only`（读数任意；本格压制任何能力读数）；`channel_preference = auto` 且读数 `supported` **且载体形态可采纳** → `protocol` / `capability-supported`；`auto` 且读数 `supported` **但载体形态不可采纳**（夹具矩阵的「支持但载体形态不可采纳」格）→ `stdio` / `capability-unsupported`，且 `capability_reason` MUST 点名载体形态理由；`auto` 且 `unsupported` → `stdio` / `capability-unsupported`；`auto` 且 `undetermined` → `stdio` / `capability-undetermined-conservative`。`channel_reason` 的封闭取值域恰为这四个值。 (FR-003, FR-013, FR-014, FR-032)
 
 - **C-007** (读数封闭域): 能力读数 MUST 恰为 `supported` / `unsupported` / `undetermined` 三个值；`undetermined` MUST 按保守回退处理（回退 `stdio` 并记录理由），MUST NOT 阻塞派发，MUST NOT 猜测为 `supported`。 (FR-009, FR-010)
 
@@ -64,7 +64,7 @@
 
 - **C-019** (owner 页既有守卫不破): 通道节的正文 MUST NOT 携带 owner 页既有契约测试禁止的字面量集合（该集合由 `tests/contract/test_superagent_definitions.py` 与 `tests/contract/test_superagent_zero_mechanism.py` 拥有，本契约不复述），MUST NOT 复制九项 `role-transition` item-id slug，MUST NOT 引入 `## What a Subagent Is` 标题。框架源与运行时镜像 MUST 逐字节相同（经 `scripts/python/sync-mirrors.py`）。 (FR-026)
 
-- **C-080** (`supported` 读数的可采纳性前提): `supported` 读数 MUST 同时满足载体形态可采纳条件——命中的协议面**不移除、不替换**完成判定路径（完成哨兵字面量 + 「最后非空行」判定 + 退出记录），且其载体形态**不落入** `requirements.md` FR-021 的「零新增机制」封闭成员集。载体形态不可采纳时，MUST 回退到 `stdio` 通道并按 `channel-selection.contract.md` C-036 留下具名理由与能力读数指针；MUST NOT 以「探测读数为支持」为由采用不可采纳的载体形态。任何不满足该前提的「支持」来源（既有 owner 声明的能力事实、子代理自述、CLI 名称、执行体类型、模型、工具清单、提示词措辞）MUST NOT 构成协议优先的前提——它不进入 C-006 的选择规则。 (FR-032)
+- **C-080** (`supported` 读数的可采纳性前提): `supported` 读数 MUST 同时满足载体形态可采纳条件——命中的协议面**不移除、不替换**完成判定路径（完成哨兵字面量 + 「最后非空行」判定 + 退出记录），且其载体形态**不落入** `requirements.md` FR-021 的「零新增机制」封闭成员集。载体形态不可采纳时读数 MUST **降级**并按 `channel-selection.contract.md` C-036 留下具名理由与能力读数指针：探测层按 C-009 表二给出 `unsupported`（具名载体形态理由），或对 `undeclared-carrier` 形态给出 `undetermined` / `envelope-unverifiable`；MUST NOT 把该读数记为或保留为 `supported`。选择规则层若收到「`supported` + 载体形态不可采纳」的组合（夹具矩阵的该格），MUST 按 C-006 落 `stdio` 并点名载体形态理由。MUST NOT 以「探测读数为支持」为由采用不可采纳的载体形态。任何不满足该前提的「支持」来源（既有 owner 声明的能力事实、子代理自述、CLI 名称、执行体类型、模型、工具清单、提示词措辞）MUST NOT 构成协议优先的前提——它不进入 C-006 的选择规则。按本条的上述读法，字面实现不产出 C-006 / C-038 矩阵之外的「通道 `stdio` 且 `capability_reading = supported`」记录。 (FR-032)
 
 ## 可追溯性
 
@@ -75,7 +75,7 @@
 | C-003 | FR-015 | `::test_channel_scope_boundary_stated` |
 | C-004 | FR-015 | `::test_inadmissible_transport_named` |
 | C-005 | FR-003 | `::test_selection_rule_single_owner` |
-| C-006 | FR-003, FR-013, FR-014 | `test_channel_selection.py::test_selection_matrix_exhaustive` |
+| C-006 | FR-003, FR-013, FR-014, FR-032 | `test_channel_selection.py::test_selection_matrix_exhaustive` |
 | C-007 | FR-009, FR-010 | `::test_reading_domain_closed` |
 | C-008 | FR-009 | `::test_every_probe_outcome_named` |
 | C-009 | FR-001, FR-003, FR-009, FR-030, FR-032 | `test_channel_probe.py::test_protocol_descriptor_and_shape_tables` |
@@ -94,7 +94,7 @@
 ## 守卫义务
 
 - C-001 的计数单位是「通道分类成员集的规范性定义正文」：扫描范围按 C-001 声明的框架源树与其镜像子树（`.specify/specs/**` 显式排除），断言定义性正文恰 1 处，其余出现位置均为路径引用。逆样本：在该扫描范围内的任一非 owner 文件种植一份成员枚举 → 红。
-- C-006 的穷尽性以夹具矩阵逐格断言（`data-model.md` E-3 不变量 2）；矩阵外的输入组合不存在，逆样本：给出一条 `channel = protocol` 且读数 `undetermined` 的记录 → 红。
+- C-006 的穷尽性以 `channel-selection.contract.md` C-038 的八格夹具矩阵逐格断言（`data-model.md` E-3 不变量 2）；矩阵外的输入组合不存在，逆样本：给出一条 `channel = protocol` 且读数 `undetermined` 的记录 → 红；再给出「`channel = stdio` 且 `capability_reading = supported`」的落盘记录 → 红（C-080 的降级读法使该形态不可由探测产生，矩阵中的「支持但载体形态不可采纳」格只作选择规则层的夹具输入）。
 - C-013 的零改动以实现入口的基线读数比对：owner 页 § Carrier Evidence 与 § Termination 段落、`scripts/python/role-edge-check.py` 与 `tests/contract/test_role_edge_engine.py` 的字节 diff 为空。
 - C-019 是承接既有守卫的**不破**义务，本契约不复述其字面量集合；实现阶段以既有契约套件相对实现入口失败名基线零新增为判据。
-- C-080 的逆样本：造一个命中协议标记集但载体形态会替换完成判定路径的夹具可执行文件，断言读数不是 `supported` 而是 `unsupported` + 具名载体形态理由；再断言选择规则不因任何声明事实或自述把该读数提升为 `protocol`。
+- C-080 的逆样本：造一个命中协议标记集但载体形态会替换完成判定路径的夹具可执行文件，断言读数不是 `supported` 而是 `unsupported` + 具名载体形态理由（探测层降级成立）；再断言选择规则不因任何声明事实或自述把该读数提升为 `protocol`；并断言该夹具下落的记录不同时满足「通道 `stdio` 且 `capability_reading = supported`」（C-006 / C-038 矩阵外形态的计数为 0）。

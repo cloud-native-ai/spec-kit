@@ -14,7 +14,7 @@
 
 **探测形态**：对解析到的可执行文件做一次确定性**静态标记扫描**（零进程、零端口、零写入、零会话）。这条形态由实测决定——`qodercli` 的 `--acp` **不出现在 `--help` 中**，任何基于声明面读取的探测都会把它误判为「未声明协议面」。
 
-**零新增机制**：不引入常驻服务、守护进程、调度器、第二 registry、第二状态面、集成队列或第二 ownership 模型；不引入新的回传载体，因此 owner 页的 § Carrier Evidence 与 § Termination 零改动，`scripts/python/role-edge-check.py` 与其契约测试零改动。
+**零新增机制**：不引入 `requirements.md` FR-021 的「零新增机制」封闭成员集中的任一成员（按指针引用，本文件不复述其成员集）；不引入新的回传载体，因此 owner 页的 § Carrier Evidence 与 § Termination 零改动，`scripts/python/role-edge-check.py` 与其契约测试零改动。
 
 ## Technical Context
 
@@ -178,7 +178,7 @@ tests/                               # 契约测试、集成测试与夹具（�
 | `docs/reference/agents/design.md` | feature-delivery | modify | 通道维度的用户面说明（按指针） |
 | `tests/contract/test_communication_channel.py` | pinned-test | create | owner 页通道节与指针面 |
 | `tests/contract/test_channel_probe.py` | pinned-test | create | 探测确定性、零副作用、阶梯与脚本接口 |
-| `tests/contract/test_channel_selection.py` | pinned-test | create | 六格夹具矩阵与零静默回退 |
+| `tests/contract/test_channel_selection.py` | pinned-test | create | 八格夹具矩阵与零静默回退 |
 | `tests/contract/test_carrier_and_settlement.py` | pinned-test | create | 载体表 / 结算 / 引擎零改动 |
 | `tests/contract/test_channel_engineering.py` | pinned-test | create | 零新增机制、镜像、目录、命名、并发写者 |
 | `tests/contract/test_research_artifact.py` | pinned-test | create | research.md 的结构与三元组 |
@@ -330,7 +330,7 @@ Owner of this table's shape, its `Status` and `Decision` value domains and its i
 | EP-008 | 探测形态（可执行文件静态标记扫描）在目标 CLI 上是确定性的、零工作树写入的、零进程的 | `research.md` § 本机实测：三次扫描输出 SHA-256 逐字节相同（`4719e457…`）；扫描只读一个文件；对照的声明面读取也是确定性的（三次 `e35022bc…`）但读不到 `--acp`。**证据范围**：该读数覆盖「扫描在声明时间上界内完成」这一分支；`surface-timeout` 分支按构造依赖机器负载，不在三次逐字节相同的证据内，其可判定性由 C-021 / C-027 的具名失败读法与 fast-fail 上报纪律承载 | verified | — |
 | EP-009 | 存在至少一个暴露**可采纳**协议载体形态（随派发起止、不留跨运行持久状态、不占用标准流、不绑定端口的本地套接字 / fd 对）的宿主 agent CLI，使「协议优先」分支在真实运行中可执行 | `research.md` § Q1 / § Q4 / § Q5：`qodercli --acp`、`opencode acp`、`hermes acp`、`copilot --acp` 均为 ACP over stdio；`codex app-server` 为双向 JSON-RPC over stdio；A2A 需 HTTP(S) 与 well-known URI。**没有任何已知协议以可采纳载体形态落地** | falsified | fallback |
 
-**EP-009 的 Decision 说明**（`fallback`）：协议优先分支在真实 CLI 上不可达。本特性按具名回退处理——真实派发一律走 stdio 通道并留下具名理由；协议通道的端到端证据由 `contracts/channel-selection.contract.md` C-038 的六格夹具矩阵在**选择规则层**（读数作为直接输入）承载；真实协议承载留待后续特性，届时履行 FR-005 / FR-007 的 owner 页修订义务。这不是「out-of-scope P2/P3」——事实已知，处置已定。
+**EP-009 的 Decision 说明**（`fallback`）：协议优先分支在真实 CLI 上不可达。本特性按具名回退处理——真实派发一律走 stdio 通道并留下具名理由；协议通道的端到端证据由 `contracts/channel-selection.contract.md` C-038 的八格夹具矩阵在**选择规则层**（读数和载体形态可采纳性作为直接输入）承载；真实协议承载留待后续特性，届时履行 FR-005 / FR-007 的 owner 页修订义务。这不是「out-of-scope P2/P3」——事实已知，处置已定。
 
 ## Inherited Blockers
 
@@ -373,7 +373,7 @@ N/A — Constitution Check 无 Fail 行、无 Partial 行，因此无需复杂�
 
 | FR | 设计落点 | 契约条款 | 制品集 / 载体 |
 |----|----------|----------|---------------|
-| FR-032（`supported` 读数 MUST 满足载体形态可采纳条件） | `data-model.md` E-2 的「`supported` 读数的可采纳性前提」+ 关系不变量 2（不产生第七格）；`quickstart.md` 场景 3 的「载体形态不可采纳不构成第七格」 | **C-080**（channel-owner，新增）；C-009 表二注记与 C-035 同步 | owner 页通道节的表二只给可采纳形态 `supported`；`test_channel_probe.py::test_supported_requires_admissible_carrier` |
+| FR-032（`supported` 读数 MUST 满足载体形态可采纳条件） | `data-model.md` E-2 的「`supported` 读数的可采纳性前提」+ 关系不变量 2（八格规则；「支持但载体形态不可采纳」格落 `stdio`）；`quickstart.md` 场景 3 的八格矩阵同名格 | **C-080**（channel-owner，新增）；C-009 表二注记、C-006 / C-035 / C-038 与两条守卫义务同步 | owner 页通道节的表二只给可采纳形态 `supported`；`test_channel_probe.py::test_supported_requires_admissible_carrier` |
 | FR-033（中途失效 MUST NOT 推断为取消） | `data-model.md` 关系不变量 4；`quickstart.md` 场景 4 的读法句 | C-040（channel-selection，FR 列补 FR-033；不新增条款以避免重复定义） | 既有结算契约与既有引擎零改动；`test_carrier_and_settlement.py::test_disconnect_is_not_cancellation` |
 | FR-034（父子通道身份不一致 → 具名冲突行） | `data-model.md` E-3 的「记录冲突」条 + 关系不变量 5 | **C-081**（channel-selection，新增） | 既有冲突处理形态；`test_channel_selection.py::test_channel_identity_conflict_is_named` |
 | FR-035（重试 = 新 label，旧尝试读数不作当前结果） | `data-model.md` E-3 的「重试」条 + 关系不变量 5；T-003 的 pole_b | **C-082**（channel-selection，新增） | 既有 attempt / 探测记录逐件文件；`test_channel_selection.py::test_retry_uses_new_label_and_keeps_old_evidence` |
@@ -444,3 +444,23 @@ N/A — Constitution Check 无 Fail 行、无 Partial 行，因此无需复杂�
 ### 5. 本次重审未新增「误判」判定
 
 本次逐条核对的 analyze 条目中，**没有**任何一条被判定为误判：每条要么已就地修复，要么落在本阶段写域之外并已具名登记理由（上表 § 3）。因此本节不含误判条目。
+
+### 6. 第 2 次重审（run `r20261209T035636Z-122a`，对照 `merged-report-r2`）
+
+*触发：requirements 基线 `863ad2a3c`（FR-003 两步判定规则、SC-002 / SC-003 / SC-004 / SC-005 的新判据、度量口径新增四项可复算定义与「规范性定义正文」判别规则）。本节逐条处置第 2 轮合并报告中落在 plan 产物上的 HIGH，并对齐新需求基线；两位数字的 analyze ID（`C-NN`）与本线契约条款命名空间 `C-NNN` 冲突时记其原 ID（`r2-wp0N-FNNN`）。*
+
+| ID | 原 ID | 处置 |
+|----|-------|------|
+| `E-28` | `r2-wp02-F001` | **已修（裁定采用 plan / feature-ref 读法）**：`data-model.md` E-3 落点清单改为**恰三处写入方**（`stage-runner.sh` / `dispatch.sh` / `run-agent/SKILL.md`）；团队座位（C3）按 `create-team/SKILL.md` § Report 的既有规则经 C1/C2 派发时复用同 label 起点证据，通道字段由 C1/C2 的写入方落在该记录上；独立 `c3-team-seat` 起点记录形态归该文件 § Report，不在本变更集交付面内。第四写入方声明已从 data-model 删除，三处声明一致 |
+| `F-45` | `r2-wp03-F001` | **已修**：C-080 条款体补**读数降级**义务（探测层落 `unsupported` / `undetermined`、MUST NOT 记为或保留 `supported`；选择规则层收到该组合按 C-006 落 `stdio` 且 `capability_reason` 点名载体形态理由，字面实现不产出「通道 `stdio` 且读数 `supported`」记录）；C-006 改为 FR-003 两步规则的完整投影（五格，含「支持但载体形态不可采纳」格）、C-035 补可采纳前提、C-038 改为**八格**矩阵；channel-owner 守卫（C-006 穷尽性、C-080 逆样本）与 channel-selection 守卫同步 |
+| `F-56` | `r2-wp04-F001` | **已修**：`research.md` § Q2.a / § Q2.b 的「上行回传要素」行删除中文散文复述（结果/交付路径、证据指针、异常行、并发读数四个成员名），改为集合级判断（可承载槽位 / 不一一对应 / 至少一个成员无槽位）+ owner 页 § The super↔sub Protocol 指针 |
+| `F-57` | `r2-wp04-F002` | **已修**：`research.md` § Q6 的 `dispatch-preflight.md` 行改写为**独立附加段（独立判定）**——探测不是五族前置检查的第五族或表内成员项；该文件「任一项不通过，MUST NOT 进入派发」的通则以五族表项为范围、本特性零改动它；探测 not-ok 读数是通道选择的输入（落 `stdio` 并具名回退），不停线派发、不改变既有失败处置。C-031 同步改述（「附加项」→「附加段（独立判定）」） |
+| `r2-wp04-F003` | —（analyze 两位数字 ID 按命名空间约定不复写） | **已修**：§ Q6 的 § The super↔sub Protocol 行给六个字段逐一补值域、落点与 owner 指针（`channel` / `channel_reason` → `data-model.md` E-3 / E-1 与 C-006；`capability_reading` / `capability_reason` → E-2，选择记录取值 MUST 与所引用 E-4 同名读数一致；`channel_preference` → `requirements.md` FR-003 为具名定义 owner、落点 E-3；`capability_probe_ref` → E-3 / E-4）；「全部落在 attempt / sidecar 附加字段」按选择记录面表述，与 E-4 探测记录面并存不矛盾 |
+| `F-58` | `r2-wp04-F004` | **已修**：§ Q6 增加「新增节（唯一）」段——owner 页新增恰一节 `## Communication Channel (通信通道)`，位置为 § The super↔sub Protocol 之后、§ Termination 之前；表内各「零改动」只指既有节；§ Zero Second Mechanism 行的边界声明义务改指该新增节；§ Q3.d 第 1 组的值域指针同步指向该节（一并消解 `E-34` 的指针悬空） |
+| `A-10`（C-074 半边） | `wp04-F002`（第 2 轮承接 `F-56`） | **裁定为「是 C-074 残留」并已修**：`research.md:316` 的 `completed` 是结算值域的成员名、「封闭四机制」是该节独立验证机制集的成员计数，两者均被 C-074「MUST NOT 复述其成员名或成员计数」禁止（指针：`contracts/research.contract.md` C-074 ↔ owner 页 § Termination 的 Settlement Values 表）；该行已改为纯指针句（结算值域、每值正证据要求与其独立验证机制集「由该节拥有，本节不复述」） |
+| `A-02`（C-055 半边） | `wp03-F005`（第 2 轮承接 `A-13`） | **已修**：C-055 增加**词表治理规则**——① FR-021 的成员集是审计口径唯一 owner（本条判据、SC-007 计数与契约测试均以它为准）；② owner 页 § Zero Second Mechanism 的成员名归该节，C-015 对它是兼容义务、不进 SC-007 计数；③ 比对规则（实现前逐成员映射 FR-021 → owner 页词表；「无对应」仍按 FR-021 审计；owner 页独有条目只走兼容义务；相反判定以 FR-021 为准并在 owner 页通道节具名记录）。C-079 的六成员内联改为按指针引用 FR-021（第三个词表副本删除） |
+| 对齐 `863ad2a3c` | — | `feature-ref.md` 的 SC-001 / SC-003 / SC-004 / SC-005 / SC-006 / SC-007 / SC-009 / SC-010 证据面按新判据更新（判别规则指针、FR-008 成员 ①–⑤ 指针、八格矩阵、定义源唯一性、owner 文件映射、机制→文件方法、`Action` 列来源、`sync-mirrors.py --check` 命令）；C-001 / C-022 / C-051 / C-053 守卫 / C-062 / C-064 补 requirements 度量口径与成员集指针；`quickstart.md` 场景 1 / 2 / 3、`data-model.md` 不变量 2 与 `plan.md` § 摘要 / § 新需求基线 FR-032 行同步 |
+
+**登记为 tasks 阶段写域**（本阶段只读 `tasks.md`，不改）：`tasks.md` 的「六格矩阵（3 读数 × 2 声明）」表述（T005 / T019 / T026 / T055 与 Plan-Derived Coverage 第 24 / 29 行）与「MUST NOT 构成第七格」句（T026）对应旧 SC-004；新 SC-004 为八格矩阵（四个读数格 × 2 声明），tasks 阶段须按 C-006 / C-038 的新文本重对齐上述各行与夹具数据描述。
+
+**误判判定**：本次逐条核对的条目中**无**误判——`E-28` / `F-45` / `F-56` / `F-57` / `F-58`、`r2-wp04-F003` 与 `A-10`（C-074 半边）/ `A-02`（C-055 半边）全部成立并已就地修复。

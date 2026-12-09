@@ -65,7 +65,7 @@ super↔sub 之间承载下行载荷与上行回传的通道形态。**本实体
 
 **落点（既有载体，零新增存储根）**：通道附加字段就地追加在该载体**已有的** attempt / sidecar 记录上。**载体 ID、其证据形态与形态 owner 的封闭表归 `shared/definitions/superagent-definitions.md` § Carrier Evidence，本文件按路径引用，不复制该表的行集**（FR-006、FR-020）；实现侧按该表的载体 ID 就地追加字段，不新建任何记录种类。
 
-- 落点清单（按 owner 页 § Carrier Evidence 的载体 ID 逐个对应）：驱动阶段派发（fork）、外部 CLI 子进程、团队座位、原生宿主子代理四类载体的既有记录各自就地追加；写入方分别是 `skills/external/sdd-loop-driver/scripts/stage-runner.sh`、`skills/internal/create-team/scripts/dispatch.sh`、`skills/internal/create-team/SKILL.md` § Report 与 `skills/internal/run-agent/SKILL.md`。
+- 落点清单（按 owner 页 § Carrier Evidence 的载体 ID 逐个对应）：驱动阶段派发（fork）、外部 CLI 子进程、团队座位、原生宿主子代理四类载体的既有记录各自就地追加。本变更集的写入方恰为三处——`skills/external/sdd-loop-driver/scripts/stage-runner.sh`（C1 的 sidecar / attempt）、`skills/internal/create-team/scripts/dispatch.sh`（C2 的 `<label>.attempt`）与 `skills/internal/run-agent/SKILL.md`（C4 原生 attempt 的写入指令）；团队座位（C3）按 owner 页 C3 行与 `create-team/SKILL.md` § Report 的既有规则，经 C1/C2 派发时复用同 label 的既有起点证据（不重复写入）——通道字段由 C1/C2 的写入方落在该同 label 记录上。独立 `c3-team-seat` 起点记录形态归 `create-team/SKILL.md` § Report，该文件不在本变更集的交付面内（`plan.md` § Expected Artifact Set 与 `feature-ref.md` 的九项交付根），本变更集不为该形态声明第四写入方。
 - **判定引擎零改动**：`scripts/python/role-edge-check.py` 读取 attempt 载荷时只要求 `attempt_id` / `parent_identity` / `started_at`，其余字段按 `payload.get(...)` 取用；新增附加字段被引擎忽略，因此不触发引擎改动，也不触发其契约测试改动。本特性**不引入新的回传载体**，故 FR-005 的 owner 页修订条件不成立（见 `plan.md` § Decision Tensions）。
 - **通道字段 MUST NOT 进入派发载荷的下行角色字段块**：该块的字段集与顺序归 owner 页 § The super↔sub Protocol；通道字段落在记录面，因此不构成该节禁止的「第八个角色字段」，也 MUST NOT 改名或覆盖该块已有的 `return_channel`（`research.md` § Q3.d 第 1 组）。
 - **legacy 记录**：没有通道字段的既有记录仍可读，按既有 legacy 规则处理，MUST NOT 改写，也 MUST NOT 据此推断通道（FR-027、Edge Cases）。
@@ -94,7 +94,7 @@ super↔sub 之间承载下行载荷与上行回传的通道形态。**本实体
 
 - **SC-003 的比较对象**（消除「输出」未指名）：判据比较的是**探测脚本的 stdout 输出与退出码**（三次逐字节相同），不是本记录文件——本记录由调用方写入且含 `probed_at`，按构造不可逐字节相同。
 - **`surface-timeout` 分支与 SC-003 的关系**：扫描时间上界是探测脚本的声明常量，属**资源保护**而非判定输入；SC-003 的证据 MUST 记录三次运行均未触发该分支。若某次运行触发 `surface-timeout`，该次采集按 fast-fail 纪律具名上报为环境异常，MUST NOT 重跑至绿（`shared/guidelines/test-execution-efficiency.md`）。
-- 探测本身 **MUST 零副作用**：不写工作树、不启动任何进程（常驻或一次性）、不绑定端口、不打开监听套接字、不作为服务端接受连接、不启动任何协议端点进程、不与目标 CLI 建立任何会话、不改变子代理或宿主状态（FR-008、FR-011）。探测记录由**调用方**在派发前写入既有派发日志目录；探测动作本身不写盘。
+- 探测本身 **MUST 零副作用**：不写工作树、不启动任何进程（常驻或一次性）、不绑定端口、不打开监听套接字、不作为服务端接受连接、不启动任何协议端点进程、不与目标 CLI 建立任何会话、不改变子代理或宿主状态（FR-008、FR-011）。上述禁令是 `requirements.md` FR-008「探测零副作用」封闭成员集（5 项）在探测动作上的义务展开，按指针引用、MUST NOT 读作第二份成员集；逐成员判据归 `requirements.md` SC-003。探测记录由**调用方**在派发前写入既有派发日志目录；探测动作本身不写盘。
 - 探测 MUST NOT 引入跨运行的能力缓存、能力 registry、守护进程或端口占用（FR-011）。
 - 探测的输入、判定与失败读法的 owner 是 owner 页的通道节（`contracts/channel-owner.contract.md` C-009 的两张封闭表）；其**可执行形态**是 `scripts/python/channel-probe.py`（只读；满足脚本接口契约，FR-023）。
 - **同名消歧**：`channel`（本线记录字段，值域 `protocol` / `stdio`）与 `scripts/python/validate-decision-tensions.py` JSON 报告的 `channel` 键（值域 `{"value_domain": …, "high": …}`）artifact 不同、值域不同，MUST NOT 混同（`research.md` § Q3.d 第 3 组）。
@@ -104,7 +104,7 @@ super↔sub 之间承载下行载荷与上行回传的通道形态。**本实体
 ## 关系与不变量
 
 1. 一次派发 → 一条 `ChannelSelection`（E-3）→ 引用一条 `ProbeRecord`（E-4）→ 取值域受 E-1 / E-2 约束。
-2. `channel = protocol` **当且仅当** `channel_preference = auto` 且 `capability_reading = supported`；其余每一格都落到 `stdio` 并带非空 `channel_reason`（零静默回退，FR-014、SC-004）。`supported` 的成立本身以 FR-032 的载体形态可采纳条件为前提，因此不存在「读数 `supported` 但通道落 `stdio`」的第七格。
+2. `channel = protocol` **当且仅当** `channel_preference = auto`、`capability_reading = supported` 且载体形态可采纳（FR-032 / `contracts/channel-owner.contract.md` C-080）；其余每一格（`stdio-only` 的四格，以及 `auto` 下「支持但载体形态不可采纳」「不支持」「无法判定」三格）都落到 `stdio` 并带非空 `channel_reason`（零静默回退，FR-014、SC-004）。「支持但载体形态不可采纳」格以选择规则层的夹具输入承载——探测层按 C-080 已把该情形降级为 `unsupported` / `undetermined`，因此真实记录不出现「读数 `supported` 而通道 `stdio`」；该格的期望通道为 `stdio` 且 `capability_reason` 点名载体形态理由。
 3. `capability_reading = undetermined` 永远不产生 `protocol`，且不阻塞派发（FR-010）。
 4. 通道身份 MUST NOT 影响完成判定路径、结算值域、每值正证据、反应与违例种类（FR-015、FR-016、FR-017）；协议通道中途失效 MUST NOT 被推断为取消，判定仍按既有结算契约从既有证据推导（FR-033）。
 5. 父方与子方对通道身份的记录不一致 MUST 产出具名冲突行（FR-034）；重试以新 label 为新尝试，旧尝试读数 MUST NOT 当作当前结果（FR-035）。

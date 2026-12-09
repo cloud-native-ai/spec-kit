@@ -96,7 +96,7 @@ instructions 模板与其运行时副本**不在本变更集内**（不新增 in
 | FR-029 | `C-067`（engineering-discipline）, `C-078`（research） |
 | FR-030 | `C-009`（channel-owner）, `C-071`（research）, `C-072`（research）, `C-073`（research）, `C-074`（research）, `C-075`（research）, `C-076`（research）, `C-077`（research）, `C-079`（research） |
 | FR-031 | `C-066`（engineering-discipline） |
-| FR-032 | `C-009`（channel-owner）, `C-035`（channel-selection）, `C-080`（channel-owner） |
+| FR-032 | `C-006`（channel-owner）, `C-009`（channel-owner）, `C-035`（channel-selection）, `C-038`（channel-selection）, `C-080`（channel-owner） |
 | FR-033 | `C-040`（channel-selection） |
 | FR-034 | `C-081`（channel-selection） |
 | FR-035 | `C-082`（channel-selection） |
@@ -105,16 +105,16 @@ instructions 模板与其运行时副本**不在本变更集内**（不新增 in
 
 | SC | Path | 证据面 |
 |----|------|--------|
-| SC-001 | final | 通道分类定义性正文计数 = 1（扫描范围按 C-001 声明的框架源树与镜像子树，`.specify/specs/**` 显式排除），其余为路径引用；`test_communication_channel.py::test_single_defining_body` + 种植逆样本 |
+| SC-001 | final | 通道分类定义性正文计数 = 1（「规范性定义正文」的判别规则与允许例外集按 `requirements.md` § Success Criteria 度量口径，本表不复述；扫描范围按 C-001 声明的框架源树与镜像子树，`.specify/specs/**` 显式排除），其余为路径引用或例外集成员；`test_communication_channel.py::test_single_defining_body` + 种植逆样本 |
 | SC-002 | final | 本特性引入后产生的派发记录的 `channel` / `channel_reason` / `capability_probe_ref` 三字段非空可解析 + 父方与子方通道身份不一致时的具名冲突行读数（FR-034）+ 重试以新 label 为新尝试且旧尝试读数不被当作当前结果的读数（FR-035） |
-| SC-003 | final | 同一 CLI 连续 ≥3 次探测的**探测脚本 stdout 输出与退出码**逐字节相同 + 探测前后两次 `git status --porcelain` 读数逐行相同（delta 为空；MUST NOT 要求读数本身为空）；三次运行均未触发 `surface-timeout` 分支（触发时具名上报为环境异常，MUST NOT 重跑至绿）；真实 CLI 与夹具各一次 |
-| SC-004 | final | 六格夹具矩阵逐格通道与 `channel_reason` 一致且非空 + 「`stdio` 且理由缺失」记录计数 = 0 + 载体形态不可采纳时不产生 `protocol` 的逆样本读数（FR-032） |
-| SC-005 | final | 同一夹具在 **stdio 通道**执行一次结算的读数与变更前逐值一致 + 引擎动作集 / 退出码 / 违例种类零新增（`role-edge-check.py --help` 读数）+ 中途失效不被推断为取消的读数（FR-033）；跨通道逐值比对属后续特性，MUST NOT 以夹具替身冒充 |
-| SC-006 | final | FR-015 封闭成员集（7 项）逐成员在 `BASELINE` 与 `HEAD` 之间的规范化正文 diff 为空（成员级比较，MUST NOT 以整文件 diff 代替） |
-| SC-007 | final | 变更集结构审计中 FR-021 封闭成员集（8 项）逐成员文件计数全为 0 + 种植逆样本 |
+| SC-003 | final | 同一 CLI 连续 ≥3 次探测的**探测脚本 stdout 输出与退出码**逐字节相同 + 按 `requirements.md` FR-008 的「探测零副作用」封闭成员集（5 项）逐成员读数成立（成员 ①–⑤ 的逐成员判据归 `requirements.md` SC-003，本表不复述）+ 探测前后两次 `git status --porcelain` 读数逐行相同（delta 为空；MUST NOT 要求读数本身为空）+ 三次运行均未触发 `surface-timeout` 分支（触发时具名上报为环境异常，MUST NOT 重跑至绿）；真实 CLI 与夹具各一次 |
+| SC-004 | final | **八格**夹具矩阵（四个读数格「支持且载体形态可采纳 / 支持但载体形态不可采纳 / 不支持 / 无法判定」× `auto` / `stdio-only`）逐格通道与 `channel_reason` 一致且非空 + 「`stdio` 且理由缺失」记录计数 = 0 + 「支持但载体形态不可采纳」格落 `stdio` 且 `capability_reason` 点名载体形态理由（FR-032 / C-080） |
+| SC-005 | final | 同一夹具在 **stdio 通道**执行一次结算的读数与变更前逐值一致 + 引擎动作集 / 退出码 / 违例种类零新增（`role-edge-check.py --help` 读数）+ 中途失效不被推断为取消的读数（FR-033）+ 上行五要素与四类消息的**定义源唯一性**：变更集内第二份定义性正文文件计数 = 0（两通道语义同一在本线以此承载；协议侧行为性判据属后续特性的条件义务，MUST NOT 以夹具替身冒充） |
+| SC-006 | final | FR-015 封闭成员集（7 项）逐成员在 `BASELINE` 与 `HEAD` 之间的规范化正文 diff 为空——比较对象按 `requirements.md` 度量口径的「FR-015 成员 → owner 文件映射」所载具名 owner 文件（本表不复述映射条目），成员级比较，MUST NOT 以整文件 diff 代替 |
+| SC-007 | final | 变更集结构审计中 FR-021 封闭成员集（8 项）逐成员文件计数全为 0 + 种植逆样本；「机制→文件」的二值判定方法按 `requirements.md` § Success Criteria 度量口径（本表不复述） |
 | SC-008 | supporting | 载体表与结算副本按 repo scan 计数 = 0 + 既有引擎契约测试通过；本线不引入新回传载体，前件不成立时按 `not-applicable` 记录并给出该读数 |
-| SC-009 | supporting | 既有 runner 完成判定读数一致 + 变更集内标记为 modify 的既有记录文件与 legacy 记录文件在 `BASELINE..HEAD` 区间的 `git diff` 为空 |
-| SC-010 | supporting | 变更集中每个 `.specify/` 运行时副本文件的改动逐个归入 ①（有对应框架源改动）或 ②（与框架源逐字节一致），无第三类 + 镜像一致性检查读数 |
+| SC-009 | supporting | 既有 runner 完成判定读数一致 + 既有记录与 legacy 记录在 `BASELINE..HEAD` 区间的 `git diff` 为空 + 「标记为 modify 的既有记录文件」按 `plan.md` § Expected Artifact Set 的 `Action` 列认定且其计数 = 0（该交集 MUST 为空） |
+| SC-010 | supporting | 变更集中每个 `.specify/` 运行时副本文件的改动逐个归入 ①（有对应框架源改动）或 ②（与框架源逐字节一致），无第三类 + `python3 scripts/python/sync-mirrors.py --check` 判「无新增漂移」（`HEAD` 失败对集合与编辑前 `BASELINE` 实测失败对集合逐对相同；为空时退出码 0）；对应关系按 `plan.md` § Mirror Obligations / 本文件 § 镜像映射认定 |
 | SC-011 | supporting | 逐脚本 `--help` / `--version` / 未声明选项三项读数 |
 | SC-012 | supporting | 实现前红读数、实现后绿读数与测试唯一入口的运行命令记录 |
 | SC-013 | supporting | 本规格七条调研问题与 `research.md` 的逐条对照 + 事实三元组齐备性检查 |

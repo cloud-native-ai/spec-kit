@@ -24,7 +24,7 @@
 
 - **C-078** (其它宿主 CLI 只记事实): 对 claude / codex / opencode / hermes / copilot 等宿主 agent CLI，`research.md` MUST 只做协议支持现状的事实记录，MUST NOT 给出适配承诺。 (FR-029)
 
-- **C-079** (形态边界说明): `research.md` MUST 说明所选/所判定的协议形态如何满足「不引入常驻服务、守护进程、调度器、第二 registry、第二状态面、集成队列」的约束，以及探测如何满足零副作用与不占用端口；不满足的形态 MUST 记录为按具名回退处理，MUST NOT 以「协议通道需要」为由放宽边界。 (FR-021, FR-030)
+- **C-079** (形态边界说明): `research.md` MUST 说明所选/所判定的协议形态如何满足 `requirements.md` FR-021 的「零新增机制」封闭成员集（按指针引用，MUST NOT 内联其成员或计数），以及探测如何满足零副作用与不占用端口；不满足的形态 MUST 记录为按具名回退处理，MUST NOT 以「协议通道需要」为由放宽边界。 (FR-021, FR-030)
 
 ## 可追溯性
 
