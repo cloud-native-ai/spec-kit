@@ -1,0 +1,9 @@
+tests/contract/test_channel_selection.py::test_anti_nesting_unchanged
+tests/contract/test_channel_selection.py::test_channel_fields_land_on_existing_records
+tests/contract/test_channel_selection.py::test_channel_identity_conflict_is_named
+tests/contract/test_channel_selection.py::test_divergence_is_disclosed
+tests/contract/test_channel_selection.py::test_fallback_record_complete
+tests/contract/test_channel_selection.py::test_injections_present_on_both_channels
+tests/contract/test_channel_selection.py::test_no_silent_fallback
+tests/contract/test_channel_selection.py::test_retry_uses_new_label_and_keeps_old_evidence
+tests/contract/test_channel_selection.py::test_supported_selects_protocol

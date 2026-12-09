@@ -110,3 +110,30 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-cha
   - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_probe.py::test_supported_requires_admissible_carrier --names-out .specify/.tmp/pkg2/t060.names.txt`
   - rc = `0`；pytest 摘要（逐字）：`1 passed in 6.28s`；failed-name 列表 0 entries。
 - **结论**：FR-032 / C-080 的探测层承载成立——`supported` 的可采纳性前提不可绕过，逆样本读数为 `unsupported` + 具名载体形态理由（SC-004 的探测侧读数）。
+
+## Red-run record — tests/contract/test_channel_selection.py
+
+> 门行逐字引用（GATE-5；`tasks.md` § Completion Gate）：
+> - GATE-5: Red-run record complete and valid — check: over `.specify/specs/122-super-sub-channel/verification.md`（该文件是 red-run record 的**唯一承载文件**；各红跑行 T007 / T013 / T020 / T028 / T037 直接把块写入该文件，MUST NOT 另建第二份同 schema 记录）：(A) block scan `awk 'function full() { return c["red_run_command"]==1 && c["red_run_exit_code"]==1 && c["red_run_failing_count"]==1 && c["red_run_failing_names"]==1 && c["red_run_evidence_path"]==1 } /^## / { if (n>0 && !full()) bad=1; if ($0 ~ /^## Red-run record — /) { n++; delete c; inblk=1 } else { inblk=0 } next } /^red_run_(command|exit_code|failing_count|failing_names|evidence_path)=/ { if (!inblk) { bad=1; next } split($0, kv, "="); c[kv[1]]++ } END { if (n==0 || (inblk && !full())) bad=1; exit bad }' .specify/specs/122-super-sub-channel/verification.md` exits 0；(B) `grep -cE '^red_run_exit_code=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_exit_code=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(C) `grep -cE '^red_run_failing_count=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_failing_count=[1-9][0-9]*$' .specify/specs/122-super-sub-channel/verification.md`；(D) every `grep -oE '^red_run_evidence_path=.*' .specify/specs/122-super-sub-channel/verification.md` value resolves to an existing, non-empty file (`test -s`)；(E) `grep -cE '^red_run_command=' .specify/specs/122-super-sub-channel/verification.md` equals `grep -cE '^red_run_command=.+' .specify/specs/122-super-sub-channel/verification.md`；then RUN→READ：确认名字与计数一致、每条 red-first 声明引用的标签存在且覆盖同一测试集。Condition-set owner: `shared/workflow/acceptance-hardening.md` § Verification Vocabulary — this row carries the check, not a second schema.
+
+- **Context**: T020（US3，blockedBy T005/T019/T059）；红跑发生在 T021 / T022 / T023 落地之前，当前树按预期红。
+- **Date (UTC)**: 2026-12-09T20:06Z（T020 采集时点）
+- **Red-first 原因判定**: 失败原因为**制品缺失**——8 条为派发面（`skills/internal/run-agent/SKILL.md`）缺失通道选择、具名回退记录、FR-034 冲突行、FR-035 重试语义、C-039 一致性披露、C-042 注入保留与 C-043 反嵌套绕过禁令的具名断言；1 条为**附加字段缺失**（`skills/internal/create-team/scripts/dispatch.sh` 与 `skills/external/sdd-loop-driver/scripts/stage-runner.sh` 尚未在既有记录上写入六个通道附加字段）。无收集错误、无 import 错误。
+- **失败名与计数一致性**: 名单文件 9 行 = `red_run_failing_count=9`；测试集为 `tests/contract/test_channel_selection.py` 的 13 个计划测试函数中按预期红的 9 个；其余 4 个（`test_selection_matrix_exhaustive` / `test_reading_domain_closed` / `test_every_probe_outcome_named` / `test_undetermined_is_conservative_fallback`）由 US1 / US2 的 owner 页面与探测宿主面承载，当前已绿。
+
+red_run_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_selection.py --names-out .specify/specs/122-super-sub-channel/test-evidence/red-channel-selection-names.txt
+red_run_exit_code=1
+red_run_failing_count=9
+red_run_failing_names=tests/contract/test_channel_selection.py::test_anti_nesting_unchanged,tests/contract/test_channel_selection.py::test_channel_fields_land_on_existing_records,tests/contract/test_channel_selection.py::test_channel_identity_conflict_is_named,tests/contract/test_channel_selection.py::test_divergence_is_disclosed,tests/contract/test_channel_selection.py::test_fallback_record_complete,tests/contract/test_channel_selection.py::test_injections_present_on_both_channels,tests/contract/test_channel_selection.py::test_no_silent_fallback,tests/contract/test_channel_selection.py::test_retry_uses_new_label_and_keeps_old_evidence,tests/contract/test_channel_selection.py::test_supported_selects_protocol
+red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-channel-selection.txt
+
+**真实红输出（runner 与 pytest 摘要，逐字）**：
+
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_channel_selection.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+========================= 9 failed, 4 passed in 6.26s ==========================
+# failed-name list written: .specify/specs/122-super-sub-channel/test-evidence/red-channel-selection-names.txt (9 entries) passes=1
+```
+
+**退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。

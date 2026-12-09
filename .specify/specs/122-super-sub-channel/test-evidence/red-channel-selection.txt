@@ -1,0 +1,288 @@
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_selection.py --names-out .specify/specs/122-super-sub-channel/test-evidence/red-channel-selection-names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_channel_selection.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [13 items]
+
+....FFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+_________________________ test_anti_nesting_unchanged __________________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_anti_nesting_unchanged():
+        skill = _read(SKILL)
+        for literal in ("driver/loop skill", "load any skill", "loop logic", "subagent-definitions.md"):
+            assert literal in skill, f"C-043: the anti-nesting obligation lost its literal: {literal}"
+        folded = _norm(skill).lower()
+        assert "pre-dispatch self-check" in folded, (
+            "C-043: the pre-dispatch self-check is not named"
+        )
+>       assert "bypass" in folded, (
+            "C-043: the protocol channel is not forbidden from bypassing the pre-dispatch self-check"
+        )
+E       AssertionError: C-043: the protocol channel is not forbidden from bypassing the pre-dispatch self-check
+E       assert 'bypass' in '--- name: run-agent description: dispatch an existing agent instance or template as a live subagent execution — resol...state sync notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "state-sync notice at execution end"'
+
+tests/contract/test_channel_selection.py:601: AssertionError
+_______________________ test_supported_selects_protocol ________________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_supported_selects_protocol():
+        owner = _norm(_owner_section()).lower()
+        assert "a `supported` reading whose carrier shape is admissible selects `protocol`" in owner, (
+            "C-035: the protocol-first condition is missing from the owner section"
+        )
+        assert "must not be decided by an executor's self-description" in owner, (
+            "C-035: the non-deciders are missing from the owner section"
+        )
+        skill = _norm(_read(SKILL))
+>       assert "channel_preference" in skill, (
+            "C-035: the dispatch face does not carry the dispatch declaration input"
+        )
+E       AssertionError: C-035: the dispatch face does not carry the dispatch declaration input
+E       assert 'channel_preference' in '--- name: run-agent description: Dispatch an existing Agent Instance or Template as a live subagent execution — resol...State Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"'
+
+tests/contract/test_channel_selection.py:481: AssertionError
+_________________ test_channel_fields_land_on_existing_records _________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_channel_fields_land_on_existing_records():
+        dispatch = _read(DISPATCH)
+        attempt_start = dispatch.index("_settlement_attempt_record() {")
+        attempt_end = dispatch.index("_settlement_end_record() {", attempt_start)
+        attempt_block = dispatch[attempt_start:attempt_end]
+        for field in SELECTION_FIELDS:
+>           assert f'"{field}"' in attempt_block, (
+                f"T022: dispatch.sh's attempt writer does not land the additive field {field}"
+            )
+E           AssertionError: T022: dispatch.sh's attempt writer does not land the additive field channel
+E           assert '"channel"' in '_settlement_attempt_record() {\n  _ticks="$(_settlement_pid_start_ticks)"\n  python3 - "${LOG_DIR}/${LABEL}.attempt" ...   json.dump(payload, handle, ensure_ascii=False)\n    handle.write("\\n")\nos.replace(path + ".tmp", path)\nPY\n}\n\n'
+
+tests/contract/test_channel_selection.py:750: AssertionError
+___________________________ test_no_silent_fallback ____________________________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_silent_fallback():
+        legal = [
+            {"channel": "stdio", "channel_reason": "capability-unsupported"},
+            {"channel": "stdio", "channel_reason": "declared-stdio-only"},
+            {"channel": "protocol", "channel_reason": "capability-supported"},
+        ]
+        assert _silent_fallback_records(legal) == [], (
+            "C-037: a record with a non-empty reason was flagged as a silent fallback"
+        )
+        counter = json.loads(_read(RECORDS / "missing-channel-reason.json"))
+        assert counter.get("expected_guard_verdict") == "red", (
+            "C-037: the counter-sample no longer declares its red verdict"
+        )
+        assert _silent_fallback_records([counter]), (
+            "C-037: the deliberately reason-less record was not counted (the check is blind)"
+        )
+        empty = {"channel": "stdio", "channel_reason": "   "}
+        assert _silent_fallback_records([empty]), (
+            "C-037: an empty-string channel_reason was not counted"
+        )
+        assert _silent_fallback_records(_persisted_channel_records()) == [], (
+            "C-037: silent-fallback records exist in the persisted surface (count must be 0)"
+        )
+        skill = _norm(_read(SKILL)).lower()
+>       assert re.search(r"fallback[^.]*(silent|静默)", skill), (
+            "C-037: the dispatch face does not forbid a silent fallback"
+        )
+E       AssertionError: C-037: the dispatch face does not forbid a silent fallback
+E       assert None
+E        +  where None = <function search at 0x7f1f0f12a3e0>('fallback[^.]*(silent|静默)', '--- name: run-agent description: dispatch an existing agent instance or template as a live subagent execution — resol...state sync notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "state-sync notice at execution end"')
+E        +    where <function search at 0x7f1f0f12a3e0> = re.search
+
+tests/contract/test_channel_selection.py:540: AssertionError
+_________________________ test_divergence_is_disclosed _________________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_divergence_is_disclosed():
+        skill = _norm(_read(SKILL)).lower()
+>       assert "divergence" in skill, (
+            "C-039: the dispatch face carries no selection/actual divergence obligation"
+        )
+E       AssertionError: C-039: the dispatch face carries no selection/actual divergence obligation
+E       assert 'divergence' in '--- name: run-agent description: dispatch an existing agent instance or template as a live subagent execution — resol...state sync notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "state-sync notice at execution end"'
+
+tests/contract/test_channel_selection.py:550: AssertionError
+________________________ test_fallback_record_complete _________________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fallback_record_complete():
+        skill = _read(SKILL)
+        missing = [field for field in SELECTION_FIELDS if f"`{field}`" not in skill]
+>       assert not missing, f"C-036: the dispatch face does not name these record fields: {missing}"
+E       AssertionError: C-036: the dispatch face does not name these record fields: ['channel', 'channel_reason', 'channel_preference', 'capability_reading', 'capability_reason']
+E       assert not ['channel', 'channel_reason', 'channel_preference', 'capability_reading', 'capability_reason']
+
+tests/contract/test_channel_selection.py:502: AssertionError
+___________________ test_channel_identity_conflict_is_named ____________________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_channel_identity_conflict_is_named():
+        parent = {
+            "attempt_id": "parent-seat",
+            "parent_identity": "root",
+            "channel": "stdio",
+            "channel_reason": "capability-unsupported",
+            "path": "/logs/parent-seat.attempt",
+        }
+        child = {
+            "attempt_id": "child-seat",
+            "parent_identity": "parent-seat",
+            "channel": "protocol",
+            "channel_reason": "capability-supported",
+            "path": "/logs/child-seat.attempt",
+        }
+        snapshot = (json.loads(json.dumps(parent)), json.loads(json.dumps(child)))
+        rows = _channel_identity_conflicts([parent, child])
+        assert len(rows) == 1, "C-081: an inconsistent parent/child pair produced no conflict row"
+        row = rows[0]
+        assert row["field"] == "channel", "C-081: the conflict row does not name the conflicting field"
+        assert set(row["paths"]) == {"/logs/parent-seat.attempt", "/logs/child-seat.attempt"}, (
+            "C-081: the conflict row does not name both record paths"
+        )
+        assert row["values"] == {"parent": "stdio", "child": "protocol"}, (
+            "C-081: the conflict row does not carry both recorded values"
+        )
+        assert "channel" not in row and "chosen" not in row and "selected_channel" not in row, (
+            "C-081: the conflict row silently picks a side"
+        )
+        assert (parent, child) == snapshot, (
+            "C-081: the guard rewrote one side's record with the other side's reading"
+        )
+        consistent = [parent, {**child, "channel": "stdio", "channel_reason": "capability-unsupported"}]
+        assert _channel_identity_conflicts(consistent) == [], (
+            "C-081: a consistent pair was reported as a conflict"
+        )
+    
+        # Inverse sample: a silent-pick implementation chooses a side and reports no row;
+        # the required guard must not behave that way.
+        def _silent_pick(records):
+            by_label = {record["attempt_id"]: record for record in records}
+            return by_label[records[-1]["parent_identity"]]["channel"]
+    
+        assert _silent_pick([parent, child]) == "stdio", "the inverse sample no longer models a silent pick"
+        assert rows, "the guard behaves like the silent pick (no conflict row)"
+    
+        skill = _norm(_read(SKILL)).lower()
+>       assert "channel identity" in skill, "C-081: the dispatch face does not name the conflict object"
+E       AssertionError: C-081: the dispatch face does not name the conflict object
+E       assert 'channel identity' in '--- name: run-agent description: dispatch an existing agent instance or template as a live subagent execution — resol...state sync notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "state-sync notice at execution end"'
+
+tests/contract/test_channel_selection.py:656: AssertionError
+___________________ test_injections_present_on_both_channels ___________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_injections_present_on_both_channels():
+        skill = _read(SKILL)
+        for literal in (
+            "shared/guidelines/fast-fail.md",
+            "子代理派发注入",
+            "The Concurrency Obligation",
+            "reporting-obligations.md",
+            "re-anchoring-definitions.md",
+        ):
+            assert literal in skill, f"C-042: a pre-existing injection lost its owner pointer: {literal}"
+        folded = _norm(skill).lower()
+>       assert "both channels" in folded, (
+            "C-042: the dispatch face does not declare the injections present on both channels"
+        )
+E       AssertionError: C-042: the dispatch face does not declare the injections present on both channels
+E       assert 'both channels' in '--- name: run-agent description: dispatch an existing agent instance or template as a live subagent execution — resol...state sync notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "state-sync notice at execution end"'
+
+tests/contract/test_channel_selection.py:581: AssertionError
+_______________ test_retry_uses_new_label_and_keeps_old_evidence _______________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27318/popen-gw11/test_retry_uses_new_label_and_0')
+
+    def test_retry_uses_new_label_and_keeps_old_evidence(tmp_path):
+        logs = tmp_path / "dispatch-logs"
+        logs.mkdir()
+        old_label, new_label = "retry-seat-a1", "retry-seat-a2"
+        old_attempt = {
+            "settlement_version": 1,
+            "attempt_id": old_label,
+            "parent_identity": "root",
+            "started_at": "2026-12-09T00:00:00Z",
+            "channel": "protocol",
+            "channel_reason": "capability-supported",
+            "capability_reading": "supported",
+            "capability_reason": "admissible-carrier-declared",
+            "capability_probe_ref": f"{old_label}.channel-probe.json",
+        }
+        old_probe = {"probe_record_version": 1, "label": old_label, "capability_reading": "supported"}
+        old_attempt_path = logs / f"{old_label}.attempt"
+        old_probe_path = logs / f"{old_label}.channel-probe.json"
+        old_attempt_path.write_text(json.dumps(old_attempt), encoding="utf-8")
+        old_probe_path.write_text(json.dumps(old_probe), encoding="utf-8")
+        old_attempt_bytes = old_attempt_path.read_bytes()
+        old_probe_bytes = old_probe_path.read_bytes()
+    
+        new_attempt = {
+            "settlement_version": 1,
+            "attempt_id": new_label,
+            "parent_identity": "root",
+            "started_at": "2026-12-09T00:05:00Z",
+            "channel": "stdio",
+            "channel_reason": "capability-unsupported",
+            "capability_reading": "unsupported",
+            "capability_reason": "no-protocol-surface-declared",
+            "capability_probe_ref": f"{new_label}.channel-probe.json",
+        }
+        new_attempt_path = logs / f"{new_label}.attempt"
+        new_attempt_path.write_text(json.dumps(new_attempt), encoding="utf-8")
+    
+        assert old_attempt_path != new_attempt_path, "C-082: the retry reused the old attempt path"
+        assert old_attempt_path.is_file() and old_probe_path.is_file(), (
+            "C-082: the old attempt's records disappeared after the retry"
+        )
+        assert old_attempt_path.read_bytes() == old_attempt_bytes, (
+            "C-082: the retry rewrote the old attempt record"
+        )
+        assert old_probe_path.read_bytes() == old_probe_bytes, (
+            "C-082: the retry rewrote the old probe record"
+        )
+        assert _current_label_reading(logs, new_label) == ("stdio", "capability-unsupported"), (
+            "C-082: the current result is not read from the new label"
+        )
+        assert _current_label_reading(logs, old_label) != _current_label_reading(logs, new_label), (
+            "C-082: the retry did not produce a distinct current reading"
+        )
+        with pytest.raises((KeyError, FileNotFoundError)):
+            _current_label_reading(logs, "retry-seat-a3")
+    
+        skill = _norm(_read(SKILL)).lower()
+        assert "new label" in skill and "new attempt" in skill, (
+            "C-082: the dispatch face does not bind a retry to a new label / attempt"
+        )
+        assert "old attempt" in skill, "C-082: the dispatch face does not name the old attempt"
+>       assert "channel reading" in skill and "current result" in skill, (
+            "C-082: the dispatch face does not forbid consuming the old channel reading as current"
+        )
+E       AssertionError: C-082: the dispatch face does not forbid consuming the old channel reading as current
+E       assert ('channel reading' in '--- name: run-agent description: dispatch an existing agent instance or template as a live subagent execution — resol...state sync notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "state-sync notice at execution end"')
+
+tests/contract/test_channel_selection.py:730: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_channel_selection.py::test_anti_nesting_unchanged
+FAILED tests/contract/test_channel_selection.py::test_supported_selects_protocol
+FAILED tests/contract/test_channel_selection.py::test_channel_fields_land_on_existing_records
+FAILED tests/contract/test_channel_selection.py::test_no_silent_fallback - As...
+FAILED tests/contract/test_channel_selection.py::test_divergence_is_disclosed
+FAILED tests/contract/test_channel_selection.py::test_fallback_record_complete
+FAILED tests/contract/test_channel_selection.py::test_channel_identity_conflict_is_named
+FAILED tests/contract/test_channel_selection.py::test_injections_present_on_both_channels
+FAILED tests/contract/test_channel_selection.py::test_retry_uses_new_label_and_keeps_old_evidence
+========================= 9 failed, 4 passed in 6.26s ==========================
+# failed-name list written: .specify/specs/122-super-sub-channel/test-evidence/red-channel-selection-names.txt (9 entries) passes=1
+rc=1
