@@ -160,3 +160,55 @@ $ diff -q skills/external/sdd-loop-driver/references/dispatch-recipes.md .specif
 ## 消费行
 
 - GATE-2 / DoD-6 / SC-010：`notes/baseline-mirror-check.txt`（基线 ∅）↔ 本节读数（检查 ∅，`check_rc=0`）= 零新增漂移；四对逐对 `diff -q` exit 0。
+
+# T042 — 两顶帽子逐副本分类、目录治理与命名读数
+
+**Date (UTC)**: 2026-12-09
+**Task**: T042（US5；FR-024、FR-025、FR-026；C-059、C-060、C-061；SC-010）
+**对应关系约定**: 「对应框架源文件」按 `plan.md` § Mirror Obligations 与 `feature-ref.md` § 镜像映射认定（本文件不另立映射；运行期由 `test_channel_engineering.py::_mirror_map` 从 plan 表读回）。
+
+## 1. 变更集内 `.specify/` 运行时副本逐副本分类（① / ②，无第三类）
+
+判据（SC-010）：① 同一变更集内存在对应框架源文件的改动；② 该副本文件在 `HEAD` 上与对应框架源文件逐字节一致。读数：
+
+| 运行时副本（`.specify/…`） | 对应框架源 | ① 源同变更集改动 | ② HEAD 逐字节相等 | 归类 |
+|---|---|---|---|---|
+| `shared/definitions/superagent-definitions.md` | `shared/definitions/superagent-definitions.md` | True | True | **①+②** |
+| `shared/definitions/subagent-definitions.md` | `shared/definitions/subagent-definitions.md` | True | True | **①+②** |
+| `scripts/python/channel-probe.py` | `scripts/python/channel-probe.py` | True | True | **①+②** |
+| `skills/internal/run-agent/SKILL.md` | `skills/internal/run-agent/SKILL.md` | True | True | **①+②** |
+| `skills/internal/run-agent/references/dispatch-preflight.md` | `skills/internal/run-agent/references/dispatch-preflight.md` | True | True | **①+②** |
+| `skills/internal/create-team/scripts/dispatch.sh` | `skills/internal/create-team/scripts/dispatch.sh` | True | True | **①+②** |
+| `skills/sdd-loop-driver/scripts/stage-runner.sh` | `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | True | True | **①+②** |
+| `skills/sdd-loop-driver/references/dispatch-recipes.md` | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | True | True | **①+②** |
+
+- 8 个副本文件全部归入 ①+②；`unpaired`（第三类）计数 = **0**；违反清单为空。
+- 反方向（帽 1 → 帽 2）：每个有镜像的已改源文件，其镜像在同一变更集内在位且逐字节相等（8/8）。
+- 非盲校验：注入一个未配对副本路径后分类器检出 `unpaired`（T034 测试内种子）。
+
+## 2. 目录治理（FR-024 / C-059）
+
+新目录读数（相对 `BASELINE` 的目录集合）：
+
+```
+NEW DIRS (change set):
+  .specify/specs/122-super-sub-channel/{,checklists,checkpoints,contracts,notes,test-evidence,test-evidence/analyze}
+  tests/fixtures/channel{,/executables,/records}
+```
+
+- **新顶层目录 = 0**（全部新目录均非顶层）。
+- **新运行时目录 = 0**：`.specify/` 下的新目录全部位于本特性的制品树 `.specify/specs/122-super-sub-channel/` 内（按特性目录约定登记）；`tests/fixtures/channel/` 属框架源测试夹具树，不是运行时可写目录。
+- 探测记录落**既有**派发日志目录（逐件文件 `<label>.channel-probe.json`），临时数据只进受 `.gitignore` 覆盖的 `.specify/.tmp/`（本包全部临时读数目录在此）。
+- 违规清单为空；非盲校验：种子路径 `.specify/agents/probe-store/…` 与顶层 `runtime/…` 均被检出。
+
+## 3. 命名（FR-025 / C-060）
+
+- **协议名官方写法**：owner 页通道节的协议标识符表恰为 `a2a` / `acp`（机器标识符，按 owner 页表一）；叙述用官方写法 `A2A` / `ACP`（research.md 全文）。自造变体扫描在变更集全部 156 个文件上的命中 = **0**——模式清单的唯一所在是 `tests/contract/test_channel_engineering.py::BANNED_PROTOCOL_VARIANTS`（连字符拆写、连字符长名、无空格长名、点分缩写等变体形态），本文件不复述其字形（One Source of Truth）。
+- **单一命名源**：探测脚本不硬编码任何协议标识符（`"acp"` / `"a2a"` 字面量均不存在，运行期从 owner 页表一/表二解析）；两个 writer 不硬编码通道身份值或理由值（`"protocol"` / `"stdio"` 引号字面量均不存在），六个通道字段经声明的环境接口透传。
+- **成员 / 读数 / 理由集未另起别名**：通道身份别名候选（`protocol_channel` / `stdio_channel` / `proto-channel` / `standard-io` / `stdin-stdout`）命中 = **0**；通道成员标识 `protocol` / `stdio`、读数三值与理由八值均按 owner 页通道节取值，派发面只按路径引用。
+- **Grounded Naming**：新名字 `channel-probe.py`、`channel` / `channel_reason` / `channel_preference` / `capability_reading` / `capability_reason` / `capability_probe_ref` 均来自 owner 页通道节与 `data-model.md` E-1…E-4 的既有命名（模仿最近同族命名，无自创变体）。
+
+## 4. 消费行
+
+- SC-010（两顶帽子 + 镜像一致）：本节 §1 与 T010 / T017 的镜像读数、`notes/baseline-mirror-check.txt`（基线 ∅）合并成立；全量收口归 T048。
+- FR-024 / FR-025 的读数为本节 §2 / §3（非盲种子见 T034 契约测试）。
