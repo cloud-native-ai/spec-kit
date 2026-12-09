@@ -137,3 +137,75 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-cha
 ```
 
 **退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
+
+## T026 — C-038 夹具矩阵逐格读数与「stdio 且理由缺失」计数（SC-004）
+
+- **Green-run（T025 之后）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_selection.py --names-out .specify/.tmp/pkg3a2/t026-green.names.txt`
+  - rc = `0`；pytest 摘要（逐字）：`13 passed in 6.28s`；failed-name 列表 0 entries。
+- **C-038 逐格读数（夹具 `tests/fixtures/channel/selection-matrix.json`，八格 = 四读数格 × 两派发声明；选中通道与 `channel_reason` 由测试模块自身的机械判定形态 `_decide` 逐格重放）**：
+
+| cell_id | channel_preference | capability_reading（格内读数） | carrier_shape | 选中通道 | channel_reason |
+|---|---|---|---|---|---|
+| auto-supported-admissible | auto | supported | local-socket-protocol | protocol | capability-supported |
+| auto-supported-inadmissible | auto | supported | stdio-protocol | stdio | capability-unsupported |
+| auto-unsupported | auto | unsupported | null | stdio | capability-unsupported |
+| auto-undetermined | auto | undetermined | undeclared-carrier | stdio | capability-undetermined-conservative |
+| stdio-only-supported-admissible | stdio-only | supported | local-socket-protocol | stdio | declared-stdio-only |
+| stdio-only-supported-inadmissible | stdio-only | supported | stdio-protocol | stdio | declared-stdio-only |
+| stdio-only-unsupported | stdio-only | unsupported | null | stdio | declared-stdio-only |
+| stdio-only-undetermined | stdio-only | undetermined | undeclared-carrier | stdio | declared-stdio-only |
+
+  - 逐格与夹具期望相等：`decided_matches_expected=True`；`matrix_offenders=[]`（0 个格与 C-006 两步规则不一致）。
+  - 「支持但载体形态不可采纳」维两格（SC-004 逐格理由规则）：`auto` 格 = `stdio` + `capability-unsupported`，`capability_reason` 点名载体形态理由 `transport-conflicts-completion-path`（落盘读数按 C-080 降级为 `unsupported`）；`stdio-only` 格 = `stdio` + `declared-stdio-only`（载体形态读数只进入能力读数指针）。两格 ∈ 八格矩阵，未构成第九格。
+  - 矩阵判别不盲（测试内逆样本，随本绿跑覆盖）：把 `auto-undetermined` / `auto-supported-inadmissible` 格的期望通道翻成 `protocol` → `_matrix_offenders` 逐一检出（`test_selection_matrix_exhaustive` :387-395）。
+- **「通道为 stdio 且 channel_reason 缺失」计数读数（期望 0）**：
+  - 判别形态 = 测试模块的 `_silent_fallback_records`（`channel == "stdio"` 且 `channel_reason` 缺失或空串）。
+  - 矩阵八格派生记录集（`_persisted_record` 逐格）：**count = 0**（期望 0）。
+  - 既有派发日志目录 `.specify/agents/execution/logs/*.attempt`：通道承载记录数 = 0，其中 stdio 且理由缺失 **count = 0**（期望 0）。
+  - 反盲逆样本：`tests/fixtures/channel/records/missing-channel-reason.json`（C-037 逆样本）→ **count = 1**（判别器非盲）。
+  - 矩阵外形态计数（C-006 守卫）：矩阵派生记录 `_out_of_matrix_records` = 0。
+- **结论**：C-038 八格逐格可判定且与 C-006 两步规则一致；零静默回退计数为 0、反盲样本检出 1（SC-004 选择层读数成立）。
+
+## T061 — FR-034 冲突行与静默择一逆样本读数（SC-002）
+
+- **Green-run（唯一入口）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_selection.py::test_channel_identity_conflict_is_named`
+  - rc = `0`；pytest 摘要（逐字）：`1 passed in 6.28s`；failed-name 列表 0 entries。
+- **冲突行读数（一对父子通道身份不一致记录：父 `channel=stdio` / 子 `channel=protocol`）**：
+  - 冲突行（逐字）：`{"field": "channel", "paths": ["/logs/parent-seat.attempt", "/logs/child-seat.attempt"], "values": {"parent": "stdio", "child": "protocol"}}`
+    - 点名冲突字段：`field=channel`；
+    - 点名两侧记录路径：`/logs/parent-seat.attempt`（父）与 `/logs/child-seat.attempt`（子）；
+    - 携带两侧取值：`parent=stdio`、`child=protocol`；
+    - 行内无 `channel` / `chosen` / `selected_channel` 择一侧键（`silent_side_keys_present=False`）；
+    - 两侧记录对象未被任一读数改写（`records_unrewritten=True`）。
+  - 一致记录对对照：`consistent_pair_conflict_count=0`（不误报）。
+- **静默择一逆样本转红读数**：以静默择一实现替换守卫（择子侧取值、不产冲突行）→ 选中侧 `silent_pick_chosen_side=stdio`、行数 `silent_pick_row_count=0`；按 T061 断言 `len(rows)==1` 复放 → **AssertionError: C-081: an inconsistent parent/child pair produced no conflict row**（红）。守卫侧同一输入行数 = 1，二者行为可区分。
+- **派发面承载**：`skills/internal/run-agent/SKILL.md:132-136` 冲突处理段在位；机械文本断言三项均 True（点名冲突对象 / 两侧记录路径 / 禁止静默择一）。
+- **结论**：FR-034 / C-081 承载成立（SC-002 冲突侧读数）。
+
+## T062 — FR-035 重试证据保留与旧读数非当前读数（SC-002）
+
+- **Green-run（唯一入口）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh "tests/contract/test_channel_selection.py::test_retry_uses_new_label_and_keeps_old_evidence"`
+  - rc = `0`；pytest 摘要（逐字）：`1 passed in 6.30s`；failed-name 列表 0 entries。
+- **读数（旧 label `retry-seat-a1` → 新 label `retry-seat-a2`；按测试同一操作序列在临时日志目录复放）**：
+  - 新尝试落新路径：`new_path_differs_from_old=True`；旧尝试文件与旧探测记录仍在位（`old_attempt_present=True` / `old_probe_present=True`）。
+  - 旧尝试 attempt 逐字节保留：sha256 前后均为 `eec5b1f42c6552d154cbbe705f59f94224b4efedcfafdced218b5887e89bc9a0`（`old_attempt_byte_identical=True`）。
+  - 旧探测记录逐字节保留：sha256 前后均为 `afa7294be9cfacc5110df2500b5b96c18bbd6a4b82cade1e9c973666938ea938`（`old_probe_byte_identical=True`）。
+  - 新 label 独立读取为当前结果：`current_reading(new_label)=('stdio', 'capability-unsupported')`。
+  - 旧读数未被当作当前结果：`reading(old_label)=('protocol', 'capability-supported')`，`old_reading_not_current=True`；不存在的 label `retry-seat-a3` → `FileNotFoundError`（不回落旧读数）。
+  - 两个 writer 无删除证据路径：`rm … .attempt|.channel-probe` 匹配数 —— `dispatch.sh` = 0、`stage-runner.sh` = 0。
+- **结论**：FR-035 / C-082 承载成立（SC-002 重试侧读数）。
+
+## T021 — A-11 驱动裁定
+
+- **裁定**：analyze `A-11` 的「删除 `run-agent/SKILL.md` 七字段标识符」读法**不成立**，`A-11` 按误判处置（resolved-by-adjudication，非代码改动）。
+- **理由**：`.specify/specs/104-agents-run/contracts/agents-run-dispatch.contract.md` **C-12** 明文要求派发步「MUST name all seven fields」（名字是契约），且其钉住测试 `tests/contract/test_agents_run_skill_wiring.py` 对 `skills/internal/run-agent/SKILL.md` 做 artifact-class 文本钉住；在同一变更里删除标识符会破坏 104 的既有钉住契约（跨特性契约冲突，属裁定而非纠正）。
+  - 证据指针：C-12 正文 `agents-run-dispatch.contract.md:12-14`（「The dispatch step MUST name all seven fields … Their semantics MUST NOT appear as a copied table.」）；钉住测试 `test_agents_run_skill_wiring.py:29-37`（`SEVEN_FIELDS`）与 `:95-101`（`test_c12_downlink_names_the_seven_role_fields`）。
+- **同时核对（SKILL.md 当前文本满足 C-12 与 One Source of Truth）**：
+  - 名字在位：`skills/internal/run-agent/SKILL.md:182-186` 逐字列出七个字段名 `parent_identity` / `child_label` / `role_declaration` / `dispatch_duty` / `depth_position` / `authority_ref` / `return_channel`（`seven_fields_missing=[]`）。
+  - 语义以 owner 页指针承载：同块引 `.specify/shared/definitions/superagent-definitions.md` § The super↔sub Protocol，并声明「never copied here」（`owner_section_cited=True` / `never_copied_sentence=True` / `missing_field_blocks=True`）。
+  - 无复制表：该块为指针段落，表行计数 = 0（`copied_table_rows_in_block=0`）。
+  - 钉住测试复跑：`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_agents_run_skill_wiring.py` → rc = `0`，`17 passed in 6.28s`（C-12 钉住不破）。
+- **附**：本裁定已由驱动写入线状态脊；此处只记录事实与指针。

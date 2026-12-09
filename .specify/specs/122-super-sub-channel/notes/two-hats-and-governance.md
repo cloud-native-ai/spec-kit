@@ -95,3 +95,68 @@ $ diff -q skills/internal/run-agent/references/dispatch-preflight.md .specify/sk
 ## 消费行
 
 - GATE-2 / DoD-6 / SC-010：`notes/baseline-mirror-check.txt`（基线 ∅）↔ 本节读数（检查 ∅）= 零新增漂移；三对逐对 `diff -q` exit 0。
+
+# US3 派发面镜像同步读数（T025）
+
+**Date (UTC)**: 2026-12-09
+**Run id**: r20261209T035636Z-122a / implement / pkg3（a2 补读数）
+**Task**: T025（US3；镜像同步 pair skills/internal + pair skills/external；C-062 / SC-010 / GATE-2）
+
+## 两顶帽子声明
+
+- **帽 1（框架源，可分发）**：`skills/internal/run-agent/SKILL.md`（T021 通道选择与具名回退段）；`skills/internal/create-team/scripts/dispatch.sh`（T022 通道附加字段）；`skills/external/sdd-loop-driver/scripts/stage-runner.sh`（T023 旁路合并）；`skills/external/sdd-loop-driver/references/dispatch-recipes.md`（T024 探测与记录配方）。
+- **帽 2（运行时副本）**：`.specify/skills/internal/run-agent/SKILL.md`、`.specify/skills/internal/create-team/scripts/dispatch.sh`、`.specify/skills/sdd-loop-driver/scripts/stage-runner.sh`、`.specify/skills/sdd-loop-driver/references/dispatch-recipes.md` 由既有同步命令从已提交的框架源逐字节生成；**未手改任何镜像**。
+
+## 同步命令与真实输出
+
+```
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal --only skills/external
+scope --only: skills/internal, skills/external
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+write_rc=0
+```
+
+幂等复核：镜像在 T021–T024 提交序列中已同步，本次 `--write` 零 DIFF、零文件改动（`git status --porcelain` 复读为空）。
+
+## 镜像检查（相对 T002 基线，判据：无**新增**漂移）
+
+```
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+check_rc=0
+```
+
+- **T002 基线失败对集合 = ∅**（`notes/baseline-mirror-check.txt`）。
+- 本次 `--check` 失败对集合 = ∅ → **零 NEW drift**（GATE-2 / C-062 / SC-010 判据满足）。
+
+## 四对逐对 `diff -q`（GATE-2 逐对佐证；external 镜像映射 `.specify/skills/<name>/…`）
+
+```
+$ diff -q skills/internal/run-agent/SKILL.md .specify/skills/internal/run-agent/SKILL.md
+(no output) ; exit 0
+$ diff -q skills/internal/create-team/scripts/dispatch.sh .specify/skills/internal/create-team/scripts/dispatch.sh
+(no output) ; exit 0
+$ diff -q skills/external/sdd-loop-driver/scripts/stage-runner.sh .specify/skills/sdd-loop-driver/scripts/stage-runner.sh
+(no output) ; exit 0
+$ diff -q skills/external/sdd-loop-driver/references/dispatch-recipes.md .specify/skills/sdd-loop-driver/references/dispatch-recipes.md
+(no output) ; exit 0
+```
+
+- 四对均 exit 0、无输出（byte-identical）。
+
+## 消费行
+
+- GATE-2 / DoD-6 / SC-010：`notes/baseline-mirror-check.txt`（基线 ∅）↔ 本节读数（检查 ∅，`check_rc=0`）= 零新增漂移；四对逐对 `diff -q` exit 0。
