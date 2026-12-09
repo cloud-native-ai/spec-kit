@@ -159,6 +159,74 @@ def test_source_url_rejects_non_checkout_directory(tmp_path):
     assert "pyproject.toml" in result.stderr
 
 
+def _fake_pip_python(bin_dir, marker):
+    """Fake interpreter whose pip aborts with uninstall-no-record-file until
+    the --ignore-installed --no-deps repair install has run (marker file)."""
+    py = bin_dir / "python"
+    py.write_text(
+        f"""#!{sys.executable}
+import sys
+from pathlib import Path
+
+args = sys.argv[1:]
+marker = Path({str(marker)!r})
+if args[:1] == ["-c"]:
+    sys.exit(0)
+if args[:2] == ["-m", "pip"]:
+    rest = " ".join(args[2:])
+    if rest.startswith("--version"):
+        print("pip 24.3.1")
+        sys.exit(0)
+    if rest.startswith("config get"):
+        sys.exit(1)
+    if rest.startswith("uninstall"):
+        sys.exit(0)
+    if rest.startswith("install"):
+        if "--ignore-installed" in args:
+            marker.write_text(" ".join(args), encoding="utf-8")
+            sys.exit(0)
+        if marker.exists():
+            sys.exit(0)
+        sys.stderr.write(
+            "error: uninstall-no-record-file\\n"
+            "\\u00d7 Cannot uninstall typing_extensions 4.15.0\\n"
+            "\\u2570\\u2500> The package's contents are unknown: "
+            "no RECORD file was found for typing_extensions.\\n"
+        )
+        sys.exit(1)
+sys.exit(0)
+""",
+        encoding="utf-8",
+    )
+    py.chmod(0o755)
+    return py
+
+
+def test_uninstall_no_record_is_repaired_and_retried(tmp_path):
+    """A RECORD-less preexisting package must not abort the install: pip's own
+    remedy (--ignore-installed --no-deps reinstall) runs, then the install is
+    retried and succeeds without falling back to another source."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    marker = tmp_path / "repaired"
+    py = _fake_pip_python(bin_dir, marker)
+    specify = bin_dir / "specify"
+    specify.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    specify.chmod(0o755)
+    result = _run(
+        ["--python", str(py), "--no-probe",
+         "--source-url", "git+https://example.invalid/x.git@master"],
+        cwd=tmp_path,
+    )
+    assert result.returncode == 0, result.stderr
+    repaired = marker.read_text(encoding="utf-8")
+    assert "--ignore-installed" in repaired and "--no-deps" in repaired
+    assert "typing_extensions" in repaired
+    assert "no RECORD file was found for typing_extensions" in result.stderr
+    assert "Retrying install after repairing" in result.stderr
+    assert "gitee.com" not in result.stderr  # no cross-source fallback happened
+
+
 @pytest.mark.skipif(shutil.which("uv") is not None, reason="uv present on this machine")
 def test_uv_optin_fails_fast_when_uv_missing(tmp_path):
     """uv is an accelerator, never a bootstrap dependency: a machine without

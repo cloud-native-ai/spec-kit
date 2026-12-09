@@ -684,6 +684,34 @@ if [ "${OPT_DRY_RUN}" = true ]; then
 fi
 
 # ------------------------------------------------------------ real install -
+# A package installed outside pip (e.g. hand-vendored into a shared dir on
+# PYTHONPATH) carries no RECORD file, so the upgrade that the fresh install
+# needs aborts with `error: uninstall-no-record-file`. Adopt pip's own remedy
+# from the error hint: reinstall that package with --ignore-installed
+# --no-deps (writes a RECORD), then retry. Output streams live via tee and is
+# kept in full for the diagnosis.
+pip_install_with_repair() { # pip_install_with_repair — run the current PIP_INSTALL_CMD
+  local attempt=1 out rc pkg
+  while :; do
+    out="$("${PIP_INSTALL_CMD[@]}" 2>&1 | tee /dev/stderr)"
+    rc=$?
+    [ "${rc}" -eq 0 ] && return 0
+    pkg="$(printf '%s\n' "${out}" |
+      sed -n 's/.*no RECORD file was found for \([A-Za-z0-9_.-]*\).*/\1/p' | head -n 1)"
+    if [ -z "${pkg}" ] || [ "${attempt}" -ge 5 ]; then
+      return "${rc}"
+    fi
+    log_warn "existing '${pkg}' has no RECORD file (installed outside pip); reinstalling it with --ignore-installed --no-deps"
+    if ! "${PY_BIN}" -m pip install --quiet --ignore-installed --no-deps \
+      "${INSTALL_ARGS[@]}" "${pkg}" >&2; then
+      log_warn "RECORD repair for '${pkg}' failed; giving up on this source"
+      return "${rc}"
+    fi
+    log_info "Retrying install after repairing '${pkg}'"
+    attempt=$((attempt + 1))
+  done
+}
+
 log_info "Installing with ${MODE_DESC} from: ${CHOSEN_SOURCE}"
 
 if [ "${OPT_USE_UV}" = true ]; then
@@ -702,7 +730,7 @@ else
   "${PIP_UNINSTALL_CMD[@]}" >/dev/null 2>&1 || true
   log_info "Running: ${PIP_INSTALL_CMD[*]}"
   INSTALLED=false
-  if "${PIP_INSTALL_CMD[@]}"; then
+  if pip_install_with_repair; then
     INSTALLED=true
   else
     log_warn "pip install failed from: ${CHOSEN_SOURCE}"
@@ -717,7 +745,7 @@ else
     log_warn "Retrying with next reachable source: ${CHOSEN_SOURCE}"
     PIP_INSTALL_CMD=("${PY_BIN}" -m pip install "${INSTALL_ARGS[@]}" "${CHOSEN_SOURCE}")
     log_info "Running: ${PIP_INSTALL_CMD[*]}"
-    if "${PIP_INSTALL_CMD[@]}"; then
+    if pip_install_with_repair; then
       INSTALLED=true
     else
       log_warn "pip install failed from: ${CHOSEN_SOURCE}"
