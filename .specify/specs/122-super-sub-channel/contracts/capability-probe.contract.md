@@ -12,7 +12,7 @@
 
 - **C-021** (确定性): 对同一子代理 CLI 与同一探测输入重复探测，MUST 每次**探测脚本的 stdout 输出与退出码**逐字节相同（比较对象是探测输出，不是调用方写入的探测记录——后者含 `probed_at`，按构造不可逐字节相同）。探测 MUST NOT 依赖时间、随机数、环境变量抖动、网络或任何跨运行状态。**时间上界不是判定输入**：C-027 的时间上界是资源保护常量，SC-003 的证据 MUST 记录三次运行均未触发该分支；触发 `surface-timeout` 的运行 MUST 按 fast-fail 纪律具名上报为环境异常，MUST NOT 重跑至绿。 (FR-008)
 
-- **C-022** (零副作用): 探测 MUST 零副作用——MUST NOT 写工作树、MUST NOT 启动**任何**进程（常驻或一次性）、MUST NOT 绑定或占用端口、MUST NOT 打开任何监听套接字、MUST NOT 作为服务端接受连接、MUST NOT 启动任何协议端点进程、MUST NOT 与目标 CLI 建立任何会话、MUST NOT 改变子代理或宿主状态。上述禁令是 `requirements.md` FR-008「探测零副作用」封闭成员集（5 项）在探测动作上的义务展开，按指针引用、MUST NOT 读作第二份成员集；逐成员判据归 `requirements.md` SC-003。探测动作本身 MUST NOT 写盘；探测记录（`data-model.md` E-4）由调用方在派发前写入既有派发日志目录。 (FR-008, FR-011, FR-021)
+- **C-022** (零副作用): 探测 MUST 零副作用——MUST NOT 写工作树、MUST NOT 启动**任何**进程（常驻或一次性）、MUST NOT 绑定或占用端口、MUST NOT 打开任何监听套接字、MUST NOT 作为服务端接受连接、MUST NOT 启动任何协议端点进程、MUST NOT 与目标 CLI 建立任何会话、MUST NOT 改变子代理或宿主状态。上述禁令是 `requirements.md` FR-008「探测零副作用」封闭成员集在探测动作上的义务展开，按指针引用、MUST NOT 读作第二份成员集，也 MUST NOT 内联其成员计数；逐成员判据归 `requirements.md` SC-003。探测动作本身 MUST NOT 写盘；探测记录（`data-model.md` E-4）由调用方在派发前写入既有派发日志目录。 (FR-008, FR-011, FR-021)
 
 - **C-023** (无缓存无 registry): 探测 MUST NOT 引入跨运行的能力缓存、能力 registry、守护进程或端口占用；每次派发前的读数 MUST 来自当次探测。 (FR-011)
 

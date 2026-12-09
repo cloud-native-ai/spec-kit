@@ -64,7 +64,7 @@
 
 - **C-019** (owner 页既有守卫不破): 通道节的正文 MUST NOT 携带 owner 页既有契约测试禁止的字面量集合（该集合由 `tests/contract/test_superagent_definitions.py` 与 `tests/contract/test_superagent_zero_mechanism.py` 拥有，本契约不复述），MUST NOT 复制九项 `role-transition` item-id slug，MUST NOT 引入 `## What a Subagent Is` 标题。框架源与运行时镜像 MUST 逐字节相同（经 `scripts/python/sync-mirrors.py`）。 (FR-026)
 
-- **C-080** (`supported` 读数的可采纳性前提): `supported` 读数 MUST 同时满足载体形态可采纳条件——命中的协议面**不移除、不替换**完成判定路径（完成哨兵字面量 + 「最后非空行」判定 + 退出记录），且其载体形态**不落入** `requirements.md` FR-021 的「零新增机制」封闭成员集。载体形态不可采纳时读数 MUST **降级**并按 `channel-selection.contract.md` C-036 留下具名理由与能力读数指针：探测层按 C-009 表二给出 `unsupported`（具名载体形态理由），或对 `undeclared-carrier` 形态给出 `undetermined` / `envelope-unverifiable`；MUST NOT 把该读数记为或保留为 `supported`。选择规则层若收到「`supported` + 载体形态不可采纳」的组合（夹具矩阵的该格），MUST 按 C-006 落 `stdio` 并点名载体形态理由。MUST NOT 以「探测读数为支持」为由采用不可采纳的载体形态。任何不满足该前提的「支持」来源（既有 owner 声明的能力事实、子代理自述、CLI 名称、执行体类型、模型、工具清单、提示词措辞）MUST NOT 构成协议优先的前提——它不进入 C-006 的选择规则。按本条的上述读法，字面实现不产出 C-006 / C-038 矩阵之外的「通道 `stdio` 且 `capability_reading = supported`」记录。 (FR-032)
+- **C-080** (`supported` 读数的可采纳性前提): `supported` 读数 MUST 同时满足载体形态可采纳条件——命中的协议面**不移除、不替换**完成判定路径（完成哨兵字面量 + 「最后非空行」判定 + 退出记录），且其载体形态**不落入** `requirements.md` FR-021 的「零新增机制」封闭成员集。载体形态不可采纳时读数 MUST **降级**并按 `channel-selection.contract.md` C-036 留下具名理由与能力读数指针：探测层按 C-009 表二给出 `unsupported`（具名载体形态理由），或对 `undeclared-carrier` 形态给出 `undetermined` / `envelope-unverifiable`；MUST NOT 把该读数记为或保留为 `supported`。选择规则层若收到「`supported` + 载体形态不可采纳」的组合（夹具矩阵的该格），MUST 按 C-006 落 `stdio` 并点名载体形态理由。MUST NOT 以「探测读数为支持」为由采用不可采纳的载体形态。任何不满足该前提的「支持」来源（既有 owner 声明的能力事实、子代理自述、CLI 名称、执行体类型、模型、工具清单、提示词措辞）MUST NOT 构成协议优先的前提——它不进入 C-006 的选择规则。按本条的上述读法，字面实现不产出「通道 `stdio` 且 `capability_reading = supported` 且 `channel_reason ≠ declared-stdio-only`」的记录（该形态是 C-006 / C-038 矩阵之外的形态，与 C-006 守卫的判定同一）；矩阵内合法的「通道 `stdio` 且读数 `supported`」形态只有 stdio-only 压制格（`channel_reason = declared-stdio-only`，读数任意、只进入能力读数指针），MUST NOT 被判为矩阵外形态。 (FR-032)
 
 ## 可追溯性
 
@@ -94,7 +94,7 @@
 ## 守卫义务
 
 - C-001 的计数单位是「通道分类成员集的规范性定义正文」：扫描范围按 C-001 声明的框架源树与其镜像子树（`.specify/specs/**` 显式排除），断言定义性正文恰 1 处，其余出现位置均为路径引用。逆样本：在该扫描范围内的任一非 owner 文件种植一份成员枚举 → 红。
-- C-006 的穷尽性以 `channel-selection.contract.md` C-038 的八格夹具矩阵逐格断言（`data-model.md` E-3 不变量 2）；矩阵外的输入组合不存在，逆样本：给出一条 `channel = protocol` 且读数 `undetermined` 的记录 → 红；再给出「`channel = stdio` 且 `capability_reading = supported`」的落盘记录 → 红（C-080 的降级读法使该形态不可由探测产生，矩阵中的「支持但载体形态不可采纳」格只作选择规则层的夹具输入）。
+- C-006 的穷尽性以 `channel-selection.contract.md` C-038 的八格夹具矩阵逐格断言（`data-model.md` E-3 不变量 2）；矩阵外的输入组合不存在，逆样本：给出一条 `channel = protocol` 且读数 `undetermined` 的记录 → 红；再给出「`channel = stdio` 且 `capability_reading = supported` 且 `channel_reason ≠ declared-stdio-only`」的落盘记录 → 红（C-080 的降级读法使该形态不可由探测产生，矩阵中的「支持但载体形态不可采纳」格只作选择规则层的夹具输入）；同时给出「`channel = stdio` 且 `capability_reading = supported` 且 `channel_reason = declared-stdio-only`」的 stdio-only 压制格记录 → MUST NOT 判红（C-006 首格与 C-038 矩阵内合法）。
 - C-013 的零改动以实现入口的基线读数比对：owner 页 § Carrier Evidence 与 § Termination 段落、`scripts/python/role-edge-check.py` 与 `tests/contract/test_role_edge_engine.py` 的字节 diff 为空。
 - C-019 是承接既有守卫的**不破**义务，本契约不复述其字面量集合；实现阶段以既有契约套件相对实现入口失败名基线零新增为判据。
-- C-080 的逆样本：造一个命中协议标记集但载体形态会替换完成判定路径的夹具可执行文件，断言读数不是 `supported` 而是 `unsupported` + 具名载体形态理由（探测层降级成立）；再断言选择规则不因任何声明事实或自述把该读数提升为 `protocol`；并断言该夹具下落的记录不同时满足「通道 `stdio` 且 `capability_reading = supported`」（C-006 / C-038 矩阵外形态的计数为 0）。
+- C-080 的逆样本：造一个命中协议标记集但载体形态会替换完成判定路径的夹具可执行文件，断言读数不是 `supported` 而是 `unsupported` + 具名载体形态理由（探测层降级成立）；再断言选择规则不因任何声明事实或自述把该读数提升为 `protocol`；并断言该夹具下落的记录不满足「通道 `stdio` 且 `capability_reading = supported` 且 `channel_reason ≠ declared-stdio-only`」（矩阵外形态的计数为 0；该夹具的载体形态不可采纳，C-080 的降级使读数在任何派发声明下都不是 `supported`）。

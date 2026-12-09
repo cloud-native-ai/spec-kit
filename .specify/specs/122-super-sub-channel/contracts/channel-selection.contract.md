@@ -14,7 +14,7 @@
 
 - **C-037** (零静默回退): MUST NOT 存在「通道为 `stdio` 且 `channel_reason` 缺失或为空」的派发记录。判据：该形态的记录计数为 0。 (FR-014)
 
-- **C-038** (夹具矩阵穷尽): 通道选择 MUST 在完整**八格**夹具矩阵上逐格可判定——四个读数格（「支持且载体形态可采纳」/「支持但载体形态不可采纳」/「不支持」/「无法判定」）× 派发声明（`auto` / `stdio-only`）；每格选中的通道与记录的**`channel_reason`**（封闭四值，归 `channel-owner.contract.md` C-006）MUST 与该条的封闭表一致且非空。「支持但载体形态不可采纳」格按 `channel-owner.contract.md` C-080 判：通道 = `stdio`、`capability_reason` 点名载体形态理由；该格是选择规则层的夹具输入，落盘记录 MUST NOT 出现「通道 `stdio` 且 `capability_reading = supported`」的形态。 (FR-013, FR-014, FR-032)
+- **C-038** (夹具矩阵穷尽): 通道选择 MUST 在完整**八格**夹具矩阵上逐格可判定——四个读数格（「支持且载体形态可采纳」/「支持但载体形态不可采纳」/「不支持」/「无法判定」）× 派发声明（`auto` / `stdio-only`）；每格选中的通道与记录的**`channel_reason`**（封闭四值，归 `channel-owner.contract.md` C-006）MUST 与该条的封闭表一致且非空。「支持但载体形态不可采纳」维按 `channel_preference` 分两格判定，逐格理由取值按 `requirements.md` SC-004 的逐格理由规则核对（本条按指针引用、MUST NOT 读作第二份理由规则）：`auto` 格按 `channel-owner.contract.md` C-080 判——通道 = `stdio`、`capability_reason` 点名载体形态理由；`stdio-only` 格按 C-006 首格判——通道 = `stdio`、`channel_reason` = `declared-stdio-only`（载体形态读数只进入能力读数指针，不进入理由字段）。该两格是选择规则层的夹具输入，落盘记录 MUST NOT 出现「通道 `stdio` 且 `capability_reading = supported` 且 `channel_reason ≠ declared-stdio-only`」的形态；`channel_reason = declared-stdio-only` 的合法「`stdio` + `supported`」记录 MUST NOT 被判为矩阵外形态。 (FR-013, FR-014, FR-032)
 
 - **C-039** (选择与实际不符的披露): 探测读数为 `supported` 但派发时协议面不可用时，MUST 具名披露该不一致（按既有显式异常行形态），MUST NOT 静默改判为完成或失败，也 MUST NOT 把通道身份静默改写为 `stdio`。 (FR-014, FR-015)
 
@@ -51,7 +51,7 @@
 
 ## 守卫义务
 
-- C-038 的夹具矩阵是八格（4 读数格 × 2 声明）；每格断言选中通道与 `channel_reason` 的对应关系与 `channel-owner.contract.md` C-006 表一致。逆样本：把 `auto` + `undetermined` 格的期望通道改成 `protocol` → 红；把「`auto` + 支持但载体形态不可采纳」格的期望通道改成 `protocol` → 红。
+- C-038 的夹具矩阵是八格（4 读数格 × 2 声明）；每格断言选中通道与 `channel_reason` 的对应关系与 `channel-owner.contract.md` C-006 表一致；「支持但载体形态不可采纳」维的两格按 `requirements.md` SC-004 的逐格理由规则核对（`auto` 格点名载体形态理由、`stdio-only` 格 = `declared-stdio-only`）。逆样本：把 `auto` + `undetermined` 格的期望通道改成 `protocol` → 红；把「`auto` + 支持但载体形态不可采纳」格的期望通道改成 `protocol` → 红。
 - C-037 的计数单位是「派发记录中 `channel = stdio` 且 `channel_reason` 缺失或空」的条数；夹具必须包含一条故意缺失理由的记录，断言检查会红（证明检查不盲）。
 - C-041 的判据是同一夹具在 stdio 通道跑一次结算，得到的结算值与所需正证据类型与变更前逐值一致；本线协议通道不实现，MUST NOT 以夹具替身冒充真实协议通道来满足跨通道比对。
 - C-042 / C-043 的判据是派发载荷的既有注入字面量在场断言，与通道取值无关（两条通道下同一断言）。
