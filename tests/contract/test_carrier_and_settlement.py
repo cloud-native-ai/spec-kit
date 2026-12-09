@@ -79,8 +79,6 @@ ENGINE_REL = "scripts/python/role-edge-check.py"
 ENGINE = REPO_ROOT / ENGINE_REL
 ENGINE_TEST_REL = "tests/contract/test_role_edge_engine.py"
 ENGINE_TEST = REPO_ROOT / ENGINE_TEST_REL
-EXECUTION_CONFIG_REL = "scripts/python/execution-config.py"
-EXECUTION_CONFIG = REPO_ROOT / EXECUTION_CONFIG_REL
 SPEC_DIR_REL = ".specify/specs/122-super-sub-channel"
 PLAN = REPO_ROOT / SPEC_DIR_REL / "plan.md"
 REQUIREMENTS_REL = SPEC_DIR_REL + "/requirements.md"
@@ -112,9 +110,6 @@ FROZEN_CARRIER = {
 FROZEN_ENGINE_SHA256 = "7a65358e4061bb39666402512681bd095e69a9e9fcbd7d1c3bb9e352791e0aa7"
 FROZEN_ENGINE_TEST_SHA256 = (
     "70fc42345cb2642bfb137ca73eaa818dfbe6cd8d31828e2433ef70a2278f79c5"
-)
-FROZEN_EXECUTION_CONFIG_SHA256 = (
-    "f0124afe1d9806b010de2013b6a67b3893d9025b5ab11f4de4121023922c6952"
 )
 
 CHANNEL_FIELDS = (
@@ -507,13 +502,6 @@ def _mirror_source_candidates(rel: str) -> list[str]:
         rest = stripped[len("skills/") :]
         return [f"skills/internal/{rest}", f"skills/external/{rest}", stripped]
     return []
-
-
-def _mirror_of(rel: str) -> str | None:
-    for root in SCAN_ROOTS:
-        if rel.startswith(root + "/"):
-            return ".specify/" + rel
-    return None
 
 
 def _mirror_identical(rel: str) -> bool:

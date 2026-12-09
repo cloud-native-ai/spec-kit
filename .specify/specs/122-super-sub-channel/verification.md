@@ -231,7 +231,7 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-car
 ```
 # test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_carrier_and_settlement.py
 # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
-========================= 7 failed, 7 passed in 6.88s ==========================
+========================= 7 failed, 7 passed in 6.98s ==========================
 # failed-name list written: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-carrier-and-settlement-names.txt (7 entries) passes=1
 ```
 
@@ -241,7 +241,7 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-car
 
 - **Green-run（T029–T032 之后）**：
   - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_carrier_and_settlement.py --names-out .specify/specs/122-super-sub-channel/test-evidence/t033-green.names.txt`
-  - rc = `0`；pytest 摘要（逐字）：`14 passed in 6.86s`；failed-name 列表 0 entries。
+  - rc = `0`；pytest 摘要（逐字）：`14 passed in 6.91s`；failed-name 列表 0 entries。
   - 证据：`.specify/specs/122-super-sub-channel/test-evidence/t033-green.txt`（命令、runner 模式行、完整输出与退出码全量捕获；其后附引擎读数与 SC-008 计数）。
 - **判定引擎动作集 / 退出码 / 违例种类读数（零新增；`python3 scripts/python/role-edge-check.py --help` 与模块常量）**：
   - 动作集（argparse `--action` choices）：`{report, query, settle}` —— 与本特性引入前同一集合，零新增动作。
@@ -261,7 +261,7 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-car
   - 引擎零改动读数：T029 落盘的 `scripts/python/role-edge-check.py` `sha256 = 7a65358e…0aa7`（与改前基线逐字相等）。
 - **唯一入口验证（全绿）**：
   - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh "tests/contract/test_carrier_and_settlement.py::test_disconnect_is_not_cancellation"`
-  - rc = `0`；pytest 摘要（逐字）：`1 passed in 6.26s`；failed-name 列表 0 entries。
+  - rc = `0`；pytest 摘要（逐字）：`1 passed in 6.32s`；failed-name 列表 0 entries。
   - 证据：`.specify/specs/122-super-sub-channel/test-evidence/t063-disconnect.txt`（命令、完整输出与退出码；其后附同一夹具的直接读数）。
 - **直接读数（同一夹具，`tests/fixtures/settlement/builders.py`）**：
   - `dropped-connection: verdict=silent-end detail=pid-gone claim=none evidence_kinds=['lack', 'lack', 'start']` —— 断连未被推断为取消，结算按既有契约从既有证据导出（起点记录 + 主体消失 + 无终止证据）。

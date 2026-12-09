@@ -9,12 +9,27 @@ asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None,
 created: 192/192 workers
 192 workers [14 items]
 
-...FF.FFF.F.F.                                                           [100%]
+...FFF.FF.F.F.                                                           [100%]
 =================================== FAILURES ===================================
+___________________ test_conditional_revision_duty_preserved ___________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_conditional_revision_duty_preserved():
+        """C-014: the conditional revision duty is stated; this feature performs no revision."""
+        channel = _channel_section()
+>       assert channel.strip(), (
+            "artifact missing: the owner page carries no '## Communication Channel (通信通道)' section"
+        )
+E       AssertionError: artifact missing: the owner page carries no '## Communication Channel (通信通道)' section
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f0c5ad63a60>()
+E        +    where <built-in method strip of str object at 0x7f0c5ad63a60> = ''.strip
+
+tests/contract/test_carrier_and_settlement.py:880: AssertionError
 _______________ test_completion_path_identical_on_both_channels ________________
 [gw4] linux -- Python 3.11.11 /usr/bin/python3
 
-tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27420/popen-gw4/test_completion_path_identical0')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27425/popen-gw4/test_completion_path_identical0')
 
     def test_completion_path_identical_on_both_channels(tmp_path):
         """C-041: sentinel literal + last-non-empty-line + exit record stay the same set.
@@ -27,33 +42,33 @@ tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27420/popen-gw4/test_completio
 >       assert "completion sentinel literal" in boundary
 E       AssertionError: assert 'completion sentinel literal' in ''
 
-tests/contract/test_carrier_and_settlement.py:985: AssertionError
-___________________ test_conditional_revision_duty_preserved ___________________
-[gw1] linux -- Python 3.11.11 /usr/bin/python3
+tests/contract/test_carrier_and_settlement.py:973: AssertionError
+__________________ test_zero_second_mechanism_reconciliation ___________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
 
-    def test_conditional_revision_duty_preserved():
-        """C-014: the conditional revision duty is stated; this feature performs no revision."""
+    def test_zero_second_mechanism_reconciliation():
+        """C-015: the reconciliation statement and the literal disambiguation are in place."""
         channel = _channel_section()
 >       assert channel.strip(), (
             "artifact missing: the owner page carries no '## Communication Channel (通信通道)' section"
         )
 E       AssertionError: artifact missing: the owner page carries no '## Communication Channel (通信通道)' section
 E       assert ''
-E        +  where '' = <built-in method strip of str object at 0x7f29abcbea60>()
-E        +    where <built-in method strip of str object at 0x7f29abcbea60> = ''.strip
+E        +  where '' = <built-in method strip of str object at 0x7f3476ff6a60>()
+E        +    where <built-in method strip of str object at 0x7f3476ff6a60> = ''.strip
 
-tests/contract/test_carrier_and_settlement.py:892: AssertionError
+tests/contract/test_carrier_and_settlement.py:899: AssertionError
 ________________________ test_legacy_records_untouched _________________________
 [gw12] linux -- Python 3.11.11 /usr/bin/python3
 
-tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27420/popen-gw12/test_legacy_records_untouched0')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27425/popen-gw12/test_legacy_records_untouched0')
 
     def test_legacy_records_untouched(tmp_path):
         """C-053 and C-068 record/legacy half: independent assertion group."""
 >       base = _baseline_commit()
                ^^^^^^^^^^^^^^^^^^
 
-tests/contract/test_carrier_and_settlement.py:1361: 
+tests/contract/test_carrier_and_settlement.py:1349: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _baseline_commit() -> str:
@@ -68,7 +83,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE (its first-add commit's first parent) cannot be resolved
 E       assert []
 
-tests/contract/test_carrier_and_settlement.py:443: AssertionError
+tests/contract/test_carrier_and_settlement.py:438: AssertionError
 __________________ test_uplink_and_message_classes_identical ___________________
 [gw10] linux -- Python 3.11.11 /usr/bin/python3
 
@@ -86,9 +101,9 @@ __________________ test_uplink_and_message_classes_identical ___________________
 >       change = _change_set()
                  ^^^^^^^^^^^^^
 
-tests/contract/test_carrier_and_settlement.py:1262: 
+tests/contract/test_carrier_and_settlement.py:1250: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-tests/contract/test_carrier_and_settlement.py:455: in _change_set
+tests/contract/test_carrier_and_settlement.py:450: in _change_set
     base = _baseline_commit()
            ^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
@@ -105,26 +120,11 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE (its first-add commit's first parent) cannot be resolved
 E       assert []
 
-tests/contract/test_carrier_and_settlement.py:443: AssertionError
-__________________ test_zero_second_mechanism_reconciliation ___________________
-[gw2] linux -- Python 3.11.11 /usr/bin/python3
-
-    def test_zero_second_mechanism_reconciliation():
-        """C-015: the reconciliation statement and the literal disambiguation are in place."""
-        channel = _channel_section()
->       assert channel.strip(), (
-            "artifact missing: the owner page carries no '## Communication Channel (通信通道)' section"
-        )
-E       AssertionError: artifact missing: the owner page carries no '## Communication Channel (通信通道)' section
-E       assert ''
-E        +  where '' = <built-in method strip of str object at 0x7faf88303a60>()
-E        +    where <built-in method strip of str object at 0x7faf88303a60> = ''.strip
-
-tests/contract/test_carrier_and_settlement.py:911: AssertionError
+tests/contract/test_carrier_and_settlement.py:438: AssertionError
 ______________________ test_existing_runners_still_judge _______________________
 [gw13] linux -- Python 3.11.11 /usr/bin/python3
 
-tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27420/popen-gw13/test_existing_runners_still_ju0')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27425/popen-gw13/test_existing_runners_still_ju0')
 
     def test_existing_runners_still_judge(tmp_path):
         """C-054 and C-068 runner half: independent assertion group."""
@@ -138,7 +138,7 @@ tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27420/popen-gw13/test_existing
 >       base = _baseline_commit()
                ^^^^^^^^^^^^^^^^^^
 
-tests/contract/test_carrier_and_settlement.py:1434: 
+tests/contract/test_carrier_and_settlement.py:1422: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _baseline_commit() -> str:
@@ -153,11 +153,11 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 E       AssertionError: artifact missing: .specify/specs/122-super-sub-channel/requirements.md has not landed in this tree, so BASELINE (its first-add commit's first parent) cannot be resolved
 E       assert []
 
-tests/contract/test_carrier_and_settlement.py:443: AssertionError
+tests/contract/test_carrier_and_settlement.py:438: AssertionError
 ____________________ test_additive_fields_ignored_by_engine ____________________
 [gw8] linux -- Python 3.11.11 /usr/bin/python3
 
-tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27420/popen-gw8/test_additive_fields_ignored_b0')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27425/popen-gw8/test_additive_fields_ignored_b0')
 
     def test_additive_fields_ignored_by_engine(tmp_path):
         """C-049: same attempt ± channel fields → same settlement reading per value."""
@@ -169,21 +169,21 @@ tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-27420/popen-gw8/test_additive_
 E       AssertionError: assert {'capability_...annel_reason'} <= {'attempt_id'...t_ticks', ...}
 E         
 E         Extra items in the left set:
-E         'channel'
-E         'channel_reason'
+E         'capability_reading'
 E         'channel_preference'
+E         'channel_reason'
 E         'capability_reason'
 E         'capability_probe_ref'
-E         'capability_reading'
+E         'channel'
 
-tests/contract/test_carrier_and_settlement.py:1136: AssertionError
+tests/contract/test_carrier_and_settlement.py:1124: AssertionError
 =========================== short test summary info ============================
-FAILED tests/contract/test_carrier_and_settlement.py::test_completion_path_identical_on_both_channels
 FAILED tests/contract/test_carrier_and_settlement.py::test_conditional_revision_duty_preserved
+FAILED tests/contract/test_carrier_and_settlement.py::test_completion_path_identical_on_both_channels
+FAILED tests/contract/test_carrier_and_settlement.py::test_zero_second_mechanism_reconciliation
 FAILED tests/contract/test_carrier_and_settlement.py::test_legacy_records_untouched
 FAILED tests/contract/test_carrier_and_settlement.py::test_uplink_and_message_classes_identical
-FAILED tests/contract/test_carrier_and_settlement.py::test_zero_second_mechanism_reconciliation
 FAILED tests/contract/test_carrier_and_settlement.py::test_existing_runners_still_judge
 FAILED tests/contract/test_carrier_and_settlement.py::test_additive_fields_ignored_by_engine
-========================= 7 failed, 7 passed in 6.88s ==========================
+========================= 7 failed, 7 passed in 6.98s ==========================
 # failed-name list written: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel/.specify/specs/122-super-sub-channel/test-evidence/red-carrier-and-settlement-names.txt (7 entries) passes=1
