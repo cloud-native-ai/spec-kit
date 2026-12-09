@@ -1,0 +1,37 @@
+# tasks 阶段门读数 — 122-super-sub-channel
+# 采集时间: 2026-12-09T05:09:24Z
+# 工作区: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel
+# stage_base: 44d2a2056
+
+## 门 1 — validate-tasks.py（结构校验器，create-tasks Step 5）
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/122-super-sub-channel/tasks.md
+exit_code: 0
+stdout: PASS: .specify/specs/122-super-sub-channel/tasks.md — 0 error(s), 0 warning(s)
+
+## 门 2 — decomposition-check.py --mode tasks（拆分门）
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/122-super-sub-channel/requirements.md --tasks .specify/specs/122-super-sub-channel/tasks.md
+exit_code: 0
+stdout: {"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 31, "task_count": 58, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-09T05:09:24Z"}
+
+## 门 3 — pre-analyze-check.py --stage tasks（跨产物确定性门）
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/122-super-sub-channel --stage tasks --repo .
+exit_code: 0
+stderr: pre-analyze-check: stage=tasks decision=pass errors=0 advisories=62 waived=0
+decision: pass
+summary: {"errors": 0, "advisories": 62, "waived": 0, "fr": 31, "sc": 13, "tasks": 58, "clauses": 79, "files": 14}
+advisory_breakdown: {('external-clause', 'advisory'): 1, ('missing-path', 'advisory'): 61}
+external-clause: tasks.md:39 references contract clause GATE-10 from an external namespace
+
+## 生成期环境探测（§ Environment Prerequisites 的唯一落点）
+$ bash scripts/bash/run-tests.sh --collect-only -q
+exit_code: 0（runner 自行报 error 并以 0 退出）
+stdout: error: no interpreter with pytest found (tried SPECKIT_PYTHON, .venv/bin/python, python3, python)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_role_edge_engine.py --collect-only -q
+exit_code: 0
+stdout_tail: 25 tests collected in 0.03s
+$ command -v qodercli && qodercli --version
+stdout: /home/agent/.local/bin/qodercli / 1.1.108
+
+## 条款形态读数（clause_extract.py 实跑）
+$ python3 -c "import sys;sys.path.insert(0,\"scripts/python\");import clause_extract as ce,os;..."
+readings: capability-probe 15 / carrier-and-settlement 10 / channel-owner 19 / channel-selection 10 / engineering-discipline 16 / research 9 — TOTAL 79；六文件 form_of() 全部 md-bold-closed
