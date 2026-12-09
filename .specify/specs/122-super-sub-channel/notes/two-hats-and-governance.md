@@ -44,3 +44,54 @@ $ diff -q shared/definitions/subagent-definitions.md .specify/shared/definitions
 
 - GATE-2 / DoD-6 / SC-010：`notes/baseline-mirror-check.txt`（基线 ∅）↔ 本文件（检查 ∅）= 零新增漂移；plan.md § Mirror Obligations 所列两对逐对 `diff -q` exit 0。
 - 后续 T042 将在本文件追加目录治理与命名读数（本文件是两顶帽子读数的单一落点）。
+# US2 探测面镜像同步读数（T017）
+
+**Date (UTC)**: 2026-12-09
+**Run id**: r20261209T035636Z-122a / implement / pkg2
+**Task**: T017（US2；镜像同步 pair scripts strict + pair skills/internal；C-062 / SC-010 / GATE-2）
+
+## 两顶帽子声明
+
+- **帽 1（框架源，可分发）**：`scripts/python/channel-probe.py`（T014 新建）；`skills/internal/run-agent/SKILL.md`（T016 派发前探测段）；`skills/internal/run-agent/references/dispatch-preflight.md`（T015 独立附加段）。
+- **帽 2（运行时副本）**：`.specify/scripts/python/channel-probe.py`、`.specify/skills/internal/run-agent/SKILL.md`、`.specify/skills/internal/run-agent/references/dispatch-preflight.md` 由既有同步命令从已提交的框架源逐字节生成；**未手改任何镜像**。
+
+## 同步命令与真实输出
+
+```
+$ python3 scripts/python/sync-mirrors.py --write --only scripts --only skills/internal
+scope --only: scripts, skills/internal
+DIFF .specify/skills/internal/run-agent/SKILL.md
+DIFF .specify/skills/internal/run-agent/references/dispatch-preflight.md
+sync  skills/internal/ -> .specify/skills/internal/ (2 files)
+MISS  .specify/scripts/python/channel-probe.py
+sync  scripts/ -> .specify/scripts/ (1 files)
+```
+
+## 镜像检查（相对 T002 基线，判据：无**新增**漂移）
+
+```
+$ python3 scripts/python/sync-mirrors.py --check
+rc = 0
+...
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+```
+
+- **T002 基线失败对集合 = ∅**（`notes/baseline-mirror-check.txt`）。
+- 本次 `--check` 失败对集合 = ∅ → **零 NEW drift**（GATE-2 / C-062 / SC-010 判据满足）。
+
+## 三对逐对 `diff -q`（GATE-2 逐对佐证）
+
+```
+$ diff -q scripts/python/channel-probe.py .specify/scripts/python/channel-probe.py
+(no output) ; exit 0
+$ diff -q skills/internal/run-agent/SKILL.md .specify/skills/internal/run-agent/SKILL.md
+(no output) ; exit 0
+$ diff -q skills/internal/run-agent/references/dispatch-preflight.md .specify/skills/internal/run-agent/references/dispatch-preflight.md
+(no output) ; exit 0
+```
+
+## 消费行
+
+- GATE-2 / DoD-6 / SC-010：`notes/baseline-mirror-check.txt`（基线 ∅）↔ 本节读数（检查 ∅）= 零新增漂移；三对逐对 `diff -q` exit 0。

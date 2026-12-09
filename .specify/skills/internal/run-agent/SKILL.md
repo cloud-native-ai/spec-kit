@@ -96,6 +96,18 @@ MUST NOT merge or normalize configuration itself:
   inline defaults — the engine's message is the report.
 - Keep the returned `snapshot` path and `config_id` for the post-dispatch record.
 
+**Pre-dispatch capability probe (owner by pointer)**: before the dispatch steps below, the
+parent runs the read-only probe `python3 .specify/scripts/python/channel-probe.py --cli <cli>`
+against the CLI the configuration resolution selected and, as the **caller**, writes the probe
+record as one per-entry file `<label>.channel-probe.json` in the existing dispatch log directory
+(the same directory as the attempt record); the attempt record carries exactly one
+`capability_probe_ref` pointer to it. An `unsupported` or `undetermined` reading is the input to
+channel selection by the owner page's rule — it does not stop the dispatch and is never a
+fallback-after-failure. The marker sets, the carrier-shape table and the reading domain are
+owned by `.specify/shared/definitions/superagent-definitions.md`
+§ Communication Channel (通信通道); the probe's closed ladder is owned by
+`contracts/capability-probe.contract.md` C-024 — both reached by pointer, never copied here.
+
 1. **Resolve the target agent** — per the Input Contract above.
 2. **Present & dispatch** — present the agent's `name`, `description`, and the task, then
    dispatch directly. The presentation is **disclosure, not a blocking gate**（用户可随时叫停）.

@@ -26,3 +26,12 @@
 ## 参数占位约定
 
 `<alias>`（登录别名或 IP）/ `<run-user>`（运行身份，uid≠0）/ `<project-dir>`（目标项目目录）/ `<cli>`（子代理 CLI：qodercli/claude）——与 `.specify/shared/workflow/external-dispatch-recipes.md` 的占位约定一致。
+
+## 派发前能力探测（附加段，独立判定）
+
+> 本段是上述五族前置检查**之外**的独立附加判定，不是五族前置检查表的第五族或表内成员项。既有五族前置检查表与既有派发前自检的判定**零改动**；本段不改变任一族的既有失败处置。
+
+- **时机**：父方 MUST 在**派发之前**运行只读探测 `python3 .specify/scripts/python/channel-probe.py --cli <cli>`；探测 MUST NOT 发生在派发之后，也 MUST NOT 以「先失败再回退」替代。
+- **判据来源（按指针）**：协议标记集与载体形态判定表归 `shared/definitions/superagent-definitions.md` § Communication Channel (通信通道)；探测阶梯与失败读法归探测契约 `contracts/capability-probe.contract.md` C-024（其路径由 owner 页通道节的派发前宿主面指针抵达）。本段不复述任何标记集、形态表或读数域。
+- **结论去向**：探测读数 `unsupported` / `undetermined` 是**通道选择的输入**——按 owner 页通道节的选择规则落 `stdio` 通道并具名回退，**不停线派发**；探测入口不可用按无法判定的缺失读法记「无法判定」并同样保守回退。
+- **记录面**：探测结论以**每项 ≤3 行摘要**写入调用方状态脊 / 派发凭证的前置检查段；完整探测记录由调用方写成既有派发日志目录下的逐件文件 `<label>.channel-probe.json`。两者是同一读数的两种粒度，MUST NOT 被读作两个记录面。
