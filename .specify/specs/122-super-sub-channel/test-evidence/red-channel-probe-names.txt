@@ -1,0 +1,17 @@
+tests/contract/test_channel_probe.py::test_capability_matrix_untouched
+tests/contract/test_channel_probe.py::test_declared_fact_is_not_a_reading
+tests/contract/test_channel_probe.py::test_declared_fact_mismatch_is_named
+tests/contract/test_channel_probe.py::test_five_family_table_unchanged
+tests/contract/test_channel_probe.py::test_ladder_closed_and_named
+tests/contract/test_channel_probe.py::test_marker_sets_are_conjunctive
+tests/contract/test_channel_probe.py::test_no_cache_no_registry
+tests/contract/test_channel_probe.py::test_output_shape_and_exit_codes
+tests/contract/test_channel_probe.py::test_probe_host_surface
+tests/contract/test_channel_probe.py::test_probe_runs_before_dispatch
+tests/contract/test_channel_probe.py::test_protocol_descriptor_and_shape_tables
+tests/contract/test_channel_probe.py::test_scan_is_static_read_only
+tests/contract/test_channel_probe.py::test_script_interface_contract
+tests/contract/test_channel_probe.py::test_supported_requires_admissible_carrier
+tests/contract/test_channel_probe.py::test_three_runs_byte_identical
+tests/contract/test_channel_probe.py::test_timeout_and_unreadable_are_distinct
+tests/contract/test_channel_probe.py::test_zero_side_effect_and_no_process
