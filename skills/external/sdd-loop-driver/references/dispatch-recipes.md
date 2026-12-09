@@ -8,6 +8,15 @@
 
 > 五族前置检查表与失败处置链已上收至 `skills/internal/run-agent/references/dispatch-preflight.md`（2026-10-16 上收，本表唯一权威落点在彼处）——检查先于 U1 派发；结论（逐项 ok / fail / uncertain）以**每项 ≤3 行摘要**写入该线状态脊的前置检查段。⑤ fail（`.specify/` 缺失/退化）handoff sdd-project-setup（缺失=install、退化=refresh）的软协同语义随表迁移；①②③ fail 停线上送、④ uncertain 列待补清单的处置链同见该文件。
 
+## 派发前能力探测与通道记录（U0.5 之后、U1 之前；按指针）
+
+父方在 U1 派发之前完成一次只读能力探测，并把通道选择落到既有记录上。判据与取值域一律按指针抵达，本段不复述：
+
+- **探测（只读、零副作用）**：`python3 <project-dir>/.specify/scripts/python/channel-probe.py --cli "<cli>"`。输入、判定与失败读法的 owner 是 `shared/definitions/superagent-definitions.md` § Communication Channel (通信通道)；可执行形态与关闭阶梯归探测契约 `contracts/capability-probe.contract.md`（经 owner 页通道节的派发前宿主面指针抵达）。探测先于派发，MUST NOT 以「先失败再回退」替代（该契约 C-020）。
+- **通道选择**：按 owner 页通道节的两步判定规则取得通道身份与 `channel_reason`；`channel_preference`（封闭二值，缺省 `auto`）由发起派发的父方设定。判定规则与理由取值域不在本文件复制。
+- **记录配方（fork 承载）**：探测记录写成既有派发日志目录下的逐件文件 `<label>.channel-probe.json`（一文一件，不新建日志根）；通道选择的附加字段经两个 runner 头部声明的环境接口传入——`scripts/stage-runner.sh` 把它们合并进既有阶段旁路 `prompt-<line>-<stage>.md.meta.json`（原子写、既有键保留），`skills/internal/create-team/scripts/dispatch.sh` 把它们追加进既有 `<label>.attempt` 记录。字段集合与语义归 owner 页通道节与承载特性的设计记录（`data-model.md` E-3）；环境变量名的唯一声明点是两个脚本的头部。
+- **回退与重试**：`unsupported` / `undetermined` 读数是通道选择的输入——按判定规则落 `stdio` 并具名记录，回退是具名降级而不是失败、不停线派发；重试以新 label 为新尝试，旧尝试的 attempt / sidecar 记录与探测记录保留，旧尝试的通道读数 MUST NOT 被当作当前结果。
+
 ## Recipe 0 — 断点探测（Breakpoint Probe）
 
 派发前探测目标项目当前所处 SDD 阶段，未声明阶段时**必须探测、禁止猜测**。命令形态（三信号：分支名 / 近期提交 / specs 目录）见 `.specify/shared/workflow/external-dispatch-recipes.md` § Recipe 1——本配方坍缩为引用。

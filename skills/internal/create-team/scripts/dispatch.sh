@@ -32,6 +32,19 @@
 #   DISPATCH_CLI_FLAGS  non-interactive CLI flags (default: "-p --output-format stream-json
 #                       --dangerously-skip-permissions" — valid for qodercli and claude)
 #
+# Channel selection (additive fields; the selection rule itself is owned by
+# shared/definitions/superagent-definitions.md § Communication Channel and is
+# never derived here — the dispatching parent decides and passes the values):
+#   DISPATCH_CHANNEL               channel identity (protocol / stdio)
+#   DISPATCH_CHANNEL_REASON        the selected channel_reason
+#   DISPATCH_CHANNEL_PREFERENCE    channel_preference (auto / stdio-only; default auto)
+#   DISPATCH_CAPABILITY_READING    the probe reading the selection consumed
+#   DISPATCH_CAPABILITY_REASON     the probe reason
+#   DISPATCH_CAPABILITY_PROBE_REF  pointer to <label>.channel-probe.json
+#   When DISPATCH_CHANNEL is set, these six values are added to the existing
+#   <label>.attempt record; when it is unset the record shape is unchanged
+#   (legacy callers keep the pre-change format).
+#
 # Exit code: the agent CLI's exit code (via PIPESTATUS), also recorded in .status.
 #
 # Emitted by `scripts/python/sync-mirrors.py`; the authority for this block is
@@ -178,6 +191,17 @@ payload = {
 }
 if ticks.strip():
     payload["pid_start_ticks"] = int(ticks)
+# Channel selection: additive fields only. The three required fields above keep
+# their set, order and values; the selection rule is owned elsewhere and is not
+# re-derived here.
+channel = os.environ.get("DISPATCH_CHANNEL", "")
+if channel:
+    payload["channel"] = channel
+    payload["channel_reason"] = os.environ.get("DISPATCH_CHANNEL_REASON", "")
+    payload["channel_preference"] = os.environ.get("DISPATCH_CHANNEL_PREFERENCE", "auto")
+    payload["capability_reading"] = os.environ.get("DISPATCH_CAPABILITY_READING", "")
+    payload["capability_reason"] = os.environ.get("DISPATCH_CAPABILITY_REASON", "")
+    payload["capability_probe_ref"] = os.environ.get("DISPATCH_CAPABILITY_PROBE_REF", "")
 with open(path + ".tmp", "w", encoding="utf-8") as handle:
     json.dump(payload, handle, ensure_ascii=False)
     handle.write("\n")

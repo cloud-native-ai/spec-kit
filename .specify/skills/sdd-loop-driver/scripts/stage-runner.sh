@@ -15,6 +15,20 @@
 # Exit code equals the CLI exit code. Python 3 (stdlib only) is required for
 # the derivation step.
 #
+# Channel selection (additive fields; the selection rule itself is owned by
+# shared/definitions/superagent-definitions.md § Communication Channel and is
+# never derived here — the dispatching parent decides and passes the values):
+#   DISPATCH_CHANNEL               channel identity (protocol / stdio)
+#   DISPATCH_CHANNEL_REASON        the selected channel_reason
+#   DISPATCH_CHANNEL_PREFERENCE    channel_preference (auto / stdio-only; default auto)
+#   DISPATCH_CAPABILITY_READING    the probe reading the selection consumed
+#   DISPATCH_CAPABILITY_REASON     the probe reason
+#   DISPATCH_CAPABILITY_PROBE_REF  pointer to <label>.channel-probe.json
+#   When DISPATCH_CHANNEL is set, the six values merge into the existing stage
+#   sidecar prompt-<line>-<stage>.md.meta.json (atomic write; existing keys
+#   preserved). When it is unset nothing is written and every existing record
+#   keeps its pre-change shape.
+#
 # Emitted by `scripts/python/sync-mirrors.py`; the authority for this block is
 # `contracts/mirror-projection.contract.md` C-34 / C-36. It depends on nothing
 # that exists only in the source tree: it re-derives its own version line (C-36).
@@ -217,6 +231,44 @@ runnerlog="$STATE_DIR/runner-log-$LINE-$STAGE.log"
 
 : > "$runnerlog"
 : > "$live"
+
+# Channel selection merges into the existing stage sidecar. The record is
+# additive evidence: existing keys (role_edge / started_at / …) are preserved,
+# the write is atomic, and a missing/unreadable sidecar is named on the runner
+# log instead of being fabricated or overwritten.
+_channel_sidecar_merge() {
+  [ -n "${DISPATCH_CHANNEL:-}" ] || return 0
+  python3 - "$STATE_DIR/prompt-$LINE-$STAGE.md.meta.json" <<'PY' 2>> "$runnerlog"
+import json
+import os
+import sys
+
+path = sys.argv[1]
+if not os.path.isfile(path):
+    print("channel-record-target-missing " + path, file=sys.stderr)
+    raise SystemExit(0)
+try:
+    with open(path, encoding="utf-8") as handle:
+        payload = json.load(handle)
+except (OSError, ValueError):
+    payload = None
+if not isinstance(payload, dict):
+    print("channel-record-target-unreadable " + path, file=sys.stderr)
+    raise SystemExit(0)
+payload["channel"] = os.environ.get("DISPATCH_CHANNEL", "")
+payload["channel_reason"] = os.environ.get("DISPATCH_CHANNEL_REASON", "")
+payload["channel_preference"] = os.environ.get("DISPATCH_CHANNEL_PREFERENCE", "auto")
+payload["capability_reading"] = os.environ.get("DISPATCH_CAPABILITY_READING", "")
+payload["capability_reason"] = os.environ.get("DISPATCH_CAPABILITY_REASON", "")
+payload["capability_probe_ref"] = os.environ.get("DISPATCH_CAPABILITY_PROBE_REF", "")
+with open(path + ".tmp", "w", encoding="utf-8") as handle:
+    json.dump(payload, handle, ensure_ascii=False)
+    handle.write("\n")
+os.replace(path + ".tmp", path)
+PY
+}
+
+_channel_sidecar_merge
 
 now_epoch() { date +%s; }
 
