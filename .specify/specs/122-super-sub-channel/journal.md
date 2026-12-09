@@ -1,0 +1,32 @@
+# SDD Journal — 122-super-sub-channel
+
+- line_id: 122-super-sub-channel
+- run_id: r20261209T035636Z-122a
+- spec: 122-super-sub-channel
+- observer_instance: sdd-observer-122-super-sub-channel
+- created_at: 2026-12-09T04:23:04Z
+
+| seq | observed_at | event_at | stage | event | command | artifact | exit | evidence |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-09T04:23:04Z | - | - | line-start | - | - | - | persistent:spine:/storage/project/cloud-native-ai/spec-kit/.specify/state/122-super-sub-channel.md |
+| 2 | 2026-12-09T04:23:04Z | 2026-12-09T04:03:00Z | - | observer-start | - | - | - | persistent:spine:/storage/project/cloud-native-ai/spec-kit/.specify/state/122-super-sub-channel.md#Observer Record — 2026-12-09T04:03:00Z |
+| 3 | 2026-12-09T04:23:04Z | 2026-12-09T04:04:18Z | requirements | stage-start | - | - | - | runtime:pid:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/pid-122-super-sub-channel-requirements |
+| 4 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:38Z | requirements | stage-end | - | - | 0 | runtime:status:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/status-122-super-sub-channel-requirements |
+| 5 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:38Z | requirements | stage-verdict | - | - | 0 | runtime:status:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/status-122-super-sub-channel-requirements; runtime:log:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/log-122-super-sub-channel-requirements.log |
+| 6 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:38Z | requirements | anomaly | - | - | 0 | runtime:log:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/log-122-super-sub-channel-requirements.log; runtime:status:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/status-122-super-sub-channel-requirements |
+| 7 | 2026-12-09T04:23:04Z | - | requirements | dispatch | - | - | - | runtime:meta:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/prompt-122-super-sub-channel-requirements.md.meta.json |
+| 8 | 2026-12-09T04:23:04Z | 2026-12-09T04:21:07Z | clarify | stage-start | - | - | - | runtime:pid:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/pid-122-super-sub-channel-clarify |
+| 9 | 2026-12-09T04:23:04Z | - | clarify | dispatch | - | - | - | runtime:meta:/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/122-super-sub-channel/prompt-122-super-sub-channel-clarify.md.meta.json |
+| 10 | 2026-12-09T04:23:04Z | - | requirements | checkpoint | - | .specify/specs/122-super-sub-channel/checkpoints/01-requirements.md | - | persistent:checkpoint:.specify/specs/122-super-sub-channel/checkpoints/01-requirements.md |
+| 11 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:09Z | - | commit | - | - | - | persistent:commit:d0a5cc745f59b08c00bdc6677118f46883e2ba8d |
+| 12 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:09Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/checklists/requirements.md | - | persistent:commit:d0a5cc745f59b08c00bdc6677118f46883e2ba8d |
+| 13 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:09Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/requirements.md | - | persistent:commit:d0a5cc745f59b08c00bdc6677118f46883e2ba8d |
+| 14 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:09Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/flow-class-lookup.txt | - | persistent:commit:d0a5cc745f59b08c00bdc6677118f46883e2ba8d |
+| 15 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:09Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/requirements-validator.txt | - | persistent:commit:d0a5cc745f59b08c00bdc6677118f46883e2ba8d |
+| 16 | 2026-12-09T04:23:04Z | 2026-12-09T04:13:09Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/requirements.jsonl | - | persistent:commit:d0a5cc745f59b08c00bdc6677118f46883e2ba8d |
+| 17 | 2026-12-09T04:23:04Z | 2026-12-09T04:19:13Z | - | commit | - | - | - | persistent:commit:069c191e57c8617bdd7ed5d32afb2848ce39d599 |
+| 18 | 2026-12-09T04:23:04Z | 2026-12-09T04:19:13Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/requirements.md | - | persistent:commit:069c191e57c8617bdd7ed5d32afb2848ce39d599 |
+| 19 | 2026-12-09T04:23:04Z | 2026-12-09T04:19:13Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/requirements-repair1-gates.txt | - | persistent:commit:069c191e57c8617bdd7ed5d32afb2848ce39d599 |
+| 20 | 2026-12-09T04:23:04Z | 2026-12-09T04:20:23Z | - | commit | - | - | - | persistent:commit:d19b3b5a04a258ee708011b88a011f0787844261 |
+| 21 | 2026-12-09T04:23:04Z | 2026-12-09T04:20:23Z | - | artifact-write | - | .specify/specs/122-super-sub-channel/test-evidence/workspace-requirements.json | - | persistent:commit:d19b3b5a04a258ee708011b88a011f0787844261 |
+| 22 | 2026-12-09T04:23:22Z | - | - | observer-settle | - | - | - | persistent:spine:/storage/project/cloud-native-ai/spec-kit/.specify/state/122-super-sub-channel.md#Observer Record — 2026-12-09T04:03:00Z |
