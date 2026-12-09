@@ -3,9 +3,9 @@
 **Feature ID**: 122
 **Name**: Super↔Sub Communication Channel（协议优先 + stdio 回退）
 **Description**: 在 023 / 060 / 061 / 095 / 104 之上强化 super agent ↔ subagent 的通信通道：定义通道概念与封闭分类（协议通道 / stdio 通道）并给出唯一 owner，规定派发前的确定性零副作用能力探测，落实「支持协议则优先协议、不支持则回退 stdout/stderr」的判定链与具名回退记录，并要求两条通道下完成判定、结算语义、载体证据、上行五要素与四类消息保持同一语义；零新增机制（不引入常驻服务、守护进程、调度器、第二 registry、第二状态面或集成队列），新载体只以修订 `shared/definitions/superagent-definitions.md` 的方式落地。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-09
-**Last Updated**: 2026-12-09（clarify：Mode A 保留新建 Feature 122 + 5 条自行裁决；状态保持 `Draft`）
+**Last Updated**: 2026-12-09（plan：设计产物集落盘；状态 `Draft → Planned`）
 
 ## Overview
 
@@ -28,7 +28,28 @@ No review yet — this feature is at the clarify stage. **Binding resolved (2026
 
 ## Planned Delivery
 
-*Not yet available — the plan stage has not run; this section is filled once `plan.md` exists.*
+Plan stage landed 2026-12-09. Design artifact set under `.specify/specs/122-super-sub-channel/`: `plan.md`、`research.md`（A2A / ACP 协议事实、可表示性与缺口、宿主 CLI 协议面、本机实测）、`data-model.md`（E-1…E-4）、`quickstart.md`（四个场景）、`contracts/`（六份，79 条款）、`feature-ref.md`（九个共享交付根 + 镜像映射 + 五项跨特性边界）。
+
+Planned delivery surface（框架源，唯一新建文件是探测脚本）:
+
+| 路径 | 动作 | 归属 |
+|------|------|------|
+| `shared/definitions/superagent-definitions.md` | modify | 通道概念 / 封闭分类 / 选择规则 / 读数与理由域 / 协议面描述符集与载体形态表的唯一 owner（就地扩展，不新建平行页） |
+| `shared/definitions/subagent-definitions.md` | modify | 恰一条指向通道节的指针行 |
+| `scripts/python/channel-probe.py` | create | 派发前能力探测的可执行形态（只读；零进程、零端口、零写入） |
+| `skills/internal/run-agent/SKILL.md` | modify | 派发面通道选择与探测调用（按指针） |
+| `skills/internal/run-agent/references/dispatch-preflight.md` | modify | 探测的派发前宿主面（附加段；既有五族表零改动） |
+| `skills/internal/create-team/scripts/dispatch.sh` | modify | 通道附加字段写入既有 attempt 记录 |
+| `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | modify | 通道附加字段写入既有 sidecar / attempt 记录 |
+| `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | modify | 探测与通道记录的命令配方（按指针） |
+| `docs/reference/agents/design.md` | modify | 通道维度的用户面说明（按指针） |
+
+Plan-stage rulings carried into implementation:
+
+1. **协议通道在本特性中没有实现**：实测显示 `qodercli` 1.1.108 确实暴露 ACP v1 服务端面（隐藏标志 `--acp`），但 ACP v1 的唯一规范传输是 stdio 且 agent stdout 被协议独占，采用它会替换完成判定路径；A2A 需 HTTP(S) 与 well-known URI。两者都不落在唯一可采纳载体形态上。协议承载留待后续特性，届时履行 FR-005 / FR-007 的 owner 页修订义务。
+2. **探测用可执行文件的确定性静态标记扫描**：`--acp` 不出现在 `--help` 中，声明面读取会把它误判为「未声明协议面」。
+3. **不引入新回传载体**：§ Carrier Evidence 与 § Termination 零改动，`scripts/python/role-edge-check.py` 与其契约测试零改动。
+4. **不新增 instructions 常驻节、不新建 docs 页面、不改 061 的能力矩阵**。
 
 ## Implementation Notes
 
@@ -61,3 +82,4 @@ No review yet — this feature is at the clarify stage. **Binding resolved (2026
 |------|-------|--------|------|
 | 2026-12-09 | requirements | Draft | 31 FR / 13 SC / 8 assumptions / 7 research questions; validator ok 0 error / 0 warning (44 definition rows); flow-class lookup `execution` / `-` / `source=declaration`; E3 `not-run-docs-only`; Feature 122 row + this detail file registered per the dispatch brief; binding to be re-adjudicated at clarify |
 | 2026-12-09 | clarify | Draft | Mode A：保留新建 Feature 122（候选 095 / 019 / 060 / 061 / 023-agent-framework-redesign / 104-agents-run 扫描读数与理由见 requirements § Related Feature）；5 条自行裁决写回 requirements（owner 页就地扩展 / 通道只管辖结构化回传载体 / 「支持」只来自探测 / 新增脚本与一次性进程边界 / 术语规范形）；零 FR·SC 增删改（31 / 13）；validate-requirements ok 0 error / 0 warning（343 行 / 44 definition rows，doc-order pass）；pre-analyze `--stage requirements` decision=pass errors=0 advisories=0；Clarifications append-only 7 → 12 行；E3 `not-run-docs-only`；clarify 无状态迁移权，状态保持 `Draft`；待办：095 / 019 详情文件的反向交叉引用（越出本线写域） |
+| 2026-12-09 | plan | Planned | 设计产物集落盘（plan.md / research.md / data-model.md / quickstart.md / contracts×6 / feature-ref.md）；契约 79 条款（`clause_extract.form_of` 全部 `md-bold-closed`）；门读数：pre-analyze `--stage plan` `decision=pass errors=0 advisories=18`（18 条全为 `missing-path`，指向尚未创建的测试与镜像副本）、`validate-decision-tensions` `status=ok` 4 records 0 error、overlap-check `decision=overlap`（64 条，全部落在九个真实交付根上；对手方均为已收束或历史特性）；状态 `Draft → Planned`（`Implemented` 归 `/speckit.implement`）；E3 `not-run-docs-only`；本阶段不写实现代码、不落 `tasks.md`、不 push |

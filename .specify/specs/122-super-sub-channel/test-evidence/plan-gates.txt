@@ -1,0 +1,51 @@
+# plan 阶段门读数 — 122-super-sub-channel
+# 采集时间: 2026-12-09T04:52:09Z
+# 工作区: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/122-super-sub-channel
+
+## 门 1 — pre-analyze-check.py --stage plan
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/122-super-sub-channel --stage plan --repo .
+exit_code: 0
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=18 waived=0
+summary: {"errors": 0, "advisories": 18, "waived": 0, "fr": 31, "sc": 13, "tasks": 0, "clauses": 79, "files": 13}
+decision: pass
+advisory_breakdown: {('missing-path', 'advisory'): 18}
+
+## 门 2 — overlap-check.py
+$ python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/122-super-sub-channel --repo .
+exit_code: 1
+overlap-check: current=122-super-sub-channel checked=104 overlaps=64 decision=overlap
+decision: overlap
+current_paths: ['docs/reference/agents/design.md', 'scripts/python/channel-probe.py', 'shared/definitions/subagent-definitions.md', 'shared/definitions/superagent-definitions.md', 'skills/external/sdd-loop-driver/references/dispatch-recipes.md', 'skills/external/sdd-loop-driver/scripts/stage-runner.sh', 'skills/internal/create-team/scripts/dispatch.sh', 'skills/internal/run-agent/SKILL.md', 'skills/internal/run-agent/references/dispatch-preflight.md']
+overlaps_by_relation_and_path:
+  nested-path | docs/reference/agents/design.md -> 056-probe-handler-system, 085-sdd-temporary-goal-team, 089-script-interface-contract
+  nested-path | scripts/python/channel-probe.py -> 027-feedback-mechanism, 033-docs-command, 056-probe-handler-system, 067-loop-efficiency-hardening, 088-speckit-visualization, 089-script-interface-contract, 093-concurrency-by-default
+  nested-path | shared/definitions/subagent-definitions.md -> 089-script-interface-contract
+  nested-path | shared/definitions/superagent-definitions.md -> 089-script-interface-contract
+  nested-path | skills/external/sdd-loop-driver/references/dispatch-recipes.md -> 067-loop-efficiency-hardening, 117-plan-fact-impact
+  nested-path | skills/external/sdd-loop-driver/scripts/stage-runner.sh -> 067-loop-efficiency-hardening, 117-plan-fact-impact
+  nested-path | skills/internal/create-team/scripts/dispatch.sh -> 038-goal-target, 085-sdd-temporary-goal-team, 088-speckit-visualization, 117-plan-fact-impact
+  nested-path | skills/internal/run-agent/SKILL.md -> 117-plan-fact-impact
+  nested-path | skills/internal/run-agent/references/dispatch-preflight.md -> 117-plan-fact-impact
+  same-path | docs/reference/agents/design.md -> 025-agent-skill-enablement, 104-agents-run
+  same-path | shared/definitions/subagent-definitions.md -> 039-session-export, 052-fast-fail-principle, 061-subagent-cli-config, 085-sdd-temporary-goal-team, 088-speckit-visualization, 093-concurrency-by-default, 095-superagent-role, 099-speckit-seal, 105-runtime-store-layout, 106-background-silent-failure
+  same-path | shared/definitions/superagent-definitions.md -> 095-superagent-role, 106-background-silent-failure, 107-decision-governance
+  same-path | skills/external/sdd-loop-driver/references/dispatch-recipes.md -> 058-sdd-loop-driver, 060-decompose-subagent-dispatch, 064-subagent-concurrency, 065-loop-interruption-recovery, 075-sdd-loop-efficiency, 091-auto-git-closeout, 093-concurrency-by-default, 107-decision-governance, 114-driver-stability-hardening, 119-driver-gate-batch
+  same-path | skills/external/sdd-loop-driver/scripts/stage-runner.sh -> 075-sdd-loop-efficiency, 114-driver-stability-hardening
+  same-path | skills/internal/create-team/scripts/dispatch.sh -> 106-background-silent-failure
+  same-path | skills/internal/run-agent/SKILL.md -> 059-exec-quant-recording, 060-decompose-subagent-dispatch, 061-subagent-cli-config, 062-humanize-command, 063-review-p1-governance, 091-auto-git-closeout, 093-concurrency-by-default, 095-superagent-role, 104-agents-run, 106-background-silent-failure, 107-decision-governance, 121-stateful-skills
+  same-path | skills/internal/run-agent/references/dispatch-preflight.md -> 060-decompose-subagent-dispatch, 061-subagent-cli-config
+
+## 附加门 — validate-decision-tensions.py（plan.md § Decision Tensions 的结构校验）
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/122-super-sub-channel
+exit_code: 0
+spec: .specify/specs/122-super-sub-channel
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 367 lines, 4 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
