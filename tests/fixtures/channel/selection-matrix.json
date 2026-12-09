@@ -1,0 +1,110 @@
+{
+  "fixture_set": "channel-selection-matrix",
+  "matrix_version": 1,
+  "owner": "contracts/channel-selection.contract.md#C-038",
+  "per_cell_reason_rules": "requirements.md#SC-004 (read-only reference; this file registers expectations, not a second rule)",
+  "channel_reason_domain": [
+    "declared-stdio-only",
+    "capability-supported",
+    "capability-unsupported",
+    "capability-undetermined-conservative"
+  ],
+  "inadmissible_dimension_fixture": "executables/channel-fixture-inadmissible-carrier",
+  "notes": [
+    "Four reading buckets x two channel_preference values = the closed eight cells; each cell records the selected channel and channel_reason.",
+    "The 'supported but carrier shape inadmissible' bucket is a SELECTION-LAYER fixture input: the probe layer degrades such a shape per C-080, so a real record never carries reading=supported with channel=stdio unless channel_reason=declared-stdio-only.",
+    "stdio-only cells: the dispatch-declaration gate runs first and suppresses ANY reading; the reading only enters the capability-reading pointer, never the reason field, and never overrides step 1."
+  ],
+  "cells": [
+    {
+      "id": "auto-supported-admissible",
+      "channel_preference": "auto",
+      "reading_bucket": "supported-admissible",
+      "capability_reading": "supported",
+      "carrier_shape": "local-socket-protocol",
+      "capability_reason": "admissible-carrier-declared",
+      "expected_channel": "protocol",
+      "expected_channel_reason": "capability-supported",
+      "expectation_basis": "channel-owner.contract.md C-006 row 2 (FR-003 step 2)"
+    },
+    {
+      "id": "auto-supported-inadmissible",
+      "channel_preference": "auto",
+      "reading_bucket": "supported-inadmissible",
+      "capability_reading": "supported",
+      "carrier_shape": "stdio-protocol",
+      "capability_reason": "transport-conflicts-completion-path",
+      "expected_channel": "stdio",
+      "expected_channel_reason": "capability-unsupported",
+      "expectation_basis": "channel-owner.contract.md C-006 row 3 + C-080 + requirements.md SC-004 auto-cell rule: capability_reason MUST name the carrier-shape reason",
+      "expectation_extra": "capability_reason names the carrier-shape reason (transport-conflicts-completion-path)"
+    },
+    {
+      "id": "auto-unsupported",
+      "channel_preference": "auto",
+      "reading_bucket": "unsupported",
+      "capability_reading": "unsupported",
+      "carrier_shape": null,
+      "capability_reason": "no-protocol-surface-declared",
+      "expected_channel": "stdio",
+      "expected_channel_reason": "capability-unsupported",
+      "expectation_basis": "channel-owner.contract.md C-006 row 4"
+    },
+    {
+      "id": "auto-undetermined",
+      "channel_preference": "auto",
+      "reading_bucket": "undetermined",
+      "capability_reading": "undetermined",
+      "carrier_shape": "undeclared-carrier",
+      "capability_reason": "envelope-unverifiable",
+      "expected_channel": "stdio",
+      "expected_channel_reason": "capability-undetermined-conservative",
+      "expectation_basis": "channel-owner.contract.md C-006 row 5 + C-007 conservative fallback"
+    },
+    {
+      "id": "stdio-only-supported-admissible",
+      "channel_preference": "stdio-only",
+      "reading_bucket": "supported-admissible",
+      "capability_reading": "supported",
+      "carrier_shape": "local-socket-protocol",
+      "capability_reason": "admissible-carrier-declared",
+      "expected_channel": "stdio",
+      "expected_channel_reason": "declared-stdio-only",
+      "expectation_basis": "channel-owner.contract.md C-006 row 1 (FR-003 step 1 suppresses any reading)"
+    },
+    {
+      "id": "stdio-only-supported-inadmissible",
+      "channel_preference": "stdio-only",
+      "reading_bucket": "supported-inadmissible",
+      "capability_reading": "supported",
+      "carrier_shape": "stdio-protocol",
+      "capability_reason": "transport-conflicts-completion-path",
+      "expected_channel": "stdio",
+      "expected_channel_reason": "declared-stdio-only",
+      "expectation_basis": "channel-owner.contract.md C-006 row 1 + requirements.md SC-004 stdio-only-cell rule: the carrier-shape reading enters only the capability-reading pointer, not the reason field",
+      "expectation_extra": "this cell's legal 'stdio + supported' form is NOT an out-of-matrix shape (same judgement as the C-006 guard)"
+    },
+    {
+      "id": "stdio-only-unsupported",
+      "channel_preference": "stdio-only",
+      "reading_bucket": "unsupported",
+      "capability_reading": "unsupported",
+      "carrier_shape": null,
+      "capability_reason": "no-protocol-surface-declared",
+      "expected_channel": "stdio",
+      "expected_channel_reason": "declared-stdio-only",
+      "expectation_basis": "channel-owner.contract.md C-006 row 1"
+    },
+    {
+      "id": "stdio-only-undetermined",
+      "channel_preference": "stdio-only",
+      "reading_bucket": "undetermined",
+      "capability_reading": "undetermined",
+      "carrier_shape": "undeclared-carrier",
+      "capability_reason": "envelope-unverifiable",
+      "expected_channel": "stdio",
+      "expected_channel_reason": "declared-stdio-only",
+      "expectation_basis": "channel-owner.contract.md C-006 row 1 (the conservative-fallback reason of step 2 never overrides step 1)"
+    }
+  ]
+}

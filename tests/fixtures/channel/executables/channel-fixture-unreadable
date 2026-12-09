@@ -1,0 +1,14 @@
+#!/bin/sh
+# Fixture: channel-fixture-unreadable — ladder branch 2 (surface-unreadable) preparation target.
+#
+# git cannot persist a mode-000 file, so the committed form is a normal readable file.
+# The test prepares the branch at RUN TIME and restores afterwards (shell hygiene:
+# verify the restore):
+#     chmod 000 "$fixture"   # test user is non-root (uid != 0) in this environment
+#     ... probe ...
+#     chmod 755 "$fixture" && test -r "$fixture"
+# Expected reading while unreadable: undetermined / surface-unreadable.
+#
+# Consumed by static byte scan only. MUST NOT be executed.
+echo "channel fixture: unreadable preparation target"
+exit 0

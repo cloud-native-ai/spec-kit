@@ -1,0 +1,15 @@
+#!/bin/sh
+# Fixture: channel-fixture-inadmissible-carrier — C-080 inverse sample.
+# It hits the ACP conjunctive marker set (C-009 table 1) whose carrier shape
+# `stdio-protocol` removes/replaces the completion decision path (it lives on the
+# child process's standard streams). C-080 therefore requires the probe reading to be
+# `unsupported` / `transport-conflicts-completion-path` — NEVER `supported` — and the
+# selection rule MUST NOT promote it to `protocol` under any declared fact or self-description.
+# This is the fixture input for the "supported but carrier shape inadmissible" matrix
+# dimension (channel-selection C-038 / requirements SC-004).
+# Consumed by static byte scan only. MUST NOT be executed.
+acp-marker: session/prompt
+acp-marker: session/new
+acp-marker: agentCapabilities
+acp-marker: authMethods
+exit 0

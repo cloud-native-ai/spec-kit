@@ -1,0 +1,16 @@
+#!/bin/sh
+# Fixture: channel-fixture-timeout — ladder branch 3 (surface-timeout) preparation template.
+#
+# A regular file cannot make a static read exceed the probe's declared time bound, and
+# git cannot carry a FIFO. Tests therefore materialize this fixture at RUN TIME inside
+# `tmp_path`:
+#     mkfifo "$tmp_path/channel-fixture-timeout"
+#     # open it for reading with NO writer -> the read blocks -> the probe's declared
+#     # bound fires -> undetermined / surface-timeout
+# The committed bytes below are the template only; they are never scanned as a regular
+# file by the timeout test.
+#
+# Consumed by static byte scan only if a test chooses to read this regular file (it carries
+# no markers). MUST NOT be executed.
+echo "channel fixture: timeout template (materialize as FIFO without writer)"
+exit 0

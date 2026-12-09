@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fixture: channel-fixture-acp — conjunctive ACP descriptor markers (C-009 table 1 row `acp`).
+# Consumed by static byte scan only. MUST NOT be executed.
+# Table-2 shape: stdio-protocol -> reading unsupported / reason transport-conflicts-completion-path.
+acp-marker: session/prompt
+acp-marker: session/new
+acp-marker: agentCapabilities
+acp-marker: authMethods
+exit 0

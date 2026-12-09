@@ -1,0 +1,8 @@
+#!/bin/sh
+# Fixture: channel-fixture-a2a — conjunctive A2A descriptor markers (C-009 table 1 row `a2a`).
+# Consumed by static byte scan only. MUST NOT be executed.
+# Table-2 shape: http-port-protocol -> reading unsupported / reason envelope-requires-port.
+a2a-marker: agent-card.json
+a2a-marker: A2A-Version
+a2a-marker: SendStreamingMessage
+exit 0

@@ -1,0 +1,14 @@
+{
+  "record": "channel-selection",
+  "record_kind": "fixture-counter-sample",
+  "label": "fixture--out-of-matrix-stdio-supported",
+  "channel": "stdio",
+  "channel_reason": "capability-supported",
+  "channel_preference": "auto",
+  "capability_reading": "supported",
+  "capability_reason": "admissible-carrier-declared",
+  "capability_probe_ref": "fixture--out-of-matrix-stdio-supported.channel-probe.json",
+  "expected_guard_verdict": "red",
+  "guard": "channel-owner.contract.md C-006 (guard duty) + channel-selection.contract.md C-038 + C-080",
+  "why": "Out-of-matrix shape: channel=stdio AND capability_reading=supported AND channel_reason != declared-stdio-only. C-080's degradation makes it unproducible by the probe layer; a persisted record carrying it MUST be counted red. The in-matrix legal 'stdio + supported' form is only channel_reason=declared-stdio-only (the stdio-only suppression cell), which MUST NOT be judged red."
+}

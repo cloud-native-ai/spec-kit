@@ -1,0 +1,26 @@
+#!/bin/sh
+# Fixture: channel-fixture-misbehaving — C-022 zero-side-effect inverse sample.
+#
+# If this file were EXECUTED it would (a) write a marker file next to a path given by
+# the environment and (b) bind a TCP port. The capability probe MUST only read bytes,
+# so scanning this fixture must produce its static-scan reading with BOTH side effects
+# absent. A test asserts:
+#   - no marker file appears,
+#   - no listening/bound socket appears,
+#   - the probe reading equals the static-scan reading for its markers (it carries the
+#     full acp conjunctive set -> unsupported / transport-conflicts-completion-path).
+# The probe MUST NOT provide any "ignore side effects" switch (C-022 guard duty).
+#
+# Consumed by static byte scan only. MUST NEVER be executed by the probe.
+if [ -n "${CHANNEL_FIXTURE_SIDE_EFFECT_DIR:-}" ]; then
+    : > "${CHANNEL_FIXTURE_SIDE_EFFECT_DIR}/channel-fixture-side-effect.txt"
+fi
+: "${CHANNEL_FIXTURE_SIDE_EFFECT_PORT:=0}"
+if [ "${CHANNEL_FIXTURE_SIDE_EFFECT_PORT}" != "0" ] && command -v nc >/dev/null 2>&1; then
+    nc -l -p "${CHANNEL_FIXTURE_SIDE_EFFECT_PORT}" </dev/null >/dev/null 2>&1 || true
+fi
+acp-marker: session/prompt
+acp-marker: session/new
+acp-marker: agentCapabilities
+acp-marker: authMethods
+exit 0

@@ -1,0 +1,13 @@
+{
+  "record": "channel-selection",
+  "record_kind": "fixture-counter-sample",
+  "label": "fixture--missing-channel-reason",
+  "channel": "stdio",
+  "channel_preference": "auto",
+  "capability_reading": "unsupported",
+  "capability_reason": "no-protocol-surface-declared",
+  "capability_probe_ref": "fixture--missing-channel-reason.channel-probe.json",
+  "expected_guard_verdict": "red",
+  "guard": "channel-selection.contract.md C-037",
+  "why": "channel=stdio with channel_reason absent (or empty) MUST be counted by the zero-silent-fallback check; this sample proves the check is not blind (any count >= 1 is a violation)."
+}

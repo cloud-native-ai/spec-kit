@@ -1,0 +1,15 @@
+#!/bin/sh
+# Fixture: channel-fixture-unmapped-shape — ladder branch 4c input class double.
+#
+# Models "one descriptor match whose carrier shape has no row in C-009 table 2".
+# With the CURRENT two-table set this class is not reachable through a table-1
+# protocol (acp -> stdio-protocol and a2a -> http-port-protocol are both mapped),
+# so the fixture carries a synthetic conjunctive descriptor triple. Once table 1
+# gains a protocol row that table 2 does not map, this fixture is the named input
+# for asserting undetermined / envelope-unverifiable on branch 4c.
+#
+# Consumed by static byte scan only. MUST NOT be executed.
+x-fixture-unmapped-a: channel-fixture-unmapped-descriptor-v1
+x-fixture-unmapped-b: channel-fixture-unmapped-descriptor-v1
+x-fixture-unmapped-c: channel-fixture-unmapped-descriptor-v1
+exit 0

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fixture: channel-fixture-no-markers — zero descriptor markers (ladder branch 4a).
+# Expected: unsupported / no-protocol-surface-declared.
+# Consumed by static byte scan only. MUST NOT be executed.
+echo "channel fixture: readable executable with no protocol surface markers"
+exit 0

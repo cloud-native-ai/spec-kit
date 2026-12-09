@@ -1,0 +1,47 @@
+# T059 — pytest 解释器解析读数（interpreter resolution）
+
+**Date (UTC)**: 2026-12-09T11:58:24Z .. 2026-12-09T11:58:55Z
+**Run id**: r20261209T035636Z-122a / implement / pkg1
+**Task**: T059（tasks.md § Phase 1 Setup；承载 analyze `E-17` 的 `partial` 前提）
+
+## 环境事实（实测）
+
+- 仓库内 `.venv/` 不存在（`ls -la .venv` → No such file or directory）。
+- 默认 `python3` 解析到 `/storage/project/profiles/.venv/bin/python3`（Python 3.11.11），`-m pytest --version` → `No module named pytest`。
+- `/usr/bin/python3 -m pytest --version` → `pytest 8.4.2`（携带 pytest 的解释器）。
+- 解决方案（T059 允许的两条路之一）：以 `SPECKIT_PYTHON=/usr/bin/python3` 置入 `scripts/bash/run-tests.sh` 的 `resolve_python` 第一候选位。
+
+## 命令与真实输出
+
+命令（唯一测试入口；`--collect-only -q` 全仓收集）：
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --collect-only -q
+```
+
+stderr（完整，逐字）：
+
+```
+# test runner exceptions: 17 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" --collect-only -q
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=7
+```
+
+stdout（尾部摘要行，逐字）：
+
+```
+17/11139 tests collected (11122 deselected) in 2.88s
+```
+
+主 pass（`-m "not serial and not slow"`）的收集行数读数：`grep -cE "::" stdout` = 11132。
+
+## 判据核对
+
+- `rc = 0` ✅（采集到的退出码为 0）
+- 解析到的解释器路径 = `/usr/bin/python3` ✅（runner 的 `# test runner:` 行逐字给出）
+- `grep -c "no interpreter with pytest found" stderr` = 0 ✅（不再出现该失败短语）
+
+## 后续消费约定
+
+- 本线后续所有测试类行（T007 / T011 / T013 / T020 / T028 / T037 / T051 与 GATE-1 的 E2 baseline）一律以 `SPECKIT_PYTHON=/usr/bin/python3` 前缀经 `scripts/bash/run-tests.sh` 执行；MUST NOT 以跳过测试、缩小选择或宣布 flaky 代替（FR-031 / C-066）。
+- 全量捕获文件（临时根，读完即弃）：`.specify/.tmp/pkg1/t059.collect.out` 与 `.specify/.tmp/pkg1/t059.collect.err`。

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fixture: channel-fixture-single-marker — C-026 inverse sample.
+# Exactly ONE `acp` marker is present; the conjunctive set does not hold, so the
+# reading MUST be unsupported / no-protocol-surface-declared (ladder branch 4a),
+# never an `acp` match. Consumed by static byte scan only. MUST NOT be executed.
+acp-marker: session/prompt
+exit 0
