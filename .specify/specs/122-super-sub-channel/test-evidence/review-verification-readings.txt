@@ -1,0 +1,6 @@
+review verification readings (unit /speckit.review, run r20261209T035636Z-122a, 2026-12-09)
+- review-targeted-modules: 7 feature test modules through scripts/bash/run-tests.sh -> 78 passed (parallel) + 1 passed (serial) = 79/79; failed-name list 0 entries (test-evidence/review-targeted.txt, review-targeted.names.txt)
+- review-hard-gate: tests/contract/test_closure_hard_gate.py -> 15 passed / 1 failed; the single failure test_u4_additive_readings_present is in baseline-failed.txt (pre-existing) (test-evidence/review-hard-gate.txt)
+- review-smoke: python3 scripts/python/channel-probe.py --cli qodercli -> rc=0; reading unsupported / transport-conflicts-completion-path (test-evidence/review-smoke.json)
+- review-mirrors: 8 mirror pairs diff -q rc=0; scripts/python/sync-mirrors.py --check rc=0
+- review-arc: closure-acceptance-check.py -> verdict=accept; final_path pass=7 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=7 (test-evidence/review-closure-reading.json)

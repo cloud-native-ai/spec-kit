@@ -1,0 +1,1 @@
+tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
