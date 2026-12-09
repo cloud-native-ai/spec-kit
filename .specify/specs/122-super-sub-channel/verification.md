@@ -349,3 +349,45 @@ red_run_evidence_path=.specify/specs/122-super-sub-channel/test-evidence/red-us5
 ```
 
 **退出码**: `1`（pytest 的失败退出码；非运行错误、非收集错误）。
+
+## T046 — US5 全绿跑与四项读数（SC-007、SC-010、SC-011、SC-013）
+
+- **Green-run（T034–T037 与 T038–T045 之后）**：
+  - command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_channel_engineering.py tests/integration/test_channel_fresh_init.py tests/contract/test_research_artifact.py --names-out .specify/specs/122-super-sub-channel/test-evidence/t046-green.names.txt`
+  - rc = `0`；pytest 摘要（逐字）：`25 passed in 7.96s`（15 + 1 + 9 = 三个模块的全部计划测试函数）；failed-name 列表 0 entries。
+  - 证据：`.specify/specs/122-super-sub-channel/test-evidence/t046-green.txt`（命令、runner 模式行、完整输出与退出码全量捕获）。
+
+- **结构审计计数（SC-007；FR-021 的「零新增机制」封闭成员集，成员集运行期从 owner 句读回）**：
+  - 变更集文件总数 = **156**；审计范围 = **18**（框架源 8 + 运行时镜像 8 + 注册表 2）；非计数类 = 138（tests 20 / spec 94 / session 12 / feedback 6 / exec-quant 6）。
+  - 逐成员引入文件计数：常驻服务 **0** / 守护进程 **0** / 调度器 **0** / 第二 registry **0** / 第二状态面 **0** / 集成队列 **0** / 第二 ownership 模型 **0** / 第二渲染器 **0**。
+  - 种植逆样本（真实树）：带监听循环的脚本落入审计范围 → 常驻服务与调度器计数转 1（断言转红）；移除后恢复全 0、无残留。
+  - 读数与映射表：`notes/zero-new-machinery-audit.md`。
+
+- **镜像一致性读数（SC-010；判据 = 无新增漂移）**：
+  - `python3 scripts/python/sync-mirrors.py --check` → rc = **0**；7 组 pair 全部 `ok`（`templates/` 23、`skills/external/` 475、`skills/internal/` 140、`agents/` 20、`scripts/` 139、`shared/` 138，均 byte-identical）；失败对集合 = **∅**，与 `notes/baseline-mirror-check.txt` 的基线 ∅ 逐对相同。
+  - 变更集内 8 个运行时副本全部归入 ①+②（源同变更集改动 ∧ HEAD 逐字节相等），无第三类；逐副本分类表见 `notes/two-hats-and-governance.md` § T042 §1。
+  - 新运行时目录 = 0，新顶层目录 = 0（目录治理读数同见该文件 §T042 §2）。
+
+- **逐脚本接口读数（SC-011）**：
+
+| 脚本 | `--help` | `--version` | 未声明选项 | 无写入 |
+|---|---|---|---|---|
+| `scripts/python/channel-probe.py` | rc=0 | rc=0（`channel-probe.py 0.0.22`） | rc=2 | 空 cwd 保持空；仓库工作树 delta 为空 |
+| `skills/internal/create-team/scripts/dispatch.sh` | rc=0 | rc=0（`dispatch.sh 0.0.22`） | rc=2 | 同上 |
+| `skills/external/sdd-loop-driver/scripts/stage-runner.sh` | rc=0 | rc=0（`stage-runner.sh 0.0.22`） | rc=2 | 同上 |
+
+  完整命令与逐项读数：`notes/script-interface-readings.md`；契约复证：`test_channel_engineering.py::test_script_interface_contract` 经唯一入口全绿。
+
+- **调研问题逐条对照（SC-013；`research.md` 为只读消费面）**：
+
+| 规格 § 调研问题 | research.md 承接节 | 对照读数 |
+|---|---|---|
+| 1. A2A 与 ACP 的八维事实 | `Q1`（Q1.a A2A / Q1.b ACP-Zed / Q1.c ACP-IBM 消歧） | 两协议节各含八维小标题（传输层、消息模型、能力发现、任务生命周期、流式与取消、鉴权、与 MCP 的关系、成熟度与治理）；`test_protocol_dimension_coverage` 绿 |
+| 2. 可表示性与缺口 | `Q2`（Q2.a / Q2.b 表 + Q2.c 结论） | 表按路径引用 owner 页五类对象、不复制成员集；每缺口有三向处置读数；`test_representability_section_present` / `test_every_gap_has_disposition` 绿 |
+| 3. qodercli 协议面、探测方法与回退判据 | `Q3`（Q3.a–d）+ `§ 本机实测` | 实测读数（1.1.108、`--acp`、ACP 合取标记命中、A2A 零命中、三次 sha256 相同）与四阶探测方法逐项在位；方法结果词汇 ⊆ C-024 阶梯；`test_qodercli_reading_and_probe_method` 绿 |
+| 4. 其它宿主 CLI（只记事实） | `Q4` | 五个 CLI 事实记录在位；无适配承诺句式（承诺句 = 0）；`test_no_adaptation_promise` 绿 |
+| 5. 零新增机制约束如何满足 | `Q5` | 按指针抵达 FR-021（经 `contracts/engineering-discipline.contract.md` C-055/C-056），零副作用与不占端口两条硬边界在位，未满足形态按具名回退处理；Q5 不内联完整成员集或计数；`test_form_boundary_explained` 绿 |
+| 6. 若构成新载体的 owner 页修订与引擎测试同步 | `Q6` | 六行修订判定表在位（本特性裁定不引入新回传载体）；条件修订义务保留；`test_seven_questions_covered` 绿 |
+| 7. 三元组采集与冲突记录 | `Q7` + `§ 冲突` + `§ 来源清单` | 每条外部事实行三元组齐备（无法取得日期处写「来源未标注日期」）；11 条冲突双侧原文与逐侧 URL 登记在案；`test_every_external_fact_has_triple` / `test_conflicts_recorded_verbatim` 绿 |
+
+- **SC 支撑读数归属**：本行记录 SC-007（零新增机制）、SC-010（两顶帽子 + 镜像一致）、SC-011（脚本接口）、SC-013（调研承接与三元组）的支撑读数；SC 矩阵的逐条 status 与证据指针由 T052 成文认领，本行不重复声明。
