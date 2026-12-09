@@ -164,6 +164,12 @@ qoder 覆盖内置专家用的同名 `.md`）**并存**。目录与发现细节�
 
 契约测试 `tests/contract/test_agent_skill_enablement.py` 校验该约定（每个 Agent ≥1 技能、引用均已安装、无不可声明 slug、小节存在、模板与 Agent 保持一致）。约定细节见 [command-and-skills.md](./command-and-skills.md)。
 
+### 6.5 通信通道（按指针）
+
+单 Agent 派发与团队派发共享一个**通信通道维度**，读者拿到一条派发记录即可回答三件事：**这次走哪条通道、为什么、证据在哪**。通道身份、选择理由与能力读数指针作为附加字段写在既有的载体记录上（不构成角色字段的扩展、不建第二状态面）；证据是该次派发在既有派发日志目录下留下的能力探测记录，载体记录以指针引用它。
+
+通道概念、封闭分类、选择规则与读数域的**唯一规范定义**是 [`shared/definitions/superagent-definitions.md`](../../../shared/definitions/superagent-definitions.md) 的 `## Communication Channel (通信通道)` 一节——本页只按路径引用，不复制其成员集或取值域。派发面的接线（探测调用、具名回退记录）见 `skills/internal/run-agent/SKILL.md` 及其 `references/dispatch-preflight.md`；字段级记录形态由该特性的设计记录投影，本页不重复。
+
 ## 七、可追溯性
 
 本文档以仓库中的**活制品**为规范来源，而非任何单份规格文档：
