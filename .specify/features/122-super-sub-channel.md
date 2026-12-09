@@ -2,10 +2,10 @@
 
 **Feature ID**: 122
 **Name**: Super↔Sub Communication Channel（协议优先 + stdio 回退）
-**Description**: 在 023 / 060 / 061 / 095 / 104 之上强化 super agent ↔ subagent 的通信通道：定义通道概念与封闭分类（协议通道 / stdio 通道）并给出唯一 owner，规定派发前的确定性零副作用能力探测，落实「支持协议则优先协议、不支持则回退 stdout/stderr」的判定链与具名回退记录，并要求两条通道下完成判定、结算语义、载体证据、上行五要素与四类消息保持同一语义；零新增机制（不引入常驻服务、守护进程、调度器、第二 registry、第二状态面或集成队列），新载体只以修订 `shared/definitions/superagent-definitions.md` 的方式落地。
+**Description**: 在 023 / 060 / 061 / 095 / 104 之上强化 super agent ↔ subagent 的通信通道：定义通道概念与封闭分类（成员集与语义的唯一 owner 为 `shared/definitions/superagent-definitions.md`），规定派发前的确定性零副作用能力探测，落实「支持协议则优先协议、不支持则回退 stdout/stderr」的判定链与具名回退记录，并要求两条通道下完成判定、结算语义、载体证据、上行五要素与四类消息保持同一语义；零新增机制（封闭成员集按 requirements FR-021 指针引用，不在此另立），新载体只以修订 `shared/definitions/superagent-definitions.md` 的方式落地。
 **Status**: Planned
 **Created**: 2026-12-09
-**Last Updated**: 2026-12-09（plan：设计产物集落盘；状态 `Draft → Planned`）
+**Last Updated**: 2026-12-09（requirements：analyze 第 2 轮回环修复）
 
 ## Overview
 
@@ -19,7 +19,7 @@ No review yet — this feature is at the clarify stage. **Binding resolved (2026
 
 ## Key Changes
 
-1. Requirements artifact landed: `.specify/specs/122-super-sub-channel/requirements.md` — 31 FR / 13 SC / 8 assumptions / 7 research questions; Flow Class `execution`.
+1. Requirements artifact landed: `.specify/specs/122-super-sub-channel/requirements.md` — 35 FR / 13 SC / 8 assumptions / 7 research questions; Flow Class `execution`.
 2. Channel concept, closed classification and single-owner rule established as requirements (FR-001…FR-007), with the new-carrier landing rule bound to the existing owner page rather than a parallel table.
 3. Pre-dispatch capability probe specified as deterministic, reproducible and side-effect-free, with named failure readings and conservative fallback (FR-008…FR-012).
 4. Protocol-first / stdio-fallback decision chain with a named, recorded degradation and zero silent fallback (FR-013…FR-019).
@@ -66,7 +66,7 @@ Plan-stage rulings carried into implementation:
 
 ## Related Files
 
-- `.specify/specs/122-super-sub-channel/requirements.md` — this feature's spec (35 FR / 13 SC; Flow Class `execution`)
+- `.specify/specs/122-super-sub-channel/requirements.md` — this feature's spec (35 FR / 13 SC / 24 acceptance scenarios; Flow Class `execution`)
 - `.specify/specs/122-super-sub-channel/test-evidence/requirements-validator.txt` — requirements validator transcript (status ok, 0 error / 0 warning)
 - `.specify/specs/122-super-sub-channel/test-evidence/flow-class-lookup.txt` — flow-class lookup reading (`flow_class=execution`, `flow_type=-`, `source=declaration`)
 - `.specify/specs/122-super-sub-channel/test-evidence/requirements.jsonl` — E3 `stage-status` row (`not-run-docs-only`)
@@ -85,3 +85,4 @@ Plan-stage rulings carried into implementation:
 | 2026-12-09 | plan | Planned | 设计产物集落盘（plan.md / research.md / data-model.md / quickstart.md / contracts×6 / feature-ref.md）；契约 79 条款（`clause_extract.form_of` 全部 `md-bold-closed`）；门读数：pre-analyze `--stage plan` `decision=pass errors=0 advisories=18`（18 条全为 `missing-path`，指向尚未创建的测试与镜像副本）、`validate-decision-tensions` `status=ok` 4 records 0 error、overlap-check `decision=overlap`（64 条，全部落在九个真实交付根上；对手方均为已收束或历史特性）；状态 `Draft → Planned`（`Implemented` 归 `/speckit.implement`）；E3 `not-run-docs-only`；本阶段不写实现代码、不落 `tasks.md`、不 push |
 | 2026-12-09 | tasks | Planned | `tasks.md` 落盘（58 条任务行，窄模式 `^- [ ] T[0-9]{3}`；79 条契约条款绿点；Tests Mode **ON**）；门读数见 `test-evidence/tasks-gates.txt` 与 `checkpoints/04-tasks.md`（`decomposition-check --mode tasks` `proceed`；`pre-analyze --stage tasks` `decision=pass errors=0 advisories=62`）；状态不变（`Planned → Implemented` 归 `/speckit.implement`） |
 | 2026-12-09 | requirements（analyze 上游修复，run `r20261209T035636Z-122a`） | Planned | 按 analyze 合并报告修复 `requirements.md`（`§1` wp01 的 CRITICAL/HIGH 与指向 requirements 的槽位条目）：FR 由 31 增至 **35**（新增 FR-032…FR-035，只承载已写明的义务）、SC 保持 13（编号稳定）；门读数见 `test-evidence/requirements-repair2-gates.txt`（`validate-requirements` ok 0 error / 0 warning；`pre-analyze --stage requirements` `decision=pass errors=0`；`decomposition-check --mode plan` `proceed`）；状态读数与索引行统一为 `Planned`（本文件此前六处 `Draft` 断言已消除） |
+| 2026-12-09 | requirements（analyze 第 2 轮回环修复，run `r20261209T035636Z-122a` stage_attempt 2） | Planned | 按 analyze 合并报告 r2 修复 6 条新 HIGH + F-05 清单 part：F-34（`channel_preference` 两步判定规则收敛，FR-003 唯一 owner / FR-013 / SC-004 同源引用）、E-24（SC-002 判据扩三段以承载 FR-034/FR-035；SC-004 矩阵补「支持但载体形态不可采纳」维；SC-005 补定义源唯一性判据）、E-25（SC-003 补 FR-008 成员集 ②–⑤ 判据）、`r2-wp01-F004`（「规范性定义正文」判别规则与允许例外集，注册表描述改指针）、E-26（FR-012/022/024/025/029 各补验收场景出口：US2 AS5、US5 AS5–8）、`r2-wp01-F006`（SC-006/007/009/010 四项度量定义）、F-05（清单读数与覆盖声明按实测重章）；FR 保持 **35**、SC 保持 **13**（plan 侧「13 SC」live 计数断言不改）、验收场景 19 → **24**；门读数见 `test-evidence/requirements-repair3-gates.txt`（`validate-requirements` ok 0 error / 0 warning，408 行 / 48 definition rows；`pre-analyze --stage requirements` `decision=pass errors=0 advisories=65`；`decomposition-check --mode plan` `proceed`） |
