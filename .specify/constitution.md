@@ -1,5 +1,25 @@
 <!--
 Sync Impact Report
+- Version change: 1.21.0 → 1.22.0 (MINOR; new Principle XXV added, 2026-12-10)
+- Added principles: XXV. Commission Fidelity (委托保真) — every flow that restates a user commission before acting (thinking summary, task brief, dispatch payload, translated prompt) MUST preserve the commission's semantics across every restatement and every language hop; the original text and its language are canonical, every restatement carries a fidelity ledger, the four load-bearing classes are each explicitly carried or disposed of, back-translation is checked before acting, and both hops obey one discipline; the full discipline has exactly one owner page and is referenced by path, not restated
+- Source pointers (handoff contract C-28 / FR-028): draft `.specify/specs/123-commission-fidelity/requirements.md` § 待落位原则草案; owner `shared/definitions/commission-fidelity-definitions.md` (+ runtime mirror `.specify/shared/definitions/commission-fidelity-definitions.md`, byte-identical)
+- Modified principles: None
+- Removed sections: None
+- Templates requiring updates:
+  ✅ templates/constitution-template.md — new XXIV. Commission Fidelity (委托保真); principles 23 → 24
+  ✅ .specify/templates/constitution-template.md — runtime mirror re-projected via sync-mirrors.py (byte-identical)
+  ✅ skills/internal/manage-constitution/SKILL.md — MUST-include list 16 → 17 entries
+  ✅ .specify/skills/internal/manage-constitution/SKILL.md — runtime mirror re-projected via sync-mirrors.py (byte-identical)
+  ✅ templates/plan-template.md — verified untouched: the Constitution Check roster renders dynamically from `.specify/constitution.md`
+  ✅ templates/requirements-template.md / templates/tasks-template.md / README.md / docs/tutorials/quickstart.md — verified to carry no principle-number or version reference this amendment changes
+  ⚠️ tests/contract/test_constitution_double_landing.py — count pins (template 23 / live 24 / skill 16, watchlist 11) are NOT updated by this run (explicit scope constraint: tests untouched); expected readings after the follow-up: 24 / 25 / 17, watchlist 12
+  ⚠️ tests/contract/test_fast_fail_discipline.py — live version pin 1.21.0 is NOT updated by this run for the same reason; C-5 reads red until the follow-up sets 1.22.0
+- Follow-up TODOs: (a) guard-pin follow-up in one batch — the double-landing triple plus watchlist plus the fast-fail version pin; (b) the owner doc references the principle by name only, so no write-back is needed; the 123 spec is a dated design source and is not rewritten (C-28 item 3)
+- Preserved by design: version stays in the project's recorded 3-segment form (the upstream `x.y.z.ddd` daily counter is a recorded divergence, guarded by test_x7); the template roster numeral is XXIV while the live roster numeral is XXV — per-surface numbering is normal per `contracts/governance-landing.contract.md#C-25`; the principle is pointer-only to its owner page and adds no linter, scorer, registry or workflow step
+-->
+
+<!--
+Sync Impact Report
 - Version change: 1.20.0 → 1.21.0 (MINOR; new Principle XXIV added, 2026-11-28)
 - Added principles: XXIV. Surface Interface Classification (表面接口分类) — every command and skill is a surface with exactly one declared facing; human-facing surfaces answer their default invocation in natural language, machine-facing surfaces expose a programmatic contract and are never registered as human entries; the principle, closed vocabulary and both contracts have one owner page and are referenced, not restated
 - Modified principles: None
@@ -621,6 +641,19 @@ Rationale: the surface's consumer decides its default shape. Mixing the two — 
 person with a flag matrix, or feeding a machine prose — makes both paths unusable; one
 declared facing keeps the human path valuable and the machine path decidable.
 
+### XXV. Commission Fidelity (委托保真)
+
+Every flow that restates a user commission before acting — a thinking summary, a task brief, a dispatch payload, a translated prompt — MUST preserve the commission's semantics across **every** restatement and **every** language hop:
+
+- **原文即准（The original is canonical）**：用户委托的原文与其原语言 MUST 作为规范工件保留在流程记录中；任何摘要、转述、翻译都是它的**投影**，MUST NOT 取代它。驱动执行的提示词 MUST 内嵌原文块或按稳定锚点引用它。仓内既有先例：`requirements.md` 的 `**Input**: User description: "…"` 逐字保留原文——本原则把这一既有做法推广为所有行动前转述的通用义务。
+- **保真台账（Fidelity ledger）**：每一次转述 MUST 附一份台账，逐条记录 `carried`（原样承载）/ `renamed`（术语归一，且 MUST 保留用户原词为别名）/ `dropped`（丢弃，附处置：`deferred` / `excluded-with-reason` / `asked`）。无台账的转述是缺陷；**静默丢弃被禁止**，「看起来不重要的修饰」不构成丢弃理由。
+- **要件四类（Load-bearing classes）**：**范围量词**（所有/多种/至少/恰好）、**质量约束**（精准/严格/不得）、**受众与受益**（供谁读、供谁复用）、**情态与顺序**（可以/必须；入口 ≠ 范围；示例 ≠ 全集）是承载语义的四类要件。每一件 MUST 被显式承载或被显式处置；判别测试一问即可：**删掉它，交付物会不会变？** 会变即要件。术语归一 MUST NOT 抹掉用户区分过的两个词（如案例中「设计模式」与「设计模型」并存，未经确认不得合并）。
+- **回译校验（Back-translation check）**：在据转述行动之前，代理 MUST 从**执行文本**回译重建委托，并与原文逐要件比对；重建不出的片段 MUST 进入台账；改变范围、质量或受众的缺口 MUST 以提问（交互）或具名裁定（无人值守）处置，MUST NOT 静默压缩后继续。
+- **两跳同规（Both hops, one discipline）**：同语摘要与跨语言转译是同一义务的两次执行；第二跳 MUST NOT 以「第一跳已保真」为由免除台账与回译；跨语言载荷 MUST 携带原文锚点，使执行层能独立发现漂移。
+- **边界与执行形态**：适用于一切**在行动前转述委托**的流程（thinking 摘要、任务 brief、派发载荷、评审记录），交互式与无人值守同规——交互式以提问处置缺口，无人值守以台账处置并在收尾披露。本原则增加一种写作与核对方式，**不新增** linter、评分器、登记系统或流程步骤（Principle IX）；执行是评审加按需的定向契约测试。完整纪律（台账字段封闭集、要件分类的判别程序、回译程序、适用面映射）由 `shared/definitions/commission-fidelity-definitions.md` 拥有，其余位置 MUST 按路径引用、不得复述。
+
+Rationale（案例即证据）：委托「梳理项目中**多种** terraform 设计模式、以**精准语言**落档、**供其他项目参考借鉴**、可**先**从 remote_state 梳理入手」；同语摘要把「多种」收缩为单一模式、把「可以先」的入口升为主任务，跨语言转译再丢掉「精准」与受众，三次丢失均无可检出的载体，因为原文从未被保留为规范工件。当转译可以静默替换原文时，代理会**以更窄的范围正确地做错的事**——每个下游步骤都自洽，只有交付物比委托小。与 XV 互补（XV 管输出读者、本条管输入代理）；与 XXII 互补（XXII 保规则、本条保委托语义）；与 XIV 同向（XIV 给事实一个 owner，本条给委托一个规范锚）。
+
 ## Spec-Driven Development Workflow
 
 ### Research & Context Gathering
@@ -672,4 +705,4 @@ This Constitution supersedes all other guidelines and documentation. All develop
 - Feature changes MUST be validated against the Feature Index
 - Specification quality MUST be verified before implementation begins
 
-**Version**: 1.21.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-11-28
+**Version**: 1.22.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-12-10

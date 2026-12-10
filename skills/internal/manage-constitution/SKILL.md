@@ -287,6 +287,18 @@ Before processing the template, scan the project to understand its actual contex
     This principle adds an interface obligation, not machinery: it MUST NOT justify a new
     dispatch channel, a network surface, a second classification data file or a tracking
     system.
+  - **Commission Fidelity (委托保真)** — every flow that restates a user commission before
+    acting (a thinking summary, a task brief, a dispatch payload, a translated prompt) MUST
+    preserve the commission's semantics across every restatement and every language hop; the
+    original text and its original language stay canonical, every restatement carries a
+    fidelity ledger (`carried` / `renamed` / `dropped` with disposition), the four
+    load-bearing classes are each explicitly carried or explicitly disposed of, and
+    back-translation is checked before acting with both hops under one discipline. The full
+    discipline (the ledger field closed set, the load-bearing-class discriminator, the
+    back-translation procedure and the applicability mapping) lives at
+    `.specify/shared/definitions/commission-fidelity-definitions.md` and MUST be referenced,
+    not restated, inside the constitution. This principle adds a way of writing and checking,
+    not machinery: it MUST NOT justify a linter, a scorer, a registry or a new workflow step.
 - Ensure the Governance section lists amendment procedure, versioning policy, and compliance
   review expectations.
 

@@ -460,6 +460,48 @@ Rationale: the surface's consumer decides its default shape. Mixing the two — 
 person with a flag matrix, or feeding a machine prose — makes both paths unusable; one
 declared facing keeps the human path valuable and the machine path decidable.
 
+### XXIV. Commission Fidelity (委托保真)
+Every flow that restates a user commission before acting — a thinking summary, a task brief, a
+dispatch payload, a translated prompt — MUST preserve the commission's semantics across every
+restatement and every language hop:
+- **The original is canonical**: the user's original text and its original language MUST be
+  preserved as the canonical artifact in the flow record; any summary, paraphrase or translation
+  is a projection of it and MUST NOT replace it. A prompt that drives execution MUST embed the
+  original block or reference it by a stable anchor.
+- **Fidelity ledger**: every restatement MUST carry a ledger recording, per item, `carried`
+  (carried as-is) / `renamed` (term normalized, with the user's original term kept as an alias) /
+  `dropped` (dropped, with a disposition). A restatement without a ledger is a defect, and silent
+  dropping is prohibited — "a modifier that looks unimportant" is not a reason to drop.
+- **Load-bearing classes**: quantified scope, quality constraints, audience and beneficiaries, and
+  modality and order are the four classes that carry meaning; each MUST be explicitly carried or
+  explicitly disposed of. The discriminator is one question: if deleted, would the deliverable
+  change? Term normalization MUST NOT erase two terms the user distinguished without confirmation.
+- **Back-translation check**: before acting on a restatement, the agent MUST reconstruct the
+  commission from the execution text and compare it item by item with the original; unrecoverable
+  fragments MUST enter the ledger; a gap that changes scope, quality or audience MUST be handled
+  by asking (interactive) or by a named decision (unattended), never by silent compression.
+- **Both hops, one discipline**: a same-language summary and a cross-language translation are two
+  executions of the same obligation; the second hop MUST NOT be exempted because the first was
+  faithful, and a cross-language payload MUST carry the original anchor so the executing layer
+  can discover drift independently.
+- **Boundary and enforcement**: the principle applies to every flow that restates a commission
+  before acting (thinking summary, task brief, dispatch payload, review record), interactive and
+  unattended alike. It adds a way of writing and checking, not machinery: it MUST NOT justify a
+  linter, a scorer, a registry or a new workflow step; enforcement is review plus targeted
+  contract tests. The full discipline (the ledger field closed set, the load-bearing-class
+  discriminator, the back-translation procedure and the applicability mapping) is owned by
+  `.specify/shared/definitions/commission-fidelity-definitions.md` and MUST be referenced by
+  path, not restated.
+
+Rationale: the motivating case is the evidence — a commission asked for multiple terraform design
+patterns, documented in precise language, for reuse by other projects, starting from remote_state;
+a same-language summary collapsed "multiple" to one pattern and promoted the entry point to the
+main task, and a cross-language translation then lost "precise" and the audience — three losses
+with no detectable carrier, because the original was never preserved as a canonical artifact.
+When translation can silently replace the original, an agent does the wrong thing correctly at a
+narrower scope: every downstream step stays self-consistent, and only the deliverable is smaller
+than the commission.
+
 ## [SECTION_2_NAME]
 <!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
 
