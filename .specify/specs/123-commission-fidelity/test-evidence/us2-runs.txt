@@ -1,0 +1,145 @@
+# pkg2 / US2 runs — task-row ordered
+# T012 — ledger field closed set
+# captured_at: 2026-12-10T06:15:37Z
+# command: python3 scripts/python/sync-mirrors.py --write --only shared (prerequisite, 1 file synced; cmp owner/mirror = identical)
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_ledger_field_closed_set -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_ledger_field_closed_set -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.28s ===============================
+# exit_status=0
+
+# T013 — value domains / required conditions / completeness negative cases
+# captured_at: 2026-12-10T06:15:48Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_ledger_value_domains_and_required_conditions tests/contract/test_commission_fidelity.py::test_ledger_completeness_negative_cases -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_ledger_value_domains_and_required_conditions tests/contract/test_commission_fidelity.py::test_ledger_completeness_negative_cases -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.25s ===============================
+# exit_status=0
+
+# T014 — ledger placement and ordering
+# captured_at: 2026-12-10T06:15:59Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_ledger_placement_and_ordering -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_ledger_placement_and_ordering -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.25s ===============================
+# exit_status=0
+
+# T015 — canonical carrier forms (mirror re-synced: 1 file, cmp identical)
+# captured_at: 2026-12-10T06:16:14Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_canonical_carrier_forms -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_canonical_carrier_forms -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.26s ===============================
+# exit_status=0
+
+# T016 — load-bearing classes and discriminator (mirror re-synced: 1 file, cmp identical)
+# captured_at: 2026-12-10T06:16:30Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_load_bearing_classes_and_discriminator -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_load_bearing_classes_and_discriminator -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.26s ===============================
+# exit_status=0
+
+# T017 — class samples one changes one unchanged (mirror re-synced: 1 file, cmp identical)
+# captured_at: 2026-12-10T06:16:47Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_class_samples_one_changes_one_unchanged -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_class_samples_one_changes_one_unchanged -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.25s ===============================
+# exit_status=0
+
+# T018 — terminology merge ban (mirror re-synced: 1 file, cmp identical)
+# captured_at: 2026-12-10T06:17:00Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_terminology_merge_ban -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_terminology_merge_ban -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.26s ===============================
+# exit_status=0
+
+# US2 Checkpoint — independent test set (8) + owner-pointer/mirror regression (2)
+# captured_at: 2026-12-10T06:17:14Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_ledger_field_closed_set tests/contract/test_commission_fidelity.py::test_ledger_value_domains_and_required_conditions tests/contract/test_commission_fidelity.py::test_ledger_completeness_negative_cases tests/contract/test_commission_fidelity.py::test_ledger_placement_and_ordering tests/contract/test_commission_fidelity.py::test_canonical_carrier_forms tests/contract/test_commission_fidelity.py::test_load_bearing_classes_and_discriminator tests/contract/test_commission_fidelity.py::test_class_samples_one_changes_one_unchanged tests/contract/test_commission_fidelity.py::test_terminology_merge_ban tests/contract/test_commission_fidelity.py::test_principle_pointer_consistency tests/contract/test_commission_fidelity.py::test_owner_mirror_byte_identical -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_ledger_field_closed_set tests/contract/test_commission_fidelity.py::test_ledger_value_domains_and_required_conditions tests/contract/test_commission_fidelity.py::test_ledger_completeness_negative_cases tests/contract/test_commission_fidelity.py::test_ledger_placement_and_ordering tests/contract/test_commission_fidelity.py::test_canonical_carrier_forms tests/contract/test_commission_fidelity.py::test_load_bearing_classes_and_discriminator tests/contract/test_commission_fidelity.py::test_class_samples_one_changes_one_unchanged tests/contract/test_commission_fidelity.py::test_terminology_merge_ban tests/contract/test_commission_fidelity.py::test_principle_pointer_consistency tests/contract/test_commission_fidelity.py::test_owner_mirror_byte_identical -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [10 items]
+
+..........                                                               [100%]
+============================== 10 passed in 6.28s ==============================
+# exit_status=0
