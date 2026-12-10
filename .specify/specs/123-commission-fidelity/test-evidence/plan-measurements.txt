@@ -1,0 +1,113 @@
+# Plan-stage measurements — 123-commission-fidelity
+# Date: 2026-12-10 · stage_base: 8bcc12cef · all commands repo-root relative, re-runnable
+
+## M-01 — owner-doc absence
+$ ls shared/definitions/ | grep -i commission
+(no output; grep exit 1)
+
+## M-02 — concept-term scan over source trees
+$ grep -rniE 'commission fidelity|委托保真|fidelity ledger|保真台账' shared skills templates docs .specify/shared .specify/skills .specify/templates
+(no output; grep exit 1)
+$ grep -rniE 'commission fidelity|委托保真|fidelity ledger|保真台账' .specify/specs --include='*.md' -l | grep -v '123-commission-fidelity'
+(no output; exit 1)
+near-miss: find shared skills templates docs .specify/shared .specify/skills .specify/templates -iname '*commission*'
+-> skills/external/merge-skills/references/decommission-and-wiring.md (decommission = skill retirement; unrelated)
+
+## M-03 — Input precedent count (current tree)
+$ grep -rl '\*\*Input\*\*: User description:' .specify/specs/*/requirements.md | wc -l
+101
+# requirements-stage dated record: 100 (before this spec landed); delta = this spec itself
+
+## M-04 — contact points present
+$ for f in skills/internal/run-agent/SKILL.md skills/external/sdd-loop-driver/references/stage-prompts.md skills/internal/create-plan/SKILL.md skills/internal/create-tasks/SKILL.md skills/internal/create-requirements/SKILL.md skills/internal/review-feature-quality/SKILL.md templates/commands/review.md; do test -f "$f" && echo "present $f"; done
+present skills/internal/run-agent/SKILL.md
+present skills/external/sdd-loop-driver/references/stage-prompts.md
+present skills/internal/create-plan/SKILL.md
+present skills/internal/create-tasks/SKILL.md
+present skills/internal/create-requirements/SKILL.md
+present skills/internal/review-feature-quality/SKILL.md
+present templates/commands/review.md
+
+## M-05 — mirror baseline before edit (shared pair)
+$ python3 scripts/python/sync-mirrors.py --check --only shared
+scope --only: shared
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+# exit code: 0   (MIRROR_PAIRS: ("shared", ".specify/shared", False, set()) — lenient, no excludes)
+
+## M-06 — unique test entry: interface + targeted collection
+$ bash scripts/bash/run-tests.sh --help
+usage: run-tests.sh [--names-out <file>] [--full] [pytest arguments...]
+options:
+  -h, --help   print this help and exit
+  --version    print the script name and the framework version, then exit
+  --names-out (triggers the write)
+  --full
+side-effects: runs pytest in the caller's tree with the fast tier by default (slow-marked tests excluded; a caller -m owns its selection); with --names-out also writes the sorted FAILED test-id list to that file; the flags write nothing
+exit-codes: 0 pytest passed; pytest's own exit code otherwise; 2 an unrecognized option, a malformed --workers value, or an empty selection after tier exclusion
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --collect-only tests/contract/test_anchor_definitions.py
+... 5 tests collected in 0.03s
+# exit code: 0
+
+## M-07 — constitution numbering status
+$ grep -cE '^### (I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX|XXI|XXII|XXIII|XXIV)\. ' .specify/constitution.md
+24
+$ grep -cE '^### (I|...|XXIII)\. ' templates/constitution-template.md
+23
+# live last: XXIV. Surface Interface Classification; template last: XXIII. Surface Interface Classification
+# live version: 1.21.0 (constitution footer)
+
+## M-08 — landing sync pins (double landing + version pin)
+$ grep -n 'TEMPLATE_COUNT\|LIVE_COUNT\|COMMAND_COUNT' tests/contract/test_constitution_double_landing.py
+TEMPLATE_COUNT = 23
+LIVE_COUNT = 24
+COMMAND_COUNT = 16
+$ grep -n '1\.21\.0' tests/contract/test_fast_fail_discipline.py
+1117:    assert m.group(1) == "1.21.0", ...
+# DOUBLE_LANDING_WATCHLIST: 11 entries; per-surface numbering normal per contracts/governance-landing.contract.md#C-25
+
+## M-09 — inherited-blockers extraction via the closure engine itself (read-only inline call)
+# section text = the Dependency artifacts block written in plan.md § Inherited Blockers
+$ python3 - <<'EOF'  (importlib loads scripts/python/closure-acceptance-check.py; calls
+                       declared_dependency_files() and extracted_dependency_rows())
+DECLARED FILES: 11 (051 detail+verification, 052 detail+verification, 113 detail+verification,
+                122 detail+verification, 109 detail+verification, 005 detail only)
+EXTRACTED ROWS (14):
+  051:SC-001_status / 051:SC-002_status / 051:SC-005_status / 051:SC-006_status /
+  051:SC-007_status / 051:SC-018_status / 051:deferred_tasks /
+  052:SC-001_status / 052:SC-007_status / 052:SC-008_status / 052:SC-009_status /
+  052:SC-015_status / 052:deferred_tasks / 122:deferred_tasks
+
+## M-10 — owner-doc grammar parser prototype (inline, not committed)
+# sample doc following the planned grammar; results:
+sections: each of the five headings count == 1
+field-table-header: ['字段', '语义', '必填条件']
+fields: ['source_span', 'kind', 'target_span', 'disposition', 'reason'] count: 5
+kind: ['carried', 'renamed', 'dropped'] disposition: ['deferred', 'excluded-with-reason', 'asked']
+conditional-lines-present: True True
+classes: 4 (范围量词/质量约束/受众与受益/情态与顺序); each changes=1 unchanged=1
+discriminator: True; criteria: True True; merge-ban: True
+steps: 4 (重建/逐要件 diff/按台账 kind 分类/处置); each 输入/输出/判定 = True/True/True
+two-dispositions: True; two-bans: True; anchor: True
+mapping rows: 6; rows-shape-ok: True; required-covered: all True; review-row-names-both: True; no-dup-contact: True
+negative-cases: missing-reason-renamed=False carried-with-disposition=False out-of-domain-kind=False
+positive-case: True
+
+## M-11 — same-name word "disposition" collision reading
+$ grep -rn --include=*.py -w disposition tests/ | wc -l
+262
+$ grep -rl --include=*.py -w disposition tests/ | wc -l
+66
+# all coincidental (other artifacts' fields/terms; value domain disjoint from the ledger field)
+
+## M-12 — literal "138" hits in tests
+$ grep -rn --include=*.py -E '(^|[^0-9])138([^0-9]|$)' tests/
+tests/contract/test_validate_tasks_green_semantics.py:1  (T138 task id)
+tests/contract/test_validate_tasks_green_semantics.py:20 (T138)
+# coincidental; no test pins the shared mirror file count numerically
+
+## M-13 — requirement-section structure readings for quickstart S-1
+$ grep -n '^## 待落位原则草案' .specify/specs/123-commission-fidelity/requirements.md
+46:## 待落位原则草案：XXV. Commission Fidelity（委托保真）
+# draft section: 17 lines, table_rows=0, has_owner_pointer=True
+$ test -e shared/definitions/commission-fidelity-definitions.md; echo "exit=$?"
+exit=1   (pre-implementation, expected)

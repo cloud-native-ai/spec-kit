@@ -3,9 +3,9 @@
 **Feature ID**: 123
 **Name**: Commission Fidelity（委托保真）
 **Description**: 把「原文即准」从零散习惯推广为一条待落位原则（Principle XXV 草案入规格、不直接改宪法）加一份完整纪律 owner 文档（规范载体、保真台账字段封闭集、要件四类与删除判别程序、回译程序、适用面映射），并以定向契约测试锁住 owner 文档形态与指针一致性；映射只声明不接线，不新增 linter / 评分器 / 登记系统 / 流程步骤，宪法落位由线后干净上下文子代理执行 `/speckit.constitution`。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-10
-**Last Updated**: 2026-12-10（requirements 新建；clarify 复核）
+**Last Updated**: 2026-12-10（plan 完成：plan 产物集 + 三门读数）
 
 ## Overview
 
@@ -32,10 +32,11 @@ Clarify 复核（2026-12-10，无人值守自裁决，5 问 5 答）：
 4. Mapping adjudicated as **declaration, not wiring**: six named contact points (run-agent dispatch payload; stage-prompts skeleton and brief; create-plan / create-tasks / create-requirements restatement surfaces; review records) are marked owes / does-not-owe by path, and none of those files may change in this line (A-03, FR-018).
 5. Targeted structural contract test specified at `tests/contract/test_commission_fidelity.py` covering owner-document sections and closed sets, ledger value-domain completeness (including negative cases), one `changes` example plus one `unchanged` counterexample per class, the four back-translation steps, mapping coverage of the declared contact-point set, and principle-to-owner pointer consistency.
 6. Clarify 复核（2026-12-10）：映射行语义（现状读数、非改动指令）、台账与 session/brief 载体的从属关系、四条宪法边界的判定方式句、`/speckit.constitution` 交接契约（入参 / 回指 / 不回写 / 非编号预留）与绑定复扫结论均写回 requirements.md。
+7. Plan 落盘（2026-12-10）：`plan.md`（Constitution Check 24 行，IV `Partial (justified)`；Decision Tensions T-001 映射只声明不接线 / T-002 原则不落位宪法 / T-003 结构测试是唯一机械守卫；Expected Artifact Set standard 17 成员；Fact Impact Sweep 9 类零 `affected`）、`research.md`（Q1–Q8 / M-01…M-12 / C-D1…C-D4）、`data-model.md`（E-1…E-6 / I-01…I-12 / V-01…V-16）、`quickstart.md`（落位入参与期望 S-1…S-3）、`feature-ref.md`（共享交付根 1 条）与 5 份契约（C-01…C-28，与 FR-001…FR-028 一一对应）；EP-004…EP-006 全部实测转 `verified`。
 
 ## Planned Delivery
 
-Plan 尚未产生。本段在 plan 阶段按模板的两行指针填写：`plan.md` § `### Expected Artifact Set` 与 `plan.md` § `## Fact Impact Sweep`；plan 同时 MUST 确认或裁定契约测试的单一路径（A-09）并测量 EP-004…EP-006。
+Plan 已完成（2026-12-10）。交付集与镜像义务见 `.specify/specs/123-commission-fidelity/plan.md` § `### Expected Artifact Set`（17 成员：11 项 standard-spec-stage、2 项 feature-delivery〔owner 文档 + 镜像〕、1 项 pinned-test〔`tests/contract/test_commission_fidelity.py`〕、2 项 lifecycle-target、1 项 requirements 只读修改票）与 § `### Mirror Obligations`（shared 对，无新增漂移判据）；事实影响扫描见同文件 § `## Fact Impact Sweep`（9 类事实、零 `affected`）。A-09 的契约测试路径裁定沿用缺省单一路径；EP-004 / EP-005 / EP-006 均已在本阶段实测转 `verified`（证据 `test-evidence/plan-measurements.txt`）。
 
 ## Implementation Notes
 
@@ -67,4 +68,5 @@ Plan 尚未产生。本段在 plan 阶段按模板的两行指针填写：`plan.
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-10 | requirements | Draft | 28 FR / 10 SC / 10 assumptions / 4 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（334 行 / 38 definition rows / 0 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；E3 `not-run-docs-only`；Feature 123 行 + 本详情文件已注册；绑定待 clarify 复扫（A-06） |
-| 2026-12-10 | clarify | Draft | 5 问 5 答入 FR-009 / FR-028 / §边界 / A-03；reuse-first 复扫保留绑定 123；validator `status ok` 0 error / 0 warning（344 行 / 38 definition rows，doc-order pass）；pre-analyze --stage requirements `pass`（0 error / 23 预期 advisory）；E3 `not-run-docs-only`；证据 `test-evidence/clarify-gates.txt` / `clarify.jsonl` |
+| 2026-12-10 | clarify | Draft（当时读数） | 5 问 5 答入 FR-009 / FR-028 / §边界 / A-03；reuse-first 复扫保留绑定 123；validator `status ok` 0 error / 0 warning（344 行 / 38 definition rows，doc-order pass）；pre-analyze --stage requirements `pass`（0 error / 23 预期 advisory）；E3 `not-run-docs-only`；证据 `test-evidence/clarify-gates.txt` / `clarify.jsonl` |
+| 2026-12-10 | plan | Planned | plan 产物集落盘（plan / research / data-model / quickstart / feature-ref / 5 contracts 28 条款）；Constitution Check 24 行（IV Partial justified）；三门：pre-analyze `pass`（0 error / 56 advisory）、overlap `decision=overlap`（089 nested-path 目录级声明，如实记录）、decision-tensions 0 error；E3 `not-run-docs-only`；证据 `test-evidence/plan-gates.txt` / `plan-measurements.txt` / `plan.jsonl` |

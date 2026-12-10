@@ -1,0 +1,55 @@
+# Plan-stage gates — 123-commission-fidelity
+# Date: 2026-12-10 · stage_base: 8bcc12cef · all commands repo-root relative
+
+## Gate 1 — pre-analyze-check.py --stage plan
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/123-commission-fidelity --stage plan --repo .
+{"stage": "plan", "decision": "pass", "summary": {"errors": 0, "advisories": 56, "waived": 0, "fr": 28, "sc": 10, "tasks": 0, "clauses": 28, "files": 12}}
+# summary: {"errors": 0, "advisories": 56, "waived": 0, "fr": 28, "sc": 10, "tasks": 0, "clauses": 28, "files": 12}
+# exit code: 0
+# advisory composition (all expected missing-path, same class as the requirements/clarify stages):
+#   - shared/definitions/commission-fidelity-definitions.md (pre-implementation)
+#   - .specify/shared/definitions/commission-fidelity-definitions.md (pre-implementation)
+#   - tests/contract/test_commission_fidelity.py (pre-implementation)
+#   - .specify/templates/commands/ (retired directory mentioned in plan Mirror Obligations)
+# clause extraction read: 28 clauses across 5 contract files, consistent with FR-001…FR-028 (1:1)
+
+## Gate 2 — overlap-check.py (recorded as-is, per dispatch)
+$ python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/123-commission-fidelity --repo .
+overlap-check: current=123-commission-fidelity checked=105 overlaps=1 decision=overlap
+{"decision": "overlap", "current_paths": ["shared/definitions/commission-fidelity-definitions.md"],
+ "overlaps": [{"other_spec": "089-script-interface-contract", "relation": "nested-path",
+               "current_path": "shared/definitions/commission-fidelity-definitions.md",
+               "other_path": "shared/definitions"}]}
+# exit code: 1 (documented semantics: 0 = clear / 1 = overlap / 2 = input error; the verdict is also carried in the JSON payload)
+#
+# Adjudication (recorded, not silently repaired):
+# - 089's feature-ref.md line 16 declares a *directory-scope* structure claim `shared/definitions/`
+#   (an explicit directory claim kept by the engine's declared-path collector); its actual delivered
+#   file set (feature-ref lines 25-26) is `shared/definitions/script-interface-definitions.md` and
+#   `shared/definitions/framework-map.md`, neither of which is this feature's new file.
+# - The nested-path reading is therefore structural (directory claim ⊃ new file), not an ownership
+#   collision: no shared-root FILE is claimed by two features, and this feature creates a new file.
+# - Dispatch instruction for this stage is "record as-is"; the reading is preserved here and in the
+#   state spine. No contact with 089's files in this change set (both files above are outside
+#   SC-007's allowed difference set ①–⑥).
+
+# Re-run after the same-author audit repairs (plan-audit.md: A2 / B1 / B2 / B3 fixed in place):
+# the three gates were re-executed on the final tree with identical readings
+# (pre-analyze: pass 0 errors / 56 advisories; overlap: decision=overlap exit 1; decision-tensions: 0 errors).
+
+## Gate 3 — validate-decision-tensions.py
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/123-commission-fidelity
+spec: .specify/specs/123-commission-fidelity
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 323 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+# exit code: 0
+# first run reported 1 HIGH (T-001 expected_sacrifice bound two SC identifiers, SC-005 and SC-007);
+# repaired in place by removing the second identifier from the sacrifice sentence; re-run is clean.
