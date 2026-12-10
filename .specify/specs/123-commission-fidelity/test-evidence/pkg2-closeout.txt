@@ -1,0 +1,43 @@
+# pkg2 (T012–T022) close-out readings
+# captured_at: 2026-12-10T06:19:40Z
+# commits: US2=276ba7529  US3=9515e096e  US4=c397cdffa
+
+## mirror check (relative judgement)
+# command: python3 scripts/python/sync-mirrors.py --check --only shared
+scope --only: shared
+ok    shared/ == .specify/shared/ (139 files, byte-identical)
+# exit_status=0
+# baseline: 2026-12-10 pre-edit rc 0 / 138 files byte-identical; now 139 files byte-identical (owner doc pair is the +1; no new drift pairs)
+
+## owner/mirror byte compare
+# command: cmp shared/definitions/commission-fidelity-definitions.md .specify/shared/definitions/commission-fidelity-definitions.md
+identical
+
+## scope readings (pkg2 window: addba22d0..HEAD)
+# changed paths:
+.specify/shared/definitions/commission-fidelity-definitions.md
+.specify/specs/123-commission-fidelity/tasks.md
+.specify/specs/123-commission-fidelity/test-evidence/us2-runs.txt
+.specify/specs/123-commission-fidelity/test-evidence/us3-runs.txt
+.specify/specs/123-commission-fidelity/test-evidence/us4-runs.txt
+shared/definitions/commission-fidelity-definitions.md
+# untracked (git ls-files --others --exclude-standard):
+.specify/specs/123-commission-fidelity/test-evidence/pkg2-closeout.txt
+(end)
+# .specify/constitution.md in change set:
+(empty = untouched)
+# named contact paths in change set:
+(empty = untouched)
+
+## owner doc structure
+# '## ' sections: 5
+# '### 要件 N：' subsections: 4
+# '### 步骤 N：' subsections: 4
+# 'xxv' occurrences (any case): 0
+# rationale conclusion occurrences: 0
+# draft obligation label occurrences: 0
+# doc bytes: 12944 / lines: 117
+
+## task rows flipped this package
+# T012–T018 [X] (US2, commit 276ba7529); T019–T021 [X] (US3, commit 9515e096e); T022 [X] (US4, commit c397cdffa)
+# guard runs: see us2-runs.txt / us3-runs.txt / us4-runs.txt (all 18 module functions green at least once; 10+5+7 selected runs, rc 0)
