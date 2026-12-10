@@ -102,3 +102,16 @@
 ## 5. 适用面映射（Applicability Mapping）
 
 本节拥有接触点封闭集与逐行欠/不欠判据的定义正文；其余位置引用这些内容时 MUST 按路径 + 本节锚点。
+
+本节声明接触点封闭集与逐行欠/不欠读数——映射是声明，不是改动；被点名的文件在本线零改动。
+
+| 接触点 | 路径引用 | 欠/不欠 | 判据 |
+|--------|----------|---------|------|
+| run-agent 派发载荷 | `skills/internal/run-agent/SKILL.md` | 欠台账 | 派发载荷以任务 brief 形态转述委托并下发给子代理，载荷自身不附台账，转述处的缺口没有可检出的载体。 |
+| stage-prompts 三段骨架与 brief | `skills/external/sdd-loop-driver/references/stage-prompts.md` | 欠台账 | 三段骨架的任务 brief 是同语压缩的转述发生处，骨架不携带原文锚点或台账形态。 |
+| create-plan | `skills/internal/create-plan/SKILL.md` | 欠台账 | plan 阶段把上游规格整理为设计摘要，摘要处没有台账义务，范围量词可被静默收窄。 |
+| create-tasks | `skills/internal/create-tasks/SKILL.md` | 欠台账 | tasks 阶段把设计产物压缩为任务行，任务 brief 可能丢掉要件且无可复算的台账。 |
+| create-requirements | `skills/internal/create-requirements/SKILL.md` | 不欠 | 其产物 requirements.md 的 Input 字段逐字保留委托原文，规范锚已在位，转述仍有可寻原文。 |
+| review 记录 | `skills/internal/review-feature-quality/SKILL.md` 与命令面 `templates/commands/review.md` | 欠台账 | 评审记录是行动前转述的发生处，记录形态当前没有台账与回译要求。 |
+
+**声明语义**：上表的「欠/不欠」是映射时刻的现状读数，不是待办、改动指令或义务施加；接线（在上述接触点内实际嵌入台账与回译）属后续特性，本线只声明、不接线。成员集增补 MUST 回到本节做一次 owner 修订并同批更新守卫模块 `tests/contract/test_commission_fidelity.py`，MUST NOT 删减六项。

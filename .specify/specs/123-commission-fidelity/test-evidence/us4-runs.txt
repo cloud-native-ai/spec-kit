@@ -1,0 +1,37 @@
+# pkg2 / US4 runs — T022
+# T022 — mapping closed set coverage + rows shape
+# captured_at: 2026-12-10T06:18:49Z
+# command: python3 scripts/python/sync-mirrors.py --write --only shared (prerequisite: 1 file synced; cmp owner/mirror = identical)
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_mapping_closed_set_coverage tests/contract/test_commission_fidelity.py::test_mapping_rows_shape -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_mapping_closed_set_coverage tests/contract/test_commission_fidelity.py::test_mapping_rows_shape -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.25s ===============================
+# exit_status=0
+
+# US4 Checkpoint — mapping guards (2) + US1 regression on the completed owner page (5)
+# captured_at: 2026-12-10T06:19:04Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py::test_mapping_closed_set_coverage tests/contract/test_commission_fidelity.py::test_mapping_rows_shape tests/contract/test_commission_fidelity.py::test_owner_document_five_sections tests/contract/test_commission_fidelity.py::test_owner_mirror_byte_identical tests/contract/test_commission_fidelity.py::test_principle_pointer_consistency tests/contract/test_commission_fidelity.py::test_principle_draft_six_obligations_and_rationale tests/contract/test_commission_fidelity.py::test_principle_draft_has_no_field_tables -p no:cacheprovider
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py::test_mapping_closed_set_coverage tests/contract/test_commission_fidelity.py::test_mapping_rows_shape tests/contract/test_commission_fidelity.py::test_owner_document_five_sections tests/contract/test_commission_fidelity.py::test_owner_mirror_byte_identical tests/contract/test_commission_fidelity.py::test_principle_pointer_consistency tests/contract/test_commission_fidelity.py::test_principle_draft_six_obligations_and_rationale tests/contract/test_commission_fidelity.py::test_principle_draft_has_no_field_tables -p no:cacheprovider
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [7 items]
+
+.......                                                                  [100%]
+============================== 7 passed in 6.26s ===============================
+# exit_status=0

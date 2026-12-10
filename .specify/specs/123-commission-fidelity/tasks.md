@@ -139,7 +139,7 @@
 
 **Independent Test**: `::test_mapping_closed_set_coverage` 与 `::test_mapping_rows_shape` 全绿；映射行只含路径引用、欠/不欠读数与判据。
 
-- [ ] T022 [US4] [blockedBy: T021] Author `shared/definitions/commission-fidelity-definitions.md` § 5 适用面映射：表头 `| 接触点 | 路径引用 | 欠/不欠 | 判据 |`；表体恰六行、一行一个接触点（>6 或 <6 均违例）；review 行同行点名 `skills/internal/review-feature-quality/SKILL.md` 与 `templates/commands/review.md`（只读路径引用）；逐行欠/不欠 + 一句判据 + 声明语义注记（现状读数、非待办、接线属后续特性）；运行 `::test_mapping_closed_set_coverage` 与 `::test_mapping_rows_shape` — 承载 FR-017 [green: contracts/mapping.contract.md#C-17]
+- [X] T022 [US4] [blockedBy: T021] Author `shared/definitions/commission-fidelity-definitions.md` § 5 适用面映射：表头 `| 接触点 | 路径引用 | 欠/不欠 | 判据 |`；表体恰六行、一行一个接触点（>6 或 <6 均违例）；review 行同行点名 `skills/internal/review-feature-quality/SKILL.md` 与 `templates/commands/review.md`（只读路径引用）；逐行欠/不欠 + 一句判据 + 声明语义注记（现状读数、非待办、接线属后续特性）；运行 `::test_mapping_closed_set_coverage` 与 `::test_mapping_rows_shape` — 承载 FR-017 [green: contracts/mapping.contract.md#C-17]
 
 **Checkpoint**: US4 独立可验——映射声明可解析，覆盖数 = 声明数，被点名文件零触碰。
 
