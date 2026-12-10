@@ -1,0 +1,107 @@
+# Analyze-loop repair gates — 123-commission-fidelity (analyze-r2 round 2 / a3 读域)
+# Date: 2026-12-10 · run: r20261210T040000Z-123a · stage: analyze · package: analyze-r2-a3 ·
+# base: 1fa3d76c4 · all commands repo-root relative
+# Input: test-evidence/analyze/r2-a3-findings.md (5 new findings — 1 HIGH independently
+#        verified pass + 2 MEDIUM + 2 LOW; prior round's 8 required + 3 LOW all resolved)
+# Write surface (per assignment): contracts/ (clause ids C-01…C-28 stable; no new clause,
+#        C-029+ unused) + tasks.md + this evidence file.
+
+## Disposition map
+
+| id | sev | loci touched | disposition |
+|----|-----|--------------|-------------|
+| r2-a3-F001 | HIGH | contract-test.contract.md C-23 + 守卫义务; tasks.md T003/T004/T023/T024 | fixed — 「测试逻辑零写仓库树」判据；缓存路径（`__pycache__`、`.pytest_cache`）不计入判据；复算读数 = 运行前后 `git status --porcelain`（剔除 `?? .pytest_cache/` 行）逐行一致 ∧ 测试代码静态审计；`PYTHONDONTWRITEBYTECODE=1` 与 `-p no:cacheprovider` 为可选项（不改变唯一入口前提） |
+| r2-a3-F002 | MEDIUM | ledger-and-classes.contract.md C-08 + 守卫义务; tasks.md T013 | fixed — 取向 (b)：回退 `target_span` 条件化，恢复「恒必填（dropped 时承载具名缺口位）」，对齐 data-model E-3 `:39`（「丢弃时为台账内的具名缺口位」）与 `:45` 谓词投影；负例「dropped 填 target_span」删除，正例补具名缺口位 target_span。取向说明见 § Orientation |
+| r2-a3-F003 | MEDIUM | ledger-and-classes.contract.md C-08 + 守卫义务; contract-test.contract.md C-21②; tasks.md T003/T013 | fixed — 「恰七例」改下界「至少十例分支负例」；补 renamed 缺 target_span（⑦）、dropped 缺 target_span（⑧，恒必填的跨类别判别样本）、dropped 缺 disposition（⑨）、dropped+excluded-with-reason 缺 reason（⑩） |
+| r2-a3-F004 | LOW | principle-and-owner.contract.md C-06 锚③ + 守卫义务; tasks.md T008/T011 | fixed — 锚③改三路合取：(a) XXV 全文缺席（大小写不敏感，含 `xxv`）；(b) 含原则名行无独立 `25`；(c) 候选 `\b[IVXLCDM]{1,8}\b` 经缩写白名单 `ID/CLI/XML/MD` 剔除后做全词罗马结构校验（fullmatch），任一通过即转红；并补误报防护回归样本 |
+| r2-a3-F005 | LOW | ledger-and-classes.contract.md C-08 | fixed — 失败面括注改「（缺失必填字段、出现禁止字段或取值越域）」，与判定集的越域样例对齐 |
+
+## Orientation & disclosed decisions
+
+- **F002 取向 = (b)（回退 C-08 条件化）**。报告 §6 要求取向由编排者裁定；本回环的裁定依据为两条已记录事实：
+  (i) 写面仅含 `contracts/` + `tasks.md` + 证据——option (a)（改 data-model `:39/:45`）越出声明范围；
+  (ii) 记录意图单向支持 (b)：data-model E-3 `:39` 明言 dropped 仍有落点（「台账内的具名缺口位」）、`:45` 谓词投影 `source_span / kind / target_span` 为无条件合取；a1 第 1 轮 a1-F003 同样以三字段无条件必填为前提；requirements FR-007/FR-008 不载任何 target_span 条件。6dbaa2290 引入的条件化无上游依据。故按记录意图恢复，未发明新意图。
+- **`.pytest_cache` 事实**（可复算）：`git check-ignore -v .pytest_cache` → NOT ignored；`.gitignore:2` 仅覆盖 `__pycache__/`。仓库亦无 pytest 配置抑制 cacheprovider（`grep addopts/cacheprovider` 零命中）。因此「porcelain 前后一致」判据的复算命令必须显式剔除 `?? .pytest_cache/` 行；两个抑制手段保持可选项（按任务要求的「可选项」形态）。
+- **F003 集扩展**：报告 rec 点名两例分支负例（renamed 缺 target_span；dropped+excluded-with-reason 缺 reason）。按同一「每分支须有负例」判据补齐 dropped 缺 target_span（⑧，同时是 (b) 对旧条件化实现的判别样本）与 dropped 缺 disposition（⑨）；集合表述改下界（「至少十例」），rec 的两例均在内。
+- **F004 措辞纠正（机械验证驱动）**：`MIX` 本身是结构合法罗马数字（M+IX=1009，`fullmatch` 命中），不能作「非编号词不误报」样例；实测不命中的样本为 `MILD` / `LID`，契约与任务行采用后者。
+
+## Gate 1 — validate-tasks.py
+$ /usr/bin/python3 .specify/scripts/python/validate-tasks.py .specify/specs/123-commission-fidelity/tasks.md
+PASS: .specify/specs/123-commission-fidelity/tasks.md — 0 error(s), 0 warning(s)
+# exit code: 0
+# 32 rows (T001…T032); 28 [green:] claims (the 29th `[green:` occurrence is the Format-section
+# grammar placeholder `<C-NN>`, not a claim); every clause claimed exactly once; green-cross-phase
+# monotonic (0 warnings).
+
+## Gate 2 — decomposition-check.py --mode tasks
+$ /usr/bin/python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/123-commission-fidelity/requirements.md --tasks .specify/specs/123-commission-fidelity/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 28, "task_count": 32, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-10T05:42:44Z"}
+# exit code: 0
+
+## Gate 3 — pre-analyze-check.py --stage tasks
+$ /usr/bin/python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/123-commission-fidelity --stage tasks --repo .
+stage=tasks decision=pass summary={"errors": 0, "advisories": 66, "waived": 0, "fr": 28, "sc": 10, "tasks": 32, "clauses": 28, "files": 14}
+# exit code: 0
+# 66 missing-path advisories = same pre-implementation class as the baseline (owner doc, mirror,
+# test module, retired .specify/templates/commands/); none is a new advisory class.
+
+## Gate 4 — pre-analyze-check.py --stage plan
+$ /usr/bin/python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/123-commission-fidelity --stage plan --repo .
+stage=plan decision=pass summary={"errors": 0, "advisories": 66, "waived": 0, "fr": 28, "sc": 10, "tasks": 32, "clauses": 28, "files": 14}
+# exit code: 0
+
+## Supplementary — clause coverage accounting
+$ /usr/bin/python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/123-commission-fidelity
+claimed clauses (this feature): 28; FR universe 28 / FR claimed 28 / FR uncovered 0
+  [clause-uncovered] pass (785) — 0 beyond the frozen baseline
+  [fr-uncovered] pass (0)
+  [coverage-baseline-delta] pass (0)
+  [clause-unparsable] fail (111) — corpus-wide pre-existing class (identical to tasks-stage reading)
+0 error(s), 1 warning(s); status: ok
+# exit code: 0 — 0 uncovered / 0 dangling claims.
+
+## Supplementary — mechanical verification (single-run evidence, run via stdin, no scratch files)
+
+### F003 decision-set discriminator (unconditional vs old conditional predicate)
+$ /usr/bin/python3 - <<'EOF'  (predicates per data-model E-3 :39/:45; 10 negatives + 1 positive)
+uncond rejects all 10: True | uncond accepts positive: True
+old conditional: negative 08 (dropped no target_span) flips to COMPLETE and the positive flips to
+INCOMPLETE -> the reworked set discriminates (b) against the 6dbaa2290 conditional in both directions.
+EOF
+
+### F004 criterion behavior (candidate + whitelist + structural fullmatch)
+RED  'Commission Fidelity 遵循原则 XXV'          hits=['XXV']    (also caught by case-insensitive XXV check)
+ok   'Commission Fidelity 遵循原则 xxv'          (caught by the case-insensitive whole-doc check)
+ok   'Commission Fidelity 按原则 25 落地'         (caught by the same-line arabic-25 check)
+ok   '…MD 文件' / '…CLI 入口' / '…ID 生成' / '…XML 无关'   (whitelist; zero false reds)
+ok   '…MILD 表述' / '…LID 含义'                    (structural check; zero false reds)
+RED  '…MIX 样本'                                   (MIX is a valid Roman numeral = 1009 -> correctly red;
+                                                    hence MIX is NOT used as a no-false-positive sample)
+
+## Residual scans (all zero hits over contracts/ + tasks.md)
+- `七例` / `恰七` → 0
+- `dropped 禁现` → 0
+- `仓库树零写入` → 0
+- `不含 target_span` → 0
+- `MIX` → 0
+
+## Structure counts (recomputable)
+- Clauses: 28 (`C-01`…`C-28` bold-clause tags each exactly once across 5 contract files); no new clause ids.
+- Tasks: 32 rows (T001…T032, unique); `[green:]` real claims 28, one per clause; 0 dangling.
+- Test-function roster: 18 names unchanged (contract-test § 断言分布 untouched).
+
+## PLAN-EDIT declarations
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/contract-test.contract.md — C-23: 写边界判据可判定化（测试逻辑零写仓库树；`__pycache__`/`.pytest_cache` 缓存路径不计入判据；复算读数 = 前后两次 `git status --porcelain` 剔除 `?? .pytest_cache/` 行逐行一致 + 测试代码静态审计；`PYTHONDONTWRITEBYTECODE=1` 与 `-p no:cacheprovider` 为可选抑制手段）+ C-21② 负例计数改「至少十例分支负例」（r2-a3-F001、r2-a3-F003）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/contract-test.contract.md — § 守卫义务：复算读数与缓存豁免同步（r2-a3-F001）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/ledger-and-classes.contract.md — C-08: `target_span` 恢复恒必填（dropped 时承载具名缺口位，对齐 data-model E-3 :39/:45 记录意图，回退 6dbaa2290 的条件化）；判定集改下界并补四例分支负例；失败面括注补「取值越域」（r2-a3-F002、r2-a3-F003、r2-a3-F005）；分类=substantive（契约语义——按记录意图恢复，取向 (b) 由写面约束与上游证据唯一确定）
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/ledger-and-classes.contract.md — § 守卫义务：C-08 负例计数与分支覆盖描述同步（r2-a3-F003）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/principle-and-owner.contract.md — C-06 锚③：三路合取（XXV/xxv、同行 25、候选+白名单+罗马结构 fullmatch），补误报防护面（r2-a3-F004）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/principle-and-owner.contract.md — § 守卫义务：变异方向补 xxv 与「原则 25」变体、误报防护回归样本（r2-a3-F004）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/tasks.md — T003/T004/T008/T011/T013/T023/T024 行级同步（判定集计数与分支、target_span 恒必填、编号缺席判据、可选缓存抑制、porcelain 相对判据）；任务数 32 与绿点分区不变（r2-a3-F001…F004）；分类=minor
+
+## Notes
+- F002 的跨域对端（data-model V-05 的「三条负例与一条正例」描述）仍窄于契约的十例 + 一例；
+  data-model 属 a2 读域且不在本回环写面，未改——供 a2 域下轮增量核验（契约侧行为已由 C-08 钉死）。
+- requirements FR-008 / SC-002 的「与」字面（a3-F009 遗留备注）未改，归 a1 域。
+- 本轮未新增测试运行（守卫模块尚不存在于树中——implement 阶段产物）；所录机械验证为契约判据
+  自身的可判定性证据，不是契约测试运行。

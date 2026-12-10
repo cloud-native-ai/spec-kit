@@ -20,7 +20,7 @@
   - `## 5. 适用面映射（Applicability Mapping）`
 
   每节 MUST 在声明段声明它所拥有的内容；其余位置（本规格、原则草案、命令与技能文档）引用这些内容时 MUST 使用路径 + 节锚点。(FR-005)
-- **C-06** (pointer relationship only): 原则草案与 owner 文档之间 MUST 只是指针关系——本规格的 `## 待落位原则草案：XXV. Commission Fidelity（委托保真）` 节 MUST 含指向 `shared/definitions/commission-fidelity-definitions.md` 的指针句，且该节内 markdown 表行（以 `|` 开头的行）计数 MUST 为 0；owner 文档 MUST 按名称「Commission Fidelity（委托保真）」引用原则，MUST NOT 以编号引用该原则（含草案编号 `XXV`），MUST NOT 转述原则的义务清单或 Rationale 正文。三条判定锚均可机械复算：① owner 文档不含 Rationale 的结论句字面「以更窄的范围正确地做错的事」；② 义务标签缺席——标签集由本规格草案节内以 `- **` 起、以 `**：` 收束的加粗列表标签解析（恰六条；含带英文括注与不带括注两种形态），守卫逐条断言其字面不在 owner 文档出现；③ 编号缺席——owner 文档全文不含 `XXV` 字面，且含「Commission Fidelity」的行不出现独立罗马数字词元（`\b[IVXLCDM]{1,8}\b`）。(FR-006)
+- **C-06** (pointer relationship only): 原则草案与 owner 文档之间 MUST 只是指针关系——本规格的 `## 待落位原则草案：XXV. Commission Fidelity（委托保真）` 节 MUST 含指向 `shared/definitions/commission-fidelity-definitions.md` 的指针句，且该节内 markdown 表行（以 `|` 开头的行）计数 MUST 为 0；owner 文档 MUST 按名称「Commission Fidelity（委托保真）」引用原则，MUST NOT 以编号引用该原则（含草案编号 `XXV`），MUST NOT 转述原则的义务清单或 Rationale 正文。三条判定锚均可机械复算：① owner 文档不含 Rationale 的结论句字面「以更窄的范围正确地做错的事」；② 义务标签缺席——标签集由本规格草案节内以 `- **` 起、以 `**：` 收束的加粗列表标签解析（恰六条；含带英文括注与不带括注两种形态），守卫逐条断言其字面不在 owner 文档出现；③ 编号缺席——三路合取：(a) owner 文档全文不含 `XXV` 字面（大小写不敏感，小写 `xxv` 同判）；(b) 含「Commission Fidelity」的行不出现独立阿拉伯数字词元 `25`（同行判定）；(c) 含「Commission Fidelity」的行不出现罗马数字**编号**词元——行内取独立大写词元候选（`\b[IVXLCDM]{1,8}\b`），剔除常见缩写白名单 `ID` / `CLI` / `XML` / `MD`，再对剩余候选做**全词**罗马数字结构校验（`re.fullmatch(r'M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})', 候选)` 且匹配消费整个候选），任一候选通过即转红——结构校验使 `MILD` / `LID` 一类非编号词不误报，白名单使 `CLI` / `MD` 一类与罗马结构同形的常见缩写不误报。(FR-006)
 
 ## 可追溯性
 
@@ -36,6 +36,6 @@
 ## 守卫义务
 
 - C-01 的判据在 requirements / clarify / analyze 阶段由逐字比对记录承载（`test-evidence/verbatim-check.txt`）；契约测试不复述委托原文（测试钉值只允许用于结构断言）。
-- C-02 / C-05 / C-06 的断言对象是文本结构：节标题定位与 `^## ` 节计数（恰为 5）、指针句在场、表行计数、owner 文档对 Rationale 结论句字面的缺席、义务标签字面的缺席、以及编号引用的缺席。变异方向：删除任一节的标题、新增第六个 `## ` 节、把指针句改成裸路径、在原则草案节内插入一张表、把草案义务标签（如 `**保真台账（Fidelity ledger）**`）复制进 owner 文档、或在 owner 文档写入 `XXV` 编号引用 → 对应断言 MUST 转红；复原 MUST 转绿。
+- C-02 / C-05 / C-06 的断言对象是文本结构：节标题定位与 `^## ` 节计数（恰为 5）、指针句在场、表行计数、owner 文档对 Rationale 结论句字面的缺席、义务标签字面的缺席、以及编号引用的缺席。变异方向：删除任一节的标题、新增第六个 `## ` 节、把指针句改成裸路径、在原则草案节内插入一张表、把草案义务标签（如 `**保真台账（Fidelity ledger）**`）复制进 owner 文档、或在 owner 文档写入 `XXV` 编号引用（另须覆盖小写 `xxv` 与「原则 25」两种变体）→ 对应断言 MUST 转红；复原 MUST 转绿。误报防护回归样本：含 `CLI` / `MD` 或 `MILD` / `LID` 的合规行 MUST NOT 转红（锚 ③ 的白名单与结构校验）。
 - C-04 的双半边：`cmp` 两文件逐字节；镜像侧由 `sync-mirrors.py --check --only shared` 相对编辑前基线（2026-12-10 实测 rc 0、138 文件逐字节一致）判「无新增漂移」。
 - C-03 不由测试断言重复实现：它是范围判定，读数在 `verification.md` 的变更集记录与 SC-007 证据中；把变更集检查塞进契约测试会把它变成新的 linter（违反 FR-023 的边界）。
