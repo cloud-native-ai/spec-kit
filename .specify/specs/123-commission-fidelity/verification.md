@@ -13,6 +13,14 @@ and 1 asserts the missing owner document directly; none is an import error, a re
 or a fixture error. The 3 passing tests are the pure-data completeness predicate and the two
 requirements-side draft checks (the draft landed at requirements stage).
 
+## Smoke record（恰一条）
+
+smoke_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py
+smoke_exit_code=0
+smoke_evidence_path=.specify/specs/123-commission-fidelity/test-evidence/green-run.txt
+
+smoke 命令覆盖本特性的主流程（结构守卫模块的一次端到端运行：owner 文档五节、字段封闭集、要件四类样例、回译四步、映射封闭集与指针一致性），走唯一入口 `scripts/bash/run-tests.sh`，不是整个套件；完整输出与退出状态一次性捕获于证据文件（T023）。同名次失败清单相对 implement 入口冻结基线 `.specify/specs/123-commission-fidelity/baseline-failed.txt` 比较为 `comm -13` 空输出（定向集内零新增失败）。
+
 ## Scope readings
 
 ### T007 — constitution zero-change reading（FR-003、C-03）

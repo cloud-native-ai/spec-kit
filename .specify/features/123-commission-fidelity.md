@@ -5,7 +5,7 @@
 **Description**: 把「原文即准」从零散习惯推广为一条待落位原则（Principle XXV 草案入规格、不直接改宪法）加一份完整纪律 owner 文档（规范载体、保真台账字段封闭集、要件四类与删除判别程序、回译程序、适用面映射），并以定向契约测试锁住 owner 文档形态与指针一致性；映射只声明不接线，不新增 linter / 评分器 / 登记系统 / 流程步骤，宪法落位由线后干净上下文子代理执行 `/speckit.constitution`。
 **Status**: Planned
 **Created**: 2026-12-10
-**Last Updated**: 2026-12-10（tasks 完成：tasks.md 32 任务 / 8 相位 + 三门与覆盖读数）
+**Last Updated**: 2026-12-10（implement 收口包 pkg3：实现读数登记完成；状态翻转随收尾提交）
 
 ## Overview
 
@@ -34,6 +34,7 @@ Clarify 复核（2026-12-10，无人值守自裁决，5 问 5 答）：
 6. Clarify 复核（2026-12-10）：映射行语义（现状读数、非改动指令）、台账与 session/brief 载体的从属关系、四条宪法边界的判定方式句、`/speckit.constitution` 交接契约（入参 / 回指 / 不回写 / 非编号预留）与绑定复扫结论均写回 requirements.md。
 7. Plan 落盘（2026-12-10）：`plan.md`（Constitution Check 24 行，IV `Partial (justified)`；Decision Tensions T-001 映射只声明不接线 / T-002 原则不落位宪法 / T-003 结构测试是唯一机械守卫；Expected Artifact Set standard 17 成员；Fact Impact Sweep 9 类零 `affected`）、`research.md`（Q1–Q8 / M-01…M-12 / C-D1…C-D4）、`data-model.md`（E-1…E-6 / I-01…I-12 / V-01…V-17）、`quickstart.md`（落位入参与期望 S-1…S-3）、`feature-ref.md`（共享交付根 1 条）与 5 份契约（C-01…C-28，与 FR-001…FR-028 一一对应）；EP-004…EP-006 全部实测转 `verified`。
 8. Tasks 落盘（2026-12-10）：`tasks.md` 32 任务 / 8 相位（Setup 2 / Foundational 2〔守卫 18 函数 + 红跑〕/ US1 7 / US2 7 / US3 3 / US4 1 / US5 2 / Polish 8）；Tests Mode ON（宪法 IV + VII 模板类条款）；28/28 条款绿点各认领一次（coverage 预检 claimed 28 / FR 28/28 / uncovered-beyond-baseline 0）；`coverage-baseline.txt` 已冻结；PLAN-EDIT minor（`principle-and-owner.contract.md` C-02 traceability 改用 18 函数名册名）；三门读数见 `test-evidence/tasks-gates.txt`；维持 `Planned`。
+9. Implement 交付（2026-12-10，pkg1–pkg3）：owner 文档 `shared/definitions/commission-fidelity-definitions.md` 五节成文（12944 B / 117 行），镜像 `.specify/shared/definitions/commission-fidelity-definitions.md` 经同步引擎生成、逐字节一致（139 files，相对编辑前基线零新增漂移）；守卫模块 `tests/contract/test_commission_fidelity.py`（18 函数）先红（15/18 结构缺失，`test-evidence/red-first-2026-12-10.txt`）后绿（唯一入口 18 passed，`test-evidence/green-run.txt`），失败名相对冻结基线零新增；「不是 linter」边界审计成文（`test-evidence/guard-boundary-audit.txt`：只判文档结构与封闭集、零写仓库树、无运行时检测/网络）；范围读数 ⊆ 允许差异集 ①–⑥、`.specify/constitution.md` 与六个接触点文件零改动；SC-006 与 FR-019 的规范性定义正文计数 = 1（例外集逐项归类）；`verification.md` 成文（SC 矩阵、smoke 三字段、红跑记录、范围读数与落位交接披露）；`tasks.md` T023–T032 sigil 收口。
 
 ## Planned Delivery
 
@@ -72,3 +73,4 @@ Plan 已完成（2026-12-10）。交付集与镜像义务见 `.specify/specs/123
 | 2026-12-10 | clarify | Draft（当时读数） | 5 问 5 答入 FR-009 / FR-028 / §边界 / A-03；reuse-first 复扫保留绑定 123；validator `status ok` 0 error / 0 warning（344 行 / 38 definition rows，doc-order pass）；pre-analyze --stage requirements `pass`（0 error / 23 预期 advisory）；E3 `not-run-docs-only`；证据 `test-evidence/clarify-gates.txt` / `clarify.jsonl` |
 | 2026-12-10 | plan | Planned | plan 产物集落盘（plan / research / data-model / quickstart / feature-ref / 5 contracts 28 条款）；Constitution Check 24 行（IV Partial justified）；三门：pre-analyze `pass`（0 error / 56 advisory）、overlap `decision=overlap`（089 nested-path 目录级声明，如实记录）、decision-tensions 0 error；E3 `not-run-docs-only`；证据 `test-evidence/plan-gates.txt` / `plan-measurements.txt` / `plan.jsonl` |
 | 2026-12-10 | tasks | Planned | `tasks.md` 32 任务 / 8 相位；Tests Mode ON（宪法 IV + VII 模板类条款；守卫 = 18 函数结构契约模块，Foundational 先红后绿）；28/28 条款绿点各认领一次（coverage claimed 28 / FR 28/28 / uncovered-beyond-baseline 0）；`coverage-baseline.txt` 冻结；validate-tasks PASS 0/0、decomposition proceed（28/32）、pre-analyze `pass`（0 error / 66 预期 advisory）；PLAN-EDIT minor（C-02 traceability 函数名）；E3 `not-run-docs-only`；证据 `test-evidence/tasks-gates.txt` / `tasks.jsonl` / `coverage-accounting.txt` |
+| 2026-12-10 | implement（收口包 pkg3 / T026 登记复核） | Planned | 实现读数登记：owner 文档 12944 B 五节 + 镜像 139 files 逐字节一致（零新增漂移）；守卫 18/18 经唯一入口全绿、失败名相对冻结基线零新增、红跑 15/18 为结构缺失先行；边界审计（C-23 四类）成文；范围读数 ⊆ ①–⑥、宪法与六个接触点文件零改动；SC-006 / FR-019 计数 = 1；范围与交接披露见 `verification.md`。状态保持 `Planned`——`Implemented` 迁移归 implement 收尾提交 |

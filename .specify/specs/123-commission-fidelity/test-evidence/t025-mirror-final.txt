@@ -1,0 +1,11 @@
+# T025 mirror final re-capture — 2026-12-10T07:21:56Z
+# command: python3 scripts/python/sync-mirrors.py --write --only shared
+scope --only: shared
+ok    shared/ == .specify/shared/ (139 files, byte-identical)
+write_exit_status=0
+# command: python3 scripts/python/sync-mirrors.py --check --only shared
+scope --only: shared
+ok    shared/ == .specify/shared/ (139 files, byte-identical)
+check_exit_status=0
+# command: cmp shared/definitions/commission-fidelity-definitions.md .specify/shared/definitions/commission-fidelity-definitions.md
+cmp_exit_status=0 (identical)

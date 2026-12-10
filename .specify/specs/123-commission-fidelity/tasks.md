@@ -151,8 +151,8 @@
 
 **Independent Test**: 唯一入口运行全模块 `18 passed`；断言集合只判文档结构与封闭集。
 
-- [ ] T023 [US5] [blockedBy: T022] 在五节内容完成的树上经唯一入口运行全模块 `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py`（只读；可选：命令前加 `PYTHONDONTWRITEBYTECODE=1`、pytest 参数追加 `-p no:cacheprovider` 抑制解释器 / 运行器缓存写——可选项，不改变唯一入口前提），期望 `18 passed`；完整输出 + 退出状态捕获到 `.specify/specs/123-commission-fidelity/test-evidence/green-run.txt`；`verification.md` 写 smoke 三字段（`smoke_command` = 该命令、`smoke_exit_code=0`、`smoke_evidence_path` = 该文件）；同名次失败清单 `comm -13` 相对 implement 入口冻结基线为空 — 承载 FR-020、FR-021
-- [ ] T024 [US5] [blockedBy: T023] 审计守卫断言集合的「非 linter」边界：只判文档结构与封闭集、测试逻辑只读（零写仓库树——复算读数：测试运行前后两次 `git status --porcelain` 剔除 `?? .pytest_cache/` 行后逐行一致 + 测试代码静态审计无仓库树写调用；解释器 / 运行器生成的缓存路径 `__pycache__` / `.pytest_cache` 不计入判据——`.gitignore` 覆盖或按剔除规则豁免；唯一例外是 `tmp_path` 内的夹具副本——仓库外临时目录）、无运行时记录扫描 / 网络、无新流程步骤、无新脚本、pytest 模块排除于脚本接口契约；审计记录写入 `.specify/specs/123-commission-fidelity/test-evidence/guard-boundary-audit.txt` — 承载 FR-023 [green: contracts/contract-test.contract.md#C-23]
+- [X] T023 [US5] [blockedBy: T022] 在五节内容完成的树上经唯一入口运行全模块 `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py`（只读；可选：命令前加 `PYTHONDONTWRITEBYTECODE=1`、pytest 参数追加 `-p no:cacheprovider` 抑制解释器 / 运行器缓存写——可选项，不改变唯一入口前提），期望 `18 passed`；完整输出 + 退出状态捕获到 `.specify/specs/123-commission-fidelity/test-evidence/green-run.txt`；`verification.md` 写 smoke 三字段（`smoke_command` = 该命令、`smoke_exit_code=0`、`smoke_evidence_path` = 该文件）；同名次失败清单 `comm -13` 相对 implement 入口冻结基线为空 — 承载 FR-020、FR-021
+- [X] T024 [US5] [blockedBy: T023] 审计守卫断言集合的「非 linter」边界：只判文档结构与封闭集、测试逻辑只读（零写仓库树——复算读数：测试运行前后两次 `git status --porcelain` 剔除 `?? .pytest_cache/` 行后逐行一致 + 测试代码静态审计无仓库树写调用；解释器 / 运行器生成的缓存路径 `__pycache__` / `.pytest_cache` 不计入判据——`.gitignore` 覆盖或按剔除规则豁免；唯一例外是 `tmp_path` 内的夹具副本——仓库外临时目录）、无运行时记录扫描 / 网络、无新流程步骤、无新脚本、pytest 模块排除于脚本接口契约；审计记录写入 `.specify/specs/123-commission-fidelity/test-evidence/guard-boundary-audit.txt` — 承载 FR-023 [green: contracts/contract-test.contract.md#C-23]
 
 **Checkpoint**: US5 独立可验——守卫全绿且其能力边界成文。
 
@@ -162,8 +162,8 @@
 
 **Purpose**: 镜像终态、范围 / 单一 owner / 命名 / 相对判据读数、quickstart 复跑与交接披露。本相位不携带故事标签（校验规则）。
 
-- [ ] T025 Final 镜像复采：`python3 scripts/python/sync-mirrors.py --write --only shared` 后 `--check --only shared` 无新增漂移 + `cmp` 两处 owner 文件逐字节一致（覆盖 plan § Mirror Obligations 的单 shared 行；对 T009 的终态复验）— 承载 FR-004
-- [ ] T026 [blockedBy: T023] 更新 registry 载体：`.specify/features/123-commission-fidelity.md`（Status Tracking 增 implement 行、Key Changes、Last Updated）与 `.specify/features.md` 123 行（实现读数 + Last Updated；状态按 implement 完成度读数，不在本行预先翻转）
+- [X] T025 Final 镜像复采：`python3 scripts/python/sync-mirrors.py --write --only shared` 后 `--check --only shared` 无新增漂移 + `cmp` 两处 owner 文件逐字节一致（覆盖 plan § Mirror Obligations 的单 shared 行；对 T009 的终态复验）— 承载 FR-004
+- [X] T026 [blockedBy: T023] 更新 registry 载体：`.specify/features/123-commission-fidelity.md`（Status Tracking 增 implement 行、Key Changes、Last Updated）与 `.specify/features.md` 123 行（实现读数 + Last Updated；状态按 implement 完成度读数，不在本行预先翻转）
 - [ ] T027 [blockedBy: T022,T025] 范围审计（读数而非测试断言）：按 `.specify/specs/123-commission-fidelity/requirements.md` § Success Criteria 度量口径计算变更集（`git diff --name-only BASELINE..HEAD` ∪ 未跟踪文件），断言 ⊆ 允许差异集 ①–⑥、`.specify/constitution.md` 与七个映射点名路径不在变更集、无新脚本、镜像对逐字节一致；逐文件归类写入 `verification.md` § Scope readings — 承载 FR-003、FR-018、FR-024 [green: contracts/mapping.contract.md#C-18] [green: contracts/scope-and-handoff.contract.md#C-24]
 - [ ] T028 [blockedBy: T027] 单一 owner 计数读数：对台账字段封闭集与映射成员集分别执行 SC-006 口径的全仓检索（含允许例外集归类），计数 = 1；命中清单与逐命中归类写入 `verification.md` § Scope readings — 承载 FR-019、FR-025 [green: contracts/mapping.contract.md#C-19] [green: contracts/scope-and-handoff.contract.md#C-25]
 - [ ] T029 [P] Naming check：三个术语按 Grounded Naming 原样出现（Commission Fidelity（委托保真） / Fidelity ledger（保真台账） / Load-bearing classes（要件四类）），owner 文档落 `shared/definitions/`；记录写入 `.specify/specs/123-commission-fidelity/test-evidence/naming-check.txt` — 承载 FR-026 [green: contracts/scope-and-handoff.contract.md#C-26]

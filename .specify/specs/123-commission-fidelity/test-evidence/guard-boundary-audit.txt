@@ -1,0 +1,71 @@
+# Guard boundary audit — tests/contract/test_commission_fidelity.py (T024)
+# captured_at: 2026-12-10
+# scope: C-23 / FR-023「不是 linter」边界；判据形态归 contracts/contract-test.contract.md § C-23
+
+## 1. 断言集合只判文档结构与封闭集（不判运行时行为）
+
+静态审计：模块只导入 `re` / `pathlib.Path` / `pytest`（见 § 4）。全部 18 个测试函数与解析辅助读取两份
+Markdown 文档（owner 文档 + 本规格 requirements.md），断言对象是：
+- 五节标题各恰一次（`_check_five_sections`）
+- 台账字段表恰五行、字段封闭集相等（`_check_ledger_fields`）
+- 取值域两行声明与必填条件锚句（`_check_value_domains`）
+- 要件四类 `### 要件 N：` 子节与 `- changes: `/`- unchanged: ` 行计数（`_check_load_bearing`、`_check_class_samples`）
+- 回译四步 `### 步骤 N：` × 输入/输出/判定（`_check_back_translation_steps`）
+- 映射表恰六行、四列非空、欠/不欠封闭值域、点名路径各恰一行（`_check_mapping_coverage`、`_check_mapping_shape`）
+- 原则草案六义务标签 + Rationale、owner 指针与编号缺席（`_check_draft_obligations`、`_check_pointer_consistency`、`_check_draft_no_tables`）
+- 完整性谓词为纯函数（`_entry_complete`：输入 dict、输出 bool），13 例负例 + 1 例正例（`test_ledger_completeness_negative_cases`）
+无任何运行时行为断言：无计时、无进程、无文件大小/时间戳、无网络、无环境探测。
+
+## 2. 测试逻辑零写仓库树（C-23 可判定判据）
+
+### 2a. 前后 `git status --porcelain` 逐行一致（剔除 `?? .pytest_cache/` 行）
+
+命令与读数（本包实测）：
+  git status --porcelain | grep -v '^?? \.pytest_cache/' > /tmp/ga-before.txt
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py   # rc=0, 18 passed
+  git status --porcelain | grep -v '^?? \.pytest_cache/' > /tmp/ga-after.txt
+  diff /tmp/ga-before.txt /tmp/ga-after.txt   # rc=0，空 diff
+
+before 快照（运行前，3 行；均为本包进行中的规格产物）：
+ M .specify/specs/123-commission-fidelity/verification.md
+?? .specify/specs/123-commission-fidelity/test-evidence/green-run.names.txt
+?? .specify/specs/123-commission-fidelity/test-evidence/green-run.txt
+
+after 快照与 before 逐行一致（diff 空）。附带读数：原始 `git status --porcelain` 中不含
+`.pytest_cache` / `__pycache__` 行（两者被 .gitignore 覆盖），剔除规则本包未被实际触发。
+
+### 2b. 静态审计：写调用只出现在 `tmp_path` 派生路径上
+
+命令：grep -nE 'write_text|write_bytes|open\(|unlink|rename|mkdir|rmdir|touch|shutil|os\.remove|os\.makedirs' tests/contract/test_commission_fidelity.py
+
+写调用点（逐一定位；`renamed` 词形命中为 grep 子串误配，非写调用）：
+- L200 / L203  `variant.write_text(...)`          — `variant = Path(tmp_path) / "mutant.md"`（L199）
+- L526 / L527 / L529 / L532  `owner_copy.write_bytes(...)` / `mirror_copy.write_bytes(...)`
+      — `owner_copy = Path(tmp_path) / "owner.md"`、`mirror_copy = Path(tmp_path) / "mirror.md"`（L524–525）
+- L715 / L725 / L731  `variant.write_text(...)`   — `variant = Path(tmp_path) / "owner-variant.md"`（L712）
+- L735  `spec_variant.write_text(...)`            — `spec_variant = Path(tmp_path) / "spec-variant.md"`（L734）
+
+结论：全部写调用都在 pytest `tmp_path`（仓库外临时目录）内的夹具副本上；无任何仓库树路径被写。
+无 `open(` / `unlink` / `rename` / `mkdir` / `rmdir` / `touch` / `shutil` / `os.remove` / `os.makedirs` 调用。
+
+## 3. 无运行时记录扫描 / 无网络 / 无新流程步骤 / 无新脚本
+
+- 网络与子进程：grep -nE 'socket|requests|urllib|http|subprocess|os\.system|exec\(|eval\(' → 零命中。
+- 运行时记录扫描：grep -nE '\.specify/session|\.specify/knowledge' → 零命中；模块只读两份固定文档
+  （`shared/definitions/commission-fidelity-definitions.md`、镜像、`.specify/specs/123-commission-fidelity/requirements.md`），
+  不扫描 `.specify/` 运行时记录、不扫描 test-evidence、不读取交付时间线。
+- 新流程步骤：模块是既有 `tests/contract/` 目录下的 pytest 模块，经既有唯一入口收集运行；不新增命令、
+  不新增技能步骤、不注册任何 hook / gate。
+- 新脚本：本包变更集不含 `scripts/` 下任何文件（见 verification.md § T027 范围读数）；模块本身是
+  pytest 模块，按合同 `contract-test.contract.md#C-23` 与宪法 XXI 的 `pytest-module` 排除，不属脚本接口契约必需集。
+
+## 4. 导入面（`-h/--version` 与副作用契约不适用）
+
+imports: `from __future__ import annotations` / `re` / `pathlib.Path` / `pytest` — CPython ≥3.8 标准库 only + 既有 pytest；
+零第三方依赖、零项目模块导入。
+
+## Verdict
+
+C-23 四类边界（只判结构 ∧ 零写仓库树 ∧ 无运行时检测/网络 ∧ 零新机制）逐项成立；「测试逻辑零写仓库树」
+按可判定判据复算为真：前后 `git status --porcelain`（剔除 `?? .pytest_cache/`）逐行一致 ∧ 静态审计写调用
+全部落在 `tmp_path` 派生路径。无新脚本、无新流程步骤。
