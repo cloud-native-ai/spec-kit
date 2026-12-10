@@ -3,9 +3,9 @@
 **Feature ID**: 123
 **Name**: Commission Fidelity（委托保真）
 **Description**: 把「原文即准」从零散习惯推广为一条待落位原则（Principle XXV 草案入规格、不直接改宪法）加一份完整纪律 owner 文档（规范载体、保真台账字段封闭集、要件四类与删除判别程序、回译程序、适用面映射），并以定向契约测试锁住 owner 文档形态与指针一致性；映射只声明不接线，不新增 linter / 评分器 / 登记系统 / 流程步骤，宪法落位由线后干净上下文子代理执行 `/speckit.constitution`。
-**Status**: Planned
+**Status**: Implemented
 **Created**: 2026-12-10
-**Last Updated**: 2026-12-10（implement 收口包 pkg3：实现读数登记完成；状态翻转随收尾提交）
+**Last Updated**: 2026-12-10（implement 完成：`closure-acceptance-check` accept，`Planned → Implemented`）
 
 ## Overview
 
@@ -74,3 +74,4 @@ Plan 已完成（2026-12-10）。交付集与镜像义务见 `.specify/specs/123
 | 2026-12-10 | plan | Planned | plan 产物集落盘（plan / research / data-model / quickstart / feature-ref / 5 contracts 28 条款）；Constitution Check 24 行（IV Partial justified）；三门：pre-analyze `pass`（0 error / 56 advisory）、overlap `decision=overlap`（089 nested-path 目录级声明，如实记录）、decision-tensions 0 error；E3 `not-run-docs-only`；证据 `test-evidence/plan-gates.txt` / `plan-measurements.txt` / `plan.jsonl` |
 | 2026-12-10 | tasks | Planned | `tasks.md` 32 任务 / 8 相位；Tests Mode ON（宪法 IV + VII 模板类条款；守卫 = 18 函数结构契约模块，Foundational 先红后绿）；28/28 条款绿点各认领一次（coverage claimed 28 / FR 28/28 / uncovered-beyond-baseline 0）；`coverage-baseline.txt` 冻结；validate-tasks PASS 0/0、decomposition proceed（28/32）、pre-analyze `pass`（0 error / 66 预期 advisory）；PLAN-EDIT minor（C-02 traceability 函数名）；E3 `not-run-docs-only`；证据 `test-evidence/tasks-gates.txt` / `tasks.jsonl` / `coverage-accounting.txt` |
 | 2026-12-10 | implement（收口包 pkg3 / T026 登记复核） | Planned | 实现读数登记：owner 文档 12944 B 五节 + 镜像 139 files 逐字节一致（零新增漂移）；守卫 18/18 经唯一入口全绿、失败名相对冻结基线零新增、红跑 15/18 为结构缺失先行；边界审计（C-23 四类）成文；范围读数 ⊆ ①–⑥、宪法与六个接触点文件零改动；SC-006 / FR-019 计数 = 1；范围与交接披露见 `verification.md`。状态保持 `Planned`——`Implemented` 迁移归 implement 收尾提交 |
+| 2026-12-10 | implement（收口包 pkg3 收尾提交） | Implemented | `closure-acceptance-check.py` 对候选收尾树复跑 `verdict=accept`（`final_path` 5/5 pass、四项完成条件全真、`waived` 空集）；payload `test-evidence/closure-verdict.json` + 读数身份行 `test-evidence/stage-evidence-index.md`（`CLOSURE_READING_COMMIT=04dbd495b39e85f78fe9cdc33ec40cd138deca2a`）与本翻转同批落账；32 任务行收口（全 `[X]`，无 `[~]`）；18/18 守卫绿；镜像零新增漂移；SC-007 记 `partial`（框架阶段记账口径偏差，已披露 ladder，不阻断 supporting 路径的闭合）；quickstart S-1 复跑记录在 `notes/quickstart-run.md` |
