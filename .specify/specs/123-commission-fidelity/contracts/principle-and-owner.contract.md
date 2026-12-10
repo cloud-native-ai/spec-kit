@@ -27,7 +27,7 @@
 | 条款 | FR | 计划测试 / 判定 |
 |------|-----|-----------------|
 | C-01 | FR-001 | 逐字比对（本阶段以 `test-evidence/verbatim-check.txt` 记录；不新增测试断言） |
-| C-02 | FR-002 | `test_commission_fidelity.py::test_principle_draft_pending_landing` |
+| C-02 | FR-002 | `test_commission_fidelity.py::test_principle_draft_six_obligations_and_rationale` |
 | C-03 | FR-003 | SC-007 变更集记录（不是测试断言） |
 | C-04 | FR-004 | `::test_owner_mirror_byte_identical`（+ `sync-mirrors.py --check --only shared` 相对基线记录） |
 | C-05 | FR-005 | `::test_owner_document_five_sections` |

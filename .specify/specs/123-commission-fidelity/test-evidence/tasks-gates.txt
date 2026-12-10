@@ -1,0 +1,72 @@
+# Tasks-stage gates — 123-commission-fidelity
+# Date: 2026-12-10 · stage_base: a5806a89d · all commands repo-root relative
+
+## Gate 1 — validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/123-commission-fidelity/tasks.md
+PASS: .specify/specs/123-commission-fidelity/tasks.md — 0 error(s), 0 warning(s)
+# exit code: 0
+# First run read 0 error(s) / 2 warning(s); both were row-classification defects in the task text,
+# repaired at the text level (tokens demoted by making the read-only/run status explicit), then re-run:
+#   WARN green-path-divergence T003/T004 — T004's occurrence of the test path sat inside an executed
+#        command (a read-only run, not a write). Repaired by marking the command "（只读）" and by
+#        rewording the red-run label reference so no ungoverned path token remained. Clause partition
+#        retained: T003 → C-20/C-21 (single path + six classes + collection), T004 → C-22 (red run).
+#   WARN parallel-safe T005/T007 — both were classified as writers of requirements.md while [P].
+#        US1 rows share the requirements.md read/write surface (T005 may repair it on failure), so the
+#        [P] tags were dropped from T005/T006/T007; only the Polish trio T029/T030/T031 carries [P].
+
+## Gate 2 — decomposition-check.py --mode tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/123-commission-fidelity/requirements.md --tasks .specify/specs/123-commission-fidelity/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 28, "task_count": 32, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-10T04:57:44Z"}
+# exit code: 0
+
+## Gate 3 — pre-analyze-check.py --stage tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/123-commission-fidelity --stage tasks --repo .
+{"stage": "tasks", "decision": "pass", "summary": {"errors": 0, "advisories": 66, "waived": 0, "fr": 28, "sc": 10, "tasks": 32, "clauses": 28, "files": 13}}
+# exit code: 0
+# advisory composition (all missing-path, same expected pre-implementation class as requirements/clarify/plan):
+#   - shared/definitions/commission-fidelity-definitions.md (pre-implementation)
+#   - .specify/shared/definitions/commission-fidelity-definitions.md (pre-implementation)
+#   - tests/contract/test_commission_fidelity.py (pre-implementation)
+#   - .specify/templates/commands/ (retired directory mentioned in plan Mirror Obligations)
+# First run read 1 error: runtime-stack-row RS-004 required a task row quoting FR-022; T004 omitted
+# the citation. Repaired by adding "承载 FR-022" to T004 (the red-run row is the FR-022 carrier); re-run pass.
+
+## Coverage pre-check — account-clause-coverage.py (the [green:] attribution reading)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/123-commission-fidelity --freeze > .specify/specs/123-commission-fidelity/coverage-baseline.txt
+# freeze rc 0; frozen-from: corpus excluding 123-commission-fidelity; base-sha a5806a89d484; 785 frozen names
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/123-commission-fidelity
+clause universe: 3146 distinct names over 296 parsed files (3165 ids extracted)
+companion (must be non-empty on a green run): claimed clauses 28, scanned files 407, clause universe 3146, FR universe 28
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 28 of 28 FRs cited from citation groups
+  [clause-unparsable] fail (111) — 111 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+# exit code: 0
+# Reading: 28/28 clauses of this feature each claimed exactly once by a [green:] row (partition:
+# T003 C-20/C-21, T004 C-22, T024 C-23, T005..T011 C-01..C-06, T012..T021 C-07..C-16,
+# T022 C-17, T027 C-18+C-24, T028 C-19+C-25, T029 C-26, T030 C-27, T032 C-28);
+# FR lane 28/28; uncovered-beyond-baseline 0. The clause-unparsable warning is corpus-wide and
+# pre-existing (baseline-internal; 111 named files, 1 positive-form parse doubt), not this feature's.
+# Full filtered output: test-evidence/coverage-accounting.txt
+
+## Mirror baseline re-capture (pre-change side; implement Step 0 re-captures)
+$ python3 scripts/python/sync-mirrors.py --check --only shared
+scope --only: shared
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+# exit code: 0 — identical to the plan-stage dated record; no new drift before the edit
+
+## PLAN-EDIT declaration (minor)
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/principle-and-owner.contract.md — C-02 traceability cell still named `test_principle_draft_pending_landing`, contradicting plan-audit.md row B1's recorded close-out and the authoritative 18-function roster (§ 断言分布 of `contracts/contract-test.contract.md`, C-21); corrected to `test_principle_draft_six_obligations_and_rationale`；分类=minor
+# No other plan artifact changed in this stage. No substantive plan change occurred → no ANOMALY.
+
+## TEST BUDGET — E3 stage-status row
+# status = not-run-docs-only (see test-evidence/tasks.jsonl); selection_basis = targeted-set-v1
+# with stage_base=a5806a89d; no executable or test path changed by this stage.
+
+## Warnings adjudication (final state)
+# validate-tasks: 0 warnings remain (history above). decomposition: none. pre-analyze: 66 advisories,
+# all missing-path, all expected pre-implementation. account-clause-coverage: 1 warning, corpus-wide
+# pre-existing (named, baseline-internal). No WARN was silenced by deleting a cited path.
