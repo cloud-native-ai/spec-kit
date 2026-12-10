@@ -125,9 +125,9 @@
 
 **Independent Test**: `::test_back_translation_four_steps`、`::test_back_translation_timing_and_dispositions`、`::test_both_hops_anchor_obligation` 全绿。
 
-- [ ] T019 [US3] [blockedBy: T018] Author `shared/definitions/commission-fidelity-definitions.md` § 4 回译程序四步（重建 → 逐要件 diff → 按台账 kind 分类 → 处置），每步含 `- 输入：` / `- 输出：` / `- 判定：`；运行 `::test_back_translation_four_steps` — 承载 FR-014 [green: contracts/ledger-and-classes.contract.md#C-14]
-- [ ] T020 [US3] [blockedBy: T019] Author § 4 行动前时机、两类处置（交互式提问 / 无人值守具名裁定 + 收尾披露）与两条禁止（静默压缩、静默丢弃）；运行 `::test_back_translation_timing_and_dispositions` — 承载 FR-015 [green: contracts/ledger-and-classes.contract.md#C-15]
-- [ ] T021 [US3] [blockedBy: T020] Author § 4 / § 1 两跳同规句与跨语言原文锚点义务（第二跳 MUST NOT 以「第一跳已保真」免除台账与回译）；运行 `::test_both_hops_anchor_obligation` — 承载 FR-016 [green: contracts/ledger-and-classes.contract.md#C-16]
+- [X] T019 [US3] [blockedBy: T018] Author `shared/definitions/commission-fidelity-definitions.md` § 4 回译程序四步（重建 → 逐要件 diff → 按台账 kind 分类 → 处置），每步含 `- 输入：` / `- 输出：` / `- 判定：`；运行 `::test_back_translation_four_steps` — 承载 FR-014 [green: contracts/ledger-and-classes.contract.md#C-14]
+- [X] T020 [US3] [blockedBy: T019] Author § 4 行动前时机、两类处置（交互式提问 / 无人值守具名裁定 + 收尾披露）与两条禁止（静默压缩、静默丢弃）；运行 `::test_back_translation_timing_and_dispositions` — 承载 FR-015 [green: contracts/ledger-and-classes.contract.md#C-15]
+- [X] T021 [US3] [blockedBy: T020] Author § 4 / § 1 两跳同规句与跨语言原文锚点义务（第二跳 MUST NOT 以「第一跳已保真」免除台账与回译）；运行 `::test_both_hops_anchor_obligation` — 承载 FR-016 [green: contracts/ledger-and-classes.contract.md#C-16]
 
 **Checkpoint**: US3 独立可验——回译四步与处置成文，静默压缩被明文禁止。
 
