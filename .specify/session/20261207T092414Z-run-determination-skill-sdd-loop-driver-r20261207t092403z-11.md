@@ -6,10 +6,10 @@ feature: "117-plan-fact-impact"
 tags: ["run-determination", "r20261207t092403z-117a3r-repair"]
 title: "run-determination skill:sdd-loop-driver r20261207T092403Z-117a3r-repair"
 created: "2026-12-07T09:24:14Z"
-summary: "skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated"
+summary: "skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted"
 ---
 
-skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=not_evaluated
+skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated elapsed=not_evaluated artifact=not_evaluated satisfaction=accepted
 
 ```json
 {
@@ -21,7 +21,7 @@ skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated el
   "feature": "117-plan-fact-impact",
   "feature_id": "117",
   "determined_at": "2026-12-07T09:24:14Z",
-  "settled_at": null,
+  "settled_at": "2026-12-10T03:15:26Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -83,9 +83,9 @@ skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated el
       "evidence_refs": []
     },
     "satisfaction": {
-      "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
-      "user_turn_class": "no_user_input",
+      "verdict": "accepted",
+      "reason": null,
+      "user_turn_class": "continuation_non_negative",
       "unresolved_red": {
         "present": "false",
         "source": "none"
@@ -158,18 +158,6 @@ skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated el
         },
         "evidence_refs": [],
         "status": "observed"
-      },
-      {
-        "axis": "satisfaction",
-        "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
-        "signal": {
-          "key": "satisfaction",
-          "direction": "improve"
-        },
-        "evidence_refs": [],
-        "status": "observed"
       }
     ]
   },
@@ -189,11 +177,6 @@ skill:sdd-loop-driver run=r20261207T092403Z-117a3r-repair token=not_evaluated el
       },
       {
         "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=3 collected=None reason=no_baseline",
-        "parked_via": "none",
-        "ref": null
-      },
-      {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
         "parked_via": "none",
         "ref": null
       }
