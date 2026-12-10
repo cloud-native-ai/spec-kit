@@ -1114,7 +1114,7 @@ def test_x5_live_version_minor_bump():
     text = _text(CONST_LIVE)
     m = re.search(r"^\*\*Version\*\*:\s*([0-9.]+)", text, re.M)
     assert m, "C-5: no anchored `**Version**:` line found"
-    assert m.group(1) == "1.21.0", f"C-5: live version is {m.group(1)}; expected 1.21.0"
+    assert m.group(1) == "1.22.0", f"C-5: live version is {m.group(1)}; expected 1.22.0"
     # anchored on purpose: an unanchored scan matches the Sync Impact Report's
     # "Version change: 1.11.0 ->" line and reports a stale value.
 
@@ -1354,7 +1354,7 @@ def test_x18_downstream_gate_rows_15_to_16():
     Feature 113) added one row (24 / 23)."""
     live = _text(CONST_LIVE)
     rows = PRINCIPLE_RE.findall(live)
-    assert len(rows) == 24, f"C-18: the enumeration yields {len(rows)} gate rows; expected 24"
+    assert len(rows) == 25, f"C-18: the enumeration yields {len(rows)} gate rows; expected 25"
     # the 15 side is measured, not asserted from memory: drop this principle's block.
     # The boundary is the next principle OR the next H2 -- keying on H2 alone would
     # swallow any principle appended after this one (Directory Governance, 2026-10-27).
@@ -1364,7 +1364,7 @@ def test_x18_downstream_gate_rows_15_to_16():
              if lines[k].startswith("### ") or lines[k].startswith("## "))
     sample = "\n".join(lines[:i] + lines[j:])
     before = PRINCIPLE_RE.findall(sample)
-    assert len(before) == 23, f"C-18: without this principle the enumeration yields {len(before)}; expected 23"
+    assert len(before) == 24, f"C-18: without this principle the enumeration yields {len(before)}; expected 24  # stale-pin (2026-12-10, Feature 123: 23 -> 24)"
     # sentinel: the enumeration is not returning 16 for a trivial reason
     assert any(title == PRINCIPLE_TITLE for _n, title in rows), "C-18 sentinel: this principle is not among the rows"
     assert not any(title == PRINCIPLE_TITLE for _n, title in before), (
