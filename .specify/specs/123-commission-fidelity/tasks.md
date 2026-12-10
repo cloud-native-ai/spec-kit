@@ -67,8 +67,8 @@
 
 **Purpose**: 证据落点与冻结基线就绪；无外部环境依赖（本地仓 + CPython 标准库 + 既有 pytest），故无 Environment Prerequisites 节。
 
-- [ ] T001 Create `.specify/specs/123-commission-fidelity/notes/` 并写 `.specify/specs/123-commission-fidelity/notes/pre-change-measurements.md`：复采镜像基线 `python3 scripts/python/sync-mirrors.py --check --only shared`（与 plan 阶段 dated record 对照）；失败名基线路径与冻结动作按指针归 `skills/internal/implement-feature/SKILL.md` § Test runs，此处不重述
-- [ ] T002 Freeze 条款覆盖基线 `.specify/specs/123-commission-fidelity/coverage-baseline.txt`：`python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/123-commission-fidelity --freeze` 输出重定向到该路径（语料排除本 spec），随后运行记账并把 claimed / clause-uncovered / FR-lane 读数写入 `.specify/specs/123-commission-fidelity/test-evidence/coverage-accounting.txt`
+- [X] T001 Create `.specify/specs/123-commission-fidelity/notes/` 并写 `.specify/specs/123-commission-fidelity/notes/pre-change-measurements.md`：复采镜像基线 `python3 scripts/python/sync-mirrors.py --check --only shared`（与 plan 阶段 dated record 对照）；失败名基线路径与冻结动作按指针归 `skills/internal/implement-feature/SKILL.md` § Test runs，此处不重述
+- [X] T002 Freeze 条款覆盖基线 `.specify/specs/123-commission-fidelity/coverage-baseline.txt`：`python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/123-commission-fidelity --freeze` 输出重定向到该路径（语料排除本 spec），随后运行记账并把 claimed / clause-uncovered / FR-lane 读数写入 `.specify/specs/123-commission-fidelity/test-evidence/coverage-accounting.txt`
 
 ---
 
