@@ -775,6 +775,17 @@ def _mirror_violations(change: set[str], pairs: list[tuple[str, str | None]]) ->
             continue
         source = by_mirror.get(rel)
         if source is None:
+            # This plan's map covers only its own pairs; other features legitimately add
+            # runtime copies absent from it. Their backing evidence is the framework source
+            # at the same relative path once the `.specify/` prefix is stripped.
+            derived = rel[len(".specify/"):] if rel.startswith(".specify/") else None
+            if (
+                derived is not None
+                and (REPO_ROOT / derived).is_file()
+                and (REPO_ROOT / rel).is_file()
+                and (REPO_ROOT / rel).read_bytes() == (REPO_ROOT / derived).read_bytes()
+            ):
+                continue
             violations.append(f"unpaired runtime-copy change: {rel}")
             continue
         source_changed = source in change
