@@ -8,8 +8,8 @@
 
 ## 条款
 
-- **C-07** (field closed set): § 台账字段封闭集 MUST 含一张表头行恰为 `| 字段 | 语义 | 必填条件 |` 的表，表体恰五行；第一列的代码跨度字段名 MUST 恰为 `source_span` / `kind` / `target_span` / `disposition` / `reason`（集合相等，不越集、不缺项），并逐字段给出语义。守卫 MUST 从 owner 文档自身解析该集合，MUST NOT 在测试里硬编码第二份成员名单作为读入口（测试可在断言端携带期望值——宪法 XIV 的测试钉值）。(FR-007)
-- **C-08** (value domains and required conditions): § 台账字段封闭集 MUST 以两行固定的取值域声明给出：`` `kind` 取值域（恰三值）：`carried` / `renamed` / `dropped` `` 与 `` `disposition` 取值域（恰三值）：`deferred` / `excluded-with-reason` / `asked` ``；并 MUST 载明必填条件——`disposition` 仅在 `kind = dropped` 时必填（其余情况 MUST NOT 出现）；`reason` 在 `kind = renamed` 与 `disposition = excluded-with-reason` 时必填。不满足必填条件的条目 MUST 被判为不完整台账；判定 MUST 可由一个完整性谓词复算，三条负例（缺 `reason` 的 `renamed`、对 `carried` 填 `disposition`、越域 `kind`）逐例判为不完整，正例判为完整。(FR-008)
+- **C-07** (field closed set): § 台账字段封闭集 MUST 含一张表头行恰为 `| 字段 | 语义 | 必填条件 |` 的表，表体恰五行；第一列的代码跨度字段名 MUST 恰为 `source_span` / `kind` / `target_span` / `disposition` / `reason`（集合相等，不越集、不缺项）；每行「语义」与「必填条件」两列 MUST 非空。`disposition` 行的语义单元格 MUST 含限定语「丢弃处置」（与验收域的 `Disposition` 消歧；该限定义务源出 `research.md` C-D2）。守卫 MUST 从 owner 文档自身解析该集合，MUST NOT 在测试里硬编码第二份成员名单作为读入口（测试可在断言端携带期望值——宪法 XIV 的测试钉值）。(FR-007)
+- **C-08** (value domains and required conditions): § 台账字段封闭集 MUST 以两行固定的取值域声明给出：`` `kind` 取值域（恰三值）：`carried` / `renamed` / `dropped` `` 与 `` `disposition` 取值域（恰三值）：`deferred` / `excluded-with-reason` / `asked` ``；并 MUST 载明全部五个字段的必填条件——`source_span` 与 `kind` 对所有条目恒必填；`target_span` 在 `kind = carried` 或 `kind = renamed` 时必填、在 `kind = dropped` 时 MUST NOT 出现；`disposition` 仅在 `kind = dropped` 时必填（其余情况 MUST NOT 出现）；`reason` 在 `kind = renamed` 或 `disposition = excluded-with-reason` 时必填。不满足必填条件（缺失必填字段或出现禁止字段）的条目 MUST 被判为不完整台账；判定 MUST 可由一个完整性谓词复算。谓词判定集恰七例，逐例判为不完整：三条既有负例（缺 `reason` 的 `renamed`、对 `carried` 填 `disposition`、越域 `kind`）与四条字段条件负例（缺 `source_span`、缺 `kind`、`kind = carried` 而缺 `target_span`、`kind = dropped` 而填 `target_span`）；正例（`source_span` 在场、`kind = dropped`、`disposition = excluded-with-reason`、`reason` 在场且不含 `target_span`）判为完整。(FR-008)
 - **C-09** (ledger placement and ordering): 台账 MUST 落在转述工件自身（thinking 摘要 / 任务 brief / 派发载荷 / 评审记录中的转述发生处），MUST NOT 新建集中台账存储、第二登记系统或第二状态面。既有 session 记忆条目与 task brief 只是承载位置：台账随载体共存，保留与回收随载体既有生命周期（MUST NOT 为台账另立保留规则）；载体回收不构成「静默丢弃」——该禁止针对转述时的未记录。载体不因承载而成为字段语义 owner。条目排序 MUST 按原文顺序（`source_span` 在原文中的出现序）。§ 台账字段封闭集 MUST 载明上述落点与排序规则。(FR-009)
 - **C-10** (canonical carrier): § 规范载体 MUST 定义原文保留位置（session / task brief / `requirements.md` 的 `Input` 字段）与提示词引用方式（内嵌原文块 + 稳定 id，或路径锚点两种形态），并 MUST 覆盖同语摘要与跨语言转译两跳的同一义务（第二跳不因第一跳而豁免）。(FR-010)
 - **C-11** (load-bearing classes and discriminator): § 要件四类 MUST 定义四类要件（范围量词 / 质量约束 / 受众与受益 / 情态与顺序）的成员与成员判据，并 MUST 给出可复算判别程序——**删掉它，交付物会不会变？会变即要件**；判别程序 MUST 包含两个具体判据：「入口 ≠ 范围」与「示例 ≠ 全集」。四类以 `### 要件 N：<名>`（N = 1…4）分节，节数恰四。(FR-011)
@@ -36,7 +36,7 @@
 
 ## 守卫义务
 
-- C-07 / C-08 的守卫从 owner 文档解析字段表与两行取值域声明，再以测试钉值（五字段、3/3 取值域、必填条件）断言集合相等；负例以纯数据字典在测试内构造并过完整性谓词，不读取 owner 文档以外的任何输入。
+- C-07 / C-08 的守卫从 owner 文档解析字段表与两行取值域声明，再以测试钉值（五字段、3/3 取值域、五字段必填条件、语义与必填条件两列的非空性、`disposition` 语义的「丢弃处置」限定语）断言集合相等；七例负例与一例正例以纯数据字典在测试内构造并过完整性谓词，不读取 owner 文档以外的任何输入。
 - C-09 / C-10 / C-13 / C-15 / C-16 的断言对象是固定短语与结构：落点与载体从属句、两种引用形态句、合并禁令句、两类处置与两条禁止句、两跳同规句与原文锚点义务句。测试 MUST 断言这些语义锚存在，MUST NOT 断言整段散文逐字（措辞漂移不是契约失败，语义锚缺失才是）。
 - C-11 / C-12 / C-14 的解析器只依赖固定文法（`### 要件 N：` / `- changes:` / `- unchanged:` / `### 步骤 N：` / `- 输入：` 等）；变异方向：删一个 `changes` 行、复制出第二个 `unchanged` 行、删除一步的判定行 → 对应断言转红；复原转绿。
 - 本契约的全部断言只判文档结构与封闭集，不判运行时行为；不构成 linter、评分器或登记系统（FR-023）。

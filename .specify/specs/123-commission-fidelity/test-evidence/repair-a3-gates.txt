@@ -1,0 +1,96 @@
+# Analyze-loop repair gates — 123-commission-fidelity (analyze-a3 round 1)
+# Date: 2026-12-10 · run: r20261210T040000Z-123a · base: 2c0510a11 · all commands repo-root relative
+# Input: test-evidence/analyze/a3-findings.md (11 findings — 3 HIGH verified pass + 5 MEDIUM + 3 LOW)
+# Write surface: contracts/ (5 files; clause ids C-01…C-28 unchanged, no new clauses) + tasks.md + this file.
+
+## Gate 1 — validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/123-commission-fidelity/tasks.md
+PASS: .specify/specs/123-commission-fidelity/tasks.md — 0 error(s), 0 warning(s)
+# exit code: 0
+# 32 rows (T001…T032); 28 [green:] claims each resolve to exactly one clause, partition unchanged;
+# green-cross-phase monotonic (0 warnings); T030's [P] dropped in favour of [blockedBy: T023,T025].
+
+## Gate 2 — decomposition-check.py --mode tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/123-commission-fidelity/requirements.md --tasks .specify/specs/123-commission-fidelity/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 28, "task_count": 32, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-10T05:26:48Z"}
+# exit code: 0
+
+## Gate 3 — pre-analyze-check.py --stage tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/123-commission-fidelity --stage tasks --repo .
+{"stage": "tasks", "decision": "pass", "summary": {"errors": 0, "advisories": 66, "waived": 0, "fr": 28, "sc": 10, "tasks": 32, "clauses": 28, "files": 14}}
+# exit code: 0
+# advisory composition: 66 missing-path advisories, same expected pre-implementation class as the
+# tasks stage (owner doc, mirror, test module, retired .specify/templates/commands/); 0 errors;
+# clause extraction read: 28 clauses across 5 contract files; no new advisory class introduced.
+
+## Gate 4 — pre-analyze-check.py --stage plan
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/123-commission-fidelity --stage plan --repo .
+{"stage": "plan", "decision": "pass", "summary": {"errors": 0, "advisories": 66, "waived": 0, "fr": 28, "sc": 10, "tasks": 32, "clauses": 28, "files": 14}}
+# exit code: 0
+
+## Supplementary — clause coverage accounting (the [green:] attribution reading)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/123-commission-fidelity
+claimed clauses (this feature): 28
+FR universe: 28 / FR claimed: 28 / FR uncovered: 0
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0)
+  [clause-unparsable] fail (111) — corpus-wide pre-existing (baseline-internal; identical reading to tasks stage)
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names
+0 error(s), 1 warning(s)
+status: ok
+# exit code: 0
+# Reading: 28/28 clauses claimed exactly once; no `UNCOVERED: 123-…` line; 0 dangling claims (gate 1).
+
+## Supplementary — mirror baseline (pre-implementation side)
+$ python3 scripts/python/sync-mirrors.py --check --only shared
+ok    shared/ == .specify/shared/ (138 files, byte-identical)
+# exit code: 0 — identical to the plan-stage dated record; no drift touched by this repair.
+
+## PLAN-EDIT declarations (all 分类=minor)
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/principle-and-owner.contract.md — C-05: 「仅携带」半句补 H2 节计数恰为 5 的可判定守卫，并 § 2/§ 3 标题英文大小写对齐 C-26 术语形（a3-F004、a3-F010）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/principle-and-owner.contract.md — C-06: 增三条判定锚（Rationale 结论句缺席、草案义务标签字面缺席、编号引用缺席——含 XXV），把「不引用编号」前提改写为可检验断言（a3-F003、a3-F005）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/principle-and-owner.contract.md — § 守卫义务：变异方向补新增第六节 / 复制义务标签 / 写入 XXV 编号引用三类灵敏度证明；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/ledger-and-classes.contract.md — C-07: 「语义」「必填条件」两列非空断言 + disposition 语义单元格「丢弃处置」限定语（a3-F006、a3-F008）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/ledger-and-classes.contract.md — C-08: 固定全部五字段必填条件、判定集扩为七例负例 + 一例正例、「与」改「或」（a3-F006、a3-F009）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/ledger-and-classes.contract.md — § 守卫义务：测试钉值与负例计数随 C-07/C-08 更新；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/mapping.contract.md — C-17: 规模判据唯一化——表体行数 MUST 恰为 6（与 DoD-3 一致，SC-005「至少六」下界在恰六时成立；>6/<6 均违例），替换恒真式「覆盖数 = 声明数」（a3-F001）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/mapping.contract.md — § 守卫义务：补行数恰 6 断言与 >6 变异方向；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/mapping.contract.md — C-19: 显式点名 contracts/ 属 SC-006 例外 (iv) 设计来源，排除自违例读法（a3-F007）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/contract-test.contract.md — C-21: ①补节计数恰 5、②补五字段必填条件与七例负例、⑤补行数恰六、⑥补不引用编号与义务标签缺席（a3-F003、a3-F004、a3-F006）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/contract-test.contract.md — C-23: 「不改任何文件」改写为「仓库树零写入；tmp_path（仓库外）夹具副本例外」，消除与反向样本腿的字面互斥（a3-F002）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/contract-test.contract.md — § 守卫义务：只读句改为仓库树零写入判据并声明 tmp_path 副本不构成违反；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/scope-and-handoff.contract.md — C-25: 设计来源例外补 `contracts/`（SC-006 例外 (iv) 逐项成员）（a3-F007）；分类=minor
+PLAN-EDIT: .specify/specs/123-commission-fidelity/contracts/scope-and-handoff.contract.md — C-28 第 3 项：不回写前提挂靠 C-06 判定锚 ③，声明其强制与可复算（a3-F003）；分类=minor
+
+## Finding disposition
+| id | severity | 处置 |
+|----|----------|------|
+| a3-F001 | HIGH | C-17 + 守卫义务 + C-21⑤ + T022：唯一规模判据 = 表体恰六行；DoD-3/Phase 6 目标/SC-005 下界三处对齐 |
+| a3-F002 | HIGH | C-23 + 契约测试守卫义务 + T024：边界 = 仓库树零写入；tmp_path（仓库外）副本允许，可判定 |
+| a3-F003 | HIGH | C-06 判定锚 ③（XXV 字面 + 编号引用形态缺席）+ C-28 第 3 项挂靠 + C-21⑥ + T008/T011 |
+| a3-F004 | MEDIUM | C-05 + 守卫义务 + C-21① + T010：`^## ` 节计数恰为 5（无第六节），变异方向入守卫义务 |
+| a3-F005 | MEDIUM | C-06 判定锚 ②（草案节 `- **…**：` 标签集恰六条，逐条缺席断言）+ 守卫义务变异 + T003/T011 |
+| a3-F006 | MEDIUM | C-07 两列非空 + C-08 五字段必填条件与七例判定集 + 守卫义务 + T012/T013 |
+| a3-F007 | MEDIUM | C-25 + C-19：contracts/ 显式归入 SC-006 例外 (iv) 设计来源，不构成运行时第二 owner |
+| a3-F008 | MEDIUM | C-07 disposition 语义「丢弃处置」限定语 + 守卫义务 + T012（承载 research C-D2 的 MUST） |
+| a3-F009 | LOW | C-08「与」→「或」，析取语义与既有负例一致 |
+| a3-F010 | LOW | C-05 § 2/§ 3 标题英文对齐 C-26 术语形（Fidelity ledger / Load-bearing classes） |
+| a3-F011 | LOW | T030 增 [blockedBy: T023,T025]、撤 [P]；Parallel Opportunities 同步更新 |
+
+## Cross-artifact notes (read-only artifacts, disclosed not edited)
+# - requirements SC-005「至少含六个点名接触点」是下界，恰六行合同满足之；本修复使合同更窄且相容。
+# - requirements SC-002 的 reason 条件句同样写「与」并列举三条负例；合同侧已定「或」并扩为七例判定集，
+#   SC 列举的三例仍逐例判不完整（子集关系），语义一致；requirements 只读，未改。
+# - data-model V-05（plan 阶段「Guard (planned)」速写）写「三条负例与一条正例」——七例判定集使其字面仍真
+#   （三例为子集）但描述偏窄；data-model 只读，留待后续 data-model 刷新票。
+# - checklists 的节标题 "Load-Bearing Classes & Discriminator" 为既有质量检查表的日期化标题（只读），
+#   不在 C-26 的术语判定域（owner 文档与规格正文）。
+
+## Read-only proof
+# - git status at repair end: only the 5 contracts + tasks.md modified; analyze findings + this file added.
+# - requirements.md / plan.md / data-model.md / quickstart.md / research.md / feature-ref.md /
+#   .specify/constitution.md / checklists/ / registry 零改动；未 push、未派发子代理、未写状态脊。
+
+## TEST BUDGET — E3 stage-status row
+# status = not-run-docs-only (selection_basis = targeted-set-v1; base 2c0510a11): no executable or test
+# path exists yet for this feature (pre-implementation); only deterministic validators were run.

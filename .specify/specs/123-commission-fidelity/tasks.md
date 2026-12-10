@@ -78,7 +78,7 @@
 
 **⚠️ CRITICAL**: 任何 owner 文档内容（T008 起）MUST NOT 先于 T004 的红跑发生。
 
-- [ ] T003 [blockedBy: T001] Author 结构守卫模块 `tests/contract/test_commission_fidelity.py`：按 `contracts/contract-test.contract.md` § 断言分布 实现 18 个测试函数（六类断言，C-21）；五套固定文法解析辅助（`research.md` M-10：五节标题 / 字段表 `| 字段 | 语义 | 必填条件 |` / 两行取值域声明 / `### 要件 N：` + `- changes: ` / `- unchanged: ` / `### 步骤 N：` + `- 输入：` / `- 输出：` / `- 判定：` / 映射表 `| 接触点 | 路径引用 | 欠/不欠 | 判据 |`）；完整性谓词（三条负例 + 一条正例）；反向样本腿（`tmp_path` 变异，守住只读边界）；`pytestmark = pytest.mark.contract`；CPython ≥3.8 标准库 only；随后经唯一入口证明收集：`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --collect-only tests/contract/test_commission_fidelity.py`（期望 18 collected） [green: contracts/contract-test.contract.md#C-20] [green: contracts/contract-test.contract.md#C-21]
+- [ ] T003 [blockedBy: T001] Author 结构守卫模块 `tests/contract/test_commission_fidelity.py`：按 `contracts/contract-test.contract.md` § 断言分布 实现 18 个测试函数（六类断言，C-21）；五套固定文法解析辅助（`research.md` M-10：五节标题 / 字段表 `| 字段 | 语义 | 必填条件 |` / 两行取值域声明 / `### 要件 N：` + `- changes: ` / `- unchanged: ` / `### 步骤 N：` + `- 输入：` / `- 输出：` / `- 判定：` / 映射表 `| 接触点 | 路径引用 | 欠/不欠 | 判据 |`）；草案义务标签解析（草案节 `- **…**：` 形，恰六条，供 C-06 的标签缺席锚）；完整性谓词（七例负例 + 一例正例）；反向样本腿（`tmp_path`（仓库外）变异，守住仓库树零写入边界）；`pytestmark = pytest.mark.contract`；CPython ≥3.8 标准库 only；随后经唯一入口证明收集：`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --collect-only tests/contract/test_commission_fidelity.py`（期望 18 collected） [green: contracts/contract-test.contract.md#C-20] [green: contracts/contract-test.contract.md#C-21]
 - [ ] T004 [blockedBy: T003] Red run：在 owner 文档缺席的树上经唯一入口运行 `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py`（只读）；把命令、完整输出与退出状态一次性捕获到 `.specify/specs/123-commission-fidelity/test-evidence/red-first-2026-12-10.txt`；逐条判读失败原因为**结构缺失**（owner 文档 / 节 / 可解析样例不存在），MUST NOT 为导入错误、正则笔误或夹具错误；按 `shared/workflow/acceptance-hardening.md` § Verification Vocabulary 在 `verification.md` 写入五键 `## Red-run record —` 块（标签按该 owner 的标签规则点名本测试集） — 承载 FR-022 [green: contracts/contract-test.contract.md#C-22]
 
 ---
@@ -92,10 +92,10 @@
 - [ ] T005 [US1] Re-verify 本规格 `**Input**` 两段逐字保真并把读数写入 `.specify/specs/123-commission-fidelity/test-evidence/verbatim-check-implement.txt`；失败时就地修复 `.specify/specs/123-commission-fidelity/requirements.md` 的 `**Input**` 字段（该成员的 update 票）— 承载 FR-001 [green: contracts/principle-and-owner.contract.md#C-01]
 - [ ] T006 [US1] 经唯一入口运行 `tests/contract/test_commission_fidelity.py::test_principle_draft_six_obligations_and_rationale`，确认「待落位原则草案」节六义务项 + Rationale 逐字齐备（requirements 阶段已落盘，风险为漂移）— 承载 FR-002 [green: contracts/principle-and-owner.contract.md#C-02]
 - [ ] T007 [US1] 记录宪法零改动范围读数：`git diff --name-only BASELINE..HEAD -- .specify/constitution.md` 为空（BASELINE 取得方式参见 `.specify/specs/123-commission-fidelity/requirements.md` § Success Criteria 度量口径），把读数追加到 `verification.md` § Scope readings — 承载 FR-003 [green: contracts/principle-and-owner.contract.md#C-03]
-- [ ] T008 [US1] [blockedBy: T004] Author `shared/definitions/commission-fidelity-definitions.md` 骨架：双语标题；开篇 owner 声明（声明五节所拥有的内容面、框架源与镜像路径、其余位置 MUST 按路径引用）；五节标题逐字按 C-05 固定；每节一句归属声明；MUST NOT 转述原则的义务清单与 Rationale 结论句 — 承载 FR-005、FR-006
+- [ ] T008 [US1] [blockedBy: T004] Author `shared/definitions/commission-fidelity-definitions.md` 骨架：双语标题；开篇 owner 声明（声明五节所拥有的内容面、框架源与镜像路径、其余位置 MUST 按路径引用）；五节标题逐字按 C-05 固定；每节一句归属声明；MUST NOT 转述原则的义务清单与 Rationale 结论句、MUST NOT 以编号引用原则（`XXV` 缺席）— 承载 FR-005、FR-006
 - [ ] T009 [US1] [blockedBy: T008] 首次生成镜像：`python3 scripts/python/sync-mirrors.py --write --only shared`，随后 `cmp shared/definitions/commission-fidelity-definitions.md .specify/shared/definitions/commission-fidelity-definitions.md` 逐字节一致，且 `--check --only shared` 相对 2026-12-10 基线无新增漂移（五节内容完成后的最终复采为 T025）— 承载 FR-004 [green: contracts/principle-and-owner.contract.md#C-04]
-- [ ] T010 [US1] [blockedBy: T009] 经唯一入口运行 `tests/contract/test_commission_fidelity.py::test_owner_document_five_sections`，五节标题各恰一次且可解析 — 承载 FR-005 [green: contracts/principle-and-owner.contract.md#C-05]
-- [ ] T011 [US1] [blockedBy: T010] 经唯一入口运行 `::test_principle_pointer_consistency` 与 `::test_principle_draft_has_no_field_tables`，原则草案含 owner 指针且零表行，owner 文档不转述原则义务清单 — 承载 FR-006 [green: contracts/principle-and-owner.contract.md#C-06]
+- [ ] T010 [US1] [blockedBy: T009] 经唯一入口运行 `tests/contract/test_commission_fidelity.py::test_owner_document_five_sections`，五节标题各恰一次且可解析、`^## ` 节计数恰为 5（无第六节） — 承载 FR-005 [green: contracts/principle-and-owner.contract.md#C-05]
+- [ ] T011 [US1] [blockedBy: T010] 经唯一入口运行 `::test_principle_pointer_consistency` 与 `::test_principle_draft_has_no_field_tables`，原则草案含 owner 指针且零表行；owner 文档按名称引用原则、不引用编号（`XXV` 缺席）、不转述草案义务标签与 Rationale 结论句 — 承载 FR-006 [green: contracts/principle-and-owner.contract.md#C-06]
 
 **Checkpoint**: US1 独立可验——草案指针 + 五节骨架 + 镜像等价成立。
 
@@ -107,8 +107,8 @@
 
 **Independent Test**: `::test_ledger_field_closed_set`、`::test_ledger_value_domains_and_required_conditions`、`::test_ledger_completeness_negative_cases`、`::test_ledger_placement_and_ordering`、`::test_canonical_carrier_forms`、`::test_load_bearing_classes_and_discriminator`、`::test_class_samples_one_changes_one_unchanged`、`::test_terminology_merge_ban` 全绿。
 
-- [ ] T012 [US2] [blockedBy: T011] Author `shared/definitions/commission-fidelity-definitions.md` § 2 台账字段封闭集：表头 `| 字段 | 语义 | 必填条件 |` + 恰五行代码跨度字段（`source_span` / `kind` / `target_span` / `disposition` / `reason`，逐字段语义）；经唯一入口运行 `::test_ledger_field_closed_set` — 承载 FR-007 [green: contracts/ledger-and-classes.contract.md#C-07]
-- [ ] T013 [US2] [blockedBy: T012] Author § 2 取值域两行声明（`kind` 恰三值；`disposition` 恰三值）+ 必填条件句（仅 `dropped` 必填；`renamed` 与 `excluded-with-reason` 必填 `reason`）+ 完整性谓词；运行 `::test_ledger_value_domains_and_required_conditions` 与 `::test_ledger_completeness_negative_cases` — 承载 FR-008 [green: contracts/ledger-and-classes.contract.md#C-08]
+- [ ] T012 [US2] [blockedBy: T011] Author `shared/definitions/commission-fidelity-definitions.md` § 2 台账字段封闭集：表头 `| 字段 | 语义 | 必填条件 |` + 恰五行代码跨度字段（`source_span` / `kind` / `target_span` / `disposition` / `reason`，逐字段语义；语义与必填条件两列非空；`disposition` 语义含「丢弃处置」限定语）；经唯一入口运行 `::test_ledger_field_closed_set` — 承载 FR-007 [green: contracts/ledger-and-classes.contract.md#C-07]
+- [ ] T013 [US2] [blockedBy: T012] Author § 2 取值域两行声明（`kind` 恰三值；`disposition` 恰三值）+ 必填条件句（`source_span` / `kind` 恒必填；`target_span` 随 `carried` / `renamed` 必填、`dropped` 禁现；`disposition` 仅 `dropped` 必填；`reason` 在 `renamed` 或 `excluded-with-reason` 必填）+ 完整性谓词（判定集：七例负例 + 一例正例）；运行 `::test_ledger_value_domains_and_required_conditions` 与 `::test_ledger_completeness_negative_cases` — 承载 FR-008 [green: contracts/ledger-and-classes.contract.md#C-08]
 - [ ] T014 [US2] [blockedBy: T013] Author § 2 落点与排序句：台账随转述工件共存（thinking 摘要 / 任务 brief / 派发载荷 / 评审记录）、载体从属与生命周期、不新建存储 / 索引 / 第二状态面、按 `source_span` 原文出现序排序、载体非字段语义 owner；运行 `::test_ledger_placement_and_ordering` — 承载 FR-009 [green: contracts/ledger-and-classes.contract.md#C-09]
 - [ ] T015 [US2] [blockedBy: T014] Author § 1 规范载体内容：原文保留位置（session / task brief / `requirements.md` 的 Input 字段）+ 两种提示词引用形态（内嵌原文块 + 稳定 id，或路径锚点）+ 两跳同规覆盖句；运行 `::test_canonical_carrier_forms` — 承载 FR-010 [green: contracts/ledger-and-classes.contract.md#C-10]
 - [ ] T016 [US2] [blockedBy: T015] Author § 3 要件四类：四类成员与成员判据、判别程序（删掉它，交付物会不会变？会变即要件）含「入口 ≠ 范围」「示例 ≠ 全集」；运行 `::test_load_bearing_classes_and_discriminator` — 承载 FR-011 [green: contracts/ledger-and-classes.contract.md#C-11]
@@ -139,7 +139,7 @@
 
 **Independent Test**: `::test_mapping_closed_set_coverage` 与 `::test_mapping_rows_shape` 全绿；映射行只含路径引用、欠/不欠读数与判据。
 
-- [ ] T022 [US4] [blockedBy: T021] Author `shared/definitions/commission-fidelity-definitions.md` § 5 适用面映射：表头 `| 接触点 | 路径引用 | 欠/不欠 | 判据 |`；六点名接触点逐行（review 行同行点名 `skills/internal/review-feature-quality/SKILL.md` 与 `templates/commands/review.md`，只读路径引用）；逐行欠/不欠 + 一句判据 + 声明语义注记（现状读数、非待办、接线属后续特性）；运行 `::test_mapping_closed_set_coverage` 与 `::test_mapping_rows_shape` — 承载 FR-017 [green: contracts/mapping.contract.md#C-17]
+- [ ] T022 [US4] [blockedBy: T021] Author `shared/definitions/commission-fidelity-definitions.md` § 5 适用面映射：表头 `| 接触点 | 路径引用 | 欠/不欠 | 判据 |`；表体恰六行、一行一个接触点（>6 或 <6 均违例）；review 行同行点名 `skills/internal/review-feature-quality/SKILL.md` 与 `templates/commands/review.md`（只读路径引用）；逐行欠/不欠 + 一句判据 + 声明语义注记（现状读数、非待办、接线属后续特性）；运行 `::test_mapping_closed_set_coverage` 与 `::test_mapping_rows_shape` — 承载 FR-017 [green: contracts/mapping.contract.md#C-17]
 
 **Checkpoint**: US4 独立可验——映射声明可解析，覆盖数 = 声明数，被点名文件零触碰。
 
@@ -152,7 +152,7 @@
 **Independent Test**: 唯一入口运行全模块 `18 passed`；断言集合只判文档结构与封闭集。
 
 - [ ] T023 [US5] [blockedBy: T022] 在五节内容完成的树上经唯一入口运行全模块 `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py`（只读），期望 `18 passed`；完整输出 + 退出状态捕获到 `.specify/specs/123-commission-fidelity/test-evidence/green-run.txt`；`verification.md` 写 smoke 三字段（`smoke_command` = 该命令、`smoke_exit_code=0`、`smoke_evidence_path` = 该文件）；同名次失败清单 `comm -13` 相对 implement 入口冻结基线为空 — 承载 FR-020、FR-021
-- [ ] T024 [US5] [blockedBy: T023] 审计守卫断言集合的「非 linter」边界：只判文档结构与封闭集、只读、无运行时记录扫描 / 文件写 / 网络、无新流程步骤、无新脚本、pytest 模块排除于脚本接口契约；审计记录写入 `.specify/specs/123-commission-fidelity/test-evidence/guard-boundary-audit.txt` — 承载 FR-023 [green: contracts/contract-test.contract.md#C-23]
+- [ ] T024 [US5] [blockedBy: T023] 审计守卫断言集合的「非 linter」边界：只判文档结构与封闭集、只读（仓库树零文件写；唯一例外是 `tmp_path` 内的夹具副本——仓库外临时目录）、无运行时记录扫描 / 网络、无新流程步骤、无新脚本、pytest 模块排除于脚本接口契约；审计记录写入 `.specify/specs/123-commission-fidelity/test-evidence/guard-boundary-audit.txt` — 承载 FR-023 [green: contracts/contract-test.contract.md#C-23]
 
 **Checkpoint**: US5 独立可验——守卫全绿且其能力边界成文。
 
@@ -167,7 +167,7 @@
 - [ ] T027 [blockedBy: T022,T025] 范围审计（读数而非测试断言）：按 `.specify/specs/123-commission-fidelity/requirements.md` § Success Criteria 度量口径计算变更集（`git diff --name-only BASELINE..HEAD` ∪ 未跟踪文件），断言 ⊆ 允许差异集 ①–⑥、`.specify/constitution.md` 与七个映射点名路径不在变更集、无新脚本、镜像对逐字节一致；逐文件归类写入 `verification.md` § Scope readings — 承载 FR-003、FR-018、FR-024 [green: contracts/mapping.contract.md#C-18] [green: contracts/scope-and-handoff.contract.md#C-24]
 - [ ] T028 [blockedBy: T027] 单一 owner 计数读数：对台账字段封闭集与映射成员集分别执行 SC-006 口径的全仓检索（含允许例外集归类），计数 = 1；命中清单与逐命中归类写入 `verification.md` § Scope readings — 承载 FR-019、FR-025 [green: contracts/mapping.contract.md#C-19] [green: contracts/scope-and-handoff.contract.md#C-25]
 - [ ] T029 [P] Naming check：三个术语按 Grounded Naming 原样出现（Commission Fidelity（委托保真） / Fidelity ledger（保真台账） / Load-bearing classes（要件四类）），owner 文档落 `shared/definitions/`；记录写入 `.specify/specs/123-commission-fidelity/test-evidence/naming-check.txt` — 承载 FR-026 [green: contracts/scope-and-handoff.contract.md#C-26]
-- [ ] T030 [P] 相对判据读数：记录镜像失败对集合（编辑前基线 vs 终态 `--check` 输出）与测试失败名集合（冻结基线 vs T023 运行）及其 `comm -13` 比较，写入 `.specify/specs/123-commission-fidelity/test-evidence/relative-criteria.txt`；不以「全绿 / 绝对通过」作判据 — 承载 FR-027 [green: contracts/scope-and-handoff.contract.md#C-27]
+- [ ] T030 [blockedBy: T023,T025] 相对判据读数：记录镜像失败对集合（编辑前基线 vs 终态 `--check` 输出）与测试失败名集合（冻结基线 vs T023 运行）及其 `comm -13` 比较，写入 `.specify/specs/123-commission-fidelity/test-evidence/relative-criteria.txt`；不以「全绿 / 绝对通过」作判据 — 承载 FR-027 [green: contracts/scope-and-handoff.contract.md#C-27]
 - [ ] T031 [P] Quickstart 复跑：重执行 `.specify/specs/123-commission-fidelity/quickstart.md` S-1 的第 1 / 3 / 4 条（读数不变）与第 2 条（实现后期望 `exit=0`；实现前的 `exit=1` 保持 dated record 不重写），把真实输出与 teardown（无）写入 `.specify/specs/123-commission-fidelity/notes/quickstart-run.md` — 承载 FR-028（入参可定位性）
 - [ ] T032 [blockedBy: T027,T028,T031] 落位交接披露：在 `verification.md` 写入「待落位」状态与交接契约四项（入参 / 回指 / 不回写 / 非编号预留，逐项可定位）+ 线后 `/speckit.constitution` 的输入指针（本规格 + owner 文档）；MUST NOT 宣称原则已生效或已落位 — 承载 FR-028 [green: contracts/scope-and-handoff.contract.md#C-28]
 
@@ -194,7 +194,7 @@
 
 ### Parallel Opportunities
 
-- Polish 内 T029 / T030 / T031 标 `[P]`：分别写 `naming-check.txt`、`relative-criteria.txt`、`notes/quickstart-run.md`，无共享写目标
+- Polish 内 T029 / T031 标 `[P]`：分别写 `naming-check.txt`、`notes/quickstart-run.md`，无共享写目标；T030 消费 T023 的失败名与 T025 的 `--check` 输出，显式依赖按 blockedBy 标注（`[blockedBy: T023,T025]`）
 - US1 的 T005 / T006 / T007 串行：T005 在复验失败时可能写 `requirements.md`，T006 / T007 读取同一文件（write-conflict 风险），按序执行
 - 其余行共享同一 owner 文档或 `verification.md` 写目标 → 串行（write-conflict 缺省）
 
