@@ -1,0 +1,25 @@
+# Clarify stage gates — 123-commission-fidelity — 2026-12-10
+# Commands run from worktree root after integrating 5 clarifications into requirements.md.
+
+$ python3 scripts/python/validate-requirements.py .specify/specs/123-commission-fidelity/requirements.md
+file: .specify/specs/123-commission-fidelity/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 344 lines, 38 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --stage requirements --spec-dir .specify/specs/123-commission-fidelity
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=23 waived=0
+summary: {"errors": 0, "advisories": 23, "waived": 0, "fr": 28, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}
+note: all 23 advisories are missing-path readings for the owner document and the contract test, both of which are implementation deliverables of later stages (expected at requirements stage; identical class to the requirements-stage run).
+rc=0
+
+# Derived-count check after integration (taxonomy Mode A requirement):
+# FR = 28, SC = 10 — unchanged (clarifications extended existing FR-009 / FR-028 and prose sections; no additions/removals/renumbering).
+# checklists/requirements.md counts therefore remain accurate; no refresh needed.
