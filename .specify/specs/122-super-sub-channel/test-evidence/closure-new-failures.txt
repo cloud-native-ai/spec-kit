@@ -1,0 +1,3 @@
+tests/contract/test_clause_coverage.py::test_c20_the_accountant_writes_nothing_and_changes_no_byte_of_the_corpus
+tests/contract/test_settlement_carriers.py::test_c2_signal_traps_write_termination_records[1-HUP-1]
+tests/contract/test_settlement_carriers.py::test_c2_signal_traps_write_termination_records[2-INT-2]

@@ -1,0 +1,3 @@
+tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+tests/contract/test_execution_config_engine.py::TestErrorsAndWarnings::test_warning_surface_is_json_and_stderr
+tests/contract/test_script_interface_contract.py::test_c15_the_engine_writes_nothing_inside_the_repository
