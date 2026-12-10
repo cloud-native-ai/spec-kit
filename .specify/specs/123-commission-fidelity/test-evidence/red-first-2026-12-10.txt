@@ -1,0 +1,381 @@
+# Red-first run — 123-commission-fidelity structural guard (owner document absent)
+# captured_at: 2026-12-10T06:06:13Z
+# tree_state: shared/definitions/commission-fidelity-definitions.md absent; .specify/shared/definitions/ mirror absent
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_commission_fidelity.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [18 items]
+
+...FFFFFFFFFFFFFFF                                                       [100%]
+=================================== FAILURES ===================================
+______________________ test_ledger_placement_and_ordering ______________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw5/test_ledger_placement_and_orde0')
+
+    def test_ledger_placement_and_ordering(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+______________________ test_owner_document_five_sections _______________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw0/test_owner_document_five_secti0')
+
+    def test_owner_document_five_sections(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:510: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_________________________ test_canonical_carrier_forms _________________________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw6/test_canonical_carrier_forms0')
+
+    def test_canonical_carrier_forms(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:610: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_______________________ test_both_hops_anchor_obligation _______________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw12/test_both_hops_anchor_obligati0')
+
+    def test_both_hops_anchor_obligation(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:668: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+___________________________ test_mapping_rows_shape ____________________________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw14/test_mapping_rows_shape0')
+
+    def test_mapping_rows_shape(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:686: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_________________________ test_ledger_field_closed_set _________________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw2/test_ledger_field_closed_set0')
+
+    def test_ledger_field_closed_set(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:537: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_________________ test_load_bearing_classes_and_discriminator __________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw7/test_load_bearing_classes_and_0')
+
+    def test_load_bearing_classes_and_discriminator(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:619: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_______________________ test_owner_mirror_byte_identical _______________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw1/test_owner_mirror_byte_identic0')
+
+    def test_owner_mirror_byte_identical(tmp_path):
+>       _check_mirror(OWNER, MIRROR)
+
+tests/contract/test_commission_fidelity.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+owner_path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+mirror_path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/.specify/shared/definitions/commission-fidelity-definitions.md')
+
+    def _check_mirror(owner_path: Path, mirror_path: Path) -> None:
+>       assert Path(owner_path).is_file(), f"missing owner document: {owner_path}"
+E       AssertionError: missing owner document: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:271: AssertionError
+______________ test_ledger_value_domains_and_required_conditions _______________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw3/test_ledger_value_domains_and_0')
+
+    def test_ledger_value_domains_and_required_conditions(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:546: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+______________________ test_principle_pointer_consistency ______________________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw16/test_principle_pointer_consist0')
+
+    def test_principle_pointer_consistency(tmp_path):
+        spec_text = _read(SPEC)
+>       owner_text = _read(OWNER)
+                     ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:709: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+__________________________ test_terminology_merge_ban __________________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw9/test_terminology_merge_ban0')
+
+    def test_terminology_merge_ban(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:641: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_________________ test_class_samples_one_changes_one_unchanged _________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw8/test_class_samples_one_changes0')
+
+    def test_class_samples_one_changes_one_unchanged(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:628: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+________________ test_back_translation_timing_and_dispositions _________________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw11/test_back_translation_timing_a0')
+
+    def test_back_translation_timing_and_dispositions(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:659: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_______________________ test_mapping_closed_set_coverage _______________________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw13/test_mapping_closed_set_covera0')
+
+    def test_mapping_closed_set_coverage(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:677: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+_______________________ test_back_translation_four_steps _______________________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28157/popen-gw10/test_back_translation_four_ste0')
+
+    def test_back_translation_four_steps(tmp_path):
+>       text = _read(OWNER)
+               ^^^^^^^^^^^^
+
+tests/contract/test_commission_fidelity.py:650: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert Path(path).is_file(), f"missing file: {path}"
+E       AssertionError: missing file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md').is_file
+E        +      where PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md') = Path(PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/123-commission-fidelity/shared/definitions/commission-fidelity-definitions.md'))
+
+tests/contract/test_commission_fidelity.py:88: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_commission_fidelity.py::test_ledger_placement_and_ordering
+FAILED tests/contract/test_commission_fidelity.py::test_owner_document_five_sections
+FAILED tests/contract/test_commission_fidelity.py::test_canonical_carrier_forms
+FAILED tests/contract/test_commission_fidelity.py::test_both_hops_anchor_obligation
+FAILED tests/contract/test_commission_fidelity.py::test_mapping_rows_shape - ...
+FAILED tests/contract/test_commission_fidelity.py::test_ledger_field_closed_set
+FAILED tests/contract/test_commission_fidelity.py::test_load_bearing_classes_and_discriminator
+FAILED tests/contract/test_commission_fidelity.py::test_owner_mirror_byte_identical
+FAILED tests/contract/test_commission_fidelity.py::test_ledger_value_domains_and_required_conditions
+FAILED tests/contract/test_commission_fidelity.py::test_principle_pointer_consistency
+FAILED tests/contract/test_commission_fidelity.py::test_terminology_merge_ban
+FAILED tests/contract/test_commission_fidelity.py::test_class_samples_one_changes_one_unchanged
+FAILED tests/contract/test_commission_fidelity.py::test_back_translation_timing_and_dispositions
+FAILED tests/contract/test_commission_fidelity.py::test_mapping_closed_set_coverage
+FAILED tests/contract/test_commission_fidelity.py::test_back_translation_four_steps
+========================= 15 failed, 3 passed in 6.28s =========================
+# exit_status=1
