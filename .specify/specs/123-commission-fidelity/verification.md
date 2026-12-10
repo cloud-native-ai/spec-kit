@@ -12,3 +12,11 @@ missing owner document (`missing file: shared/definitions/commission-fidelity-de
 and 1 asserts the missing owner document directly; none is an import error, a regex typo
 or a fixture error. The 3 passing tests are the pure-data completeness predicate and the two
 requirements-side draft checks (the draft landed at requirements stage).
+
+## Scope readings
+
+### T007 — constitution zero-change reading（FR-003、C-03）
+
+- **BASELINE derivation**（口径归 `requirements.md` § Success Criteria 度量口径）：`git log --format=%H --diff-filter=A -- .specify/specs/123-commission-fidelity/requirements.md` → `6aec9a25d43ad548d68ed34f25031c73112281ec`；其第一父提交（`git log --format=%P -1 6aec9a25d`）→ `e34361e8bab6bad33197fdd936a128a5645e64bd` = `BASELINE`。
+- **read**（2026-12-10，HEAD `9c9639b3f`）：`git diff --name-only e34361e8bab6bad33197fdd936a128a5645e64bd..HEAD -- .specify/constitution.md` → 空输出（0 行）。
+- **verdict**：变更集与 `.specify/constitution.md` 的交集为空；原则在本线保持「待落位」（FR-003 承载；全量范围审计归 T027）。

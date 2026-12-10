@@ -1,0 +1,6 @@
+delegation-quote-1: VERBATIM (362 chars; sha256=7736697548085877…)
+delegation-quote-2: VERBATIM (122 chars; sha256=e827189021c3d28f…)
+dated-record cross-check (requirements stage, test-evidence/verbatim-check.txt): quote-1 362 chars / quote-2 122 chars
+current lengths: 362 / 122 — match dated record
+reference: driver dispatch brief (requirements-stage brief §1, 委托原文 two quotes), compared byte-for-byte at implement stage
+RESULT: ALL VERBATIM — no repair to requirements.md needed
