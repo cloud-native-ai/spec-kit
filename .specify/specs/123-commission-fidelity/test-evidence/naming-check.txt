@@ -1,0 +1,35 @@
+# T029 naming check — Grounded Naming（FR-026 / C-26）— 2026-12-10T07:25:11Z
+# owner landing: shared/definitions/ (framework source) + .specify/shared/definitions/ (mirror)
+
+== term: Commission Fidelity（委托保真）
+-- owner doc hits (shared/definitions/commission-fidelity-definitions.md): 2
+-- mirror hits: 2
+-- spec requirements hits: 7
+-- spec tasks hits: 3
+-- feature detail hits: 4
+
+== term: Fidelity ledger（保真台账）
+-- owner doc hits (shared/definitions/commission-fidelity-definitions.md): 1
+-- mirror hits: 1
+-- spec requirements hits: 1
+-- spec tasks hits: 1
+-- feature detail hits: 1
+
+== term: Load-bearing classes（要件四类）
+-- owner doc hits (shared/definitions/commission-fidelity-definitions.md): 1
+-- mirror hits: 1
+-- spec requirements hits: 1
+-- spec tasks hits: 1
+-- feature detail hits: 1
+
+== spelling variants absent (owner doc):
+-- 'Commission fidelity': 0
+-- 'commission fidelity': 0
+-- 'Fidelity Ledger': 0
+-- 'fidelity ledger': 0
+-- '保真账本': 0
+-- 'Load-bearing Classes': 0
+-- 'load-bearing classes': 0
+-- '要件分类': 0
+
+# verdict: three terms appear in the exact grounded spellings; owner doc lands under shared/definitions/ (mirrored); zero variant spellings in the owner page.

@@ -1,0 +1,39 @@
+# pkg3 (T023–T032) close-out readings
+# captured_at: 2026-12-10T07:26:31Z
+# commits: group1 (T023–T026) = bebd99a0a; group2 (T027–T032) = this commit
+
+## guard module (T023, T024)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_commission_fidelity.py
+# reading: 18 passed, exit 0 (test-evidence/green-run.txt)
+# names: 0 entries; comm -13 baseline-failed.txt green-run.names.txt → empty (locale-consistent and LC_ALL=C legs)
+# boundary audit: test-evidence/guard-boundary-audit.txt (structure-only / zero repo-tree writes / no runtime scan or network)
+
+## mirror (T025, T030)
+# command: python3 scripts/python/sync-mirrors.py --write --only shared; --check --only shared
+# reading: 139 files byte-identical, rc 0; cmp owner pair exit 0; no NEW drift pair vs the 2026-12-10 pre-edit baseline (138 files, rc 0)
+# full-scope --check: seven pairs ok, rc 0, failure pairs ∅
+
+## scope (T027)
+# change set = git diff --name-only e34361e8..HEAD ∪ untracked: 91 files
+#   allowed set ①–⑥: 68 (spec 63 / detail 1 / index 1 / owner 1 / mirror 1 / test 1)
+#   outside: 23 framework stage-accounting records (session 9 / feedback 5 / exec-quant 5 / retention 4)
+# constitution / seven named contact paths / scripts / src / templates / docs / agents: 0 hits
+# literal SC-007 containment: FALSE on the stage-accounting class → SC-007_status=partial (supporting path, ladder recorded)
+
+## single owner (T028)
+# ledger field definition body count = 1; mapping member set definition body count = 1 (exceptions i–iv classified)
+
+## naming (T029)
+# three grounded terms exact spellings; variant spellings 0 in owner page; owner lands under shared/definitions/ + mirror
+
+## quickstart (T031)
+# S-1 items 1/3/4 unchanged (line 46 / table_rows=0, pointer True / mirror rc 0); item 2 now exit=0 (owner doc landed)
+# notes/quickstart-run.md; teardown: none
+
+## closure dry run (NOT the authoritative reading)
+# command: python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/123-commission-fidelity (no --json-out)
+# reading: verdict=accept; claimed_status=Planned; final_path pass=5/5, blocked/deferred/partial/fail/unknown=0; reasons none
+# this dry run is on a dirty tree and wrote no payload; the authoritative reading runs on the committed candidate tree with a clean working tree (payload + identity rows land in the close-out commit)
+
+## task rows flipped this package
+# T023–T026 [X] (commit bebd99a0a); T027–T032 [X] (this commit); open rows = 0; closed = 32

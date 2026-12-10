@@ -1,0 +1,45 @@
+# T030 relative-criteria readings — FR-027 / C-27 — 2026-12-10T07:25:37Z
+# 判据：不以「全绿 / 绝对通过」计；镜像以失败对集合差、测试以失败名集合差计。
+
+## A. Mirror failure-pair sets (edited-before baseline vs final --check)
+-- Pre-edit baseline (dated record: notes/pre-change-measurements.md, 2026-12-10):
+   command: python3 scripts/python/sync-mirrors.py --check --only shared
+   reading: ok shared/ == .specify/shared/ (138 files, byte-identical); rc=0; failure pairs = ∅
+-- Final scoped check (T025, test-evidence/t025-mirror-final.txt):
+   command: python3 scripts/python/sync-mirrors.py --check --only shared
+   reading: ok shared/ == .specify/shared/ (139 files, byte-identical); rc=0; failure pairs = ∅
+-- Final full-scope check (this reading):
+   command: python3 scripts/python/sync-mirrors.py --check
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (139 files, byte-identical)
+   rc=0; every pair ok; failure pairs = ∅
+-- comm-style difference: baseline ∅ vs final ∅ → ∅ (no NEW drift pair in either scope).
+   Note: the feature touches exactly one pair (shared → .specify/shared, +1 file: 138 → 139).
+   Since the final full-scope failure set is empty, it cannot contain a pair absent from any pre-edit baseline.
+
+## B. Test failure-name sets (frozen baseline vs T023 targeted run)
+-- Frozen baseline: .specify/specs/123-commission-fidelity/baseline-failed.txt (242 names, E2 full-suite 2026-12-10T05:59:56Z)
+-- T023 run names: .specify/specs/123-commission-fidelity/test-evidence/green-run.names.txt (0 entries; 18 passed)
+-- Comparison (locale-consistent with the runner's names-out sort -u; en_US.UTF-8):
+   comm -13 baseline-failed.txt green-run.names.txt   → (empty output) rc=0
+-- Comparison (both sides re-sorted under LC_ALL=C, robustness leg):
+   LC_ALL=C comm -13 <(LC_ALL=C sort baseline-failed.txt) <(LC_ALL=C sort green-run.names.txt) → (empty output) rc=0
+-- Sort-order note: the frozen baseline is not strictly LC_ALL=C-sorted (two positions deviate from C collation, e.g. test_compiled_form_contract vs test_compile_embeds_*), because run-tests.sh --names-out writes its list via `sort -u` under the caller locale; the locale-consistent comparison above is the operative one and returns empty.
+
+## C. Closure full-suite slot
+-- The closure full suite (--full --names-out final-failed.txt; comm -13 baseline) is the driver's slot after review and before merge (stage-prompts.md § closure block); it is NOT consumed by this package.
+
+## Verdict
+-- Mirror: no NEW drift pair; owner pair byte-identical (cmp exit 0).
+-- Tests: zero new failing names against the frozen baseline in the targeted selection.
+-- Both judgements are relative (set differences), never absolute all-green claims.

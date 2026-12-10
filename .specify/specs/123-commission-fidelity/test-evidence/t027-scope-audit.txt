@@ -1,0 +1,115 @@
+# T027 scope audit — change set vs allowed diff set ①–⑥
+# captured_at: 2026-12-10
+# BASELINE: e34361e8bab6bad33197fdd936a128a5645e64bd
+# change set = git diff --name-only BASELINE..HEAD ∪ git ls-files --others --exclude-standard
+# untracked files: 1
+
+== OUT: framework stage-accounting record (23 files)
+   .specify/exec-quant/records/20261210T042946218903Z-7b67f3df.json
+   .specify/exec-quant/records/20261210T043516897053Z-e88c041e.json
+   .specify/exec-quant/records/20261210T044815660926Z-f2b1d8fb.json
+   .specify/exec-quant/records/20261210T045917324554Z-40628717.json
+   .specify/exec-quant/records/20261210T050601920823Z-42ae035d.json
+   .specify/feedback/20261210T042954Z-speckit-requirements.md
+   .specify/feedback/20261210T043523Z-speckit-clarify.md
+   .specify/feedback/20261210T044815Z-speckit-plan.md
+   .specify/feedback/20261210T045930Z-skill-create-tasks.md
+   .specify/feedback/20261210T050606Z-skill-create-checklist.md
+   .specify/retention/closeout/20261210T043015Z-r20261210T040000Z-123a-requirements.md
+   .specify/retention/closeout/20261210T043536Z-r20261210T043500Z-123-clarify-clarify.md
+   .specify/retention/closeout/20261210T045930Z-r20261210T050000Z-123-tasks-tasks.md
+   .specify/retention/closeout/20261210T050700Z-r20261210T050524Z-123-checklist-checklist.md
+   .specify/session/20261202T111906Z-run-determination-speckit-requirements-r20261202t111000z-120.md
+   .specify/session/20261204T043103Z-run-determination-speckit-requirements-r20261204t042000z-121.md
+   .specify/session/20261204T055601Z-run-determination-skill-create-checklist-r20261204t042000z-1.md
+   .specify/session/20261209T041231Z-run-determination-speckit-requirements-r20261209t035636z-122.md
+   .specify/session/20261210T042942Z-run-determination-speckit-requirements-r20261210t040000z-123.md
+   .specify/session/20261210T043514Z-run-determination-speckit-clarify-r20261210t043500z-123-clar.md
+   .specify/session/20261210T044811Z-run-determination-speckit-plan-r20261210t044000z-123-plan.md
+   .specify/session/20261210T045915Z-run-determination-skill-create-tasks-r20261210t050000z-123-t.md
+   .specify/session/20261210T050555Z-run-determination-skill-create-checklist-r20261210t050524z-1.md
+
+== ① spec subtree (63 files)
+   .specify/specs/123-commission-fidelity/baseline-failed.txt
+   .specify/specs/123-commission-fidelity/checklists/requirements-quality-2026-12-10.md
+   .specify/specs/123-commission-fidelity/checklists/requirements.md
+   .specify/specs/123-commission-fidelity/checkpoints/01-requirements.md
+   .specify/specs/123-commission-fidelity/checkpoints/02-clarify.md
+   .specify/specs/123-commission-fidelity/checkpoints/03-plan.md
+   .specify/specs/123-commission-fidelity/checkpoints/04-tasks.md
+   .specify/specs/123-commission-fidelity/checkpoints/05-checklist.md
+   .specify/specs/123-commission-fidelity/checkpoints/06-analyze.md
+   .specify/specs/123-commission-fidelity/contracts/contract-test.contract.md
+   .specify/specs/123-commission-fidelity/contracts/ledger-and-classes.contract.md
+   .specify/specs/123-commission-fidelity/contracts/mapping.contract.md
+   .specify/specs/123-commission-fidelity/contracts/principle-and-owner.contract.md
+   .specify/specs/123-commission-fidelity/contracts/scope-and-handoff.contract.md
+   .specify/specs/123-commission-fidelity/coverage-baseline.txt
+   .specify/specs/123-commission-fidelity/data-model.md
+   .specify/specs/123-commission-fidelity/feature-ref.md
+   .specify/specs/123-commission-fidelity/notes/pre-change-measurements.md
+   .specify/specs/123-commission-fidelity/plan.md
+   .specify/specs/123-commission-fidelity/quickstart.md
+   .specify/specs/123-commission-fidelity/requirements.md
+   .specify/specs/123-commission-fidelity/research.md
+   .specify/specs/123-commission-fidelity/tasks.md
+   .specify/specs/123-commission-fidelity/test-evidence/analyze/a1-findings.md
+   .specify/specs/123-commission-fidelity/test-evidence/analyze/a2-findings.md
+   .specify/specs/123-commission-fidelity/test-evidence/analyze/a3-findings.md
+   .specify/specs/123-commission-fidelity/test-evidence/analyze/merged-report.md
+   .specify/specs/123-commission-fidelity/test-evidence/analyze/r2-a3-findings.md
+   .specify/specs/123-commission-fidelity/test-evidence/analyze/r3-a3-findings.md
+   .specify/specs/123-commission-fidelity/test-evidence/checklist-evidence.txt
+   .specify/specs/123-commission-fidelity/test-evidence/checklist.jsonl
+   .specify/specs/123-commission-fidelity/test-evidence/clarify-gates.txt
+   .specify/specs/123-commission-fidelity/test-evidence/clarify.jsonl
+   .specify/specs/123-commission-fidelity/test-evidence/coverage-accounting.txt
+   .specify/specs/123-commission-fidelity/test-evidence/e2-baseline-run.txt
+   .specify/specs/123-commission-fidelity/test-evidence/flow-class-lookup.txt
+   .specify/specs/123-commission-fidelity/test-evidence/green-run.names.txt
+   .specify/specs/123-commission-fidelity/test-evidence/green-run.txt
+   .specify/specs/123-commission-fidelity/test-evidence/guard-boundary-audit.txt
+   .specify/specs/123-commission-fidelity/test-evidence/guard-run-t006.txt
+   .specify/specs/123-commission-fidelity/test-evidence/guard-run-t010.txt
+   .specify/specs/123-commission-fidelity/test-evidence/guard-run-t011.txt
+   .specify/specs/123-commission-fidelity/test-evidence/measurements-2026-12-10.txt
+   .specify/specs/123-commission-fidelity/test-evidence/pkg2-closeout.txt
+   .specify/specs/123-commission-fidelity/test-evidence/plan-audit.md
+   .specify/specs/123-commission-fidelity/test-evidence/plan-gates.txt
+   .specify/specs/123-commission-fidelity/test-evidence/plan-measurements.txt
+   .specify/specs/123-commission-fidelity/test-evidence/plan.jsonl
+   .specify/specs/123-commission-fidelity/test-evidence/red-first-2026-12-10.txt
+   .specify/specs/123-commission-fidelity/test-evidence/repair-a3-gates.txt
+   .specify/specs/123-commission-fidelity/test-evidence/repair-r2-gates.txt
+   .specify/specs/123-commission-fidelity/test-evidence/requirements-validator.txt
+   .specify/specs/123-commission-fidelity/test-evidence/requirements.jsonl
+   .specify/specs/123-commission-fidelity/test-evidence/t025-mirror-final.txt
+   .specify/specs/123-commission-fidelity/test-evidence/t027-scope-audit.txt
+   .specify/specs/123-commission-fidelity/test-evidence/tasks-gates.txt
+   .specify/specs/123-commission-fidelity/test-evidence/tasks.jsonl
+   .specify/specs/123-commission-fidelity/test-evidence/us2-runs.txt
+   .specify/specs/123-commission-fidelity/test-evidence/us3-runs.txt
+   .specify/specs/123-commission-fidelity/test-evidence/us4-runs.txt
+   .specify/specs/123-commission-fidelity/test-evidence/verbatim-check-implement.txt
+   .specify/specs/123-commission-fidelity/test-evidence/verbatim-check.txt
+   .specify/specs/123-commission-fidelity/verification.md
+
+== ② feature detail (1 files)
+   .specify/features/123-commission-fidelity.md
+
+== ③ feature index (1 files)
+   .specify/features.md
+
+== ④ owner source (1 files)
+   shared/definitions/commission-fidelity-definitions.md
+
+== ⑤ owner mirror (1 files)
+   .specify/shared/definitions/commission-fidelity-definitions.md
+
+== ⑥ pinned test (1 files)
+   tests/contract/test_commission_fidelity.py
+
+== containment judgement (literal SC-007 text: change set ⊆ ①–⑥)
+allowed-set files: 68  {'① spec subtree': 63, '② feature detail': 1, '③ feature index': 1, '④ owner source': 1, '⑤ owner mirror': 1, '⑥ pinned test': 1}
+outside allowed set: 23  {'OUT: framework stage-accounting record': 23}
+literal containment: FALSE (on the framework stage-accounting class)

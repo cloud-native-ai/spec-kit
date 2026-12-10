@@ -1,0 +1,38 @@
+# T028 single-owner count — SC-006 / FR-019 measurement (2026-12-10)
+# repo scan: git ls-files, excluding the runtime-ignore set of .specify/.gitignore (16664 files)
+# rule owner: requirements.md § Success Criteria 度量口径 (normative definition body + exceptions i–iv)
+
+## Reading A — ledger field closed set (source_span/kind/target_span/disposition/reason)
+# candidate predicate: carries a distinctive ledger token (source_span|target_span) and >=3 of the five field names
+  5 fields | exception (i) machine-regenerated mirror       | .specify/shared/definitions/commission-fidelity-definitions.md
+  4 fields | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/checklists/requirements-quality-2026-12-10.md
+  5 fields | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/contracts/ledger-and-classes.contract.md
+  5 fields | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/data-model.md
+  4 fields | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/plan.md
+  5 fields | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/requirements.md
+  5 fields | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/research.md
+  5 fields | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/tasks.md
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/analyze/a1-findings.md
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/analyze/a2-findings.md
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/analyze/a3-findings.md
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/analyze/merged-report.md
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/analyze/r2-a3-findings.md
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/analyze/r3-a3-findings.md
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/plan-measurements.txt
+  5 fields | exception (iii) dated record + (iv) design source | .specify/specs/123-commission-fidelity/test-evidence/repair-r2-gates.txt
+  5 fields | OWNER (counted: runtime definition body)       | shared/definitions/commission-fidelity-definitions.md
+  5 fields | exception (ii) test literal                    | tests/contract/test_commission_fidelity.py
+normative-definition-body count = 1 (exceptions classified above)
+
+## Reading B — applicability mapping member set (six contact paths + owes reading)
+# candidate predicate: carries >=3 of the six contact-path literals AND the owes-reading tokens (欠台账|不欠)
+  6 contacts | exception (i) machine-regenerated mirror       | .specify/shared/definitions/commission-fidelity-definitions.md
+  6 contacts | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/contracts/mapping.contract.md
+  6 contacts | exception (iv) design source (spec/design artifact) | .specify/specs/123-commission-fidelity/requirements.md
+  6 contacts | OWNER (counted: runtime definition body)       | shared/definitions/commission-fidelity-definitions.md
+  6 contacts | exception (ii) test literal                    | tests/contract/test_commission_fidelity.py
+normative-definition-body count = 1 (exceptions classified above)
+
+## Verdict
+SC-006: count = 1 → PASS (only shared/definitions/commission-fidelity-definitions.md is a runtime definition body)
+FR-019: mapping member set count = 1 → PASS (only the owner's § 5 is the runtime definition body)
