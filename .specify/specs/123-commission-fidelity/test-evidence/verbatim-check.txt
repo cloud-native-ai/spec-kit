@@ -1,0 +1,4 @@
+delegation-quote-1: VERBATIM (362 chars)
+delegation-quote-2: VERBATIM (122 chars)
+principle-draft lines checked: 9; missing: 0
+RESULT: ALL VERBATIM

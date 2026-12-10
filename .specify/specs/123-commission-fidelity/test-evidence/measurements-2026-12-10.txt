@@ -1,0 +1,31 @@
+# measurements 2026-12-10 — line 123 requirements (dated record)
+
+## Input convention (原文即准 precedent)
+$ grep -rl "\*\*Input\*\*: User description:" .specify/specs/*/requirements.md | wc -l
+100
+
+## commission-fidelity term hits — framework surfaces (self-reference excluded: the 123 spec dir is out of scope)
+$ grep -rni "commission fidelity\|委托保真\|fidelity ledger\|保真台账" shared/ skills/ templates/ docs/ .specify/shared/ .specify/skills/ .specify/templates/ | wc -l
+0
+
+## commission-fidelity term hits — other specs (123-commission-fidelity excluded)
+$ grep -rni "commission fidelity\|委托保真\|fidelity ledger\|保真台账" .specify/specs/ | grep -v '123-commission-fidelity' | wc -l
+0
+
+## contact points
+present skills/internal/run-agent/SKILL.md
+present skills/external/sdd-loop-driver/references/stage-prompts.md
+present skills/internal/create-plan/SKILL.md
+present skills/internal/create-tasks/SKILL.md
+present skills/internal/create-requirements/SKILL.md
+present skills/internal/review-feature-quality/SKILL.md
+present templates/commands/review.md
+present scripts/python/sync-mirrors.py
+present scripts/bash/run-tests.sh
+
+## owner doc absent
+absent shared/definitions/commission-fidelity-definitions.md
+
+## requires-python
+7:requires-python = ">=3.8"
+79:target-version = "py38"  # mirrors project.requires-python
