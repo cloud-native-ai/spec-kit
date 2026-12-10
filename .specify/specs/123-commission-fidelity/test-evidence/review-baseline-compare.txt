@@ -1,0 +1,8 @@
+# baseline name-level comparison — review
+# baseline: .specify/specs/123-commission-fidelity/baseline-failed.txt (242 names; frozen at implement start)
+# current: review-targeted.names.txt (0 entries)
+## locale-equal reading (both sides re-sorted LC_ALL=C before comm)
+(end — empty above means zero new failure names)
+## raw comm with file-1 order as captured
+comm: file 1 is not in sorted order
+## counts: baseline=242 current=0 new=0

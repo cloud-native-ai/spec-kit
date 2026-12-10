@@ -1,0 +1,28 @@
+# mirror checks — review
+# captured_at=2026-12-10T13:09:50Z
+## sync-mirrors.py --check --only shared
+scope --only: shared
+ok    shared/ == .specify/shared/ (139 files, byte-identical)
+rc=0
+
+## sync-mirrors.py --check (full)
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (475 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (139 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (139 files, byte-identical)
+full_check_rc=0
+
+## cmp owner vs mirror
+cmp_rc=0
+
+## edit-time baseline (dated record, pre-change-measurements)
+9:- **reading**（2026-12-10 复采）：`scope --only: shared` / `ok    shared/ == .specify/shared/ (138 files, byte-identical)`；退出码 0。
+10:- **对照**：plan 阶段 dated record（`research.md` M-05 / `plan.md` § Mirror Obligations，2026-12-10）同为 rc 0、138 文件逐字节一致——两读相同，本线镜像编辑前无漂移。

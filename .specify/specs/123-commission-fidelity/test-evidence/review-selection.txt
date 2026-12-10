@@ -1,0 +1,29 @@
+# targeted-set-v1 selection — review stage
+# stage_base=9ba448039 (REVIEW_HEAD per dispatch); algorithm owner: contracts/test-budget.md TB-05; carrier: skills/external/sdd-loop-driver/references/efficiency-model.md §2.3
+# captured_at=2026-12-10T13:09:24Z
+
+## changed_paths (git diff --name-only --diff-filter=ACMR 9ba448039..HEAD ∪ git status --porcelain), 6 paths
+.specify/specs/123-commission-fidelity/checkpoints/07-implement.md
+.specify/specs/123-commission-fidelity/test-evidence/analyze.jsonl
+.specify/specs/123-commission-fidelity/test-evidence/implement.jsonl
+.specify/specs/123-commission-fidelity/test-evidence/review-selection.txt
+.specify/specs/123-commission-fidelity/test-evidence/u4-rerun.json
+.specify/specs/123-commission-fidelity/verification.md
+
+## literal fixed-selector readings
+- candidates (test_roots, find ... | LC_ALL=C sort): 651 files
+- rule (a) changed-path coverage: 244 files — the stage's own change set is docs/evidence-only and its stems (verification / implement / analyze / u4-rerun / review-selection / 07-implement) are generic words that match a broad slice of the candidate corpus; the literal stem leg degenerates for evidence-file paths
+- rule (b) deliverable contract tests: 1 file — tests/contract/test_commission_fidelity.py (feature short name 'commission-fidelity' + delivery path shared/definitions/commission-fidelity-definitions.md)
+- rule (c) fixture changes: 0 files
+
+## adopted selection (sibling precedent: 122-super-sub-channel review.jsonl selection_basis)
+The stage's own tracked change set is docs/evidence-only (six paths under .specify/specs/123-commission-fidelity/), so the fixed selector's formal product for this stage's delta is docs-only.
+As the review's implementation-verification reading (Segment B smoke triple), the feature's single contract module is re-run through the unique entry:
+selected_paths (LC_ALL=C sort -u):
+tests/contract/test_commission_fidelity.py
+
+## sufficiency
+The feature's only executable deliverable is the guard module tests/contract/test_commission_fidelity.py (pinned-test, 18 functions, contract-test.contract.md C-20/C-21); it carries all six assertion classes and is the verification.md smoke target. Re-running it through scripts/bash/run-tests.sh exercises the deliverable end to end; no changed executable surface is left uncovered. The closure full-suite slot belongs to the driver after review passes and is not consumed here.
+
+## selected path sha256
+f76f09e3e1d92aa4ce43f01936eaa72240d53f81b8bbb1e33d4693de8b77b7d9  tests/contract/test_commission_fidelity.py
