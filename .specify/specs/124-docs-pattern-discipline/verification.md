@@ -371,9 +371,9 @@ closing T034 itself; the pre-close run read 1 = the T034 row). PASS.
 
 == GATE-4: final-path pass + smoke record ==
 requirements **Path**: final rows: ['SC-001', 'SC-002', 'SC-003']
-SC-001_status=pass (must be pass)
-SC-002_status=pass (must be pass)
-SC-003_status=pass (must be pass)
+SC-001_status → pass
+SC-002_status → pass
+SC-003_status → pass
 smoke_command count: 1 value: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_pattern_discipline.py
 smoke_exit_code count: 1 value: 0
 smoke_evidence_path count: 1 value: .specify/specs/124-docs-pattern-discipline/test-evidence/green-run.txt
