@@ -49,6 +49,8 @@ CARRY_KEYS = (
     "fidelity_intent",
     "layout_authorization",
     "layout_intent",
+    "layout_guidance",
+    "component_notes",
     "layout_blueprint",
     "encoding_plan",
     "legend_plan",
@@ -148,6 +150,12 @@ def validate(data):
             endpoint = relation.get(side)
             require(text(endpoint), f"relation {ident}: {side} must be a non-empty id")
             require(endpoint in known, f"relation {ident}: {side} {endpoint!r} is not a known element/zone")
+    if 'component_notes' in data:
+        notes = data['component_notes']
+        require(isinstance(notes, dict), 'component_notes must map stable IDs to explanation text')
+        for key, note in notes.items():
+            require(key in known or key in relation_ids, f'component_notes refers to unknown ID: {key}')
+            require(text(note), f'component_notes.{key} requires non-empty explanation text')
     counts = data.get("counts")
     if counts is not None:
         require(isinstance(counts, dict), "counts must be an object when present")
@@ -211,7 +219,7 @@ def main(argv=None):
         policy = args.policy or data.get("layout_policy") or "optimize"
         if policy not in ("optimize", "preserve"):
             raise HandoffError(f"layout_policy {policy!r} not in ('optimize', 'preserve')")
-        dropped = []
+        dropped: list[str] = []
         outputs = {}
         for engine in engines:
             sds = build_sds(data, engine, policy, dropped)

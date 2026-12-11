@@ -164,9 +164,9 @@ Mermaid 为**自动布局引擎**（dagre，无绝对坐标 API）→ SDS Geomet
 
 ## 输出要求
 
-- **交付契约（必读；规则 owner 在前门）**：[../draw-diagram/references/delivery-contract.md](../../delivery-contract.md) —— D1/D2 交付形态、D3–D5 面向用户的文字规则（**图内标签与 HTML 正文同规**）、D6 交付前自检。**条文与示例只存在于契约，本节不复写。**以下各条是本引擎的**机械落地**，与契约冲突时以契约为准。
+- **交付契约（必读；规则 owner 在前门）**：[../draw-diagram/references/delivery-contract.md](../../delivery-contract.md) —— D1/D2 交付形态、D3–D5 面向用户的文字规则（**图内标签与 HTML 正文同规**）、D6 交付前自检、D8 源码/交付物分包。**条文与示例只存在于契约，本节不复写。**以下各条是本引擎的**机械落地**，与契约冲突时以契约为准。
 - **最短可运行链路**：写 `.mmd` → `GET /svg/pako:{state}` 与 `/img/pako:{state}?type=png`（或 `render-mermaid.sh`，把 `MERMAID_SERVER` 指向契约地址）→ 读回 SVG 的 cluster/端点/标签，并与源里业务边声明顺序逐条比对。端口与请求 shape 的 owner 是 [self-deploy-render-service.md](../../self-deploy-render-service.md)，此处不复述。
-- 输出为单个 HTML 文档，包含渲染的图表；**每图附「可复现信息」折叠块**（内嵌 `.mmd` 源码 + 渲染命令，`<details>` 块，见 [12-rendering-and-output.md §4.4](references/howto/12-rendering-and-output.md)），不依赖外部渲染服务在线即可复现
+- 输出为单个 HTML 文档，包含渲染的图表；**「可复现信息」（`.mmd` 源码 + 渲染命令）入源码包复现文档**（如 `source/repro.md`，交付契约 D8；见 [12-rendering-and-output.md §4.4](references/howto/12-rendering-and-output.md)），不内嵌进交付 HTML，不依赖外部渲染服务在线即可复现
 - 图表通过 [render-mermaid.sh](.specify/scripts/render-mermaid.sh) 渲染，同时产出 PNG 与 SVG（**默认远端渲染**：脚本默认 `MERMAID_BACKEND=server`；本地渲染必须先在用户确认后以 `MERMAID_BACKEND=local` 显式启用）
 - **默认优先选用 PNG 格式**引用/嵌入图片（最美观，且在 Preview / Markdown 预览中可直接查看）；仅当图表过宽/过大或需任意无损缩放时改用 SVG
 - **密集图（组件/部署/时序）交付前量有效字号**：`measure-svg-layout.py <x.svg> --display-width <目标显示宽>`，正文 <12px 时上调 `fontSize`（时序图用 sequence 的 `actorFontSize`/`messageFontSize`/`noteFontSize`）重渲，或 HTML 改引 SVG 宽幅显示——**放大 zoom 无效**（画布同比放大）

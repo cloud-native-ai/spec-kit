@@ -4,7 +4,7 @@
 
 Two skills author agent-shaped Markdown, and the recurring confusion is "which one do I edit?". The answer is a single axis:
 
-| | `skills/internal/create-agent/templates/` | `skills/internal/create-team/templates/agents/` |
+| | `../create-agent/templates/` | `../create-team/templates/agents/` |
 |---|---|---|
 | **Center of gravity** | the **agent** | the **team** |
 | **What it defines** | **capacity** — what this agent *can do* | **responsibility** — what this agent *is accountable for inside one team* |

@@ -4,10 +4,11 @@ description: General-purpose authoring skill for single Spec Kit agents — crea
 skill_id: "<SKILL:.specify/skills/internal/create-agent/SKILL.md>"
 classification: internal
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # create-agent
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -16,11 +17,11 @@ Author a **single agent artifact** for the Spec Kit agent system — a **capacit
 
 > **Class → Instance**: a template here is an **abstract agent Class** — a `agent-capacity-<X>-template.md` with unfilled `{{PLACEHOLDERS}}`. Authoring **instantiates** that Class: `create-agent` fills the placeholders and writes a **concrete agent definition** into its layer's store under `.specify/agents/` (role Templates → `templates/`, responsibility-bound Instances → `instances/`; see § Layer Targeting). At runtime, `/speckit.agents run` spawns a **live instance (object)** from that definition — many instances from one definition, each independent. This skill operates at the Class/definition layer, never on running instances. In the canonical Agent taxonomy (`.specify/shared/definitions/agent-definitions.md`) these three layers are **Agent Template → Agent Instance → Agent Execution**; the Execution layer's dispatch modes are governed by `.specify/shared/definitions/subagent-definitions.md`.
 
-> **Conceptual Model**: the multi-agent Role × Stage × Type + Team/Loop model is defined once in the team domain — see `skills/internal/create-team/references/conceptual-model.md`. This skill authors the single **capacity** Classes that fill a team's Role seats.
+> **Conceptual Model**: the multi-agent Role × Stage × Type + Team/Loop model is defined once in the team domain — see `../create-team/references/conceptual-model.md`. This skill authors the single **capacity** Classes that fill a team's Role seats.
 
-> **Capacity, not responsibility**: templates here define an agent's **capacity** — what it *can do*, team-agnostic (tools, skills, model budget, professional identity, domain method). Team-scoped **responsibility** (the Role seat, stage assignment, write territory, handoff paths, reporting duty) is defined in the team domain, never here. The authoritative boundary and edit routing: `skills/internal/create-team/references/capacity-vs-responsibility.md`.
+> **Capacity, not responsibility**: templates here define an agent's **capacity** — what it *can do*, team-agnostic (tools, skills, model budget, professional identity, domain method). Team-scoped **responsibility** (the Role seat, stage assignment, write territory, handoff paths, reporting duty) is defined in the team domain, never here. The authoritative boundary and edit routing: `../create-team/references/capacity-vs-responsibility.md`.
 
-Canonical template home: `skills/internal/create-agent/templates/` (installed mirror: `.specify/skills/internal/create-agent/templates/`).
+Canonical template home: `../create-agent/templates/` (installed mirror: `.specify/skills/internal/create-agent/templates/`).
 
 ## Layer Targeting (mandatory, explicit)
 
@@ -40,10 +41,10 @@ Select the capability from the request `kind` (or infer from user intent):
 
 | kind | Layer | Produces | Source templates | Primary section |
 |------|-------|----------|------------------|-----------------|
-| `capacity` | template | One capacity agent Class (six mandatory sections) | `skills/internal/create-agent/templates/agent-capacity-*-template.md` | Workflow steps 1–5 below |
-| `supervisor` | template | A capacity agent that orchestrates a role-scoped EEI quality loop; persistent output also receives the standard Self-Improvement Contract | capacity template + `skills/internal/create-agent/templates/agent-supervision-delegation.md` inlined | § Supervisor Capability |
+| `capacity` | template | One capacity agent Class (six mandatory sections) | `../create-agent/templates/agent-capacity-*-template.md` | Workflow steps 1–5 below |
+| `supervisor` | template | A capacity agent that orchestrates a role-scoped EEI quality loop; persistent output also receives the standard Self-Improvement Contract | capacity template + `../create-agent/templates/agent-supervision-delegation.md` inlined | § Supervisor Capability |
 | `custom` | instance | A single narrow, general-purpose custom `.agent.md` (not bound to a project) | free-form per intent | § Mode Confirmation |
-| `project-custom` | instance | A project-bound custom agent that marks its project and guards against being run elsewhere | `skills/internal/create-agent/templates/agent-project-custom-template.md` | § Project-Custom Capability |
+| `project-custom` | instance | A project-bound custom agent that marks its project and guards against being run elsewhere | `../create-agent/templates/agent-project-custom-template.md` | § Project-Custom Capability |
 | `execution-config` | execution | A dispatch config (and optional wrapper script) for running an agent | § Execution Config Capability | § Execution Config Capability |
 
 ### Mode Confirmation
@@ -79,7 +80,7 @@ Analyze the conversation history and project context to infer a useful role:
 
 ### 2. Validate against existing templates
 
-- Check `skills/internal/create-agent/templates/agent-capacity-*-template.md` for existing roles
+- Check `../create-agent/templates/agent-capacity-*-template.md` for existing roles
 - **Reuse-first (复用优先)**: before authoring anything new, check the persistent stores `.specify/agents/{templates,instances}/` for an existing definition that already fits the requested capacity. In most cases the right outcome is to **select an existing agent** (or refine it via `improve-agent`), not to create a fresh one — a new agent per request is the exception, not the default.
 - If a similar role exists, suggest updating it via `improve-agent` instead
 - Ensure the new role does not overlap significantly with the seven preset roles
@@ -87,7 +88,7 @@ Analyze the conversation history and project context to infer a useful role:
 
 ### 3. Create the template file
 
-Write `skills/internal/create-agent/templates/agent-capacity-<slug>-template.md` following the skeleton in [`./references/template-authoring.md`](./references/template-authoring.md) — Qoder-compatible frontmatter plus six mandatory body sections (Identity & Responsibilities, Project Context, Workflow, Upstream, Downstream, Output Format). For every persistent Template/Instance, append `${SKILL_HOME}/templates/agent-self-improvement.md` as the cross-cutting `## Self-Improvement Contract`; temporary executions do not receive it.
+Write `../create-agent/templates/agent-capacity-<slug>-template.md` following the skeleton in [`./references/template-authoring.md`](./references/template-authoring.md) — Qoder-compatible frontmatter plus six mandatory body sections (Identity & Responsibilities, Project Context, Workflow, Upstream, Downstream, Output Format). For every persistent Template/Instance, append `${SKILL_HOME}/templates/agent-self-improvement.md` as the cross-cutting `## Self-Improvement Contract`; temporary executions do not receive it.
 
 ### 4. Validate the template
 
@@ -113,7 +114,7 @@ Write `skills/internal/create-agent/templates/agent-capacity-<slug>-template.md`
 - Templates MUST use only approved `{{PLACEHOLDER}}` variables
 - Frontmatter uses Qoder-compatible fields — `model` (default `auto`, Qoder smart routing), `tools`/`disallowedTools`, `maxTurns`/`timeoutMins`, `skills`/`mcpServers`, `permissionMode`, `background`, `isolation`, `color`. Only `name` and `description` are strictly required; set `model`/`tools`/`maxTurns` for every role and leave the rest unset unless needed.
 - Role instructions MUST be written in first-person professional identity
-- Layer discipline: template-layer output goes to `.specify/agents/templates/`, instance-layer output to `.specify/agents/instances/`, execution-layer output to `.specify/agents/execution/{configs,scripts}/`; abstract capacity Classes stay in `skills/internal/create-agent/templates/`. Never write across layers, and never write logs anywhere but `.specify/agents/execution/logs/` (gitignored)
+- Layer discipline: template-layer output goes to `.specify/agents/templates/`, instance-layer output to `.specify/agents/instances/`, execution-layer output to `.specify/agents/execution/{configs,scripts}/`; abstract capacity Classes stay in `../create-agent/templates/`. Never write across layers, and never write logs anywhere but `.specify/agents/execution/logs/` (gitignored)
 - An instance-layer agent derived from a role MUST reference its Template (`capacity-scope:` frontmatter) instead of restating capability
 - `project-custom` agents MUST carry the `project:` frontmatter marker and the mandatory `## Project Scope Guard` section (see § Project-Custom Capability)
 - The full framework frontmatter field set is: `user-invocable`, `disable-model-invocation`, `supervisor`, `capacity-scope`, `project` (the last used only by `project-custom` agents), `role-scope`, `team-scope` (framework-only keys, never rendered to tools; `team-scope` marks seat instances created by the `create-team` flow — taxonomy pointer: `.specify/shared/definitions/agent-definitions.md`; key semantics live in the CLI's neutral key set)
@@ -166,8 +167,8 @@ Use this capability (`kind: supervisor`) to author a **role-scoped supervisor** 
 
 ### How it works
 
-1. Load the capacity template `skills/internal/create-agent/templates/agent-capacity-<capacity_slug>-template.md` (it carries `supervisor: true` and `capacity-scope: <capacity_slug>` in frontmatter).
-2. **Inline the single-source snippet** `skills/internal/create-agent/templates/agent-supervision-delegation.md` into the generated agent body, resolving its placeholders:
+1. Load the capacity template `../create-agent/templates/agent-capacity-<capacity_slug>-template.md` (it carries `supervisor: true` and `capacity-scope: <capacity_slug>` in frontmatter).
+2. **Inline the single-source snippet** `../create-agent/templates/agent-supervision-delegation.md` into the generated agent body, resolving its placeholders:
    - `{{CAPACITY_SCOPE}}` → `capacity_slug` (the request's `role_slug`)
    - `{{ROLE_NAME}}` → role display name
    - `{{ROLE_DIMENSIONS}}` → the request's `scoring_dimensions` (or role-appropriate defaults if omitted)
@@ -176,7 +177,7 @@ Use this capability (`kind: supervisor`) to author a **role-scoped supervisor** 
 
 ### Rule
 
-Never copy the delegation section text into `skills/internal/create-agent/templates/agent-capacity-*-template.md`; edit it only in `skills/internal/create-agent/templates/agent-supervision-delegation.md` so all supervisors stay in sync (single source of truth).
+Never copy the delegation section text into `../create-agent/templates/agent-capacity-*-template.md`; edit it only in `../create-agent/templates/agent-supervision-delegation.md` so all supervisors stay in sync (single source of truth).
 
 ## Project-Custom Capability
 
@@ -197,7 +198,7 @@ Unlike the role-based flow (Workflow steps 1–5), project-custom creation is **
 
 ### How it works
 
-1. Load the scaffold `skills/internal/create-agent/templates/agent-project-custom-template.md`.
+1. Load the scaffold `../create-agent/templates/agent-project-custom-template.md`.
 2. Resolve `{{PROJECT_NAME}}` to the bound project and `{{AGENT_NAME}}`/`{{AGENT_DESCRIPTION}}` from the user's intent.
 3. Fill the free-form body sections; delete the scaffold NOTE comment.
 4. Keep the `project:` frontmatter marker and the `## Project Scope Guard` section intact — these enable the mismatch warning behavior.
@@ -216,18 +217,18 @@ Use this capability (`kind: execution-config`) to author the **execution-layer a
 | Path | Content | Versioned |
 |------|---------|-----------|
 | `.specify/agents/execution/configs/<slug>.yaml` | Dispatch config for one agent | yes |
-| `.specify/agents/execution/scripts/` | Optional per-agent dispatch wrappers (thin; prefer reusing `skills/internal/create-team/scripts/dispatch.sh`) | yes |
+| `.specify/agents/execution/scripts/` | Optional per-agent dispatch wrappers (thin; prefer reusing `../create-team/scripts/dispatch.sh`) | yes |
 | `.specify/agents/execution/logs/` | Runtime artifacts (`<label>.live.log` / `.jsonl` / `.status`) | **no — gitignored, never committed** |
 
 ### Config schema (`configs/<slug>.yaml`)
 
-Field-level schema in [`./references/execution-config.md`](./references/execution-config.md) — the schema authority for the three layers (defaults < agent config < inline), clear sentinels, identity-vs-override fields, conflict rejection, the defaults-layer skip, quantification methods, defaults seeding, and snapshot semantics. The CLI capability values are owned only by `CAPABILITY_MATRIX` in `scripts/python/execution-config.py`; the reference points at it and does not copy the table.
+Field-level schema in [`./references/execution-config.md`](./references/execution-config.md) — the schema authority for the three layers (defaults < agent config < inline), clear sentinels, identity-vs-override fields, conflict rejection, the defaults-layer skip, quantification methods, defaults seeding, and snapshot semantics. The CLI capability values are owned only by `CAPABILITY_MATRIX` in `.specify/scripts/python/execution-config.py`; the reference points at it and does not copy the table.
 
 ### Rules
 
 - The config references an existing agent definition; if `<slug>` resolves to neither `templates/` nor `instances/`, stop and report instead of inventing one.
 - **Write then validate**: after writing or editing `configs/<slug>.yaml`, run `python3 .specify/scripts/python/execution-config.py --action validate --agent <slug> --workspace-root <project-dir>`. A non-zero exit (2) is a failed write — report the engine's field/support-set errors and do not report success.
-- External-mode configs MUST honor the Visibility Contract — dispatch through the stream-json + filter pipeline (reference implementation `skills/internal/create-team/scripts/dispatch.sh` with `DISPATCH_LOG_DIR` pointed at `log_dir`); silent `cli -p … > log 2>&1` dispatch is prohibited.
+- External-mode configs MUST honor the Visibility Contract — dispatch through the stream-json + filter pipeline (reference implementation `../create-team/scripts/dispatch.sh` with `DISPATCH_LOG_DIR` pointed at `log_dir`); silent `cli -p … > log 2>&1` dispatch is prohibited.
 - Logs are runtime evidence, not deliverables: never commit them, never edit them, and point `log_dir` only inside `execution/logs/`.
 
 ## Agent-Specific Configuration
@@ -294,7 +295,7 @@ Only generate feedback when a genuine agent-specific obstacle was encountered.
 Persistent Agent Templates and Instances are Execution Subjects; one live Agent Execution is evidence, not an editable subject. For every persistent agent, install a compact `## Self-Improvement Contract` that identifies own-run evidence, the editable layer, `improve-agent` as the improvement route, an independent behavior verifier, and a later comparison signal. Follow `.specify/shared/workflow/self-improvement-workflow.md` Create-Flow Integration; do not copy its stages. Execution configs attach evidence to their referenced Agent and do not become a second subject. This `create-agent` Skill is itself a Skill subject and routes its own qualified run evidence through `improve-skills`.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/create-agent/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../create-agent/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 调用方按本技能正文的入口参数提供任务输入
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

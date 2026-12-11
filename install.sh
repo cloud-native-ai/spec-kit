@@ -601,6 +601,16 @@ INSTALL_ARGS=(--timeout "${PIP_TIMEOUT}" --no-input --index-url "${INDEX_URL}")
 if [ -n "${TRUSTED_HOST}" ]; then
   INSTALL_ARGS+=(--trusted-host "${TRUSTED_HOST}")
 fi
+# PEP 668: an externally managed python (Debian/Ubuntu 23.04+, Homebrew)
+# refuses pip installs without --break-system-packages. The flag is a no-op
+# on unmanaged interpreters but unknown to pip < 23.0.1 (which would reject
+# it outright), so append it only when the pip in play advertises it.
+PIP_INSTALL_HELP="$("${PY_BIN}" -m pip install --help 2>/dev/null || true)"
+case "${PIP_INSTALL_HELP}" in
+  *--break-system-packages*)
+    INSTALL_ARGS+=(--break-system-packages)
+    ;;
+esac
 
 if [ "${OPT_USE_UV}" = true ]; then
   UV_CMD=(uv tool install --force --python "${PY_BIN}")
@@ -674,6 +684,29 @@ if [ "${OPT_DRY_RUN}" = true ]; then
 fi
 
 # ------------------------------------------------------------ real install -
+# A dist installed outside pip (e.g. hand-vendored into a shared dir that is
+# on PYTHONPATH) carries no RECORD file. Outside a virtualenv pip treats every
+# path as local, so upgrading such a package first demands an uninstall and
+# aborts with `error: uninstall-no-record-file`. Re-running the same command
+# cannot converge: pip dedupes installed dists by name with the earlier
+# sys.path entry winning, so the record-less copy keeps shadowing any
+# repaired one. Instead retry once with --ignore-installed, which drops every
+# uninstall step and installs the full dependency set fresh into the target
+# environment. Output streams live via tee and is kept in full for diagnosis.
+pip_install_with_repair() { # pip_install_with_repair — run the current PIP_INSTALL_CMD
+  local out rc pkg
+  out="$("${PIP_INSTALL_CMD[@]}" 2>&1 | tee /dev/stderr)"
+  rc=$?
+  [ "${rc}" -eq 0 ] && return 0
+  pkg="$(printf '%s\n' "${out}" |
+    sed -n 's/.*no RECORD file was found for \([A-Za-z0-9_.-]*\).*/\1/p' | head -n 1)"
+  pkg="${pkg%.}" # pip ends that sentence with a period; package names never do
+  [ -n "${pkg}" ] || return "${rc}"
+  log_warn "existing '${pkg}' has no RECORD file and cannot be uninstalled; retrying with --ignore-installed (fresh install, no uninstall step)"
+  PIP_INSTALL_CMD+=(--ignore-installed)
+  "${PIP_INSTALL_CMD[@]}" 2>&1 | tee /dev/stderr
+}
+
 log_info "Installing with ${MODE_DESC} from: ${CHOSEN_SOURCE}"
 
 if [ "${OPT_USE_UV}" = true ]; then
@@ -692,7 +725,7 @@ else
   "${PIP_UNINSTALL_CMD[@]}" >/dev/null 2>&1 || true
   log_info "Running: ${PIP_INSTALL_CMD[*]}"
   INSTALLED=false
-  if "${PIP_INSTALL_CMD[@]}"; then
+  if pip_install_with_repair; then
     INSTALLED=true
   else
     log_warn "pip install failed from: ${CHOSEN_SOURCE}"
@@ -707,7 +740,7 @@ else
     log_warn "Retrying with next reachable source: ${CHOSEN_SOURCE}"
     PIP_INSTALL_CMD=("${PY_BIN}" -m pip install "${INSTALL_ARGS[@]}" "${CHOSEN_SOURCE}")
     log_info "Running: ${PIP_INSTALL_CMD[*]}"
-    if "${PIP_INSTALL_CMD[@]}"; then
+    if pip_install_with_repair; then
       INSTALLED=true
     else
       log_warn "pip install failed from: ${CHOSEN_SOURCE}"

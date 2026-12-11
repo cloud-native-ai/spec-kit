@@ -4,10 +4,11 @@ description: Manage the workspace's SPECKIT TODO surface — list every TODO ite
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/manage-todo/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # manage-todo
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -24,7 +25,7 @@ is owned by `.specify/shared/guidelines/todo-in-context.md`. **Link to it; never
 its rules.**
 
 Scanner engine: the command frontmatter `scripts:` block resolves `{SCRIPT}` to
-`scripts/python/search-todo.py --json`; run it from repo root. Its JSON output contract is
+`.specify/scripts/python/search-todo.py --json`; run it from repo root. Its JSON output contract is
 fixed in Collection Mode Step 1 — consume it summary-first, never wholesale
 (`.specify/shared/guidelines/token-efficiency.md`).
 
@@ -33,7 +34,7 @@ pre-collection recall (Collection Step 3) and the wrap-up record (§ Memory Reco
 existing delegations to the native `memory-recall` / `memory-record` skills. This skill
 invokes them; it does not absorb their logic.
 
-Canonical extraction source: `templates/commands/todo.md` § List/Collection/Insertion/Park
+Canonical extraction source: `.specify/templates/commands/todo.md` § List/Collection/Insertion/Park
 Mode Workflows, § Safety Rules, § Optional: Git Commit, and § Memory Record. Content moved
 here verbatim in substance; the command template keeps entry, user-input handling, the
 glossary pre-step, the Philosophy pointer, and wrap-up lifecycle steps only.
@@ -133,7 +134,7 @@ Execute `{SCRIPT}` from repo root. The script outputs JSON to stdout:
 
 ### Step 3: Group and Organize Blocks
 
-**Recall prior memory first** (native `memory-recall` skill, `skills/internal/memory-recall/SKILL.md`): search `.specify/session/` and `.specify/knowledge/` for prior TODO-run outcomes and durable preferences (suggested queries: `todo`, `convention`, `preference`, `decision`, `veto`), and list `.specify/todo/` for parked ideas whose theme matches the current blocks. Apply recalled entries as non-derivable inputs below — e.g. a recorded user veto or deferral of a recurring block, a preferred grouping/batching convention, or a standing scope constraint. When a block clearly implements a parked idea, mark the parked record `promoted` (see Park Mode Step 4). Never contradict a recalled user decision — pause and ask the user first (user-decision protection, kept).
+**Recall prior memory first** (native `memory-recall` skill, `../memory-recall/SKILL.md`): search `.specify/session/` and `.specify/knowledge/` for prior TODO-run outcomes and durable preferences (suggested queries: `todo`, `convention`, `preference`, `decision`, `veto`), and list `.specify/todo/` for parked ideas whose theme matches the current blocks. Apply recalled entries as non-derivable inputs below — e.g. a recorded user veto or deferral of a recurring block, a preferred grouping/batching convention, or a standing scope constraint. When a block clearly implements a parked idea, mark the parked record `promoted` (see Park Mode Step 4). Never contradict a recalled user decision — pause and ask the user first (user-decision protection, kept).
 
 For each valid block, create a **work item** with:
 1. **Source**: `source_file:opening_line` (link to origin)
@@ -296,13 +297,13 @@ Report the record path, title, and a one-line preview of the body (执行报告:
 
 ## Optional: Git Commit
 
-After execution, offer to commit the changes using `templates/commit-template.md`:
+After execution, offer to commit the changes using `.specify/templates/commit-template.md`:
 - Collect: BRANCH, TYPE (`feat`/`fix`/`chore` per block content), SCOPE, SUBJECT
 - Display `git add -A && git commit -m "{msg}"` — only execute on explicit user approval
 
 ## Memory Record (delegated)
 
-At wrap-up, invoke the native `memory-record` skill (`skills/internal/memory-record/SKILL.md`; skip for trivial no-op runs — zero blocks found, or a pure insertion with no decisions):
+At wrap-up, invoke the native `memory-record` skill (`../memory-record/SKILL.md`; skip for trivial no-op runs — zero blocks found, or a pure insertion with no decisions):
 
 - **Session scope**: persist a working note of this run's outcome (blocks executed / deferred / vetoed and why, batches confirmed) so the next `/speckit.todo` run recalls what was already handled and avoids re-proposing it.
 - **Knowledge scope**: when the run surfaced a durable user preference, veto rule, or grouping/batching convention, upsert it as long-term knowledge so future runs apply it at Collection Step 3.
@@ -312,7 +313,7 @@ At wrap-up, invoke the native `memory-record` skill (`skills/internal/memory-rec
 Entry argument handling (`$ARGUMENTS` per `.specify/shared/workflow/user-input-protocol.md`), the glossary pre-step (`.specify/glossary.md`, protocol `.specify/shared/workflow/glossary.md`), the Philosophy section (a pointer to `.specify/shared/guidelines/todo-in-context.md`), the `## Feedback` / `## Documentation` steps (docs-sync evaluation per `.specify/shared/workflow/docs-step.md`, escalation target `/speckit.docs`), and the Handoffs (implement/review routing via `/speckit.implement` / `/speckit.review`) stay in the command template — they are command lifecycle, not TODO operations.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/manage-todo/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../manage-todo/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

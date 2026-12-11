@@ -77,6 +77,7 @@
 | 流程图 / 状态机 / 简单时序（text-first、进仓库维护） | **mermaid** | plantuml（UML 严格语义） | 可维护性优先 |
 | 数据可视化（柱/线/饼/散点/力导向/树图/热力） | **echarts** | d3js（bespoke 交互） | 系列目录覆盖 |
 | 思维导图 | **plantuml**（原生） | mermaid（repo-text）、excalidraw（editable） | 三引擎皆可，按产物形态 |
+| 人↔事归属 / 责任分工（RACI 式责任矩阵：行=事、列=人、格=角色标记，双向索引） | **drawio** | echarts（interactive-html：hover/click 双向高亮）、d3js（bespoke 交互） | ownership 预设（[semantic-model.md](semantic-model.md) § 责任矩阵预设）；2026-12-09 分工图反馈：卡片堆叠不承载归属查询 |
 
 ## 3. Tie-break 顺序（artifact_intent 优先）
 

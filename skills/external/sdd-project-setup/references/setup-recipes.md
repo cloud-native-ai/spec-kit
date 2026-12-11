@@ -16,14 +16,14 @@
 ## 承载与派发 (Carrier)
 
 未给远程三元组 → **本地**，目标=当前项目，派发 MUST 缺省使用 **fork 承载**（同族 `qodercli` 子进程经
-`skills/external/sdd-loop-driver/scripts/stage-runner.sh`）；异构 agent MUST 使用 **subprocess 承载**
+`../sdd-loop-driver/scripts/stage-runner.sh`）；异构 agent MUST 使用 **subprocess 承载**
 （该 agent 自身 CLI 的独立子进程）；宿主内建 in-process subagent 路径 **BANNED**、MUST NOT 被呈现为一个
 选项。远程三元组给全 → `ssh <alias>` → `su - <run-user>` → `cd <project-dir>`，经 run-agent 驱动 subagent
 CLI；CLI 缺省取 execution-config defaults（`cli: qodercli`），可按 agent/inline 覆盖。完整判据见
 `.specify/shared/workflow/execution-topology.md` § Carrier decision；通用远端命令形态见
 `.specify/shared/workflow/external-dispatch-recipes.md`。
 
-**SSH 传输 owner 是 `ssh-utils`**：选项、引号、stdin 推送与退出码由其 `scripts/ssh-exec.py` 承载（固定
+**SSH 传输 owner 是 `ssh-utils`**：选项、引号、stdin 推送与退出码由其 `.specify/scripts/ssh-exec.py` 承载（固定
 `-o RemoteCommand=none`），本技能只声明拓扑形态；细则见 § SSH 传输约定。
 
 **S2.5 carrier**：本地每个 S2.5 命令按 fork / subprocess 两类进程承载派发（in-process 路径 BANNED）；远端每个
@@ -35,7 +35,7 @@ CLI 缺省 qodercli；SSH 传输细则见 `ssh-utils`。
 
 - **盘点**：`scripts/mechanism-inventory.py` 与 `scripts/logical-framework.py` 由编排者直接运行（只读脚本，无需子代理）；远端盘点经 `ssh + su` 形态执行。
 - **本地拓扑（默认）**：`specify init` / bootstrap 内容命令的派发 MUST 按上一段的 fork / subprocess 承载缺省执行；宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
-- **远端拓扑**：bootstrap 命令经 **run-agent**（`skills/internal/run-agent/SKILL.md`）以拓扑声明派发外部子代理，`ssh + su` 进入执行侧。
+- **远端拓扑**：bootstrap 命令经 **run-agent**（`../../internal/run-agent/SKILL.md`）以拓扑声明派发外部子代理，`ssh + su` 进入执行侧。
 - **职责切分线**：bootstrap（install/refresh + 首批内容 + handoff）= 本技能；周期性维护（reconcile/strengthen/verify/report）= `sdd-house-keeping`；SDD 阶段循环 = `sdd-loop-driver`；创建/派发/修正 = create-agent / run-agent / improve-agent。
 
 ## 机制矩阵维度定义（S1）

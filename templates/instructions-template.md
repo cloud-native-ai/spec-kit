@@ -199,6 +199,7 @@ An anomaly found mid-run must never be quietly patched over — a wrong premise 
 - **Criteria outrank list membership (判据优先于清单命中)**: a list hit is not a licence; doubtful cases go the strict way, and a recurring anomaly escalates.
 - **A green check is a claim, not evidence (机器给出的绿同样受判据约束)**: a check that would not go red when its subject breaks proves nothing.
 - **Subagents are injected at dispatch (子代理在派发那一刻注入)**: this ambient layer never reaches a subagent; callers carry the clause into every dispatch and require an explicit anomaly line on return.
+- **Every dispatch carries its workdir harness (每次派发都带工作目录 harness)**: the payload states `workdir=<absolute path>` (for code work, the repository root) and the duty to read that workdir's `AGENTS.md` before acting; the return carries one line `harness=<resolved path>` (or `harness=absent`). Missing any piece blocks the dispatch, and a return without the receipt is never consumed as verified work — a native subagent does not inherit this layer, and a bare remote shell command loads no harness at all. Owner: `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty (reference it, do not restate it).
 - **Nothing to report is still something to say (无事可报也要明说)**: state explicitly that a run had no anomaly and no in-passing repair.
 
 If the owner is missing, re-run the CLI's project initialization (`specify init`): its asset-copy step creates `.specify/shared/guidelines/`. Refreshing the instructions does **not** copy guideline files, so it cannot restore this one.

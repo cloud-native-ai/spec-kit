@@ -4,10 +4,11 @@ description: Framework material hygiene governance for the Spec Kit workspace �
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/sanitize-materials/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # sanitize-materials
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -34,7 +35,7 @@ concurrent or parallel lines each allocate the "next" number from the same base,
 can leave two artifacts owning one number. It is duplicate-only, confirmation-gated, and
 records its plans and ledgers under `.specify/renumber/`.
 
-Canonical extraction source: `templates/commands/sanitize.md` § Outline, § Stage 1–7
+Canonical extraction source: `.specify/templates/commands/sanitize.md` § Outline, § Stage 1–7
 (Preflight / Collect / Judge / Present / Confirm / Apply / Wrap-up), and § Behavior Rules.
 Content moved here verbatim in substance; the command keeps entry + lifecycle only.
 
@@ -210,7 +211,7 @@ remain in the ledger for the next run to converge.
 
 ### Stage 5 — Confirm (destructive front-loaded confirmation)
 
-Classify the plan by reversibility first (owner: `shared/guidelines/confirmation-gates.md`
+Classify the plan by reversibility first (owner: `.specify/shared/guidelines/confirmation-gates.md`
 § 可逆动作例外):
 
 - `repair` / `dismiss` / `archive` are reversible: `archive` moves the object under
@@ -400,14 +401,14 @@ and never re-proposed (`--reopen` restores it); the dismissal persists the reaso
 Runs when `--lane layout` or `--lane all`. The anchor layout — `features.md`, `constitution.md`,
 `glossary.md`, `register.md`, `tools.md` at the `.specify/` root and feature details at
 `.specify/features/<NNN>-<slug>.md` — is the convergence target for older projects. The mechanism is owned by
-`scripts/python/anchor-layout-migrate.py` (deterministic; archive-first, and the script never rewrites project
+`.specify/scripts/python/anchor-layout-migrate.py` (deterministic; archive-first, and the script never rewrites project
 documents).
 
 - **L1 detect** — `python3 .specify/scripts/python/anchor-layout-migrate.py --action check --json`; exit 0
   clean, 1 findings (the plan).
 - **L2 present** — the plan's moves, placeholder replacements, merges, dedupes, every refused structural
   target (never overwritten), and the reference paths the project must update. Decision gate: functional ×
-  autonomous → fix + disclose (`shared/guidelines/confirmation-gates.md` § Decision gate).
+  autonomous → fix + disclose (`.specify/shared/guidelines/confirmation-gates.md` § Decision gate).
 - **L3 apply** — `--action apply --archive-root <root>`: the five anchors converge to the `.specify/` root;
   a placeholder is replaced by the legacy real content; a real/real pair is merged (registry table union or
   append marker) with both originals archived; a legacy feature-detail file under the retired container's
@@ -487,7 +488,7 @@ documents).
   pending findings outside the scanned roots.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/sanitize-materials/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../sanitize-materials/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

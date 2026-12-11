@@ -124,18 +124,18 @@ python3 "${SKILL_HOME}/references/types/drawio/scripts/native-readback.py" \
 
 ## 交付形态（Delivery）
 
-规则 owner = [../draw-diagram/references/delivery-contract.md](../../delivery-contract.md)（D1–D6，七技能统一）。本节只写 **draw.io 侧的机械落地**，不复写规则。
+规则 owner = [../draw-diagram/references/delivery-contract.md](../../delivery-contract.md)（D1–D8，七技能统一）。本节只写 **draw.io 侧的机械落地**，不复写规则。
 
-**同目录三件套**（缺 HTML 即不合格）：
+**分包交付**（D8；缺 HTML 即不合格）：
 
-| 产物 | 说明 |
-|------|------|
-| `<name>.drawio` | **源文件**，未压缩 mxGraph XML；保留以供未来在 draw.io 中继续编辑 |
-| `<name>.svg`（+ 按需 `.png` / `.pdf`） | 经 CLI 导出的**渲染图**，与 HTML 同目录 |
-| `<name>.html` | **用户直接双击打开的入口**，相对路径引用同目录的图 |
+| 产物 | 包 | 说明 |
+|------|----|------|
+| `<name>.drawio` | 源码包（`source/`） | **源文件**，未压缩 mxGraph XML；保留以供未来在 draw.io 中继续编辑 |
+| `<name>.svg`（+ 按需 `.png` / `.pdf`） | 交付包（根） | 经 CLI 导出的**渲染图**，与 HTML 同目录 |
+| `<name>.html` | 交付包（根） | **用户直接双击打开的入口**，相对路径引用同目录的图；只呈现主题（D5/D8） |
 
 - **HTML 由 Agent 组装**（本技能不带脚本）：页面主体是 `<img src="<name>.svg">`（相对路径，MUST NOT 写绝对路径），离线可看；`<html lang>` 与页面文字语言跟用户一致。
-- **复现性附录**：可折叠 `<details>` 块内放 `.drawio` 源码 + 实际用的导出命令；附录源码 MUST 与磁盘上那份 `.drawio` **逐字节一致**（直接从磁盘复制，不凭记忆重写）。
+- **复现性附录**：放**源码包的复现文档**（如 `source/repro.md`），内容为 `.drawio` 源码 + 实际用的导出命令；附录源码 MUST 与磁盘上那份 `.drawio` **逐字节一致**（直接从磁盘复制，不凭记忆重写）。**不得内嵌进交付 HTML**（D8）。
 - **文字规则在本引擎的落点**：图内标签走 `mxCell` 的 `value=`，HTML 说明文字走页面正文——**两者都**受契约 D3–D5 约束（条文与示例见契约，本节不复写）。
 - **未导出成功的兜底**：若本机无 draw.io CLI 导致无法导出图片，MUST 如实说明「只交付了 `.drawio` 源文件与一个引用它的 HTML，图需在 draw.io 中打开」，**不得**假装已交付可直接查看的图。
 

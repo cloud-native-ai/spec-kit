@@ -7,8 +7,8 @@
 | 主题 | 所有者 |
 |------|--------|
 | 阶段名册、状态脊格式、哨兵、U0–U6、卡死处置 | `../SKILL.md` § The Loop 与 `stage-prompts.md` |
-| Goal / Target 的身份、状态机与绑定校验 | `shared/definitions/goal-definitions.md` 与 `scripts/python/goal-utils.py` |
-| 授权谓词的两半（Agent 能力 AND 席位策略） | `skills/internal/run-agent/SKILL.md`、`skills/internal/create-team/references/create-mode.md` |
+| Goal / Target 的身份、状态机与绑定校验 | `.specify/shared/definitions/goal-definitions.md` 与 `.specify/scripts/python/goal-utils.py` |
+| 授权谓词的两半（Agent 能力 AND 席位策略） | `../../internal/run-agent/SKILL.md`、`../../internal/create-team/references/create-mode.md` |
 | line registry、worktree-per-write-line、ownership、集成队列 | 既有机制（`scripts/line-registry.py` 与其 references）；本文件只引用，MUST NOT 重述其语义 |
 | 工作包模型（包执行者、集成队列的包侧语义） | 既有契约；本文件不涉及 |
 

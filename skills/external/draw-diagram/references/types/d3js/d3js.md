@@ -209,7 +209,7 @@ Key requirements:
 - All CSS inline in `<style>` block
 - All JavaScript inline in `<script>` block
 - Data embedded inline in single-file mode; in split mode, data lives in a separate local `data.js`/`data.json` referenced by relative path
-- A **reproduction appendix** (visible collapsible footer section plus a header comment block): state that the file opens and renders directly with no build step (the render-service asset mode needs access to that intranet service; vendored mode works offline), which data files/arrays drive which part of the figure (nodes / links / rels / cells), and the source description version/date the data is based on. Mandatory in split mode — the data is external and maintainers need the entry points.
+- A **reproduction appendix** (visible collapsible footer section plus a header comment block): state that the file opens and renders directly with no build step (the render-service asset mode needs access to that intranet service; vendored mode works offline), which data files/arrays drive which part of the figure (nodes / links / rels / cells), and the source description version/date the data is based on. Mandatory in split mode — the data is external and maintainers need the entry points. **源即产物例外（交付契约 D8-4）**：本引擎 HTML 本身是源文件，复现附录可保留；但面向用户消费的正文仍受 D5 过程信息禁令约束——裁决过程/维护注记/待决事项移入独立说明文档。
 - **Export capability**: include「导出 SVG / 导出 PNG」buttons (SVG serialization + Canvas conversion) whenever the figure targets embedding into reports or docs. Reusable snippet: [d3js-guide.md](references/d3js-guide.md).
 - Responsive design: use `viewBox` or resize listener
 

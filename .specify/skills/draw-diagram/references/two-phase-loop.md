@@ -11,7 +11,8 @@
 | 输入 | 用户意图 + 素材（已有图/文档/调研） | 阶段 1 已冻结的产物 |
 | 用户交互 | **必须**：迭代间隙补充细节；阶段末把语义问题一次结构化确认，全部解决才放行 | **不向用户确认**；靠 preset 内置知识与质量门自优化 |
 | 禁止 | 不讨论美观/风格；不为美观改语义 | 不增删元素/关系、不改文字含义、不擅自换分区归属 |
-| 产物 | 冻结的 LDM/SDS + 语义确认记录（`semantic-freeze.json`） | 最终引擎产物（源 + 导出图 + manifest） |
+| 产物 | 冻结的 LDM/SDS + **布局探针 `layout-probe.json`** + 语义确认记录（`semantic-freeze.json`） | 最终引擎产物（源 + 导出图 + manifest） |
+| 布局与走线 | 骨架 `.puml` → SVG → probe，用来核对结构；冻结有依据的相对布局与走线约束 | 按 [探针消费规则](./layout-probe.md#5-阶段-2-怎么消费)独立构图、布线；`preserve` 兑现指定几何，不把探针图当作原图 |
 
 **冻结契约**：进入阶段 2 后，语义面只能经「返回阶段 1」变更——用户明确提语义修正时退回阶段 1 并重新走确认门；
 不得在阶段 2 顺手改语义。`fidelity_intent=reproduction` 时阶段 2 只做排布/样式，不得做语义级重排。
@@ -42,14 +43,34 @@
 **阶段末确认门**：
 1. 汇总全部未决语义问题 + 当前 LDM 摘要（元素/关系/分区计数与关键差异）。
 2. 向用户确认「这些是否都解决了」；未解决项必须显式标出处置（采纳 / 暂缓并注明 / 列未解决）。
-3. 全部解决 → 写 `semantic-freeze.json`（LDM + 确认记录 + 来源清单）→ 进入阶段 2。
+3. 全部解决 → 按 §3.5 核对探针或记录降级 → 写 `semantic-freeze.json`（LDM + 确认记录 + 来源清单）→ 进入阶段 2。
+
+## 3.5 布局探针（阶段 1 末，冻结前必做）
+
+语义清单确认后、写 `semantic-freeze.json` 前，**必须**跑一次布局探针（不可用时按下述降级），用其核对骨架分组、流向与邻近关系，不冻结这次渲染的外观：
+
+```bash
+# ① 把 LDM 映射成骨架 UML（zone→package、element→component、relation→箭头）
+#    骨架必须覆盖全部 zone/element，不得为排版删元素
+# ② 渲染
+bash references/types/plantuml/scripts/render-plantuml.sh skeleton.puml <outdir> skeleton
+# ③ 抽布局
+python3 scripts/extract-svg-layout.py <outdir>/skeleton.svg \
+  --out <workdir>/layout-probe.json --source skeleton.puml
+```
+
+- **产物**：`layout-probe.json`（entity/cluster 的绝对几何 + 连线端点），schema 见
+  [layout-probe.md](./layout-probe.md)。
+- **冻结**：`semantic-freeze.json` 增记 `layout_probe`（路径）与 `layout_source`
+  （`probe` 默认 / `manual` 复刻 / `none` 引擎自动布局）。
+- **服务端不可用**：退回 `layout_source=manual`；在冻结记录写 `probe_skipped: <原因>`，在 manifest 的 `unresolved` 说明限制，不伪称走过探针。
+- **超大图**（节点 >200）：可只取分区层次，由目标引擎重算实体坐标，在交接与交付记录说明实际覆盖范围。
 
 ## 4. 阶段 2 的自治
 
-- 消费冻结的 LDM/SDS，按既有路由选引擎、按布局蓝图与编码方案兑现；**不改语义**。
-- 每轮只做风格维度：几何对齐/留白/密度、配色与图例一致性、字体层级、连线避让与粗细档位。
-- 走既有质量门四轴验收（语义轴此时应零变化）；预算用完仍有视觉缺陷 → 在回报里如实列出残余项，不冒称通过。
-- `layout_policy=preserve`（复刻）时不得改几何；`optimize` 需用户授权，授权在阶段 1 取得。
+1. **读什么**：读冻结的 LDM/SDS。在 `probe` 模式另读实际探针，核对分组、顺序、邻近与有向边；通道、避让、标签归属等未被探针编码的要求回查 SDS。`manual` 用指定几何；`none` 由引擎自动排布。三种模式都不把探针 PNG/SVG 当视觉模板。
+2. **重做什么**：除用户明确的视觉要求和受保护的源几何外，独立设计目标图的构图、形状、留白、配色、字体与走线，不在初稿上缩放换皮。先放区域和成员，再按通道布线。`preserve` 兑现冻结几何；原图复刻和最终引擎为 PlantUML 的边界见 [layout-probe.md §5](./layout-probe.md#5-阶段-2-怎么消费)。`optimize` 的授权依据须在阶段 1 确认，不得把风格自治当作重排授权。
+3. **拿什么验收**：对照实际输入 ID、最终原生源的父级/边端点/标签，以及最终路线所经的通道。交接记录写明保留了什么、哪些几何重新设计、哪些约束未兑现及原因；未解决项进入 `unresolved`。数量粗筛不替代结构对账或视觉验收。按既有四轴质量门分别报告，预算用完仍有缺陷则如实列出。
 
 ## 5. 与上层宿主的交接面
 

@@ -46,8 +46,8 @@
 
 ## 8. HTML 附录源码与磁盘 .puml 不一致
 
-**现象**：HTML 复现性附录的 puml 源码是手抄/简化版——缺 shadowing/roundCorner/dpi/scale/defaultFontName，却多出 actorStyle awesome。
-**后果**：按 HTML 重渲无法复现实际产物，reproducibility 降分。
+**现象**：复现性附录（源码包复现文档，D8）的 puml 源码是手抄/简化版——缺 shadowing/roundCorner/dpi/scale/defaultFontName，却多出 actorStyle awesome。
+**后果**：按附录重渲无法复现实际产物，reproducibility 降分。
 **规避**：附录源码直接从磁盘 `.puml`（含渲染脚本注入的样式块）复制，逐字节一致（见 best-practices §6 与 [12-rendering-and-output.md §4.4](../references/howto/12-rendering-and-output.md)）。
 
 ## 9. 图内口径与 HTML 文字矛盾

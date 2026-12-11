@@ -11,7 +11,8 @@
 fact: coordinator-dispatch-verdict
 kind: mapping
 statement:
-  decision_state: unadjudicated
+  decision_state: adjudicated
+  verdict: allow
   allowed_values:
     - allow
     - forbid

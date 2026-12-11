@@ -2,7 +2,7 @@
 
 > **Single source of truth** for Probe(探测点)definitions across the whole
 > framework — canonical at `shared/definitions/probe-definitions.md`, mirrored
-> to `.specify/shared/definitions/`. 伞形定位:本文件是全框架唯一 Probe 真源;
+> to `shared/definitions/`. 伞形定位:本文件是全框架唯一 Probe 真源;
 > **Feedback Probe(反馈插点)是其首个域实例**(commands/skills 收尾面,
 > 既有 Class×Object 行语义不变),散布的引擎侧探测点(050 升级探测 / 运行判定
 > 四轴 / 证据引擎 lane)以 scripts 切片 Class 入册,每行携带代码锚点。

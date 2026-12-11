@@ -4,10 +4,11 @@ description: Derive an architecture by replaying the reasoning methods of author
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/derive-architecture/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # derive-architecture
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -19,7 +20,7 @@ to a step. This skill is the executable core of `/speckit.derive`.
 
 方法的核心区别：读来源不是为了知道它**主张什么**，而是为了知道它**怎么从前提走到结论**。产物是一条可被独立读者重放核查的推导链，以及每个元素都回指链上某一步的架构。
 
-Canonical extraction source: `templates/commands/derive.md` § Stage 1–9 (Preflight /
+Canonical extraction source: `.specify/templates/commands/derive.md` § Stage 1–9 (Preflight /
 online grounding / operator extraction / chain construction / two-pass self-review /
 report) plus its Behavior Rules and the `/speckit.derive` vs `/speckit.research`
 boundary. Content moved here verbatim in substance; the command template keeps entry,
@@ -196,7 +197,7 @@ Feedback 与 Documentation 收尾属于命令生命周期（命令模板的 `## 
 依赖方向单向：`/speckit.plan` MAY 按身份引用架构元素 `A-<k>` 而不重新论证；本技能 MUST NOT 引用 plan。
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/derive-architecture/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../derive-architecture/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

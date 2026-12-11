@@ -6,10 +6,11 @@ description: |
 skill_id: "<SKILL:.specify/skills/internal/summarize-project/SKILL.md>"
 classification: internal
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # 项目总结呈现技能
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 以**一个自包含的交付目录**（SpecKit 项目默认 `.specify/project/summary/`，非 SpecKit 项目默认 `docs/project-summary/`）呈现项目现状。报告是**派生产物**：只读事实源、不修改任何管理工件，重复运行**刷新**整个目录（保留 `## 附注` 节）。
@@ -146,7 +147,7 @@ R 档缺失 → 阻断出表单（不降级）；I/O 档缺失 → 诚实降级�
 计算只在引擎里；六支顺序固定、判据不重叠。
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/summarize-project/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../summarize-project/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 调用方按本技能正文的入口参数提供任务输入
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

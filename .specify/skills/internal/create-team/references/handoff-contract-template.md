@@ -94,6 +94,14 @@ content.
 
 ## Rules that the shape cannot express
 
+**Workdir harness duty (every dispatch, owner by pointer)**: each payload carries
+`workdir=<absolute path>` (for code work, the repository root), the first-read duty on
+`<workdir>/AGENTS.md`, and the `harness=<resolved path>` return receipt. Missing any of the
+three blocks the dispatch; a return without the receipt is never consumed as verified work.
+A bare `ssh <host> "<git or file command>"` is not a carrier — remote seats run an external
+CLI started at the remote repository root, or stop and ask. Owner: `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty.
+
+
 - **Two-terminal-state machine**: `active` transitions only to `fulfilled` or
   `abandoned`; a terminal contract is retained in place, never deleted (C-55). The
   `active → fulfilled` transition is recorded by the spec side after the writeback is

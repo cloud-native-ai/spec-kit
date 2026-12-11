@@ -14,7 +14,7 @@
 > above before acting on a detail. The two dated sections at the bottom are this
 > project's own verified records, not vendor documentation.
 
-> **Qoder CLI ≠ Qoder IDE.** They are two distinct tools that share the `.qoder/` folder. Spec Kit's `qoder` agent key targets the **CLI** (`qodercli` binary). The IDE's instruction format (`.qoder/project_rules.md`) is NOT read by the CLI — see "Project rules & memory sources" below.
+> **Qoder CLI ≠ Qoder IDE.** They are two distinct tools that share the `.qoder/` folder. Spec Kit's `qoder` agent key targets the **CLI** (`qodercli` binary). The IDE's old instruction format (`.qoder/project_rules.md`) is NOT read by the CLI; the IDE's rule directory (`.qoder/rules/**/*.md`, including `.qoder/rules/instructions.md`) IS read by the CLI additively — see "Project rules & memory sources" below.
 
 ## What it is (summary)
 
@@ -67,7 +67,8 @@ guarantee**; the runtime owner for per-CLI capabilities is `CAPABILITY_MATRIX` i
 
 Spec Kit renders `/speckit.*` commands into `.qoder/commands/*.md`. The canonical
 instructions file `.specify/instructions.md` is surfaced to the **CLI** via the root
-`AGENTS.md` symlink. The `.qoder/project_rules.md` symlink points at the same canonical
-file, but it exists only for **Qoder IDE** compatibility — it is redundant for the CLI.
-Because both are aliases of `.specify/instructions.md`, no content divergence or
-conflict is possible in a Spec Kit project.
+`AGENTS.md` symlink. Two more symlinks point at the same canonical file for **Qoder
+IDE** compatibility: `.qoder/project_rules.md` (old format, never read by the CLI) and
+`.qoder/rules/instructions.md` (rule-directory format, also loaded by the CLI
+additively). Because every alias resolves to `.specify/instructions.md`, no content
+divergence or conflict is possible in a Spec Kit project.

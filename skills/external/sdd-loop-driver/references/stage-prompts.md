@@ -21,6 +21,7 @@
 - 状态脊写入模式：SPINE_WRITE_MODE=direct|transport
 - 本线类别（四元组；每次阶段派发前重新解析本线 requirements.md 的声明行）：flow_class=<值>；source=<declaration|default>；marker=<默认标记或空>；error=<owner-unavailable|->
 - 评审区间（仅 review 阶段；取自 implement 记录）：REVIEW_BASE=<sha>；REVIEW_HEAD=<sha>
+- 工作目录：workdir=<project 绝对路径>（代码工作即仓库根）。执行前先读 `<workdir>/AGENTS.md` 并遵循它与其引用的全部配置；该文件不存在则向上找最近含 AGENTS.md 的目录，仍无则按本简报执行并回执 `harness=absent`。
 ```
 
 **类别四元组的派发纪律**（owner：`contracts/driver-integration.md` C-001…C-003；本段只规定派发什么，不复制类别判据）：
@@ -36,16 +37,18 @@
 ```text
 - 直接执行不要确认；访谈式问题自行裁决并记录假设（假设记录位置：spec 文件的 Assumptions 节或提交说明）。
 - 只提交本特性产物。
-- 交付提交按故事/任务切片分组；混合提交 MUST 在 wrap-up 具名披露提交哈希、涉及切片与理由（owner：`shared/workflow/artifact-commit-step.md`）。
+- 交付提交按故事/任务切片分组；混合提交 MUST 在 wrap-up 具名披露提交哈希、涉及切片与理由（owner：`.specify/shared/workflow/artifact-commit-step.md`）。
 - 仓库既有脏文件不提交不还原。
 - 不要 push（除非明确授权）——远程推送属破坏性操作。
 - 只推进当前阶段；下一阶段由主代理派发，不要自行越阶段。
-- 测试执行唯一入口是 `scripts/bash/run-tests.sh`（缺省 xdist 形态 `-n <effective> --dist load`；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。
+- 测试执行唯一入口是 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态 `-n <effective> --dist load`；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。
 ```
 
 > 上列前四条为 G5 默认纪律的**逐字纪律行**（对齐框架 fast-fail 与 confirmation-gates 两份判据文件的英文真源；执行侧以本文件的行文为准，不解析框架文档）。
 
-**决策 backed 阶段派发（owner 按指针）**：当阶段派发实施一个已记录的决策时，提示词 MUST 携带 `decision_block`（任务权威内容，不是第八个角色字段）；块的五个字段、确认与实施回执义务归 `shared/definitions/decision-definitions.md` § 传递与实施，本骨架不复述，也不得改写既有三段骨架。
+**决策 backed 阶段派发（owner 按指针）**：当阶段派发实施一个已记录的决策时，提示词 MUST 携带 `decision_block`（任务权威内容，不是第八个角色字段）；块的五个字段、确认与实施回执义务归 `.specify/shared/definitions/decision-definitions.md` § 传递与实施，本骨架不复述，也不得改写既有三段骨架。
+
+**工作目录 harness 三件套（owner 按指针）**：第①段的 `workdir=` 行与首读义务、第③段的 `harness=` 回执行，合起来是派发三件套；判据归 `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty（本骨架只携带实例，不复述判据）。缺任一件即**派发构造缺陷**，与缺四元组键同等处置（U4 不放行）；两种承载拓扑逐字相同。**裸 `ssh <host> "<git/文件命令>"` 不是阶段承载**——远程阶段一律经外部 CLI 以远端仓库根为 workdir 启动（运行账号按目标环境实测），否则停下请示。
 
 ### 第③段：完成尾标与回传契约
 
@@ -54,6 +57,7 @@
 - 若本阶段无法完成（阻塞、发现规格矛盾、环境缺失），最后一行输出显式异常行：`ANOMALY: <一句话事实>`。
 - 最后一行既不是完成哨兵也不是显式异常行 = 卡死信号，主代理将按卡死程序处置。
 - 对齐说明：本回传契约与快速失败纪律（fast-fail）的子代理派发注入义务一致——异常必须显式回传，静默是不被接受的输出。
+- 回传中（完成哨兵或异常行之前）必带一行 `harness=<实际解析的 AGENTS.md 路径>`（无则 `harness=absent`）；缺该回执的回传不被当作已验证工作消费。
 ```
 
 ### 只读阶段变体（Read-only Stage Variant）
@@ -91,8 +95,8 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 
 **阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成并点名载体与当前值。review 的 U4 MUST 读取 review 记录中的评审区间，并与 implement 记录携带的 `REVIEW_BASE`/`REVIEW_HEAD` 比对；不一致即判未完成。
 
-**验证器派发判死读数（119）**：每次验证器子派发 MUST 携带两项判死读数并首先核验，任一触发即判该次派发死亡——墙钟上限 **12 分钟** 与「自上一次 verdict 起连续 **20** 个验证器事件仍无 verdict」。四项事件模型一并声明一次：**验证器事件单位** = 该次子派发自身事件流中的一行事件；**verdict 事件定义** = 携带该次校验结论的事件；**事件流来源** = 该次验证器子派发自身的 stream（不是阶段 watcher 流）；**墙钟的起点** = 该次派发开始时记录的 `wall_clock_start`。两项读数只作用于验证器子派发层：watcher 判定/退出码与 § U5 的阶段 deadline 与重试上限逐字不变。判死后驱动 MUST 直接进入既有 U5 停环动作（状态脊 `stalled` + 四要素上送件；其余动作归 § U5 owner）：该停线 MUST NOT 消耗阶段重试计数，U5 步骤 1–2 对既有终止判定的重试路由逐字不变，MUST NOT 新增 Registry 转态；MUST NOT 向验证器进程发出任何 kill/terminate 信号。判死后验证 MUST 回退为直接重读（由 U4 执行者在该次判死处置内、停线上送之前完成），记录基础短语 `validated: direct re-read`（owner：`skills/internal/analyze-artifacts/references/validation-and-report.md` § 5.5；评审侧同形引用 `skills/internal/review-sdd-process/SKILL.md` § 5；驱动只引用基础短语，判死原因记录在驱动自有的派发行）。判死原因 `wall-clock` / `no-progress` 记入该派发行的 `cause` 字段。每次派发的读数在该阶段证据记录文件 `test-evidence/<stage>.jsonl` 中追加一行 `row_type: verifier-dispatch`，携带请求的墙钟上限、墙钟起点、实际经过时间、自上次 verdict 起的事件数、结果（`verdict` / `dead`）、原因（`wall-clock` / `no-progress` / `na`）、死亡时的回退行与证据指针。fallback 率 = 判死并回退的派发数 / 该阶段验证器派发总数，由这些行复算；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值。边界：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。
-**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶段证据索引中的 `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`）：载荷缺失、为空或不可解析，或身份行缺失、不可解析、`CLOSURE_READING_COMMIT` 不等于被校验收尾提交的第一父提交（`git rev-parse <收尾提交>^`），即判未完成并具名；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树（该提交之树，两载体已为 `Implemented`）上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集逐条 `--waive CODE:TARGET` 复现，`waived` 为空时复跑不带豁免；复跑 `verdict` 非 `accept` 即判未完成；复跑的读数捕获通道 MUST NOT 覆盖执行侧载荷——用独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出；豁免集无法复现时两读数不可比，判未完成并点名；(4) 读数身份匹配是可比性前置条件；身份匹配后两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有 `stage-status` 行约定留痕（owner：`skills/external/sdd-loop-driver/references/efficiency-model.md` § 2.4；行落 `EVIDENCE_DIR`）；(6) 收口后包含性读数（一次性、有界）：收尾提交落账之后，U4 MUST 先把 `verification.md` 的 `HARD_GATE_END_SHA` 行由实现阶段写入的收尾前值重写为被校验收尾提交本身并提交该记录行，再运行 `tests/contract/test_closure_hard_gate.py`，由守卫读取 `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` 判定 `base..end`，并把读数（判定条目数、派生集合规模、逐类结构不变量）落入 `EVIDENCE_DIR`；END 行缺失、不可重写或守卫非绿即判未完成；判定范围恰为 `base..end`，`end` 之后的任何提交不受本门约束。任一读数缺失、为空、不可解析、读数身份不匹配、非 `accept`、两读数 `verdict` 不一致、豁免集无法复现，或收口后包含性读数缺失 / 非绿，阶段 MUST 判未完成并点名缺失项或读数与载荷指针，下一阶段 MUST NOT 派发。义务定义见 `shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。
+**验证器派发判死读数（119）**：每次验证器子派发 MUST 携带两项判死读数并首先核验，任一触发即判该次派发死亡——墙钟上限 **12 分钟** 与「自上一次 verdict 起连续 **20** 个验证器事件仍无 verdict」。四项事件模型一并声明一次：**验证器事件单位** = 该次子派发自身事件流中的一行事件；**verdict 事件定义** = 携带该次校验结论的事件；**事件流来源** = 该次验证器子派发自身的 stream（不是阶段 watcher 流）；**墙钟的起点** = 该次派发开始时记录的 `wall_clock_start`。两项读数只作用于验证器子派发层：watcher 判定/退出码与 § U5 的阶段 deadline 与重试上限逐字不变。判死后驱动 MUST 直接进入既有 U5 停环动作（状态脊 `stalled` + 四要素上送件；其余动作归 § U5 owner）：该停线 MUST NOT 消耗阶段重试计数，U5 步骤 1–2 对既有终止判定的重试路由逐字不变，MUST NOT 新增 Registry 转态；MUST NOT 向验证器进程发出任何 kill/terminate 信号。判死后验证 MUST 回退为直接重读（由 U4 执行者在该次判死处置内、停线上送之前完成），记录基础短语 `validated: direct re-read`（owner：`../../internal/analyze-artifacts/references/validation-and-report.md` § 5.5；评审侧同形引用 `../../internal/review-sdd-process/SKILL.md` § 5；驱动只引用基础短语，判死原因记录在驱动自有的派发行）。判死原因 `wall-clock` / `no-progress` 记入该派发行的 `cause` 字段。每次派发的读数在该阶段证据记录文件 `test-evidence/<stage>.jsonl` 中追加一行 `row_type: verifier-dispatch`，携带请求的墙钟上限、墙钟起点、实际经过时间、自上次 verdict 起的事件数、结果（`verdict` / `dead`）、原因（`wall-clock` / `no-progress` / `na`）、死亡时的回退行与证据指针。fallback 率 = 判死并回退的派发数 / 该阶段验证器派发总数，由这些行复算；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值。边界：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。
+**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶段证据索引中的 `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`）：载荷缺失、为空或不可解析，或身份行缺失、不可解析、`CLOSURE_READING_COMMIT` 不等于被校验收尾提交的第一父提交（`git rev-parse <收尾提交>^`），即判未完成并具名；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树（该提交之树，两载体已为 `Implemented`）上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集逐条 `--waive CODE:TARGET` 复现，`waived` 为空时复跑不带豁免；复跑 `verdict` 非 `accept` 即判未完成；复跑的读数捕获通道 MUST NOT 覆盖执行侧载荷——用独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出；豁免集无法复现时两读数不可比，判未完成并点名；(4) 读数身份匹配是可比性前置条件；身份匹配后两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有 `stage-status` 行约定留痕（owner：`../sdd-loop-driver/references/efficiency-model.md` § 2.4；行落 `EVIDENCE_DIR`）；(6) 收口后包含性读数（一次性、有界）：收尾提交落账之后，U4 MUST 先把 `verification.md` 的 `HARD_GATE_END_SHA` 行由实现阶段写入的收尾前值重写为被校验收尾提交本身并提交该记录行，再运行 `tests/contract/test_closure_hard_gate.py`，由守卫读取 `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` 判定 `base..end`，并把读数（判定条目数、派生集合规模、逐类结构不变量）落入 `EVIDENCE_DIR`；END 行缺失、不可重写或守卫非绿即判未完成；判定范围恰为 `base..end`，`end` 之后的任何提交不受本门约束。任一读数缺失、为空、不可解析、读数身份不匹配、非 `accept`、两读数 `verdict` 不一致、豁免集无法复现，或收口后包含性读数缺失 / 非绿，阶段 MUST 判未完成并点名缺失项或读数与载荷指针，下一阶段 MUST NOT 派发。义务定义见 `.specify/shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。
 
 **表达类的四项增补校验（全部 blocking）**：类别只改变两件事——用哪套算子证明同一不变量、预算槽位里装什么。MUST NOT 因类别改变阶段序列、哨兵字面量、watcher 判定与退出码、卡死处置、快车道判据或 analyze / review 的调用率（两者保持 100%）。表达类特性线的 U4 在既有四条件之外 MUST 全部通过以下四项，任一项不成立即判未完成：
 
@@ -171,7 +175,7 @@ skipped; only the checklist quality-list step is absent.
 
 ```text
 TEST BUDGET: before the first task, run exactly one full suite:
-  bash scripts/bash/run-tests.sh --full --names-out <spec-dir>/baseline-failed.txt
+  bash .specify/scripts/bash/run-tests.sh --full --names-out <spec-dir>/baseline-failed.txt
 Write the E2 baseline row into the state-spine fence at STATE_SPINE_PATH
 (seq=1, slot=baseline, stage=implement, selection_basis=full-suite, command,
 rc, passed/failed, failed_names_path, evidence_ptr; merge_source/merged_at=na
@@ -189,13 +193,13 @@ EVIDENCE_DIR.
 
 表达类特性线的 implement 按 plan 的章节树落文，并在 U4 通过以下 blocking 判定（缺一即该阶段未完成）：
 
-- **① 门禁输出的四面**：`reader` / `evidence` / `duplicate` / `count`——取值集归 `scripts/python/doc-consistency-check.py` 的 `FACES` 常量（本文件只引用、不重定义）；落文文档的读者声明仍按「前 40 个非空行」窗口判。
+- **① 门禁输出的四面**：`reader` / `evidence` / `duplicate` / `count`——取值集归 `.specify/scripts/python/doc-consistency-check.py` 的 `FACES` 常量（本文件只引用、不重定义）；落文文档的读者声明仍按「前 40 个非空行」窗口判。
 - **② 结构子步**：章节树语法与两向比对——复用既有 `--path` 作落文输入（`--action structure --spec-dir <dir> --path <落文>`），不是第五个 CLI 面。
 - **③ 站点层的构建子行**：站点层存在时检查站点构建，结论并入 `G-implement-structure` 的 `face=build` 面级子行，不另立算子；站点层不存在时记 `not-applicable`（显式，面级单列）。
 - **不通过即未完成**：任一面、子步或子行为 `not-evaluated` MUST NOT 计为通过。
 - **「四面」的唯一读法**：四面指 CLI 输出面，不是算子表的四行——U4(a) 的计数分母取算子表（表达类 implement 仅 `G-implement-structure` 一行），四个 CLI 面由同一份门禁输出文件承载。
 - **唯一证据来源**：四面结果与结构子步落在同一份门禁输出文件（`<spec-dir>/test-evidence/`），作为该阶段 SC 证据的唯一来源——`verification.md` 的 `SC-NNN_value=` 记逐面 `面=verdict` 摘要，证据记录沿用既有四键（`sample_id` / `evidence_path` / `evidence_sha256` / `verdict`）；某面 `not-evaluated` → 该 SC 记 `unknown` 并点名面与原因，MUST NOT 记 `pass`。
-- **边界**：结构面通过 MUST NOT 被援引为内容正确性的证据——它只是必要条件（owner：`shared/workflow/expression-gates.md` § 结构/链接/构建只是必要条件）。表达类 implement 的 Test-First MAY 按宪法 VII 的 template-only 条款判 `Partial (justified)`，justification 写明替代验证是四项文档门禁输出。
+- **边界**：结构面通过 MUST NOT 被援引为内容正确性的证据——它只是必要条件（owner：`.specify/shared/workflow/expression-gates.md` § 结构/链接/构建只是必要条件）。表达类 implement 的 Test-First MAY 按宪法 VII 的 template-only 条款判 `Partial (justified)`，justification 写明替代验证是四项文档门禁输出。
 
 ### 中间阶段与 review block（clarify / plan / tasks / checklist / analyze / review）
 
@@ -215,7 +219,7 @@ from the completeness denominator.
 ```text
 TEST BUDGET CLOSURE: after review passes and before merge, run the closure full
 suite:
-  bash scripts/bash/run-tests.sh --full --names-out <spec-dir>/final-failed.txt
+  bash .specify/scripts/bash/run-tests.sh --full --names-out <spec-dir>/final-failed.txt
 Compare by name: comm -13 baseline-failed.txt final-failed.txt. Append the E2
 closure row to the SAME state spine (baseline_compare must be the name-level
 diff; never a count comparison), then audit:
@@ -313,7 +317,7 @@ sleep turn and do not start any resident service.
 
 - **程序**：U0 入口声明时、U2 派发前、U3 收到终止判定时、U4 校验后、U5 停线时**先写状态、后做动作**——续环与重入只读状态脊，零上下文可接手；循环 MUST NOT 依赖会话记忆。
 - **重入**：任何新会话接手该线时，从状态脊读取断点判定与已试次数，先跑一次 `watch-target.sh --once` 快照；终止判定在即按 U4/U5 续环，否则从对应阶段续跑或恢复监听窗口。
-- **观察者记录节**：observer 记录节由 driver 追加写入状态脊，键与形状的唯一 owner 是 `skills/external/sdd-loop-driver/SKILL.md` § SDD Observer；本节只给指针，不复述其键集。
+- **观察者记录节**：observer 记录节由 driver 追加写入状态脊，键与形状的唯一 owner 是 `../sdd-loop-driver/SKILL.md` § SDD Observer；本节只给指针，不复述其键集。
 
 ## Line Registration, Envelope & Message Ingress（线路登记、归属与消息入口，064）
 
@@ -465,7 +469,7 @@ CLI 行为知识的唯一落点是 `references/cli/`（schema owner：`reference
 
 ### U6 收尾（生命周期）
 
-- 特性线闭合处的 **closure 判定**由集成序列的质量门给出：`scripts/python/closure-acceptance-check.py` 在该线闭合时运行一次，`block` 把该线标 `blocked`（先在 `completed` 态记录 `integration-record --result failed` 的命名原因，随后转态——线不是也不得再是 `completed`）。判定时点是**特性线闭合**：一条线承载一个特性的全部切片，MUST NOT 被读作「每个切片合并都要过一次 closure 判定」——切片合并由 review 门判定。封闭原因集、退出码与 `final_path` 形态的真源：`shared/workflow/acceptance-hardening.md` § Closure Verdict（按路径 + 章节锚引用，本文件不复述）。
+- 特性线闭合处的 **closure 判定**由集成序列的质量门给出：`.specify/scripts/python/closure-acceptance-check.py` 在该线闭合时运行一次，`block` 把该线标 `blocked`（先在 `completed` 态记录 `integration-record --result failed` 的命名原因，随后转态——线不是也不得再是 `completed`）。判定时点是**特性线闭合**：一条线承载一个特性的全部切片，MUST NOT 被读作「每个切片合并都要过一次 closure 判定」——切片合并由 review 门判定。封闭原因集、退出码与 `final_path` 形态的真源：`.specify/shared/workflow/acceptance-hardening.md` § Closure Verdict（按路径 + 章节锚引用，本文件不复述）。
 - U6 在 `integration_result`（merged|failed）记录之后执行；只读线阶段完成直接 U6；写线集成前显式放弃以 `last_event=abandoned` 关闭。
 - U6 注销 Registry（`closed` + `closed_at`）、释放 reservation 与 lease、按保留策略归档证据；不得留下 `active` 残留。
 - worktree 的移除只由集成序列在合并成功后执行；未合并（failed/放弃）时保留并置 `worktree_retained=true`。

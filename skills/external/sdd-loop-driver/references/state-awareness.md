@@ -7,7 +7,7 @@
 > - watch 判定（状态机、信号优先级、退出码 10–16）的唯一 owner 是 `references/watch-model.md`；本文件只描述聚合器**消费**其输出的方式。
 > - `提交齐备` 谓词与候选动作的先后次序，owner 是 `.specify/specs/065a-state-awareness/contracts/interruption-and-action.md` C-46（`IA-14`）；§恢复动作建议 只记录引擎落地读法。
 > - 运行时机器权威是 `scripts/loop-state.py`（`STAGE_ARTIFACTS` / `DERIVED_MAPPING` / 动作阶梯），本文件是它的人类可读镜像；契约测试逐项钉住两侧一致（`C-50`、`FR-004` 三向比对）。
-> - 运行时镜像 `.specify/skills/sdd-loop-driver/references/state-awareness.md` 由 `scripts/python/sync-mirrors.py` 生成，**MUST NOT 手改**。
+> - 运行时镜像 `.specify/skills/sdd-loop-driver/references/state-awareness.md` 由 `.specify/scripts/python/sync-mirrors.py` 生成，**MUST NOT 手改**。
 
 ---
 
@@ -71,7 +71,7 @@ watchbeat 是**驱动侧写入、本引擎只读消费**的观察标记，字段
 
 ## Stage Artifact Map
 
-> **取值 owner 是 `shared/declarations/facts/driver-stage-artifacts.yaml#/statement`**（`stages` / `implement_code_pathspec`），`scripts/loop-state.py` 经共享读取入口取用；下表是该声明的渲染，逐项一致由契约测试钉住（`C-50`）。改映射先改声明，本文件与引擎不得各自成为第二个来源。
+> **取值 owner 是 `.specify/shared/declarations/facts/driver-stage-artifacts.yaml#/statement`**（`stages` / `implement_code_pathspec`），`scripts/loop-state.py` 经共享读取入口取用；下表是该声明的渲染，逐项一致由契约测试钉住（`C-50`）。改映射先改声明，本文件与引擎不得各自成为第二个来源。
 
 本表镜像 `scripts/loop-state.py` 的 `STAGE_ARTIFACTS`，逐项一致由契约测试钉住。路径相对解析后的 `spec_dir`；`owned_paths[]` 是**条件产物**：存在才进入提交路径集合，缺失不判不完整。
 

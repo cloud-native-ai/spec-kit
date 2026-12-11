@@ -4,6 +4,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 
 def load(path):
     root = ET.parse(path).getroot()
@@ -109,10 +111,14 @@ def main():
     obstacles = []
     for cid, c in cells.items():
         st = c.get('style') or ''
-        if c.get('vertex') != '1' or 'swimlane' not in st:
+        if c.get('vertex') != '1':
             continue
-        if 'dashed=1' in st and 'strokeWidth=2' in st:
-            continue  # 分区框是背景层，不是障碍
+        role = architecture_role(st)
+        if role is None:
+            if 'swimlane' not in st or ('dashed=1' in st and 'strokeWidth=2' in st):
+                continue
+        elif role == 'zone' or (only_title and 'swimlane' not in st and 'startSize=' not in st):
+            continue
         g = absg(cells, cid)
         if not g:
             continue

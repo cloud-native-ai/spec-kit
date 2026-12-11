@@ -4,6 +4,7 @@ description: 知识库调查——围绕一个研究问题,系统检索项目自
 skill_id: "<SKILL:.specify/skills/internal/study-kb/SKILL.md>"
 classification: internal
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # study-kb — 知识库调查
 
@@ -95,7 +96,7 @@ classification: internal
 
 ## Self-Improvement Contract
 
-- Canonical owner: `skills/internal/study-kb/`(镜像 `.specify/skills/internal/study-kb/` 由 sync-mirrors 生成,不手改)
+- Canonical owner: `.specify/skills/internal/study-kb/`(R7 符号链接 → spec-kit 源仓 `skills/internal/study-kb/`；改内容直接改源仓)
 - Own-run observation: 各知识域的命中/空率、`dated` 结论的复核失败次数、Gaps 中被证明其实存在的遗漏、调用方追问形态
 - Mutation route: `improve-skills`(知识域清单、现役复核判据、报告结构的修订均走此路由)
 - Validation route: 纪律类修订按 create-skills 压力测试法 RED-GREEN;知识域清单变更需同步本表与 Step 2
@@ -103,7 +104,7 @@ classification: internal
 - Escalation boundary: 引擎缺陷(memory-utils recall 失效等)记为 `skill:study-kb` 反馈条目并点名引擎,不修改本技能的判据
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/study-kb/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../study-kb/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 调用方按本技能正文的入口参数提供任务输入
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

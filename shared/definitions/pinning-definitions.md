@@ -1,6 +1,6 @@
 # Pinning Definitions(钉住方法论定义·真源)
 
-> **Single source of truth(单一真源)**: 本文件是钉住方法论(Pinning Methodology)的唯一 owner(所有者),框架源在 `shared/definitions/pinning-definitions.md`,安装为 `.specify/shared/definitions/pinning-definitions.md`(镜像投影,永不手改)。它拥有本方法论的全部事实面(见下节十一个面);任何其他表面 MUST 以「路径(+ 节锚)」引用本文件,MUST NOT 复述其闭集、表格或阈值。
+> **Single source of truth(单一真源)**: 本文件是钉住方法论(Pinning Methodology)的唯一 owner(所有者),框架源在 `shared/definitions/pinning-definitions.md`,安装为 `shared/definitions/pinning-definitions.md`(镜像投影,永不手改)。它拥有本方法论的全部事实面(见下节十一个面);任何其他表面 MUST 以「路径(+ 节锚)」引用本文件,MUST NOT 复述其闭集、表格或阈值。
 
 ## Owner Declaration(所有者声明)
 

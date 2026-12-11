@@ -4,10 +4,11 @@ description: General-purpose skill to improve a single Spec Kit agent artifact �
 skill_id: "<SKILL:.specify/skills/internal/improve-agent/SKILL.md>"
 classification: internal
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # improve-agent
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -23,8 +24,8 @@ The input is a description of the agent to improve and what went wrong or could 
 - **Layer (mandatory, explicit)**: which agent layer the improvement targets — `template` / `instance` / `execution` (taxonomy: `.specify/shared/definitions/agent-definitions.md`). Never infer the layer silently; if the request does not state it and the target identifier does not imply it unambiguously, ask the user before editing anything.
 - **Target identifier**: Resolve to exactly one artifact of a supported kind (see § Target Classification):
   - `.specify/agents/templates/*.agent.md` (an installed role Template)
-  - `skills/internal/create-agent/templates/agent-capacity-*-template.md` (an abstract capacity Class)
-  - `skills/internal/create-agent/templates/agent-supervision-delegation.md` (shared supervision snippet — edits here propagate to ALL supervisors)
+  - `../create-agent/templates/agent-capacity-*-template.md` (an abstract capacity Class)
+  - `../create-agent/templates/agent-supervision-delegation.md` (shared supervision snippet — edits here propagate to ALL supervisors)
   - `.specify/agents/instances/*.agent.md` (a generated custom / project-custom agent)
   - `.specify/agents/execution/configs/*.yaml` or `execution/scripts/*` (dispatch config / wrapper)
 - **Improvement direction**: What specifically needs to change — extracted from user feedback, observed failures, or behavioral drift.
@@ -49,7 +50,7 @@ If the identifier matches multiple kinds or none, ask one clarifying question. A
 ### 1. Identify the target template
 
 - Parse the user's input for a role name, slug, or artifact path, plus the declared **layer**
-- Resolve within the declared layer: `template` → `.specify/agents/templates/<slug>.agent.md` or `skills/internal/create-agent/templates/agent-capacity-<slug>-template.md`; `instance` → `.specify/agents/instances/<slug>.agent.md`; `execution` → `.specify/agents/execution/configs/<slug>.yaml`
+- Resolve within the declared layer: `template` → `.specify/agents/templates/<slug>.agent.md` or `../create-agent/templates/agent-capacity-<slug>-template.md`; `instance` → `.specify/agents/instances/<slug>.agent.md`; `execution` → `.specify/agents/execution/configs/<slug>.yaml`
 - If multiple artifacts match or none match, ask one clarifying question
 - Read the current artifact content before making changes
 
@@ -170,7 +171,7 @@ Only generate feedback when a genuine agent-specific obstacle was encountered.
 Start every run with SI-0 from `.specify/shared/workflow/self-improvement-workflow.md`. This skill is an Assisted Improvement executor by default. If the target Agent supplied the initiating signal from its own completed execution, preserve origin=`self` while this skill acts as the delegated improver. Reuse the existing evidence step as SI-2, write the Step-E intervention ledger after edits, and report outcome pending until a later comparable Agent Execution. This `improve-agent` Skill’s own run evidence targets `improve-skills`, not the Agent currently being improved.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/improve-agent/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../improve-agent/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

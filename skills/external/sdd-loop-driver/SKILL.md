@@ -1,13 +1,14 @@
 ---
 name: sdd-loop-driver
-description: 无人值守 SDD 循环驱动手册——以一条一遍性提示词驱动主代理完成「登录环境 → 本地用 fork 承载（同族 qodercli 子进程经 scripts/stage-runner.sh）/ 远端用外部 CLI 为子代理 → 按阶段推进 SDD 完整流程（阶段序列与完成哨兵由 `shared/declarations/facts/driver-stage-sequence.yaml#/statement` 与 `shared/declarations/facts/driver-completion-sentinels.yaml#/statement` 单一拥有，本手册不复述取值）→ 合并 main」的完整闭环，全程循环自推进、零用户提醒。当用户说「使用SDD开发模式推动 <项目>」「无人值守推进」「sdd-loop-driver」「需要使用一个循环来完成这项工作，而不是每次由我提醒你重试或继续」时加载本手册。执行细节（断点探测 / 阶段化 prompt 文件 / runner 与派生 / 后台执行+统一监听 / 收尾纪律）全部由本手册承接，入口只声明目标与起点。当以本技能名给出功能/改进描述时，视为 SDD 目标（目标项目可为本技能自身所在仓库），先做 U0/U1 并走阶段链，不得就地改代码或切换为技能维护路径。
+description: 无人值守 SDD 循环驱动手册——以一条一遍性提示词驱动主代理完成「登录环境 → 本地用 fork 承载（同族 qodercli 子进程经 scripts/stage-runner.sh）/ 远端用外部 CLI 为子代理 → 按阶段推进 SDD 完整流程（阶段序列与完成哨兵由 `.specify/shared/declarations/facts/driver-stage-sequence.yaml#/statement` 与 `.specify/shared/declarations/facts/driver-completion-sentinels.yaml#/statement` 单一拥有，本手册不复述取值）→ 合并 main」的完整闭环，全程循环自推进、零用户提醒。当用户说「使用SDD开发模式推动 <项目>」「无人值守推进」「sdd-loop-driver」「需要使用一个循环来完成这项工作，而不是每次由我提醒你重试或继续」时加载本手册。执行细节（断点探测 / 阶段化 prompt 文件 / runner 与派生 / 后台执行+统一监听 / 收尾纪律）全部由本手册承接，入口只声明目标与起点。当以本技能名给出功能/改进描述时，视为 SDD 目标（目标项目可为本技能自身所在仓库），先做 U0/U1 并走阶段链，不得就地改代码或切换为技能维护路径。
 skill_id: "<SKILL:.specify/skills/sdd-loop-driver/SKILL.md>"
 classification: external
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 > **分类注解**：本 skill 依**依赖轴**判定为 external——自身零 spec-kit 依赖、任何宿主 agent 可直接加载；内容编排 spec-kit 的 SDD 流程（语义耦合显式声明：指挥子代理执行 `/speckit.*`），不构成运行时依赖。
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 ## What This Skill Does
 
@@ -21,7 +22,7 @@ classification: external
 
 - **加载本手册的宿主 agent 就是驱动者**：U0–U6（探测/派发/轮询/校验/续环/收尾）由加载者在自己的会话亲自执行，不得委托任何 subagent；**自检**：若处于 subagent 上下文且被赋予「代为驱动循环」的任务，按显式异常行上报并停在前置阶段——嵌套驱动永不是合法形态。
 - **流程不可替换**：不得用 improve-skills/create-skills 等维护路径替代 U0–U6（Hard Requirement 7）。
-- **派发治理义务上收**：子代理提示词不引用/加载驱动技能、不含循环逻辑；义务全文与派发前拦截见 `skills/internal/run-agent/SKILL.md` 派发治理节与 subagent-definitions § Dispatch-Time Governance Obligation。
+- **派发治理义务上收**：子代理提示词不引用/加载驱动技能、不含循环逻辑；义务全文与派发前拦截见 `../../internal/run-agent/SKILL.md` 派发治理节与 subagent-definitions § Dispatch-Time Governance Obligation。
 - **角色面按指针（根 super agent）**：驱动者是根 super agent；阶段派发载荷携带 `role_edge` 七字段（形态见 `references/stage-prompts.md` § 归属信封）；角色、角色边与协议归 `.specify/shared/definitions/superagent-definitions.md`。执行仍由既有派发前自检与 U4 承担 —— 不新增门禁，阶段序列与哨兵不变。
 - **两侧环境模型**：spec-kit 只要求存在于执行侧（目标项目）；编排侧宿主无需安装，缺之不构成缺口（真源：`.specify/shared/workflow/execution-topology.md`）。
 
@@ -45,7 +46,7 @@ classification: external
 | 并发度 | 缺省 **24**；U0 在状态脊写 `agent_concurrency_requested` / `agent_concurrency_effective` / `agent_concurrency_reason` / `verifier_reserve`；每阶段按 effective 与 ready packages 重算，降级必须具名 |
 | 写隔离 | 缺省 `write_isolation=shared-tree`；团队运行（一个绑定 goal 的 team）可声明 `worktree`，写 agent 各占 child line + 独立 worktree |
 
-**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify/teams/<slug>/team.md`——归属由定义内的绑定记录回答（构成与取值域归 `shared/definitions/goal-definitions.md` § The Binding Record，team 侧归 `skills/internal/create-team/references/conceptual-model.md` § The Team Definition and the Binding Model）；两者都不落任何 spec 子目录。**创建时机不在本手册复述**：读 `shared/declarations/facts/goal-team-handoff-threshold.yaml` 的声明值——直接执行的运行不创建，交接的运行在 `tasks` U4 后创建 goal 与 team；命令运行由命令模板声明其创建时刻。状态脊字段名为 `goal_slug` / `team_slug` / `origin_spec_dir`，写入 MUST 只落新键；历史状态脊里的 `temp_goal_slug` / `temp_team_slug` / `temp_scope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。
+**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify/teams/<slug>/team.md`——归属由定义内的绑定记录回答（构成与取值域归 `.specify/shared/definitions/goal-definitions.md` § The Binding Record，team 侧归 `../../internal/create-team/references/conceptual-model.md` § The Team Definition and the Binding Model）；两者都不落任何 spec 子目录。**创建时机不在本手册复述**：读 `.specify/shared/declarations/facts/goal-team-handoff-threshold.yaml` 的声明值——直接执行的运行不创建，交接的运行在 `tasks` U4 后创建 goal 与 team；命令运行由命令模板声明其创建时刻。状态脊字段名为 `goal_slug` / `team_slug` / `origin_spec_dir`，写入 MUST 只落新键；历史状态脊里的 `temp_goal_slug` / `temp_team_slug` / `temp_scope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。
 
 **U0.5 自检（进入 U2 前必须通过）**：
 
@@ -73,7 +74,7 @@ classification: external
 | `scope` | 授权的工件 / 领域范围 |
 | `verdict_ref` | 路由裁决记录的引用（其裁决必须是 SDD 值） |
 
-**U0 之前完成校验**：六项事实在写出 U0 入口声明**之前**全部校验；任一不通过即**拒绝启动并点名失败条件**，不把职责改写到能通过的形状，也不进入 U0。有效授权谓词（Agent 定义能力 AND 席位策略，按 (team, seat) 解析）的可执行形态是 `python3 scripts/python/sdd-route.py --action authorize`——提示词改词修不好一次拒绝。
+**U0 之前完成校验**：六项事实在写出 U0 入口声明**之前**全部校验；任一不通过即**拒绝启动并点名失败条件**，不把职责改写到能通过的形状，也不进入 U0。有效授权谓词（Agent 定义能力 AND 席位策略，按 (team, seat) 解析）的可执行形态是 `python3 .specify/scripts/python/sdd-route.py --action authorize`——提示词改词修不好一次拒绝。
 
 **止于 review，不主张合并权**：嵌套运行在驱动既有 review 修复循环收束后结束，交回结构化 handoff；它**不进入 merge 步**，也不主张属于**外层**的合并权——集成由外层按其既有确认门处置。
 
@@ -81,7 +82,7 @@ classification: external
 
 ## The Loop (U0–U6)
 
-**Stage chain (test-pinned literal; owner: `shared/declarations/facts/driver-stage-sequence.yaml#/statement`)**: requirements → clarify → plan → tasks → checklist → analyze → implement → review
+**Stage chain (test-pinned literal; owner: `.specify/shared/declarations/facts/driver-stage-sequence.yaml#/statement`)**: requirements → clarify → plan → tasks → checklist → analyze → implement → review
 
 ```text
 U0 ENTRY     一遍性入口：目标、线、断点（或"探测"）、终态权威文档
@@ -90,7 +91,7 @@ U2 DISPATCH  本地：fork 承载逐阶段派发（同族 qodercli 子进程经 
 U3 WATCH     统一监听：单次调用内长轮询信号（退出记录/哨兵/PID/心跳）至终止判定或窗口到期；fork 子进程与远端 runner 同规；窗口到期只返回 RUNNING 并立即以递增 --iter 重入，只有阶段 deadline 产生 TIMEOUT（见 references/watch-model.md）
 U4 VERIFY    独立校验：哨兵（必要）+ 产物核验 + 纪律抽查 + Wrap-up 记账核验（充分）→ 通过才续环
 U5 STALL     超时/重试上限/预算触顶 → 停线、状态脊落盘、出上送件（绝不静默等待）
-U6 LEAVE     全线收束：逐线合并收尾（closure/merge 步在**特性线闭合**处跑 `scripts/python/closure-acceptance-check.py`，`block` 把该线标 `blocked`——线不是也不得再是 `completed`；**split 线**——存在 `merge.status=merged` 的合并清单或分片目录——在合并收尾前 MUST 经 `/speckit.seal` 完成 merge-back、分片归档与终态判定，seal 的终态记录即该线终态；非 split 线沿用 review 门判定）+ 工作树归档清扫，缺省本地合并 + 一份收尾汇总
+U6 LEAVE     全线收束：逐线合并收尾（closure/merge 步在**特性线闭合**处跑 `.specify/scripts/python/closure-acceptance-check.py`，`block` 把该线标 `blocked`——线不是也不得再是 `completed`；**split 线**——存在 `merge.status=merged` 的合并清单或分片目录——在合并收尾前 MUST 经 `/speckit.seal` 完成 merge-back、分片归档与终态判定，seal 的终态记录即该线终态；非 split 线沿用 review 门判定）+ 工作树归档清扫，缺省本地合并 + 一份收尾汇总
 ```
 
 多条线并行 = 多个独立循环实例：一线一连接、一线一状态脊（owner：`references/stage-prompts.md` § Concurrency Isolation）；线路登记、归属信封与无标识消息判定全归 `references/dispatch-recipes.md` Recipe 6。
@@ -124,7 +125,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 13. **类别感知（只换算子与槽位内容）**：阶段派发载荷 MUST 携带类别**四元组**（`flow_class=` / `source=` / `marker=` / `error=`；值域、缺键处置与派发纪律归 `references/stage-prompts.md` § 类别四元组的派发纪律），fork 承载（本地同族 `qodercli` 子进程）与远端 CLI 同规，subprocess 承载（异构 agent）同规；缺任一键即**派发构造缺陷**，U4 不放行。U4 对表达类 MUST 校验门禁证据——算子结果齐备、证据文件存在且非空、载荷与当场解析一致、`stage-status` 在行（校验程序归 `references/stage-prompts.md` § Independent Verification）；载荷 `error` 位非 `-`（即 `owner-unavailable`）时 MUST 走 `owner-unavailable` 分支——记降级观测、保持既有门禁集，MUST NOT 按表达类校验。预算槽位装什么归 `references/efficiency-model.md` §2.8（`selection_basis=docs-gate-full`），时点与槽位数不变。驱动 MUST NOT 因类别改变阶段序列、哨兵字面量、watcher 判定与退出码、卡死处置、快车道判据或 analyze / review 调用率（两者保持 100%）；任何以「本线属表达类」为由跳过或缩短阶段的请求被拒。类别只改变两件事：用哪套算子证明同一不变量、预算槽位里装什么。
 
 14. **方向审计（Direction audit）**：每个检查点 MUST 包含五问方向审计（owner：`references/checkpoint-protocol.md` § Direction audit）；驱动 MUST 按 T0/T1/T2 分层重载方向契约与 Hard Requirements（T0 每检查点、T1 每阶段边界/轮次上限/压缩后、T2 仅在派发形态不清或处置卡死时），审计判定只有 `on-track` / `correction-applied` / `decision-needed` 三值，结论是陈述、MUST NOT 以征求用户「继续」收尾（HR1）。
-15. **结算指针（派发职责，owner 按指针）**: 本驱动派发的每个阶段尝试按 `.specify/shared/definitions/superagent-definitions.md` § Termination 结算（C1 四件套 + stage sidecar/spine；判定面 `scripts/python/role-edge-check.py --action settle`）；本节只给指针，不复制值表、证据矩阵或载体私有判定副本。
+15. **结算指针（派发职责，owner 按指针）**: 本驱动派发的每个阶段尝试按 `.specify/shared/definitions/superagent-definitions.md` § Termination 结算（C1 四件套 + stage sidecar/spine；判定面 `.specify/scripts/python/role-edge-check.py --action settle`）；本节只给指针，不复制值表、证据矩阵或载体私有判定副本。
 ## Discipline Defaults
 
 阶段提示词骨架第二段把五条默认纪律写进每次派发；纪律全文与 owner 是 `references/stage-prompts.md` § Stage Prompt Skeleton，本手册不复述。
@@ -160,14 +161,14 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - **团队形状**：`templates/stage-team-preset.md` + 运行域 adapter（§17）；每 stage / attempt / run 都不持久化 `team.md`，`create-team` / `run-team` 不变。
 - **Checkpoint 协议（085）**：每阶段 U4 后、下一阶段派发前执行四步 checkpoint（产物核验 / Goal 进度 / 至多一条 team 配置提案 / 下一阶段并发与 roster），写 `<spec-dir>/checkpoints/<NN>-<stage>.md`；owner `references/checkpoint-protocol.md`，本节只给指针。
 - **报表**：`scripts/wp-report.py`（§18）；缺失来源一律 `not_evaluated`，绝不以 0 或估计替代。
-- **退出开关**：U0 声明 `decomposition: auto|off`、`decomposition_stages`、`decomposition_slot_cap`（缺省值读 `shared/declarations/facts/concurrency-slot-and-reserve.yaml` 的 `slot_cap_default`——本手册不写数字；状态脊三键是该 fact 的运行期投影）；阶段 attempt 可带 `decomposition_override`。优先级：feature `off`（硬退出）> 阶段 override > 阶段表 > `shared/declarations/facts/decomposition-coverage.yaml`（`decomposition-coverage`，内置缺省的唯一 owner——本手册不复述各阶段取值）。
+- **退出开关**：U0 声明 `decomposition: auto|off`、`decomposition_stages`、`decomposition_slot_cap`（缺省值读 `.specify/shared/declarations/facts/concurrency-slot-and-reserve.yaml` 的 `slot_cap_default`——本手册不写数字；状态脊三键是该 fact 的运行期投影）；阶段 attempt 可带 `decomposition_override`。优先级：feature `off`（硬退出）> 阶段 override > 阶段表 > `.specify/shared/declarations/facts/decomposition-coverage.yaml`（`decomposition-coverage`，内置缺省的唯一 owner——本手册不复述各阶段取值）。
 - **analyze 缺省并发（FR-034）**：`analyze` 阶段按 `decomposition-coverage.yaml` 的 `analyze: on` 默认以 N 个并发 SDD Analysis Worker（`agents/sdd-analysis-worker.agent.md`）执行，串行 analyze（N=1）只在 `serial-reason.yaml` 的封闭词表给出具名理由码时成立；读域互斥、确定性归并、读数三元组、增量复检、域与输出预算与承载形态的完整契约见 `references/dispatch-recipes.md` § 本地原生拓扑（analyze 波）。
 - **implement 并发切包**：implement MUST 按有界包集切分（~10 任务/包，每包 ≤16），多写包声明 `write_isolation=worktree`（child line + 独立 worktree）；调度归 decomposition §13、集成归 §16。预算、分段、槽位上限与禁令全文见 `references/dispatch-recipes.md` § 阶段子代理预算与分段。
 - **边界**：只新增 U4 之前的步骤；不改阶段命令内部、哨兵字面量、U4、阶段链、watcher 判定/退出码、卡死处置、快车道、两槽位测试预算、plan 小修约束，以及 064 的 registry/ownership/worktree/integration 语义、067 的 part brief/test economics、068 的反馈通道。包执行者绝不派发、绝不写脊、绝不加载本手册；不新增服务/守护进程或第二个 registry、ownership 模型、integration queue、ledger。
 
 ## References
 
-- **框架声明层（本手册引用的两条取值）**——阶段序列 `shared/declarations/facts/driver-stage-sequence.yaml#/statement`、完成哨兵 `shared/declarations/facts/driver-completion-sentinels.yaml#/statement`：两条取值由声明单一拥有，引擎经 `scripts/loop-state.py` 的共享读取入口读取，本手册与 `references/` 各文件只引用路径，不复述取值。
+- **框架声明层（本手册引用的两条取值）**——阶段序列 `.specify/shared/declarations/facts/driver-stage-sequence.yaml#/statement`、完成哨兵 `.specify/shared/declarations/facts/driver-completion-sentinels.yaml#/statement`：两条取值由声明单一拥有，引擎经 `scripts/loop-state.py` 的共享读取入口读取，本手册与 `references/` 各文件只引用路径，不复述取值。
 - `references/dispatch-recipes.md` — 五大执行机制、阶段链与哨兵、hook/SSH 窗口、线路登记。
 - `references/watch-model.md` — 统一监听模型：信号源、判定状态机、窗口/期限、多线 manifest、hook/SSH 与故障矩阵。
 - `references/state-awareness.md` — 状态感知快照 owner：入口与调用形态、六类检测与两类保留形态、§Derived Mapping（镜像 FR-004）、§Stage Artifact Map、probe 契约、动作建议与 watchbeat 读法；本手册与其它 references 只引用其章节，不复述整表。
@@ -193,8 +194,8 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 
 本手册是**编排者**：它不自带派发机制，而是委派两个承接技能完成驱动子代理的任务（2026-10-16 委派化裁定）：
 
-- **实例创建 → create-agent**（`skills/internal/create-agent/SKILL.md`）：从 `agents/sdd-<stage>-<role>.agent.md` 角色族（如 `sdd-requirement-analyzer`、`sdd-plan-coordinator`、`sdd-plan-executor`）按职责实例化阶段执行实例（一实例一职责）；产出=`.specify/agents/instances/<slug>.agent.md`。
-- **阶段派发 → run-agent**（`skills/internal/run-agent/SKILL.md`）：以拓扑声明 + 实例引用发起执行；两类进程承载（fork / subprocess）与远端进入形态、CLI 缺省归 `shared/workflow/execution-topology.md` 与 `references/dispatch-recipes.md` § 本地原生拓扑；前置检查与失败处置见其 `references/dispatch-preflight.md`。
+- **实例创建 → create-agent**（`../../internal/create-agent/SKILL.md`）：从 `agents/sdd-<stage>-<role>.agent.md` 角色族（如 `sdd-requirement-analyzer`、`sdd-plan-coordinator`、`sdd-plan-executor`）按职责实例化阶段执行实例（一实例一职责）；产出=`.specify/agents/instances/<slug>.agent.md`。
+- **阶段派发 → run-agent**（`../../internal/run-agent/SKILL.md`）：以拓扑声明 + 实例引用发起执行；两类进程承载（fork / subprocess）与远端进入形态、CLI 缺省归 `.specify/shared/workflow/execution-topology.md` 与 `references/dispatch-recipes.md` § 本地原生拓扑；前置检查与失败处置见其 `references/dispatch-preflight.md`。
 - **编排本体在本手册**：阶段序列（U0–U6）、状态脊、哨兵与独立校验、卡死处置、收尾合并不由承接技能承担（职责切分见 agent-definitions § Driving Subagents via the Three Layers）。
 - **阶段子代理预算**：统一 `run-turn-budget` 500（owner：阶段执行角色族 `agents/sdd-<stage>-<role>.agent.md`）；大阶段的分段、槽位上限与写隔离细则见 `references/dispatch-recipes.md` § 阶段子代理预算与分段。
 
@@ -212,7 +213,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 
 - **派发前（U2）只读查档**：见 `references/dispatch-recipes.md` Recipe 6 § U2 派发前查档（派发记录字段与「匹配且无新事实不产生反馈」同在该节）。
 - **U4/U5 观测后更新**：实际行为与 `known` 不符、`unknown` 获得已验证值、或新版本/平台行为首次出现时，先写状态脊 `cli_observations`，再更新档案 provenance，再记录恰好一条 `cli-profile:<cli>` 反馈；无新事实零反馈。
-- **派发资格**：仍由 `CAPABILITY_MATRIX`（`scripts/python/execution-config.py`）**唯一**拥有；档案只记录观测，冲突时资格以矩阵为准。
+- **派发资格**：仍由 `CAPABILITY_MATRIX`（`.specify/scripts/python/execution-config.py`）**唯一**拥有；档案只记录观测，冲突时资格以矩阵为准。
 - 档案更新不得改变哨兵、watcher 判定/退出码、确认门、阶段 deadline 或测试预算；当前阶段使用 U2 记录的形态。
 
 ## SDD Observer（观察者：启动、记录节与收束）
@@ -270,7 +271,7 @@ driver 以追加式小节写入状态脊；小节只追加、latest wins，obser
 - 非 SDD 的 `/speckit.*` 命令运行与不承载 SDD 线的 team 运行 MUST NOT 产生 observer 或 journal。
 
 ## Default Response
-- `no_args` (session-or-status-summary): 以自然语言给出「无人值守 SDD 循环驱动手册——以一条一遍性提示词驱动主代理完成「登录环境 → 本地用 fork 承载（同族 qodercli 子进程经 scripts/stage-runner」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。
+- `no_args` (session-or-status-summary): 以自然语言给出「无人值守 SDD 循环驱动手册——以一条一遍性提示词驱动主代理完成「登录环境 → 本地用 fork 承载（同族 qodercli 子进程经 .specify/scripts/stage-runner」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。
 - `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（目标或范围二选一），不猜测执行；回答后按本技能声明的入口继续。
 - `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。
 

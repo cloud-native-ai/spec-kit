@@ -4,10 +4,11 @@ description: Perform a strictly read-only cross-artifact consistency and quality
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/analyze-artifacts/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # analyze-artifacts
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -21,7 +22,7 @@ The skill is **strictly read-only on artifacts**: it modifies no artifact. (The 
 sanctioned exception is the wrap-up engine entries — Run Determination / Exec Quant /
 Feedback Record — local bookkeeping, not an artifact modification.)
 
-Canonical extraction source: `templates/commands/analyze.md` — the command template
+Canonical extraction source: `.specify/templates/commands/analyze.md` — the command template
 keeps entry + delegation only; the executable content (Execution Steps, Operating
 Principles, do-not-flag list) lives in this skill.
 
@@ -106,7 +107,7 @@ Load only the minimal necessary context — never the whole artifacts:
 Run the clause/FR coverage accountant once and surface its verdict in the report:
 
 ```
-python3 scripts/python/account-clause-coverage.py --spec <spec-dir>
+python3 .specify/scripts/python/account-clause-coverage.py --spec <spec-dir>
 ```
 
 This step MUST NOT pass `--freeze` — freezing the baseline is `/speckit.tasks`'s duty
@@ -143,7 +144,7 @@ test, and the do-not-flag noise floor:
 `/speckit.analyze` as a review surface: B-04 (AI decision rigor), B-05 (rationale
 sufficiency) and B-07 (preservation-ruling adequacy for the three protected artifacts). Their
 statements, the full B roster and the machine/behavior boundary are owned by
-`shared/definitions/decision-definitions.md` § 强制边界 and reached by pointer, never
+`.specify/shared/definitions/decision-definitions.md` § 强制边界 and reached by pointer, never
 restated and never claimed as machine-covered.
 
 **F — cross-clause contradictions.** Two clauses that impose mutually exclusive criteria on
@@ -223,7 +224,7 @@ observations, metrics, and the rerun delta when a prior report exists:
   `.specify/shared/workflow/feedback-step.md` § *Mechanism boundary*.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/analyze-artifacts/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../analyze-artifacts/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

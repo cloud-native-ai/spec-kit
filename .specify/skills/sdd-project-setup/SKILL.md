@@ -4,10 +4,11 @@ description: SDD 项目框架 bootstrap 手册（可独立运行）——把目�
 skill_id: "<SKILL:.specify/skills/sdd-project-setup/SKILL.md>"
 classification: external
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 > **分类注解**：本 skill 依**依赖轴**判定为 external——自身零 spec-kit 运行时依赖、任何宿主 agent 可直接加载；其内容编排 spec-kit 框架的安装与首批内容建设（语义耦合在此显式声明），该耦合只体现在它指挥宿主 agent 在目标项目执行 `specify init` / 少量 `/speckit.*` bootstrap 命令，不构成本 skill 的运行时依赖。**三技能软协同**：本 skill = 一次性 bootstrap（init/refresh + constitution + 首次 feature/docs/anchor/goal/agents/team）；`sdd-house-keeping` = bootstrap 之后的周期性调协、强化、验证、记录回收与候选清单；`sdd-loop-driver` = SDD 开发阶段循环。三者各自可独立运行，互不强依赖。
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 ## What This Skill Does
 
@@ -51,7 +52,7 @@ S2.4 MIGRATE （按需）旧版 workspace 收尾：S2 之后、S2.5 之前判定
              （机制盘点 partial/degraded 且 provenance 显示旧版残留，或
              `.specify/source.json` 落后于已安装 CLI）→ MUST 经 `/speckit.migrate`
              先 dry-run 后 apply 完成一次性收敛；干净 workspace → 具名跳过。
-             命令流 owner：`templates/commands/migrate.md` + `docs/reference/commands/migrate.md`
+             命令流 owner：`.specify/templates/commands/migrate.md` + `docs/reference/commands/migrate.md`
              （本技能只决定调用时机，不复述其步骤与四值退出码）
 S2.5 BOOTSTRAP 首批内容（只补缺失项，不做完整维护）：
              /speckit.constitution（缺失时）→ /speckit.feature（注册表缺失时
@@ -80,13 +81,13 @@ HANDOFF      调用 sdd-house-keeping H0–H4（同一目标/模式）完成首�
 6. **幂等收敛**：S2/S2.5 的每一动作 MUST 幂等——同一稳定态上重复执行不产生新的写动作；每项动作执行前 MUST 以本次 S1 盘点结果为缺口凭据，禁止凭上次执行的记忆跳过或重做。
 7. **运行时与 CLI 就绪先于 init**：S2 执行 specify init 前 MUST 完成 CLI 层——python 解析阶梯三级全缺 → **报错退出，绝不自动安装 Python**；CLI 安装链三源全败 → 报告缺口并停止；两者都不得静默跳过 init 或手工伪造 `.specify/`。
 8. **预算超限交给 house-keeping**：S2 刷新报告的 `BUDGET ... over` 不由 setup 实现 R3；原样交给 house-keeping H2，不得静默转述告警或删除项目内容。
-9. **本地 fork 承载**：入口未给环境信息时，目标解析与执行都按本地拓扑；治理命令的派发 MUST 缺省使用 **fork 承载**（同族 `qodercli` 子进程经 `skills/external/sdd-loop-driver/scripts/stage-runner.sh`），异构 agent MUST 使用 **subprocess 承载**（该 agent 自身 CLI 的独立子进程）；宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
+9. **本地 fork 承载**：入口未给环境信息时，目标解析与执行都按本地拓扑；治理命令的派发 MUST 缺省使用 **fork 承载**（同族 `qodercli` 子进程经 `../sdd-loop-driver/scripts/stage-runner.sh`），异构 agent MUST 使用 **subprocess 承载**（该 agent 自身 CLI 的独立子进程）；宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
 10. **目标项目治理优先（本地与远端同规）**：bootstrap 任何目标项目之前，MUST 先读取目标项目既有的宪法（`.specify/constitution.md`）与指令（`.specify/instructions.md` 及其兼容符号链接），并在全部动作中遵守其原则、目录规范、命名规则与临时目录纪律；MUST NOT 覆盖、绕过或删改这些治理内容。目标项目尚无治理文档时，按框架模板生成（constitution / instructions），MUST NOT 凭空自造规则。
 11. **目录创建限于规范落点**：bootstrap 的目录创建 MUST 限于框架既有落点（`specify init` 产物、`.specify/.tmp/`、目标项目治理文档声明的目录）；MUST NOT 在目标仓库内创建 ad-hoc 目录或临时根；临时数据按目标项目纪律（无则框架 `temp-directory-discipline`）落位，并在首次写入前确认 `.gitignore` 覆盖。
 12. **Bootstrap 后 handoff**：S2.5 完成后，周期性调协、强化、验证、记录回收与候选清单 MUST handoff 给 `sdd-house-keeping`；本 skill MUST NOT 复制其 H1–H5 执行细则。目标项目已初始化且本次只需维护时，直接加载 `sdd-house-keeping`，不重跑 `specify init`。
 13. **无破坏性动作**：本 skill MUST NOT 执行 `/speckit.sanitize`、retention apply 或任何删除/归档；破坏性门归 house-keeping 调用的 sanitize。setup 只做可逆的安装/刷新/内容初始化。
 14. **不做 SDD 阶段推进**：本技能不做任何 SDD 阶段推进；requirements → … → review 归 `sdd-loop-driver`；S2.5 只调用 bootstrap 内容类命令（constitution/feature/docs/anchor/goal/agents/team）。
-15. **远端命令经 ssh-utils 承载**：任何远端执行 MUST 使用 `ssh-utils` 的 `scripts/ssh-exec.py`（或等价地带 `-o RemoteCommand=none` 的形态）；MUST NOT 手写裸 `ssh <alias> "..."`——目标主机可能在 ssh_config 预置 `RemoteCommand`，与命令行冲突。传输失败先跑 `ssh-exec.py --check` 诊断。
+15. **远端命令经 ssh-utils 承载**：任何远端执行 MUST 使用 `ssh-utils` 的 `.specify/scripts/ssh-exec.py`（或等价地带 `-o RemoteCommand=none` 的形态）；MUST NOT 手写裸 `ssh <alias> "..."`——目标主机可能在 ssh_config 预置 `RemoteCommand`，与命令行冲突。传输失败先跑 `ssh-exec.py --check` 诊断。
 
 ## Discipline Defaults
 
@@ -102,7 +103,7 @@ HANDOFF      调用 sdd-house-keeping H0–H4（同一目标/模式）完成首�
 - `scripts/mechanism-inventory.py` — 物理机制盘点（只读）。
 - `scripts/logical-framework.py` — 逻辑框架盘点（只读；S1 跑一次）。
 - `references/setup-recipes.md` — bootstrap 侧执行细则：机制矩阵、逻辑矩阵、S1/S2 命令、S2.4 migrate 闸门、承载与派发（carrier / 委派职责）、S2.5 首批内容、handoff 与幂等语义。
-- `ssh-utils`（外部技能） — 远端 SSH 传输 owner：`-o RemoteCommand=none`、引号、stdin 脚本推送、su 包装与退出码；setup 的远端命令一律经其 `scripts/ssh-exec.py`。
+- `ssh-utils`（外部技能） — 远端 SSH 传输 owner：`-o RemoteCommand=none`、引号、stdin 脚本推送、su 包装与退出码；setup 的远端命令一律经其 `.specify/scripts/ssh-exec.py`。
 - `sdd-house-keeping`（外部技能） — bootstrap 之后的周期性维护 owner：H1 盘点、H2 调协（含 `/speckit.sanitize --lane retention`）、H3 强化、H4 验证、H5 报告。
 - `sdd-loop-driver`（外部技能） — SDD 开发阶段循环 owner；候选清单仅建议。
 

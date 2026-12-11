@@ -19,16 +19,20 @@ import json
 import sys
 import xml.etree.ElementTree as ET
 
+from architecture_roles import architecture_role
+
 # 间距档位（像素下限），与 references/routing-space.md §2 一致
 TIERS = {
-    'small':  {'sibling': 40, 'layer': 50, 'padding': 20, 'zone_gutter': 60,
-               'col_gutter': 48, 'margin': 40},
-    'medium': {'sibling': 60, 'layer': 70, 'padding': 30, 'zone_gutter': 90,
-               'col_gutter': 64, 'margin': 60},
-    'large':  {'sibling': 80, 'layer': 100, 'padding': 40, 'zone_gutter': 140,
-               'col_gutter': 96, 'margin': 80},
+    # zone_gutter / col_gutter 是「基本布局间隙」——与有没有连线无关（routing-space.md §2）
+    'small':  {'sibling': 40, 'layer': 50, 'padding': 20, 'zone_gutter': 24,
+               'col_gutter': 24, 'margin': 40},
+    'medium': {'sibling': 60, 'layer': 70, 'padding': 30, 'zone_gutter': 32,
+               'col_gutter': 32, 'margin': 60},
+    'large':  {'sibling': 80, 'layer': 100, 'padding': 40, 'zone_gutter': 40,
+               'col_gutter': 40, 'margin': 80},
 }
-PER_EDGE = 24          # 每条走线占用宽度
+LATERAL_LANE = 40      # 横移线所需的一条水平通道（routing-space.md §3）
+LATERAL_EXTRA = 20     # 每多一条横移线的增量
 MIN_VERTEX_W, MIN_VERTEX_H = 24, 22
 FREE_RATIO_MIN = 0.50  # 空白率下限：非背景图元覆盖面积之外的留白占比
 GRID = 4               # 空白率采样栅格（px）
@@ -82,50 +86,177 @@ class Model:
         return (x, y, g[2], g[3]) if g else None
 
     def vertices(self):
-        return [cid for cid, c in self.cells.items() if c.get('vertex') == '1']
+        return [cid for cid, c in self.cells.items() if c.get('vertex') in ('1', 1, True)]
 
     def parent_of(self, cid):
         return self.cells[cid].get('parent')
 
     def is_zone(self, cid):
         st = self.cells[cid].get('style') or ''
+        role = architecture_role(st)
+        if role is not None:
+            return role == 'zone'
         return 'swimlane' in st and 'dashed=1' in st and 'strokeWidth=2' in st
 
     def is_container(self, cid):
         st = self.cells[cid].get('style') or ''
+        role = architecture_role(st)
+        if role is not None:
+            return role == 'container'
         return 'swimlane' in st and not self.is_zone(cid)
+
+
+
+def edges_of(model):
+    """返回所有边的 (id, 源中心, 靶中心)。"""
+    out = []
+    for cid, c in model.cells.items():
+        if c.get('edge') != '1' and c.get('edge') != 1 and c.get('edge') is not True:
+            continue
+        s, t = c.get('source'), c.get('target')
+        if not s or not t or s not in model.cells or t not in model.cells:
+            continue
+        rs, rt = model.rect(s), model.rect(t)
+        if not rs or not rt:
+            continue
+        out.append((cid, (rs[0] + rs[2] / 2, rs[1] + rs[3] / 2),
+                    (rt[0] + rt[2] / 2, rt[1] + rt[3] / 2)))
+    return out
+
+
+def zone_at(model, pt, zone_rects):
+    for z, r in zone_rects:
+        if r[0] <= pt[0] <= r[0] + r[2] and r[1] <= pt[1] <= r[1] + r[3]:
+            return z
+    return None
+
+
+def _zone_edges_cache(model, zone_rects):
+    """预计算每条边的 (源分区, 靶分区, 源点, 靶点)。"""
+    if getattr(model, '_ze_cache', None) is None:
+        cache = []
+        for eid, p, q in edges_of(model):
+            cache.append((eid, zone_at(model, p, zone_rects), zone_at(model, q, zone_rects), p, q))
+        model._ze_cache = cache
+    return model._ze_cache
+
+
+def _edge_waypoints(model, eid):
+    """取边的 waypoint 列表（drawio / mxjson 两种形态）。"""
+    c = model.cells.get(eid)
+    if c is None:
+        return []
+    pts = []
+    if hasattr(c, 'find'):
+        g = c.find('mxGeometry')
+        if g is not None:
+            arr = g.find('Array')
+            if arr is not None:
+                for mp in arr.findall('mxPoint'):
+                    pts.append((float(mp.get('x', 0)), float(mp.get('y', 0))))
+    else:
+        g = c.get('mxGeometry') or c.get('-0-mxGeometry') or {}
+        arr = g.get('Array') or {}
+        for mp in (arr.get('mxPoint') or []):
+            try:
+                pts.append((float(mp.get('x', 0)), float(mp.get('y', 0))))
+            except (TypeError, ValueError):
+                pass
+    return pts
+
+
+def gutter_demand(model, a, b, ra, rb, horizontal_band, zone_rects, topo_adjacent=None):
+    """返回 (总穿缝线数, 其中需要横移的线数)。
+
+    横移 = 该边在缝带内有 waypoint 且水平位移 > 40px。
+    只计「一端在 a、另一端在 b」的边。
+    """
+    lo, hi = horizontal_band
+    total = 0
+    lateral = 0
+    for eid, za, zb, p, q in _zone_edges_cache(model, zone_rects):
+        if {za, zb} != {a, b}:
+            continue
+        total += 1
+        wps = [pt for pt in _edge_waypoints(model, eid)
+               if lo - 10 <= pt[1] <= hi + 10]
+        if len(wps) >= 2:
+            span = max(w[0] for w in wps) - min(w[0] for w in wps)
+            if span > 40:
+                lateral += 1
+    return total, lateral
+
+
+def need_width(tier_cfg, demand_lateral):
+    """§3 按横移口径：基本间隙 + 一条水平通道（仅当有横移线）。"""
+    base = tier_cfg['zone_gutter']
+    if demand_lateral <= 0:
+        return base
+    return base + LATERAL_LANE + (demand_lateral - 1) * LATERAL_EXTRA
 
 
 def overlaps_1d(a0, a1, b0, b1):
     return min(a1, b1) - max(a0, b0)
 
 
-def check(model, tier):
+def check(model, tier, strict_gutter=False):
     t = TIERS[tier]
     errs, warns, measured = [], [], []
     verts = model.vertices()
     rects = {c: model.rect(c) for c in verts}
     rects = {c: r for c, r in rects.items() if r}
 
-    # --- 1. 分区之间的通道 ---
+    # --- 1. 分区之间的通道（只查相邻分区对；非相邻之间的空白不算"缝"）---
     zones = [c for c in verts if model.is_zone(c)]
     zr = [(c, rects[c]) for c in zones if c in rects]
+    # 纵向相邻：按 y 排序后相邻
+    v_pairs = set()
+    by_top = sorted(zr, key=lambda z: z[1][1])
+    for (a, ra), (b, rb) in zip(by_top, by_top[1:]):
+        if overlaps_1d(ra[0], ra[0] + ra[2], rb[0], rb[0] + rb[2]) > min(ra[2], rb[2]) * 0.5:
+            v_pairs.add(frozenset((a, b)))
+    # 横向相邻：按 x 排序后相邻
+    h_pairs = set()
+    by_left = sorted(zr, key=lambda z: z[1][0])
+    for (a, ra), (b, rb) in zip(by_left, by_left[1:]):
+        if overlaps_1d(ra[1], ra[1] + ra[3], rb[1], rb[1] + rb[3]) > min(ra[3], rb[3]) * 0.5:
+            h_pairs.add(frozenset((a, b)))
+
     for i in range(len(zr)):
         for j in range(i + 1, len(zr)):
             (a, ra), (b, rb) = zr[i], zr[j]
+            pair = frozenset((a, b))
+            if pair not in v_pairs and pair not in h_pairs:
+                continue
             # 横向重叠 → 纵向通道
             ov = overlaps_1d(ra[0], ra[0] + ra[2], rb[0], rb[0] + rb[2])
             if ov > min(ra[2], rb[2]) * 0.5:
                 gap = max(rb[1] - (ra[1] + ra[3]), ra[1] - (rb[1] + rb[3]))
-                need = t['zone_gutter']
+                band = (ra[1] + ra[3], rb[1]) if rb[1] >= ra[1] else (rb[1] + rb[3], ra[1])
+                total, lateral = gutter_demand(model, a, b, ra, rb, band, zr)
+                need = need_width(t, lateral)
+                base = t['zone_gutter']
                 measured.append({'kind': 'zone_gutter', 'between': [a, b],
-                                 'actual': round(gap, 1), 'need': need})
+                                 'actual': round(gap, 1), 'need': need,
+                                 'demand': total, 'lateral': lateral, 'base': base})
                 if gap < need:
                     errs.append({'rule': 'zone_gutter', 'between': [a, b],
                                  'label': [str(model.cells[a].get('value') or '')[:20],
                                            str(model.cells[b].get('value') or '')[:20]],
                                  'actual': round(gap, 1), 'need': need,
-                                 'why': '分区之间缝隙不足，跨区连线只能穿框'})
+                                 'demand': total, 'lateral': lateral,
+                                 'why': f'该缝 {total} 条线中 {lateral} 条需横移，'
+                                        f'需 {need}px（基本 {base} + 横移通道 {need-base}）'})
+                elif gap > need * 1.15 and gap - need > 8:
+                    # 无论有无横移，实测缝宽超过需求 1.5 倍即浪费——
+                    # 原实现只查 lateral==0，导致"有横移但留过多"静默通过
+                    # （实测反例：p3↔p4 需 100px 却留 140px，lateral=2 因此从未被报）。
+                    rec = {'rule': 'gutter-oversize', 'between': [a, b],
+                           'actual': round(gap, 1), 'need': need,
+                           'demand': total, 'lateral': lateral,
+                           'why': f'{total} 条线中 {lateral} 条横移，需 {need}px，'
+                                  f'却留了 {gap:.0f}px（多 {gap-need:.0f}px）'}
+                    (errs if strict_gutter else warns).append(rec)
                 continue
             # 纵向重叠 → 横向通道
             ov2 = overlaps_1d(ra[1], ra[1] + ra[3], rb[1], rb[1] + rb[3])
@@ -234,11 +365,13 @@ def check(model, tier):
                     cov[base + i] = 1
         filled = sum(cov) / len(cov) if cov else 1.0
         free_ratio = round(1 - filled, 3)
+        # 空白率只作参考（用户明确偏好"紧凑、对齐、宁可留空对齐"）：
+        # 低于阈值时提示，不作为失败——真正的走线空间由上面的缝宽判定负责。
         if free_ratio < FREE_RATIO_MIN:
-            errs.append({'rule': 'free_space', 'actual': free_ratio,
-                         'need': FREE_RATIO_MIN,
-                         'why': f'空白率 {free_ratio:.0%} 低于 {FREE_RATIO_MIN:.0%}：'
-                                f'图元覆盖过满，连线无路可走，应放大画布或拆图'})
+            warns.append({'rule': 'free_space', 'actual': free_ratio,
+                          'need': FREE_RATIO_MIN,
+                          'why': f'空白率 {free_ratio:.0%} 低于参考值 {FREE_RATIO_MIN:.0%}：'
+                                 f'图形较紧凑（非缺陷；走线空间以缝宽判定为准）'})
 
     return errs, warns, {'tier': tier, 'canvas': {'w': round(w), 'h': round(h)},
                          'vertices': len(verts), 'free_ratio': free_ratio,
@@ -253,6 +386,8 @@ def main():
     ap.add_argument('--format', choices=['drawio', 'mxjson'], default='drawio')
     ap.add_argument('--scale', choices=list(TIERS), default='large',
                     help='图规模档位（large 为默认，元素 ≥60）')
+    ap.add_argument('--strict-gutter', action='store_true',
+                    help='把"无连线却留大缝"(gutter-oversize)升级为错误')
     ap.add_argument('--report', required=True, help='输出 JSON 报告路径')
     args = ap.parse_args()
 
@@ -262,7 +397,7 @@ def main():
         print(f'error: {exc}', file=sys.stderr)
         return 2
 
-    errs, warns, stats = check(model, args.scale)
+    errs, warns, stats = check(model, args.scale, args.strict_gutter)
     report = {'source': args.source, 'format': args.format,
               'verdict': 'pass' if not errs else 'insufficient',
               'stats': stats, 'errors': errs, 'warnings': warns[:40]}

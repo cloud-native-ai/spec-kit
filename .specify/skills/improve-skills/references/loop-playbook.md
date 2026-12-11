@@ -75,7 +75,7 @@ When collected findings are effectively identical project-level output for every
 defects from them. Restrict the candidate list to:
 
 - the standing sanctioned checks (Feedback-section conformance, legacy path idioms), plus
-- **filesystem ground truth** — dead links, missing referenced scripts/files.
+- **filesystem ground truth** — dead links, missing referenced .specify/scripts/files.
 
 State the evidence limitation explicitly in the final report.
 

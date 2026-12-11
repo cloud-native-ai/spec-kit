@@ -4,10 +4,11 @@ description: Adjust and optimize an existing agent team — add/remove members, 
 skill_id: "<SKILL:.specify/skills/internal/improve-team/SKILL.md>"
 classification: internal
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # improve-team
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -53,7 +54,7 @@ optimizer guess:
 3. **Force the design face into `territory.forbidden`** — `requirements.md`, `tasks.md`,
    `verification.md` and `handoff.md` land in `territory.forbidden` of every seat that carries
    the expansion. The refusal is mechanical, not cooperative:
-   `python3 skills/internal/create-team/scripts/territory-check.py --team .specify/teams/<slug>/team.md --path <path>`
+   `python3 ../create-team/scripts/territory-check.py --team .specify/teams/<slug>/team.md --path <path>`
    exits non-zero and names the path and the seat.
 4. **Record one record per team** — the change report carries, for each expanded team, its slug,
    the contract path, the added `territory.write` entries and the added `territory.forbidden`
@@ -72,7 +73,7 @@ after the writeback is verified (C-64/C-67 of `contracts/handoff-contract.md`).
 | Symptom | Likely cause | Team edit |
 |---------|--------------|-----------|
 | Iteration never converges | Threshold too high or conflicting dimensions | Lower threshold / rebalance `quality_dimensions` weights |
-| Score oscillates | Ambiguous evaluator criteria | Tighten the evaluator rubric (via the moved stage templates in `skills/internal/create-team/templates/`) |
+| Score oscillates | Ambiguous evaluator criteria | Tighten the evaluator rubric (via the moved stage templates in `../create-team/templates/`) |
 | Parallel file conflicts | Overlapping territories | Repartition `territories`; move shared files to forbidden-write |
 | Serial stage stalls | Broken/missing handoff dependency | Fix `blockedBy` edges / handoff file path |
 | Serial stage 反复撞派发轮次上限,产物只覆盖目标的一小部分 | **交付粒度超预算** — stage 的 `outputs` 规模超过单次派发可承载量 | 按目录规模拆 stage,或降为目录级 + 例外清单;粒度纪律见 `../create-team/references/patterns.md` § Serial Chain |
@@ -105,7 +106,7 @@ after the writeback is verified (C-64/C-67 of `contracts/handoff-contract.md`).
 Start every run with SI-0 from `.specify/shared/workflow/self-improvement-workflow.md`. This skill is Assisted Improvement by default; a persisted Team’s own run report/Post-Run Critique may preserve origin=`self` while `improve-team` acts as delegated improver. Behavior, maturity, budget, territory, or autonomy changes keep the continuous-loop gates and independent verifier. Reuse Behavior step 2 as SI-2, write the Step-E intervention ledger, report outcome pending, and wait for a comparable team run before claiming improvement.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/improve-team/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../improve-team/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 调用方按本技能正文的入口参数提供任务输入
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

@@ -13,7 +13,7 @@ covers what its sources could do.
 Re-verify with:
 
 ```bash
-python3 skills/external/merge-skills/scripts/provenance_check.py skills/external/git-utils
+python3 ../merge-skills/scripts/provenance_check.py skills/external/git-utils
 ```
 
 The method and flow below are this skill's own; only the **responsibility** is inherited.

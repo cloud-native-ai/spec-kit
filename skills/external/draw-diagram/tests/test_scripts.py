@@ -264,6 +264,23 @@ def run_handoff(tmp_path: Path, semantics: dict, *extra: str) -> tuple[int, str]
 
 
 class HandoffPositive(unittest.TestCase):
+    def test_short_name_notes_and_route_survive_engine_handoff(self):
+        import tempfile
+        data = json.loads(json.dumps(SEMANTICS))
+        data['elements'][0]['label'] = 'vmoc-lite'
+        eid = data['elements'][0]['id']
+        data['component_notes'] = {eid: '实现：物理机 + 软件 vMOC；版本：v52 / v62 / v72；机型：F72M1S2。'}
+        data['layout_guidance'] = {'interface_elements': [eid]}
+        with tempfile.TemporaryDirectory() as raw:
+            d = Path(raw)
+            rc, msg = run_handoff(d, data)
+            self.assertEqual(rc, 0, msg)
+            for path in (d / 'out').glob('sds-*.json'):
+                sds = json.loads(path.read_text())
+                self.assertEqual(sds['elements'][0]['label'], 'vmoc-lite')
+                self.assertEqual(sds['component_notes'], data['component_notes'])
+                self.assertEqual(sds['layout_guidance'], data['layout_guidance'])
+
     def test_cold_start_strips_geometry_and_writes_per_engine_sds(self):
         import tempfile
 
@@ -292,6 +309,13 @@ class HandoffPositive(unittest.TestCase):
 
 
 class HandoffNegatives(unittest.TestCase):
+    def test_orphan_explanation_is_refused(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as raw:
+            rc, msg = run_handoff(Path(raw), dict(SEMANTICS, component_notes={'absent': '无对应实体'}))
+            self.assertEqual(rc, 1, msg)
+            self.assertIn('unknown ID', msg)
+
     def test_unknown_relation_endpoint_is_refused(self):
         import tempfile
 
@@ -340,6 +364,135 @@ class HandoffNegatives(unittest.TestCase):
             second, output = run_handoff(tmp, SEMANTICS, "--engines", "drawio")
             self.assertEqual(second, 1, output)
             self.assertIn("refusing to overwrite", output)
+
+
+class ArchitectureTextTests(unittest.TestCase):
+    def audit(self, *labels, architecture=True):
+        import tempfile
+        import xml.etree.ElementTree as ET
+        with tempfile.TemporaryDirectory() as raw:
+            d = Path(raw)
+            graph = ET.fromstring(DRAWIO_XML)
+            for (cid, label) in labels:
+                graph.find(f".//mxCell[@id='{cid}']").set('value', label)
+            path, report = d / 'diagram.drawio', d / 'report.json'
+            ET.ElementTree(graph).write(path, encoding='utf-8')
+            cmd = [sys.executable, str(SCRIPTS_TEXT), str(path), '--report', str(report)]
+            if architecture:
+                cmd.append('--architecture-labels')
+            run = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertTrue(report.exists(), run.stderr)
+            return run.returncode, [e['cell'] for e in json.loads(report.read_text())['errors']
+                                    if e['rule'] == 'D3-architecture-text']
+
+    def test_overloaded_label_and_tree_fail(self):
+        rc, hits = self.audit(('a', 'vmoc-lite（物理机 + 软件 vMOC）· v52 / v62 / v72 · F72M1S2'),
+                              ('b', 'src/<br/>├── runtime/<br/>│   └── guest.py'))
+        self.assertEqual((rc, hits), (1, ['a', 'b']))
+
+    def test_name_path_and_action_are_not_prose(self):
+        self.assertEqual(self.audit(('a', 'vmoc-lite'), ('b', '/dev/nvme0n1'), ('r1', '挂载')), (0, []))
+
+    def test_dedicated_file_view_not_subject_to_architecture_rule(self):
+        self.assertEqual(self.audit(('a', 'src/<br/>└── lib/'), architecture=False), (0, []))
+
+
+SCRIPTS_TEXT = SKILL_ROOT / 'scripts' / 'check-preset.py'
+
+
+class OwnershipMatrixTests(unittest.TestCase):
+    """check-ownership.py: good matrix passes; broken plans/cells are refused."""
+
+    CHECK = SKILL_ROOT / "scripts" / "check-ownership.py"
+
+    def semantics(self):
+        return {
+            "diagram_class": "ownership",
+            "zones": [{"id": "band1", "label": "平台模块"}],
+            "elements": [], "relations": [],
+            "ownership_matrix": {
+                "people": [{"id": "p1", "label": "甲"}, {"id": "p2", "label": "乙"}],
+                "tasks": [{"id": "t1", "label": "采集", "band": "band1"},
+                          {"id": "t2", "label": "告警", "band": "band1"}],
+                "marks": [{"task": "t1", "person": "p1", "role": "owner"},
+                          {"task": "t2", "person": "p2", "role": "owner"},
+                          {"task": "t2", "person": "p1", "role": "backup"}],
+            },
+            "encoding_plan": {"colors": [
+                {"id": "owner", "palette": "blue", "meaning": "主责", "targets": ["m-t1-p1"]},
+                {"id": "backup", "palette": "green", "meaning": "支撑", "targets": ["m-t2-p1"]}]},
+            "legend_plan": {"required": True, "entries": [
+                {"encoding_id": "owner", "label": "主责"},
+                {"encoding_id": "backup", "label": "支撑"}]},
+        }
+
+    def drawio_xml(self, s):
+        cells = ['<mxCell id="0"/><mxCell id="1" parent="0"/>']
+        for z in s["zones"]:
+            cells.append(f'<mxCell id="{z["id"]}" value="{z["label"]}" vertex="1" parent="1" '
+                         f'style="swimlane;container=1;"><mxGeometry x="0" y="0" width="400" height="200" as="geometry"/></mxCell>')
+        for r in s["ownership_matrix"]["tasks"] + s["ownership_matrix"]["people"]:
+            cells.append(f'<mxCell id="{r["id"]}" value="{r["label"]}" vertex="1" parent="band1" style="">'
+                         f'<mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>')
+        labels = {e["encoding_id"]: e["label"] for e in s["legend_plan"]["entries"]}
+        for m in s["ownership_matrix"]["marks"]:
+            cid = f'm-{m["task"]}-{m["person"]}'
+            cells.append(f'<mxCell id="{cid}" value="{labels[m["role"]]}" vertex="1" parent="band1" style="">'
+                         f'<mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell>')
+        return ('<mxfile compressed="false"><diagram id="own" name="own"><mxGraphModel>'
+                '<root>' + "".join(cells) + '</root></mxGraphModel></diagram></mxfile>')
+
+    def run_check(self, s, xml=None):
+        import tempfile
+        with tempfile.TemporaryDirectory() as raw:
+            d = Path(raw)
+            sem, out = d / "ldm.json", d / "report.json"
+            sem.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+            cmd = [sys.executable, str(self.CHECK), "--semantics", str(sem), "--output", str(out)]
+            if xml is not None:
+                art = d / "a.drawio"
+                art.write_text(xml, encoding="utf-8")
+                cmd += ["--drawio", str(art)]
+            run = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            report = json.loads(out.read_text()) if out.exists() else {}
+            return run.returncode, report
+
+    def test_good_matrix_passes_with_cell_reconciliation(self):
+        s = self.semantics()
+        rc, report = self.run_check(s, self.drawio_xml(s))
+        self.assertEqual(rc, 0, report)
+        self.assertEqual(report["cells_checked"], "verified")
+
+    def test_relations_are_refused(self):
+        s = self.semantics()
+        s["relations"] = [{"id": "r1", "from": "t1", "to": "p1"}]
+        rc, report = self.run_check(s)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("relations must be empty" in e for e in report["errors"]))
+
+    def test_row_without_mark_is_refused(self):
+        s = self.semantics()
+        s["ownership_matrix"]["marks"] = [m for m in s["ownership_matrix"]["marks"] if m["task"] != "t2"]
+        rc, report = self.run_check(s)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("task t2" in e for e in report["errors"]))
+
+    def test_undeclared_role_is_refused(self):
+        s = self.semantics()
+        s["ownership_matrix"]["marks"][0]["role"] = "ghost"
+        rc, report = self.run_check(s)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("ghost" in e for e in report["errors"]))
+
+    def test_cell_text_mismatch_and_unplanned_cell_are_refused(self):
+        s = self.semantics()
+        xml = self.drawio_xml(s).replace('id="m-t1-p1" value="主责"', 'id="m-t1-p1" value="参与"')
+        xml = xml.replace("</root>", '<mxCell id="m-t1-p2" value="主责" vertex="1" parent="band1" style="">'
+                          '<mxGeometry x="0" y="0" width="80" height="30" as="geometry"/></mxCell></root>')
+        rc, report = self.run_check(s, xml)
+        self.assertEqual(rc, 1)
+        self.assertTrue(any("m-t1-p1" in e and "role legend text" in e for e in report["errors"]))
+        self.assertTrue(any("unplanned mark cell" in e for e in report["errors"]))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ Generate or update project instructions and compatibility symlinks, ensuring a c
 
 ## When to Use
 
-- **Immediately after `specify init` — a required second step, not an optional follow-up.** `specify init` distributes resources (`.specify/templates/`, `.specify/scripts/`, `.specify/shared/`, `.specify/session/`, `.specify/knowledge/`) but never writes `.specify/instructions.md` and never creates any agent symlink; until this command runs, no agent has an instruction file to read. It renders `.specify/instructions.md` from the template and creates every agent path — `CLAUDE.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`, `.github/copilot-instructions.md`, `.opencode/instructions.md`, and the IDE-side `.qoder/project_rules.md` / `.claude/project_rules.md`
+- **Immediately after `specify init` — a required second step, not an optional follow-up.** `specify init` distributes resources (`.specify/templates/`, `.specify/scripts/`, `.specify/shared/`, `.specify/session/`, `.specify/knowledge/`) but never writes `.specify/instructions.md` and never creates any agent symlink; until this command runs, no agent has an instruction file to read. It renders `.specify/instructions.md` from the template and creates every agent path — `CLAUDE.md`, `AGENTS.md`, `QODER.md`, `HERMES.md`, `.github/copilot-instructions.md`, `.opencode/instructions.md`, and the IDE-side `.qoder/project_rules.md` / `.qoder/rules/instructions.md` / `.claude/project_rules.md`
 - After template, documentation, or configuration updates to refresh AI context
 - When compatibility symlinks need to be recreated
 - To sync project-wide AI instructions across Claude Code, GitHub Copilot, opencode, Qoder, Codex CLI, and Hermes Agent
@@ -68,6 +68,7 @@ The canonical file is `.specify/instructions.md`. Compatibility files are symlin
 | `.github/copilot-instructions.md` | GitHub Copilot |
 | `QODER.md` | Qoder |
 | `AGENTS.md` | Qoder (base rule), Codex |
+| `.qoder/rules/instructions.md` | Qoder IDE rule directory (also read by Qoder CLI) |
 
 ## Output Artifacts
 

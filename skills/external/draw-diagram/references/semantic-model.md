@@ -6,9 +6,17 @@
 
 ```yaml
 diagram_class: topology | uml-component | uml-deployment | uml-sequence | uml-class
-               | flowchart | state | er | gantt | wbs | mindmap | dataviz | wireframe | freeform
+               | flowchart | state | er | gantt | wbs | mindmap | dataviz | wireframe
+               | ownership | freeform
+ownership_matrix:    # diagram_class=ownership 必填；行=事、列=人、格=角色标记。契约见 § 责任矩阵预设
+  people: [{ id, label }]        # 列轴（人）
+  tasks:  [{ id, label, band }]  # 行轴（事）；band 引用 zones 中的行带
+  marks:  [{ task, person, role }]   # role 引用 encoding_plan.colors 的 id；未列出的格=无职责，留白
+  unowned: { task-id: 理由 }        # 可选；整行无「主责角色」标记的例外行（如跨团队挂名行），须显式声明理由
+  band_header: 事项               # 行带列头文字；人列表头=people.label
 elements:            # 节点/组件/步骤
   - { id, label, kind: node|service|data|actor|step, zone? }
+component_notes: {}  # 可选；业务 ID → 带出处的说明。不拼回 label，交付时按 ID 生成配套正文。
 relations:           # 有向边
   - { from, to, kind: depends|flows|calls|contains, label?, }
 zones:               # 分区/分组/泳道
@@ -29,7 +37,8 @@ auto_layout_intent:   # auto-layout 引擎降级意图（无法兑现精确 x/y 
 style_intent:    monochrome | hand-drawn | theme-color | brand
 encoding_plan:   # 颜色/线型/形状承载业务含义时必填；色板与 ≤5 色约束见 references/legend-mechanism.md
   colors: [{ id, palette: red|blue|green|orange|purple, meaning, targets: [id] }]
-  lines:  [{ id, style: solid|dashed|dotted, meaning, targets: [id] }]
+  # 自定义架构记号必须声明 stroke_axis（全图统一或一个有据的分类维度；含边框与关系；见 legend-mechanism）。
+  lines:  [{ id, style: solid|dashed, meaning, targets: [id] }]  # 标准记号按其规范
   shapes: [{ id, shape, meaning, targets: [id] }]
 legend_plan:     # 有 encoding_plan 时 required=true；每个 encoding id 恰好一个 entries 项
   required: true | false
@@ -85,13 +94,44 @@ uncertain?:[...], style?:{...}
 ## 构建纪律
 
 1. **带出处摘要先行**：富上下文（文档/代码/目标图）先产出摘要（组件、关系、分区、核心流程，逐条标出处），LDM 只从摘要 + 用户意图构建
-2. **不臆造**：摘要没有的元素/关系不得进入 LDM；目标图看不清的结构标 `uncertain` 并在委派时声明
+2. **不臆造**：摘要没有的元素/关系不得进入 LDM；目标图看不清的结构标 `uncertain` 并在委派时声明。架构图先冻结图内 `label`（实体名称／动作），再按稳定 ID 将原文、角色、实现、版本及型号映射到配套说明；校验标签与说明合起来保留原意。复杂目录树归独立文件视图，不进架构图。例见 [交付契约 D3](./delivery-contract.md)。
 3. **语义保真与布局权限分离**：`fidelity_intent=reproduction` 不因版面优化改变；独立 `layout_policy` 的授权、缺省与验收以本文件「布局授权」为准
 4. **产物意图显式**：用户没说的 artifact_intent 按 tie-break 默认并在回报中声明假设
 5. **强弱计划必做**：含多层结构的图（zones 非空或元素 >15）必须填 `weight_plan`——委派前把每个 zone/子容器/叶元素/边族分配到 T1–T4；**前门只决定「什么该更显眼」，引擎技能决定「怎么画粗」**（各引擎「强弱实现」小节）
 6. **层级先于布局**：先确定 zones 的包含/并列与上下游层级，再规划几何；构图纪律（层级 → 框架填满 → 网格 → 颜色 → 虚实/图标）见下文 § 构图与样式五则；全图单一线宽/单一边框粗细判不合格
 7. **复杂图先布局后连线**：复杂架构图先填 `layout_blueprint`（区域槽位、阅读顺序、区域网格、走线），再生成 anchor/via；复刻默认遵循原图，新图同样先整体布局后连线，契约见 [layout-blueprint.md](./layout-blueprint.md)
 8. **视觉编码与图例同源**：颜色/线型/形状的业务含义写入 `encoding_plan`，`legend_plan` 逐项覆盖；最多 5 个基础 RGB 语义色，跨引擎图例按 [legend-mechanism.md](./legend-mechanism.md) 兑现，不在 HTML 正文补解释
+
+## 责任矩阵预设（ownership —— 人↔事双向查找）
+
+**适用判据**：信息本质是「谁负责什么」且要求双向索引——通过事找到人、通过人找到其全部事
+（团队分工、RACI、接口人台账、值班表）。这类信息**不是架构拓扑**：没有依赖/调用/数据流关系，
+用卡片堆叠+框内标注人名会丢失列向索引（2026-12-09 分工图反馈实证）。命中即 `diagram_class: ownership`，
+路由见 [routing-matrix.md](./routing-matrix.md) §2 责任分工行。
+
+**结构契约**（`ownership_matrix`，schema 见上）：
+
+1. **行=事、列=人**：每个 task 一行（按 band 分带，band 即 zones），每个 person 一列；
+   一格 = 一个 (task, person) 职责断言，格内放角色标记（如 主责/参与/挂名/支撑），
+   角色语义由 `encoding_plan.colors` 声明并进图例——一格一角色，多角色拆格注记不叠色。
+2. **双向查找由结构承载，不由连线承载**：`relations` 必须为空（零边）；
+   顺行读=事找人，顺列读=人找事。禁止用二分图连线替代（>20 格即不可读）。
+3. **未声明的格=无职责**：留白是语义，不是遗漏；marks 覆盖必须与素材逐条对账，不臆造职责。
+   每行至少一个标记；整行无主责角色的例外行（跨团队挂名等）用 `unowned` 显式声明理由，不静默留空。
+   主责角色 = `encoding_plan.colors` 中 `kind: owner` 的条目（缺省 id=owner）。
+4. **格 ID 规约**：`m-{task}-{person}`；行标签 cell ID = task id、列头 cell ID = person id、
+   行带 cell ID = band id——三者都进 `shared-semantics.json` 供回读。空白格**不单独造 cell**：
+   格线由标记格/行标签格的边框与行带底色承载（网格纸观感），避免计划外元件污染回读。
+5. **几何**：固定网格，行高一致、列宽一致；行带用 swimlane 或首列合并标签；
+   `weight_plan`：T1=表头与行带边界，T2=格线，T4=注记。色相只编码角色（≤5），不编码人。
+   表头/行带/格线用黑白灰结构色；标记格用白底+角色色文字与边框（保持全图填充色 ≤5 的样式底线）。
+   **样式偏离声明（随交付记录）**：矩阵格线天然相邻（间隙 0），P1 最小间隙对本图类不适用；
+   T1 行带边框按 weight_plan 可 >2pt（P2 记 warn）。二者须在验收回报中显式声明，不静默豁免。
+6. **样式默认**：表头深底白字；格线浅灰细线（结构线，不承载语义）；角色标记用色块/圆点+文字；
+   人名列头含花名与真名。人数 >8 或事项 >30 时改交互形态（echarts hover/click 双向高亮），
+   静态矩阵不再可读——此为预设的规模上限判据。
+7. **验收增项**：除四轴外，`check-ownership.py` 校验 marks↔格标记一一对应、
+   每行至少一个标记、角色全部有图例、relations 为空；视觉验收须逐行顺读+逐列顺读各一遍。
 
 ## 交互语义与验收（interactivity_intent —— 可交互图表的前门规约）
 
@@ -176,7 +216,52 @@ relations:
 | 2 | **最外层框架填满画布**：顶层分区盒铺满整张图（边缘对齐画布、分区之间无大块空白），分区边界对齐成整齐的行/列 | `canvas`、顶层 `zones[].box`、`layout_policy` | 顶层 zone 盒并集覆盖 ≥ 画布的 95%（留边距）；相邻顶层 zone 的边共线 |
 | 3 | **内部元素上网格**：同一分区内元素按同一列宽/行高与等距间隙排布，大小相近（只有语义权重或标签长度需要时才允许差异），对齐方式一致 | `zones[].layout: grid/columns/stack`、`elements[].box`、`auto_layout_intent` | 同一分区内元素宽高极差 ≤ 20%（最长标签除外）；中心线或边缘落在同一网格线 |
 | 4 | **颜色是一个信息维度**：每种颜色只代表一种含义（语义类别或路径），全图语义颜色 **≤ 5**，从基础 RGB 色板 red/blue/green/orange/purple 取值；超过即拆图或合并类别，不得用相近色制造新维度 | `encoding_plan.colors`、`legend_plan.entries` | 语义色可数且 ≤ 5；每个语义色在图例中有且只有一个含义；无含义来源时不臆造 |
-| 5 | **虚实与图标只做大类区分**：虚线/实线与图标风格各自只能表达一个粗粒度类别（如「逻辑边界 vs 部署边界」「外部 vs 自建」），不得用来表达精确含义（数值、顺序、版本），也不得一个通道承载两种类别 | `weight_plan.tiers`（虚实实现）、`elements[].kind`（图标实现） | 每种线型/图标族在图例中只对应一个类别标签；同一图内不出现「虚线既表示可选又表示外部」 |
+| 5 | **虚实与图标只做大类区分**：虚线/实线与图标风格各自只能表达一个粗粒度类别（如「逻辑边界 vs 部署边界」「外部 vs 自建」），不得用来表达精确含义（数值、顺序、版本），也不得一个通道承载两种类别 | `encoding_plan.stroke_axis` / `lines`（自定义架构图框与边共用）、`elements[].kind`（图标实现） | 每种线型/图标族在图例中只对应一个类别标签；同一图内不出现「虚线既表示可选又表示外部」 |
+| 6 | **语义定位置，几何只是兑现**：结构关系先决定"谁挨着谁、谁在里谁在外"，再算坐标。三条结构性指导见下节 § 结构布局指导 | `relations[].kind`、`zones[].parent`、`elements[].layer(interface/impl)` | 每条 relation 能回答"为什么这两个元素相邻"；对外接口元素位于容器边界层，内部实现元素在其内侧 |
+
+## 结构布局指导（语义阶段必须产出，不只"画什么"还要"怎么摆"）
+
+阶段 1 除了元素/关系清单，**必须给出结构性布局意图**。这三条是判据，不是建议：
+
+### S1 交互邻近（coupling proximity）
+
+**交互频繁的组件要靠近。** 若 A 与 B 之间有多条 relation（调用、数据流、授权），
+它们应在同一容器内或相邻槽位；不要一个放最左一个放最右再拉长线。
+
+- 判据：同一对元素的 relation 数 ≥2 时，二者距离应小于"该容器内平均元素间距"。
+- 落地字段：`relations[].kind` 计数 → `zones[].layout` 的槽位安排。
+
+### S2 接口外置、实现内收（interface out, implementation in）
+
+**对外接口放在容器边界层，内部实现收在内部。** 外部系统需要触碰的入口
+（API 网关、Service API、CNI 插件入口、Device Plugin 接口）排在容器外沿；
+只为内部服务的实现（内部代理、辅助组件、私有实现）排在靠里的位置。
+
+- 判据：`elements[].layer = interface | impl` 必填；同一容器内 interface 元素的
+  边界坐标应比 impl 更靠外（按容器主轴判断）。
+- 效果：外部调用线只扫过容器外沿，不深入内部，交叉数量显著下降。
+- 与本条配套：见 [layout-blueprint](./layout-blueprint.md) § 表达优先级（嵌套 > 相邻 > 连线）。
+
+### S3 减少交叉（crossing minimization）
+
+**交叉是布局问题，不是走线问题。** 先按 S1/S2 排位，再画线；
+若仍大量交叉，说明结构意图没落实，不要靠调线掩盖。
+
+- 判据：`check-edge-overlap.py` 的 `crossings` 计数应在结构重排后明显下降；
+  同区内部交叉数 > 该区元素数 × 0.5 时，判定布局需重排而非调线。
+
+### 三条指导的产出形态
+
+在 SDS 里显式写出（示例）：
+
+```yaml
+layout_guidance:
+  coupling_pairs:                       # S1
+    - { a: terway, b: cni-service, relations: 3, place: adjacent }
+  interface_elements: [unified-webhook, cni-service]   # S2 外沿
+  impl_elements: [terway-ctrlplane, terway-热插]        # S2 内收
+  expected_max_crossings: 40            # S3 期望值，验收时对照实测
+```
 
 第 2/3 则在 `layout_policy=optimize` 下作为约束交给引擎、冻结后回读验收；第 4/5 则的绝对色值与线型由各引擎「强弱实现 / 样式实现」小节落实，前门只声明语义。
 

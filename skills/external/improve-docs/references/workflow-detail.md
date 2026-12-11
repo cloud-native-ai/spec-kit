@@ -1,6 +1,6 @@
 # Workflow detail — improve-docs
 
-Per-step detail behind `SKILL.md` workflow steps 2, 4 and 6: the remaining admissible evidence sources, the trace-record reading discipline, the in-run update route, and the report reading. Diagram semantics — the verdict vocabulary, reason table and per-face step sequence — stay owned by [`create-docs/references/diagram-obligation.md`](../../create-docs/references/diagram-obligation.md), and the capability's routing criteria and delivery contract by `skills/external/draw-diagram`.
+Per-step detail behind `SKILL.md` workflow steps 2, 4 and 6: the remaining admissible evidence sources, the trace-record reading discipline, the in-run update route, and the report reading. Diagram semantics — the verdict vocabulary, reason table and per-face step sequence — stay owned by [`create-docs/references/diagram-obligation.md`](../../create-docs/references/diagram-obligation.md), and the capability's routing criteria and delivery contract by `../draw-diagram`.
 
 ## Evidence sources
 
@@ -16,7 +16,7 @@ It is evidence of a fact, not a to-do list: a document with an entry is not ther
 
 The update route for a Diagram-sync hit in `SKILL.md` step 4:
 
-**On a Diagram-sync hit** the diagram travels with the edit, under the flow obligations the producing flow already carries: the entry the evidence step read names the source to change and the engine layer to keep, so an existing diagram is updated through its recorded engine and is never re-routed; a document that owns no diagram yet goes through the `draw-diagram` capability by path (`skills/external/draw-diagram`) rather than through anything improvised here.
+**On a Diagram-sync hit** the diagram travels with the edit, under the flow obligations the producing flow already carries: the entry the evidence step read names the source to change and the engine layer to keep, so an existing diagram is updated through its recorded engine and is never re-routed; a document that owns no diagram yet goes through the `draw-diagram` capability by path (`../draw-diagram`) rather than through anything improvised here.
 
 ## Report reading
 

@@ -56,6 +56,17 @@ class FrontDoorInvariants(unittest.TestCase):
         self.assertIn("不含元素 box", semantic)
         self.assertIn("不得把 `reproduction` 偷换成 `fresh`", semantic)
 
+    def test_ownership_matrix_preset_is_wired(self):
+        semantic = _read(SEMANTIC)
+        routing = _read(ROUTING)
+        gate = _read(QUALITY)
+        self.assertIn("## 责任矩阵预设", semantic)
+        self.assertIn("ownership_matrix", semantic)
+        self.assertIn("| ownership | freeform", semantic)
+        self.assertIn("人↔事归属", routing)
+        self.assertIn("check-ownership.py", gate)
+        self.assertTrue((SCRIPTS / "check-ownership.py").is_file())
+
 
 class ExecutableLayerInvariants(unittest.TestCase):
     def test_quality_gate_owner_is_wired(self):

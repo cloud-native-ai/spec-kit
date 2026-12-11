@@ -6,7 +6,7 @@
 
 ## Preflight — 前置检查（引用 run-agent 公用承载；U0 与 U1 之间）
 
-> 五族前置检查表与失败处置链已上收至 `skills/internal/run-agent/references/dispatch-preflight.md`（2026-10-16 上收，本表唯一权威落点在彼处）——检查先于 U1 派发；结论（逐项 ok / fail / uncertain）以**每项 ≤3 行摘要**写入该线状态脊的前置检查段。⑤ fail（`.specify/` 缺失/退化）handoff sdd-project-setup（缺失=install、退化=refresh）的软协同语义随表迁移；①②③ fail 停线上送、④ uncertain 列待补清单的处置链同见该文件。
+> 五族前置检查表与失败处置链已上收至 `../../internal/run-agent/references/dispatch-preflight.md`（2026-10-16 上收，本表唯一权威落点在彼处）——检查先于 U1 派发；结论（逐项 ok / fail / uncertain）以**每项 ≤3 行摘要**写入该线状态脊的前置检查段。⑤ fail（`.specify/` 缺失/退化）handoff sdd-project-setup（缺失=install、退化=refresh）的软协同语义随表迁移；①②③ fail 停线上送、④ uncertain 列待补清单的处置链同见该文件。
 
 ## 派发前能力探测与通道记录（U0.5 之后、U1 之前；按指针）
 
@@ -34,12 +34,12 @@
 - **SUBPROCESS 承载（异构 agent）**：当并发单元由与 `qodercli` 不同族的 agent CLI 执行时，由**该 agent 自身 CLI 的独立子进程**承载，并与 FORK 承载满足同一判据：独立进程、逐单元派发/返回区间（最大重叠数即 effective）、完成以哨兵或退出记录判定；MUST NOT 因族差异回落到宿主内建扇出。
 - **in-process 路径不是承载**：同一进程内的 subagent 共享一个进程与一个 CPU 核，扇出只会把单核跑满；该路径 MUST NOT 被计为满足「并行派发」条件，也 MUST NOT 在派发记录中被写成并发机制。无进程承载能力时，登记串行并给出具名理由码（`host-no-parallel`，证据为该次运行的能力探针读数），MUST NOT 声称并行。
 
-**analyze 波（FR-034）**：`analyze` 阶段按 `shared/declarations/facts/decomposition-coverage.yaml` 的 `analyze: on` 默认 **N 个并发 SDD Analysis Worker**（`agents/sdd-analysis-worker.agent.md`），N 取自阶段团队配置 / 状态脊 `agent_concurrency_requested`（本文件不固化数字）；串行 analyze（N=1）只在 `shared/declarations/facts/serial-reason.yaml` 的封闭词表给出具名理由码时成立。三件事与并发同时成立，缺任一项判红：
+**analyze 波（FR-034）**：`analyze` 阶段按 `.specify/shared/declarations/facts/decomposition-coverage.yaml` 的 `analyze: on` 默认 **N 个并发 SDD Analysis Worker**（`agents/sdd-analysis-worker.agent.md`），N 取自阶段团队配置 / 状态脊 `agent_concurrency_requested`（本文件不固化数字）；串行 analyze（N=1）只在 `.specify/shared/declarations/facts/serial-reason.yaml` 的封闭词表给出具名理由码时成立。三件事与并发同时成立，缺任一项判红：
 
 - **(a) 读域互斥（文件级）**：每个 Worker 的读域在派发前逐条声明为**文件级**路径集；同一路径出现在两个并发 Worker 的读域里（读域相交），即**派发前判红**，不得靠运行时避让。
 - **(b) 确定性归并**：N 份 findings 由一条确定性规则归并为单一报告——先按声明的读域次序分节，节内按 finding id 的字典序；跨 Worker 的重复 id 按「先声明先得」破平，并保留一条指向被抑制副本的指针；MUST NOT 依赖返回时刻。
 - **(c) 记录面**：记录 `requested` / `effective` / `effective_reason` 三元组（`effective` 取逐 Worker 派发/返回区间的最大重叠数，缺失区间记 `not_evaluated`），并记录每个 Worker 的 `executor_id` 与其 verdict 的 `verifier_id`。
-- **(d) 增量复检的派发义务**：第 N+1 轮按 `skills/internal/analyze-artifacts/SKILL.md` § Rounds 的 Incremental re-check protocol 派发——载荷 MUST 携带 touched-loci 集与 reused-domain 哈希清单，未触碰域的复用 MUST 落盘具名；验证者仍逐条 fresh-context，复用只作用于检测域；确定性门全量复跑兜底；该 owner 拥有回退到全量重检的全部判据。
+- **(d) 增量复检的派发义务**：第 N+1 轮按 `../../internal/analyze-artifacts/SKILL.md` § Rounds 的 Incremental re-check protocol 派发——载荷 MUST 携带 touched-loci 集与 reused-domain 哈希清单，未触碰域的复用 MUST 落盘具名；验证者仍逐条 fresh-context，复用只作用于检测域；确定性门全量复跑兜底；该 owner 拥有回退到全量重检的全部判据。
 - **(e) 域与输出预算**：域按预期发现量在派发前预切（上限归 analyze-artifacts § Domain and output budget 所有），输出预算随派发载荷下传；worker 返回 output-limit / 截断 findings / 读域不匹配即未完成单元，按文件重切重派，MUST NOT 整域重试或以部分 findings 合成。
 
 **派发与等待**：
@@ -52,19 +52,19 @@
 
 ## 阶段子代理预算与分段（Stage Subagent Budget & Bounded Dispatch）
 
-- **测试入口（FR-036）**：任何测试执行 MUST 经 `scripts/bash/run-tests.sh`（缺省 xdist 形态；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。
+- **测试入口（FR-036）**：任何测试执行 MUST 经 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。
 - **默认预算**：阶段执行子代理的 `run-turn-budget` 统一为 **500**（owner：阶段执行角色族 `agents/sdd-<stage>-<role>.agent.md`；2026-10-22 由 40 上调至 120，2026-11-05 在 1M-context 运行档下由 120 上调至 400，2026-11-06 统一为 500）。预算变更属 source change，必须同步 agent 模板、`.specify/agents/templates/` 镜像与各工具 render。
-- **有界分段**：大阶段（implement >40 任务，或契约 >80 条）MUST 拆成 **~10 任务/包（每包 ≤16）**，并发上限取运行期槽位上限（读 `shared/declarations/facts/concurrency-slot-and-reserve.yaml` 的 `slot_cap_default` 并与天花板取 min；本文件不写数字）；多个写包时声明 `write_isolation=worktree`，写 agent 各占 child line + 独立 worktree，集成交给既有 integration queue 串行合入；每包在状态脊写 `part_scope` 与 checkpoint，子代理回传 `PARTn-DONE` 或 `ANOMALY`；每包独立校验通过后才计入 U4。禁止把整个大阶段压在一次派发里。
-- **TDD 重段切包（119）**（TDD 顺序 owner：`.specify/constitution.md` § IV 与 `skills/internal/implement-feature/SKILL.md` Step 6；本规则不复述、不重排该顺序）：TDD 重的阶段 MUST 把每个包的边界放在「测试写作」与「实现 + 转绿」之间，两段各成一次派发；每段的 `run-turn-budget` MUST 按该段任务行 × 实测回合数定尺，替代再次上调阶段级常数。非 TDD 阶段或无测试写作任务的包为 no-op，不强制拆分。
+- **有界分段**：大阶段（implement >40 任务，或契约 >80 条）MUST 拆成 **~10 任务/包（每包 ≤16）**，并发上限取运行期槽位上限（读 `.specify/shared/declarations/facts/concurrency-slot-and-reserve.yaml` 的 `slot_cap_default` 并与天花板取 min；本文件不写数字）；多个写包时声明 `write_isolation=worktree`，写 agent 各占 child line + 独立 worktree，集成交给既有 integration queue 串行合入；每包在状态脊写 `part_scope` 与 checkpoint，子代理回传 `PARTn-DONE` 或 `ANOMALY`；每包独立校验通过后才计入 U4。禁止把整个大阶段压在一次派发里。
+- **TDD 重段切包（119）**（TDD 顺序 owner：`.specify/constitution.md` § IV 与 `../../internal/implement-feature/SKILL.md` Step 6；本规则不复述、不重排该顺序）：TDD 重的阶段 MUST 把每个包的边界放在「测试写作」与「实现 + 转绿」之间，两段各成一次派发；每段的 `run-turn-budget` MUST 按该段任务行 × 实测回合数定尺，替代再次上调阶段级常数。非 TDD 阶段或无测试写作任务的包为 no-op，不强制拆分。
 - **输出纪律**：子派发 brief MUST 要求执行者用工具**分段写文件**（每次 Write/Edit 一部分），禁止在一个回复里输出整段实现或整份测试；每段回传改动清单、测试计数、提交哈希。这样同时规避 output-token 上限。
 - **状态字段**：状态脊记录 `turn_budget`、`sub_dispatch`、`part_scope`、`checkpoint`；预算耗尽/输出上限属 U5 预算触顶，按卡死处置上报，不得伪完成。
-- **决策块（决策 backed 派发，owner 按指针）**：阶段派发实施一个已记录决策时，载荷 MUST 携带 `decision_block`（任务权威内容，不是第八个角色字段）；块的五个字段、确认与实施回执义务归 `shared/definitions/decision-definitions.md` § 传递与实施——按指针抵达，本文件不复述。
+- **决策块（决策 backed 派发，owner 按指针）**：阶段派发实施一个已记录决策时，载荷 MUST 携带 `decision_block`（任务权威内容，不是第八个角色字段）；块的五个字段、确认与实施回执义务归 `.specify/shared/definitions/decision-definitions.md` § 传递与实施——按指针抵达，本文件不复述。
 
 ## Recipe 1 — 阶段提示词文件（Stage Prompt File）
 
 每阶段把完整指令经 heredoc 写为远端文件（不内联进命令行）。落盘命令形态见 `.specify/shared/workflow/external-dispatch-recipes.md` § Recipe 2——本配方坍缩为引用。
 
-两条本技能纪律保留：提示词三段骨架（背景与权威文档 / 执行要求 / 完成尾标与回传契约）见 `stage-prompts.md`——骨架内容是本技能的编排本体；反嵌套红线义务真源在 run-agent 派发治理（`skills/internal/run-agent/SKILL.md`），派发前自检涵盖本配方。
+两条本技能纪律保留：提示词三段骨架（背景与权威文档 / 执行要求 / 完成尾标与回传契约）见 `stage-prompts.md`——骨架内容是本技能的编排本体；反嵌套红线义务真源在 run-agent 派发治理（`../../internal/run-agent/SKILL.md`），派发前自检涵盖本配方。
 
 ## Recipe 2 — Runner 脚本与派生（Runner & Derivation）——**正证据四件套差异面**
 
@@ -341,12 +341,12 @@ python3 <skill-dir>/scripts/line-registry.py --action ownership-check \
    ```bash
    python3 <skill-dir>/scripts/integrate-lines.py \
      --repo <repo> --trunk <trunk> --registry <registry> --archive <archive-dir> \
-     [--gate-cmd "<完整质量门命令>"] [--mirror-cmd "python3 scripts/python/sync-mirrors.py --write ..."] \
+     [--gate-cmd "<完整质量门命令>"] [--mirror-cmd "python3 .specify/scripts/python/sync-mirrors.py --write ..."] \
      [--lines <line>[,<line>...]]
    ```
 
    执行器按顺序执行：`git -C <worktree> rebase <trunk>` → 质量门 → `git -C <repo> merge --ff-only <rebased-sha>` → `integration-record --result merged --commit` → `archive-runtime`（移除 worktree 之前，冲突保留双方） → `git worktree remove <worktree>`（仅 merged，**无 `--force`**）。仓库必须已检出 trunk；执行器**不切换分支**，不满足时显式失败。
-   质量门**缺省即 closure 判定**：执行器从该线 `branch` 的前三位特性号 + 该线 worktree 内 `.specify/features.md` 对应行的 `Spec Path` 解析出 spec 目录，在该线**闭合**处运行 `scripts/python/closure-acceptance-check.py`（判定时点是特性线闭合，不是每个切片合并；切片合并由 review 门判定）；`block` 先在 `completed` 态记录 `integration-record --result failed --reason closure-blocked`，随后把该线标 `blocked`——线不是也不得再是 `completed`。`--gate-cmd` 仍可覆盖命令，被覆盖的门失败记其原有 `quality-gate` 原因。输入错误（分支无三位特性号 / 注册表无该行 / `Spec Path` 空 `-` / 解析目录不存在）记 `closure-input-error`、线状态不变并拒绝合并。封闭原因集、退出码与 `final_path` 形态的真源：`shared/workflow/acceptance-hardening.md` § Closure Verdict（按路径 + 章节锚引用，本文件不复述）。
+   质量门**缺省即 closure 判定**：执行器从该线 `branch` 的前三位特性号 + 该线 worktree 内 `.specify/features.md` 对应行的 `Spec Path` 解析出 spec 目录，在该线**闭合**处运行 `.specify/scripts/python/closure-acceptance-check.py`（判定时点是特性线闭合，不是每个切片合并；切片合并由 review 门判定）；`block` 先在 `completed` 态记录 `integration-record --result failed --reason closure-blocked`，随后把该线标 `blocked`——线不是也不得再是 `completed`。`--gate-cmd` 仍可覆盖命令，被覆盖的门失败记其原有 `quality-gate` 原因。输入错误（分支无三位特性号 / 注册表无该行 / `Spec Path` 空 `-` / 解析目录不存在）记 `closure-input-error`、线状态不变并拒绝合并。封闭原因集、退出码与 `final_path` 形态的真源：`.specify/shared/workflow/acceptance-hardening.md` § Closure Verdict（按路径 + 章节锚引用，本文件不复述）。
 3. 任一步失败：`integration-record --result failed --reason …`，**保留 worktree 与证据**，继续下一条；该 line 的 U6 不自动执行。
 4. **每批一次**：全部条目处置后执行器调用一次 `--mirror-cmd`（`sync-mirrors.py` 与命令副本再生成）；镜像/命令副本不在逐线序列中，**不得每 line 执行**。
 5. 不 force push、不绕过确认门；push 仍是显式授权动作。MUST NOT force push。
@@ -409,7 +409,7 @@ fi
 
 ## Recipe 8 — Split 收尾派发（Split Closure via /speckit.seal）
 
-**何时**：U6 收尾前判定为 split 线——判定输入 = 该 spec 的合并清单（`merge.status=merged` 且 `slices[]` 非空）或父 spec 下已存在的分片目录。**派发什么**：恰好一次有界执行（技能 `seal-artifact`），提示词 = 「读取并遵循 `skills/internal/seal-artifact/SKILL.md`，对 `<spec-dir>` 运行 `/speckit.seal` 的完整动作序列（merge-plan → merge-apply（如未合并）→ archive-plan → archive-apply → seal），stdout 逐字回报引擎输出」。承载与阶段派发同规（fork / subprocess；in-process BANNED），哨兵 `SEAL-DONE`。
+**何时**：U6 收尾前判定为 split 线——判定输入 = 该 spec 的合并清单（`merge.status=merged` 且 `slices[]` 非空）或父 spec 下已存在的分片目录。**派发什么**：恰好一次有界执行（技能 `seal-artifact`），提示词 = 「读取并遵循 `../../internal/seal-artifact/SKILL.md`，对 `<spec-dir>` 运行 `/speckit.seal` 的完整动作序列（merge-plan → merge-apply（如未合并）→ archive-plan → archive-apply → seal），stdout 逐字回报引擎输出」。承载与阶段派发同规（fork / subprocess；in-process BANNED），哨兵 `SEAL-DONE`。
 
 **U4 判据**（全齐才收尾）：① `seal.md` 回执存在于父 spec 目录；② `archive-manifest.json` 与引用台账齐备（split 线归档已执行或具名 `already-archived`）；③ 终态裁决**逐字**回报且未被改写——`Sealed` 或逐条具名阻断均合法，驱动 MUST NOT 改写、降级或重判；④ 引擎退出码与其输出一致。**失败处理**：拒绝/错误 → 按引擎输出逐条上送（U5 四要素），MUST NOT 手工改状态面、MUST NOT 绕过引擎改写状态面、MUST NOT 以 review 结论代替 seal 裁决；重复执行须在 evidence 中注明幂等读数。
 

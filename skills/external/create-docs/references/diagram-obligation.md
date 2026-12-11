@@ -20,7 +20,7 @@ why; it adds no rule of its own.
 The **five** verdicts below (`satisfied` / `missing` / `stale` / `recorded-exemption` / `not-evaluated`) are the
 checker's vocabulary. They are a different set from the **six** statuses the framework's verification log uses for
 a success criterion (`pass` / `partial` / `fail` / `blocked` / `deferred` / `unknown`), owned by the framework's
-`shared/workflow/acceptance-hardening.md` § Verification Vocabulary: five document verdicts here, six criterion
+`.specify/shared/workflow/acceptance-hardening.md` § Verification Vocabulary: five document verdicts here, six criterion
 statuses there, and the two are not interchangeable.
 
 ---

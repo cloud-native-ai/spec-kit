@@ -4,10 +4,11 @@ description: Single execution core for feedback-store operations — read the ac
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/manage-feedback/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # manage-feedback
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -21,7 +22,7 @@ explicitly-requested § Probe Injection capability. The owning command is
 its own wrap-up Feedback / Documentation / Handoffs steps) and delegates everything
 below to this skill.
 
-Canonical extraction source: `templates/commands/feedback.md` § Routing flow
+Canonical extraction source: `.specify/templates/commands/feedback.md` § Routing flow
 (steps 1–10), § Path A (A1–A6 + behavior rules), § Path B (steps 1–6),
 § Probe Injection, and § Behavior Rules. The routing judgment lives in this SKILL.md;
 the two execution paths and the probe capability live in `references/`. The engine
@@ -173,8 +174,8 @@ prompt MUST NOT recommend it.
   follow-up carrier** from the closed set of three (todo Park mode as the named
   default, a new requirements specification, or one subject loop of the
   improvement command — boundaries owned by
-  `shared/guidelines/todo-in-context.md`, `templates/commands/requirements.md`,
-  and `shared/workflow/self-improvement-workflow.md`, cited never restated):
+  `.specify/shared/guidelines/todo-in-context.md`, `.specify/templates/commands/requirements.md`,
+  and `.specify/shared/workflow/self-improvement-workflow.md`, cited never restated):
   one row per entry in `.specify/feedback/backlog.md`, listed in the
   digest report; an undecidable entry is reported `undecided` and kept for the
   next digest, never silently dropped. The digest report carries this run's hat
@@ -234,7 +235,7 @@ prompt MUST NOT recommend it.
   engine's verdict wins (exit 2 is a verdict).
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/manage-feedback/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../manage-feedback/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

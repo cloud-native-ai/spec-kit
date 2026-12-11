@@ -83,7 +83,7 @@ A simple table is enough:
 | `auth.md` (rate-limit + tokens) | `references/<domain>-openapi.md` §Auth | new |
 | `skill-api.md` (resource endpoints) | `references/<domain>-skill-api.md` | new |
 | `overview.html` intro | folded into new doc headers | new |
-| `scripts/foo.py` | `scripts/foo.py` (as-is) | moved |
+| `.specify/scripts/foo.py` | `.specify/scripts/foo.py` (as-is) | moved |
 
 This table is also the input to the Phase-5 coverage check: if the probe flags a token, trace
 it back to its source block and confirm the destination actually received it.
