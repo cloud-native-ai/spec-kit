@@ -7,9 +7,11 @@ scope: "local"
 probe: "skill-code-review-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-12-09T15:41:51Z"
 summary: "code segment：receipt changed 110 / judged 19 / skipped 91 / gap 0；0 blocking / 0 important / 2 suggestion / 1 praise；gate=allow；段裁决 not-evaluated（跳过不计覆盖信用）；capture skipped hat=framework；代码缺陷未投递为反馈（按边界"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

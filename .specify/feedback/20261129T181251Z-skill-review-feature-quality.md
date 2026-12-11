@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "114-driver-stability-hardening"
 feature_id: "114"
+disposition: "processed"
 partial: false
 created: "2026-11-29T18:12:51Z"
 summary: "Artifact segment 12/12 expected set, 2 P0 / 2 P1 / 4 P2; implementation segment blocked (T009 closed without its hunk; the status flip exceeds its evidence)."
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

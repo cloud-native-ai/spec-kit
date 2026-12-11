@@ -8,9 +8,11 @@ probe: "skill-create-tasks-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:11:36Z"
 summary: "Tasks stage (unattended, self-adjudicated) for Feature 117: tasks.md landed with 33 dependency-ordered rows (Setup 3 / Foundational 6 / US1 4 / US2 5 / US3 4 / Polish 11), Tests Mode ON (Principle IV "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

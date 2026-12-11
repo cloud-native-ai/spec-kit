@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
+disposition: "processed"
 partial: false
 created: "2026-12-01T12:34:01Z"
 summary: "Analyze repair round 2 complete for feature 116 at artifact commit 1b7420870 (base 4172d867c). Closed the gate blockers per the round-2 report: C-01 (plan Constitution Check row IV set to the template"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

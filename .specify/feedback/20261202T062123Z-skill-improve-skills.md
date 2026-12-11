@@ -7,9 +7,11 @@ scope: "local"
 probe: "skill-improve-skills-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-12-02T06:21:23Z"
 summary: "Added the 下推优化 push-down pass to the improve-skills workflow: a new L2 procedure owner (references/pushdown-optimization.md), a compact step-5 pass bullet that absorbs the two overlapping contract-kee"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

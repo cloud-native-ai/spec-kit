@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:28:01Z"
 summary: "analyze round 3 full-domain re-run over 115-closure-hard-gate: gate FAIL — 4 open HIGH (I-01 carried, I-10 carried, I-17 new, I-18 new), 23 MEDIUM, 9 LOW; validation wave sent 11, confirmed 4, downgra"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

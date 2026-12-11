@@ -7,9 +7,11 @@ scope: "local"
 probe: "skill-improve-skills-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-11-27T16:07:45Z"
 summary: "改进 draw-diagram：用户五条绘图心得落为前门 owner（semantic-model 构图与样式五则 + 构建纪律 6 + 质量门 7），镜像同步、契约测试 64 绿、形状门既有超预算记例外（7415→7530）。观察：证据栈 collect 可用，但 39 条里构图相关仅 1 条且 Unobserved，证据不足以独立支撑缺陷，用户要求是唯一驱动；框架仓 git hook 反复打印"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

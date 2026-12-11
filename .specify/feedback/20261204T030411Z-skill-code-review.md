@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:04:11Z"
 summary: "code segment over 2fff18337..e2a40e737: 84 changed / 84 judged / 0 skipped / 0 gap; 1 blocking (verification.md:20 outside the canonical schema) + 1 important (framework-map rows presence-only vs C-40"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

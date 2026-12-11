@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T04:13:38Z"
 summary: "Analyze Round 2 (full re-check) for 120-pinning-methodology — strictly read-only on artifacts. Repair1 touched all declared domains (requirements + all plan-owned artifacts + tasks + registry), so the"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -1,0 +1,66 @@
+{
+  "aggregation_envelope": {
+    "schema_version": 1,
+    "kind": "speckit.exec-quant-aggregated",
+    "source_project": "xuanji-extension",
+    "source_commit": "3dda509dc5ac3518efef206fa598d118b7efd391",
+    "identity_status": "identified",
+    "identity_key": "8cf7ddad3c03a83e2e230acf2bdaf7d48dc07a1a3f37e4086e3f2a8cb30996ba",
+    "content_hash": "cc2c2aabd4624503c298730a888c833aa356fef34949dd791e216949d8b9e2b8",
+    "package_file": "feedback-xuanji-extension-20261208T211940.zip",
+    "ingested_at": "2026-12-11T01:53:17Z"
+  },
+  "record": {
+    "kind": "speckit.exec-quant",
+    "schema_version": 2,
+    "unit_id": "skill:review-feature-quality",
+    "unit_type": "skill",
+    "run_id": "r20261127T124800Z-xj10review",
+    "run_id_resolution": "explicit",
+    "collected_at": "2026-11-27T12:41:52Z",
+    "agent": {
+      "name": "not_evaluated",
+      "version": "not_evaluated",
+      "binary": "not_evaluated",
+      "argv": "not_evaluated",
+      "cwd": "not_evaluated",
+      "resolution": "unresolved"
+    },
+    "config": {
+      "config_id": "not_evaluated",
+      "source_chain": "not_evaluated",
+      "method_requested": "not_evaluated",
+      "method_resolved": "not_evaluated",
+      "mode": "not_evaluated",
+      "cli": "not_evaluated",
+      "model": "not_evaluated",
+      "reasoning_effort": "not_evaluated",
+      "context_window": "not_evaluated",
+      "extra_flags": "not_evaluated",
+      "snapshot": "not_evaluated"
+    },
+    "llm": {
+      "model": "not_evaluated",
+      "context_window": "not_evaluated",
+      "reasoning_effort": "not_evaluated",
+      "config_source": "not_evaluated",
+      "endpoint_candidates": "not_evaluated",
+      "connection_evidence": "not_evaluated"
+    },
+    "quality": {
+      "elapsed_ms": {
+        "value": 617000,
+        "provenance": "carried"
+      },
+      "tokens": "not_evaluated",
+      "errors": "not_evaluated",
+      "satisfaction": "not_evaluated",
+      "exit_code": "not_evaluated"
+    },
+    "qualification": {
+      "value": "qualified",
+      "provenance": "carried"
+    },
+    "truncated": []
+  }
+}

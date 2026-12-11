@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "118-implement-branch-traceability"
 feature_id: "118"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:09:51Z"
 summary: "四段评审 + 验收现实检查按固定顺序完成。过程段：review.md 全过程报告（1 P1 / 4 P2，均带引文证据）；产物段：期望集 11/11、两处 P2（verification.md:84 未定义的「五项允许集」聚合；tasks.md:5 冻结的 status 字面量）；实现段：base 3ebc4701f..head d83829e5c，smoke 复跑 exit 0（declared"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

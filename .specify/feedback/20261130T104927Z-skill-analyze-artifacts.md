@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:49:27Z"
 summary: "Analyze round 1 (read-only) delivered a FAIL gate verdict: a 3-domain detection wave (W2 attempt 1 hit the model output limit and was killed; re-dispatched as W2a/W2b, both complete), then 6 fresh-con"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

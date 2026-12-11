@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:47:04Z"
 summary: "Analyze stage complete: three fresh-context read-only detectors with disjoint scopes (requirements↔plan; plan↔contracts/data-model↔tasks; constitution/feature/checklist) over the 116 artifact set, the"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

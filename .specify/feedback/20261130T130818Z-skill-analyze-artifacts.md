@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:08:18Z"
 summary: "Analyze round 3 (post-repair-2 full re-run) for Feature 117 — all four prior CRITICAL/HIGH findings (D-02, F-01, C-07, E-01) are closed and verified with quoted evidence, and 13 prior MEDIUM/LOW findi"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

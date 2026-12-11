@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-12-07T09:24:23Z"
 summary: "Analyze round 3 repair (repair3) for Feature 117 — F-18 (HIGH) and F-19 (LOW) closed, committed as 57046a98b. F-18: requirements.md A-01 and FR-011 now bind the stability boundary to the production su"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

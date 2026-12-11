@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:21:56Z"
 summary: "Checklist stage (unattended, self-adjudicated) for Feature 117: a NEW dated requirements-quality checklist landed at `.specify/specs/117-plan-fact-impact/checklists/requirements-quality-2026-11-30.md`"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

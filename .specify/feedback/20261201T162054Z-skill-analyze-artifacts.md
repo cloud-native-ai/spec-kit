@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-12-01T16:20:54Z"
 summary: "Analyze round 5 (gate rerun after repair4) complete for feature 116. Full re-run by four fresh-context read-only external detectors (A requirements/plan/feature-ref; B1 contracts/data-model/quickstart"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

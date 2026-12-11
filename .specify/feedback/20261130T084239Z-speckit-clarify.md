@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:42:39Z"
 summary: "**Review**: /speckit.clarify attempt 2 for feature 116 (red-run evidence as a first-class record): re-checked the attempt-1 clarification and Feature binding, found the recorded 'registry row + detail"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

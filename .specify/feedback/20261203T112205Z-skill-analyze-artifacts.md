@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T11:22:05Z"
 summary: "repair5 (user-adjudicated analyze-gate repair loop 5) green for 120-pinning-methodology: B-01 closed exactly as the user adjudicated — definition (i) is now recorded once in FR-007(5) (「散文钉」 = 以散文为唯一钉"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

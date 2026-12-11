@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "121-stateful-skills"
 feature_id: "013"
+disposition: "processed"
 partial: false
 created: "2026-12-04T05:25:11Z"
 summary: "create-plan executed steps 1-5 plus the same-author gate. The partition (research units concurrent, artifact writes dependency-serial) held: two Explore subagents ran concurrently with overlapping int"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -7,9 +7,11 @@ scope: "local"
 probe: "speckit-clarify-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-09T04:28:11Z"
 summary: "Mode A clarify on 122-super-sub-channel: binding adjudicated (keep new Feature 122 after scanning 095/019/060/061/023/104), 5 self-adjudicated clarifications integrated, zero FR/SC count change; both "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

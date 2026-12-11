@@ -7,9 +7,12 @@ scope: "local"
 probe: "skill-review-sdd-process-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-12-09T15:41:50Z"
 summary: "process segment 完成：过程链（requirements→clarify→plan→4 轮 analyze→tasks→checklist→implement 6 包→review）可重建；E2/E3 读数真实（基线 sha 与名字计数实测吻合）；P0 0 / P1 6 / P2 4，全部为框架级摩擦"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

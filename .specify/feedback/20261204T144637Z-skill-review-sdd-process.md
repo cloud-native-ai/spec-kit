@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "121-stateful-skills"
 feature_id: "121"
+disposition: "processed"
 partial: false
 created: "2026-12-04T14:46:37Z"
 summary: "process segment completed for 6ad89a031..74f81f9a8: same-author gate did not fire (artifacts predate this session); process timeline reconstructed from 33 feature commits; zero P0; one P1 (gate-forced"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

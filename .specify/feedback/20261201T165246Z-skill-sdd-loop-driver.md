@@ -8,9 +8,11 @@ probe: "skill-sdd-loop-driver-cli-profile"
 kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
+disposition: "processed"
 partial: false
 created: "2026-12-01T16:52:46Z"
 summary: "Line 116-red-run-evidence closed end-to-end after resume: analyze gate cleared at round 5 (0 C / 0 H; four repair rounds closed C-01, A-01, I-15, U-09, E-04 and 30+ mechanical findings), implement com"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

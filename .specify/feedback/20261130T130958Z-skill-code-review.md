@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "118-implement-branch-traceability"
 feature_id: "118"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:09:58Z"
 summary: "代码段按五步非交互路径完成：base=feature-first-commit（3ebc4701f）、start 建首份记录（archive=none）、note 三条（1 suggestion / 1 nitpick / 1 praise，缺陷全部留在 code-review.md）、receipt 207/24/183/0（0 gap）、report gate=allow；capture 按框"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

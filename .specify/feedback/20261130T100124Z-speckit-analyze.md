@@ -8,9 +8,11 @@ probe: "speckit-analyze-wrapup"
 kind: "internal"
 slice: "commands"
 feature: "118-implement-branch-traceability"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:01:24Z"
 summary: "analyze 阶段收尾自省：5 个文件互斥只读检测 worker（fork 承载，最大重叠 5）+ 每 HIGH 一条独立验证器（5 发：3 confirm / 2 downgrade / 0 reject）；合并后 22 条 finding（HIGH 3 / MEDIUM 15 / LOW 4 / CRITICAL 0）；只读证明成立（波后 git status --porcelain 空）。"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

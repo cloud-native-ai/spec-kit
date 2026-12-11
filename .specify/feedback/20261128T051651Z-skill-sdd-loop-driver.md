@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "113-surface-interface-classification"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T05:16:51Z"
 summary: "**Review**: Unattended SDD line 113-surface-interface-classification driven U0–U6: requirements adopted (pre-driver, validator+gate green) → clarify (Feature binding + 3 rulings) → plan (6 contracts) "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

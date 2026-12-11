@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "113-surface-interface-classification"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T03:29:13Z"
 summary: "analyze 全量复检 attempt 3 完成（只读）。全量域逐文件重读（requirements/plan/research/data-model/6 contracts/quickstart/feature-ref/tasks/2 checklists/feature registry/constitution），无增量豁免。结论 READY：CRITICAL 0 / 开放 HIGH 0。"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

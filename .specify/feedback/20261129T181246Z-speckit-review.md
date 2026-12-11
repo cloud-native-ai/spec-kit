@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "114-driver-stability-hardening"
 feature_id: "114"
+disposition: "processed"
 partial: false
 created: "2026-11-29T18:12:46Z"
 summary: "Four segments + ARC on Feature 114 at b69a5d4e2. Artifact/implementation findings: false closure claim (checker block), missing smoke record, missing red-run record, T009 closed without its hunk. ARC "
+introspection_ref: "introspection-20261211T015813Z#F-02"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-02"
 ---
 
 ## Review

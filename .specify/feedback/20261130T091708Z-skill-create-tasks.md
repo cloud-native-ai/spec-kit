@@ -8,9 +8,11 @@ probe: "skill-create-tasks-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:17:08Z"
 summary: "Tasks stage completed: tasks.md with 36 tasks across 7 phases (Setup 3 / US1 8 / US2 5 / US3 4 / US4 6 / US5 5 / Polish 5); all 58 contract clauses claimed exactly once by their green rows; validate-t"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

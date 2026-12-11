@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-02T11:29:00Z"
 summary: "clarify stage green for 120-pinning-methodology (Mode A, self-adjudicated): Related Feature bound as new Feature 120; five self-adjudications integrated (ID 120 via shared spec/branch number space; FR"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

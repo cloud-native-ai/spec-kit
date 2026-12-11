@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:10:51Z"
 summary: "Analyze Round 4 full re-check (feature 119): E-36 HIGH closed at every locus — SC-003 now pins the kill/terminate containment adjudication unit (signal-sending form over skills/external/sdd-loop-drive"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

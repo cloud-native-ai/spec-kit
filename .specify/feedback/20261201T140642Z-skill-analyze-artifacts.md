@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
+disposition: "processed"
 partial: false
 created: "2026-12-01T14:06:42Z"
 summary: "Analyze round 4 (integrator) complete for feature 116 at HEAD 11fbc9050 (base: repair3 artifacts 6496b3467). Full re-run: repair3 touched contract surfaces across all three artifact classes plus the r"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

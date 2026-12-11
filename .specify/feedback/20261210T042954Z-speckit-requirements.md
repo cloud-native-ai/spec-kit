@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "123-commission-fidelity"
 feature_id: "123"
+disposition: "processed"
 partial: false
 created: "2026-12-10T04:29:54Z"
 summary: "requirements stage completed: 28 FR / 10 SC; validator status ok (0 error / 0 warning; 334 lines / 38 definition rows); flow-class lookup execution/source=declaration; delegation original and Principl"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

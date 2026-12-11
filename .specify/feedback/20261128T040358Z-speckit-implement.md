@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "113"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T04:03:58Z"
 summary: "smooth"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

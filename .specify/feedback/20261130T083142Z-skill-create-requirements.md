@@ -8,9 +8,11 @@ probe: "skill-create-requirements-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:31:42Z"
 summary: "/speckit.requirements for feature 115 (closure hard gate): completed requirements.md — 3 user stories (execution-side recorded run, U4 record+rerun, single-owner/stability), 6 FRs, 5 measurable SCs (2"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

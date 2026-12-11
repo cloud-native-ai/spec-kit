@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:34:58Z"
 summary: "the same-author condition has no verdict for a multi-agent single-line run: objective-analysis-gate.md keys on 'the agent now running the command, in the current session' and analyze-artifacts/SKILL.m"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

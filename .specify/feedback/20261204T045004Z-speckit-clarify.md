@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "121-stateful-skills"
 feature_id: "013"
+disposition: "processed"
 partial: false
 created: "2026-12-04T04:50:04Z"
 summary: "Ran /speckit.clarify Mode A for 121-stateful-skills end-to-end: same-author gate fired, three fresh-context read-only detectors on disjoint scopes (36 raw rows / 25 anomaly lines); validation adopted "
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

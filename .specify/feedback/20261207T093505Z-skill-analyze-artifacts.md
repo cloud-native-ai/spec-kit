@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-12-07T09:35:05Z"
 summary: "Analyze round 4 (full re-run verifying repair3) for Feature 117 — report written to test-evidence/analyze4-report.md. F-18 (HIGH) and F-19 (LOW) are closed by commit 57046a98b and independently confir"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

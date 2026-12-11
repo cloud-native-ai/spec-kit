@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
 feature_id: "119"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:36:17Z"
 summary: "Analyze repair round 2 on Feature 119 Driver Gate Batch (E-34 HIGH + mechanical MEDIUMs). E-34: T012 fixtures now carry a self-contained schema (C-306 reading fields plus an ordered event list with se"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T12:57:24Z"
 summary: "Process segment produced 8 findings (P0 2 / P1 3 / P2 3); both P0 were confirmed by independent validation subagents and two further P0 candidates were downgraded."
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:55:31Z"
 summary: "Analyze round 1 (unattended) for Feature 117 — strictly read-only cross-artifact analysis over requirements/plan/research/contracts/data-model/quickstart/feature-ref/tasks/checklists plus the feature "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

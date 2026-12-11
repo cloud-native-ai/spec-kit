@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:31:26Z"
 summary: "**Review**: /speckit.requirements for feature 116 (red-run evidence as a first-class record): the spec defines the red-run triple (command, exit code, failing count/names) beside the smoke triple, req"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

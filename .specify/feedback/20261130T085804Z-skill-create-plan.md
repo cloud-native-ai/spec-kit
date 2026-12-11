@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:58:04Z"
 summary: "Plan stage (unattended, self-adjudicated) for Feature 117: plan.md filled in place; Phase 1 artifacts landed (research.md, data-model.md with 10 entities, 4 contracts with 43 clauses, quickstart.md wi"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

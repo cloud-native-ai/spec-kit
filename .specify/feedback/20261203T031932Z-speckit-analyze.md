@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T03:19:32Z"
 summary: "Analyze stage for 120-pinning-methodology (strictly read-only on artifacts). Deterministic gates: coverage ok (FR 21/21, 44 clauses claimed exactly once, UNCOVERED delta 0 vs frozen baseline), validat"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

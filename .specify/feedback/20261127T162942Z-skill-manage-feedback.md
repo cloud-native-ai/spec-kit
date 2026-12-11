@@ -7,9 +7,11 @@ scope: "local"
 probe: "skill-manage-feedback-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-11-27T16:29:42Z"
 summary: "**Review**: manage-feedback Path A execution for the 2026-11-27 batch. Routing: framework hat, disarmed, Path A only. A1/A2: 5 bundles, manifest identity, exec-quant ingest (277 records = 20 new + 257"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

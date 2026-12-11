@@ -8,9 +8,12 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:29:48Z"
 summary: "Analyze Round 2 full re-check (feature 119): prior 9 HIGH all resolved at their stated loci; 1 new HIGH (E-34: FR-009/C-301 four event-model declarations lack task instruction and test assertion; vali"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

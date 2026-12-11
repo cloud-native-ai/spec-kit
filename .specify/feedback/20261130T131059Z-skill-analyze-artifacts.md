@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:10:59Z"
 summary: "Analyze repair round: all 6 HIGH findings (I-01…I-05, E-01) closed per the report's recommendations — declaration-driven fan-out with derivation equality (SC-005/C-204/C-205/E-7), one baseline label+S"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

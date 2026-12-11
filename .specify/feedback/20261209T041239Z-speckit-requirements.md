@@ -7,9 +7,11 @@ scope: "local"
 probe: "speckit-requirements-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-09T04:12:39Z"
 summary: "requirements 阶段自评：无用户评审；确定性校验器 ok 0/0"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

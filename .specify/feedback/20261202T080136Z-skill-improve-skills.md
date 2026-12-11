@@ -7,9 +7,11 @@ scope: "local"
 probe: "skill-improve-skills-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-12-02T08:01:36Z"
 summary: "Batch push-down over all 18 skills/external: 8 of 12 over-budget skills converted to pass (create-skills, draw-diagram, git-utils, humanize-conclusion, improve-docs, merge-skills, sdd-house-keeping, s"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

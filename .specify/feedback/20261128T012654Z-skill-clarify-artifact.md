@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "113-surface-interface-classification"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T01:26:54Z"
 summary: "Mode A clarify on feature 113: self-adjudicated three rulings (new Feature 113 binding; classification marker single-meaning for facing with the §1.5 provenance consumer migration bound under FR-012; "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

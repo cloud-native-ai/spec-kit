@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:43:24Z"
 summary: "/speckit.clarify for feature 115 (closure hard gate), Mode A: bound a new standalone Feature 115 — index row Draft (Total 110→111) plus `.specify/features/115-closure-hard-gate.md`; self-adjudicated 2"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

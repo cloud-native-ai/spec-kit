@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:32:12Z"
 summary: "**Review**: /speckit.requirements for feature 117 (plan/tasks fact-impact sweep + expected artifact set): the spec requires a test-tree sweep for changed facts with an enumerated re-pin list, and sett"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

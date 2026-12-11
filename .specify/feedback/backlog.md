@@ -347,3 +347,17 @@ The first bug/stability batch for the spec-kit stable track (ADR-0004). Items ar
 - **F1 — fixed (2026-11-24)**: `check-prerequisites.sh --json` carries consumer-local fallbacks for `git_repo_root`/`git_current_branch`/`is_git_repo`/`json_escape` when `CWS_LIB_BASH_HOME` is unset; the host helper still wins when present. Evidence: `tests/unit/test_check_prerequisites_host_fallback.py` (8 passed), mirror synced.
 - **F18 (residual) — fixed (2026-11-24)**: `pre-analyze-check.py` `check_counts` skips line-start GATE/DoD rows via `GATE_DOD_ROW`; a GATE quoted count command or a DoD completion condition is not a feature task-count claim, while real prose claims still report. Evidence: `tests/unit/test_pre_analyze_gate_dod_count_skip.py` (1 passed), related suites 882 passed, mirror synced.
 | 2026-11-28 | 本轮 consume 运行内发现(新) | A5 的 rm 对 root-owned 包触发交互提示并静默跳过(无 tty 时 exit 0),与已写日志矛盾;需 rm -f 且写日志前验证包已不存在 | direct-fix | `skills/internal/manage-feedback/references/path-a-digest.md` | open | — |
+| 2026-12-11 | bundle:9 (cws-lib-bash/go/python×2, xuanji-api×3, extension, images) | Go/Python repo 的测试入口被钉为 pytest-only（run-tests.sh 无 Jest/Go 分支） | improve-tools | `scripts/bash/run-tests.sh` | open |
+| 2026-12-11 | bundle:9 | `analyze --spec` 与实际 `--spec-dir`/位置参数漂移（×5，活缺陷） | direct-fix | `templates/commands/analyze.md`,`scripts/python/account-clause-coverage.py` | open |
+| 2026-12-11 | bundle:9 | `create-new-requirements.sh` 无 `--no-branch`/既有分支复用，预建分支即硬错 | direct-fix | `scripts/bash/create-new-requirements.sh` | open |
+| 2026-12-11 | bundle:9 | 缺确定性 `validate-checklist`（多包 ×3 复现） | improve-tools | `scripts/python/`（新建引擎） | open |
+| 2026-12-11 | bundle:9 | review receipt 对合法跳过一律 `not-evaluated`；`triage` 无 `--json` | direct-fix | `skills/internal/code-review/scripts/git-delta-review.sh` | open |
+| 2026-12-11 | bundle:9 | capture-hat 把任何有根 `scripts/` 的仓判为 framework，客户端 capture 不可达 | direct-fix | `skills/internal/code-review/scripts/git-delta-review.sh` | open |
+| 2026-12-11 | bundle:9 | 无「committed bookkeeping lane」：运行记录 165→239 脏路径无固定归置车道 | speckit-requirements | `shared/workflow/acceptance-hardening.md` | open |
+| 2026-12-11 | bundle:9 | `clause_extract`/`pre-analyze-check` 只识别 C- 命名空间，LI/SC/CS 等静默漏检 | improve-tools | `scripts/python/clause_extract.py`,`skills/external/sdd-loop-driver/scripts/pre-analyze-check.py` | open |
+| 2026-12-11 | bundle:9 | sanitize 客户端布局误报（templates/commands 判据）与 `dismissed` 状态不可达 | direct-fix | `scripts/python/sanitize-utils.py` | open |
+| 2026-12-11 | bundle:9 | run-determination 的 CLI 契约（`--green-check ⊆ --declared-check`、`--collected` 整数、`(unit_id,run_id)` 键）未写入任何 wrap-up 模板 | improve-docs | `templates/commands/*.md` Wrap-up | open |
+| 2026-12-11 | local:intake | 122 two-hats 守卫非密闭（已修 cf55b6e61，机制侧） | direct-fix | `tests/contract/test_channel_engineering.py` | closed-by-evidence |
+| 2026-12-11 | local:intake | constitution 落位打断 6 个钉住测试——应纳入 manage-constitution dependent surface | improve-skills | `skills/internal/manage-constitution/SKILL.md` | open |
+| 2026-12-11 | local:intake | 081 smoke 测试改写受保护路径、line_run digest 非密闭、信号陷阱并行抖动 | improve-skills | `scripts/bash/run-tests.sh`,`tests/integration/test_line_run_behavior.py` | open |
+| 2026-12-11 | local:intake | overlap-check 缺历史/活写者维度；requirements validator 与强制节无交叉检查；observer 哨兵/跨线结算 | improve-skills | `skills/external/sdd-loop-driver/**` | open |

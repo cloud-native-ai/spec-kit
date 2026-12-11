@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "121-stateful-skills"
 feature_id: "121"
+disposition: "processed"
 partial: false
 created: "2026-12-04T14:46:37Z"
 summary: "code segment completed for 6ad89a031..74f81f9a8: base resolved explicit, triage run, record created without rotation, 333/333 changed files judged with 0 skipped and 0 gaps (receipt 1), gate allow (0 "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

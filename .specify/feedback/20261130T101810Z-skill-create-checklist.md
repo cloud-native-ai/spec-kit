@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:18:10Z"
 summary: "Checklist stage complete: 35-item requirements-quality checklist from three-scope fresh-context detection (36 raw findings -> 31 accepted into 20 open items + established coverage; 5 dropped with reas"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

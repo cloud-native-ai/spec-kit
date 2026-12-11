@@ -7,9 +7,11 @@ scope: "local"
 probe: "speckit-analyze-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-04T02:07:53Z"
 summary: "analyze round 8 (post-adjudication-#3 gate re-check) for 120-pinning-methodology, strictly read-only: GATE CLEARED — 0 CRITICAL / 0 HIGH. Round-7's two HIGH are closed at their loci and re-verified in"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -7,9 +7,11 @@ scope: "local"
 probe: "speckit-analyze-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-04T06:31:03Z"
 summary: "Read-only cross-artifact analyze for 121-stateful-skills (round 1). Prerequisite script + flow-class lookup (execution, declaration) -> five deterministic gates green (validate-requirements 0/0; valid"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

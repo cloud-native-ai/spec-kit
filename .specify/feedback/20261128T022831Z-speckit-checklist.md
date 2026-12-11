@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "113-surface-interface-classification"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T02:28:31Z"
 summary: "checklist 阶段完成：新建 39 条需求质量检查项（CHK001–CHK039，6 成立 / 33 开放缺口，100% 追溯，软上限 40 未超）；按 objective-analysis-gate 委派两路新鲜上下文只读检测（A 19 条 / B 18 条），作者验证采纳 33 条、弃用 3 条、降级 1 条（约 11%）；plan/tasks/contracts 仅作缺口探针，未评分。"
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

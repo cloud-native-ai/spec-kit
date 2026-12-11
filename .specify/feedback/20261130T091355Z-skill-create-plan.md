@@ -8,9 +8,11 @@ probe: "skill-create-plan-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:13:55Z"
 summary: "plan repair round for feature 115 (closure hard gate), triggered by the tasks-stage rejection on two mechanical points. (1) Clause ids in both contracts were renamed to the contract-clause syntax owne"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -7,9 +7,11 @@ scope: "local"
 probe: "speckit-analyze-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-03T04:53:46Z"
 summary: "Analyze Round 3 (final retry) for 120-pinning-methodology: full re-run mandated by repair2's spread across all three declared domains. Same-author gate fired; 3 fresh-context read-only external detect"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

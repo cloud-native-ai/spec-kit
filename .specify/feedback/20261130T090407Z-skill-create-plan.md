@@ -8,9 +8,11 @@ probe: "skill-create-plan-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:04:07Z"
 summary: "Plan stage completed: plan.md (24/24 Constitution Check after delegated re-check), 6 contracts (58 clauses), data-model (5 entities), quickstart (10 scenarios), feature-ref (22 FR / 8 SC). All validat"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -7,9 +7,12 @@ scope: "local"
 probe: "speckit-review-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-10T13:13:14Z"
 summary: "review stage completed: four segments in fixed order + ARC. Process pass (analyze three-round convergence 0C/0H new, prior C/H resolved; A-11-family precedents not violated: zero new scripts, guard in"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

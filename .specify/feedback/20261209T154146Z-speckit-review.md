@@ -7,9 +7,12 @@ scope: "local"
 probe: "speckit-review-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-09T15:41:46Z"
 summary: "review 阶段完成：四段（过程/制品/实现/代码）+ ARC；P0 0 / P1 9 / P2 6；ARC agree（final_path 7/7 pass，claimed Implemented）；定向集复跑 79/79、失败名单 0；硬门守卫复跑 15 passed / 1 failed（唯一失败在冻结基线）；8 对镜像零漂移"
+introspection_ref: "introspection-20261211T015813Z#F-03"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-03"
 ---
 
 ## Review

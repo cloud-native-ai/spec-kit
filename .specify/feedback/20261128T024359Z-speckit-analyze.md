@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "113-surface-interface-classification"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T02:43:59Z"
 summary: "analyze 阶段完成（只读）：对 Feature 113 的 requirements / plan / tasks / 62 条契约条款 / data-model / checklists 做跨制品一致性分析。机械门全绿：coverage 会计 status=ok（FR 18/18、claimed 62、基线外 0）、decision-tensions 0/0、validate-tasks "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

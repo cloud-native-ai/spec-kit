@@ -8,9 +8,11 @@ probe: "skill-create-requirements-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:33:42Z"
 summary: "Requirements run for 119-driver-gate-batch: 22 FR / 8 SC / 4 shared strings; deterministic validator 0/0; requirements gate pass 0/0 (fr=22 sc=8); decomposition proceed (22/120). Three research units "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

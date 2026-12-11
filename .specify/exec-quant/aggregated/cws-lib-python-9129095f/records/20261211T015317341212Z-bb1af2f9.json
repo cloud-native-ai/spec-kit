@@ -1,0 +1,129 @@
+{
+  "aggregation_envelope": {
+    "schema_version": 1,
+    "kind": "speckit.exec-quant-aggregated",
+    "source_project": "cws-lib-python",
+    "source_commit": "74c09fa3d7b3c392369024260dd5190f83365ee5",
+    "identity_status": "identified",
+    "identity_key": "3821abd1fe93677e37374fbf208c660c0eb157cd3441270cf21706ef67b992d4",
+    "content_hash": "697e29cabcae6b749aa089d55315b416e5f97a86a1d733dc634498c94562ed92",
+    "package_file": "feedback-cws-lib-python-20261203T211621.zip",
+    "ingested_at": "2026-12-11T01:53:17Z"
+  },
+  "record": {
+    "kind": "speckit.exec-quant",
+    "schema_version": 2,
+    "unit_id": "/speckit.clarify",
+    "unit_type": "command",
+    "run_id": "run-20261203-quotas-py-clarify",
+    "run_id_resolution": "explicit",
+    "collected_at": "2026-12-02T18:43:53Z",
+    "agent": {
+      "name": {
+        "value": "qodercli",
+        "provenance": "measured"
+      },
+      "version": {
+        "value": "1.1.103",
+        "provenance": "measured"
+      },
+      "binary": {
+        "value": "qodercli",
+        "provenance": "measured"
+      },
+      "argv": {
+        "value": [
+          "-w",
+          "/storage/project/cloud-native-tools/cws-lib-python",
+          "--permission-mode",
+          "auto",
+          "-m",
+          "DeepSeek-Flash",
+          "--reasoning-effort",
+          "max",
+          "--context-window",
+          "1000000",
+          "--output-format",
+          "stream-json"
+        ],
+        "provenance": "measured"
+      },
+      "cwd": {
+        "value": "/storage/project/cloud-native-tools/cws-lib-python",
+        "provenance": "measured"
+      },
+      "resolution": "resolved"
+    },
+    "config": {
+      "config_id": "not_evaluated",
+      "source_chain": "not_evaluated",
+      "method_requested": "not_evaluated",
+      "method_resolved": "not_evaluated",
+      "mode": "not_evaluated",
+      "cli": "not_evaluated",
+      "model": "not_evaluated",
+      "reasoning_effort": "not_evaluated",
+      "context_window": "not_evaluated",
+      "extra_flags": "not_evaluated",
+      "snapshot": "not_evaluated"
+    },
+    "llm": {
+      "model": {
+        "value": "dfmodel",
+        "provenance": "measured"
+      },
+      "context_window": "not_evaluated",
+      "reasoning_effort": "not_evaluated",
+      "config_source": {
+        "value": "/home/agent/.qoder/settings.json",
+        "provenance": "measured"
+      },
+      "endpoint_candidates": {
+        "ANTHROPIC_URL": "https://llm-i8codaz52gj733d2.cn-beijing.maas.aliyuncs.com",
+        "OPENAI_URL": "https://llm-i8codaz52gj733d2.cn-beijing.maas.aliyuncs.com",
+        "ALIYUN_ANTHROPIC_COMPATIBLE_URL": "https://llm-i8codaz52gj733d2.cn-beijing.maas.aliyuncs.com",
+        "ALIYUN_OPENAI_COMPATIBLE_URL": "https://llm-i8codaz52gj733d2.cn-beijing.maas.aliyuncs.com",
+        "CLAUDE_ALIBABA_BASE_URL": "https://idealab.alibaba-inc.com",
+        "CLAUDE_OFFICIAL_BASE_URL": "https://idealab.alibaba-inc.com"
+      },
+      "connection_evidence": {
+        "value": [
+          "47.107.125.11:443",
+          "8.223.13.163:443",
+          "39.108.79.164:443",
+          "101.132.70.5:443",
+          "47.57.13.70:443",
+          "47.103.128.242:443",
+          "47.96.65.160:443",
+          "39.107.242.82:443",
+          "120.79.243.153:443",
+          "8.212.124.35:443",
+          "39.106.211.206:443",
+          "8.212.20.107:443",
+          "106.14.225.66:443",
+          "47.57.243.249:443",
+          "47.103.9.44:443",
+          "139.95.8.61:443",
+          "47.106.88.164:443",
+          "116.62.218.93:443",
+          "47.57.188.188:443",
+          "39.107.85.235:443",
+          "39.106.176.70:443"
+        ],
+        "provenance": "measured"
+      }
+    },
+    "quality": {
+      "elapsed_ms": "not_evaluated",
+      "tokens": "not_evaluated",
+      "errors": "not_evaluated",
+      "satisfaction": "not_evaluated",
+      "exit_code": "not_evaluated"
+    },
+    "qualification": {
+      "value": "qualified",
+      "provenance": "carried"
+    },
+    "truncated": []
+  }
+}

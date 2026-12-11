@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-12-01T16:49:19Z"
 summary: "Artifact and implementation segments: expected set 12/12 with no missing member; acceptance honesty verified against the T006 raw capture; four P2 findings carried from open analyze rows; implementati"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

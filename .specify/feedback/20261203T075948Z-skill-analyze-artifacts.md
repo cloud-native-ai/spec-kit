@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T07:59:48Z"
 summary: "repair3 (analyze-gate repair loop 3) green for 120-pinning-methodology: closed all three blocking findings — A-05 (requirements SC-006 Source and the clarify ruling replaced their stale 4/9 and 5/9 pa"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

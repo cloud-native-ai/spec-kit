@@ -7,9 +7,12 @@ scope: "local"
 probe: "speckit-requirements-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-02T11:19:20Z"
 summary: "requirements stage green for 120-pinning-methodology: validate-requirements.py status=ok 0 error/0 warning; pre-analyze-check --stage requirements decision=pass errors=0 advisories=4 (all missing-path"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

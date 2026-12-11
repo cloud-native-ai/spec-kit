@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "123-commission-fidelity"
 feature_id: "123"
+disposition: "processed"
 partial: false
 created: "2026-12-10T04:35:23Z"
 summary: "clarify stage completed: Mode A on requirements.md; 5 closed questions self-adjudicated under unattended mode and integrated (mapping=declaration boundary semantics, ledger-vs-session/brief carrier re"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

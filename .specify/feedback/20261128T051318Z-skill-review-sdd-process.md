@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "113-surface-interface-classification"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T05:13:18Z"
 summary: "Process segment of review round 2: judged the repair flow (intake gate-product check → repair round → re-review). The repair landed exactly the missing gate product with the closure checker's verdict "
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

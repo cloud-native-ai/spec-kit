@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-12-07T09:14:34Z"
 summary: "Analyze Round 4 full re-check (feature 119): Round-3 sole CRITICAL/HIGH (E-36, SC-003 kill/terminate containment) is closed by 20b2c6e28 at every locus (SC-003 pinned adjudication unit, T013 authors, "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

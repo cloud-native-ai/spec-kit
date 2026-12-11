@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "123-commission-fidelity"
 feature_id: "123"
+disposition: "processed"
 partial: false
 created: "2026-12-10T05:06:06Z"
 summary: "checklist stage completed: new dated requirements-quality checklist checklists/requirements-quality-2026-12-10.md (39 items CHK001-CHK039, 8 quality dimensions + Notes, 100% traceable, soft cap 40 res"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

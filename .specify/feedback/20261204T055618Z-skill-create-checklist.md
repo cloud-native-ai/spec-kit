@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "121-stateful-skills"
 feature_id: "013"
+disposition: "processed"
 partial: false
 created: "2026-12-04T05:56:18Z"
 summary: "The create-checklist workflow ran end to end: prerequisites -> flow-class lookup (execution, source=declaration, gates unchanged) -> intent pre-answered by the stage brief (Depth raised to Deep becaus"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

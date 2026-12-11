@@ -8,9 +8,11 @@ probe: "skill-create-requirements-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "121-stateful-skills"
+disposition: "processed"
 partial: false
 created: "2026-12-04T04:31:27Z"
 summary: "create-requirements executed its full workflow for 121-stateful-skills: short-name/number derivation, one scaffold run, spec generation aligned to house conventions (evidence anchors, A-xx adjudicatio"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

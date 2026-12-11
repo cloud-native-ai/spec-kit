@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:04:14Z"
 summary: "Analyze repair round 3 on Feature 119 Driver Gate Batch: the single new HIGH E-36 closed at its stated loci — SC-003's kill/terminate containment element now carries a decidable adjudication unit (cal"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

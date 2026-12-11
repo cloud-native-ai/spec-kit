@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T12:57:24Z"
 summary: "Artifact segment coverage line 9 / 9, missing none; segment verdict blocked on one P0 acceptance-honesty finding."
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

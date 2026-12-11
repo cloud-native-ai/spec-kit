@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:59:41Z"
 summary: "Analyze repair round complete for feature 116: the three HIGH findings were closed in place. I-03 now defines the counted unit of a duplicate definition (anchored red_run_<field>= key lines and block "
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

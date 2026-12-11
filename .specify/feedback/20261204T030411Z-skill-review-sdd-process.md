@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:04:11Z"
 summary: "process segment: same-author gate not fired (artifacts predate this session); P0 validation wave sent 2 → confirm 2 / downgrade 0 / reject 0 with 0 anomalies; F1 P0 (Implemented landed without the own"
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

@@ -7,9 +7,11 @@ scope: "local"
 probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-12-07T12:04:02Z"
 summary: "analyze round 5 full-domain re-check of 115-closure-hard-gate: N-01 (the only round-4 HIGH) confirmed closed in all four detection domains; 3 rows closed, 3 changed, 26 new; 0 CRITICAL / 0 HIGH / 38 M"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -7,9 +7,12 @@ scope: "local"
 probe: "speckit-checklist-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-09T05:21:04Z"
 summary: "checklist 阶段在同作者条件下按 objective-analysis-gate 把检测派发给四个 fresh-context 只读子代理（作用域互不相交），验证由本阶段以机械读数独立复算；四个检测器约 60 条发现中被否证 0 条，按近重复合并收录 40 条 CHK。产物 checklists/requirements-quality-20261209.md 结构读数：40 项 / CH"
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

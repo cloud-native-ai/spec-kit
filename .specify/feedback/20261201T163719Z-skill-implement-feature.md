@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-12-01T16:37:19Z"
 summary: "Feature 116 implement ran end-to-end in one unattended stage: 26/26 task rows closed, GATE-1..GATE-7 green, closure verdict accept (final_path pass=2); red-first discipline dogfooded via the feature's"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

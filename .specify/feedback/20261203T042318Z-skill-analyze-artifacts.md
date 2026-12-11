@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T04:23:18Z"
 summary: "repair2 (analyze-gate repair loop 2) green for 120-pinning-methodology: closed all three blocking findings — I-18 (tasks GATE-6 moved from absolute all-green to the baseline-relative zero-new-failure "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

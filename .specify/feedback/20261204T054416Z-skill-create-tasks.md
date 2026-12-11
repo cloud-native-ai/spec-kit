@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "121-stateful-skills"
 feature_id: "013"
+disposition: "processed"
 partial: false
 created: "2026-12-04T05:44:16Z"
 summary: "The create-tasks workflow ran end to end: prerequisites -> design-doc load -> Tests-Mode decision (ON: Principle IV is test-mandating; the template-only gate cited for structural contract tests) -> ge"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

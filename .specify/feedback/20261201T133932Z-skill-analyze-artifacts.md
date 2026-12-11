@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
+disposition: "processed"
 partial: false
 created: "2026-12-01T13:39:32Z"
 summary: "Analyze repair round 3 complete for feature 116 at artifact commit 6496b3467 (base 79073ada0). Closed the three confirmed HIGH per the round-3 report: I-15 (T023's allowed set extended with tasks.md —"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T13:34:00Z"
 summary: "Review round 2 of 115: this delegated unit ran as part of the composed four-segment review; its own carrier is recorded in review.md section Review Round 2 and code-review.md. No framework friction be"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

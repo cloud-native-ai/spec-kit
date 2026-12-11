@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
 feature_id: "119"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:41:35Z"
 summary: "Artifact and implementation segments ran over the expected set 10/10 and the base..head delta. Artifact segment blocked on one confirmed P0: the red-first record asserts pre-implementation timing and "
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

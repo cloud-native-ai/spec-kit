@@ -8,9 +8,11 @@ probe: "skill-create-plan-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:59:24Z"
 summary: "plan stage for feature 115 (closure hard gate): landed the plan set covering FR-001…FR-006 and SC-001…SC-005 — plan.md (24-principle Constitution Check; Execution Premises with EP-007 falsified→fallba"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T03:43:16Z"
 summary: "repair1 (analyze-gate repair loop) green for 120-pinning-methodology: closed all blocking findings — C-01 (flat 'absence=Unobserved' restatement contradicted 109's four-way derivation → pure path poin"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

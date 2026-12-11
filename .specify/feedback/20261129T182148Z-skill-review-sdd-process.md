@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "114-driver-stability-hardening"
 feature_id: "114"
+disposition: "processed"
 partial: false
 created: "2026-11-29T18:21:48Z"
 summary: "Process segment of round 2: F7 (interval handoff still absent) and F8 (empty reading slot) raised; the round-1 F1/F2 refusals are now closed by a89d64114; zero P0 this round."
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

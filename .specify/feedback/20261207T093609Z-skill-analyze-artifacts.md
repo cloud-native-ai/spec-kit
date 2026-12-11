@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T09:36:09Z"
 summary: "Analyze round 2 (read-only, full-domain re-run after repair c43ea2780) delivered a FAIL gate verdict: four fresh-context read-only detectors over four file-disjoint domains (requirements/checklists, p"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

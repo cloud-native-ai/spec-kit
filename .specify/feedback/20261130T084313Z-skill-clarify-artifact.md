@@ -8,9 +8,11 @@ probe: "skill-clarify-artifact-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:43:13Z"
 summary: "Clarify run for 119-driver-gate-batch (Mode A): Feature 119 created as a standalone Draft feature (index row + detail), Related Feature bound; eleven self-adjudicated clarifications recorded across bi"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

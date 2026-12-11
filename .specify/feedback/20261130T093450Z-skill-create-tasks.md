@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:34:50Z"
 summary: "/speckit.tasks for feature 116 (re-dispatch after the pre-repair attempt halted on non-canonical contract clause ids; commits 150a557cf/0147a359e repaired them to the canonical C-<n> form, verified he"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

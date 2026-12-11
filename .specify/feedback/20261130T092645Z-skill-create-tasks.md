@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-11-30T09:26:45Z"
 summary: "Tasks stage for Feature 115 (closure hard gate): tasks.md generated as 24 tasks across 6 phases (Setup 4 / Foundational 2 / US1 4 / US2 3 / US3 5 / Polish 6), organized by the three user stories with "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

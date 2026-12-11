@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:04:45Z"
 summary: "Analyze round-2 repair: the 3 HIGH findings closed per the report's recommendations. I-01 now has per-class in-set structural invariants in SC-005/C-205/I-11 (per-tool copies content-equal to the gene"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:04:11Z"
 summary: "review completed (four segments process → artifact → implementation → code + ARC); transition Implemented → Ready for Review refused (blocking-unresolved): code record blocked (1 blocking / 1 importan"
+introspection_ref: "introspection-20261211T015813Z#F-04"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-04"
 ---
 
 ## Review

@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:56:54Z"
 summary: "Analyze repair round 2 for Feature 117 (117-plan-fact-impact) — all four required findings closed, committed as 935093941. D-02 (CRITICAL): the last live copy of the machine-measured scanner baseline "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

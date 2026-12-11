@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T02:57:45Z"
 summary: "Checklist stage for 120-pinning-methodology: produced the dated requirements-quality checklist (40 items, CHK001–CHK040, 9 quality sections) against the 2026-12-03 spec set; all structure floors met ("
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

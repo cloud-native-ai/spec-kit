@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "121-stateful-skills"
 feature_id: "121"
+disposition: "processed"
 partial: false
 created: "2026-12-04T14:46:37Z"
 summary: "artifact + implementation segments completed for 6ad89a031..74f81f9a8: artifact set 12/12 present, one P2 consistency finding (unlabeled five-vs-three residual reading) — verdict pass; implementation "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

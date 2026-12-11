@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "118-implement-branch-traceability"
 feature_id: "118"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:12:52Z"
 summary: "analyze 修复轮 1（round 1 repair）：22 条 finding 全部处置——3 条 HIGH（B-01 「门址报告」弃词并定 `verification.md` 为唯一上送载体；C-01 为 DM-003/DM-004 增 `justification` 字段并由 C-107 校验；E-01 扩展 T018 执行其契约命名的守卫腿部）与其余可机械修复的 MEDIUM/LOW "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -8,9 +8,11 @@ probe: "speckit-analyze-wrapup"
 kind: "internal"
 slice: "commands"
 feature: "118-implement-branch-traceability"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:24:11Z"
 summary: "analyze2 全量复检：B-01 / E-01 关闭；C-01 仅 justification 半关闭（FR-001 每行一句话行为描述仍无承载物，MEDIUM）；A-01 余 C-308 逐字复述（LOW）；新增 C-08 / F-08（LOW）；无 CRITICAL/HIGH；4 个只读检测 worker + 编排者逐条核验（26 条原稿仅 1 条成立）；确定性门全绿；只读证明成立（波前/"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

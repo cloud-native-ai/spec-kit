@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:34:58Z"
 summary: "receipt defaults every changed file to verdict=reviewed when no --skip-with-reason is given, so a caller that read only the code paths still emits a full-coverage receipt; and because any legal skip s"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

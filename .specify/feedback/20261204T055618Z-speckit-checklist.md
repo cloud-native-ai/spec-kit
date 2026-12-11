@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "121-stateful-skills"
 feature_id: "013"
+disposition: "processed"
 partial: false
 created: "2026-12-04T05:56:18Z"
 summary: "Checklist stage delivered a new dated requirements-quality checklist for 121-stateful-skills: 40 CHK items across 10 risk-dimension sections, 40/40 traceable, FR 13/13 and SC 7/7 covered, soft cap hel"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

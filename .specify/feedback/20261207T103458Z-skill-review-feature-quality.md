@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:34:58Z"
 summary: "the expected-set denominator is derivable two ways from the owner's own text: SKILL.md § Segment A says the judgment object is 'the slice's stage artifacts' (a seven-member roster plus whatever the pl"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:05:20Z"
 summary: "Analyze-repair round 1 (unattended) for Feature 117 — closed D-01 and D-02 plus the three text-level HIGH findings (C-01, F-01, F-02); E-01 is disclosed as open (a fixture-carrier design addition, out"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

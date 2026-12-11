@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:43:53Z"
 summary: "Analyze round 2 (post-remediation full re-run) for Feature 117 — verdict NOT ready: 1 CRITICAL (D-02 residual scanner-baseline copy at contracts/plan-stage-workflow.contract.md:36), 3 HIGH (F-01 US2 g"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

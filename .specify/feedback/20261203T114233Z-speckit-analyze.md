@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-03T11:42:33Z"
 summary: "analyze round 6 (final-release determination) for 120-pinning-methodology, strictly read-only: GATE NOT CLEARED — 0 CRITICAL / 2 HIGH open (E-01, C-01; both submitted by detector B and both confirmed "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

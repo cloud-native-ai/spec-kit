@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T12:57:24Z"
 summary: "Composed review of 115 ran all four segments plus ARC; the transition Implemented -> Ready for Review was refused with the named literal blocking-unresolved and the status was left unchanged."
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

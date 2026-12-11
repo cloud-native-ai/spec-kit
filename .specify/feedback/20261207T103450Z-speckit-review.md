@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:34:50Z"
 summary: "the review U4 cross-check mandated by skills/external/sdd-loop-driver/references/stage-prompts.md:92 cannot fire: the implement record (verification.md) carries baseline_commit/post_change_commit but "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

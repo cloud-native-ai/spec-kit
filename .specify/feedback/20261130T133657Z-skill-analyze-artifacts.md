@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:36:57Z"
 summary: "Analyze round 2 (post-repair) complete for feature 116 at HEAD 4172d867c. Full re-run of the requirements/plan/tasks/contracts/data-model/quickstart/feature-ref/checklists set: same-author detection d"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

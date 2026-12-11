@@ -8,9 +8,11 @@ probe: "speckit-requirements-wrapup"
 kind: "internal"
 slice: "commands"
 feature: "121-stateful-skills"
+disposition: "processed"
 partial: false
 created: "2026-12-04T04:31:22Z"
 summary: "Ran /speckit.requirements end-to-end for 121-stateful-skills: scaffolded branch 121-stateful-skills and requirements.md (13 FR / 7 SC / 3 shared strings); validator ok after one repair pass (first run"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

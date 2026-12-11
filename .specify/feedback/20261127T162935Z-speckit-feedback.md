@@ -7,9 +7,11 @@ scope: "local"
 probe: "speckit-feedback-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-11-27T16:29:35Z"
 summary: "**Review**: /speckit.feedback consume for the 2026-11-27 batch. Hat=framework (five root source dirs); armed state=disarmed (131 internal / 0 external probes); Path B not selected (not requested). Int"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

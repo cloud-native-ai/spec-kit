@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:58:32Z"
 summary: "Unattended SDD loop completed for 120-pinning-methodology: superagent-subagent architecture restored (fork carrier via stage-runner.sh; role-edge report edges=18+, violations=0), then the line advance"
+introspection_ref: "introspection-20261211T015813Z#F-03"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-03"
 ---
 
 ## Review

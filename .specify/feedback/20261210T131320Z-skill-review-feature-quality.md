@@ -7,9 +7,12 @@ scope: "local"
 probe: "skill-review-feature-quality-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-12-10T13:13:20Z"
 summary: "artifact segment pass 17/17 (expected set from plan Expected Artifact Set standard, 17 members; missing none); traceability FR→C 28/28, task green points 28/28, SC→evidence 10/10 with sha256 re-verifi"
+introspection_ref: "introspection-20261211T015813Z#F-06"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-06"
 ---
 
 ## Review

@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:36:15Z"
 summary: "artifact segment pass 12/12 (canonical verification carrier present, 21 FR / 8 SC / 44 clauses / 35 closed tasks all consistent, coverage ok with zero uncovered beyond the frozen baseline); implementa"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

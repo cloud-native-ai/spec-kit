@@ -7,9 +7,11 @@ scope: "local"
 probe: "speckit-analyze-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-04T07:22:39Z"
 summary: "Read-only cross-artifact analyze for 121-stateful-skills, round 2 (full re-run mandated: repair1 touched all three declared domains; reused domains: none; hash manifest + premises machine-derived). Fi"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

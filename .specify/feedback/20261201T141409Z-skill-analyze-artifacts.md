@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
 feature_id: "116"
+disposition: "processed"
 partial: false
 created: "2026-12-01T14:14:09Z"
 summary: "Analyze repair round 4 (integrator) complete for feature 116 — gate-upstream loop closing the single confirmed HIGH plus the three prescribed MEDIUMs. Closed: R4-A-01 (HIGH) — SC-004's counting senten"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

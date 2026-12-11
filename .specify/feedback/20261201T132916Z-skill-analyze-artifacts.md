@@ -8,9 +8,11 @@ probe: "skill-analyze-artifacts-wrapup"
 kind: "internal"
 slice: "skills"
 feature: "116-red-run-evidence"
+disposition: "processed"
 partial: false
 created: "2026-12-01T13:29:16Z"
 summary: "Analyze round 3 (attempt 2, integrator) complete for feature 116 at HEAD 2a7d3919c (base: repair2 artifacts 1b7420870). Full re-run: repair2 touched more than half of the declared domains and contract"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

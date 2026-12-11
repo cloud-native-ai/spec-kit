@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "119-driver-gate-batch"
 feature_id: "119"
+disposition: "processed"
 partial: false
 created: "2026-12-07T10:41:35Z"
 summary: "Code segment ran the five-step non-interactive path: base(explicit) -> start -> 12 notes -> receipt(67 changed / 10 judged / 57 skipped / 0 gap) -> capture(skipped, framework hat). Gate allow with 0 b"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

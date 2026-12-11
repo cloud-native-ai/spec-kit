@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:36:15Z"
 summary: "process segment of round 2: round-1 P0×3 / P1×1 / P2×1 re-adjudicated fixed with evidence sites on the current tree (canonical verification carriers, GATE-4 clause, checker accept, canonical checklist"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

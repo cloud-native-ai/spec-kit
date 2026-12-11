@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-11-30T10:18:16Z"
 summary: "Checklist stage for Feature 115 (closure hard gate): produced checklists/requirements-quality-2026-11-30.md — 40 requirements-quality items (CHK001…CHK040) in 7 quality-dimension sections, 40/40 trace"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

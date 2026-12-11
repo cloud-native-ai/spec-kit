@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "113-surface-interface-classification"
 feature_id: "113"
+disposition: "processed"
 partial: false
 created: "2026-11-28T04:52:15Z"
 summary: "Four segments + ARC on Feature 113 at 47f4ab668. Entry status Planned: the implement stage never landed Planned→Implemented (no verification.md; closure checker exit 2). The review materialized verifi"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

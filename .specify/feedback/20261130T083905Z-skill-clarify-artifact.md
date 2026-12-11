@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-11-30T08:39:05Z"
 summary: "Clarify Mode A on requirements.md (unattended, self-adjudicated). Two rulings integrated: (1) new standalone Feature 117 bound (index row + detail; Total Features 110->111; Feature ID 117 because 115/"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

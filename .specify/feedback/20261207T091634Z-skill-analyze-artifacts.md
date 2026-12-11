@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "117-plan-fact-impact"
 feature_id: "117"
+disposition: "processed"
 partial: false
 created: "2026-12-07T09:16:34Z"
 summary: "Analyze round 3 (resumed post-repair-2 full re-run) for Feature 117 — report written to test-evidence/analyze3-report.md. All four prior CRITICAL/HIGH findings (D-02, F-01, C-07, E-01) are closed and "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

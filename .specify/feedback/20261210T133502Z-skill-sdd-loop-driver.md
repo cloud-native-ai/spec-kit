@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "123-commission-fidelity"
 feature_id: "123"
+disposition: "processed"
 partial: false
 created: "2026-12-10T13:35:02Z"
 summary: "线 123 全链完成并合并（98b571255）；宪法落位 v1.22.0 完成。框架摩擦：122 two-hats 守卫非密闭（已机制修复并入 123）；081 smoke 测试改写受保护路径污染 101 守卫（环境性）；constitution 落位会打断 6 个钉住测试（应纳入落位的 dependent surface）"
+introspection_ref: "introspection-20261211T015813Z#F-03"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-03"
 ---
 
 ## Review

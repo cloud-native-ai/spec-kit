@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:36:09Z"
 summary: "review2 completed on 2fff18337..955d3fbbc (four segments process → artifact → implementation → code, then ARC). Round-1 findings F1–F5 all re-adjudicated fixed with evidence sites; code segment pass ("
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

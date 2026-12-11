@@ -9,9 +9,11 @@ kind: "internal"
 slice: "commands"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T13:33:41Z"
 summary: "Composed review round 2 of 115 re-verified every round-1 finding by re-measurement: all three P0 and all four artifact P1 are closed, the targeted set shows 171 failed names against round 1's 174 with"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

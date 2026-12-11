@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "120-pinning-methodology"
 feature_id: "120"
+disposition: "processed"
 partial: false
 created: "2026-12-04T03:04:11Z"
 summary: "artifact segment: expected set 12/12 present, missing none; verdict blocked on the acceptance-record schema (P0) plus one P2 alias in two checklist titles. implementation segment: smoke triple re-meas"
+introspection_ref: "introspection-20261211T015813Z#F-02"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-02"
 ---
 
 ## Review

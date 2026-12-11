@@ -9,9 +9,11 @@ kind: "internal"
 slice: "skills"
 feature: "115-closure-hard-gate"
 feature_id: "115"
+disposition: "processed"
 partial: false
 created: "2026-12-07T11:43:23Z"
 summary: "Repair6 (analyze round-4 repair): the round's single HIGH N-01 named one object — the containment claim's upper bound. Repair5 had replaced round 3's too-small range with a tail assertion `end..HEAD` "
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review

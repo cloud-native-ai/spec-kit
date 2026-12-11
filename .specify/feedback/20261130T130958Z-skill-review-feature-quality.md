@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "118-implement-branch-traceability"
 feature_id: "118"
+disposition: "processed"
 partial: false
 created: "2026-11-30T13:09:58Z"
 summary: "产物段 pass 11/11（缺项 none；证据绑定复核：七个 SC 行的 sha256 全部与现行文件相等）；两处 P2：SC-005 值使用未定义的「五项允许集」聚合、tasks.md 头冻结 status: Planned。实现段 pass：smoke 三件齐备（命令原样、exit 0、证据路径非空），范围=声明允许集、名称级零新增失败，两个新模块在本轮复跑 12 passed。"
+introspection_ref: "introspection-20261211T015813Z#F-01"
+disposition_reason: "introspection:introspection-20261211T015813Z#F-01"
 ---
 
 ## Review

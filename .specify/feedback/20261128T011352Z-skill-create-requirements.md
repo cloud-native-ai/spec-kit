@@ -7,9 +7,11 @@ scope: "local"
 probe: "skill-create-requirements-wrapup"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-11-28T01:13:52Z"
 summary: "**Review**: /speckit.requirements for feature 113 (surface interface classification). Scaffolded branch/spec via create-new-requirements.sh (113-surface-interface-classification); authored 5 user stor"
+disposition_reason: "intake:no-actionable-point (digest 2026-12-11)"
 ---
 
 ## Review
