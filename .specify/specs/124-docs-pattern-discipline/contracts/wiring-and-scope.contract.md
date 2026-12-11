@@ -1,0 +1,30 @@
+# Contract: 落位、接线、两顶帽子与范围（wiring-and-scope）
+
+**Feature**: 124-docs-pattern-discipline → Feature 124 Documentation Pattern Discipline（文档模式化与索引纪律）
+**FR 覆盖**: FR-017, FR-018, FR-019, FR-022, FR-023
+
+本契约规定规范正文的唯一落位、命令/技能的增补式接线、两顶帽子、范围纪律与基线诚实。它不规定 R1/R2 的规则内容（归前两份契约与 owner 页）。
+
+## 条款
+
+- **C-17** (single normative home): R1 与 R2 的**规范正文** MUST 只落在 `docs/concepts/documentation-model.md`（或其明确声明的子 owner），全仓规范正文计数 = 1；`templates/commands/docs.md`、create-docs / improve-docs 与其余位置 MUST 按「仓库路径 + 节锚点」指针引用（`docs/concepts/documentation-model.md#<anchor>`），MUST NOT 复述规范正文。落位形态 MUST 为增量节：R1 内容纪律节 + R2 导航与索引纪律节；既有节字节级保持不变（另按 C-23 补 Readers/Purpose 两行）。owner 页自身作为 R1/R2 的 owner 文档受边界 ① 豁免，但新增节 MUST NOT 重列其他 owner 的枚举/值（自指纪律）——例如六类目录、保留文件名、notes 生命周期一律指向 create-docs Desired-State Baseline 而非重列。(FR-017)
+- **C-18** (additive wiring): `templates/commands/docs.md` 与 create-docs / improve-docs 的既有流程结构 MUST NOT 被重写；本线只在其加入对 R1/R2 owner 正文的指针，以及 reconcile 的索引维护 / 检查义务（C-16）。具体落点：命令模板只在 `## Outline` 内以 `###` 子节增量（MUST NOT 新增 `##` 顶层章节、MUST NOT 写入 `R0 需求解析` 字样）；create-docs 的索引义务落 Desired-State Baseline 的非编号段落与 Reconcile Loop 的 R2/R6，MUST NOT 改变 baseline 的恰五个编号条目；improve-docs 的 R1/R2 检查落证据段与验证步骤，不改变其单文档边界与 never-create/move 约束。可复算判据：既有节与流程步骤保留；diff 为指针与义务增量。(FR-018)
+- **C-19** (two hats): 命令模板改动 MUST 经 `scripts/python/regen-command-copies.py` 再生成 per-tool 副本（四份 docs 副本）；技能源编辑 MUST 在 `skills/external/`，`.specify/skills/` 镜像 MUST 经 `scripts/python/sync-mirrors.py` 生成；MUST NOT 只手改副本或镜像。可复算判据：`regen-command-copies.py --check` 对 docs 副本零漂移；`sync-mirrors.py --check` 的失败对集合与编辑前冻结基线逐对相同（SC-007）。(FR-019)
+- **C-20** (closed range): 变更集 MUST ⊆ plan 的 Expected Artifact Set，且 Expected Artifact Set MUST ⊆ requirements 的允许差异集 ①–⑩；MUST NOT 修改 `.specify/constitution.md` 与范围外的命令/技能；MUST NOT 新增功能性脚本（本线零新脚本；守卫是 pytest 模块，不属脚本接口契约必需集）。可复算判据：`BASELINE..HEAD` 变更集与允许集之差 = 空；集合内结构不变量逐项成立（SC-008）。(FR-022)
+- **C-21** (frozen baseline, zero-new): 读数 MUST 采用**相对基线**：既有语料的 R2 违规（无声明 / 孤儿）与镜像、测试的既有失败 MUST 在编辑前一次性冻结为基线并记录于 `test-evidence/`；比较用名称 / 集合级差，MUST NOT 以条数相等或「全绿」代替；MUST NOT 通过缩小主体集或跳过检查制造假绿。冻结基线文件即存量缺口的**记账载体**（具名列项：孤儿清单、无声明清单、既有 broken-link 清单；名称级）；本线 MUST NOT 修复存量、MUST NOT 另建 TODO/parked-idea 工件；收敛由后续 `/speckit.docs` 运行按 C-16 的 desired state 执行。可复算判据：基线文件存在、比较读数可复算、零新增违规。(FR-023)
+
+## 可追溯性
+
+| 条款 | FR | 判定 |
+|------|-----|------|
+| C-17 | FR-017 | owner 节差分（既有节字节级不变 + 两个新节）；SC-001/SC-002 计数检索记录 |
+| C-18 | FR-018 | 命令模板章节序列钉值（六章不变）+ outline 子节定位；create-docs baseline 五编号条目守恒；improve-docs 边界字面守恒 |
+| C-19 | FR-019 | `regen-command-copies.py --check` rc 0；`sync-mirrors.py --check --only …` 与冻结基线比较 |
+| C-20 | FR-022 | 变更集清单与逐文件归类记录（SC-008） |
+| C-21 | FR-023 | 冻结基线文件 + 名称级集合差读数（SC-004/SC-010） |
+
+## 守卫义务
+
+- C-17/C-18 的形态由既有契约测试（`test_docs_command_template.py`、`test_docs_command_scenarios.py`）继续守卫，本线守卫 MUST NOT 削弱它们（`test_docs_pattern_discipline.py` 独立成文件，断言只增不减）。
+- C-19 的判定是**相对**读数的复核与记录，MUST NOT 由守卫模块复跑 git 范围或镜像范围检查（那会形成第二个范围判定器）。
+- C-20/C-21 在 review / verification 阶段按 SC-008 / SC-010 的度量口径执行并留痕。

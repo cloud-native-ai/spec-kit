@@ -1,0 +1,143 @@
+# Research measurements — 124-docs-pattern-discipline — 2026-12-11
+# All commands repo-root relative; run inside the 124 worktree.
+
+## M-01 corpus counts
+$ find docs -name '*.md' | wc -l
+99
+  docs/concepts: 13
+  docs/tutorials: 2
+  docs/tasks: 1
+  docs/reference: 68
+  docs/decisions: 6
+  docs/contribute: 1
+  docs/notes: 7
+  docs/archive: 1
+
+## M-02 Readers declaration
+$ grep -rl '**Readers**' docs --include='*.md' | wc -l -> 1
+$ grep -rl '**Reading scenario**' docs --include='*.md' | wc -l -> 1
+files: docs/decisions/0004-two-track-strategy.md
+
+## M-03 index.md
+docs/decisions/index.md
+docs/notes/index.md
+docs/reference/history/index.md
+docs/tasks/index.md
+docs/index.md exists: False
+
+## M-04 orphan baseline (direct file link from README.md or any index.md)
+subject set: 95 (six formal dirs 91 + 4 root entries)
+reachable: 16 orphans: 79
+[orphans]
+CHANGELOG.md
+README.md
+docs/concepts/better-harness.md
+docs/concepts/critique-and-self-critique.md
+docs/concepts/documentation-model.md
+docs/concepts/harness-triple-structure.md
+docs/concepts/overview.md
+docs/concepts/prompt-to-graph.md
+docs/concepts/security.md
+docs/concepts/self-explanatory.md
+docs/concepts/spec-driven.md
+docs/concepts/surface-interface.md
+docs/concepts/todo-in-context.md
+docs/concepts/upstream.md
+docs/concepts/vibe-coding.md
+docs/contribute/dev-setup.md
+docs/decisions/index.md
+docs/reference/agents/command-and-skills.md
+docs/reference/agents/design.md
+docs/reference/agents/overview.md
+docs/reference/agents/quality-loop.md
+docs/reference/agents/templates-and-agents.md
+docs/reference/cli/claude-code.md
+docs/reference/cli/codex-cli.md
+docs/reference/cli/github-copilot.md
+docs/reference/cli/hermes-agent.md
+docs/reference/cli/opencode.md
+docs/reference/cli/qoder-cli.md
+docs/reference/cli/supported-agent-tools.md
+docs/reference/commands/agents.md
+docs/reference/commands/analyze.md
+docs/reference/commands/anchor.md
+docs/reference/commands/checklist.md
+docs/reference/commands/clarify.md
+docs/reference/commands/constitution.md
+docs/reference/commands/decide.md
+docs/reference/commands/derive.md
+docs/reference/commands/docs.md
+docs/reference/commands/feature.md
+docs/reference/commands/feedback.md
+docs/reference/commands/goal.md
+docs/reference/commands/humanize.md
+docs/reference/commands/implement.md
+docs/reference/commands/improve.md
+docs/reference/commands/instructions.md
+docs/reference/commands/interview.md
+docs/reference/commands/migrate.md
+docs/reference/commands/plan.md
+docs/reference/commands/requirements.md
+docs/reference/commands/research.md
+docs/reference/commands/review.md
+docs/reference/commands/sanitize.md
+docs/reference/commands/seal.md
+docs/reference/commands/session.md
+docs/reference/commands/skills.md
+docs/reference/commands/tasks.md
+docs/reference/commands/team.md
+docs/reference/commands/todo.md
+docs/reference/commands/tools.md
+docs/reference/glossary.md
+docs/reference/history/index.md
+docs/reference/history/overview.md
+docs/reference/skills/claude.md
+docs/reference/skills/copilot.md
+docs/reference/skills/feedback.md
+docs/reference/skills/memory.md
+docs/reference/skills/probe.md
+docs/reference/skills/problems.md
+docs/reference/skills/qoder-work.md
+docs/reference/skills/qoder.md
+docs/reference/skills/real.md
+docs/reference/skills/sdd-house-keeping.md
+docs/reference/skills/sdd-loop-driver.md
+docs/reference/skills/sdd-project-setup.md
+docs/reference/skills/specification.md
+docs/reference/teams/continuous-operations.md
+docs/reference/teams/orchestration.md
+docs/reference/teams/overview.md
+docs/tasks/index.md
+
+## M-05 docs-utils validate
+$ python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root .
+{
+  "violations": [
+    {
+      "kind": "root-entry-oversize",
+      "path": "CHANGELOG.md",
+      "detail": "86 lines > 60 (one-screen rule)"
+    },
+    {
+      "kind": "root-entry-oversize",
+      "path": "README.md",
+      "detail": "62 lines > 60 (one-screen rule)"
+    },
+    {
+      "kind": "note-frontmatter",
+      "path": "docs/notes/081-acceptance-hardening-final.md",
+      "detail": "missing: title,created,expires,status"
+    },
+    {
+      "kind": "note-frontmatter",
+      "path": "docs/notes/type-follows-stage-misclassification.md",
+      "detail": "missing: "
+    }
+  ]
+}
+exit: 0
+
+## M-06 reader face on owner page
+faces: {'reader': 'fail'}
+finding: reader reader-declaration-missing docs/concepts/documentation-model.md
+exit: 1

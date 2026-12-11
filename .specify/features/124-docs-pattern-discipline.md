@@ -3,9 +3,9 @@
 **Feature ID**: 124
 **Name**: Documentation Pattern Discipline（文档模式化与索引纪律）
 **Description**: 为文档空间确立两条可判定纪律：R1 文档只写抽象设计模式、具体信息（枚举/计数/阈值/字面量/版本/清单/schema）由代码或机器工件自记录、文档只按路径/锚点指针引用（owner 文档、带日期记录、测试钉值三类豁免，主体集 = `docs/` 文档空间与 docs 命令/两技能产出）；R2 文档开头声明 Readers/Purpose、每份文档可被根入口或所属区域 `index.md` 到达（无孤儿）、链接路径可解析且断链在 `/speckit.docs` reconcile 中检出、单一机器可读索引裁决为 docs 根索引层并由 reconcile 维护。规范正文唯一落位 `docs/concepts/documentation-model.md`，命令/技能按指针引用；至少一个既有 pytest 守卫覆盖 R2 可机械面；不新增 linter 服务/常驻进程，不收敛既有语料（冻结基线）。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11（requirements 落盘：23 FR / 10 SC / 12 assumptions / 9 RS / 6 EP；clarify 回写 FR-005/006/015/017/020/023 + Clarifications 会话）
+**Last Updated**: 2026-12-11（plan 落盘：五份契约 23 主条款 + 8 子条款；Expected Artifact Set standard；pre-analyze --stage plan pass 0 error / 35 预期 advisory）
 
 ## Overview
 
@@ -47,7 +47,7 @@ Clarify 门读数：`validate-requirements` status ok（389 行 / 33 definition 
 
 ## Planned Delivery
 
-Plan 尚未运行。初判交付面（派发简报 §4，plan 收敛）：`templates/commands/docs.md`（+ `regen-command-copies.py` 再生成副本）、`skills/external/create-docs/`、`skills/external/improve-docs/`、`docs/concepts/documentation-model.md`、`tests/contract/` 守卫（缺省 `tests/contract/test_docs_pattern_discipline.py`，A-07）、`sync-mirrors.py` 镜像同步；允许差异集全项见 requirements § Success Criteria 度量口径。
+Plan 已运行（2026-12-11，`.specify/specs/124-docs-pattern-discipline/plan.md`）：交付面收敛为——`docs/concepts/documentation-model.md`（R1/R2 增量节 + Readers/Purpose 两行，既有节字节级不变）、`templates/commands/docs.md`（Outline 内 `###` 指针子节 + 索引维护/检查义务，副本经 `regen-command-copies.py` 扇出）、`skills/external/create-docs/SKILL.md`（baseline 非编号索引义务 + Reconcile Loop R2/R6 增量）、`skills/external/improve-docs/SKILL.md`（证据/验证段指针与声明检查，镜像经 `sync-mirrors.py`）、`tests/contract/test_docs_pattern_discipline.py`（五面机械守卫，新建）、`tests/contract/test_expression_compatibility.py`（既有 improve-docs 允许条目的日期化修订句，断言零变更）。Expected Artifact Set = standard；零新脚本、零新目录。
 
 ## Implementation Notes
 
@@ -70,6 +70,9 @@ Plan 尚未运行。初判交付面（派发简报 §4，plan 收敛）：`templ
 - Requirements: .specify/specs/124-docs-pattern-discipline/requirements.md
 - Quality Checklist: .specify/specs/124-docs-pattern-discipline/checklists/requirements.md
 - Evidence: .specify/specs/124-docs-pattern-discipline/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-11.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
+- Plan: .specify/specs/124-docs-pattern-discipline/plan.md
+- Plan Artifacts: research.md / data-model.md / contracts/（5 份）/ quickstart.md / feature-ref.md
+- Evidence (plan): .specify/specs/124-docs-pattern-discipline/test-evidence/（research-measurements.txt / plan-gates.txt / plan-audit.md）
 - Owner page (to extend in implementation): `docs/concepts/documentation-model.md`
 - Guards (to create in implementation): `tests/contract/test_docs_pattern_discipline.py`（缺省路径，A-07）
 
@@ -79,3 +82,4 @@ Plan 尚未运行。初判交付面（派发简报 §4，plan 收敛）：`templ
 |------|-------|--------|------|
 | 2026-12-11 | requirements | Draft | 23 FR / 10 SC / 12 assumptions / 9 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（380 行 / 33 definition rows / 1 shared string）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 11 预期 advisory）；E3 `not-run-docs-only`；Feature 124 行 + 本详情文件已注册；绑定待 clarify 复扫（A-09） |
 | 2026-12-11 | clarify | Draft | Mode A 无人值守自裁（6 条 Clarifications 行追加，Q 6→12）：索引 owner 去重路径 / `Source:` 文法 / 存量记账口径 / 守卫切分 / owner 页落位纪律；A-09 复扫保留绑定；回写 FR-005/006/015/017/020/023 + Edge Cases + A-04/05/07/08/09；validator `status ok`（389 行 / 33 definition rows，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 15 预期 advisory）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`） |
+| 2026-12-11 | plan | Planned | 五份契约（23 主条款 + 8 子条款，clauses=31 与门读数一致）；Expected Artifact Set standard（4 modify 共享根 + 1 新建守卫 + 2 镜像 + 4 副本 + 2 pinned-test + 2 lifecycle）；Mirror Obligations 基线 rc 0；Fact Impact Sweep 1 affected（PA7 日期化修订）/ 8 coincidental；pre-analyze --stage plan pass（0 error / 35 预期 advisory）；overlap / decision-tensions 读数见 test-evidence/plan-gates.txt；E3 not-run-docs-only |
