@@ -1,0 +1,50 @@
+# Review-repair round 1 — reading summary (REC_W1) — 2026-12-11
+# scope: review.md P0 REC_W1 only (P1/P2 deferred to review round 2)
+# commits: 0260767f0 (authorization surface) / 2b613f983 (guard repairs)
+
+## Authorization surface
+requirements.md ⑩ extended from 2 to 5 named tests/contract paths; plan EAS gains the same
+three pinned-test/modify members (rationale written once in requirements, plan references it):
+- tests/contract/test_stage_class_wiring.py
+- tests/contract/test_expression_gate_wiring.py
+- tests/contract/test_channel_engineering.py
+
+## Guard repairs + rerun (three modules)
+command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+           --names-out .specify/.tmp/review-repair-r1/guard-names.txt \
+           tests/contract/test_stage_class_wiring.py \
+           tests/contract/test_expression_gate_wiring.py \
+           tests/contract/test_channel_engineering.py
+rc=1, 7 failed / 95 passed; all 7 failing names are in the frozen 243-name baseline;
+comm -13 = 0 lines. The three review-round red names are gone (now passing):
+- test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched
+- test_expression_gate_wiring.py::test_a6_wiring_set_is_closed
+- test_channel_engineering.py::test_two_hats_framework_source
+evidence: test-evidence/review-repair-r1-guard-run.txt
+
+## Targeted set (fixed selection program, 359 files)
+selection reused from review round: 87d7a52742a2dca927ea52b647d121193b6a60295962f172cfaca5fee205bc77
+command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+           --names-out .specify/.tmp/review-repair-r1/targeted-names.txt \
+           $(cat .specify/.tmp/review124/selected.txt)
+rc=1; current failing names = 164; frozen baseline = 243 names
+(LC_ALL=C sort -u sha256 d0b0ce42c6bf4b4c0d7afd970ccc1ab7ed478f7b330c721b5d9859589093d507;
+ current sha256 0a3927b13fbe311a77ec6aaa61ddc10018f6572011255fba09e212fc22864753)
+comm -13 base current = 0 lines (zero new names); 167 − 3 = 164, none replaced.
+evidence: test-evidence/review-repair-r1-targeted.names.txt + review-repair-r1-compare.txt
+
+## Two hats
+python3 scripts/python/regen-command-copies.py --check → rc 0
+  OK: all per-tool command copies match the source templates.
+python3 scripts/python/sync-mirrors.py --check → rc 0
+  ok skills/external/ == .specify/skills/ (475 files, byte-identical)
+  ok skills/internal/ == .specify/skills/internal/ (140 files, byte-identical)
+  (all other pairs ok as well; full output captured at execution time in
+   .specify/.tmp/review-repair-r1/sync-check.txt)
+
+## Notes
+- The full stdout of both runs was captured at execution time under .specify/.tmp/review-repair-r1/
+  (targeted-run-full.txt / guard-run-full.txt); the persisted readouts in test-evidence/ are the
+  name lists, the comm result and this summary (the four designated evidence files).
+- No docs/concepts/documentation-model.md, command template, skill source, constitution, script or
+  other test changed in this round (scope hard constraint).

@@ -1,0 +1,35 @@
+# Review-repair round 1 — three guard modules rerun — 2026-12-11
+# tree: commit 2b613f983 (guard repairs; authorization surface 0260767f0)
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+#            --names-out .specify/.tmp/review-repair-r1/guard-names.txt \
+#            tests/contract/test_stage_class_wiring.py \
+#            tests/contract/test_expression_gate_wiring.py \
+#            tests/contract/test_channel_engineering.py
+# rc=1 — the 7 remaining failures are all in the frozen 243-name baseline (no new name)
+
+# result tail:
+# FAILED tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+# FAILED tests/contract/test_channel_engineering.py::test_one_file_per_entry
+# FAILED tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+# FAILED tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+# FAILED tests/contract/test_channel_engineering.py::test_grounded_naming
+# FAILED tests/contract/test_channel_engineering.py::test_no_new_directory
+# FAILED tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit
+======================== 7 failed, 95 passed in 12.06s =========================
+# failed-name list written: .specify/.tmp/review-repair-r1/guard-names.txt (7 entries) passes=1
+
+# the three repair-target names from review round 1 — all gone (their tests now pass):
+#   tests/contract/test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched
+#   tests/contract/test_expression_gate_wiring.py::test_a6_wiring_set_is_closed
+#   tests/contract/test_channel_engineering.py::test_two_hats_framework_source
+
+# current failing names (7; LC_ALL=C sorted):
+tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+tests/contract/test_channel_engineering.py::test_grounded_naming
+tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+tests/contract/test_channel_engineering.py::test_no_new_directory
+tests/contract/test_channel_engineering.py::test_one_file_per_entry
+tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit
+tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+
+# comm -13 <baseline-failed.txt sorted> <current sorted>: 0 lines (zero new names)

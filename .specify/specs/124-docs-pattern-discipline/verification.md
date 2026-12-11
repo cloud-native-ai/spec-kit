@@ -82,8 +82,17 @@ guarantees.
 # -- Relative criteria readings (T030; full record in test-evidence/relative-criteria.txt) --
 
 mirror_failure_pairs=∅ (T001 edit-time baseline) vs ∅ (T028 final); `current − baseline = ∅` — zero new drift
-test_failure_names_guard=0 names (T026 green run) vs 243-name frozen baseline; `comm -13 = 0 lines`
-test_failure_names_expression=5 names (T020 run), all in the frozen baseline; `comm -13 = 0 lines`
+test_failure_names_caliber=固定选择程序（targeted-set-v1）359 文件定向集，名称级对照 243 名冻结基线（选择记录 test-evidence/review-selection.txt；比较方向 current − baseline；单模块读数不足以充当该判据——review 修复轮 R1 修正）
+test_failure_names_targeted_set=164 names (2026-12-11 review-repair R1 rerun) vs 243-name frozen baseline; all in the baseline; `comm -13 = 0 lines` (证据：test-evidence/review-repair-r1-targeted.names.txt · review-repair-r1-compare.txt)
+
+# -- Review-repair round 1 readings (REC_W1; 2026-12-11; scope: P0 only) --
+
+review_repair_r1_guard_modules=rc 1, 7 failed / 95 passed in 12.06s; all 7 failing names are in the 243-name frozen baseline (`comm -13 = 0`); the three review-round red names — test_clarify_is_inside_and_the_other_entry_points_are_untouched / test_a6_wiring_set_is_closed / test_two_hats_framework_source — now pass
+review_repair_r1_guard_evidence=test-evidence/review-repair-r1-guard-run.txt
+review_repair_r1_targeted_set=固定选择程序 359 文件定向集（selection sha256 87d7a52742a2dca927ea52b647d121193b6a60295962f172cfaca5fee205bc77）；current names 164 vs baseline 243（LC_ALL=C sort -u：current sha256 0a3927b1… / baseline sha256 d0b0ce42…）；`comm -13 = 0 lines`（零新增；167 − 3，无替补）
+review_repair_r1_targeted_evidence=test-evidence/review-repair-r1-targeted.names.txt · test-evidence/review-repair-r1-compare.txt · test-evidence/review-repair-r1-summary.txt
+review_repair_r1_hats=`regen-command-copies.py --check` rc 0；`sync-mirrors.py --check` rc 0（全部镜像对逐字节一致，skills/external 475 文件 + skills/internal 140 文件）
+review_repair_r1_commits=0260767f0（允许差异集 ⑩ / plan EAS 三项具名扩展）· 2b613f983（三守卫修复）
 
 # -- Scope readings (T029; per-path classification of the change set) --
 
@@ -314,8 +323,8 @@ SC-009_value=**Input** 委托原文与 § 规则正文 R1/R2 对派发简报逐�
 SC-009_evidence=test-evidence/verbatim-check.txt（requirements 阶段）· test-evidence/verbatim-check-implement.txt（T009 复验）
 
 SC-010_status=pass
-SC-010_value=本线交付文档通过 R1 指针形态与 R2 声明检查；冻结基线存在且名称级；相对基线零新增违规（孤儿 / 无声明 / 测试失败名 comm -13 均为空）
-SC-010_evidence=test-evidence/green-run.txt（自指读数 + 集合差）· test-evidence/relative-criteria.txt（失败名与镜像对）· test-evidence/docs-pattern-baseline.md（冻结基线）
+SC-010_value=本线交付文档通过 R1 指针形态与 R2 声明检查；冻结基线存在且名称级；相对基线零新增违规（孤儿 / 无声明 / 测试失败名 comm -13 均为空）；失败名零新增的度量口径 = 固定选择程序（targeted-set-v1）359 文件定向集名称级对照 243 名冻结基线（current − baseline），单模块读数不充当该判据（review 修复轮 R1 修正并复跑）
+SC-010_evidence=test-evidence/green-run.txt（自指读数 + 集合差）· test-evidence/relative-criteria.txt（实现期子读数）· test-evidence/docs-pattern-baseline.md（冻结基线）· test-evidence/review-repair-r1-compare.txt（359 定向集 comm -13 = 0）· test-evidence/review-repair-r1-targeted.names.txt（164 名当前失败清单）
 
 # -- Joint acceptance (in-scope runtime rows RS-006…RS-009) --
 

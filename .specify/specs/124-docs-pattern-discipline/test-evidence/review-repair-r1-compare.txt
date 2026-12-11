@@ -1,0 +1,25 @@
+# Review-repair round 1 — targeted-set baseline comparison — 2026-12-11
+# direction = current − baseline (FR-023 / C-21; name-level, never a count comparison)
+# selection: fixed selection program (targeted-set-v1), 359 files
+#   list source: test-evidence/review-selection.txt (reused as .specify/.tmp/review124/selected.txt)
+#   selection sha256 = 87d7a52742a2dca927ea52b647d121193b6a60295962f172cfaca5fee205bc77
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+#            --names-out .specify/.tmp/review-repair-r1/targeted-names.txt \
+#            $(cat .specify/.tmp/review124/selected.txt)
+# rc=1 (the remaining failures are baseline names); runner passes=2 (parallel + declared-serial)
+
+baseline_file=.specify/specs/124-docs-pattern-discipline/baseline-failed.txt
+baseline_names=243 baseline_sha256=d0b0ce42c6bf4b4c0d7afd970ccc1ab7ed478f7b330c721b5d9859589093d507 (LC_ALL=C sort -u)
+current_file=test-evidence/review-repair-r1-targeted.names.txt
+current_names=164 current_sha256=0a3927b13fbe311a77ec6aaa61ddc10018f6572011255fba09e212fc22864753 (LC_ALL=C sort -u)
+
+# comm -13 base.sorted current.sorted (byte-order sorted; both files LC_ALL=C sort -u):
+# (empty)
+# new_name_count=0
+
+# Reading: the fixed selection program's 359-file directed set now adds ZERO failing names
+# over the frozen 243-name baseline. Review round 1 measured 167 names with 3 new
+# (test_channel_engineering.py::test_two_hats_framework_source /
+#  test_expression_gate_wiring.py::test_a6_wiring_set_is_closed /
+#  test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched);
+# all three are gone and no name replaced them (167 − 3 = 164).
