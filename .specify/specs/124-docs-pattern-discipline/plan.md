@@ -197,6 +197,9 @@ tests/contract/test_expression_compatibility.py  # PA7：既有允许条目的�
 | `.specify/skills/improve-docs/SKILL.md` | feature-delivery | modify | 镜像（同上） |
 | `tests/contract/test_docs_pattern_discipline.py` | pinned-test | create | 五面机械守卫（经唯一入口运行） |
 | `tests/contract/test_expression_compatibility.py` | pinned-test | modify | PA7：既有 improve-docs 允许条目的日期化修订句；断言与容忍不变 |
+| `tests/contract/test_stage_class_wiring.py` | pinned-test | modify | review 修复轮 R1（REC_W1）具名扩展：`UNCHANGED_SHA256["docs"]` 重钉（理由见 requirements.md § Success Criteria 度量口径「允许差异集 ⑩」，不在此复述） |
+| `tests/contract/test_expression_gate_wiring.py` | pinned-test | modify | review 修复轮 R1（REC_W1）具名扩展：improve-docs 的声明检查纳入既有豁免体例（同上指针） |
+| `tests/contract/test_channel_engineering.py` | pinned-test | modify | review 修复轮 R1（REC_W1）具名扩展：`_mirror_violations` 回退分支识别 external-skills 镜像对（同上指针） |
 | `.specify/features/124-docs-pattern-discipline.md` | lifecycle-target | modify | `Draft → Planned` + plan 事实 |
 | `.specify/features.md` | lifecycle-target | modify | 索引行状态与 Last Updated |
 
