@@ -1,0 +1,47 @@
+# US3 guard run — 2026-12-11 (T012/T013)
+
+**Purpose**: verify the R2 declaration face and the index (orphan) face after the
+declaration + reachability section of `## R2 Navigation and Index Discipline` landed;
+confirm the name-level set differences `current - baseline` for orphans and
+no-declaration stay empty against the frozen baseline (FR-012, FR-013, FR-016).
+
+**Command** (unique entry, read-only):
+`SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh -p no:cacheprovider tests/contract/test_docs_pattern_discipline.py -k "test_face2_orphan or test_face3_declaration"`
+
+**Complete output**:
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" -p no:cacheprovider tests/contract/test_docs_pattern_discipline.py -k test_face2_orphan or test_face3_declaration
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.58s ===============================
+```
+
+Exit: 0
+
+**Set-difference reading** (read-only; same engine semantics — guard helpers and the
+existing reader face, loaded in process):
+
+`SPECKIT_PYTHON=/usr/bin/python3 python3 - <<inline: formal set = guard _formal_docs; orphans = guard _orphan_set; no-declaration = doc-consistency-check.py check_reader; baseline = guard _baseline_entries`
+
+```text
+formal= 95
+orphans current= 75  baseline= 75  current-baseline= []
+no-declaration current= 93  baseline= 94  current-baseline= []
+owner doc in current orphans: True
+owner doc in current no-declaration: False
+other findings kinds: []
+```
+
+**Conclusion**: both name-level set differences are empty (`current - baseline = ∅`).
+The owner page left the no-declaration set after the pkg1 declaration landed — an
+improvement, not a regression; it stays in the orphan list as a recorded existing gap.
