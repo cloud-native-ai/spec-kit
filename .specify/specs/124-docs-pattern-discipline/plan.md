@@ -28,7 +28,7 @@
 **Target Platform**: 框架仓（framework sources + `.specify/` 运行时镜像）。分发边界按 AGENTS.md 的 shared/docs 边界与 `shared/definitions/dogfooding-definitions.md` § 2：命令模板与两技能随框架分发（下游经 publish → install → `specify init` / refresh 获得指针接线）；owner 页（`docs/`）是本仓开发文档、守卫（`tests/`）是本仓测试面，均不随框架分发。
 **Project Type**: documentation / prompt framework（Markdown + pytest 守卫；无运行时服务、无 UI、无网络）。
 **Performance Goals**: 无运行时性能目标；守卫是对小文档的结构解析，毫秒级。
-**Constraints**: 变更集 MUST ⊆ Expected Artifact Set **∪ 证据落点类**，且该并集 MUST ⊆ 允许差异集 ①–⑩（SC-008；二层包含 + 三合取按 `contracts/wiring-and-scope.contract.md` C-20；证据落点类按该条定义——族类，不构成本 plan 的 EAS 成员枚举）；MUST NOT 修改 `.specify/constitution.md`、`.specify/instructions.md` 与范围外命令/技能；两顶帽子（宪法 XI，概念权威 `shared/definitions/dogfooding-definitions.md` § 2）；一切比较用相对基线（FR-023）；新守卫 MUST NOT 削弱既有 docs 契约测试。
+**Constraints**: 变更集 MUST ⊆ Expected Artifact Set **∪ 证据落点类**，且该并集 MUST ⊆ 允许差异集 ①–⑩（SC-008；二层包含 + 三合取按 `contracts/wiring-and-scope.contract.md` C-20；证据落点类按该条定义——族类，不构成本 plan 的 EAS 成员枚举）；本 spec 根的驱动槽位名单文件（`baseline-failed*.txt` / `final-failed*.txt`；拼写与冻结动作归 efficiency-model §2 / implement-feature SKILL § Test runs，按指针，不重述）亦属证据落点类（analyze 回环 4 修复）；MUST NOT 修改 `.specify/constitution.md`、`.specify/instructions.md` 与范围外命令/技能；两顶帽子（宪法 XI，概念权威 `shared/definitions/dogfooding-definitions.md` § 2）；一切比较用相对基线（FR-023）；新守卫 MUST NOT 削弱既有 docs 契约测试。
 **Scale/Scope**: 共享根 5 份文件（4 modify + 1 create）+ 2 个技能镜像 + 4 份命令副本 + 规格子树 6 份 plan 产物（5 契约）+ 证据与注册表；零新脚本、零新目录、零新顶层面。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
