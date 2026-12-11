@@ -1,0 +1,31 @@
+# US4 guard run — 2026-12-11 (T014/T015)
+
+**Purpose**: verify the link face after the R2 link-discipline paragraph landed — the
+broken-link counterexample is judged red by the existing `docs-utils.py --action validate`
+semantics, and every relative link of the changed-set document resolves (FR-014).
+
+**Command** (unique entry, read-only):
+`SPECKIT_PYTHON=/usr/bin/python3 PYTHONDONTWRITEBYTECODE=1 bash scripts/bash/run-tests.sh -p no:cacheprovider tests/contract/test_docs_pattern_discipline.py -k "test_face1_link"`
+
+**Complete output**:
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" -p no:cacheprovider tests/contract/test_docs_pattern_discipline.py -k test_face1_link
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.56s ===============================
+```
+
+Exit: 0
+
+**Conclusion**: the link face is green — fixture broken link red, fixture good link clean,
+and the changed-set document reports zero `broken-link` violations (repository validate run).
