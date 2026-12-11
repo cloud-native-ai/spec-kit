@@ -72,3 +72,4 @@ src/specify_cli/_source_commit.json
 
 # Local lint gate cache (ruff — see [tool.ruff] in pyproject.toml)
 .ruff_cache/
+.specify/memory/feedback/packages/*.zip
