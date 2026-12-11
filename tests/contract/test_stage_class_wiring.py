@@ -227,8 +227,12 @@ BASELINE_SHA256 = {
 #: docs re-measured 2026-12-04 (Feature 121): the registered banner refresh reaches this
 #: compiled template; its non-wiring body is untouched. humanize re-measured 2026-10-31 (079)
 #: and remains byte-identical through 121 (it carries no compiled face).
+#: 2026-12-11 Feature 124 legitimately edits docs.md once more: one `### R1/R2 纪律指针与
+#: 索引义务` subsection (two pointer bullets) lands inside `## Outline` — a legal additive
+#: surface outside any wiring card; the template still carries zero wiring cards, which is
+#: what this row asserts. Re-pinned to the live (post-124) bytes; humanize untouched.
 UNCHANGED_SHA256 = {
-    "docs": "33a07d30607baaf5a00efef93899faa967774722c3ac725ebf88412738394349",
+    "docs": "35d5c61db794435cb8864f533b5ad5ea64d8b90bffc3b61061bc7af15143cf38",
     "humanize": "0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1",
 }
 

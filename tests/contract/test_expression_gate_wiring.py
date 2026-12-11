@@ -53,6 +53,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DOCS_TEMPLATE = REPO_ROOT / "templates" / "commands" / "docs.md"
 HUMANIZE_TEMPLATE = REPO_ROOT / "templates" / "commands" / "humanize.md"
 CREATE_DOCS_SKILL = REPO_ROOT / "skills" / "external" / "create-docs" / "SKILL.md"
+IMPROVE_DOCS_SKILL = REPO_ROOT / "skills" / "external" / "improve-docs" / "SKILL.md"
 HUMANIZE_SKILL = REPO_ROOT / "skills" / "external" / "humanize-conclusion" / "SKILL.md"
 COMMANDS_DIR = REPO_ROOT / "templates" / "commands"
 SKILLS_DIR = REPO_ROOT / "skills"
@@ -364,7 +365,11 @@ def test_a6_wiring_set_is_closed():
     ):
         # 2026-11-09 (094 T025): create-team's archive-layer routing names the family
         # lookup; explicit stale-pin update alongside feedback.md above.
-        if skill_file in (CREATE_DOCS_SKILL, HUMANIZE_SKILL):
+        # 2026-12-11 (124 T018): improve-docs' step-5 declaration check names the reader
+        # face's engine (`doc-consistency-check.py`); the pointer reaches the existing
+        # checking face by path — an explicit stale-pin update in the same form, not an
+        # absorbed exception: the W1…W4 wiring roster itself stays unchanged.
+        if skill_file in (CREATE_DOCS_SKILL, HUMANIZE_SKILL, IMPROVE_DOCS_SKILL):
             continue
         if "internal" in skill_file.parts and skill_file.parent.name == "create-team":
             continue

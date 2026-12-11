@@ -778,12 +778,23 @@ def _mirror_violations(change: set[str], pairs: list[tuple[str, str | None]]) ->
             # This plan's map covers only its own pairs; other features legitimately add
             # runtime copies absent from it. Their backing evidence is the framework source
             # at the same relative path once the `.specify/` prefix is stripped.
-            derived = rel[len(".specify/"):] if rel.startswith(".specify/") else None
-            if (
-                derived is not None
-                and (REPO_ROOT / derived).is_file()
-                and (REPO_ROOT / rel).is_file()
-                and (REPO_ROOT / rel).read_bytes() == (REPO_ROOT / derived).read_bytes()
+            #
+            # 2026-12-11 (Feature 124): `.specify/skills/<x>/…` runtime copies mirror the
+            # external skills at `skills/external/<x>/…` (plus `skills/internal/<x>/…` when
+            # that candidate exists) — not `skills/<x>/…` — and 122's plan map only covers
+            # 122's own pairs, so that lenient pair needs this fallback branch. Byte
+            # equality stays the whole test; a planted unpaired copy remains red.
+            candidates: list[str] = []
+            if rel.startswith(".specify/"):
+                candidates.append(rel[len(".specify/"):])
+            if rel.startswith(".specify/skills/"):
+                tail = rel[len(".specify/skills/"):]
+                candidates.append("skills/external/" + tail)
+                candidates.append("skills/internal/" + tail)
+            if (REPO_ROOT / rel).is_file() and any(
+                (REPO_ROOT / candidate).is_file()
+                and (REPO_ROOT / rel).read_bytes() == (REPO_ROOT / candidate).read_bytes()
+                for candidate in candidates
             ):
                 continue
             violations.append(f"unpaired runtime-copy change: {rel}")
