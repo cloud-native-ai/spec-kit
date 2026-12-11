@@ -140,6 +140,12 @@ MUST NOT merge or normalize configuration itself:
    (`.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation), the
    reporting duty (`.specify/shared/guidelines/reporting-obligations.md`) and the re-anchoring anchor
    digest (`.specify/shared/definitions/re-anchoring-definitions.md`).
+   **Workdir harness duty (by pointer)**: the same payload carries `workdir=<absolute path>`,
+   the first-read duty on `<workdir>/AGENTS.md`, and the `harness=<resolved path>` return
+   receipt — owned by `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness
+   Duty. Missing any of the three blocks the dispatch; a return without the receipt is never
+   consumed as verified work. This applies to every carrier and every locus, including work
+   on the caller's own project data.
    **Decision-backed dispatch (duties, owner by pointer)**: when this dispatch implements a
    recorded decision, the payload MUST carry the `decision_block` (five fields) and a
    decision-backed dispatch MUST be refused when the block is absent or incomplete

@@ -87,6 +87,8 @@ First activation: declare the summary mechanism has activated and the cadence no
 
 **席位起点记录(与报告行分离)**: 席位在移交前 MUST 有起点记录 —— 一条 carrier `c3-team-seat` 的 `<label>.attempt`(含 `started_at`,写入既有派发日志目录),或经 C1/C2 派发时复用同 label 的既有载体起点证据(不重复写入);报告行是主张面,不是起点记录 —— 席位在写行之前死亡,仍由其起点记录加终止证据的缺失结算。
 
+**席位工作目录 harness(派发三件套,owner 按指针)**: 每个席位的载荷 MUST 带 `workdir=<绝对路径>`(映射表 `workspace` 列即该值;代码工作为仓库根)、「先读 `<workdir>/AGENTS.md` 并遵循其引用链」首读义务、以及回传必带一行 `harness=<实际解析路径>`(无则 `harness=absent`)。缺任一件即拒发;无回执的席位回传不得当作已验证工作消费,其 `evidence` 列须能定位该回执。判据归 `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty(本节不复述)。裸 `ssh <host> "<git/文件命令>"` 不是席位载体——远程席位经外部 CLI 以远端仓库根为 workdir 启动,或停下请示。**本条不新增报告列**。
+
 ### Verification(必填段,本节为该口径的唯一真源)
 
 `## Verification` 是**必填**段:run 报告的验证结论 MUST 是**可复算的口径**,不是散文自评 —— 有界 pattern(parallel / serial / iteration)与 continuous 一律适用,continuous 的独立验证者纪律(`references/operating-loops.md` §6)叠加在本节之上,不替代它。三条口径:

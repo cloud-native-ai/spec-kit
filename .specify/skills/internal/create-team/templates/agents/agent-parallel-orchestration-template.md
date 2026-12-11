@@ -46,6 +46,13 @@ Before any dispatch, verify:
 
 **If validation fails**: ABORT. Report conflicting territories and ask the Lead to re-partition.
 
+**Workdir harness duty (every dispatch, owner by pointer)**: each payload carries
+`workdir=<absolute path>` (for code work, the repository root), the first-read duty on
+`<workdir>/AGENTS.md`, and the `harness=<resolved path>` return receipt. Missing any of the
+three blocks the dispatch; a return without the receipt is never consumed as verified work.
+A bare `ssh <host> "<git or file command>"` is not a carrier — remote seats run an external
+CLI started at the remote repository root, or stop and ask. Owner: `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty.
+
 ### Step 2: Context Isolation
 
 For each agent, prepare an isolated payload:

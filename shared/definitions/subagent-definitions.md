@@ -62,6 +62,24 @@ The obligation at authoring time knows none of the tuning values — the slot ca
 
 **Obligation**: `may-serial` (value owner: `shared/declarations/facts/concurrency-class.yaml`). An agent definition's own advance is a single executor run, so it may proceed serially; it names which host or dependency condition applies by pointing at `shared/declarations/facts/serial-reason.yaml` rather than restating the vocabulary, so the class is not a free pass.
 
+## Workdir Harness Duty (工作目录 harness 义务 — 所有派发的单一声明位点)
+
+**Owner note**: this section owns the workdir-harness obligation carried by every dispatch payload. Callers reach it by path and MUST NOT restate its text. It is additive payload content (like the decision block), not a fifth role field and not a change to the four pre-existing injections.
+
+**Why it exists**: a native subagent does not inherit the parent's standing instruction layer, and an external CLI loads only the harness of the directory it starts in. Without an explicit workdir the child runs against the caller's cwd — or none — so the target project's `AGENTS.md` (its rules, write boundaries and approval discipline) never reaches it. The observed failure is cross-project work executed under the caller's conventions instead of the target's, with the parent reporting it as compliant.
+
+**Three-piece — missing any one blocks the dispatch（缺一即拒发）**: every payload, for every carrier (native / virtual / external) and every locus (including work on the caller's own project data), MUST carry
+
+1. `workdir=<absolute path>` — the target project root; for code work, the repository root;
+2. the **first-read duty** — "before acting, read `<workdir>/AGENTS.md` and follow it and everything it references"; if that file is absent, walk up to the nearest directory containing one; if none exists, proceed on the brief and mark the receipt `absent`;
+3. the **return receipt** — the return MUST carry one line `harness=<resolved AGENTS.md path>` (or `harness=absent`). A static guidance block in the child's definition is NOT loading evidence; only the receipt is.
+
+**Refusal and settlement**: a payload missing any piece MUST NOT be dispatched. A return without the receipt MUST NOT be consumed as verified work — settle it as a detection defect, never `completed`.
+
+**External CLI**: `cd <repo> && <cli> -w <repo>` satisfies the workdir and first-read pieces by launch form; the receipt is still required, and the guidance block MUST NOT be duplicated into the prompt.
+
+**Remote is not a dispatch**: reaching a remote repository through a bare `ssh <host> "<git or file command>"` loads no harness and is therefore not an execution carrier. Route it through an external CLI started at the remote repository root under that environment's measured run account, or stop and ask. The only exceptions are deterministic read-only probes and explicitly registered batch write authorizations; both lists are owned by the deploying project's delegation rules, never by this page.
+
 ## Three Execution Modes
 
 The word "subagent" covers three materially different execution mechanisms. Keep them distinct — they differ in isolation, parallelism, and how (or whether) their progress is observable.

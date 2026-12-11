@@ -10,6 +10,8 @@ classification: internal
 
 > **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
+> **Workdir harness duty（派发义务，按指针抵达）**: every execution this body dispatches or hands to a carrier — native or external, in this project or another — carries `workdir=<absolute path>` (for code work, the repository root), the first-read duty on `<workdir>/AGENTS.md`, and the `harness=<resolved path>` return receipt. Missing any piece blocks the dispatch; a return without the receipt is never consumed as verified work. Authored text: `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty. This body restates none of its rules.
+
 
 ## Goal
 

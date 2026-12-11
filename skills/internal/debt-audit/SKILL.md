@@ -36,7 +36,7 @@ Split the scope into domains whose read sets never intersect (e.g. runtime state
 
 ### 3. Dispatch one sdd-debt-governor execution per domain
 
-For each domain, dispatch one bounded execution of the agent template with: its read domain, its report path, the reuse baseline slice, the fast-fail clause, and the anomaly-line requirement. Run domains concurrently up to the slot ceiling; record `requested` / `effective` / `effective_reason`.
+For each domain, dispatch one bounded execution of the agent template with: its read domain, its report path, the reuse baseline slice, the fast-fail clause, the anomaly-line requirement, and the workdir harness three-piece — `workdir=<absolute path>` (the audited repository root), the first-read duty on `<workdir>/AGENTS.md`, and the `harness=<resolved path>` return receipt (owner: `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty; missing any piece blocks the dispatch, and a return without the receipt is never consumed as verified work). Run domains concurrently up to the slot ceiling; record `requested` / `effective` / `effective_reason`.
 
 ### 4. Verify each return
 

@@ -21,6 +21,7 @@
 - 状态脊写入模式：SPINE_WRITE_MODE=direct|transport
 - 本线类别（四元组；每次阶段派发前重新解析本线 requirements.md 的声明行）：flow_class=<值>；source=<declaration|default>；marker=<默认标记或空>；error=<owner-unavailable|->
 - 评审区间（仅 review 阶段；取自 implement 记录）：REVIEW_BASE=<sha>；REVIEW_HEAD=<sha>
+- 工作目录：workdir=<project 绝对路径>（代码工作即仓库根）。执行前先读 `<workdir>/AGENTS.md` 并遵循它与其引用的全部配置；该文件不存在则向上找最近含 AGENTS.md 的目录，仍无则按本简报执行并回执 `harness=absent`。
 ```
 
 **类别四元组的派发纪律**（owner：`contracts/driver-integration.md` C-001…C-003；本段只规定派发什么，不复制类别判据）：
@@ -47,6 +48,8 @@
 
 **决策 backed 阶段派发（owner 按指针）**：当阶段派发实施一个已记录的决策时，提示词 MUST 携带 `decision_block`（任务权威内容，不是第八个角色字段）；块的五个字段、确认与实施回执义务归 `.specify/shared/definitions/decision-definitions.md` § 传递与实施，本骨架不复述，也不得改写既有三段骨架。
 
+**工作目录 harness 三件套（owner 按指针）**：第①段的 `workdir=` 行与首读义务、第③段的 `harness=` 回执行，合起来是派发三件套；判据归 `.specify/shared/definitions/subagent-definitions.md` § Workdir Harness Duty（本骨架只携带实例，不复述判据）。缺任一件即**派发构造缺陷**，与缺四元组键同等处置（U4 不放行）；两种承载拓扑逐字相同。**裸 `ssh <host> "<git/文件命令>"` 不是阶段承载**——远程阶段一律经外部 CLI 以远端仓库根为 workdir 启动（运行账号按目标环境实测），否则停下请示。
+
 ### 第③段：完成尾标与回传契约
 
 ```text
@@ -54,6 +57,7 @@
 - 若本阶段无法完成（阻塞、发现规格矛盾、环境缺失），最后一行输出显式异常行：`ANOMALY: <一句话事实>`。
 - 最后一行既不是完成哨兵也不是显式异常行 = 卡死信号，主代理将按卡死程序处置。
 - 对齐说明：本回传契约与快速失败纪律（fast-fail）的子代理派发注入义务一致——异常必须显式回传，静默是不被接受的输出。
+- 回传中（完成哨兵或异常行之前）必带一行 `harness=<实际解析的 AGENTS.md 路径>`（无则 `harness=absent`）；缺该回执的回传不被当作已验证工作消费。
 ```
 
 ### 只读阶段变体（Read-only Stage Variant）
