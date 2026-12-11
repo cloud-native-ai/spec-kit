@@ -1,0 +1,37 @@
+# Verbatim re-verification at implement — 2026-12-11 (T009)
+
+**Subject**: the two verbatim carryings owned by `requirements.md` — the `**Input**` delegation
+quote and the § 规则正文 R1/R2 block — must be unchanged through implement (FR-001 / FR-002,
+C-01 / C-02). The dispatch brief itself is a run-time input, not a repository artifact; the
+requirements-stage evidence (`test-evidence/verbatim-check.txt`) records the original PASS and
+its shape (INPUT 131 chars each; R1/R2 19 lines each). This re-run reproduces that shape and
+proves the carrying is byte-identical to the requirements-stage commit.
+
+**Method (reproducible)**:
+
+1. Extract the `**Input**` quoted string (with its quotes) and the block from the `### R1 — ` heading
+   to the line before `## 既有约束`, stripping only the trailing sectioning blank line.
+2. Compare both regions line-by-line between `HEAD` and `ccf62e0c6` (requirements stage); a non-empty
+   difference is the failure condition.
+
+**Readings**:
+
+- `**Input**` quoted length = 131 (payload without quotes = 129) — matches the recorded 131-char shape.
+- R1/R2 content lines = 19 — matches the recorded 19-line shape.
+- HEAD vs requirements-stage line-by-line difference = 0 for both regions → **PASS** (no in-place repair needed).
+
+**Guard face-4 run after the R1 section became visible** (read-only, via the unique entry):
+
+Command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh -p no:cacheprovider tests/contract/test_docs_pattern_discipline.py -k "test_face4_source_pointer"`
+Exit: 0
+
+```text
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.56s ===============================
+```

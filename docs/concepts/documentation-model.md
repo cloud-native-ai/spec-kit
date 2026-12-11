@@ -2,6 +2,9 @@
 
 > Formal home of the documentation-space design distilled from the retired notes `docs/notes/docs-design.md` and `docs/notes/notes-design.md` (spec 033, Feature 037, ADR-0001). Operated by the `/speckit.docs` reconcile command — see [../reference/commands/docs.md](../reference/commands/docs.md).
 
+**Readers**: Project developers and their agents who write, review or navigate the `docs/` space, and the maintainers of the documentation-space rules recorded on this page.
+**Reading scenario**: When deciding what a `docs/` document may carry, how to point at the owner of a concrete fact instead of copying it, or how readers and agents reach and index a document.
+
 ## Two-layer model
 
 - **Root = thin layer (entry + index)**: never more than one screen. When a root file grows, its content sinks into `docs/` and the root keeps a summary + links.
@@ -68,3 +71,46 @@ only tells you what you will meet.
 
 - **Incremental**: every complex `/speckit.*` command ends with the docs-sync evaluation step (`shared/workflow/docs-step.md`): 需记录（目标文档 + 要点） or 无需记录.
 - **Convergent**: `/speckit.docs` reconciles the whole space on demand (tolerance band, dry-run plan, tiered confirmation, archive-not-delete, audit trail in `docs/.speckit/`).
+
+## R1 Content Discipline
+
+This section defines what a `docs/` document may carry. A document carries **abstract design patterns** — the problem, the shape of an approach, applicability, tradeoffs, boundaries and when not to use it — plus concepts and navigation: the "why and how" layer. A concrete fact that code or a machine artifact records authoritatively (an enumeration list, a count, a threshold, a field or configuration literal, a version number, a file manifest, an instance of schema detail) MUST NOT be copied into a document when it already has an owner; it MUST be referenced by path or anchor. The judgment applies only to **value-claiming units** — a text unit that asserts or reproduces one of those concrete-fact classes. The unit granularity is: table → cell (mixed tables are judged cell by cell), list → list item, all other prose → paragraph. Pattern discussion that does not claim such values (problem, approach, applicability, tradeoff, boundary, when-not, concept, navigation) is outside the judgment scope and is allowed as non-concrete-fact text.
+
+| State | Condition | Disposition |
+|-------|-----------|-------------|
+| S1 — Concrete fact (owner found) | Owner question = found and Drift question = yes | Pointer reference only (see the Source pointer grammar below); a derived projection shown for readability MUST carry a [[STR-001]] `Source:` pointer line. Drift question = no (the unit does not reproduce the owner's current value) → non-concrete fact (allowed). |
+| S2 — Unowned concrete fact (owner absent) | Owner question = not found | MUST NOT enter the documentation space — first establish an owner in code or a machine artifact, then reference it by pointer. |
+| S3 — Undecidable (owner undecidable) | Owner question = undecidable | MUST NOT enter the documentation space (conservative, same as S2); re-judge after the owner is adjudicated. |
+
+1. **Owner question**
+   Does this value have exactly one identifiable owner when the OSOT owner-selection order is applied (by pointer to the guideline)? The answer is three-valued: **found**, **not found**, or **undecidable** (two or more tied candidates that the order cannot settle, or insufficient information). A dated record is not an owner — a fact copied from a record is judged against its real owner.
+2. **Drift question**
+   Evaluated only when the Owner question answers **found**: if the owner's content changes while this document stays unchanged, would this text become stale?
+
+An unowned concrete fact MUST NOT enter the documentation space.
+
+**Allowed reference forms** are paths, identifiers, command names, link sentences that point at the owner, and derived projections that carry a [[STR-001]] `Source:` pointer line. **Forbidden copy forms** are drifting lists, values, counts or enumeration bodies that carry no resolvable pointer.
+
+This section practices what it states: it does not re-list another owner's enumerations or values. Reserved filenames are owned by the constitution's Principle X (pointer only); the directory taxonomy, the notes lifecycle and the root-entry registry are owned by the create-docs Desired-State Baseline (pointer only).
+
+### Source Pointer Grammar ([[STR-001]])
+
+A derived projection that must be shown for readability carries its ownership as a pointer line, not as prose. The pointer line has a closed grammar and is judged line by line:
+
+- **Form**: its own line (an optional `>` quote prefix is allowed), beginning case-sensitively with the literal `Source:`, followed by a single space and then **exactly one** backtick-wrapped repository-root-relative path token (an optional `#<anchor>` fragment may follow). Free notes after that token may carry backtick-wrapped identifiers or command names, but a second path-shaped token is a violation — multiple owners use multiple `Source:` lines.
+- **Target**: the path MUST resolve, from the repository root, to an existing **file**; a directory path is a violation. When an anchor is given it SHOULD point at a stable heading — anchor completeness is a review dimension, not a mechanically guaranteed property.
+- **Completeness**: every owner of a derived projection MUST be named by at least one `Source:` line; a missing owner line is a violation.
+- **Placement**: for a table, the pointer line sits immediately before or after the table (no blank line in between); for a paragraph or an enumeration, it sits at the end of the same paragraph. A table column is not a permitted form.
+- **Parse duty**: a `Source:` path that does not resolve is a pointer defect judged by the R1 mechanical guard; broken markdown links remain the reconcile's `broken-link` duty — both belong to the same pointer-defect class and share one repair path. Projection freshness (whether a shown value has drifted since its owner changed) is not mechanically guaranteed here; review and reconcile carry it.
+
+Grammar examples and counterexamples MUST sit inside fenced code blocks: a same-shape line inside a fence never participates in line-level judgment, while an unfenced `Source:` line is a checked pointer line.
+
+```text
+Source: `docs/concepts/documentation-model.md#r1-content-discipline`
+```
+
+```text
+Source: `docs/concepts/documentation-model.md` `scripts/python/doc-consistency-check.py`  # two path-shaped tokens — invalid; one line per owner
+Source: `docs/concepts/`                                                                  # directory target — invalid
+Source: `docs/concepts/not-a-file.md`                                                     # unresolvable path — invalid
+```
