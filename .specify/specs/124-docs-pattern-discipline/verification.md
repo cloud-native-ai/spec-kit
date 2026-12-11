@@ -421,6 +421,5 @@ re-validation on the tree being closed.
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=4b7de3a5b2a5028da8583f7d1b3a561fa99f8132
-HARD_GATE_END_SHA=f2b2eaaebc708d431e0b4ec1ced6fa6f1a85dc1a
-
+HARD_GATE_END_SHA=f02be7fa594900d1f68aec7faa553221470b0c25
 `base` 取 requirements.md 首次落盘提交 `ccf62e0c6` 的第一父提交 `4b7de3a5b`（本线 base）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
