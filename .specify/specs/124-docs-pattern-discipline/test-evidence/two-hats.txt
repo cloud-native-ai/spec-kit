@@ -1,0 +1,63 @@
+# Two hats — 2026-12-11 (T019)
+
+**Purpose**: fan out the command template and the two skill sources through the existing
+generators, then verify the docs per-tool copies and the two skill mirrors against the
+edit-time baseline (FR-019; C-19; SC-007).
+
+## 1. Write mode — generators produce the copies / mirrors
+
+Command: `python3 scripts/python/regen-command-copies.py`
+
+```text
+Regenerated command copies for 4 tools.
+regen-command-copies rc=0
+```
+
+Command: `python3 scripts/python/sync-mirrors.py --write --only skills/external/create-docs --only skills/external/improve-docs`
+
+```text
+scope --only: skills/external/create-docs, skills/external/improve-docs
+ok    skills/external/ == .specify/skills/ (8 files, byte-identical)
+sync-mirrors rc=0
+```
+
+## 2. Check mode — zero drift against the edit-time baseline
+
+T001 baseline (test-evidence/pre-change-measurements.md): regen `--check` rc 0; sync `--check`
+failure-pair set empty (rc 0, `ok skills/external/ == .specify/skills/ (8 files, byte-identical)`).
+
+Command: `python3 scripts/python/regen-command-copies.py --check`
+
+```text
+OK: all per-tool command copies match the source templates.
+regen --check rc=0
+```
+
+Command: `python3 scripts/python/sync-mirrors.py --check --only skills/external/create-docs --only skills/external/improve-docs`
+
+```text
+scope --only: skills/external/create-docs, skills/external/improve-docs
+ok    skills/external/ == .specify/skills/ (8 files, byte-identical)
+sync --check rc=0
+```
+
+Failure-pair set: empty — identical pair-for-pair to the T001 baseline (zero new drift).
+
+## 3. Byte identity of the two mirror pairs
+
+```text
+cmp create-docs rc=0
+cmp improve-docs rc=0
+```
+
+## 4. Copy content — the new pointer subsection traveled into every docs per-tool copy
+
+```text
+.claude/commands/speckit.docs.md
+.github/prompts/speckit.docs.prompt.md
+.qoder/commands/speckit.docs.md
+.opencode/command/speckit.docs.md
+```
+
+**Conclusion**: four per-tool docs copies regenerated from `templates/commands/docs.md`; two skill
+mirrors written by `sync-mirrors.py`; both `--check` gates are clean and both pairs are byte-identical.
