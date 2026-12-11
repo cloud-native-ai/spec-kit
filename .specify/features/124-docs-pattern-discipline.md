@@ -5,7 +5,7 @@
 **Description**: 为文档空间确立两条可判定纪律：R1 文档只写抽象设计模式、具体信息（枚举/计数/阈值/字面量/版本/清单/schema）由代码或机器工件自记录、文档只按路径/锚点指针引用（owner 文档、带日期记录、测试钉值三类豁免，主体集 = `docs/` 文档空间与 docs 命令/两技能产出）；R2 文档开头声明 Readers/Purpose、每份文档可被根入口或所属区域 `index.md` 到达（无孤儿）、链接路径可解析且断链在 `/speckit.docs` reconcile 中检出、单一机器可读索引裁决为 docs 根索引层并由 reconcile 维护。规范正文唯一落位 `docs/concepts/documentation-model.md`，命令/技能按指针引用；至少一个既有 pytest 守卫覆盖 R2 可机械面；不新增 linter 服务/常驻进程，不收敛既有语料（冻结基线）。
 **Status**: Planned
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11（plan 落盘：五份契约 23 主条款 + 8 子条款；Expected Artifact Set standard；pre-analyze --stage plan pass 0 error / 35 预期 advisory）
+**Last Updated**: 2026-12-11（tasks 落盘：tasks.md 34 任务行 / 9 相位（Setup 3 / Foundational 2 / US1 4 / US2 2 / US3 2 / US4 2 / US5 4 / US6 8 / Polish 7）；Tests Mode ON；绿点 31/31；三门读数见 `test-evidence/tasks-gates.txt`）
 
 ## Overview
 
@@ -73,6 +73,8 @@ Plan 已运行（2026-12-11，`.specify/specs/124-docs-pattern-discipline/plan.m
 - Plan: .specify/specs/124-docs-pattern-discipline/plan.md
 - Plan Artifacts: research.md / data-model.md / contracts/（5 份）/ quickstart.md / feature-ref.md
 - Evidence (plan): .specify/specs/124-docs-pattern-discipline/test-evidence/（research-measurements.txt / plan-gates.txt / plan-audit.md）
+- Tasks: .specify/specs/124-docs-pattern-discipline/tasks.md
+- Evidence (tasks): .specify/specs/124-docs-pattern-discipline/test-evidence/（tasks-gates.txt / coverage-accounting.txt / tasks.jsonl）；coverage-baseline.txt
 - Owner page (to extend in implementation): `docs/concepts/documentation-model.md`
 - Guards (to create in implementation): `tests/contract/test_docs_pattern_discipline.py`（缺省路径，A-07）
 
@@ -83,3 +85,4 @@ Plan 已运行（2026-12-11，`.specify/specs/124-docs-pattern-discipline/plan.m
 | 2026-12-11 | requirements | Draft | 23 FR / 10 SC / 12 assumptions / 9 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（380 行 / 33 definition rows / 1 shared string）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 11 预期 advisory）；E3 `not-run-docs-only`；Feature 124 行 + 本详情文件已注册；绑定待 clarify 复扫（A-09） |
 | 2026-12-11 | clarify | Draft | Mode A 无人值守自裁（6 条 Clarifications 行追加，Q 6→12）：索引 owner 去重路径 / `Source:` 文法 / 存量记账口径 / 守卫切分 / owner 页落位纪律；A-09 复扫保留绑定；回写 FR-005/006/015/017/020/023 + Edge Cases + A-04/05/07/08/09；validator `status ok`（389 行 / 33 definition rows，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 15 预期 advisory）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`） |
 | 2026-12-11 | plan | Planned | 五份契约（23 主条款 + 8 子条款，clauses=31 与门读数一致）；Expected Artifact Set standard（4 modify 共享根 + 1 新建守卫 + 2 镜像 + 4 副本 + 2 pinned-test + 2 lifecycle）；Mirror Obligations 基线 rc 0；Fact Impact Sweep 1 affected（PA7 日期化修订）/ 8 coincidental；pre-analyze --stage plan pass（0 error / 35 预期 advisory）；overlap / decision-tensions 读数见 test-evidence/plan-gates.txt；E3 not-run-docs-only |
+| 2026-12-11 | tasks | Planned | tasks.md 34 任务行 / 9 相位（Setup 3 / Foundational 2 / US1 4 / US2 2 / US3 2 / US4 2 / US5 4 / US6 8 / Polish 7）；Tests Mode ON（宪法 IV + VII template-only 条款；守卫 = 五面结构契约模块，T005 先红）；绿点 31/31 条款各认领一次（coverage 预检 claimed 31 / FR 23/23 / uncovered-beyond-baseline 0）；命令模板含再生成副本任务（T019）与技能镜像任务（T019 / T028 复核）；validate-tasks PASS 0 error / 0 warning；decomposition proceed（fr=23 / task rows=34）；pre-analyze --stage tasks pass（0 error / 38 预期 missing-path advisory，clauses=31）；冻结 spec 内 coverage-baseline.txt（787 行 / 785 名）；E3 not-run-docs-only；状态维持 Planned（implement 未开始） |
