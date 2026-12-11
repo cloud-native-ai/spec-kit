@@ -1,0 +1,71 @@
+# Full-module green run — guard module (T026) — 2026-12-11
+
+**Purpose**: full-module run of the five-face guard through the unique entry, plus the self-reference closure readings (FR-020 / FR-021; C-23; SC-010).
+
+## 1. Run — complete output and exit status
+
+Command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --names-out .specify/.tmp/pkg3/guard-names.txt tests/contract/test_docs_pattern_discipline.py`
+
+Exit: 0 (7 passed)
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_pattern_discipline.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [7 items]
+
+.......                                                                  [100%]
+============================== 7 passed in 6.59s ===============================
+# failed-name list written: .specify/.tmp/pkg3/guard-names.txt (0 entries) passes=1
+```
+
+## 2. Name-level reading against the implement-entry frozen baseline
+
+`guard-names.txt` entries: 0. `comm -13 <baseline-failed.txt> <guard-names.txt>` equivalent: current − baseline = 0 names.
+
+## 3. Self-reference readings — orphan / no-declaration sets and the changed-set document
+
+Command: `/usr/bin/python3 .specify/.tmp/pkg3/t026_selfref.py` (read-only; reuses the guard helpers `_formal_docs` / `_orphan_set` / `_baseline_entries` and the existing reader engine `check_reader`).
+
+```text
+formal= 95
+orphans current= 75  baseline= 75  current-baseline= []
+no-declaration current= 93  baseline= 94  current-baseline= []
+owner doc in current orphans: True
+owner doc in current no-declaration: False
+other finding rules: []
+owner doc R1 section: True | R2 section: True
+owner doc Source-line issues in R1: []
+owner doc decision sentence: True
+owner doc role sentence: True
+```
+
+Readings: both name-level differences `current − baseline` are empty (orphans 75 = 75; no-declaration 93 < 94 — the owner page left the set after the pkg1 declaration, an improvement, not a regression); the changed-set document passes the R1 section Source-line scan and carries both R2 landmark sentences; other reader-face rule kinds: none.
+
+## 4. Smoke invocation — the verbatim `smoke_command` value
+
+Command: `env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_pattern_discipline.py`
+
+Exit: 0 (7 passed)
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_pattern_discipline.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [7 items]
+
+.......                                                                  [100%]
+============================== 7 passed in 6.57s ===============================
+```

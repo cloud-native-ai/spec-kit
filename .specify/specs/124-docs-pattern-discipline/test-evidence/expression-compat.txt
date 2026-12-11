@@ -1,0 +1,234 @@
+# Expression compatibility — PA7 re-pin (T020) — 2026-12-11
+
+**Purpose**: append one dated revision sentence to the `skills/external/improve-docs/SKILL.md` entry of `ALLOWED_POST_BASELINE_CHANGES` (Feature 124 adds the R1/R2 pointer only), then run the module through the unique entry and record the name-level reading against the implement-entry frozen baseline (FR-022; F8; C-21).
+
+## 1. Edit — reason string only
+
+Command: `git diff tests/contract/test_expression_compatibility.py`
+
+```diff
+diff --git a/tests/contract/test_expression_compatibility.py b/tests/contract/test_expression_compatibility.py
+index b74c69b1a..00cc39c64 100644
+--- a/tests/contract/test_expression_compatibility.py
++++ b/tests/contract/test_expression_compatibility.py
+@@ -546,7 +546,9 @@ ALLOWED_POST_BASELINE_CHANGES = {
+             "strictly more than a needle check. The drift stays bounded the same way: "
+             "every marker lies in the diagram-obligation scope above, none names an "
+             "engine or an owner document from C-5's closed wiring surface, and this "
+-            "entry authorizes nothing outside that scope."
++            "entry authorizes nothing outside that scope. "
++            "2026-12-11 Feature 124: adds the R1/R2 pointer only; no assertion, marker "
++            "or tolerance changes."
+         ),
+         "markers": (
+             "--action obligation",
+```
+
+Assertions unchanged: the diff touches the reason string only; `markers` (six entries) and `added_markers: True` are byte-identical to the baseline entry.
+
+Allowlist markers present in the live `skills/external/improve-docs/SKILL.md`:
+
+```text
+OK   --action obligation
+OK   docs/.speckit/runs/*-diagram-trace.json
+OK   create-docs/references/diagram-obligation.md
+OK   orphan-rendered
+OK   staleness finding
+OK   skills/external/draw-diagram
+```
+
+## 2. Module run — unique entry, complete output
+
+Command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --names-out .specify/.tmp/pkg3/expr-names.txt tests/contract/test_expression_compatibility.py`
+
+Exit: 1 (5 failed / 11 passed — the same five names as the implement-entry frozen baseline; see § 3)
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_expression_compatibility.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [16 items]
+
+.......FFF..FF..                                                         [100%]
+=================================== FAILURES ===================================
+______________ test_c5_non_wiring_files_keep_their_frozen_hashes _______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_non_wiring_files_keep_their_frozen_hashes():
+>       manifest = _hash_manifest()
+                   ^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_compatibility.py:1030: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expression_compatibility.py:399: in _hash_manifest
+    text = _read(HASH_MANIFEST)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), "expected file missing: %s" % path.relative_to(REPO_ROOT)
+E       AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt').is_file
+
+tests/contract/test_expression_compatibility.py:325: AssertionError
+__________________________ test_c1_zero_new_commands ___________________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_zero_new_commands():
+        template_files = sorted(COMMANDS_DIR.glob("*.md"))
+        stems = sorted(path.stem for path in template_files)
+>       assert stems == sorted(FROZEN_COMMANDS), (
+            "command template name set drifted (C-1: zero new / renamed / deleted "
+            "commands). expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_COMMANDS),
+                len(stems),
+                sorted(set(stems) ^ set(FROZEN_COMMANDS)),
+            )
+        )
+E       AssertionError: command template name set drifted (C-1: zero new / renamed / deleted commands). expected 32, found 33; symmetric difference: ['decide']
+E       assert ['agents', 'a...itution', ...] == ['agents', 'a...itution', ...]
+E         
+E         At index 6 diff: 'decide' != 'derive'
+E         Left contains one more item: 'tools'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:447: AssertionError
+______________________ test_c1_skill_inventory_is_frozen _______________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_skill_inventory_is_frozen():
+        found = sorted(
+            "%s/%s" % (layer, directory.name)
+            for layer in ("external", "internal")
+            for directory in (SKILLS_DIR / layer).iterdir()
+            if directory.is_dir() and (directory / "SKILL.md").is_file()
+        )
+>       assert found == sorted(FROZEN_SKILLS), (
+            "skill inventory drifted (C-1: zero new / renamed / deleted skills). "
+            "expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_SKILLS),
+                len(found),
+                sorted(set(found) ^ set(FROZEN_SKILLS)),
+            )
+        )
+E       AssertionError: skill inventory drifted (C-1: zero new / renamed / deleted skills). expected 60, found 61; symmetric difference: ['internal/decide-batch']
+E       assert ['external/co...t-utils', ...] == ['external/co...t-utils', ...]
+E         
+E         At index 31 diff: 'internal/decide-batch' != 'internal/derive-architecture'
+E         Left contains one more item: 'internal/view-team'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:473: AssertionError
+_______________________ test_c5_wiring_surface_is_closed _______________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_wiring_surface_is_closed():
+        offenders: list[str] = []
+        for path in sorted(COMMANDS_DIR.glob("*.md")):
+            if path.name in WIRING_TEMPLATES + POST_077_WIRING_TEMPLATES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (path.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+        for skill_file in sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        ):
+            if skill_file.relative_to(REPO_ROOT).as_posix() in WIRING_SKILLS:
+                continue
+            text = skill_file.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (skill_file.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+>       assert not offenders, (
+            "C-5: wiring is closed to W1-W4; extra references found:\n- "
+            + "\n- ".join(offenders)
+        )
+E       AssertionError: C-5: wiring is closed to W1-W4; extra references found:
+E         - templates/commands/feedback.md -> flow-class-check.py
+E         - skills/external/improve-docs/SKILL.md -> doc-consistency-check.py
+E         - skills/internal/create-team/SKILL.md -> flow-class-check.py
+E       assert not ['templates/commands/feedback.md -> flow-class-check.py', 'skills/external/improve-docs/SKILL.md -> doc-consistency-check.py', 'skills/internal/create-team/SKILL.md -> flow-class-check.py']
+
+tests/contract/test_expression_compatibility.py:1205: AssertionError
+______________ test_c6_feedback_step_edit_is_additive_single_line ______________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c6_feedback_step_edit_is_additive_single_line():
+        proc = _git("diff", "-U0", PRE_CHANGE_HEAD, "--", "shared/workflow/feedback-step.md")
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        removed: list[str] = []
+        added: list[str] = []
+        for line in proc.stdout.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+            if line.startswith("-"):
+                removed.append(line)
+            elif line.startswith("+") and line[1:].strip():
+                added.append(line[1:])
+        declared_removals = {
+            text for texts in C6_LATER_REMOVALS.values() for text in texts
+        }
+        undeclared = [line for line in removed if line[1:] not in declared_removals]
+>       assert not undeclared, (
+            "C-6: the existing complexity criterion and red-line paragraphs must stay "
+            "byte-identical — undeclared removed lines: %r (declared: %r)"
+            % (undeclared, sorted(declared_removals))
+        )
+E       AssertionError: C-6: the existing complexity criterion and red-line paragraphs must stay byte-identical — undeclared removed lines: ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.specify/memory/trigger/telemetry.jsonl` MUST NOT be read', '-mutation authority, and it is never written under `.specify/memory/feedback/`. It feeds', '-   The engine zips all pending entries into `.specify/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`'] (declared: ['  (`--threshold` / `SPECKIT_FEEDBACK_THRESHOLD`).', '- The engine store lives at `.specify/feedback/`; threshold defaults to `10`'])
+E       assert not ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.sp...fy/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`']
+
+tests/contract/test_expression_compatibility.py:1497: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+FAILED tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+FAILED tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+FAILED tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+FAILED tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+========================= 5 failed, 11 passed in 6.37s =========================
+# failed-name list written: .specify/.tmp/pkg3/expr-names.txt (5 entries) passes=1
+```
+
+## 3. Name-level reading against the frozen baseline
+
+Baseline: `.specify/specs/124-docs-pattern-discipline/baseline-failed.txt` (243 names, captured 2026-12-11 at implement entry, before the first edit).
+
+`comm -13 <baseline> <current names>` equivalent (set difference, both sorted by the runner): current − baseline = 0 (empty → zero new failure names).
+
+The five current failures of this module are all baseline names (pre-existing, unchanged set):
+
+```text
+tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+```
+
+## 4. Observation — C-5 offender message grew inside an already-red test (disclosed, not repaired)
+
+`test_c5_wiring_surface_is_closed` was already failing at baseline with two offenders (`templates/commands/feedback.md -> flow-class-check.py`, `skills/internal/create-team/SKILL.md -> flow-class-check.py`). The 2026-12-11 Feature 124 improve-docs wiring (T017) adds one offender line to the same failing test message: `skills/external/improve-docs/SKILL.md -> doc-consistency-check.py` (the step-5 reader-face declaration check names the engine).
+
+- Failure NAME unchanged (`test_c5_wiring_surface_is_closed` is a baseline name) → the declared name-level judgment (FR-023 / C-21: `current − baseline = ∅`, never absolute green) holds.
+- No assertion value, marker or tolerance changed; the feature design (FR-018 / C-18) mandates the improve-docs declaration-check duty, and the Fact Impact Sweep (F1–F8) predicted no assertion flip.
+- The C-5 closed-surface guard belongs to feature 069a; its pre-existing redness is outside this feature's repair scope (FR-023: existing corpus gaps are not repaired here). Disclosed for the orchestrator; no local repair.
+
+## 5. Reading
+
+T020 complete: dated revision sentence appended (2026-12-11 Feature 124: adds the R1/R2 pointer only; no assertion, marker or tolerance changes); all six allowlist markers present in the live skill; module run captured; new failure names vs the frozen baseline = 0.

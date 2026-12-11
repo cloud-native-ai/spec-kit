@@ -546,7 +546,9 @@ ALLOWED_POST_BASELINE_CHANGES = {
             "strictly more than a needle check. The drift stays bounded the same way: "
             "every marker lies in the diagram-obligation scope above, none names an "
             "engine or an owner document from C-5's closed wiring surface, and this "
-            "entry authorizes nothing outside that scope."
+            "entry authorizes nothing outside that scope. "
+            "2026-12-11 Feature 124: adds the R1/R2 pointer only; no assertion, marker "
+            "or tolerance changes."
         ),
         "markers": (
             "--action obligation",
