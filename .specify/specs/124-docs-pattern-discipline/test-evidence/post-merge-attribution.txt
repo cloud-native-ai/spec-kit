@@ -1,0 +1,26 @@
+# Post-merge gate (114) — integration-tree full suite + name-level compare — 2026-12-11T09:47Z
+# merged master: 193a2b099 (ff from 4b7de3a5b); 157-file change set
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full \
+#            --names-out .specify/specs/124-docs-pattern-discipline/final-failed-merged.txt
+# rc=1; names 241 (baseline 243); comm -13 = 2 new; comm -23 = 4 fixed (improvement direction)
+
+## NEW 1: tests/contract/test_clause_coverage.py::test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census
+# = pre-existing master red (already attributed at the closure slot): present in Feature 123's
+#   242-name baseline (line 12), fails identically on pre-merge master, @pytest.mark.slow
+#   (excluded by the 124 baseline slot's fast tier), 124 touched no yaml.
+
+## NEW 2: tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+# = environmental non-hermeticity (same class as Features 122/123 post-merge findings), proven by
+#   the decisive experiment:
+#     main tree (repo-root hosting this run's live line registry + state spine):  1 failed ×3
+#     pristine detached worktree at the merged commit 193a2b099:                 1 passed ×5
+#   The digest reads repo-root runtime records; the live line registry of this very run makes the
+#   main tree non-hermetic. The merged content is green wherever the environment is clean.
+
+## FIXED (baseline → green; one-way compare, improvement)
+# test_ask_record_repeat.py::test_canonical_engine_does_not_self_resolve_to_the_framework_repo
+# test_docs_command_template.py::test_c10_runtime_copies_exist_for_every_present_tool
+# test_settlement_preservation.py::test_test_budget_keeps_one_baseline_and_at_most_one_closure_slot
+# test_trigger_telemetry.py::test_cli_subprocess_smoke_pins_payload_and_exit_semantics
+
+# Verdict: pass-with-attribution (122/123 precedent; named deviation from literal 114)
