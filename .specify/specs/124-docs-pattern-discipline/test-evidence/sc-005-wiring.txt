@@ -1,0 +1,62 @@
+# SC-005 wiring evidence — 2026-12-11 (T017)
+
+**Purpose**: locating records for the three additive wiring sites (FR-016, FR-018; C-18):
+pointer sentences to the R1/R2 owner body and the reconcile index-maintenance/check duty
+lines. Read-only greps against the edited sources.
+
+## 1. templates/commands/docs.md — outline subsection + pointers
+
+```text
+$ grep -n "R1/R2 纪律指针与索引义务" -A 3 templates/commands/docs.md
+62:### R1/R2 纪律指针与索引义务(增补,不复制正文)
+63-
+64-- **规范正文按指针抵达**:`docs/concepts/documentation-model.md#r1-content-discipline`(R1 内容纪律)与 `docs/concepts/documentation-model.md#r2-navigation-and-index-discipline`(R2 导航与索引纪律)是两条纪律的唯一正文;本命令只按仓库路径 + 节锚点引用,不复述其规则。
+65-- **reconcile 的索引维护与检查义务**:本轮收敛把「新建 / 移动的文档挂到最近的人工索引」「缺失区域索引的补齐」列为 desired state 的收敛项,并在验证阶段把每个受触文档的索引挂接与 Readers/Purpose 声明读数写入残差报告;判定口径归上述 owner 锚点(按指针),本命令只认领义务。
+
+$ grep -n "documentation-model.md#" templates/commands/docs.md
+64:- **规范正文按指针抵达**:`docs/concepts/documentation-model.md#r1-content-discipline`(R1 内容纪律)与 `docs/concepts/documentation-model.md#r2-navigation-and-index-discipline`(R2 导航与索引纪律)是两条纪律的唯一正文;本命令只按仓库路径 + 节锚点引用,不复述其规则。
+```
+
+Structure invariants: `## ` headings remain the six-section sequence; `R0 需求解析` occurrences = 0.
+
+```text
+$ grep -n "^## " templates/commands/docs.md
+14:## User Input
+22:## Glossary
+26:## Outline
+69:## Wrap-up
+82:## Handoffs
+95:## Default Response
+
+$ grep -c "R0 需求解析" templates/commands/docs.md
+0
+```
+
+## 2. skills/external/create-docs/SKILL.md — non-numbered index duty + Reconcile Loop R2/R6
+
+```text
+$ grep -n "Index duty" skills/external/create-docs/SKILL.md
+69:**Index duty (义务指针，非第六个编号条目)**: every created or moved document is attached to its nearest human index in the same reconcile, and a missing area index is a convergence item. This paragraph carries the duty sentence only — the rule body (reader declaration, reachability closure, orphan predicate, single-index decision) is reached by pointer at `docs/concepts/documentation-model.md#r2-navigation-and-index-discipline` and is not restated here.
+93:- R2 compute desired state — the tolerance band's reference point, covering **every document in scope on two dimensions**: the structural baseline (items 1–4) and the **diagram dimension** (item 5 + § Assets) — for a single-target scope the target document, for a full sweep every carrier. A document that satisfies the structural baseline and carries no diagram is therefore already non-conforming, not "compliant with a follow-up". Index placement joins the structural readings: an in-scope document not attached to its nearest human index is a difference item (duty pointer: § Desired-State Baseline Index duty; the rule body is reached by pointer from there). R3 diff **tolerance band first** — within-band cosmetic diffs are marked "已一致（容忍）" and never enter the plan (anti-churn: a repeat run on an unchanged space converges nothing).
+97:- R6 verify (re-run validate **and** re-run `--action obligation` with this run's record; link/symlink integrity) → **残差报告** (inline): converged / archived / tolerated / pending-human-decision, and a **diagram-dimension block** carrying its five counts (`satisfied` / `missing` / `stale` / `exempted` / `not-evaluated`) plus the two predicates `converged` and `clean` as the checker reports them. **Convergence criterion is `converged`, not `clean`** (`contracts/diagram-obligation.contract.md` § `C-013`): any non-zero `missing` / `stale` / `not-evaluated` blocks the "收敛完成" conclusion, while `exempted` is counted separately and is a **lawful terminal state, not a residual** — an exempted space converges as `converged=true` + `clean=false`, and MUST NOT be reported as unconverged. Every count MUST be accompanied by the four evidences `FR-022` names for each document behind it: source path, rendered face path(s), the document's reference, and the trace-record path. **`D-001`'s semantic face is named once per report as 未覆盖**: a diagram whose picture still disagrees with its prose is not converged by this mechanism (the checker has no parser), and the report says so rather than implying a clean bill. A move that adds or removes a documentation directory can stale a site layer's mounts — report it as a `create-pages` follow-up, never repair it here. **门禁补强**:按门禁 owner `shared/workflow/expression-gates.md` 的 `skill:create-docs` 调用点行——当调用方已解析为文档型算子集时,对受触文档执行 `python3 .specify/scripts/python/doc-consistency-check.py --action verify --path <每个受触文档> [--spec-dir <spec-dir>] --strict`(`--path` 逐个列出本轮受触文档、规格面存在时另加 `--spec-dir`;复用调用方同一次执行的输出,不重复执行);退出码 1/2 或任一 blocking 面 `not-evaluated` 即门禁未通过,必须阻止「收敛完成」结论——owner 或引擎缺席时同样按失败呈现而非跳过。类别由调用方依 `shared/definitions/flow-class-definitions.md` 读取,本技能不新增读取、不复制判据或算子表。**Index readings**: the verification pass also reports each in-scope document's index attachment — a document still detached from its nearest human index is a pending item, never folded into 「收敛完成」 (duty pointer: § Desired-State Baseline Index duty; the rule body is reached by pointer from there).
+
+$ grep -n "Index placement joins\|Index readings" skills/external/create-docs/SKILL.md
+93:- R2 compute desired state — the tolerance band's reference point, covering **every document in scope on two dimensions**: the structural baseline (items 1–4) and the **diagram dimension** (item 5 + § Assets) — for a single-target scope the target document, for a full sweep every carrier. A document that satisfies the structural baseline and carries no diagram is therefore already non-conforming, not "compliant with a follow-up". Index placement joins the structural readings: an in-scope document not attached to its nearest human index is a difference item (duty pointer: § Desired-State Baseline Index duty; the rule body is reached by pointer from there). R3 diff **tolerance band first** — within-band cosmetic diffs are marked "已一致（容忍）" and never enter the plan (anti-churn: a repeat run on an unchanged space converges nothing).
+97:- R6 verify (re-run validate **and** re-run `--action obligation` with this run's record; link/symlink integrity) → **残差报告** (inline): converged / archived / tolerated / pending-human-decision, and a **diagram-dimension block** carrying its five counts (`satisfied` / `missing` / `stale` / `exempted` / `not-evaluated`) plus the two predicates `converged` and `clean` as the checker reports them. **Convergence criterion is `converged`, not `clean`** (`contracts/diagram-obligation.contract.md` § `C-013`): any non-zero `missing` / `stale` / `not-evaluated` blocks the "收敛完成" conclusion, while `exempted` is counted separately and is a **lawful terminal state, not a residual** — an exempted space converges as `converged=true` + `clean=false`, and MUST NOT be reported as unconverged. Every count MUST be accompanied by the four evidences `FR-022` names for each document behind it: source path, rendered face path(s), the document's reference, and the trace-record path. **`D-001`'s semantic face is named once per report as 未覆盖**: a diagram whose picture still disagrees with its prose is not converged by this mechanism (the checker has no parser), and the report says so rather than implying a clean bill. A move that adds or removes a documentation directory can stale a site layer's mounts — report it as a `create-pages` follow-up, never repair it here. **门禁补强**:按门禁 owner `shared/workflow/expression-gates.md` 的 `skill:create-docs` 调用点行——当调用方已解析为文档型算子集时,对受触文档执行 `python3 .specify/scripts/python/doc-consistency-check.py --action verify --path <每个受触文档> [--spec-dir <spec-dir>] --strict`(`--path` 逐个列出本轮受触文档、规格面存在时另加 `--spec-dir`;复用调用方同一次执行的输出,不重复执行);退出码 1/2 或任一 blocking 面 `not-evaluated` 即门禁未通过,必须阻止「收敛完成」结论——owner 或引擎缺席时同样按失败呈现而非跳过。类别由调用方依 `shared/definitions/flow-class-definitions.md` 读取,本技能不新增读取、不复制判据或算子表。**Index readings**: the verification pass also reports each in-scope document's index attachment — a document still detached from its nearest human index is a pending item, never folded into 「收敛完成」 (duty pointer: § Desired-State Baseline Index duty; the rule body is reached by pointer from there).
+```
+
+Baseline numbered items stay exactly five (1…5) — the duty paragraph is non-numbered.
+
+## 3. skills/external/improve-docs/SKILL.md — evidence anchors + declaration check
+
+```text
+$ grep -n "R1/R2 discipline anchors\|R2 declaration check" skills/external/improve-docs/SKILL.md
+59:**R1/R2 discipline anchors** — the target is bound by the R1 content discipline and the R2 navigation and index discipline; their rule bodies are reached by pointer at `docs/concepts/documentation-model.md#r1-content-discipline` and `docs/concepts/documentation-model.md#r2-navigation-and-index-discipline`. Read the relevant rule before classifying an edit; this skill cites the anchors and never restates the rules.
+93:- **R2 declaration check**: the improved document stays inside the R2 reader-declaration rule — if the edit touched the document's opening, re-run the reader-face reading (`doc-consistency-check.py --action verify --path <the document> --faces reader`) and treat a `reader-declaration-missing` finding as blocking the improvement-complete conclusion; the rule body is at the owner anchor cited in step 2.
+
+$ grep -n "One document per run\|Never create, move, rename, or archive" skills/external/improve-docs/SKILL.md
+115:- **One document per run** — or one explicitly bounded, single-dimension batch. Improving several documents by judgement is several runs. The one exception is **mandated collateral repair**: when an edit changes a heading or anchor, repairing the inbound links in other files belongs to the *same* run — leaving them broken to honour the one-document rule is a misreading, not compliance.
+116:- **Never create, move, rename, or archive** a document here — that is `create-docs`. Report the need instead. This governs **documents**: the audit entry and the feedback record written by the engines in steps 6 and Feedback are expected run outputs, not document creation.
+```
+
+Boundary literals (single-document scope, never-create/move/archive) are preserved verbatim.

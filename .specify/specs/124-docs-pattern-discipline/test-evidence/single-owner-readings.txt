@@ -1,0 +1,143 @@
+# Single-owner readings — 2026-12-11 (T018)
+
+**Purpose**: SC-001 / SC-002 normative-body count and SC-006 ownership-declaration count 
+over the repository at the pre-T019 tree (working tree; mirrors not yet regenerated), 
+with every hit classified against the allowed exception set (i)–(v) of requirements 
+§ Success Criteria measurement rules; plus the additive-form review of the three wiring 
+sites against the implement baseline `2d84fbbc0`.
+
+## 1. R1/R2 normative-body scan (SC-001 / SC-002)
+
+Method: `git grep -l -F <landmark> -- .` over tracked files; each hit classified by path.
+
+### R1 landmarks
+
+| Landmark (prefix) | Hits | Classification |
+|-------------------|------|----------------|
+| `An unowned concrete fact MUST NOT enter the documentation space.` | 6 | .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a3-findings.md — exception (iii) dated record; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+| `**Owner question**` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+| `**Drift question**` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+| `- **B1 — Owner documents**:` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+| `- **B2 — Dated records**:` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+| `- **B3 — Test literal pins**:` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+| `- **B4 — Subject set**:` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+
+### R2 landmarks
+
+| Landmark (prefix) | Hits | Classification |
+|-------------------|------|----------------|
+| `## R2 Navigation and Index Discipline` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/navigation-index.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/test-evidence/plan-audit.md — exception (iii) dated record; .specify/specs/124-docs-pattern-discipline/test-evidence/us3-guard-run.txt — exception (iii) dated record; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts) |
+| `The docs root index layer is the single machine-readable index.` | 7 | .specify/specs/124-docs-pattern-discipline/contracts/navigation-index.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a2-findings.md — exception (iii) dated record; .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a3-findings.md — exception (iii) dated record; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+| `The Documentation Map is not a second full index` | 5 | .specify/specs/124-docs-pattern-discipline/contracts/navigation-index.contract.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/plan.md — exception (iv) feature spec/design artifact; .specify/specs/124-docs-pattern-discipline/tasks.md — exception (iv) feature spec/design artifact; docs/concepts/documentation-model.md — RUNTIME-OWNER (counts); tests/contract/test_docs_pattern_discipline.py — exception (ii) test literal pin |
+
+**SC-001 result**: the R1 normative body has exactly one non-exempt home — 
+`docs/concepts/documentation-model.md` § R1; every other hit is a test literal pin (ii), 
+a dated record (iii) or the feature’s own spec/design artifacts (iv).
+
+**SC-002 result**: the R2 normative body has exactly one non-exempt home — 
+`docs/concepts/documentation-model.md` § R2; same exception pattern.
+
+## 2. SC-006 ownership-declaration count
+
+Count object (requirements § 度量口径): a sentence positively assigning a named surface 
+as the full machine-readable index (or its unique owner / single-index role); sentence-level; 
+the negative role sentence and the root-entry definition fact sentence do not count; 
+exceptions (i)–(v) do not count.
+
+Candidate sweep `git grep -n -F "machine-readable index" -- .` (all hits):
+
+```text
+.specify/features/124-docs-pattern-discipline.md:12:Standalone Feature registered at the requirements stage of line `124-docs-pattern-discipline` (2026-12-11, per the dispatch brief's fixed identity: spec directory, branch and registry row all named `124-docs-pattern-discipline`). Motivation: the documentation space has structural and lifecycle governance (create-docs baseline and reconcile loop, notes lifecycle, diagram obligation 087, link repair, audit) but lacks two content/navigation disciplines the user commissioned: documents must carry abstract design patterns rather than second copies of owner-recorded concrete facts, and documents must be navigable — readers declared, every document indexed, links resolvable, one machine-readable index for agents.
+.specify/features/124-docs-pattern-discipline.md:43:3. R2 requirements: Readers/Purpose declaration aligned with the existing reader-face baseline; index reachability with no orphans and same-change indexing; path-resolvable links with reconcile detection; single-owner machine-readable index adjudicated to the docs root index layer; index maintenance and consistency check owned by the reconcile (FR-012…FR-016).
+.specify/feedback/20261211T063656Z-speckit-clarify.md:12:summary: "Clarify stage (Mode A) for line 124-docs-pattern-discipline: 5 adjudications + A-09 reuse-first re-scan integrated — (1) single machine-readable index owner stays the docs root index layer, with reaso"
+.specify/feedback/20261211T063656Z-speckit-clarify.md:16:Clarify stage (Mode A) for line 124-docs-pattern-discipline: 5 adjudications + A-09 reuse-first re-scan integrated — (1) single machine-readable index owner stays the docs root index layer, with reasons and a dedup path for the instructions Documentation Map; (2) Source: pointer-line grammar (one literal marker + exactly one backticked repo-root path with optional anchor, multi-owner multi-line, no table column); (3) existing-corpus orphans/broken links are recorded in the frozen baseline ledger, not repaired and no TODO artifact created; (4) mechanical split pinned — pytest takes link resolution, orphan baseline-delta, reader declarations, Source pointer presence/resolution and owner-text landmarks, review takes anchor stability and semantic R1 judgements; (5) owner-page relation — additive sections in documentation-model.md, byte-identical existing sections, path+anchor pointers, boundary-1 exemption with pointer-only new text. FR-005/006/015/017/020/023 + Edge Cases + Assumptions A-04/05/07/08/09 rewritten; Clarifications appended 6 rows (6 to 12, append-only); validator ok 0 error/0 warning (389 lines / 33 definition rows, doc-order pass); pre-analyze --stage requirements pass (0 error / 15 expected missing-path advisories); artifact commit de15fcd59.
+.specify/feedback/20261211T070619Z-skill-create-checklist.md:18:Checklist stage for line 124-docs-pattern-discipline: generated a new dated requirements-quality checklist (checklists/requirements-quality-2026-12-11.md) with 40 items CHK001-CHK040 in 10 category sections: the nine dispatch-named high-risk surfaces (R1 two-question discrimination and the four closed boundaries over owner documents / dated records / test pins / docs subject set; Source: pointer grammar; R2 Readers+Purpose; index reachability and the orphan prohibition; link resolvability; the single machine-readable index adjudication; the guard's mechanical scope vs review dimensions; frozen-baseline handling of legacy orphans and broken links; the documentation-model owner-page pointer discipline) plus a dependencies/scope cluster. All 40 items carry a requirement or clause traceability anchor and a quality-dimension tag; zero implementation-behavior items; the requirements-stage checklists/requirements.md was left untouched. Gate readings: validate-requirements status ok (0 error / 0 warning, 389 lines / 33 definition rows / 1 shared string, doc-order pass); pre-analyze-check has no checklist-stage operator (usage error exit 2 recorded as tool coverage, same as the 118 precedent); flow-class lookup execution / - / source=declaration. No requirements/plan/tasks edits; E3 row not-run-docs-only (stage_base=eebe3330d) at test-evidence/checklist.jsonl.
+.specify/specs/124-docs-pattern-discipline/checklists/requirements-quality-2026-12-11.md:54:- [ ] CHK023 - SC-006 的计数对象「全量机器可读索引的所有权声明」与度量口径的判别条件是否同一——判别条件要求规范语气（MUST / MUST NOT / 封闭 / 恰有 / 定义），而裁决句地标是 `… is the single machine-readable index.` 的描述式句式；以描述句写出的所有权声明是否计入，口径与对象映射是否有缺口，(i)–(iv) 例外集是否封闭？ [Measurability, Consistency, Req §SC-006, Req §度量口径]
+.specify/specs/124-docs-pattern-discipline/contracts/navigation-index.contract.md:14:- **C-15** (single machine-readable index — ownership layering): 单一机器可读索引 MUST 有且只有一个 owner。**所有权分层（唯一读法；analyze 修复，2026-12-11）**：**索引面 owner（唯一）= docs 根索引层**——根入口 `README.md` 的分层导航（经索引链覆盖全部 `docs/`，C-13）加各区域 `index.md`；**R2 规则的规范正文 owner = `docs/concepts/documentation-model.md` 的 R2 节（唯一，C-17）**；create-docs 的 Desired-State Baseline 是「根入口 = `README.md`、覆盖全部 `docs/`」**事实**的 owner（按指针）——它不是 R2 规则的所有权声明，也不构成第二 owner；**维护者** = `/speckit.docs` 的 reconcile（维护者不是 owner）。`.specify/instructions.md` 的 **Documentation Map** MUST NOT 被维护为第二份全量索引——它的角色保留为环境级「关键文档指针表」，其生成/刷新归其既有生成流程；即 `/speckit.instructions` 生成、`/speckit.docs` 只按既有句 dispatch、不直接编辑兼容指令别名。Agent 导航 MUST 经由该单一索引，而非整树扫描。owner 正文的 R2 节 MUST 以逐字标题行 `## R2 Navigation and Index Discipline` 开头，并以一条裁决句点名该唯一索引、显式写明 Documentation Map 的非第二索引角色；裁决句 MUST 逐字含 `The docs root index layer is the single machine-readable index.`，角色句 MUST 逐字含 `The Documentation Map is not a second full index`——这些字面量是守卫面 5 的解析地标（测试钉值）。**可复算判据**：按 requirements § 度量口径的 **SC-006 计数对象**（一句正面指派命名面为「全量机器可读索引」/其唯一 owner 的句子；规范句与描述式裁决句均计入，规范语气不是门槛；句子级计数；反面角色句与「根入口定义」事实句不计）计数 = 1。(FR-015)
+.specify/specs/124-docs-pattern-discipline/plan.md:39:  - R2 节标题行以 `## R2 ` 起头；声明规则行含 `**Readers**:` / `**Reading scenario**:` 两标记；裁决句逐字含 `The docs root index layer is the single machine-readable index.`；角色句逐字含 `The Documentation Map is not a second full index`。
+.specify/specs/124-docs-pattern-discipline/requirements.md:343:- **「全量机器可读索引」所有权声明计数对象（SC-006 专用；analyze 修复，2026-12-11）**：计数对象 = **一句正面把一个命名面指派为「全量机器可读索引」（或其唯一 owner / 单一索引角色）的句子**。计入两类句式：(α) 规范句（MUST / MUST NOT / 恰有 / 唯一 + owner 指派）；(β) **描述式裁决句**（如 `… is the single machine-readable index.`）——规范语气**不是**计入门槛。计数单位 = **句子**（按句号 / 段落切分，一句计 1）；反面角色句（声明某面「不是第二份全量索引」）与「根入口定义」事实句（如 "Root entry; indexes all of `docs/`"——它定义根入口角色，不指派全量索引 owner）不计入。扫描范围 = repo scan；例外集同 (i)–(v)。期望读数：计数 = 1（owner 页 R2 节的裁决句）；任何第二条正面指派句即为违规。
+.specify/specs/124-docs-pattern-discipline/tasks.md:158:- [ ] T016 [US5] [blockedBy: T015] Author R2 节裁决句与角色句：逐字含 `The docs root index layer is the single machine-readable index.` 的裁决句（根入口 `README.md` 分层导航 + 各区域 `index.md`；**作者核对表，不落 owner 页正文**：裁决句组织时须体现所有权分层——索引面 owner = docs 根索引层唯一，R2 规则规范正文 owner = 本 owner 页 R2 节唯一，create-docs Desired-State Baseline 仅作「根入口 = README、覆盖全部 docs/」事实的指针目标，维护者 = `/speckit.docs` 的 reconcile 不是 owner；R2 节正文只落 C-15 强制的**一条裁决句与一条角色句**，分层说明 MUST NOT 写成第二、第三条独立句——SC-006 句子级计数 = 1）与逐字含 `The Documentation Map is not a second full index` 的角色句；MUST NOT 重列六类目录 / 保留文件名等他人枚举（自指，纯指针句；**保留文件名指向宪法 X**，六类目录 / notes 生命周期指向 create-docs baseline）— 承载 FR-015、FR-017，[green: contracts/navigation-index.contract.md#C-15]
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a1-findings.md:57:- statement: SC-006 计数「全量机器可读索引所有权声明」，度量口径却只定义「R1/R2 规范正文」的判别规则，且要求规范语气（MUST / MUST NOT / 封闭 / 恰有 / 定义）。合规的裁决句按计划为描述式（如 `… is the single machine-readable index.`），不含上述语气词，因而可能不被 (b) 计数；同时「一条所有权声明」按句、按文件还是按命中未定义。count = 1 无法由两个独立复核者复算。
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a1-findings.md:58:- evidence: `:334` (b)「以规范语气（MUST / MUST NOT / 封闭 / 恰有 / 定义）自行给出……的实质内容」；`:343`「按度量口径计数全仓「全量机器可读索引」所有权声明 = 1」；CHK023 引用裁决句形式「… is the single machine-readable index.」。
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a2-findings.md:80:- evidence（可复算）: `feature-ref.md:67`："owner 页 R2 节结构地标 + 裁决句定位 + 计数 = 1 检索记录（review）"；`data-model.md:97`："规范正文计数 = 1"；`plan.md:39`："裁决句逐字含 `The docs root index layer is the single machine-readable index.`"；`plan.md:40`："守卫测试字面量 = 测试钉值，OSOT 合法重复"。将这三处计为命中即得 ≥3。
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a3-findings.md:46:- **statement**: C-15 在同一句把 owner 指派给两个不同指称：「单一机器可读索引 MUST 有且只有一个 owner；Owner = docs 根索引层……其规则 owner 是 create-docs 的 Desired-State Baseline（按指针）」。C-17 又规定 R2 规范正文只落 `docs/concepts/documentation-model.md`、全仓规范正文计数 = 1。于是「R2 索引规则本身的 owner」有两个候选（owner 页 vs create-docs baseline），裁决未唯一落地。C-15 的可复算判据「按 requirements 度量口径的『全量机器可读索引』所有权声明计数 = 1」未定义「所有权声明」指载体声明还是规则声明，而强制的 R2 裁决句只声明「哪个面是索引」（`The docs root index layer is the single machine-readable index.`），face 5 也只钉该句与 Map 角色句，不钉「规则 owner」。
+docs/concepts/documentation-model.md:135:The docs root index layer is the single machine-readable index.
+tests/contract/test_docs_pattern_discipline.py:71:R2_DECISION_SENTENCE = "The docs root index layer is the single machine-readable index."
+```
+
+Classification of the positive-assignment candidates:
+
+- `.specify/features/124-docs-pattern-discipline.md:12` — exception (v) feature index/summary
+- `.specify/features/124-docs-pattern-discipline.md:43` — exception (v) feature index/summary
+- `.specify/feedback/20261211T063656Z-speckit-clarify.md:12` — exception (iii) dated record
+- `.specify/feedback/20261211T063656Z-speckit-clarify.md:16` — exception (iii) dated record
+- `.specify/feedback/20261211T070619Z-skill-create-checklist.md:18` — exception (iii) dated record
+- `.specify/specs/124-docs-pattern-discipline/checklists/requirements-quality-2026-12-11.md:54` — exception (iv) feature spec/design artifact
+- `.specify/specs/124-docs-pattern-discipline/contracts/navigation-index.contract.md:14` — exception (iv) feature spec/design artifact
+- `.specify/specs/124-docs-pattern-discipline/plan.md:39` — exception (iv) feature spec/design artifact
+- `.specify/specs/124-docs-pattern-discipline/requirements.md:343` — exception (iv) feature spec/design artifact
+- `.specify/specs/124-docs-pattern-discipline/tasks.md:158` — exception (iv) feature spec/design artifact
+- `.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a1-findings.md:57` — exception (iii) dated record
+- `.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a1-findings.md:58` — exception (iii) dated record
+- `.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a2-findings.md:80` — exception (iii) dated record
+- `.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a3-findings.md:46` — exception (iii) dated record
+- `docs/concepts/documentation-model.md:135` — RUNTIME-OWNER (counts)
+- `tests/contract/test_docs_pattern_discipline.py:71` — exception (ii) test literal pin
+
+Sentence-level verdict:
+
+- `docs/concepts/documentation-model.md:135` — `The docs root index layer is the single 
+  machine-readable index.` — the one counted positive assignment sentence (count = 1).
+- `docs/concepts/documentation-model.md:136` — role sentence starting 
+  `The Documentation Map is not a second full index` — negative role sentence, NOT counted.
+- Reachability paragraph (`Root-entry coverage … layered-navigation coverage duty`) — a duty 
+  sentence, not an ownership assignment of the full index; excluded like the root-entry 
+  definition fact sentence family.
+- `.specify/features/124-docs-pattern-discipline.md`, `.specify/features.md` — exception (v).
+- `.specify/specs/124-docs-pattern-discipline/**` — exceptions (iii)/(iv); `tests/**` — (ii).
+- `.specify/feedback/20261211T063656Z-speckit-clarify.md` — exception (iii) dated record.
+- `.specify/specs/105-runtime-store-layout/**` and `.specify/specs/112-decision-batch-panel/**` —
+  different subject (runtime store-set declaration / decision register), not a 
+  documentation-space full-index ownership sentence; out of the count object.
+- `.specify/feedback/20261116T083928Z-speckit-requirements.md` — dated record (iii), and its 
+  subject is a long-task criterion owner, not the docs index.
+
+**SC-006 result**: non-exempt positive ownership-assignment sentences = 1 
+(owner page R2, line 135).
+
+## 3. Additive form of the three wiring sites
+
+Baseline: `2d84fbbc0` (implement entry). Diff reviewed with 
+`git diff 2d84fbbc0 -- templates/commands/docs.md skills/external/create-docs/SKILL.md skills/external/improve-docs/SKILL.md`.
+
+```text
+4	2	skills/external/create-docs/SKILL.md
+3	0	skills/external/improve-docs/SKILL.md
+5	0	templates/commands/docs.md
+```
+
+- `templates/commands/docs.md`: pure insertion of one `###` subsection inside `## Outline` 
+  (5 added lines, 0 removed); the `## ` heading sequence remains the exact six-section order; 
+  occurrences of `R0 需求解析` = 0.
+- `skills/external/create-docs/SKILL.md`: one new non-numbered duty paragraph (2 added lines) 
+  plus one clause inserted into the existing R2 bullet and one suffix clause appended to the 
+  existing R6 bullet; the baseline numbered items remain exactly five (`^[0-9]+\. \*\*` count = 5).
+- `skills/external/improve-docs/SKILL.md`: pure insertions (one anchors paragraph in the 
+  evidence step, one declaration-check bullet in Verify); the single-document and 
+  never-create/move/archive literals are preserved verbatim.
+
+Containment check `- R2 compute desired state…`: original line fully preserved (only an inserted span) = True
+  inserted span: `Index placement joins the structural readings: an in-scope document not attached…`
+Containment check `- R6 verify (re-run validate…`: original line fully preserved (only an inserted span) = True
+  inserted span: `**Index readings**: the verification pass also reports each in-scope document's …`
+
+**Additive-form result**: PASS — every edited line keeps its original span; only new clause text is inserted.
+
+Structural invariants:
+- template top-level headings: ## User Input | ## Glossary | ## Outline | ## Wrap-up | ## Handoffs | ## Default Response
+- create-docs baseline numbered items: 5
+- improve-docs literals present: one-existing-document=True, never-create-move=True
+
+**Self-reference note**: this file and the sibling `test-evidence/` files are dated records —
+exception (iii); they were captured after this scan, and any landmark literal they quote is
+classified as (iii) on a re-scan.

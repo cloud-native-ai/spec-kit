@@ -56,6 +56,8 @@ python3 ${SKILL_HOME}/../create-pages/scripts/scaffold-hugo.py --action build --
 
 Other admissible evidence — the remaining source classes and the verify-and-record demand: [`./references/workflow-detail.md`](./references/workflow-detail.md) `## Evidence sources`.
 
+**R1/R2 discipline anchors** — the target is bound by the R1 content discipline and the R2 navigation and index discipline; their rule bodies are reached by pointer at `docs/concepts/documentation-model.md#r1-content-discipline` and `docs/concepts/documentation-model.md#r2-navigation-and-index-discipline`. Read the relevant rule before classifying an edit; this skill cites the anchors and never restates the rules.
+
 **The document's traceability record** — when one exists, read it before deciding anything: `docs/.speckit/runs/*-diagram-trace.json` carries the entry for this document under `diagrams[]`, and that entry is the machine evidence of **which diagram the document already owns, which engine layer produced it, and which face(s) — the editable source and the rendered render — the pair is made of**. Reading discipline (what the record settles, how to locate the entry, and the verdict pointer): [`./references/workflow-detail.md`](./references/workflow-detail.md) `## Traceability record`.
 
 **Unobserved is a valid finding.** If nothing concrete faults the document, say so and stop; do not manufacture improvements.
@@ -88,6 +90,7 @@ Change only what the evidence supports; preserve every untouched section verbati
 ### 5. Verify
 
 - Re-run `docs-utils.py --action validate --root .` → the target's findings are gone and **no new violation** appears anywhere.
+- **R2 declaration check**: the improved document stays inside the R2 reader-declaration rule — if the edit touched the document's opening, re-run the reader-face reading (`doc-consistency-check.py --action verify --path <the document> --faces reader`) and treat a `reader-declaration-missing` finding as blocking the improvement-complete conclusion; the rule body is at the owner anchor cited in step 2.
 - Re-run the diagram reading for **this one document**: `docs-utils.py --action obligation --root . --only <this document> [--record <this run's record>]`. The verdict it returns must be `satisfied` or a valid `recorded-exemption`; `stale`, `missing` and `not-evaluated` each **block** the improvement-complete conclusion — a document whose prose was just corrected while its picture or its record says otherwise has not been improved, it has been changed in one place out of two. When the verdict is not one of the two admissible ones, the residual is reported with the reason the checker gave, never softened into "the diagram may be out of date".
 - If the site layer is scaffolded, re-run the Hugo build → still green.
 - Re-read the edited sections against the evidence list: every finding is either fixed or explicitly deferred with a reason.

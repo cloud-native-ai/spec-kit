@@ -59,6 +59,11 @@ Consult the project glossary (`.specify/glossary.md`) and apply the protocol in 
 - **配套图义务覆盖两条路径** — the authoring path and the content path are **both** bound by the diagram obligation: a document created through `create-docs`'s authoring flow arrives with its diagram, and a document improved through `improve-docs` keeps its diagram in step or reports a named staleness finding. The obligation's body is **not** written here: it lives in exactly two places, `skills/external/create-docs/SKILL.md` (its desired-state baseline and authoring flow) and `skills/external/improve-docs/SKILL.md` (its workflow steps), and the drawing capability behind both is reached at `skills/external/draw-diagram`. This command cites those owners and restates none of their clauses.
 - 产出:audit log appended even on **zero convergence** + residual report grouped by owning skill (converged / tolerated / pending-human-decision / pending / "no finding"), **including the diagram dimension's five counts** — `satisfied` / `missing` / `stale` / `exempted` / `not-evaluated` — carried inside the existing skill-grouped headings rather than as a sixth group; every group row that carries a diagram count also names the four things that back it: the source path, the rendered face path(s), the document's reference and the trace-record path. `$ARGUMENTS` remains an input to this one reconcile engine, never a separate top-level mode.
 
+### R1/R2 纪律指针与索引义务(增补,不复制正文)
+
+- **规范正文按指针抵达**:`docs/concepts/documentation-model.md#r1-content-discipline`(R1 内容纪律)与 `docs/concepts/documentation-model.md#r2-navigation-and-index-discipline`(R2 导航与索引纪律)是两条纪律的唯一正文;本命令只按仓库路径 + 节锚点引用,不复述其规则。
+- **reconcile 的索引维护与检查义务**:本轮收敛把「新建 / 移动的文档挂到最近的人工索引」「缺失区域索引的补齐」列为 desired state 的收敛项,并在验证阶段把每个受触文档的索引挂接与 Readers/Purpose 声明读数写入残差报告;判定口径归上述 owner 锚点(按指针),本命令只认领义务。
+
 > **Fast Fail 实例指针**:本文件中"即停 / 即中止 / 不得静默降级"一类规则是快速失败纪律的既有**实例**;其判据与两份清单的唯一真源是 `.specify/shared/guidelines/fast-fail.md`(本文件引用它,MUST NOT 复述它)。
 
 ## Wrap-up
