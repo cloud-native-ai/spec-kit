@@ -1,0 +1,32 @@
+# Measurements — 2026-12-11 (requirements stage, line 124-docs-pattern-discipline)
+# Dated record: inputs to feasibility judgements; not runtime guarantees.
+# All readings taken in worktree 124-docs-pattern-discipline at stage_base 4b7de3a5b.
+
+find docs -name '*.md' | wc -l                      -> 99
+per-area: concepts 13 / tutorials 2 / tasks 1 / reference 68 / decisions 6 / contribute 1 / notes 7 / archive 1
+  (formal six-type docs = 91)
+grep -rln '\*\*Readers\*\*' docs --include='*.md'   -> 1  (docs/decisions/0004-two-track-strategy.md)
+grep -rln '\*\*Reading scenario\*\*' docs --include='*.md' -> 1
+find docs -name 'index.md'                          -> docs/decisions/index.md, docs/notes/index.md,
+                                                       docs/reference/history/index.md, docs/tasks/index.md
+ls README.md ARCHITECTURE.md CONTRIBUTING.md CHANGELOG.md -> 4 root reserved entries present
+
+# Existing mechanical surfaces (read from source, no execution side effects):
+skills/external/create-docs/scripts/docs-utils.py --action validate
+  finding kinds: reserved-name case / misuse / misplacement, one-screen root threshold,
+                 broken links (target file missing; anchors stripped), ADR numbering, notes frontmatter
+scripts/python/doc-consistency-check.py
+  faces: reader / evidence / duplicate / count; --action verify|structure
+  reader baseline markers: **Readers**: / **Reading scenario**: (first 40 non-empty lines)
+  duplicate default owner set = 9 paths; --owner-path supported
+
+# Generators (present in tree):
+scripts/python/regen-command-copies.py   (--check read-only)
+scripts/python/sync-mirrors.py
+docs per-tool copies (4): .claude/commands/speckit.docs.md, .github/prompts/speckit.docs.prompt.md,
+                          .qoder/commands/speckit.docs.md, .opencode/command/speckit.docs.md
+skill mirrors present: .specify/skills/create-docs/, .specify/skills/improve-docs/
+
+# Registry and guards:
+grep -cE '^\| [0-9]{3} \|' .specify/features.md    -> 118 rows before this stage
+tests/contract docs-related modules                -> 16

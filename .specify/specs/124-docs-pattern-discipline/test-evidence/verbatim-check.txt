@@ -1,0 +1,9 @@
+# Verbatim check — 2026-12-11 (requirements stage, line 124-docs-pattern-discipline)
+# Method: python3 compare of brief lines vs requirements.md (Input quote; R1/R2 block lines 17-35 of brief)
+
+INPUT verbatim: PASS (131 chars each — brief §1 quote reproduced verbatim in **Input**)
+R1/R2 verbatim: PASS (19 lines each — §规则正文 ### R1 / ### R2 blocks match the dispatch brief line-by-line)
+
+# Commands (reproducible):
+# 1) Input: brief line 13 stripped of '> "' ... '"' equals the **Input** payload after 'User description: '
+# 2) R1/R2: brief lines 17-35 equal requirements.md from the '### R1 — ' heading to the line before '## 既有约束'
