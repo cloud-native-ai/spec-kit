@@ -4,10 +4,11 @@ description: This skill can run periodic house-keeping on a target SDD project, 
 skill_id: "<SKILL:.specify/skills/sdd-house-keeping/SKILL.md>"
 classification: external
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 > **分类注解**：本 skill 依**依赖轴**判定为 external——自身零 spec-kit 运行时依赖，任何宿主 agent 可直接加载；其内容编排目标项目的治理与维护命令（语义耦合在此显式声明），不构成本 skill 的运行时依赖。**与 sdd-project-setup 是软协同**：setup 负责一次性 bootstrap，本 skill 负责 bootstrap 之后的周期性维护；本 skill 不安装/初始化项目，setup 也不依赖本 skill 才能完成 bootstrap。**与 sdd-loop-driver 是软协同**：loop-driver 负责 SDD 开发阶段推进，本 skill 不推进任何阶段。
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 ## What This Skill Does
 
@@ -88,7 +89,7 @@ constitution 缺失不在本步 bootstrap；交回 `sdd-project-setup`。
 4. **幂等收敛**：稳定态上重复执行零结构写、零内容重建；每项动作前以本次 H1 为凭据，禁止凭上次运行的记忆跳过或重做。
 5. **sanitize 是唯一的破坏性门**：`check` 默认只扫描；`cleanup` 必须显式请求。破坏性回收/删除由 sanitize 既有确认门保护；本 skill MUST NOT 新增第二道确认门，也 MUST NOT 绕过 sanitize 直接执行 apply。
 6. **记录回收红线**：没有 retention receipt 不删除；open feedback、unsettled run-determination、不可解析 exec-quant、无 promotion/ephemeral 决策的 session 笔记永不回收；默认宽限 30 天；目标路径 git 脏时拒绝 apply（非 git 项目需显式 `--allow-unversioned`）。
-7. **本地 fork 承载**：本地拓扑的派发 MUST 缺省使用 **fork 承载**——同族 `qodercli` 子进程经 `skills/external/sdd-loop-driver/scripts/stage-runner.sh` 启动；异构 agent MUST 使用 **subprocess 承载**——该 agent 自身 CLI 的独立子进程。宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。远端拓扑经 `run-agent` 外部 CLI 派发。
+7. **本地 fork 承载**：本地拓扑的派发 MUST 缺省使用 **fork 承载**——同族 `qodercli` 子进程经 `../sdd-loop-driver/scripts/stage-runner.sh` 启动；异构 agent MUST 使用 **subprocess 承载**——该 agent 自身 CLI 的独立子进程。宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。远端拓扑经 `run-agent` 外部 CLI 派发。
 8. **不推进 SDD 阶段**：requirements → … → review 归 `sdd-loop-driver`；本 skill 只做治理、维护、强化与报告。
 9. **进度可见**：长任务按 `.specify/shared/guidelines/progress-reporting.md` 的 15 分钟四要素节奏汇报；派发子代理时把该义务注入载荷。
 10. **参数化、零机器路径**：目标路径、别名、运行用户全部入口参数；MUST NOT 嵌入用户名、主机名、家目录或项目族路径。
@@ -119,7 +120,7 @@ constitution 缺失不在本步 bootstrap；交回 `sdd-project-setup`。
 ## Subagent Delegation
 
 - **Carrier decision**（owner：`.specify/shared/workflow/execution-topology.md` § Carrier decision；命令形态与前置检查见 `./references/maintenance-recipes.md` § H2（Carrier 条）与 run-agent 的 `dispatch-preflight.md`）：
-  - **本地（缺省）**：目标=当前项目；H1/H4 的只读脚本由编排者直接运行，H2–H5 的派发 MUST 用 **fork 承载**（同族 `qodercli` 子进程经 `skills/external/sdd-loop-driver/scripts/stage-runner.sh`）；异构 agent MUST 用 **subprocess 承载**（该 agent 自身 CLI 的独立子进程）。宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
+  - **本地（缺省）**：目标=当前项目；H1/H4 的只读脚本由编排者直接运行，H2–H5 的派发 MUST 用 **fork 承载**（同族 `qodercli` 子进程经 `../sdd-loop-driver/scripts/stage-runner.sh`）；异构 agent MUST 用 **subprocess 承载**（该 agent 自身 CLI 的独立子进程）。宿主内建 in-process subagent 路径 **BANNED**，MUST NOT 被呈现为一个选项。
   - **远程三元组给全 → 远端**：`ssh <alias>` → `su - <run-user>` → `cd <project-dir>`；H1 盘点与 H4 hook-health 在目标侧执行，H2/H3 的 `/speckit.*` 经 run-agent 驱动；CLI 缺省取 execution-config defaults（`cli: qodercli`），可按 agent/inline 覆盖。
   - **部分远程信息 → 问一个澄清问题**，不猜、不静默回退本地。
 - 职责切分：本 skill = 周期性维护（assess/reconcile/strengthen/verify/report）；setup = bootstrap；loop-driver = SDD 阶段循环；create-agent/run-agent/improve-agent = 代理的创建/派发/修正。
@@ -135,7 +136,7 @@ constitution 缺失不在本步 bootstrap；交回 `sdd-project-setup`。
 
 ## Self-Improvement Contract
 
-This skill is an Execution Subject. Own-run observations (execution friction, missed gaps, wrong target resolution, duplicated owner logic) route through `improve-skills` against the canonical runtime directory `.specify/skills/sdd-house-keeping/` (framework source: `skills/external/sdd-house-keeping/`); the mutation route is `improve-skills`, validation is the skill-conformance suite plus the create-skills RED-GREEN pressure test, and the later comparison signal is the next run's observed behavior. The canonical workflow is owned by `.specify/shared/workflow/self-improvement-workflow.md`; this section does not restate it. Creation is capability evidence only, never evidence of improvement.
+This skill is an Execution Subject. Own-run observations (execution friction, missed gaps, wrong target resolution, duplicated owner logic) route through `improve-skills` against the canonical runtime directory `.specify/skills/external/sdd-house-keeping/`（R7 符号链接 → spec-kit 源仓同名目录；改内容直接改源仓）; the mutation route is `improve-skills`, validation is the skill-conformance suite plus the create-skills RED-GREEN pressure test, and the later comparison signal is the next run's observed behavior. The canonical workflow is owned by `.specify/shared/workflow/self-improvement-workflow.md`; this section does not restate it. Creation is capability evidence only, never evidence of improvement.
 
 ## Default Response
 - `no_args` (session-or-status-summary): 以自然语言给出「This skill can run periodic house-keeping on a target SDD project」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。

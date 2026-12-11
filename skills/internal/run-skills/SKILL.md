@@ -4,10 +4,11 @@ description: 运行一个未被宿主 agent 注册(发现面不可直呼)的技�
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # run-skills — 运行未注册技能的统一入口
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -16,7 +17,7 @@ skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 
 ## Input Contract
 
-- **`Target`**:要运行的技能标识,来自调用方参数或会话上下文;名称可省略扩展名。接受形式、归一化顺序与失败语义归 `shared/definitions/skill-reference-definitions.md`(此处只声明参数名与含义);前缀 `/` 只标记该技能的斜杠命令面,**不是**「直接调用它」的指令。
+- **`Target`**:要运行的技能标识,来自调用方参数或会话上下文;名称可省略扩展名。接受形式、归一化顺序与失败语义归 `.specify/shared/definitions/skill-reference-definitions.md`(此处只声明参数名与含义);前缀 `/` 只标记该技能的斜杠命令面,**不是**「直接调用它」的指令。
 - **消歧**:输入若命中 `/speckit.*` 命令名(命令面,非技能),报告该名字属命令面并指向对应 `/speckit.*` 入口,不强行执行。
 - **递归**:目标是 run-skills 自身时照常执行并披露这一点;无特殊分支。
 
@@ -45,9 +46,9 @@ skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 
 ### 3. 执行(加载并遵照,不内联)
 
-- 读取命中路径的 `SKILL.md` 正文,**将其作为本次运行的最高执行指引**,输入按调用方接线;技能自带 `${SKILL_HOME}`(技能自有资源)/`${SKILL_WORKDIR}`(运行时产物)路径约定按其正文与 `skills/external/create-skills/SKILL.md` 的路径约定解释。
+- 读取命中路径的 `SKILL.md` 正文,**将其作为本次运行的最高执行指引**,输入按调用方接线;技能自带 `${SKILL_HOME}`(技能自有资源)/`${SKILL_WORKDIR}`(运行时产物)路径约定按其正文与 `../../external/create-skills/SKILL.md` 的路径约定解释。
 - 把目标技能的产出/报告**转述**给调用方;MUST NOT 将目标技能的逻辑复制进本技能。
-- **状态同步提示的转述(保留)**:目标技能产出中的 STATE-SYNC 状态同步提示行属于转述内容——MUST 原样保留;吞掉(省略)或伪造(凭空添加)均属转述缺陷。触发判定与字面量归 `shared/definitions/stateful-skill-definitions.md`,本节只承担保留义务。
+- **状态同步提示的转述(保留)**:目标技能产出中的 STATE-SYNC 状态同步提示行属于转述内容——MUST 原样保留;吞掉(省略)或伪造(凭空添加)均属转述缺陷。触发判定与字面量归 `.specify/shared/definitions/stateful-skill-definitions.md`,本节只承担保留义务。
 - 运行中发现的异常按目标技能自身的治理处理;run-skills 自身对「无法解析/无效制品/越界路径」三类异常停在本层并上送可行动错误。
 
 ### 4. Runtime-mode 门控
@@ -58,12 +59,12 @@ skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 
 - 只做「解析 → 执行 → 转述」;不承载任何具体技能的业务逻辑,不替代斜杠命令入口(已注册技能优先直呼)。
 - 不修改目标技能文件;目标技能自身的 improve/create 语义归 `/speckit.skills` 路由族(improve-skills / merge-skills / coaching-skills / create-skills)。
-- **状态同步提示**:不吞掉、不伪造目标技能产出中的 STATE-SYNC 行;触发判定与字面量归 `shared/definitions/stateful-skill-definitions.md`(本技能不自述判据)。
+- **状态同步提示**:不吞掉、不伪造目标技能产出中的 STATE-SYNC 行;触发判定与字面量归 `.specify/shared/definitions/stateful-skill-definitions.md`(本技能不自述判据)。
 - 多宿主降级:发现面无法注册 internal 技能的宿主,经 `/speckit.skills` 的 run 意图路由以显式路径加载同一技能,功能等价(指南 § Where skills live)。
 - **Machine-only carrier（机读面声明）**:run-skills 是机读面——入口是显式路径加载与 `## Programmatic Contract` 声明的程序化契约;人类按名从聊天入口寻址它时,`/speckit.skills` 的 run 意图守卫 fail-closed 并点名目标技能声明的 `human_entry`(或 `none`),不执行本技能的任何部分。本声明是叠加的:上面的解析顺序与信任边界不变。
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/run-skills/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../run-skills/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

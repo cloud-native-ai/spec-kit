@@ -26,7 +26,7 @@ classification: external
 
 # humanize-conclusion
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Overview
@@ -35,7 +35,7 @@ classification: external
 
 - **行为权威**: 本文件自足——两模式的分支边界与不可协商项以下文 Non-negotiables 与 Modes 为准；运行模式的行为细则在 `references/run-mode.md` 与 `references/report-shape.md`，本正文不复述；内容模式的四维度、保真底线、语气与受众、文件行为与注入防线的执行细则在 `references/content-mode.md` 与下文 Stage 7。FR/SC 编号是框架仓规格（requirements FR-001..FR-030 / SC-001..SC-010、契约 IP/EX/RP/CM/WC）的出处标注，宿主项目无需解析。
 - **评估资产**: 框架仓 `tests/fixtures/humanize/`（语料 + 量规 + 确定性差异脚本 `diff_protected.py`）。
-- **分类**: external（人读面）—— 无参调用即汇总当前会话的人类可读回应；机读入口走其程序化契约。分类取值与含义的 owner 是 `shared/definitions/surface-interface-definitions.md`（旧「零 spec-kit 内部依赖」读法已退役）。
+- **分类**: external（人读面）—— 无参调用即汇总当前会话的人类可读回应；机读入口走其程序化契约。分类取值与含义的 owner 是 `.specify/shared/definitions/surface-interface-definitions.md`（旧「零 spec-kit 内部依赖」读法已退役）。
 
 ## Modes
 
@@ -92,7 +92,7 @@ D1–D4 的判据与禁止项、纯文本输入的 D3 封闭清单（FR-022）�
 
 ### Stage 6 — 保真自检（交付前）
 
-**类别读取（本流程唯一一次，先于下列各项自检）**：执行 `python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "/speckit.humanize"`。类别判据与逐流程台账的唯一所有者是 `shared/definitions/flow-class-definitions.md`，本文件不复述。本技能参与的门禁算子集登记在门禁 owner `shared/workflow/expression-gates.md` 的 humanize 调用点行（最小集，不按文档型六面登记）；执行细则仍以本文件 Non-negotiables 与本节各项为准。所有者不可解析或引擎缺席（退出码 2）时显示 `owner-unavailable` 且 `marker` 为 null，未登记单元则原样显示其 `marker`（两标签互斥）；两种情形都**不中断改写**，也**不得**把降级当作通过。
+**类别读取（本流程唯一一次，先于下列各项自检）**：执行 `python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "/speckit.humanize"`。类别判据与逐流程台账的唯一所有者是 `.specify/shared/definitions/flow-class-definitions.md`，本文件不复述。本技能参与的门禁算子集登记在门禁 owner `.specify/shared/workflow/expression-gates.md` 的 humanize 调用点行（最小集，不按文档型六面登记）；执行细则仍以本文件 Non-negotiables 与本节各项为准。所有者不可解析或引擎缺席（退出码 2）时显示 `owner-unavailable` 且 `marker` 为 null，未登记单元则原样显示其 `marker`（两标签互斥）；两种情形都**不中断改写**，也**不得**把降级当作通过。
 
 1–5 各项自检（受保护集合、不变量、新增句蕴含、矛盾陈述、已自然文本；确定性比对 `diff_protected.py`，exit 0 = 通过）见 `references/content-mode.md` § Stage 6。
 

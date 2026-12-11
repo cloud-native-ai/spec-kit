@@ -4,10 +4,11 @@ description: This skill merges one skill into another by decomposing the source 
 skill_id: "<SKILL:.specify/skills/merge-skills/SKILL.md>"
 classification: external
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # merge-skills
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -26,7 +27,7 @@ A merge is complete only when (a) a coverage check proves no content was lost, (
 
 Resolve two skills and one relationship before editing:
 
-- **`Source`** (merged *from*, then decommissioned): the source skill's reference. Its accepted forms, normalization order and failure semantics are owned by `shared/definitions/skill-reference-definitions.md` — reach them there and report the raw and the normalized identifier; this parameter declares only the name and its meaning. It may be a peer skill, a global/library skill, or an **externally-managed** marketplace/upstream skill — this classification decides the decommission scope (see Phase 6).
+- **`Source`** (merged *from*, then decommissioned): the source skill's reference. Its accepted forms, normalization order and failure semantics are owned by `.specify/shared/definitions/skill-reference-definitions.md` — reach them there and report the raw and the normalized identifier; this parameter declares only the name and its meaning. It may be a peer skill, a global/library skill, or an **externally-managed** marketplace/upstream skill — this classification decides the decommission scope (see Phase 6).
 - **`Target`** (merged *into*, survives and grows): the target skill's reference, resolved under the **same** owner reference named by `Source` — one reference covers both parameters, so the rule is not stated twice. It MUST already exist; if the user names a non-existent target, this is not a merge — redirect to `create-skills`.
 - **Merge intent**: full absorption (source disappears) is the default. If the user wants the source to keep existing, that is not this skill — route to `improve-skills` (borrow one capability) instead.
 
@@ -72,7 +73,7 @@ python3 ${SKILL_HOME}/scripts/coverage_probe.py <source-material-dir> <target-do
 
 Do not proceed to decommission while real content is still unaccounted for. Token classes and the lowercase-enum limitation, exit codes and both-direction recipes: [`./references/coverage-verification.md`](./references/coverage-verification.md).
 
-**Ask before decommissioning whether the merge changes the two layers' distribution.** Expected: the source's mechanism content moves into the target's skill assets. Not expected: a policy binding the source carried (a configuration value, an input or an output location) moving into the target body as if it were reusable logic — re-express it on the policy side instead. Judge each moved fact against `shared/definitions/mechanism-policy-definitions.md` § Misplacement Symptoms; a binding left with no value or two readings is a missing-policy stop that leaves every file in place.
+**Ask before decommissioning whether the merge changes the two layers' distribution.** Expected: the source's mechanism content moves into the target's skill assets. Not expected: a policy binding the source carried (a configuration value, an input or an output location) moving into the target body as if it were reusable logic — re-express it on the policy side instead. Judge each moved fact against `.specify/shared/definitions/mechanism-policy-definitions.md` § Misplacement Symptoms; a binding left with no value or two readings is a missing-policy stop that leaves every file in place.
 
 ### 6. Wire the target and record the inheritance
 
@@ -87,7 +88,7 @@ Make the target's metadata reflect its grown scope, and commit what the merge pr
 
 A merge that leaves the source wired still has two skills competing for the same triggers. Remove the source's **independent existence**, scoped by the Phase-1 classification:
 
-**Both layers before the decommission**: the actions below delete and rewrite wiring, so read the policy items this decommission depends on (which source, which landing point the retired name moves to), judge each one, and stop on any that is unstaked — the owner's read-judge-stop check, § Consumption Contract of `shared/definitions/mechanism-policy-definitions.md`. Run it **before** the first destructive action: a missing policy stops with every file still in place and no half-decommissioned source. **Policy missing** (the user never said which landing point the retired name takes) and **environment error** (named but unreadable) are different wordings with different follow-ups — never report one as the other.
+**Both layers before the decommission**: the actions below delete and rewrite wiring, so read the policy items this decommission depends on (which source, which landing point the retired name moves to), judge each one, and stop on any that is unstaked — the owner's read-judge-stop check, § Consumption Contract of `.specify/shared/definitions/mechanism-policy-definitions.md`. Run it **before** the first destructive action: a missing policy stops with every file still in place and no half-decommissioned source. **Policy missing** (the user never said which landing point the retired name takes) and **environment error** (named but unreadable) are different wordings with different follow-ups — never report one as the other.
 
 - **Form carriers**: once Phase 5 passes, remove any staged raw source files that were copied into the target (prefer `git rm` — recoverable via history).
 - **Wiring & registration cleanup** (host-specific — **delegate, do not hardcode paths**): symlinks, registry rows, database records and topology docs that made the source independently discoverable go through the host's agent-management capability (e.g. a `manage-agents`/`profiles-agents` front door), not per-agent paths reinvented here.
@@ -104,9 +105,9 @@ Decommission playbook (classification → cleanup surfaces → boundary → dang
 - **Links, residue & declarations**: the target's internal links resolve; no dangling reference to a deleted source doc; **no residual reference to the old skill/form** anywhere in the target (grep the source name); no agent still declares the retired slug, and the host's skill-enablement / obsolete-asset contracts are green.
 - **Mirror sync** (when the host keeps a canonical↔mirror pair, e.g. spec-kit `skills/` ↔ `.specify/skills/`): sync with the host's own tool, never by hand — command and drift re-check in [`./references/decommission-and-wiring.md`](./references/decommission-and-wiring.md) `## Mirror sync`.
 - **Cleanup** the Phase-2 scratch — **only after** the record and baselines are committed and `provenance_check.py` exits `0` (the allow file lives in scratch; cleaning up on the probe alone destroys the only copy of the proof). Confirm both artifacts are tracked in the target, then delete.
-- **Layer split after the merge**: `skill-shape.py` and `redline-check.py` do not judge how the two layers are distributed — the merged target MUST also pass `create-skills` § 6's `Mechanism / policy separation` item, reused by reference (`skills/external/create-skills/SKILL.md` § 6; criteria owner `shared/definitions/mechanism-policy-definitions.md`), never copied here.
+- **Layer split after the merge**: `skill-shape.py` and `redline-check.py` do not judge how the two layers are distributed — the merged target MUST also pass `create-skills` § 6's `Mechanism / policy separation` item, reused by reference (`../create-skills/SKILL.md` § 6; criteria owner `.specify/shared/definitions/mechanism-policy-definitions.md`), never copied here.
 - **Report**: what merged; coverage (tokens extracted / unresolved / allowed, with reasons); the committed record (path, verified vs. dropped rows, baseline counts); the re-verification command with its resolved host path; decommission scope — removed vs. deliberately left intact; declarations re-pointed; follow-up.
-- **Statefulness re-judgment**: re-judge the merged target per `shared/definitions/stateful-skill-definitions.md` and register it (key + declaration + block) in the same change; never migrate state data.
+- **Statefulness re-judgment**: re-judge the merged target per `.specify/shared/definitions/stateful-skill-definitions.md` and register it (key + declaration + block) in the same change; never migrate state data.
 
 ## Design Principles
 

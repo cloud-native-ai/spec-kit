@@ -4,10 +4,11 @@ description: Generate or update the project-wide AI instruction file `.specify/i
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/manage-instructions/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # manage-instructions
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -19,15 +20,15 @@ compatibility symlinks (`CLAUDE.md`, `QODER.md`, `AGENTS.md`, `.github/copilot-i
 converge non-destructively.
 
 Owning command: `/speckit.instructions`. Canonical extraction source:
-`templates/commands/instructions.md` § Overview content guidelines, § Update Strategy,
+`.specify/templates/commands/instructions.md` § Overview content guidelines, § Update Strategy,
 § Glossary Initialization, § Error Handling, and § Actions 1–8. Content moved here in
 substance; the command template keeps entry, user-input handling, the frontmatter `scripts:`
 wiring, and the wrap-up lifecycle steps only.
 
 **Existing delegations (not absorbed)**: the memory face is already delegated and stays at
 command level — prior-memory recall (touched by Action 4) lives in the native `memory-recall`
-skill (`skills/internal/memory-recall/SKILL.md`), and run-outcome recording (Action 8) lives
-in the native `memory-record` skill (`skills/internal/memory-record/SKILL.md`). This skill
+skill (`../memory-recall/SKILL.md`), and run-outcome recording (Action 8) lives
+in the native `memory-record` skill (`../memory-record/SKILL.md`). This skill
 references them where its workflow touches them; it does not restate their rules.
 
 ## Input Contract
@@ -152,7 +153,7 @@ Fallback behavior:
 
 ### Action 1 — Setup
 
-Run `{SCRIPT}` (`scripts/bash/generate-instructions.sh`, mirrored at
+Run `{SCRIPT}` (`.specify/scripts/bash/generate-instructions.sh`, mirrored at
 `.specify/scripts/bash/generate-instructions.sh`) to ensure the basic directory structure,
 `.copilotignore`, and template `.specify/instructions.md` exist.
 
@@ -241,7 +242,7 @@ projects damaged before the non-destructive fix.)
 - Check `.specify/constitution.md` (if exists) to identify any mandated project rules.
 - Check `.specify/features.md` (if exists) for feature status reference.
 - **Recall face — existing delegation**: prior project memory is retrieved by the native
-  `memory-recall` skill (`skills/internal/memory-recall/SKILL.md`), which stays at command
+  `memory-recall` skill (`../memory-recall/SKILL.md`), which stays at command
   level and is not restated here. Its recalled conventions, user preferences, durable
   decisions, and prior-run outcomes are treated in this workflow as hand-authored /
   non-derivable inputs to Action 5 — must-keep knowledge on par with content recovered from
@@ -400,7 +401,7 @@ empty-of-user-content, so its sections are simply filled in.
 
 **Record face — existing delegation** (stays at command level; the memory skill's rules are
 not restated here): the native `memory-record` skill
-(`skills/internal/memory-record/SKILL.md`) persists this run's outcome — skipped for trivial
+(`../memory-record/SKILL.md`) persists this run's outcome — skipped for trivial
 no-op runs where all sections were within tolerance and the arguments were empty. What this
 workflow hands it:
 
@@ -415,7 +416,7 @@ workflow hands it:
 
 - User-input processing, the frontmatter `scripts:` wiring, and the wrap-up lifecycle steps
   (Artifact Commit, Feedback, Documentation) stay with the command template
-  `templates/commands/instructions.md`; this skill starts from the processed intent and ends
+  `.specify/templates/commands/instructions.md`; this skill starts from the processed intent and ends
   before the wrap-up wiring.
 - The memory face stays with the existing `memory-recall` / `memory-record` skills (Action 4 /
   Action 8) — this skill neither duplicates nor replaces them.
@@ -425,7 +426,7 @@ workflow hands it:
   is the user's call (Archive-not-delete).
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/manage-instructions/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../manage-instructions/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

@@ -1,6 +1,6 @@
 # Content mode — 行为细则（`/speckit.humanize` 的内容模式分支）
 
-**归属**: 本文件是 `skills/external/humanize-conclusion/SKILL.md` 内容模式分支的执行细则所有者：输入解析、格式与主语言判定、窗口分段、四维度改写、语气与受众、保真自检与注入防线。`SKILL.md` 正文只保留 Stage 骨架、契约钉扎锚点与指向本文件的指针；Stage 7（输出与文件行为）的契约钉扎保留在 `SKILL.md` 正文，本文件不复制。
+**归属**: 本文件是 `../humanize-conclusion/SKILL.md` 内容模式分支的执行细则所有者：输入解析、格式与主语言判定、窗口分段、四维度改写、语气与受众、保真自检与注入防线。`SKILL.md` 正文只保留 Stage 骨架、契约钉扎锚点与指向本文件的指针；Stage 7（输出与文件行为）的契约钉扎保留在 `SKILL.md` 正文，本文件不复制。
 
 **外部所有者**: 内容模式的行为条款归 `.specify/specs/062-humanize-command/contracts/rewrite-behavior.md` 与 `tone-input-file.md`；受保护集合的枚举 owner 是 requirements FR-017（承 062 FR-007）。本文件只固定 humanize-conclusion 侧的 Stage 细则，不复述这些条款。
 

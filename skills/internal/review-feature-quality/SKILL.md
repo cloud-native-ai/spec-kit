@@ -1,13 +1,14 @@
 ---
 name: review-feature-quality
-description: Own the method of the two middle segments of `/speckit.review` — the artifact segment (Segment A) judges a slice's expected artifact set for completeness, internal consistency, traceability from requirement to task to success criterion to evidence, dependency and premise ownership, and acceptance honesty; the implementation segment (Segment B) judges the same slice's `base..head` delta against `requirements.md` and `tasks.md` for correctness, scope and regression and records the smoke command, exit code and evidence path. The expected-set denominator, the finding field set with its required `line`, the dimension lists and the `checked / expected` coverage-line shape live here, with the per-dimension detail in `references/artifact-and-implementation-review.md`. The skill owns no severity family: it emits the `P0`/`P1`/`P2` tokens owned by `review-sdd-process` and defines no level, and the composition that places it second and third is owned by `shared/workflow/acceptance-hardening.md` § Review Composition. Use this when the user mentions ["artifact review", "产物审查", "产物评审", "implementation review", "实现审查", "实现评审", "review artifacts", "review implementation", "expected artifact set", "期望产物集", "traceability review", "可追溯性审查", "/speckit.review"].
+description: Own the method of the two middle segments of `/speckit.review` — the artifact segment (Segment A) judges a slice's expected artifact set for completeness, internal consistency, traceability from requirement to task to success criterion to evidence, dependency and premise ownership, and acceptance honesty; the implementation segment (Segment B) judges the same slice's `base..head` delta against `requirements.md` and `tasks.md` for correctness, scope and regression and records the smoke command, exit code and evidence path. The expected-set denominator, the finding field set with its required `line`, the dimension lists and the `checked / expected` coverage-line shape live here, with the per-dimension detail in `references/artifact-and-implementation-review.md`. The skill owns no severity family: it emits the `P0`/`P1`/`P2` tokens owned by `review-sdd-process` and defines no level, and the composition that places it second and third is owned by `.specify/shared/workflow/acceptance-hardening.md` § Review Composition. Use this when the user mentions ["artifact review", "产物审查", "产物评审", "implementation review", "实现审查", "实现评审", "review artifacts", "review implementation", "expected artifact set", "期望产物集", "traceability review", "可追溯性审查", "/speckit.review"].
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/review-feature-quality/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # review-feature-quality
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -16,7 +17,7 @@ Carry the **method** of `/speckit.review`'s two middle segments — the artifact
 implementation segment — and nothing else. The composition that places them second and third in one
 fixed order, the boundary sentences between the four segments, the expected-artifact derivation rule
 and the Acceptance Reality Check's clause are **not** stated here: they are owned by
-`shared/workflow/acceptance-hardening.md` § Review Composition, which this skill cites and never
+`.specify/shared/workflow/acceptance-hardening.md` § Review Composition, which this skill cites and never
 restates.
 
 This skill is the methodology carrier for those two segments, so the dimension sets below are the
@@ -33,7 +34,7 @@ line shape and the smoke record's fields — lives in
   diff is not an artifact.
 - **Arguments**: none of this skill's own. `$ARGUMENTS` guides review focus and is transported by the
   command; it selects, reorders and skips no segment.
-- **Composition**: `shared/workflow/acceptance-hardening.md` § Review Composition. This skill states no
+- **Composition**: `.specify/shared/workflow/acceptance-hardening.md` § Review Composition. This skill states no
   order of its own.
 
 ## Segment A — Artifact Review
@@ -51,7 +52,7 @@ what its stage requires? — and no other.
   different product, which is exactly why the set is derived per slice instead of being a constant
   list.
 - **Severity vocabulary**: `P0`/`P1`/`P2` — the family owned by
-  `skills/internal/review-sdd-process/SKILL.md` § Severity Vocabulary. This segment emits those three
+  `../review-sdd-process/SKILL.md` § Severity Vocabulary. This segment emits those three
   tokens as a consumer and defines no level of its own; the meanings are written once, in the report
   template's severity table, and are not repeated here.
 - **Inputs**: the artifact set under `REQUIREMENTS_DIR`, the slice's `tasks.md` row set and its
@@ -59,14 +60,14 @@ what its stage requires? — and no other.
   plan/tasks tables name as evidence.
 - **Outputs**: the report slot `### 2.2 Artifact Review Segment` of `review.md` — the coverage line,
   one verdict row per expected member, and the findings — plus this segment's contribution to the
-  run's console conclusion. The slot's **shape** is owned by `templates/review-template.md`; this
+  run's console conclusion. The slot's **shape** is owned by `.specify/templates/review-template.md`; this
   section owns its content.
 
 ### The denominator is the expected set
 
 The denominator is the **expected set**, never the artifacts that happen to be on disk. The
 derivation rule — the union of what the slice's stage rules require and what its `plan.md`
-§ Project Structure lists — has exactly one statement: `shared/workflow/acceptance-hardening.md`
+§ Project Structure lists — has exactly one statement: `.specify/shared/workflow/acceptance-hardening.md`
 § Review Composition. A second statement of it, this file included, is a second definition and is a
 defect. What this section states is only the consequence a run has to enact:
 
@@ -86,7 +87,7 @@ question than the one it owes.
 B-01…B-07 name `/speckit.review` surfaces (this artifact segment carries B-01, B-02, B-03,
 B-06 and shares B-04, B-05, B-07 with `/speckit.analyze`). Their statements, the per-rule
 surfaces and the machine/behavior boundary are owned by
-`shared/definitions/decision-definitions.md` § 强制边界 and reached by pointer, never
+`.specify/shared/definitions/decision-definitions.md` § 强制边界 and reached by pointer, never
 restated and never claimed as machine-covered.
 
 1. **Completeness** — every member of the expected set exists, and each existing member carries the
@@ -104,7 +105,7 @@ restated and never claimed as machine-covered.
 5. **Acceptance honesty** — a status claim, a coverage number and a red-first record say what the
    evidence supports and no more. A criterion reported as passing without the measurement that
    produced that reading is a `P0` by construction, and so is a red-first claim that does not
-   resolve to a complete record per `shared/workflow/acceptance-hardening.md` § Verification
+   resolve to a complete record per `.specify/shared/workflow/acceptance-hardening.md` § Verification
    Vocabulary — such a claim is `unsupported` and the finding is a `P0` by pointer; the field set
    is never restated here.
 
@@ -132,11 +133,11 @@ The third segment of the fixed order. It answers one question — does this slic
   `references/artifact-and-implementation-review.md` § B.
 - **Judgment object**: this slice's implementation as the range `base..head` — the committed delta
   judged against `requirements.md` and `tasks.md` for correctness, scope and regression. `base` and
-  `head` resolution has exactly one route, `skills/internal/code-review/scripts/git-delta-review.sh`,
+  `head` resolution has exactly one route, `../code-review/scripts/git-delta-review.sh`,
   whose `base` step owns the ordered resolution tiers, the closed trunk order and the run-start-fixed
   head. This segment implements no second base resolution and invents no branch-name default.
 - **Severity vocabulary**: `P0`/`P1`/`P2` — the same family, from the same owner
-  (`skills/internal/review-sdd-process/SKILL.md` § Severity Vocabulary). This segment defines no level
+  (`../review-sdd-process/SKILL.md` § Severity Vocabulary). This segment defines no level
   either, and the two families present in a composed run never map onto each other.
 - **Inputs**: the resolved `base..head` range, `requirements.md`, `tasks.md`, the feature's smoke
   record, and the closure checker's `final_path` record when the run has one.
@@ -175,12 +176,12 @@ requirement still does not move that record, and the record does not move this s
   object is the committed code delta under its own six-level vocabulary, so a clean code record says
   nothing about whether the artifacts are complete or whether the requirement was delivered.
 - **The composition is not stated here.** What `/speckit.review` runs, in what order, and what each
-  part may answer belong to `shared/workflow/acceptance-hardening.md` § Review Composition. This skill
+  part may answer belong to `.specify/shared/workflow/acceptance-hardening.md` § Review Composition. This skill
   carries two segments' method and cites that section; it re-derives no order and no boundary
   sentence.
 - **No severity family is owned here.** `P0`/`P1`/`P2` belongs to
-  `skills/internal/review-sdd-process/SKILL.md`; the six-level code family belongs to
-  `skills/internal/code-review/SKILL.md`. This skill is a consumer of the first, a stranger to the
+  `../review-sdd-process/SKILL.md`; the six-level code family belongs to
+  `../code-review/SKILL.md`. This skill is a consumer of the first, a stranger to the
   second, and it maps, converts, weights and scores neither.
 - **The process skill stays single.** `review-sdd-process` keeps exactly one judgment object. This
   skill adds none to that body, does not live under its `references/`, and is not reached through it.
@@ -191,7 +192,7 @@ requirement still does not move that record, and the record does not move this s
   delta is a follow-up run's work.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/review-feature-quality/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../review-feature-quality/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

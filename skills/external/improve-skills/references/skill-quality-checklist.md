@@ -49,7 +49,7 @@ Use this checklist when improving a Skill after a real execution. The focus is e
 - `description` is changed only when real trigger/discovery feedback shows it is needed.
 - Optional fields are absent unless they change real behavior.
 - `skill_id`, when present, points to the canonical resolved path path.
-- Statefulness was re-judged this round and the carriers agree — the `stateful` key, the `## State Declaration` section and the standalone state-sync block, per `shared/definitions/stateful-skill-definitions.md`.
+- Statefulness was re-judged this round and the carriers agree — the `stateful` key, the `## State Declaration` section and the standalone state-sync block, per `.specify/shared/definitions/stateful-skill-definitions.md`.
 
 ## Discoverability
 
@@ -95,9 +95,9 @@ Use this checklist when improving a Skill after a real execution. The focus is e
 - No registration table exists (see the skills guide `.specify/skills.md` when present): discoverability means the Skill exists at its resolved root, its frontmatter `name` matches the directory, and no other skill directory carries the same `name` value.
 - If `skill_id` metadata is added or corrected, re-verify that discoverability in the same improvement loop.
 
-## Token Efficiency (discipline owner: `shared/guidelines/token-efficiency.md`, when present)
+## Token Efficiency (discipline owner: `.specify/shared/guidelines/token-efficiency.md`, when present)
 
-- Improvements preserve or restore token-efficiency program-first: fixed-rule judgments stay delegated to scripts/engines; no change moves deterministic work back into LLM context.
+- Improvements preserve or restore token-efficiency program-first: fixed-rule judgments stay delegated to .specify/scripts/engines; no change moves deterministic work back into LLM context.
 - Improvements preserve or restore token-efficiency summary-first: no change introduces whole-file injection of machine-managed data; summary/projection access modes are preferred.
 
 ## Validation Summary Template

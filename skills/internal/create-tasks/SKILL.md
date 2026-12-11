@@ -4,10 +4,11 @@ description: Fill the feature's design artifacts into a dependency-ordered, imme
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/create-tasks/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # create-tasks
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 
 ## Goal
@@ -19,9 +20,9 @@ Generation Rules — while the command template keeps entry, the `scripts:` bloc
 Input Protocol, the Glossary protocol step, and the wrap-up lifecycle (Feedback /
 Documentation / Artifact Commit / Handoffs).
 
-Canonical extraction source: `templates/commands/tasks.md` § Outline (steps 1–6) and §
+Canonical extraction source: `.specify/templates/commands/tasks.md` § Outline (steps 1–6) and §
 Task Generation Rules. Content moved here verbatim in substance; the structural validator
-(`scripts/python/validate-tasks.py`) and the structure template
+(`.specify/scripts/python/validate-tasks.py`) and the structure template
 (`.specify/templates/tasks-template.md`) are already externalized and stay
 invocation/pointer references.
 
@@ -36,7 +37,7 @@ invocation/pointer references.
   documents — generate tasks based on what's available.
 - **Setup variables**: REQUIREMENTS_DIR and AVAILABLE_DOCS come from the command's
   `{SCRIPT}` prerequisite run (its `scripts:` entry resolves to
-  `scripts/bash/check-prerequisites.sh --json`, run from repo root); all paths must be
+  `.specify/scripts/bash/check-prerequisites.sh --json`, run from repo root); all paths must be
   absolute.
 - **User input**: arrives already processed by the command's User Input Protocol; this
   skill still classifies content type per Workflow step 3 — background info, task outline,
@@ -189,8 +190,8 @@ or
 **Red-first emission duty**: when Tests Mode is ON and at least one new-behavior test is
 red-first (tests declared as migration/regression exceptions excluded), the generated
 `tasks.md` MUST carry the red-first evidence obligation by pointer to
-`shared/workflow/acceptance-hardening.md` § Verification Vocabulary, and MUST emit the
-red-run Completion Gate item from `templates/tasks-template.md` § Completion Gate — the
+`.specify/shared/workflow/acceptance-hardening.md` § Verification Vocabulary, and MUST emit the
+red-run Completion Gate item from `.specify/templates/tasks-template.md` § Completion Gate — the
 row skeleton lives there and restates no threshold.
 
 **Template-only / doc-feature gate**: if the constitution (or plan.md's Constitution
@@ -375,12 +376,12 @@ each implement round has to guess where the previous phase put the file:
 
 - **Failing-test baseline name list** — its path, its capture flag, and its name-level
   comparison form are owned by `/speckit.implement`'s `**Test runs**` bullet
-  (`skills/internal/implement-feature/SKILL.md`). MUST NOT be restated, re-derived, or given
+  (`../implement-feature/SKILL.md`). MUST NOT be restated, re-derived, or given
   a second path here; a Setup/Foundational row that captures or consumes that baseline
   points at that owner.
 - `<spec-dir>/notes/red-first-evidence.md` — for every test that MUST go red before its
   subject exists: the **red-run record captured at the moment of the run**, phrased by
-  pointer to the owner `shared/workflow/acceptance-hardening.md` § Verification Vocabulary
+  pointer to the owner `.specify/shared/workflow/acceptance-hardening.md` § Verification Vocabulary
   — the schema, the block grammar and the validity rule live there, and this bullet
   restates no field of them. When the note binds a claim to a gate, it MUST quote the
   gate row verbatim — id + name + check command; a bare gate id alone MUST NOT be used,
@@ -393,7 +394,7 @@ each implement round has to guess where the previous phase put the file:
   against pre-change output" premise: the measured value, the command that produced it,
   and the capture date.
 - `<spec-dir>/coverage-baseline.txt` — for a feature with a contract set, freeze it with
-  `python3 scripts/python/account-clause-coverage.py <spec-dir> --freeze > <spec-dir>/coverage-baseline.txt`
+  `python3 .specify/scripts/python/account-clause-coverage.py <spec-dir> --freeze > <spec-dir>/coverage-baseline.txt`
   (the accountant's own default path is `coverage-baseline.txt`); the timing is the same
   re-freeze timing stated below (first full-tree accounting per feature, not first
   all-green). A feature without a contract set MUST skip with an explicit stated reason —
@@ -405,7 +406,7 @@ inherit the never-cache rule the Environment Prerequisites probes above already 
 re-capture on every generation and every rerun of this command (the producer-side
 obligation, retained). The implement-side re-capture is not this command's duty to
 describe: it is owned by `/speckit.implement`'s baseline pre-flight (its Step 0 in
-`skills/internal/implement-feature/SKILL.md` — the implement-side consumer step),
+`../implement-feature/SKILL.md` — the implement-side consumer step),
 which re-captures every frozen baseline before any workflow step and classifies every
 difference. A row whose re-capture yields a different value carries the new value; MUST
 NOT keep citing the stale frozen one.
@@ -436,7 +437,7 @@ breakdown may expose new Features or invalidate old ones. Update
   (before/after command sequencing and next-command suggestions) are command surfaces, not
   skill content.
 - **Externalized assets stay pointers** (per the S0 ruling): the structural validator
-  `scripts/python/validate-tasks.py` and the structure template
+  `.specify/scripts/python/validate-tasks.py` and the structure template
   `.specify/templates/tasks-template.md` are invoked and referenced, never re-implemented
   or copied — the validator owns the fixed structural checks, the template owns the
   section layout (Format, Environment Prerequisites, the `[green: <contract>#<clause>]`
@@ -445,11 +446,11 @@ breakdown may expose new Features or invalidate old ones. Update
 - **Shared conventions stay pointers**: the token-efficiency discipline
   (`.specify/shared/guidelines/token-efficiency.md`), the Feature Integration Protocol,
   `/speckit.implement`'s `**Test runs**` baseline owner
-  (`templates/commands/implement.md`), and the Input Sanity section of
+  (`.specify/templates/commands/implement.md`), and the Input Sanity section of
   `.specify/instructions.md` are referenced by path, never restated here.
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/create-tasks/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../create-tasks/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 见本技能 `## Input Contract`
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变

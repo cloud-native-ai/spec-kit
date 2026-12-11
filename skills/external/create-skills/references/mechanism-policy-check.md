@@ -1,6 +1,6 @@
 # Mechanism / policy check — how to locate a misplacement
 
-The criteria are owned by `shared/definitions/mechanism-policy-definitions.md`: the boundary test
+The criteria are owned by `.specify/shared/definitions/mechanism-policy-definitions.md`: the boundary test
 (§ Terminology), the two sides (§ Boundary Test), the symptoms (§ Misplacement Symptoms) and the
 corrections. This file only says **where to look** and **how to read a hit**. It is not a second
 owner and it adds no rule.

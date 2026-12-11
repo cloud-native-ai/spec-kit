@@ -87,7 +87,7 @@
 - **失败修正 ≤2 轮**：按报错行修正源码后重渲。常见语法诱因（前向引用、`<style>` 的 `arrow { }` 内写 `LineStyle`、`happens at` 引用未声明的任务、`<style>` 多属性挤在一行、`legend` 未闭合、日期格式非法等）见 `<draw-diagram>/references/howto/14-gantt-diagram.md`、`<draw-diagram>/references/howto/13-wbs-diagram.md` 与 `<draw-diagram>/references/guide/style.md`，本手册不重述。修正若触及门禁冻结内容，回对应门禁重新确认。
 - **失败不可静默**：2 轮修正仍失败时，**不得**删图、不得以旧渲染结果冒充——`.puml` 源文件保留在 `assets/` 内，在报告该图位置写图题 + 显式告示行 `> ⚠ 本图渲染失败：<一句原因>`（并注明图源文件名，读者可自行渲染），并计入元信息渲染状态清单。
 - **渲染状态清单**：`## 元信息` 逐图记录「图名 | ok / failed（原因） 」；存在 failed 时报告仍可落盘，但自包含检查按"带失败告示"通过，不算静默缺图。
-- **渲染后量测自检**：成功产物还须按 `<draw-diagram>/references/howto/14-gantt-diagram.md`「量测自检：三条几何判据」执行（有效字号 / 长宽比 / 标签不越界），可用其 `scripts/measure-svg-layout.py` 量测；另目检本报告特有项——图例完整可见、today 线可辨、WBS 左右阶段顺序正确、无文字截断重叠。**版面不合格按"调参重渲"处理**（刻度/zoom、MaximumWidth、Margin/Padding、legend 位置），不占用 2 轮语法修正额度、也不出失败告示。
+- **渲染后量测自检**：成功产物还须按 `<draw-diagram>/references/howto/14-gantt-diagram.md`「量测自检：三条几何判据」执行（有效字号 / 长宽比 / 标签不越界），可用其 `.specify/scripts/measure-svg-layout.py` 量测；另目检本报告特有项——图例完整可见、today 线可辨、WBS 左右阶段顺序正确、无文字截断重叠。**版面不合格按"调参重渲"处理**（刻度/zoom、MaximumWidth、Margin/Padding、legend 位置），不占用 2 轮语法修正额度、也不出失败告示。
 - **两支量测各司其职（渲染后，判据不重叠）**：**通用版面几何**（长宽比 / 有效字号 / 标签溢出 / A–B 排期比对）以 `<draw-diagram>/scripts/measure-svg-layout.py` 为权威引擎；**数据侧几何**（甘特条形起止 ⇄ 记录层日期、里程碑菱形 ⇄ 锚定日、进行中条结束边界 ⇄ 基准日——需项目日期做真值）由本技能 `scripts/verify-chart-data.py --svg <图.svg> --kind gantt --expect <记录层.json>` 承担——其 `--expect` 真值**直接由引擎输出转出**（`bars` 取各条目的 `planned_start`/`planned_end`/`progress_pct`，`milestones` 取 `anchor_date`，`project_start`/`today` 取 `gantt.project_start` 与 `baseline`），因此"图画在哪一天"与"报告写哪一天"共用同一份计算结果。两支输入不同、量测对象不同，不重复实现同一量测（通用几何不在本技能重造）。
 
 ### 1.5 人员承载公约（人员是一等呈现维度）

@@ -1,19 +1,20 @@
 ---
 name: decide-batch
-description: Run one batch decision panel session — relay the complete presentation of every pending decision item, capture the user's objection-only reply verbatim, delegate the deterministic engine's scan / record / replay actions, and never recompute a judgement. This is the interaction carrier of `/speckit.decide`; the rules live in the decision-governance owner page and the fixed-rule judgements live in scripts/python/decision-batch.py. Use this when the user mentions ["decide batch", "batch decision", "批量决策", "待决策项", "决策面板", "objection", "异议", "accept defaults", "沉默接受默认", "replay batch", "重放批次"].
+description: Run one batch decision panel session — relay the complete presentation of every pending decision item, capture the user's objection-only reply verbatim, delegate the deterministic engine's scan / record / replay actions, and never recompute a judgement. This is the interaction carrier of `/speckit.decide`; the rules live in the decision-governance owner page and the fixed-rule judgements live in .specify/scripts/python/decision-batch.py. Use this when the user mentions ["decide batch", "batch decision", "批量决策", "待决策项", "决策面板", "objection", "异议", "accept defaults", "沉默接受默认", "replay batch", "重放批次"].
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/decide-batch/SKILL.md>"
 ---
+<!-- 自定位路径约定：本文 `../<skill>/` 与 `../../internal/<skill>/` 相对本技能真实目录（readlink -f ${BASH_SOURCE[0]} / Path(__file__).resolve()）解析，不以 CWD 为基准。 -->
 
 # decide-batch
 
-> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `shared/declarations/facts/concurrency-class.yaml`; reason codes: `shared/declarations/facts/serial-reason.yaml`; reading fields: `shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
+> **Concurrency obligation（执行义务，按指针抵达）**: this skill is an execution body — before the first real action, run the one-shot assessment (class → carrier → partition), default to concurrent execution for two or more independent units, and when serial name a reason code and record the `requested` / `effective` / `effective_reason` reading. Authored text: `.specify/shared/definitions/subagent-definitions.md` § The Concurrency Obligation; class table: `.specify/shared/declarations/facts/concurrency-class.yaml`; reason codes: `.specify/shared/declarations/facts/serial-reason.yaml`; reading fields: `.specify/shared/declarations/facts/effective-concurrency.yaml`. This body restates none of their rules.
 
 ## Overview
 
 One invocation = one batch: scan the closed pending-source roster, present every pending decision item with complete information and a recommended default, let the user object only to contested items, record the batch through the existing carriers, and make the batch replayable from its record alone.
 
-The mechanism's rules are owned by `shared/definitions/decision-definitions.md` § 批量决策面 (reached by pointer — this skill MUST NOT restate its criteria tables). The deterministic judgements belong to `scripts/python/decision-batch.py` (closed actions `scan` / `record` / `replay`); this skill owns the interaction and the verbatim relay.
+The mechanism's rules are owned by `.specify/shared/definitions/decision-definitions.md` § 批量决策面 (reached by pointer — this skill MUST NOT restate its criteria tables). The deterministic judgements belong to `.specify/scripts/python/decision-batch.py` (closed actions `scan` / `record` / `replay`); this skill owns the interaction and the verbatim relay.
 
 ## When to use
 
@@ -44,13 +45,13 @@ The mechanism's rules are owned by `shared/definitions/decision-definitions.md` 
 
 | What | Where |
 |------|-------|
-| Batch rules (roster, block grammar, presentation, grounding, disposition, record, replay, completeness) | `shared/definitions/decision-definitions.md` § 批量决策面 |
-| Deterministic engine | `scripts/python/decision-batch.py` (`scan` / `record` / `replay`, `--help` for the flag and exit-code surface) |
-| Command entry | `templates/commands/decide.md`; reference doc `docs/reference/commands/decide.md` |
-| Choice-signal vocabulary (disposition mapping) | `shared/guidelines/confirmation-gates.md` § 门控观察协议（指针） |
+| Batch rules (roster, block grammar, presentation, grounding, disposition, record, replay, completeness) | `.specify/shared/definitions/decision-definitions.md` § 批量决策面 |
+| Deterministic engine | `.specify/scripts/python/decision-batch.py` (`scan` / `record` / `replay`, `--help` for the flag and exit-code surface) |
+| Command entry | `.specify/templates/commands/decide.md`; reference doc `docs/reference/commands/decide.md` |
+| Choice-signal vocabulary (disposition mapping) | `.specify/shared/guidelines/confirmation-gates.md` § 门控观察协议（指针） |
 
 ## Programmatic Contract
-- `invocation`: 以显式路径加载 `skills/internal/decide-batch/SKILL.md` 并遵照正文执行（不经人类聊天入口）
+- `invocation`: 以显式路径加载 `../decide-batch/SKILL.md` 并遵照正文执行（不经人类聊天入口）
 - `inputs`: 调用方按本技能正文的入口参数提供任务输入
 - `outputs`: 本技能正文声明的产出（报告 / 制品 / 写集），不产生声明之外的输出
 - `failure`: fail-closed：无法解析输入、制品无效或路径越界时停在本层并返回可行动错误；可执行体的退出码语义不变
