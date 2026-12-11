@@ -102,8 +102,13 @@ FORBIDDEN = [
 PARAM_PATTERNS = [r"--[a-z][a-z0-9-]*", r"\$ARGUMENTS", r"<[a-z-]+>"]
 
 # C-10: links the generator creates beyond the declared per-tool files.
-EXTRA_LINKS = ["QODER.md", ".qoder/project_rules.md", ".claude/project_rules.md"]
-EXPECTED_LINK_COUNT = 8
+EXTRA_LINKS = [
+    "QODER.md",
+    ".qoder/project_rules.md",
+    ".qoder/rules/instructions.md",
+    ".claude/project_rules.md",
+]
+EXPECTED_LINK_COUNT = 9
 
 
 def read(p: Path) -> str:

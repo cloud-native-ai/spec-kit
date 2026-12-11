@@ -72,7 +72,8 @@ def check_instructions(project: Path):
         return {"status": GAP, "detail": "missing .specify/instructions.md"}
     broken = []
     for name in ("AGENTS.md", "CLAUDE.md", "QODER.md", "QWEN.md",
-                 ".github/copilot-instructions.md", ".qoder/project_rules.md"):
+                 ".github/copilot-instructions.md", ".qoder/project_rules.md",
+                 ".qoder/rules/instructions.md"):
         link = project / name
         if link.is_symlink() and not link.exists():
             broken.append(name)

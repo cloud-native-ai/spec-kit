@@ -504,11 +504,16 @@ PYEOF
     ln -sf ../.specify/instructions.md copilot-instructions.md
     popd >/dev/null
 
-    # .qoder — project_rules.md serves the Qoder IDE (old format) only; Qoder CLI
-    # (qodercli) reads the root AGENTS.md symlink instead and never loads this file.
-    mkdir -p .qoder
+    # .qoder — two IDE-side aliases of the same canonical file:
+    # project_rules.md is the Qoder IDE's old format (the CLI never reads it);
+    # rules/instructions.md is the IDE's rule-directory path, which the CLI also
+    # loads additively when present (no documented override priority).
+    mkdir -p .qoder .qoder/rules
     pushd .qoder >/dev/null
     ln -sf ../.specify/instructions.md project_rules.md
+    popd >/dev/null
+    pushd .qoder/rules >/dev/null
+    ln -sf ../../.specify/instructions.md instructions.md
     popd >/dev/null
 
     # .claude
