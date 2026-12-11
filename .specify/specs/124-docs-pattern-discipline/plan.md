@@ -12,10 +12,10 @@
 
 把用户委托的两条文档纪律从习惯变成可判定规则与机械守卫：
 
-- **R1 内容纪律**：`docs/` 文档只写抽象设计模式；可被代码/机器工件权威记录的具体事实只可按路径/锚点指针引用（带 [[STR-001]] `Source:` 指针行的派生投影是唯一允许的展示形态）；判别由两问（owner 问 + 漂移问）可复算；四条封闭边界（owner 文档 / 带日期记录 / 测试钉值豁免 + 主体集 = `docs/` 与两技能产出）。
-- **R2 导航纪律**：文档开头声明 Readers/Purpose（复用既有 reader 面两行标记）；每份文档可被根入口 `README.md` 或所属区域 `index.md` 到达（无孤儿）；链接路径可解析、断链在 reconcile 中检出；单一机器可读索引裁决为 **docs 根索引层**，Documentation Map 保持环境级指针表角色；索引由 `/speckit.docs` 的 reconcile 维护并有机械检查。
+- **R1 内容纪律**：`docs/` 文档只写抽象设计模式；可被代码/机器工件权威记录的具体事实只可按路径/锚点指针引用（派生投影 MUST 携带 [[STR-001]] `Source:` 指针行）；判别由两问（owner 问 + 漂移问）+ **唯一三态判定表**（S1 / S2 / S3，表体归 requirements FR-004）可复算；四条封闭边界（owner 文档 / 带日期记录 / 测试钉值豁免 + 主体集 = `docs/` 与两技能产出）。
+- **R2 导航纪律**：文档开头声明 Readers/Purpose 两行（简称；逐字形 = `**Readers**:` / `**Reading scenario**:`，复用既有 reader 面标记）；每份文档 MUST 可经**索引链传递闭包**到达（源集 = 根入口 `README.md` 与全部 `index.md`；根入口与索引节点免到达性义务；「根入口覆盖全部 `docs/`」是分层索引链的覆盖义务，非逐文件直链；无孤儿）；链接路径可解析、断链在 reconcile 中检出；单一机器可读索引裁决为 **docs 根索引层**（规范句唯一落 owner 页 R2 节），Documentation Map 保持环境级指针表角色；索引由 `/speckit.docs` 的 reconcile 维护并有机械检查。
 
-交付形态：R1/R2 规范正文**唯一落位** `docs/concepts/documentation-model.md` 的两个增量节（既有节字节级不变 + 顶部补 Readers/Purpose 两行）；`templates/commands/docs.md`、`skills/external/create-docs`、`skills/external/improve-docs` 只做指针与 reconcile 义务的**增补**；一个 `tests/contract/` pytest 模块锁住五个可机械面；既有语料缺口以**冻结基线**记账、零新增为判据。零新增脚本、零新增目录、零新增 linter/常驻进程。
+交付形态：R1/R2 规范正文**唯一落位** `docs/concepts/documentation-model.md` 的两个增量节（既有节字节级不变 + 顶部补 Readers/Purpose 两行，即 `**Readers**:` / `**Reading scenario**:`）；`templates/commands/docs.md`、`skills/external/create-docs`、`skills/external/improve-docs` 只做指针与 reconcile 义务的**增补**；一个 `tests/contract/` pytest 模块锁住五个可机械面；既有语料缺口以**冻结基线**记账、零新增为判据。零新增脚本、零新增目录、零新增 linter/常驻进程。
 
 **Fidelity ledger（XXV，对派发简报 §1 委托的重述）**：carried — 范围量词（**两条**规则、**具体**信息由代码记录、开发人员**与**各自 Agent）、质量约束（只写抽象模式、不复制具体值、链接与索引**很关键**）、受众与受益（项目开发人员与各自 Agent）、情态与顺序（先定规则、再由命令/技能消费）；renamed — 无（R1 / R2 / `Source:` 均为委托与简报原词）；dropped — 无。
 
@@ -28,7 +28,7 @@
 **Target Platform**: 框架仓（framework sources + `.specify/` 运行时镜像）。分发边界按 AGENTS.md 的 shared/docs 边界与 `shared/definitions/dogfooding-definitions.md` § 2：命令模板与两技能随框架分发（下游经 publish → install → `specify init` / refresh 获得指针接线）；owner 页（`docs/`）是本仓开发文档、守卫（`tests/`）是本仓测试面，均不随框架分发。
 **Project Type**: documentation / prompt framework（Markdown + pytest 守卫；无运行时服务、无 UI、无网络）。
 **Performance Goals**: 无运行时性能目标；守卫是对小文档的结构解析，毫秒级。
-**Constraints**: 变更集 MUST ⊆ Expected Artifact Set ⊆ 允许差异集 ①–⑩（SC-008）；MUST NOT 修改 `.specify/constitution.md`、`.specify/instructions.md` 与范围外命令/技能；两顶帽子（宪法 XI，概念权威 `shared/definitions/dogfooding-definitions.md` § 2）；一切比较用相对基线（FR-023）；新守卫 MUST NOT 削弱既有 docs 契约测试。
+**Constraints**: 变更集 MUST ⊆ Expected Artifact Set **∪ 证据落点类**，且该并集 MUST ⊆ 允许差异集 ①–⑩（SC-008；二层包含 + 三合取按 `contracts/wiring-and-scope.contract.md` C-20；证据落点类按该条定义——族类，不构成本 plan 的 EAS 成员枚举）；MUST NOT 修改 `.specify/constitution.md`、`.specify/instructions.md` 与范围外命令/技能；两顶帽子（宪法 XI，概念权威 `shared/definitions/dogfooding-definitions.md` § 2）；一切比较用相对基线（FR-023）；新守卫 MUST NOT 削弱既有 docs 契约测试。
 **Scale/Scope**: 共享根 5 份文件（4 modify + 1 create）+ 2 个技能镜像 + 4 份命令副本 + 规格子树 6 份 plan 产物（5 契约）+ 证据与注册表；零新脚本、零新目录、零新顶层面。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
@@ -40,7 +40,7 @@
   - 这些字面量分别由 `contracts/pattern-discipline.contract.md` C-04（R1 标题 / 两问 / 无 owner 句）与 C-06（B1…B4）、`contracts/navigation-index.contract.md` C-12（声明两标记）与 C-15（R2 标题 / 裁决句 / 角色句）拥有；守卫与 owner 文本两侧同批落盘（守卫测试字面量 = 测试钉值，OSOT 合法重复）。
 - **PA3 — 变更集内的 docs 文档恰一份**：`docs/concepts/documentation-model.md`（声明两行 + 两个追加节；既有节字节级不变）。守卫的“变更集绿”断言以该文件为受检对象；孤儿/声明基线比较以 `test-evidence/docs-pattern-baseline.md` 为 referent。
 - **PA4 — 同作者评分已委派**：Constitution Check 与生成后质量门的评分对象是本会话作者所写，按 `.specify/shared/workflow/objective-analysis-gate.md` 委派两个不相交作用域的只读审计（宪法合规 / 生成后质量与完整性），派发携 fast-fail 注入句并回传显式异常行；发现与处置记录在 `test-evidence/plan-audit.md`。
-- **PA5 — 失败名基线冻结在 implement 入口**：本阶段不跑全量测试；全量 `--names-out` E2 行由驱动在 implement 派发前写入状态脊（efficiency-model § 2 的两槽位预算）；SC-007 / SC-010 的测试侧「零新增失败名」以该冻结基线为 referent。
+- **PA5 — 失败名基线冻结在 implement 入口**：本阶段不跑全量测试；全量 `--names-out` E2 行由驱动在 implement 派发前写入状态脊（efficiency-model § 2 的两槽位预算）；**测试失败名基线**供 SC-010 的测试侧「零新增失败名」读数（方向 `current − baseline`）；**SC-007 的镜像侧**以镜像失败对集合的编辑前基线为 referent（同 `--only` 作用域）——两者载体各异、不共用判据。
 - **PA6 — 不加 framework-map 行与 glossary 行**：`shared/definitions/framework-map.md` 与 `.specify/glossary.md` 均不在允许差异集 ①–⑩ 内；本线可发现性由规格、Feature 详情与 owner 页路径承载，登记动作归后续治理。
 - **PA7 — improve-docs 的既有哈希允许条目只改理由、不加容忍**：`tests/contract/test_expression_compatibility.py` 的 `ALLOWED_POST_BASELINE_CHANGES` 已按路径容纳 `skills/external/improve-docs/SKILL.md`（087 入口，`markers` 断言不变）；本线对该条目追加一条日期化修订句（2026-12-11 Feature 124，声明不改断言、不扩容忍），该测试文件因此以 `pinned-test` / `modify` 进入制品集（SC-008 ⑩ 的具名路径集）。
 - **PA8 — 本阶段为文档型阶段**：E3 `not-run-docs-only`（六项缩减字段：stage / row_type / status / selection_basis / changed_paths / evidence_ptr）；三门读数落 `test-evidence/plan-gates.txt`。
@@ -68,7 +68,7 @@
 | XI | Dogfooding (Self-Application) | ✅ Pass | 两顶帽子具名：编辑只落框架源（`templates/commands/docs.md`、`skills/external/*`、owner 页），`.specify/skills/` 与 per-tool 副本经既有生成器产出；修复落机制侧（owner 正文 + 守卫） |
 | XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 run-tests / regen / sync-mirrors / doc-consistency-check / docs-utils 五个既有引擎；零新脚本 |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Task Understanding（文档从事实副本退为指针层）与 Change Validation（五面机械守卫）；claim 以实测读数支撑，无评分面 |
-| XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 规范正文计数 = 1（documentation-model 两节）；命令/技能只按路径+锚点引用；`Source:` 字面量与守卫地标为测试钉值；镜像为机器再生成副本；规格与 `research.md`/`data-model.md` 为设计来源（A-12，例外 (iv)）；冻结基线为带日期记录 |
+| XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 规范正文计数 = 1（documentation-model 两节）；命令/技能只按路径+锚点引用；`Source:` 字面量与守卫地标为测试钉值；镜像为机器再生成副本；规格与 `research.md`/`data-model.md` 为设计来源（A-12；SC-006 计数影响按 requirements § 度量口径——规格在例外 (iv) 枚举内，design 投影按「无正面指派句」移出计数对象，见 `data-model.md` 头部注记）；冻结基线为带日期记录 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | owner 页与命令/技能按各自读者面撰写；只按路径引用 XV owner，不复述其枚举（requirements § 边界逐条「判定方式」句） |
 | XVI | Fast Fail (Surface Load-Bearing Anomalies, Repair the Rest) | ✅ Pass | 测量偏差就地纠正并披露（C-D1…C-D6：分母口径、断链现状、Map 零编辑、baseline 五条目、章节契约、维度措辞）；审计派发携注入句并要求异常行（PA4） |
 | XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 零新目录；证据落既有 `test-evidence/`；测量用内联临时脚本、不落仓 |
@@ -125,7 +125,7 @@
 ### T-004 — 语料不收敛：冻结基线 + 零新增判据，本线只改一份 docs 文档
 
 - **decision**: 既有语料的 R2 缺口（孤儿 / 无声明 / 既有断链）在 implement 编辑前一次性冻结为**具名基线**并记入 `test-evidence/`；本线不修复语料，判据为名称级集合差的**零新增**。
-- **antithesis**: 在本线一并收敛语料——为 91 份正式文档补声明、为缺失区域补 `index.md`、修断链；当「规则落地即要求全空间合规」被接受、且语料规模足以在一轮内收敛时它更优——规则与语料同批达标。
+- **antithesis**: 在本线一并收敛语料——为 91 份正式文档（六类目录递归；A-03 主体集 95 = 91 + 4 根保留入口，分母换算见 requirements § 现状锚点）补声明、为缺失区域补 `index.md`、修断链；当「规则落地即要求全空间合规」被接受、且语料规模足以在一轮内收敛时它更优——规则与语料同批达标。
 - **binding_constraints**:
   - pole_a: 允许差异集 ①–⑩ 只含 `docs/concepts/documentation-model.md` 与文档参考页，语料文件不可改；FR-023 与 clarify 裁决要求记账不修复；收敛归后续 `/speckit.docs` 运行。
   - pole_b: 基线记账使「守卫全绿」只代表零新增，不代表合规；读者短期内仍会遭遇无声明 / 孤儿文档。
@@ -264,7 +264,7 @@ tests/contract/test_expression_compatibility.py  # PA7：既有允许条目的�
 - **hits**:
   - coincidental（全部）— reason: 均为夹具树与引擎既有行为的断言；本线不新建 `docs/index.md`、不修改任何区域 `index.md`、不改引擎，语料索引集合（4 处）无测试以计数钉住。
 
-### F6 — count: 语料计数 `91` / `99`
+### F6 — count: 语料计数 `91` / `99`（分母换算按 requirements § 现状锚点：99 = 91 六类 + 7 notes + 1 archive；A-03 主体集 95 = 91 + 4 根保留入口）
 
 - **pattern**: `'(^|[^0-9])(91|99)([^0-9]|$)'`
 - **scope**: `tests/`（`--include=*.py`）
@@ -300,7 +300,7 @@ Owner of this table's shape, its `Status` and `Decision` value domains and its i
 | EP-003 | 既有检查器提供 broken-link 检出与 reader / duplicate 面，路径可解析、接口可消费 | M-05：`docs-utils.py --action validate` 输出 JSON、`broken-link` 种类在位（今日计数 0）；M-06：reader 面在 owner 页判 `reader-declaration-missing`（预期）；`--help` 实测四面与 `--owner-path` | verified | — |
 | EP-004 | `regen-command-copies.py` 与 `sync-mirrors.py` 覆盖本线触达的源（docs 命令四份 per-tool 副本；create-docs / improve-docs 镜像） | M-10：`regen --check` rc 0（全部副本匹配）；`sync --check --only skills/external/create-docs --only skills/external/improve-docs` rc 0（8 files byte-identical） | verified | — |
 | EP-005 | 唯一测试入口 `scripts/bash/run-tests.sh` 能收集 `tests/contract/` 新增守卫，且既有失败名可冻结为名字级基线 | M-11：`--collect-only tests/contract/test_docs_command_template.py` → `22 tests collected`、rc 0；runner 的 `--names-out` 名称级失败清单能力为既有（`run-tests.sh --help`）；**证据范围**：名称级基线的实际冻结是 implement 派发前的驱动动作（PA5），本阶段验证机制 | verified | — |
-| EP-006 | 既有语料对 R2 声明与区域索引大体未合规（Readers 1/95；4 处 index.md；孤儿 79/95），语料级判据必须用冻结基线而非全绿 | M-02 / M-03 / M-04（`test-evidence/research-measurements.txt` 名称级清单） | verified | — |
+| EP-006 | 既有语料对 R2 声明与区域索引大体未合规（Readers 1/95——95 = 91 六类 + 4 根保留入口，六类内 1/91；4 处 index.md；孤儿 79/95；分母换算见 requirements § 现状锚点；孤儿读数按 Phase 0 的「直达」口径记录，implement 冻结基线 MUST 按 FR-013 传递闭包谓词重采，两读数不同面），语料级判据必须用冻结基线而非全绿 | M-02 / M-03 / M-04（`test-evidence/research-measurements.txt` 名称级清单） | verified | — |
 
 ## Inherited Blockers
 

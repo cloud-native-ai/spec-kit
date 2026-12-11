@@ -12,7 +12,7 @@
 
 | 交付根 | Action | 形态 |
 |--------|--------|------|
-| `docs/concepts/documentation-model.md` | modify | R1/R2 规范正文增量节 + Readers/Purpose 两行；既有节字节级不变 |
+| `docs/concepts/documentation-model.md` | modify | R1/R2 规范正文增量节 + Readers/Purpose 两行（`**Readers**:` / `**Reading scenario**:`）；既有节字节级不变 |
 | `templates/commands/docs.md` | modify | Outline 内 `###` 指针子节；索引维护/检查义务；顶层章节序列不变 |
 | `skills/external/create-docs/SKILL.md` | modify | baseline 非编号索引义务段落 + Reconcile Loop R2/R6 增量；指针引用 owner |
 | `skills/external/improve-docs/SKILL.md` | modify | 证据段与验证步骤的 R1/R2 指针与声明检查义务 |
@@ -63,16 +63,16 @@
 
 | SC | 证据载体 |
 |----|----------|
-| SC-001 | owner 页 R1 节结构地标（守卫面 5）+ 规范正文计数检索记录（review） |
-| SC-002 | owner 页 R2 节结构地标 + 裁决句定位 + 计数 = 1 检索记录（review） |
+| SC-001 | owner 页 R1 节结构地标（守卫面 5）+ 按 requirements § 度量口径（repo scan + 判别 (a)–(c) + 例外集 (i)–(v)）的规范正文计数检索记录（review） |
+| SC-002 | owner 页 R2 节结构地标 + 裁决句定位 + 按同一度量口径（repo scan + 判别 (a)–(c) + 例外集 (i)–(v)）的规范正文计数 = 1 检索记录（review） |
 | SC-003 | 五面反例判红输出（守卫输出）+ 断链夹具经 `docs-utils.py --action validate` 的 `broken-link` 输出 |
 | SC-004 | 引擎 reader 面输出（变更集零 finding + 夹具红）+ 冻结基线（`test-evidence/docs-pattern-baseline.md`） |
 | SC-005 | 索引面守卫输出（孤儿夹具红）+ 命令/技能义务接线定位记录 |
-| SC-006 | 所有权声明检索命令与逐命中归类记录（review；计数 = 1） |
-| SC-007 | 编辑前后 `regen-command-copies.py --check` 与 `sync-mirrors.py --check` 输出对（失败对集合） |
+| SC-006 | 按 requirements § 度量口径 SC-006 计数对象（正面指派句、句子级、含描述式裁决句；例外集同 (i)–(v)）的检索命令、输出与逐命中归类记录（review；计数 = 1） |
+| SC-007 | 编辑前后 `regen-command-copies.py --check` 与 `sync-mirrors.py --check --only skills/external/create-docs --only skills/external/improve-docs` 输出对（失败对集合；两读同作用域，方向 `current − baseline`） |
 | SC-008 | `git diff --name-only BASELINE..HEAD` + 未跟踪文件清单 + 逐文件归类记录 |
 | SC-009 | `test-evidence/verbatim-check.txt`（requirements 阶段已采集） |
-| SC-010 | 变更集文档 R1/R2 检查输出 + 冻结基线 + 名称级集合差读数 |
+| SC-010 | 变更集文档 R1/R2 检查输出 + 冻结基线 + 名称级集合差读数（含测试失败名集合差；方向 = `current − baseline`） |
 
 ## 跨特性边界（reference-not-copy）
 

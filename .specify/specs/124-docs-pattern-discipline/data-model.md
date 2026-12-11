@@ -3,7 +3,7 @@
 **Feature**: `124-docs-pattern-discipline` → Feature 124 Documentation Pattern Discipline（文档模式化与索引纪律）
 **Date**: 2026-12-11
 
-本文件是 R1/R2 判别对象与守卫输入的**逻辑模型**：实体、字段、关系、不变量与校验规则。它是设计投影，不是运行时规则正文——**运行时 owner 仍是 `docs/concepts/documentation-model.md` § R1 / § R2**（FR-017）；本文件与规格同为设计来源（A-12、SC 度量口径例外 (iv)）。模型中出现的具体路径/命令均为判定输入的形态说明，不构成事实的第二 owner。
+本文件是 R1/R2 判别对象与守卫输入的**逻辑模型**：实体、字段、关系、不变量与校验规则。它是设计投影，不是运行时规则正文——**运行时 owner 仍是 `docs/concepts/documentation-model.md` § R1 / § R2**（FR-017）；本文件与规格同为设计来源（A-12）。模型中出现的具体路径/命令均为判定输入的形态说明，不构成事实的第二 owner。**SC-006 计数口径（analyze 回环 2 修复，2026-12-11）**：本文件不主张例外集成员身份（requirements § 度量口径的例外集 (iv) 枚举不含本文件）；把本文件移出计数对象的是**句式**——通篇不写「正面把某命名面指派为全量机器可读索引 / 其唯一 owner」的句子（E-7 为纯指针表述），故例外集 (iv) 按封闭或开放读法，SC-006 的计数均不受本文件影响。
 
 ## 实体
 
@@ -21,10 +21,10 @@
 | 字段 | 类型 | 约束 |
 |------|------|------|
 | `fact_class` | 封闭域 | `enumeration` / `count` / `threshold` / `literal` / `version` / `manifest` / `schema` |
-| `owner` | 路径或 `none` | 唯一可指认的 owner；`none` 表示指认不出 |
-| `drift_sensitive` | 布尔 | owner 变化时该单元是否过时 |
+| `owner` | 路径 / `not-found` / `undecidable` | 问 1 的三值结果；后两者分别落 S2 / S3（均 MUST NOT 入文） |
+| `drift_sensitive` | 布尔 | owner 变化时该单元是否过时（问 2 仅在问 1 = 找到时求值） |
 
-由 FR-004 两问判定：owner 问（唯一可指认 owner 是否存在）+ 漂移问（owner 变化时文本是否过时）。两问皆真 → 具体事实；`owner=none` → 不得入文；任一为假 → 非具体事实（允许）。
+由 FR-004 的**唯一三态判定表**判定（analyze 回环 2 修复：消除 owner=none 的双归属）：问 1（Owner question，按 OSOT 次序取三值：找到 / 不存在 / 无法判定；带日期的记录不是 owner）与问 2（Drift question）。**S1**（找到 ∧ 是）→ 具体事实，只可指针引用或携带 [[STR-001]] 指针的派生投影；**找到 ∧ 否** → 非具体事实（允许）；**S2**（不存在）→ MUST NOT 入文；**S3**（无法判定）→ MUST NOT 入文（保守，评审裁定后重判）。表体与复核程序归 requirements FR-004，本文件不复述。
 
 ### E-3 Source Pointer Line（指针行，[[STR-001]]）
 
@@ -55,18 +55,18 @@
 | 字段 | 类型 | 约束 |
 |------|------|------|
 | `index_file` | 路径 | 根入口 `README.md` 或所属区域 `index.md` |
-| `target` | 相对链接 | 解析到存在的文档文件（目录链接 ≠ 文件直达） |
+| `target` | 相对链接 | 解析到存在的文档文件；目录链接 / 纯锚点 / 外部 URL 不产生到达边（C-13） |
 | `attached_in_change` | 布尔 | 新增/移动文档 MUST 在同一次变更中挂接（FR-013） |
 
 ### E-7 Machine-Readable Index（单一机器可读索引）
 
-`owner = docs root index layer`：根入口 `README.md` 导航（索引全部 `docs/`）+ 各区域 `index.md`；规则 owner = create-docs Desired-State Baseline（按指针）；维护者 = `/speckit.docs` reconcile。`Documentation Map` 角色 = 环境级关键文档指针表，**不是**第二份全量索引。
+索引面的逻辑视图：由 E-6 索引条目按索引链组合（根索引层 = 根入口与各区域索引节点的集合；根入口以分层导航经索引链覆盖全部 `docs/`）。该面的所有权裁决、`Documentation Map` 的角色边界与维护义务，**唯一规范表达**在 `docs/concepts/documentation-model.md` R2 节（按指针；分层口径读 requirements FR-015 / C-15）；本文件是投影，**不复述、不指派、不构成第二声明**。（analyze 回环 2 修复：删除原 `owner = …` 正面指派句——它属 SC-006 计数对象的 (β) 句式而本文件不在例外集枚举内；改为纯指针句后，无论例外集 (iv) 按封闭还是开放读法，计数均 = 1。）
 
 ### E-8 Frozen Baseline（冻结基线）
 
 | 字段 | 类型 | 约束 |
 |------|------|------|
-| `section` | 封闭标题 | `[orphans]` / `[no-declaration]` / `[broken-links]`（语料）与镜像/测试失败名（SC-007） |
+| `section` | 封闭标题 | `[orphans]` / `[no-declaration]` / `[broken-links]`（语料）与镜像失败对（SC-007）/ 测试失败名（SC-010） |
 | `entries` | 路径/名称列表 | 名称级、每行一项；比较为集合差 |
 | `captured_at` | 日期 | 编辑前一次性采集 |
 
@@ -93,12 +93,12 @@ E-9 --(derived from)--> E-2/E-3/E-4/E-5/E-6 + E-8
 ## 不变量（I-01…I-08）
 
 - **I-01**：E-3 行恰含一个字面量标记、恰一个反引号仓库根相对路径（可选锚点）；表格单元格不是 E-3 的合法位置。
-- **I-02**：E-2 判定为三态函数（具体事实-有 owner / 无 owner / 非具体事实），两问输出与预期一致；两独立复核者结论相同（FR-004）。
+- **I-02**：E-2 判定为 FR-004 三态判定表的函数（**S1** 具体事实（找到 ∧ 漂移=是）/ **S2** 不存在 / **S3** 无法判定）；问 2 仅在问 1 = 找到时求值；两独立复核者结论相同，不一致按 S3 处置（FR-004）。
 - **I-03**：R1 与 R2 的规范正文计数 = 1，落点唯一（`docs/concepts/documentation-model.md`）（SC-001/SC-002）。
 - **I-04**：E-5 两行都在前 40 非空行窗口内且值非空；不引入第三声明形式。
-- **I-05**：变更集内文档的 E-6 可达性相对 E-8 名称级集合差为空（不新增孤儿）。
+- **I-05**：变更集内文档的 E-6 可达性相对 E-8 名称级集合差为空（不新增孤儿；**方向 = `current − baseline`**——基线条目转合规属改善、不计回归）。
 - **I-06**：受检文档的相对 markdown 链接全部解析到存在目标；断链由既有 broken-link 语义检出（锚点完整性不在此列）。
-- **I-07**：所有基线比较为名称/集合级差，条数相等不构成证据（FR-023）。
+- **I-07**：所有基线比较为名称/集合级差且方向一律单向 `current − baseline`，条数相等不构成证据（FR-023）。
 - **I-08**：镜像/副本与源逐字节一致（镜像）或再生成零漂移（副本）；编辑只落框架源。
 
 ## 校验规则（V-01…V-12，映射守卫五面）
@@ -112,8 +112,8 @@ E-9 --(derived from)--> E-2/E-3/E-4/E-5/E-6 + E-8
 | V-05 | 变更集文档的 E-3 路径全部可解析 | source-pointer | 绿 |
 | V-06 | 夹具：无 E-5 的文档 → `reader-declaration-missing` | declaration | 红 |
 | V-07 | 变更集文档在 reader 面零 finding | declaration | 绿 |
-| V-08 | 夹具：不被根入口/区域 index 直达的文档 → 孤儿红 | orphan | 红 |
-| V-09 | 变更集文档与 E-8 孤儿基线做名称级差 → 空 | orphan | 绿 |
+| V-08 | 夹具：不在索引链传递闭包 R 内的文档（C-13 源集与孤儿谓词）→ 孤儿红 | orphan | 红 |
+| V-09 | 变更集文档与 E-8 孤儿基线做名称级差（方向 `current − baseline`）→ 空 | orphan | 绿 |
 | V-10 | 夹具：指向不存在文件的相对链接 → `broken-link` | link | 红 |
 | V-11 | 变更集文档的相对链接全部可解析 | link | 绿 |
 | V-12 | owner 页 R1 节含两问、恰四项边界、无 owner 句；R2 节含单一索引裁决句与 Map 角色句 | owner-landmark | 绿/红 |
