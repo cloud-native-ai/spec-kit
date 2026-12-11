@@ -1,0 +1,15 @@
+# Checklist self-check — 124-docs-pattern-discipline — 2026-12-11
+# Captured at: 2026-12-11T07:05:24Z (UTC); target: .specify/specs/124-docs-pattern-discipline/checklists/requirements-quality-2026-12-11.md
+# Counting basis: item lines only ($- [ ] CHKNNN - ...); header/Notes mentions excluded
+
+items: 40
+first..last: CHK001…CHK040
+duplicate item ids: 0
+contiguous: pass
+traceability anchors: 40/40
+dimension tags: 40/40
+prohibited 'Verify/Test/Confirm/Check' starts: 0
+FR directly referenced: 16/23 distinct — FR-001 FR-004 FR-005 FR-008 FR-009 FR-010 FR-012 FR-013 FR-014 FR-015 FR-016 FR-017 FR-020 FR-021 FR-022 FR-023
+SC directly referenced: 6/10 distinct — SC-001 SC-002 SC-004 SC-006 SC-008 SC-010
+contract clauses referenced: 20 distinct
+category sections: 11 (10 categories + Notes)

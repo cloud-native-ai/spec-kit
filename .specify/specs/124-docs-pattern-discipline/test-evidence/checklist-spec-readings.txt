@@ -1,0 +1,42 @@
+# Checklist-stage structural readings — 124-docs-pattern-discipline — 2026-12-11
+# Captured at: 2026-12-11T07:04:24Z (UTC); program-derived counts, commands shown with outputs
+
+## requirements.md
+FR:   23   (# grep -cE '^- \*\*FR-[0-9]{3}\*\*')
+SC:   10
+US:   6
+Edge: 10   (bullets in Edge Cases section)
+A:    12
+RS:   9
+EP:   6
+Q rows (Clarifications): 12
+Shared strings: 1   (STR-001 row; # grep -cE '^\| .STR-[0-9]{3}')
+
+## contracts/
+Files: 5
+Clause bodies (primary + sub): 31   (23 primary C-01…C-23 + 8 sub C-05.1–3 / C-22.1–5)
+  guard-module.contract.md: 7 clause bodies
+  input-and-verbatim.contract.md: 2 clause bodies
+  navigation-index.contract.md: 5 clause bodies
+  pattern-discipline.contract.md: 12 clause bodies
+  wiring-and-scope.contract.md: 5 clause bodies
+
+## plan.md
+Tensions: 4
+Plan assumptions (PA): 8
+Expected Artifact Set members: 27   (table data rows)
+Fact Impact Sweep facts: 8   (F8 = the single affected)
+Execution premises rows: 6
+
+## tasks.md
+Task rows: 34
+Phases: 9
+DoD rows: 6   Gates: 5   Green-claim tags: 31 (+1 format-template mention)   Distinct clause ids claimed: 31
+
+## Feature registry
+features.md 124 row status: Planned
+Feature detail: **Status**: Planned
+
+## Gate readings
+validate-requirements: status ok (0 error / 0 warning; 389 lines / 33 definition rows / 1 shared string) — full output in test-evidence/checklist-gates.txt
+pre-analyze-check: no checklist stage operator (usage error exit 2) — recorded as tool coverage in test-evidence/checklist-gates.txt
