@@ -1,7 +1,7 @@
 {
   "store": ".specify/memory/trigger/",
   "schemaVersion": 1,
-  "updated": "2026-12-10T13:18:06Z",
+  "updated": "2026-12-11T09:34:33Z",
   "config": {
     "enabled": true,
     "threshold": 5,
