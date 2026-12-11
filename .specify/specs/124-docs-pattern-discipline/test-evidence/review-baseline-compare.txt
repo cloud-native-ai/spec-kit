@@ -1,0 +1,16 @@
+# Review-stage baseline comparison — 2026-12-11
+# direction = current − baseline (FR-023 / C-21; name-level, never a count comparison)
+baseline_file=.specify/specs/124-docs-pattern-discipline/baseline-failed.txt
+baseline_names=243 baseline_sha256=d0b0ce42c6bf4b4c0d7afd970ccc1ab7ed478f7b330c721b5d9859589093d507
+current_file=test-evidence/review-targeted.names.txt
+current_names=167 current_sha256=8a6fec0494d8b968686b2dfd0e97a5f059d546a5ebaf5cae56ace38937252503
+
+# comm -13 base.sorted current.sorted (byte-order sorted; both files LC_ALL=C sort -u):
+tests/contract/test_channel_engineering.py::test_two_hats_framework_source
+tests/contract/test_expression_gate_wiring.py::test_a6_wiring_set_is_closed
+tests/contract/test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched
+# new_name_count=3
+
+# Reading: the review targeted set adds 3 failing names over the frozen implement-entry baseline.
+# All three were green at the baseline (pin == baseline bytes; token absent at baseline; mirrors untouched between 122 base and 2d84fbbc0).
+# This falsifies the verification claim 'comm -13 = empty' at the fixed program's scope (the implement measured only the guard module and test_expression_compatibility.py).
