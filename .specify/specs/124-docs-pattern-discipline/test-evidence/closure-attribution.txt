@@ -1,0 +1,20 @@
+# E2 closure slot — attribution evidence — 2026-12-11T09:38:18Z
+# tree: e3490ecbd chore(124-docs-pattern-discipline): close-out round 2 — review wrap-up records（run-determination / exec-quant / feedback）+ receipt
+# closure run: tier=full (7 slow tests included) vs baseline slot: tier=fast (excluded_slow=7)
+#   → name-level comm -13 = 2 new + 1 fixed; both new names attributed below
+
+## NEW 1: tests/contract/test_clause_coverage.py::test_c10_openapi_clauses_are_method_keys_and_the_total_matches_the_census
+# attribution = pre-existing master red, missed by the fast-tier baseline (NOT a 124 regression)
+# 1) present in Feature 123's baseline (242 names, tier=full): .specify/specs/123-commission-fidelity/baseline-failed.txt:12
+# 2) fails identically on the main repo at master (4b7de3a5b): same 30 == 39 census assert, see terminal record of this U6 session
+# 3) line 124 touched no yaml: git diff 4b7de3a5b..HEAD --name-only | grep -Ei '\.(ya?ml)$' = empty
+# 4) is @pytest.mark.slow → excluded by the baseline slot's fast tier; the closure tier=full surfaces it
+
+## NEW 2: tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+# attribution = clock-boundary flake (NOT a 124 regression); decisive experiment: 3/3 isolated passes
+#   $ for i in 1 2 3: run-tests.sh test_c43... → 1 passed ×3 (6.28s / 6.27s / 6.29s)
+#   failure text: age_seconds differs by 1 between the two renders (wall clock crossed a second;
+#   the test pops generated_at but age/age_seconds are also clock-derived)
+
+## FIXED: tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+# baseline → green (improvement direction; one-way compare current − baseline)
