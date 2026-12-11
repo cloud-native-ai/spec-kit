@@ -1,0 +1,32 @@
+# Relative criteria readings (T030) — 2026-12-11
+
+**Purpose**: record the two baseline comparisons the feature judges on — mirror failure pairs (edit-time baseline vs final) and test failure names (frozen implement-entry baseline vs the T026 green run) — with name-level `comm -13` (direction `current − baseline`; never counts, never absolute green). Owner of the schema: FR-023 / C-21.
+
+## 1. Mirror failure-pair sets
+
+| Reading | T001 edit-time baseline | T028 final |
+|---|---|---|
+| `regen-command-copies.py --check` | rc 0 (`OK: all per-tool command copies match the source templates.`) | rc 0 (same output) |
+| `sync-mirrors.py --check --only skills/external/create-docs --only skills/external/improve-docs` | rc 0, failure-pair set ∅ (`ok skills/external/ == .specify/skills/ (8 files, byte-identical)`) | rc 0, failure-pair set ∅ (same output) |
+
+Name-level comparison: ∅ (final) − ∅ (baseline) = ∅ — zero new failure pairs. Baseline source: `test-evidence/pre-change-measurements.md`; final source: `test-evidence/mirror-parity-final.txt`.
+
+## 2. Test failure-name sets
+
+Baseline: `.specify/specs/124-docs-pattern-discipline/baseline-failed.txt` — 243 names, captured 2026-12-11 at implement entry before the first edit (transcript: `test-evidence/pre-change-measurements.md` § Failure-name baseline).
+
+### 2a. Guard module (T026 green run)
+
+Current: `--names-out` of the full-module green run — 0 names (all seven tests passed).
+
+(`sort -u` both files, then `comm -13 <baseline> <current>`) → **0 lines** (empty).
+
+### 2b. Expression-compatibility module (T020 run, secondary reading)
+
+Current: 5 names — all five are baseline names (intersection with the baseline = 5);
+
+`comm -13 <baseline> <current>` → **0 lines** (empty — pre-existing failures only, the same set as at implement entry).
+
+## 3. Conclusion
+
+Both comparisons are empty in the `current − baseline` direction: the feature adds no mirror drift and no new failing test name. The readings are name-level set differences, not count equality and not an absolute-green claim — the pre-existing 243-name failure set and the two pre-existing C-5 offenders stay on record unchanged in name.

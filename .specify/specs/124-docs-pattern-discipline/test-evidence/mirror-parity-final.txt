@@ -1,0 +1,48 @@
+# Mirror parity — final refresh (T028) — 2026-12-11
+
+**Purpose**: re-collect the two-hats terminal state after all package edits (FR-019; C-19; SC-007). Baseline = T001 edit-time reading in `test-evidence/pre-change-measurements.md` (regen `--check` rc 0; scoped sync `--check` rc 0, failure-pair set empty).
+
+## 1. Command-copy regeneration check
+
+Command: `python3 scripts/python/regen-command-copies.py --check`
+
+Exit: 0
+
+```text
+OK: all per-tool command copies match the source templates.
+```
+
+## 2. Skill-mirror check (scoped, same two selectors as the baseline)
+
+Command: `python3 scripts/python/sync-mirrors.py --check --only skills/external/create-docs --only skills/external/improve-docs`
+
+Exit: 0
+
+```text
+scope --only: skills/external/create-docs, skills/external/improve-docs
+ok    skills/external/ == .specify/skills/ (8 files, byte-identical)
+```
+
+Failure-pair set: empty — pair-for-pair identical to the T001 baseline (zero new drift; comparison direction `current − baseline = ∅`).
+
+## 3. Byte identity of the two mirror pairs
+
+```text
+cmp create-docs  rc=0  
+cmp improve-docs rc=0  
+```
+
+## 4. Edit evidence traveled into the four per-tool docs copies
+
+The `###` pointer subsection added to `templates/commands/docs.md` (`## Outline`) cites both owner anchors; each regenerated copy carries the anchor text:
+
+```text
+.claude/commands/speckit.docs.md  anchor-hits=1
+.github/prompts/speckit.docs.prompt.md  anchor-hits=1
+.qoder/commands/speckit.docs.md  anchor-hits=1
+.opencode/command/speckit.docs.md  anchor-hits=1
+```
+
+## Conclusion
+
+Both `--check` gates are clean (rc 0) and both mirror pairs are byte-identical; the four docs copies are copies of the edited template, not hand edits.

@@ -1,0 +1,244 @@
+# Scope audit raw record (T029) — 2026-12-11
+
+BASELINE: 4b7de3a5b2a5028da8583f7d1b3a561fa99f8132
+Command: git diff --name-only 4b7de3a5b..HEAD | sort; git ls-files --others --exclude-standard | sort; then sort -u of the union.
+Tree: after the US6 commit 2d2c618da (Polish evidence files untracked, included by the union).
+
+## Change set (union, 111 paths)
+
+```text
+.claude/commands/speckit.docs.md
+docs/concepts/documentation-model.md
+.github/prompts/speckit.docs.prompt.md
+.opencode/command/speckit.docs.md
+.qoder/commands/speckit.docs.md
+skills/external/create-docs/SKILL.md
+skills/external/improve-docs/SKILL.md
+.specify/exec-quant/records/20261211T063023751613Z-f866799e.json
+.specify/exec-quant/records/20261211T063652790852Z-b95739b5.json
+.specify/exec-quant/records/20261211T065052492526Z-8260009f.json
+.specify/exec-quant/records/20261211T065851277522Z-5df71037.json
+.specify/exec-quant/records/20261211T070603365883Z-35f4bd2d.json
+.specify/features/124-docs-pattern-discipline.md
+.specify/features.md
+.specify/feedback/20261211T063035Z-speckit-requirements.md
+.specify/feedback/20261211T063656Z-speckit-clarify.md
+.specify/feedback/20261211T065057Z-speckit-plan.md
+.specify/feedback/20261211T065858Z-skill-create-tasks.md
+.specify/feedback/20261211T070619Z-skill-create-checklist.md
+.specify/retention/closeout/20261211T063051Z-r20261211T040000Z-124a-124-docs-pattern-discipline-requirements.md
+.specify/retention/closeout/20261211T063703Z-r20261211T040000Z-124a-124-docs-pattern-discipline-clarify.md
+.specify/retention/closeout/20261211T065130Z-r20261211T040000Z-124a-124-docs-pattern-discipline-plan.md
+.specify/retention/closeout/20261211T065902Z-r20261211T040000Z-124a-124-docs-pattern-discipline-tasks.md
+.specify/retention/closeout/20261211T070648Z-r20261211T040000Z-124a-124-docs-pattern-discipline-checklist.md
+.specify/session/20261211T063023Z-run-determination-speckit-requirements-r20261211t040000z-124.md
+.specify/session/20261211T063650Z-run-determination-speckit-clarify-r20261211t040000z-124a.md
+.specify/session/20261211T065046Z-run-determination-speckit-plan-r20261211t040000z-124a.md
+.specify/session/20261211T065848Z-run-determination-skill-create-tasks-r20261211t040000z-124a.md
+.specify/session/20261211T070600Z-run-determination-skill-create-checklist-r20261211t040000z-1.md
+.specify/skills/create-docs/SKILL.md
+.specify/skills/improve-docs/SKILL.md
+.specify/specs/124-docs-pattern-discipline/baseline-failed.txt
+.specify/specs/124-docs-pattern-discipline/checklists/requirements.md
+.specify/specs/124-docs-pattern-discipline/checklists/requirements-quality-2026-12-11.md
+.specify/specs/124-docs-pattern-discipline/checkpoints/01-requirements.md
+.specify/specs/124-docs-pattern-discipline/checkpoints/02-clarify.md
+.specify/specs/124-docs-pattern-discipline/checkpoints/03-plan.md
+.specify/specs/124-docs-pattern-discipline/checkpoints/04-tasks.md
+.specify/specs/124-docs-pattern-discipline/checkpoints/05-checklist.md
+.specify/specs/124-docs-pattern-discipline/checkpoints/06-analyze.md
+.specify/specs/124-docs-pattern-discipline/contracts/guard-module.contract.md
+.specify/specs/124-docs-pattern-discipline/contracts/input-and-verbatim.contract.md
+.specify/specs/124-docs-pattern-discipline/contracts/navigation-index.contract.md
+.specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md
+.specify/specs/124-docs-pattern-discipline/contracts/wiring-and-scope.contract.md
+.specify/specs/124-docs-pattern-discipline/coverage-baseline.txt
+.specify/specs/124-docs-pattern-discipline/data-model.md
+.specify/specs/124-docs-pattern-discipline/feature-ref.md
+.specify/specs/124-docs-pattern-discipline/notes/quickstart-run.md
+.specify/specs/124-docs-pattern-discipline/notes/red-first-evidence.md
+.specify/specs/124-docs-pattern-discipline/plan.md
+.specify/specs/124-docs-pattern-discipline/quickstart.md
+.specify/specs/124-docs-pattern-discipline/requirements.md
+.specify/specs/124-docs-pattern-discipline/research.md
+.specify/specs/124-docs-pattern-discipline/tasks.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a1-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a2-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a3-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/merged-report.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r2-a1-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r2-a2-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r2-a3-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r3-a2-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r3-a3-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r4-a1-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r4-a3-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r5-a1-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r5-a3-findings.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/baseline-run.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/checklist-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/checklist.jsonl
+.specify/specs/124-docs-pattern-discipline/test-evidence/checklist-selfcheck.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/checklist-spec-readings.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/clarify-facts.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/clarify-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/clarify.jsonl
+.specify/specs/124-docs-pattern-discipline/test-evidence/coverage-accounting.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/docs-pattern-baseline.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/expression-compat.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/flow-class-lookup.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/green-run.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/guard-faces.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/measurements-2026-12-11.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/mirror-parity-final.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/plan-audit.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/plan-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/pre-analyze.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/pre-change-measurements.md
+.specify/specs/124-docs-pattern-discipline/test-evidence/red-first-2026-12-11.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/relative-criteria.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/repair-r1-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/repair-r2-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/repair-r3-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/repair-r4-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/requirements.jsonl
+.specify/specs/124-docs-pattern-discipline/test-evidence/requirements-validator.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/research-measurements.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/sc-005-wiring.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/single-owner-readings.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/tasks-gates.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/tasks.jsonl
+.specify/specs/124-docs-pattern-discipline/test-evidence/two-hats.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/us2-guard-run.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/us3-guard-run.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/us4-guard-run.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/verbatim-check-implement.txt
+.specify/specs/124-docs-pattern-discipline/test-evidence/verbatim-check.txt
+.specify/specs/124-docs-pattern-discipline/verification.md
+templates/commands/docs.md
+tests/contract/test_docs_pattern_discipline.py
+tests/contract/test_expression_compatibility.py
+```
+
+## Classifier output
+
+```text
+change set size: 111
+class counts: {'EAS': 27, 'stage-accounting': 20, 'sink': 55, 'EAS(stage)': 9}
+
+EAS              allowed=⑤  .claude/commands/speckit.docs.md
+EAS              allowed=⑧  docs/concepts/documentation-model.md
+EAS              allowed=⑤  .github/prompts/speckit.docs.prompt.md
+EAS              allowed=⑤  .opencode/command/speckit.docs.md
+EAS              allowed=⑤  .qoder/commands/speckit.docs.md
+EAS              allowed=⑥  skills/external/create-docs/SKILL.md
+EAS              allowed=⑦  skills/external/improve-docs/SKILL.md
+stage-accounting allowed=-  .specify/exec-quant/records/20261211T063023751613Z-f866799e.json
+stage-accounting allowed=-  .specify/exec-quant/records/20261211T063652790852Z-b95739b5.json
+stage-accounting allowed=-  .specify/exec-quant/records/20261211T065052492526Z-8260009f.json
+stage-accounting allowed=-  .specify/exec-quant/records/20261211T065851277522Z-5df71037.json
+stage-accounting allowed=-  .specify/exec-quant/records/20261211T070603365883Z-35f4bd2d.json
+EAS              allowed=②  .specify/features/124-docs-pattern-discipline.md
+EAS              allowed=③  .specify/features.md
+stage-accounting allowed=-  .specify/feedback/20261211T063035Z-speckit-requirements.md
+stage-accounting allowed=-  .specify/feedback/20261211T063656Z-speckit-clarify.md
+stage-accounting allowed=-  .specify/feedback/20261211T065057Z-speckit-plan.md
+stage-accounting allowed=-  .specify/feedback/20261211T065858Z-skill-create-tasks.md
+stage-accounting allowed=-  .specify/feedback/20261211T070619Z-skill-create-checklist.md
+stage-accounting allowed=-  .specify/retention/closeout/20261211T063051Z-r20261211T040000Z-124a-124-docs-pattern-discipline-requirements.md
+stage-accounting allowed=-  .specify/retention/closeout/20261211T063703Z-r20261211T040000Z-124a-124-docs-pattern-discipline-clarify.md
+stage-accounting allowed=-  .specify/retention/closeout/20261211T065130Z-r20261211T040000Z-124a-124-docs-pattern-discipline-plan.md
+stage-accounting allowed=-  .specify/retention/closeout/20261211T065902Z-r20261211T040000Z-124a-124-docs-pattern-discipline-tasks.md
+stage-accounting allowed=-  .specify/retention/closeout/20261211T070648Z-r20261211T040000Z-124a-124-docs-pattern-discipline-checklist.md
+stage-accounting allowed=-  .specify/session/20261211T063023Z-run-determination-speckit-requirements-r20261211t040000z-124.md
+stage-accounting allowed=-  .specify/session/20261211T063650Z-run-determination-speckit-clarify-r20261211t040000z-124a.md
+stage-accounting allowed=-  .specify/session/20261211T065046Z-run-determination-speckit-plan-r20261211t040000z-124a.md
+stage-accounting allowed=-  .specify/session/20261211T065848Z-run-determination-skill-create-tasks-r20261211t040000z-124a.md
+stage-accounting allowed=-  .specify/session/20261211T070600Z-run-determination-skill-create-checklist-r20261211t040000z-1.md
+EAS              allowed=⑥  .specify/skills/create-docs/SKILL.md
+EAS              allowed=⑦  .specify/skills/improve-docs/SKILL.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/baseline-failed.txt
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checklists/requirements.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checklists/requirements-quality-2026-12-11.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checkpoints/01-requirements.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checkpoints/02-clarify.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checkpoints/03-plan.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checkpoints/04-tasks.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checkpoints/05-checklist.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/checkpoints/06-analyze.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/contracts/guard-module.contract.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/contracts/input-and-verbatim.contract.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/contracts/navigation-index.contract.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/contracts/pattern-discipline.contract.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/contracts/wiring-and-scope.contract.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/coverage-baseline.txt
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/data-model.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/feature-ref.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/notes/quickstart-run.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/notes/red-first-evidence.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/plan.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/quickstart.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/requirements.md
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/research.md
+EAS(stage)       allowed=①  .specify/specs/124-docs-pattern-discipline/tasks.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a1-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a2-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/a3-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/merged-report.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r2-a1-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r2-a2-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r2-a3-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r3-a2-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r3-a3-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r4-a1-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r4-a3-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r5-a1-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/analyze/r5-a3-findings.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/baseline-run.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/checklist-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/checklist.jsonl
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/checklist-selfcheck.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/checklist-spec-readings.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/clarify-facts.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/clarify-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/clarify.jsonl
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/coverage-accounting.txt
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/docs-pattern-baseline.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/expression-compat.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/flow-class-lookup.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/green-run.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/guard-faces.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/measurements-2026-12-11.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/mirror-parity-final.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/plan-audit.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/plan-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/pre-analyze.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/pre-change-measurements.md
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/red-first-2026-12-11.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/relative-criteria.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/repair-r1-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/repair-r2-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/repair-r3-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/repair-r4-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/requirements.jsonl
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/requirements-validator.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/research-measurements.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/sc-005-wiring.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/single-owner-readings.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/tasks-gates.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/tasks.jsonl
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/two-hats.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/us2-guard-run.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/us3-guard-run.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/us4-guard-run.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/verbatim-check-implement.txt
+sink             allowed=①  .specify/specs/124-docs-pattern-discipline/test-evidence/verbatim-check.txt
+EAS              allowed=①  .specify/specs/124-docs-pattern-discipline/verification.md
+EAS              allowed=④  templates/commands/docs.md
+EAS              allowed=⑩  tests/contract/test_docs_pattern_discipline.py
+EAS              allowed=⑩  tests/contract/test_expression_compatibility.py
+
+VIOLATION paths: []
+outside allowed set ①–⑩: 20 ['.specify/exec-quant/records/20261211T063023751613Z-f866799e.json', '.specify/exec-quant/records/20261211T063652790852Z-b95739b5.json', '.specify/exec-quant/records/20261211T065052492526Z-8260009f.json', '.specify/exec-quant/records/20261211T065851277522Z-5df71037.json', '.specify/exec-quant/records/20261211T070603365883Z-35f4bd2d.json', '.specify/feedback/20261211T063035Z-speckit-requirements.md', '.specify/feedback/20261211T063656Z-speckit-clarify.md', '.specify/feedback/20261211T065057Z-speckit-plan.md', '.specify/feedback/20261211T065858Z-skill-create-tasks.md', '.specify/feedback/20261211T070619Z-skill-create-checklist.md', '.specify/retention/closeout/20261211T063051Z-r20261211T040000Z-124a-124-docs-pattern-discipline-requirements.md', '.specify/retention/closeout/20261211T063703Z-r20261211T040000Z-124a-124-docs-pattern-discipline-clarify.md', '.specify/retention/closeout/20261211T065130Z-r20261211T040000Z-124a-124-docs-pattern-discipline-plan.md', '.specify/retention/closeout/20261211T065902Z-r20261211T040000Z-124a-124-docs-pattern-discipline-tasks.md', '.specify/retention/closeout/20261211T070648Z-r20261211T040000Z-124a-124-docs-pattern-discipline-checklist.md', '.specify/session/20261211T063023Z-run-determination-speckit-requirements-r20261211t040000z-124.md', '.specify/session/20261211T063650Z-run-determination-speckit-clarify-r20261211t040000z-124a.md', '.specify/session/20261211T065046Z-run-determination-speckit-plan-r20261211t040000z-124a.md', '.specify/session/20261211T065848Z-run-determination-skill-create-tasks-r20261211t040000z-124a.md', '.specify/session/20261211T070600Z-run-determination-skill-create-checklist-r20261211t040000z-1.md']
+declared EAS members absent from change set: []
+```
