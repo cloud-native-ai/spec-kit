@@ -1,0 +1,139 @@
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" -p no:cacheprovider tests/contract/test_docs_pattern_discipline.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [7 items]
+
+..FFFF.                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_owner_landmarks_r2 ____________________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_landmarks_r2():
+        assert OWNER_DOC.is_file(), "owner page missing: %s" % OWNER_DOC
+        section = _section(OWNER_DOC.read_text(encoding="utf-8"), R2_HEADING)
+>       assert section is not None, "the R2 section heading `## R2 …` is missing"
+E       AssertionError: the R2 section heading `## R2 …` is missing
+E       assert None is not None
+
+tests/contract/test_docs_pattern_discipline.py:531: AssertionError
+___________________________ test_owner_landmarks_r1 ____________________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_landmarks_r1():
+        assert OWNER_DOC.is_file(), "owner page missing: %s" % OWNER_DOC
+        section = _section(OWNER_DOC.read_text(encoding="utf-8"), R1_HEADING)
+>       assert section is not None, "the R1 section heading `## R1 …` is missing"
+E       AssertionError: the R1 section heading `## R1 …` is missing
+E       assert None is not None
+
+tests/contract/test_docs_pattern_discipline.py:508: AssertionError
+__________________________ test_face4_source_pointer ___________________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28803/popen-gw3/test_face4_source_pointer0')
+
+    def test_face4_source_pointer(tmp_path: Path):
+        root = tmp_path / "pointer-fixture"
+        _write(root, "shared/owner.md", "# Owner\n\n%s\n" % OWNER_FIXTURE_LINE)
+        _write(root, "docs/a.md", "# A\n")
+        _write(root, "docs/b.md", "# B\n")
+    
+        # Missing pointer: an owner near copy with no adjacent Source line is red.
+        missing = _write(root, "docs/missing.md", "# Missing\n\n%s\n" % OWNER_FIXTURE_LINE)
+        assert _near_copy_findings(missing, root / "shared/owner.md", root), (
+            "an owner near copy without a Source line must be judged red"
+        )
+    
+        # Adjacent Source line naming the owner turns the same copy green.
+        pointed = _write(
+            root,
+            "docs/pointed.md",
+            "# Pointed\n\nSource: `shared/owner.md`\n%s\n" % OWNER_FIXTURE_LINE,
+        )
+        assert _near_copy_findings(pointed, root / "shared/owner.md", root) == []
+    
+        # A pure pattern paragraph is allowed without any pointer.
+        pattern = _write(
+            root,
+            "docs/pattern.md",
+            "# Pattern\n\nPrefer the stable pointer over a drifting copy when a fact has one owner.\n",
+        )
+        assert _near_copy_findings(pattern, root / "shared/owner.md", root) == []
+    
+        # Grammar: two path-shaped tokens, a directory target and an unresolvable path are red.
+        two_tokens = _write(
+            root, "docs/two.md", "# Two\n\nSource: `docs/a.md` and also `docs/b.md`\n"
+        )
+        assert _source_issues(two_tokens.read_text(encoding="utf-8"), root), (
+            "two path-shaped tokens on one Source line must be judged red"
+        )
+        directory = _write(root, "docs/dir.md", "# Dir\n\nSource: `docs/`\n")
+        assert _source_issues(directory.read_text(encoding="utf-8"), root), (
+            "a directory target must be judged red"
+        )
+        unresolved = _write(root, "docs/gone.md", "# Gone\n\nSource: `docs/not-there.md`\n")
+        assert _source_issues(unresolved.read_text(encoding="utf-8"), root), (
+            "an unresolvable path must be judged red"
+        )
+    
+        # A fenced same-shape line never participates; the unfenced Source line still does.
+        fenced = _write(
+            root,
+            "docs/fenced.md",
+            "# Fenced\n\n```text\nSource: `docs/missing.md`\n```\n\nSource: `docs/a.md`\n",
+        )
+        assert _source_issues(fenced.read_text(encoding="utf-8"), root) == []
+    
+        positive = _write(
+            root, "docs/positive.md", "# Positive\n\nSource: `docs/a.md#stable-heading`\n"
+        )
+        assert _source_issues(positive.read_text(encoding="utf-8"), root) == []
+    
+        # The changed-set document: anchor on its R1 section, then judge fence-outside lines.
+        assert OWNER_DOC.is_file(), "changed-set document missing: %s" % OWNER_DOC
+        text = OWNER_DOC.read_text(encoding="utf-8")
+        section = _section(text, R1_HEADING)
+>       assert section is not None, (
+            "the R1 section anchor is missing — a vacuous Source-line scan is not a pass"
+        )
+E       AssertionError: the R1 section anchor is missing — a vacuous Source-line scan is not a pass
+E       assert None is not None
+
+tests/contract/test_docs_pattern_discipline.py:494: AssertionError
+____________________________ test_face3_declaration ____________________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28803/popen-gw2/test_face3_declaration0')
+
+    def test_face3_declaration(tmp_path: Path):
+        undeclared = _write(tmp_path, "no-declaration.md", "# No declaration\n\nBody.\n")
+        code, payload = _reader_payload(undeclared)
+        rules = [f.get("rule") for f in payload.get("findings", [])]
+        assert code == 1 and "reader-declaration-missing" in rules, (
+            "an undeclared document must be judged reader-declaration-missing"
+        )
+    
+        assert OWNER_DOC.is_file(), "changed-set document missing: %s" % OWNER_DOC
+        code, payload = _reader_payload(OWNER_DOC)
+>       assert code == 0, (
+            "the changed-set document must pass the reader face with zero findings: %r"
+            % payload.get("findings")
+        )
+E       AssertionError: the changed-set document must pass the reader face with zero findings: [{'face': 'reader', 'rule': 'reader-declaration-missing', 'path': 'docs/concepts/documentation-model.md', 'line': 1, 'snippet': 'missing or empty reader declaration: readers, reading_scenario', 'counterpart': None, 'fix_direction': '补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）'}]
+E       assert 1 == 0
+
+tests/contract/test_docs_pattern_discipline.py:418: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_docs_pattern_discipline.py::test_owner_landmarks_r2
+FAILED tests/contract/test_docs_pattern_discipline.py::test_owner_landmarks_r1
+FAILED tests/contract/test_docs_pattern_discipline.py::test_face4_source_pointer
+FAILED tests/contract/test_docs_pattern_discipline.py::test_face3_declaration
+========================= 4 failed, 3 passed in 6.58s ==========================
+# failed-name list written: .specify/.tmp/pkg1/red-names.txt (4 entries) passes=1
+EXIT_CODE=1
