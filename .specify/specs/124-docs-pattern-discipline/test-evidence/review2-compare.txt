@@ -1,0 +1,29 @@
+# Review round 2 — targeted-set baseline comparison — 2026-12-11
+# direction = current − baseline (FR-023 / C-21; name-level, never a count comparison)
+# selection: fixed selection program (targeted-set-v1), 359 files — caliber reused verbatim
+#   from test-evidence/review-selection.txt (round-1 record; the selection itself is unchanged)
+#   selection sha256 = 87d7a52742a2dca927ea52b647d121193b6a60295962f172cfaca5fee205bc77
+#   selection file reused from .specify/.tmp/review124/selected.txt (359 lines, sha256 above)
+# tree: REVIEW_HEAD e645442d9 (clean working tree at run time)
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+#            --names-out .specify/.tmp/review2/targeted-names.txt \
+#            $(cat .specify/.tmp/review124/selected.txt)
+# rc=1 — runner passes=2 (parallel + declared-serial); 163 failed / 7614 passed / 3 skipped
+#        (parallel pass) + 1 failed / 16 passed (declared-serial pass) → 164 failing names
+
+baseline_file=.specify/specs/124-docs-pattern-discipline/baseline-failed.txt
+baseline_names=243 baseline_sha256=d0b0ce42c6bf4b4c0d7afd970ccc1ab7ed478f7b330c721b5d9859589093d507 (LC_ALL=C sort -u)
+current_file=test-evidence/review2-targeted.names.txt
+current_names=164 current_sha256=0a3927b13fbe311a77ec6aaa61ddc10018f6572011255fba09e212fc22864753 (LC_ALL=C sort -u)
+
+# comm -13 base.sorted current.sorted (byte-order sorted; both files LC_ALL=C sort -u):
+# (empty)
+# new_name_count=0
+
+# Reading (FIXED 3 / NEW 0):
+# Review round 1 measured 167 failing names with 3 new:
+#   tests/contract/test_channel_engineering.py::test_two_hats_framework_source
+#   tests/contract/test_expression_gate_wiring.py::test_a6_wiring_set_is_closed
+#   tests/contract/test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched
+# All three disappear from the failing set at this tree (they pass by node-id re-run; see
+# review2-guard-run.txt) and no name replaced them (167 − 3 = 164); 164 ⊂ 243 baseline.

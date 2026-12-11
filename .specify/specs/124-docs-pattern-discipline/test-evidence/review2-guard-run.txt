@@ -1,0 +1,50 @@
+# Review round 2 — three guard modules rerun (independent recheck of REC_W1) — 2026-12-11
+# tree: review tree at REVIEW_HEAD e645442d9 (clean working tree at run time)
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+#            --names-out .specify/.tmp/review2/guard-names.txt \
+#            tests/contract/test_stage_class_wiring.py \
+#            tests/contract/test_expression_gate_wiring.py \
+#            tests/contract/test_channel_engineering.py
+# rc=1 — 7 failed / 95 passed in 12.06s; all 7 failing names are in the frozen 243-name
+# baseline (comm -13 = 0 lines); the three round-1 red names are absent from the failure
+# list and pass when re-run by node id (below).
+
+# failing names (7; LC_ALL=C sorted):
+tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+tests/contract/test_channel_engineering.py::test_grounded_naming
+tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+tests/contract/test_channel_engineering.py::test_no_new_directory
+tests/contract/test_channel_engineering.py::test_one_file_per_entry
+tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit
+tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+
+# comparison:
+#   LC_ALL=C comm -13 baseline-failed.txt(sorted) guard-names.txt(sorted)  →  0 lines
+#   LC_ALL=C comm -12 (baseline ∩ current)                                 →  7 of 7
+#   baseline sha256 (LC_ALL=C sort -u) = d0b0ce42c6bf4b4c0d7afd970ccc1ab7ed478f7b330c721b5d9859589093d507
+
+# --- the three round-1 red names, re-run by node id (separate invocation) ---
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+#            tests/contract/test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched \
+#            tests/contract/test_expression_gate_wiring.py::test_a6_wiring_set_is_closed \
+#            tests/contract/test_channel_engineering.py::test_two_hats_framework_source
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/124-docs-pattern-discipline
+configfile: pyproject.toml
+plugins: anyio-4.13.0, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [3 items]
+
+...                                                                      [100%]
+============================== 3 passed in 6.33s ===============================
+# red3 rc=0 — all three round-1 red names now pass
+
+# guard-change substance spot checks (measured at this tree):
+#   templates/commands/docs.md sha256 = 35d5c61db794435cb8864f533b5ad5ea64d8b90bffc3b61061bc7af15143cf38
+#   == UNCHANGED_SHA256["docs"] in tests/contract/test_stage_class_wiring.py:235 (re-pin intact)
+#   expression-gate: IMPROVE_DOCS_SKILL joins the dated exemption tuple; ENGINE_TOKENS and
+#     WIRED_TEMPLATE_NAMES (W1…W4 roster) unchanged
+#   channel-engineering: _mirror_violations keeps "candidate exists + byte-equal"; signature,
+#     test name and assertion messages unchanged; planted-unpaired drill still red
