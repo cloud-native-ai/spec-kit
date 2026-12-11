@@ -1,0 +1,48 @@
+# Clarify fact readings — 2026-12-11 (line 124-docs-pattern-discipline, stage clarify)
+# Dated record: inputs to the five clarify adjudications; not runtime guarantees.
+# All readings taken in worktree 124-docs-pattern-discipline at stage_base f63fce67d.
+
+# F1 — existing Source: pointer precedent in docs/ (grammar anchor for [[STR-001]])
+grep -rn 'Source:' docs --include='*.md' | wc -l   -> 1
+  docs/reference/agents/command-and-skills.md:19: > Source: `templates/commands/agents.md` (installed as the /speckit.agents command).
+# No other Source: pointer-line convention exists in docs/. The review-template "Source: F[N]" field
+# and merge-provenance "## Source: <name>" headings are different constructs, not projection pointers.
+
+# F2 — inbound references to the owner page (orphan reading under the R2 arrival rule)
+grep -rn 'documentation-model' README.md ARCHITECTURE.md CONTRIBUTING.md docs --include='*.md' \
+  | grep -v '^docs/concepts/documentation-model.md:'   -> 4 hits, all inside docs/notes/:
+  docs/notes/docs-design.md:6,10  and  docs/notes/notes-design.md:6,10   (frontmatter target + archive annotation)
+# notes are lifecycle-bound; neither the root entry README.md nor any area index.md links the page directly
+# => documentation-model.md sits in the baseline orphan set; the line records it and does not converge it (FR-023).
+
+# F3 — index inventory (root index layer form)
+find docs -name 'index.md'   -> docs/decisions/index.md, docs/notes/index.md,
+                                docs/reference/history/index.md, docs/tasks/index.md
+# README.md "Documentation Navigation" links areas (docs/concepts/, docs/reference/, ...) — directory links,
+# not per-file links; docs/concepts/, docs/reference/ root and docs/contribute/ carry no index.md.
+
+# F4 — Documentation Map size (it is not a second full index)
+sed -n '/^## Documentation Map/,/^## /p' .specify/instructions.md | grep -c '^| \*\*'   -> 24 key-document rows
+find docs -name '*.md' | wc -l   -> 99
+# The Map carries 24 key-document rows spanning .specify/, root entries and docs/; it does not enumerate
+# the 99 markdown files under docs/, so the adjudicated role sentence ("environment-level key-document
+# pointer table, not a second full index") describes the existing shape — no data migration is needed.
+
+# F5 — feature binding re-scan (A-09 reuse-first gate)
+grep -E '^\| 1(1[5-9]|2[0-3]) ' .specify/features.md
+  -> ids 115..123 present: 115 Closure Hard Gate / 116 Red-Run Evidence / 117 Plan Fact Impact Sweep /
+     118 Implement Declared-Branch Traceability / 119 Driver Gate Batch / 120 Pinning Methodology /
+     122 Super↔Sub Communication Channel / 123 Commission Fidelity
+# None covers R1 content discipline or R2 index/link discipline; row 124 (Draft) + detail file are in place
+# => keep binding 124 (no rebind).
+
+# F6 — same-author detection gate (objective-analysis-gate.md)
+# requirements.md was authored in the requirements-stage session (state-spine U1 2026-12-11T06:30Z,
+# artifact commit ccf62e0c6, before this clarify session started). The gate fires only for artifacts
+# produced in the current session, so it does not fire here; the scan below is a direct bounded read.
+
+# F7 — readers declaration baseline (input to the mechanical split, still as measured at requirements)
+grep -rln '\*\*Readers\*\*' docs --include='*.md' | wc -l            -> 1 (docs/decisions/0004-two-track-strategy.md)
+grep -rln '\*\*Reading scenario\*\*' docs --include='*.md' | wc -l   -> 1
+# doc-consistency-check.py reader face: first 40 non-empty lines, markers **Readers**: / **Reading scenario**:,
+# finding kind reader-declaration-missing (verified by source read; see measurements-2026-12-11.txt).

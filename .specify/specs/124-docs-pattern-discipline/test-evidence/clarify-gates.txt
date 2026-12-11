@@ -1,0 +1,35 @@
+# Clarify gates — 2026-12-11 (line 124-docs-pattern-discipline, stage clarify)
+# stage_base = f63fce67d (requirements close-out). Readings taken in worktree 124-docs-pattern-discipline.
+
+$ python3 scripts/python/validate-requirements.py .specify/specs/124-docs-pattern-discipline/requirements.md
+file: .specify/specs/124-docs-pattern-discipline/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 389 lines, 33 definition rows, 1 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --repo "$PWD" --spec-dir .specify/specs/124-docs-pattern-discipline --stage requirements
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=15 waived=0
+exit=0
+# Advisories (15) are all expected missing-path entries:
+#   docs/.speckit/ x3 (runtime area), docs/index.md x5 in requirements.md + x1 in checklists (intentionally not created,
+#   FR-013/FR-015), docs/public/ x1 (optional site layer absent), tests/contract/test_docs_pattern_discipline.py x5
+#   (guard module lands in plan/implement — A-07).
+
+# Append-only invariant: Clarifications rows strictly increased
+$ grep -c '^- Q:' .specify/specs/124-docs-pattern-discipline/requirements.md   -> 12 (6 prior + 6 new)
+
+# Counts unchanged by clarify integration: 23 FR / 10 SC (33 definition rows), 1 shared string (STR-001)
+
+# Write-back targets (Mode A integration):
+#   FR-005 (Source: pointer grammar), FR-006 (R1 guard carrier), FR-015 (index-owner reasons + dedup path),
+#   FR-017 (landing discipline + owner-page relation), FR-020 (mechanical split), FR-023 (existing-corpus ledger),
+#   Edge Cases (Source pointer failure), Assumptions A-04/A-05/A-07/A-08/A-09, Clarifications session appended.
+
+# TEST BUDGET: targeted-set-v1, stage_base=f63fce67d; docs-only -> not-run-docs-only (E3 row in clarify.jsonl)

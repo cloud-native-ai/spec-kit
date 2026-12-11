@@ -5,7 +5,7 @@
 **Description**: 为文档空间确立两条可判定纪律：R1 文档只写抽象设计模式、具体信息（枚举/计数/阈值/字面量/版本/清单/schema）由代码或机器工件自记录、文档只按路径/锚点指针引用（owner 文档、带日期记录、测试钉值三类豁免，主体集 = `docs/` 文档空间与 docs 命令/两技能产出）；R2 文档开头声明 Readers/Purpose、每份文档可被根入口或所属区域 `index.md` 到达（无孤儿）、链接路径可解析且断链在 `/speckit.docs` reconcile 中检出、单一机器可读索引裁决为 docs 根索引层并由 reconcile 维护。规范正文唯一落位 `docs/concepts/documentation-model.md`，命令/技能按指针引用；至少一个既有 pytest 守卫覆盖 R2 可机械面；不新增 linter 服务/常驻进程，不收敛既有语料（冻结基线）。
 **Status**: Draft
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11（requirements 落盘：23 FR / 10 SC / 12 assumptions / 9 RS / 6 EP）
+**Last Updated**: 2026-12-11（requirements 落盘：23 FR / 10 SC / 12 assumptions / 9 RS / 6 EP；clarify 回写 FR-005/006/015/017/020/023 + Clarifications 会话）
 
 ## Overview
 
@@ -24,6 +24,17 @@ Requirements 阶段（2026-12-11，无人值守自裁决）：
 - **既有语料处置**：冻结基线 + 相对判据（零新增）；本线不收敛语料，收敛由后续 `/speckit.docs` 运行执行（FR-023、A-08）。
 
 门读数：`validate-requirements` status ok（0 error / 0 warning；380 行 / 33 definition rows / 1 shared string，doc-order pass）；`flow-class-check --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 11 预期 missing-path advisory）。
+
+Clarify 阶段（2026-12-11，无人值守自裁，无提问；Mode A）：
+
+- **索引 owner 去重路径**：维持 docs 根索引层；Map 只留环境级关键文档行、刷新归 `/speckit.instructions`、角色句落位 documentation-model R2 节、计数 = 1，不新建 `docs/index.md`（FR-015）。
+- **`Source:` 文法**：单行、字面量标记 + 恰一个反引号仓库根相对路径（可选 `#anchor`）、多 owner 多行、表格列不允许；路径解析由 R1 守卫判红，锚点不宣称机械保证（FR-005、Edge Cases）。
+- **存量处置口径**：记账不修复——冻结基线文件即具名记账载体，不建 TODO 工件；收敛归后续 `/speckit.docs`（FR-023）。
+- **守卫切分**：pytest 承接五个可机械面（链接/孤儿零新增/声明/Source 指针/owner 地标），评审维度承接锚点与语义判断（FR-006、FR-020）。
+- **owner 页落位纪律**：增量节 + 既存节字节级不变 + 仓库路径/节锚点引用；owner 页受边界①豁免但新增节须指针化，存量重复记基线观察（FR-017）。
+- **A-09 复扫**：保留绑定 124（115–123 无重叠主题）。
+
+Clarify 门读数：`validate-requirements` status ok（389 行 / 33 definition rows，doc-order pass）；`pre-analyze-check --stage requirements` decision=pass（0 error / 15 预期 advisory）；追加后 Clarifications Q 行 6 → 12（append-only）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`）。
 
 ## Key Changes
 
@@ -58,7 +69,7 @@ Plan 尚未运行。初判交付面（派发简报 §4，plan 收敛）：`templ
 - Feature Detail: .specify/features/124-docs-pattern-discipline.md
 - Requirements: .specify/specs/124-docs-pattern-discipline/requirements.md
 - Quality Checklist: .specify/specs/124-docs-pattern-discipline/checklists/requirements.md
-- Evidence: .specify/specs/124-docs-pattern-discipline/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-11.txt / verbatim-check.txt / requirements.jsonl）
+- Evidence: .specify/specs/124-docs-pattern-discipline/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-11.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
 - Owner page (to extend in implementation): `docs/concepts/documentation-model.md`
 - Guards (to create in implementation): `tests/contract/test_docs_pattern_discipline.py`（缺省路径，A-07）
 
@@ -67,3 +78,4 @@ Plan 尚未运行。初判交付面（派发简报 §4，plan 收敛）：`templ
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-11 | requirements | Draft | 23 FR / 10 SC / 12 assumptions / 9 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（380 行 / 33 definition rows / 1 shared string）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 11 预期 advisory）；E3 `not-run-docs-only`；Feature 124 行 + 本详情文件已注册；绑定待 clarify 复扫（A-09） |
+| 2026-12-11 | clarify | Draft | Mode A 无人值守自裁（6 条 Clarifications 行追加，Q 6→12）：索引 owner 去重路径 / `Source:` 文法 / 存量记账口径 / 守卫切分 / owner 页落位纪律；A-09 复扫保留绑定；回写 FR-005/006/015/017/020/023 + Edge Cases + A-04/05/07/08/09；validator `status ok`（389 行 / 33 definition rows，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 15 预期 advisory）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`） |

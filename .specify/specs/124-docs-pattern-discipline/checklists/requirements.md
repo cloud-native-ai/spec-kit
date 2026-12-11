@@ -36,4 +36,4 @@
 - Flow-class lookup（`../test-evidence/flow-class-lookup.txt`）：`flow_class: execution`、`flow_type: -`、`source: declaration`，rc 0（派发断点前的 `owner-unavailable` 随 requirements.md 落盘解除）。
 - Pre-analyze gate（`../test-evidence/pre-analyze.txt`）：`decision=pass`，0 error / 11 advisory（均为 feature detail、守卫模块等未落盘路径的预期 missing-path；`docs/index.md` 为**故意不创建**的路径，见 FR-013）。
 - 本阶段为文档型阶段：测试预算 `status=not-run-docs-only`（E3 行见 `../test-evidence/requirements.jsonl`）。
-- 待 clarify 裁定项：Feature 绑定的 reuse-first 复扫（A-09）；R2 主体集细目（A-03）与 Readers/Purpose 标记形态（A-06）可被推翻；其余开放点已按 A-01…A-12 自裁决。
+- clarify 已运行（2026-12-11，无人值守自裁，无提问）：A-09 复扫**保留绑定 124**；5 项裁决（索引 owner 去重路径 / `Source:` 文法 / 存量记账口径 / 守卫切分 / owner 页落位纪律）回写 FR-005 / FR-006 / FR-015 / FR-017 / FR-020 / FR-023 与 `## Clarifications`；裁决后快照 readings 见 `../test-evidence/clarify-gates.txt`（validator `status ok`，389 行 / 33 definition rows，doc-order pass；pre-analyze `decision=pass` 0 error / 15 预期 advisory）；FR / SC 计数不变（23 / 10）。
