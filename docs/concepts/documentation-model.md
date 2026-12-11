@@ -114,3 +114,10 @@ Source: `docs/concepts/documentation-model.md` `scripts/python/doc-consistency-c
 Source: `docs/concepts/`                                                                  # directory target — invalid
 Source: `docs/concepts/not-a-file.md`                                                     # unresolvable path — invalid
 ```
+
+R1's boundary is a closed set of four rules; no member may be added or removed:
+
+- **B1 — Owner documents**: `shared/definitions/` and other owner documents are the authority points themselves, not copies of one; owner-document paths are excluded from R1's subject set.
+- **B2 — Dated records**: evidence, verification, review and history records (the per-feature `test-evidence/` stores, `.specify/history/`, `.specify/session/`, `.specify/feedback/`) are OSOT legal repeats and are exempt. When a record is cited as current authority, the fact it carries is judged against its real owner — the record itself is not an owner; the dated ADRs under `docs/decisions/` follow the same rule when cited as current.
+- **B3 — Test literal pins**: fixed expected values under `tests/` are OSOT legal repeats and are exempt.
+- **B4 — Subject set**: R1 governs exactly the `docs/` document space and the outputs of `/speckit.docs` and the create-docs / improve-docs skills; non-document-space paths (`shared/`, `.specify/`, `tests/` and similar) are not in the subject set.
