@@ -131,3 +131,6 @@ A formal document MUST be reachable through the index chain, and reachability ha
 ### Link discipline
 
 A cross-document reference MUST be a relative link whose target resolves from the referring file, and an anchor in such a link MUST point at a stable heading of the target document. Anchor completeness is a review dimension, not a mechanically guaranteed property: the mechanical minimum is path resolution, and anchor fragments are stripped before that check. A broken reference MUST be detected by the reconcile of `/speckit.docs`; the mechanical floor is the existing `broken-link` finding of `docs-utils.py --action validate`. Repair reuses the existing `fix-links` action and its collateral repair — an inbound link is repaired mechanically from the move mapping that broke it — and this discipline introduces no second repair mechanism.
+
+The docs root index layer is the single machine-readable index.
+The Documentation Map is not a second full index: it remains an environment-level table of key-document pointers, and its refresh belongs to its existing generation flow — `/speckit.docs` dispatches that refresh and never edits the compatibility instruction aliases directly.
