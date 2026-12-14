@@ -1,0 +1,16 @@
+# Verbatim check (implement re-verification) — 2026-12-14 (T003, line 125-gitignore-discipline)
+# Method: Python character-level comparison of dispatch brief §1 commission text vs requirements.md **Input** payload.
+# Brief §1 source: .specify/.tmp/sdd-loop/tmp/125-gitignore-discipline/brief-requirements.md §1 (quote line)
+# Requirements input: .specify/specs/125-gitignore-discipline/requirements.md **Input** line
+
+brief_quote_len_chars=182
+requirements_input_quote_len_chars=182
+character_level_equal=True
+character_diffs_count=0
+character_diffs=[]
+at_gitignore_literal_preserved=True
+brief_quote_repr='需要在constitution和instruction中增加一个完整的流程, 需要让speckit框架充分尊重项目中的.gitignore以及其中的pattern, 我经常遇到的一个情况是agent经常会生成一些不符合规范的临时文件,这些文件不被@.gitignore 包含经常会不小心被提交到git中,我希望能够彻底解决这个问题,在一开始的规则中就杜绝这些现象.'
+requirements_quote_repr='需要在constitution和instruction中增加一个完整的流程, 需要让speckit框架充分尊重项目中的.gitignore以及其中的pattern, 我经常遇到的一个情况是agent经常会生成一些不符合规范的临时文件,这些文件不被@.gitignore 包含经常会不小心被提交到git中,我希望能够彻底解决这个问题,在一开始的规则中就杜绝这些现象.'
+
+RESULT: PASS — 0 character differences; requirements.md **Input** is verbatim equal to brief §1.
+requirements.md action: read-only (comparison did not fail; no repair performed).

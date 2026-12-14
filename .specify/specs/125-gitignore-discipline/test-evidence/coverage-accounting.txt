@@ -1,23 +1,29 @@
 # Clause coverage accounting — 125-gitignore-discipline (T002)
 
 **Date**: 2026-12-14
-**Commands** (repo root; read-only except the redirect of the freeze output):
+**Stage**: implement / pkg1 / Setup (T002)
+**Commands** (repo root; read-only engine; the freeze command's redirect is the only write):
 
 ```text
-python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/125-gitignore-discipline --freeze > .specify/specs/125-gitignore-discipline/coverage-baseline.txt
-  -> exit 0; baseline = 787 lines (2 header lines + 785 sorted names); header base-sha a2c4c4a7d6c1; corpus excludes this spec; frozen-from 412 files (parsed 301 + named 111)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/125-gitignore-discipline --freeze > .specify/specs/125-gitignore-discipline/coverage-baseline.txt
+# rc 0; baseline = 787 lines (2 header lines + 785 sorted names); header base-sha 64960108e4fd;
+# frozen-from: .specify/specs/*/contracts/* excluding 125-gitignore-discipline; corpus excludes this spec;
+# files: 412 (parsed 301 + named 111)
 
-python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/125-gitignore-discipline
-  -> exit 0
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/125-gitignore-discipline
+# rc 0
 ```
 
-**Readings** (from the second command's own output):
+**Readings** (claim-time reading, not a gate verdict; from the accounting command's own output):
 
-- scanned: 417 files: parsed 306 + named-unparseable 111 == 417  [relational sentinel OK]
+- scanned 417 files: parsed 306 + named-unparseable 111 == 417  [relational sentinel OK]
 - clause universe: 3201 distinct names over 306 parsed files (3220 ids extracted)
-- claimed clauses (claim-time reading, not a gate judgement): claimed clauses 24, scanned files 417, clause universe 3201, FR universe 23
-- FR lane: universe 23, claimed 23, uncovered 0
-- [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
-- [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
-- [clause-unparsable] fail (111) — 111 files yield no clause id under the owner's forms; 1 of them declare a positive form (pre-existing corpus-wide warning, identical to the plan-stage reading; not produced by this feature)
-- status: ok
+- claimed clauses (companion line): claimed clauses 24, scanned files 417, clause universe 3201, FR universe 23
+- clause-uncovered: pass (785) — 785 uncovered, 0 beyond the frozen baseline
+- FR lane: FR universe 23, FR claimed 23, FR uncovered 0 — [fr-uncovered] pass (0) — 23 of 23 FRs cited from citation groups
+- coverage-baseline-delta: pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+- clause-unparsable: fail (111) — 111 files yield no clause id under the owner's forms; 1 positive-form named
+  (pre-existing corpus-wide warning, identical to the plan-stage reading; not produced by this feature)
+- 0 error(s), 1 warning(s); status: ok
+
+**Verdict boundary**: claim-time reading only — not a gate verdict.
