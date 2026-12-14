@@ -1,0 +1,14 @@
+# Post-merge gate (114) — 125-gitignore-discipline — 2026-12-14
+
+- Merged trunk: master @ merge commit 6d4e551adb13974b0ea91dc900ce13d07f627b46 (parents: e68326b6c master + 6a6e329f9 feature)
+- Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/125-gitignore-discipline/final-failed-merged.txt
+- Result: rc=1; tier=full (excluded_slow=0, passes=2); final-failed-merged.txt = 274 names
+- Name-level compare vs baseline-failed.txt (281): comm -13 (new) = 1; comm -23 (fixed) = 8
+- New name: tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+- Attribution (decisive experiment):
+  - Main tree (with live repo-root runtime state / state spine for line 125): isolated rerun 2/2 FAILED (deterministic in main tree).
+  - Clean worktree (125-gitignore-discipline worktree, same code tree, no live .specify/state runtime): isolated rerun 2/2 PASSED (8 passed).
+  - Root cause: environmental non-hermeticity of the digest test — it invokes status-digest.py --workspace REPO_ROOT and therefore observes live repo-root runtime records (.specify/state/ line spine) present only in the main working tree; same family observed in 122 / 123 / 124 (documented precedent).
+  - Not a regression of feature 125 (feature touched no status-digest / registry behaviour; clean tree green; main-tree red is environment-bound).
+- Verdict: pass-with-attribution (122/123/124 precedent; named deviation from literal 114 "new failure" wording disclosed here and in U6 summary).
+- Evidence: test-evidence/post-merge-suite.txt; final-failed-merged.txt; post-merge-new-failures.txt; post-merge-fixed.txt
