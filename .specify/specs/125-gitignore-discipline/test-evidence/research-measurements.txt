@@ -1,0 +1,145 @@
+# Research measurements — 2026-12-14 (line 125-gitignore-discipline, stage plan)
+# Dated record: inputs to the plan design; not runtime guarantees.
+# Stage base = 388d6ff87 (clarify close-out). All commands repo-root relative (worktree root).
+
+# M-01 — constitution rosters and version
+grep -cE '^### [IVXLC]+\. ' .specify/constitution.md              -> 25 (I..XXV; last: XXV. Commission Fidelity (委托保真))
+grep -cE '^### [IVXLC]+\. ' templates/constitution-template.md    -> 24 (I..XXIV; last: XXIV. Commission Fidelity (委托保真))
+grep -n '^\*\*Version\*\*:' .specify/constitution.md              -> **Version**: 1.22.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-12-10
+
+# M-02 — double-landing / fast-fail / pinning-distribution pins (read in tests/)
+# tests/contract/test_constitution_double_landing.py:
+#   TEMPLATE_COUNT = 24 (L77) / LIVE_COUNT = 25 (L86) / COMMAND_COUNT = 17 (L94)
+#   DOUBLE_LANDING_WATCHLIST: 11 entries (L51-62)
+# skills/internal/manage-constitution/SKILL.md MUST-include sub-entries (^  - **<Title>** —): 17
+#   (last: Commission Fidelity (委托保真))
+# tests/contract/test_fast_fail_discipline.py:
+#   L785-786: TPL_EXPECTED = 42 / LIVE_EXPECTED = 43
+#   L1117: live version equality pin "1.22.0"
+#   L1307: len(entries) == 11 (watchlist)
+#   L1357: assert len(rows) == 25  / L1367: assert len(before) == 24
+#   test_x13 derives TEMPLATE_COUNT/LIVE_COUNT/COMMAND_COUNT from the artifacts
+#   test_x6 / double-landing test_c12 read DOUBLE_LANDING_WATCHLIST[-1] and require its
+#     prefix (before " (") in the first 40 lines of the live constitution
+# tests/contract/test_pinning_distribution.py:
+#   L194-195: assert tpl.group(1) == "42" / assert live.group(1) == "43"
+#   L534-535: mutation replaces "TPL_EXPECTED = 42" -> 41 and "LIVE_EXPECTED = 43" -> 42
+# tests/contract/test_script_interface_contract.py:
+#   L367: assert len(names) == 14  (stale at HEAD: measured list holds 17)
+# tests/contract/test_self_explanatory_constitution.py: L366 reads watchlist dynamically
+#   (C-7 requires every watchlist title present in the template)
+
+# M-03 — instructions surface
+wc -l .specify/instructions.md templates/instructions-template.md
+  -> .specify/instructions.md 344 lines / 43 '^## ' sections
+  -> templates/instructions-template.md 324 lines / 42 '^## ' sections
+diff <(grep '^## ' templates/instructions-template.md) <(grep '^## ' .specify/instructions.md)
+  -> 39a40 > ## Recurring Operational Lessons   (only difference)
+grep -n -A 2 '## Temporary Directory Discipline' templates/instructions-template.md -> L102
+grep -n -A 2 '## Temporary Directory Discipline' .specify/instructions.md -> L114
+wc -c .specify/instructions.md templates/instructions-template.md
+  -> 41841 / 37991
+grep -n 'INSTRUCTIONS_BUDGET_BYTES=' scripts/bash/generate-instructions.sh -> L131: 43008
+# generator reconcile: additive section injection only; missing template sections inserted
+# before the next later template section (L317-331); gitignore appends at L143 / L294.
+
+# M-04 — existing owner pages and scanners
+wc -l shared/guidelines/temp-directory-discipline.md shared/guidelines/directory-governance.md \
+  shared/guidelines/confirmation-gates.md shared/workflow/artifact-commit-step.md \
+  scripts/python/scan-temp-usage.py scripts/python/scan-confirmation-gates.py
+  -> 59 / 98 / 149 / 162 / 207 / 205
+# artifact-commit-step.md: '## The step' numbered items 1..5; '## Close-out' section follows.
+
+# M-05 — ignore files and git semantics (git version 2.43.5)
+wc -l .gitignore .specify/.gitignore templates/gitignore-specify-template
+  -> 75 / 34 / 34
+cmp .specify/.gitignore templates/gitignore-specify-template -> identical
+# Probe fixture: $HOME/tmp/125-gitignore-discipline/plan-probe/repo (sanctioned root, removed after run)
+# .gitignore: ignored/ ; !ignored/keep.txt ; *.log ; space ignored.txt (then tracked.txt added)
+# git check-ignore --stdin -z semantics:
+printf 'ignored/a.txt\0ignored/keep.txt\0plain.txt\0dir with space/文件 名.txt\0space ignored.txt\0' | git check-ignore --stdin -z
+  -> rc=0 ; stdout bytes b'ignored/a.txt\x00ignored/keep.txt\x00space ignored.txt\x00'
+     (only ignored paths are printed; NUL separated; keep.txt still ignored because parent dir excluded;
+      spaces/CJK path safe; mixed set gives git rc=0)
+printf 'ignored/a.txt\0' | git check-ignore --stdin -z                     -> rc=0 ; b'ignored/a.txt\x00'
+printf 'plain.txt\0' | git check-ignore --stdin -z                         -> rc=1 ; b''
+printf 'tracked.txt\0' | git check-ignore --stdin -z                       -> rc=1 ; b''   (tracked excluded by default)
+printf 'tracked.txt\0' | git check-ignore --no-index --stdin -z            -> rc=0 ; b'tracked.txt\x00'
+git status --porcelain -z                                                  -> untracked dir shown as '?? dir with space/'
+git ls-files --others --exclude-standard -z                                -> individual untracked non-ignored files
+  (b'dir with space/\xe6\x96\x87\xe4\xbb\xb6 \xe5\x90\x8d.txt\x00...plain.txt\x00' ; excludes ignored/* and *.log)
+git -C <non-git dir> check-ignore --stdin -z <<< foo                       -> rc=128
+  stderr: fatal: not a git repository (or any of the parent directories): .git
+
+# M-06 — mirrors, generator, init copy, runner collection
+python3 scripts/python/sync-mirrors.py --check                             -> rc=0
+  ok templates/ == .specify/templates/ (23 files, byte-identical)
+  ok skills/external/ == .specify/skills/ (540 files, byte-identical)
+  ok skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+  ok agents/ == .specify/agents/templates/ (20 files, byte-identical)
+  ok scripts/ == .specify/scripts/ (139 files, byte-identical)
+  ok shared/ == .specify/shared/ (139 files, byte-identical)
+  projected[bash-version-guard] / projected[python-version-bridge] 6 rows: ok
+python3 - <<'PY'  # MIRROR_PAIRS from scripts/python/sync-mirrors.py L93-100
+  ("templates", ".specify/templates", False, {"commands"})
+  ("skills/external", ".specify/skills", False, {"site", "internal"})
+  ("skills/internal", ".specify/skills/internal", False, {"site"})
+  ("agents", ".specify/agents/templates", False, set())
+  ("scripts", ".specify/scripts", True, set())
+  ("shared", ".specify/shared", False, set())
+PY
+# src/specify_cli/__init__.py:
+#   L2547-2562 copies templates/ root files to .specify/templates/
+#   L2691-2700 copies templates/gitignore-specify-template -> .specify/.gitignore
+#   L2761-2773 copies shared/ -> .specify/shared/ via copy_tree_with_rewrite
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --collect-only tests/contract/test_temp_directory_discipline.py
+  -> 11 tests collected in 0.16s (rc=0)
+bash scripts/bash/run-tests.sh --help -> --names-out / --full / pytest args; fast tier default; exit 0/2 documented
+python3 scripts/python/script-interface-check.py --json --skip-probe --root . -> rc=0 (screen-only baseline)
+
+# M-07 — existing related guard inventory
+for f in tests/contract/test_temp_directory_discipline.py tests/contract/test_directory_governance.py \
+         tests/contract/test_root_gitignore_anchoring.py tests/contract/test_specify_gitignore_template.py \
+         tests/integration/test_specify_gitignore_install.py; do grep -c '^def test_' "$f"; done
+  -> 11 / 18 / 4 / 4 / 3  (40 test functions total)
+
+# M-08 — fact-impact sweep readings (exact commands and hit lists in plan.md § Fact Impact Sweep)
+# executed searches (tests/ --include=*.py):
+#   Gitignore Discipline|忽略纪律 -> 0 hits
+#   gitignore-gate -> 0 hits
+#   gitignore-discipline -> 0 hits
+#   test_gitignore_discipline -> 0 hits
+#   git check-ignore -> 6 hits (existing oracle users; coincidental)
+#   git add -f -> 0 hits
+#   recorded_at|authorization-file|ignored-authorized|unignored-undeclared -> existing recorded_at users only (coincidental)
+#   TEMPLATE_COUNT|LIVE_COUNT|COMMAND_COUNT|DOUBLE_LANDING_WATCHLIST -> affected (double-landing + fast-fail; self_explanatory dynamic)
+#   len(rows) == 25|len(before) == 24 -> affected fast-fail L1357/L1367
+#   TPL_EXPECTED|LIVE_EXPECTED -> affected fast-fail L785/L786 + pinning_distribution L194/L195/L534/L535
+#   1\.22\.0 -> affected fast-fail L1117
+#   len(names) == 14 -> affected test_script_interface_contract.py L367
+#   Temporary Directory Discipline -> 3 hits (existing section guards; coincidental)
+#   MUST[ -]include -> test_script_interface_contract (affected count), test_constitution_double_landing
+#     (affected count), test_test_execution_efficiency / test_problem_solving_naming (title lookups; coincidental)
+
+# M-09 — inherited dependency extraction (046 / 083 / 091 / 111 / 124)
+# detail ''## Deferred'' sections: none in all five details -> 0 rows
+# verification status rows blocked|deferred|partial + non-empty deferred_tasks=:
+#   083-mechanism-policy-separation/verification.md L146: SC-005_status=partial ; L181: deferred_tasks= (empty)
+#   091-auto-git-closeout/verification.md L90: deferred_tasks= (empty)
+#   111-general-best-practices/verification.md L26: deferred_tasks= (empty)
+#   124-docs-pattern-discipline/verification.md L311: SC-008_status=partial
+#   046 has no spec directory / no verification.md
+# -> extracted rows = 2: 083:SC-005_status, 124:SC-008_status
+
+# M-10 — principle block house structure rules read from tests/contract/test_constitution_double_landing.py
+#   heading ^### [IVXLC]+\. .+$ ; claim (between heading and first bullet) ends with ':'
+#   3-6 logical bullets, each containing MUST or MUST NOT ; every physical line < 100 chars
+#   'Rationale:' after exactly one blank line, 1-4 sentences ; no [UPPER_SNAKE_CASE] placeholder
+#   test_fast_fail test_x6 / double-landing test_c12: newest watchlist title prefix in live head 40 lines
+
+# M-11 — script interface baseline for new script
+# shared/definitions/script-interface-definitions.md section 1.0: read-only scripts basis
+#   optional-read-only (--help/--version recommended); candidate set = git-tracked *.sh/*.py minus ignored;
+#   --skip-probe = screen-only mode.
+# Real-tree checker baseline: python3 scripts/python/script-interface-check.py --json --skip-probe --root .
+#   -> rc=0 (see command in M-06).

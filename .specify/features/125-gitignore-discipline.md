@@ -3,9 +3,9 @@
 **Feature ID**: 125
 **Name**: Gitignore Discipline（忽略纪律）
 **Description**: 在 constitution 与 instructions 中增加一个完整流程，让 Spec Kit 框架充分尊重项目 `.gitignore` 及其 pattern：项目 ignore 规则是版本控制排除的权威载体；除封闭例外外，agent 不得创建、遗留、暂存或提交未被 `.gitignore` 覆盖且非意图交付物的文件；流程覆盖创建前分类 → 落盘前忽略校验 → 暂存/提交前门控 → 清理与例外；规则正文落唯一 owner 页，宪法与 instructions 只承载原则/流程摘要与指针；以确定性守卫使约束可判定，并经框架源模板/镜像/init 分发给下游；不改既有 owner 正文、不新增服务。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-14
-**Last Updated**: 2026-12-14（requirements 落盘：23 条 FR / 10 条 SC / 14 assumptions / 10 RS / 6 EP；clarify 回写 FR-002/005/008/010/011/013/014/015 + Edge Cases + Assumptions + Clarifications 会话）
+**Last Updated**: 2026-12-14（requirements 落盘 → clarify 回写 → plan 落盘：plan 设计产物 bundle、Fact Impact Sweep affected 4 files / 6 entries、Constitution Check 25 行、门读数与 E3 not-run-docs-only）
 
 ## Overview
 
@@ -38,6 +38,14 @@ Clarify 阶段（2026-12-14，Mode A 无人值守自裁，无提问）：
 
 Clarify 门读数：`validate-requirements` status ok（368 行 / 33 definition rows / 2 shared strings，doc-order pass）；`pre-analyze-check --stage requirements` decision=pass（0 error / 24 预期 missing-path advisory）；`overlap-check` decision=clear；追加后 Clarifications Q 行 5 → 11（append-only）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`）。
 
+Plan 阶段（2026-12-14，无人值守）：
+
+- **设计产物**：`plan.md`（模板原位填充；25 行 Constitution Check 动态派生；T-001…T-003 决策张力；EP-001…EP-006 全部 verified；继承阻断 2 行 + 哨兵行）、`research.md`（Q1–Q8、M-01…M-11、C-D1…C-D6）、`data-model.md`（E-1…E-11 / I-01…I-10 / V-01…V-12）、`quickstart.md`（S-1…S-4）、`contracts/`（5 份 24 条款 C-01…C-24）、`feature-ref.md`（交付根 / 镜像映射 / FR→条款 23 行 / SC→证据 10 行）。
+- **关键设计裁决**：规则正文唯一 owner 页 `shared/guidelines/gitignore-discipline.md`（镜像经 `sync-mirrors.py` 生成）；只读门控脚本 `scripts/python/gitignore-gate.py` 两动作——`check-ignore`（三值 `ignored` / `not-ignored` / `non-git`）与 `classify`（四值 `intended` / `ignored-authorized` / `ignored` / `unignored-undeclared`，退出 0/1/2；授权记录封闭四字段，`authority` 仅接受 `user:` 或 `record:<path>#<ruling>`）；`artifact-commit-step.md` 暂存步前一行指针；守卫 `tests/contract/test_gitignore_discipline.py`（FR-013(a)–(e) + FR-015/016/017 例外与边界 + 结构断言）。
+- **同趟钉值（Fact Impact Sweep affected：4 test files / 6 fact entries）**：`test_constitution_double_landing.py`（TEMPLATE 24→25 / LIVE 25→26 / COMMAND 17→18 / watchlist 11→12）、`test_fast_fail_discipline.py`（版本 1.22.0→1.23.0、watchlist 11→12、原则行 25/24→26/25、节计数 42/43→43/44）、`test_pinning_distribution.py`（节计数 42/43→43/44）、`test_script_interface_contract.py`（`test_c26` 陈旧 MUST-include 计数 14→18）。
+- **门读数**：`pre-analyze-check --stage plan` decision=pass（0 error / 80 预期 missing-path advisory）；`validate-decision-tensions` status ok（3 records，0 error / 0 warning）；`validate-requirements` status ok（0/0，368 行 / 33 definition rows / 2 shared strings）；`overlap-check` 记录为 overlap（49 条均为既有文件同路径/目录嵌套的历史演化声明，无新文件冲突，原样留档）；E3 `not-run-docs-only`（`test-evidence/plan.jsonl`）。
+- **偏差披露**：plan 阶段对 `requirements.md` 的 FR-005 做了一处记号级澄清（避免外部测试条款记号被契约条款解析器误判为未定义条款）；不改 FR/SC 语义，已复跑 requirements 两级门。`test_script_interface_contract.py::test_c26` 的 14 计数在 HEAD 已陈旧（实测 17），本趟按新事实重钉为 18。
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/125-gitignore-discipline/requirements.md` — 23 FR / 10 SC / 14 assumptions / 10 RS rows / 6 EPs; Flow Class `execution`; the delegation original preserved verbatim in `**Input**`.
@@ -46,6 +54,12 @@ Clarify 门读数：`validate-requirements` status ok（368 行 / 33 definition 
 4. OSOT boundaries: one owner page for the rule body; existing owner pages retain their scopes; only pointer-additive cross-links and guard pin updates (FR-010…FR-012).
 5. Deterministic guard direction: candidate-path three-state judgment (`git check-ignore` as the single oracle), red/green counterexamples, a deterministic staging check reachable by commit-producing flows, closed exception set, tracked/non-git degradation (FR-013…FR-017).
 6. Distribution & self-hosting: framework-source templates/shared page ride existing mirrors, `specify init` and instructions refresh; double-landing contract and guard pins updated in the same change; zero new mechanisms (FR-018…FR-023).
+7. Plan-stage delivery bundle: `plan.md` / `research.md` / `data-model.md` / `quickstart.md` / 5 contracts (C-01…C-24) / `feature-ref.md`; owner page + gate script interface + guard minimal set + Fact Impact Sweep affected pins (4 test files) finalized.
+
+## Planned Delivery
+
+- **Expected artifact set**: `.specify/specs/125-gitignore-discipline/plan.md` § `### Expected Artifact Set` — form `standard`
+- **Fact impact sweep**: `.specify/specs/125-gitignore-discipline/plan.md` § `## Fact Impact Sweep` — `affected: 6`
 
 ## Implementation Notes
 
@@ -55,6 +69,7 @@ Clarify 门读数：`validate-requirements` status ok（368 行 / 33 definition 
 - **两顶帽子**：规则落框架源（templates / shared / init 路径），镜像由 `sync-mirrors.py` 生成，不手改 `.specify/` 镜像（FR-019）。
 - **例外封闭**：五项为例外下限且封闭，增补须修订 owner 页（FR-015、A-07）。
 - **本阶段为文档型阶段**：不跑测试；后续阶段经唯一入口 `scripts/bash/run-tests.sh` 采集守卫证据。
+- **plan 阶段补充**：门控脚本只读、确定性、无网络（`optional-read-only` 面仍实现 `-h/--help/--version` 与未知选项 exit 2）；`classify` 用默认 `git check-ignore` 判候选、用 `--no-index` 单独扫描 `tracked-ignored` finding；授权记录四字段封闭且 `authority` 需 `user:`/`record:` 可解析形态；`.specify/.gitignore` 与模板本线不改（无新运行期目录）。
 
 ## Future Evolution Suggestions
 
@@ -67,8 +82,14 @@ Clarify 门读数：`validate-requirements` status ok（368 行 / 33 definition 
 - Feature Index: .specify/features.md
 - Feature Detail: .specify/features/125-gitignore-discipline.md
 - Requirements: .specify/specs/125-gitignore-discipline/requirements.md
+- Plan: .specify/specs/125-gitignore-discipline/plan.md
+- Research: .specify/specs/125-gitignore-discipline/research.md
+- Data Model: .specify/specs/125-gitignore-discipline/data-model.md
+- Quickstart: .specify/specs/125-gitignore-discipline/quickstart.md
+- Contracts: .specify/specs/125-gitignore-discipline/contracts/（input-and-verbatim / governance-landing / gate-interface / owner-page-rules / guard-and-wiring）
+- Feature Reference: .specify/specs/125-gitignore-discipline/feature-ref.md
 - Quality Checklist: .specify/specs/125-gitignore-discipline/checklists/requirements.md
-- Evidence: .specify/specs/125-gitignore-discipline/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-14.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
+- Evidence: .specify/specs/125-gitignore-discipline/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-14.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl / research-measurements.txt / plan-gates.txt / plan-audit.md / plan.jsonl）
 - Owner page (to create in implementation): `shared/guidelines/gitignore-discipline.md`
 - Gate script (to create in implementation): `scripts/python/gitignore-gate.py`（镜像 `.specify/scripts/python/gitignore-gate.py`）
 - Guard (to create in implementation): `tests/contract/test_gitignore_discipline.py`
@@ -79,3 +100,4 @@ Clarify 门读数：`validate-requirements` status ok（368 行 / 33 definition 
 |------|-------|--------|------|
 | 2026-12-14 | requirements | Draft | 23 FR / 10 SC / 14 assumptions / 10 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（357 行 / 33 definition rows / 2 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 10 预期 advisory）；E3 `not-run-docs-only`（stage_base=aaccec31d）；Feature 125 行 + 本详情文件已注册；绑定待 clarify 复扫（A-10） |
 | 2026-12-14 | clarify | Draft | Mode A 无人值守自裁（6 条 Clarifications 行追加，Q 5→11）：宪法原则形态/编号与双落地计数 / owner 页落点与边界 / 门控接口与 artifact-commit-step 衔接 / 例外精化与 `git add -f` 授权记录 / 守卫落点与红/绿最小集 / A-10 复扫保留绑定 125；回写 FR-002/005/008/010/011/013/014/015 + Edge Cases + A-02/03/04/05/07/08/09/10；validator `status ok`（368 行 / 33 definition rows / 2 shared strings，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 24 预期 advisory）；overlap `clear`；E3 `not-run-docs-only`（stage_base=5eb1aa31f，`test-evidence/clarify.jsonl`） |
+| 2026-12-14 | plan | Planned | 设计产物 bundle（plan / research / data-model / quickstart / 5 contracts 24 条款 / feature-ref）；Constitution Check 25 行动态派生；Decision Tensions T-001…T-003；EP-001…EP-006 verified；Inherited Blockers 2 行 + 哨兵；Fact Impact Sweep affected 4 test files / 6 fact entries（double-landing、fast-fail、pinning-distribution、script-interface test_c26）；`pre-analyze --stage plan` pass（0 error / 80 预期 advisory）；`validate-decision-tensions` ok 0/0；`validate-requirements` ok 0/0；`overlap-check` 49 条既有文件历史演化声明原样留档；E3 `not-run-docs-only`（stage_base=388d6ff87，`test-evidence/plan.jsonl`） |
