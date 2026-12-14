@@ -31,11 +31,12 @@ MUST NOT 复制本文件的规则正文；既有 owner 页的既有正文 MUST N
 
 - 在仓库内任何路径落盘前，先归类为意图交付物(intended deliverable)或临时/scratch/运行期产物
   (scratch/transient/runtime artifact)。
-- 临时/scratch/运行期产物 MUST 在创建前已被适用 `.gitignore` 覆盖；未覆盖时 MUST NOT 创建，并
-  三选一：(a) 改选已忽略的受制裁根（见 `shared/guidelines/temp-directory-discipline.md`）；
-  (b) 先在正确 owner 落忽略规则——框架自有 `.specify/` 运行期规则同趟落
-  `templates/gitignore-specify-template` 与已安装副本，项目路径落项目 `.gitignore`；
-  (c) 取得第 6 节第 (4) 项的显式授权。
+- 临时/scratch/运行期产物 MUST 在创建前已被适用 `.gitignore` 覆盖；未覆盖时 MUST NOT 创建，仅
+  允许以下三条具名创建路径且 MUST NOT 存在第四出口：(a) 改选已忽略的受制裁根（见
+  `shared/guidelines/temp-directory-discipline.md`）；(b) 先在正确 owner 落忽略规则——框架自有
+  `.specify/` 运行期规则同趟落 `templates/gitignore-specify-template` 与已安装副本，项目路径落
+  项目 `.gitignore`；(c) 依第 6 节的封闭例外规则修订本 owner 页增补例外。`git add -f` 授权
+  （第 6 节第 (4) 项）仅属暂存覆盖授权，不是创建授权。
 - 目录创建同时受 `shared/guidelines/directory-governance.md` 约束：目录命名、登记与运行期根
   归其所有，本纪律不复述其规则。
 - 意图交付物可以是已跟踪文件或未忽略的新文件；声明为意图交付物不豁免 `.gitignore`：被忽略

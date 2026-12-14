@@ -938,13 +938,37 @@ def test_instructions_pointer_section_untouched():
     # `.qoder/rules/instructions.md` pointer to the template — a legal pointer addition outside
     # this line. The live instructions surface stays closed; the budget assertions below still
     # run, and a template change beyond that named amendment is still red.
-    allowed = {INSTRUCTIONS_TEMPLATE_REL}
-    offenders = [
-        path for path in diff.stdout.split()
-        if path not in allowed or path == INSTRUCTIONS_LIVE_REL
-    ]
+    #
+    # 2026-12-15 (Feature 125): FR-005 adds the named top-level section
+    # `## Gitignore Discipline (忽略纪律)` to the template and the live instructions — a legal
+    # addition outside this line. The template allowance is unchanged; the live surface is
+    # opened ONLY for that named section: stripping it from HEAD must reproduce BASELINE byte
+    # for byte (existing lines stay untouched) and the section text must match the template's
+    # same-named section. Any other live change is still red.
+    allowed = {INSTRUCTIONS_TEMPLATE_REL, INSTRUCTIONS_LIVE_REL}
+    offenders = [path for path in diff.stdout.split() if path not in allowed]
     assert not offenders, (
         f"the instructions pointer surface changed: {offenders}"
+    )
+    allowed_section_re = re.compile(
+        r"(?ms)^## Gitignore Discipline \(忽略纪律\)\n.*?(?=^## )"
+    )
+    live_head = _read(REPO_ROOT / INSTRUCTIONS_LIVE_REL)
+    live_base = _git_show_bytes(base, INSTRUCTIONS_LIVE_REL).decode("utf-8")
+    live_matches = allowed_section_re.findall(live_head)
+    assert len(live_matches) == 1, (
+        "the named 2026-12-15 `## Gitignore Discipline (忽略纪律)` section must occur "
+        f"exactly once in {INSTRUCTIONS_LIVE_REL}; got {len(live_matches)}"
+    )
+    assert allowed_section_re.sub("", live_head) == live_base, (
+        "the live instructions changed beyond the named 2026-12-15 "
+        "`## Gitignore Discipline (忽略纪律)` section"
+    )
+    template_head = _read(REPO_ROOT / INSTRUCTIONS_TEMPLATE_REL)
+    template_matches = allowed_section_re.findall(template_head)
+    assert template_matches == live_matches, (
+        "the named 2026-12-15 `## Gitignore Discipline (忽略纪律)` section differs "
+        "between the template and the live instructions"
     )
 
     module_path = REPO_ROOT / "tests" / "contract" / "test_instructions_budget_superagent_section.py"
