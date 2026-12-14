@@ -1,0 +1,44 @@
+# Mirror parity final — T024 — 2026-12-14 (UTC)
+# HEAD at capture: 4c4d3c383617e399a78a74fbb28a31aa681317ba (+ pkg3 US6 working-tree changes)
+# Command note: tasks.md T024 writes `python3 scripts/bash/generate-instructions.sh`;
+#   the script is bash (#!/bin/bash) — corrected invocation `bash scripts/bash/generate-instructions.sh`,
+#   same correction recorded in test-evidence/us2-refresh.txt (T009).
+
+## Command: python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+# check_rc=0 — zero drift
+
+## Command: bash scripts/bash/generate-instructions.sh (idempotence re-run)
+# before sha256: 82a6d5b67598488b6f29f387b627c5ba23ea87d40d205bf6db332eec8ac4730a
+[info] Generating tool JSON manifests...
+[info] Backing up existing instructions to .specify/instructions.md-2026-12-15-000526
+[info] Existing instructions kept as the refresh base (not overwritten).
+[info] Section reconcile: live instructions already carry all template sections.
+[info] Instructions size: 42954 B (budget 43008 B, 54 B headroom). Section table, largest first:
+| Gitignore Discipline (忽略纪律)                     | 1113   | 1113   | 0     | no          | no            |
+# after sha256:  82a6d5b67598488b6f29f387b627c5ba23ea87d40d205bf6db332eec8ac4730a
+# gen_rc=0 — byte-identical before/after (second run changed nothing; backup is .specify/.gitignore-ignored runtime artifact)
+
+## Command: cmp <source> <mirror> (per touched pair, final)
+cmp_rc=0 templates/constitution-template.md <-> .specify/templates/constitution-template.md
+cmp_rc=0 templates/instructions-template.md <-> .specify/templates/instructions-template.md
+cmp_rc=0 shared/guidelines/gitignore-discipline.md <-> .specify/shared/guidelines/gitignore-discipline.md
+cmp_rc=0 shared/workflow/artifact-commit-step.md <-> .specify/shared/workflow/artifact-commit-step.md
+cmp_rc=0 scripts/python/gitignore-gate.py <-> .specify/scripts/python/gitignore-gate.py
+cmp_rc=0 skills/internal/manage-constitution/SKILL.md <-> .specify/skills/internal/manage-constitution/SKILL.md
+
+## Verdict
+sync-mirrors --check rc 0; generate-instructions idempotent (identical sha256); all six touched
+source/mirror pairs byte-identical. PASS.
