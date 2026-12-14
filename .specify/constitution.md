@@ -1,5 +1,27 @@
 <!--
 Sync Impact Report
+- Version change: 1.22.0 → 1.23.0 (MINOR; new Principle XXVI added, 2026-12-14)
+- Added principles: XXVI. Gitignore Discipline (忽略纪律) — the project's `.gitignore` and its
+  patterns are the authoritative carrier of what MUST NOT enter version control; the principle
+  carries the authority, hard prohibition, two checkpoints and pointer to the single owner page
+- Source pointers: owner page `.specify/shared/guidelines/gitignore-discipline.md`
+  (framework source `shared/guidelines/gitignore-discipline.md`, byte-identical via sync-mirrors.py)
+- Modified principles: None
+- Removed sections: None
+- Templates requiring updates:
+  ✅ templates/constitution-template.md — new XXV. Gitignore Discipline (忽略纪律); principles 24 → 25
+  ✅ .specify/templates/constitution-template.md — runtime mirror re-projected via sync-mirrors.py
+  ✅ templates/instructions-template.md + .specify/instructions.md — new `## Gitignore Discipline (忽略纪律)` section
+  ✅ skills/internal/manage-constitution/SKILL.md — MUST-include list 17 → 18 entries
+  ✅ .specify/skills/internal/manage-constitution/SKILL.md — runtime mirror re-projected via sync-mirrors.py
+  ⚠️ tests/contract/test_constitution_double_landing.py — count pins 25 / 26 / 18, watchlist 12 (same trip)
+  ⚠️ tests/contract/test_fast_fail_discipline.py — version 1.23.0, rows 26/25, watchlist 12, sections 43/44 (same trip)
+- Follow-up TODOs: none
+- Preserved by design: pointer-only to its owner page; adds no linter, scorer, registry or workflow step
+-->
+
+<!--
+Sync Impact Report
 - Version change: 1.21.0 → 1.22.0 (MINOR; new Principle XXV added, 2026-12-10)
 - Added principles: XXV. Commission Fidelity (委托保真) — every flow that restates a user commission before acting (thinking summary, task brief, dispatch payload, translated prompt) MUST preserve the commission's semantics across every restatement and every language hop; the original text and its language are canonical, every restatement carries a fidelity ledger, the four load-bearing classes are each explicitly carried or disposed of, back-translation is checked before acting, and both hops obey one discipline; the full discipline has exactly one owner page and is referenced by path, not restated
 - Source pointers (handoff contract C-28 / FR-028): draft `.specify/specs/123-commission-fidelity/requirements.md` § 待落位原则草案; owner `shared/definitions/commission-fidelity-definitions.md` (+ runtime mirror `.specify/shared/definitions/commission-fidelity-definitions.md`, byte-identical)
@@ -654,6 +676,34 @@ Every flow that restates a user commission before acting — a thinking summary,
 
 Rationale（案例即证据）：委托「梳理项目中**多种** terraform 设计模式、以**精准语言**落档、**供其他项目参考借鉴**、可**先**从 remote_state 梳理入手」；同语摘要把「多种」收缩为单一模式、把「可以先」的入口升为主任务，跨语言转译再丢掉「精准」与受众，三次丢失均无可检出的载体，因为原文从未被保留为规范工件。当转译可以静默替换原文时，代理会**以更窄的范围正确地做错的事**——每个下游步骤都自洽，只有交付物比委托小。与 XV 互补（XV 管输出读者、本条管输入代理）；与 XXII 互补（XXII 保规则、本条保委托语义）；与 XIV 同向（XIV 给事实一个 owner，本条给委托一个规范锚）。
 
+### XXVI. Gitignore Discipline (忽略纪律)
+
+A project's `.gitignore` and its patterns are the authoritative carrier of the project's will
+about what MUST NOT enter version control; framework flows and agents MUST respect them:
+
+- **Authority (权威载体)**: every git-applicable ignore layer — root and nested `.gitignore`,
+  `.specify/.gitignore`, `.git/info/exclude` and global excludes — is interpreted by git's own
+  matching semantics; flows MUST query state with `git check-ignore` and MUST NOT build a
+  second matcher.
+- **Hard prohibition (硬禁止)**: outside the closed exception set, agents and framework flows
+  MUST NOT create, leave behind, stage or commit any repository file that is neither covered
+  by the applicable `.gitignore` nor an intended deliverable of the work item; scratch MUST
+  be ignored before creation.
+- **Two checkpoints (两个校验点)**: flows MUST check ignore state before the first write and
+  MUST gate candidate paths before staging or committing; a violation MUST show the path and
+  the reason, and stays governed through `.specify/shared/guidelines/confirmation-gates.md`.
+- **Cleanup (清理)**: scratch MUST be cleaned up at work-item end; reversible cleanup runs
+  automatically and is reported per `.specify/shared/guidelines/confirmation-gates.md`, while
+  destructive or governance-kept actions keep their existing gates.
+- **Single owner and scope (单一 owner 与范围)**: the complete rules live in
+  `.specify/shared/guidelines/gitignore-discipline.md` and are referenced, not restated;
+  this principle MUST NOT justify a new daemon, service, linter, registry or scoring system.
+
+Rationale: an unignored temporary file accidentally committed escapes the project's stated
+will about what belongs in version control. Making `.gitignore` the single authority, checking
+before write and before staging, and keeping the closed exception set in one owner page closes
+the rule gap at its source without adding machinery.
+
 ## Spec-Driven Development Workflow
 
 ### Research & Context Gathering
@@ -705,4 +755,4 @@ This Constitution supersedes all other guidelines and documentation. All develop
 - Feature changes MUST be validated against the Feature Index
 - Specification quality MUST be verified before implementation begins
 
-**Version**: 1.22.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-12-10
+**Version**: 1.23.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-12-14
