@@ -33,12 +33,12 @@
 
 **Language/Version**: Markdown（宪法/模板/instructions/owner 页） + Python `>=3.8` 标准库 only（门控脚本 `gitignore-gate.py`、pytest 守卫；`pyproject.toml` 既有 `requires-python = ">=3.8"`，零新增第三方依赖）。
 **Primary Dependencies**: 零新增——复用 git CLI（实测 2.43.5：`git check-ignore` / `git ls-files` / `git rev-parse`）、`scripts/bash/run-tests.sh`（唯一测试入口）、`scripts/python/sync-mirrors.py`（镜像生成/核对）、`scripts/bash/generate-instructions.sh`（instructions 按节加法 reconcile）、`src/specify_cli/__init__.py` 的 `copy_local_templates`（init 分发）与既有 pytest。
-**Storage**: 无新存储、无新运行时目录、无 `.gitignore` 规则新增（既有 `.specify/.gitignore` 已含 `.tmp/`、`state/` 等）；授权记录落在既有带日期记录面（阶段 `test-evidence/` 或运行 session / closeout 记录）；证据落既有 `test-evidence/`。
+**Storage**: 无新存储、无新运行时目录、无 `.gitignore` 规则新增（既有 `.specify/.gitignore` 已含 `.tmp/`、`state/` 等）；授权记录落在当前运行既有的记录面（本 spec 子树 `test-evidence/`、`notes/` 证据落点类文件，或运行 session / closeout 记录；证据落点类按 C-23/SC-009 路径族谓词 = 两子树下全部文件与 spec 根 `coverage-baseline.txt`）；证据落既有 `test-evidence/`。
 **Testing**: 唯一入口 `bash scripts/bash/run-tests.sh`（`SPECKIT_PYTHON=/usr/bin/python3`，缺省并行档）。阶段预算：plan 为文档型阶段，`targeted-set-v1` 在 `stage_base=388d6ff87` 上无可执行面选择，E3 行记 `status=not-run-docs-only`（六项缩减字段）；本阶段只跑确定性门与只读测量（`test-evidence/research-measurements.txt`）。
 **Target Platform**: 框架仓（framework sources + `.specify/` 运行时镜像 + 本仓 live 宪法/instructions）；分发面经 `sync-mirrors.py`、`generate-instructions.sh`、`specify init` 抵达下游项目；`tests/` 与规格子树是本仓测试/设计面（不随框架分发）。
 **Project Type**: prompt/document framework + CLI 分发包（Markdown 规范正文 + 只读 Python 门控脚本 + pytest 契约守卫；无 UI、无网络、无常驻服务）。
 **Performance Goals**: 无运行时性能 SLA；门控脚本只做少量 git 只读查询，毫秒—亚秒级。
-**Constraints**: 变更集 MUST ⊆ Expected Artifact Set ∪ 证据落点类（SC-009 五要件：基线 `aaccec31d`、产物类比较单元、由被编辑源+依赖映射派生的允许差异集、允许集之外逐字节一致 + 允许集之内结构不变量、零未定义聚合词）；零新机制/服务/第二分类数据文件（FR-021）；既有 owner 页既有正文零改写（唯一例外：`artifact-commit-step.md` 暂存步前一行指针，FR-011）；既有守卫断言不得削弱（FR-020/FR-023）；镜像 MUST 由既有生成器产出且 byte-identical（FR-019）；新/改规范正文满足双语、用户可理解性、`BLOCKING_RE` 零新增命中、Closed-Set Claims（FR-022）。
+**Constraints**: 变更集 MUST ⊆ Expected Artifact Set ∪ 证据落点类（SC-009 五要件：基线参照物 = feature base `aaccec31d`；比较单元 = plan 声明的产物类，即 Expected Artifact Set 四类 + 证据落点类（C-23）；允许差异集 = `plan.md` § Expected Artifact Set 的 33 个具名成员 ∪ 证据落点类（`.specify/specs/125-gitignore-discipline/test-evidence/` 与 `.specify/specs/125-gitignore-discipline/notes/` 下全部文件，加 spec 根 `.specify/specs/125-gitignore-discipline/coverage-baseline.txt`，路径族谓词，机械复算）；`sync-mirrors.py` / `generate-instructions.sh` 依赖映射仅用于校验镜像/投影对子集，不用于推导其余成员；允许集之外与基线逐字节一致 + 允许集之内通过结构不变量；零未定义聚合词）；零新机制/服务/第二分类数据文件（FR-021）；既有 owner 页既有正文零改写（唯一例外：`artifact-commit-step.md` 暂存步前一行指针，FR-011）；既有守卫断言不得削弱（FR-020/FR-023）；镜像 MUST 由既有生成器产出且 byte-identical（FR-019）；新/改规范正文满足双语、用户可理解性、`BLOCKING_RE` 零新增命中、Closed-Set Claims（FR-022）。
 **Scale/Scope**: 规格子树 1 份 plan + 1 research + 1 data-model + 1 quickstart + 5 contracts（24 条款）+ 1 feature-ref + 证据 4 份；框架源 6 个编辑/新建面 + 6 个 `.specify/` 镜像；测试面 1 个新守卫 + 4 个受钉测试文件重钉；生命周期载体 2 个（feature detail + 索引行）。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
@@ -109,16 +109,16 @@
 - **expected_sacrifice**: SC-002 Source ↓ 新增一条 CLI 接口契约面（帮助/版本/未知选项/零副作用探针）与一个脚本文件，需在守卫与脚本接口测试中额外维护。
 - **revision_trigger**: 若新脚本面连续两个版本出现接口契约回归，或与既有门控动作出现重叠（同输入双查询）≥2 次 → 重开，评估折叠进既有引擎并同步修订宪法原则与 owner 页边界。
 
-### T-002 — classify 对默认忽略判定与已跟踪命中扫描分两路查询
+### T-002 — classify 候选忽略判定与已跟踪命中扫描共用 `--no-index` 查询语义
 
-- **decision**: `classify` 对候选路径的忽略判定用默认 `git check-ignore --stdin -z`（不传 `--no-index`），另用 `git ls-files -z` 加 `git check-ignore --no-index --stdin -z` 单独扫描已跟踪命中忽略 pattern 的文件作为 `tracked-ignored` finding。
-- **antithesis**: 对全部候选直接使用 `git check-ignore --no-index --stdin -z`，一次查询同时覆盖未跟踪与已跟踪路径；当候选集与受检集完全重合且只关心「pattern 是否命中」时它更优——实现更短、子进程更少。
+- **decision**: `classify` 对候选路径的忽略判定用 `git check-ignore --no-index --stdin -z`（与 C-09/C-11 同一查询语义；`--no-index` 使已跟踪/已暂存候选同样按 `.gitignore` 规则报告命中），另用 `git ls-files -z` 加同一 `git check-ignore --no-index --stdin -z` 单独扫描已跟踪命中忽略 pattern 的文件作为 `tracked-ignored` finding（仅报告、不改变候选判决与退出码）。
+- **antithesis**: 候选判定只用默认 `git check-ignore --stdin -z`（不传 `--no-index`，已跟踪/已暂存路径不报告），仅 `tracked-ignored` finding 扫描才传 `--no-index`；当候选只可能是未跟踪路径时它更贴近 git 默认过滤，但已暂存/已跟踪且被 `.gitignore` 覆盖的候选会漏判 `ignored`，与 C-11/C-20(b) 冲突。
 - **binding_constraints**:
-  - pole_a: FR-008 要求被 `.gitignore` 覆盖且无授权的候选不得暂存；FR-016 要求已跟踪文件命中忽略 pattern 时只报告 finding、不静默移除，且已跟踪文件的正常修改在意图集合内应判 `intended` 放行。
-  - pole_b: 每次暂存前门控只应发起一轮 git 查询，避免额外子进程与全量已跟踪文件遍历开销（单遍查询经济性）。
-- **discriminating_evidence**: 在 fixture 中创建命中 `.gitignore` 的已跟踪文件，分别运行默认与 `--no-index` 的 `git check-ignore --stdin -z`；结果二值：默认查询是否报告该路径 / `--no-index` 是否报告。实测：默认 rc=1 空输出（不报告），`--no-index` rc=0 输出该路径（报告）。
-- **expected_sacrifice**: SC-006 Source ↑ `tracked-ignored` finding 与候选判决分两路查询：该 Source 的例外/边界读数需额外覆盖已跟踪命中 fixture 与两次查询输出，且每次 `classify` 增加一次 git 遍历开销。
-- **revision_trigger**: 若 verification/守卫读数中两次连续测量显示该两轮扫描使门控总耗时 >2 秒，或 git 改变「默认排除已跟踪文件」的行为 → 重开，改写判定序并在契约与 owner 页同步修订。
+  - pole_a: FR-008 要求被 `.gitignore` 覆盖且无授权的候选不得暂存（含已暂存/已跟踪路径，C-20(b)）；FR-016 要求已跟踪文件命中忽略 pattern 时只报告 finding、不静默移除；未被忽略的已跟踪正常修改在意图集合内仍判 `intended` 放行。
+  - pole_b: 候选查询以单次 `--no-index` 查询完成，避免按未跟踪/已跟踪拆分多路候选查询；findings 扫描沿用一次 `git ls-files -z` 遍历。
+- **discriminating_evidence**: 在 fixture 中创建命中 `.gitignore` 的已跟踪/已暂存文件，分别运行默认与 `--no-index` 的 `git check-ignore --stdin -z`；结果二值：默认查询是否报告该路径 / `--no-index` 是否报告。实测：默认 rc=1 空输出（不报告），`--no-index` rc=0 输出该路径（报告）；据此候选判定采用 `--no-index`。
+- **expected_sacrifice**: SC-002 / SC-006 Source ↑ `tracked-ignored` finding 扫描沿用独立 `git ls-files -z` 遍历（只报告、不改变退出码），每次 `classify` 增加一次已跟踪文件遍历开销；已暂存/已跟踪被忽略候选在无授权时判 `ignored` 拒绝，fixture 必须覆盖该分支。
+- **revision_trigger**: 若 verification/守卫读数中两次连续测量显示两路扫描使门控总耗时 >2 秒，或 git 改变 `--no-index` 对已跟踪/已暂存路径的报告行为 → 重开，改写判定序并在契约与 owner 页同步修订。
 
 ### T-003 — 非 git 上下文以显式 `non-git` 判决/降级退出呈现
 
@@ -468,7 +468,7 @@ Backfilled after the artifacts landed (counts measured from the written files, 2
 | Quickstart | `quickstart.md` | 4 scenarios（S-1 流程推演无命令；S-2 守卫运行 per-example disclaimed with premises；S-3 镜像基线核对 executed 实测；S-4 分发面 per-example disclaimed with premises） |
 | Feature reference | `feature-ref.md` | 6 shared delivery roots + mirror mapping 6 source rows + FR→clause 23 rows + SC→evidence 10 rows + cross-feature boundaries 5 rows + registry/lifecycle |
 | Research | `research.md` | Q1–Q8 + M-01…M-11 + C-D1…C-D6 |
-| Evidence (dated landing class) | `test-evidence/` | research-measurements.txt / plan-gates.txt / plan-audit.md / plan.jsonl |
+| Evidence (evidence-sink class，证据落点类) | `test-evidence/`（证据落点类 = C-23 路径族谓词：`test-evidence/`、`notes/` 下全部文件 + spec 根 `coverage-baseline.txt`） | research-measurements.txt / plan-gates.txt / plan-audit.md / plan.jsonl |
 
 契约形态读数（2026-12-14，`clause_extract.py` 按条款解析器语义逐文件复算）：五份契约的条款定义行
 （`- **C-NN** ...`）均可提取且形态 `md-bold-closed`，clause id 连续 C-01…C-24；`pre-analyze-check --stage plan`

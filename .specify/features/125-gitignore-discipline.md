@@ -31,8 +31,8 @@ Clarify 阶段（2026-12-14，Mode A 无人值守自裁，无提问）：
 
 - **宪法原则形态与双落地**：新增独立原则（不改 XVII）；live 编 `XXVI.`、template 编 `XXV.`；双语标题 `Gitignore Discipline (忽略纪律)`（半角括号）；只承载原则 + owner 页指针与零新机制句；同趟更新 `TEMPLATE_COUNT` 24→25、`LIVE_COUNT` 25→26、`COMMAND_COUNT` 17→18、watchlist 11→12、live 版本 1.22.0→1.23.0（MINOR）与 fast-fail 钉值（FR-002、FR-020）。
 - **owner 页与边界**：新建 `shared/guidelines/gitignore-discipline.md`（镜像 `.specify/shared/guidelines/gitignore-discipline.md` 经 `sync-mirrors.py` 生成）为唯一定义点；既有 owner 页既有正文零改写，唯一强制指针加法在 `shared/workflow/artifact-commit-step.md` 暂存步前一行（FR-010、FR-011）。
-- **门控接口**：只读确定性脚本 `scripts/python/gitignore-gate.py`（镜像同步生成）——`check-ignore`（`git check-ignore --stdin -z` → `ignored` / `not-ignored` / `non-git`）与 `classify`（候选路径集 × 意图交付物集 × 授权记录 → `intended` / `ignored-authorized` / `ignored` / `unignored-undeclared`，退出 0/1/2）；所有流程驱动提交经 `artifact-commit-step.md` 单行指针在暂存前调用（FR-008、FR-014）。
-- **例外与授权记录**：五项例外封闭不变；`git add -f` 授权记录落在既有带日期记录面（不新建存储），封闭四字段 `path` / `reason` / `authority` / `recorded_at`，门控经 `--authorization-file` 程序校验，缺记录/不全/自我授权按无授权拒绝（FR-015）。
+- **门控接口**：只读确定性脚本 `scripts/python/gitignore-gate.py`（镜像同步生成）——`check-ignore`（`git check-ignore --no-index --stdin -z` → `ignored` / `not-ignored` / `non-git`）与 `classify`（候选路径集 × 意图交付物集 × 授权记录 → `intended` / `ignored-authorized` / `ignored` / `unignored-undeclared`，退出 0/1/2）；所有流程驱动提交经 `artifact-commit-step.md` 单行指针在暂存前调用（FR-008、FR-014）。
+- **例外与授权记录**：五项例外封闭不变；`git add -f` 授权记录落在当前运行既有记录面（本 spec 子树 `test-evidence/`、`notes/` 证据落点类文件或运行 session / closeout 记录，不新建存储），封闭四字段 `path` / `reason` / `authority` / `recorded_at`，门控经 `--authorization-file` 程序校验，缺记录/不全/自我授权按无授权拒绝（FR-015）。
 - **守卫落点与最小集**：`tests/contract/test_gitignore_discipline.py`（经 `run-tests.sh` 运行）；最小集 = FR-013 (a)–(e) + FR-015/016/017 例外/边界 fixture + 结构断言（FR-013）。
 - **A-10 复扫**：保留绑定 125、不改绑（候选 046/083/091/111/124 与近期 115–124 行均不以本线为范围）。
 
@@ -75,9 +75,9 @@ Tasks 阶段（2026-12-14，无人值守）：
 - **统一忽略语义**：以 `git check-ignore` 为唯一 oracle，不实现自定义 pattern 匹配器（A-06）。
 - **不改既有流程与正文**：既有 owner 页只做指针加法；`confirmation-gates.md` 判据与 `scan-temp-usage.py` 规则不变（FR-011、FR-012、FR-021）。
 - **两顶帽子**：规则落框架源（templates / shared / init 路径），镜像由 `sync-mirrors.py` 生成，不手改 `.specify/` 镜像（FR-019）。
-- **例外封闭**：五项为例外下限且封闭，增补须修订 owner 页（FR-015、A-07）。
+- **例外封闭**：包含且仅含五项（不增不减），增补须修订 owner 页（FR-015、A-07）。
 - **本阶段为文档型阶段**：不跑测试；后续阶段经唯一入口 `scripts/bash/run-tests.sh` 采集守卫证据。
-- **plan 阶段补充**：门控脚本只读、确定性、无网络（`optional-read-only` 面仍实现 `-h/--help/--version` 与未知选项 exit 2）；`classify` 用默认 `git check-ignore` 判候选、用 `--no-index` 单独扫描 `tracked-ignored` finding；授权记录四字段封闭且 `authority` 需 `user:`/`record:` 可解析形态；`.specify/.gitignore` 与模板本线不改（无新运行期目录）。
+- **plan 阶段补充**：门控脚本只读、确定性、无网络（`optional-read-only` 面仍实现 `-h/--help/--version` 与未知选项 exit 2）；`classify` 用 `git check-ignore --no-index --stdin -z` 判候选（C-09/C-11 同一查询语义，覆盖已跟踪/已暂存路径）、另用同一 `--no-index` 查询单独扫描 `tracked-ignored` finding；授权记录四字段封闭且 `authority` 需 `user:`/`record:` 可解析形态；`.specify/.gitignore` 与模板本线不改（无新运行期目录）。
 
 ## Future Evolution Suggestions
 

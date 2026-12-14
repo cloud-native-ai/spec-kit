@@ -79,8 +79,11 @@
     输出）；混合集合 rc=0，全忽略 rc=0，全不忽略 rc=1。**因此不可只看 git 退出码**——必须解析 NUL 输出
     的成员集合来逐路径判定「ignored / not-ignored」。
   - 否定模式与父目录排除按 git 自身语义（`ignored/` + `!ignored/keep.txt` 时 `keep.txt` 仍输出被忽略）。
-  - **已跟踪文件**：默认 `check-ignore` 不报告已跟踪路径（rc=1、空输出）；`--no-index` 才报告（rc=0、
-    输出路径）。因此候选路径忽略判定用默认查询，已跟踪且命中忽略 pattern 的文件作为 finding 单独扫描。
+  - **已跟踪/已暂存文件**：默认 `check-ignore` 不报告已跟踪路径（rc=1、空输出）；`--no-index` 才报告
+    （rc=0、输出路径）。按 C-09/C-11 同一查询语义，候选路径忽略判定用
+    `git check-ignore --no-index --stdin -z`（已跟踪/已暂存候选同样按 `.gitignore` 规则报告命中）；
+    已跟踪且命中忽略 pattern 的文件另经 `git ls-files -z` 加同一 `--no-index` 查询作为
+    `tracked-ignored` finding 单独扫描（只报告）。
   - **非 git 上下文**：`git check-ignore` 返回 rc=128 且 stderr `fatal: not a git repository ...`，可稳定
     观察并映射为显式降级 `non-git`。
   - `git status --porcelain -z` 对未跟踪目录只给目录条目；`git ls-files --others --exclude-standard -z`
@@ -151,7 +154,9 @@
 
 - 新建守卫 `tests/contract/test_gitignore_discipline.py`（唯一入口 `scripts/bash/run-tests.sh`）：
   fixture 在 `tmp_path` 下 `git init` 构造，覆盖 worktree 形态（`git worktree add` 生成的 `.git` 文件
-  工作树）；断言面 = FR-013(a)–(e) 红/绿例 + FR-015 五项例外条件成立/不成立（含原子写残留）+ FR-016
+  工作树）；断言面 = FR-013(a)–(e) 红/绿例 + FR-015 五项例外条件成立/不成立（含原子写残留；
+  dated-record 条件按 owner 定义 FR-015(3)/C-15(3)，可判路径 = 证据落点类 C-23 路径族谓词或
+  `--intended` / `--intended-file` 声明为意图交付物）+ FR-016
   已跟踪文件只报告不静默移除 + FR-017 非 git 显式降级不假绿 + 结构断言（live/template 原则与
   instructions 章节、指针可解析、owner 定义点计数 = 1、既有 owner 正文不改写/指针行在位）。
 - 守卫经脚本路径加载（`importlib.util.spec_from_file_location` 或 `sys.executable` 子进程）调用
@@ -178,9 +183,10 @@
 - **C-D2 — `test_script_interface_contract.py::test_c26` 的陈旧计数**：其 `assert len(names) == 14`
   在 HEAD 已与实测 17 不符（早于本线即红）；本趟按事实重钉为 18（与 17→18 一致），不弱化断言。
 - **C-D3 — 已跟踪文件查询语义**：默认 `git check-ignore` 不列已跟踪文件（实测 rc=1 空输出），
-  `--no-index` 才列出（rc=0 路径输出）。`classify` 对候选判定用默认查询；已跟踪且命中忽略 pattern
-  的文件由独立的 `git ls-files -z | git check-ignore --no-index --stdin -z` 扫描作为
-  `tracked-ignored` finding 呈现（FR-016：只报告、不静默移除）。
+  `--no-index` 才列出（rc=0 路径输出）。按 C-09/C-11 同一查询语义，`classify` 对候选判定用
+  `git check-ignore --no-index --stdin -z`（已暂存/已跟踪候选同样按 `.gitignore` 规则匹配）；
+  已跟踪且命中忽略 pattern 的文件另由独立的 `git ls-files -z | git check-ignore --no-index --stdin -z`
+  扫描作为 `tracked-ignored` finding 呈现（FR-016：只报告、不静默移除）。
 - **C-D4 — git 退出码不是逐路径判决**：`git check-ignore --stdin -z` 有任一忽略即 rc=0（混合输入实测
   rc=0）；脚本必须以 NUL 输出成员集合逐路径判定并自行产生 0/1/2 退出码。
 - **C-D5 — 空候选集与仓外路径**：`classify` 候选集必须非空且为仓库根相对 POSIX 路径；绝对路径 / `..`

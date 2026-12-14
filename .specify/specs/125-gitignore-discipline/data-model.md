@@ -54,7 +54,7 @@
 
 判定序（确定性）：
 
-1. 路径在默认 `git check-ignore` 的忽略集合中 → 有有效 E-6 授权记录则 `ignored-authorized`，否则 `ignored`；
+1. 路径在 `git check-ignore --no-index --stdin -z`（C-09/C-11 同一查询语义；已跟踪/已暂存路径同样按 `.gitignore` 规则报告命中）的忽略集合中 → 有有效 E-6 授权记录则 `ignored-authorized`，否则 `ignored`；
 2. 否则（未被忽略）→ 在 E-2 意图集合中则 `intended`，否则 `unignored-undeclared`。
 
 判决由程序给出；两次同输入运行输出逐字节一致（无模型判断、无网络）。
@@ -68,7 +68,7 @@
 | `authority` | 字符串 | 仅接受 `user: <非空引文/指针>` 或 `record:<已存在仓库内 .md 路径>#<具名裁定>`（裁定字面须出现在该文件）；`agent` / `self` / 空值等自我授权非法 |
 | `recorded_at` | 字符串 | ISO-8601 UTC：`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z$` |
 
-承载：当前运行既有的带日期记录面（阶段 `test-evidence/` 文件或运行 session / closeout 记录），
+承载：当前运行既有的记录面（本 spec 子树 `test-evidence/`、`notes/` 证据落点类文件——按 C-23 路径族谓词为两子树下全部文件加 spec 根 `coverage-baseline.txt`——或运行 session / closeout 记录），
 JSON Lines，一项一记录；不新建存储。字段封闭四项（多出或缺少任一字段 → 整条无效）。
 重复 `path` 的 records 全部判无效。无效记录按「无授权」处理（候选 `ignored` 拒绝）；
 文件不可读或 JSON 不可解析 → 输入错误 exit 2。
@@ -79,7 +79,7 @@ JSON Lines，一项一记录；不新建存储。字段封闭四项（多出或�
 |----|------|----------|
 | `atomic-write-temp` | 与目标同目录、点号前缀或临时后缀，且同一操作内 rename/删除 | 清理即不成为候选；残留按 scratch 判违规 |
 | `library-os-temp` | `tempfile.TemporaryDirectory()`、构建工具 staging、第三方运行目录 | 不进入候选集；`.gitignore` 不适用 |
-| `dated-record` | evidence / verification / review / history 等有意跟踪记录 | 不被忽略规则隐藏；被宽 pattern 命中须修正规则或走 `git add -f` 授权 |
+| `dated-record` | 按 owner 定义（FR-015(3) / C-15(3)）：evidence / verification / review / history 等有意跟踪记录；可判条件 = 路径属证据落点类（C-23 路径族谓词）或经 `--intended` / `--intended-file` 声明为意图交付物 | 不被忽略规则隐藏；作为意图交付物且未忽略判 `intended` 放行；被宽 pattern 命中须修正规则或走 `git add -f` 授权（无授权判 `ignored`） |
 | `force-add-authorized` | 有 E-6 有效授权记录的显式 `git add -f` | 被忽略候选判 `ignored-authorized` 放行；无记录/无效记录判 `ignored` 拒绝 |
 | `out-of-repo` | `~/tmp/<project>/<purpose>/` 等仓外路径 | 不在任何 git 仓库内，`.gitignore` 不适用；不进入门控候选（绝对/越界路径 exit 2） |
 
@@ -146,7 +146,7 @@ JSON Lines，一项一记录；不新建存储。字段封闭四项（多出或�
 - **I-07** 不阻断无辜：E-4 之外的未跟踪未忽略文件只进 findings，不改变 exit 码；已忽略未跟踪 scratch 不构成候选。
 - **I-08** 例外封闭：E-7 恰五项；增补走 owner 页修订。
 - **I-09** 确定性：同输入两次运行的 stdout 逐字节一致；无网络、无随机、无时间戳字段（除输入携带的 `recorded_at` 外不生成时间）。
-- **I-10** 范围闭合：变更集 ⊆ Expected Artifact Set ∪ 证据落点类（本 spec 子树 `test-evidence/` 与 `notes/` 下的带日期证据文件）；允许差异集由被编辑源叠加 `sync-mirrors.py` / `generate-instructions.sh` 依赖映射派生；允许集之外逐字节一致、之内通过结构不变量；零新机制/服务/第二分类数据文件；既有 owner 正文零改写（仅指针加法）。
+- **I-10** 范围闭合：比较单元 = plan 声明的产物类（Expected Artifact Set 四类 + 证据落点类）；证据落点类 = 本 spec 子树 `.specify/specs/125-gitignore-discipline/test-evidence/` 与 `.specify/specs/125-gitignore-discipline/notes/` 下的全部文件，加 spec 根 `.specify/specs/125-gitignore-discipline/coverage-baseline.txt`（C-23 路径族谓词）；变更集 ⊆ Expected Artifact Set ∪ 证据落点类 ⊆ 允许差异集；允许差异集 = `plan.md` § Expected Artifact Set 的 33 个具名成员 ∪ 证据落点类（机械复算）；`sync-mirrors.py` / `generate-instructions.sh` 依赖映射仅用于校验镜像/投影对子集，不用于推导其余成员；基线 = feature base `aaccec31d`；允许集之外逐字节一致、之内通过结构不变量；零新机制/服务/第二分类数据文件；既有 owner 正文零改写（仅指针加法）。
 
 ## 校验规则（V）
 

@@ -79,10 +79,10 @@ byte-identical，六条 projection 检查 ok。判据为**本 spec 触及的镜�
 | SC-003 | 端到端场景用例（创建前拒绝 / 已忽略根允许 / 未声明入暂存拒绝 / 授权放行 / 清理）输出 |
 | SC-004 | fresh init fixture 产物清单；`sync-mirrors.py --check` 输出；双落地与 fast-fail 守卫输出 |
 | SC-005 | 定义点检索命令与输出；owner 标题不被投影面复制断言；既有 owner 指针解析 |
-| SC-006 | 五项例外逐项 fixture 输出；tracked-ignored 报告；非 git 降级记录 |
+| SC-006 | 五项例外逐项 fixture 输出（含 dated-record 按 FR-015(3)/C-15(3) owner 定义与 C-23 证据落点类路径族谓词判定）；tracked-ignored 报告；非 git 降级记录 |
 | SC-007 | 唯一入口定向运行输出与失败名集合差；`scan-temp-usage.py` / `scan-confirmation-gates.py` 输出；`cmp` |
 | SC-008 | `test-evidence/verbatim-check.txt`（requirements 阶段已采集） |
-| SC-009 | 变更集清单相对 `aaccec31d` 与允许差异集归类记录 |
+| SC-009 | 变更集清单相对基线 `aaccec31d` 与允许差异集归类记录（比较单元 = Expected Artifact Set 四类 + 证据落点类；允许差异集 = EAS 33 具名成员 ∪ 证据落点类路径族谓词，机械复算；生成器依赖映射仅校验镜像/投影对子集） |
 | SC-010 | 结构化搜索输出（零新机制）；`scan-confirmation-gates.py` 相对基线读数；评审记录 |
 
 ## 跨特性边界（reference-not-copy）
