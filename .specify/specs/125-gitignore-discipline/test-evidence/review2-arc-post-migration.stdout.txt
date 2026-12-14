@@ -1,0 +1,6 @@
+verdict: accept
+spec_dir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/.specify/specs/125-gitignore-discipline
+flow_class: execution
+claimed_status: Ready for Review
+final_path: pass=3 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=3
+reason: none

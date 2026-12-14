@@ -3,9 +3,9 @@
 **Feature ID**: 125
 **Name**: Gitignore Discipline（忽略纪律）
 **Description**: 在 constitution 与 instructions 中增加一个完整流程，让 Spec Kit 框架充分尊重项目 `.gitignore` 及其 pattern：项目 ignore 规则是版本控制排除的权威载体；除封闭例外外，agent 不得创建、遗留、暂存或提交未被 `.gitignore` 覆盖且非意图交付物的文件；流程覆盖创建前分类 → 落盘前忽略校验 → 暂存/提交前门控 → 清理与例外；规则正文落唯一 owner 页，宪法与 instructions 只承载原则/流程摘要与指针；以确定性守卫使约束可判定，并经框架源模板/镜像/init 分发给下游；不改既有 owner 正文、不新增服务。
-**Status**: Implemented
+**Status**: Ready for Review
 **Created**: 2026-12-14
-**Last Updated**: 2026-12-14（requirements 落盘 → clarify 回写 → plan 落盘：plan 设计产物 bundle、Fact Impact Sweep affected 4 files / 6 entries、Constitution Check 25 行、门读数与 E3 not-run-docs-only → tasks 落盘：tasks.md（30 任务行 / 9 相位；Tests Mode ON；绿点 24/24）、coverage-baseline 冻结 787 行 / 785 名、三门与覆盖读数、E3 not-run-docs-only → implement 落盘：owner 页 + 门控脚本 + 守卫 26/26 绿、宪法/instructions 双落地、镜像生成与分发验证、4 受钉文件重钉、SC 行与 smoke 记录、Completion Gate 读数；状态 Planned → Implemented）
+**Last Updated**: 2026-12-14（requirements 落盘 → clarify 回写 → plan 落盘：plan 设计产物 bundle、Fact Impact Sweep affected 4 files / 6 entries、Constitution Check 25 行、门读数与 E3 not-run-docs-only → tasks 落盘：tasks.md（30 任务行 / 9 相位；Tests Mode ON；绿点 24/24）、coverage-baseline 冻结 787 行 / 785 名、三门与覆盖读数、E3 not-run-docs-only → implement 落盘：owner 页 + 门控脚本 + 守卫 26/26 绿、宪法/instructions 双落地、镜像生成与分发验证、4 受钉文件重钉、SC 行与 smoke 记录、Completion Gate 读数；状态 Planned → Implemented；review round 2（2026-12-15）：F1/F2/F3 关闭复验、241 定向集 comm -13=0、code-review round 2 gate allow、ARC accept final 3/3、状态 Implemented → Ready for Review）
 
 ## Overview
 
@@ -52,6 +52,12 @@ Tasks 阶段（2026-12-14，无人值守）：
 - **关键交付面覆盖**：owner 页 + 镜像（T014/T022）、宪法双落地（live `XXVI.` / template `XXV.` + 计数钉值与 `manage-constitution` MUST-include，T006/T018）、instructions 新顶层章节（template + live，T008/T009）、只读门控脚本 `scripts/python/gitignore-gate.py` + 镜像（T011/T012/T022）、`artifact-commit-step.md` 一行指针（T010）、守卫模块 `tests/contract/test_gitignore_discipline.py`（FR-013(a)–(e) + FR-015/016/017 例外与边界 + 结构断言，T004/T005）、4 个既有测试文件重钉（T018–T021）、分发与自托管双侧一致（T022/T023/T027）。
 - **绿点归属**：24 个契约条款各恰认领一次（24/24，同契约内按条款序递增）；`Plan-Derived Coverage` 覆盖 33 个 Expected Artifact Set 成员 + 4 个 Fact Impact Sweep affected 测试文件 + 证据落点类。
 - **门读数**：`validate-tasks.py` PASS（0 error / 0 warning）；`decomposition-check.py --mode tasks` decision=proceed（fr=23 / task rows=30，ceiling 120/160）；`pre-analyze-check --stage tasks` decision=pass（0 error / 99 预期 missing-path advisory；clauses=24）；`account-clause-coverage.py` status ok（claimed clauses 24、FR 23/23、uncovered-beyond-baseline 0；`coverage-baseline.txt` 冻结 787 行 / 785 名）；E3 `not-run-docs-only`（`test-evidence/tasks.jsonl`）。
+
+Review 阶段（2026-12-15，round 2 修复后复评）：
+
+- **四段结论**：过程 pass（增量，无新增；F3 本线关闭）/ 制品 pass（43/43；F2 关闭，F4/F5 开放 P2）/ 实现 pass（F1 独立复验关闭；241 定向集 comm -13=0，FIXED 1/NEW 0；smoke 26 passed rc 0）/ 代码段 pass（blocking 0 / important 0 / suggestion 2 / praise 2；receipt changed 71 / judged 25 / skipped 46 / gap 0；gate allow）；ARC accept（final_path pass 3 / total 3；迁移前 claimed Implemented → agree，迁移后 Ready for Review → agree）。
+- **迁移**：`Implemented → Ready for Review` executed（四条件合取：tasks 0 open；评审证据已产出；当前 code-review 无 blocking；final-path 无 blocked/deferred/fail）。
+- **维持开放 P2**：F4（SC-009 partial 允许集）/ F5（FR-014 --no-index 措辞）/ F6（stage-prompts 写面枚举）。
 
 ## Key Changes
 
@@ -114,3 +120,4 @@ Tasks 阶段（2026-12-14，无人值守）：
 | 2026-12-14 | plan | Planned | 设计产物 bundle（plan / research / data-model / quickstart / 5 contracts 24 条款 / feature-ref）；Constitution Check 25 行动态派生；Decision Tensions T-001…T-003；EP-001…EP-006 verified；Inherited Blockers 2 行 + 哨兵；Fact Impact Sweep affected 4 test files / 6 fact entries（double-landing、fast-fail、pinning-distribution、script-interface test_c26）；`pre-analyze --stage plan` pass（0 error / 80 预期 advisory）；`validate-decision-tensions` ok 0/0；`validate-requirements` ok 0/0；`overlap-check` 49 条既有文件历史演化声明原样留档；E3 `not-run-docs-only`（stage_base=388d6ff87，`test-evidence/plan.jsonl`） |
 | 2026-12-14 | tasks | Planned | tasks.md（30 任务行 / 9 相位；Tests Mode ON；红先义务与 GATE-5；绿点 24/24；Plan-Derived Coverage 33 EAS + 4 affected pinned tests + 证据类）；coverage-baseline 冻结（787 行 / 785 名）；`validate-tasks` PASS 0/0；`decomposition-check --mode tasks` proceed（fr=23 / task rows=30）；`pre-analyze --stage tasks` pass（0 error / 99 预期 advisory，clauses=24）；`account-clause-coverage` status ok（claimed clauses 24、FR 23/23、uncovered-beyond-baseline 0）；E3 `not-run-docs-only`（stage_base=a2c4c4a7d，`test-evidence/tasks.jsonl`） |
 | 2026-12-14 | implement | Implemented | 实现落地：owner 页 `shared/guidelines/gitignore-discipline.md` + 镜像；只读门控脚本 `scripts/python/gitignore-gate.py`（`check-ignore` / `classify`，退出 0/1/2）+ 镜像；宪法原则 live `XXVI.` / template `XXV.`；instructions 四阶段章节模板 + live 刷新；`artifact-commit-step.md` 单行指针；守卫 `tests/contract/test_gitignore_discipline.py` 红先 26 失败 → 26/26 绿；4 个受钉测试文件同趟重钉 + manage-constitution MUST-include 18 条；`sync-mirrors.py --check` rc 0（6 对 byte-identical）；fresh `specify init` fixture 收到原则/流程章节/owner 页/`.specify/.gitignore`；定向相关套件 300 passed / 9 failed（全部落在冻结基线，`comm -13` 空）；scanner 零新增违规；`verification.md` 逐 SC 行 + smoke 记录 + review dimensions + scope readings + Completion Gate 读数 |
+| 2026-12-15 | review | Ready for Review | round 2 修复后复评：round 1 P0 F1 / P1 F2 / P1 F3 关闭复验（两模块 6 failed/35 passed 全 ∈ 基线；241 文件定向集 166 failed 全 ∈ 基线，comm -13=0，FIXED 1 / NEW 0；guard 变异 6/6 仍判红；C-19 / owner 页 §2(c) 对齐 FR-006；GATE-1 补 `tests/contract/test_channel_engineering.py`）；round 2 无新增发现，P2 F4–F6 维持开放；code-review round 2 blocking 0（gate allow；receipt changed 71 / judged 25 / skipped 46 / gap 0）；ARC accept final 3/3；迁移 Implemented → Ready for Review executed（四条件全真） |
