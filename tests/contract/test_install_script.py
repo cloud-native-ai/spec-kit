@@ -308,3 +308,110 @@ def test_help_documents_upgrade_semantics():
     assert result.returncode == 0
     assert "Upgrade semantics" in result.stdout
     assert "upgrade-in-place" in result.stdout
+
+
+# ------------------------------------------------- console-script location --
+# pip writes console scripts into the interpreter's sysconfig scripts dir.
+# A symlinked interpreter (~/.local/bin/python3 -> Homebrew python) makes
+# dirname(PY_BIN) differ from that dir: verification must follow sysconfig,
+# and the same-env comparison must use real paths, or a successful install is
+# reported as exit 5.
+
+
+def _fake_python(bin_dir, body):
+    py = bin_dir / "python"
+    py.write_text(f"#!{sys.executable}\n{body}", encoding="utf-8")
+    py.chmod(0o755)
+    return py
+
+
+def test_verify_follows_interpreter_sysconfig_scripts_dir(tmp_path):
+    """A python whose sysconfig scripts dir differs from dirname(PY_BIN) must
+    be verified at the sysconfig dir, where pip actually writes the script."""
+    bin_dir = tmp_path / "link-bin"
+    bin_dir.mkdir()
+    scripts_dir = tmp_path / "real-scripts"
+    scripts_dir.mkdir()
+    py = _fake_python(bin_dir, f"""
+import sys
+
+args = sys.argv[1:]
+if args[:1] == ["-c"]:
+    if "sysconfig" in (args[1] if len(args) > 1 else ""):
+        print({str(scripts_dir)!r})
+    sys.exit(0)
+if args[:2] == ["-m", "pip"]:
+    rest = " ".join(args[2:])
+    if rest.startswith("--version"):
+        print("pip 24.3.1")
+    elif rest.startswith("config get"):
+        sys.exit(1)
+    elif rest.startswith("show"):
+        print("Version: 0.0.0")
+    sys.exit(0)
+sys.exit(0)
+""")
+    specify = scripts_dir / "specify"
+    specify.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    specify.chmod(0o755)
+    result = _run(
+        ["--python", str(py), "--no-probe",
+         "--source-url", "git+https://example.invalid/x.git@master"],
+        env_extra={"PATH": f"{scripts_dir}{os.pathsep}{os.environ['PATH']}"},
+        cwd=tmp_path,
+    )
+    assert result.returncode == 0, result.stderr
+    assert f"Done. Binary: {specify}" in result.stderr
+    # The existing specify sits in the real scripts dir: same environment.
+    assert "different environment" not in result.stderr
+
+
+def test_pep668_flag_is_passed_to_uninstall_too(tmp_path):
+    """Clean reinstall must uninstall with --break-system-packages: without
+    it an externally managed python refuses the uninstall, the old dist
+    survives, and the @branch install silently no-ops as already satisfied."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    log = tmp_path / "pip-calls.log"
+    py = _fake_python(bin_dir, f"""
+import sys
+from pathlib import Path
+
+args = sys.argv[1:]
+if args[:1] == ["-c"]:
+    sys.exit(0)
+if args[:2] == ["-m", "pip"]:
+    rest = args[2:]
+    joined = " ".join(rest)
+    if rest[:1] == ["--version"]:
+        print("pip 24.3.1")
+        sys.exit(0)
+    if rest[:2] == ["config", "get"]:
+        sys.exit(1)
+    if rest[:1] == ["install"] and "--help" in rest:
+        print("  --break-system-packages  Allow pip to modify an "
+              "EXTERNALLY-MANAGED Python")
+        sys.exit(0)
+    with open({str(log)!r}, "a", encoding="utf-8") as fh:
+        fh.write(joined + "\\n")
+    if rest[:1] == ["show"]:
+        print("Version: 0.0.0")
+    sys.exit(0)
+sys.exit(0)
+""")
+    specify = bin_dir / "specify"
+    specify.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    specify.chmod(0o755)
+    result = _run(
+        ["--python", str(py), "--no-probe",
+         "--source-url", "git+https://example.invalid/x.git@master"],
+        cwd=tmp_path,
+    )
+    assert result.returncode == 0, result.stderr
+    calls = log.read_text(encoding="utf-8").splitlines()
+    uninstalls = [c for c in calls if c.startswith("uninstall")]
+    installs = [c for c in calls if c.startswith("install")]
+    assert uninstalls, calls
+    assert "--break-system-packages" in uninstalls[0], uninstalls[0]
+    assert "specify-cli" in uninstalls[0]
+    assert installs and all("--break-system-packages" in c for c in installs)

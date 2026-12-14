@@ -319,13 +319,25 @@ fi
 "${PY_BIN}" -m pip --version >/dev/null 2>&1 ||
   die 2 "pip unavailable via '${PY_BIN}' -m pip. pip is a ground-layer prerequisite; this script never installs it."
 
+# pip writes console scripts into the interpreter's sysconfig scripts dir,
+# which is NOT dirname(PY_BIN) for a symlinked interpreter: a
+# ~/.local/bin/python3 symlink onto Homebrew python puts specify into
+# /opt/homebrew/bin. Verification and the environment comparison must use the
+# real target dir, or a successful install is reported as failed.
+BIN_DIR="$("${PY_BIN}" -c 'import sysconfig; print(sysconfig.get_path("scripts") or "")' 2>/dev/null || true)"
+[ -n "${BIN_DIR}" ] || BIN_DIR="$(dirname "${PY_BIN}")"
+
+real_dir() { ( cd "$1" 2>/dev/null && pwd -P ) || printf '%s\n' "$1"; }
+
 # Upgrade transparency: this script is also the UPGRADE path (clean
 # reinstall). When an existing specify lives in a different environment than
-# the resolved one, say so — the old installation stays in place.
+# the resolved one, say so — the old installation stays in place. Compare
+# real paths: a symlinked interpreter can make the textual dirs differ while
+# both name the same environment.
 EXISTING_SPECIFY="$(command -v specify || true)"
 if [ -n "${EXISTING_SPECIFY}" ] &&
-  [ "$(dirname "${EXISTING_SPECIFY}")" != "$(dirname "${PY_BIN}")" ]; then
-  log_warn "existing specify at ${EXISTING_SPECIFY} is in a different environment; this run installs into $(dirname "${PY_BIN}") and leaves the old one untouched (uninstall it explicitly if the new one should replace it)"
+  [ "$(real_dir "$(dirname "${EXISTING_SPECIFY}")")" != "$(real_dir "${BIN_DIR}")" ]; then
+  log_warn "existing specify at ${EXISTING_SPECIFY} is in a different environment; this run installs into ${BIN_DIR} and leaves the old one untouched (uninstall it explicitly if the new one should replace it)"
 fi
 
 # ---------------------------------------------------------------- index ----
@@ -596,19 +608,21 @@ if [ -z "${CHOSEN_SOURCE}" ]; then
 fi
 
 # ------------------------------------------------------------- commands ----
-BIN_DIR="$(dirname "${PY_BIN}")"
 INSTALL_ARGS=(--timeout "${PIP_TIMEOUT}" --no-input --index-url "${INDEX_URL}")
 if [ -n "${TRUSTED_HOST}" ]; then
   INSTALL_ARGS+=(--trusted-host "${TRUSTED_HOST}")
 fi
 # PEP 668: an externally managed python (Debian/Ubuntu 23.04+, Homebrew)
-# refuses pip installs without --break-system-packages. The flag is a no-op
-# on unmanaged interpreters but unknown to pip < 23.0.1 (which would reject
-# it outright), so append it only when the pip in play advertises it.
+# refuses pip installs AND uninstalls without --break-system-packages. The
+# flag is a no-op on unmanaged interpreters but unknown to pip < 23.0.1
+# (which would reject it outright), so append it only when the pip in play
+# advertises it.
+PEP668_FLAG=false
 PIP_INSTALL_HELP="$("${PY_BIN}" -m pip install --help 2>/dev/null || true)"
 case "${PIP_INSTALL_HELP}" in
   *--break-system-packages*)
     INSTALL_ARGS+=(--break-system-packages)
+    PEP668_FLAG=true
     ;;
 esac
 
@@ -619,7 +633,13 @@ if [ "${OPT_USE_UV}" = true ]; then
   fi
   UV_CMD+=("${CHOSEN_SOURCE}")
 else
-  PIP_UNINSTALL_CMD=("${PY_BIN}" -m pip uninstall -y specify-cli)
+  # Uninstall needs the same PEP 668 flag as install: without it an externally
+  # managed interpreter refuses the clean-reinstall step, the old dist
+  # survives, and the following pip install treats the @branch source as
+  # already satisfied — a silent no-op upgrade.
+  PIP_UNINSTALL_CMD=("${PY_BIN}" -m pip uninstall -y)
+  [ "${PEP668_FLAG}" = true ] && PIP_UNINSTALL_CMD+=(--break-system-packages)
+  PIP_UNINSTALL_CMD+=(specify-cli)
   PIP_INSTALL_CMD=("${PY_BIN}" -m pip install)
   if [ "${SOURCE_MODE}" = "local-editable" ]; then
     PIP_INSTALL_CMD+=(-e)
@@ -722,7 +742,11 @@ if [ "${OPT_USE_UV}" = true ]; then
   SPECIFY_BIN="$(uv tool dir 2>/dev/null)/bin/specify"
 else
   log_info "Clean reinstall: removing any previous specify-cli"
-  "${PIP_UNINSTALL_CMD[@]}" >/dev/null 2>&1 || true
+  UNINSTALL_OUT="$("${PIP_UNINSTALL_CMD[@]}" 2>&1)" || {
+    rc=$?
+    log_warn "could not remove the previous specify-cli (pip uninstall exit ${rc}); the install below may not upgrade"
+    printf '%s\n' "${UNINSTALL_OUT}" | tail -n 5 >&2
+  }
   log_info "Running: ${PIP_INSTALL_CMD[*]}"
   INSTALLED=false
   if pip_install_with_repair; then
