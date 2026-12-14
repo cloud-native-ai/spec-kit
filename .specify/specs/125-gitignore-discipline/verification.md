@@ -382,3 +382,9 @@ reasons=[]
 ```
 Closure reading: accept with both carriers at `Implemented`; all five completion gates PASS.
 
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=aaccec31df29e927aee3759daa861732946e9fd0
+HARD_GATE_END_SHA=6e25183f86e9ecee964aebb6b0e17f1f59079817
+`base` 取本线 feature base `aaccec31d`（`requirements.md` 首次落盘提交 `9d22d75d3` 的基线参照物；`9d22d75d3` 的第一父提交为 observer 实例提交 `9a88ae97a`，其第一父即 `aaccec31d`）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
+
