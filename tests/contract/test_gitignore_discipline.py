@@ -1085,7 +1085,7 @@ def test_structure_artifact_commit_pointer_line():
         "Run the deletion-surface audit first",
         "Message shape** follows",
         "Do not commit another command's artifacts",
-        "Approval routing follows",
+        "**Approval routing** follows",
     ):
         assert phrase in flat, "existing step text changed; missing {!r}".format(phrase)
 

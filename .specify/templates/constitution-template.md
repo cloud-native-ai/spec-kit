@@ -502,6 +502,34 @@ When translation can silently replace the original, an agent does the wrong thin
 narrower scope: every downstream step stays self-consistent, and only the deliverable is smaller
 than the commission.
 
+### XXV. Gitignore Discipline (忽略纪律)
+
+A project's `.gitignore` and its patterns are the authoritative carrier of the project's will
+about what MUST NOT enter version control; framework flows and agents MUST respect them:
+
+- **Authority (权威载体)**: every git-applicable ignore layer — root and nested `.gitignore`,
+  `.specify/.gitignore`, `.git/info/exclude` and global excludes — is interpreted by git's own
+  matching semantics; flows MUST query state with `git check-ignore` and MUST NOT build a
+  second matcher.
+- **Hard prohibition (硬禁止)**: outside the closed exception set, agents and framework flows
+  MUST NOT create, leave behind, stage or commit any repository file that is neither covered
+  by the applicable `.gitignore` nor an intended deliverable of the work item; scratch MUST
+  be ignored before creation.
+- **Two checkpoints (两个校验点)**: flows MUST check ignore state before the first write and
+  MUST gate candidate paths before staging or committing; a violation MUST show the path and
+  the reason, and stays governed through `.specify/shared/guidelines/confirmation-gates.md`.
+- **Cleanup (清理)**: scratch MUST be cleaned up at work-item end; reversible cleanup runs
+  automatically and is reported per `.specify/shared/guidelines/confirmation-gates.md`, while
+  destructive or governance-kept actions keep their existing gates.
+- **Single owner and scope (单一 owner 与范围)**: the complete rules live in
+  `.specify/shared/guidelines/gitignore-discipline.md` and are referenced, not restated;
+  this principle MUST NOT justify a new daemon, service, linter, registry or scoring system.
+
+Rationale: an unignored temporary file accidentally committed escapes the project's stated
+will about what belongs in version control. Making `.gitignore` the single authority, checking
+before write and before staging, and keeping the closed exception set in one owner page closes
+the rule gap at its source without adding machinery.
+
 ## [SECTION_2_NAME]
 <!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
 

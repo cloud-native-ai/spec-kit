@@ -105,6 +105,15 @@ Agent-created scratch MUST use a sanctioned temp root already matched by `.gitig
 
 **`.specify/.gitignore` is framework-owned and tracks the framework's evolution**: it carries the runtime-ignore set (`.tmp/`, `state/`, generated stores), and whenever the framework adds a new runtime directory the corresponding rule MUST land in the same change — in the source template `templates/gitignore-specify-template` and in this project's installed copy together, so client projects receive it on the next init refresh. A runtime directory that exists but is unignored is a defect, not a preference.
 
+## Gitignore Discipline (忽略纪律)
+
+Owner: `.specify/shared/guidelines/gitignore-discipline.md`. Four stages:
+1. **Create/generate-time classification**: classify new paths as intended deliverables or scratch; uncovered scratch MUST NOT be created — land an ignore rule or switch roots (`.specify/shared/guidelines/directory-governance.md`, `.specify/shared/guidelines/temp-directory-discipline.md`).
+2. **Pre-write ignore check**: query ignore state before first write via `git check-ignore` (`scripts/python/gitignore-gate.py check-ignore`).
+3. **Pre-staging/pre-commit gate**: classify candidates before staging via `scripts/python/gitignore-gate.py classify`; wire through `.specify/shared/workflow/artifact-commit-step.md`.
+4. **Cleanup and exceptions**: clean scratch at work-item end or state retention reason and location; reversible cleanup is automatic, destructive or governance-kept actions follow `.specify/shared/guidelines/confirmation-gates.md`; exceptions are closed.
+Commands `/speckit.plan`, `/speckit.tasks`, `/speckit.implement`, `/speckit.analyze`, `/speckit.review` apply this flow.
+
 ## Script Interface Contract
 
 Every functional, non-read-only script answers `-h` / `--help` and `--version` without acting and rejects an undeclared option; pytest modules, pure libraries and read-only scripts are outside the required set (read-only: recommended, optional). The rule binds framework, downstream and third-party functional scripts alike; its full definition is owned by `.specify/shared/definitions/script-interface-definitions.md` and MUST be referenced, not restated.
