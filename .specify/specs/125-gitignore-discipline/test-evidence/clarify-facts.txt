@@ -1,0 +1,76 @@
+# Clarify fact readings — 2026-12-14 (line 125-gitignore-discipline, stage clarify)
+# Dated record: inputs to the six clarify adjudications; not runtime guarantees.
+# All readings taken in worktree 125-gitignore-discipline at stage_base 5eb1aa31f
+# (git status --porcelain empty at clarify start).
+
+# F1 — constitution rosters, version, double-landing pins and structure rules
+grep -cE '^### [IVXLC]+\. ' .specify/constitution.md              -> 25 (I..XXV; last: ### XXV. Commission Fidelity (委托保真))
+grep -cE '^### [IVXLC]+\. ' templates/constitution-template.md    -> 24 (I..XXIV; last: ### XXIV. Commission Fidelity (委托保真))
+grep -n '^\*\*Version\*\*:' .specify/constitution.md              -> **Version**: 1.22.0 | Ratified: 2026-01-30 | Last Amended: 2026-12-10
+# tests/contract/test_constitution_double_landing.py:
+#   TEMPLATE_COUNT = 24 (L77) / LIVE_COUNT = 25 (L86) / COMMAND_COUNT = 17 (L94)
+#   DOUBLE_LANDING_WATCHLIST 11 entries (L51-62); watchdog test_x15 pins len(entries) == 11
+# skills/internal/manage-constitution/SKILL.md MUST-include sub-entries (`^  - \*\*`) -> 17
+# tests/contract/test_fast_fail_discipline.py:
+#   L1117 live version pin `m.group(1) == "1.22.0"`; test_x15 len(entries) == 11;
+#   test_x13 derives TEMPLATE_COUNT/LIVE_COUNT/COMMAND_COUNT from the artifacts (no literal to edit)
+# double-landing _check_structure: colon-terminated claim + 3-6 MUST bullets + lines <100 chars
+#   + `Rationale:` 1-4 sentences after exactly one blank line; test_c12 requires the newest
+#   watchlist title prefix (before " (") inside the first 40 lines (Sync Impact Report).
+# per-surface numbering is normal: the last amendment landed template XXIV / live XXV.
+
+# F2 — bilingual title form probe (sanctioned temp root, removed after the probe)
+# probe file .specify/.tmp/clarify-probe/title-probe.md, `bilingual-expression-check.py --action scan --path <abs>`:
+#   `Gitignore Discipline (忽略纪律)` (half-width parens) -> 0 findings
+#   `Gitignore Discipline（忽略纪律）` (full-width parens) -> error `full-width-parens` (全角括号紧贴词条: 忽略纪律), rc 1
+# live constitution baseline scan (pre-existing, unrelated): 3 findings at lines 303 / 650 / 685.
+# => title literal chosen: `Gitignore Discipline (忽略纪律)` (space + half-width parens, mirrors the house titles).
+
+# F3 — owner page, mirror pair and distribution paths
+# scripts/python/sync-mirrors.py MIRROR_PAIRS:
+#   ("scripts", ".specify/scripts", True, set())   -> strict pair, mirror-only files FAIL --check (L98)
+#   ("shared", ".specify/shared", False, set())    -> lenient pair (L99)
+#   "shared/" -> ".specify/shared/" mapping documented in the module docstring (L15)
+# src/specify_cli/__init__.py:
+#   L2690-2700 copies templates/gitignore-specify-template to .specify/.gitignore
+#   L2763-2773 copies shared/ to .specify/shared/ via copy_tree_with_rewrite
+# owner-page/scanner sizes: temp-directory-discipline.md 59 / directory-governance.md 98 /
+#   confirmation-gates.md 149 / artifact-commit-step.md 162 / scan-temp-usage.py 207 /
+#   scan-confirmation-gates.py 205 lines (unchanged from requirements measurements)
+# instructions: live 344 lines / 43 `^## ` sections; template 324 lines / 42 `^## ` sections;
+#   `## Temporary Directory Discipline` at template L102 / live L114.
+
+# F4 — gate-script conventions (carrier shape, not a new mechanism)
+# scripts/python/*.py are standalone CLI scripts with a module docstring Usage/Exit codes
+# (e.g. scan-confirmation-gates.py, scan-temp-usage.py) and are synced byte-identically to
+# .specify/scripts/python/ by sync-mirrors.py.
+# shared/definitions/script-interface-definitions.md §1.0: read-only scripts (no write-trigger
+# option, zero writes under flags) are exempt from the mandatory -h/--help/--version set
+# (basis `optional-read-only`; recommended, not mandatory).
+# Existing guards load scripts by path (importlib.util.spec_from_file_location).
+
+# F5 — authorization-record precedents (input to the add -f record shape)
+grep -rn 'git add -f' .specify/shared shared docs templates skills --include='*.md'  -> 0 hits
+# No pre-existing generic `git add -f` authorization record format exists. Closest house
+# records: confirmation-gates.md Gate Observation Protocol (records via feedback engine;
+# fields gate_id/fired_during/decision) and run/session dated records. Clarify therefore
+# fixes a minimal four-field record on existing dated record surfaces (no new store).
+
+# F6 — feature binding re-scan (A-10 reuse-first gate)
+# .specify/features.md candidate rows (ID, status):
+#   046 Implemented / 083 Ready for Review / 091 Completed / 111 Ready for Review /
+#   124 Ready for Review / 125 Draft
+# recent 115-124 rows: 115 Closure Hard Gate / 116 Red-Run Evidence / 117 Plan Fact Impact Sweep /
+#   118 Implement Declared-Branch Traceability / 119 Driver Gate Batch / 120 Pinning Methodology /
+#   122 Super<->Sub Communication Channel / 123 Commission Fidelity / 124 Documentation Pattern Discipline
+# grep -inE 'gitignore|忽略纪律|check-ignore' .specify/features.md -> hits: 109 (historical note
+#   "no .gitignore rule and no store-layout change") and 125; no other feature scope overlap.
+# grep -rilE 'gitignore|check-ignore' .specify/features/*.md -> incidental mentions only
+#   (030, 048, 050, 089, 099, 109, 112, 114, 120); none owns a gitignore discipline.
+# => keep binding 125 (no rebind).
+
+# F7 — same-author detection gate (objective-analysis-gate.md)
+# requirements.md was authored in the requirements-stage session (commit 9d22d75d3,
+# 2026-12-14T13:03Z recorded as 21:03 +0800), before this clarify run started (stage_base 5eb1aa31f).
+# The gate fires only for artifacts produced by the agent running the command in the current
+# session; authorship differs here, so the gate does not fire. The scan is a direct bounded read.

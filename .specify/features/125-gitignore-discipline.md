@@ -5,7 +5,7 @@
 **Description**: 在 constitution 与 instructions 中增加一个完整流程，让 Spec Kit 框架充分尊重项目 `.gitignore` 及其 pattern：项目 ignore 规则是版本控制排除的权威载体；除封闭例外外，agent 不得创建、遗留、暂存或提交未被 `.gitignore` 覆盖且非意图交付物的文件；流程覆盖创建前分类 → 落盘前忽略校验 → 暂存/提交前门控 → 清理与例外；规则正文落唯一 owner 页，宪法与 instructions 只承载原则/流程摘要与指针；以确定性守卫使约束可判定，并经框架源模板/镜像/init 分发给下游；不改既有 owner 正文、不新增服务。
 **Status**: Draft
 **Created**: 2026-12-14
-**Last Updated**: 2026-12-14（requirements 阶段读数：23 条 FR / 10 条 SC / 14 assumptions / 10 RS / 6 EP；validator ok 0 error / 0 warning；pre-analyze pass；E3 not-run-docs-only）
+**Last Updated**: 2026-12-14（requirements 落盘：23 条 FR / 10 条 SC / 14 assumptions / 10 RS / 6 EP；clarify 回写 FR-002/005/008/010/011/013/014/015 + Edge Cases + Assumptions + Clarifications 会话）
 
 ## Overview
 
@@ -26,6 +26,17 @@ Requirements 阶段（2026-12-14，无人值守自裁决）：
 - **双落地与分发**：框架源（templates / shared owner page / `.specify/.gitignore` template）经既有镜像、init 与 instructions 刷新到达下游与 live 副本（FR-019、FR-020）。
 
 门读数：`validate-requirements` status ok（0 error / 0 warning；357 行 / 33 definition rows / 2 shared strings，doc-order pass）；`flow-class-check --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 10 预期 missing-path advisory）。
+
+Clarify 阶段（2026-12-14，Mode A 无人值守自裁，无提问）：
+
+- **宪法原则形态与双落地**：新增独立原则（不改 XVII）；live 编 `XXVI.`、template 编 `XXV.`；双语标题 `Gitignore Discipline (忽略纪律)`（半角括号）；只承载原则 + owner 页指针与零新机制句；同趟更新 `TEMPLATE_COUNT` 24→25、`LIVE_COUNT` 25→26、`COMMAND_COUNT` 17→18、watchlist 11→12、live 版本 1.22.0→1.23.0（MINOR）与 fast-fail 钉值（FR-002、FR-020）。
+- **owner 页与边界**：新建 `shared/guidelines/gitignore-discipline.md`（镜像 `.specify/shared/guidelines/gitignore-discipline.md` 经 `sync-mirrors.py` 生成）为唯一定义点；既有 owner 页既有正文零改写，唯一强制指针加法在 `shared/workflow/artifact-commit-step.md` 暂存步前一行（FR-010、FR-011）。
+- **门控接口**：只读确定性脚本 `scripts/python/gitignore-gate.py`（镜像同步生成）——`check-ignore`（`git check-ignore --stdin -z` → `ignored` / `not-ignored` / `non-git`）与 `classify`（候选路径集 × 意图交付物集 × 授权记录 → `intended` / `ignored-authorized` / `ignored` / `unignored-undeclared`，退出 0/1/2）；所有流程驱动提交经 `artifact-commit-step.md` 单行指针在暂存前调用（FR-008、FR-014）。
+- **例外与授权记录**：五项例外封闭不变；`git add -f` 授权记录落在既有带日期记录面（不新建存储），封闭四字段 `path` / `reason` / `authority` / `recorded_at`，门控经 `--authorization-file` 程序校验，缺记录/不全/自我授权按无授权拒绝（FR-015）。
+- **守卫落点与最小集**：`tests/contract/test_gitignore_discipline.py`（经 `run-tests.sh` 运行）；最小集 = FR-013 (a)–(e) + FR-015/016/017 例外/边界 fixture + 结构断言（FR-013）。
+- **A-10 复扫**：保留绑定 125、不改绑（候选 046/083/091/111/124 与近期 115–124 行均不以本线为范围）。
+
+Clarify 门读数：`validate-requirements` status ok（368 行 / 33 definition rows / 2 shared strings，doc-order pass）；`pre-analyze-check --stage requirements` decision=pass（0 error / 24 预期 missing-path advisory）；`overlap-check` decision=clear；追加后 Clarifications Q 行 5 → 11（append-only）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`）。
 
 ## Key Changes
 
@@ -57,12 +68,14 @@ Requirements 阶段（2026-12-14，无人值守自裁决）：
 - Feature Detail: .specify/features/125-gitignore-discipline.md
 - Requirements: .specify/specs/125-gitignore-discipline/requirements.md
 - Quality Checklist: .specify/specs/125-gitignore-discipline/checklists/requirements.md
-- Evidence: .specify/specs/125-gitignore-discipline/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-14.txt / verbatim-check.txt / requirements.jsonl）
-- Owner page (to create in implementation, default): `shared/guidelines/gitignore-discipline.md`
-- Guard (to create in implementation, default): `tests/contract/test_gitignore_discipline.py`
+- Evidence: .specify/specs/125-gitignore-discipline/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-14.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
+- Owner page (to create in implementation): `shared/guidelines/gitignore-discipline.md`
+- Gate script (to create in implementation): `scripts/python/gitignore-gate.py`（镜像 `.specify/scripts/python/gitignore-gate.py`）
+- Guard (to create in implementation): `tests/contract/test_gitignore_discipline.py`
 
 ## Status Tracking
 
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-14 | requirements | Draft | 23 FR / 10 SC / 14 assumptions / 10 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（357 行 / 33 definition rows / 2 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 10 预期 advisory）；E3 `not-run-docs-only`（stage_base=aaccec31d）；Feature 125 行 + 本详情文件已注册；绑定待 clarify 复扫（A-10） |
+| 2026-12-14 | clarify | Draft | Mode A 无人值守自裁（6 条 Clarifications 行追加，Q 5→11）：宪法原则形态/编号与双落地计数 / owner 页落点与边界 / 门控接口与 artifact-commit-step 衔接 / 例外精化与 `git add -f` 授权记录 / 守卫落点与红/绿最小集 / A-10 复扫保留绑定 125；回写 FR-002/005/008/010/011/013/014/015 + Edge Cases + A-02/03/04/05/07/08/09/10；validator `status ok`（368 行 / 33 definition rows / 2 shared strings，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 24 预期 advisory）；overlap `clear`；E3 `not-run-docs-only`（stage_base=5eb1aa31f，`test-evidence/clarify.jsonl`） |
