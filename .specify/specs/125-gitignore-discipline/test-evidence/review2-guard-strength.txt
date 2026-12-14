@@ -1,0 +1,13 @@
+baseline_122=1b1174e5f (1b1174e5fc33ef437a4692daba9cdf46609b8b76)
+allowance_section_counts live=1 template=1 equal=True
+live_stripped_equals_baseline=True
+--- mutation drills (each must be caught = True) ---
+outside_section_live_edit -> caught = True
+duplicate_section_at_eof -> caught = True
+duplicate_section_midfile -> caught = True
+live_section_text_drift -> caught = True
+template_section_text_drift -> caught = True
+section_removed -> caught = True
+--- diff scope of repair commit in guard module ---
+@@ -941,5 +941,9 @@ def test_instructions_pointer_section_untouched():
+@@ -948,0 +953,20 @@ def test_instructions_pointer_section_untouched():

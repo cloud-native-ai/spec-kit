@@ -1,0 +1,1 @@
+tests/contract/test_non_disposable_contract.py::test_t089_a_full_run_is_byte_identical_on_git_status

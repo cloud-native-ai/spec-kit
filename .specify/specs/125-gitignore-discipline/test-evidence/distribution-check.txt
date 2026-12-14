@@ -1,0 +1,73 @@
+# Distribution check — T023 — 2026-12-14 (UTC)
+# HEAD at capture: 4c4d3c383617e399a78a74fbb28a31aa681317ba (+ staged pkg3 US6 edits in working tree)
+# Sanctioned temp root: ~/tmp/125-gitignore-discipline/pkg3-init/
+# Source of CLI: worktree ./src via PYTHONPATH (specify_cli.get_resource_path() resolves to the worktree root)
+
+## Command: fresh specify init fixture
+$ PYTHONPATH="$PWD/src" /usr/bin/python3 -c "import sys; from specify_cli import main; sys.argv=['specify','init','$HOME/tmp/125-gitignore-discipline/pkg3-init','--ai','qoder','--script','sh','--no-git','--ignore-agent-tools']; sys.exit(main())"
+# exit code: 0
+  Working path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline
+  Target path:  /home/agent/tmp/125-gitignore-discipline/pkg3-init
+Selected AI assistant: qoder
+Selected script type: sh
+   ok Check for local templates: found - using local templates
+   ok Using local templates: constitution.md copied
+   ok Using local templates: features.md copied
+   ok Using local templates: seed/knowledge copied
+   ok Using local templates: seed/session copied
+   ok Using local templates: no flat internal skills to migrate
+   ok Using local templates: skills (external) copied
+   ok Using local templates: skills (internal) copied
+   ok Using local templates: agents copied
+   ok Using local templates: shared copied
+   ok Using local templates: .qoder/skills symlink ready
+   ok Using local templates: rendered 20 agents for qoder; unmapped intents on 20 agent(s)
+   ok Using local templates: no obsolete assets to remove
+   ok Prepare features directory: created /home/agent/tmp/125-gitignore-discipline/pkg3-init/.specify/features
+   ok Set script permissions recursively: 2 updated
+ skip Initialize git repository: --no-git flag
+   ok Configure VS Code: Updated for generic
+Project ready.
+
+## Fresh fixture content checks
+$ grep -n '^### XXV\. Gitignore Discipline (忽略纪律)$' ~/tmp/125-gitignore-discipline/pkg3-init/.specify/templates/constitution-template.md
+505:### XXV. Gitignore Discipline (忽略纪律)
+# rc=0 — templated principle received
+
+$ grep -n '^## Gitignore Discipline (忽略纪律)$' ~/tmp/125-gitignore-discipline/pkg3-init/.specify/templates/instructions-template.md
+108:## Gitignore Discipline (忽略纪律)
+# rc=0 — flow section received
+
+$ ls -l ~/tmp/125-gitignore-discipline/pkg3-init/.specify/shared/guidelines/gitignore-discipline.md
+-rw------- 1 agent agent 13673 Dec 14 23:53 .../pkg3-init/.specify/shared/guidelines/gitignore-discipline.md
+$ head -3 ~/tmp/125-gitignore-discipline/pkg3-init/.specify/shared/guidelines/gitignore-discipline.md
+# Gitignore Discipline (忽略纪律)
+
+**本文档是忽略纪律(Gitignore Discipline)的唯一真源(single source of truth)**，拥有以下事实的唯一
+# owner page received (byte-identical to rewrite_paths(source): True; rewrite_paths is the init projection)
+
+$ cmp templates/gitignore-specify-template ~/tmp/125-gitignore-discipline/pkg3-init/.specify/.gitignore
+# no output; rc=0 — fresh .specify/.gitignore byte-identical to templates/gitignore-specify-template
+
+$ cmp templates/instructions-template.md ~/tmp/125-gitignore-discipline/pkg3-init/.specify/templates/instructions-template.md
+# no output; rc=0
+$ cmp templates/constitution-template.md ~/tmp/125-gitignore-discipline/pkg3-init/.specify/templates/constitution-template.md
+# no output; rc=0
+
+## Repo-level checks
+$ cmp templates/gitignore-specify-template .specify/.gitignore
+# no output; rc=0 — byte-identical
+$ grep -n '^## Gitignore Discipline (忽略纪律)$' .specify/instructions.md
+120:## Gitignore Discipline (忽略纪律)
+# rc=0 — live instructions carries the new flow section
+
+## Verdict
+Fresh specify init fixture received: templated principle (XXV. Gitignore Discipline (忽略纪律)),
+flow section (## Gitignore Discipline (忽略纪律)), owner page
+(.specify/shared/guidelines/gitignore-discipline.md) and .specify/.gitignore (byte-identical to
+templates/gitignore-specify-template); repo-level gitignore identity and live instructions section
+confirmed. PASS.
+
+## Teardown
+Fixture dir under sanctioned temp root kept for inspection during pkg3 and removed before handoff
+(`rm -rf ~/tmp/125-gitignore-discipline/pkg3-init`); no repository path touched.

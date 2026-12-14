@@ -1,0 +1,93 @@
+# US2 refresh — T009 — 2026-12-14
+# HEAD before generator: 46434d912054d73d635652962315f99a16a7c29a
+# task-row command typo note: tasks.md T009 writes 'python3 scripts/bash/generate-instructions.sh'; the script is bash (#!/bin/bash) and is invoked as 'bash scripts/bash/generate-instructions.sh' (corrected interpretation; the python3 invocation cannot execute a bash script)
+# command: bash scripts/bash/generate-instructions.sh
+# --- generator output ---
+[info] Generating tool JSON manifests...
+[info] Backing up existing instructions to .specify/instructions.md-2026-12-14-233448
+[info] Existing instructions kept as the refresh base (not overwritten).
+[info] Injected missing template section(s): Gitignore Discipline (忽略纪律)
+[info] The /speckit.instructions command reconciles each section against current
+[info] project state and the latest template, and can recover content dropped by
+[info] older versions from the .specify/instructions.md-* backup history.
+[info] Instructions size: 42954 B (budget 43008 B, 54 B headroom). Section table, largest first:
+| section                                         | live B | tmpl B | delta | placeholder | project-owned |
+|-------------------------------------------------|--------|--------|-------|-------------|---------------|
+| Documentation Map                               | 4945   | 2705   | +2240 | yes         | no            |
+| Tech Stack & Resources                          | 2141   | 928    | +1213 | yes         | no            |
+| Fast Fail Discipline                            | 1993   | 2641   | -648  | no          | no            |
+| Progress Reporting Discipline                   | 1921   | 1921   | 0     | no          | no            |
+| User-Facing Comprehension                       | 1353   | 1353   | 0     | no          | no            |
+| Run Determination                               | 1351   | 1351   | 0     | no          | no            |
+| Concurrent Development Safety (并发开发安全)          | 1337   | 1337   | 0     | no          | no            |
+| Test Execution Efficiency (测试执行效率)              | 1328   | 1328   | 0     | no          | no            |
+| Two Hats: Framework Source vs Client Runtime    | 1315   | 1315   | 0     | no          | no            |
+| Ask, Record, Repeat                             | 1281   | 1281   | 0     | no          | no            |
+| Decision Items（决策项）                             | 1276   | 1276   | 0     | no          | no            |
+| Proactive Flow Trigger                          | 1129   | 1129   | 0     | no          | no            |
+| SDD Routing Decision (SDD 分流裁决)                 | 1124   | 1124   | 0     | no          | no            |
+| Gitignore Discipline (忽略纪律)                     | 1113   | 1113   | 0     | no          | no            |
+| Task Complexity Rubric                          | 996    | 996    | 0     | no          | no            |
+| Suggested Tooling Scope (High-Level)            | 981    | 981    | 0     | no          | no            |
+| Re-Anchoring (不忘初心 · 温故而知新)                     | 976    | 648    | +328  | no          | no            |
+| One Source Of Truth                             | 967    | 967    | 0     | no          | no            |
+| Fact, Correctness & Logic Checks (Input Sanity) | 955    | 955    | 0     | no          | no            |
+| Temporary Directory Discipline                  | 929    | 929    | 0     | no          | no            |
+| Single-Run Evidence Discipline                  | 901    | 901    | 0     | no          | no            |
+| Token Efficiency Discipline                     | 880    | 880    | 0     | no          | no            |
+| Dogfooding Practice                             | 810    | 810    | 0     | no          | no            |
+| ID Register (编号登记)                              | 807    | 807    | 0     | no          | no            |
+| Surface Interface Classification (表面接口分类)       | 786    | 786    | 0     | no          | no            |
+| Git Workflow                                    | 683    | 683    | 0     | no          | no            |
+| Agent Anti-Patterns (agent 反模式)                 | 678    | 678    | 0     | yes         | no            |
+| Recurring Operational Lessons                   | 646    | 0      | +646  | no          | yes           |
+| Root-Cause Problem Solving                      | 637    | 637    | 0     | no          | no            |
+| Self-Explanatory Structure (不言自明)               | 618    | 618    | 0     | no          | no            |
+| Spec Kit Framework Map                          | 575    | 575    | 0     | no          | no            |
+| Spec Kit Runtime & Symlink Model                | 541    | 541    | 0     | no          | no            |
+| Pinning (钉住)                                    | 522    | 522    | 0     | no          | no            |
+| Grounded Naming                                 | 518    | 518    | 0     | no          | no            |
+| Script Interface Contract                       | 488    | 488    | 0     | no          | no            |
+| Skills & Tools                                  | 461    | 462    | -1    | no          | no            |
+| Closed-Set Claims (封闭清单声明)                      | 456    | 456    | 0     | no          | no            |
+| Project Overview                                | 436    | 236    | +200  | yes         | no            |
+| AI Tool Compatibility                           | 374    | 228    | +146  | no          | no            |
+| Bilingual Expression (双语表述)                     | 372    | 372    | 0     | no          | no            |
+| Knowledge Recording & Promotion                 | 364    | 691    | -327  | no          | no            |
+| Context Management(上下文管理)                       | 363    | 363    | 0     | no          | no            |
+| Super Agent (相对逻辑角色)                            | 333    | 333    | 0     | no          | no            |
+| User-Facing Output                              | 294    | 294    | 0     | no          | no            |
+[info] Ensured project glossary at .specify/glossary.md (non-destructive)
+[info] Updating symlinks for AI tools...
+[success] Instructions generated/updated at .specify/instructions.md
+# generator_rc: 0
+# --- post-run checks ---
+# live bytes: 42954 (budget 43008)
+# git diff --stat -- .specify/instructions.md:
+ .specify/instructions.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+# git diff -- .specify/instructions.md (full additive diff):
+diff --git a/.specify/instructions.md b/.specify/instructions.md
+index 0ea06662c..584fb87f4 100644
+--- a/.specify/instructions.md
++++ b/.specify/instructions.md
+@@ -117,6 +117,15 @@ Agent-created scratch MUST use a sanctioned temp root already matched by `.gitig
+ 
+ **`.specify/.gitignore` is framework-owned and tracks the framework's evolution**: it carries the runtime-ignore set (`.tmp/`, `state/`, generated stores), and whenever the framework adds a new runtime directory the corresponding rule MUST land in the same change — in the source template `templates/gitignore-specify-template` and in this project's installed copy together, so client projects receive it on the next init refresh. A runtime directory that exists but is unignored is a defect, not a preference.
+ 
++## Gitignore Discipline (忽略纪律)
++
++Owner: `.specify/shared/guidelines/gitignore-discipline.md`. Four stages:
++1. **Create/generate-time classification**: classify new paths as intended deliverables or scratch; uncovered scratch MUST NOT be created — land an ignore rule or switch roots (`.specify/shared/guidelines/directory-governance.md`, `.specify/shared/guidelines/temp-directory-discipline.md`).
++2. **Pre-write ignore check**: query ignore state before first write via `git check-ignore` (`scripts/python/gitignore-gate.py check-ignore`).
++3. **Pre-staging/pre-commit gate**: classify candidates before staging via `scripts/python/gitignore-gate.py classify`; wire through `.specify/shared/workflow/artifact-commit-step.md`.
++4. **Cleanup and exceptions**: clean scratch at work-item end or state retention reason and location; reversible cleanup is automatic, destructive or governance-kept actions follow `.specify/shared/guidelines/confirmation-gates.md`; exceptions are closed.
++Commands `/speckit.plan`, `/speckit.tasks`, `/speckit.implement`, `/speckit.analyze`, `/speckit.review` apply this flow.
++
+ ## Script Interface Contract
+ 
+ Every functional, non-read-only script answers `-h` / `--help` and `--version` without acting and rejects an undeclared option; pytest modules, pure libraries and read-only scripts are outside the required set (read-only: recommended, optional). The rule binds framework, downstream and third-party functional scripts alike; its full definition is owned by `.specify/shared/definitions/script-interface-definitions.md` and MUST be referenced, not restated.
+# existing sections preserved: ## Recurring Operational Lessons count=1
+# new section present: 120:## Gitignore Discipline (忽略纪律)
+# section position: Temporary Directory Discipline line 114 < Gitignore Discipline line 120 < Script Interface Contract line 129
+# diff lines added/removed: 9	0	.specify/instructions.md

@@ -1,0 +1,4 @@
+# Review new failures vs frozen baseline (comm -13) — 125-gitignore-discipline — 2026-12-14
+# targeted-set-v1 stage_base=1ad36eefc; baseline .specify/specs/125-gitignore-discipline/baseline-failed.txt (281 names)
+# command: LC_ALL=C comm -13 <(LC_ALL=C sort baseline-failed.txt) <(LC_ALL=C sort review-targeted.names.txt)
+tests/contract/test_channel_engineering.py::test_instructions_pointer_section_untouched

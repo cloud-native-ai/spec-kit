@@ -1,0 +1,4 @@
+tests/contract/test_carrier_and_settlement.py::test_additive_fields_ignored_by_engine
+tests/contract/test_carrier_and_settlement.py::test_completion_path_identical_on_both_channels
+tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+tests/contract/test_script_interface_contract.py::test_c26_generator_skill_carries_the_mandate_entry

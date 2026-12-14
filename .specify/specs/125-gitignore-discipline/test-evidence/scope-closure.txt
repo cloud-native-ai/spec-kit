@@ -1,0 +1,212 @@
+# Scope closure audit — T026 — 2026-12-14 (UTC)
+# HEAD at capture: 0ff36846b (+ untracked evidence files)
+# BASELINE: aaccec31d (feature base commit)
+# Commands: git diff --name-only aaccec31d..HEAD (125 paths) U git status --porcelain untracked (5)
+# change_set_total=130
+
+## Classification counts
+EAS-declared (33 named members): 33
+EAS-standard-spec-stage (later-stage workflow artifacts): 9
+evidence-sink-class (C-23 path-family): 62
+evidence-sink-class (driver slot: baseline-failed.txt): 1
+framework-stage-accounting (declared accounting roots): 23
+framework-stage-accounting (driver observer instance registration): 2
+VIOLATION: 0
+
+== EAS-declared (33 named members) (33) ==
+  .specify/constitution.md
+  .specify/features.md
+  .specify/features/125-gitignore-discipline.md
+  .specify/instructions.md
+  .specify/scripts/python/gitignore-gate.py
+  .specify/shared/guidelines/gitignore-discipline.md
+  .specify/shared/workflow/artifact-commit-step.md
+  .specify/skills/internal/manage-constitution/SKILL.md
+  .specify/specs/125-gitignore-discipline/contracts/gate-interface.contract.md
+  .specify/specs/125-gitignore-discipline/contracts/governance-landing.contract.md
+  .specify/specs/125-gitignore-discipline/contracts/guard-and-wiring.contract.md
+  .specify/specs/125-gitignore-discipline/contracts/input-and-verbatim.contract.md
+  .specify/specs/125-gitignore-discipline/contracts/owner-page-rules.contract.md
+  .specify/specs/125-gitignore-discipline/data-model.md
+  .specify/specs/125-gitignore-discipline/feature-ref.md
+  .specify/specs/125-gitignore-discipline/plan.md
+  .specify/specs/125-gitignore-discipline/quickstart.md
+  .specify/specs/125-gitignore-discipline/requirements.md
+  .specify/specs/125-gitignore-discipline/research.md
+  .specify/specs/125-gitignore-discipline/verification.md
+  .specify/templates/constitution-template.md
+  .specify/templates/instructions-template.md
+  scripts/python/gitignore-gate.py
+  shared/guidelines/gitignore-discipline.md
+  shared/workflow/artifact-commit-step.md
+  skills/internal/manage-constitution/SKILL.md
+  templates/constitution-template.md
+  templates/instructions-template.md
+  tests/contract/test_constitution_double_landing.py
+  tests/contract/test_fast_fail_discipline.py
+  tests/contract/test_gitignore_discipline.py
+  tests/contract/test_pinning_distribution.py
+  tests/contract/test_script_interface_contract.py
+
+== EAS-standard-spec-stage (later-stage workflow artifacts) (9) ==
+  .specify/specs/125-gitignore-discipline/checklists/requirements-quality-2026-12-14.md
+  .specify/specs/125-gitignore-discipline/checklists/requirements.md
+  .specify/specs/125-gitignore-discipline/checkpoints/01-requirements.md
+  .specify/specs/125-gitignore-discipline/checkpoints/02-clarify.md
+  .specify/specs/125-gitignore-discipline/checkpoints/03-plan.md
+  .specify/specs/125-gitignore-discipline/checkpoints/04-tasks.md
+  .specify/specs/125-gitignore-discipline/checkpoints/05-checklist.md
+  .specify/specs/125-gitignore-discipline/checkpoints/06-analyze.md
+  .specify/specs/125-gitignore-discipline/tasks.md
+
+== evidence-sink-class (C-23 path-family) (62) ==
+  .specify/specs/125-gitignore-discipline/coverage-baseline.txt
+  .specify/specs/125-gitignore-discipline/notes/pre-change-measurements.md
+  .specify/specs/125-gitignore-discipline/notes/quickstart-run.md
+  .specify/specs/125-gitignore-discipline/notes/red-first-evidence.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze.jsonl
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/a1-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/a2-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/a3-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/merged-report.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/r2-a1-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/r2-a2-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/r2-a3-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/r3-a1-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/r3-a2-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/r3-a3-findings.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/repair-r1.md
+  .specify/specs/125-gitignore-discipline/test-evidence/analyze/repair-r2.md
+  .specify/specs/125-gitignore-discipline/test-evidence/checklist-gates.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/checklist-selfcheck.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/checklist-spec-readings.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/checklist.jsonl
+  .specify/specs/125-gitignore-discipline/test-evidence/clarify-facts.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/clarify-gates.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/clarify.jsonl
+  .specify/specs/125-gitignore-discipline/test-evidence/coverage-accounting.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/distribution-check.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/e2-baseline-run.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/flow-class-lookup.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/implement.jsonl
+  .specify/specs/125-gitignore-discipline/test-evidence/loop-state-requirements.json
+  .specify/specs/125-gitignore-discipline/test-evidence/measurements-2026-12-14.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/mirror-parity-final.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/mirror-parity.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/plan-audit.md
+  .specify/specs/125-gitignore-discipline/test-evidence/plan-gates.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/plan.jsonl
+  .specify/specs/125-gitignore-discipline/test-evidence/pre-analyze.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/red-first-2026-12-14.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/repair-r1-gates.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/repair-r2-gates.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/requirements-validator.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/requirements.jsonl
+  .specify/specs/125-gitignore-discipline/test-evidence/research-measurements.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/scope-closure.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/self-hosting-closure.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/smoke-2026-12-14.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/tasks-gates.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/tasks.jsonl
+  .specify/specs/125-gitignore-discipline/test-evidence/us1-guard-run.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/us2-guard-run.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/us2-refresh.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/us3-guard-run.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/us4-osot-check.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/us5-guard-run.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/verbatim-check-implement.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/verbatim-check.txt
+  .specify/specs/125-gitignore-discipline/test-evidence/workspace-analyze.json
+  .specify/specs/125-gitignore-discipline/test-evidence/workspace-checklist.json
+  .specify/specs/125-gitignore-discipline/test-evidence/workspace-clarify.json
+  .specify/specs/125-gitignore-discipline/test-evidence/workspace-plan.json
+  .specify/specs/125-gitignore-discipline/test-evidence/workspace-requirements.json
+  .specify/specs/125-gitignore-discipline/test-evidence/workspace-tasks.json
+
+== evidence-sink-class (driver slot: baseline-failed.txt) (1) ==
+  .specify/specs/125-gitignore-discipline/baseline-failed.txt
+
+== framework-stage-accounting (declared accounting roots) (23) ==
+  .specify/exec-quant/records/20261214T130303073409Z-4204a5e5.json
+  .specify/exec-quant/records/20261214T131003657843Z-0c4e7dca.json
+  .specify/exec-quant/records/20261214T133113235109Z-8d668dc3.json
+  .specify/exec-quant/records/20261214T133912198070Z-df8d5f71.json
+  .specify/exec-quant/records/20261214T134340565980Z-11e22828.json
+  .specify/exec-quant/records/20261214T142128943371Z-dde20ae6.json
+  .specify/feedback/20261214T130306Z-speckit-requirements.md
+  .specify/feedback/20261214T131020Z-speckit-clarify.md
+  .specify/feedback/20261214T133118Z-speckit-plan.md
+  .specify/feedback/20261214T133917Z-skill-create-tasks.md
+  .specify/feedback/20261214T134351Z-skill-create-checklist.md
+  .specify/feedback/20261214T142129Z-speckit-analyze.md
+  .specify/retention/closeout/20261214T130319Z-r20261214T125243Z-125a-125-gitignore-discipline-requirements.md
+  .specify/retention/closeout/20261214T131027Z-r20261214T125243Z-125a-125-gitignore-discipline-clarify.md
+  .specify/retention/closeout/20261214T133122Z-r20261214T125243Z-125a-125-gitignore-discipline-plan.md
+  .specify/retention/closeout/20261214T133922Z-r20261214T125243Z-125a-125-gitignore-discipline-tasks.md
+  .specify/retention/closeout/20261214T134358Z-r20261214T125243Z-125a-125-gitignore-discipline-checklist.md
+  .specify/session/20261214T130300Z-run-determination-speckit-requirements-r20261214t125243z-125.md
+  .specify/session/20261214T131003Z-run-determination-speckit-clarify-r20261214t125243z-125a.md
+  .specify/session/20261214T133031Z-run-determination-speckit-plan-r20261214t125243z-125a.md
+  .specify/session/20261214T133911Z-run-determination-skill-create-tasks-r20261214t125243z-125a.md
+  .specify/session/20261214T134340Z-run-determination-skill-create-checklist-r20261214t125243z-1.md
+  .specify/session/20261214T142128Z-run-determination-speckit-analyze-r20261214t125243z-125a.md
+
+== framework-stage-accounting (driver observer instance registration) (2) ==
+  .qoder/agents/sdd-observer-125-gitignore-discipline.agent.md
+  .specify/agents/instances/sdd-observer-125-gitignore-discipline.agent.md
+
+## Containment judgement (SC-009 literal vs broadened)
+literal_allowed_set (33 named U C-23 sink path-family) = 95
+change_set_minus_literal_allowed_set = 35
+  OUT .qoder/agents/sdd-observer-125-gitignore-discipline.agent.md  [framework-stage-accounting]
+  OUT .specify/agents/instances/sdd-observer-125-gitignore-discipline.agent.md  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261214T130303073409Z-4204a5e5.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261214T131003657843Z-0c4e7dca.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261214T133113235109Z-8d668dc3.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261214T133912198070Z-df8d5f71.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261214T134340565980Z-11e22828.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261214T142128943371Z-dde20ae6.json  [framework-stage-accounting]
+  OUT .specify/feedback/20261214T130306Z-speckit-requirements.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261214T131020Z-speckit-clarify.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261214T133118Z-speckit-plan.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261214T133917Z-skill-create-tasks.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261214T134351Z-skill-create-checklist.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261214T142129Z-speckit-analyze.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261214T130319Z-r20261214T125243Z-125a-125-gitignore-discipline-requirements.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261214T131027Z-r20261214T125243Z-125a-125-gitignore-discipline-clarify.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261214T133122Z-r20261214T125243Z-125a-125-gitignore-discipline-plan.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261214T133922Z-r20261214T125243Z-125a-125-gitignore-discipline-tasks.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261214T134358Z-r20261214T125243Z-125a-125-gitignore-discipline-checklist.md  [framework-stage-accounting]
+  OUT .specify/session/20261214T130300Z-run-determination-speckit-requirements-r20261214t125243z-125.md  [framework-stage-accounting]
+  OUT .specify/session/20261214T131003Z-run-determination-speckit-clarify-r20261214t125243z-125a.md  [framework-stage-accounting]
+  OUT .specify/session/20261214T133031Z-run-determination-speckit-plan-r20261214t125243z-125a.md  [framework-stage-accounting]
+  OUT .specify/session/20261214T133911Z-run-determination-skill-create-tasks-r20261214t125243z-125a.md  [framework-stage-accounting]
+  OUT .specify/session/20261214T134340Z-run-determination-skill-create-checklist-r20261214t125243z-1.md  [framework-stage-accounting]
+  OUT .specify/session/20261214T142128Z-run-determination-speckit-analyze-r20261214t125243z-125a.md  [framework-stage-accounting]
+  OUT .specify/specs/125-gitignore-discipline/baseline-failed.txt  [evidence-sink-class]
+  OUT .specify/specs/125-gitignore-discipline/checklists/requirements-quality-2026-12-14.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/checklists/requirements.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/checkpoints/01-requirements.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/checkpoints/02-clarify.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/checkpoints/03-plan.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/checkpoints/04-tasks.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/checkpoints/05-checklist.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/checkpoints/06-analyze.md  [EAS-standard-spec-stage]
+  OUT .specify/specs/125-gitignore-discipline/tasks.md  [EAS-standard-spec-stage]
+
+## Forbidden-surface and mechanism checks
+unchanged_vs_base: shared/guidelines/confirmation-gates.md -> True
+unchanged_vs_base: scripts/python/scan-temp-usage.py -> True
+unchanged_vs_base: scripts/python/scan-confirmation-gates.py -> True
+existing_other_spec_dirs_touched=0 []
+new_daemon_service_linter_registry_second_classification_data_file=0 (created files are markdown docs, 2 python scripts within EAS, spec/evidence records, driver accounting records; no service/daemon definition, no registry, no second classification data file)
+existing_dirty_file_converged=0 (entry E2 porcelain reading was 1 line; no pre-existing dirty path appears in the change set; all changed paths are feature/stage products classified above)
+
+## Structural invariants (inside allowed set)
+python_syntax: 7 changed .py files parsed, errors=[]
+unresolved_placeholders_added_or_present=[]
+heading_order_invariant templates/instructions-template.md: base=42 cur=43 added=['## Gitignore Discipline (忽略纪律)'] removed=[] base_subsequence=True
+heading_order_invariant .specify/instructions.md: base=43 cur=44 added=['## Gitignore Discipline (忽略纪律)'] removed=[] base_subsequence=True
+heading_order_invariant templates/constitution-template.md: base=24 cur=25 added=['### XXV. Gitignore Discipline (忽略纪律)'] removed=[] base_subsequence=True
+heading_order_invariant .specify/constitution.md: base=25 cur=26 added=['### XXVI. Gitignore Discipline (忽略纪律)'] removed=[] base_subsequence=True
+pointer_resolution: all 9 key pointers exist=True

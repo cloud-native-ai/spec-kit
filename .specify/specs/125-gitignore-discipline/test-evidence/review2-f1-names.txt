@@ -1,0 +1,6 @@
+tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+tests/contract/test_channel_engineering.py::test_grounded_naming
+tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+tests/contract/test_channel_engineering.py::test_no_new_directory
+tests/contract/test_channel_engineering.py::test_one_file_per_entry
+tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit

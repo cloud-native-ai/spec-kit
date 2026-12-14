@@ -1,0 +1,197 @@
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_channel_engineering.py tests/contract/test_gitignore_discipline.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [41 items]
+
+............................F.F....FF.F.F                                [100%]
+=================================== FAILURES ===================================
+___________________________ test_one_file_per_entry ____________________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29842/popen-gw2/test_one_file_per_entry0')
+
+    def test_one_file_per_entry(tmp_path):
+        """C-057: per-entry probe records, no shared mutable store, index on read."""
+        skill = _read(RUN_AGENT)
+        recipes_rel = "skills/external/sdd-loop-driver/references/dispatch-recipes.md"
+        recipes = _read(REPO_ROOT / recipes_rel)
+        for text, source in ((skill, RUN_AGENT_REL), (recipes, recipes_rel)):
+            assert "<label>.channel-probe.json" in text, (
+                f"{source} no longer documents the per-entry probe record name"
+            )
+            assert "逐件文件" in text or "per-entry" in text, (
+                f"{source} no longer states that the probe record is one file per entry"
+            )
+    
+        # No shared probe aggregate entered the change set, and the existing dispatch
+        # log root gained no committed shared index.
+        change = _change_set()
+>       assert not any(rel.startswith(".specify/agents/") for rel in change), (
+            "a probe/store file was committed under the existing dispatch log root"
+        )
+E       AssertionError: a probe/store file was committed under the existing dispatch log root
+E       assert not True
+E        +  where True = any(<generator object test_one_file_per_entry.<locals>.<genexpr> at 0x7fae4b8d10e0>)
+
+tests/contract/test_channel_engineering.py:555: AssertionError
+_________________ test_delivery_form_within_prompt_script_doc __________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_delivery_form_within_prompt_script_doc():
+        """C-056: runtime deliverables are prompts, scripts/recipes or documents."""
+        change = _change_set()
+        assert PROBE_REL in change, (
+            "artifact missing: the new functional script scripts/python/channel-probe.py "
+            "did not enter the change set"
+        )
+        assert Path(PROBE_REL).suffix == ".py"
+>       assert _delivery_form_offenders(change) == [], (
+            "a delivery artifact falls outside prompt/script-recipe/document: "
+            f"{_delivery_form_offenders(change)}"
+        )
+E       AssertionError: a delivery artifact falls outside prompt/script-recipe/document: ['.gitignore', '.specify/shared/declarations/facts/coordinator-dispatch-verdict.yaml', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd', '.specify/skills/document-utils/scripts/office/schemas/mce/mc.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-2010.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-2012.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-2018.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-cex-2018.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-cid-2016.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-symex-2015.xsd', '.specify/specs/123-commission-fidelity/baseline-failed.txt', '.specify/specs/123-commission-fidelity/coverage-baseline.txt', '.specify/specs/123-commission-fidelity/final-failed-amendment.txt', '.specify/specs/123-commission-fidelity/final-failed-merged.txt', '.specify/specs/123-commission-fidelity/final-failed-r2.txt', '.specify/specs/123-commission-fidelity/final-failed.txt', '.specify/specs/124-docs-pattern-discipline/baseline-failed.txt', '.specify/specs/124-docs-pattern-discipline/coverage-baseline.txt', '.specify/specs/124-docs-pattern-discipline/final-failed-merged.txt', '.specify/specs/124-docs-pattern-discipline/final-failed.txt', '.specify/specs/125-gitignore-discipline/baseline-failed.txt', '.specify/specs/125-gitignore-discipline/coverage-baseline.txt', '.specify/trigger/index.json', 'feedback/feedback-cws-lib-bash-20261208T211944.zip', 'feedback/feedback-cws-lib-go-20261208T211943.zip', 'feedback/feedback-cws-lib-python-20261203T211621.zip', 'feedback/feedback-cws-lib-python-20261208T211942.zip', 'feedback/feedback-xuanji-api-20261125T073023Z.zip', 'feedback/feedback-xuanji-api-20261125T123658Z.zip', 'feedback/feedback-xuanji-api-20261208T211939.zip', 'feedback/feedback-xuanji-extension-20261208T211940.zip', 'feedback/feedback-xuanji-function-20261209T211812.zip', 'feedback/feedback-xuanji-images-20261130T212456.zip', 'feedback/feedback-xuanji-jobs-20261209T211811.zip', 'shared/declarations/facts/coordinator-dispatch-verdict.yaml', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd', 'skills/external/document-utils/scripts/office/schemas/mce/mc.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2010.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2012.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2018.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-cex-2018.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-cid-2016.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-symex-2015.xsd']
+E       assert ['.gitignore'...vas.xsd', ...] == []
+E         
+E         Left contains 105 more items, first extra item: '.gitignore'
+E         Use -v to get more diff
+
+tests/contract/test_channel_engineering.py:500: AssertionError
+____________________________ test_no_new_directory _____________________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_new_directory():
+        """C-059: no new runtime directory and no new top-level directory."""
+        change = _change_set()
+        existing = _baseline_directories()
+>       assert _directory_violations(change, existing) == [], (
+            f"the change set creates a forbidden directory: {_directory_violations(change, existing)}"
+        )
+E       AssertionError: the change set creates a forbidden directory: ['new runtime directory: .specify/exec-quant/aggregated/cws-lib-go-35985887', 'new runtime directory: .specify/exec-quant/aggregated/cws-lib-go-35985887/records', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/ecma', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/mce', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/microsoft', 'new runtime directory: .specify/specs/123-commission-fidelity', 'new runtime directory: .specify/specs/123-commission-fidelity/checklists', 'new runtime directory: .specify/specs/123-commission-fidelity/checkpoints', 'new runtime directory: .specify/specs/123-commission-fidelity/contracts', 'new runtime directory: .specify/specs/123-commission-fidelity/notes', 'new runtime directory: .specify/specs/123-commission-fidelity/test-evidence', 'new runtime directory: .specify/specs/123-commission-fidelity/test-evidence/analyze', 'new runtime directory: .specify/specs/124-docs-pattern-discipline', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/checklists', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/checkpoints', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/contracts', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/notes', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/test-evidence', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/test-evidence/analyze', 'new runtime directory: .specify/specs/125-gitignore-discipline', 'new runtime directory: .specify/specs/125-gitignore-discipline/checklists', 'new runtime directory: .specify/specs/125-gitignore-discipline/checkpoints', 'new runtime directory: .specify/specs/125-gitignore-discipline/contracts', 'new runtime directory: .specify/specs/125-gitignore-discipline/notes', 'new runtime directory: .specify/specs/125-gitignore-discipline/test-evidence', 'new runtime directory: .specify/specs/125-gitignore-discipline/test-evidence/analyze']
+E       assert ['new runtime...edition', ...] == []
+E         
+E         Left contains 29 more items, first extra item: 'new runtime directory: .specify/exec-quant/aggregated/cws-lib-go-35985887'
+E         Use -v to get more diff
+
+tests/contract/test_channel_engineering.py:669: AssertionError
+_____________________________ test_grounded_naming _____________________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_grounded_naming():
+        """C-060: official spellings only; the owner page stays the naming source."""
+        members = _fr021_members()  # the audit's member set read at its owner stays readable
+        assert members
+        owner = _read(OWNER_PAGE)
+        channel = _h2_section(owner, "## Communication Channel (通信通道)")
+        assert channel.strip(), (
+            "artifact missing: the owner page channel section (the naming owner) is absent"
+        )
+        identifier_rows = [
+            cells[0].strip("`")
+            for table in _tables(channel)
+            for cells in table[1:]
+            if len(cells) >= 2 and cells[0].startswith("`") and cells[1].startswith("`")
+            and "∧" in cells[1]
+        ]
+        identifiers = sorted(set(identifier_rows))
+        assert identifiers, "the owner page protocol identifier table produced no identifiers"
+    
+        banned_hits = []
+        for rel in sorted(_change_set()):
+>           text = (REPO_ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:719: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/feedback/feedback-cws-lib-bash-20261208T211944.zip')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'ignore'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/feedback/feedback-cws-lib-bash-20261208T211944.zip'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+__________________________ test_no_adaptation_promise __________________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_adaptation_promise():
+        """C-067: no commitment to adapt the protocol channel for every host CLI."""
+        research = _read(REPO_ROOT / SPEC_DIR_REL / "research.md")
+        offenders = []
+        for rel in sorted(_change_set()):
+            if _record_exempt(rel):
+                continue
+>           text = (REPO_ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:1310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/feedback/feedback-cws-lib-bash-20261208T211944.zip')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'ignore'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/feedback/feedback-cws-lib-bash-20261208T211944.zip'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+________________________ test_zero_new_machinery_audit _________________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_zero_new_machinery_audit():
+        """C-055: every FR-021 member counts zero introduced files; the seed turns red."""
+        members = _fr021_members()
+        counts = _mechanism_counts(_audited_change_set(), members)
+        for member in members:
+>           assert counts[member] == [], (
+                f"the change set introduces FR-021 member {member!r}: {counts[member]}"
+            )
+E           AssertionError: the change set introduces FR-021 member '第二 ownership 模型': ['.specify/features.md', '.specify/shared/guidelines/gitignore-discipline.md', '.specify/specs/123-commission-fidelity/data-model.md', '.specify/specs/123-commission-fidelity/requirements.md', '.specify/specs/124-docs-pattern-discipline/requirements.md', '.specify/specs/125-gitignore-discipline/requirements.md', 'shared/guidelines/gitignore-discipline.md']
+E           assert ['.specify/fe...ents.md', ...] == []
+E             
+E             Left contains 7 more items, first extra item: '.specify/features.md'
+E             Use -v to get more diff
+
+tests/contract/test_channel_engineering.py:460: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_channel_engineering.py::test_one_file_per_entry - ...
+FAILED tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+FAILED tests/contract/test_channel_engineering.py::test_no_new_directory - As...
+FAILED tests/contract/test_channel_engineering.py::test_grounded_naming - Fil...
+FAILED tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+FAILED tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit
+======================== 6 failed, 35 passed in 46.21s =========================
+# failed-name list written: .specify/specs/125-gitignore-discipline/test-evidence/review2-f1-names.txt (6 entries) passes=1
+RC=1

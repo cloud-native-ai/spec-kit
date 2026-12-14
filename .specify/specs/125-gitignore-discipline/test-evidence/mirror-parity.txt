@@ -1,0 +1,56 @@
+# Mirror parity — T022 — 2026-12-14
+# HEAD at capture: 4c4d3c383617e399a78a74fbb28a31aa681317ba (pkg3 working tree edits applied before commit)
+# Baseline (pre-edit, T001 notes/pre-change-measurements.md): sync-mirrors.py --check rc 0;
+#   templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 139 / shared 139 files
+#   byte-identical; six projection checks ok.
+# Pre-write observation (pkg1/pkg2 source edits not yet mirrored):
+#   MISS  .specify/scripts/python/gitignore-gate.py
+#   MISS  .specify/shared/guidelines/gitignore-discipline.md
+#   DIFF  .specify/shared/workflow/artifact-commit-step.md
+#   (templates pair already byte-identical from pkg1; skills/internal pending T018 edit)
+
+## Command: python3 scripts/python/sync-mirrors.py --write
+Regenerated command copies for 4 tools.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+DIFF .specify/skills/internal/manage-constitution/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+MISS  .specify/scripts/python/gitignore-gate.py
+sync  scripts/ -> .specify/scripts/ (1 files)
+MISS  .specify/shared/guidelines/gitignore-discipline.md
+DIFF .specify/shared/workflow/artifact-commit-step.md
+sync  shared/ -> .specify/shared/ (2 files)
+# write_rc=0
+
+## Command: python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+# check_rc=0 — zero NEW drift vs T001 pre-edit baseline (current - baseline = ∅)
+
+## Command: cmp <source> <mirror> (per touched pair)
+cmp_rc=0 templates/constitution-template.md <-> .specify/templates/constitution-template.md
+cmp_rc=0 templates/instructions-template.md <-> .specify/templates/instructions-template.md
+cmp_rc=0 shared/guidelines/gitignore-discipline.md <-> .specify/shared/guidelines/gitignore-discipline.md
+cmp_rc=0 shared/workflow/artifact-commit-step.md <-> .specify/shared/workflow/artifact-commit-step.md
+cmp_rc=0 scripts/python/gitignore-gate.py <-> .specify/scripts/python/gitignore-gate.py
+cmp_rc=0 skills/internal/manage-constitution/SKILL.md <-> .specify/skills/internal/manage-constitution/SKILL.md
+
+## Touched pair line counts
+553 templates/constitution-template.md
+333 templates/instructions-template.md
+154 shared/guidelines/gitignore-discipline.md
+164 shared/workflow/artifact-commit-step.md
+514 scripts/python/gitignore-gate.py
+412 skills/internal/manage-constitution/SKILL.md

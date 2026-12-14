@@ -1,0 +1,18 @@
+# US5 guard run — T016 — 2026-12-14
+# HEAD: 2a29384e0be9456ce19d3465e7d1ca1c081cd5d5
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_gitignore_discipline.py::test_c21_exception_atomic_write_temp_cleaned_and_residue tests/contract/test_gitignore_discipline.py::test_c21_exception_library_os_temp_and_out_of_repo_rejected_as_input tests/contract/test_gitignore_discipline.py::test_c21_exception_dated_record_intended_and_ignored_without_auth tests/contract/test_gitignore_discipline.py::test_c21_exception_force_add_authorization_valid_forms tests/contract/test_gitignore_discipline.py::test_c21_exception_authorization_invalid_forms_rejected tests/contract/test_gitignore_discipline.py::test_c12_authorization_file_malformed_or_unreadable_exit_2 tests/contract/test_gitignore_discipline.py::test_c21_fr016_tracked_ignored_finding_only_not_removed tests/contract/test_gitignore_discipline.py::test_c21_fr017_non_git_explicit_degradation
+# --- output ---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_gitignore_discipline.py::test_c21_exception_atomic_write_temp_cleaned_and_residue tests/contract/test_gitignore_discipline.py::test_c21_exception_library_os_temp_and_out_of_repo_rejected_as_input tests/contract/test_gitignore_discipline.py::test_c21_exception_dated_record_intended_and_ignored_without_auth tests/contract/test_gitignore_discipline.py::test_c21_exception_force_add_authorization_valid_forms tests/contract/test_gitignore_discipline.py::test_c21_exception_authorization_invalid_forms_rejected tests/contract/test_gitignore_discipline.py::test_c12_authorization_file_malformed_or_unreadable_exit_2 tests/contract/test_gitignore_discipline.py::test_c21_fr016_tracked_ignored_finding_only_not_removed tests/contract/test_gitignore_discipline.py::test_c21_fr017_non_git_explicit_degradation
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [8 items]
+
+........                                                                 [100%]
+============================== 8 passed in 6.62s ===============================
+# exit_code: 0

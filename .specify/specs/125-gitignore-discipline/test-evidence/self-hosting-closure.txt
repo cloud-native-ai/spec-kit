@@ -1,0 +1,77 @@
+# Self-hosting closure — T027 — 2026-12-14 (UTC)
+
+# HEAD: 0ff36846b (+ working-tree edits: mirror-parity-final.txt, quickstart-run.md, scope-closure.txt, verification.md § Scope readings)
+# Baseline: .specify/specs/125-gitignore-discipline/baseline-failed.txt (281 names, frozen at implement E2 start)
+
+## Command: targeted guard + related suite via unique entrance
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_gitignore_discipline.py \
+    tests/contract/test_constitution_double_landing.py \
+    tests/contract/test_fast_fail_discipline.py \
+    tests/contract/test_pinning_distribution.py \
+    tests/contract/test_script_interface_contract.py \
+    tests/contract/test_temp_directory_discipline.py \
+    tests/contract/test_directory_governance.py \
+    tests/contract/test_root_gitignore_anchoring.py \
+    tests/contract/test_specify_gitignore_template.py \
+    tests/integration/test_specify_gitignore_install.py \
+    --names-out /tmp/pkg3-t027-names.txt
+# exit_code: 1
+# ============ 9 failed, 300 passed, 1 skipped, 384 warnings in 13.67s ============
+# failed-name list written: /tmp/pkg3-t027-names.txt (9 entries) passes=1
+
+## Current failed names (9, all in frozen baseline)
+tests/contract/test_fast_fail_discipline.py::test_a16_instance_points_one_pointer_each
+tests/contract/test_fast_fail_discipline.py::test_a17_instance_points_sentinel
+tests/contract/test_fast_fail_discipline.py::test_g9_total_equals_frozen_baseline
+tests/contract/test_fast_fail_discipline.py::test_i10_channel_two_factory_presets_byte_equal
+tests/contract/test_fast_fail_discipline.py::test_x22_cross_discipline_change_recorded
+tests/contract/test_pinning_distribution.py::test_container_audit_empty_delta
+tests/contract/test_pinning_distribution.py::test_framework_map_rows
+tests/contract/test_pinning_distribution.py::test_inverse_samples[framework-map-rows]
+tests/contract/test_pinning_distribution.py::test_prompt_adherence_containment
+
+## Name-level comparison vs frozen baseline
+$ LC_ALL=C comm -13 <(LC_ALL=C sort .specify/specs/125-gitignore-discipline/baseline-failed.txt) \
+                      <(LC_ALL=C sort /tmp/pkg3-t027-names.txt)
+# (empty output; comm_lines=0) — zero NEW failures vs frozen baseline
+# (test_c26_generator_skill_carries_the_mandate_entry was in the 281-name baseline and is now GREEN)
+
+## New guard module (included above; separate run for the reading)
+# 26 passed in 6.63s; rc 0 (T023/T025 runs; guard module 26 passed, 0 failed)
+
+## Live vs source/mirror agreement
+$ grep -n '^### XXVI\. Gitignore Discipline (忽略纪律)$' .specify/constitution.md
+679:### XXVI. Gitignore Discipline (忽略纪律)   # rc 0
+$ grep -n '^### XXV\. Gitignore Discipline (忽略纪律)$' templates/constitution-template.md
+505:### XXV. Gitignore Discipline (忽略纪律)   # rc 0
+$ grep -n '^## Gitignore Discipline (忽略纪律)$' .specify/instructions.md
+120:## Gitignore Discipline (忽略纪律)   # rc 0
+$ grep -n '^## Gitignore Discipline (忽略纪律)$' templates/instructions-template.md
+108:## Gitignore Discipline (忽略纪律)   # rc 0
+$ cmp templates/constitution-template.md .specify/templates/constitution-template.md   # rc 0
+$ cmp templates/instructions-template.md .specify/templates/instructions-template.md   # rc 0
+# live instructions section body == template section body: True (1101 chars)
+# live constitution carries owner pointer `.specify/shared/guidelines/gitignore-discipline.md` (line 699)
+
+## Scanner readings vs baseline
+$ python3 scripts/python/scan-temp-usage.py --summary
+temp-directory violations: 0
+scanned files: 586
+allowlisted: 50
+# exit code: 0 — absolute zero violations, zero new violations
+
+$ python3 scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+# exit code: 0 — zero new violations
+# Baseline comparison: implement-entry E2 baseline run captured `blocking confirmation gates: 30`
+# (test-evidence/e2-baseline-run.txt:1761,3807,4941; the pre-existing test_g9_total failure message
+# reads "from 27 to 30 ... blocking confirmation gates: 30") — current total 30, delta 0.
+
+## Scope note
+# No full-suite run in pkg3: the implement-entry E2 full-suite slot is the frozen baseline
+# (test-evidence/e2-baseline-run.txt); closure full-suite remains with the driver after review.

@@ -1,0 +1,15 @@
+# Checklist self-check — 125-gitignore-discipline — 2026-12-14
+# Captured at: 2026-12-14T13:43:32Z (UTC); target: .specify/specs/125-gitignore-discipline/checklists/requirements-quality-2026-12-14.md
+# Counting basis: item lines only ($- [ ] CHKNNN - ...); header/Notes mentions excluded
+
+items: 40
+first..last: CHK001…CHK040
+duplicate item ids: 0
+contiguous: pass
+traceability anchors: 40/40
+dimension tags: 40/40
+prohibited 'Verify/Test/Confirm/Check' starts: 0
+FR directly referenced: 23/23 distinct — FR-001 FR-002 FR-003 FR-004 FR-005 FR-006 FR-007 FR-008 FR-009 FR-010 FR-011 FR-012 FR-013 FR-014 FR-015 FR-016 FR-017 FR-018 FR-019 FR-020 FR-021 FR-022 FR-023
+SC directly referenced: 10/10 distinct — SC-001 SC-002 SC-003 SC-004 SC-005 SC-006 SC-007 SC-008 SC-009 SC-010
+contract clauses referenced: 24 distinct — C-01 C-02 C-03 C-04 C-05 C-06 C-07 C-08 C-09 C-10 C-11 C-12 C-13 C-14 C-15 C-16 C-17 C-18 C-19 C-20 C-21 C-22 C-23 C-24
+category sections: 12 (11 categories + Notes)

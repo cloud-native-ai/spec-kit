@@ -30,6 +30,8 @@ At wrap-up — the same lifecycle point as the `## Feedback` and `## Documentati
 steps, and **before** them so the commit contains the artifact rather than the
 reflection about it:
 
+> **Pre-staging gate**: before staging, run `scripts/python/gitignore-gate.py classify` on the candidate paths; full rules: `shared/guidelines/gitignore-discipline.md`.
+
 1. **Commit the artifact this command produced**, and only that. Stage by explicit
    path; never `git add -A`, which silently carries unrelated working-tree state
    (and any destruction in it) into an otherwise-clean commit.
