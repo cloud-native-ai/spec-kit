@@ -267,7 +267,7 @@
 - **A-08 强制添加授权形态**：显式 `git add -f` 例外须带原因与授权记录；授权权威 = 用户裁定或运行记录中明确记录的有权裁定（agent MUST NOT 自我授权）；记录字段形态由 clarify/plan 精化（FR-008、FR-015）。
 - **A-09 测试与证据**：守卫与场景测试证据在后续阶段采集；requirements 阶段为文档型阶段，E3 记录 `status=not-run-docs-only`（六字段）。
 - **A-10 特性绑定**：固定身份 125 按派发简报 §0 建立；Feature 125 注册为 `Draft`；clarify MUST 按 reuse-first 门复扫并裁定保留或改绑。
-- **A-11 注册时机**：`.specify/features.md` 的 125 行、`**Total Features**`（119 → 120）与 `.specify/features/125-gitignore-discipline.md` 在本阶段同趟建立（F 合要求与 124 先例）。
+- **A-11 注册时机**：`.specify/features.md` 的 125 行、`**Total Features**`（119 → 120）与 `.specify/features/125-gitignore-discipline.md` 在本阶段同趟建立（符合要求与 124 先例）。
 - **A-12 本线范围**：只改框架源 + 本仓 live 副本 + 本特性产物；既有 spec、历史特性行与既有 owner 页正文不重写（指针加法与守卫钉值除外）。
 - **A-13 非 git 降级**：非 git 工作树（如 `specify init --no-git` 或导出副本）下忽略查询不可用；按 FR-017 显式降级并记录（仅受制裁根/声明规则，不伪造通过）。
 - **A-14 非流程驱动引用**：`git-utils` 保存命令等既有宽暂存文本不在本线改写范围；仅流程驱动提交受门控约束（FR-018）。
