@@ -1,0 +1,36 @@
+# Checklist-stage gate readings — 125-gitignore-discipline — 2026-12-14
+# Captured at: 2026-12-14T13:43:19Z (UTC); all commands run from the worktree root with python3
+
+## 1. validate-requirements (read-only deterministic checker)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/125-gitignore-discipline/requirements.md
+file: .specify/specs/125-gitignore-discipline/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 368 lines, 33 definition rows, 2 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## 2. pre-analyze-check stage domain (tool-coverage reading; not an artifact failure)
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/125-gitignore-discipline --stage checklist --repo .
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+exit=2 — the stage domain is {requirements,plan,tasks}; no checklist operator exists (same reading as the 124 precedent). Recorded as tool coverage, not a gate failure.
+
+## 3. flow-class lookup (once per stage; execution class → gate set unchanged)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:125-gitignore-discipline
+unit_id: spec:125-gitignore-discipline
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0

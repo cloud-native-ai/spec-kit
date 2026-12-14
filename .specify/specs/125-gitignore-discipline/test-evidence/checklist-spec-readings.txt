@@ -1,0 +1,45 @@
+# Checklist-stage structural readings — 125-gitignore-discipline — 2026-12-14
+# Captured at: 2026-12-14T13:43:32Z (UTC); program-derived counts, commands shown with outputs
+
+## requirements.md
+FR:   23   (# grep -cE '^- \*\*FR-[0-9]{3}\*\*')
+SC:   10   (Path final: 3 / supporting: 7)
+US:   6
+Edge: 14   (bullets in Edge Cases section)
+A:    14
+RS:   10
+EP:   6
+Q rows (Clarifications): 11
+Shared strings: 2   (STR-001, STR-002)
+lines: 368 scanned by validate-requirements.py (33 definition rows, 2 shared strings)
+
+## contracts/
+Files: 5
+Clause bodies (primary): 24   (C-01…C-24)
+  gate-interface.contract.md: 6 clause bodies
+  governance-landing.contract.md: 6 clause bodies
+  guard-and-wiring.contract.md: 5 clause bodies
+  input-and-verbatim.contract.md: 1 clause bodies
+  owner-page-rules.contract.md: 6 clause bodies
+
+## plan.md
+Tensions: 3
+Plan assumptions (PA): 10
+Expected Artifact Set members: 33   (table data rows)
+Fact Impact Sweep fact headings: 12   (affected 4 test files / 6 fact entries — static plan reading)
+Execution premises rows: 6   (all verified in plan)
+
+## tasks.md
+Task rows: 30
+Phases: 9
+DoD rows: 6   Gates: 5   Green-claim tags: 25 (24 distinct clause ids claimed + 1 format mention)   Distinct clause ids claimed: 24
+
+## Feature registry
+features.md 125 row status: Planned
+Feature detail: **Status**: Planned
+Checklist stage is pre-implement: per feature-integration.md § Status State Machine the checklist command initiates no transition before implement; registry carriers left unchanged (same as 124 precedent)
+
+## Gate readings
+validate-requirements: status ok (0 error / 0 warning; 368 lines / 33 definition rows / 2 shared strings) — full output in test-evidence/checklist-gates.txt
+pre-analyze-check: no checklist stage operator (usage error exit 2) — recorded as tool coverage in test-evidence/checklist-gates.txt
+flow-class-check: flow_class=execution, flow_type=-, source=declaration, marker=null — test-evidence/checklist-gates.txt
