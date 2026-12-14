@@ -1,0 +1,10 @@
+# Verbatim check — 2026-12-14 (requirements stage, line 125-gitignore-discipline)
+# Method: python3 compare of brief §1 commission text vs requirements.md **Input** payload
+INPUT verbatim: PASS (182 chars each — brief §1 quote reproduced verbatim in **Input**)
+@.gitignore literal preserved: PASS
+
+# Commands (reproducible):
+# 1) locate brief line beginning 需要在constitution ... and requirements.md line beginning **Input**: User description: "
+# 2) strip the **Input** prefix/suffix quotes and compare character-by-character
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/125-gitignore-discipline/brief-requirements.md
+requirements_path: .specify/specs/125-gitignore-discipline/requirements.md
