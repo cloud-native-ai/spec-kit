@@ -1,0 +1,949 @@
+# Red-first run — 125-gitignore-discipline — T005 (US3 red-first evidence)
+# captured_at: 2026-12-14T15:33:17Z
+# HEAD: e722c5e77d044a6534ba155262ec24556620a9e8
+# tree subject state: scripts/python/gitignore-gate.py absent; shared/guidelines/gitignore-discipline.md absent; constitution principles absent; instructions section absent
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_gitignore_discipline.py
+# --- begin output ---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_gitignore_discipline.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [26 items]
+
+FFFFFFFFFFFFFFFFFFFFFFFFFF                                               [100%]
+=================================== FAILURES ===================================
+_______________ test_structure_owner_page_mirror_byte_identical ________________
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_owner_page_mirror_byte_identical():
+>       assert OWNER.is_file(), (
+            "artifact missing: owner page shared/guidelines/gitignore-discipline.md "
+            "has not landed yet"
+        )
+E       AssertionError: artifact missing: owner page shared/guidelines/gitignore-discipline.md has not landed yet
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/shared/guidelines/gitignore-discipline.md').is_file
+
+tests/contract/test_gitignore_discipline.py:1094: AssertionError
+__________________ test_structure_owner_definition_point_osot __________________
+[gw25] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_owner_definition_point_osot():
+>       assert OWNER.is_file(), (
+            "artifact missing: owner page shared/guidelines/gitignore-discipline.md "
+            "has not landed yet"
+        )
+E       AssertionError: artifact missing: owner page shared/guidelines/gitignore-discipline.md has not landed yet
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/shared/guidelines/gitignore-discipline.md').is_file
+
+tests/contract/test_gitignore_discipline.py:1108: AssertionError
+_________________ test_structure_artifact_commit_pointer_line __________________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_artifact_commit_pointer_line():
+        assert ARTIFACT_COMMIT.is_file(), (
+            "artifact missing: shared/workflow/artifact-commit-step.md"
+        )
+        text = ARTIFACT_COMMIT.read_text(encoding="utf-8")
+        headings = re.findall(r"(?m)^## .+$", text)
+        assert headings == [
+            "## The step",
+            "## Boundaries",
+            "## The `## Close-out` step",
+            "## Why a shared owner rather than five copies",
+        ], "artifact-commit-step heading sequence changed: {!r}".format(headings)
+        body = _section_body(text, "## The step")
+        lines = body.splitlines()
+        pointer_hits = [
+            index
+            for index, line in enumerate(lines)
+            if "guidelines/gitignore-discipline.md" in line
+            and "gitignore-gate.py" in line
+            and "classify" in line
+        ]
+>       assert len(pointer_hits) == 1, (
+            "artifact missing: expected exactly one pointer line (owner page + "
+            "`gitignore-gate.py classify`) before numbered step 1; got {!r}".format(pointer_hits)
+        )
+E       AssertionError: artifact missing: expected exactly one pointer line (owner page + `gitignore-gate.py classify`) before numbered step 1; got []
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_gitignore_discipline.py:1068: AssertionError
+________________ test_structure_instructions_section_both_sides ________________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_instructions_section_both_sides():
+        template_text = INSTRUCTIONS_TEMPLATE.read_text(encoding="utf-8")
+        live_text = INSTRUCTIONS_LIVE.read_text(encoding="utf-8")
+        blocking_re = _blocking_re()
+        for label, text in (("template", template_text), ("live", live_text)):
+            headings = [line for line in text.splitlines() if line.startswith("## ")]
+>           assert SECTION_HEADING in headings, (
+                "artifact missing: {!r} section has not landed in {} instructions".format(
+                    SECTION_HEADING, label
+                )
+            )
+E           AssertionError: artifact missing: '## Gitignore Discipline (忽略纪律)' section has not landed in template instructions
+E           assert '## Gitignore Discipline (忽略纪律)' in ['## Project Overview', '## Documentation Map', '## Proactive Flow Trigger', '## Fact, Correctness & Logic Checks (Input Sanity)', '## SDD Routing Decision (SDD 分流裁决)', '## One Source Of Truth', ...]
+
+tests/contract/test_gitignore_discipline.py:987: AssertionError
+_______________ test_structure_constitution_principle_both_sides _______________
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_constitution_principle_both_sides():
+        template_text = CONSTITUTION_TEMPLATE.read_text(encoding="utf-8")
+        live_text = CONSTITUTION_LIVE.read_text(encoding="utf-8")
+>       template_block = _principle_block(template_text, TITLE)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:931: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# [PROJECT_NAME] Constitution\n<!--\nThis is a PRESET template containing a set of generic project principles\nand wo...t Amended**: [LAST_AMENDED_DATE]\n<!-- Example: Version: 1.0.0 | Ratified: 2025-01-01 | Last Amended: 2025-01-01 -->\n'
+title = 'Gitignore Discipline (忽略纪律)'
+
+    def _principle_block(text: str, title: str) -> str:
+        pattern = re.compile(
+            r"(?m)^### [IVXLC0-9]+\. " + re.escape(title) + r"\s*$.*?(?=^### |^## |\Z)",
+            re.S,
+        )
+        match = pattern.search(text)
+>       assert match is not None, (
+            "artifact missing: principle block '### <numeral>. {}' has not landed yet; "
+            "expected it on the live constitution and the template".format(title)
+        )
+E       AssertionError: artifact missing: principle block '### <numeral>. Gitignore Discipline (忽略纪律)' has not landed yet; expected it on the live constitution and the template
+E       assert None is not None
+
+tests/contract/test_gitignore_discipline.py:320: AssertionError
+___________________ test_c08_help_version_and_unknown_option ___________________
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c08_help_version_and_unknown_option():
+>       _require_gate()
+
+tests/contract/test_gitignore_discipline.py:830: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+_________________ test_c21_fr017_non_git_explicit_degradation __________________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw15/test_c21_fr017_non_git_explici0')
+
+    def test_c21_fr017_non_git_explicit_degradation(tmp_path: Path):
+        plain = tmp_path / "plain"
+        plain.mkdir()
+>       result = _check_ignore(plain, ["scratch.txt", "other.txt"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:776: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:249: in _check_ignore
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+____________________ test_c09_check_ignore_input_validation ____________________
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw19/test_c09_check_ignore_input_va0')
+
+    def test_c09_check_ignore_input_validation(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        cases = [
+            (("check-ignore", "--repo", str(repo)), b""),
+            (("check-ignore", "--repo", str(repo), "--stdin"), b""),
+            (("check-ignore", "--repo", str(repo), "--stdin", "src/a.py"), b"src/a.py\x00"),
+            (("check-ignore", "--repo", str(repo), "/abs/path.txt"), b""),
+            (("check-ignore", "--repo", str(repo), "../outside.txt"), b""),
+            (("check-ignore", "--repo", str(repo), "--stdin"), b"\x00"),
+        ]
+        for args, data in cases:
+>           result = _run_gate(*args, input_bytes=data)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:876: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+________________________ test_c08_repo_defaults_to_cwd _________________________
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw18/test_c08_repo_defaults_to_cwd0')
+
+    def test_c08_repo_defaults_to_cwd(tmp_path: Path):
+        repo = _init_repo(tmp_path, gitignore="ignored/\n")
+        _write(repo, "ignored/probe.txt", "x\n")
+>       result = _run_gate("check-ignore", "ignored/probe.txt", cwd=repo)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:858: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+______________ test_c20_e_pre_write_check_ignored_and_not_ignored ______________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw5/test_c20_e_pre_write_check_ign0')
+
+    def test_c20_e_pre_write_check_ignored_and_not_ignored(tmp_path: Path):
+        repo = _init_repo(tmp_path, gitignore=".specify/.tmp/\nignored/\n*.log\n")
+        _write(repo, ".specify/.tmp/125/probe.txt", "scratch\n")
+        _write(repo, "src/unignored.txt", "new\n")
+>       ok = _check_ignore(repo, [".specify/.tmp/125/probe.txt"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:503: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:249: in _check_ignore
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+_______________ test_c20_d_intended_sources_union_and_bad_shape ________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw4/test_c20_d_intended_sources_un0')
+
+    def test_c20_d_intended_sources_union_and_bad_shape(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "docs/a.md", "a\n")
+        _write(repo, "docs/b.md", "b\n")
+        _git(repo, "add", "docs/a.md", "docs/b.md")
+        intended_file = tmp_path / "intended.json"
+        intended_file.write_text(json.dumps(["docs/b.md"]), encoding="utf-8")
+>       result = _classify(
+            repo,
+            ["docs/a.md", "docs/b.md"],
+            intended=["docs/a.md"],
+            intended_file=intended_file,
+        )
+
+tests/contract/test_gitignore_discipline.py:477: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+______________________ test_c10_classify_input_validation ______________________
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw20/test_c10_classify_input_valida0')
+
+    def test_c10_classify_input_validation(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "docs/ok.md", "ok\n")
+        _git(repo, "add", "docs/ok.md")
+        cases = [
+            (("classify", "--repo", str(repo)), b""),
+            (("classify", "--repo", str(repo), "--stdin"), b""),
+            (("classify", "--repo", str(repo), "--stdin", "docs/ok.md"), b"docs/ok.md\x00"),
+            (("classify", "--repo", str(repo), "ignored/"), b""),
+            (
+                (
+                    "classify",
+                    "--repo",
+                    str(repo),
+                    "--intended",
+                    "/abs/intended.md",
+                    "docs/ok.md",
+                ),
+                b"",
+            ),
+            (
+                (
+                    "classify",
+                    "--repo",
+                    str(repo),
+                    "--intended",
+                    "../intended.md",
+                    "docs/ok.md",
+                ),
+                b"",
+            ),
+        ]
+        for args, data in cases:
+>           result = _run_gate(*args, input_bytes=data)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:917: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+______ test_c21_exception_dated_record_intended_and_ignored_without_auth _______
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw9/test_c21_exception_dated_recor0')
+
+    def test_c21_exception_dated_record_intended_and_ignored_without_auth(tmp_path: Path):
+        repo = _init_repo(tmp_path, gitignore="*.log\n")
+        dated = ".specify/specs/125/test-evidence/record-2026-12-14.md"
+        _write(repo, dated, "dated evidence\n")
+        _git(repo, "add", dated)
+>       result = _classify(repo, [dated], intended=[dated])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:615: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+_____ test_c21_exception_library_os_temp_and_out_of_repo_rejected_as_input _____
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw8/test_c21_exception_library_os_0')
+
+    def test_c21_exception_library_os_temp_and_out_of_repo_rejected_as_input(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            outside = Path(temp_dir) / "scratch.txt"
+            outside.write_text("x\n", encoding="utf-8")
+            for bad in (
+                str(outside),
+                "../outside.txt",
+                "~/tmp/125-gitignore-discipline/probe/scratch.txt",
+            ):
+>               result = _classify(repo, [bad])
+                         ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:591: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+__________ test_c12_authorization_file_malformed_or_unreadable_exit_2 __________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw12/test_c12_authorization_file_ma0')
+
+    def test_c12_authorization_file_malformed_or_unreadable_exit_2(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "docs/ok.md", "ok\n")
+        _git(repo, "add", "docs/ok.md")
+        missing = tmp_path / "does-not-exist.jsonl"
+>       result = _classify(
+            repo, ["docs/ok.md"], intended=["docs/ok.md"], authorization_file=missing
+        )
+
+tests/contract/test_gitignore_discipline.py:715: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+________________ test_c20_d_intended_unignored_new_file_allowed ________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw3/test_c20_d_intended_unignored_0')
+
+    def test_c20_d_intended_unignored_new_file_allowed(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "docs/new_guide.md", "# guide\n")
+        _git(repo, "add", "docs/new_guide.md")
+>       result = _classify(
+            repo, ["docs/new_guide.md"], intended=["docs/new_guide.md"]
+        )
+
+tests/contract/test_gitignore_discipline.py:461: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+____________ test_c21_exception_force_add_authorization_valid_forms ____________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw10/test_c21_exception_force_add_a0')
+
+    def test_c21_exception_force_add_authorization_valid_forms(tmp_path: Path):
+        repo = _init_repo(tmp_path, gitignore="ignored/\n*.secret\n")
+        user_path = "ignored/authorized-by-user.txt"
+        _write(repo, user_path, "x\n")
+        _git(repo, "add", "-f", user_path)
+        auth_user = _write_jsonl(
+            tmp_path / "auth-user.jsonl",
+            [_record(user_path, authority="user: approved in fixture brief item 4")],
+        )
+>       result = _classify(repo, [user_path], authorization_file=auth_user)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:639: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+________ test_c11_findings_outside_candidates_sorted_and_exit_unchanged ________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw14/test_c11_findings_outside_cand0')
+
+    def test_c11_findings_outside_candidates_sorted_and_exit_unchanged(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "stray/b_unclaimed.txt", "b\n")
+        _write(repo, "stray/a_unclaimed.txt", "a\n")
+        _write(repo, "docs/intended.md", "ok\n")
+        _git(repo, "add", "docs/intended.md")
+>       result = _classify(repo, ["docs/intended.md"], intended=["docs/intended.md"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:763: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+___________ test_c21_exception_authorization_invalid_forms_rejected ____________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw11/test_c21_exception_authorizati0')
+
+    def test_c21_exception_authorization_invalid_forms_rejected(tmp_path: Path):
+        repo = _init_repo(tmp_path, gitignore="ignored/\n")
+        path = "ignored/entry.txt"
+        _write(repo, path, "entry\n")
+        _git(repo, "add", "-f", path)
+        _write(repo, "notes/rulings.md", "# Rulings\n\n- OTHER-RULING: unrelated\n")
+        missing_field = _record(path)
+        del missing_field["recorded_at"]
+        extra_field = _record(path)
+        extra_field["extra"] = "not-allowed"
+        cases = [
+            ("missing-field", [missing_field]),
+            ("extra-field", [extra_field]),
+            ("self-authorization-agent", [_record(path, authority="agent: self-approved")]),
+            ("self-authorization-self", [_record(path, authority="self")]),
+            ("self-authorization-model", [_record(path, authority="model: declared")]),
+            ("bad-timestamp", [_record(path, recorded_at="2026-12-14 12:00:00")]),
+            ("duplicate-path", [_record(path), _record(path, reason="second")]),
+            (
+                "missing-record-file",
+                [_record(path, authority="record:notes/missing.md#RULING-125")],
+            ),
+            (
+                "missing-record-ruling",
+                [_record(path, authority="record:notes/rulings.md#NO-SUCH-RULING")],
+            ),
+            ("empty-user-quote", [_record(path, authority="user:")]),
+            ("empty-reason", [_record(path, reason="")]),
+        ]
+        for name, records in cases:
+            auth = _write_jsonl(tmp_path / ("auth-{}.jsonl".format(name)), records)
+>           result = _classify(repo, [path], authorization_file=auth)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:700: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+____________ test_c21_determinism_no_tree_mutation_and_nul_nonascii ____________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw16/test_c21_determinism_no_tree_m0')
+
+    def test_c21_determinism_no_tree_mutation_and_nul_nonascii(tmp_path: Path):
+        repo = _init_repo(tmp_path, gitignore="scratch dir/\n*.log\n")
+        candidate = "docs/报告 final.md"
+        ignored_path = "scratch dir/临时 文件.log"
+        _write(repo, candidate, "hello\n")
+        _git(repo, "add", candidate)
+        _write(repo, ignored_path, "scratch\n")
+        before = _tree_state(repo)
+        intended_file = tmp_path / "intended.json"
+        intended_file.write_text(
+            json.dumps([candidate], ensure_ascii=False), encoding="utf-8"
+        )
+>       result1 = _classify(
+            repo, [candidate], intended_file=intended_file, use_stdin=True
+        )
+
+tests/contract/test_gitignore_discipline.py:804: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+_______________ test_c20_a_unignored_undeclared_staged_rejected ________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw0/test_c20_a_unignored_undeclare0')
+
+    def test_c20_a_unignored_undeclared_staged_rejected(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "src/new_feature.py", "print('new')\n")
+        _git(repo, "add", "src/new_feature.py")
+        staged = _staged_names(repo)
+        assert staged == ["src/new_feature.py"], staged
+>       result = _classify(repo, staged)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:423: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+____________________ test_c20_worktree_dotgit_file_fixture _____________________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw6/test_c20_worktree_dotgit_file_0')
+
+    def test_c20_worktree_dotgit_file_fixture(tmp_path: Path):
+        main = tmp_path / "main"
+        main.mkdir()
+        _git(main, "init", "-q")
+        _git(main, "config", "user.name", "Test Author")
+        _git(main, "config", "user.email", "test@example.invalid")
+        _write(main, ".gitignore", "ignored/\n*.log\n")
+        _write(main, "README.md", "seed\n")
+        _git(main, "add", ".gitignore", "README.md")
+        _git(main, "commit", "-q", "-m", "seed")
+        linked = tmp_path / "linked"
+        _git(main, "worktree", "add", "-q", str(linked), "-b", "wt-fixture")
+        assert (linked / ".git").is_file(), "worktree fixture must carry .git as a file"
+        _write(linked, "docs/wt-intended.md", "ok\n")
+        _git(linked, "add", "docs/wt-intended.md")
+>       result = _classify(
+            linked, ["docs/wt-intended.md"], intended=["docs/wt-intended.md"]
+        )
+
+tests/contract/test_gitignore_discipline.py:538: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+______________ test_c20_c_ignored_untracked_scratch_not_candidate ______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw2/test_c20_c_ignored_untracked_s0')
+
+    def test_c20_c_ignored_untracked_scratch_not_candidate(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "app.py", "print('app')\n")
+        _git(repo, "add", "app.py")
+        _write(repo, "ignored/scratch.tmp", "scratch\n")
+        staged = _staged_names(repo)
+        assert staged == ["app.py"], staged
+>       result = _classify(repo, staged, intended=["app.py"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:450: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+___________ test_c21_fr016_tracked_ignored_finding_only_not_removed ____________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw13/test_c21_fr016_tracked_ignored0')
+
+    def test_c21_fr016_tracked_ignored_finding_only_not_removed(tmp_path: Path):
+        repo = _init_repo(tmp_path, gitignore="ignored/\n*.log\n")
+        _write(repo, "config/legacy.cfg", "tracked earlier\n")
+        _git(repo, "add", "config/legacy.cfg")
+        _git(repo, "commit", "-q", "-m", "track legacy.cfg")
+        _write(repo, ".gitignore", "ignored/\n*.log\n*.cfg\n")
+        _git(repo, "commit", "-q", "-am", "ignore *.cfg")
+        _write(repo, "docs/note.md", "note\n")
+        _git(repo, "add", "docs/note.md")
+        before = _tree_state(repo)
+>       result = _classify(repo, ["docs/note.md"], intended=["docs/note.md"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:737: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+___________ test_c20_b_ignored_staged_without_authorization_rejected ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw1/test_c20_b_ignored_staged_with0')
+
+    def test_c20_b_ignored_staged_without_authorization_rejected(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        _write(repo, "ignored/secret.txt", "secret\n")
+        _git(repo, "add", "-f", "ignored/secret.txt")
+        staged = _staged_names(repo)
+        assert "ignored/secret.txt" in staged
+>       result = _classify(repo, ["ignored/secret.txt"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:437: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+___________ test_c21_exception_atomic_write_temp_cleaned_and_residue ___________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29769/popen-gw7/test_c21_exception_atomic_writ0')
+
+    def test_c21_exception_atomic_write_temp_cleaned_and_residue(tmp_path: Path):
+        repo = _init_repo(tmp_path)
+        temp_file = _write(repo, ".report.md.tmp", "partial\n")
+        target = repo / "report.md"
+        os.replace(str(temp_file), str(target))
+        _git(repo, "add", "report.md")
+>       result = _classify(repo, ["report.md"], intended=["report.md"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_gitignore_discipline.py:568: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_gitignore_discipline.py:238: in _classify
+    return _run_gate(*args, input_bytes=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_gitignore_discipline.py:163: in _run_gate
+    gate = _require_gate()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_gate() -> Path:
+>       assert GATE.is_file(), (
+            "artifact missing: scripts/python/gitignore-gate.py has not landed yet "
+            "(T011/T012); this behavior test cannot run before the gate carrier exists"
+        )
+E       AssertionError: artifact missing: scripts/python/gitignore-gate.py has not landed yet (T011/T012); this behavior test cannot run before the gate carrier exists
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/125-gitignore-discipline/scripts/python/gitignore-gate.py').is_file
+
+tests/contract/test_gitignore_discipline.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_gitignore_discipline.py::test_structure_owner_page_mirror_byte_identical
+FAILED tests/contract/test_gitignore_discipline.py::test_structure_owner_definition_point_osot
+FAILED tests/contract/test_gitignore_discipline.py::test_structure_artifact_commit_pointer_line
+FAILED tests/contract/test_gitignore_discipline.py::test_structure_instructions_section_both_sides
+FAILED tests/contract/test_gitignore_discipline.py::test_structure_constitution_principle_both_sides
+FAILED tests/contract/test_gitignore_discipline.py::test_c08_help_version_and_unknown_option
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_fr017_non_git_explicit_degradation
+FAILED tests/contract/test_gitignore_discipline.py::test_c09_check_ignore_input_validation
+FAILED tests/contract/test_gitignore_discipline.py::test_c08_repo_defaults_to_cwd
+FAILED tests/contract/test_gitignore_discipline.py::test_c20_e_pre_write_check_ignored_and_not_ignored
+FAILED tests/contract/test_gitignore_discipline.py::test_c20_d_intended_sources_union_and_bad_shape
+FAILED tests/contract/test_gitignore_discipline.py::test_c10_classify_input_validation
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_exception_dated_record_intended_and_ignored_without_auth
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_exception_library_os_temp_and_out_of_repo_rejected_as_input
+FAILED tests/contract/test_gitignore_discipline.py::test_c12_authorization_file_malformed_or_unreadable_exit_2
+FAILED tests/contract/test_gitignore_discipline.py::test_c20_d_intended_unignored_new_file_allowed
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_exception_force_add_authorization_valid_forms
+FAILED tests/contract/test_gitignore_discipline.py::test_c11_findings_outside_candidates_sorted_and_exit_unchanged
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_exception_authorization_invalid_forms_rejected
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_determinism_no_tree_mutation_and_nul_nonascii
+FAILED tests/contract/test_gitignore_discipline.py::test_c20_a_unignored_undeclared_staged_rejected
+FAILED tests/contract/test_gitignore_discipline.py::test_c20_worktree_dotgit_file_fixture
+FAILED tests/contract/test_gitignore_discipline.py::test_c20_c_ignored_untracked_scratch_not_candidate
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_fr016_tracked_ignored_finding_only_not_removed
+FAILED tests/contract/test_gitignore_discipline.py::test_c20_b_ignored_staged_without_authorization_rejected
+FAILED tests/contract/test_gitignore_discipline.py::test_c21_exception_atomic_write_temp_cleaned_and_residue
+============================== 26 failed in 6.27s ==============================
+# --- end output ---
+# exit_code: 1
