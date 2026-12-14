@@ -43,6 +43,21 @@ def _probe_head_commit(start_dir):
     return commit, None
 
 
+def _repo_tracks_module(module_dir: Path) -> bool:
+    """True only when the probed work tree actually tracks content under
+    `module_dir` — the module is then a source checkout. A wheel installed
+    under site-packages can sit inside an unrelated repository (Homebrew
+    ships /opt/homebrew/.git), whose HEAD must never pass as the framework
+    commit (043 FR-004: never guess git from the install dir)."""
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(module_dir), "ls-files", "--error-unmatch", "."],
+            capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0
+
+
 def _read_embedded_source_commit(module_dir: Path):
     """Read the build-embedded source commit under `module_dir`. The file is
     a build artifact with untrusted content: any read/parse/shape failure is
@@ -70,6 +85,10 @@ def resolve_source_commit(module_dir: Path):
     {"commit": str | None, "origin": "git" | "embedded" | "unavailable",
      "reason": str | None} and never fabricates an id."""
     commit, reason = _probe_head_commit(module_dir)
+    if commit and not _repo_tracks_module(module_dir):
+        commit = None
+        reason = ("git probe found an enclosing repository that does not "
+                  "track the module dir (not a framework checkout)")
     if commit:
         return {"commit": commit, "origin": "git", "reason": None}
     embedded = _read_embedded_source_commit(module_dir)

@@ -108,6 +108,31 @@ def test_resolve_prefers_git_inside_a_checkout(git_repo, monkeypatch):
     assert out["reason"] is None
 
 
+def test_resolve_ignores_unrelated_enclosing_repo(git_repo, monkeypatch):
+    """An installed dist can sit inside an unrelated repository (Homebrew
+    ships /opt/homebrew/.git). Its HEAD must not pass as the framework
+    commit: the embedded value wins (043 FR-004: never guess git from the
+    install dir)."""
+    installed = git_repo / "lib" / "site-packages" / "specify_cli"
+    installed.mkdir(parents=True)
+    _with_embedded(installed, {"commit": FAKE_COMMIT})
+    monkeypatch.setattr(sc, "MODULE_DIR", installed)
+    out = sc.resolve_source_commit()
+    assert out["origin"] == "embedded"
+    assert out["commit"] == FAKE_COMMIT
+    assert out["reason"] is None
+
+
+def test_resolve_unavailable_when_enclosing_repo_untracked(git_repo, monkeypatch):
+    installed = git_repo / "lib" / "site-packages" / "specify_cli"
+    installed.mkdir(parents=True)
+    monkeypatch.setattr(sc, "MODULE_DIR", installed)
+    out = sc.resolve_source_commit()
+    assert out["origin"] == "unavailable"
+    assert out["commit"] is None
+    assert "enclosing repository" in out["reason"]
+
+
 def test_resolve_uses_embedded_when_git_absent(tmp_path, monkeypatch):
     d = _with_embedded(_plain_dir(tmp_path), {"commit": FAKE_COMMIT})
     monkeypatch.setattr(sc, "MODULE_DIR", d)

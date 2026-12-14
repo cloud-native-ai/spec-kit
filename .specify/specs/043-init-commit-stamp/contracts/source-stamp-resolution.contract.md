@@ -22,7 +22,7 @@ resolve_source_commit() -> {"commit": str | None,
                             "reason": str | None}
 ```
 
-1. **checkout 形态**:`_probe_head_commit(MODULE_DIR)` 成功 → `{"commit": <40hex>, "origin": "git", "reason": None}`(开发 checkout 下 git 恒新,覆盖可能陈旧的嵌入值)。
+1. **checkout 形态**:`_probe_head_commit(MODULE_DIR)` 成功**且该仓确实跟踪 `MODULE_DIR` 下内容** → `{"commit": <40hex>, "origin": "git", "reason": None}`(开发 checkout 下 git 恒新,覆盖可能陈旧的嵌入值)。探测成功但 `MODULE_DIR` 未被该仓跟踪——已安装分发行落在无关仓内(如 Homebrew 安装目录自带 `/opt/homebrew/.git`)——MUST NOT 采信该 HEAD,按 FR-004「不在安装目录臆测 git」落 2。
 2. **分发形态**(探测结构性失败):读 `MODULE_DIR / "_source_commit.json"`——存在且 `commit` 为合法值 → `{"commit": <值>, "origin": "embedded", "reason": None}`;嵌入文件缺失/JSON 畸形/字段非法 → 视为无嵌入(原因记入 reason),落到 3。
 3. **不可得**:→ `{"commit": None, "origin": "unavailable", "reason": <探测原因 + 嵌入状态合并的短原因>}`。
 
@@ -36,4 +36,4 @@ resolve_source_commit() -> {"commit": str | None,
 
 ## 验证
 
-- `tests/contract/test_source_stamp.py` 解析组——临时真 git 仓夹具(`git init` + commit)monkeypatch `MODULE_DIR` 指入:命中 → `origin=git` 且 commit 与 `git rev-parse HEAD` 一致;指入含嵌入文件的普通目录 → `origin=embedded`;两者皆无 → `origin=unavailable` + reason 非空;畸形嵌入 JSON → unavailable 而非异常;40-hex 断言逐字符。
+- `tests/contract/test_source_stamp.py` 解析组——临时真 git 仓夹具(`git init` + commit)monkeypatch `MODULE_DIR` 指入:命中 → `origin=git` 且 commit 与 `git rev-parse HEAD` 一致;指入无关仓内未被跟踪的目录 → 不采信外层仓 HEAD(含嵌入文件 → `origin=embedded`,无嵌入 → `origin=unavailable`);指入含嵌入文件的普通目录 → `origin=embedded`;两者皆无 → `origin=unavailable` + reason 非空;畸形嵌入 JSON → unavailable 而非异常;40-hex 断言逐字符。
