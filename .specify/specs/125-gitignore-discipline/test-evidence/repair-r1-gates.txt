@@ -1,0 +1,51 @@
+# Repair-r1 gates — 125-gitignore-discipline
+# Date: 2026-12-14 · run r20261214T125243Z-125a · stage repair-r1 · base b8e7bcaea
+# All commands repo-root relative (worktree root). All gates run AFTER the repair edits.
+
+## Gate 1 — validate-requirements.py
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/125-gitignore-discipline/requirements.md
+file: .specify/specs/125-gitignore-discipline/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 368 lines, 33 definition rows, 2 shared strings
+0 error(s), 0 warning(s)
+# exit code: 0
+
+## Gate 2 — validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/125-gitignore-discipline/tasks.md
+PASS: .specify/specs/125-gitignore-discipline/tasks.md — 0 error(s), 0 warning(s)
+# exit code: 0
+
+## Gate 3 — decomposition-check.py --mode tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/125-gitignore-discipline/requirements.md --tasks .specify/specs/125-gitignore-discipline/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 23, "task_count": 30, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-14T13:58:17Z"}
+# exit code: 0 — decision=proceed (fr=23 <= 120; task rows=30 <= 160)
+
+## Gate 4a — pre-analyze-check.py --stage requirements
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/125-gitignore-discipline --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=101 waived=0
+# summary JSON: {"stage": "requirements", "decision": "pass", "summary": {"errors": 0, "advisories": 101, "waived": 0, "fr": 23, "sc": 10, "tasks": 30, "clauses": 24, "files": 14}, "checked_at": "2026-12-14T13:58:13Z"}
+# exit code: 0 — advisory composition: all missing-path (pre-implementation class; e.g. owner page, guard module, gate script, brief, checklists paths)
+
+## Gate 4b — pre-analyze-check.py --stage plan
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/125-gitignore-discipline --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=101 waived=0
+# summary JSON: {"stage": "plan", "decision": "pass", "summary": {"errors": 0, "advisories": 101, "waived": 0, "fr": 23, "sc": 10, "tasks": 30, "clauses": 24, "files": 14}, "checked_at": "2026-12-14T13:58:13Z"}
+# exit code: 0 — advisory composition: all missing-path (same class)
+
+## Gate 4c — pre-analyze-check.py --stage tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/125-gitignore-discipline --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=101 waived=0
+# summary JSON: {"stage": "tasks", "decision": "pass", "summary": {"errors": 0, "advisories": 101, "waived": 0, "fr": 23, "sc": 10, "tasks": 30, "clauses": 24, "files": 14}, "checked_at": "2026-12-14T13:58:13Z"}
+# exit code: 0 — advisory composition: all missing-path (same class)
+
+## Supplementary readings (read-only)
+$ python3 scripts/python/clause_extract.py .specify/specs/125-gitignore-discipline/contracts/*.md
+# exit=0 — 5 contract files; 24 clauses C-01…C-24 intact (parse forms md-bold-closed)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/125-gitignore-discipline
+# status ok; claimed clauses 24; FR universe 23 / claimed 23 / uncovered 0; uncovered beyond baseline 0; baseline delta pass (785); pre-existing [clause-unparsable] warning (111) unchanged
