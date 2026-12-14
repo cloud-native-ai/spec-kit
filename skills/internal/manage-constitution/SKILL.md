@@ -300,6 +300,16 @@ Before processing the template, scan the project to understand its actual contex
     `.specify/shared/definitions/commission-fidelity-definitions.md` and MUST be referenced,
     not restated, inside the constitution. This principle adds a way of writing and checking,
     not machinery: it MUST NOT justify a linter, a scorer, a registry or a new workflow step.
+  - **Gitignore Discipline (忽略纪律)** — the project `.gitignore` and its patterns are the
+    authoritative carrier of the project's will about what may not enter version control; the
+    framework and agents MUST respect them with git's own matching semantics and MUST NOT
+    create, leave, stage or commit files not covered by `.gitignore` and not intended
+    deliverables outside the closed exception set, enforced at two checkpoints (pre-write
+    ignore check and pre-staging/pre-commit gate). The full rule body (closed exception set,
+    authorization record, gate interface and adjacent-owner boundaries) lives at
+    `.specify/shared/guidelines/gitignore-discipline.md` and MUST be referenced, not restated,
+    inside the constitution. This principle adds a way of working, not machinery: it MUST NOT
+    justify a new scanner, service, registry or tracking system.
 - Ensure the Governance section lists amendment procedure, versioning policy, and compliance
   review expectations.
 

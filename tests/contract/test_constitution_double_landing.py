@@ -60,6 +60,7 @@ DOUBLE_LANDING_WATCHLIST = (
     "Re-Anchoring (不忘初心 · 温故而知新)",  # 090: 8 -> 9
     "AI-Generated Code Review Policy",  # 2026-11-12: 9 -> 10
     "Surface Interface Classification (表面接口分类)",  # Feature 113: 10 -> 11
+    "Gitignore Discipline (忽略纪律)",  # Feature 125: 11 -> 12
 )
 
 # C-8: numeral-agnostic matchers. `[IVXLC0-9]+` accepts roman or arabic; nothing pins a value.
@@ -74,7 +75,8 @@ LIVE_TITLE_RE = TEMPLATE_TITLE_RE
 # C-9: the pre-existing command-side entry that shares a substring with STR-006.
 CODE_SSOT_NAME = "Code as the Single Source of Truth"
 
-TEMPLATE_COUNT = 24     # stale-pin update (2026-12-10, Feature 123): 23 -> 24 (Principle XXV Commission Fidelity)
+TEMPLATE_COUNT = 25     # stale-pin update (2026-12-14, Feature 125): 24 -> 25 (Principle XXV Gitignore Discipline)
+                        # stale-pin update (2026-12-10, Feature 123): 23 -> 24 (Principle XXV Commission Fidelity)
                         # (XXIII Surface Interface Classification)
                         # previously (2026-11-12): 21 -> 22
                         # (XXII AI-Generated Code Review Policy)
@@ -83,7 +85,8 @@ TEMPLATE_COUNT = 24     # stale-pin update (2026-12-10, Feature 123): 23 -> 24 (
                         # previously 17 -> 18 (XVIII Self-Explanatory Structure (不言自明),
                         # 082 T016, 2026-11-05); 16 -> 17 (XVII Grounded Naming, 2026-10-27);
                         # 15 -> 16 (XVI Directory Governance, 067 T025)
-LIVE_COUNT = 25         # stale-pin update (2026-12-10, Feature 123): 24 -> 25 (Principle XXV Commission Fidelity)
+LIVE_COUNT = 26         # stale-pin update (2026-12-14, Feature 125): 25 -> 26 (Principle XXVI Gitignore Discipline)
+                        # stale-pin update (2026-12-10, Feature 123): 24 -> 25 (Principle XXV Commission Fidelity)
                         # (XXIV Surface Interface Classification)
                         # previously (2026-11-12): 22 -> 23
                         # (XXIII AI-Generated Code Review Policy)
@@ -91,7 +94,8 @@ LIVE_COUNT = 25         # stale-pin update (2026-12-10, Feature 123): 24 -> 25 (
                         # (XX Efficient Test Execution; the live roster's numeral is its own)
                         # previously 18 -> 19 (XIX Self-Explanatory Structure, 082 T016)
                         # 17 -> 18 (XVIII Grounded Naming, 2026-10-27)
-COMMAND_COUNT = 17      # stale-pin update (2026-12-10, Feature 123): 16 -> 17 (Principle XXV Commission Fidelity)
+COMMAND_COUNT = 18      # stale-pin update (2026-12-14, Feature 125): 17 -> 18 (Gitignore Discipline entry)
+                        # stale-pin update (2026-12-10, Feature 123): 16 -> 17 (Principle XXV Commission Fidelity)
                         # (Surface Interface Classification entry)
                         # previously (2026-11-12): 14 -> 15
                         # (AI-Generated Code Review Policy entry)
