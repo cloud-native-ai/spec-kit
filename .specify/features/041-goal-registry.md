@@ -7,6 +7,9 @@
 **Created**: 2026-08-05  
 **Last Updated**: 2026-11-22 (implementation audit: current Anchor successor and two implementation residuals recorded)
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 041（Goal Registry）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 041（Goal Registry）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Today **goal is not an object, it is a field**. It exists only as a team attribute, and the same goal is written in several places at once: every team's `team.md` carries the same objective twice (frontmatter `goal:` and the `## Goal` body — measured: all 4 existing teams do this, so 4 goals are stored as 8 copies), while 12+ files in the team domain (presets, agent templates, `create-team/references/goal.md`, `references/optimization-goals.md`, `improve-team/references/goal-editing.md`) each discuss how to write and change a goal.

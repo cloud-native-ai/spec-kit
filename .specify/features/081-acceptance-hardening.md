@@ -7,6 +7,9 @@
 **Created**: 2026-11-01
 **Last Updated**: 2026-11-04
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 081（更严格的验收与产物审查（Stricter Acceptance & Artifact Review））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 081（更严格的验收与产物审查（Stricter Acceptance & Artifact Review））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `/speckit.implement` 当前的 `Planned → Implemented` 判据是「`tasks.md` 零 `[ ]` + 每条 SC 有一行状态」。这条判据没有阈值：一行 `partial`、`deferred` 或 `unknown` 也满足它，于是「全部任务勾完、但主用户旅程一次都没真跑通」的切片仍然可以翻成 `Implemented`，而后继特性把那个状态当作已验证的前提引用。第二条漏法是**运行时所有权**：「本能力由某仓／某线提供」这样的散文可以顶替任何验收责任，已知的负面实测结论也可以被降级成「范围外」一行搁置。本特性就是在这两处各加一条可机械判定的阈值，并让 review 真的能看见阈值被绕过的地方。

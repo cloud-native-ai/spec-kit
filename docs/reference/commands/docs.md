@@ -1,5 +1,8 @@
 # /speckit.docs
 
+**Readers**: developers and agents invoking `/speckit.docs` — 文档空间治理入口：委托 create-docs 技能统一收敛与核对 docs 树；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.docs` 的用途（文档空间治理入口：委托 create-docs 技能统一收敛与核对 docs 树）、语法、执行流程、产物与退出行为时。
+
 Reconcile the project documentation space by deciding **what to write** and **where each document belongs**, then dispatching work to the owning documentation skills.
 
 > Architecture: `/speckit.docs` is a thin three-stage orchestration layer. Static structure and structural actions are owned by `.specify/skills/create-docs/SKILL.md`; evidence-backed content changes are owned by `.specify/skills/improve-docs/SKILL.md`. Reconcile semantics remain authoritative in `.specify/shared/patterns/reconcile-pattern.md`.

@@ -157,7 +157,7 @@
   carrier: scripts/python/feedback-utils.py
   anchor: skills/internal/manage-features/SKILL.md#Goal
 #
-# skills/internal/manage-goal/SKILL.md — the deliverable is goal definitions under `.specify/goal/`
+# skills/internal/manage-goal/SKILL.md — the deliverable is goal definitions under `.specify/goals/`
 # carrier: scripts/python/goal-utils.py
 - unit: skills/internal/manage-goal/SKILL.md
   carrier: scripts/python/goal-utils.py
@@ -226,7 +226,7 @@
   carrier: scripts/python/derive-utils.py
   anchor: templates/commands/derive.md#Outline
 #
-# templates/commands/goal.md — delivers goal definitions under `.specify/goal/`
+# templates/commands/goal.md — delivers goal definitions under `.specify/goals/`
 # carrier: scripts/python/goal-utils.py
 - unit: templates/commands/goal.md
   carrier: scripts/python/goal-utils.py

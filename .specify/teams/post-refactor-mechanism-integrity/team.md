@@ -19,14 +19,14 @@ territory:
     - .specify/skills/**            # 仅由 sync-mirrors.py 再生成写入;MUST NOT 手改
     - .qoder/commands/**, .claude/commands/**, .github/prompts/**, .opencode/command/**   # 仅由 regen-command-copies.py 写入
   read:
-    - .specify/goal/post-refactor-mechanism-integrity/**
+    - .specify/goals/post-refactor-mechanism-integrity/**
     - .specify/**
     - skills/**
     - scripts/**
     - shared/**
     - docs/**
   forbidden:
-    - .specify/goal/**             # authored:只经 /speckit.goal 引擎渲染
+    - .specify/goals/**             # authored:只经 /speckit.goal 引擎渲染
     - .qoder/agents/**             # 宿主 agent 注册面:仅由 render-agents 渲染器写;禁手改
     - .qoder/skills/**             # 与 .specify/skills 的同源符号链接面
     - .github/skills               # 符号链接
@@ -101,9 +101,9 @@ binding:
 
 | Agent | Role | Stage | Type | Lifecycle | 派发模态 | 写面（显式） |
 |-------|------|-------|------|-----------|----------|--------------|
-| `agent-team-supervisor-template` | team-supervisor | meta | **Meta** | temporary | virtual（编排会话承担） | canonical 定义类落盘、两引擎输出、团队目录、progress、report |
-| `framework-engineer` | framework-engineer | executor | Worker | temporary（容量持久） | **native（并发）** | territory 内业务路径直写（src/tests/docs） |
-| `skill-verifier` | contract-checker | evaluator | **Meta** | temporary（容量持久） | **native** | 仅工作区（判定报告） |
+| agent-team-supervisor-template | team-supervisor | meta | **Meta** | temporary | virtual（编排会话承担） | canonical 定义类落盘、两引擎输出、团队目录、progress、report |
+| framework-engineer | framework-engineer | executor | Worker | temporary（容量持久） | **native（并发）** | territory 内业务路径直写（src/tests/docs） |
+| skill-verifier | contract-checker | evaluator | **Meta** | temporary（容量持久） | **native** | 仅工作区（判定报告） |
 
 **席位解析**:三席均解析到既有持久容量定义(instance/template),**无新席位实例化 → 无 render-agents 渲染触发**(经任务项 7 判据)。
 

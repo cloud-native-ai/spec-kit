@@ -1,7 +1,7 @@
 ---
-status: active
+status: achieved
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-15
 binding:
   owner: human
   owner_id: human
@@ -27,4 +27,5 @@ binding:
 
 ## History
 
-- 2026-11-09 — created.
+2026-11-09 — created.
+- 2026-12-15 — status active -> achieved.

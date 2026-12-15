@@ -11,6 +11,9 @@ tags: [docs, design]
 
 # docs/notes/ 退场机制设计
 
+**Readers**: maintainers reviewing the notes exit-mechanism design.
+**Reading scenario**: when you need the historical design of the `docs/notes/` lifecycle.
+
 ## 更新后的完整目录结构
 
 ```

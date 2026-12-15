@@ -1,5 +1,8 @@
 # Claude Code
 
+**Readers**: developers wiring Anthropic's Claude Code CLI into a Spec Kit project (`.claude/` commands, `claude` agent key).
+**Reading scenario**: when you need Claude Code command generation details, its installation pointer or the docs.claude.com and code.claude.com links.
+
 - **Agent key:** `claude`
 - **Tier:** 1
 - **Agent folder:** `.claude/` (commands in `.claude/commands`, `.md` files)

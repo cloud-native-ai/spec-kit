@@ -7,6 +7,9 @@
 **Created**: 2026-08-06  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 042（Interview Mode）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 042（Interview Mode）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 The framework had **interview behavior without an interview pattern**. Multi-round user questioning existed in at least six places, each having independently invented its own rules: `/speckit.clarify` (a capped sequential loop over a fixed taxonomy), `shared/workflow/interview-walkthrough.md` (the Requirements Analyst's field-proven multi-day walkthrough), `summarize-project` (four sequential confirmation gates), `create-skills` (one question per round until frontmatter is complete), `study-project` (≤3 questions per round across analysis phases), and `/speckit.goal` create (a fixed three-item elicitation). None of them referenced the others, and nothing named the shared mechanics.

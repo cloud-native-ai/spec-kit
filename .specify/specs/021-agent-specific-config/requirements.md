@@ -1,6 +1,6 @@
 # Feature Specification: Agent-Specific Configuration for Commands and Skills
 
-**Feature Branch**: `021-agent-specific-config`  
+**Requirement Branch**: `021-agent-specific-config`  
 **Created**: 2026-06-25  
 **Status**: Draft  
 **Input**: User description: "为所有的命令和skill都添加一个"Agent特定配置和说明", 目前speckit框架中的commands和skills对所有的AI Agent工具都一视同仁,都是使用"通用配置".但是在实际执行的过程中不同的Agent工具的差别会比较大. 需要在 "templates/commands/agents.md", "templates/commands/skills.md", "templates/commands/tools.md", "skills/browser-utils", "skills/internal/create-agent", "skills/internal/improve-agent", "skills/external/improve-skills" 等和特定工具高度相关的命令和技能中添加对应的"特定工具优化"章节, 这些章节需要执行以下步骤:1)识别当前工具是什么: claude code,copilot,qoderwork等等;2)根据工具引入特定工具需要注意的事项和工具特定的方法(使用references子文档);3)回顾执行流程中当前工具执行中遇到的阻碍,生成新的feedback文档供持续优化."

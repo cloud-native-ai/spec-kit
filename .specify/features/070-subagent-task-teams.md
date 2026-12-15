@@ -7,6 +7,9 @@
 **Created**: 2026-10-24
 **Last Updated**: 2026-11-22 (implement: 39/39 tasks, analyze rerun READY, review P0=0 with P1 resolved; closure full suite 18 failed / 0 new; SC-001/SC-002 waived by the user; merged at `ca8040f5`; no push)
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 070（驱动子代理的任务拆解与配合机制（Task Decomposition & Team Coordination for Subagent-Driven SDD））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 070（驱动子代理的任务拆解与配合机制（Task Decomposition & Team Coordination for Subagent-Driven SDD））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Feature 058 的无人值守循环在阶段边界是串行且整体的：一个子代理执行整个阶段，驱动等待，然后一次性校验。2026-10-24 的测量记录显示，成本集中在最长的 `plan` 与 `review` 阶段，以及 review 之后的单体修复（064 的 review 后修复为 156 分钟）；同时每个规范阶段被重复执行（063 达 2.6 次/阶段，064 为 1.4 次/阶段）。本特性不增加另一个 watcher，而是引入工作拆解与配合层：阶段被拆成有界工作包（输入、输出、写属、依赖、预算、验收证据），经确定性门校验后按依赖图派发；只读包可并行，写包在行工作区内串行；每个包由独立验证者核验，驱动在阶段 U4 之前完成聚合与确定性集成。

@@ -242,3 +242,11 @@ SUPERVISOR: 读 constraints.md + 预算 + STATE.md 最近结论;确定任务目�
 | **CHECK** | R2 加权分表（4 维权重 0.30/0.30/0.25/0.15）；冠军 = 最高分且 ≥0.85；技能采纳门 = 重绘 ≥ R1 自身分；冠军图存在且可渲染；SDS 覆盖检查通过 |
 | **STOP** | 本轮完成即停；预算 80% → report-only、100% → halt；kill-switch `loop-pause-all`；任务无实质内容 → no-op 早退（<5k tokens） |
 | **LEAVE** | run report（runs/<UTC>-report.md）+ STATE.md 更新 + run-log.jsonl 一行 + 结论账本追加 + 采纳的技能变更合并 canonical 并同步镜像 |
+
+## Self-Improvement Contract
+
+- Subject: this persisted team definition; member executions are evidence.
+- Observe: completed run reports and Post-Run Critique.
+- Improve: follow `.specify/shared/workflow/self-improvement-workflow.md`; route through `improve-team`.
+- Boundary: preserve team authority, maturity gates, budget, kill-switch, and verifier independence.
+- Verify: validate now and wait for a comparable later run before claiming improvement.

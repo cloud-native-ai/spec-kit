@@ -6,7 +6,7 @@ disable-model-invocation: false
 supervisor: true
 model-tier: auto
 capability-tools: [Read, Grep, Glob, Bash, Write, Edit]
-skills: [study-project, git-workflow, coaching-skills]
+skills: [study-code, git-utils, coaching-skills]
 run-turn-budget: 500
 display-color: orange
 ---

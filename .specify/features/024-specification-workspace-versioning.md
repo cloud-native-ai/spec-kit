@@ -7,6 +7,9 @@
 **Created**: 2026-06-05  
 **Last Updated**: 2026-11-25（plan：slice 105 runtime-store layout 产出 plan/design 工件并推进 `Draft → Planned`；父状态保持 `Ready for Review`；tasks：slice 105 产出 43 行任务清单（27 FR / 9 SC；`validate-tasks.py` 0 error / 0 warning；FR universe 27），状态维持 `Planned`；implement：slice 105 完成 43/43 任务、closure `accept`（final_path 6/6）、`Planned → Implemented`，父状态保持 `Ready for Review`；review：slice 105 四段评审 + ARC 完成，code record `not-evaluated` / 0 `blocking` / gate `allow`，slice 行 `Implemented → Ready for Review` landed，父状态保持 `Ready for Review`；review r2：slice 105 A1（P0）/A2/A3（P2）全部关闭复验，四段复跑 + ARC（`accept`，final_path 6/6），状态保持 `Ready for Review`）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 024（Specification Workspace Versioning）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 024（Specification Workspace Versioning）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 The `.specify/` workspace is the runtime home for all generated artifacts — instructions, memory, skills, scripts, specs, and templates. As the CLI evolves, workspace structure changes (new directories, renamed files, moved content) can break existing projects. This feature covers introducing a workspace version marker and migration tooling so projects can safely upgrade across CLI releases without manual intervention.

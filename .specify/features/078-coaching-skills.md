@@ -7,6 +7,9 @@
 **Created**: 2026-10-30  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 078（Coaching Skills（教练技能））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 078（Coaching Skills（教练技能））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `coaching-skills` now executes the Trainee in its own declared carrier: the coach writes result-correctness and process-efficiency expectations first, records the Trainee's real execution without replacing it with a coach-created subagent workflow, compares expected and actual behavior, and hands the improvement plan to `improve-skills`. Command-side `speckit.` prefixes are stripped only in the command list; skill names are not rewritten through that namespace.

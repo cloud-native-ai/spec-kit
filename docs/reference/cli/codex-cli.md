@@ -1,5 +1,8 @@
 # Codex CLI
 
+**Readers**: maintainers and users integrating OpenAI Codex (CLI, IDE extension and Codex Web cloud agent) with `specify init`.
+**Reading scenario**: when checking Codex's `.codex/commands` layout, its upstream repository or the Apache-2.0 product licence note.
+
 - **Agent key:** `codex`
 - **Tier:** 1
 - **Agent folder:** `.codex/` (commands in `.codex/commands`, `.md` files)

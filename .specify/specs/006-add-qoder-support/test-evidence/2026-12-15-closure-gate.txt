@@ -1,0 +1,5 @@
+# Closure gate reading — 006-add-qoder-support
+# date: 2026-12-15T12:41:48Z
+# command: python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/006-add-qoder-support --json
+closure-acceptance-check: input error: /storage/project/cloud-native-ai/spec-kit/.specify/specs/006-add-qoder-support/requirements.md:115 SC-001 carries 0 `**Path**` markers; exactly one is required (AS-01)
+# exit_code=2

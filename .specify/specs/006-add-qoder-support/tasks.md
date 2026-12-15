@@ -12,12 +12,14 @@
 
 ## Definition of Done (DoD)
 
-- [ ] 变更满足 requirements.md 中对应的功能要求与边界条件
-- [ ] 相关单元、集成、合同测试通过
-- [ ] quickstart.md 中对应手工验证场景执行完成
-- [ ] 用户可见文档、帮助文本与治理记录已同步更新
-- [ ] 现有 Copilot/Qwen/opencode 行为未回归
-- [ ] 成功标准 SC-001 ~ SC-005 有对应验证证据
+- DoD-1: 变更满足 requirements.md 中对应的功能要求与边界条件 — verified 2026-12-15: FR-001…FR-013 evidence matrix in verification.md § FR coverage; QA scenarios 1–5 pass; FR-010 missing-local-templates probe exit 1
+- DoD-2: 相关单元、集成、合同测试通过 — verified 2026-12-15: targeted run 53 passed / 1 failed = pre-existing baseline (`test_every_template_has_short_description`, research.md short-description 78>50, listed in 067 baseline; unrelated); all Qoder tests pass
+- DoD-3: quickstart.md 中对应手工验证场景执行完成 — verified 2026-12-15: scenarios 1–6 replayed (`test-evidence/2026-12-15-qa-validation.txt`); notes appended to quickstart.md
+- DoD-4: 用户可见文档、帮助文本与治理记录已同步更新 — verified 2026-12-15: support-surface audit all current surfaces + CLI help + constitution/instructions list Qoder consistently
+- DoD-5: 现有 Copilot/Qwen/opencode 行为未回归 — verified 2026-12-15: cross-assistant init/coexistence/refresh-isolation/instruction-preservation tests green; Qwen was removed later by Feature 022 (not this feature); current roster regression tests green
+- DoD-6: 成功标准 SC-001 ~ SC-005 有对应验证证据 — verified 2026-12-15: verification.md SC-001…SC-005 all pass with evidence pointers
+
+**DoD Status**: green — evidence completion 2026-12-15; see `.specify/specs/006-add-qoder-support/verification.md` (closure-acceptance-check exit 2 legacy-schema input defect recorded there as the exact blocker)
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -71,7 +73,7 @@
 
 ### Manual Verification for User Story 1
 
-- [ ] T012 [US1] Manual QA: validate Quickstart scenarios 1-2 in .specify/specs/006-add-qoder-support/quickstart.md
+- [X] T012 [US1] Manual QA: validate Quickstart scenarios 1-2 in .specify/specs/006-add-qoder-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` (scenarios 1–2; executed 2026-12-15)
 
 ### Implementation for User Story 1
 
@@ -96,7 +98,7 @@
 
 ### Manual Verification for User Story 2
 
-- [ ] T018 [US2] Manual QA: validate Quickstart scenarios 3-5 in .specify/specs/006-add-qoder-support/quickstart.md
+- [X] T018 [US2] Manual QA: validate Quickstart scenarios 3-5 in .specify/specs/006-add-qoder-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` (scenarios 3–5; executed 2026-12-15, current-path adaptation noted for scenario 5)
 
 ### Implementation for User Story 2
 
@@ -123,7 +125,7 @@
 
 ### Manual Verification for User Story 3
 
-- [ ] T026 [US3] Manual QA: validate Quickstart scenario 6 in .specify/specs/006-add-qoder-support/quickstart.md
+- [X] T026 [US3] Manual QA: validate Quickstart scenario 6 in .specify/specs/006-add-qoder-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` (scenario 6) + `test-evidence/2026-12-15-package-audit.txt` (wheel audit exit 0)
 
 ### Implementation for User Story 3
 
@@ -142,7 +144,7 @@
 **Purpose**: 完成端到端验证、索引同步和最终审计
 
 - [X] T032 [P] Regenerate compatibility links and Qoder project rules in scripts/bash/generate-instructions.sh
-- [ ] T033 Run end-to-end Qoder quickstart validation and capture final audit notes in .specify/specs/006-add-qoder-support/quickstart.md
+- [X] T033 Run end-to-end Qoder quickstart validation and capture final audit notes in .specify/specs/006-add-qoder-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` + quickstart.md § Validation Notes (2026-12-15)
 - [X] T034 [P] Refresh feature index timestamp while keeping Feature 020 status implemented in .specify/memory/features.md
 
 ---

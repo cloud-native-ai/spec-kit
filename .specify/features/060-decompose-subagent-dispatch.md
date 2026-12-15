@@ -7,6 +7,9 @@
 **Created**: 2026-10-16  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 060（「驱动子代理」机制的技能化分解与公用化（decompose-subagent-dispatch））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 060（「驱动子代理」机制的技能化分解与公用化（decompose-subagent-dispatch））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 sdd-loop-driver 与 sdd-project-setup 都涉及"驱动子代理"调用 speckit 命令，且各自内联了同型派发机制（五族前置检查、ssh+su 命令形态、提示词文件与 runner 机制），与既有公用真源（subagent-definitions、external-dispatch-recipes）形成多副本。本特性以既有 Agent 三层分类法为骨架：

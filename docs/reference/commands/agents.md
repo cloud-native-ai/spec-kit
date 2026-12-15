@@ -1,5 +1,8 @@
 # /speckit.agents
 
+**Readers**: developers and agents invoking `/speckit.agents` — 单代理操作统一入口：按意图路由创建、优化或运行代理；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.agents` 的用途（单代理操作统一入口：按意图路由创建、优化或运行代理）、语法、执行流程、产物与退出行为时。
+
 The single entry point for **single-agent** operations — create, refine and run one agent.
 `/speckit.agents` recognizes your intent and routes it to the owning skill. Organizing or
 running multiple agents as a team lives behind [`/speckit.team`](team.md).

@@ -1,5 +1,8 @@
 # 04 · draw-plantuml 技能长期优化
 
+**Readers**: contributors tracing the long-running draw-plantuml optimization effort (scoring iterations, offline rendering, PlantUML layout techniques).
+**Reading scenario**: when you need lessons distilled from the diagram-rendering optimization sessions.
+
 > 覆盖会话:`ee7d6b0a`(k8s 打分迭代 + EEI 特性起源)、`037a7e53`(五种专项图 + 离线渲染)、`eac5d261`(精英进化 + team/sdd-workflow 衍生)、`c243363f`(复杂图进化起点)、`fe67eaef`(跨机 patch 同步)。时间跨度 2026-07-02 → 2026-07-14。
 >
 > 这是最富含**可复用 PlantUML 技巧**的主题。与 [[reference_plantuml-offline-render]]、[[feedback_plantuml-layout-techniques]] 两条记忆强相关。

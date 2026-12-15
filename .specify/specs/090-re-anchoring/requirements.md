@@ -19,7 +19,9 @@
 
 长会话中规则会静默丢失：目标由当前/下一步隐含，而「无人值守」「不征求继续」「U4→下一阶段」「先写脊后行动」等规则一旦被丢弃，不再在任何动作里显形。本特性把「开局加载一次」改为**按核心步骤重载**：agent 在入口固化**任务锚 + 规则锚**，每完成一个核心步骤执行 compact → reload → evaluate，先问规则、后问任务，给出 `on-track` / `correction-applied` / `decision-needed` 三值判定。
 
-## Functional Requirements
+## Requirements *(mandatory)*
+
+### Functional Requirements
 
 - **FR-001**: 框架 MUST 提供 Re-Anchoring 的唯一 owner 文档 `shared/definitions/re-anchoring-definitions.md`，拥有两个概念、重载分层与 agent 义务。
 - **FR-002**: 宪法模板与本仓宪法 MUST 各新增一条 Re-Anchoring 原则，标题一致，正文以指针引用 owner 文档。
@@ -42,7 +44,9 @@
 | RS-001 | Python 3 解释器（运行本特性的契约测试与既有引擎） | signed-contract | CPython 上游（本仓只消费） | `requires-python >= "3.8"`（`pyproject.toml` 已声明；本特性零新增第三方依赖） | `pyproject.toml` | `tests/contract/test_reanchoring_contract.py` 在 `>=3.8` 解释器上通过；本特性零新增 import | FR-010 | EP-001 |
 | RS-002 | pytest（契约测试运行器） | signed-contract | pytest 上游（本仓只消费） | `pytest 9.0.3`（2026-11-09 实测 `/usr/bin/python3 -m pytest --version`；closure 比较前须重新核对） | `scripts/bash/run-tests.sh` | `test_constitution_double_landing` 与 `test_fast_fail_discipline` 对冻结基线零新增失败（基线 = 失败 node-id 集合；两个既有失败不计） | FR-010 | EP-001 |
 
-## Success Criteria
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
 
 - **SC-001**: owner 文档、两侧宪法、两侧指令面、agent 条款五处同时存在且以指针互引（契约测试）。 **Path**: final
 - **SC-002**: 五问顺序在 checkpoint 协议中明确为「规则优先」，并有契约测试钉住。（clarify C-4 收紧判据：协议侧已满足——Q1 即规则；「钉住」不得以任意 `Q1` 字面命中或「三值判定存在」代为满足，必须在同一测试内同时断言 Q1 问的是规则**且**判定/动作先于目标；落地归属见 FR-010 与 C-4。） **Path**: final
@@ -111,6 +115,7 @@ A–H 映射表与 Measurement Sources 两节按 092 原文一并搬运，未做
 （`### 处置词汇共存与映射` 等，092 原文的 `####`）→ `#####`，`## Success Criteria *(mandatory)*` → `###`，
 其下 `### Measurable Outcomes` / `### Measurement Sources` → `####`。这样全部 `##` 章节仍属于 090，
 且本节内标题锚点不与 090 既有同名标题（如 § Measurement Sources）重名。
+2026-12-15 structure repair：092 的 `### Success Criteria` 标题加 `Non-Disposable (092)` 限定，与 090 自身 `## Success Criteria` 消重。
 
 #### Functional Requirements
 
@@ -168,7 +173,7 @@ A–H 映射表与 Measurement Sources 两节按 092 原文一并搬运，未做
 - **ND-FR-032**: **确认粒度封闭为三值**：`group`（按检测类别分组确认，一次确认覆盖该组全部条目）/ `item`（逐条确认）/ `none-of`（全部提出但只确认被点名者）；未提供时 MUST 取 `group`。MUST NOT 存在第四种粒度，MUST NOT 存在「一次确认 = 全部执行」——全量执行只能由用户逐组或逐条确认构成。
 - **ND-FR-033**: **部分确认后的未确认项 MUST 在报告中以 `unconfirmed` 状态可见**（既不是「尚未给方案」，也不是任何处置值），MUST NOT 被静默丢弃、MUST NOT 在下一轮被自动重试、MUST NOT 计入「本轮已闭合」。
 - **ND-FR-034**: **执行段 MUST 逐组可逆或明示不可逆**：(i) `correct` 与 `supersede` 的标记类改动 MUST 可经一次 `git checkout -- <path>` 回退（只改被确认的既有文件内容）；(ii) `archive` 终为**移动**（`git mv` 语义），其可逆性 MUST 以「源路径 → 归档路径」的显式映射记录在处置记录中；(iii) 执行段 MUST 按**分组边界**落盘并在每组结束时记录一次证据，使中断停在组边界而非条目中间；(iv) 删除 MUST NOT 出现在任何处置中（`archive-not-delete`，与「修复 lane MUST 保持历史证据不被删除」同一义务）。
-- **ND-FR-035**: **执行段证据的落点 MUST 是单一通道**：`.specify/specs/<spec-dir>/test-evidence/`（本特性即 `.specify/specs/092-non-disposable/test-evidence/`）下**一次运行一个文件**；证据 MUST 含四段：前后两次检出读数、被改动路径清单、语料条目编号、处置类别。MUST NOT 把处置结论写进 `.specify/memory/sanitize/findings.json` 或 `.specify/history/`，MUST NOT 新建第二个证据存储。
+- **ND-FR-035**: **执行段证据的落点 MUST 是单一通道**：`.specify/specs/<spec-dir>/test-evidence/`（本特性即 `.specify/archive/specs/092-non-disposable/test-evidence/`）下**一次运行一个文件**；证据 MUST 含四段：前后两次检出读数、被改动路径清单、语料条目编号、处置类别。MUST NOT 把处置结论写进 `.specify/memory/sanitize/findings.json` 或 `.specify/history/`，MUST NOT 新建第二个证据存储。
 - **ND-FR-036**: 回顾 MUST NOT 扩大或缩小到该十目录之外；范围 MUST 由一份声明式的根集合定义（与既有事实声明层同构），MUST NOT 由散落在提示文本里的目录名清单决定。
 - **ND-FR-037**: 该声明 MUST 是 `shared/declarations/facts/` 下的一个**事实声明文件**（本仓投影 `.specify/shared/declarations/facts/`），其 `kind` MUST 取自 `shared/declarations/contract.yaml` 的封闭 `fact_kinds`（不新增 kind），MUST 携带该契约要求的全部 `required_fact_keys`，且 MUST 经**唯一读入口**（`scripts/python/declaration_reader.py`）读取。MUST NOT 在检出引擎里内联一份目录字面量清单，MUST NOT 在命令模板或技能里再写一份。
 - **ND-FR-038**: 根集合的**计数** MUST 与该声明同处声明一次（当前为 10）；任何把该数字写成字面量的位置 MUST 按指针引用该声明。增删目录 MUST 只改该声明一处。
@@ -249,7 +254,7 @@ A–H 映射表与 Measurement Sources 两节按 092 原文一并搬运，未做
 | RS-006 | 检出引擎（本特性交付的只读确定性能力） | in-scope | 本特性 | — | 本特性 `contracts/`（plan 阶段定义） | 检出引擎在 A–H 语料树上复现各检测类别的发现 | ND-FR-006, ND-FR-008 | EP-001 |
 | RS-007 | 回顾→方案→确认→执行 的命令形态（`/speckit.history` 新执行段） | in-scope | 本特性 | — | 本特性 `contracts/`（plan 阶段定义） | 回顾段与方案段零写盘、未确认不执行，由契约测试取证 | ND-FR-022, ND-FR-025 | EP-001 |
 
-### Success Criteria *(mandatory)*
+### Non-Disposable (092) Success Criteria *(mandatory)*
 
 #### Measurable Outcomes
 

@@ -1,5 +1,8 @@
 # /speckit.checklist
 
+**Readers**: developers and agents invoking `/speckit.checklist` — 为当前特性生成需求质量检查清单；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.checklist` 的用途（为当前特性生成需求质量检查清单）、语法、执行流程、产物与退出行为时。
+
 Generate a requirements-quality checklist — "unit tests for English" — that validates the clarity, completeness, and consistency of requirements.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/checklist.md` 的 `classification` 标记。

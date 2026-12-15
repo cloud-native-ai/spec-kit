@@ -7,6 +7,9 @@
 **Created**: 2026-07-13  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 028（Feedback Mechanism）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 028（Feedback Mechanism）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `/speckit.feedback` first determines whether the repository is the framework itself or a client project, then refines each entry's destination and routes it to Path A for in-place digestion or Path B for a manually delivered upstream bundle. Introspection, backlog routing, exec-quant packaging, and read-only client metrics are current capabilities. Probe registration and Wrap-up compilation now belong to `probe-utils.py`; feedback storage uses per-entry files and derived indexes under Feature 055.

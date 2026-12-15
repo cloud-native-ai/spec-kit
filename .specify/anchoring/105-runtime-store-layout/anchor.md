@@ -3,6 +3,10 @@ status: active
 created: 2026-11-25
 updated: 2026-11-25
 handoff_ref: .specify/specs/105-runtime-store-layout/handoff.md
+binding:
+  owner: human
+  owner_id: human
+  origin: null
 ---
 
 # Anchor: Runtime Store Layout

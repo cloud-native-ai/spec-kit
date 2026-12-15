@@ -7,6 +7,9 @@
 **Created**: 2026-07-20  
 **Last Updated**: 2026-07-20 (implemented — `## Task Complexity Rubric` added to both instructions-template mirrors (byte-identical); contract test 10/10 C-1…C-10; full suite +10 passed, zero new failures vs baseline; SC-001/002/005 pass, SC-003/004 & T013 deferred)
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 032（Task Complexity Rubric）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 032（Task Complexity Rubric）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 AI coding agents currently apply an undifferentiated amount of reasoning to every task, spending too little on genuinely complex, high-stakes changes (a quality risk) and too much on trivial ones (an efficiency waste). This feature introduces a **Task Complexity Rubric** — a small, project-neutral decision table shipped inside the agent-facing instructions document. The rubric enumerates observable signals (scope/size, uncertainty/novelty, blast radius/reversibility, cross-cutting impact), classifies a task into one of a few clearly labeled complexity tiers, and prescribes a corresponding thinking-depth level expressed as concrete agent behavior (extent of exploration, whether explicit planning is expected, level of verification). It includes a tie-breaking rule (default to the higher tier when signals conflict), a safe default tier for under-specified tasks, and an explicit statement of the efficiency-versus-quality trade-off the agent is calibrating.

@@ -7,6 +7,9 @@
 **Created**: 2026-11-10
 **Last Updated**: 2026-11-25（clarify：绑定切片 106 background dispatch settlement；plan：切片 106 plan 集落盘，切片行 `Draft → Planned`；tasks：切片 106 任务清单落盘（37 行 / 5 故事 / 34 条款各被认领一次）；父状态保持 `Ready for Review` 不回退）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 095（Super Agent Role（相对逻辑角色：定义、协议与 harness 落点））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 095（Super Agent Role（相对逻辑角色：定义、协议与 harness 落点））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 框架里 super agent 事实上早已存在（交互 session、team 协调会话、SDD 驱动者、派发者），但只以「主 session / 编排者 / supervisor / driver / 派发方」等分散措辞出现：没有归一化定义、没有 super↔sub 协议、没有「身份转变时注入什么」的清单，也没有把并发、状态同步、状态跟踪与可视化接到同一张关系模型上。本特性把 super agent 正式定义为**派发边上的相对逻辑角色**（不是实体类型；同一执行体可在不同边上同时是 subagent 与 superagent），交付「定义 + 协议 + 身份转变注入清单 + 既有载体的投影接线」，并以三个真实形态验收：桌面端 Qoder 经 SSH 驱动远端 qodercli、本地 qodercli 编排一个 team、team 成员并发扇出 10 个 subagent 并自行汇总。本运行同时作为 080–094 机制实际效果的观测（FR-038）。

@@ -72,7 +72,7 @@ Owner of the record shape, admissibility, rejection forms and the load-bearing t
 - **binding_constraints**:
   - pole_a: 处置词汇与归档通道必须保持单一 owner 与单一机制（non-disposable 四值 + C-036），不得长出第二套退休语义。
   - pole_b: 归档 MUST 只在一个归档根（`.specify/archive/`）下收口，读者只需记住一处。
-- **discriminating_evidence**: 对同一 074 夹具执行同一组观测：`archive-plan`（`slices/` 模型）与 `seal-utils.py --action archive-gate --spec-dir .specify/specs/074a-authorized-routing`（退休模型的分片准入查询）。结果二值：`archive-plan` 给出零未解析且 apply 成功，**且** `archive-gate` 因分片无状态载体拒绝 / 任一观测给出相反结论。
+- **discriminating_evidence**: 对同一 074 夹具执行同一组观测：`archive-plan`（`slices/` 模型）与 `seal-utils.py --action archive-gate --spec-dir .specify/specs/074-goal-team-sdd-unification/slices/074a-authorized-routing`（退休模型的分片准入查询）。结果二值：`archive-plan` 给出零未解析且 apply 成功，**且** `archive-gate` 因分片无状态载体拒绝 / 任一观测给出相反结论。
 - **expected_sacrifice**: SC-009 Source ↓ 归档目的地由一处变成封闭二形（退休 `.specify/archive/` 与分片 `<parent>/slices/`），代码与审计表各多一处分支；读者需按载体类型区分两处。
 - **revision_trigger**: 出现「同一父 spec 的 `slices/` 与 `.specify/archive/` 两份归档记录就同一分片给出不同处置」≥2 次 → 重开，评估把分片处置整体移交退休 lane 并扩展其准入对分片的可判定形态。
 

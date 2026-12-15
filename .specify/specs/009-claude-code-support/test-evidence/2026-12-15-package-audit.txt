@@ -1,0 +1,24 @@
+# Release/package audit — 006/009 evidence completion
+# date: 2026-12-15T12:39:29Z
+# cwd: /storage/project/cloud-native-ai/spec-kit
+# head: 2d94516e150dd7f3dbb22e0b4a7167e25852d913
+$ uv build --wheel --out-dir .specify/.tmp/w3-fu-006-009/dist2
+Building wheel...
+Successfully built .specify/.tmp/w3-fu-006-009/dist2/specify_cli-0.0.22-py3-none-any.whl
+# exit_code=0
+# duration_s=1
+$ python3 wheel-content-audit
+WHEEL_CHECK templates/commands/*.md = 33
+WHEEL_CHECK templates/instructions-template.md = True
+WHEEL_CHECK templates/plan-template.md = True
+WHEEL_CHECK templates/claudeignore-template = True
+WHEEL_CHECK templates/gitignore-specify-template = True
+WHEEL_CHECK agents/ packaged = True
+WHEEL_CHECK shared/ packaged = True
+WHEEL_CHECK scripts/bash/ packaged = True
+WHEEL_CHECK skills/ packaged = True
+WHEEL_CHECK seed/ packaged = True
+WHEEL_CHECK src AGENT_CONFIG carries qoder = True
+WHEEL_CHECK src AGENT_CONFIG carries claude = True
+WHEEL_CHECK all = True
+# audit exit_code=0

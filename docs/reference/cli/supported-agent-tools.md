@@ -1,5 +1,8 @@
 # Supported Agent Tools
 
+**Readers**: developers picking a supported AI coding assistant or comparing tier assignments before running `specify init`.
+**Reading scenario**: when you need the roster of supported agent tools and the pointer to each per-tool CLI reference page.
+
 Spec Kit's `specify` CLI can bootstrap its `/speckit.*` command surface into a
 number of AI coding agents. The authoritative list lives in `AGENT_CONFIG` and
 `_ASSISTANT_TIERS` in [src/specify_cli/__init__.py](../../../src/specify_cli/__init__.py).

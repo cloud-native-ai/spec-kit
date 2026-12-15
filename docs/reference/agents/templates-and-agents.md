@@ -1,5 +1,8 @@
 # Templates & Persisted Agents
 
+**Readers**: developers inspecting templates and the persisted agent layers.
+**Reading scenario**: when you need the template catalog, persisted-agent stores and dispatch records.
+
 This document is the reference for the framework's **artifacts**: the canonical template
 catalog that `create-agent`/`improve-agent` operate on, the persisted agents under
 `.specify/agents/`, the registry, and the directory/render model that makes agents
@@ -39,7 +42,7 @@ live at **`skills/internal/create-agent/templates/`** (installed mirror:
 `.specify/skills/internal/create-agent/templates/`). The **multi-agent** templates — the Team Supervisor,
 the three EEI stages, the parallel/serial/triad orchestration templates, and the workflow schema —
 live at **`skills/internal/create-team/templates/agents/`** and are catalogued in the team docs
-([`docs/teams/orchestration.md`](../teams/orchestration.md); normative source
+([`docs/reference/teams/orchestration.md`](../teams/orchestration.md); the shared term authority is
 [`conceptual-model.md`](../../../skills/internal/create-team/references/conceptual-model.md)).
 
 ### Capacity templates (`agent-capacity-*`)
@@ -59,7 +62,7 @@ The seven Worker roles. Each Worker role template carries `supervisor: true` and
 
 > The eighth role, **Team Supervisor** (the single Meta role, Meta at all stages), is a
 > multi-agent template: `agent-team-supervisor-template.md` lives in
-> `skills/internal/create-team/templates/agents/`. See [`docs/teams/`](../teams/overview.md).
+> `skills/internal/create-team/templates/agents/`. See [`docs/reference/teams/`](../teams/overview.md).
 
 > Every role template enforces **six mandatory sections** (Identity & Responsibilities,
 > Project Context, Workflow, Upstream, Downstream, Output Format), uses only approved
@@ -78,9 +81,9 @@ The seven Worker roles. Each Worker role template carries `supervisor: true` and
 
 The Stage templates (`agent-stage-{executor,evaluator,optimizer}`), the orchestration templates
 (`agent-{parallel,serial,triad}-orchestration-template.md`), the Team Supervisor template, and the
-`agent-workflow-schema.md` (the `AgentWorkflow` JSON schema used by serial orchestration) are all
+`agent-workflow-schema.md` JSON schema backing serial orchestration are all
 **multi-agent** artifacts under `skills/internal/create-team/templates/agents/`. They are documented in
-[`docs/teams/orchestration.md`](../teams/orchestration.md), not here.
+[`docs/reference/teams/orchestration.md`](../teams/orchestration.md), not here.
 
 ## Persisted agents (`.specify/agents/`)
 
@@ -134,7 +137,7 @@ Requirements Analyst → System Designer → Module Designer → Test Engineer �
 
 UX Analyst is a cross-cutting design-phase Worker covering **all** user surfaces (front-end/GUI, CLI, commands, skills); it feeds UX specifications and interaction contracts to the System Designer and Module Designer.
 
-After adding or updating agents, run `/speckit.instructions` to refresh discovery metadata.
+Refresh discovery metadata afterwards by running `/speckit.instructions`.
 
 ## Per-tool rendering (no tool is the format baseline)
 
@@ -199,6 +202,6 @@ no purpose).
 ## Traceability
 
 Normative source: the template catalog under `skills/internal/create-agent/templates/` and
-`skills/internal/create-team/templates/agents/`, and the persisted agents under `.specify/agents/`. The
-deprecated-term guard `tests/unit/test_agent_deprecated_terms.py` keeps the `Stage`/`optimizer`
-naming enforced across all templates and persisted agents.
+`skills/internal/create-team/templates/agents/`, and the persisted agents under `.specify/agents/`.
+The template guards `tests/contract/test_role_templates.py` (role template structure) and
+`tests/contract/test_agent_skill_enablement.py` (skill enablement) keep templates and persisted agents conforming.

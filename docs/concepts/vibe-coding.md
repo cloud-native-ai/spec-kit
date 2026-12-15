@@ -1,5 +1,8 @@
 # Vibe Coding Development Guide
 
+**Readers**: developers combining exploratory coding with specs.
+**Reading scenario**: when you need the iterative style guidance for when to use specs versus vibe coding.
+
 > **Document Type**: Development Guide  
 > **Scope**: Spec Kit Project & AI-Native Development Paradigm  
 > **Core Topics**: Architecture design and practice of Agents, Skills, and Tools

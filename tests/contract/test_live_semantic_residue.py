@@ -6,7 +6,7 @@ not compile. Every class must read zero on the live tree; the retired corpus pro
 can still go red, and a retired sentence appended to a copy of a live file proves the walker
 (not just a text helper) reports it.
 
-Two scanning decisions are readings, recorded here rather than hidden:
+Three scanning decisions are readings, recorded here rather than hidden:
 
 * **Non-prose files.** The walk reads prose/code surfaces only (`SURFACE_SUFFIXES`). `.json`
   files under these roots are machine audit records — a `binding-rename-receipt.json` quotes the
@@ -18,6 +18,13 @@ Two scanning decisions are readings, recorded here rather than hidden:
   authoring entry for **action-level Goal** definitions"), so a candidate whose sentence carries
   the new-model qualifier (`action-level` / `行动级` / `short-horizon`) is the new claim, not
   residue. The qualifier is sentence-scoped; a retired claim does not carry it.
+* **C5's scope and retirement qualifier.** C5's retired-path pattern covers every declared live
+  root outside the team-definition surface `.specify/teams/` (its prohibition-path entries are
+  tracked as D5-F024 on the team-definition owner), and outside the retired-path detector/rewriter
+  itself (`scripts/python/goal-utils.py` and its mirror). Inside `.specify/goals/`, `# Goal:` is
+  the action-level Goal definition's own H1, so only the retired singular-path pattern applies
+  there. A line that explicitly marks the path retired or historical
+  (`C5_RETIREMENT_QUALIFIER`) is retirement documentation, not residue.
 """
 
 from __future__ import annotations
@@ -39,7 +46,11 @@ FIXTURE_CORPUS = REPO_ROOT / "tests/fixtures/anchor-goal-realignment/residue-cor
 SURFACE_SUFFIXES = {
     ".md", ".py", ".sh", ".ps1", ".yaml", ".yml", ".toml", ".cfg", ".puml", ".txt",
 }
-C5_SCOPE = re.compile(r"^\.specify/anchoring/[^/]+/(goal|anchor)\.md$")
+C5_EXEMPT_PREFIXES = (".specify/teams/",)
+C5_EXEMPT_FILES = {"scripts/python/goal-utils.py", ".specify/scripts/python/goal-utils.py"}
+C5_GOAL_STORE = ".specify/goals/"
+C5_RETIREMENT_QUALIFIER = re.compile(
+    r"(?i)\bretired\b|\bhistorical\b|已退役|退役|历史|not a delivery surface|不是交付面")
 C7_SCOPE = ".specify/features.md"
 C3_NEW_MODEL_QUALIFIER = re.compile(r"(?i)action-level|行动级|short-horizon")
 
@@ -150,8 +161,9 @@ def _glob_to_regex(pattern: str) -> str:
     return "".join(out)
 
 
-def scan_text(text: str, class_id: str) -> list[str]:
-    """Hit lines for one class; C3 applies its new-model qualifier per sentence."""
+def scan_text(text: str, class_id: str, *, c5_heading: bool = True) -> list[str]:
+    """Hit lines for one class; C3 applies its new-model qualifier per sentence, C5 skips
+    retirement documentation lines (and its `# Goal:` heading pattern inside the Goal store)."""
     patterns = COMPILED[class_id]
     if class_id == "C3":
         hits = []
@@ -162,6 +174,12 @@ def scan_text(text: str, class_id: str) -> list[str]:
                 continue
             hits.extend(line for line in sentence.splitlines() if line.strip())
         return hits
+    if class_id == "C5":
+        if not c5_heading:
+            patterns = patterns[1:]
+        return [line for line in text.splitlines()
+                if line.strip() and not C5_RETIREMENT_QUALIFIER.search(line)
+                and any(pattern.search(line) for pattern in patterns)]
     hits = []
     for line in text.splitlines():
         if any(pattern.search(line) for pattern in patterns):
@@ -179,11 +197,13 @@ def scan_tree(root: Path, decl: dict | None = None) -> dict[str, list[str]]:
         except (UnicodeDecodeError, OSError):
             continue
         for class_id in COMPILED:
-            if class_id == "C5" and not C5_SCOPE.match(relative):
+            if class_id == "C5" and (relative.startswith(C5_EXEMPT_PREFIXES)
+                                     or relative in C5_EXEMPT_FILES):
                 continue
             if class_id == "C7" and relative != C7_SCOPE:
                 continue
-            for hit in scan_text(text, class_id):
+            heading_allowed = not relative.startswith(C5_GOAL_STORE)
+            for hit in scan_text(text, class_id, c5_heading=heading_allowed):
                 results[class_id].append(f"{relative}: {hit.strip()[:160]}")
     return results
 
@@ -244,3 +264,50 @@ def test_injection_of_one_retired_sentence_into_a_live_file_copy_is_red(tmp_path
     assert results["C3"], results
     assert all("templates/commands/anchor.md" in hit for hit in results["C3"])
     assert not scan_tree(REPO_ROOT, decl)["C3"], "the live tree already fails C3"
+
+
+def test_goal_store_is_a_declared_root_and_scan_covers_it(tmp_path: Path) -> None:
+    decl = declaration()
+    assert ".specify/goals" in _split(decl["dirs"]), _split(decl["dirs"])
+    source = REPO_ROOT / ".specify/goals/088-speckit-visualization/goal.md"
+    injected = tmp_path / ".specify/goals/088-speckit-visualization"
+    injected.mkdir(parents=True)
+    (injected / "goal.md").write_text(
+        source.read_text(encoding="utf-8")
+        + "\nSee `.specify/goal/088-speckit-visualization/goal.md`.\n",
+        encoding="utf-8")
+    results = scan_tree(tmp_path, decl)
+    assert results["C5"], results
+    assert all(".specify/goals/088-speckit-visualization/goal.md" in hit
+               for hit in results["C5"])
+    assert not any("# Goal:" in hit for hit in results["C5"]), results
+
+
+def test_team_definition_surface_is_outside_c5_scope(tmp_path: Path) -> None:
+    decl = declaration()
+    injected = tmp_path / ".specify/teams/demo"
+    injected.mkdir(parents=True)
+    (injected / "team.md").write_text("- .specify/goal/**\n", encoding="utf-8")
+    assert scan_tree(tmp_path, decl)["C5"] == []
+
+
+def test_injection_of_a_retired_path_into_a_live_definition_copy_turns_c5_red(
+        tmp_path: Path) -> None:
+    decl = declaration()
+    source = REPO_ROOT / "shared/guidelines/self-explanatory.md"
+    injected = tmp_path / "shared/guidelines"
+    injected.mkdir(parents=True)
+    (injected / "self-explanatory.md").write_text(
+        source.read_text(encoding="utf-8")
+        + "\n`.specify/goal/<goal-slug>/` is the goal directory.\n",
+        encoding="utf-8")
+    results = scan_tree(tmp_path, decl)
+    assert results["C5"], results
+    assert all("shared/guidelines/self-explanatory.md" in hit for hit in results["C5"])
+
+
+def test_retirement_documentation_is_not_c5_residue() -> None:
+    documented = "The retired `.specify/goal/` path is not a delivery surface; use `.specify/goals/`."
+    assert scan_text(documented, "C5") == []
+    live_claim = "`.specify/goal/<goal-slug>/` is the goal directory."
+    assert scan_text(live_claim, "C5")

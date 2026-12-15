@@ -7,6 +7,9 @@
 **Created**: 2026-11-12
 **Last Updated**: 2026-11-22（`/speckit.implement` WP-06b 闭包修复：37 个新增失败 id 中 35 个在写域内闭合（活测试/活 owner 对齐、probe 登记 `skill:manage-anchor`、`.specify/.specify/` 与 `.specify/.tmp` 按既定口径排除，未削弱断言）；唯一一次闭包修复全量重跑 193 failed / 8972 passed / 3 skipped，按失败 id 名新增 3、残余 **2**；T004 覆盖基线冻结；镜像/副本/残留/冒烟全绿。状态仍为 `Planned`：`Planned → Implemented` 第①条由阶段集成器 sigil sweep 关闭，闭包与状态翻转归 review 阶段。此前 `/speckit.implement` WP-01…WP-06 收尾：语义反转、七/四模式命令面、双存储引擎、`.specify/anchoring` 14 条分类清理（9 保留 / 3 迁移 / 2 归档，逐条回执）、16 个团队绑定改名 + 6×R3 + 1×R2 处置、G-1…G-10 守卫、收尾全量与 `verification.md` 读数落盘。此前 `/speckit.plan`：`plan.md` + `research.md` + `classification.json` + `data-model.md` + `contracts/`（4 页 49 条款）+ `quickstart.md` + `feature-ref.md` 落地；Draft → Planned。此前 `/speckit.clarify`：Feature 绑定裁定为新 Feature 101；71 FR / 10 SC 保持；决策 D-1…D-5 见 requirements `## Clarifications`，证据 `test-evidence/clarify-2026-11-12.md`）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 101（Anchor / Goal Realignment）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 101（Anchor / Goal Realignment）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 当前活语义与用户裁定相反：`shared/definitions/goal-definitions.md` 把 **Goal** 定义为项目级、`outcome, not steps` 的一等概念，`.specify/anchoring/` 是它的档案，`/speckit.goal` 是唯一撰写入口并承载七模式；`sdd-routing-definitions.md` 因此把 Goal 画成控制层级最高层。094 只把目录 `.specify/goal/` 改名为 `.specify/anchoring/`，文件名 `goal.md`、字段 `goal_slug` 与命令面都未改名。

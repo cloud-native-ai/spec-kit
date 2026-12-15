@@ -3,9 +3,12 @@
 **Feature ID**: 027  
 **Name**: Team Management  
 **Description**: Create, modify, and run multi-agent teams with persistent definitions and indexed summaries.
-**Status**: Implemented  
+**Status**: Ready for Review  
 **Created**: 2026-07-13  
 **Last Updated**: 2026-11-26
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 027（Team Management）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 027（Team Management）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
 
 ## Overview
 
@@ -16,6 +19,8 @@
 2026-11-26 clarify binding: requirement `108-team-view-degradation`（索引切片行 108，`Draft`）was bound directly to Feature 027. It hardens the `view` mode's deterministic reader (`scripts/python/team-view.py` + the `view-team` skill) against real-world degraded team definitions — report-name recognition with a closed timestamp grammar and three-way file classification, residue-uncertainty disclosure, binding/goal normalization pointers (guidance only, zero writes), roster-matrix anomaly presentation, a closed degradation-reason → exit-code mapping, and byte-level preservation of healthy output with one engine — so it is a direct follow-up slice of `103-team-view` on the same `/speckit.team` command surface (precedent: 036 / 042 / 103-team-view bind directly to 027). The brief's leading candidate `103-team-view` is a finalized spec number, not a Feature ID (Feature 103 = Technical Debt Governance); the lookup resolved to its parent Feature. Feature status stays `Ready for Review` (no-status-regression gate); the slice advances its own lifecycle independently. Binding record and rationale: `.specify/specs/108-team-view-degradation/requirements.md` § Related Feature / § Clarifications.
 
 2026-11-26 plan for requirement `108-team-view-degradation`: the design set landed — `plan.md`, `research.md`, `data-model.md`, four contracts (35 clauses: program / report-recognition / presentation / view-labels as the live label owner), `quickstart.md`, `feature-ref.md`. The reader gains a closed leading-timestamp grammar (five forms + optional 4-hex segment + `report`/`stage` role word), three-way file classification, latest-by-parsed-timestamp with one normalized value, residue uncertainty mapped to the existing exit 5, and presentation-only repair pointers for binding/goal; healthy outputs stay byte-identical to baseline `54c6efa8c`. No second reader, no schema or report-naming change, `goal-utils.py` zero modification. Gates: `pre-analyze-check --stage plan` decision=pass errors=0 (advisories: `INV-NN` external-clause names + the not-yet-created test paths), `validate-decision-tensions` ok (N/A with per-trigger reasons), `decomposition-check --mode plan` proceed (25 ≤ 120), doc-consistency `not-applicable` (execution class), mirror and per-tool-copy baselines rc 0. Slice row 108 `Draft → Planned`; parent Feature status `Ready for Review` unchanged (no status regression). Design and rationale: `.specify/specs/108-team-view-degradation/plan.md`.
+
+2026-11-26 implement/review for requirement `108-team-view-degradation`: implement closed 29/29 task rows (`tasks.md` 29 `[X]`, 0 `[ ]`, 0 `[~]`) and the review stage derived `verification.md` from `test-evidence/verification-input.md` (SC-001…SC-008 all `pass`, final path 4/4 `pass`; smoke exit 0 / 37 passed; targeted set 149 passed / 0 new failure names against the 221-name implement-entry baseline). Four-segment review + ARC: process `pass` (0 P0 / 3 P1 / 5 P2), artifact `pass` (0 P0/P1, 4 P2), implementation `pass` (1 P2), code `not-evaluated` (`gate=allow`, 0 blocking / 0 important); ARC `accept`, comparison `agree`; `Implemented → Ready for Review` allowed — slice row 108 reads `Ready for Review`, parent Feature status stays `Ready for Review`. Reports: `.specify/specs/108-team-view-degradation/review.md` and `code-review.md`.
 
 2026-11-24 tasks for requirement `103-team-view`: the task list landed — 44 rows (`T001`…`T044`) organized by US1/US2 (P1), US3 (P2) and US4 (P3), with a shared fixture module as the only Foundational blocker. Tests Mode is ON under Principle IV; the 38 contract clauses are guarded by three pinning test files plus a fixture module, and every FR-001…FR-021 is quoted by at least one task row. Gates: `validate-tasks.py` PASS (0 error / 0 warning), `pre-analyze-check --stage tasks` decision=pass (errors=0; advisories are the not-yet-created delivery paths and INV external namespaces), `decomposition-check --mode tasks` proceed (44 ≤ 160). One plan-surface completion is recorded as a minor reference repair: the delivery surface gained `shared/definitions/probe-definitions.md` (+ mirror) because contract C-22's compiled `## Wrap-up` makes a `skill:view-team` probe object mandatory for `probes --reconcile`. Feature status stays `Implemented` (no-status-regression); the stage is docs-only, so no test run.
 
@@ -93,7 +98,7 @@ Planning completed for requirement `026-agent-team-management`. Clarifications r
 - **Draft**: Requirement specified and clarified (026-agent-team-management).
 - **Planned**: plan.md, data-model.md, contracts/, and quickstart.md exist; Constitution Check has no unjustified Fail rows.
 - **Implemented**: tasks.md has zero open `[ ]` rows and verification.md records a status row per Success Criterion.
-- **Ready for Review**: deferred tasks resolved/waived; review evidence produced. (current — 103-team-view extension slice: `review.md` + `code-review.md` on disk; P0=0; code gate `allow`; closure `baseline:1 closure:1 reruns:1`, 0 new name-level failures)
+- **Ready for Review**: deferred tasks resolved/waived; review evidence produced. (current — 108-team-view-degradation slice: `review.md` + `code-review.md` on disk; process/artifact/implementation `pass`, code `not-evaluated` with gate `allow`; ARC `accept`, final_path pass 4; 29/29 tasks closed; prior extension slice 103-team-view had `review.md` + `code-review.md`, P0=0, code gate `allow`, closure `baseline:1 closure:1 reruns:1`, 0 new name-level failures)
 
 ## Latest Review
 

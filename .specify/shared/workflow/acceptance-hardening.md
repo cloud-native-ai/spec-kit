@@ -130,6 +130,15 @@ transition, leaves the status unchanged and names every unmet condition with its
    no slices the manifest records `not-applicable` and its basis.
 5. The parent spec tree carries no uncommitted change outside this flow (`dirty-spec-tree`).
 
+### `Relocated` — the terminal archive/moved pointer
+
+`Relocated` is a **terminal feature status**: the registry row and detail are retained as history while the
+capability moved out of the repository or was absorbed into another feature. It is entered only through the
+archive-pointer action owned by `/speckit.feature` after `seal-utils.py --action archive-gate` admits the row
+(`Sealed`, or a legacy `Completed` row carrying the explicit user ruling per C-044); no transition leaves it.
+A `Relocated` row is not a live row: the status × verdict treatment (excluded by name) is owned by
+`shared/definitions/non-disposable-definitions.md` § Status Readability.
+
 ## Verification Vocabulary
 
 ### The closed six-value status set

@@ -1,5 +1,8 @@
 # Surface Interface Classification（表面接口分类）
 
+**Readers**: command and skill authors classifying a surface as external or internal.
+**Reading scenario**: when deciding how a human-facing or machine-facing surface must respond.
+
 Every command and every skill in this framework is a **surface**, and every surface has
 exactly one facing. The facing decides the supported default experience; the other path may
 remain available, but it is never the first and only answer.

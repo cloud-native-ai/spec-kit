@@ -34,7 +34,7 @@ territory:
     - .specify/memory/glossary.md          # B2 系列：条目级最小更新
     - shared/definitions/probe-definitions.md   # B2d 连带走线：探针注册随技能合并改点
   read:
-    - .specify/goal/command-logic-as-classified-skills/**
+    - .specify/goals/command-logic-as-classified-skills/**
     - .specify/shared/**
     - .specify/memory/glossary.md
     - .specify/skills/**
@@ -166,10 +166,10 @@ Role × Stage × Type 矩阵。Type 依「操作对象」判定，不由 Stage �
 
 | Agent | Role | Stage | Type | Lifecycle | 派发模态 | 写面（显式） |
 |-------|------|-------|------|-----------|----------|--------------|
-| `agent-team-supervisor-template` | team-supervisor | meta | **Meta** | temporary | virtual | canonical `skills/`、`templates/commands/`、两引擎的再生成输出、团队目录、progress、report |
-| `agent-stage-executor-template` | skill-author | executor | Worker | temporary | virtual | **仅** `.specify/teams/.work/command-logic-as-classified-skills/`（补丁） |
-| `structure-adjuster` | structure-aligner | executor | Worker | temporary | **native**（`.qoder/agents/` 已注册） | **仅** 运行工作区（对齐补丁） |
-| `agent-stage-evaluator-template` | contract-checker | evaluator | **Meta** | temporary | virtual | **仅** 运行工作区（判定报告）；Meta 身份允许改技能定义，但本席不落 canonical |
+| agent-team-supervisor-template | team-supervisor | meta | **Meta** | temporary | virtual | canonical `skills/`、`templates/commands/`、两引擎的再生成输出、团队目录、progress、report |
+| agent-stage-executor-template | skill-author | executor | Worker | temporary | virtual | **仅** `.specify/teams/.work/command-logic-as-classified-skills/`（补丁） |
+| structure-adjuster | structure-aligner | executor | Worker | temporary | **native**（`.qoder/agents/` 已注册） | **仅** 运行工作区（对齐补丁） |
+| agent-stage-evaluator-template | contract-checker | evaluator | **Meta** | temporary | virtual | **仅** 运行工作区（判定报告）；Meta 身份允许改技能定义，但本席不落 canonical |
 
 **为何必须有 Meta supervisor**：本团队交付物本身就是技能定义（`SKILL.md` 及其 references/templates/scripts），依 `conceptual-model.md` §消解条款，此时 Lead 席位不是可选质量门而是**必需的 Meta 落盘者** —— Worker 只产补丁到工作区，由唯一 Meta 把它们落到 canonical 路径，并跑 `config.regeneration` 的两引擎。
 

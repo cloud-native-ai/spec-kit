@@ -7,6 +7,9 @@
 **Created**: 2026-11-11  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 103（Technical Debt Governance）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 103（Technical Debt Governance）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 The `debt-audit` skill partitions a project into disjoint read domains, dispatches one SDD Debt Governor execution per domain, verifies each returned report, and synthesizes a debt register plus a phased governance plan. The audit is read-only across project files: data reclamation belongs to `/speckit.sanitize`, mechanism repairs belong to an SDD run, and authorized bounded cleanup batches use the SDD Debt Fixer role. The capability is currently skill-level and deliberately has no slash-command wrapper.

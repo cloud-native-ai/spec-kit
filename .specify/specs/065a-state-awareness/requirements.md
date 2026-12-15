@@ -1,6 +1,7 @@
 # Requirements Specification: 状态感知（State Awareness）— Feature 065 / Slice 065a
 
-**Requirement Branch**: `065-loop-interruption-recovery`  
+**Requirement Branch**: `065a-state-awareness`  
+**Parent Feature Branch**: `065-loop-interruption-recovery`  
 **Slice**: `065a-state-awareness`  
 **Created**: 2026-10-21  
 **Status**: Draft  

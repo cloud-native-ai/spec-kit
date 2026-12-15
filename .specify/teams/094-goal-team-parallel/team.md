@@ -65,8 +65,6 @@ seats:
     sdd-invocation: forbidden
   sdd-stage-verifier:
     sdd-invocation: forbidden
-  sdd-stage-integrator:
-    sdd-invocation: forbidden
   reporter:
     sdd-invocation: forbidden
 stage_seats:
@@ -137,13 +135,25 @@ goal/team 与 spec(SDD) 平行；.specify/anchoring|teams 统一归档；复杂�
 
 ## Static Structure
 
-| Seat | SDD stage | Role | Type | Lifetime |
-|------|-----------|------|------|----------|
-| `sdd-task-coordinator` | tasks | coordinator | Worker | temporary |
-| `sdd-task-executor` | tasks | executor | Worker | temporary |
-| `sdd-implement-coordinator` | implement | coordinator | Worker | temporary |
-| `sdd-implement-executor` | implement | executor | Worker | temporary |
-| `sdd-review-coordinator` | review | coordinator | Worker | temporary |
-| `sdd-review-executor` | review | executor | Worker | temporary |
-| `sdd-stage-verifier` | tasks / implement / review | verifier | Worker | temporary |
-| `reporter` | all stages | reporter | Meta | temporary |
+| Agent | Role | Stage | Type | Lifecycle |
+|-------|------|-------|------|-----------|
+| sdd-task-coordinator | task-coordinator | tasks | Worker | temporary |
+| sdd-task-executor | task-executor | tasks | Worker | temporary |
+| sdd-implement-coordinator | implement-coordinator | implement | Worker | temporary |
+| sdd-implement-executor | implement-executor | implement | Worker | temporary |
+| sdd-review-coordinator | review-coordinator | review | Worker | temporary |
+| sdd-review-executor | review-executor | review | Worker | temporary |
+| sdd-stage-verifier | stage-verifier | tasks / implement / review | Worker | temporary |
+| reporter | reporter | all stages | Meta | temporary |
+
+## Dynamic Structure
+
+**Pattern**: parallel — default-concurrent stages (plan packages, implement packages up to 6, review 4 segments) with worktree write isolation and deterministic integration; `config.checkpoint_policy` governs stage checkpoints; concurrency and verifier reserve are declared in `config`.
+
+## Self-Improvement Contract
+
+- Subject: this persisted team definition; member executions are evidence.
+- Observe: completed run reports and Post-Run Critique.
+- Improve: follow `.specify/shared/workflow/self-improvement-workflow.md`; route through `improve-team`.
+- Boundary: preserve team authority, maturity gates, budget, kill-switch, and verifier independence.
+- Verify: validate now and wait for a comparable later run before claiming improvement.

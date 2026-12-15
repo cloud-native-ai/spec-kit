@@ -73,3 +73,15 @@
 **Expected Result**:
 - 所有应包含 CLI 助手变体的发布物都覆盖 Qoder。
 - 审计结果可支持 SC-004 与 FR-007。
+
+## Validation Notes (2026-12-15)
+
+Executed end-to-end by evidence-completion batch `w3-fu-006-009` against HEAD `2d94516e1`; raw capture in `test-evidence/2026-12-15-qa-validation.txt`.
+
+- **Scenario 1: PASS** (normal CLI check path; qoder executable on PATH). `specify init` produced 33 `.qoder/commands/speckit.*.md`, `.qoder/skills -> ../.specify/skills`, 20 `.qoder/agents`; the documented required instructions refresh step (`generate-instructions.sh`) then created `.specify/instructions.md` and links `.qoder/project_rules.md`, `.qoder/rules/instructions.md`, `QODER.md`, `AGENTS.md`.
+- **Scenario 2: PASS** (existing directory, `--force` merge): pre-existing `user-notes.txt` and custom `.github/prompts/custom.prompt.md` hash-unchanged; 33 Qoder commands + skills symlink created; re-run refresh idempotent (33 commands, unrelated unchanged).
+- **Scenario 3: PASS** (PATH without qoder): exit 1, `'qoder' not found - Qoder CLI is required for this project type.`, install URL `https://qoder.com/cli`, `--ignore-agent-tools` tip.
+- **Scenario 4: PASS** (missing CLI + `--ignore-agent-tools`): exit 0, 33 commands, skills symlink, 20 agents.
+- **Scenario 5: PASS with current-path adaptation**: historical `docs/installation.md` → `docs/tutorials/installation.md`, `.ai/instructions.md` → `.specify/instructions.md`; `templates/commands/agents.md` no longer enumerates assistants (roster owned by `AGENT_CONFIG`); all current support surfaces list Qoder consistently, zero drift.
+- **Scenario 6: PASS**: `uv build --wheel` exit 0; wheel contains 33 command templates, instructions/plan/claudeignore/gitignore templates, agents/shared/scripts/bash/skills/seed, and AGENT_CONFIG qoder metadata (`test-evidence/2026-12-15-package-audit.txt`); contract cross-check 12 qoder refs.
+- **Environment note**: a qoder CLI version probe is not usable here; `check_tool` is `shutil.which`-only, so the normal path was validated with the `/home/agent/.qoder/entry/qoder` executable on PATH and the failure path with it absent.

@@ -7,6 +7,9 @@
 **Created**: 2026-11-05
 **Last Updated**: 2026-11-05（scope update：并入第二能力「技能引用文法与归一化」，名称随之改为覆盖两个能力的完整名；Feature ID 仍为 083；2026-11-05 implement：T001–T052 全部关闭，`verification.md` 记录 SC-001…SC-009，状态 `Planned → Implemented`；2026-11-05 review：四段 + ARC 完成，`review.md` / `code-review.md` 落盘，两项 P1 代码/测试缺陷就地修复于 `875be2c7`，状态 `Implemented → Ready for Review`）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 083（元技能治理：机制/策略分离与技能引用归一化（Meta-Skill Governance: Mechanism–Policy Separation & Skill Reference Grammar））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 083（元技能治理：机制/策略分离与技能引用归一化（Meta-Skill Governance: Mechanism–Policy Separation & Skill Reference Grammar））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 技能与命令今天解决的是**技能内部**的归档问题：`create-skills` 已有存储位置选项、`${SKILL_HOME}` / `${SKILL_WORKDIR}` 路径约定与「不放进正文的内容」清单，`improve-skills` 已有「`SKILL.md` 是一份契约」「把确定性逻辑落成脚本」两条相邻规则——它们判的是「该放 `SKILL.md` 还是 `references/`／`scripts/`」。没有任何一条规则判**技能与运行环境之间**的边界，于是两类内容可以互相住进对方的地盘：可复用的判定逻辑散落在某个用户目录的运行说明里，或者某个运行环境的绝对路径被固化进技能正文、下次换环境就静默出错。本特性补的就是这条外部边界，并把「缺了策略就停下问」立成执行期义务。

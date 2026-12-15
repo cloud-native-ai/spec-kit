@@ -1,5 +1,8 @@
 # /speckit.derive
 
+**Readers**: developers and agents invoking `/speckit.derive` — 联网核实权威源，提取思维方式，逐步推导出可溯源架构；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.derive` 的用途（联网核实权威源，提取思维方式，逐步推导出可溯源架构）、语法、执行流程、产物与退出行为时。
+
 Reach an architecture by **replaying the reasoning methods of authoritative sources** instead of summarizing their conclusions. Every source is grounded online first, each source's *way of arguing* is extracted as a reusable Reasoning Move, the moves are applied step by step in an auditable derivation chain, and every architecture element traces back to a chain step. Where grounded premises run out, the gap is recorded as an open question — never filled with a plausible-sounding invention.
 
 - **Source of truth**: `templates/commands/derive.md`

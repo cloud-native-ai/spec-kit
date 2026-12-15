@@ -1,5 +1,8 @@
 # /speckit.constitution
 
+**Readers**: developers and agents invoking `/speckit.constitution` — 创建或更新项目宪法，并保持依赖模板同步；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.constitution` 的用途（创建或更新项目宪法，并保持依赖模板同步）、语法、执行流程、产物与退出行为时。
+
 Create or update the project constitution — the non-negotiable principles and governance rules that guide all development work.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/constitution.md` 的 `classification` 标记。

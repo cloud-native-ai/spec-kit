@@ -7,6 +7,9 @@
 **Created**: 2026-11-27
 **Last Updated**: 2026-11-27
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 110（Context Management（上下文的声明、组合与只读审计））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 110（Context Management（上下文的声明、组合与只读审计））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Ported from the closed ai-harness `093-context-management` capability as additive surfaces: four declaration facts (categories/classes/forms/layers), one owner document, a read-only `context-audit.py` engine with two actions and nine check rules, an ambient instructions section within the existing budget, and a framework-map registration row. Existing owners stay unchanged; no store layout or decision-governance change.

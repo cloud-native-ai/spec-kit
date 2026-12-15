@@ -1,5 +1,8 @@
 # Problem Analysis & Solutions for Agent Skills Usage
 
+**Readers**: skill authors diagnosing Agent Skills triggering and execution problems across main-problem, root-cause and solution layers.
+**Reading scenario**: when you hit skill-triggering or tooling issues and want the catalogued root causes with their fixes.
+
 This document systematically analyzes and breaks down problems encountered during Agent Skills usage across three layers: "Main Problem", "Root Cause", and "Solution".
 
 ## 1. Skill Triggering Control Issues

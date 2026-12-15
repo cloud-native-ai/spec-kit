@@ -1,5 +1,8 @@
 # /speckit.humanize
 
+**Readers**: developers and agents invoking `/speckit.humanize` — 跑一条指令并给人读五节报告；或按 --file/--inline 改写内容，事实逐字保全；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.humanize` 的用途（跑一条指令并给人读五节报告；或按 --file/--inline 改写内容，事实逐字保全）、语法、执行流程、产物与退出行为时。
+
 Two modes under one entry.
 
 - **Run mode（缺省）** — 跑一条指令，拿回一份五节的人读报告。裸文本就是**待执行指令**：命令派发恰好一个会话级临时执行体执行它，再由主会话结合动作输出/证据、项目治理与会话上下文，写出 `## Conclusion` → `## Key Changes` → `## Evidence` → `## Risks & Limits` → `## Next Steps` 五节报告。

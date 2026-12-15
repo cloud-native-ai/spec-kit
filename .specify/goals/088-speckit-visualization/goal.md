@@ -1,7 +1,7 @@
 ---
-status: active
+status: achieved
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-12-15
 binding:
   owner: human
   owner_id: human
@@ -20,17 +20,18 @@ While a Speckit run is executing, the user can tell at any moment what is curren
 2. No long-running asynchronous flow reaches completion or stall without the user having received at least one visible state update while it ran.
 3. Every reported progress line corresponds to an observed event; the reporting layer never fabricates progress and never buffers all output until process exit.
 
-## Boundaries
-
-- Not a replacement for on-disk evidence (state spine, stage logs, exit records); not a new persistent service or daemon; not a change to the stage sequence, sentinels, or gate semantics.
-
 ## Migrated Targets
 
 - Each team run reports its overall progress and current state to the console at a fixed 30-second cadence.
 - A supervising master-slave flow (such as the coaching-skills skill) reports the state and progress of its child flows while they run.
 
+## Boundaries
+
+- Not a replacement for on-disk evidence (state spine, stage logs, exit records); not a new persistent service or daemon; not a change to the stage sequence, sentinels, or gate semantics.
+
 ## History
 
-- 2026-11-06 — created.
-- 2026-11-06 target T-001 added: Each team run reports its overall progress and current state to the console at a fixed 30-second cadence.
-- 2026-11-06 target T-002 added: A supervising master-slave flow (such as the coaching-skills skill) reports the state and progress of its child flows while they run.
+2026-11-06 — created.
+2026-11-06 target T-001 added: Each team run reports its overall progress and current state to the console at a fixed 30-second cadence.
+2026-11-06 target T-002 added: A supervising master-slave flow (such as the coaching-skills skill) reports the state and progress of its child flows while they run.
+- 2026-12-15 — status active -> achieved.

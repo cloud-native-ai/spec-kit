@@ -3,10 +3,10 @@
 Rewritten by Feature 101 (successor of the 085 T020/T022 module and its 094 rewrite):
 the temporary/spec-scoped goal concept is now the **action-level Goal** in the goals
 archive, while the project-level end state is the **Anchor**. The asserted facts survive
-— a goal definition lives in its own archive layer, carries its binding record, stays
-active with authored completion conditions and is read through the Goal action group;
-the spec-local tree is a migration source that must stay readable under the archive's
-`trees/`, and the retired spec scope is still refused.
+— a goal definition lives in its own archive layer, carries its binding record, records
+its lifecycle state with authored completion conditions and is read through the Goal
+action group; the spec-local tree is a migration source that must stay readable under the
+archive's `trees/`, and the retired spec scope is still refused.
 """
 
 from __future__ import annotations
@@ -50,9 +50,9 @@ def test_goal_lives_in_the_goal_archive_and_not_the_spec_tree():
         "layer separation is absolute: a Goal identity resolves only in .specify/goals/")
 
 
-def test_goal_is_active_with_authored_completion_conditions():
+def test_goal_is_achieved_with_authored_completion_conditions():
     data = goal_utils.parse_action_goal(GOAL_MD)
-    assert data["status"] == "active"
+    assert data["status"] == "achieved"
     assert len(data["conditions"]) >= 1
     assert data["guidance"].strip()
     for condition in data["conditions"]:
@@ -77,7 +77,7 @@ def test_goal_engine_validates_the_archive_definition():
     assert proc.returncode == 0, proc.stderr
     payload = json.loads(proc.stdout)
     assert payload["slug"] == SLUG
-    assert payload["status"] == "active"
+    assert payload["status"] == "achieved"
 
 
 def test_the_archived_source_copy_stays_readable():

@@ -7,6 +7,9 @@
 **Created**: 2026-11-06 (renumbered 086 → 089 on 2026-11-09 to avoid the remote 086 collision; content unchanged)
 **Last Updated**: 2026-11-22（tasks + checklist 阶段完成：`tasks.md` 87 行依赖任务、`validate-tasks.py` PASS（0 error / 62 warning）、`decomposition-check.py --mode tasks` = `proceed`（31 FR / 87 行，ceiling 120/160）、`account-clause-coverage.py --freeze` 落 `coverage-baseline.txt`（claimed clauses 38 / FR universe 31 / 573 冻结名，0 超基线）；两份 checklist：`checklists/requirements.md`（需求质量；checker 380 行 / 43 定义行 / 0 error）与 `checklists/contract-integrity-2026-11-06.md`（契约决策逻辑审计，C-1…C-38）；关键裁定：判据按运行语义（T-001）、镜像声明式投射替代逐字节相等（T-002）、宪法以 MINOR 增量随本特性落地（T-003）；`scripts/python/` 实测更正为 37 文件；状态保持 Planned。此前的 plan 阶段记录：`plan.md` + `research.md` R1–R13 + `data-model.md`（8 实体 / 22 规则）+ `contracts/` ×4（38 条款）+ `quickstart.md` S-0…S-8 + `feature-ref.md`；宪法动态检查 19/19 Pass；`pre-analyze-check.py --stage plan` `decision=pass`；`decomposition-check.py --mode plan` `proceed`；`validate-decision-tensions.py` 0 error / 3 记录）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 089（脚本接口契约（Script Interface Contract））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 089（脚本接口契约（Script Interface Contract））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Latest Review
 
 2026-11-22 implementation audit: the runtime probe classifies scripts before applying the contract. Functional, non-read-only scripts must provide help/version, no-side-effect flag handling, and unknown-option rejection; pytest modules are exempt, and read-only scripts are optional/recommended. The earlier “all directly executable scripts” wording overstated the mandatory set.
@@ -58,7 +61,7 @@ Historical review — 尚未进入 review。clarify 阶段（2026-11-06，模式
 
 - 规格：`.specify/specs/089-script-interface-contract/requirements.md`
 - 质量检查单：`.specify/specs/089-script-interface-contract/checklists/requirements.md`
-- 阶段门禁证据：`.specify/specs/089-script-interface-contract/test-evidence/requirements-gates.txt`
+- 阶段门禁证据：引用，as-of 2026-12-15，source: `.specify/specs/089-script-interface-contract/test-evidence/requirements-gates.txt`
 - 事故脚本：`scripts/bash/generate-instructions.sh`
 
 

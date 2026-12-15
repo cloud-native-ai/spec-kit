@@ -1,4 +1,16 @@
+---
+title: "更严格的验收与产物审查：Feature 081 最终成果"
+created: 2026-11-03
+expires: 2027-01-02
+status: draft
+target: ""
+tags: [feature-081, acceptance-hardening, review]
+---
+
 # 更严格的验收与产物审查：Feature 081 最终成果
+
+**Readers**: reviewers and maintainers tracing the Feature 081 acceptance-hardening outcome.
+**Reading scenario**: when you need the final readings, slice delivery and named gaps of Feature 081.
 
 **状态**：`Ready for Review`（2026-11-03）
 **严格门禁**：`accept`，exit 0，`final_path 2/2 pass`，无 reason
@@ -49,6 +61,6 @@ Feature 081 把 spec-kit 的 `Implemented` 从「任务勾完 + 每条 SC 有一
 
 ## 可访问入口
 
-- 代码与全部证据：`https://code.alibaba-inc.com/cloud-native-ai/spec-kit`（`master` @ `506adf88`）
+- 代码与证据入口：`https://code.alibaba-inc.com/cloud-native-ai/spec-kit`（`master` @ `506adf88`）
 - 独立展示版（内网静态托管）：https://xuanji-static.io.alibaba-inc.com/text/367c18340754f4ec38688d4cf3076c303a334c45.html
 - 独立展示版源文件：`docs/static/reports/081-acceptance-hardening-final.html`

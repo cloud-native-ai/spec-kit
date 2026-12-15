@@ -1,5 +1,8 @@
 # `/speckit.feedback` — Feedback Command
 
+**Readers**: developers and agents invoking `/speckit.feedback` — 反馈统一入口：按指向自动分流为就地消化或打包上送；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.feedback` 的用途（反馈统一入口：按指向自动分流为就地消化或打包上送）、语法、执行流程、产物与退出行为时。
+
 Single entry point for every operation on the local feedback store (`.specify/feedback/`) and the probe truth source (`.specify/shared/definitions/probe-definitions.md`). The command does not ask the caller to pick a mode by keyword: it reads the store, judges **where each item points**, and routes itself to one of **two execution paths**. An explicit `package` request short-circuits to Path B; probe injection stays an explicitly-requested capability because a target unit id cannot be inferred from repo state.
 
 **Which hat the repo wears decides first; the stored `kind` decides second.** "Points at this project" is a relation between an entry and the repo you are standing in, not a property of the entry. In the **framework project** this repo *is* the upstream, so every entry points here and all of them are digested in place — packaging would produce a zip addressed to the repository that produced it. In a **client project** the `kind` field does the splitting: `kind: external` (recorded against a `custom:<owner>/<name>` unit, `slice: host-custom`) is about that project's own units, while `kind: internal` is about the framework and is what a package carries upstream. The engine resolves `kind` from the probe registry at record time and enforces the split at three layers. Content analysis may refine an `internal` entry toward this project, but never an `external` entry toward upstream — the engine's report validation rejects that outright.
@@ -104,11 +107,7 @@ python3 .specify/scripts/python/feedback-utils.py --action client-metrics [--uni
 
 ### Post-consume retirement
 
-Path A's `dispose` marks an entry processed/ignored but leaves the raw entry in place. The
-governed retirement path is `/speckit.sanitize --lane retention`: it writes a receipt that
-names the durable carrier (the disposition reason, the introspection reference, or the
-consume-log row) and deletes the raw entry only after the 30-day grace. Open entries are
-never retired. Package-scoped `cleanup` remains the Path B closing step and is unchanged.
+Path A's post-consume retirement rule — the `/speckit.sanitize --lane retention` path, its receipt and the 30-day grace — is owned by [skills/feedback.md](../skills/feedback.md#post-consume-retirement); this page does not copy it.
 
 ## Path B — Package For The Framework Upstream
 

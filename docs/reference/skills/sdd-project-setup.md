@@ -1,5 +1,8 @@
 # sdd-project-setup（SDD 项目框架 bootstrap）
 
+**Readers**: operators bootstrapping a target project (local or remote) onto the `.specify/` framework baseline.
+**Reading scenario**: when you need the setup recipe (constitution, first content, handoff to house-keeping) and its reference scripts.
+
 **机制一句话**：把目标项目（本地或远端）安装或刷新到 `.specify/` 基线，完成 constitution 与首批内容（feature/docs/goal/agents/team 按需），然后把周期性调协、强化、验证、记录回收与候选清单 handoff 给 `sdd-house-keeping`。真源：`skills/external/sdd-project-setup/SKILL.md`（+ `references/setup-recipes.md`、`scripts/`）。
 
 ## 加载与投递

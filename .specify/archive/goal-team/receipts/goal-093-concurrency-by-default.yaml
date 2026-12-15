@@ -1,0 +1,10 @@
+kind: goal
+source_spec: 093-concurrency-by-default
+source_slug: 093-concurrency-by-default
+target_slug: 093-concurrency-by-default
+target_path: .specify/anchoring/093-concurrency-by-default/anchor.md
+archived_path: .specify/archive/goal-team/trees/093-concurrency-by-default/goal/093-concurrency-by-default
+concept_digest: sha256:04e5f3083bd70b6a5ff994c302a4a4adb645c89067679d0548108b838ef0bafe
+result: migrated
+at: 2026-12-15T10:06:03Z
+delete_policy: archive-not-delete

@@ -653,9 +653,10 @@ def writable(kind: str, binding: dict, bound_teams: list[str]) -> tuple[bool, st
     return True, None
 
 
-def _path_for_kind(repo_root: Path, kind: str, slug: str) -> Path:
+def _path_for_kind(repo_root: Path, kind: str, slug: str,
+                   layer: str | None = None) -> Path:
     if kind == "goal":
-        return definition_path(repo_root, slug)
+        return definition_path(repo_root, slug, layer or "anchor")
     if kind == "teams":
         root = team_root(repo_root)
         default = root / "team.md"
@@ -710,9 +711,10 @@ def bind_definition(repo_root: Path, kind: str, slug: str, owner: str,
     return path, new_binding
 
 
-def binding_payload(repo_root: Path, kind: str, slug: str) -> dict:
+def binding_payload(repo_root: Path, kind: str, slug: str,
+                    layer: str | None = None) -> dict:
     """C-8 — answer ownership from the record, never from the filesystem layout."""
-    path = _path_for_kind(repo_root, kind, slug)
+    path = _path_for_kind(repo_root, kind, slug, layer)
     if not path.is_file():
         raise GoalNotFound(f"{kind} definition not found: {slug} ({path})")
     binding = read_binding(path)
@@ -727,7 +729,7 @@ def binding_payload(repo_root: Path, kind: str, slug: str) -> dict:
         "owner_id": binding["owner_id"],
         "origin": binding["origin"],
         "path": shown,
-        "archive_layer": kind,
+        "archive_layer": layer or kind,
         "lifecycle": _lifecycle_for_kind(path, kind),
     }
 
@@ -1886,6 +1888,65 @@ def parse_action_goal(path: Path) -> dict:
         "history": _parse_bullets(_section(body, _SECTION_HISTORY)),
         "path": str(path),
     }
+
+
+def validate_action_goal(path: Path, repo_root: Path | None = None) -> tuple[bool, list[str]]:
+    """Validate one action-level Goal against the Goal schema (owner:
+    shared/definitions/goal-definitions.md; E-2 of spec 101)."""
+    path = Path(path)
+    problems: list[str] = []
+    if not path.is_file():
+        return False, [f"definition not found: {path}"]
+    text = path.read_text(encoding="utf-8")
+    meta, body = _split_frontmatter(text)
+
+    slug = path.parent.name
+    if not is_valid_identity(slug):
+        problems.append(f"identity {slug!r} violates the grammar or path-safety rule")
+
+    try:
+        parse_action_goal(path)
+    except GoalInvalid as exc:
+        problems.append(str(exc))
+
+    for field in ("created", "updated"):
+        if not str(meta.get(field) or "").strip():
+            problems.append(f"frontmatter is missing {field}")
+
+    for heading in (GOAL_SECTION_GUIDANCE, GOAL_SECTION_DONE, _SECTION_HISTORY):
+        if heading not in body:
+            problems.append(f"required section missing: {heading}")
+
+    if GOAL_SECTION_GUIDANCE in body and not _section(body, GOAL_SECTION_GUIDANCE).strip():
+        problems.append(f"{GOAL_SECTION_GUIDANCE} is empty")
+
+    if GOAL_SECTION_DONE in body:
+        raw = _section(body, GOAL_SECTION_DONE)
+        if not raw.strip():
+            problems.append(
+                f"{GOAL_SECTION_DONE} is empty; an empty set requires the explicit "
+                f"{NO_CRITERIA_MARKER!r} marker")
+        elif raw.strip() != NO_CRITERIA_MARKER:
+            condition_lines = [re.sub(r"^\s*(?:\d+[.)]|[-*+])\s*", "", line).strip()
+                               for line in raw.splitlines()]
+            if not [line for line in condition_lines if line]:
+                problems.append(
+                    f"{GOAL_SECTION_DONE} carries no completion condition; at least one "
+                    "verifiable condition is required")
+
+    try:
+        binding = read_binding(path)
+    except GoalError as exc:
+        problems.append(str(exc))
+    else:
+        root = Path(repo_root) if repo_root is not None else _repo_root_for(path)
+        try:
+            _validate_binding_values(root, binding["owner"], binding["owner_id"],
+                                     binding["origin"])
+        except GoalError as exc:
+            problems.append(str(exc))
+
+    return (not problems), problems
 
 
 def _assert_goal_identity_free(repo_root: Path, slug: str) -> Path:
@@ -4255,11 +4316,44 @@ def handoff_ref(repo_root: Path, handoff_path: Path) -> dict:
 # CLI
 # --------------------------------------------------------------------------
 
-def _resolve(repo_root: Path, target: str) -> Path:
+def _resolve(repo_root: Path, target: str, layer: str = "anchor") -> Path:
     candidate = Path(target)
     if candidate.is_file():
         return candidate
-    return definition_path(repo_root, target)
+    return definition_path(repo_root, target, layer)
+
+
+def _is_goal_layer_definition(repo_root: Path, path: Path) -> bool:
+    """True when `path` addresses `<repo>/.specify/goals/<slug>/goal.md`."""
+    goals = (Path(repo_root) / GOALS_DIRNAME).resolve()
+    candidates = [Path(path)]
+    if not Path(path).is_absolute():
+        candidates.append(Path(repo_root) / path)
+    for candidate in candidates:
+        try:
+            relative = candidate.resolve().relative_to(goals)
+        except (OSError, ValueError):
+            continue
+        if (len(relative.parts) == 2
+                and relative.parts[1] == definition_filename("goals")):
+            return True
+    return False
+
+
+def _resolve_validate_target(repo_root: Path, target: str,
+                             scope: str) -> tuple[Path, str]:
+    """Resolve `validate`'s target to (path, layer) for the layer it addresses."""
+    if scope == "goals":
+        return _resolve(repo_root, target, "goals"), "goals"
+    path = _resolve(repo_root, target)
+    if _is_goal_layer_definition(repo_root, path):
+        return path, "goals"
+    candidate = Path(target)
+    if not candidate.is_absolute():
+        candidate = Path(repo_root) / candidate
+    if _is_goal_layer_definition(repo_root, candidate):
+        return candidate, "goals"
+    return path, "anchor"
 
 
 # --version, wired through the one version source (C-8)
@@ -4383,27 +4477,32 @@ def _run_handoff_action(args, repo_root: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     _sig_guard(argv, declared=['--repo-root', '--json', '--scope', '--spec-dir', '--team', '--objective', '--title', '--criterion', '--boundary', '--set', '--clear', '--drop-inline', '--add', '--check', '--list', '--id', '--target', '--owner', '--owner-id', '--origin', '--dry-run', '--apply', '--command', '--tasks', '--handoff', '--classification', '--guidance', '--done', '--clear-done', '--mode'])  # answer --version / reject an undeclared option
-    # Shared flags are attached to BOTH the top-level parser and every subparser. That does
-    # NOT make them position-independent, and the comment here used to claim it did: argparse
-    # lets a subparser overwrite a namespace attribute the top level already set, so
-    # `goal-utils.py --json list` silently emits the human form and `--repo-root X list`
-    # silently resolves to the cwd. Measured 2026-10-04 (both orders compared through _emit).
-    # Pass these flags AFTER the action. Fixing the precedence would change behavior for all
-    # ten actions, which is outside 053's declared scope — escalated as research.md A-9 of
-    # spec 053-machine-decidable-artifacts, and pinned as measured by test_run_checks.py C-11
-    # so it cannot change silently in either direction.
+    # Shared flags are attached to BOTH the top-level parser and every subparser so they
+    # are position-independent: the subparser copy declares SUPPRESS defaults, so an
+    # option given before the action is never clobbered by a subparser default, and
+    # `--json list` / `list --json`, `--repo-root X list` / `list --repo-root X`,
+    # `--scope` and `--spec-dir` behave identically in both positions.
+    def _shared_options(target: argparse.ArgumentParser, *, suppress: bool) -> None:
+        none_default = argparse.SUPPRESS if suppress else None
+        false_default = argparse.SUPPRESS if suppress else False
+        target.add_argument("--repo-root", default=none_default,
+                            help="repository root (default: cwd)")
+        target.add_argument("--json", action="store_true", default=false_default,
+                            help="machine-readable output")
+        target.add_argument("--scope", choices=ARCHIVE_SCOPES, default=none_default,
+                            help="archive layer: anchor (.specify/anchoring/anchor.md), "
+                                 "goals (.specify/goals/goal.md), teams (.specify/teams/), "
+                                 "or auto (read-only single-layer resolution); the closed "
+                                 "member set is owned by shared/definitions/"
+                                 "anchor-definitions.md § Archive Layers")
+        target.add_argument("--spec-dir", default=none_default,
+                            help="the spec directory used to resolve origin and validate auto "
+                                 "inputs (repo-relative or absolute); never decides a landing point")
+
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--repo-root", default=None, help="repository root (default: cwd)")
-    common.add_argument("--json", action="store_true", help="machine-readable output")
-    common.add_argument("--scope", choices=ARCHIVE_SCOPES, default=None,
-                        help="archive layer: anchor (.specify/anchoring/anchor.md), "
-                             "goals (.specify/goals/goal.md), teams (.specify/teams/), "
-                             "or auto (read-only single-layer resolution); the closed "
-                             "member set is owned by shared/definitions/"
-                             "anchor-definitions.md § Archive Layers")
-    common.add_argument("--spec-dir", default=None,
-                        help="the spec directory used to resolve origin and validate auto "
-                             "inputs (repo-relative or absolute); never decides a landing point")
+    _shared_options(common, suppress=False)
+    sub_common = argparse.ArgumentParser(add_help=False)
+    _shared_options(sub_common, suppress=True)
 
     parser = argparse.ArgumentParser(
         description="Definition engine — stores anchor.md in the .specify/anchoring "
@@ -4414,11 +4513,11 @@ def main(argv: list[str] | None = None) -> int:
     _sig_configure(parser)
     sub = parser.add_subparsers(dest="action", required=True)
 
-    p_scope = sub.add_parser("resolve-scope", parents=[common],
+    p_scope = sub.add_parser("resolve-scope", parents=[sub_common],
                              help="read: resolve the anchor/goals/teams/auto archive-layer roots")
     p_scope.add_argument("--team", default=None, help="optional team slug for identity-aware auto")
 
-    p_create = sub.add_parser("create", parents=[common],
+    p_create = sub.add_parser("create", parents=[sub_common],
                               help="write: add a new definition to the anchoring archive")
     p_create.add_argument("slug")
     p_create.add_argument("--objective", required=True)
@@ -4428,35 +4527,35 @@ def main(argv: list[str] | None = None) -> int:
     p_create.add_argument("--boundary", action="append", default=[], metavar="TEXT",
                           help="an explicit exclusion, rendered under ## Boundaries")
 
-    p_validate = sub.add_parser("validate", parents=[common],
+    p_validate = sub.add_parser("validate", parents=[sub_common],
                                 help="read: validate one definition")
     p_validate.add_argument("target", help="goal slug or path to goal.md")
 
     p_check_stmt = sub.add_parser(
-        "check-statement", parents=[common],
+        "check-statement", parents=[sub_common],
         help="read: standalone dry-run shape validation of one Target statement "
              "(GD-2/GD-3); requires NO goal — usable before `create`")
     p_check_stmt.add_argument("statement", help="candidate Target statement")
 
-    sub.add_parser("list", parents=[common],
+    sub.add_parser("list", parents=[sub_common],
                    help="read: enumerate the anchor store (default) or, with "
                         "--scope goals, the action-level Goal store; --scope teams "
                         "is refused as scope-not-applicable")
 
-    p_status = sub.add_parser("status", parents=[common],
+    p_status = sub.add_parser("status", parents=[sub_common],
                               help="write: change lifecycle state")
     p_status.add_argument("slug")
     p_status.add_argument("--set", dest="target_state", required=True,
                           choices=LIFECYCLE_STATES)
 
-    p_objective = sub.add_parser("objective", parents=[common],
+    p_objective = sub.add_parser("objective", parents=[sub_common],
                                  help="write: replace the objective, recording the prior value")
     p_objective.add_argument("slug")
     p_objective.add_argument("--set", dest="new_objective", required=True, metavar="TEXT",
                              help="the replacement objective (outcome-shaped; GD-2/GD-3 apply)")
 
     p_criteria = sub.add_parser(
-        "criteria", parents=[common],
+        "criteria", parents=[sub_common],
         help="write: replace criteria, recording the prior value "
              "(destructive when emptied via --clear)")
     p_criteria.add_argument("slug")
@@ -4465,14 +4564,14 @@ def main(argv: list[str] | None = None) -> int:
                             help="deliberately empty the criteria set — overwrites the "
                                  f"existing criteria with {NO_CRITERIA_MARKER!r}")
 
-    p_migrate = sub.add_parser("migrate", parents=[common],
+    p_migrate = sub.add_parser("migrate", parents=[sub_common],
                                help="write: derive an Anchor definition from a team's "
                                     "inline goal and reference it as anchor_slug")
     p_migrate.add_argument("team_slug")
     p_migrate.add_argument("--drop-inline", action="store_true",
                            help="remove the team's inline goal after migrating (default: keep)")
 
-    p_bind = sub.add_parser("bind", parents=[common],
+    p_bind = sub.add_parser("bind", parents=[sub_common],
                             help="write: rewrite one definition's binding record "
                                  "(owner / owner_id / origin); every other byte is preserved")
     p_bind.add_argument("kind", choices=("goal", "team", "teams"),
@@ -4485,14 +4584,14 @@ def main(argv: list[str] | None = None) -> int:
     p_bind.add_argument("--origin", default=None,
                         help="null or an existing .specify/specs/<dir> basename; omit to keep")
 
-    p_binding = sub.add_parser("binding", parents=[common],
+    p_binding = sub.add_parser("binding", parents=[sub_common],
                                help="read: answer who owns one definition, from its "
                                     "binding record (zero writes)")
     p_binding.add_argument("kind", choices=("goal", "team", "teams"),
                            help="the archive layer the definition lives in")
     p_binding.add_argument("slug")
 
-    p_targets = sub.add_parser("targets", parents=[common],
+    p_targets = sub.add_parser("targets", parents=[sub_common],
                                help="read (--list/--check) | write (--add/--set): the "
                                     "Targets of one goal (038)")
     p_targets.add_argument("slug")
@@ -4509,7 +4608,7 @@ def main(argv: list[str] | None = None) -> int:
                            metavar="T-NNN", help="Target identity paired with --set")
 
     p_run_checks = sub.add_parser(
-        "run-checks", parents=[common],
+        "run-checks", parents=[sub_common],
         help="read: the five run-precondition checks for one team, in a single call "
              "(zero writes; 053)")
     p_run_checks.add_argument("team_slug", metavar="<team-slug>",
@@ -4520,11 +4619,11 @@ def main(argv: list[str] | None = None) -> int:
                                    "team.md focus_target")
 
     sub.add_parser(
-        "probe-residual", parents=[common],
+        "probe-residual", parents=[sub_common],
         help="read: enumerate the spec-local goal/team residuals (zero writes; 094)")
 
     p_family = sub.add_parser(
-        "command-family", parents=[common],
+        "command-family", parents=[sub_common],
         help="read: is a /speckit.<command> run in the goal/team command family? "
              "(zero writes; 094)")
     p_family.add_argument("--command", dest="command_name", required=True,
@@ -4532,14 +4631,14 @@ def main(argv: list[str] | None = None) -> int:
                           help="the command stem to judge, e.g. feedback")
 
     p_handoff = sub.add_parser(
-        "handoff-decision", parents=[common],
+        "handoff-decision", parents=[sub_common],
         help="read: direct | handoff from the declared task-count threshold "
              "(zero writes; 094)")
     p_handoff.add_argument("--tasks", dest="tasks_path", required=True, metavar="PATH",
                            help="path to the tasks file whose task rows are counted")
 
     p_mode = sub.add_parser(
-        "command-mode", parents=[common],
+        "command-mode", parents=[sub_common],
         help="read: does the named command declare this mode? (zero writes; the mode "
              "sets are derived from the canonical templates' argument-hint; 101 FR-020)")
     p_mode.add_argument("--command", dest="command_name", required=True,
@@ -4549,7 +4648,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="the mode to judge against that declaration")
 
     p_handoff_ref = sub.add_parser(
-        "handoff-ref", parents=[common],
+        "handoff-ref", parents=[sub_common],
         help="write: validate a handoff contract's goal_slug/team_slug and write the "
              "reverse handoff_ref on both definitions (094; C-58/C-59)")
     p_handoff_ref.add_argument("--handoff", dest="handoff_path", required=True,
@@ -4558,7 +4657,7 @@ def main(argv: list[str] | None = None) -> int:
                                     "validated before either reverse key is written")
 
     p_migrate_archive = sub.add_parser(
-        "migrate-archive", parents=[common],
+        "migrate-archive", parents=[sub_common],
         help="write: move spec-local definitions into the unified archive "
              "(archive-not-delete; explicit action, never implicit; 094)")
     archive_mode = p_migrate_archive.add_mutually_exclusive_group(required=True)
@@ -4569,7 +4668,7 @@ def main(argv: list[str] | None = None) -> int:
                               help="write the target, move the source tree, write the receipt")
 
     p_backfill = sub.add_parser(
-        "backfill-bindings", parents=[common],
+        "backfill-bindings", parents=[sub_common],
         help="write: insert the recorded binding (human / human / null) on archive "
              "residents that carry none (explicit action, never implicit; 094)")
     backfill_mode = p_backfill.add_mutually_exclusive_group(required=True)
@@ -4581,7 +4680,7 @@ def main(argv: list[str] | None = None) -> int:
     # C-28 — the action-level Goal group: a separate, clearly named group in this one
     # executable; it writes `.specify/goals/<slug>/goal.md` and nothing else.
     p_goal_create = sub.add_parser(
-        "goal-create", parents=[common],
+        "goal-create", parents=[sub_common],
         help="write: add an action-level Goal to .specify/goals/<goal-slug>/goal.md "
              "(requires at least one --done; guidance gets no GD-2 shape check)")
     p_goal_create.add_argument("slug")
@@ -4595,15 +4694,15 @@ def main(argv: list[str] | None = None) -> int:
     p_goal_create.add_argument("--title", default=None, metavar="TEXT",
                                help="human-readable heading; falls back to the slug")
 
-    sub.add_parser("goal-list", parents=[common],
+    sub.add_parser("goal-list", parents=[sub_common],
                    help="read: enumerate the action-level Goal store")
 
-    p_goal_view = sub.add_parser("goal-view", parents=[common],
+    p_goal_view = sub.add_parser("goal-view", parents=[sub_common],
                                  help="read: render one action-level Goal (exit 3 when absent)")
     p_goal_view.add_argument("slug")
 
     p_goal_modify = sub.add_parser(
-        "goal-modify", parents=[common],
+        "goal-modify", parents=[sub_common],
         help="write: change guidance or completion conditions, recording the prior value")
     p_goal_modify.add_argument("slug")
     p_goal_modify.add_argument("--guidance", default=None, metavar="TEXT")
@@ -4613,7 +4712,7 @@ def main(argv: list[str] | None = None) -> int:
                                help="deliberately empty the completion conditions")
 
     p_goal_status = sub.add_parser(
-        "goal-status", parents=[common],
+        "goal-status", parents=[sub_common],
         help="read (no --set) | write (--set): shared lifecycle; terminal is retained")
     p_goal_status.add_argument("slug")
     p_goal_status.add_argument("--set", dest="target_state", default=None,
@@ -4621,7 +4720,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # C-29 — the cleanup group: its own name, its own input, `--scope` inapplicable.
     p_cleanup = sub.add_parser(
-        "cleanup", parents=[common],
+        "cleanup", parents=[sub_common],
         help="read (--check) | write (--apply): the classified definition cleanup "
              "(anchor rename/normalization, action-goal migration, obsolete archival)")
     cleanup_mode = p_cleanup.add_mutually_exclusive_group(required=True)
@@ -4724,8 +4823,11 @@ def main(argv: list[str] | None = None) -> int:
                                title=args.title, boundaries=args.boundary)
             result = {"created": str(path.relative_to(repo_root))}
         elif args.action == "validate":
-            path = _resolve(repo_root, args.target)
-            ok, problems = validate_goal(path, repo_root)
+            path, layer = _resolve_validate_target(repo_root, args.target, scope_obj.scope)
+            if layer == "goals":
+                ok, problems = validate_action_goal(path, repo_root)
+            else:
+                ok, problems = validate_goal(path, repo_root)
             result = {"valid": ok, "problems": problems, "path": str(path)}
             if not ok:
                 _emit(result, args.json)
@@ -4793,7 +4895,9 @@ def main(argv: list[str] | None = None) -> int:
             result = {"kind": args.kind, "slug": args.slug, "binding": binding,
                       "path": str(path.relative_to(repo_root))}
         elif args.action == "binding":
-            result = binding_payload(repo_root, args.kind, args.slug)
+            layer = "goals" if (args.kind == "goal"
+                                and scope_obj.scope == "goals") else None
+            result = binding_payload(repo_root, args.kind, args.slug, layer)
         elif args.action == "check-statement":
             # Standalone pre-creation path (F-E12): `targets <slug> --check`
             # needs an existing goal (exit 3 without one), which made the

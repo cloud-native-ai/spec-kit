@@ -1,5 +1,8 @@
 # Agent 框架设计（概念模型）
 
+**Readers**: developers and authors reasoning about the Agent framework concept model.
+**Reading scenario**: when you need the Role x Stage x Type model, lifecycle and traceability of agents.
+
 > 本文档是 Spec Kit **Agent 框架的权威概念模型与设计说明**，描述当前**已实现**的机制。
 > 阅读顺序建议：先读本文档，再看 [command-and-skills.md](./command-and-skills.md)
 > 与 [templates-and-agents.md](./templates-and-agents.md)。
@@ -86,8 +89,9 @@ Agent 框架用**一个统一的概念模型**消除 Agent 定义上的几类混
 > **关于 UX Analyst**：用户体验分析师（UX Analyst）是内置的第 7 个 Worker 角色，负责分析与优化
 > **所有用户接口**——不仅是前端 / GUI 页面，也包括命令行（CLI）设计，以及 `/command` 与 skill 等
 > 与用户交互的部分。它以需求为输入、并评审既有接口，向 System Designer 与 Module Designer 输出
-> 跨全部用户界面（前端、CLI、命令、技能）的 UX 规范与交互契约。模板
-> `agent-capacity-ux-analyst-template.md` 与持久化 Agent `.specify/agents/templates/ux-analyst.agent.md` 均已提供。
+> 跨全部用户界面（前端、CLI、命令、技能）的 UX 规范与交互契约。能力模板
+> `skills/internal/create-agent/templates/agent-capacity-ux-analyst-template.md` 与角色模板
+> `skills/internal/create-agent/templates/agent-role-ux-analyst-template.md` 均已提供；持久化 Agent 由 `create-agent` 实例化生成。
 
 ## 四、Agent 的两种生命周期
 
@@ -114,7 +118,7 @@ qoder 覆盖内置专家用的同名 `.md`）**并存**。目录与发现细节�
 - **continuous（长期运营）**：按 cadence 长期运行，每个 cycle 在预算 / 约束 / 独立验证 / 状态脊柱下处理源源不断的工作。
 
 > 概念、四模式语义、目录布局与操作细节均在**团队文档集**：
-> [`docs/teams/overview.md`](../teams/overview.md)、[`docs/teams/orchestration.md`](../teams/orchestration.md)、[`docs/teams/continuous-operations.md`](../teams/continuous-operations.md)；
+> [`docs/reference/teams/overview.md`](../teams/overview.md)、[`docs/reference/teams/orchestration.md`](../teams/orchestration.md)、[`docs/reference/teams/continuous-operations.md`](../teams/continuous-operations.md)；
 > 单一真相源为 [`skills/internal/create-team/references/conceptual-model.md`](../../../skills/internal/create-team/references/conceptual-model.md) 与 [`operating-loops.md`](../../../skills/internal/create-team/references/operating-loops.md)。
 > 本框架文档只保留「团队 = 静态 Team 矩阵 + 动态 Loop」这一**概念**（见 §二、§三），不再复述编排操作。
 
@@ -176,4 +180,4 @@ qoder 覆盖内置专家用的同名 `.md`）**并存**。目录与发现细节�
 
 - **模板目录**：`skills/internal/create-agent/templates/`（单 Agent）与 `skills/internal/create-team/templates/agents/`（多 Agent）。
 - **持久化 Agent**：`.specify/agents/{templates,instances}/*.agent.md`。
-- **守卫测试**：`tests/contract/test_agent_skill_enablement.py`（技能赋能约定）、`tests/unit/test_agent_deprecated_terms.py`（术语规范，持续保证 `Stage` / `optimizer` 等命名在所有 live 制品中成立）。
+- **守卫测试**：`tests/contract/test_agent_skill_enablement.py`（技能赋能约定）、`tests/contract/test_role_templates.py` 与 `tests/contract/test_handoff_chain.py`（角色模板结构与交接链）。

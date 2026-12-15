@@ -7,6 +7,9 @@
 **Created**: 2026-11-09
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 093（Concurrency by Default）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 093（Concurrency by Default）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 框架里已有大量并发能力（064 的写线/worktree 与 integration queue、070 的 Work Package 与 `wp-gate.py`、092 的 goal/team 平行模型），但它们是**少数执行体的特权**而非基本属性：`/speckit.implement` 在 091 实测为 62 任务 / 单代理 / 116 分钟并触达 500 回合上限，`requirements` / `tasks` 之外的阶段不自带拆解规则，而**声明与执行脱节**——092 的 plan 声明「6 包并行」，执行它的协调者却没有派发工具，6 包被串行完成且无人察觉。

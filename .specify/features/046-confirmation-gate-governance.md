@@ -7,6 +7,9 @@
 **Created**: 2026-08-18  
 **Last Updated**: 2026-08-19
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 046（Confirmation Gate Governance）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 046（Confirmation Gate Governance）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Registered as Draft during `/speckit.clarify` for requirement 044 (2026-08-18), which resolved the binding decision: **new Feature** rather than binding 027 Team Management — team 流程是痛点核心但本需求的治理面(全框架门控分类判据、收尾确认非阻塞化、执行报告契约)横跨 team/goal/tools/skills/agents 多个命令域与共享工作流约定,属框架级横向交互策略,无既有 Feature 覆盖此职责。

@@ -7,6 +7,9 @@
 **Created**: 2026-06-22  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 025（Todo Command）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 025（Todo Command）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `/speckit.todo` provides List, Collection, Insertion, and Park modes. The scanner recognizes Markdown fences and source-comment markers, emits context and malformed-block diagnostics as JSON, converts blocks into bounded execution plans, removes completed blocks in the execution step, and stores parked ideas under `.specify/memory/todo/`.

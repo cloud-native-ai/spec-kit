@@ -7,6 +7,9 @@
 **Created**: 2026-07-28  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 037（Docs Command）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 037（Docs Command）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `/speckit.docs` is a dual-skill orchestration layer: structural actions delegate to `create-docs`, and content actions delegate to `improve-docs`. The current `docs-utils.py` engine provides nine actions across notes lifecycle, validation, audit, link repair, and diagram-obligation checks. The managed target-structure declaration lives at `docs/.speckit/target-structure.md`, with run artifacts under `docs/.speckit/plans/` and `docs/.speckit/audit/`.
@@ -28,7 +31,7 @@
 
 2026-09-05 `/speckit.implement`(需求 049-docs-reconcile):实现**目标结构驱动三段式编排**——跨运行 `.specify/docs/target-structure.md` 受管块、容忍带后分型动作、create-docs/improve-docs 双技能机械路由、带参调协叠加与顺序内容扇出。实现期用户修订把命令的核心进一步明确为“**写什么 / 放哪里**”:写作计划必须综合目标读者/任务语境/本次输入/仓库证据/写作边界;落位先检索 canonical owner,存在则更新、否则唯一创建;创建/移动后同步人类索引并通过 `/speckit.instructions` 刷新 Agent Documentation Map。
 
-实现证据:99/99 目标契约通过;全套 47 failed / 2257 passed / 1 skipped,失败 node ID 与实现前基线 47 项完全一致(0 新增/0 消失);命令 4 副本与 3 对目标镜像一致,全局 mirror scan 保持既有 6 MISS / 0 DIFF(无新增);confirmation gate 保持 23(`governance_kept=10`,`destructive=13`)/0 violations;docs validate 仅保留既有 `type-follows-stage-misclassification.md` 非规范状态 residual。三轮 active Qoder Skill 隔离 dogfood:US1 首次声明+稳定重跑+3 问零写+实态脱节只提议;US2 2/2 动作路由正确且 79/79 未涉文档 hash 不变;US3 五类内容输入齐全、唯一文档/零近重复、README+目录索引+instructions Map 三入口可达、块外字节不变、扇出 21→完成2/待续19。7/7 SC pass;Feature 状态保持 Implemented。
+实现证据:引用，as-of 2026-12-15，source: .specify/specs/049-docs-reconcile/verification.md；99/99 目标契约通过;全套 47 failed / 2257 passed / 1 skipped,失败 node ID 与实现前基线 47 项完全一致(0 新增/0 消失);命令 4 副本与 3 对目标镜像一致,全局 mirror scan 保持既有 6 MISS / 0 DIFF(无新增);confirmation gate 保持 23(`governance_kept=10`,`destructive=13`)/0 violations;docs validate 仅保留既有 `type-follows-stage-misclassification.md` 非规范状态 residual。三轮 active Qoder Skill 隔离 dogfood:US1 首次声明+稳定重跑+3 问零写+实态脱节只提议;US2 2/2 动作路由正确且 79/79 未涉文档 hash 不变;US3 五类内容输入齐全、唯一文档/零近重复、README+目录索引+instructions Map 三入口可达、块外字节不变、扇出 21→完成2/待续19。7/7 SC pass;Feature 状态保持 Implemented。
 
 2026-09-02 `/speckit.tasks`(需求 049-docs-reconcile):产出依赖有序 `tasks.md` 共 **35 项**(Setup 2 / Foundational 3 / US1 8 / US2 9 / US3 7 / Polish 6),Tests Mode ON(宪法 IV + VII template-only gate),MVP=US1+US2,10 项有效并行机会;实现期用户修订后 19 FR / 7 SC 均有覆盖矩阵。后续 `/speckit.analyze` 发现并修复 8 项跨产物问题:移除目标声明契约中的 owner 枚举副本、补齐 FR-003/FR-015 的测试/实现/表面验证、把 GATE-2/5/8 改为确定性命令、统一契约修订计数为 6、串行化 verification.md 写入、更新阶段快照、指定 active CLI Skill + disposable worktree 验证机制、区分生产制品与测试证据文件。Feature 状态保持 Implemented;tasks 阶段仅更新演进记录,不回退状态。
 

@@ -1,10 +1,13 @@
 # The Quality Loop: Executor-Evaluator-Optimizer (EEI)
 
+**Readers**: agent designers implementing or reviewing the EEI quality loop.
+**Reading scenario**: when you need how the Executor-Evaluator-Optimizer loop runs inside a role-scoped supervisor.
+
 A quality optimization pattern for AI agent workflows. Instead of running a task once and accepting the result, the loop iteratively improves output until a measurable quality threshold is met.
 
 > **Model alignment (Role × Stage × Type)**: the loop runs over three **Stages** of a single Role — `executor` (Type **Worker**), `evaluator` (Type **Meta**), and `optimizer` (Type **Meta**). The orchestrator is the **Team Supervisor** (Meta role).
 >
-> **Where this fits**: this document details the *quality Loop* itself, as it runs inside a single **role-scoped supervisor** (single-agent). For the concept model see [design.md](./design.md); for the templates that back the loop see [templates-and-agents.md](./templates-and-agents.md); for how it scales up into the team-level **iteration** pattern and its long-lived **continuous** form, see [`docs/teams/orchestration.md`](../teams/orchestration.md).
+> **Where this fits**: this document details the *quality Loop* itself, as it runs inside a single **role-scoped supervisor** (single-agent). For the concept model see [design.md](./design.md); for the templates that back the loop see [templates-and-agents.md](./templates-and-agents.md); for how it scales up into the team-level **iteration** pattern and its long-lived **continuous** form, see [`docs/reference/teams/orchestration.md`](../teams/orchestration.md).
 
 ## Pattern Overview
 
@@ -143,4 +146,4 @@ Canonical templates (author/edit here — see [templates-and-agents.md](./templa
 - **Loop orchestration**: `skills/internal/create-team/templates/agents/agent-triad-orchestration-template.md`
 - **Supervision snippet** (single source): `skills/internal/create-agent/templates/agent-supervision-delegation.md`
 
-Normative source: the templates above plus the persisted role agents under `.specify/agents/templates/`. The team-level **iteration** and **continuous** patterns that build on this loop are documented in [`docs/teams/orchestration.md`](../teams/orchestration.md).
+Normative source: the templates above plus the persisted role agents under `.specify/agents/templates/`. The team-level **iteration** and **continuous** patterns that build on this loop are documented in [`docs/reference/teams/orchestration.md`](../teams/orchestration.md).

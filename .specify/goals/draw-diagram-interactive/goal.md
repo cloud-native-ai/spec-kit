@@ -1,7 +1,7 @@
 ---
-status: active
+status: achieved
 created: 2026-10-14
-updated: 2026-10-14
+updated: 2026-12-15
 binding:
   owner: human
   owner_id: human
@@ -24,4 +24,5 @@ draw-diagram 技能具备绘制可交互图表的能力:图表可根据用户输
 
 ## History
 
-- 2026-10-14 — created.
+2026-10-14 — created.
+- 2026-12-15 — status active -> achieved.

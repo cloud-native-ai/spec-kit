@@ -1,5 +1,8 @@
 # `/speckit.todo` — Todo Command
 
+**Readers**: developers and agents invoking `/speckit.todo` — TODO 管家：列出、扫描、插入 TODO 块并寄存搁置想法；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.todo` 的用途（TODO 管家：列出、扫描、插入 TODO 块并寄存搁置想法）、语法、执行流程、产物与退出行为时。
+
 Find and manage marked TODO blocks in your workspace.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/todo.md` 的 `classification` 标记。

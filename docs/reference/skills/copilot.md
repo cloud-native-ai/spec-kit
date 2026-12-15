@@ -1,5 +1,8 @@
 # Agent Skills in GitHub Copilot (VS Code) — source and summary
 
+**Readers**: maintainers tracing the upstream GitHub Copilot (VS Code) customization documentation behind this summary page.
+**Reading scenario**: when verifying which VS Code Copilot documentation this page summarizes and what its links cover.
+
 - **Official documentation:** <https://code.visualstudio.com/docs> (Copilot → customization / Agent Skills)
 - **Copilot documentation:** <https://docs.github.com/en/copilot>
 - **Open standard:** <https://agentskills.io>

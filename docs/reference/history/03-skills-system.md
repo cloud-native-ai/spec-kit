@@ -1,5 +1,8 @@
 # 03 · Skills 体系建设
 
+**Readers**: contributors tracing how the skills system was consolidated (017 merges, git-workflow three modes, 021 per-agent configuration).
+**Reading scenario**: when you need the distilled decisions and lessons on skill-system construction and configuration.
+
 > 覆盖会话:`031835d1`(017 草稿合并)、`46a705d0`(git-workflow 三模式)、`5878b07d`(021 Agent 特定配置)。时间跨度 2026-06-18 → 2026-06-25。
 
 ## A. 草稿合并为正式 skill(017,031835d1)

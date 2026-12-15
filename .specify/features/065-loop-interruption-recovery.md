@@ -7,6 +7,9 @@
 **Created**: 2026-10-21
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 065（SDD 循环中断感知与状态恢复）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 065（SDD 循环中断感知与状态恢复）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 实测事故（xuanji-doc 线 015）暴露的不是单阶段执行能力不足，而是驱动侧缺少统一的状态感知与恢复程序：plan 阶段派发后未在同一回合启动 watcher，Mac 休眠导致会话挂起；qodercli 以 `exit=1` 退出且无哨兵，plan 全套产物齐全但未提交；循环静默停摆约 13 小时，状态脊未落 `stalled` / `reentry-required`，恢复只能人工逐一检查 pid/status/log/heartbeat/产物与 git 提交。

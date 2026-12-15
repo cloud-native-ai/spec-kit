@@ -1,0 +1,27 @@
+{
+  "run_id": "20261215T121500Z-eae4ed56",
+  "feature": null,
+  "diagrams": [
+    {
+      "document": "docs/tutorials/quickstart.md",
+      "engine": "plantuml",
+      "engine_reason": "Existing editable PlantUML source docs/assets/quickstart-workflow.puml with rendered .svg/.png faces already referenced by the document; trace record back-filled for the existing diagram pair without re-rendering.",
+      "ldm_summary": "diagram_class=activity; elements=3 phases (Setup, Customize, Core Development), auxiliary commands and role-agent notes; relations=command pipeline edges and side notes; zones=three phases",
+      "delivery": {
+        "accepted": true,
+        "unmet": []
+      },
+      "source": "docs/assets/quickstart-workflow.puml",
+      "rendered": [
+        {
+          "path": "docs/assets/quickstart-workflow.svg",
+          "sha256": "e96edde57dae4cb42c1dae17b8d2aa749a68b4ab88c06d2cce5a5bc1ad208dea"
+        },
+        {
+          "path": "docs/assets/quickstart-workflow.png",
+          "sha256": "3abfc4158cd7061588001bc5f412c26923aa7411eb8a9ee0461d2aa1be427589"
+        }
+      ]
+    }
+  ]
+}

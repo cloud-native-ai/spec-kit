@@ -1,5 +1,8 @@
 # opencode
 
+**Readers**: developers adopting the opencode terminal agent (`.opencode/command` markdown commands) with Spec Kit.
+**Reading scenario**: when reviewing opencode provider and installation notes, its `.opencode/` layout and official docs.
+
 - **Agent key:** `opencode`
 - **Tier:** 1
 - **Agent folder:** `.opencode/` (commands in `.opencode/command`, `.md` files)

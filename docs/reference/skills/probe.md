@@ -1,5 +1,8 @@
 # Probe System
 
+**Readers**: framework authors instrumenting or querying detection points through the umbrella probe infrastructure.
+**Reading scenario**: when you need the probe Class x Object x Handler x Binding model, `probe-utils.py` actions or the host read-only boundary.
+
 The umbrella probe infrastructure (spec 056): every detection point in the framework is a
 first-class, queryable, modifiable entity. This page is the documentation face; the truth
 sources own every fact and are never restated here.

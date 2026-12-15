@@ -1,6 +1,6 @@
 # Feature Specification: Portable Skill Creation
 
-**Feature Branch**: `013-portable-skill-creation`  
+**Requirement Branch**: `013-portable-skill-creation`  
 **Created**: 2026-06-05  
 **Status**: Draft  
 **Input**: User description: "优化templates/commands/skills.md相关的命令和skills/external/create-skills中的skill实现,需要让通过这个命令和skill创建的skill更加通用,比如移除tools的逻辑(创建tools的环境也就是创建skill的环境和执行skill的环境可能存在差异,tools有可能不可用)."

@@ -1,5 +1,8 @@
 # /speckit.plan
 
+**Readers**: developers and agents invoking `/speckit.plan` — 基于需求生成实现规划，产出 plan.md 设计产物；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.plan` 的用途（基于需求生成实现规划，产出 plan.md 设计产物）、语法、执行流程、产物与退出行为时。
+
 Generate a detailed implementation plan from the requirements specification, producing technical architecture decisions and design artifacts.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/plan.md` 的 `classification` 标记。

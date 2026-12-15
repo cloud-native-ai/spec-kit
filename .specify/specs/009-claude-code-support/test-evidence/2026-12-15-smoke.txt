@@ -1,0 +1,24 @@
+# Smoke run — 009-claude-code-support
+# date: 2026-12-15T12:39:20Z
+# cwd: /storage/project/cloud-native-ai/spec-kit
+# head: 2d94516e150dd7f3dbb22e0b4a7167e25852d913
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_claude_command_generation.py tests/unit/test_claude_ignore_policy.py tests/integration/test_claude_refresh.py tests/integration/test_claude_validation.py -q
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_claude_command_generation.py tests/unit/test_claude_ignore_policy.py tests/integration/test_claude_refresh.py tests/integration/test_claude_validation.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........                                                                 [100%]
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 384 warnings in 6.84s
+# exit_code=0
+# duration_s=9

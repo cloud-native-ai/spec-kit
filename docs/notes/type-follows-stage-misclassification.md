@@ -2,12 +2,15 @@
 title: "问题诊断:Type-follows-Stage 规则将流程阶段与抽象层次错误耦合"
 created: 2026-07-30
 expires: 2026-09-28
-status: resolved
+status: archived
 target: "skills/internal/create-team/references/conceptual-model.md"
 tags: [conceptual-model, agent-team, type-system, diagnosis]
 ---
 
 # 问题诊断报告:Type-follows-Stage 派生规则的概念错误
+
+**Readers**: maintainers reviewing the Type-follows-Stage diagnosis and fix.
+**Reading scenario**: when you need the root-cause analysis and chosen remedy for the stage and type coupling defect.
 
 > **已修复(2026-07-30)**:按**方案 A** 实施完毕。派生规则改为"按操作对象判定"的判据规则,
 > 保留 Team Supervisor 恒 Meta 这一半正确耦合。沿扩散路径逐层修正:规范(conceptual-model.md)

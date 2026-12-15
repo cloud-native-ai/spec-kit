@@ -69,6 +69,7 @@ The pointers stay valid when the plan's contents change because they carry no co
 - **Ready for Review**: [STATUS_READY_FOR_REVIEW_CRITERIA]
 - **Sealed**: [STATUS_SEALED_CRITERIA]
 - **Completed** (legacy — closed for new work): [STATUS_COMPLETED_CRITERIA]
+- **Relocated** (terminal — archive/moved pointer): [STATUS_RELOCATED_CRITERIA]
 
 ### Canonical Status State Machine (single source of truth)
 
@@ -88,7 +89,16 @@ Owner of the schemas projected here: `shared/workflow/acceptance-hardening.md` �
 | Implemented | Ready for Review | `/speckit.review` (or human) | **Four conjunctive conditions, all required**: every deferred (`[~]`) task resolved or explicitly waived; review evidence produced; the current code-segment record (`code-review.md`) contains no `blocking` entry; and no `final`-path criterion sits in `blocked` / `deferred` / `fail` unless an explicit user waiver names it. Stated in full in **the gate below**, which owns them — this cell is their summary. |
 | Ready for Review | Sealed | `/speckit.seal` | **Terminal status for new work.** Review concluded with zero unhandled P0, acceptance records complete, merge-back done when slices exist — the conjunctive conditions are owned by `shared/workflow/acceptance-hardening.md` § Feature Status, and this cell is their summary. |
 | Ready for Review | Completed | **legacy only — closed for new work** | Retained for records written before `Sealed` existed: no retroactive rewrite, no downgrade, and new work MUST NOT land `Completed`. A legacy `Completed` row does not automatically earn archive admission. |
+| Sealed | Relocated | `/speckit.feature` — archive-pointer action | **Terminal archive/moved pointer.** The feature row and detail are retained as history while the capability moved out of the repository or was absorbed into another feature; written only after `seal-utils.py --action archive-gate` admits the row. No transition leaves `Relocated`. |
+| Completed | Relocated | `/speckit.feature` — archive-pointer action | **Legacy only.** A legacy `Completed` row reaches `Relocated` only with the explicit user ruling recorded per `seal-utils.py --action archive-gate`; no other status enters `Relocated`. No transition leaves `Relocated`. |
 | Sealed | Ready for Review | `/speckit.seal` — audit correction | Permitted **only** as an audit correction, and only while it cites the evidence that falsifies the seal conclusion (same shape as `Implemented → Blocked`). |
+
+`Relocated` is a **terminal archive/moved pointer** status: the registry row and detail are retained as
+history while the capability moved out of the repository or was absorbed into another feature. It is entered
+only through the archive-pointer action owned by `/speckit.feature`, after `seal-utils.py --action archive-gate`
+admits the row (`Sealed`, or a legacy `Completed` row carrying the explicit user ruling); no transition leaves
+it, and its status × verdict treatment (excluded by name, not a live row) is owned by
+`shared/definitions/non-disposable-definitions.md` § Status Readability.
 
 #### `Planned → Implemented` — four conjunctive conditions
 
@@ -127,7 +137,7 @@ A feature that satisfies (1), (2) and (4) but not (3) — zero open tasks, a sta
 | [FEATURE_NAME] | Short human-readable name (2-5 words) |
 | [FEATURE_SLUG] | Kebab-case combination of ID + normalized name (e.g., 001-feature-mechanism-redesign) |
 | [FEATURE_DESCRIPTION] | One-line summary in natural language |
-| [FEATURE_STATUS] | Draft | Planned | Implemented | Blocked | Ready for Review | Sealed | Completed |
+| [FEATURE_STATUS] | Draft | Planned | Implemented | Blocked | Ready for Review | Sealed | Completed | Relocated |
 | [FEATURE_CREATED_DATE] | ISO date when first created (YYYY-MM-DD) |
 | [FEATURE_LAST_UPDATED_DATE] | ISO date of last modification (YYYY-MM-DD) |
 | [FEATURE_OVERVIEW] | Paragraph explaining motivation and context |

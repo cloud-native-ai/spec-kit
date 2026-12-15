@@ -1,5 +1,8 @@
 # 提议：把 `sdd-workflow` 从「技能」重构为「共享参考目录」
 
+**Readers**: maintainers reviewing the historical refactor proposal for sdd-workflow.
+**Reading scenario**: when you need the archived proposal to turn sdd-workflow from a skill into a shared reference directory.
+
 > 本文评估一个提议：`sdd-workflow` 用「技能」实现不合适，应改为**安装前 `share/workflow`、安装后 `.specify/share/workflow`** 的共享知识目录，在 `init` 时拷贝到目标位置，供整个 speckit 命令与技能引用。
 
 ## 1. 背景：`sdd-workflow` 是什么、何时/为何加入

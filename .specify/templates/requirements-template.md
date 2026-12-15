@@ -3,6 +3,10 @@
 **Requirement Branch**: `[###-requirement-name]`  
 **Created**: [DATE]  
 **Status**: Draft  
+<!-- `**Status**` 是初始/作者标注（authoring annotation；历史遗留值如 `Draft`/`Planned` 原样保留），
+     不是生命周期状态，也不参与任何生命周期转换。Feature 生命周期状态的唯一权威是
+     `.specify/features.md` 注册表的 `Status` 列（状态机 owner：`shared/workflow/feature-integration.md`
+     § Status State Machine）；本文件不随阶段更新该字段。 -->
 **Flow Class**: [FLOW CLASS]
 **Flow Type**: [FLOW TYPE]
 <!-- 这两行是特性线类别的唯一声明处，由 /speckit.requirements 语义判定后自动写入，作者可改：

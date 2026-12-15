@@ -1,5 +1,8 @@
 # /speckit.team
 
+**Readers**: developers and agents invoking `/speckit.team` — 团队操作统一入口（四模式 create / modify / run / view）：按意图路由创建、修改、运行或只读查看代理团队；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.team` 的用途（团队操作统一入口（四模式 create / modify / run / view）：按意图路由创建、修改、运行或只读查看代理团队）、语法、执行流程、产物与退出行为时。
+
 The single entry point for **all team operations** — create, modify, run, and view agent teams. `/speckit.team` is the multi-agent analogue of `/speckit.agents`: it recognizes your intent and routes it to the owning team skill. Single-agent authoring lives in `/speckit.agents`; team operations live here.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/team.md` 的 `classification` 标记。
@@ -20,7 +23,7 @@ A **team** has two structures (defined once in `skills/internal/create-team/refe
 
 An `iteration`/`continuous` team MUST include **exactly one** Team Supervisor (Meta role); a `parallel`/`serial` team MAY use one as the Lead / quality gate.
 
-Persistent teams own a directory `.specify/teams/<slug>/` — the definition lives at `.specify/teams/<slug>/team.md` (Markdown + YAML frontmatter, no per-tool symlink) and per-run reports accumulate under `.specify/teams/<slug>/runs/`. A **continuous** team additionally owns tracked operating-spine files — `constraints.md`, `STATE.md`, `run-log.jsonl` (see [`docs/teams/continuous-operations.md`](../teams/continuous-operations.md)).
+Persistent teams own a directory `.specify/teams/<slug>/` — the definition lives at `.specify/teams/<slug>/team.md` (Markdown + YAML frontmatter, no per-tool symlink) and per-run reports accumulate under `.specify/teams/<slug>/runs/`. A **continuous** team additionally owns tracked operating-spine files — `constraints.md`, `STATE.md`, `run-log.jsonl` (see [`docs/reference/teams/continuous-operations.md`](../teams/continuous-operations.md)).
 
 ## Syntax
 
@@ -132,12 +135,12 @@ reader is `scripts/python/team-view.py`; the command renders nothing itself.
 
 ## Collaboration Patterns
 
-Four patterns; the anchor decides which fits. The first three are **bounded** (run once and stop); `continuous` is **unbounded** (operates on a cadence). Pick with the decision tree in [`docs/teams/orchestration.md`](../teams/orchestration.md).
+Four patterns; the anchor decides which fits. The first three are **bounded** (run once and stop); `continuous` is **unbounded** (operates on a cadence). Pick with the decision tree in [`docs/reference/teams/orchestration.md`](../teams/orchestration.md).
 
 - **parallel** (效率优先) — independent Workers dispatched together with disjoint write territories
 - **serial** (质量优先) — an ordered DAG chain where each stage's output feeds the next via file-path-only handoff, with a simple verification between each step and its predecessor
 - **iteration** (目标收敛) — Workers + exactly one **Team Supervisor** (Meta role) iterate to a quality threshold, then deliver and stop
-- **continuous** (长期运营) — runs on a cadence; each cycle reads constraints + budget, acts, independently verifies, scores, critiques, and updates a cross-run state spine (maturity L1→L2→L3; see [`docs/teams/continuous-operations.md`](../teams/continuous-operations.md))
+- **continuous** (长期运营) — runs on a cadence; each cycle reads constraints + budget, acts, independently verifies, scores, critiques, and updates a cross-run state spine (maturity L1→L2→L3; see [`docs/reference/teams/continuous-operations.md`](../teams/continuous-operations.md))
 
 ## Output Artifacts
 

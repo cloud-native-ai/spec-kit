@@ -1,5 +1,8 @@
 # `/speckit.anchor`
 
+**Readers**: developers and agents invoking `/speckit.anchor` — 锚点档案的唯一撰写入口，七模式；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.anchor` 的用途（锚点档案的唯一撰写入口，七模式）、语法、执行流程、产物与退出行为时。
+
 Author and manage **Anchor definitions** — the sole authoring entry for the anchor archive: create, view, modify, and manage the Targets of a project-level anchor, migrate a team's inline goal into an Anchor, move spec-local legacy trees into the unified archive, and coordinate teams that serve one Anchor.
 
 - **Source of truth**: `templates/commands/anchor.md`
@@ -109,7 +112,7 @@ A team references its Anchor by declaring `anchor_slug` in its `team.md` — ide
 
 ## Write boundary
 
-`.specify/anchor.md` definitions are written only through this command and the engine. No other command, skill, script or run writes an anchor definition, and this command never writes the action-level Goal store (`.specify/goals/**`) or any team definition except through `migrate`'s declared inline-goal reference. Action-level guidance is `/speckit.goal`'s surface.
+`.specify/anchoring/<anchor-slug>/anchor.md` definitions are written only through this command and the engine. No other command, skill, script or run writes an anchor definition, and this command never writes the action-level Goal store (`.specify/goals/**`) or any team definition except through `migrate`'s declared inline-goal reference. Action-level guidance is `/speckit.goal`'s surface.
 
 ## See also
 

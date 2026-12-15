@@ -7,6 +7,9 @@
 **Created**: 2026-10-24  
 **Last Updated**: 2026-11-22 (review-fix F3：**索引状态列已由 `Planned` 推进为 `Implemented`**——069a / 069b 均 Implemented，Pre-Status-Flip 四项全过；`Ready for Review` 与 `Completed` 均未主张。切片 069b：`tasks.md` 29 行全 `[X]`；SC 状态 pass 4 / unknown 1（SC-004 的两名独立判定者未执行，不记达成）；名字级零 NEW；镜像字节等同；条款覆盖 52（plan 期 51 + review-fix F5 追加的 C-12）；结构面 violations 3（零新增）。)
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 069（执行/表达二元分类与文档型 SDD 同构（Execution/Expression Classes & Document-Form SDD））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 069（执行/表达二元分类与文档型 SDD 同构（Execution/Expression Classes & Document-Form SDD））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 框架今天只有一条分类轴（复杂度轴：复杂/简单命令，决定有没有 wrap-up 面），没有一条回答「这个流程的交付物由什么验收」的轴。结果是文档型工作被迫套用为代码设计的门禁：Markdown 架构文档要过构建与结构检查，而这些检查通过并不证明内容正确；与此同时，真正的文档型判据（读者是否读懂、事实是否与外部相符、同一事实是否只有一处）散落在 `user-facing-comprehension.md`、`one-source-of-truth.md`、`create-docs` / `improve-docs` 里，没有被组织成一组门禁。本 Feature 把「执行 / 表达」立为一等分类轴，用它选择**门禁算子集**（不改变阶段、不改变严重级、不减少门禁），再把「代码是以计算机语言写的文档、文档是以人类语言写的代码」落成 8 行 × 3 面的可核对映射与四类不可同构边界，使同构可判定而不是比喻。

@@ -1,5 +1,8 @@
 # Installation Guide
 
+**Readers**: users installing the `specify` CLI and initializing a project.
+**Reading scenario**: when you need the installation steps and initialization guidance.
+
 ## Prerequisites
 
 - **Linux/macOS** (or Windows)

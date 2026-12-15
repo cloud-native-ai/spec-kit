@@ -1,5 +1,8 @@
 # `/speckit.goal`
 
+**Readers**: developers and agents invoking `/speckit.goal` — 行动级目标档案（四模式）；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.goal` 的用途（行动级目标档案（四模式））、语法、执行流程、产物与退出行为时。
+
 Author and manage **action-level Goal definitions** — the sole entry for creating, viewing, modifying, and reporting or transitioning the lifecycle state of short-horizon practical guidance.
 
 - **Source of truth**: `templates/commands/goal.md`

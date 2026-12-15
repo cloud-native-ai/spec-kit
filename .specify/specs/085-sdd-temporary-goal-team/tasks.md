@@ -23,7 +23,7 @@
 
 ## Completion Gate
 
-- GATE-1: Full suite has zero NEW failures vs the S0 baseline — check: `scripts/bash/run-tests.sh --names-out .specify/specs/085-sdd-temporary-goal-team/test-evidence/final-failed.txt` and `comm -13 test-evidence/baseline-failed.txt test-evidence/final-failed.txt`.
+- GATE-1: Full suite has zero NEW failures vs the S0 baseline — check: `scripts/bash/run-tests.sh --names-out .specify/specs/085-sdd-temporary-goal-team/test-evidence/final-failed.txt` and `comm -13 test-evidence/baseline-failed.txt test-evidence/final-failed.txt` (planned — GATE-1 not yet run; both files not recorded).
 - GATE-2: Mirror and command copies are clean — check: `python3 scripts/python/sync-mirrors.py --check` and `python3 scripts/python/regen-command-copies.py --check` both exit 0.
 - GATE-3: Render manifest and agent cleanup are complete — check: `grep -R "sdd-executor" agents .specify/agents .qoder .claude .github .opencode` returns no live definition; `test_unified_turn_budget.py` passes.
 - GATE-4: No open task rows — check: `grep -cE '^- \[[ >]\]' .specify/specs/085-sdd-temporary-goal-team/tasks.md` returns 0; every `final`-path SC has `SC-NNN_status=pass` and the smoke record is present in `verification.md`.

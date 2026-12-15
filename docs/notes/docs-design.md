@@ -11,6 +11,9 @@ tags: [docs, design]
 
 # 整合方案：K8s 基底 + ADR 机制 + 根目录索引
 
+**Readers**: maintainers reviewing the design that led to the current docs taxonomy.
+**Reading scenario**: when you need the historical design proposal for the root index and ADR mechanism.
+
 ## 整体结构
 
 ```

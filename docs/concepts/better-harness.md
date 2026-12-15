@@ -1,5 +1,8 @@
 # Better Harness Orientation
 
+**Readers**: contributors improving guidance, skills, agents or workflows who need the shared better-harness goal model.
+**Reading scenario**: when aligning an improvement with the harness feedforward/feedback model or checking what the goal covers.
+
 Spec Kit ships several improvement mechanisms — the feedback layer, the evidence
 layer, and the `create-*` / `improve-*` skill families. **Better Harness** is the
 name of the single goal they all serve: making every project a better *harness*
@@ -14,7 +17,7 @@ and carry lessons forward.
 
 ## Where the goal is expressed
 
-| Layer | Location | Role |
+| Layer | Where it lives | Role |
 |-------|----------|------|
 | Governance | `.specify/constitution.md` — Principle XIII *Better-Harness Orientation* | Binding statement: improvement units reference the goal model and obey evidence discipline |
 | Canonical goal model | `.specify/shared/guidelines/better-harness.md` | Single source of truth: harness definition, feedforward/feedback loop, five-dimension model, evidence red lines, improvement tracks |

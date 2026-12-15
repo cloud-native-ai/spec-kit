@@ -7,6 +7,9 @@
 **Created**: 2026-08-20  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 047（Framework Material Hygiene(框架资料卫生)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 047（Framework Material Hygiene(框架资料卫生)）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Registered as Draft during `/speckit.clarify` for requirement 045 (2026-08-20), which resolved the binding decision: **new Feature** rather than binding 037 Docs Command / 038 Evidence Infrastructure / 025 Todo Command —— 资料卫生是横向能力,治理面横跨 memory/docs/specs/镜像/链接多个域;037 仅覆盖 docs/ 内容收敛,038 是证据采集层(过期证据 todo 只是触发实例而非治理对象),025 管理 TODO 块。遵循 046 先例(框架级横向能力新建 Feature)。

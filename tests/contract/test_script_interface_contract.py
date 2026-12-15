@@ -4701,9 +4701,10 @@ def test_t084_an_option_before_the_subcommand_is_never_silently_ignored(tmp_path
         f"option — the recorded discrepancy; got {outcomes['library-defect']}"
     )
     goal = _text(ROOT / "scripts" / "python" / "goal-utils.py")
-    assert "NOT make them position-independent" in goal, (
-        "T084: the discrepancy is documented at the library's own parser, so the fixture's "
-        "second shape is the measured behaviour of a real script rather than an invented one"
+    assert "position-independent" in goal and "NOT make them position-independent" not in goal, (
+        "T084: the recorded library defect is fixed at goal-utils.py — its shared options "
+        "are position-independent, so the fixture's second shape is a regression model "
+        "rather than the live script's behavior"
     )
 
 

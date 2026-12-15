@@ -7,6 +7,9 @@
 **Created**: 2026-12-11
 **Last Updated**: 2026-12-11（implement 实现读数：守卫 7 函数五面全绿 / PA7 日期化修订 / 两顶帽子零新增漂移 / 范围读数 EAS 27 + stage 9 + sink 55 + stage-accounting 20（violations 0）；详见 Status Tracking implement 行与 `verification.md`）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 124（Documentation Pattern Discipline（文档模式化与索引纪律））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 124（Documentation Pattern Discipline（文档模式化与索引纪律））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Standalone Feature registered at the requirements stage of line `124-docs-pattern-discipline` (2026-12-11, per the dispatch brief's fixed identity: spec directory, branch and registry row all named `124-docs-pattern-discipline`). Motivation: the documentation space has structural and lifecycle governance (create-docs baseline and reconcile loop, notes lifecycle, diagram obligation 087, link repair, audit) but lacks two content/navigation disciplines the user commissioned: documents must carry abstract design patterns rather than second copies of owner-recorded concrete facts, and documents must be navigable — readers declared, every document indexed, links resolvable, one machine-readable index for agents.

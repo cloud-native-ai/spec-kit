@@ -1,10 +1,13 @@
-# 项目历史会话知识库(docs/history)
+# 项目历史会话知识库(docs/reference/history)
+
+**Readers**: anyone browsing the theme-aggregated project history knowledge base distilled from the historical sessions.
+**Reading scenario**: when you want the reading order, the six theme documents and the meta-conclusions extracted from those sessions.
 
 本目录从 Claude Code 针对本项目的 **25 个历史对话 session**(约 28MB / 98 万字符)中提炼而成。不保存原文,只沉淀有长期价值的信息,按**主题聚合**组织。
 
 提炼侧重五个维度:**① 关键决策与理由 ② 可复用经验/踩坑 ③ 未完成/待办 ④ 关键交互流程 ⑤ 用户与模型之间的冲突/分歧点**。
 
-> 生成于 2026-07-14。源 session 位于 `~/.claude/projects/-storage-project-cloud-native-ai-spec-kit/*.jsonl`。此知识库可由 `/speckit.history` 命令增量重建(见 [docs/commands/history.md](../commands/history.md))。
+> 生成于 2026-07-14。源 session 位于 `~/.claude/projects/-storage-project-cloud-native-ai-spec-kit/*.jsonl`。此知识库可由 `/speckit.history` 命令增量重建(见 [docs/reference/commands/history.md](../commands/history.md))。
 
 ## 阅读顺序
 

@@ -1,5 +1,8 @@
 # /speckit.clarify
 
+**Readers**: developers and agents invoking `/speckit.clarify` — 识别特性产物中的欠指定区域，并将澄清答案写回对应阶段文件；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.clarify` 的用途（识别特性产物中的欠指定区域，并将澄清答案写回对应阶段文件）、语法、执行流程、产物与退出行为时。
+
 Identify underspecified areas in the current feature artifacts and resolve ambiguities through interactive questioning.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/clarify.md` 的 `classification` 标记。

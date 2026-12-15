@@ -7,6 +7,9 @@
 **Created**: 2026-11-27
 **Last Updated**: 2026-11-27
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 111（General Best Practices（通用最佳实践模块））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 111（General Best Practices（通用最佳实践模块））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Ported from the closed ai-harness `087-general-best-practices` capability as additive documentation surfaces only. The module is a manifest README plus four category owner files (programming-frameworks / programming-languages / programming-tools / system-interfaces) forming a closed set; each entry has a declared shape; observations are captured through the existing feedback and memory engines and promoted by the manifest-owned promotion procedure without a second store or registry. Distribution rides the existing `shared/` init copy and mirror projection; the framework map carries the registration row. No engine, runtime behavior, store layout or decision-governance change.

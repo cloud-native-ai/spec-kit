@@ -418,7 +418,10 @@ def _row_s7(p: Pilot) -> dict:
     proc = _run_posix(DOCS_UTILS, "--action", "validate", "--root", str(p.root), cwd=p.root)
     payload = _json_or_fail(proc, "S7 docs-utils validate")
     violations = payload.get("violations")
-    verdict = "pass" if proc.returncode == 0 and violations == [] else "fail"
+    expected_rc = 1 if violations else 0
+    verdict = "pass" if (
+        proc.returncode == expected_rc and violations == []
+    ) else "fail"
     return {
         "row": "S7",
         "operator": "docs-utils.py --action validate --root <pilot repo>",

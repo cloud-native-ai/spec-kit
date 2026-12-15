@@ -39,7 +39,7 @@ territory:
   read:
     - "**"
   forbidden:
-    - .specify/goal/**
+    - .specify/goals/**
     - .specify/teams/**
     - .specify/specs/085-sdd-temporary-goal-team/**
     - .specify/specs/086-efficient-test-execution/**
@@ -65,8 +65,6 @@ seats:
   sdd-review-executor:
     sdd-invocation: forbidden
   sdd-stage-verifier:
-    sdd-invocation: forbidden
-  sdd-stage-integrator:
     sdd-invocation: forbidden
   reporter:
     sdd-invocation: forbidden
@@ -144,16 +142,16 @@ move together (SC-003), and the T0/T1/T2 tiers agree between the owner document 
 
 ## Static Structure
 
-| Seat | SDD stage | Role | Type | Lifetime |
-|------|-----------|------|------|----------|
-| `sdd-task-coordinator` | tasks | coordinator | Worker | temporary |
-| `sdd-task-executor` | tasks | executor | Worker | temporary |
-| `sdd-implement-coordinator` | implement | coordinator | Worker | temporary |
-| `sdd-implement-executor` | implement | executor | Worker | temporary |
-| `sdd-review-coordinator` | review | coordinator | Worker | temporary |
-| `sdd-review-executor` | review | executor | Worker | temporary |
-| `sdd-stage-verifier` | tasks / implement / review | verifier | Worker | temporary |
-| `reporter` | all stages (lifecycle-wide seat) | reporter | Meta | temporary |
+| Agent | Role | Stage | Type | Lifecycle |
+|-------|------|-------|------|-----------|
+| sdd-task-coordinator | task-coordinator | tasks | Worker | temporary |
+| sdd-task-executor | task-executor | tasks | Worker | temporary |
+| sdd-implement-coordinator | implement-coordinator | implement | Worker | temporary |
+| sdd-implement-executor | implement-executor | implement | Worker | temporary |
+| sdd-review-coordinator | review-coordinator | review | Worker | temporary |
+| sdd-review-executor | review-executor | review | Worker | temporary |
+| sdd-stage-verifier | stage-verifier | tasks / implement / review | Worker | temporary |
+| reporter | reporter | all stages (lifecycle-wide seat) | Meta | temporary |
 
 Every seat resolves to a definition already shipped with the framework under `.specify/agents/templates/` (mirror
 `agents/`); this roster is created with **zero new agent definitions** — no seat needed instantiation from a stage

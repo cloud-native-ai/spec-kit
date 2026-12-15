@@ -1,10 +1,29 @@
 ---
+name: Demo Seat Dispatch
 slug: demo-seat-dispatch
 lifecycle_state: archived
 pattern: serial
 created: 2026-10-08
 updated: 2026-10-08
 description: "SC-002 demonstration team for spec 054 — proves a stage-frame seat is instantiated, rendered onto the host registration surface, and dispatched by its registered type."
+territory:
+  write:
+    - .specify/teams/demo-seat-dispatch/**
+    - .specify/teams/.work/demo-seat-dispatch/**
+  read:
+    - .specify/specs/054-agent-registration-wiring/requirements.md
+    - .specify/agents/**
+    - .qoder/agents/**
+  forbidden:
+    - .specify/agents/**
+    - .qoder/agents/**
+    - .specify/specs/054-agent-registration-wiring/**
+members:
+  - agent: dogfood-executor
+    role: executor
+    lifecycle: temporary
+config:
+  handoff_protocol: file-path-only
 binding:
   owner: human
   owner_id: human
@@ -19,7 +38,7 @@ Demonstrate spec 054's closed chain end-to-end: a team built by the new create f
 
 | role | stage | type | agent | lifecycle | responsibility |
 |------|-------|------|-------|----------|----------------|
-| Executor | executor | Worker | dogfood-executor | temporary | Verify the host registration surface carries this seat's rendered definition with capacity fields; report success/error. |
+| executor | executor | Worker | dogfood-executor | temporary | Verify the host registration surface carries this seat's rendered definition with capacity fields; report success/error. |
 
 ## Dynamic Structure
 

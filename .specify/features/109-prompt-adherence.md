@@ -7,6 +7,9 @@
 **Created**: 2026-11-27
 **Last Updated**: 2026-11-27
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 109（Prompt Adherence Evaluation（提示遵从度评价））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 109（Prompt Adherence Evaluation（提示遵从度评价））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Registered as Draft during `/speckit.clarify` for requirement `109-prompt-adherence` (2026-11-27), which confirmed the binding decision recorded at the requirements stage: **new Feature** rather than a slice of any adjacent owner. The candidate owners — 056 Probe-Handler 体系 (probe registry and `Wired` semantics), 059 exec-quant (execution measurement records), 028 Feedback Mechanism (feedback store, gate-observation family and red lines), 105 Runtime Store Layout (managed store roots), 038 Evidence Infrastructure (evidence lanes and findings), plus `run-determination.py` whose schema lives in `shared/workflow/feedback-step.md` § Run Determination — each own one sensor surface; none owns an adherence-reading mechanism, and each candidate's sibling spec set holds no adherence-reading spec, so the binding-precedent heuristic supports create. The capability is an additive port of ai-harness `092-prompt-adherence` (Feature 097); the source Feature ID is not reused and no unrelated hunk (the source's tasks-template change) rides along (A-8).

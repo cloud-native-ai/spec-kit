@@ -1,5 +1,8 @@
 # /speckit.requirements
 
+**Readers**: developers and agents invoking `/speckit.requirements` — 从自然语言特性描述创建或更新 requirements.md；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.requirements` 的用途（从自然语言特性描述创建或更新 requirements.md）、语法、执行流程、产物与退出行为时。
+
 Create or update a requirements specification from a natural-language feature description.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/requirements.md` 的 `classification` 标记。

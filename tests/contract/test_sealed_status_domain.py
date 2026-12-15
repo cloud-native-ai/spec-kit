@@ -58,6 +58,9 @@ SEVEN_STATUSES = {
     "Completed",
 }
 
+#: Terminal archive/moved-pointer disposition added by Five-Layer Alignment W1 (D2-F005).
+RELOCATED = "Relocated"
+
 NEXT_TOP_HEADING = re.compile(r"(?m)^##\s")
 
 
@@ -140,7 +143,7 @@ def test_schema_owner_defines_sealed_and_its_single_transition():
 # the feature-details template (declared carrier)
 # --------------------------------------------------------------------------- #
 
-def test_template_transition_table_carries_the_sealed_edges_and_seven_state_set():
+def test_template_transition_table_carries_the_sealed_edges_and_state_set():
     """C-029 surface 1: § Canonical Status State Machine's transition table."""
     transitions = _transitions(_template_state_machine())
     assert transitions, (
@@ -148,9 +151,10 @@ def test_template_transition_table_carries_the_sealed_edges_and_seven_state_set(
         "parseable transition rows — the surface this guard names is gone"
     )
     states = {s for frm, to, _ in transitions for s in (frm, to) if s and s != "(n/a)"}
-    assert states == SEVEN_STATUSES, (
+    assert states == SEVEN_STATUSES | {RELOCATED}, (
         "templates/feature-details-template.md § Canonical Status State Machine transition table "
-        "MUST carry the seven-status set; measured %r (C-029 surface 1, FR-001)"
+        "MUST carry the seven-status set plus the terminal `Relocated` disposition; measured %r "
+        "(C-029 surface 1, FR-001; D2-F005)"
         % sorted(states)
     )
     sealed_rows = [(frm, to) for frm, to, _ in transitions if to == SEALED]

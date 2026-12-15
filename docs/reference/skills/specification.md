@@ -1,5 +1,8 @@
 # Agent Skills Specification — source and summary
 
+**Readers**: skill authors and reviewers checking the Agent Skills standard this project follows and where its authoritative text lives.
+**Reading scenario**: when you need the upstream specification links, the validation tool pointer and the licence note.
+
 - **Authoritative source:** <https://agentskills.io/specification>
 - **Upstream repository:** <https://github.com/agentskills/agentskills> (Apache-2.0)
 - **Validation tool:** [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)

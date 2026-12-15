@@ -8,6 +8,19 @@ goal: >
   勾选/DoD，附证据路径）②问题/偏离清单（约束违反、范围蔓延、工件失同步）③遗漏项清单
   ④可操作建议。成功标准：四项产出齐全；High-Priority 误报率 < 20%（Post-Run Critique 累计）；
   本 loop 对监控对象零写入（仅写本团队目录）。
+anchor_slug: requirement-implement-monitor
+territory:
+  write:
+    - .specify/teams/requirement-implement-monitor/**
+    - .specify/teams/.work/requirement-implement-monitor/**
+  read:
+    - .specify/specs/**
+    - .specify/features.md
+    - .specify/features/**
+    - .specify/memory/features.md
+    - .specify/memory/feedback/**
+  forbidden:
+    - .specify/specs/**
 pattern: continuous
 members:
   - agent: agent-team-supervisor-template
@@ -16,6 +29,7 @@ members:
   - agent: qa-engineer
     role: quality-checker
     lifecycle: persistent   # L1 不派遣；预留晋级 L2 后做定向核查
+    placeholder: unverified # 无 .specify/agents/{templates,instances}/qa-engineer.agent.md 定义；body 声明 L1 未使用
 config:
   maturity: L1
   cadence: 2h
@@ -86,7 +100,7 @@ binding:
 | Agent | Role | Stage | Type | Lifecycle | L1 职责 |
 |-------|------|-------|------|-----------|---------|
 | agent-team-supervisor-template | Team Supervisor | 全周期 | Meta | persistent | 独自执行整个 cycle：READ→BUDGET→TRIAGE→ACT(仅写STATE)→SCORE→CRITIQUE→REPORT |
-| qa-engineer (`.specify/agents/qa-engineer.agent.md`) | Quality Checker | 核查 | Worker | persistent | **L1 不派遣**（max_subagents_per_cycle=0）；晋级 L2 后承接定向核查任务 |
+| qa-engineer | Quality Checker | 核查 | Worker | persistent | **unverified placeholder**（无 .specify/agents/{templates,instances}/qa-engineer.agent.md 定义）；**L1 不派遣**（max_subagents_per_cycle=0）；晋级 L2 前须先实例化 |
 
 ## Dynamic Structure
 
@@ -123,6 +137,14 @@ binding:
 **晋级路径**：连续 ≥2 个 cadence 周期 L1 运行且 High-Priority 误报率 <20%、constraints 写全、
 独立验证者在人工触发改动上验证可用后，由 `improve-team` 评估晋级 L2。注意：本团队 goal 含
 「对监控对象零写入」，L1 大概率即终态；晋级仅在 goal 同步修订为允许提交修复草稿时才有意义。
+
+## Self-Improvement Contract
+
+- Subject: this persisted team definition; member executions are evidence.
+- Observe: completed run reports and Post-Run Critique.
+- Improve: follow `.specify/shared/workflow/self-improvement-workflow.md`; route through `improve-team`.
+- Boundary: preserve team authority, maturity gates, budget, kill-switch, and verifier independence.
+- Verify: validate now and wait for a comparable later run before claiming improvement.
 
 ## Lineage
 

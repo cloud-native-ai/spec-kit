@@ -15,7 +15,7 @@ territory:
     - .specify/shared/**
     - .specify/teams/.work/draw-diagram-interactive/**
   forbidden:
-    - .specify/goal/**
+    - .specify/goals/**
     - .specify/agents/**
 pattern: iteration
 created: 2026-10-14
@@ -76,11 +76,11 @@ binding:
 
 Role × Stage × Type 花名册(全部 temporary,按 run 从模板实例化;`skill-verifier` 复用既有持久模板):
 
-| Member | Role | Stage | Type | Lifecycle | 职责 |
-|--------|------|-------|------|-----------|------|
-| team-supervisor | team-supervisor | Meta(全阶段) | **Meta** | temporary | 定义质量维度/阈值;分解目标派发子任务;评分决策(accept/improve/halt);**唯一 canonical 落盘者**——把采纳的技能补丁落 `skills/external/draw-diagram/` 并执行双写同步 |
-| capability-builder | skill-capability-builder | executor | **Meta**(操作对象=技能定义) | temporary | 设计并实现可交互图表能力:只改 `optimization_target` 的**工作副本**(运行工作区内),产出定义类补丁,不写 canonical |
-| capability-verifier | skill-verifier | evaluator | **Meta**(操作对象=技能执行效果与证据) | temporary | 以当前采纳的目标副本**实际执行** draw-diagram 绘制可交互图表,产出被评分交付物;按 3 维度评分并给「最大可改进点」;回归检查既有静态路径 |
+| Agent | Role | Stage | Type | Lifecycle | 职责 |
+|-------|------|-------|------|-----------|------|
+| agent-team-supervisor-template | team-supervisor | meta | **Meta** | temporary | 定义质量维度/阈值;分解目标派发子任务;评分决策(accept/improve/halt);**唯一 canonical 落盘者**——把采纳的技能补丁落 `skills/external/draw-diagram/` 并执行双写同步 |
+| agent-stage-executor-template | capability-builder | executor | **Meta**(操作对象=技能定义) | temporary | 设计并实现可交互图表能力:只改 `optimization_target` 的**工作副本**(运行工作区内),产出定义类补丁,不写 canonical |
+| skill-verifier | capability-verifier | evaluator | **Meta**(操作对象=技能执行效果与证据) | temporary | 以当前采纳的目标副本**实际执行** draw-diagram 绘制可交互图表,产出被评分交付物;按 3 维度评分并给「最大可改进点」;回归检查既有静态路径 |
 
 **约束**:iteration 团队恰含**一个** Team Supervisor(Meta)。交付物为技能定义(定义类文件)→ Worker MUST NOT 直写 canonical,由 Supervisor 落盘(消解条款)。
 

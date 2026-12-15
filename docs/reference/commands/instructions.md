@@ -1,5 +1,8 @@
 # /speckit.instructions
 
+**Readers**: developers and agents invoking `/speckit.instructions` — 生成或更新项目指令文件与各工具兼容符号链接；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.instructions` 的用途（生成或更新项目指令文件与各工具兼容符号链接）、语法、执行流程、产物与退出行为时。
+
 Generate or update project instructions and compatibility symlinks, ensuring a consistent AI context across all supported tools.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/instructions.md` 的 `classification` 标记。

@@ -124,7 +124,9 @@ def test_c6_stats_counts(notes_project: Path):
 
 @pytest.mark.contract
 def test_c7_validate_deterministic_dimensions(messy_project: Path):
-    out = run_engine("--action", "validate", "--root", str(messy_project))
+    proc = run_engine_in_process(SCRIPT, ["--action", "validate", "--root", str(messy_project)])
+    assert proc.returncode == 1, "validate must exit 1 when it reports violations"
+    out = json.loads(proc.stdout)
     kinds = {v["kind"] for v in out["violations"]}
     assert "reserved-name-case" in kinds, "lowercase readme.md must be flagged"
     assert "reserved-name-misuse" in kinds, "DESIGN.md misuse must be flagged"
@@ -159,11 +161,19 @@ def test_c8_audit_appends_record_even_for_noop(tmp_path: Path):
 
 
 @pytest.mark.contract
-def test_c9_exit_zero_even_with_violations(messy_project: Path):
-    proc = run_engine_in_process(
+def test_c9_exit_one_on_violations_zero_on_clean(messy_project: Path, tmp_path: Path):
+    dirty = run_engine_in_process(
         SCRIPT, ["--action", "validate", "--root", str(messy_project)]
     )
-    assert proc.returncode == 0, "violations are a normal report, not an error"
+    assert dirty.returncode == 1, "violations are a documented check failure (exit 1)"
+    assert json.loads(dirty.stdout)["violations"], "the exit 1 must correspond to reported violations"
+    clean = tmp_path / "clean"
+    clean.mkdir()
+    ok = run_engine_in_process(
+        SCRIPT, ["--action", "validate", "--root", str(clean)]
+    )
+    assert ok.returncode == 0, "a space with zero violations exits 0"
+    assert json.loads(ok.stdout)["violations"] == []
 
 
 @pytest.mark.contract

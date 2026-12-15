@@ -7,6 +7,9 @@
 **Created**: 2026-07-16  
 **Last Updated**: 2026-11-22 (implementation audit: current glossary path and six-action engine verified)
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 031（Glossary Mechanism）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 031（Glossary Mechanism）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Voice/dictated input frequently corrupts domain terms into phonetically similar but wrong words. This feature introduces a single project-wide glossary (词汇表) — a human-readable, user-editable Markdown artifact beside `constitution.md`/`features.md` — that records canonical project terms, their known confusable/homophone variants, and brief domain meanings. The glossary anchors high-frequency project descriptions to agreed vocabulary and doubles as a lightweight domain-knowledge dictionary. Per Principle IX it is a documentation/prompt-framework capability, not a runtime service: term correction and conflict judgment are prompt instructions; a small stdlib-only `glossary-utils.py` engine handles deterministic file operations.

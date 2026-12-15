@@ -2,7 +2,7 @@
   "engine": "progress-engine/v1",
   "input_schema": "project-input/v1",
   "baseline": "2026-10-14",
-  "input": ".specify/goal/draw-diagram-interactive/summary/data/project.db",
+  "input": ".specify/goals/draw-diagram-interactive/summary/data/project.db",
   "options": {
     "count_deferred": false,
     "strict": false
@@ -243,7 +243,7 @@
         "锚定 draw-diagram-interactive.TI-0001 但该工作项无计划/实际完成日，锚定日不可换算",
         "无计划日期（无绝对锚定日、无可换算的锚定工作项），无法判定延期"
       ],
-      "source": ".specify/goal/draw-diagram-interactive/goal.md",
+      "source": ".specify/goals/draw-diagram-interactive/goal.md",
       "progress_bar": null
     }
   ],
@@ -391,6 +391,6 @@
     ]
   },
   "baseline_source": "--baseline",
-  "db": ".specify/goal/draw-diagram-interactive/summary/data/project.db",
+  "db": ".specify/goals/draw-diagram-interactive/summary/data/project.db",
   "db_schema_version": "project-db/v1"
 }

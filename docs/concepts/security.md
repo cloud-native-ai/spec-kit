@@ -1,5 +1,8 @@
 # AI Security Engineering in Practice
 
+**Readers**: maintainers and reviewers assessing the security threat surface of an SDD prompt framework.
+**Reading scenario**: when evaluating the project threat surface and its handling guidance.
+
 ## Abstract
 
 This document distills 8 key AI security engineering practical lessons, based on Anthropic's 59-page internal risk assessment report on Claude Mythos Preview. These lessons represent the cutting edge of current AI security engineering practice and provide a systematic engineering framework and methodology for building safe and reliable AI systems.

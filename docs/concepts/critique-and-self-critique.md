@@ -1,5 +1,8 @@
 # Critique and Self-Critique Orientation
 
+**Readers**: authors and reviewers of improvement proposals who need the falsification-attempt critique method.
+**Reading scenario**: when you need the critique output form, acceptability criteria or self-critique duties before routing a proposal.
+
 Spec Kit's improvement mechanisms can observe, qualify, diagnose, and validate —
 but nothing in that chain, by itself, decides **what is actually worth changing**.
 批评和自我批评 (critique and self-critique) is the method that makes that decision at

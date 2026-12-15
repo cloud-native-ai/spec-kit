@@ -1,5 +1,8 @@
 # Glossary Mechanism
 
+**Readers**: project contributors and agents aligning on canonical terms.
+**Reading scenario**: when you need the canonical vocabulary, confusables and their meanings.
+
 **Feature 031.** A single project-wide glossary that anchors project vocabulary and corrects voice/dictated input (homophones, easily-confused words). It doubles as a lightweight domain-knowledge dictionary.
 
 ## What it is

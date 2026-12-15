@@ -120,6 +120,7 @@ live_surface_roots:
     - .specify/scripts/     # runtime mirror
     - .specify/teams/       # live team definitions (team.md and references)
     - .specify/anchoring/   # anchor definitions (anchor.md), excluding summary/
+    - .specify/goals/       # action-level Goal definitions (goal.md), excluding summary/
     - .specify/features/    # live feature detail pages — see the recorded exclusion below
     - .specify/memory/      # knowledge/tools/templates; session+feedback excluded
     - .specify/workflow/    # git workflow declaration
@@ -146,6 +147,7 @@ live_surface_roots:
     - archive/           # .specify/archive/** archive-not-delete destination
     - summary/           # derived summary trees (regenerated, FR-038)
     - test-evidence/     # dated evidence records
+    - .work/             # gitignored remediation scratch (`.specify/.gitignore` teams/.work/)
     - __pycache__/, node_modules/, public/
   excluded_files:
     - .specify/features/**/*.md
@@ -171,7 +173,7 @@ live_surface_roots:
 | C2 | Anchor subordinate to Goal | `(?i)\b(goal\|目标)\b[^\n]{0,30}\b(top of\|highest (level\|layer)\|最高层)\b[^\n]{0,30}\b(anchor\|锚点)\b`; `(?i)\b(anchor\|锚点)\b[^\n]{0,40}\b(is\|as)\s+(a\s+)?(sub-?goal\|child goal\|goal slice\|下级目标)\b` |
 | C3 | `/speckit.goal` as the anchor-archive authoring entry | `(?i)speckit\.goal[^\n]{0,160}(sole authoring\|only authoring\|唯一撰写)`; `(?i)(sole authoring entry\|唯一撰写入口)[^\n]{0,160}speckit\.goal`; `speckit\.goal[^\n]{0,120}(锚点档案\|anchoring archive)`; `(锚点档案\|anchoring archive)[^\n]{0,120}speckit\.goal` |
 | C4 | `.specify/goal/<slug>/summary/` as delivery path | `\.specify/goal/<[^>]+>/summary/` |
-| C5 | A retained anchor's own body still speaks the retired terminology | `^\#\s*Goal:`; `\.specify/goal(?![a-z])` — **scoped to `.specify/anchoring/*/goal.md` / `anchor.md`** (the normalization target of C-38 A-N-1…A-N-4) |
+| C5 | A live surface still cites the retired singular `.specify/goal` path as a live location, or a retained anchor body still speaks the retired terminology | `^\#\s*Goal:`; `\.specify/goal(?![a-z])` — over the declared live roots, except: the team-definition surface `.specify/teams/` (prohibition-path entries tracked as D5-F024 on the team-definition owner), the retired-path detector/rewriter `scripts/python/goal-utils.py` (+ mirror), and lines that explicitly mark the path retired/historical (retirement documentation; qualifier compiled in the guard module). Inside `.specify/goals/` `# Goal:` is the action-level Goal definition's own H1, so only the retired-path pattern applies there |
 | C6 | A live surface still sends the user to `/speckit.goal` for an Anchor-only mode | `/speckit\.goal\s+(targets\|migrate\|migrate-archive\|coordinate)\b` |
 | C7 | A live feature-index row still states the retired model | `.specify/features.md` only: `\.specify/goal/<[^>]+>`; `\.specify/anchoring/<[^>]+>/goal\.md`; `(?i)project-level goal`; `goal\s*=\s*设计师` |
 

@@ -95,7 +95,7 @@ MATERIAL_ROOTS = [
     ("memory-draft", ".specify/memory/draft"),
     ("memory-indexes", ".specify/memory"),
     ("specs", ".specify/specs"),
-    ("archive-spec", ".specify/archive/spec"),
+    ("archive-spec", ".specify/archive/specs"),
     ("history", ".specify/history"),
     ("mirror-skills", ".specify/skills"),
     ("mirror-agents", ".specify/agents"),

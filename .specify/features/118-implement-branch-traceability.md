@@ -7,6 +7,9 @@
 **Created**: 2026-11-30
 **Last Updated**: 2026-11-30
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 118（Implement Declared-Branch Traceability（实现声明分支追溯））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 118（Implement Declared-Branch Traceability（实现声明分支追溯））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Registered as a standalone Feature at the clarify checkpoint (2026-11-30, Mode A on line `118-implement-branch-traceability`). The brief lands ai-harness 100 REC-W1 (Declared-branch check at the implement gate) — every behavioral branch an implementation introduces must trace to a requirement, a contract clause or a data-model branch, and untraceable branches are named and escalated the same way as NEW test names — on this repository's implement-feature skill. The escape it closes is evidenced twice in ai-harness 100: a release-owned (shipped-equal) exemption the contract never declared (F2) and a residual-shell archive branch no artifact covered (F3). Feature 114's introspection coverage table deferred the item to the implement skill owner because implementing it in the driver would duplicate the command's Completion Gate; this Feature takes that deferral and therefore owns the obligation on the skill, not on the driver.

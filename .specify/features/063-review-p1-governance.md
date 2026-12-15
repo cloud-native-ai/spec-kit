@@ -7,6 +7,9 @@
 **Created**: 2026-10-19  
 **Last Updated**: 2026-10-20
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 063（Review P1 Governance（评审 P1 治理））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 063（Review P1 Governance（评审 P1 治理））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 062 的过程评审报告（`.specify/specs/062-humanize-command/review.md`：P0=0 / P1=6 / P2=2，15 条建议）暴露的不是 062 的个体失误，而是框架机制缺口：证据已写在树里却没有阶段消费（F1 引用组字符集/覆盖核算旁路、F2 checklist 无人作答）、生命周期最昂贵产物成为死信（F3 评审建议无所有者/无入口/路径不可移植）、AUTO-GENERATED 文本不可按原文执行且锁死欠测量记录（F4 编译 face 缺参）、封闭枚举与裸引用让事实在载体之外漂移（F5 环境判据载体、F8 gate 引用）、绿是声明而非证据（F6 声称 PASS 无归档证据绑定）、冻结值在消费侧无人重读（F7 基线重冻结只在生产侧声明）。

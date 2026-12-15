@@ -1,5 +1,8 @@
 # ADR-0001: Adopt six-type docs taxonomy with uppercase special-name registry and notes lifecycle
 
+**Readers**: maintainers and contributors governed by the docs taxonomy decision.
+**Reading scenario**: when you need the rationale behind the six-type docs layout and uppercase special-name registry.
+
 - **Status:** Accepted
 - **Date:** 2026-07-28
 - **Deciders:** Spec Kit maintainers (spec 033, Feature 037)

@@ -7,6 +7,9 @@
 **Created**: 2026-11-28
 **Last Updated**: 2026-11-28
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 113（Surface Interface Classification（表面接口分类））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 113（Surface Interface Classification（表面接口分类））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Registered as a standalone Feature at the clarify checkpoint (2026-11-28, Mode A on line `113-surface-interface-classification`). The brief asks for one architectural principle — human entry points speak natural language, machine entry points speak programmatic contracts — to be fixed in governance, classified per surface, machine-checked, and rolled out in batches without regressing existing machine contracts. The triggering defect is `/speckit.humanize` returning a usage/flag block when called with no arguments.

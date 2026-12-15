@@ -1,5 +1,8 @@
 # Team Orchestration Guide
 
+**Readers**: team authors and agents orchestrating multi-agent teams.
+**Reading scenario**: when you need the orchestration patterns and team composition guidance.
+
 Operational guide for coordinating multiple agents through the team domain. Every mode is
 entered through the single `/speckit.team` command and executed by the `create-team` skill.
 

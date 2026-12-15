@@ -9,6 +9,7 @@ goal: >
   仅供 /speckit.* 工作流按显式路径消费）；框架自身两态齐备，镜像、安装、打包与测试工具链整链适配。
   **成功判据以定义为准，本团队不复述其文本**（定义持有 2 条）。
 anchor_slug: skill-layer-install-separation
+lifecycle_state: archived
 territory:
   write:
     - skills/**                    # 技能源树（B2c 技能对改写 + 后续重家）；draw-mermaid server 子树为 vendored 面、不视为技能契约面
@@ -33,7 +34,7 @@ territory:
     - .specify/memory/glossary.md  # 条目级最小更新
     - .specify/memory/register.md  # 编号登记追加（指针行）
   read:
-    - .specify/goal/skill-layer-install-separation/**
+    - .specify/goals/skill-layer-install-separation/**
     - .specify/shared/**
     - skills/**
     - scripts/**
@@ -41,7 +42,7 @@ territory:
     - tests/**
     - docs/**
   forbidden:
-    - .specify/goal/**             # authored：只经 /speckit.goal 引擎渲染
+    - .specify/goals/**             # authored：只经 /speckit.goal 引擎渲染
     - skills/self-improvement/**   # 归 session-driven-self-improvement 团队（其 goal 已终态）。分层迁移面（重家/rename + 路径形态引用适配，零内容语义改动）经 2026-10-09 modify 裁定纳入本团队授权——S-B 交付后由 verifier G1 检出、事后裁定并披露（条款自带 remedy 的履行）；内容级改动仍需先经 /speckit.team modify 裁定
     - templates/commands/improve.md  # 同上归属与同一迁移面裁定（S-B B1 已交付路径形态适配）
     - .qoder/agents/**             # 宿主 agent 注册面：仅由 `render-agents` 渲染器写；禁手改
@@ -59,7 +60,7 @@ territory:
     - { type: checkpoint, target: 起步状态（2026-10-09 移交时）：树全绿（两引擎 --check 0、门控 23、docs/sanitize 套件 99P、宽子集 703P、关联子集 305P）；B2b 批次未提交（40 项），提交时点由用户定 }
 pattern: serial
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-12-15
 members:
   - agent: agent-team-supervisor-template
     role: team-supervisor
@@ -127,10 +128,10 @@ binding:
 
 | Agent | Role | Stage | Type | Lifecycle | 派发模态 | 写面（显式） |
 |-------|------|-------|------|-----------|----------|--------------|
-| `agent-team-supervisor-template` | team-supervisor | meta | **Meta** | temporary | virtual（编排会话承担） | canonical 定义类落盘、两引擎输出、团队目录、progress、report |
-| `framework-engineer` | framework-engineer | executor | Worker | temporary（容量持久） | **native（并发）** | territory 内业务路径直写；定义类仅工作区补丁 |
-| `structure-adjuster` | structure-aligner | executor | Worker | temporary（容量持久） | **native** | territory 内业务路径直写（重家手术） |
-| `skill-verifier` | contract-checker | evaluator | **Meta** | temporary（容量持久） | **native** | 仅工作区（判定报告） |
+| agent-team-supervisor-template | team-supervisor | meta | **Meta** | temporary | virtual（编排会话承担） | canonical 定义类落盘、两引擎输出、团队目录、progress、report |
+| framework-engineer | framework-engineer | executor | Worker | temporary（容量持久） | **native（并发）** | territory 内业务路径直写；定义类仅工作区补丁 |
+| structure-adjuster | structure-aligner | executor | Worker | temporary（容量持久） | **native** | territory 内业务路径直写（重家手术） |
+| skill-verifier | contract-checker | evaluator | **Meta** | temporary（容量持久） | **native** | 仅工作区（判定报告） |
 
 **并发设计（本团队的硬要求）**：阶段内的独立单元 MUST 并发派发——同一响应块内多个 Agent 调用，各自携带独立 task_brief + territory + fast-fail 注入子句；同席位（framework-engineer）的多重 Execution 并发合法。territory 逐单元声明且两两不相交（写面互斥）；交接点串行收敛。
 

@@ -1,5 +1,8 @@
 # sdd-house-keeping（SDD 项目管家）
 
+**Readers**: operators running periodic maintenance on an initialized SDD project through the sdd-house-keeping recipes.
+**Reading scenario**: when you need the H1-H5 maintenance loop, record-retention cleanup route or the skill truth-source pointers.
+
 **机制一句话**：对已初始化的目标项目执行周期性维护——确定性盘点（H1）、按缺口或 owner 自检漂移调协（H2）、按需强化（H3）、验证（H4）并报告（H5）；记录消费回收通过目标项目的 `/speckit.sanitize` retention lane 完成。真源：`skills/external/sdd-house-keeping/SKILL.md`（+ `references/maintenance-recipes.md`、`scripts/`）。
 
 ## 三段循环

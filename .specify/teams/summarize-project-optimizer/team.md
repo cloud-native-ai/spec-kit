@@ -9,6 +9,16 @@ goal: >
   （图表质量 0.40 / 内容忠实 0.25 / 叙述质量 0.20 / 一致合规 0.15），达到 ≥ 0.85 即视为该轮达标；
   最多 5 代，连续 2 代无提升则中止。图表质量优先级最高（当前主要痛点在可视化效果）。
   胜出改动落回 skills/summarize-project/ 并双写同步 .specify/skills/summarize-project/。
+anchor_slug: summarize-project-optimizer
+territory:
+  write:
+    - skills/summarize-project/**
+    - .specify/skills/summarize-project/**
+    - .specify/teams/summarize-project-optimizer/**
+    - .specify/teams/.work/summarize-project-optimizer/**
+  read:
+    - "**"
+  forbidden: []
 pattern: iteration
 preset: capability-arena   # 变体模式实例(单目标 × 正交角度);2026-08-20 由 artifact-optimizer 改指泛化后的 capability-arena
 created: 2026-07-30
@@ -100,14 +110,14 @@ binding:
 
 Role × Stage × Type 花名册（全部 temporary，由 `create-team/templates/` 实例化，不落 `.specify/agents/`）：
 
-| Member | Role | Stage | Type | Lifecycle | 职责 / 改进角度 |
-|--------|------|-------|------|-----------|-----------------|
-| team-supervisor | team-supervisor | Meta（全阶段） | **Meta** | temporary | 定义质量维度/阈值；每代锦标赛选择（留优汰劣）；注入「最大可改进点」；决定 accept/improve/halt |
-| variant-optimizer-visual | variant-optimizer | optimizer | Meta | temporary | **图表呈现向**：WBS/甘特/里程碑图生成指引——布局、配色、信息分块、渲染成功率、draw-plantuml 委托契约 |
-| variant-optimizer-content | variant-optimizer | optimizer | Meta | temporary | **取材忠实向**：信息源识别与采集、条目溯源、状态/进度提取、功能分解树组织、不臆造门禁 |
-| variant-optimizer-narrative | variant-optimizer | optimizer | Meta | temporary | **叙述体验向**：文本综述质量、外部读者语言、章节结构、图文配合说明、单文件自包含交付 |
-| report-generator | report-generator | executor | **Worker** | temporary | 每代重载最新技能副本，非交互模式对 benchmark 重新生成候选报告（图表渲染委托 draw-plantuml） |
-| scorer | scorer | evaluator | Worker | temporary | 按 4 维度对每份候选报告打分，产出加权总分 + 每变体「最大可改进点」（强制格式 `[DIM]_SCORE` / `WEIGHTED_TOTAL` / `SUGGESTIONS`） |
+| Agent | Role | Stage | Type | Lifecycle | 职责 / 改进角度 |
+|-------|------|-------|------|-----------|-----------------|
+| agent-team-supervisor-template | team-supervisor | meta | **Meta** | temporary | 定义质量维度/阈值；每代锦标赛选择（留优汰劣）；注入「最大可改进点」；决定 accept/improve/halt |
+| agent-stage-optimizer-template | variant-optimizer-visual | optimizer | Meta | temporary | **图表呈现向**：WBS/甘特/里程碑图生成指引——布局、配色、信息分块、渲染成功率、draw-plantuml 委托契约 |
+| agent-stage-optimizer-template | variant-optimizer-content | optimizer | Meta | temporary | **取材忠实向**：信息源识别与采集、条目溯源、状态/进度提取、功能分解树组织、不臆造门禁 |
+| agent-stage-optimizer-template | variant-optimizer-narrative | optimizer | Meta | temporary | **叙述体验向**：文本综述质量、外部读者语言、章节结构、图文配合说明、单文件自包含交付 |
+| agent-stage-executor-template | report-generator | executor | **Worker** | temporary | 每代重载最新技能副本，非交互模式对 benchmark 重新生成候选报告（图表渲染委托 draw-plantuml） |
+| agent-stage-evaluator-template | scorer | evaluator | Worker | temporary | 按 4 维度对每份候选报告打分，产出加权总分 + 每变体「最大可改进点」（强制格式 `[DIM]_SCORE` / `WEIGHTED_TOTAL` / `SUGGESTIONS`） |
 
 **约束**：iteration 团队恰含**一个** Team Supervisor（Meta）。变体优化器为 Meta——其操作对象是技能定义（agent 配置层）；report-generator 与 scorer 操作业务产物（报告）→ Worker。变体优化器数 = `config.variants`（3），角度互相正交。
 
@@ -151,3 +161,11 @@ flowchart TD
 5. **IMPROVE** — 保留最高分为下一代种子、淘汰最低分，把评分器的最大可改进点注入下一代变异，使进化有方向。
 
 **收尾**：达标或收敛后，采纳最优变体对 `skills/summarize-project/` 的改进，**双写同步**到 `.specify/skills/summarize-project/`（`diff -rq` 校验字节一致），并产出 iteration 报告（评分明细 + 迭代历史 + lessons）。
+
+## Self-Improvement Contract
+
+- Subject: this persisted team definition; member executions are evidence.
+- Observe: completed run reports and Post-Run Critique.
+- Improve: follow `.specify/shared/workflow/self-improvement-workflow.md`; route through `improve-team`.
+- Boundary: preserve team authority, maturity gates, budget, kill-switch, and verifier independence.
+- Verify: validate now and wait for a comparable later run before claiming improvement.

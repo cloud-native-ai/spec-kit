@@ -8,6 +8,7 @@ goal: >
   与补充说明自行分析语义、辨识层级/依赖/上下关系、抽象图表并选定结构类型后委派渲染）；调用五个 draw-* 引擎
   不必告知布局、线段绘制与渲染等实现细节；每次出图后主动征询用户评价并据以调整。
 anchor_slug: draw-two-layer-structure
+lifecycle_state: archived
 territory:
   write:
     - skills/draw-diagram/**
@@ -25,7 +26,7 @@ territory:
     - .specify/skills/**
     - .specify/shared/**
     - .specify/agents/**
-    - .specify/goal/draw-two-layer-structure/**
+    - .specify/goals/draw-two-layer-structure/**
     - .specify/memory/knowledge/visualization-skill-selection.md
     - .specify/memory/feedback/**
   forbidden:
@@ -41,7 +42,7 @@ territory:
     - { type: framework-convention, target: feedback-step.md 的 never-solicit 条款保持不动；用户评价另立 evaluation form 承载面 }
 pattern: serial
 created: 2026-09-16
-updated: 2026-09-16
+updated: 2026-12-15
 members:
   - agent: agent-team-supervisor-template
     role: team-supervisor

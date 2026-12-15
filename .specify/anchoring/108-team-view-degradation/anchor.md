@@ -3,6 +3,10 @@ status: active
 created: 2026-11-26
 updated: 2026-11-26
 handoff_ref: .specify/specs/108-team-view-degradation/handoff.md
+binding:
+  owner: human
+  owner_id: human
+  origin: null
 ---
 
 # Anchor: Team View Degradation

@@ -7,6 +7,9 @@
 **Created**: 2026-08-02  
 **Last Updated**: 2026-09-17
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 040（Token Efficiency Discipline）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 040（Token Efficiency Discipline）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 As commands, skills, and flows multiply, the volume of content injected into LLM context per run (and the resulting token spend plus context pollution) becomes a framework-level quality attribute. This feature establishes token efficiency as a durable discipline via a single-source convention document (ambient-referenced from instructions), authoring-template gates for new units, summary/query output modes on data engines, a one-time compliance audit of existing units (top 5 violations remediated in-scope, rest backlogged), and a feedback-carried observation loop (qualitative/proxy metrics only — no fabricated token counts).

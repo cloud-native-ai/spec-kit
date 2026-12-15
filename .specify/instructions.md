@@ -283,7 +283,7 @@ Every decision item follows its single owner page — classes, presentation temp
 
 ## Tech Stack & Resources
 - **Project Name**: spec-kit (published as `specify-cli`)
-- **Root Path**: /Users/liuqiming.lqm/project/cloud-native-ai/spec-kit
+- **Root Path**: /storage/project/cloud-native-ai/spec-kit
 - **Languages**: Python `>=3.8` (`pyproject.toml`)
 - **Build / Packaging**: `hatchling` (PEP 517); entrypoint `specify = "specify_cli:main"`; install via `uv tool install` or `pipx`.
 - **Runtime Dependencies**: `typer` (CLI), `rich` (TTY), `httpx[socks]`, `platformdirs`, `readchar`, `truststore` (Python ≥ 3.10).

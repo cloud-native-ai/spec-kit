@@ -1,0 +1,36 @@
+# 092 slice closure — targeted guard readings (2026-12-15)
+# host: Python 3.11.11; pytest pytest 8.4.2
+
+## 1. non-disposable guard files (4 files)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_non_disposable_contract.py tests/contract/test_non_disposable_check.py tests/contract/test_non_disposable_seam.py tests/contract/test_non_disposable_seam_bypass.py -q
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_non_disposable_contract.py tests/contract/test_non_disposable_check.py tests/contract/test_non_disposable_seam.py tests/contract/test_non_disposable_seam_bypass.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+........................................                                 [100%]
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+184 passed, 384 warnings in 85.15s (0:01:25)
+# exit=0
+
+## 2. re-anchoring guard files (2 files)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_sdd_loop_driver_reanchor.py tests/contract/test_reanchoring_contract.py -q
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_sdd_loop_driver_reanchor.py tests/contract/test_reanchoring_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+..........                                                               [100%]
+10 passed in 6.33s
+# exit=0

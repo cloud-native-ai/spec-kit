@@ -7,6 +7,9 @@
 **Created**: 2026-11-06
 **Last Updated**: 2026-11-22（requirements + plan + tasks + implement + review：smoke 43/43；final-path SC 7/7 pass；SC-009 pass（24 项失败在基线 aafbf5a8 复现）；SC-010 partial（未跑完整 driver dogfood）；`review.md` 落盘，code segment `not-evaluated`（评审早于最终提交；feature commit `2cb68c44` 已落盘）；当前 **Ready for Review**）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 085（SDD 临时 Goal / 临时 Team 与多 Agent 并发（SDD Temporary Goal/Team and Multi-Agent Concurrency））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 085（SDD 临时 Goal / 临时 Team 与多 Agent 并发（SDD Temporary Goal/Team and Multi-Agent Concurrency））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 现有 SDD 驱动（Feature 058/064/067/070/074/075）已具备 U0–U6、状态脊、阶段哨兵、工作包拆解、line registry、worktree 与嵌套调用，但 Goal/Team 只以两种方式与 SDD 相接：全局 Goal→Team→SDD 的嵌套调用（074），或驱动内部 run-scoped 的 stage-team preset（070，明确不持久化、不绑定 goal、写包串行）。因此没有一个机制能在一次 SDD 运行内部按阶段建立并持续调整 Goal/Team，也没有把多 agent 并发作为首要效率目标的阶段编排。

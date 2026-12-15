@@ -246,7 +246,7 @@ Owner of this table's shape, its `Status` and `Decision` value domains and its i
 | EP-003 | 既有状态与验收引擎可就地扩展消费面 | `closure-acceptance-check.py` / `non-disposable-check.py` 调用面与状态表已实测（R-01、R-09） | verified | — |
 | EP-004 | 074 实测状态：父 57 开行 / 074a 32 闭 / 074b 26 闭；父 `verification.md` 为聚合指针集；父级无 `review.md`/`code-review.md` | `grep -cE '^- \[ \]'` / `'^- \[X\]'` 实测（R-10）；父 verification.md 为提交 `91726a641` 落盘 | verified | — |
 | EP-005 | 074 拆分顺序的声明位于 `.specify/state/074-goal-team-sdd-unification.md` § 拆分记录（`proposed_slices` 有序列表） | 该文件 :128–140 实测（R-11） | verified | — |
-| EP-006 | 074b 本地 STR-004/005/006 与父级同号不同义 | `.specify/specs/074b-nested-governance/requirements.md:229–237` 与其 Parent Mapping 实测（R-12） | verified | — |
+| EP-006 | 074b 本地 STR-004/005/006 与父级同号不同义 | `.specify/specs/074-goal-team-sdd-unification/slices/074b-nested-governance/requirements.md:229–237` 与其 Parent Mapping 实测（R-12） | verified | — |
 | EP-007 | 出厂文档 `skills/internal/create-team/SKILL.md:99,101` 以 `[[STR-004..006]]` 引用 outcome 字面量 | 两处行内容实测（R-12） | verified | — |
 | EP-008 | 074b 的 P0 豁免只有驱动者记录（非 user-authored） | `.specify/features/074-goal-team-sdd-unification.md` § Latest Review 文字实测（R-17） | verified | — |
 | EP-009 | 计划入口时 099 尚未注册（bound-but-unregistered；本阶段已创建行与详情） | 入口读数：`.specify/features.md` 89 个特性行、末号 094，`features/099-*.md` 不存在（R-17）；出口读数：注册行 + 详情已落盘（本阶段输出） | verified | — |

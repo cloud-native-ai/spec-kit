@@ -414,7 +414,9 @@ def test_c46_no_clearing_action_and_no_cleared_state_are_defined():
     # Feature 081 (FR-003 / FR-018; owner `shared/workflow/acceptance-hardening.md` § Feature
     # Status) adds `Blocked` to this table as a governed sixth status, so the pin read six. Stale-pin
     # update (2026-11-10, Feature 099 T004; owner same section): the domain gains exactly one value
-    # `Sealed` with the single transition `Ready for Review → Sealed`, so the pin reads seven. What
+    # `Sealed` with the single transition `Ready for Review → Sealed`, so the pin read seven.
+    # Stale-pin update (2026-12-15, Five-Layer Alignment W1 D2-F005): the canonical state machine
+    # gains the terminal `Relocated` archive/moved-pointer status, so the pin reads eight. What
     # C-46 forbids is unchanged: an *ungoverned* state — `cleared`, or any other invention — still
     # fails here, and the "no clearing action / no cleared state" sentences above stay the reason.
     assert states == {
@@ -425,8 +427,9 @@ def test_c46_no_clearing_action_and_no_cleared_state_are_defined():
         "Ready for Review",
         "Sealed",
         "Completed",
+        "Relocated",
     }, (
-        "the transition table's state set MUST stay the seven governed statuses; a "
+        "the transition table's state set MUST stay the governed statuses; a "
         f"`cleared` (or any other) state is a second mechanism (C-46): {sorted(states)}"
     )
     for row in _table_rows(_integration_table()):

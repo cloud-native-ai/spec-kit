@@ -7,6 +7,9 @@
 **Created**: 2026-11-09
 **Last Updated**: 2026-11-22（merged into Feature 090；当前实现与归档归属已核对）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 092（Non-Disposable（不可一次性处置））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 092（Non-Disposable（不可一次性处置））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 一条记录一旦写出，就倾向永远留在原地：它引用的文件被改名、它声明的计数被下一条特性改动、它的状态字段停在
@@ -36,7 +39,7 @@ Historical tasks record — 尚未进入 review。本阶段（tasks，2026-11-09
   FR-057、FR-063、FR-064、FR-065）已在 `test-evidence/tasks-gates.txt` § 5 具名。
 - 登记写入（本阶段唯一允许的三处）：`.specify/memory/features.md` 的 092 行（`Planned`，`Total Features` 同趟
   85 → 86）、本详情文件、`.specify/memory/register.md` 的 `D-1`…`D-8` 八行。
-- 证据：`.specify/archive/specs/092-non-disposable/test-evidence/tasks-gates.txt`（六段读数，含命令与退出码）。
+- 证据：引用，as-of 2026-12-15，source: `.specify/archive/specs/092-non-disposable/test-evidence/tasks-gates.txt`（六段读数，含命令与退出码）。
 
 **clarify 的八条裁定（一句话各，全文见 `requirements.md` § Clarifications）**：D-1 两套处置词汇不合并、建两张封闭
 映射表 + 一条裁决规则；D-2 不落宪法原则；D-3 每类状态三项齐备、判定主体封闭两值；D-4 豁免四字段 + 封闭到期类
@@ -78,7 +81,7 @@ Historical tasks record — 尚未进入 review。本阶段（tasks，2026-11-09
 - 契约：`.specify/archive/specs/092-non-disposable/contracts/`（7 份 / 54 条款 C-101…C-707）
 - 模型与走查：`.specify/archive/specs/092-non-disposable/data-model.md`、`quickstart.md`、`feature-ref.md`
 - 语料来源：`.specify/archive/specs/092-non-disposable/notes/input-review-080-090.md`
-- 门禁证据：`.specify/archive/specs/092-non-disposable/test-evidence/tasks-gates.txt`、`coverage-baseline.txt`
+- 门禁证据：引用，as-of 2026-12-15，source: `.specify/archive/specs/092-non-disposable/test-evidence/tasks-gates.txt`、`coverage-baseline.txt`
 - 团队：`.specify/archive/specs/092-non-disposable/team/092-non-disposable/team.md`
 - owner 页（实现后落地）：`shared/definitions/non-disposable-definitions.md`
 

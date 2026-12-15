@@ -1,5 +1,8 @@
 # Harness Triple Structure (Three Layers)
 
+**Readers**: framework authors adding or modifying harness processes carried as markdown + yaml + script.
+**Reading scenario**: when deciding where a machine-read value belongs across owner prose, declaration facts and the judging engine.
+
 A harness step used to live in **two layers**: prose that said what to do, and a script that did it.
 The value a script decided with — a threshold, a closed set, an ordered operator table, a mapping, a
 record schema — then existed twice: once in the prose, once as a tuple constant in the engine. Two

@@ -1,5 +1,8 @@
 # Quick Start Guide
 
+**Readers**: new users walking through the first end-to-end `/speckit.*` example.
+**Reading scenario**: when you want a guided first workflow from requirements to implementation.
+
 This guide walks you through the complete Spec Kit workflow in three phases: **Setup**, **Customize**, and **Develop**.
 
 > **Important for Beginners**: Spec Kit involves two distinct types of interactions:

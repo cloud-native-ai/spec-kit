@@ -9,6 +9,9 @@ tags: [criterion-reconcile, mechanism-audit, dot-specify]
 
 # `.specify/` 机制归属对账表
 
+**Readers**: maintainers reconciling `.specify` mechanism ownership.
+**Reading scenario**: when you need the criterion-based ownership reconciliation table for `.specify` mechanisms.
+
 > 服务 Goal `post-refactor-mechanism-integrity` 判据 1(权威定义:`.specify/goal/post-refactor-mechanism-integrity/goal.md`):`.specify/` 下除 `skills/` 外的所有目录与文件均有对应流程/脚本支撑,不存在无机制归属或来由不明的文件。本表为该判据的对账证据。
 
 ## 0. 方法与口径

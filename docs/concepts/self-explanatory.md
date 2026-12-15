@@ -1,5 +1,8 @@
 # Self-Explanatory Structure (不言自明)
 
+**Readers**: designers of surfaced capabilities and improvement work.
+**Reading scenario**: when deciding the user-facing shape and information dimension of an improvement.
+
 Self-Explanatory Structure is a **people-first** principle: names, paths, and
 structures should convey the system information a human user needs at a glance,
 or through one simple command, instead of requiring the user to open files,

@@ -1,5 +1,8 @@
 # `/speckit.decide` — Batch Decision Panel
 
+**Readers**: developers and agents invoking `/speckit.decide` — 批量决策面板：一次呈现全部待决策项，只对异议发声，整批可只凭记录重放；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.decide` 的用途（批量决策面板：一次呈现全部待决策项，只对异议发声，整批可只凭记录重放）、语法、执行流程、产物与退出行为时。
+
 Aggregate every pending decision item into one presentation, attach each item's recommended default, capture an objection-only reply verbatim, and record the batch through the existing decision carriers so the whole batch can be replayed from its record alone.
 
 - **Source of truth (rules)**: `shared/definitions/decision-definitions.md` § 批量决策面 — the closed pending-source roster, the pending-item block grammar, the batch presentation contract, the recommended default and grounding join, the reply/disposition contract, the batch record contract, the register reflection, the replay contract, the completeness/refusal rules and redecision supersession. This page restates none of those criteria tables; it reaches them by pointer.

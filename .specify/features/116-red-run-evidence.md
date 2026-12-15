@@ -7,6 +7,9 @@
 **Created**: 2026-11-30
 **Last Updated**: 2026-12-02
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 116（Red-Run Evidence（红跑证据一等公民））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 116（Red-Run Evidence（红跑证据一等公民））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Standalone Feature registered at the clarify checkpoint (2026-11-30, Mode A on line `116-red-run-evidence`). The brief originates from Feature 114's review: its report claimed "10-red state recorded" while the repository held only green runs, and the repair round could only reconstruct the red state after the fact (`.specify/specs/114-driver-stability-hardening/review-r1.md` § F2, § 5.4 REC-114-02). This feature makes the red-run observation a first-class record — command, exit code, failing count/names — and requires it wherever red-first is claimed; missing evidence makes the claim unsupported, never silently accepted.

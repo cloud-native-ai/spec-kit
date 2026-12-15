@@ -7,6 +7,9 @@
 **Created**: 2026-08-23  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 048（Browser Utils Skill）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 048（Browser Utils Skill）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 browser-utils 是 Spec Kit 的浏览器自动化技能。本 Feature 承载其能力本体建设:纯能力导向的三层策略路由(不绑定具体 agent 产品)、页面级与请求级两个自动化方向、以及按站点(domain)累积操作记忆的机制——首次探索留痕、二次蒸馏请求级步骤、三次验证固化(sealed),使同一站点的重复自动化从逐步摸索进化为固化流程直接执行。

@@ -1,14 +1,14 @@
 # Contract: Detection Engine CLI
 
 **Feature**: 090-re-anchoring · Non-Disposable slice (absorbed from 092) | **Contract file**: `contracts/nd-detection-engine-cli.contract.md`
-**Guard carrier**: `tests/contract/test_non_disposable_contract.py` (ND-C-602 / ND-C-603 / ND-C-605 / ND-C-606 carry mutation legs)
+**Guard carrier**: `tests/contract/test_non_disposable_contract.py` (C-602 / C-603 / C-605 / C-606 carry mutation legs)
 **Owner**: the engine's constants (the three exit codes, the projection rule) are owned by the engine module
 header; the review-surface members and order are owned by
 `shared/declarations/facts/non-disposable-review-surface.yaml`; the report fields are owned by
 `contracts/nd-report-schema.contract.md`. This file fixes the **calling surface** only.
 **FR coverage**: each clause carries its own trailing citation group.
 
-## ND-C-601 — Shape: one stdlib file beside its siblings
+## C-601 — Shape: one stdlib file beside its siblings
 
 The engine MUST be a single standard-library Python file at `scripts/python/non-disposable-check.py`, with no
 third-party import, following the sibling engines' shape (`sanitize-utils.py`, `closure-acceptance-check.py`): shebang,
@@ -20,7 +20,7 @@ by import from the same directory, not by copy.
 
 (FR-061, FR-059, SC-012)
 
-## ND-C-602 — Read-only in every mode, and self-consistent about its root
+## C-602 — Read-only in every mode, and self-consistent about its root
 
 The engine MUST NOT write inside the repository in any mode — including `--json`, `--scope`, `--help` and every
 error path. Its only permitted write location, if a future mode needs scratch, is `.specify/.tmp/` (git-ignored) with
@@ -31,7 +31,7 @@ path and asserts red on the zero-write assertion.
 
 (FR-031, FR-061, SC-004)
 
-## ND-C-603 — Exit codes are three-valued and mean three different things
+## C-603 — Exit codes are three-valued and mean three different things
 
 | Exit | Meaning |
 |------|---------|
@@ -50,13 +50,13 @@ implementation, and the point of fixing it here is that it is not. Unknown optio
 
 (FR-010, FR-011, FR-039)
 
-## ND-C-604 — Arguments
+## C-604 — Arguments
 
 | Argument | Meaning | Required |
 |----------|---------|----------|
 | `--root PATH` | repository root (default: resolved from the engine's own location) | no |
 | `--json` | machine-readable report on stdout (§ `contracts/nd-report-schema.contract.md`) | no |
-| `--scope SHARD` | judge only the candidates whose path falls in this shard (repeatable; the shard id is the formula `s{index:03d}-of-{n:03d}` in clause ND-C-606, and it partitions the **file set**, never the classes) | no |
+| `--scope SHARD` | judge only the candidates whose path falls in this shard (repeatable; the shard id is the formula `s{index:03d}-of-{n:03d}` in clause C-606, and it partitions the **file set**, never the classes) | no |
 | `--roots` | print the declared root set (path, presence, count) and exit `0` without judging candidates | no |
 | `--emit-categories` | print the closed class set as JSON and exit `0`; no candidate is judged | no |
 | `--declaration PATH` | override the fact file (for fixtures) — the **only** way to point the engine at another surface | no |
@@ -71,11 +71,11 @@ engine print something and stop without judging candidates: `--roots` and `--emi
 *argument* is any accepted option: the **eight** rows in the table above, counting `-h` / `--help` as one row and
 `--version` as another. A third action does not exist (`--version` is a script-interface answer, not a review action,
 and it is listed as its own argument row). The engine's exit code under either action is `0`; the verdict domain of
-ND-C-603 applies only to a judging run.
+C-603 applies only to a judging run.
 
 (FR-036, FR-037, FR-061)
 
-## ND-C-605 — The review surface comes from the declaration, only
+## C-605 — The review surface comes from the declaration, only
 
 The engine MUST read the ten roots, their order and their count from the fact file through the single read entry
 `scripts/python/declaration_reader.py`. It MUST NOT inline a directory literal list, and neither the command template
@@ -101,14 +101,14 @@ reason, never folded in silently.
 
 (FR-036, FR-037, FR-038, FR-039, FR-040, FR-041, SC-018)
 
-## ND-C-606 — `--scope` shards act on the file set, and the naming formula is this clause's
+## C-606 — `--scope` shards act on the file set, and the naming formula is this clause's
 
 **The subject of a shard is the file set, never the class set.** A candidate is a `(path, line)` reading produced by
 some class; a shard is a subset of **candidates**, assigned by **path**. The class that discovered a candidate does not
 participate in the assignment: a path in shard `k` has *all* of its candidates in shard `k`, whatever classes found
-them. This is the sentence that removes the conflict with `contracts/nd-detection-categories.contract.md` ND-C-102 — ND-C-102
+them. This is the sentence that removes the conflict with `contracts/nd-detection-categories.contract.md` C-102 — C-102
 says one *entry* carries one class (no stacking), and this clause says one *path* has one *shard* (no splitting by
-class). The two claims are about different axes and both hold; a reading that shards by category would violate ND-C-102's
+class). The two claims are about different axes and both hold; a reading that shards by category would violate C-102's
 "a defect reported twice stays two entries" by making the same path appear in two shards.
 
 **The naming formula**, so that `--scope` values are not invented per run:
@@ -135,7 +135,7 @@ count and asserts exit `2`.
 
 (FR-047, FR-049, SC-009)
 
-## ND-C-607 — Determinism of output
+## C-607 — Determinism of output
 
 Two runs on the same tree MUST produce byte-identical `--json` output after removing the run identifier: entries
 sorted by `entry_id`, roots in declaration order, mappings sorted by key. A finding whose order depends on directory
@@ -143,7 +143,7 @@ iteration order is a violation. The guard runs the engine twice and diffs.
 
 (FR-010, FR-049, FR-055)
 
-## ND-C-608 — Mirror projection
+## C-608 — Mirror projection
 
 The `.specify/scripts/python/non-disposable-check.py` copy is generated by `sync-mirrors.py` and never hand-edited; the
 projection marker appears exactly once and the `_bridge_*` block sits immediately before the `__main__` guard, matching

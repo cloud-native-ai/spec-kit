@@ -11,6 +11,7 @@ lists and the engine must therefore enforce.
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -256,3 +257,89 @@ def test_help_labels_every_action_read_or_write(capsys):
         assert line.split()[1].startswith(("read", "write")), (
             f"{action} carries no read/write label in --help: {line.strip()!r}"
         )
+
+
+# --------------------------------------------------------------------------
+# D4-F011 — validate addresses the Goal layer by scope and by path
+# --------------------------------------------------------------------------
+
+def test_cli_validate_accepts_goal_layer_by_scope_and_by_path(tmp_path, capsys):
+    goal_path = goal_utils.create_action_goal(
+        tmp_path, "action-one", "Do the practical thing.", ["The thing is done."])
+    anchor_path = goal_utils.create_goal(
+        tmp_path, "anchor-one", "An outcome holds.", ["The outcome is measurable."])
+
+    code = goal_utils.main(["validate", "action-one", "--scope", "goals",
+                            "--repo-root", str(tmp_path), "--json"])
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["valid"] is True, payload["problems"]
+    assert payload["path"].endswith(".specify/goals/action-one/goal.md")
+    assert ".specify/anchoring/" not in payload["path"]
+
+    code = goal_utils.main(["validate", str(goal_path),
+                            "--repo-root", str(tmp_path), "--json"])
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["valid"] is True, payload["problems"]
+    assert payload["path"].endswith(".specify/goals/action-one/goal.md")
+
+    code = goal_utils.main(["validate", "anchor-one",
+                            "--repo-root", str(tmp_path), "--json"])
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["valid"] is True, payload["problems"]
+    assert payload["path"].endswith(".specify/anchoring/anchor-one/anchor.md")
+    assert anchor_path.is_file()
+
+
+def test_cli_validate_reports_goal_schema_problems(tmp_path, capsys):
+    path = goal_utils.create_action_goal(
+        tmp_path, "action-bad", "Do the work.", ["The work is done."])
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("## Guidance", "## Overview"),
+        encoding="utf-8")
+
+    code = goal_utils.main(["validate", "action-bad", "--scope", "goals",
+                            "--repo-root", str(tmp_path), "--json"])
+    assert code == 4
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["valid"] is False
+    assert any("## Guidance" in problem for problem in payload["problems"])
+
+    unbound = goal_utils.create_action_goal(
+        tmp_path, "action-unbound", "Do more work.", ["The work is done."])
+    text = re.sub(r"(?m)^binding:\n(?:  .*\n)+", "", unbound.read_text(encoding="utf-8"))
+    unbound.write_text(text, encoding="utf-8")
+    code = goal_utils.main(["validate", "action-unbound", "--scope", "goals",
+                            "--repo-root", str(tmp_path), "--json"])
+    assert code == 4
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["valid"] is False
+    assert any("binding" in problem for problem in payload["problems"])
+
+
+# --------------------------------------------------------------------------
+# D4-F013 — shared options are position-independent
+# --------------------------------------------------------------------------
+
+def test_common_flags_are_position_independent(tmp_path, capsys):
+    goal_utils.create_action_goal(
+        tmp_path, "flag-goal", "Do the flagged work.", ["The flagged work is done."])
+    outputs = []
+    for argv in (["--json", "goal-list", "--repo-root", str(tmp_path)],
+                 ["goal-list", "--json", "--repo-root", str(tmp_path)],
+                 ["--repo-root", str(tmp_path), "--json", "goal-list"],
+                 ["goal-list", "--repo-root", str(tmp_path), "--json"]):
+        assert goal_utils.main(argv) == 0
+        outputs.append(json.loads(capsys.readouterr().out))
+    assert outputs[0] == outputs[1] == outputs[2] == outputs[3]
+    assert [row["slug"] for row in outputs[0]["goals"]] == ["flag-goal"]
+
+
+def test_undeclared_option_is_still_exit_2_at_both_positions(capsys):
+    for argv in (["--bogus", "goal-list"], ["goal-list", "--bogus"]):
+        with pytest.raises(SystemExit) as exc:
+            goal_utils.main(argv)
+        assert exc.value.code == 2
+        assert "unrecognized option" in capsys.readouterr().err

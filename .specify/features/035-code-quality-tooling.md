@@ -7,6 +7,9 @@
 **Created**: 2026-07-22  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 035（Code Quality Tooling）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 035（Code Quality Tooling）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 The project now has a development-only Ruff gate over `src`, `scripts`, and `skills`, targeted at Python 3.8 and limited to the S602/S604/S605 shell-security rules. Contract tests prove both that the current tree passes and that seeded violations are rejected. Formatting, mypy/pyright type checking, canonical-runner integration, and CI enforcement remain undelivered.

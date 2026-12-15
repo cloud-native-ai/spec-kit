@@ -1,5 +1,8 @@
 # 05 · 文档、依赖与项目治理
 
+**Readers**: contributors tracing documentation, dependency and governance history (command docs, upstream sync, dependency cleanup, team goals).
+**Reading scenario**: when you need the distilled lessons on docs and project governance.
+
 > 覆盖会话:`f265adf7`(命令文档 + 引用方向重构)、`40cdddea`(上游同步价值分析)、`217c6503`(移除 cws-lib-python 依赖)、`eac5d261` 的衍生部分(team goal 概念 + sdd-workflow 重构评估)。
 
 ## A. 命令文档与引用方向(f265adf7)

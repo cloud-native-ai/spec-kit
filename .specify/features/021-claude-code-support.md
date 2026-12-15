@@ -3,9 +3,12 @@
 **Feature ID**: 021  
 **Name**: Claude Code Support  
 **Description**: Add Claude Code as a first-class assistant with custom commands and Claude Code-specific configuration assets.  
-**Status**: Implemented  
+**Status**: Blocked  
 **Created**: 2026-05-14  
-**Last Updated**: 2026-05-14
+**Last Updated**: 2026-12-15
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 021（Claude Code Support）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 021（Claude Code Support）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
 
 ## Overview
 
@@ -14,6 +17,8 @@ Claude Code Support enables Spec Kit users to create or refresh workspaces that 
 ## Latest Review
 
 Generated implementation plan `009-claude-code-support/plan.md` plus Phase 0/1 design artifacts (`research.md`, `data-model.md`, `contracts/claude-code-support.openapi.yaml`, `quickstart.md`, and `feature-ref.md`), then decomposed the work into executable tasks in `009-claude-code-support/tasks.md`. The task breakdown confirms Feature 021 remains the sole primary feature, keeps Feature 020 Qoder Support as the closest implementation pattern, and sequences the Claude Code governance update as a foundational release blocker before user-story implementation can be considered complete.
+
+2026-12-15 (five-layer-alignment `w3-fu-006-009` evidence completion; status audit correction `Implemented → Blocked` citing `.specify/specs/009-claude-code-support/verification.md`): `verification.md` and `review.md` landed; SC-001/SC-002/SC-004/SC-005 `pass`, SC-003 `partial` (single reviewer walkthrough; ladder recorded); smoke exit 0; targeted run 53 passed / 1 pre-existing baseline failure unrelated (research.md short-description, 067 baseline). Quickstart QA exposed unmet expectations: FR-006 residual R1 (customized generated `.claude/commands/speckit.requirements.md` and `.claudeignore` overwritten by refresh; regular-file `CLAUDE.md`/`.claude/project_rules.md` silently replaced by symlinks; no per-file conflict report; extra user-authored files preserved) and FR-009 residual R2 (`--ignore-agent-tools` prints no skipped-validation guidance). T062 full regression not run (bounded-batch rule; no dated full-suite record); DoD-2 red-first ordering unverified (tests + implementation in single commit `29cfe0f4b`); legacy closure schema missing (`closure-acceptance-check.py` exit 2: SC-001 carries 0 `**Path**` markers). tasks.md rows dispositioned: 5 `[X]`, 3 `[~]` deferred (T021, T037, T062); DoD converted with `DoD Status: pending`. Reopening: close R1/R2, complete full regression/red-first ruling, normalize legacy schema, re-run closure gate, then restore status only on evidence.
 
 ## Key Changes
 

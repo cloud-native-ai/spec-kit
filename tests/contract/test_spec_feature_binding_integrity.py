@@ -3,7 +3,7 @@
 Guards against the stale-reference class found in the full specs audit: the
 user flattened ``.specify/specs/.archive/`` (parallel commits a7318075 /
 d70b0519), after which Feature rows still pointed at dead ``.archive/`` paths.
-Deprecated specs now live under ``.specify/archive/spec/`` (new convention).
+Deprecated specs now live under ``.specify/archive/specs/`` (new convention).
 
 C-0: every row of the features.md table MUST conform to the seven-column
      schema. A row with a bare (unescaped) ``|`` inside a cell or without a
@@ -25,7 +25,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FEATURES_MD = REPO_ROOT / ".specify" / "features.md"
 SPECS_DIR = REPO_ROOT / ".specify" / "specs"
-ARCHIVE_DIR = REPO_ROOT / ".specify" / "archive" / "spec"
+ARCHIVE_DIR = REPO_ROOT / ".specify" / "archive" / "specs"
 
 _TABLE_HEADER = "| ID | Name | Description | Status | Feature Details | Spec Path | Last Updated |"
 _COLUMNS = ("ID", "Name", "Description", "Status", "Feature Details", "Spec Path", "Last Updated")

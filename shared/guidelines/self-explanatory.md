@@ -38,7 +38,7 @@
 
 ## 5. 示例：goal 状态目录（仅示例）
 
-`.specify/goal/<goal-slug>/` 在 `ls` 下只显示 slug；若用户需要一眼看出状态，可把 status 维度提升为路径层级 `.specify/goal/<status>/<goal-slug>/`。status 的真源仍是 `goal.md` 的 frontmatter，路径由调协机制维护。
+`.specify/goals/<goal-slug>/` 在 `ls` 下只显示 slug；若用户需要一眼看出状态，可把 status 维度提升为路径层级 `.specify/goals/<status>/<goal-slug>/`。status 的真源仍是 `goal.md` 的 frontmatter，路径由调协机制维护。
 
 该改造只是本概念的一个示例；本仓是否执行、何时执行，作为后续项交由 `/speckit.todo` 记录，不在本指南中强制。
 

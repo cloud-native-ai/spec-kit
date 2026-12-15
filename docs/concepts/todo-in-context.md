@@ -1,5 +1,8 @@
 # TODO-in-Context
 
+**Readers**: users and agents using SPECKIT TODO markers and parked ideas.
+**Reading scenario**: when you need the marker ownership, lifecycle and context-completed interpretation rules.
+
 A todo list on the side and the code it refers to drift apart: the list says
 one thing, the code says another, and every reader — human or agent — has to
 reconcile them by hand. TODO-in-Context closes the gap by embedding the todo

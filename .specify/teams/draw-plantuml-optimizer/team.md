@@ -7,6 +7,20 @@ goal: >
   降低用户处理信息的心智负担。以 docs/diagrams/05-detailed.puml 为基准测试图，令加权评分
   （美观 0.40 / 结构清晰 0.30 / 正确 0.20 / 心智负担 0.10）达到 ≥ 0.85 即视为该轮达标；
   对复杂大图，美观度优先级高于其他维度。持续机制：可复现、可复盘，多轮 re-run 累积改进。
+anchor_slug: draw-plantuml-optimizer
+territory:
+  write:
+    - skills/draw-plantuml/**
+    - .specify/skills/draw-plantuml/**
+    - .specify/teams/draw-plantuml-optimizer/**
+    - .specify/teams/.work/draw-plantuml-optimizer/**
+  read:
+    - docs/diagrams/05-detailed.puml
+    - skills/draw-plantuml/**
+    - .specify/skills/draw-plantuml/**
+    - .specify/teams/draw-plantuml-optimizer/**
+  forbidden:
+    - docs/diagrams/05-detailed.puml
 pattern: iteration
 preset: capability-arena   # 变体模式实例(单目标 × 正交角度);preset 由原 artifact-optimizer 泛化而来
 created: 2026-07-15
@@ -93,14 +107,14 @@ binding:
 
 Role × Stage × Type 花名册（全部 temporary，由 `create-team/templates/` 实例化，不落 `.specify/agents/`）：
 
-| Member | Role | Stage | Type | Lifecycle | 职责 / 改进角度 |
-|--------|------|-------|------|-----------|-----------------|
-| team-supervisor | team-supervisor | Meta（全阶段） | **Meta** | temporary | 定义质量维度/阈值；每代锦标赛选择（留优汰劣）；注入「最大可改进点」；决定 accept/improve/halt |
-| variant-optimizer-layout | variant-optimizer | optimizer | Meta | temporary | **布局向**：grouping/together、ranksep/nodesep、hidden link 对齐、方向控制、减少连线交叉 |
-| variant-optimizer-style | variant-optimizer | optimizer | Meta | temporary | **风格向**：配色体系/视觉层级、字体、skinparam、边框/箭头/圆角、留白节奏 |
-| variant-optimizer-semantic | variant-optimizer | optimizer | Meta | temporary | **语义分解向**：拆包/分层子图、图例/标注、信息分块、层次抽象降低心智负担 |
-| renderer | renderer | executor | **Worker** | temporary | 对每个变体的指南，渲染 benchmark → SVG/PNG（`render-plantuml.sh`，本地 jar + Noto CJK 回退） |
-| scorer | scorer | evaluator | Worker | temporary | 按 4 维度对每个渲染产出打分，产出加权总分 + 每变体「最大可改进点」 |
+| Agent | Role | Stage | Type | Lifecycle | 职责 / 改进角度 |
+|-------|------|-------|------|-----------|-----------------|
+| agent-team-supervisor-template | team-supervisor | meta | **Meta** | temporary | 定义质量维度/阈值；每代锦标赛选择（留优汰劣）；注入「最大可改进点」；决定 accept/improve/halt |
+| agent-stage-optimizer-template | variant-optimizer-layout | optimizer | Meta | temporary | **布局向**：grouping/together、ranksep/nodesep、hidden link 对齐、方向控制、减少连线交叉 |
+| agent-stage-optimizer-template | variant-optimizer-style | optimizer | Meta | temporary | **风格向**：配色体系/视觉层级、字体、skinparam、边框/箭头/圆角、留白节奏 |
+| agent-stage-optimizer-template | variant-optimizer-semantic | optimizer | Meta | temporary | **语义分解向**：拆包/分层子图、图例/标注、信息分块、层次抽象降低心智负担 |
+| agent-stage-executor-template | renderer | executor | **Worker** | temporary | 对每个变体的指南，渲染 benchmark → SVG/PNG（`render-plantuml.sh`，本地 jar + Noto CJK 回退） |
+| agent-stage-evaluator-template | scorer | evaluator | Worker | temporary | 按 4 维度对每个渲染产出打分，产出加权总分 + 每变体「最大可改进点」 |
 
 **约束**：iteration 团队恰含**一个** Team Supervisor（Meta）。变体优化器数 = `config.variants`（默认 3）。
 
@@ -142,3 +156,11 @@ flowchart TD
 5. **IMPROVE** — 保留最高分为下一代种子、淘汰最低分，把评分器的最大可改进点注入下一代变异，使进化有方向。
 
 **收尾**：达标或收敛后，采纳最优变体对 `skills/draw-plantuml/references/guide/` 的改进，**双写同步**到 `.specify/skills/draw-plantuml/`（`diff -rq` 校验字节一致），并产出 iteration 报告（评分明细 + 迭代历史 + lessons）。
+
+## Self-Improvement Contract
+
+- Subject: this persisted team definition; member executions are evidence.
+- Observe: completed run reports and Post-Run Critique.
+- Improve: follow `.specify/shared/workflow/self-improvement-workflow.md`; route through `improve-team`.
+- Boundary: preserve team authority, maturity gates, budget, kill-switch, and verifier independence.
+- Verify: validate now and wait for a comparable later run before claiming improvement.

@@ -304,6 +304,75 @@ def _parse_scalar(text: str, problems: dict, key: str):
     return value
 
 
+BLOCK_SCALAR_HEADER = re.compile(
+    r"^(?P<style>[|>])(?:(?P<chomp1>[+-])(?P<indent1>[1-9])?|(?P<indent2>[1-9])(?P<chomp2>[+-])?)?$"
+)
+
+
+def _join_block_scalar_lines(lines: list, style: str) -> str:
+    if not lines:
+        return ""
+    if style == "|":
+        return "\n".join(lines) + "\n"
+    out = ""
+    pending_empty = 0
+    first = True
+    for line in lines:
+        if line == "":
+            pending_empty += 1
+            continue
+        if first:
+            out += "\n" * pending_empty + line
+            first = False
+        elif pending_empty:
+            out += "\n" * pending_empty + line
+        else:
+            out += " " + line
+        pending_empty = 0
+    if pending_empty:
+        out += "\n" * pending_empty
+    return out + "\n"
+
+
+def _parse_block_scalar(lines: list, index: int, parent_indent: int, match, problems: dict, key: str):
+    style = match.group("style")
+    chomp = match.group("chomp1") or match.group("chomp2") or ""
+    indent_digit = match.group("indent1") or match.group("indent2")
+    content_indent = parent_indent + int(indent_digit) if indent_digit else None
+    content_lines = []
+    pending_blanks = 0
+    cursor = index
+    while cursor < len(lines):
+        line = lines[cursor]
+        if not line.strip():
+            pending_blanks += 1
+            cursor += 1
+            continue
+        indent = _indent_of(line)
+        if indent <= parent_indent:
+            break
+        if content_indent is None:
+            content_indent = indent
+        elif indent < content_indent:
+            problems[key] = STATE_MALFORMED
+            return _MISSING, _skip_deeper(lines, cursor, parent_indent)
+        content_lines.extend([""] * pending_blanks)
+        pending_blanks = 0
+        content_lines.append(line[content_indent:])
+        cursor += 1
+    content_lines.extend([""] * pending_blanks)
+    body = _join_block_scalar_lines(content_lines, style)
+    if chomp == "-":
+        body = body.rstrip("\n")
+    elif chomp == "+":
+        pass
+    elif body.strip("\n"):
+        body = body.rstrip("\n") + "\n"
+    else:
+        body = ""
+    return body, cursor
+
+
 def _indent_of(line: str) -> int:
     return len(line) - len(line.lstrip(" "))
 
@@ -425,9 +494,12 @@ def _parse_mapping(lines: list, index: int, indent: int, problems: dict):
                 data[key] = None
                 index = idx + 1
             continue
-        if re.fullmatch(r"[|>][+-]?\d*", raw_value):
-            problems[key] = STATE_UNREADABLE
-            index = _skip_deeper(lines, idx + 1, current)
+        header = BLOCK_SCALAR_HEADER.match(raw_value)
+        if header:
+            value, index = _parse_block_scalar(
+                lines, idx + 1, current, header, problems, key)
+            if value is not _MISSING:
+                data[key] = value
             continue
         value = _parse_scalar(raw_value, problems, key)
         if value is _MISSING:

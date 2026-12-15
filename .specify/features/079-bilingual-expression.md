@@ -7,6 +7,9 @@
 **Created**: 2026-10-30
 **Last Updated**: 2026-10-30
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 079（双语表述（Bilingual Expression））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 079（双语表述（Bilingual Expression））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 框架已有大量双语并置实践（requirements 现状锚点实测：2333 个 `.md` 中半角 `中文(English)` 行长匹配 1609、全角 `English（中文）` 1383，32 个文件内部混用两种方向/宽度；词汇表 161 条中 132 条 Canonical 已双语化），但 grep `bilingual|双语` 于 `shared/`、`templates/`、`src/`、`scripts/` 零命中——概念存在而规则缺席：何时必须双语、用哪种括号、哪些面豁免、跨文档如何一致，全凭作者自觉。本特性把该实践固化为约定 + ambient 指针 + 机械守卫 + 分发路径四件套，使「锚定语义」（用户原话：不同 context 与大语言模型对同一名词/动词的理解会漂移，双语并置让两种语言互为约束）有唯一可引用的裁决来源。

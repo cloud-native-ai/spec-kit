@@ -1,0 +1,131 @@
+# QA validation — 009-claude-code-support quickstart scenarios 1–8
+# date: 2026-12-15T12:40:39Z
+# head: 2d94516e150dd7f3dbb22e0b4a7167e25852d913
+# environment: Linux; specify-cli 0.0.22 from repo src; claude CLI 2.1.160 at /home/agent/.npm-global/bin/claude
+
+== Scenario 1: New project initialization with Claude Code (timed) ==
+$ env PATH=<specify-bin>:/home/agent/.npm-global/bin:/usr/bin:/bin specify init s1 --ai claude --no-git
+  1. Go to the project folder: cd s1
+  2. Claude Code commands are in .claude/commands/ and ignore rules are in 
+.claudeignore
+  3. Start with slash commands: /speckit.constitution -> /speckit.feature -> 
+/speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+  Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+/speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+/speckit.history /speckit.instructions /speckit.interview /speckit.research 
+/speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+/speckit.todo /speckit.tools
+[init exit_code=0]
+$ (cd s1 && git init -q . && bash .specify/scripts/bash/generate-instructions.sh)  # documented required Phase 1 step (docs/tutorials/quickstart.md:278)
+[instructions exit_code=0]
+commands=33
+skills_is_symlink=yes skills_target=../.specify/skills
+claudeignore=present agents=20
+post-init guidance: .specify/instructions.md=present CLAUDE.md=.specify/instructions.md .claude/project_rules.md=../.specify/instructions.md
+elapsed_seconds=4 (asset confirmation steps completed; < 180s threshold)
+note: specify init alone does not write .specify/instructions.md or CLAUDE.md/.claude/project_rules.md; current documented Phase 1 requires the instructions refresh step (docs/tutorials/quickstart.md:278) which produced them here
+
+== Scenario 2: Existing workspace refresh (Copilot + custom file -> add Claude) ==
+copilot_init_exit=0
+$ env PATH=<specify-bin>:/usr/bin:/bin specify init . --ai claude --ignore-agent-tools --no-git --force  # existing Copilot workspace
+/speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+  Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+/speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+/speckit.history /speckit.instructions /speckit.interview /speckit.research 
+/speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+/speckit.todo /speckit.tools
+[exit_code=0]
+copilot_root_unchanged=yes
+custom_copilot_content_preserved=yes
+claude_assets: commands=33 claudeignore=present skills_symlink=yes
+
+== Scenario 3: Customized Claude Code files ==
+$ env PATH=<specify-bin>:/usr/bin:/bin specify init . --ai claude --ignore-agent-tools --no-git --force  # refresh over customized files
+refresh_output_warnings: 3 lines match conflict/preserv/overwrite
+Warning: Current directory is not empty (8 items)
+Template files will be merged with existing content and may overwrite existing 
+Anchor constitution.md already exists - skipping copy to preserve existing 
+Anchor features.md already exists - skipping copy to preserve existing content
+[refresh_init exit_code=0]
+after init refresh:
+  .claude/commands/speckit.requirements.md first line: <!-- AUTO-GENERATED from templates/commands/requirements.md — do not edit; edit the source
+  .claudeignore first line: # Claude Code ignore defaults for Spec Kit projects
+  CLAUDE.md: regular-file first line: # user custom CLAUDE guidance
+  .claude/project_rules.md: regular-file first line: # user custom project_rules
+  extra user files: my-custom.md=my custom agent | speckit.custom.md=my custom command | settings={"theme":"dark"}
+$ bash .specify/scripts/bash/generate-instructions.sh  # instruction refresh
+refresh_output_conflict_lines=0
+[instructions_refresh exit_code=0]
+after instructions refresh: CLAUDE.md=symlink target=.specify/instructions.md first_line=# Project Instructions for AI Agents
+after instructions refresh: .claude/project_rules.md=symlink target=../.specify/instructions.md first_line=# Project Instructions for AI Agents
+OBSERVATION: extra user-authored files (my-custom.md, speckit.custom.md, settings.json) preserved; customized generated command file and .claudeignore overwritten by init refresh; regular-file CLAUDE.md/.claude/project_rules.md silently replaced by symlinks on instructions refresh; no per-file conflict reporting found.
+
+== Scenario 4: Missing Claude Code validation ==
+$ env PATH=/home/agent/.venvs/specify/bin:/usr/bin:/bin command -v claude -> absent
+  Project:      s4
+  Working path: 
+/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/w3-fu-006-009/qa009
+  Target path:  
+/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/w3-fu-006-009/qa009/s4
+Error: 'claude' not found - Claude Code is required for this project type.
+Install from: https://www.anthropic.com/claude-code
+Tip: use --ignore-agent-tools to skip this check
+[exit_code=1]
+
+== Scenario 5: Skip validation intentionally ==
+$ env PATH=<specify-bin>:/usr/bin:/bin specify init s5 --ai claude --ignore-agent-tools --no-git  # claude absent from PATH
+  Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+/speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+/speckit.history /speckit.instructions /speckit.interview /speckit.research 
+/speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+/speckit.todo /speckit.tools
+[exit_code=0]
+asset_structure_identical=yes
+skip_guidance_message_lines=0
+OBSERVATION: setup proceeds with structurally identical assets; output contains no explicit guidance that local Claude Code availability was not verified (quickstart expected bullet 3 unmet).
+
+== Scenario 6: .claudeignore safety audit ==
+exclude_pattern node_modules/: present
+exclude_pattern build/: present
+exclude_pattern dist/: present
+exclude_pattern coverage/: present
+exclude_pattern __pycache__/: present
+exclude_pattern .venv/: present
+exclude_pattern *.log: present
+exclude_pattern *.tmp: present
+exclude_pattern .env: present
+exclude_pattern *.pem: present
+exclude_pattern *.key: present
+exclude_pattern secrets/: present
+exclude_pattern .git/: present
+keep_pattern !.specify/instructions.md: present
+keep_pattern !.specify/specs/: present
+keep_pattern !.claude/commands/: present
+broad_dot_specify_exclusion_lines=0
+generated_claudeignore_equals_template=yes
+
+== Scenario 7: Support-surface and release audit ==
+surface README.md: claude_hits=1
+surface docs/tutorials/installation.md: claude_hits=2
+surface docs/tutorials/quickstart.md: claude_hits=5
+surface docs/reference/cli/supported-agent-tools.md: claude_hits=5
+surface docs/reference/cli/claude-code.md: claude_hits=10
+surface templates/plan-template.md: claude_hits=1
+surface .specify/constitution.md: claude_hits=2
+surface .specify/instructions.md: claude_hits=2
+surface templates/instructions-template.md: claude_hits=2
+AGENT_CONFIG claude: Claude Code .claude/ https://www.anthropic.com/claude-code requires_cli= True
+README has name+url: True
+installation has name+url: True
+supported-agent-tools has name+key: True
+constitution names Claude Code: True
+instructions names Claude Code: True
+init_help_line:  specify init my-project --ai copilot --no-git specify init --ignore-agent-tools my-project specify init . --ai claude # Initialize in current directory with Claude Code specify init . --ai hermes # I
+package_resource_audit: see test-evidence/2026-12-15-package-audit.txt (claudeignore-template + src AGENT_CONFIG claude = True)
+OBSERVATION: zero contradictory Claude Code support claims found across audited current surfaces.
+
+== Scenario 8: Command coverage audit ==
+canonical_templates= 33 generated_claude_commands= 33
+missing= [] extra= []
+coverage_problems= [] total_bad= 0
+coverage_pass= True

@@ -5,6 +5,11 @@
 **Status**: Draft  
 **Input**: User description: "在spec-kit项目中添加对qoder的支持，可以使用./tmp目录中来自上游的patch作为核心实现。"
 
+## Related Feature *(mandatory)*
+
+**Feature ID**: 020  
+**Feature Name**: Qoder Support
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

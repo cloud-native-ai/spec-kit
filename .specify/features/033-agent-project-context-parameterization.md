@@ -7,6 +7,9 @@
 **Created**: 2026-07-21  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 033（Agent Project Context Parameterization）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 033（Agent Project Context Parameterization）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 The seven Worker capability templates now contain `{{PROJECT_NAME}}`, `{{TECH_STACK}}`, `{{SPECS_DIR}}`, and related placeholders, and the generic agent renderer exists. The remaining gap is that init/render only rewrites paths and copies body text: it does not detect the target project, substitute those placeholders, or refresh only `## Project Context` while preserving edits elsewhere.

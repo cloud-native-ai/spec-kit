@@ -358,3 +358,47 @@ class TestEnvelopeAndReadOnly:
         result = view(tmp_path, "complete-team", "--json")
         assert result.returncode == 0, result.stderr
         assert snapshot(tmp_path) == before
+
+
+def test_block_scalar_goal_and_custom_keys_are_readable(tmp_path):
+    frontmatter = (
+        "slug: scalar-team\n"
+        "name: Scalar Team\n"
+        "description: >\n"
+        "  folded description line one\n"
+        "  folded description line two\n"
+        "pattern: serial\n"
+        "lifecycle_state: active\n"
+        "goal: >-\n"
+        "  folded goal line one\n"
+        "  folded goal line two\n"
+        "anchor_slug: scalar-anchor\n"
+        "binding:\n"
+        "  owner: human\n"
+        "  owner_id: human\n"
+        "  origin: scalar-team\n"
+        "config:\n"
+        "  regeneration: >\n"
+        "    regen line one\n"
+        "    regen line two\n"
+        "  invariants: |\n"
+        "    invariant one\n"
+        "    invariant two\n"
+        "members:\n"
+        "  - agent: agent-a\n"
+        "    role: executor\n"
+        "    lifecycle: temporary\n"
+    )
+    build_team(tmp_path, "scalar-team", frontmatter=frontmatter)
+    result = view(tmp_path, "scalar-team", "--json")
+    assert result.returncode == 0, result.stderr + result.stdout
+    payload = json.loads(result.stdout)
+    definition = payload["team"]["definition"]
+    assert "goal" not in definition["problems"]
+    assert definition["problems"] == {}
+    other_keys = {row["key"]: row["problem"] for row in definition["other_keys"]}
+    assert other_keys.get("goal") is None
+    assert definition["description"] == (
+        "folded description line one folded description line two\n"
+    )
+    assert definition["goal"]["declared"] is True

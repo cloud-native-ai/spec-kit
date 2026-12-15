@@ -154,13 +154,13 @@ each bounded package, deterministic integration, and spec-side writeback. The bo
 
 ## Static Structure
 
-| Seat | SDD stage | Role | Type | Lifetime |
-|------|-----------|------|------|----------|
-| `sdd-implement-coordinator` | implement | coordinator | Worker | temporary |
-| `sdd-implement-executor` | implement | executor | Worker | temporary |
-| `sdd-stage-verifier` | implement | verifier | Worker | temporary |
-| `sdd-stage-integrator` | implement | integrator | Worker | temporary |
-| `reporter` | all stages (lifecycle-wide seat) | reporter | Meta | temporary |
+| Agent | Role | Stage | Type | Lifecycle |
+|-------|------|-------|------|-----------|
+| sdd-implement-coordinator | implement-coordinator | implement | Worker | temporary |
+| sdd-implement-executor | implement-executor | implement | Worker | temporary |
+| sdd-stage-verifier | stage-verifier | implement | Worker | temporary |
+| sdd-stage-integrator | stage-integrator | implement | Worker | temporary |
+| reporter | reporter | all stages (lifecycle-wide seat) | Meta | temporary |
 
 Every seat resolves to an existing template under `.specify/agents/templates/`; this roster creates no new agent definitions.
 

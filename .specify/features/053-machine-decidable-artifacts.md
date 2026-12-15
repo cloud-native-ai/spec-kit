@@ -7,6 +7,9 @@
 **Created**: 2026-09-23  
 **Last Updated**: 2026-10-04
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 053（机器可判定的制品命题(Machine-Decidable Artifact Propositions)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 053（机器可判定的制品命题(Machine-Decidable Artifact Propositions)）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 本 Feature 处理的是**证据资格**问题,不是新增功能面。框架今天已把大量结构性命题写成 MUST 并要求代理核验,但核验手段是「读一遍然后声明」——于是错前提可以静默进入下游,而下游把那个声明当证据引用。

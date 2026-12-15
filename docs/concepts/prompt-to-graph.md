@@ -1,5 +1,8 @@
 # AI 工程演进：Prompt → Context → Harness → Loop → Graph
 
+**Readers**: readers tracing how AI engineering evolves from prompts to graphs and where Spec Kit sits.
+**Reading scenario**: when you need the conceptual evolution framing behind the framework loops and harness structures.
+
 这条路径描述的不是模型能力的代际，而是**工程师需要负责的系统边界在逐级外扩**：从控制一次回答，到控制一次推理看到的世界，到控制 agent 工作的环境与护栏，到控制它如何持续行动与停止，最后到控制多个 agent、循环、数据、策略与人如何共同演进。本文用这条坐标系定位 Spec Kit 当前所处的位置，并给出在**不引入 runtime**（宪法原则 IX）的前提下继续外扩的动作。
 
 > 概念来源：Anthropic *Effective context engineering for AI agents* / *Building effective agents* / *Loop engineering: Getting started with loops*，OpenAI *Harness engineering*，Eigent *Graph Engineering for AI Agents*；工程落点案例取自阿里云内部文章《罗盘背后的工程思考》与《天猫AI新品体检Graph Engineering实践》。完整链接见文末「参考来源」。

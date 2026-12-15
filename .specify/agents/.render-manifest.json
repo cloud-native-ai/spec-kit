@@ -1,7 +1,7 @@
 {
   "version": 1,
   "tool": "qoder",
-  "rendered_at": "20261126T084604Z",
+  "rendered_at": "20261215T042152Z",
   "entries": {
     ".qoder/agents/dogfood-executor.agent.md": {
       "source": "instances/dogfood-executor.agent.md",
@@ -54,6 +54,18 @@
     ".qoder/agents/sdd-observer-104-agents-run.agent.md": {
       "source": "instances/sdd-observer-104-agents-run.agent.md",
       "sha256": "c8f18eef396427843f58f4f41fceed9c3b45f22ecedcac13365b56e92422a6aa"
+    },
+    ".qoder/agents/sdd-observer-122-super-sub-channel.agent.md": {
+      "source": "instances/sdd-observer-122-super-sub-channel.agent.md",
+      "sha256": "a270f673d3a254d07803796e66763a25c0e62519bc8b76310a0cbb1b0ff0499b"
+    },
+    ".qoder/agents/sdd-observer-123-commission-fidelity.agent.md": {
+      "source": "instances/sdd-observer-123-commission-fidelity.agent.md",
+      "sha256": "3a820643419a5436a7db44a5911418be7cb6a6e1a339aae5e9c7f69485a0476b"
+    },
+    ".qoder/agents/sdd-observer-125-gitignore-discipline.agent.md": {
+      "source": "instances/sdd-observer-125-gitignore-discipline.agent.md",
+      "sha256": "09dc5b4b7dd94c4ac9ad32d3505b95088d779a2a70afb7a3fee28f14b70a9685"
     },
     ".qoder/agents/sdd-plan-coordinator.agent.md": {
       "source": "templates/sdd-plan-coordinator.agent.md",

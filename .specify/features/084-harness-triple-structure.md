@@ -7,6 +7,9 @@
 **Created**: 2026-11-05
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 084（Harness 三重结构（markdown + yaml + script））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 084（Harness 三重结构（markdown + yaml + script））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 用户原话给出的是这次改造的全部命题：「在所有涉及到 harness 的流程中，需要使用 markdown + yaml + script 的三重结构来实现，之前主要使用 markdown + script 的两层结构。」本仓今天的常态正是那个两层结构：一条事实（一个阈值、一个封闭集、一张映射表、一个记录 schema）被**散文 owner 写一遍、某个引擎的元组常量再写一遍**，两处各有测试守着各自那一份，于是它们可以长期不一致而两边都是绿的。`shared/guidelines/better-harness.md` § 证据纪律 第 2 条就是标本：七态枚举在那里全文重列一遍，`evidence-utils.py` 有同内容的常量，`evidence-discipline.md` 才是定义 owner —— 三面重复、又被机器消费。

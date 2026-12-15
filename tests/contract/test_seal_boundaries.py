@@ -149,7 +149,7 @@ UNREGISTERED_ARCHIVED_SPECS = {
            "(see .specify/features/065-loop-interruption-recovery.md)",
 }
 DETAIL_ONLY_ROWS = {
-    "002", "004", "005", "010", "011", "014", "015", "019", "026",
+    "010",
 }
 
 
@@ -604,19 +604,41 @@ def test_registries_and_ledgers_are_single_files():
     )
 
 
-def test_there_is_one_live_spec_tree_and_one_archive():
+def _spec_tree_dirs(root: Path) -> list:
+    """Every spec-tree directory under `root` — both `spec` and `specs`
+    spellings, so a singular archive root cannot hide from an `rglob("specs")`-only
+    scan."""
     trees = []
-    for path in ROOT.rglob("specs"):
-        relative = str(path.relative_to(ROOT))
-        if not path.is_dir() or relative.startswith((".git", ".specify/.tmp")):
-            continue
-        if relative.startswith("tests/"):
-            continue
-        trees.append(relative)
-    assert sorted(trees) == [".specify/archive/specs", ".specify/specs"], (
-        "C-036: a third spec tree is a parallel tree by definition; "
-        f"found {sorted(trees)}"
+    for name in ("spec", "specs"):
+        for path in root.rglob(name):
+            relative = path.relative_to(root).as_posix()
+            if not path.is_dir() or relative.startswith((".git", ".specify/.tmp")):
+                continue
+            if relative.startswith("tests/"):
+                continue
+            trees.append(relative)
+    return sorted(set(trees))
+
+
+def test_there_is_one_live_spec_tree_and_one_archive():
+    trees = _spec_tree_dirs(ROOT)
+    assert trees == [".specify/archive/specs", ".specify/specs"], (
+        "C-036: a third spec tree (including a singular archive `spec` root) is a "
+        f"parallel tree by definition; found {trees}"
     )
+
+
+def test_a_singular_archive_spec_root_is_caught(tmp_path):
+    """Mutation drill: the pre-merge `rglob('specs')` guard read green while both
+    `.specify/archive/spec` and `.specify/archive/specs` existed."""
+    (tmp_path / ".specify" / "specs").mkdir(parents=True)
+    (tmp_path / ".specify" / "archive" / "specs").mkdir(parents=True)
+    (tmp_path / "tests" / "specs").mkdir(parents=True)
+    assert _spec_tree_dirs(tmp_path) == [".specify/archive/specs", ".specify/specs"]
+    (tmp_path / ".specify" / "archive" / "spec").mkdir()
+    assert _spec_tree_dirs(tmp_path) == [
+        ".specify/archive/spec", ".specify/archive/specs", ".specify/specs"
+    ]
 
 
 def test_the_seal_records_stay_per_spec_single_files(eng):

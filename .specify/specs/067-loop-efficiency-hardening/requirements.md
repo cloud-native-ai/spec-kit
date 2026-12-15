@@ -25,7 +25,7 @@
 
 - 完整测试入口 = `scripts/bash/run-tests.sh`（规范运行器，自动解析带 pytest 的解释器；本机解析 Python 3.14.6 + pytest 9.1.1；裸 `python3 -m pytest` 不可用）。来源：运行器首行输出 `# test runner:` 加解释器探针（2026-10-22 实测）。
 - 规模：298 个测试文件（来源：`find tests -name 'test_*.py' -type f | wc -l`）；约 4553 条用例（contract 3428 / unit 734 / integration 391；来源：驱动者盘点 2026-10-22，计数命令未随附，待基线日志复核）。`pyproject.toml` 仅注册 contract / integration 两个标记，unit = 未标记层。
-- 速度线索：063 review 记录 144 条定向用例 123.64s（约 0.86 秒/条；来源：`.specify/specs/063-sdd-loop-efficiency/review.md` 与 `test-evidence/review.jsonl`）。按此外推全量约在 65 分钟量级（纯外推估计，非测量），明显超过 10 分钟；定向集偏快，全量真实值以后台基线为准。
+- 速度线索：063 review 记录 144 条定向用例 123.64s（约 0.86 秒/条；来源：`.specify/specs/075-sdd-loop-efficiency/review.md` 与 `test-evidence/review.jsonl`）。按此外推全量约在 65 分钟量级（纯外推估计，非测量），明显超过 10 分钟；定向集偏快，全量真实值以后台基线为准。
 - slow-pattern 线索：驱动者盘点约 234 个测试文件含 subprocess/CliRunner、25 个含 copytree、9 个含 time.sleep（计数命令未记录）；本文件可复算口径（2026-10-22，对测试文件逐一 `grep -rl` 计数）为 110 / 12 / 6。两口径数量级一致，均支持「套件成本以子进程冷启动与工作区复制为主」的同一结论；口径差异披露见 `notes/test-slimming-scope-2026-10-22.md`。
 - 仓库无 CI 测试工作流（`.github/workflows/` 不存在，2026-10-22 实测）。
 - 全量基线正由驱动者在后台测量（命令 `bash scripts/bash/run-tests.sh -q --durations=50`，落盘 `notes/baseline-full-2026-10-22.log`）；本 spec 更新时该日志未完成，未作为任何证据读取，也不随本 part 提交。

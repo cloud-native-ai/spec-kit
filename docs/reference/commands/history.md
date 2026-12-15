@@ -1,5 +1,8 @@
 # /speckit.history
 
+**Readers**: developers and agents invoking `/speckit.history` — 将当前工具的会话历史增量蒸馏为主题聚合知识库；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.history` 的用途（将当前工具的会话历史增量蒸馏为主题聚合知识库）、语法、执行流程、产物与退出行为时。
+
 Summarize the **current AI tool's** past conversations **for the current project** into a durable, theme-aggregated knowledge base under `.specify/history/`. Extracts long-term value (not verbatim transcripts) and runs incrementally.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/history.md` 的 `classification` 标记。

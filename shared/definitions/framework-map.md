@@ -31,7 +31,7 @@ This is a **map, not a manual**: it tells you *what* exists and *where* it lives
 | Review reports | `.specify/review/` | archived code-review reports; owner: the `code-review` skill |
 | Project summary | `.specify/project/` | `summary/` delivery directory plus legacy manage-project artifacts (read-only); owner: the `summarize-project` skill |
 | Study reports | `.specify/studies/` | archived `study-code` output per target (`<target>-study/`: indexable `docs/overview.md`, outlines, strip manifest, figures, self-check evidence, target commit; the stripped source copy is not archived); owner: the `study-code` skill |
-| Spec archive | `.specify/archive/spec/` | archived feature specs; owner: `/speckit.sanitize`'s archive-spec disposition |
+| Spec archive | `.specify/archive/specs/` | archived feature specs; owner: `/speckit.sanitize`'s archive-spec disposition |
 | Goal/team archive history | `.specify/archive/goal-team/` | migration receipts (`receipts/`) and archived source trees (`trees/`), archive-not-delete; never a definition read surface; owner: `/speckit.anchor` `migrate-archive` (STR-003) |
 | Migrate archive | `.specify/archive/migrate/` | objects archived by `specify migrate` applies — one tree per run at `<run-id>/<relative path>`, archive-not-delete; the run's receipt (`migrate/receipts/`) enumerates each entry with its recovery path; owner: `specify migrate` |
 | Artifact templates | `templates/` | requirements/plan/tasks templates rendered by `/speckit.*` |

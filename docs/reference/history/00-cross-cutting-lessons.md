@@ -1,5 +1,8 @@
 # 00 · 跨会话通用经验与踩坑
 
+**Readers**: contributors and agents reviewing lessons that recurred across every distilled session (mirror sync, script names, test baselines, gates).
+**Reading scenario**: when you want the recurring operational pitfalls documented before starting a task in this repository.
+
 > 从 15+ 个开发会话中反复出现的经验沉淀。这些坑与约定与具体功能无关,几乎每个会话都会遇到,是本项目"最该先看"的一页。
 
 ## 一、镜像同步:改一处必改多处

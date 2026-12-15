@@ -1,5 +1,8 @@
 # ADR-0003: Memory terminology — session vs knowledge scopes under the umbrella "memory system"
 
+**Readers**: contributors using the session versus knowledge memory terminology.
+**Reading scenario**: when you need the decision defining memory scope terminology.
+
 - **Status:** Accepted
 - **Date:** 2026-08-03
 - **Deciders:** Spec Kit maintainers (user directive 2026-08-03)

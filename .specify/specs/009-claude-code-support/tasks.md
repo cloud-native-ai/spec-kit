@@ -12,14 +12,16 @@
 
 ## Definition of Done (DoD)
 
-- [ ] Each task satisfies the referenced requirement, design artifact, and user-story acceptance criteria.
-- [ ] Contract, integration, and unit tests are written before implementation and fail for the missing behavior first.
-- [ ] All automated tests pass for affected contract, integration, and unit suites.
-- [ ] Claude Code support is consistent across governance, CLI help, docs, templates, generated assets, and packaged resources.
-- [ ] `.claudeignore` protects local/generated/private content without excluding required Spec Kit workflow artifacts.
-- [ ] Existing Copilot, Qwen Code, opencode, and Qoder integrations remain unchanged unless their canonical shared source changes.
-- [ ] Quickstart validation scenarios are completed or documented with any environment-dependent skips.
-- [ ] Feature 021 memory and feature index remain synchronized with implementation outcomes.
+- DoD-1: Each task satisfies the referenced requirement, design artifact, and user-story acceptance criteria. — NOT satisfied 2026-12-15: FR-006 residual observed in Quickstart scenario 3 (customized generated command file and .claudeignore overwritten; regular-file CLAUDE.md / .claude/project_rules.md silently replaced by symlinks; no per-file conflict reporting); FR-009 scenario 5 skip-validation notice missing
+- DoD-2: Contract, integration, and unit tests are written before implementation and fail for the missing behavior first. — UNVERIFIED 2026-12-15: tests and implementation landed together in single commit 29cfe0f4b; no red-first / red-run record exists in the tree
+- DoD-3: All automated tests pass for affected contract, integration, and unit suites. — verified 2026-12-15: current equivalents green in targeted run (53 passed / 1 pre-existing baseline failure unrelated: research.md short-description); claude smoke 8 passed
+- DoD-4: Claude Code support is consistent across governance, CLI help, docs, templates, generated assets, and packaged resources. — verified 2026-12-15: support-surface audit zero contradictions + wheel audit
+- DoD-5: `.claudeignore` protects local/generated/private content without excluding required Spec Kit workflow artifacts. — verified 2026-12-15: template audit (excludes + keep patterns) + generated file equals template
+- DoD-6: Existing Copilot, Qwen Code, opencode, and Qoder integrations remain unchanged unless their canonical shared source changes. — verified 2026-12-15: cross-assistant coexistence/refresh-isolation/instruction-preservation tests green; Qwen was removed later by Feature 022 (not a 009 regression)
+- DoD-7: Quickstart validation scenarios are completed or documented with any environment-dependent skips. — NOT satisfied 2026-12-15: all 8 scenarios executed and documented, but scenario 3 fails preservation/conflict-report expectations and scenario 5 lacks the skipped-validation guidance message
+- DoD-8: Feature 021 memory and feature index remain synchronized with implementation outcomes. — verified 2026-12-15: status aligned on both carriers (Blocked) with this evidence record
+
+**DoD Status**: pending — 2026-12-15 evidence completion: DoD-1 and DoD-7 unmet (FR-006 / FR-009 residuals), DoD-2 unverified (no red-first evidence); remaining rows verified; see `.specify/specs/009-claude-code-support/verification.md`
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -92,7 +94,7 @@
 
 ### Manual Verification for User Story 1
 
-- [ ] T021 [US1] Manual QA: validate quickstart scenarios 1, 5, 6, and 8 in .specify/specs/009-claude-code-support/quickstart.md
+- [~] T021 [US1] Manual QA: validate quickstart scenarios 1, 5, 6, and 8 in .specify/specs/009-claude-code-support/quickstart.md <!-- deferred: 2026-12-15 QA executed — scenarios 1 (with documented instructions-refresh step) / 6 / 8 pass; scenario 5 assets structurally identical but init with --ignore-agent-tools prints no explicit "availability not verified" guidance (expected bullet 3 unmet); see test-evidence/2026-12-15-qa-validation.txt and verification.md residual R2 -->
 
 ### Implementation for User Story 1
 
@@ -129,7 +131,7 @@
 
 ### Manual Verification for User Story 2
 
-- [ ] T037 [US2] Manual QA: validate quickstart scenarios 2, 3, and 4 in .specify/specs/009-claude-code-support/quickstart.md
+- [~] T037 [US2] Manual QA: validate quickstart scenarios 2, 3, and 4 in .specify/specs/009-claude-code-support/quickstart.md <!-- deferred: 2026-12-15 QA executed — scenarios 2 and 4 pass; scenario 3 expectation NOT MET (extra user-authored files preserved, but customized generated .claude/commands/speckit.requirements.md and .claudeignore overwritten and regular-file CLAUDE.md/.claude/project_rules.md silently replaced by symlinks; no per-file conflict report — FR-006 gap); see test-evidence/2026-12-15-qa-validation.txt and verification.md residual R1 -->
 
 ### Implementation for User Story 2
 
@@ -162,7 +164,7 @@
 
 ### Manual Verification for User Story 3
 
-- [ ] T049 [US3] Manual QA: validate quickstart scenario 7 in .specify/specs/009-claude-code-support/quickstart.md
+- [X] T049 [US3] Manual QA: validate quickstart scenario 7 in .specify/specs/009-claude-code-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` (scenario 7 pass; support-surface audit) + `test-evidence/2026-12-15-package-audit.txt`
 
 ### Implementation for User Story 3
 
@@ -187,8 +189,8 @@
 - [x] T059 [P] Run focused contract tests for Claude Code support in tests/contract/test_claude_init_contract.py, tests/contract/test_claude_refresh_contract.py, and tests/contract/test_claude_support_surfaces_contract.py
 - [x] T060 [P] Run focused integration tests for Claude Code support in tests/integration/test_claude_init.py, tests/integration/test_claude_refresh.py, tests/integration/test_claude_validation.py, and tests/integration/test_claude_distribution.py
 - [x] T061 [P] Run focused unit tests for Claude Code support in tests/unit/test_claude_support_matrix.py, tests/unit/test_claude_command_generation.py, tests/unit/test_claude_ignore_policy.py, tests/unit/test_claude_refresh_helpers.py, tests/unit/test_claude_support_surfaces.py, and tests/unit/test_claude_distribution.py
-- [ ] T062 Run full regression test suite with pytest from repository root
-- [ ] T063 Validate quickstart scenarios and record any environment-dependent notes in .specify/specs/009-claude-code-support/quickstart.md
+- [~] T062 Run full regression test suite with pytest from repository root <!-- deferred: full pytest suite not run in this bounded evidence-completion batch (dispatcher rule forbids full-suite runs) and no dated 009 full-suite record found; targeted evidence captured in test-evidence/2026-12-15-targeted-tests.txt; maintainer handoff: run via scripts/bash/run-tests.sh with name-level baseline comparison -->
+- [X] T063 Validate quickstart scenarios and record any environment-dependent notes in .specify/specs/009-claude-code-support/quickstart.md — evidence: `test-evidence/2026-12-15-qa-validation.txt` + quickstart.md § Validation Notes (2026-12-15)
 - [x] T064 [P] Refresh generated instructions and compatibility links using scripts/bash/generate-instructions.sh
 - [x] T065 Update Feature 021 implementation notes and related files in .specify/memory/features/021.md
 - [x] T066 Update Feature 021 timestamp and status consistency in .specify/memory/features.md

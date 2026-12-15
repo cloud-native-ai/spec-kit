@@ -7,6 +7,9 @@
 **Created**: 2026-10-22  
 **Last Updated**: 2026-10-22 (review: Implemented → Ready for Review)
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 068（执行量化数据反馈回传与汇总(Exec-Quant Feedback Channel)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 068（执行量化数据反馈回传与汇总(Exec-Quant Feedback Channel)）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 为 spec-kit 增加「执行量化数据回传与汇总」能力:`/speckit.feedback package` 打包流程把客户项目的 exec-quant 记录作为一等载荷一并收回,包经人工送达 spec-kit 后由入站包接收路径解出到本仓聚合层并按源项目归因,维护者可对聚合层执行跨项目汇总得到机器可读的聚合视图。三条腿:打包(客户项目侧,只读)、接收(spec-kit 侧,幂等)、汇总(显式动作,本地)。本特性是 059(Recording Only)的直接后续:059 显式排除的跨项目聚合进入本特性范围,059 FR-011 被显式修订且**仅打包一条腿**——「排除于一切上送路径(零自动传输)」子句原样保留。安全底线继承 059:凭据零出现、采集遮蔽与封顶不变、记录只读不重写、全链路非阻塞。

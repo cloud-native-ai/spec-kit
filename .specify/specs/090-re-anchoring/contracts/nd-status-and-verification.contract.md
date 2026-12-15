@@ -12,7 +12,7 @@ reason code's meaning and MUST NOT introduce a second vocabulary.
 MUST NOT re-derive it. A second verdict implementation is the failure mode `T-001`-adjacent RK-2 names, and the guard
 proves consumption by substituting the checker with a stub that returns a chosen verdict.
 
-## ND-C-201 — One call, one verdict
+## C-201 — One call, one verdict
 
 The `status-unreadable` class MUST obtain its verdict by invoking `closure-acceptance-check.py --json` as a
 subprocess and reading `verdict` + `reasons`. It MUST NOT recompute closure from the spec's own prose, from SC counts
@@ -20,7 +20,7 @@ or from the registry row. Exit code and payload shape of the checker are its own
 
 (FR-028, FR-026)
 
-## ND-C-202 — Contradiction is named by the existing reason code
+## C-202 — Contradiction is named by the existing reason code
 
 A registry row claiming `Implemented` / `Ready for Review` while the closure verdict is `block` MUST be reported as
 the existing reason code `status-claims-implemented-but-blocked`, naming the feature. The engine MUST emit the
@@ -37,7 +37,7 @@ exclusion below), and a third closure verdict value would make every cell undeci
 
 The contradiction table is **closed and total** over that domain crossed with the checker's verdicts
 `accept` / `block`; a cell marked ✗ is a finding, a cell marked ✓ is not, and no cell may be added at
-implementation time. `contracts/nd-acceptance-readability.contract.md` ND-C-802 is the owner of this table and of the
+implementation time. `contracts/nd-acceptance-readability.contract.md` C-802 is the owner of this table and of the
 corpus rows that land each ✗ red; this clause fixes only what the status column may contain and which two cells the
 named reason code covers.
 
@@ -58,7 +58,7 @@ every cell is one sentence: *does the row claim more progress than the verdict g
 
 (FR-026, FR-028, SC-008)
 
-## ND-C-203 — The machine-readable block and the smoke fields are required readings
+## C-203 — The machine-readable block and the smoke fields are required readings
 
 A feature's `verification.md` MUST carry the per-criterion machine-readable block and the smoke fields, whose names
 and value domains are owned by `acceptance-hardening.md` § Verification Vocabulary. The check MUST report the
@@ -67,7 +67,7 @@ the owner, never listed in the engine.
 
 (FR-025, SC-008)
 
-## ND-C-204 — A closed-set identity is recomputed, both sides given
+## C-204 — A closed-set identity is recomputed, both sides given
 
 When a verification record claims a closed-set identity (for example `applicable + exempt == candidates`), the check
 MUST recompute both sides from the record and MUST report **both readings** when they disagree. A record that declares
@@ -76,7 +76,7 @@ the defect, not a formatting complaint.
 
 (FR-027, SC-008)
 
-## ND-C-205 — No second reason vocabulary, no second closure ladder
+## C-205 — No second reason vocabulary, no second closure ladder
 
 The engine MUST NOT define a reason-code enum of its own, a status enum of its own, or a closure ladder of its own.
 Where the check needs a status value it MUST use the values its owner publishes. The guard asserts the engine module
@@ -84,7 +84,7 @@ contains no literal reason-code table that duplicates `closure-acceptance-check.
 
 (FR-028, SC-012)
 
-## ND-C-206 — The reading is reproducible and named
+## C-206 — The reading is reproducible and named
 
 Every `status-unreadable` finding MUST carry its `evidence_refs` including the invariant of the checker call (the
 checker's path and the feature id) so a reader can reproduce the verdict with one command. The reading MUST be
@@ -92,18 +92,18 @@ independent of run order and of the concurrency degree of the review.
 
 (FR-004, FR-049, SC-009)
 
-## ND-C-207 — Consumption is proven by substitution
+## C-207 — Consumption is proven by substitution
 
 The guard MUST include a leg that replaces the checker with a stub emitting a chosen verdict and asserts the engine's
 report reflects **the stub's** verdict. If the engine still reports the tree's real verdict, it re-derived it and the
 leg MUST fail. This is RK-2's discriminating reading, and its guard leg is the mutation-leg obligation owned by
-`contracts/nd-detection-categories.contract.md` ND-C-107, applied to this class: the subject is broken (the checker is
+`contracts/nd-detection-categories.contract.md` C-107, applied to this class: the subject is broken (the checker is
 substituted) and the guard must go red before its green counts. The general obligation's owner is that clause; this
 one adds only the substituted-checker shape.
 
 (FR-028, SC-008)
 
-**Where the rest of the status reading lives.** ND-C-201…ND-C-206 fix the consumption obligation for the closure verdict. The
+**Where the rest of the status reading lives.** C-201…C-206 fix the consumption obligation for the closure verdict. The
 other readable objects on the same path — the registry row, the `tasks` / decision-tension structure and the
-`requirements.md` path markers — are judged by `contracts/nd-acceptance-readability.contract.md` ND-C-801…ND-C-804, whose
-contradiction table ND-C-802 owns the status × verdict cells this file deliberately does not restate.
+`requirements.md` path markers — are judged by `contracts/nd-acceptance-readability.contract.md` C-801…C-804, whose
+contradiction table C-802 owns the status × verdict cells this file deliberately does not restate.

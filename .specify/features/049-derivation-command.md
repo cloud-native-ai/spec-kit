@@ -7,6 +7,9 @@
 **Created**: 2026-09-05  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 049（Derivation Command）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 049（Derivation Command）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 本 Feature 承载 `/speckit.derive` 命令及其推导模型。动因来自一个真实场景:用户 handed-in 一份 REST/Web 架构经典文献清单,诉求不是「读懂或整理这些文献」,而是「学习它们的思维方式,构建可用于推导的思维链路,通过逐步逻辑推导形成完整架构」。那份清单里恰好含一个死链和一篇社区改标题的文章——不联网核实,这两个缺陷会静默污染整条推导链,产出一个看起来是推导出来、实则建立在误引之上的架构。

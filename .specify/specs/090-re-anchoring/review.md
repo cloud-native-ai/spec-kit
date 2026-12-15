@@ -359,3 +359,19 @@ Additional conditions the same record reports: `no_open_rows: true` (39 closed /
 | non-blocking budget arithmetic | corrected in the same commit; the constant is 38400 with the recorded measurement | `test_instructions_size_budget.py` green |
 
 Segment verdict after the fix round: implementation segment re-measured green on SC-001/SC-002/SC-003/SC-004 against the named baseline; code segment's only `important` item is closed by B-2's rewrite.
+
+## Dated convergence — 2026-12-15 (D3-F001 closure)
+
+This is an additive follow-up record; the 2026-11-09 verdict rows above are preserved verbatim.
+
+- **F-1 (P1 / important) — closed on re-measurement.** Current tree: `shared/definitions/re-anchoring-definitions.md`
+  §1.1 is the single eight-member rule-anchor enumeration (①–⑧), §1.2 Q1 and §3 are pointers (no consumer restates
+  the set); `tests/contract/test_sdd_loop_driver_reanchor.py` pins the ordering through `_assert_rule_first` plus the
+  additive mutant arm `test_additive_goal_verdict_before_the_rules_verdict_reds` (inserts
+  `Goal verdict: on-track — goal first` before the rules-first sentence and asserts the guard reds), and the former
+  tautological `first_no == "1"` assertion now reads the numbered items from the text (`:135-140`).
+- **Re-run reading (2026-12-15)**: `test_sdd_loop_driver_reanchor.py` + `test_reanchoring_contract.py` → 10 passed,
+  exit 0; evidence `.specify/specs/090-re-anchoring/test-evidence/092-slice-closure-tests-2026-12-15.txt`.
+- **Closure context**: closure-acceptance-check re-read `accept` (4/4 final-path pass, 162 closed / 35 deferred /
+  0 open rows); see `verification.md` § 092 slice closure convergence (2026-12-15). Deferred 092 rows are recorded
+  there with their individual reasons; none is a review finding.

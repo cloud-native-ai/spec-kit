@@ -1,5 +1,8 @@
 # `specify migrate` — Migrate Command
 
+**Readers**: developers and agents invoking `specify migrate` — 一次性迁移收尾：干跑计划、同意后 apply 归档式收敛；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `specify migrate` 的用途（一次性迁移收尾：干跑计划、同意后 apply 归档式收敛）、语法、执行流程、产物与退出行为时。
+
 One-shot convergence after `specify install` + `specify init`: compares a workspace against the assets of the currently installed CLI, reports every difference (dry-run, the default), and with `--apply` converges the workspace — obsolete residue is archived (recoverable), missing assets are written, edited framework files are replaced with the old content archived first, anchor-layout drift is relocated or merged, and legacy runtime stores are relocated byte-identically into their new top-level `.specify/<store>/` roots. Every destructive step is archive-first and recorded in the run receipt, so `--apply` is the single write authorization and executes in both interactive and non-interactive environments. The command performs neither install nor init.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/migrate.md` 的 `classification` 标记。

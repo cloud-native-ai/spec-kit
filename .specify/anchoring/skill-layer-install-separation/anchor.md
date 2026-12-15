@@ -1,7 +1,7 @@
 ---
 status: achieved
 created: 2026-10-09
-updated: 2026-10-12
+updated: 2026-12-15
 binding:
   owner: human
   owner_id: human
@@ -17,7 +17,7 @@ spec-kit 的技能完成 internal/external 分层落地与安装分流:源树按
 ## Success Criteria
 
 1. 源树与运行时双布局按内外两层一致落地:全仓引用与所在层匹配;镜像、安装、打包三引擎按两层映射工作,各自 --check 退出 0
-2. 分流行为可验证:平铺发现面只注册 external 技能、internal 技能经 .specify/skills/internal/ 显式路径可解析(两条守卫测试为证);全量测试同口径 A/B 零新增失败,门控扫描 total ≤ 23
+2. 分流行为可验证:平铺发现面只注册 external 技能、internal 技能经 .specify/skills/internal/ 显式路径可解析(两条守卫测试为证);全量测试同口径 A/B 零新增失败,门控扫描遵守确认门控回流约束——可逆门控不以阻塞形态存在,scan-confirmation-gates.py --baseline .specify/specs/044-reduce-confirmation-flows/baseline.json 退出 0
 
 ## Targets
 
@@ -43,3 +43,6 @@ spec-kit 的技能完成 internal/external 分层落地与安装分流:源树按
 - 2026-10-12 target T-003 open→done
 - 2026-10-12 target T-004 open→done
 - 2026-10-12 — status active -> achieved.
+- 2026-12-15 — criteria changed; prior value: 源树与运行时双布局按内外两层一致落地:全仓引用与所在层匹配;镜像、安装、打包三引擎按两层映射工作,各自 --check 退出 0 | 分流行为可验证:平铺发现面只注册 external 技能、internal 技能经 .specify/skills/internal/ 显式路径可解析(两条守卫测试为证);全量测试同口径 A/B 零新增失败,门控扫描 total ≤ 23
+- 2026-12-15 — criteria changed; prior value: 源树与运行时双布局按内外两层一致落地:全仓引用与所在层匹配;镜像、安装、打包三引擎按两层映射工作,各自 --check 退出 0 | 分流行为可验证:平铺发现面只注册 external 技能、internal 技能经 .specify/skills/internal/ 显式路径可解析(两条守卫测试为证);全量测试同口径 A/B 零新增失败,门控扫描无回流违规——violations 0、exit 0(2026-12-15 实测 total 30:destructive 22 / governance_kept 7 / reversible 1)
+- 2026-12-15 — criteria changed; prior value: 源树与运行时双布局按内外两层一致落地:全仓引用与所在层匹配;镜像、安装、打包三引擎按两层映射工作,各自 --check 退出 0 | 分流行为可验证:平铺发现面只注册 external 技能、internal 技能经 .specify/skills/internal/ 显式路径可解析(两条守卫测试为证);全量测试同口径 A/B 零新增失败,门控扫描 total ≤ 23

@@ -5,6 +5,11 @@
 **Status**: Draft  
 **Input**: User description: "为spec-kit中的各个命令提供更明确和完善的指引，先在usage文档中记录各个命令直接的相互关系，然后在各个命令的实现文档中（templates/commands/*.md）根据这个相互关系添加前后的指引。比如在implement.md中记录了需要先执行/speckit.tasks命令，在plan.md中记录下一个命令应该是/speckit.tasks命令等等，当前已经有的frontmatter中的handoffs，在文档结尾的”Follow Up“或”Suggestion“等机制需要进行统一。"
 
+## Related Feature *(mandatory)*
+
+**Feature ID**: 001  
+**Feature Name**: Unify Command Handoffs
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

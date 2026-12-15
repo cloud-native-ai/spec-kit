@@ -1,5 +1,8 @@
 # /speckit.interview
 
+**Readers**: developers and agents invoking `/speckit.interview` — 对目标产物执行多轮收敛访谈（定向访谈与漫游访谈）；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.interview` 的用途（对目标产物执行多轮收敛访谈（定向访谈与漫游访谈））、语法、执行流程、产物与退出行为时。
+
 Run a relentless multi-round interview on any target artifact: elicit what only you know, write every answer through immediately, and converge until you confirm the result is stable.
 
 The mode itself is defined once in `.specify/shared/patterns/interview-pattern.md`. This page documents the command; read the pattern for the mechanics.

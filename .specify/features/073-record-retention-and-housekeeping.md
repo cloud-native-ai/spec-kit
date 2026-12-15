@@ -7,6 +7,9 @@
 **Created**: 2026-10-27
 **Last Updated**: 2026-10-27 (boundary hardening: setup = S0–S2 + HANDOFF; house-keeping = H1 gaps OR owner drift; shared target-resolution; loop-driver three-skill handoff; target dependency classes — setup has no `.specify/` dependency, house-keeping/loop-driver upward-search the nearest valid `.specify/` root and refuse/handoff when absent; 18 pre-existing failures unchanged)
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 073（记录消费回收与 SDD 项目管家（Record Retention & SDD House-Keeping））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 073（记录消费回收与 SDD 项目管家（Record Retention & SDD House-Keeping））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 三套记录都是 append-only 的 per-run 证据，但既有引擎只走到「标记/打包」：框架仓走 feedback Path A 不打包，条目被标记后永久保留；session 的 `prune` 直接删除、没有蒸馏门；exec-quant 只有入站聚合、本地记录无回收（059/068 明确留待后续）。本特性补的是可审计的消费链路：先写持久载体与 per-entry 回执，再凭回执和 30 天宽限删除原始记录；没有回执不删除。

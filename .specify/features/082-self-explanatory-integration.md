@@ -7,6 +7,9 @@
 **Created**: 2026-11-04
 **Last Updated**: 2026-11-05
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 082（Self-Explanatory Framework Integration（不言自明的框架集成））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 082（Self-Explanatory Framework Integration（不言自明的框架集成））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 访谈 `/speckit.interview` 已将“不言自明（Self-explanatory）”收敛为三份框架制品：概念定义 `shared/definitions/self-explanatory-definitions.md`、实践指南 `shared/guidelines/self-explanatory.md`、优化工作流 `shared/workflow/best-practice-optimization.md`。本特性只做**框架集成**：让宪章与 instructions 的输出指向这些 owner，让三份文档随镜像与 `specify init` 到达客户项目，并用契约测试把“删掉原则/小节/镜像就会变红”钉住。

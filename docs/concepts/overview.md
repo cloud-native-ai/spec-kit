@@ -1,5 +1,8 @@
 # Spec Kit 项目深度架构分析报告
 
+**Readers**: new contributors and agents who need the project-wide architecture analysis of Spec Kit.
+**Reading scenario**: when orienting yourself on the layers, commands, engines and design tradeoffs of the repository.
+
 **分析日期**：2026-05-10  
 **分析对象**：当前工作区 `spec-kit`  
 **分析模式**：Standard（在未打断用户的前提下默认采用；重点覆盖 CLI 初始化、命令模板、Bash 工作流、Skills/Tools 扩展与测试契约）
@@ -237,7 +240,7 @@ flowchart LR
 
 #### 设计取舍
 
-使用 Markdown prompt 契约而不是硬编码工作流，换来了跨 Agent 可移植性和人类可审查性；代价是模板与脚本之间缺少编译期校验。项目用 contract tests 抵消部分风险，例如 Qoder 需要出现在支持矩阵、模板和刷新脚本中：[tests/unit/test_qoder_support_matrix.py](../../tests/unit/test_qoder_support_matrix.py#L8-L19)、[tests/integration/test_qoder_refresh.py](../../tests/integration/test_qoder_refresh.py#L6-L18)。
+使用 Markdown prompt 契约而不是硬编码工作流，换来了跨 Agent 可移植性和人类可审查性；代价是模板与脚本之间缺少编译期校验。项目用 contract tests 抵消部分风险，例如 Qoder 的支持注册、命令副本与 frontmatter 模板一致性：[tests/unit/test_qoder_bootstrap.py](../../tests/unit/test_qoder_bootstrap.py)、[tests/contract/test_qoder_command_frontmatter.py](../../tests/contract/test_qoder_command_frontmatter.py)。
 
 ---
 

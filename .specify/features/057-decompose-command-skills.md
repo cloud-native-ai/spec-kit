@@ -7,6 +7,9 @@
 **Created**: 2026-10-14
 **Last Updated**: 2026-10-14
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 057（命令技能化分解补全）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 057（命令技能化分解补全）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 推进 goal `command-logic-as-classified-skills`(T-001/T-003:命令核心逻辑由技能承载、命令模板只保留入口与委派)在 agent/team/skills 三个命令面的补全。现状实测:agent 系技能三件套(run-agent/create-agent/improve-agent)已齐,`/speckit.team` 的 run 模式全流程内联在命令模板中,`/speckit.skills` 无 run 语义路由且 modify 族(merge-skills/think-skills)未入路由。本 Feature 新增两个 internal 技能并做接线核查,不新建任何与既有技能语义重复的技能。
@@ -45,7 +48,7 @@
 ## Related Specifications/Requirements
 
 - .specify/specs/057-decompose-command-skills/requirements.md(本 Feature 首个规格)
-- Related Features: 013 Skills Command(skills 面)、019 Agents Command(agents 面)、027 Team Management(team 面)——三个被分解命令面各自的既有 Feature;057 承接跨面的 run 语义补全,不改写其范围记录。
+- Related Features: 013 Skills Command(skills 面；本规格 057 同时是 Feature 013 索引行的当前 Spec Path / detail `Current Specification`，属显式跨 Feature 共享规格绑定，013 范围记录不被改写)、019 Agents Command(agents 面)、027 Team Management(team 面)——三个被分解命令面各自的既有 Feature;057 承接跨面的 run 语义补全,不改写其范围记录。
 - Related Specifications: .specify/specs/078-coaching-skills/requirements.md（技能语义重构：modify 族中的 `think-skills` 已更名为 `coaching-skills`；057 的「modify 族不新建」边界不变）
 
 ## Status Tracking

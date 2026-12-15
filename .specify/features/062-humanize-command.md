@@ -7,6 +7,9 @@
 **Created**: 2026-10-19  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 062（Humanize Command（动作输出人类友好化））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 062（Humanize Command（动作输出人类友好化））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 机器生成的内容、结论与报告常带套话、密集段落与机械句式，可读性差且不适合直接面向读者交付。本 Feature 为框架新增通用内容能力 `/speckit.humanize`：在保真底线（事实、数字、单位、日期、名称、结论、因果关系与引用关系不变，不编造、不静默消歧）的前提下，从四个维度改写调用者提供的内容——语气与风格自然化、上下文与逻辑补全（只在输入已蕴含的范围内）、格式与可读性优化、降低 AI 痕迹（词汇与句式多样性，不承诺任何 AI 内容检测器结果）。
@@ -89,6 +92,6 @@
 - **Checklist**: 2026-10-19 完成——`/speckit.checklist` 产出 `checklists/requirements.md`（16/16）与 `checklists/requirements-quality.md`（调查清单，开放项保留给后续轮次）。
 - **Tasks**: 2026-10-19 完成——`/speckit.tasks` 产出 33 任务 / 7 Phase（`validate-tasks.py` exit 0）；repair round 1 传播轮补齐 C-35 认领、注入与文件/格式夹具、主语言量规、调用语法与 blocker 边（green 认领 35 条）。
 - **Analyze / repair round 1**: 2026-10-19 门判 CRITICAL 0 / HIGH 2；requirements 修复（173c897d）与 plan 修复（d0523cfe）已完成，tasks 传播同步完成；状态保持 **Planned**，待复跑 analyze 归零后进入 implement。
-- **Implemented**: 2026-10-19 达成——tasks.md 33/33 `[X]`、零 `[ ]`/`[>]`/`[~]`；`verification.md` SC-001..SC-011 全 pass 并带证据路径；`validate-requirements.py` / `validate-tasks.py` exit 0；17 项交付面实存；零 NEW 测试失败 / 零 NEW 镜像漂移 / 零编译漂移。实现证据：`.specify/specs/062-humanize-command/verification.md`、`notes/quickstart-run.md`、`notes/e8-run/`（/speckit.implement）。
+- **Implemented**: 2026-10-19 达成——tasks.md 33/33 `[X]`、零 `[ ]`/`[>]`/`[~]`；`verification.md` SC-001..SC-011 全 pass 并带证据路径；`validate-requirements.py` / `validate-tasks.py` exit 0；17 项交付面实存；零 NEW 测试失败 / 零 NEW 镜像漂移 / 零编译漂移。实现证据：引用，as-of 2026-12-15，source: `.specify/specs/062-humanize-command/verification.md`、`notes/quickstart-run.md`、`notes/e8-run/`（/speckit.implement）。
 - **Ready for Review**: deferred 解决/豁免；review 证据产出。
 - **Completed**: 最终验收。

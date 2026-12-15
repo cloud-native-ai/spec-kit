@@ -9,6 +9,36 @@ goal: >
   （每条注明来源仓库+证据路径+建议落点 spec-kit 的具体位置+采纳成本档位）④增量视角（相对上轮
   新增/变化的洞察）。成功标准：四项产出齐全；每条改进点附来源证据路径且指向 spec-kit 的具体
   落点；对全部被分析仓库零写入。
+anchor_slug: cws-workspace-cluster
+territory:
+  write:
+    - .specify/teams/cws-workspace-cluster/**
+    - .specify/teams/.work/cws-workspace-cluster/**
+  read:
+    - /cws_work/work.code-workspace
+    - /cws_work/spec-kit
+    - /cws_work/OpenSpec
+    - /cws_work/superpowers
+    - /cws_work/claw-code-agent
+    - /cws_work/intellegix-code-agent-toolkit
+    - /cws_work/claude-code-ts
+    - /cws_work/claude-code-py
+    - /cws_work/learn-claude-code
+    - /cws_work/loop-engineering
+    - /cws_work/ai-website-cloner-template
+    - /cws_work/better-harness
+  forbidden:
+    - /cws_work/spec-kit
+    - /cws_work/OpenSpec
+    - /cws_work/superpowers
+    - /cws_work/claw-code-agent
+    - /cws_work/intellegix-code-agent-toolkit
+    - /cws_work/claude-code-ts
+    - /cws_work/claude-code-py
+    - /cws_work/learn-claude-code
+    - /cws_work/loop-engineering
+    - /cws_work/ai-website-cloner-template
+    - /cws_work/better-harness
 pattern: continuous
 preset: project-cluster   # 2026-08-20 由 workspace-cluster 改指泛化后的 project-cluster(花名册仍以 workspace folders 为种子)
 created: 2026-07-30
@@ -149,11 +179,20 @@ binding:
 
 ## Static Structure
 
-| Role | Stage | Type | Lifecycle | Responsibility |
-|------|-------|------|-----------|----------------|
-| team-supervisor | optimizer | Meta | persistent | 花名册解析（folders − spec-kit）、并行派发只读分析 subAgent、证据抽查、汇总洞察报告 |
-| repo-analyst × 10 | executor | Worker | temporary | 每参考仓一个实例：定位/架构/独到机制/可迁移点，结构化档案+证据路径 |
-| insight-synthesizer | evaluator | Worker | temporary | 对照 spec-kit 现状蒸馏可采纳改进点，按价值/成本分级，剔除已具备或不适配项 |
+| Agent | Role | Stage | Type | Lifecycle | Territory | Responsibility |
+|-------|------|-------|------|-----------|-----------|----------------|
+| agent-team-supervisor-template | team-supervisor | optimizer | Meta | persistent | — | 解析 workspace folders（减去 home_project）生成分析花名册并 diff 上轮；派发 per-repo 只读分析 subAgent（注入统一输出 schema）；对"独到机制"类结论按证据路径抽查复核；汇总为洞察报告；一切对 spec-kit 的采纳动作只提建议、不执行 |
+| agent-stage-evaluator-template | insight-synthesizer | evaluator | Worker | temporary | — | 通读各仓分析档案，对照 spec-kit 现状（constitution/features/skills/commands）做能力差距判定，蒸馏可采纳改进点并按价值/成本分级；剔除 spec-kit 已具备或不适配的点 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/OpenSpec | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/superpowers | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/claw-code-agent | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/intellegix-code-agent-toolkit | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/claude-code-ts | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/claude-code-py | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/learn-claude-code | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/loop-engineering | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/ai-website-cloner-template | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
+| agent-stage-executor-template | repo-analyst | executor | Worker | temporary | /cws_work/better-harness | 只读分析该仓：项目定位、架构、独到机制、可迁移点；输出结构化档案+证据路径 |
 
 当前分析花名册（10 个参考仓，spec-kit 为对照基线不在其中）：
 OpenSpec · superpowers · claw-code-agent · intellegix-code-agent-toolkit · claude-code-ts ·
@@ -194,6 +233,14 @@ flowchart TD
     J -.->|下个 cycle| A
     G --> K[采纳建议清单 — 交人决策]
 ```
+
+## Self-Improvement Contract
+
+- Subject: this persisted team definition; member executions are evidence.
+- Observe: completed run reports and Post-Run Critique.
+- Improve: follow `.specify/shared/workflow/self-improvement-workflow.md`; route through `improve-team`.
+- Boundary: preserve team authority, maturity gates, budget, kill-switch, and verifier independence.
+- Verify: validate now and wait for a comparable later run before claiming improvement.
 
 ## Lineage
 

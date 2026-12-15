@@ -7,6 +7,9 @@
 **Created**: 2026-02-10  
 **Last Updated**: 2026-12-04
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 013（Skills Command）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 013（Skills Command）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `/speckit.skills` routes create, improve, merge, coach, and run intents to the owning skills. Creation supports Spec Kit and standalone targets; run resolution prefers canonical sources, enforces trust boundaries, and applies the runtime-mode gate. Installation exposes external skills through the flat discovery surface and internal skills through explicit nested paths.
@@ -19,7 +22,7 @@
 
 2026-12-04 checklist audit (121-stateful-skills): the requirements-quality checklist `121-stateful-skills/checklists/requirements-quality-2026-12-04.md` landed — 40 CHK items (FR 13/13 and SC 7/7 covered; 40/40 traceable anchors), stage record in `121-stateful-skills/test-evidence/checklist.jsonl` (E3 `not-run-docs-only`, `stage_base=822b9bcf9`); `validate-requirements` ok 0/0. Status held at `Implemented` — a pre-implement checklist initiates no status transition.
 
-2026-11-22 implementation audit: the current command routes create, improve, merge, coach, and run intents; `run-skills` and the two-layer installation model are current behavior, while `030-summarize-project` is only one historical consumer. The active specification is `057-decompose-command-skills`. Recent `document-utils` and `database-utils` rewrites are in-house MIT implementations with current unit coverage; they remain bundled skill capabilities rather than new command-routing features.
+2026-11-22 implementation audit: the current command routes create, improve, merge, coach, and run intents; `run-skills` and the two-layer installation model are current behavior, while `030-summarize-project` is only one historical consumer. The active specification is `057-decompose-command-skills` (owned by Feature 057 and shared with this Feature's Spec Path per the explicit cross-feature specification binding declared in Related Specifications). Recent `document-utils` and `database-utils` rewrites are in-house MIT implementations with current unit coverage; they remain bundled skill capabilities rather than new command-routing features.
 
 ## Key Changes
 

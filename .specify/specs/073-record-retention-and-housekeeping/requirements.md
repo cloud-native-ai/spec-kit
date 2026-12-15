@@ -1,9 +1,13 @@
-# Feature 073 — Record Retention & SDD House-Keeping
+# Requirements Specification: Record Retention & SDD House-Keeping
+
+**Requirement Branch**: `073-record-retention-and-housekeeping`
+**Created**: 2026-10-27
+**Status**: Implemented
+
+## Related Feature *(mandatory)*
 
 **Feature ID**: 073
-**Name**: 记录消费回收与 SDD 项目管家
-**Status**: Implemented
-**Created**: 2026-10-27
+**Feature Name**: 记录消费回收与 SDD 项目管家
 
 ## Overview
 
@@ -15,7 +19,7 @@ and an external periodic-maintenance skill `sdd-house-keeping` that extracts the
 maintenance steps from `sdd-project-setup` and invokes the target project's sanitize
 retention lane.
 
-## User Stories
+## User Scenarios & Testing *(mandatory)*
 
 ### US1 — Consume-then-retire records
 
@@ -47,7 +51,9 @@ strengthens, verifies, and reports on a target project, including record-retenti
 - The skill does not reimplement sanitize/docs/history/feature/instructions and does not
   advance SDD stages.
 
-## Functional Requirements
+## Requirements *(mandatory)*
+
+### Functional Requirements
 
 - **FR-001**: Add `scripts/python/record-retention.py` with actions `scan`, `distill`,
   `plan`, `apply`, `status`, `args-manifest`.
@@ -67,7 +73,9 @@ strengthens, verifies, and reports on a target project, including record-retenti
   map, external roster, and frozen inventory; sync mirrors after compile/regen.
 - **FR-009**: No new scheduler, daemon, automatic transmission, or second confirmation gate.
 
-## Success Criteria
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
 
 - **SC-001**: A temp workspace with consumed records is scanned, distilled, planned,
   applied, and leaves exactly the blocked backlog; a second scan is idempotent.

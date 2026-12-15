@@ -30,7 +30,7 @@ milestones:
 - milestone_id: MS-0001
   milestone_name: 通过 draw-diagram 技能能够绘制出可交互的图表(通常是网页格式)
   anchor_item_id: draw-diagram-interactive.TI-0001
-  source: .specify/goal/draw-diagram-interactive/goal.md
+  source: .specify/goals/draw-diagram-interactive/goal.md
 people:
 - owner_id: agent-team-supervisor-template
   owner_name: 未记录

@@ -7,6 +7,9 @@
 **Created**: 2026-07-14  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 030（History Command）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 030（History Command）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Long-running projects accumulate large amounts of context inside AI-tool conversation history that is never captured anywhere durable. `/speckit.history` turns that history into a maintained knowledge base: it identifies the current tool and project, extracts the de-noised transcript of each past session, and distills each into five dimensions of long-term value — **关键决策与理由 (decisions & rationale, incl. abandoned alternatives)**, **可复用经验/踩坑 (reusable lessons/pitfalls)**, **未完成/待办 (unfinished/TODO)**, **关键交互流程 (key interaction flow)**, and **用户↔模型的冲突/分歧点 (user↔model conflicts)** — then aggregates them by theme into `.specify/history/`.

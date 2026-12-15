@@ -76,7 +76,9 @@ def test_sc002_repeat_run_zero_new_findings_but_audit_always_written(tmp_path: P
 def test_sc006_naming_violations_all_named(tmp_path: Path):
     proj = tmp_path / "proj"
     shutil.copytree(FIXTURES / "messy_project", proj)
-    out = run_engine("--action", "validate", "--root", str(proj))
+    proc = run_engine_in_process(SCRIPT, ["--action", "validate", "--root", str(proj)])
+    assert proc.returncode == 1, "validate must exit 1 when it reports violations"
+    out = json.loads(proc.stdout)
     flagged = {(v["kind"], v["path"]) for v in out["violations"]}
     assert ("reserved-name-case", "readme.md") in flagged
     assert ("reserved-name-misuse", "DESIGN.md") in flagged

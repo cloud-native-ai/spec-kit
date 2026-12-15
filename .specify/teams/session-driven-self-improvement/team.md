@@ -13,6 +13,7 @@ goal: >
   正确性与满意度四个量」。本目标只**建立**该流程，不**进行**提升 —— 提升的发生由流程建成后的
   日常运行承载，不是本团队的交付物。
 anchor_slug: session-driven-self-improvement
+lifecycle_state: archived
 territory:
   write:
     - templates/commands/improve.md                # S4 主动触发入口（尚不存在，本团队创建）
@@ -31,8 +32,8 @@ territory:
     - .specify/memory/feedback/**                  # 被接线的 feedback 存储（26 文件）
     - .specify/memory/session/2026-10-05-goal-session-driven-self-improvement-interview.md
     - .specify/memory/session/2026-10-05-goal-session-driven-self-improvement-interview.dag.json
-    - .specify/goal/session-driven-self-improvement/**
-    - .specify/goal/command-logic-as-classified-skills/**   # 交互目标：T-003 要求命令只做入口+委派
+    - .specify/goals/session-driven-self-improvement/**
+    - .specify/goals/command-logic-as-classified-skills/**   # 交互目标：T-003 要求命令只做入口+委派
     - shared/**                                    # 框架源码（definitions / guidelines / patterns / workflow）
     - .specify/shared/**                           # 运行时镜像，只读
     - .specify/agents/**
@@ -57,7 +58,7 @@ territory:
     - { type: cross-goal, target: /speckit.improve 命令属 Requirement 平面（litmus test 5：约束本项目源码实现什么），其规格入口是 /speckit.requirements；本团队只按既有约定落其框架源文本，不代替该平面做需求决策 }
 pattern: serial
 created: 2026-10-06
-updated: 2026-10-08
+updated: 2026-12-15
 members:
   - agent: agent-team-supervisor-template
     role: team-supervisor
@@ -220,15 +221,15 @@ binding:
 
 Role × Stage × Type（Type 按**写目标**判定，不按 stage 名判定）：
 
-| Role | Stage | Type | Lifecycle | 写目标（决定 Type） |
-|------|-------|------|-----------|---------------------|
-| team-supervisor | meta | **Meta** | persistent | canonical 定义文件 + 团队配置 → 必为 Meta |
-| judgment-contract-designer | executor | Worker | temporary | 工作区补丁 |
-| judgment-engine-implementer | executor | Worker | temporary | 工作区补丁 |
-| passive-trigger-wirer | executor | Worker | temporary | 工作区补丁 |
-| critique-concept-author | executor | Worker | temporary | 工作区补丁(两份文档:导览面 + 规范 owner) |
-| active-trigger-author | executor | Worker | temporary | 工作区补丁 |
-| contract-verifier | evaluator | Worker | temporary | 验证记录（判定业务制品，不写 agent/skill/team 定义） |
+| Agent | Role | Stage | Type | Lifecycle | 写目标（决定 Type） |
+|-------|------|-------|------|-----------|---------------------|
+| agent-team-supervisor-template | team-supervisor | meta | **Meta** | persistent | canonical 定义文件 + 团队配置 → 必为 Meta |
+| agent-stage-executor-template | judgment-contract-designer | executor | Worker | temporary | 工作区补丁 |
+| agent-stage-executor-template | judgment-engine-implementer | executor | Worker | temporary | 工作区补丁 |
+| agent-stage-executor-template | passive-trigger-wirer | executor | Worker | temporary | 工作区补丁 |
+| agent-stage-executor-template | critique-concept-author | executor | Worker | temporary | 工作区补丁(两份文档:导览面 + 规范 owner) |
+| agent-stage-executor-template | active-trigger-author | executor | Worker | temporary | 工作区补丁 |
+| agent-stage-evaluator-template | contract-verifier | evaluator | Worker | temporary | 验证记录（判定业务制品，不写 agent/skill/team 定义） |
 
 **为什么必须有唯一 Meta**：本团队交付物是**定义类文件**（命令模板、workflow 规范、instructions 模板、引擎、契约测试）。按 `references/conceptual-model.md` § 消解条款，此时「每席皆 Worker」不成立 —— Worker 只产补丁到工作区，canonical 落盘由唯一 Meta supervisor 执行，Worker MUST NOT 直接写 canonical 定义文件。
 

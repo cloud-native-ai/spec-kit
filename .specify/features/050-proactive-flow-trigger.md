@@ -7,6 +7,9 @@
 **Created**: 2026-09-07  
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 050（Proactive Flow Trigger(主动触发机制)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 050（Proactive Flow Trigger(主动触发机制)）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 本 Feature 承载需求 050 引入的主动触发机制。动因是一个具体的使用摩擦:框架的能力面已经很大(25 个 `/speckit.*` 命令 + 数十个技能),但**全部只能由用户主动回忆名称并手动触发**。这要求用户记住每个命令与技能的名字及其大致参数结构,心智负担随能力面增长而线性上升——能力越丰富,反而越难用。

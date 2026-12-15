@@ -448,18 +448,15 @@ def test_c11_json_is_accepted_on_either_side_of_the_action_and_goes_through__emi
     assert after.returncode == 0, after.stderr
     assert json.loads(after.stdout)["team_slug"] == "t1"
 
-    # C-11's premise as written — "`--json` 置于 action 前后皆可" — is FALSE for this binary
-    # and was false before this feature: the subparser's default clobbers the top-level
-    # value, so `--json <action>` silently emits the human form. Pinned as measured, in
-    # both directions, so neither a future fix nor a further regression passes unnoticed.
+    # C-11 — "`--json` 置于 action 前后皆可": the shared options are position-independent
+    # (D4-F013), so the before-action form must emit the same JSON payload as the
+    # after-action form instead of silently falling back to the human form.
     before = run_engine_in_process(
         GOAL_UTILS, ["--json", "run-checks", "--repo-root", str(root), "t1"]
     )
-    assert before.returncode == 0
-    with pytest.raises(json.JSONDecodeError):
-        json.loads(before.stdout)
-    assert "team: t1" in before.stdout, (
-        f"`--json` before the action is ignored, so the human form must appear: {before.stdout}"
+    assert before.returncode == 0, before.stderr
+    assert json.loads(before.stdout) == json.loads(after.stdout), (
+        f"`--json` before the action must emit the same JSON as after it: {before.stdout}"
     )
     assert "json.dumps" not in _section(), (
         "the action must emit through _emit like every other action, never print JSON itself"
@@ -820,7 +817,7 @@ def test_the_composed_verdict_agrees_with_preview_target_check(tmp_path):
         )
 
 
-def test_the_real_bound_team_reports_the_measured_state():
+def test_the_real_bound_team_reports_the_measured_state(tmp_path):
     """A real-tree run, read-only, asserting only what was measured — never a fabricated
     verdict. The real goal draw-two-layer-structure was deliberately closed (`achieved`;
     T-001 done, T-002/T-003 dropped — see the 2026-10-12 goal-close commit), so the
@@ -842,7 +839,12 @@ def test_the_real_bound_team_reports_the_measured_state():
     assert _by_name(blocked)["target-terminal"]["verdict"] == "target-terminal"
     assert blocked["blocked"] is True
 
-    unbound = _checks(ROOT, "run-checks", REAL_TEAM_UNBOUND, expect=0)
+    # cws-workspace-cluster was unbound on the real tree until the 2026-12-15
+    # five-layer-alignment remediation migrated it to its own Anchor (D5-F006);
+    # the unbound behaviour is now asserted on a throwaway fixture.
+    unbound_root = _repo(tmp_path, goal=False, team=True, team_slug="unbound-team",
+                         goal_slug=None)
+    unbound = _checks(unbound_root, "run-checks", "unbound-team", expect=0)
     assert _by_name(unbound)["goal-binding"]["verdict"] == "no-goal-definition"
     assert unbound["blocked"] is False, (
         "team.md's check 1 is explicit: no goal definition blocks only when a --target is "

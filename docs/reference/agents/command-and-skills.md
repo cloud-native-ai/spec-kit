@@ -1,5 +1,8 @@
 # Command & Skills
 
+**Readers**: developers and agents needing the operational surface of the single-agent framework.
+**Reading scenario**: when you need how `/speckit.agents` routes intent and how the authoring skills are wired.
+
 This document describes the **operational surface** of the Agent framework: the single-agent
 `/speckit.agents` command, how it recognizes intent and routes to skills, the single-agent
 authoring/refinement skills, and the temporary/persistent agent lifecycle. Multi-agent teams
@@ -20,12 +23,7 @@ team operations (organize / run several agents) are directed to `/speckit.team`.
 
 ### Intent → capability routing
 
-| Recognized intent | Capability | Delegates to skill |
-|-------------------|------------|--------------------|
-| Run an existing agent on a task | execution | `run-agent` |
-| Create a new agent | authoring | `create-agent` |
-| Refine / improve an existing agent | authoring | `improve-agent` |
-| Organize / run a team of agents | out of scope | redirect to `/speckit.team` |
+The recognized-intent → capability → skill routing table is owned by [`/speckit.agents`](../commands/agents.md#intent-routing); this page does not copy it.
 
 **Routing flow:**
 
@@ -44,7 +42,7 @@ team operations (organize / run several agents) are directed to `/speckit.team`.
 
 Organizing and running multiple agents (parallel / serial / iteration / continuous) is owned by
 the team domain — the `create-team` skill via `/speckit.team`. Operational detail lives in
-[`docs/teams/orchestration.md`](../teams/orchestration.md) (and
+[`docs/reference/teams/orchestration.md`](../teams/orchestration.md) (and
 [`continuous-operations.md`](../teams/continuous-operations.md) for the long-lived form).
 
 ## The single-agent skills
@@ -103,7 +101,7 @@ pointer — this page does not restate its rules.
 > iteration / continuous) via a decision tree and enforces territory validation, DAG (no-cycle)
 > validation, per-step handoff verification, a mandatory max-iteration cap, file-path-only
 > handoff, context isolation, and — for `continuous` — maturity gating, a budget/circuit-breaker,
-> and an independent verifier. See [`docs/teams/orchestration.md`](../teams/orchestration.md) and
+> and an independent verifier. See [`docs/reference/teams/orchestration.md`](../teams/orchestration.md) and
 > [`continuous-operations.md`](../teams/continuous-operations.md) for full protocols.
 
 ## Agent lifecycle: temporary vs persistent
@@ -175,7 +173,7 @@ and template parity).
 
 ## Handoffs
 
-After creating or updating agents, run `/speckit.instructions` to refresh discovery metadata.
+Once an agent is created or updated, refresh discovery metadata via `/speckit.instructions`.
 Optionally run `/speckit.skills` first if an agent depends on a new skill, or `/speckit.tools`
 for tool records.
 

@@ -98,11 +98,35 @@ class TestFrontmatterSubset:
         ]
         assert "territory" not in problems
 
-    def test_block_scalar_is_unreadable_not_guessed(self):
-        text = "---\nslug: t\ngoal: >\n  folded text\n  continues\n---\n\n## Goal\n\nx\n"
+    def test_block_scalar_folded_and_literal_are_readable(self):
+        text = (
+            "---\nslug: t\n"
+            "goal: >\n  folded text\n  continues\n"
+            "note: |\n  line one\n  line two\n"
+            "stripped: >-\n  no trailing\n  newline\n"
+            "literal_strip: |-\n  alpha\n  beta\n"
+            "---\n\n## Goal\n\nx\n"
+        )
         data, problems = team_view.parse_frontmatter(text)
-        assert problems.get("goal") == "不可读"
-        assert "goal" not in data
+        assert problems == {}
+        assert data["goal"] == "folded text continues\n"
+        assert data["note"] == "line one\nline two\n"
+        assert data["stripped"] == "no trailing newline"
+        assert data["literal_strip"] == "alpha\nbeta"
+
+    def test_nested_block_scalar_custom_keys_are_readable(self):
+        text = (
+            "---\nslug: t\nconfig:\n"
+            "  regeneration: >-\n    first line\n    second line\n"
+            "  invariants: |\n    rule one\n    rule two\n"
+            "description: >\n  folded description\n"
+            "---\n\n## Goal\n\nx\n"
+        )
+        data, problems = team_view.parse_frontmatter(text)
+        assert problems == {}
+        assert data["config"]["regeneration"] == "first line second line"
+        assert data["config"]["invariants"] == "rule one\nrule two\n"
+        assert data["description"] == "folded description\n"
 
     def test_duplicate_key_is_malformed(self):
         text = "---\nslug: one\nslug: two\n---\n\n## Goal\n\nx\n"

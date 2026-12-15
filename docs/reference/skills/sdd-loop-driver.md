@@ -1,5 +1,8 @@
 # sdd-loop-driver（无人值守 SDD 循环驱动）
 
+**Readers**: operators launching an unattended SDD loop from a one-shot prompt with local or remote subagent carriers.
+**Reading scenario**: when you need the stage sequence, line-registry plumbing, efficiency model or state-awareness guidance for the driver.
+
 **机制一句话**：以一条一遍性提示词驱动宿主 agent 完成「登录环境 → 本地用 fork 承载（同族 qodercli 子进程经 scripts/stage-runner.sh）/ 远端用外部 CLI 为子代理 → 按阶段推进 SDD 全流程 → 合并 main」的循环闭环，全程自推进、零用户提醒。真源：`skills/external/sdd-loop-driver/SKILL.md`（+ references/ 五份手册（含效率 owner `efficiency-model.md`、状态感知 owner `state-awareness.md`）+ `scripts/`）。
 
 ## 加载与投递

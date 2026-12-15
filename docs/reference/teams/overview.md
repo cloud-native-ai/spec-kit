@@ -1,5 +1,8 @@
 # Teams — 多 Agent 团队（文档中心）
 
+**Readers**: developers and agents looking for the team documentation center.
+**Reading scenario**: when you need the map of team concepts, orchestration and continuous operations.
+
 一个 **team** 是有名字、可复用的多 Agent 结构，由 `/speckit.team` 创建 / 修改 / 运行。它由三部分组成：
 
 - **goal** — 团队的**唯一总体最终目标**（北极星）。静态与动态结构**仅为达成 goal 而存在**，都围绕它组织与运行。
@@ -68,7 +71,7 @@
 | 命令入口（create / modify / run 三模式、run 门、continuous 单 cycle 门控） | [`templates/commands/team.md`](../commands/team.md) |
 | 创建 / 运行技能（模式选择、四种模式引擎、持久化 schema） | [`skills/internal/create-team/SKILL.md`](../../../skills/internal/create-team/SKILL.md) |
 | 修改技能（Refinement Map，含 continuous 项） | [`skills/internal/improve-team/SKILL.md`](../../../skills/internal/improve-team/SKILL.md) |
-| 数据模型与 `.team.md` schema | [`.specify/archive/spec/026-agent-team-management/data-model.md`](../../../.specify/archive/spec/026-agent-team-management/data-model.md) |
+| 数据模型与 `.team.md` schema | [`.specify/archive/specs/026-agent-team-management/data-model.md`](../../../.specify/archive/specs/026-agent-team-management/data-model.md) |
 
 ## 案例
 
@@ -76,5 +79,5 @@
 
 ## 待完善
 
-- `goal` 已作为一等概念落在命令与技能 `references/` 中；数据模型 [`data-model.md`](../../../.specify/archive/spec/026-agent-team-management/data-model.md) 仍把 goal 混入 `description`，需要把 `goal` 分离为独立字段以与技能 schema 一致（建议走 `/speckit.feature`）。
+- `goal` 已作为一等概念落在命令与技能 `references/` 中；数据模型 [`data-model.md`](../../../.specify/archive/specs/026-agent-team-management/data-model.md) 仍把 goal 混入 `description`，需要把 `goal` 分离为独立字段以与技能 schema 一致（建议走 `/speckit.feature`）。
 - 数据模型仍以三模式描述动态结构；需补齐 `iteration` 与 `continuous`（含 `config` 运营字段），与本目录及技能 `references/` 对齐（建议走 `/speckit.feature`）。

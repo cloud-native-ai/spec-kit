@@ -7,6 +7,9 @@
 **Created**: 2026-10-20
 **Last Updated**: 2026-10-20
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 064（Subagent 并发归属、CLI 能力档案与生命周期解耦）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 064（Subagent 并发归属、CLI 能力档案与生命周期解耦）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 已观测事故的根因不是单线执行能力不足，而是缺少环境级线路归属：一次广泛 `ps` 扫描把另一进程的 `IMPLEMENT-DONE` 当成了当前 SDD 线的进度；同时，同仓多写线共享工作树、Git index、运行时存储、镜像与构建缓存，即使归属正确也会互相破坏。本 Feature 在 Feature 058 的 U0–U6、每线状态脊、通用阶段哨兵与 watcher 判定之上增加四层增量：A 环境级 Line Registry 与 `line_id`/`run_id` 归属信封；B worktree-per-line、Ownership Manifest、运行时/镜像单点集成与确定性队列；C 每个 CLI 一份观测能力档案（064 为权威归属，收编 063 的 provisional 范围）；D 脱离式阶段执行与主会话重接线。它不替换 058/061/063 的任何 owner，也不引入常驻服务、外部依赖或模型 API。

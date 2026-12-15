@@ -1,5 +1,8 @@
 # `/speckit.session`
 
+**Readers**: developers and agents invoking `/speckit.session` — 将当前会话导出到用户命名的目录；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.session` 的用途（将当前会话导出到用户命名的目录）、语法、执行流程、产物与退出行为时。
+
 Export AI agent CLI sessions into **user-named directories** — the export-side answer to a naming problem the host CLIs cannot solve: sessions carry only auto-generated IDs, with no official rename mechanism. Exporting copies a session's raw records into a directory whose name you choose, plus a description document that makes the session searchable and skimmable.
 
 - **Source of truth**: `templates/commands/session.md`

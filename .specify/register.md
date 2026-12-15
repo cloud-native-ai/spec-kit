@@ -12,7 +12,7 @@
 | B1–B4 | 四量口径用户裁定(2026-10-06):B1 机制定名「运行判定」;B2 正确性拆两半只做制品正确性;B3 满意度默认接受+窄例外(紧邻未解决红→not-evaluated);B4 `templates/commands/improve.md` 写权归本团队 | `.specify/teams/session-driven-self-improvement/team.md` § 四量口径裁定 | ratified |
 | S1–S5 | 本团队 serial 链五阶段:S1 契约设计、S2 引擎实现、S3 被动触发接线、S4 主动触发命令(两次派发累积)、S5 独立验证 | `.specify/teams/session-driven-self-improvement/team.md` DAG 与 Stage 表 | S1/S2 完成;S3 产出已验证未落地;S4 累积 1 落地;S5 未开始 |
 | S3b | 追加阶段:批评与自我批评概念文档(SI-3C 落点) | 同上 team.md DAG(critique-concept-author 席位) | completed(2026-10-08) |
-| OI-1…OI-9 | S1 设计契约的 9 个开放项,各项自带选项与 decider,禁止静默解决 | `.specify/teams/session-driven-self-improvement/runs/2026-10-06-S1-judgment-contract.md` § Open items(**tracked** 副本;工作区原件在 git-ignored `outputs/`) | 见下逐项 |
+| OI-1…OI-9 | S1 设计契约的 9 个开放项,各项自带选项与 decider,禁止静默解决 | `.specify/teams/session-driven-self-improvement/runs/20261006T184643Z-S1-judgment-contract.md` § Open items(**tracked** 副本;工作区原件在 git-ignored `outputs/`) | 见下逐项 |
 | OI-1 | 「绿但无红先行取证」的 verdict 映射:契约选 (a) `not_evaluated/green_unproven`,已实现;备选 (b) `regressed` 为一行映射改动 | 同上 | resolved(用户裁定 (a) 并已实现;`scripts/python/run-determination.py:201` 单点) |
 | OI-2 | 判定记录的持久落点:契约选 (a) 经 `memory-utils.py` 落 `.specify/memory/session/`;**实现期发现该路径不可达**(`SCOPES` 封闭、slug 剥除 `/`、reindex 非递归),S3 停等用户裁定 → 即下述 **D-A** | 同上 + `runs/20261007T170045Z-report.md` § 4 | resolved(扁平落点随 S3 落地) |
 | OI-3 | token/耗时的绝对目标值(相对比较之外的将来项) | Open items § OI-3 | open,不阻塞(decider:用户经 /speckit.goal modify) |

@@ -1,0 +1,5 @@
+# Closure gate reading — 009-claude-code-support
+# date: 2026-12-15T12:41:49Z
+# command: python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/009-claude-code-support --json
+closure-acceptance-check: input error: /storage/project/cloud-native-ai/spec-kit/.specify/specs/009-claude-code-support/requirements.md:109 SC-001 carries 0 `**Path**` markers; exactly one is required (AS-01)
+# exit_code=2

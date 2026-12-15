@@ -1,6 +1,6 @@
 {
   "tool": "validate-project-input/v2",
-  "input": ".specify/goal/draw-diagram-interactive/summary/data/project-input.yaml",
+  "input": ".specify/goals/draw-diagram-interactive/summary/data/project-input.yaml",
   "status": "ready",
   "entity_counts": {
     "phases": 1,
@@ -97,7 +97,7 @@
   "structure_errors": [],
   "db_constraint_errors": [],
   "constraint_owner": "外键 / `*_id` 全局唯一 / 日期字面量与日历日 / 枚举 / 非空 / 条件必填组合一律由数据库约束保证（见 schema/project.sql）；用 --db 装载即校验，或跑 project-db.py --load 与 --check",
-  "db": ".specify/goal/draw-diagram-interactive/summary/data/project.db",
+  "db": ".specify/goals/draw-diagram-interactive/summary/data/project.db",
   "db_schema_version": "project-db/v1",
   "db_checked": true,
   "sources": [

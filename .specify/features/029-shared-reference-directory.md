@@ -7,6 +7,9 @@
 **Created**: 2026-07-14  
 **Last Updated**: 2026-07-14
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 029（Shared Reference Directory）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 029（Shared Reference Directory）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `sdd-workflow` was shipped as a "skill" but self-declares "This skill is NOT invoked directly" — it is really a passive bundle of shared SDD protocol/reference documents (input protocol, feature integration, agent configuration, clarify taxonomy, DfX catalog, ignore patterns, tool definitions, checklist methodology, requirements guidelines, feedback step) that `/speckit.*` commands load on demand to avoid duplicating common logic. Packaging it as a skill has real costs: it appears in the invocable skill list (mis-invocation risk), pollutes the skills registry and namespace, is symlinked into every tool's skills directory, and confuses maintainers about whether it is a skill or a document library.

@@ -1,5 +1,8 @@
 # Dev Setup
 
+**Readers**: contributors setting up the spec-kit repository locally.
+**Reading scenario**: when you need the local development environment and verification setup steps.
+
 1. Clone the repo and create a virtualenv (Python ≥ 3.11 recommended for dev; runtime supports ≥ 3.8):
    ```bash
    python3 -m venv .venv && source .venv/bin/activate

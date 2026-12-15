@@ -1,0 +1,90 @@
+# QA validation — 006-add-qoder-support quickstart scenarios 1–6
+# date: 2026-12-15T12:40:30Z
+# head: 2d94516e150dd7f3dbb22e0b4a7167e25852d913
+# environment: Linux; specify-cli 0.0.22 from repo src; qoder executable at /home/agent/.qoder/entry/qoder; check_tool is shutil.which (no version probe)
+
+== Scenario 1: New project initialization with Qoder ==
+$ env PATH=<specify-bin>:/home/agent/.qoder/entry:/usr/bin:/bin specify init s1 --ai qoder --no-git
+Note: agents may store credentials in .qoder/; consider adding it (or parts of 
+it) to .gitignore.
+
+Next steps
+  1. Go to the project folder: cd s1
+  2. Start with slash commands: /speckit.constitution -> /speckit.feature -> 
+/speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+  Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+/speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+/speckit.history /speckit.instructions /speckit.interview /speckit.research 
+/speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+/speckit.todo /speckit.tools
+[exit_code=0]
+commands=33
+skills_is_symlink=yes skills_target=../.specify/skills
+agents=20
+init_guidance_files: .qoder/project_rules.md=absent QODER.md=absent AGENTS.md=absent
+$ (cd s1 && git init -q . && bash .specify/scripts/bash/generate-instructions.sh)
+[exit_code=0]
+after_refresh: .specify/instructions.md=present .qoder/project_rules.md=../.specify/instructions.md .qoder/rules/instructions.md=../../.specify/instructions.md QODER.md=.specify/instructions.md AGENTS.md=.specify/instructions.md
+init_help_lists_qoder=2
+
+== Scenario 2: Existing-directory initialization with Qoder ==
+$ env PATH=<specify-bin>:/usr/bin:/bin specify init . --ai qoder --ignore-agent-tools --no-git --force  # non-empty dir
+Next steps
+  1. Start with slash commands: /speckit.constitution -> /speckit.feature -> 
+/speckit.requirements -> /speckit.plan -> /speckit.tasks -> /speckit.implement
+  Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+/speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+/speckit.history /speckit.instructions /speckit.interview /speckit.research 
+/speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+/speckit.todo /speckit.tools
+[exit_code=0]
+unrelated_files_unchanged=yes
+qoder_commands=33 skills_symlink=yes
+refresh re-run exit_code=0
+refresh_preserved_unrelated=yes qoder_commands=33
+
+== Scenario 3: Missing Qoder CLI failure path ==
+$ env PATH=/home/agent/.venvs/specify/bin:/usr/bin:/bin command -v qoder -> absent
+  Project:      s3
+  Working path: 
+/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/w3-fu-006-009/qa006
+  Target path:  
+/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/w3-fu-006-009/qa006/s3
+Error: 'qoder' not found - Qoder CLI is required for this project type.
+Install from: https://qoder.com/cli
+Tip: use --ignore-agent-tools to skip this check
+[exit_code=1]
+
+== Scenario 4: Skip validation with --ignore-agent-tools ==
+  Optional: /speckit.agents /speckit.analyze /speckit.anchor /speckit.checklist 
+/speckit.clarify /speckit.derive /speckit.docs /speckit.feedback /speckit.goal 
+/speckit.history /speckit.instructions /speckit.interview /speckit.research 
+/speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+/speckit.todo /speckit.tools
+[exit_code=0]
+commands=33 skills_symlink=yes agents=20
+
+== Scenario 5: Refresh instructions and support surfaces ==
+NOTE: historical paths docs/installation.md and .ai/instructions.md no longer exist (docs restructure); current canonical equivalents docs/tutorials/installation.md and .specify/instructions.md audited. templates/commands/agents.md no longer enumerates assistants (assistant metadata owner is AGENT_CONFIG); no support claim is contradicted.
+surface README.md: qoder_hits=1
+surface docs/tutorials/installation.md: qoder_hits=3
+surface docs/tutorials/quickstart.md: qoder_hits=4
+surface docs/reference/cli/supported-agent-tools.md: qoder_hits=6
+surface templates/plan-template.md: qoder_hits=1
+surface .specify/constitution.md: qoder_hits=2
+surface .specify/instructions.md: qoder_hits=3
+surface templates/instructions-template.md: qoder_hits=3
+AGENT_CONFIG qoder: Qoder CLI .qoder/ https://qoder.com/cli requires_cli= True
+README has name+url: True
+installation has name+url: True
+supported-agent-tools has name+key: True
+init_help_line:  specify init my-project --ai copilot --no-git specify init --ignore-agent-tools my-project specify init . --ai claude # Initialize in current directory with Claude Code specify init . --ai hermes # I
+
+== Scenario 6: Release/package audit ==
+see test-evidence/2026-12-15-package-audit.txt (uv build --wheel exit 0; wheel carries 33 templates/commands, instructions-template, plan-template, agents/shared/scripts/bash/skills/seed, and AGENT_CONFIG qoder metadata; all WHEEL_CHECK=True)
+contract cross-check: qoder refs in contracts/qoder-support.openapi.yaml = 12
+
+== FR-010 edge probe: workflow cannot provide local templates ==
+probe_exit_code= 1
+probe_output: Error: Local templates not found. GitHub download is no longer supported.
+probe_output: Error: Initialization failed: aborted by an earlier error (see messages above)

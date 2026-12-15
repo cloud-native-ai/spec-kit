@@ -7,6 +7,9 @@
 **Created**: 2026-12-09
 **Last Updated**: 2026-12-09（implement 完成：`closure-acceptance-check` accept，`Planned → Implemented`）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 122（Super↔Sub Communication Channel（协议优先 + stdio 回退））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 122（Super↔Sub Communication Channel（协议优先 + stdio 回退））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Standalone Feature registered at the requirements stage of line `122-super-sub-channel` (2026-12-09, per the dispatch brief's fixed identity: spec directory, branch and registry row all named `122-super-sub-channel`). Motivation: the framework's super↔sub communication today has exactly one shape — the parent hands a prompt through stdin to an independent child process (`qodercli` fork carrier or a heterogeneous agent's own CLI subprocess), the child's stdout/stderr land as logs, completion is judged by "the last non-empty log line equals the stage sentinel" plus the exit record, and the structured return fields are held in place by prompt discipline rather than by any channel-level contract. That channel is simple and efficient, but its limits are measured: the sentinel is a last-line literal comparison; the parse surface for structured fields is free text, so missing, wrong or truncated fields are invisible at the channel layer; the parent cannot know before dispatch whether the child supports any structured channel and can only fall back after a failure; anomaly lines, progress and results share one byte stream with no channel-level message-class guarantee.

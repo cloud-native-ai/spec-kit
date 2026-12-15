@@ -1,5 +1,8 @@
 # 01 · Agent 机制与角色体系演进
 
+**Readers**: contributors tracing how the agent mechanism and role system evolved across specs 014, 015, 264 and 022.
+**Reading scenario**: when you need the session-distilled decisions and lessons behind the role, stage and type model.
+
 > 覆盖会话:`46696883`(起点诉求)、`5e7f0ff3`(014 框架重构)、`26d59af9`(015 角色化)、`264ad40c`(code-reviewer 合并)、`5ee06f07`(022 supervisor/EEI 同步 skills)、`12df2298`(系统行为说明)。时间跨度 2026-06-15 → 2026-07-07。
 
 ## 演进主线(一句话时间线)

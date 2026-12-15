@@ -319,6 +319,82 @@ def test_ownership_is_answered_by_the_read_action_not_by_the_path(tmp_path: Path
 
 
 # ---------------------------------------------------------------------------
+# D4-F012 — the binding read action addresses the Goal archive on --scope goals
+# ---------------------------------------------------------------------------
+
+ACTION_GOAL_TEMPLATE = """---
+status: active
+created: 2026-11-09
+updated: 2026-11-09
+{binding}---
+
+# Goal: {slug}
+
+## Guidance
+
+Do the fixture work.
+
+## Completion Conditions
+
+1. The fixture work is done.
+
+## History
+
+- 2026-11-09 — created.
+"""
+
+
+def _seed_action_goal(root: Path, slug: str = "beta", *,
+                      binding: str | None = None) -> Path:
+    path = root / ".specify/goals" / slug / "goal.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        ACTION_GOAL_TEMPLATE.format(
+            slug=slug,
+            binding=_binding_block("command-run", RUN_ID, "null") if binding is None
+            else binding),
+        encoding="utf-8")
+    return path
+
+
+def test_binding_reads_the_goal_layer_with_scope_goals(tmp_path: Path):
+    _seed_goal(tmp_path, "alpha", binding=_binding_block("command-run", RUN_ID, "null"))
+    _seed_action_goal(tmp_path, "beta",
+                      binding=_binding_block("sdd-run", OTHER_RUN_ID, "null"))
+
+    proc = _run(tmp_path, "binding", "goal", "beta", "--scope", "goals")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    payload = json.loads(proc.stdout)
+    assert payload["kind"] == "goal"
+    assert payload["slug"] == "beta"
+    assert payload["owner"] == "sdd-run"
+    assert payload["owner_id"] == OTHER_RUN_ID
+    assert payload["origin"] is None
+    assert payload["path"].endswith(".specify/goals/beta/goal.md")
+    assert payload["archive_layer"] == "goals"
+    assert payload["lifecycle"] == "active"
+
+    # The default kind mapping and the team call stay anchor/team-layer reads.
+    proc = _run(tmp_path, "binding", "goal", "alpha")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    payload = json.loads(proc.stdout)
+    assert payload["path"].endswith(".specify/anchoring/alpha/anchor.md")
+    assert payload["archive_layer"] == "goal"
+
+    _seed_team(tmp_path)
+    proc = _run(tmp_path, "binding", "teams", "t1")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    payload = json.loads(proc.stdout)
+    assert payload["path"].endswith(".specify/teams/t1/team.md")
+    assert payload["archive_layer"] == "teams"
+
+    # Without the goals scope the kind still resolves the anchor layer only.
+    proc = _run(tmp_path, "binding", "goal", "beta")
+    assert proc.returncode == 3
+    assert ".specify/anchoring/beta/anchor.md" in _error(proc)
+
+
+# ---------------------------------------------------------------------------
 # T013 / C-9 — the retired scope values are gone with no alias
 # ---------------------------------------------------------------------------
 

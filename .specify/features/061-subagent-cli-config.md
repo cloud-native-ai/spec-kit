@@ -5,7 +5,10 @@
 **Description**: 为子代理派发补齐配置分层解析、CLI 能力校验与按派发量化记录——让 `_defaults.yaml / configs/<slug>.yaml / 内联参数` 真正生效，并让每次派发落一条带 `config_id` 的 `agent:<slug>` 记录  
 **Status**: Implemented  
 **Created**: 2026-10-18  
-**Last Updated**: 2026-10-20
+**Last Updated**: 2026-10-18
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 061（子代理 CLI 配置管理与按派发量化（Subagent CLI Config Management & Per-Dispatch Quantification））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 061（子代理 CLI 配置管理与按派发量化（Subagent CLI Config Management & Per-Dispatch Quantification））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
 
 ## Overview
 

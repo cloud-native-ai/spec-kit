@@ -89,7 +89,7 @@
 
 | 编号 | 里程碑 | 锚定 | 状态 | 达成进度 | 延期天数 | 负责人 | 依据 |
 |------|--------|------|------|----------|----------|--------|------|
-| M1 | 通过 draw-diagram 技能能够绘制出可交互的图表(通常是网页格式) | 未排期 | 无计划日期（无法判定延期） | -（无可计数依据） | - | 未记录 | 锚定工作项 TI-0001，但该工作项无计划/实际完成日，锚定日不可换算（来源：`.specify/goal/draw-diagram-interactive/goal.md`） |
+| M1 | 通过 draw-diagram 技能能够绘制出可交互的图表(通常是网页格式) | 未排期 | 无计划日期（无法判定延期） | -（无可计数依据） | - | 未记录 | 锚定工作项 TI-0001，但该工作项无计划/实际完成日，锚定日不可换算（来源：`.specify/goals/draw-diagram-interactive/goal.md`） |
 
 **里程碑达成率：无可计数依据（已达成 0 / 全部 1；其中 1 个无计划日期，无法判定延期）。**
 
@@ -126,7 +126,7 @@
 ## 元信息
 
 - 生成日期：2026-10-14（= 基准日 D0，取表单 `project.baseline_date`，逐字传给引擎 `--baseline`）
-- 输入信息源：表单 `data/project-input.yaml`（聚合范围 = 绑定本 goal 的全部团队，本 goal 仅 1 个团队）；`sources[]`：S-0001（user-form → `.specify/teams/draw-diagram-interactive/`，覆盖工作项 / 阶段 / 人员）；里程碑来源：`.specify/goal/draw-diagram-interactive/goal.md`
+- 输入信息源：表单 `data/project-input.yaml`（聚合范围 = 绑定本 goal 的全部团队，本 goal 仅 1 个团队）；`sources[]`：S-0001（user-form → `.specify/teams/draw-diagram-interactive/`，覆盖工作项 / 阶段 / 人员）；里程碑来源：`.specify/goals/draw-diagram-interactive/goal.md`
 - 表单校验：`python3 .specify/skills/internal/summarize-project/scripts/validate-project-input.py --input data/project-input.yaml --db data/project.db --json` → status=ready，退出码 0；实体计数：阶段 1 / 工作项 3 / 里程碑 1 / 人员 3 / 特性 0 / 来源 1（features=0 按技能降级规则显式声明，见《需求与特性》与 `### 材料缺口`）
 - 状态映射（本次实际使用）：「已完成」→ completed（3 项工作项，映射执行在引擎，映射来源 `status_raw:已完成`）；阶段状态由 3 个子项聚合（completed）；里程碑状态由引擎按锚定日与基准日判定（M1 → 无计划日期）。未映射状态字面量：无
 - 推断字段清单：`phases[draw-diagram-interactive.PH-0001].source` ← 条目未写来源，按 `sources[]` 声明推断（值：`.specify/teams/draw-diagram-interactive/（user-form）`）；另：依赖字段缺失 → 不画依赖虚线（不虚构依赖），里程碑状态缺失 → 由引擎判定

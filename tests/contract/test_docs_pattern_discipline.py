@@ -327,8 +327,15 @@ def _write(root: Path, rel: str, text: str) -> Path:
 
 def _validate_json(root: Path) -> dict:
     result = run_engine_in_process(DOCS_UTILS, ["--action", "validate", "--root", str(root)])
-    assert result.returncode == 0, "validate failed: %s" % result.stderr
-    return json.loads(result.stdout)
+    assert result.stdout.strip(), "validate emitted no JSON (rc=%s): %s" % (
+        result.returncode, result.stderr)
+    payload = json.loads(result.stdout)
+    expected_rc = 1 if payload.get("violations") else 0
+    assert result.returncode == expected_rc, (
+        "validate exit contract drifted: rc=%s with %d violations"
+        % (result.returncode, len(payload.get("violations") or []))
+    )
+    return payload
 
 
 def _reader_payload(*paths: Path) -> tuple[int, dict]:

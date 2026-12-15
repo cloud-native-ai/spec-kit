@@ -1,5 +1,8 @@
 # /speckit.tools
 
+**Readers**: developers and agents invoking `/speckit.tools` — 工具记录操作统一入口：定义、修改、查看或调用 Tool；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.tools` 的用途（工具记录操作统一入口：定义、修改、查看或调用 Tool）、语法、执行流程、产物与退出行为时。
+
 Define, modify, view, or invoke reusable **Tools** — pre-verified capability records with explicit behavioral rules.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/tools.md` 的 `classification` 标记。

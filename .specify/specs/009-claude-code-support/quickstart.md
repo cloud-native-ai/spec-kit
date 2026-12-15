@@ -102,3 +102,16 @@
 
 - 100% of standard Spec Kit workflow commands are generated for Claude Code or have documented exclusions.
 - Generated command descriptions preserve canonical workflow intent.
+
+## Validation Notes (2026-12-15)
+
+Executed end-to-end by evidence-completion batch `w3-fu-006-009` against HEAD `2d94516e1`; raw capture in `test-evidence/2026-12-15-qa-validation.txt`.
+
+- **Scenario 1: PASS with note** — timed walkthrough 4 s (< 180 s): `specify init --ai claude` (claude CLI 2.1.160 on PATH) + documented required instructions refresh step produced 33 `.claude/commands/speckit.*.md`, 20 `.claude/agents`, `.claudeignore`, `.claude/skills -> ../.specify/skills`, `.specify/instructions.md`, `CLAUDE.md -> .specify/instructions.md`, `.claude/project_rules.md -> ../.specify/instructions.md`. `specify init` alone does not write `.specify/instructions.md` / `CLAUDE.md` — current documented Phase 1 requires the instructions refresh step (`docs/tutorials/quickstart.md:278`).
+- **Scenario 2: PASS** — Copilot workspace with custom `.github/prompts/speckit.plan.prompt.md`; adding Claude left `.github` file list and custom content unchanged; Claude assets created (33 commands, `.claudeignore`, skills symlink).
+- **Scenario 3: PARTIAL / expectation NOT MET** — extra user-authored files (`.claude/agents/my-custom.md`, `.claude/commands/speckit.custom.md`, `.claude/settings.json`) preserved; but customized generated `.claude/commands/speckit.requirements.md` and `.claudeignore` overwritten by init refresh, and regular-file `CLAUDE.md` / `.claude/project_rules.md` silently replaced by symlinks on instruction refresh; no per-file conflict report (only the generic non-empty-directory warning / anchor-skip lines). FR-006 gap recorded in `verification.md` § Residual (R1).
+- **Scenario 4: PASS** — PATH without claude: exit 1, `'claude' not found - Claude Code is required for this project type.`, install URL `https://www.anthropic.com/claude-code`, `--ignore-agent-tools` tip.
+- **Scenario 5: PARTIAL** — exit 0 with structurally identical assets; but output contains no explicit guidance that local Claude Code availability was not verified (expected bullet 3 unmet; FR-009 residual R2).
+- **Scenario 6: PASS** — `.claudeignore` excludes dependencies/build/cache/temp/env/secrets/VCS noise, keeps `.specify/instructions.md`, `.specify/specs/`, `.claude/commands/` visible; generated file equals `templates/claudeignore-template`.
+- **Scenario 7: PASS** — current canonical surfaces consistently name Claude Code (`AGENT_CONFIG` name/folder/install_url match README, installation, supported-agent-tools); governance/instructions list Claude Code; zero contradictory claims found; wheel audit includes claudeignore template and Claude metadata.
+- **Scenario 8: PASS** — canonical command templates 33 / generated Claude commands 33, missing=[] extra=[], body signatures preserved, `$ARGUMENTS` kept, no unreplaced placeholders.

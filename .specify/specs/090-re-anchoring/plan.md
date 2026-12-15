@@ -295,7 +295,7 @@ Feature **092-non-disposable** is absorbed into this feature as a **second slice
 re-anchoring discipline: it adds a review mechanism (`回顾 → 设计 → 确认 → 执行`) with its own owner page, its own
 read-only engine and its own contract pages. That slice's five-stage artifacts stay where they are — its
 `requirements.md`, `research.md`, `quickstart.md`, `feature-ref.md`, `tasks.md` and its `test-evidence/` remain under
-`.specify/specs/092-non-disposable/` and are read **in place**, never copied here. What moves is exactly what the table
+`.specify/archive/specs/092-non-disposable/` and are read **in place**, never copied here. What moves is exactly what the table
 below names:
 
 | 092 artifact | Where it now lives in 090 | Transformation |
@@ -308,6 +308,13 @@ below names:
 keeps its bare `C-1`…`C-10` identifiers on the four pages it already shipped (its `test-evidence/` and guard tests
 cite them); the absorbed slice takes `ND-C-NNN`. No delivered clause id changes meaning, which is what makes the merge
 reviewable by name: a reader who sees `C-` reads re-anchoring, `ND-C-` reads non-disposable.
+
+**Clause-id convergence (2026-12-15, additive)**: the eight `contracts/nd-*.contract.md` pages now carry the archived
+092 clause ids `C-NNN` (not `ND-C-NNN`). The `ND-C-` prefix is not a machine-decidable clause id under
+`shared/definitions/contract-clause-definitions.md` § 2 (id form `C-<digits>`), and the absorbed slice's original ids
+(`C-101`…`C-807`) do not collide with this slice's `C-1`…`C-9`; restoring them resolves all 62 `[green:]` claims in
+`tasks.md` and matches the archived sources. The `ND-C-NNN` spellings in this paragraph and in `data-model.md` are the
+dated pre-correction design record; read them as `C-NNN`. See `verification.md` § 092 slice closure (2026-12-15).
 
 ### What the slice delivers (summary only — one statement per object, the owner's text is elsewhere)
 

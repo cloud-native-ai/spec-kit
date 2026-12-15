@@ -1,5 +1,8 @@
 # Feedback System (feedback-as-files)
 
+**Readers**: developers and agents operating the local feedback-as-files store, its digest rules and threshold notice.
+**Reading scenario**: when you need feedback store layout, `feedback-utils.py` actions, path A/B routing or post-consume retirement.
+
 Spec Kit keeps a distributed, **local-scope** feedback layer alongside the memory layer
 (`session/`, `knowledge/`). At the wrap-up of a *qualifying* flow — the same lifecycle
 point where flows already prompt for a Git commit — the executing agent reflects on the

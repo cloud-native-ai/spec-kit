@@ -7,6 +7,9 @@
 **Created**: 2026-11-06
 **Last Updated**: 2026-11-06（用户验收：Ready for Review → **Completed**；随后把 `gitlab/master` 上游并入 local master 并完成最终复核。closure 全量 in-slot rerun `26 failed / 7593 passed / 4 skipped / 0 errors`，名称级差集 0 new / 0 fixed；test-budget audit `slots=baseline:1 closure:1`、`stages=6 complete=6`、`status=ok`）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 087（架构图为核心的文档空间（Architecture-Diagram-Centric Documentation Space））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 087（架构图为核心的文档空间（Architecture-Diagram-Centric Documentation Space））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 `/speckit.docs` 今天是一层薄编排：结构归 `create-docs`、既有文档的内容归 `improve-docs`、可选站点归 `create-pages`，三者以 `create-docs` § Desired-State Baseline 为静态基线的唯一 owner。与此同时，本仓早已拥有统一的绘图前门 `skills/external/draw-diagram`（语义建模 → 六引擎层路由 → 渲染 → 对照 LDM 与交付契约验收）。**两者今天互不相识**：`create-docs` / `improve-docs` / `templates/commands/docs.md` / `docs/concepts/documentation-model.md` 对 "diagram" 零命中。结果是文档空间里没有任何一份文档带图，读者拿到的是纯散文，而图能力存在却无人消费。

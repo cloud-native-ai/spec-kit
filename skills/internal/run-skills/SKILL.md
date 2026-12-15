@@ -13,7 +13,7 @@ skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 
 ## Goal
 
-给定一个技能标识(名称或规范路径),定位其 `SKILL.md` 并**遵照该文件正文执行**这个技能,把技能自身的产出转述给调用方。run-skills 是「internal 技能不被 agent 发现」规则(`.specify/skills.md`)的**具名例外**——入口自身必须可被 agent 直呼,才能运行其他不可直呼的技能;例外条款与多宿主降级路径见该指南。概念语义真源:词汇表条目「技能分类标注 (Skill Classification)」与 goal `.specify/goal/command-logic-as-classified-skills/goal.md`。
+给定一个技能标识(名称或规范路径),定位其 `SKILL.md` 并**遵照该文件正文执行**这个技能,把技能自身的产出转述给调用方。run-skills 是「internal 技能不被 agent 发现」规则(`.specify/skills.md`)的**具名例外**——入口自身必须可被 agent 直呼,才能运行其他不可直呼的技能;例外条款与多宿主降级路径见该指南。概念语义真源:词汇表条目「技能分类标注 (Skill Classification)」与 Anchor `.specify/anchoring/command-logic-as-classified-skills/anchor.md`。
 
 ## Input Contract
 

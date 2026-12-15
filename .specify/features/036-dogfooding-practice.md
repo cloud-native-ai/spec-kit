@@ -7,6 +7,9 @@
 **Created**: 2026-07-25  
 **Last Updated**: 2026-07-25
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 036（Dogfooding Practice）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 036（Dogfooding Practice）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Dogfooding 的核心在于工具开发者与使用者联系紧密（甚至同一人/团队），从而形成顺畅的"使用 → 反馈 → 迭代"循环。Spec Kit 已具备承载该理念的全部循环机制（Feedback 机制、任务记录/verification、memory、history、review），本 Feature 不新建任何循环机器，只做显名化与打通：(1) constitution 新增命名原则 —— 核心理念、两级既存循环指认（Loop A：任何使用 Spec Kit 的项目经既有反馈链路 record → 阈值提示 → package → 手动提交回流帮助框架提升；Loop B：下游项目复用框架能力为自己的产品建循环）、框架自用与偏离留档条款、建议性声明；(2) instructions-template 新增项目无关指引节，含 Loop A 可操作路径、Loop B 能力映射、反误区清单与分阶段/场景裁剪建议。

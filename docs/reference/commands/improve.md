@@ -1,5 +1,8 @@
 # `/speckit.improve`
 
+**Readers**: developers and agents invoking `/speckit.improve` — 自我提升主动入口：why → what → how；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.improve` 的用途（自我提升主动入口：why → what → how）、语法、执行流程、产物与退出行为时。
+
 Active trigger of the self-improvement flow: resolve one improvement target, read its run-determination history (why), qualify evidence into a frozen candidate list (what), then route each candidate to the canonical improver (how). The command is a thin entry-plus-delegation shell — every loop step is owned by `shared/workflow/self-improvement-workflow.md` (SI-0…SI-9) and executed by the `self-improvement` skill (`skills/internal/self-improvement/SKILL.md`, installed at `.specify/skills/internal/self-improvement/SKILL.md`).
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/improve.md` 的 `classification` 标记。

@@ -1,5 +1,8 @@
 # `/speckit.sanitize` — Sanitize Command
 
+**Readers**: developers and agents invoking `/speckit.sanitize` — 框架资料卫生治理：检测过期残留并按两级判据清理；含记录消费回收、序号重排与布局收敛 lane；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.sanitize` 的用途（框架资料卫生治理：检测过期残留并按两级判据清理；含记录消费回收、序号重排与布局收敛 lane）、语法、执行流程、产物与退出行为时。
+
 Framework material hygiene: detects stale/residual and redundant materials (semantic claims vs repository evidence), runs deterministic correctness checks (dead references, index↔store consistency, compat symlink health, mirror drift), persists findings with a `pending` lifecycle state, and executes confirmation-gated cleanup (delete/archive destructive; reversible repairs automatic).
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/sanitize.md` 的 `classification` 标记。

@@ -1,5 +1,8 @@
 # /speckit.implement
 
+**Readers**: developers and agents invoking `/speckit.implement` — 按 tasks.md 顺序逐项实现当前特性的全部任务；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.implement` 的用途（按 tasks.md 顺序逐项实现当前特性的全部任务）、语法、执行流程、产物与退出行为时。
+
 Execute implementation tasks defined in `tasks.md`, with built-in quality validation, progress tracking, and feature status management.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/implement.md` 的 `classification` 标记。

@@ -1,0 +1,10 @@
+kind: teams
+source_spec: 088-speckit-visualization
+source_slug: 088-speckit-visualization
+target_slug: 088-speckit-visualization
+target_path: .specify/teams/088-speckit-visualization/team.md
+archived_path: .specify/archive/goal-team/trees/088-speckit-visualization/teams/088-speckit-visualization
+concept_digest: sha256:ea89e062b0c6499327f81a6c4b05609db192d8095a69964ee33020ce2b114086
+result: migrated
+at: 2026-12-15T10:07:06Z
+delete_policy: archive-not-delete

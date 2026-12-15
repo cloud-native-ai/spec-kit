@@ -7,6 +7,9 @@
 **Created**: 2026-07-30
 **Last Updated**: 2026-11-22
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 039（Harvested Harness Improvements）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 039（Harvested Harness Improvements）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Twelve improvements (P1–P12) harvested from the 10 reference open-source projects in the `/cws_work` workspace, identified by the `cws-workspace-cluster` insight-harvest team (cycle 1 report: `.specify/teams/cws-workspace-cluster/runs/20260730T094500Z-report.md`) and adopted in three phases on 2026-07-30.

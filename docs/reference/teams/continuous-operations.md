@@ -1,5 +1,8 @@
 # Continuous Operations — the Long-Lived Team Form
 
+**Readers**: team authors and operators running long-lived continuous teams.
+**Reading scenario**: when you need the continuous team form, state-spine files and operating loop.
+
 The **continuous** pattern is a team that runs forever on a cadence instead of converging once
 and stopping. It exists for work that **arrives continuously** (CI failures, new PRs/issues,
 dependency updates) or for a **quality that must be kept up long-term**.

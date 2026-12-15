@@ -7,6 +7,9 @@
 **Created**: 2026-11-29
 **Last Updated**: 2026-11-30
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 114（Driver Stability Hardening（驱动流程稳定性加固））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 114（Driver Stability Hardening（驱动流程稳定性加固））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Standalone Feature registered at the requirements stage (2026-11-29) on line `114-driver-stability-hardening`. The evidence base is ai-harness's feature-review corpus — `089-loop-state-interruption-lifecycle` (review-base and fail-closed findings), `090-loop-state-recovery` (baseline capture and commit-grouping recommendations), `099-pre-action-structure-review` (REC-A1 post-merge re-measure; REC-A2 runtime backup disposal; I1 merged-tree-only guard failure), `100-migrate-skill-prefix` (mid-implement task additions; declared-branch traceability) — plus this repository's own Feature 113 run observations (implement skipped `Planned → Implemented`; runner envelope lacked `run=`; watcher windows exceeded host tool timeouts).

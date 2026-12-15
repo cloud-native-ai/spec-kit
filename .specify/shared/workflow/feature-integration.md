@@ -37,11 +37,28 @@ Each command owns exactly one transition:
 | `/speckit.checklist` | `Implemented → Ready for Review` | Conditional initiator — applies only when the checklist runs after `/speckit.implement`: after implement it initiates the transition and cites the same owner criterion; before implement it initiates nothing, MUST NOT error for the absence of a code-segment conclusion, and MUST NOT manufacture one. Criteria are owned by `templates/feature-details-template.md` § Canonical Status State Machine and are not restated here |
 | `/speckit.review` | `Implemented → Ready for Review` | Unconditional initiator. Criteria are owned by `templates/feature-details-template.md` § Canonical Status State Machine and are not restated here; this gate is a property of the transition, not of this one command |
 | `/speckit.seal` | `Ready for Review → Sealed` | Unconditional initiator once its conjunctive conditions hold. Criteria are owned by `shared/workflow/acceptance-hardening.md` § Feature Status and are not restated here; `Sealed` is the terminal status for new work |
+| `/speckit.feature` | `Sealed → Relocated` (legacy `Completed → Relocated` only with the explicit user ruling) | Terminal archive/moved pointer: the row and detail stay as history while the capability moved out of the repository or was absorbed into another feature; written only after `seal-utils.py --action archive-gate` admits the row, and no transition leaves it. Criteria are owned by `templates/feature-details-template.md` § Canonical Status State Machine and are not restated here |
 
 `Ready for Review → Completed` is **closed for new work**: `Completed` survives only as a legacy record value
 for rows written before `Sealed` existed (no retroactive rewrite, no downgrade), and new work reaches its
 terminal status through `/speckit.seal` (`Ready for Review → Sealed`). A legacy `Completed` row does not
 thereby earn archive admission — admission is queried from `seal-utils.py --action archive-gate`.
+
+### Sole lifecycle status authority
+
+The `Status` column of the `.specify/features.md` registry is the **sole lifecycle status authority** for a
+Feature: every transition in the table above is a transition of that registry row (and its per-feature detail
+`**Status**` line, which mirrors it). A spec artifact's `requirements.md` `**Status**` header is **not** a
+lifecycle state — it is an initial/authoring annotation, and a legacy `Draft` or `Planned` value may survive
+as written. It MUST NOT be read as lifecycle status, used to gate a transition, or updated to keep pace with
+the registry; existing requirements files are not bulk-rewritten for this rule.
+
+`Relocated` is the **terminal archive/moved pointer**: the row and detail are retained as history while the
+capability moved out of the repository or was absorbed into another feature. It is entered only through the
+archive-pointer action owned by `/speckit.feature` after `seal-utils.py --action archive-gate` admits the row
+(`Sealed`, or a legacy `Completed` row carrying the explicit user ruling); no transition leaves it, and its
+status × verdict treatment (excluded by name, not a live row) is owned by
+`shared/definitions/non-disposable-definitions.md` § Status Readability.
 
 ## Pre-Status-Flip Gate (implement phase only)
 

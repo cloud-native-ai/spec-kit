@@ -7,6 +7,9 @@
 **Created**: 2026-11-30
 **Last Updated**: 2026-12-07
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 117（Plan Fact Impact Sweep & Expected Artifact Set（计划期事实影响清扫与预期制品集））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 117（Plan Fact Impact Sweep & Expected Artifact Set（计划期事实影响清扫与预期制品集））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Standalone Feature registered at the clarify checkpoint (2026-11-30, Mode A on line `117-plan-fact-impact`). It converts two deferred template-layer recommendations into acceptance obligations: the fact-impact sweep (ai-harness `100-migrate-skill-prefix` REC-T1 — a 32-row tasks file missed three pinned tests; implement added two re-pin rows and re-pinned a test no artifact named) and the expected artifact set settled at plan time (ai-harness `090-loop-state-recovery` REC-T1 and `099-pre-action-structure-review` REC-T1 — review reconstructed the denominator after `contracts/`, `data-model.md` and `quickstart.md` went missing, and a 242-row closure registry voided DoD-7). Both deferrals were recorded and re-confirmed by Feature 114's introspection coverage (`test-evidence/introspection-coverage.md`, rows 37/38, 2026-11-29).

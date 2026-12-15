@@ -7,6 +7,9 @@
 **Created**: 2026-12-14
 **Last Updated**: 2026-12-14（requirements 落盘 → clarify 回写 → plan 落盘：plan 设计产物 bundle、Fact Impact Sweep affected 4 files / 6 entries、Constitution Check 25 行、门读数与 E3 not-run-docs-only → tasks 落盘：tasks.md（30 任务行 / 9 相位；Tests Mode ON；绿点 24/24）、coverage-baseline 冻结 787 行 / 785 名、三门与覆盖读数、E3 not-run-docs-only → implement 落盘：owner 页 + 门控脚本 + 守卫 26/26 绿、宪法/instructions 双落地、镜像生成与分发验证、4 受钉文件重钉、SC 行与 smoke 记录、Completion Gate 读数；状态 Planned → Implemented；review round 2（2026-12-15）：F1/F2/F3 关闭复验、241 定向集 comm -13=0、code-review round 2 gate allow、ARC accept final 3/3、状态 Implemented → Ready for Review）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 125（Gitignore Discipline（忽略纪律））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 125（Gitignore Discipline（忽略纪律））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Standalone Feature registered at the requirements stage of line `125-gitignore-discipline` (2026-12-14, per the dispatch brief's fixed identity). Motivation: agents generate temporary files not covered by the project `.gitignore`, and those files get committed to git accidentally. The user commissioned a complete flow in constitution and instructions so the framework fully respects the project's `.gitignore` and its patterns, eliminating the failure at the rule level.

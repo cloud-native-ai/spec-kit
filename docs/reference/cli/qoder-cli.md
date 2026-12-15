@@ -1,5 +1,8 @@
 # Qoder CLI
 
+**Readers**: developers using Qoder CLI (`.qoder/commands`, `qoder` agent key) and its memory-source documentation.
+**Reading scenario**: when checking Qoder CLI command generation, memory sources or the docs.qoder.com links.
+
 - **Agent key:** `qoder`
 - **Tier:** 1
 - **Agent folder:** `.qoder/` (commands in `.qoder/commands`, `.md` files)

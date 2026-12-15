@@ -9,6 +9,9 @@ tags: [skill-layering, consumer-upgrade, migration, release]
 
 # 客户 `.specify` 迁移与升级方案(技能内外分层发布)
 
+**Readers**: maintainers planning the migration of client projects to the relocated `.specify` structure.
+**Reading scenario**: when you need the proposed migration-upgrade plan for older client `.specify` layouts.
+
 > 依据:skill-layer 重构(commits `1adfa49a` + `766088f2`,已推 gitee/github/gitlab)后的机制审计 + **真实旧消费者升级仿真**(独立 venv + 新 wheel,命令见 §7)。
 
 ## 0. 结论摘要

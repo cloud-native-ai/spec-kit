@@ -1,5 +1,8 @@
 # Architecture Decision Records (ADR)
 
+**Readers**: anyone looking up the project architecture decision records.
+**Reading scenario**: when you need the ADR list and its status in one place.
+
 Append-only log of significant decisions. Statuses: Proposed | Accepted | Deprecated | Superseded by ADR-XXXX. Never rewrite history — annotate.
 
 | ADR | Title | Status | Date |

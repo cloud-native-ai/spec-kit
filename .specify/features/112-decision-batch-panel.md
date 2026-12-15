@@ -7,6 +7,9 @@
 **Created**: 2026-11-27
 **Last Updated**: 2026-11-27
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 112（Batch Decision Panel（批量决策面板））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 112（Batch Decision Panel（批量决策面板））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Registered as a standalone Feature at the requirements stage (2026-11-27) on line `decision-batch-panel` (run `r20261127T081500Z-112a`). The user's requirement — aggregate every pending decision item, present complete information, attach a recommended default grounded in prior experience, take objections only, and let every uncontested item take its default — is delivered as an additive extension of Feature 107's owner page, not a second decision system.

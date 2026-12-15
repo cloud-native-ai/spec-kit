@@ -882,6 +882,8 @@ def main() -> int:
         out = cmd_audit(root, args.scope, args.summary, args.items_file)
     json.dump(out, sys.stdout, ensure_ascii=False, indent=2)
     sys.stdout.write("\n")
+    if args.action == "validate" and out.get("violations"):
+        return 1
     return 0
 
 

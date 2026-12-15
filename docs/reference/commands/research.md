@@ -1,5 +1,8 @@
 # /speckit.research
 
+**Readers**: developers and agents invoking `/speckit.research` — 深度调研——SDD 模式经 study-code 研读自身项目；独立模式按问题选择 study-code / study-kb / study-online；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.research` 的用途（深度调研——SDD 模式经 study-code 研读自身项目；独立模式按问题选择 study-code / study-kb / study-online）、语法、执行流程、产物与退出行为时。
+
 In-depth research and analysis in two modes. In **SDD mode** it backs the implementation plan, and its project study is the `study-code` skill applied to this project. In **standalone mode** it investigates any question through three study carriers — `study-code` (source code), `study-kb` (the project's own knowledge base), `study-online` (the web) — chosen per question.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/research.md` 的 `classification` 标记。

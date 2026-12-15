@@ -1,5 +1,8 @@
 # /speckit.tasks
 
+**Readers**: developers and agents invoking `/speckit.tasks` — 基于设计产物生成依赖有序的 tasks.md 任务清单；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.tasks` 的用途（基于设计产物生成依赖有序的 tasks.md 任务清单）、语法、执行流程、产物与退出行为时。
+
 Break down the implementation plan into granular, dependency-ordered, actionable tasks organized by user story.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/tasks.md` 的 `classification` 标记。

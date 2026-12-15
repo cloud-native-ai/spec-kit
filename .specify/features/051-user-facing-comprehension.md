@@ -7,6 +7,9 @@
 **Created**: 2026-09-17  
 **Last Updated**: 2026-09-19
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 051（面向用户可理解性纪律(User-Facing Comprehension)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 051（面向用户可理解性纪律(User-Facing Comprehension)）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 本 Feature 承载需求 051。动因是一处实测到的**定义缺失**而非能力缺失:框架今天已经在很多流程里执行"不用行话、带足上下文",却从未把它定义出来——研究实测在 `shared/`、`templates/`、`skills/` 中找到 **38 处独立措辞**,分散在至少 4 个互不引用的领域(访谈提问、反馈通知、门控执行报告、项目总结报告),而**真源文档 0 份、统一名字 0 个**(`白话`/`行话`/任何单一标签在仓库中零命中)。按 `one-source-of-truth.md` 的机械测试("改一次事实要改几个文件"),38 个定义点意味着纪律已经破了。

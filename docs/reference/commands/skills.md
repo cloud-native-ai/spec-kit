@@ -1,5 +1,8 @@
 # /speckit.skills
 
+**Readers**: developers and agents invoking `/speckit.skills` — 技能管理编排入口：委托创建或优化对应技能；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.skills` 的用途（技能管理编排入口：委托创建或优化对应技能）、语法、执行流程、产物与退出行为时。
+
 Manage specialized AI agent skills — create new skills or refresh and modernize existing ones.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/skills.md` 的 `classification` 标记。

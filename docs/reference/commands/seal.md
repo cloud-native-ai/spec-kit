@@ -1,5 +1,8 @@
 # `/speckit.seal` — Seal Command
 
+**Readers**: developers and agents invoking `/speckit.seal` — 按 review 结论封装 spec：合并回写、分片归档与终态判定的薄入口；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.seal` 的用途（按 review 结论封装 spec：合并回写、分片归档与终态判定的薄入口）、语法、执行流程、产物与退出行为时。
+
 Takes one reviewed spec to its terminal state. A spec whose review conclusion is settled is first **sealed**: split slices are merged back into the parent spec, the merged slices are archived under the parent's `slices/` directory, then the parent is fixed at `Sealed` with a receipt. The merge and archive halves are inspectable and applicable on their own; sealing never precedes a complete merge, and archival starts only after a successful `merge-apply`. `Sealed` is the only status admitted to the existing retirement lanes.
 
 ```text

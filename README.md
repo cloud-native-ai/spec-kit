@@ -21,7 +21,6 @@ It is not affiliated with or endorsed by GitHub. Thanks to the original Spec Kit
 | Contribute to the project | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ## 🏗 Architecture
-
 → See [ARCHITECTURE.md](ARCHITECTURE.md) (one page) and [docs/concepts/](docs/concepts/).
 
 ## 🔧 Feature List
@@ -46,8 +45,7 @@ Full feature registry: `.specify/features.md` (single source of truth).
 
 ## 🤖 Supported AI Agents
 
-**Tier 1** (CLI 形态): [Claude Code](https://www.anthropic.com/claude-code) · [Codex CLI](https://github.com/openai/codex) · [Qoder CLI](https://qoder.com/cli) · [opencode](https://opencode.ai/)
-**Tier 2** (非 CLI 形态): Hermes Agent · [GitHub Copilot](https://code.visualstudio.com/)
+**Tier 1** (CLI 形态): [Claude Code](https://www.anthropic.com/claude-code) · [Codex CLI](https://github.com/openai/codex) · [Qoder CLI](https://qoder.com/cli) · [opencode](https://opencode.ai/) · **Tier 2** (非 CLI 形态): Hermes Agent · [GitHub Copilot](https://code.visualstudio.com/)
 
 ## 📦 Installation
 

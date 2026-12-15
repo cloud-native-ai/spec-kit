@@ -7,6 +7,9 @@
 **Created**: 2026-11-30
 **Last Updated**: 2026-12-07
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 119（Driver Gate Batch（驱动门批））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 119（Driver Gate Batch（驱动门批））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 Standalone Feature registered at the clarify stage (Mode A, 2026-11-30) on line `119-driver-gate-batch`. It batches five driver-level gate obligations named-deferred in Feature 114's introspection coverage table (`039 REC-068-01/03`, `050 REC-080-04`, `054 REC-084-14`, `056 REC-086-C1`) after their deferral reasons were lifted or re-adjudicated: gate ① starts advisory with named escalation conditions; gates ①③④⑤ add readings and records; gate ② is a document-only change.

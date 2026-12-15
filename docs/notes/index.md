@@ -1,5 +1,8 @@
 # Notes — 临时文档区
 
+**Readers**: anyone deciding whether a temporary note exists or where notes live.
+**Reading scenario**: when you need the notes-zone rules, frontmatter template and lifecycle automation commands.
+
 > ⚠️ No stability guarantee. Content here may be deleted, moved, or rewritten at any time. Formal knowledge lives in the typed directories.
 
 ## Rules

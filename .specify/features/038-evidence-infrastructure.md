@@ -7,6 +7,9 @@
 **Created**: 2026-07-29  
 **Last Updated**: 2026-07-29
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 038（Evidence Infrastructure）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 038（Evidence Infrastructure）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 把 Better Harness 的证据采集与规范化能力移植为 Spec Kit 的基础设施级公共流程,遵循方案文档 `draft/2026-07-29-better-harness-evidence-port-plan.md`(Draft v2)的三项已定决策:

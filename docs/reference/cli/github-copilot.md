@@ -1,5 +1,8 @@
 # GitHub Copilot
 
+**Readers**: developers setting up GitHub Copilot prompts (`.github/prompts`, `*.prompt.md`) inside a Spec Kit workspace.
+**Reading scenario**: when confirming Copilot requires no CLI, its `.github/` prompt folder or the plans and CLI pointers.
+
 - **Agent key:** `copilot`
 - **Tier:** 1
 - **Agent folder:** `.github/` (prompts in `.github/prompts`, `*.prompt.md` files)

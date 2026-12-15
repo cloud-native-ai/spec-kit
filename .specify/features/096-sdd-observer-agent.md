@@ -7,6 +7,9 @@
 **Created**: 2026-11-10
 **Last Updated**: 2026-11-11
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 096（SDD 专用观察者与线级观察记录（sdd-observer））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 096（SDD 专用观察者与线级观察记录（sdd-observer））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 本特性新增 `sdd-observer` 角色及其专用实例机制：观察者在线已登记且状态脊已建立之后、首个阶段 U2 派发之前启动，以有界执行窗口运行并允许在阶段边界从同一实例重启，随线终态收束。它不注册写线、不占工作树、不进集成队列；其写面恰为 journal 与自身执行运行产物。

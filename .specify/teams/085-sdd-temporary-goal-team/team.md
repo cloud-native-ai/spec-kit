@@ -21,7 +21,7 @@ territory:
   read:
     - "**"
   forbidden:
-    - .specify/goal/**
+    - .specify/goals/**
     - .specify/teams/**
   non_path:
     - { type: runtime, target: "host agent concurrency and rendered agent surfaces" }
@@ -142,22 +142,22 @@ Deliver Feature 085 through the full SDD chain with a spec-local spec-scoped Goa
 
 ## Static Structure
 
-| Seat | SDD stage | Type | Lifetime |
-|------|-----------|------|----------|
-| `sdd-requirement-analyzer` | requirements | Worker | temporary |
-| `sdd-clarify-analyzer` | clarify | Worker | temporary |
-| `sdd-plan-coordinator` | plan | Worker | temporary |
-| `sdd-plan-executor` | plan | Worker | temporary |
-| `sdd-task-coordinator` | tasks | Worker | temporary |
-| `sdd-task-executor` | tasks | Worker | temporary |
-| `sdd-checklist-worker` | checklist | Worker | temporary |
-| `sdd-analysis-worker` | analyze | Worker | temporary |
-| `sdd-implement-coordinator` | implement | Worker | temporary |
-| `sdd-implement-executor` | implement | Worker | temporary |
-| `sdd-review-coordinator` | review | Worker | temporary |
-| `sdd-review-executor` | review | Worker | temporary |
-| `sdd-stage-verifier` | any | Evaluator | temporary |
-| `sdd-stage-integrator` | any | Worker | temporary |
+| Agent | Role | Stage | Type | Lifecycle |
+|-------|------|-------|------|-----------|
+| sdd-requirement-analyzer | requirements-analyzer | requirements | Worker | temporary |
+| sdd-clarify-analyzer | clarify-analyzer | clarify | Worker | temporary |
+| sdd-plan-coordinator | plan-coordinator | plan | Worker | temporary |
+| sdd-plan-executor | plan-executor | plan | Worker | temporary |
+| sdd-task-coordinator | task-coordinator | tasks | Worker | temporary |
+| sdd-task-executor | task-executor | tasks | Worker | temporary |
+| sdd-checklist-worker | checklist-worker | checklist | Worker | temporary |
+| sdd-analysis-worker | analysis-worker | analyze | Worker | temporary |
+| sdd-implement-coordinator | implement-coordinator | implement | Worker | temporary |
+| sdd-implement-executor | implement-executor | implement | Worker | temporary |
+| sdd-review-coordinator | review-coordinator | review | Worker | temporary |
+| sdd-review-executor | review-executor | review | Worker | temporary |
+| sdd-stage-verifier | stage-verifier | any | Evaluator | temporary |
+| sdd-stage-integrator | stage-integrator | any | Worker | temporary |
 
 ## Dynamic Structure
 

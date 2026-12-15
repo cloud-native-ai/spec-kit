@@ -1,5 +1,8 @@
 # ADR-NNNN: Title
 
+**Readers**: authors writing a new architecture decision record.
+**Reading scenario**: when you need the canonical ADR skeleton and field layout.
+
 - **Status:** Proposed | Accepted | Deprecated | Superseded by ADR-XXXX
 - **Date:** YYYY-MM-DD
 - **Deciders:** @person1, @person2

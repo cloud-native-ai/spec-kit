@@ -1,5 +1,8 @@
 # 02 · 命令与 CLI 工具体系
 
+**Readers**: contributors tracing the command and CLI tooling lineage (speckit.tools 016, CLI layering 018, retired-tool removal).
+**Reading scenario**: when you need the distilled decisions and lessons on `/speckit.tools` and CLI tooling.
+
 > 覆盖会话:`101d217a`(016 重构 /speckit.tools)、`207f8d40`(018 CLI 分层 + Codex)、`12df2298`(移除废弃 AI 工具)。时间跨度 2026-06-17 → 2026-06-22。
 
 ## A. `/speckit.tools` 从"发现"转向"定义"(016,101d217a)

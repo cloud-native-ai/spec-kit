@@ -3,6 +3,10 @@ status: active
 created: 2026-11-25
 updated: 2026-11-25
 handoff_ref: .specify/specs/106-background-silent-failure/handoff.md
+binding:
+  owner: human
+  owner_id: human
+  origin: null
 ---
 
 # Anchor: Background Dispatch Settlement

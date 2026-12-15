@@ -7,6 +7,9 @@
 **Created**: 2026-11-10
 **Last Updated**: 2026-11-11（100 plan：follow-up spec `100-seal-slice-archive` 经 `/speckit.plan` 产出 plan.md / research.md / data-model.md / 3 份契约（40 条款）/ quickstart.md / feature-ref.md；22 项 Constitution 全 Pass、6 条 decision-tension、11 条 Execution Premise 全 verified、Dependency set none、8 个工作包；plan 门禁 pre-analyze pass（errors=0）、validate-decision-tensions ok（6 records）、decomposition proceed、overlap adjudicated（099 绑定增量）；099 状态保持 `Ready for Review`；100 tasks：tasks.md 53 行 / 8 工作包 / 40 条款 `[green:]` 各认领一次，validate-tasks PASS 0/0、decomposition proceed 28/53、覆盖 claimed 40 / FR 28/28 / beyond-baseline 0；2026-11-11 checklist（follow-up spec 100）：`checklists/2026-11-11-requirements-quality.md` 36 条（pass 7 / fail 11 / 观察 18；fail 交 analyze）；2026-11-11 analyze（follow-up spec 100）：12 C/H 全部回修、0 open C/H（见 `test-evidence/analyze-merged-2026-11-11.md` 与 `analyze-dispositions.md`），状态保持 `Ready for Review`；2026-11-11 implement（follow-up spec 100，P1–P8 闭合）：动作集四→六与 manifest-aware 发现、`archive-plan`/`archive-apply` 两阶段批次、载体分类与引用台账、owner 页与 099 六条款原地修订、命令面/技能面、074 真实归档回合；P8 收尾套件/quickstart/镜像/覆盖/闭包读数见 § Latest Review 与 `100-seal-slice-archive/test-evidence/`；见 § Plan Notes 与 § Related Specifications/Requirements）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 099（Speckit Seal）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 099（Speckit Seal）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 框架的状态机在 `Ready for Review` 之后只有一条从未被任何程序执行的声明式出口（`→ Completed`），

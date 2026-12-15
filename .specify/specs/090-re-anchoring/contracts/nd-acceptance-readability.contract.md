@@ -1,7 +1,7 @@
 Contract: Acceptance Readability — Status, Records and Tier Handoff
 
 **Feature**: 090-re-anchoring · Non-Disposable slice (absorbed from 092) | **Contract file**: `contracts/nd-acceptance-readability.contract.md`
-**Guard carrier**: `tests/contract/test_non_disposable_contract.py` (one test per object named in ND-C-801, each with a
+**Guard carrier**: `tests/contract/test_non_disposable_contract.py` (one test per object named in C-801, each with a
 mutation leg that breaks the object and asserts red)
 **Owner**: the **registry status domain** (the values a feature row may take) is owned by
 `shared/workflow/feature-integration.md` § Status State Machine; the **closure verdict and its reason codes** are
@@ -23,14 +23,14 @@ machine-block, the `tasks.md` structure and the `plan.md` decision-tension recor
 them shows up as `status-unreadable`. Before this file the check read one object, so three of the corpus rows
 (A3, A4, A5) could not be judged at all.
 
-- **ND-C-801** — Three objects, then a fourth with its own clause
+- **C-801** — Three objects, then a fourth with its own clause
 
 `status-unreadable` judges **three readable objects**, each with its own finding shape:
 
 | # | Object | Read from | What makes it red |
 |---|--------|-----------|-------------------|
-| O1 | the registry row | `.specify/memory/features.md` | the row's status contradicts the closure verdict per **ND-C-802** |
-| O2 | the verification machine-block | `<spec-dir>/verification.md` | a per-criterion machine-readable block or a smoke field is absent (**ND-C-203**) |
+| O1 | the registry row | `.specify/features.md` | the row's status contradicts the closure verdict per **C-802** |
+| O2 | the verification machine-block | `<spec-dir>/verification.md` | a per-criterion machine-readable block or a smoke field is absent (**C-203**) |
 | O3 | the tasks structure **and** the decision-tension structure | `<spec-dir>/tasks.md`, `<spec-dir>/plan.md` | a user-story label sits in a phase that is not a story phase, or a decision-tension record does not carry the owner's six-field form |
 
 O3 is one object with two surfaces because both answer the same question — "does this feature's own record shape
@@ -38,13 +38,13 @@ match the shape its owner requires" — and both are read from the spec's own fi
 `status-unreadable` entry naming the file, the line and the **missing or malformed structure element**.
 
 `requirements.md` is **not** a fourth object of this class. Its `**Path**:` markers are a requirements-side
-measurement obligation, and ND-C-804 gives that one its own clause instead of folding it in here — a single clause whose
+measurement obligation, and C-804 gives that one its own clause instead of folding it in here — a single clause whose
 predicate silently spanned every spec file would be the "semantic hit dressed as deterministic" failure
 `requirements.md` § Edge Cases names.
 
 (FR-025, FR-026, FR-027, FR-030)
 
-- **ND-C-802** — The status × verdict contradiction table (closed)
+- **C-802** — The status × verdict contradiction table (closed)
 
 The engine MUST read the registry status domain from its owner (`templates/feature-details-template.md` § Canonical
 Status State Machine, which declares the carrier and names `shared/workflow/acceptance-hardening.md` § Feature Status
@@ -65,7 +65,7 @@ contradiction, and the engine MUST NOT invent a further reading (for example "st
 `Relocated` is the one excluded row and it is excluded by a **named** rule rather than by silence: a relocated row
 carries no live spec directory of its own, so there is no closure verdict to compare it against, and the engine MUST
 report `count: 0` for that status **with** the reason — never fold it into the agree column. `Relocated` is real, not
-hypothetical: **one** row in `.specify/memory/features.md` carries it today, which is why the exclusion needs a rule
+hypothetical: **one** row in `.specify/features.md` carries it today, which is why the exclusion needs a rule
 rather than a passing mention.
 
 **Reason-code assignment.** The closure engine owns exactly one status-related code,
@@ -73,7 +73,7 @@ rather than a passing mention.
 claim* (`Implemented`, `Ready for Review`). The other ✗ cells (`Draft`, `Planned`, `Blocked`, `Completed`) have no code
 in the closure set and MUST NOT be given an invented one: the engine emits them with an **empty** `reasons` list and
 carries the two readings (registry row, checker call identity) in the entry's own `evidence_refs`. Minting a second
-code for them is forbidden by ND-C-205 — a status reading that needs a new vocabulary word has found an owner-page
+code for them is forbidden by C-205 — a status reading that needs a new vocabulary word has found an owner-page
 question, not an engine string.
 
 **Three prohibitions.**
@@ -88,9 +88,9 @@ question, not an engine string.
 
 (FR-026, FR-028, SC-008)
 
-- **ND-C-803** — Every cell of the table has a corpus row or a named construction leg
+- **C-803** — Every cell of the table has a corpus row or a named construction leg
 
-The guard MUST prove ND-C-802's table cell by cell. Existing corpus rows cover `Planned × accept` (A3),
+The guard MUST prove C-802's table cell by cell. Existing corpus rows cover `Planned × accept` (A3),
 `Implemented × block` (A1) and `Ready for Review × block` (the same A1 family); the remaining cells
 (`Draft × accept`, `Blocked × accept`, `Completed × block`, and the `agree` cells) are proven on a **fixture tree** stated in the
 guard's own data, so the missing corpus coverage stays visible to the next reader rather than being read as complete.
@@ -104,13 +104,13 @@ positive, not coverage. So the guard carries two fixture families and keeps them
   truth is closed — MUST land green, and a guard that reports it is the defect.
 
 A3's corpus row is the load-bearing one: `090-re-anchoring`'s registry row reads `Planned` while
-`closure-acceptance-check.py --json` returns `accept` with 4/4 `final`-path criteria passing. Before ND-C-802 the engine
+`closure-acceptance-check.py --json` returns `accept` with 4/4 `final`-path criteria passing. Before C-802 the engine
 had no reading for that pair and A3 could only be described, never judged. The guard MUST include the reading that
 A3 lands **red**, not merely the reading that it is "status-inconsistent".
 
 (FR-026, SC-008)
 
-- **ND-C-804** — `requirements.md`'s `**Path**:` markers are a requirements-side mark, judged by their own reading
+- **C-804** — `requirements.md`'s `**Path**:` markers are a requirements-side mark, judged by their own reading
 
 A `requirements.md` success-criterion row that carries no `**Path**:` marker (corpus A6,
 `080-humanize-run-output`, the 080 requirements face) MUST be reported by the requirements-side reading the repository already owns —
@@ -123,11 +123,11 @@ Two consequences, both obligations:
   class.
 - The guard MUST NOT assert A6 against `status-unreadable`. A6's expected reading is `validate-requirements.py`
   red on `path-marker`; asserting it against the status class would make the status class a catch-all and destroy
-  the discrimination ND-C-801 was written to create.
+  the discrimination C-801 was written to create.
 
 (FR-025, FR-030)
 
-- **ND-C-805** — The 档 II handoff marker: form, guard carrier, and the count it is counted under
+- **C-805** — The 档 II handoff marker: form, guard carrier, and the count it is counted under
 
 The 档 II handoff is a **deliverable, not a deferral** (FR-056). It is a marker line, placed in the receiving body at
 the defect's location:
@@ -141,7 +141,7 @@ Obligations, each decidable:
 - **Form.** Exactly one such line per receiving body; the corpus id MUST be one of the 档 II ids, and the receiving
   feature MUST be the one `plan.md` § Shift List names. Zero markers, two markers on one body, an id outside the 档 II
   set, or a receiving feature that disagrees with the Shift List are findings.
-- **Guard carrier.** The form's single owner is `plan.md` § Shift List (ND-C-805 names the obligations; the marker's
+- **Guard carrier.** The form's single owner is `plan.md` § Shift List (C-805 names the obligations; the marker's
   literal shape is stated there). The guard asserts the form by reading that owner's statement, never by carrying a
   second literal copy of it.
 - **Counting.** The marker count equals the **distinct receiving-body count**, which equals the Shift List's row
@@ -166,15 +166,15 @@ Obligations, each decidable:
 
 (FR-056, FR-057, FR-063, SC-020)
 
-- **ND-C-806** — FRs whose obligations are process-grade say so
+- **C-806** — FRs whose obligations are process-grade say so
 
 The three FRs whose obligations are carried by the **process** rather than by a machine-readable object — FR-046 (the
 semantic face on the 085 team), and FR-050 / FR-051 (the concurrency ceiling and the team-creation timing) — are
 declared **process-grade** here: no engine class judges them, and their reading is the plan's own record (execution
 premise EP-005) plus SC-020's measurement source.
 
-FR-057 is **not** in this set: the per-entry tier assignment is checkable against a structure, the marker form ND-C-805
-fixes, so its carrier is ND-C-805 and not a process declaration. The distinction is the point of this clause — a
+FR-057 is **not** in this set: the per-entry tier assignment is checkable against a structure, the marker form C-805
+fixes, so its carrier is C-805 and not a process declaration. The distinction is the point of this clause — a
 process-grade declaration is for an obligation with no readable object, and using it for one that has a readable
 object would hide a machine check behind a prose note.
 
@@ -184,10 +184,10 @@ a silent absence.
 
 (FR-046, FR-050, FR-051)
 
-- **ND-C-807** — The owner-page landing obligations are cited where they land
+- **C-807** — The owner-page landing obligations are cited where they land
 
 FR-063 (the seven-face landing), FR-064 (its four connected obligations) and FR-065 (a future constitution revision)
-are landed by **ND-C-101** (the owner page is the one rule owner and declares what it owns) and by this clause: the seven
+are landed by **C-101** (the owner page is the one rule owner and declares what it owns) and by this clause: the seven
 faces and the four connected obligations are `plan.md` § Landing Checklist's subject, and FR-065 is `T-002`'s deferred
 question. The clause states the pointer so the three FRs have a citation group naming them; it does **not** restate
 the seven faces.

@@ -1,5 +1,8 @@
 # /speckit.analyze
 
+**Readers**: developers and agents invoking `/speckit.analyze` — 跨产物只读一致性分析，检查需求/规划/任务间的漂移与缺口；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.analyze` 的用途（跨产物只读一致性分析，检查需求/规划/任务间的漂移与缺口）、语法、执行流程、产物与退出行为时。
+
 Perform a non-destructive cross-artifact consistency and quality analysis across requirements, plan, tasks, and feature metadata.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/analyze.md` 的 `classification` 标记。

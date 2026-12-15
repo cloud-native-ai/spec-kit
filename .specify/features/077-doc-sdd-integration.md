@@ -7,6 +7,9 @@
 **Created**: 2026-10-30
 **Last Updated**: 2026-10-30（review 修复轮：P1-a 落一条合成表达类试点线、P1-b 修 `quickstart.md` S2、代码段三条 `important` 逐条答复并落地（exit-2 标签与类别值、plan 模板 STR 指针），P2 全部登记；状态保持 `Ready for Review`。此前 review：`/speckit.review` 两段跑完，状态由 `Implemented` 推进为 `Ready for Review`——三条门条件全满足：零 `[~]` / `review.md` 与 `code-review.md` 已产出 / `code-review.md` 无 `blocking`。过程段 0 P0 · 2 P1 · 4 P2，代码段 blocking 0 · important 3 · suggestion 4 · nitpick 2 · question 1 · praise 2。此前 implement：`tasks.md` 28/28 闭合；P4 收尾段 T023–T028 落两态等价、069 不变量、两份 owner 的追加取证、quickstart S1–S7 实跑、四条收尾门禁与 plan 模板骨架。状态由 `/speckit.implement` 从 `Planned` 推进为 `Implemented`，依据 Constitution VII 的 Pre-Status-Flip Gate：`tasks.md` 零 `[ ]` + `verification.md` 对 8 条 SC 各一行状态。）
 
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 077（项目文档的 SDD 接入（特性级类别与文档型阶段门禁））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 077（项目文档的 SDD 接入（特性级类别与文档型阶段门禁））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
 ## Overview
 
 框架已有「执行 / 表达」分类轴（Feature 069，`Implemented`）：判据、唯一所有者、79 行逐流程台账、六面文档型门禁与八阶段算子表都在位，`/speckit.docs`、`/speckit.humanize` 两个入口也已接线。但这条轴**只到流程单元为止**：

@@ -1,5 +1,8 @@
 # Hermes Agent
 
+**Readers**: users of the Hermes Agent non-CLI tier (`.hermes/` commands, `hermes` key) integrating with Spec Kit.
+**Reading scenario**: when reading the Nous Research Hermes Agent summary, `.hermes/commands` conventions and upstream links.
+
 - **Agent key:** `hermes`
 - **Tier:** 2
 - **Agent folder:** `.hermes/` (commands in `.hermes/commands`, `.md` files)

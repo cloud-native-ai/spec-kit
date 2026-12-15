@@ -1,10 +1,13 @@
 # Agents — 单 Agent 框架（文档中心）
 
+**Readers**: developers and agents looking for the single-agent framework documentation center.
+**Reading scenario**: when you need the map of agent concept, skills and lifecycle pages.
+
 本目录记录 Spec Kit 的**单 Agent 框架**。所有陈述均以仓库中实际的代码、技能、模板与持久化
 Agent 为准——这里描述的是当前**已实现**的机制，而非提案。
 
 > `/speckit.agents` 负责**单 Agent**（创作 / 优化一个 Agent）；组织或运行多个 Agent
-> （编排、组合）一律归 `/speckit.team` 与团队技能，见 [`docs/teams/`](../teams/overview.md)。
+> （编排、组合）一律归 `/speckit.team` 与团队技能，见 [`docs/reference/teams/`](../teams/overview.md)。
 
 ## 框架是什么
 
@@ -44,7 +47,7 @@ Agent 为准——这里描述的是当前**已实现**的机制，而非提案�
 | [quality-loop.md](./quality-loop.md) | Executor-Evaluator-Optimizer（EEI）质量闭环与角色域监督者（单 Agent）。 |
 
 > **多 Agent 编排在别处**：组织 / 运行多个 Agent（parallel · serial · iteration · continuous）
-> 归团队域，见 [`docs/teams/`](../teams/overview.md)——[orchestration.md](../teams/orchestration.md)
+> 归团队域，见 [`docs/reference/teams/`](../teams/overview.md)——[orchestration.md](../teams/orchestration.md)
 > （四模式操作指南）与 [continuous-operations.md](../teams/continuous-operations.md)（长期运营纪律）。
 
 ## 核心术语（速查）
@@ -61,5 +64,4 @@ Agent 为准——这里描述的是当前**已实现**的机制，而非提案�
 ## 规范来源
 
 本文档以仓库中的活制品为准：模板 `skills/internal/create-agent/templates/`、持久化 Agent
-`.specify/agents/`，以及守卫测试 `tests/contract/test_agent_skill_enablement.py` 与
-`tests/unit/test_agent_deprecated_terms.py`。概念细节见 [design.md](./design.md)。
+`.specify/agents/`，以及守卫测试 `tests/contract/test_agent_skill_enablement.py`。概念细节见 [design.md](./design.md)。

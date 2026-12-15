@@ -1,5 +1,8 @@
 # /speckit.review
 
+**Readers**: developers and agents invoking `/speckit.review` — 四段评审（过程/产物/实现/代码）+ 验收现实检查，出具评审记录；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.review` 的用途（四段评审（过程/产物/实现/代码）+ 验收现实检查，出具评审记录）、语法、执行流程、产物与退出行为时。
+
 Critically review the current feature in four independent segments — the SDD process that produced it, the artifacts it lands, the implementation delta it commits and the code defects that delta contains — and close with one deterministic check of the feature's own claimed status. Two self-contained artifacts come out of it: a review report for spec-kit maintainers and, when this feature slice delivers code, a separate code review record.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/review.md` 的 `classification` 标记。

@@ -547,3 +547,54 @@ def test_manage_features_names_blocked_and_points_at_the_machine_for_its_excepti
         "`templates/feature-details-template.md` § Canonical Status State Machine and are reached "
         "by pointer (FR-022)"
     )
+
+
+# --------------------------------------------------------------------------- #
+# D2-F005 / D3-F004 — domain completeness and registry-only status authority
+# --------------------------------------------------------------------------- #
+
+def test_relocated_is_in_the_canonical_state_machine_and_integration_protocol():
+    detail_text = DETAILS.read_text(encoding="utf-8")
+    token = next((l for l in detail_text.splitlines()
+                  if l.startswith("|") and "[FEATURE_STATUS]" in l), None)
+    assert token and "Relocated" in token, (
+        "the [FEATURE_STATUS] glossary row must admit the terminal `Relocated` status: %r" % token
+    )
+    transitions = {(frm, to) for frm, to, _ in _transitions()}
+    assert ("Sealed", "Relocated") in transitions, (
+        "the canonical state machine must state `Sealed → Relocated`: %r" % sorted(transitions)
+    )
+    assert ("Completed", "Relocated") in transitions, (
+        "the canonical state machine must state the legacy `Completed → Relocated` path: %r"
+        % sorted(transitions)
+    )
+    integration = (ROOT / "shared" / "workflow" / "feature-integration.md").read_text(
+        encoding="utf-8")
+    protocol = integration.split("## Status State Machine", 1)[1].split("\n## ", 1)[0]
+    assert "Relocated" in protocol, (
+        "shared/workflow/feature-integration.md § Status State Machine must enumerate `Relocated`")
+    non_disposable = (ROOT / "shared" / "definitions" / "non-disposable-definitions.md").read_text(
+        encoding="utf-8")
+    assert "Relocated" in non_disposable, (
+        "non-disposable-definitions.md is the consistency anchor naming the registry status domain")
+
+
+def test_requirements_status_is_not_a_lifecycle_state_and_registry_is_sole_authority():
+    integration = (ROOT / "shared" / "workflow" / "feature-integration.md").read_text(
+        encoding="utf-8")
+    section = integration.split("## Status State Machine", 1)[1].split("\n## ", 1)[0]
+    flat = " ".join(section.split())
+    assert ".specify/features.md" in flat
+    assert "sole lifecycle status authority" in flat, (
+        "feature-integration.md § Status State Machine must declare the registry the sole "
+        "lifecycle status authority")
+    assert "requirements.md" in flat and "**Status**" in flat, (
+        "the state-machine owner must name the requirements.md `**Status**` header it excludes")
+    assert re.search(r"not\*\* a lifecycle state|not a lifecycle state", flat), (
+        "the state-machine owner must state that requirements.md `Status` is not a lifecycle state")
+    template = (ROOT / "templates" / "requirements-template.md").read_text(encoding="utf-8")
+    assert "**Status**: Draft" in template
+    assert "authoring annotation" in template, (
+        "the requirements template must document `**Status**` as an authoring annotation")
+    assert ".specify/features.md" in template and "feature-integration.md" in template, (
+        "the requirements template must point at the sole lifecycle authority")

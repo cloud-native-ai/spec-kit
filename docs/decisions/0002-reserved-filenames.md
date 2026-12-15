@@ -1,5 +1,8 @@
 # ADR-0002: Reserved Filenames — strict blocking outside registered locations
 
+**Readers**: document authors and docs owners applying reserved filename rules.
+**Reading scenario**: when you need the decision on strict blocking of reserved filenames outside root.
+
 - **Status:** Accepted
 - **Date:** 2026-07-28
 - **Deciders:** Spec Kit maintainers (spec 033, Feature 037; user directive 2026-07-28)

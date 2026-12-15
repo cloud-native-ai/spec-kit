@@ -1,5 +1,8 @@
 # Memory System (memory-as-files)
 
+**Readers**: contributors working with the memory-as-files layer over the session and knowledge stores.
+**Reading scenario**: when you need the memory record/recall mechanics, `memory-utils.py` actions or the store boundary.
+
 Spec Kit keeps a dynamic, file-based memory layer alongside the static memory assets
 (`constitution.md`, `features.md`, `features/<ID>.md`, `tools.md`). It records the
 non-derivable takeaways of conversations that happen **through** Spec Kit commands and

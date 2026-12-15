@@ -1,5 +1,8 @@
 # /speckit.feature
 
+**Readers**: developers and agents invoking `/speckit.feature` — 维护项目特性注册表（索引与特性详情文件）；以及核对命令行为的贡献者。
+**Reading scenario**: 当需要了解 `/speckit.feature` 的用途（维护项目特性注册表（索引与特性详情文件））、语法、执行流程、产物与退出行为时。
+
 Maintain and refresh the project feature registry — the long-lived backbone that tracks features from inception through completion.
 
 **接口面向 (Facing)**: `external`（human-facing）— 投影自源模板 `templates/commands/feature.md` 的 `classification` 标记。
@@ -45,7 +48,7 @@ The command operates in three modes based on input:
 
 5. **Instantiate or update feature detail files** — From `feature-details-template.md`:
    - Replaces all placeholders
-   - Sets status (Draft / Planned / Implemented / Ready for Review / Completed)
+   - Sets status per the canonical Feature status state machine (owner: `templates/feature-details-template.md` § Canonical Status State Machine)
    - Sets creation and last-updated dates
 
 6. **Update feature index** — Ensures `.specify/features.md` table has all features with correct columns. Auto-derives `FEATURE_COUNT` from the table row count.
@@ -64,13 +67,11 @@ The command operates in three modes based on input:
 
 ## Feature Statuses
 
-| Status | Meaning |
-|--------|---------|
-| Draft | Identified but not yet planned |
-| Planned | Requirements and plan created |
-| Implemented | Code written and tasks completed |
-| Ready for Review | Awaiting quality review |
-| Completed | Fully delivered and verified |
+The closed Feature status value domain, the transition table and each status's meaning are owned by
+`templates/feature-details-template.md` § Canonical Status State Machine (schema owner:
+`shared/workflow/acceptance-hardening.md` § Feature Status); this page does not restate them. The
+requirements specification's `**Status**` header is an authoring annotation, not a lifecycle state; the
+`.specify/features.md` registry is the sole lifecycle status authority.
 
 ## DFX Catalog Categories
 

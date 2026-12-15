@@ -51,6 +51,10 @@ STATE_TRANSITIONS = [
     ("Implemented", "Ready for Review"),
     ("Ready for Review", "Sealed"),
     ("Ready for Review", "Completed"),
+    # Stale-pin update (2026-12-15, Five-Layer Alignment W1 D2-F005): the canonical
+    # state machine gains the terminal `Relocated` archive/moved-pointer rows.
+    ("Sealed", "Relocated"),
+    ("Completed", "Relocated"),
     ("Sealed", "Ready for Review"),
 ]
 
