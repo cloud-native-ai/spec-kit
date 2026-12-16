@@ -5,7 +5,7 @@
 **Description**: 修正 doc-consistency evidence 面三处确定性判定缺陷（注解行判定须剥离行内代码，不再把行内代码中的 `证据：` 当作注记行；untracked 文件获得确定性 git 派生基线而非 `not-evaluated` 降级；pointer-only commit 不重置 as-of 基线）；为 docs-utils validate 引入可复用豁免清单/基线机制，使已知上游快照违规不被每次重复报告为新增；接线 `shared/workflow/expression-gates.md` 并定义 gate-then-commit 顺序与读数；保持 CLI/JSON 接口契约与源+镜像双身份一致。
 **Status**: Planned
 **Created**: 2026-12-16
-**Last Updated**: 2026-12-16（requirements 落盘：FR-001…FR-020 / SC-001…SC-010 / A-01…A-16 / RS-001…RS-008 / EP-001…EP-006；门读数与 E3 not-run-docs-only；clarify 回写：Q1–Q7 裁决写入 § Clarifications，FR-004…FR-014 / Edge Cases / Assumptions 更新，复扫维持绑定 129，门读数与 E3 not-run-docs-only）；2026-12-16（plan 落盘：plan/research/data-model/contracts（4 份 28 条款）/quickstart/feature-ref；状态 Draft → Planned；Fact Impact Sweep affected 0；pre-analyze --stage plan pass；validate-decision-tensions ok；decomposition-check proceed；E3 not-run-docs-only）
+**Last Updated**: 2026-12-16（requirements 落盘：FR-001…FR-020 / SC-001…SC-010 / A-01…A-16 / RS-001…RS-008 / EP-001…EP-006；门读数与 E3 not-run-docs-only；clarify 回写：Q1–Q7 裁决写入 § Clarifications，FR-004…FR-014 / Edge Cases / Assumptions 更新，复扫维持绑定 129，门读数与 E3 not-run-docs-only）；2026-12-16（plan 落盘：plan/research/data-model/contracts（4 份 28 条款）/quickstart/feature-ref；状态 Draft → Planned；Fact Impact Sweep affected 0；pre-analyze --stage plan pass；validate-decision-tensions ok；decomposition-check proceed；E3 not-run-docs-only）；2026-12-16（tasks 落盘：tasks.md 35 任务行 / 8 相位；Tests Mode ON（宪法 IV）；C-01…C-28 各恰认领一次 28/28；FR 20/20；validate-tasks PASS 0 error / 0 warning；decomposition --mode tasks proceed（fr=20 / task=35）；pre-analyze --stage tasks pass（0 error / 33 预期 missing-path advisory）；account-clause-coverage status ok（claimed 28、FR 20/20、uncovered beyond baseline 0）；coverage-baseline.txt 冻结 787 行；E3 not-run-docs-only（stage_base=965fad538））
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 129（Docs Evidence Gate（文档证据门禁））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 129（Docs Evidence Gate（文档证据门禁））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -49,6 +49,14 @@ Plan 阶段（2026-12-16，设计产物落盘）：
 - **关键裁决**：等长掩码散文视图（偏移保持，字段在原始行解析）；untracked 基线 = `HEAD` 提交日期（无 HEAD/非 git 保持 `not-evaluated`）；pointer-only = 逐提交首父旧/新全文 token 归一（封闭框架词/标点 + 保守条款）；validate 基线 `docs/.speckit/validate-baseline.json` + `--baseline` 只读分类 + `--action update-baseline` 幂等生命周期；`expression-gates.md` 四条规则句唯一定义点 + `G-plan-structure`/`G-implement-structure` 基线调用接线；框架源先行、镜像由 `sync-mirrors.py --write` 生成。
 - **三条决策张力**：T-001 pointer-only 逐提交 blob 对 vs 路径级启发式；T-002 精确身份多重集 vs 归一化匹配；T-003 等长掩码 vs 删除 span 后解析。
 
+Tasks 阶段（2026-12-16，任务清单落盘）：
+
+- **任务行与相位**：`.specify/specs/129-docs-evidence-gate/tasks.md` 落盘——35 任务行 / 8 相位（Setup / Foundational / US1–US6 / Polish）；`[P]` 并行标记与具体 `[blockedBy: ...]` 前置齐备；守卫模块 `tests/contract/test_docs_evidence_gate.py`（C-25 八类用例）在 Foundational 先红后绿（T004–T005），并阻塞全部内容编辑。
+- **Tests Mode**：ON — 宪法 Principle IV「Test-First & Contract-Driven Implementation」；本特性交付可执行行为与结构规则，不属 Principle VII 的 template-only 豁免；守卫经唯一入口 `scripts/bash/run-tests.sh` 运行；红先义务与 GATE-5 完整发射。
+- **条款绿点与映射**：C-01…C-28 各恰认领一次（28/28），同契约内按条款序递增；Plan-Derived Coverage 表映射 Expected Artifact Set 22 成员（Fact Impact Sweep affected 0 → 无 re-pin 行）；FR 20/20 在任务行行级引用（pre-analyze duty ②）。
+- **产出**：`tasks.md`、`coverage-baseline.txt`（787 行 = 2 header + 785 names；base-sha 965fad5386c1）、`test-evidence/tasks-gates.txt`、`test-evidence/coverage-accounting.txt`、`test-evidence/tasks.jsonl`（E3 `not-run-docs-only`，stage_base=965fad538）。
+- **门读数**：`validate-tasks.py` PASS（0 error / 0 warning）；`decomposition-check --mode tasks` proceed（fr=20 / task=35，ceilings 120 / 160）；`pre-analyze-check --stage tasks` decision=pass（0 error / 33 预期 missing-path advisory）；`account-clause-coverage.py` status ok（claimed 28、FR 20/20、uncovered beyond baseline 0；既有 corpus-wide clause-unparsable warning 103 named）。
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/129-docs-evidence-gate/requirements.md` — 20 FR / 10 SC / 16 assumptions / 8 RS rows / 6 EPs; Flow Class `execution`; the delegation originals preserved verbatim in `**Input**`.
@@ -59,6 +67,7 @@ Plan 阶段（2026-12-16，设计产物落盘）：
 6. expression-gates wiring and gate-then-commit (FR-012, FR-013): operator rows wired to the baseline invocation; owner grammar carries the new rules; write → gate (working-tree content) → commit order and readings defined and runnable end-to-end.
 7. Ownership, boundaries, interfaces and two-hats delivery (FR-014…FR-020): single definition points, value domains preserved, source + mirror parity via `sync-mirrors.py`, CLI/JSON backward compatibility, deterministic guards via `run-tests.sh`.
 8. Clarify (2026-12-16): seven adjudication rows appended to `requirements.md` `## Clarifications` and integrated into FR-004…FR-014, Edge Cases and Assumptions — untracked HEAD-date baseline, token-normalized pointer-only criterion, validate baseline file/flags/identity/lifecycle/output, gate-then-commit reading equality, OSOT split, feature-binding re-scan keeping 129, existing test-pin boundary.
+9. Tasks artifact landed (2026-12-16): `.specify/specs/129-docs-evidence-gate/tasks.md` — 35 task rows across 8 phases (Setup, Foundational, US1–US6, Polish); Tests Mode ON (Constitution IV); 28 contract clauses claimed once each; FR 20/20 quoted at task-row level; Plan-Derived Coverage maps all 22 Expected Artifact Set members; coverage baseline frozen (787 lines, base-sha 965fad5386c1).
 
 ## Planned Delivery
 
@@ -77,6 +86,9 @@ Plan 阶段（2026-12-16，设计产物落盘）：
 - Plan: .specify/specs/129-docs-evidence-gate/plan.md
 - Design bundle: .specify/specs/129-docs-evidence-gate/research.md / data-model.md / quickstart.md / feature-ref.md / contracts/
 - Plan Evidence: .specify/specs/129-docs-evidence-gate/test-evidence/（research-measurements.txt / plan-gates.txt / plan-audit.md / plan.jsonl）
+- Tasks: .specify/specs/129-docs-evidence-gate/tasks.md
+- Coverage Baseline: .specify/specs/129-docs-evidence-gate/coverage-baseline.txt
+- Tasks Evidence: .specify/specs/129-docs-evidence-gate/test-evidence/（tasks-gates.txt / coverage-accounting.txt / tasks.jsonl）
 - Quality Checklist: .specify/specs/129-docs-evidence-gate/checklists/requirements.md
 - Evidence: .specify/specs/129-docs-evidence-gate/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
 
@@ -87,3 +99,4 @@ Plan 阶段（2026-12-16，设计产物落盘）：
 | 2026-12-16 | requirements | Draft | 20 FR / 10 SC / 16 assumptions / 8 RS rows / 6 EPs；`validate-requirements.py` `status ok` 0 error / 0 warning（342 行 / 30 definition rows / 0 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；E3 `not-run-docs-only`（stage_base=c1a77f060）；Feature 129 行 + 本详情文件已注册；绑定待 clarify 复扫（A-08） |
 | 2026-12-16 | clarify | Draft | Mode A 无人值守自裁：Q1–Q7 裁决回写 FR-004…FR-014 / Edge Cases / Assumptions（A-02…A-06、A-08、A-11、A-15）与 Related Feature（复扫维持绑定 129）；`## Clarifications` 追加 7 行（append-only 0 → 7）；`validate-requirements.py` status ok 0 error / 0 warning（352 行 / 30 definition rows）；`pre-analyze-check --stage requirements` decision=pass（0 error / 5 预期 missing-path advisory）；`overlap-check` decision=clear；E3 not-run-docs-only（stage_base=8c1b096a9）；状态保持 Draft |
 | 2026-12-16 | plan | Planned | 设计产物落盘（plan/research/data-model/contracts 4 份 28 条款/quickstart/feature-ref）；Fact Impact Sweep affected 0；`pre-analyze-check --stage plan` decision=pass（0 error / 24 预期 missing-path advisory）；`validate-decision-tensions` status ok 0 error / 0 warning（3 records）；`decomposition-check --mode plan` proceed（fr=20）；E3 not-run-docs-only（stage_base=68bea8a33）；同作者审计两席（待回填读数） |
+| 2026-12-16 | tasks | Planned | `tasks.md` 落盘（35 任务行 / 8 相位；Tests Mode ON（宪法 IV）；C-01…C-28 各恰认领一次 28/28；FR 20/20；Plan-Derived Coverage 22/22）；`validate-tasks.py` PASS 0 error / 0 warning；`decomposition-check --mode tasks` proceed（fr=20 / task=35）；`pre-analyze-check --stage tasks` decision=pass（0 error / 33 预期 missing-path advisory）；`account-clause-coverage.py` status ok（claimed 28、FR 20/20、uncovered beyond baseline 0）；`coverage-baseline.txt` 冻结（787 行，base-sha 965fad5386c1）；E3 not-run-docs-only（stage_base=965fad538）；状态保持 Planned |
