@@ -208,7 +208,7 @@ checklist 工作流在生成清单后调用确定性校验器并处置其判决�
 #### 委托承载与范围（US1）
 
 - **FR-001**: 本规格的 `**Input**` MUST 逐字承载派发简报 §1.1 授权行与 §1.2 四条 backlog 原文块（行 377 / 381 / 389 / 372，含原语言与原标点，不增删改、不翻译、不概括）；任何对委托的转述 MUST 遵守 Commission Fidelity（宪法 XXV，owner `shared/definitions/commission-fidelity-definitions.md`）。**可复算判据**：五段引文与简报 §1 逐字符相等，比对读数记入 `test-evidence/verbatim-check.txt`（SC-008）。
-- **FR-002**: 本特性的变更范围 MUST 限定在：新校验器/lint 引擎（`scripts/python/`）、checklist 模板与方法指引、`create-checklist` 与 `sanitize-materials` 技能、checklist 阶段/工作流接线及必要的 driver 引用、定向测试与守卫、特性产物与注册表、以及上述源对应的镜像/命令副本/编译面。MUST NOT 改变既有 `validate-requirements.py` / `validate-tasks.py` / `pre-analyze-check.py` 的既有校验语义或标签集；MUST NOT 新增守护进程、linter 服务、登记系统或第二套规则副本；MUST NOT 改写既有 spec 目录与历史 checklist（宪法 IX/XIV）。
+- **FR-002**: 本特性的变更范围 MUST 限定在：新校验器/lint 引擎（`scripts/python/`）、checklist 模板与方法指引、`create-checklist` 与 `sanitize-materials` 技能、checklist 阶段/工作流接线及必要的 driver 引用、Wrap-up 生成源 `scripts/python/run-determination.py`（仅 `ARG_MANIFEST["determine"]["source"]` 增列 `--feature`，FR-020）、`src/specify_cli/__init__.py` 与 `docs/reference/commands/migrate.md`（仅 `unknown-residue` 报文/文档文本对齐，FR-021）、定向测试与守卫、特性产物与注册表、以及上述源对应的镜像/命令副本/编译面。MUST NOT 改变既有 `validate-requirements.py` / `validate-tasks.py` / `pre-analyze-check.py` / `doc-consistency-check.py` 的既有校验语义、标签集或门禁阈值；MUST NOT 新增守护进程、linter 服务、登记系统或第二套规则副本；MUST NOT 改写既有 spec 目录与历史 checklist；MUST NOT 重写 `specify migrate` 引擎语义（宪法 IX/XIV）。
 
 #### 确定性 checklist 校验器（US2）
 
