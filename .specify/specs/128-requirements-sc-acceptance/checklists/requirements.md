@@ -39,3 +39,10 @@
 - 委托原文逐字校验见 `../test-evidence/verbatim-check.txt`；现状读数见 `../test-evidence/measurements-2026-12-16.txt`。
 - 已知摩擦：派发简报要求固定身份 128、不得运行 `create-new-requirements.sh` 另推编号；spec 目录按固定身份手工 scaffold（未运行创建脚本）。
 - clarify 已运行（2026-12-16，Mode A 无人值守自裁，无提问）：5 项裁决（三节校验落点与作用域含标签 `assumptions-required` / technology-agnostic 例外 owner·类开关·消费面 / SC 覆盖计划门节名 `## Success Criteria Acceptance Coverage`·链接来源·门禁接入·检查名 `sc-acceptance-coverage`·判决形态 / 相邻四点·单一定义点·零新机制·写作合规复核 / 绑定复扫保留 128）回写 FR-003 / FR-004 / FR-005 / FR-011 / FR-012 / FR-014 与 A-02 / A-03 / A-04 / A-07 / A-10，并追加 `## Clarifications` 会话（Q 6 → 11，append-only）；FR / SC 计数不变（22 / 10），其余派生计数（3 STR / 14 Assumptions / 6 stories / 20 scenarios）不变；裁决后门读数见 `../test-evidence/clarify-gates.txt`（validator `status ok`，366 行 / 32 definition rows / 3 shared strings，doc-order pass；pre-analyze `--stage requirements` `decision=pass` 0 error；overlap `clear`）。
+- Implement 后门读数（2026-12-16，pkg7 T040 刷新；证据见 `../test-evidence/quickstart-run.md`、`../test-evidence/us5-corpus-safety.txt`、`../test-evidence/mirror-parity-final.txt`、`../test-evidence/zero-new-mechanism.txt`）：
+  - `validate-requirements` status：`status: ok`，七个标签（含 `assumptions-required`）全 pass，366 行 / 32 definition rows / 3 shared strings，`0 error(s), 0 warning(s)`，rc 0。
+  - 门禁 fixture 矩阵（9 对，`pre-analyze-check.py --stage plan`）：`covered-source-a` / `covered-source-b` pass；`no-sc` pass（0 未覆盖）；`missing-sc` 点名 SC-002；`unknown-sc` 点名 SC-999；`empty-scenario` / `empty-evidence` 点名 SC-002；`duplicate-invalid` 点名 SC-001；`prose-only` 点名 SC-001。
+  - 镜像零漂移：`sync-mirrors.py --check` rc 0，六对目录 byte-identical；10 对触碰 source/mirror `cmp` rc 0。
+  - 存量语料：声明类 spec 49/49 的 `assumptions-required` 检查 pass（fail 0），未声明 legacy 豁免。
+  - 扫描基线：`scan-confirmation-gates.py --summary` 30 blocking gates / 0 violations，与 feature base 基线一致（零新增）。
+  - 契约守卫：4 个新契约模块 `59 passed`（经唯一入口 `bash scripts/bash/run-tests.sh ... -q`，rc 0）。
