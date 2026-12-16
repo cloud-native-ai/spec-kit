@@ -42,3 +42,43 @@ status: ok
 
 ## Verdict boundary
 claim-time reading only — not a gate verdict; the pre-existing clause-unparsable warning (103 named files, 1 positive-form parse doubt) is corpus-wide and identical to the plan-stage reading, not produced by this feature.
+
+## Implement pre-flight re-capture (2026-12-16, T002)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/129-docs-evidence-gate --freeze > .specify/specs/129-docs-evidence-gate/coverage-baseline.txt
+rc=0
+baseline lines: 787 (2 header + 785 sorted names)
+sha256: 75fc9b6952c44935c008fdf07ab85f601f58e6759e4c853b446923252091e3b8
+delta vs tasks-stage capture: header base-sha only (965fad5386c1 -> ad7785b3d741); 785 names identical
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/129-docs-evidence-gate
+rc=0
+spec-dir: .specify/specs/129-docs-evidence-gate
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 421 files: parsed 318 + named-unparseable 103 == 421  [relational sentinel OK]
+  per form (counts owned by notes/clause-form-census.md, re-derive, never restate): md-bold-closed 219 files/2505 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 102 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+  .yaml: parsed 7 / total 7 / named 0
+named-unparseable: 103 (use --list-named to expand)
+clause universe: 3291 distinct names over 318 parsed files (3310 ids extracted)
+  collapsed: 19 extracted ids share a name with another in the same file, so the distinct-name denominator is smaller than the id count — the owner's yaml-openapi form names a clause by its HTTP method key, which one file may declare under several paths. Reported, never absorbed; qualifying those ids is research.md A-8, not this run's call.
+
+== clause coverage (universe: contract files per the owner's forms; claimed: tasks.md [green:] declarations) ==
+claimed clauses (this feature): 28
+baseline: .specify/specs/129-docs-evidence-gate/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 20
+FR claimed: 20
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 28, scanned files 421, clause universe 3291, FR universe 20
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 20 of 20 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+  [clause-uncovered detail] 785 UNCOVERED lines printed, 0 beyond the frozen baseline
