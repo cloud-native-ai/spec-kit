@@ -1,0 +1,14 @@
+# Closure slot new-failure attribution — 128-requirements-sc-acceptance (2026-12-16T11:37:53Z)
+
+- command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/128-requirements-sc-acceptance/final-failed.txt
+- result: rc=1; parallel 281 failed / 11137 passed / 4 skipped; serial 2 failed / 16 passed; failed-name list 283 entries (sha256 6a64e9a98e02e24df28f32dac75ef45353e571aa43b92e00fc0a47f62986dd83)
+- baseline: baseline-failed.txt 285 entries (sha256 d7399d052c75b5a7a1a61f629f3978eb67b166025f0898b2068690cdf10cfbfc)
+- comm -13 baseline final new failures: 1
+  - tests/contract/test_tools_inventory_ownership.py::test_no_surface_claims_it_anywhere_in_the_repo
+- comm -23 baseline final fixed: 3 (test_carrier_and_settlement x2; test_context_management_readonly x1)
+- root cause (pre-existing parallel-test race, not caused by feature 128):
+  tests/contract/test_sync_mirrors_only.py::test_only_write_syncs_nothing_outside_prefix transiently creates
+  templates/sync-only-probe.md and deletes it in finally; the sweep test reads every templates/**/*.md concurrently
+  and hit FileNotFoundError on that probe path (closure-suite.txt:4588-4613).
+- decisive re-run: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_tools_inventory_ownership.py tests/contract/test_sync_mirrors_only.py -q -> 12 passed, rc=0 (closure-race-probe.txt)
+- verdict: pass-with-attribution (1 new name attributed to pre-existing test-parallelism race; zero feature-attributable new failures)
