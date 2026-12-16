@@ -439,17 +439,60 @@ def last_commit_date(path):
     return value, None
 
 
-def parse_annotation(raw):
-    """Return ``(grade, as_of_token, source_value)`` per the owner's grammar."""
-    marker = None
+def prose_view(raw):
+    """Mask closed inline-code spans with equal-length spaces, preserving offsets.
+
+    An opening run of N >= 1 backticks closes at the first later run of exactly
+    N backticks; an unmatched run stays literal.
+    """
+    chars = list(raw)
+    index = 0
+    length = len(raw)
+    while index < length:
+        if raw[index] != "`":
+            index += 1
+            continue
+        start = index
+        while index < length and raw[index] == "`":
+            index += 1
+        run = index - start
+        cursor = index
+        closing = None
+        while cursor < length:
+            if raw[cursor] != "`":
+                cursor += 1
+                continue
+            end = cursor
+            while end < length and raw[end] == "`":
+                end += 1
+            if end - cursor == run:
+                closing = end
+                break
+            cursor = end
+        if closing is None:
+            continue
+        for position in range(start, closing):
+            chars[position] = " "
+        index = closing
+    return "".join(chars)
+
+
+def parse_annotation(raw, prose=None):
+    """Return ``(grade, as_of_token, source_value)`` per the owner's grammar.
+
+    The marker is located on the prose view; field parsing keeps the original
+    line from that marker offset onwards so inline code in values stays intact.
+    """
+    if prose is None:
+        prose = prose_view(raw)
+    matches = []
     for candidate in GRADE_MARKERS:
-        index = raw.find(candidate)
+        index = prose.find(candidate)
         if index >= 0:
-            marker = (index, candidate)
-            break
-    if marker is None:
+            matches.append((index, candidate))
+    if not matches:
         return None
-    index, candidate = marker
+    index, candidate = min(matches)
     rest = raw[index + len(candidate):]
     grade = re.split(r"[，,（(]", rest, 1)[0].strip()
     as_of_match = AS_OF_RE.search(rest)
@@ -477,7 +520,10 @@ def check_evidence(paths, root):
         for number, raw, in_fence in iter_lines(path):
             if in_fence:
                 continue
-            parsed = parse_annotation(raw) if any(m in raw for m in GRADE_MARKERS) else None
+            prose = prose_view(raw)
+            if not any(marker in prose for marker in GRADE_MARKERS):
+                continue
+            parsed = parse_annotation(raw, prose)
             if parsed is None:
                 continue
             grade, as_of, source = parsed
