@@ -1,0 +1,18 @@
+# Verbatim check — 2026-12-16 (implement stage, T003, line 129-docs-evidence-gate)
+# Method: extract brief §1 backlog quotes 374/391 and compare as exact character substrings of requirements.md **Input** payload
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate/brief-requirements.md
+brief_sha256: 50bdd0662a011427dbc546bf0a3a81df2bd2e82d7aeb22d6939c573dd13c4033
+requirements_path: .specify/specs/129-docs-evidence-gate/requirements.md
+requirements_sha256: ef17fd0fc08a93947ac482ac99ca101de356e721787a9e2d98297cdbadf07bb0
+input_payload_chars: 376
+quote_374: PASS (chars=161)
+  text: doc-consistency evidence face: 任意行含 `证据：` 即当注解行(未剥离行内代码); untracked 文件 not-evaluated; pointer-only commit 重置 as-of 基线 | `scripts/python/doc-consistency-check.py`
+quote_391: PASS (chars=193)
+  text: docs-utils validate 无 exemption list/baseline(上游快照 violations 每次重复); pointer-only commit 重置 as-of 基线 | `skills/external/create-docs/scripts/docs-utils.py`, `shared/workflow/expression-gates.md`
+RESULT: PASS — both backlog originals are verbatim substrings of the **Input** payload.
+Backtick literal `证据：` preserved: PASS
+Backtick path scripts/python/doc-consistency-check.py preserved: PASS
+Backtick path skills/external/create-docs/scripts/docs-utils.py preserved: PASS
+Backtick path shared/workflow/expression-gates.md preserved: PASS
+character_level_exact_match: count_374=1 count_391=1
+requirements_modified: no

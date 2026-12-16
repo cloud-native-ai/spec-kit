@@ -1,0 +1,114 @@
+# Plan-stage gates — 129-docs-evidence-gate
+# Date: 2026-12-16 · stage_base: 68bea8a33 · all commands repo-root relative (worktree root)
+
+## Gate 1 — validate-requirements.py (requirements unchanged in plan stage)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/129-docs-evidence-gate/requirements.md
+file: .specify/specs/129-docs-evidence-gate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 352 lines, 30 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## Gate 2 — pre-analyze-check.py --stage plan
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/129-docs-evidence-gate --stage plan --repo .
+{"stage": "plan", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 215, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 265, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 272, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 347, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 16, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 18, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 32, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 48, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 66, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 167, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 167, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 196, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 212, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 212, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 37, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 48, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 72, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 84, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 107, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 117, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 19, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 40, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/dual-identity-and-guards.contract.md", "line": 7, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 42, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}], "summary": {"errors": 0, "advisories": 24, "waived": 0, "fr": 20, "sc": 10, "tasks": 0, "clauses": 28, "files": 11}, "checked_at": "2026-12-16T08:29:28Z"}
+rc=0
+
+# NOTE: 24 advisories are expected missing-path hints: tests/contract/test_docs_evidence_gate.py (new guard, implement
+# deliverable) and docs/.speckit/validate-baseline.json (per-project runtime data file fixed by Q3, not a deliverable
+# of this repository). 0 errors, decision=pass.
+
+## Gate 3 — validate-decision-tensions.py
+$ python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/129-docs-evidence-gate --json
+{
+  "spec": ".specify/specs/129-docs-evidence-gate",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "dtr-anchor",
+      "status": "pass",
+      "count": 0,
+      "severity": 0
+    },
+    {
+      "label": "dtr-section-missing",
+      "status": "pass",
+      "count": 0,
+      "severity": 0
+    },
+    {
+      "label": "dtr-record-incomplete",
+      "status": "pass",
+      "count": 0,
+      "severity": 0
+    },
+    {
+      "label": "dtr-tension-id",
+      "status": "pass",
+      "count": 0,
+      "severity": 0
+    },
+    {
+      "label": "dtr-rejected-form",
+      "status": "pass",
+      "count": 0,
+      "severity": 0
+    },
+    {
+      "label": "expected-sacrifice-unmapped",
+      "status": "pass",
+      "count": 0,
+      "severity": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "scanned": {
+    "lines": 419,
+    "records": 3
+  },
+  "channel": {
+    "value_domain": "HIGH-or-0",
+    "high": 0
+  },
+  "findings": []
+}
+rc=0
+
+## Gate 4 — decomposition-check.py --mode plan
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode plan --requirements .specify/specs/129-docs-evidence-gate/requirements.md
+{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 20, "task_count": null, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-16T08:29:28Z"}
+rc=0
+
+## Gate 5 — clause_extract forms on contracts/
+dual-identity-and-guards.contract.md form=md-bold-closed clauses=6
+evidence-face.contract.md form=md-bold-closed clauses=8
+expression-gates-wiring.contract.md form=md-bold-closed clauses=6
+validate-baseline.contract.md form=md-bold-closed clauses=8
+
+## Gate 6 — plan integrity (one H1, stamp, no placeholders)
+$ grep -c "^# Implementation Plan:" plan.md ; grep -c "Requirement → Feature" plan.md ; grep -nE "\\[[A-Z][A-Z0-9_]*\\]" plan.md
+1
+1
+placeholder_grep_rc=1
+
+## Gate 7 — flow-class lookup (stage dispatch reading)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:129-docs-evidence-gate"
+unit_id: spec:129-docs-evidence-gate
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+
+## Gate 8 — overlap-check (informational; historical same-path/nested claims recorded as-is)
+$ python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/129-docs-evidence-gate --repo .
+rc=1 (decision=overlap: 15 historical same-path/nested claims recorded as-is; not a plan gate)

@@ -1,0 +1,54 @@
+# targeted-set-v1 selection — review stage — 129-docs-evidence-gate
+# stage_base=55800a7c2 (REVIEW_HEAD per dispatch); algorithm owner: contracts/test-budget.md TB-05; carrier: skills/external/sdd-loop-driver/references/efficiency-model.md §2.3
+# captured_at=2026-12-16 (UTC)
+
+## changed_paths (git diff --name-only --diff-filter=ACMR 55800a7c2..HEAD ∪ git status --porcelain), docs/evidence-only
+.specify/specs/129-docs-evidence-gate/checkpoints/07-implement.md
+.specify/specs/129-docs-evidence-gate/test-evidence/implement.jsonl
+.specify/specs/129-docs-evidence-gate/test-evidence/loop-state-implement.json
+.specify/specs/129-docs-evidence-gate/test-evidence/test-budget-audit-implement.txt
+.specify/specs/129-docs-evidence-gate/test-evidence/u4-guard-run.txt
+.specify/specs/129-docs-evidence-gate/test-evidence/u4-implement-readings.md
+.specify/specs/129-docs-evidence-gate/test-evidence/u4-rerun.json
+.specify/specs/129-docs-evidence-gate/test-evidence/workspace-implement.json
+.specify/specs/129-docs-evidence-gate/verification.md
+(review stage's own new evidence files — review-selection.txt / review-arc.json / review-targeted.txt /
+ review-targeted-failed-names.txt / review-new-failures.txt / review-smoke-run.txt / review.jsonl / review.md
+ / code-review.md — are the same spec-subtree evidence/documentation class)
+
+## literal fixed-selector readings
+- candidates (test_roots, find ... | LC_ALL=C sort): 654 files
+- rule (a) changed-path coverage: 231 files — the stage's own change set is docs/evidence-only and its
+  stems (verification / implement / u4-rerun / loop-state-implement / test-budget-audit-implement /
+  07-implement / ...) are generic words that match a broad slice of the candidate corpus; the literal
+  stem leg degenerates for evidence-file paths (same observation as 123 review-selection.txt)
+- rule (b) deliverable contract tests: 42 files — feature short name `docs-evidence-gate` + the delivery
+  path leg `skills/external/sdd-loop-driver` (driver reference in many contract tests)
+- rule (c) fixture changes: 0 files
+
+## adopted selection (sibling precedent: 122-super-sub-channel review.jsonl; 123-commission-fidelity review-selection.txt)
+The stage's own tracked change set is docs/evidence-only (9 committed paths under
+.specify/specs/129-docs-evidence-gate/ since stage_base=55800a7c2), so the fixed selector's formal
+product for this stage's delta is docs-only. As the review's implementation-verification reading
+(Segment B smoke triple + regression re-measure), the feature's executable deliverable surface was
+re-run through the unique entry `scripts/bash/run-tests.sh` with `SPECKIT_PYTHON=/usr/bin/python3`:
+- feature guard module tests/contract/test_docs_evidence_gate.py (smoke; 39 tests)
+- the GATE-1 related guard set (same 14 modules as implement close-out; covers both edited engines
+  doc-consistency-check.py and docs-utils.py, the owner-document wiring and the structure guards)
+14 modules selected; names-out compared by name against the frozen E2 baseline baseline-failed.txt (285 names).
+
+## selected_paths (14, LC_ALL=C sort -u)
+tests/contract/test_doc_consistency_checker.py
+tests/contract/test_docs_evidence_gate.py
+tests/contract/test_docs_utils_cli.py
+tests/contract/test_expression_compatibility.py
+tests/contract/test_expression_faces.py
+tests/contract/test_expression_gate_wiring.py
+tests/contract/test_expression_gates_doc.py
+tests/contract/test_harness_triple_structure.py
+tests/contract/test_isomorphism_map.py
+tests/integration/test_docs_command_scenarios.py
+tests/integration/test_expression_line_pilot.py
+tests/unit/test_doc_consistency_rules.py
+tests/unit/test_docs_utils_obligation.py
+tests/unit/test_sanitize_checks_refs.py

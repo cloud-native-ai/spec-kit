@@ -1,0 +1,102 @@
+# T029 CLI / JSON compatibility — 129-docs-evidence-gate
+date=2026-12-16
+
+## guard class (f) node-ids via single entry
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py::test_c25f_help_zero_side_effects tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_help_advertises_baseline_and_note tests/contract/test_docs_evidence_gate.py::test_c25f_checker_help_lists_declared_options tests/contract/test_docs_evidence_gate.py::test_c25f_version_single_line_identity tests/contract/test_docs_evidence_gate.py::test_c25f_undeclared_options_rejected_including_after_separator tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_accepts_update_baseline_action tests/contract/test_docs_evidence_gate.py::test_c25f_flag_scope_baseline_and_note tests/contract/test_docs_evidence_gate.py::test_c25f_checker_json_and_action_surface_preserved
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py::test_c25f_help_zero_side_effects tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_help_advertises_baseline_and_note tests/contract/test_docs_evidence_gate.py::test_c25f_checker_help_lists_declared_options tests/contract/test_docs_evidence_gate.py::test_c25f_version_single_line_identity tests/contract/test_docs_evidence_gate.py::test_c25f_undeclared_options_rejected_including_after_separator tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_accepts_update_baseline_action tests/contract/test_docs_evidence_gate.py::test_c25f_flag_scope_baseline_and_note tests/contract/test_docs_evidence_gate.py::test_c25f_checker_json_and_action_surface_preserved
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [8 items]
+
+........                                                                 [100%]
+============================== 8 passed in 6.36s ===============================
+rc=0
+
+## doc-consistency-check.py CLI surface (read-only probes)
+$ python3 scripts/python/doc-consistency-check.py --version
+doc-consistency-check.py 0.0.22
+rc=0
+version_lines=1
+$ python3 scripts/python/doc-consistency-check.py --help | grep -E 'action|faces|version|verify|structure' | head -20
+usage: doc-consistency-check.py [-h] [--action {verify,structure}]
+                                [--owner-path OWNER_PATH] [--faces FACES]
+Document-form consistency checker (069a): reader / evidence / duplicate / count faces; 077 adds `--action structure` (plan-side document structure + two-way comparison).
+  --action {verify,structure}
+  --faces FACES
+  --freeze              structure action only: print the current violation
+help_rc=0
+$ python3 scripts/python/doc-consistency-check.py --definitely-undeclared-flag ; rc
+rc=2
+$ python3 scripts/python/doc-consistency-check.py -- --definitely-undeclared-flag ; rc
+rc=2
+$ read-only verify JSON surface probe (evidence face on spec plan.md; no --json-out)
+rc=0
+json_keys= ['action', 'checked_at', 'count_check', 'degradations', 'faces', 'findings', 'scope']
+faces_keys= ['evidence']
+json_fields_present= {'action': True, 'checked_at': True, 'scope': True, 'faces': True, 'findings': True, 'count_check': True, 'degradations': True}
+findings_rules= []
+
+## docs-utils.py CLI surface (read-only probes)
+$ python3 skills/external/create-docs/scripts/docs-utils.py --version
+docs-utils.py 0.0.22
+rc=0
+version_lines=1
+$ python3 skills/external/create-docs/scripts/docs-utils.py --help | grep -E -- '--baseline|--note|update-baseline|--action|--allow-special'
+  --action
+  --allow-special
+  --baseline
+  --note
+$ python3 skills/external/create-docs/scripts/docs-utils.py --definitely-undeclared-flag ; rc
+rc=2
+$ python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . -- --definitely-undeclared-flag ; rc
+rc=2
+$ python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root .
+{
+  "violations": []
+}
+rc=0
+default validate output unchanged: {"violations": []} and rc=0
+$ python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . --allow-special SOME-UNKNOWN-NAME ; rc
+rc=0
+$ python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . --action scan? (no; flag scope: --note requires update-baseline)
+note_on_validate_rc=2
+baseline_on_scan_rc=2
+
+## docs-utils --action update-baseline direct acceptance probe (empty temp root)
+$ python3 skills/external/create-docs/scripts/docs-utils.py --action update-baseline --root /tmp/tmp.ZPTbbGJ15O
+{
+  "path": "docs/.speckit/validate-baseline.json",
+  "added": [],
+  "removed": [],
+  "retained": []
+}
+rc=0
+$ test -f /tmp/tmp.ZPTbbGJ15O/docs/.speckit/validate-baseline.json && head -c 120 file
+{
+  "entries": []
+}
+
+## action/face/rule-name surface (read-only import probe)
+FACES= ('reader', 'evidence', 'duplicate', 'count')
+GRADE_VALUES= ('实测', '推断', '引用')
+GRADE_MARKERS= ('证据：', '证据:')
+evidence_rule_names_present= ['as-of-malformed', 'as-of-stale', 'grade-asof-unpaired', 'grade-invalid', 'source-missing']
+
+## docs-utils existing action set (--action choices include update-baseline)
+1002:        choices=["scan", "expire", "clean", "archive-check", "stats", "validate",
+help_options=15
+choices block:
+    parser.add_argument(
+        "--action", required=True,
+        choices=["scan", "expire", "clean", "archive-check", "stats", "validate",
+                 "fix-links", "audit", "obligation", "update-baseline"],
+    )
+    parser.add_argument("--root", default=".")
+    parser.add_argument("--yes", action="store_true", help="confirm deletion for clean")
+existing actions preserved: scan expire clean archive-check stats validate fix-links audit obligation + update-baseline added

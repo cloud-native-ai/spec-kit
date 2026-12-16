@@ -1,0 +1,45 @@
+# pkg2 E3 stage-status evidence (T006-T014 targeted verification)
+# Captured: 2026-12-16T09:25:01Z
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+
+## Command
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <13 guard node-ids: c25a x4, c25b x5, c25c x4> tests/contract/test_doc_consistency_checker.py tests/unit/test_doc_consistency_rules.py tests/contract/test_expression_gates_doc.py --names-out .specify/specs/129-docs-evidence-gate/test-evidence/pkg2-targeted-failed-names.txt
+
+## Selected paths
+tests/contract/test_docs_evidence_gate.py (c25a / c25b / c25c node-ids)
+tests/contract/test_doc_consistency_checker.py
+tests/unit/test_doc_consistency_rules.py
+tests/contract/test_expression_gates_doc.py
+
+## Raw output
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py::test_c25a_inline_code_only_marker_produces_no_finding tests/contract/test_docs_evidence_gate.py::test_c25a_prose_marker_existing_rules_fire tests/contract/test_docs_evidence_gate.py::test_c25a_backticked_source_value_is_parsed_intact tests/contract/test_docs_evidence_gate.py::test_c25a_prose_offset_after_earlier_inline_code_marker tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_fresh_passes_with_head_baseline tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_stale_reports_as_of_stale tests/contract/test_docs_evidence_gate.py::test_c25b_non_git_stays_not_evaluated tests/contract/test_docs_evidence_gate.py::test_c25b_unborn_head_stays_not_evaluated tests/contract/test_docs_evidence_gate.py::test_c25b_same_day_before_after_commit_parity tests/contract/test_docs_evidence_gate.py::test_c25c_content_pointer_content_sequence tests/contract/test_docs_evidence_gate.py::test_c25c_first_commit_is_content_baseline tests/contract/test_docs_evidence_gate.py::test_c25c_whitespace_only_change_is_content tests/contract/test_docs_evidence_gate.py::test_c25c_mixed_pointer_and_content_is_content tests/contract/test_doc_consistency_checker.py tests/unit/test_doc_consistency_rules.py tests/contract/test_expression_gates_doc.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [76 items]
+
+........................................................................ [ 94%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 76 passed, 384 warnings in 7.20s =======================
+# failed-name list written: .specify/specs/129-docs-evidence-gate/test-evidence/pkg2-targeted-failed-names.txt (0 entries) passes=1
+exit_code=0
+
+## Baseline comparison (name-level)
+$ comm -13 baseline-failed.txt pkg2-targeted-failed-names.txt
+entries=0
+(pkg2-targeted-failed-names.txt entries: 0)

@@ -1,0 +1,57 @@
+{
+  "base": "4f63659c8ac0df075ccc2748829537b1f2538aea",
+  "head": "62ea611afc5c6d89e30692a3c156c940586bf97b",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/129-docs-evidence-gate/contracts/evidence-face.contract.md",
+    ".specify/specs/129-docs-evidence-gate/contracts/expression-gates-wiring.contract.md",
+    ".specify/specs/129-docs-evidence-gate/contracts/validate-baseline.contract.md",
+    ".specify/specs/129-docs-evidence-gate/data-model.md",
+    ".specify/specs/129-docs-evidence-gate/quickstart.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: .specify/specs/129-docs-evidence-gate/data-model.md — V-07/E-6 空串限定到 kind/path/detail（note 允许空串），E-10 same_day 明确日轴参照物与跨日翻转判据；分类=minor",
+    "PLAN-EDIT: .specify/specs/129-docs-evidence-gate/contracts/evidence-face.contract.md — C-03/C-04/C-05 增补基线与同日/跨日一致判据定义（不改语义方向），C-04 可追溯性行对齐；分类=minor",
+    "PLAN-EDIT: .specify/specs/129-docs-evidence-gate/contracts/expression-gates-wiring.contract.md — C-19/C-17(b) 明确同日提交日轴参照物与跨日行为，C-22 增补 engine-invocations § Validate 为 owner 成文面；分类=minor",
+    "PLAN-EDIT: .specify/specs/129-docs-evidence-gate/contracts/validate-baseline.contract.md — C-09 明确 engine-invocations § Validate 允许成文、可追溯性行限定空串字段；分类=minor",
+    "PLAN-EDIT: .specify/specs/129-docs-evidence-gate/quickstart.md — S-1 步骤 4 增补同日定义与跨日 as-of 说明（措辞对齐）；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/129-docs-evidence-gate/contracts/evidence-face.contract.md",
+      "added": 4,
+      "deleted": 4
+    },
+    {
+      "path": ".specify/specs/129-docs-evidence-gate/contracts/expression-gates-wiring.contract.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/129-docs-evidence-gate/contracts/validate-baseline.contract.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/129-docs-evidence-gate/data-model.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/129-docs-evidence-gate/quickstart.md",
+      "added": 2,
+      "deleted": 2
+    }
+  ]
+}

@@ -1,0 +1,556 @@
+# GATE-1 targeted related guard suite — 129-docs-evidence-gate — 2026-12-16
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py tests/contract/test_doc_consistency_checker.py tests/contract/test_docs_utils_cli.py tests/unit/test_doc_consistency_rules.py tests/contract/test_expression_gates_doc.py tests/contract/test_expression_gate_wiring.py tests/integration/test_expression_line_pilot.py tests/unit/test_docs_utils_obligation.py tests/integration/test_docs_command_scenarios.py tests/unit/test_sanitize_checks_refs.py tests/contract/test_expression_compatibility.py tests/contract/test_isomorphism_map.py tests/contract/test_expression_faces.py tests/contract/test_harness_triple_structure.py --names-out .specify/specs/129-docs-evidence-gate/test-evidence/pkg4-gate1-failed-names.txt
+--- raw output begin ---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py tests/contract/test_doc_consistency_checker.py tests/contract/test_docs_utils_cli.py tests/unit/test_doc_consistency_rules.py tests/contract/test_expression_gates_doc.py tests/contract/test_expression_gate_wiring.py tests/integration/test_expression_line_pilot.py tests/unit/test_docs_utils_obligation.py tests/integration/test_docs_command_scenarios.py tests/unit/test_sanitize_checks_refs.py tests/contract/test_expression_compatibility.py tests/contract/test_isomorphism_map.py tests/contract/test_expression_faces.py tests/contract/test_harness_triple_structure.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [355 items]
+
+........................................................................ [ 20%]
+................................F...............................F....... [ 40%]
+..F.......F.F.............F..........F.....F.......................F.... [ 60%]
+.................................F.................................F.... [ 81%]
+.......FF.............F............F.......F.......F..............F      [100%]
+=================================== FAILURES ===================================
+___________ test_a6_wiring_inventory_matches_the_frozen_denominator ____________
+[gw123] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_a6_wiring_inventory_matches_the_frozen_denominator():
+        # Stale-pin update (2026-11-05, improve-skills ssh-utils): 53 -> 54 skills —
+        # the ssh-utils transport unit joins the inventory; the wiring census must
+        # still cover every unit the inventory actually holds.
+        # Stale-pin update (2026-11-03, Feature 081c df9bbe0e): 52 -> 53 skills — the
+        # review-feature-quality carrier joins the inventory; the wiring census must
+        # still cover every unit the inventory actually holds.
+        # Stale-pin update (2026-11-06, Feature 087): 27 -> 29 command templates —
+        # `/speckit.status` and `/speckit.measure` are the feature's two sanctioned
+        # additions (FR-022/FR-026); the wiring census must still cover every unit.
+        # Stale-pin update (2026-11-10, Feature 097): 29 -> 30 — `/speckit.migrate`
+        # (FR-021) joins; the census still covers every unit.
+        templates = sorted(COMMANDS_DIR.glob("*.md"))
+        skills = sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        )
+>       assert len(templates) == 30, "template inventory drifted: %d (expected 30)" % len(templates)
+E       AssertionError: template inventory drifted: 33 (expected 30)
+E       assert 33 == 30
+E        +  where 33 = len([PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/template...d-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/templates/commands/constitution.md'), ...])
+
+tests/contract/test_expression_gate_wiring.py:401: AssertionError
+__________________ test_c008_authoring_r2_plans_and_r6_checks __________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.integration
+    def test_c008_authoring_r2_plans_and_r6_checks():
+        """R2 plans each new document's diagram, R5 produces both faces + reference + record, R6 runs the checker.
+    
+        `C-008` is a three-point wiring, and a partial wiring is the failure it names: R2 without R6 plans a diagram
+        nobody verifies, R6 without R2 verifies a diagram nobody planned. `T045`'s authoring-flow reading lives here
+        too — R2 (the plan), R5 (produce on create, re-render-not-re-route on update) and R6 (the two faces reported
+        separately) — under the clause's own name, which `plan.md` table B owns.
+    
+        red-when: any of the three points is missing, R6 does not run the obligation action beside `validate`, or R5
+        produces fewer than the four artifacts one run owes.
+        """
+        authoring = section(CREATE_DOCS, "### Authoring Flow（文档写作流程）")
+        r2 = bullet_after(authoring, "R2")
+        r5 = bullet_after(authoring, "R5")
+        r6 = bullet_after(authoring, "R6")
+        assert "diagram" in r2.lower(), "R2 must plan each new document's diagram"
+>       assert DRAW_DIAGRAM_POINTER in r5, "R5 must call the capability by path"
+E       AssertionError: R5 must call the capability by path
+E       assert 'skills/external/draw-diagram' in '- **R5 写作收敛** (safe-local-writes tier; auto-execute after plan confirmation):\n  - **Diagram**: every newly written d...onventions outrank templates.\n  - **Never clobber**: same-name conflicts get the `__<ts>` suffix, never an overwrite.'
+
+tests/integration/test_docs_command_scenarios.py:435: AssertionError
+________________ test_pre_completion_specs_stay_byte_identical _________________
+[gw128] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, "frozen spec changed: %s" % rel
+E           AssertionError: frozen spec changed: .specify/specs/067-loop-efficiency-hardening/requirements.md
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_gate_wiring.py:618: AssertionError
+_______________ test_c9_pre_completion_specs_stay_byte_identical _______________
+[gw48] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c9_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, (
+                "SC-008: %s changed — 062 / 067 / 068 are referenced, never rewritten" % rel
+            )
+E           AssertionError: SC-008: .specify/specs/067-loop-efficiency-hardening/requirements.md changed — 062 / 067 / 068 are referenced, never rewritten
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_compatibility.py:1367: AssertionError
+______________________ test_c1_skill_inventory_is_frozen _______________________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_skill_inventory_is_frozen():
+        found = sorted(
+            "%s/%s" % (layer, directory.name)
+            for layer in ("external", "internal")
+            for directory in (SKILLS_DIR / layer).iterdir()
+            if directory.is_dir() and (directory / "SKILL.md").is_file()
+        )
+>       assert found == sorted(FROZEN_SKILLS), (
+            "skill inventory drifted (C-1: zero new / renamed / deleted skills). "
+            "expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_SKILLS),
+                len(found),
+                sorted(set(found) ^ set(FROZEN_SKILLS)),
+            )
+        )
+E       AssertionError: skill inventory drifted (C-1: zero new / renamed / deleted skills). expected 60, found 61; symmetric difference: ['internal/decide-batch']
+E       assert ['external/co...t-utils', ...] == ['external/co...t-utils', ...]
+E         
+E         At index 31 diff: 'internal/decide-batch' != 'internal/derive-architecture'
+E         Left contains one more item: 'internal/view-team'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:473: AssertionError
+______________ test_c5_non_wiring_files_keep_their_frozen_hashes _______________
+[gw39] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_non_wiring_files_keep_their_frozen_hashes():
+>       manifest = _hash_manifest()
+                   ^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_compatibility.py:1030: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expression_compatibility.py:399: in _hash_manifest
+    text = _read(HASH_MANIFEST)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), "expected file missing: %s" % path.relative_to(REPO_ROOT)
+E       AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt').is_file
+
+tests/contract/test_expression_compatibility.py:325: AssertionError
+______________ test_c6_feedback_step_edit_is_additive_single_line ______________
+[gw52] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c6_feedback_step_edit_is_additive_single_line():
+        proc = _git("diff", "-U0", PRE_CHANGE_HEAD, "--", "shared/workflow/feedback-step.md")
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        removed: list[str] = []
+        added: list[str] = []
+        for line in proc.stdout.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+            if line.startswith("-"):
+                removed.append(line)
+            elif line.startswith("+") and line[1:].strip():
+                added.append(line[1:])
+        declared_removals = {
+            text for texts in C6_LATER_REMOVALS.values() for text in texts
+        }
+        undeclared = [line for line in removed if line[1:] not in declared_removals]
+>       assert not undeclared, (
+            "C-6: the existing complexity criterion and red-line paragraphs must stay "
+            "byte-identical — undeclared removed lines: %r (declared: %r)"
+            % (undeclared, sorted(declared_removals))
+        )
+E       AssertionError: C-6: the existing complexity criterion and red-line paragraphs must stay byte-identical — undeclared removed lines: ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.specify/memory/trigger/telemetry.jsonl` MUST NOT be read', '-mutation authority, and it is never written under `.specify/memory/feedback/`. It feeds', '-   The engine zips all pending entries into `.specify/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`'] (declared: ['  (`--threshold` / `SPECKIT_FEEDBACK_THRESHOLD`).', '- The engine store lives at `.specify/feedback/`; threshold defaults to `10`'])
+E       assert not ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.sp...fy/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`']
+
+tests/contract/test_expression_compatibility.py:1497: AssertionError
+__________________________ test_c008a_r3_r4_r5_wiring __________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.integration
+    def test_c008a_r3_r4_r5_wiring():
+        """The reconcile loop's three diagram points: R3 differences, R4 one plan row each, R5 produces in-loop.
+    
+        `C-008a` is the clause that makes the diagram dimension CONVERGENT rather than a permanent observation: a
+        finding has to become a plan row, and the plan row has to be executed by the same reconcile.
+    
+        red-when: R3 stops admitting the three actionable verdicts as differences, R4 does not give each difference
+        its own produce/re-render row, or R5 delegates production to the authoring flow (which would make one
+        reconcile an unbounded recursion).
+        """
+        loop = section(CREATE_DOCS, "### Reconcile Loop (thin dispatch — engine semantics live in the pattern doc)")
+        r3, r4, r5 = bullet_after(loop, "R3"), bullet_after(loop, "R4"), bullet_after(loop, "R5")
+        for verdict in ("missing", "stale", "not-evaluated"):
+            assert verdict in r3, f"R3 must admit {verdict!r} into the difference set"
+        assert "produce" in r4.lower() or "re-render" in r4.lower(), "R4 must plan a produce/re-render row"
+        assert "opt-out" in r4.lower(), "R4 must say the produce row stays out of the move/archive opt-out list"
+>       assert DRAW_DIAGRAM_POINTER in r5, "R5 must produce in-loop through the capability's front door"
+E       AssertionError: R5 must produce in-loop through the capability's front door
+E       assert 'skills/external/draw-diagram' in '- R5 converge per the tiered gates below; `mkdir → write → mv → fix-links → audit`; same-name targets never clobbered...trap — is [`references/engine-invocations.md`](references/engine-invocations.md) § Audit — the `--items-file` payload.'
+
+tests/integration/test_docs_command_scenarios.py:469: AssertionError
+__________ test_duplicate_face_is_clean_over_the_declared_wide_scope ___________
+[gw83] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_duplicate_face_is_clean_over_the_declared_wide_scope():
+>       proc, record = _run_duplicate(*DECLARED_SUBJECT_ROOTS)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_faces.py:309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = ('shared', 'templates/commands', 'skills', 'docs')
+args = ['--action', 'verify', '--faces', 'duplicate', '--owner-path', 'shared/definitions/flow-class-definitions.md', ...]
+path = 'docs'
+proc = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-g.../worktrees/129-docs-evidence-gate/.specify/specs/069b-isomorphism-migration-metrics', '--format', 'json'] returncode=2>
+
+    def _run_duplicate(*paths: str) -> tuple[subprocess.CompletedProcess, dict]:
+        args = [
+            "--action",
+            "verify",
+            "--faces",
+            "duplicate",
+            "--owner-path",
+            OWNER_REL.as_posix(),
+        ]
+        for path in paths:
+            args.extend(["--path", path])
+        args.extend(["--spec-dir", str(SPEC_DIR), "--format", "json"])
+        proc = run_engine_in_process(DOC_CHECK, args)
+>       assert proc.stdout.strip(), (
+            "doc-consistency-check must print JSON; stderr=%r" % proc.stderr
+        )
+E       AssertionError: doc-consistency-check must print JSON; stderr='doc-consistency-check: input error: --spec-dir is not a directory: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/.specify/specs/069b-isomorphism-migration-metrics\n'
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f74a2cb5a60>()
+E        +    where <built-in method strip of str object at 0x7f74a2cb5a60> = ''.strip
+E        +      where '' = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-g.../worktrees/129-docs-evidence-gate/.specify/specs/069b-isomorphism-migration-metrics', '--format', 'json'] returncode=2>.stdout
+
+tests/contract/test_expression_faces.py:287: AssertionError
+____________ test_a_copied_criterion_line_in_each_surface_turns_red ____________
+[gw84] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30864/popen-gw84/test_a_copied_criterion_line_i0')
+
+    def test_a_copied_criterion_line_in_each_surface_turns_red(tmp_path):
+        """A copy placed in templates/commands, skills or docs must not stay green."""
+        line = _longest_owner_line()
+        surfaces = {
+            "templates/commands": tmp_path / "templates" / "commands" / "copy.md",
+            "skills": tmp_path / "skills" / "external" / "copy" / "SKILL.md",
+            "docs": tmp_path / "docs" / "copy.md",
+        }
+        for label, path in surfaces.items():
+            _write(path, "# copied criterion\n\n%s\n" % line)
+>           proc, record = _run_duplicate(str(path.parent))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_faces.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = ('/tmp/pytest-of-agent/pytest-30864/popen-gw84/test_a_copied_criterion_line_i0/templates/commands',)
+args = ['--action', 'verify', '--faces', 'duplicate', '--owner-path', 'shared/definitions/flow-class-definitions.md', ...]
+path = '/tmp/pytest-of-agent/pytest-30864/popen-gw84/test_a_copied_criterion_line_i0/templates/commands'
+proc = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-g.../worktrees/129-docs-evidence-gate/.specify/specs/069b-isomorphism-migration-metrics', '--format', 'json'] returncode=2>
+
+    def _run_duplicate(*paths: str) -> tuple[subprocess.CompletedProcess, dict]:
+        args = [
+            "--action",
+            "verify",
+            "--faces",
+            "duplicate",
+            "--owner-path",
+            OWNER_REL.as_posix(),
+        ]
+        for path in paths:
+            args.extend(["--path", path])
+        args.extend(["--spec-dir", str(SPEC_DIR), "--format", "json"])
+        proc = run_engine_in_process(DOC_CHECK, args)
+>       assert proc.stdout.strip(), (
+            "doc-consistency-check must print JSON; stderr=%r" % proc.stderr
+        )
+E       AssertionError: doc-consistency-check must print JSON; stderr='doc-consistency-check: input error: --spec-dir is not a directory: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/.specify/specs/069b-isomorphism-migration-metrics\n'
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f12cbf3ea60>()
+E        +    where <built-in method strip of str object at 0x7f12cbf3ea60> = ''.strip
+E        +      where '' = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-g.../worktrees/129-docs-evidence-gate/.specify/specs/069b-isomorphism-migration-metrics', '--format', 'json'] returncode=2>.stdout
+
+tests/contract/test_expression_faces.py:287: AssertionError
+__________ test_c002_improve_docs_reaches_the_capability_by_path_only __________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.integration
+    def test_c002_improve_docs_reaches_the_capability_by_path_only():
+        """The improve flow names the capability's path AND stays inside its own structural boundary.
+    
+        `C-002` is a two-sided claim, and T058's row states both sides: reached by path (so a reader of the improve
+        flow knows where to go) and never copied (no semantic model, no routing criteria, no delivery-contract row,
+        no second rendering path). The second side is what keeps `create-docs` § Desired-State Baseline the single
+        owner of the obligation's body — and what keeps the improve flow from gaining structural powers it does not
+        have: it may update a diagram, never move, rename or archive a document while doing so.
+    
+        red-when: the pointer is absent, a copy of the capability's own rows appears, or the flow gains a move /
+        rename / archive power on the way to the diagram.
+        """
+        body = read(IMPROVE_DOCS)
+>       assert DRAW_DIAGRAM_POINTER in body, "the improve flow must reach the capability by path"
+E       AssertionError: the improve flow must reach the capability by path
+E       assert 'skills/external/draw-diagram' in '---\nname: improve-docs\ndescription: |\n  This skill can improve an existing document in the project documentation s...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/integration/test_docs_command_scenarios.py:762: AssertionError
+_________________________ test_c002_by_reference_only __________________________
+[gw185] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.integration
+    def test_c002_by_reference_only():
+        """Every surface that produces a diagram reaches the capability by PATH and copies none of its rules.
+    
+        `T-004`'s decision in executable form: a pointer, not a paraphrase. The assertion is that the path appears
+        while the capability's own enumerations (engine layer names, the semantic-model schema, the delivery-clause
+        identifiers) stay in their owner's file.
+    
+        red-when: a surface produces a diagram without naming the capability's path, or copies one of its
+        enumerations — the second source of truth `C-002` exists to forbid.
+        """
+        for path in (CREATE_DOCS, IMPROVE_DOCS, DOCS_TEMPLATE):
+            body = read(path)
+>           assert DRAW_DIAGRAM_POINTER in body, f"{path.relative_to(REPO)} must reach the capability by path"
+E           AssertionError: skills/external/create-docs/SKILL.md must reach the capability by path
+E           assert 'skills/external/draw-diagram' in '---\nname: create-docs\ndescription: |\n  This skill can standardize, create, and manage the **basic structure** of t...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/integration/test_docs_command_scenarios.py:275: AssertionError
+______________________ test_c004_refusal_carried_through _______________________
+[gw188] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.integration
+    def test_c004_refusal_carried_through():
+        """The capability's three refusal points are carried through verbatim, never absorbed into "complete".
+    
+        The three are the owner's own steps, so the premise is read from the owner first: `draw-diagram` must still
+        name a Step 2 preflight, a Step 2.5 backend preflight and a Step 4 delivery check. The claim is that the
+        consuming flows route a refusal there instead of writing "document complete, diagram skipped".
+    
+        red-when: a flow renders locally on refusal, marks the run complete anyway, or the owner stops carrying one
+        of the three steps (which would make the carried-through claim unanchored).
+        """
+        owner = read(DRAW_DIAGRAM)
+        for step in ("### Step 2:", "### Step 2.5:", "### Step 4:"):
+>           assert step in owner, f"premise: the capability no longer carries {step}"
+E           AssertionError: premise: the capability no longer carries ### Step 2.5:
+E           assert '### Step 2.5:' in '---\nname: draw-diagram\ndescription: |\n  Unified front door and single home of every diagram engine: builds a seman...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/integration/test_docs_command_scenarios.py:330: AssertionError
+______________ test_c5_untouchable_framework_paths_are_unchanged _______________
+[gw40] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_untouchable_framework_paths_are_unchanged():
+        # Slice-scoped completion guard: it answers "did 069a touch these?" — a later
+        # feature that legitimately edits them refreshes its own baseline record.
+        proc = _git(
+            "diff",
+            "--name-only",
+            PRE_CHANGE_HEAD,
+            "--",
+            "src/specify_cli",
+            "AGENTS.md",
+            ".specify/instructions.md",
+        )
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        changed = [
+            line.strip() for line in proc.stdout.splitlines()
+            if line.strip() and line.strip() not in ALLOWED_POST_BASELINE_PATHS
+        ]
+>       assert not changed, (
+            "paths the slice must not touch changed relative to %s: %r"
+            % (PRE_CHANGE_HEAD[:8], changed)
+        )
+E       AssertionError: paths the slice must not touch changed relative to 01d1feaa: ['src/specify_cli/_provenance.py']
+E       assert not ['src/specify_cli/_provenance.py']
+
+tests/contract/test_expression_compatibility.py:1139: AssertionError
+_______________________ test_c5_wiring_surface_is_closed _______________________
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_wiring_surface_is_closed():
+        offenders: list[str] = []
+        for path in sorted(COMMANDS_DIR.glob("*.md")):
+            if path.name in WIRING_TEMPLATES + POST_077_WIRING_TEMPLATES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (path.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+        for skill_file in sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        ):
+            if skill_file.relative_to(REPO_ROOT).as_posix() in WIRING_SKILLS:
+                continue
+            text = skill_file.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (skill_file.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+>       assert not offenders, (
+            "C-5: wiring is closed to W1-W4; extra references found:\n- "
+            + "\n- ".join(offenders)
+        )
+E       AssertionError: C-5: wiring is closed to W1-W4; extra references found:
+E         - templates/commands/feedback.md -> flow-class-check.py
+E         - skills/external/improve-docs/SKILL.md -> doc-consistency-check.py
+E         - skills/internal/create-team/SKILL.md -> flow-class-check.py
+E       assert not ['templates/commands/feedback.md -> flow-class-check.py', 'skills/external/improve-docs/SKILL.md -> doc-consistency-check.py', 'skills/internal/create-team/SKILL.md -> flow-class-check.py']
+
+tests/contract/test_expression_compatibility.py:1205: AssertionError
+_____________________ test_c019_no_new_command_no_new_tier _____________________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.integration
+    def test_c019_no_new_command_no_new_tier():
+        """The obligation is reachable from existing verification steps only: no new command, no new tier.
+    
+        "No new command" is read as a DELTA against the base commit rather than as an absolute roster (the roster's
+        owner is another contract), which is the only form in which this feature can make the claim honestly.
+    
+        red-when: this feature added a command template, or a tier row — either would make the check reachable by a
+        surface the specification never opened.
+        """
+        # 2026-11-07: the merged trunk carries Feature 088's two sanctioned command templates
+        # (status.md, measure.md). This feature's delta check still rejects every other addition.
+        # 2026-11-11: Feature 099's `/speckit.seal` template (seal.md) is sanctioned the same way.
+        sanctioned_later_commands = {
+            "templates/commands/status.md",
+            "templates/commands/measure.md",
+            "templates/commands/seal.md",
+        }
+        added = [
+            rel
+            for rel in changed_paths("templates/commands")
+            if is_new(rel) and rel not in sanctioned_later_commands
+        ]
+>       assert not added, f"no new command template may be introduced: {added}"
+E       AssertionError: no new command template may be introduced: ['templates/commands/anchor.md', 'templates/commands/decide.md', 'templates/commands/migrate.md']
+E       assert not ['templates/commands/anchor.md', 'templates/commands/decide.md', 'templates/commands/migrate.md']
+
+tests/integration/test_docs_command_scenarios.py:726: AssertionError
+__________________________ test_c1_zero_new_commands ___________________________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_zero_new_commands():
+        template_files = sorted(COMMANDS_DIR.glob("*.md"))
+        stems = sorted(path.stem for path in template_files)
+>       assert stems == sorted(FROZEN_COMMANDS), (
+            "command template name set drifted (C-1: zero new / renamed / deleted "
+            "commands). expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_COMMANDS),
+                len(stems),
+                sorted(set(stems) ^ set(FROZEN_COMMANDS)),
+            )
+        )
+E       AssertionError: command template name set drifted (C-1: zero new / renamed / deleted commands). expected 32, found 33; symmetric difference: ['decide']
+E       assert ['agents', 'a...itution', ...] == ['agents', 'a...itution', ...]
+E         
+E         At index 6 diff: 'decide' != 'derive'
+E         Left contains one more item: 'tools'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:447: AssertionError
+_______________________ test_c002_no_second_render_path ________________________
+[gw186] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.integration
+    def test_c002_no_second_render_path():
+        """The closed counterexample set is empty: no new drawing script, no engine table, no delivery copy.
+    
+        The set is CLOSED by construction (`C-002` lists its four members), so the assertion enumerates those four
+        over the paths this feature changed and finds nothing. Bounding it to this feature's own paths is what makes
+        the reading a claim about this delivery rather than about the repository's history.
+    
+        red-when: one of the four counterexamples appears under `skills/`, `templates/`, `scripts/` or `shared/` as a
+        path this feature added.
+        """
+        added = [rel for rel in changed_paths("skills") + changed_paths("templates")
+                 + changed_paths("scripts") + changed_paths("shared") if is_new(rel)]
+        forbidden = ("draw-diagram-", "render-", "engine-select", "delivery-contract")
+        hits = [rel for rel in added if any(token in rel for token in forbidden)]
+>       assert not hits, f"a second render path was added: {hits}"
+E       AssertionError: a second render path was added: ['skills/external/draw-diagram/references/types/excalidraw/scripts/render-client.py', 'skills/external/draw-diagram/references/types/plantuml/scripts/render-native.py', 'skills/external/draw-diagram/scripts/render-client.py']
+E       assert not ['skills/external/draw-diagram/references/types/excalidraw/scripts/render-client.py', 'skills/external/draw-diagram/references/types/plantuml/scripts/render-native.py', 'skills/external/draw-diagram/scripts/render-client.py']
+
+tests/integration/test_docs_command_scenarios.py:297: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+FAILED tests/integration/test_docs_command_scenarios.py::test_c008_authoring_r2_plans_and_r6_checks
+FAILED tests/contract/test_expression_gate_wiring.py::test_pre_completion_specs_stay_byte_identical
+FAILED tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+FAILED tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+FAILED tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+FAILED tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+FAILED tests/integration/test_docs_command_scenarios.py::test_c008a_r3_r4_r5_wiring
+FAILED tests/contract/test_expression_faces.py::test_duplicate_face_is_clean_over_the_declared_wide_scope
+FAILED tests/contract/test_expression_faces.py::test_a_copied_criterion_line_in_each_surface_turns_red
+FAILED tests/integration/test_docs_command_scenarios.py::test_c002_improve_docs_reaches_the_capability_by_path_only
+FAILED tests/integration/test_docs_command_scenarios.py::test_c002_by_reference_only
+FAILED tests/integration/test_docs_command_scenarios.py::test_c004_refusal_carried_through
+FAILED tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+FAILED tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+FAILED tests/integration/test_docs_command_scenarios.py::test_c019_no_new_command_no_new_tier
+FAILED tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+FAILED tests/integration/test_docs_command_scenarios.py::test_c002_no_second_render_path
+================= 18 failed, 337 passed, 384 warnings in 9.72s =================
+# failed-name list written: .specify/specs/129-docs-evidence-gate/test-evidence/pkg4-gate1-failed-names.txt (18 entries) passes=1
+--- raw output end ---
+pytest_rc=1
+--- names-out ---
+18 .specify/specs/129-docs-evidence-gate/test-evidence/pkg4-gate1-failed-names.txt
+tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+tests/contract/test_expression_faces.py::test_a_copied_criterion_line_in_each_surface_turns_red
+tests/contract/test_expression_faces.py::test_duplicate_face_is_clean_over_the_declared_wide_scope
+tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+tests/contract/test_expression_gate_wiring.py::test_pre_completion_specs_stay_byte_identical
+tests/integration/test_docs_command_scenarios.py::test_c002_by_reference_only
+tests/integration/test_docs_command_scenarios.py::test_c002_improve_docs_reaches_the_capability_by_path_only
+tests/integration/test_docs_command_scenarios.py::test_c002_no_second_render_path
+tests/integration/test_docs_command_scenarios.py::test_c004_refusal_carried_through
+tests/integration/test_docs_command_scenarios.py::test_c008a_r3_r4_r5_wiring
+tests/integration/test_docs_command_scenarios.py::test_c008_authoring_r2_plans_and_r6_checks
+tests/integration/test_docs_command_scenarios.py::test_c019_no_new_command_no_new_tier
+--- comm -13 (both LC_ALL=C sorted) ---
+comm_13_lines=0
+--- membership sanity ---
+failed_names_outside_baseline=0
+failed_names_in_baseline=18

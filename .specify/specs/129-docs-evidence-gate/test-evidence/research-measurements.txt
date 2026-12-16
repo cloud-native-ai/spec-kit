@@ -1,0 +1,117 @@
+# Research measurements — 129-docs-evidence-gate — 2026-12-16
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate · stage_base: 68bea8a33 · all commands run from worktree root
+
+## M-01 — line counts and module inventories (2026-12-16)
+$ wc -l scripts/python/doc-consistency-check.py skills/external/create-docs/scripts/docs-utils.py shared/workflow/expression-gates.md skills/external/create-docs/references/engine-invocations.md shared/declarations/facts/expression-gate-faces.yaml
+  1756 scripts/python/doc-consistency-check.py
+  1008 skills/external/create-docs/scripts/docs-utils.py
+   190 shared/workflow/expression-gates.md
+    33 skills/external/create-docs/references/engine-invocations.md
+    19 shared/declarations/facts/expression-gate-faces.yaml
+  3006 total
+$ for f in tests/contract/test_doc_consistency_checker.py tests/contract/test_docs_utils_cli.py tests/unit/test_doc_consistency_rules.py tests/contract/test_expression_gates_doc.py tests/contract/test_expression_gate_wiring.py tests/integration/test_expression_line_pilot.py; do printf "%s %s " "$f" "$(wc -l < "$f")"; grep -c "^def test_" "$f"; done
+tests/contract/test_doc_consistency_checker.py 704 28
+tests/contract/test_docs_utils_cli.py 210 11
+tests/unit/test_doc_consistency_rules.py 323 14
+tests/contract/test_expression_gates_doc.py 793 21
+tests/contract/test_expression_gate_wiring.py 618 16
+tests/integration/test_expression_line_pilot.py 601 12
+
+## M-02 — mirror baseline before edit
+$ python3 .specify/scripts/python/sync-mirrors.py --check; echo rc=$?
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+rc=0
+
+## M-03 — MIRROR_PAIRS and PROJECTED_FILES declaration rows
+$ sed -n "93,101p" scripts/python/sync-mirrors.py
+MIRROR_PAIRS = [
+    ("templates", ".specify/templates", False, {"commands"}),
+    ("skills/external", ".specify/skills", False, {"site", "internal"}),
+    ("skills/internal", ".specify/skills/internal", False, {"site"}),
+    ("agents", ".specify/agents/templates", False, set()),
+    ("scripts", ".specify/scripts", True, set()),
+    ("shared", ".specify/shared", False, set()),
+]
+
+
+## M-04 — git log behavior probes (sanctioned root .specify/.tmp/plan-probe, removed after probe)
+# repo with one commit:
+$ git -C <repo> log --format="%H %cs" -- untracked.md ; echo rc=$?   # -> empty stdout, rc=0
+$ git -C <repo> log -1 --format=%cs HEAD ; echo rc=$?                  # -> 2026-12-16, rc=0
+# unborn repo (git init, no commit):
+$ git -C <unborn> log --format="%H %cs" -- b.md ; echo rc=$?           # -> fatal: your current branch ... does not have any commits yet; rc=128
+$ git -C <unborn> log -1 --format=%cs HEAD ; echo rc=$?                # -> fatal: ambiguous argument HEAD; rc=128
+# non-git dir:
+$ git -C <nongit> log --format="%H %cs" -- b.md ; echo rc=$?            # -> fatal: not a git repository; rc=128
+
+## M-05 — git availability
+$ git --version
+git version 2.43.5
+
+## M-06 — docs machine area (docs/.speckit/) present in repo
+$ ls docs/.speckit
+audit
+plans
+runs
+target-structure.md
+$ git check-ignore -v docs/.speckit/validate-baseline.json; echo rc=$?
+rc=1
+$ docs-utils validate default reading on this repo
+{
+  "violations": []
+}
+rc=0
+
+## M-07 — existing dependency feature extraction readings (Inherited Blockers)
+$ grep -n '^## Deferred' .specify/features/037-docs-command.md
+(no ## Deferred)
+$ grep -n '^## Deferred' .specify/features/069-execution-expression-sdd.md
+(no ## Deferred)
+$ grep -n '^## Deferred' .specify/features/077-doc-sdd-integration.md
+(no ## Deferred)
+$ grep -n '^## Deferred' .specify/features/124-docs-pattern-discipline.md
+(no ## Deferred)
+$ grep -n '^## Deferred' .specify/features/125-gitignore-discipline.md
+(no ## Deferred)
+$ grep -nE "^[[:space:]]*SC-[0-9]{3}_status=(blocked|deferred|partial)" .specify/specs/{069-*/verification.md,077-*/verification.md,124-*/verification.md,125-*/verification.md,037-*/verification.md}
+.specify/specs/069-execution-expression-sdd/verification.md:36:SC-001_status=partial
+.specify/specs/069-execution-expression-sdd/verification.md:45:SC-002_status=partial
+.specify/specs/069-execution-expression-sdd/verification.md:54:SC-003_status=deferred
+.specify/specs/069-execution-expression-sdd/verification.md:64:SC-004_status=deferred
+.specify/specs/069-execution-expression-sdd/verification.md:74:SC-005_status=deferred
+.specify/specs/069-execution-expression-sdd/verification.md:84:SC-006_status=deferred
+.specify/specs/077-doc-sdd-integration/verification.md:77:SC-002_status=partial
+.specify/specs/077-doc-sdd-integration/verification.md:89:SC-005_status=partial
+.specify/specs/077-doc-sdd-integration/verification.md:101:SC-008_status=partial
+.specify/specs/124-docs-pattern-discipline/verification.md:311:SC-008_status=partial
+.specify/specs/125-gitignore-discipline/verification.md:115:SC-009_status=partial
+
+## M-08 — owner entry points in source files
+$ grep -n "def last_commit_date\|def parse_annotation\|def check_evidence\|def iter_lines" scripts/python/doc-consistency-check.py
+300:def iter_lines(path):
+406:def last_commit_date(path):
+442:def parse_annotation(raw):
+464:def check_evidence(paths, root):
+$ grep -n "def cmd_validate\|def main" skills/external/create-docs/scripts/docs-utils.py
+221:def cmd_validate(root: Path, extra_special: set[str] | None = None) -> dict:
+831:def main() -> int:
+$ grep -n "def parse_faces\|EVIDENCE_FACE_EXCLUDED_PATHS\|GRADE_MARKERS" scripts/python/doc-consistency-check.py | head
+50:GRADE_MARKERS = ("证据：", "证据:")
+92:EVIDENCE_FACE_EXCLUDED_PATHS = (
+401:    if rel in EVIDENCE_FACE_EXCLUDED_PATHS:
+445:    for candidate in GRADE_MARKERS:
+480:            parsed = parse_annotation(raw) if any(m in raw for m in GRADE_MARKERS) else None
+841:def parse_faces(raw):
+1357:            if in_fence or not any(marker in raw for marker in GRADE_MARKERS):

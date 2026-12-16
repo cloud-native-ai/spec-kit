@@ -1,0 +1,15 @@
+# Red-first evidence — 129-docs-evidence-gate (T005)
+
+Raw capture: `.specify/specs/129-docs-evidence-gate/test-evidence/red-first-2026-12-16.txt`
+Captured at: 2026-12-16T09:14:04Z (before any engine/owner-doc edit; PKG-1 write surface only)
+Tree state: the three evidence-face fixes, the docs-utils validate baseline flags/action and the
+expression-gates owner rule sentences are absent.
+All 23 failures are missing-subject assertion failures (no import/regex/fixture errors); 16 tests
+covering already-present behaviour pass.
+
+## Red-run record — tests/contract/test_docs_evidence_gate.py (C-25 guard suite, implement entry red run)
+red_run_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py
+red_run_exit_code=1
+red_run_failing_count=23
+red_run_failing_names=tests/contract/test_docs_evidence_gate.py::test_c25a_inline_code_only_marker_produces_no_finding,tests/contract/test_docs_evidence_gate.py::test_c25a_prose_offset_after_earlier_inline_code_marker,tests/contract/test_docs_evidence_gate.py::test_c25b_same_day_before_after_commit_parity,tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_fresh_passes_with_head_baseline,tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_stale_reports_as_of_stale,tests/contract/test_docs_evidence_gate.py::test_c25c_content_pointer_content_sequence,tests/contract/test_docs_evidence_gate.py::test_c25d_allow_special_flows_through_classification,tests/contract/test_docs_evidence_gate.py::test_c25d_fixed_violation_leaves_stale_entry_visible,tests/contract/test_docs_evidence_gate.py::test_c25d_identity_change_is_new_and_old_entry_stale,tests/contract/test_docs_evidence_gate.py::test_c25d_missing_and_malformed_baseline_input_errors,tests/contract/test_docs_evidence_gate.py::test_c25d_new_violation_reported_exit_one,tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_initial_freeze,tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_lifecycle_note_and_idempotence,tests/contract/test_docs_evidence_gate.py::test_c25d_validate_with_baseline_known_exit_zero,tests/contract/test_docs_evidence_gate.py::test_c25e_gate_then_commit_end_to_end,tests/contract/test_docs_evidence_gate.py::test_c25e_new_out_of_baseline_structure_violation_fails_gate,tests/contract/test_docs_evidence_gate.py::test_c25e_stale_and_malformed_annotation_fail_gate,tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_accepts_update_baseline_action,tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_help_advertises_baseline_and_note,tests/contract/test_docs_evidence_gate.py::test_c25f_flag_scope_baseline_and_note,tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_owned_by_expression_gates,tests/contract/test_docs_evidence_gate.py::test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side,tests/contract/test_docs_evidence_gate.py::test_c25h_source_and_mirror_shapes_agree
+red_run_evidence_path=.specify/specs/129-docs-evidence-gate/test-evidence/red-first-2026-12-16.txt
