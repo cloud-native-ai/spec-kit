@@ -42,9 +42,9 @@ SC-004_note=supporting path: empty-diff readings + definition-point counts + poi
 SC-004_evidence=test-evidence/us4-scope-readings.txt; test-evidence/us4-osot-check.txt
 
 SC-005_status=pass
-SC-005_value=镜像零新增漂移：sync-mirrors.py --check rc 0（six pairs byte-identical，复跑两次一致）；10 对触碰 source/mirror cmp rc 0；fresh specify init fixture 收到更新后的两份模板；4 个受钉测试同趟重钉且断言不削弱；受影响 17 文件套件 10 failed / 340 passed，全 10 失败名均在冻结基线 285 名内（comm -13 空，零新增失败）
-SC-005_note=supporting path: relative criterion readings — mirror check + cmp + fresh-init fixture + name-level comm -13 vs frozen baseline
-SC-005_evidence=test-evidence/mirror-parity-final.txt; test-evidence/mirror-refresh-verify.txt; test-evidence/distribution-check.txt; test-evidence/us5-repin-check.txt; test-evidence/affected-suite-run.txt
+SC-005_value=镜像零新增漂移：sync-mirrors.py --check rc 0（six pairs byte-identical，复跑两次一致）；10 对触碰 source/mirror cmp rc 0；fresh specify init fixture 收到更新后的两份模板；4 个受钉测试同趟重钉且断言不削弱；review-repair-r1 后按 targeted-set-v1（stage_base=db1e4ecbd；changed_paths 31；selected 439 文件，sha256 c91d7879…）机械派生相关集复跑：204+2 failed / 8865+15 passed / 4 skipped，206 个失败名全部在冻结基线 285 名内（LC_ALL=C comm -13 空，零新增失败；review 的 6 个基线外新失败名全部清零）；T044 手挑 17 文件历史读数保留于 GATE-1 段
+SC-005_note=supporting path: relative criterion readings — mirror check + cmp + fresh-init fixture + name-level comm -13 vs frozen baseline over the mechanically derived targeted-set-v1 selection
+SC-005_evidence=test-evidence/mirror-parity-final.txt; test-evidence/mirror-refresh-verify.txt; test-evidence/distribution-check.txt; test-evidence/us5-repin-check.txt; test-evidence/affected-suite-run.txt; test-evidence/review-repair-selection.txt; test-evidence/review-repair-targeted.txt; test-evidence/review-repair-targeted.names.txt; test-evidence/review-repair-r1.md
 
 SC-006_status=pass
 SC-006_value=**Input** 逐字承载：用户授权原文 60 chars + backlog 390 211 chars + backlog 385 306 chars 与派发简报 §1 逐字符一致（assert all present True，rc 0）；implement 复验同读数
@@ -348,6 +348,30 @@ $ comm -13 <(sort -u baseline-failed.txt) <(sort -u gate1-names.txt)
 (`<spec-dir>/baseline-failed.txt`, 285 entries, sha256 `d7399d05…0cfbfc`); `comm -13` name-level
 diff is empty → **PASS** (zero NEW failures). Full reading: `test-evidence/affected-suite-run.txt`
 (T042), `test-evidence/affected-suite-failed.names.txt`.
+
+### GATE-1 re-reading — review-repair round 1 (2026-12-16)
+
+Selection: `targeted-set-v1` (algorithm owner `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.3;
+selection record `test-evidence/review-repair-selection.txt`), `stage_base=db1e4ecbd`,
+`changed_paths` = `git diff --name-only --diff-filter=ACMR db1e4ecbd..HEAD` (31) ∪ `git status --porcelain` (0) = 31 paths;
+feature short name `requirements-sc-acceptance`, delivery surfaces `skills/external/sdd-loop-driver` and
+`docs/reference/skills/sdd-loop-driver.md`; candidates 657; selected **439** files (`LC_ALL=C sort -u`,
+sha256 `c91d787979fafbcc3f7a1e9785fa5124a2da26caba44e6b8bdf49a1f50a5c7e7`).
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh $(cat <439 selected paths>) -q --names-out .specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-targeted.names.txt
+204 failed, 8865 passed, 4 skipped, 1154 warnings in 93.88s (0:01:33)   # parallel pass
+2 failed, 15 passed, 9080 deselected, 6 warnings in 24.81s             # serial pass
+# failed-name list written: ... (206 entries) passes=2   exit_code=1 (pytest; 206 failed)
+$ LC_ALL=C comm -13 <(LC_ALL=C sort -u baseline-failed.txt) <(LC_ALL=C sort -u review-repair-targeted.names.txt)
+(no output; 0 new names)
+```
+
+206 failed / 8880 passed / 4 skipped; all 206 failed names are members of the implement-entry frozen baseline
+(`<spec-dir>/baseline-failed.txt`, 285 entries, sha256 `d7399d05…0cfbfc`); `comm -13` name-level diff is empty
+→ **PASS** (zero NEW failures). The review's 6 baseline-outside names (4 `test_pre_analyze_clause_form.py`,
+2 `test_isomorphism_map.py`) are no longer present. Full reading: `test-evidence/review-repair-targeted.txt`,
+`test-evidence/review-repair-targeted.names.txt`; repair record `test-evidence/review-repair-r1.md`.
 
 ### GATE-2 — every mirror obligation byte-identical
 
