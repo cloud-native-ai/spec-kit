@@ -95,7 +95,7 @@ Row validity: defined SC + valid scenario cell (non-empty with a valid locator p
 | Field | Rule |
 |-------|------|
 | `baseline_referent` | feature base commit `3152eaa216f281b881e5df14ca68180fac3e142c` |
-| `comparison_unit` | Expected Artifact Set member paths + evidence-sink path family (`.specify/specs/128-requirements-sc-acceptance/test-evidence/`) |
+| `comparison_unit` | Expected Artifact Set member paths + evidence-sink path family (`.specify/specs/128-requirements-sc-acceptance/test-evidence/`) + spec-root evidence files (`coverage-baseline.txt`, `baseline-failed.txt`; FR-019 / `skills/external/sdd-loop-driver/references/efficiency-model.md` §2) |
 | `allowed_delta` | named members ∪ mirror projections derived from edited sources by `scripts/python/sync-mirrors.py`; complement byte-identical to baseline; invariants inside the set (no unexpanded placeholders, existing section sequences/headings kept) |
 | `undefined_aggregates` | zero ("unaffected leaves" style phrases void per `shared/guidelines/closed-set-claims.md`) |
 

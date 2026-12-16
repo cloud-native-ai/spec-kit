@@ -1,0 +1,309 @@
+# US6 scope closure audit — 2026-12-16 (implement pkg6, T036)
+
+Package: pkg6 / attempt pkg6-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US6 — scope closure, closed-set-claims)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (short `3152eaa21`)
+
+## 1. Change set computation
+
+```text
+$ git diff --name-only 3152eaa21..HEAD | sort | wc -l
+181          # committed diff at HEAD 9e1685719 (pkg1..pkg5)
+$ git status --porcelain
+# pkg6 working-tree edits: 5 modified tracked paths, all already members of the 181:
+#   .specify/specs/128-requirements-sc-acceptance/plan.md
+#   .specify/specs/128-requirements-sc-acceptance/data-model.md
+#   .specify/specs/128-requirements-sc-acceptance/tasks.md
+#   shared/guidelines/requirements-guidelines.md
+#   .specify/shared/guidelines/requirements-guidelines.md
+# + 4 new pkg6 evidence files under test-evidence/ (T035–T038):
+#   test-evidence/us6-writing-compliance.txt
+#   test-evidence/scope-closure.txt
+#   test-evidence/us6-closed-set-claim.txt
+#   test-evidence/us6-plan-boundary.txt
+union total = 185 paths (181 committed diff + 4 new evidence; working-tree edits add 0 new paths)
+```
+
+## 2. Classification counts (union = 185)
+
+```text
+Expected Artifact Set named members (plan.md § Expected Artifact Set):  77
+  standard-spec-stage 13 / feature-delivery 58 / pinned-test 4 / lifecycle-target 2
+  declared EAS members absent from change set: 0 (all 77 present)
+Evidence-sink class:                                                    75
+  test-evidence/ path family: 73 (69 committed + 4 pkg6 evidence files)
+  spec-root coverage-baseline.txt: 1 (tasks-stage frozen coverage baseline)
+  spec-root baseline-failed.txt: 1 (FR-019 frozen baseline / two-slot test-budget list;
+    spelling owner skills/external/sdd-loop-driver/references/efficiency-model.md §2;
+    allowed per pre-disclosure unique reading; literal enumerations aligned in plan.md:252,
+    data-model.md E-9, tasks.md row 78 + T036 via PLAN-EDIT minor)
+Auxiliary named classes (124/125 precedent; non-feature framework/workflow records):
+  EAS-standard-spec-stage later-stage workflow artifacts:                7
+  framework-stage-accounting (DECLARED_ACCOUNTING_ROOTS):              24
+  framework-stage-accounting (observer instance registration):           2
+VIOLATION (unclassified / unauthorized / forbidden surface changed):     0
+Literal containment gap (change_set − (EAS 77 named ∪ evidence-sink 75)): 33
+  = 7 later-stage workflow artifacts + 24 framework accounting records + 2 observer files
+```
+
+The 33 gap paths are NOT EAS named members and are NOT in the evidence-sink path family;
+the literal `change_set ⊆ EAS ∪ 证据落点类` does not hold for them. They are recorded in
+their named classes, not reclassified into the allowed classes.
+
+## 3. Per-path classification
+
+### 3.1 Expected Artifact Set named members (77)
+
+```text
+.specify/features.md
+.specify/features/128-requirements-sc-acceptance.md
+.specify/scripts/python/validate-requirements.py
+.specify/shared/declarations/facts/driver-gate-roster.yaml
+.specify/shared/guidelines/requirements-guidelines.md
+.specify/shared/workflow/acceptance-hardening.md
+.specify/shared/workflow/expression-gates.md
+.specify/skills/internal/create-plan/SKILL.md
+.specify/skills/internal/create-requirements/SKILL.md
+.specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py
+.specify/specs/128-requirements-sc-acceptance/checklists/requirements.md
+.specify/specs/128-requirements-sc-acceptance/contracts/requirements-template-sections.contract.md
+.specify/specs/128-requirements-sc-acceptance/contracts/sc-acceptance-coverage-gate.contract.md
+.specify/specs/128-requirements-sc-acceptance/contracts/scope-and-containment.contract.md
+.specify/specs/128-requirements-sc-acceptance/contracts/tech-agnostic-exception.contract.md
+.specify/specs/128-requirements-sc-acceptance/data-model.md
+.specify/specs/128-requirements-sc-acceptance/feature-ref.md
+.specify/specs/128-requirements-sc-acceptance/plan.md
+.specify/specs/128-requirements-sc-acceptance/quickstart.md
+.specify/specs/128-requirements-sc-acceptance/requirements.md
+.specify/specs/128-requirements-sc-acceptance/research.md
+.specify/specs/128-requirements-sc-acceptance/tasks.md
+.specify/specs/128-requirements-sc-acceptance/verification.md
+.specify/templates/plan-template.md
+.specify/templates/requirements-template.md
+docs/reference/commands/requirements.md
+scripts/python/validate-requirements.py
+shared/declarations/facts/driver-gate-roster.yaml
+shared/guidelines/requirements-guidelines.md
+shared/workflow/acceptance-hardening.md
+shared/workflow/expression-gates.md
+skills/external/sdd-loop-driver/scripts/pre-analyze-check.py
+skills/internal/create-plan/SKILL.md
+skills/internal/create-requirements/SKILL.md
+templates/plan-template.md
+templates/requirements-template.md
+tests/contract/test_checker_form.py
+tests/contract/test_expected_artifact_set_contract.py
+tests/contract/test_expression_gate_wiring.py
+tests/contract/test_requirements_checker.py
+tests/contract/test_requirements_sc_scope_contract.py
+tests/contract/test_requirements_sections_contract.py
+tests/contract/test_sc_acceptance_gate_contract.py
+tests/contract/test_tech_agnostic_exception_contract.py
+tests/fixtures/acceptance-hardening/inherited-clean/plan.md
+tests/fixtures/acceptance-hardening/inherited-mutation/plan.md
+tests/fixtures/acceptance-hardening/positive/plan.md
+tests/fixtures/acceptance-hardening/premise-mutation/plan.md
+tests/fixtures/acceptance-hardening/runtime-gap-mutation/plan.md
+tests/fixtures/acceptance-hardening/runtime-zero-row/plan.md
+tests/fixtures/expression_line/requirements.md
+tests/fixtures/requirements-sc-acceptance/class/execution-sample/requirements.md
+tests/fixtures/requirements-sc-acceptance/class/expression-sample/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/covered-source-a/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/covered-source-a/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/covered-source-b/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/covered-source-b/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/duplicate-invalid/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/duplicate-invalid/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/empty-evidence/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/empty-evidence/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/empty-scenario/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/empty-scenario/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/missing-sc/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/missing-sc/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/no-sc/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/no-sc/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/prose-only/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/prose-only/requirements.md
+tests/fixtures/requirements-sc-acceptance/gate/unknown-sc/plan.md
+tests/fixtures/requirements-sc-acceptance/gate/unknown-sc/requirements.md
+tests/fixtures/requirements-sc-acceptance/sections/empty-assumptions.md
+tests/fixtures/requirements-sc-acceptance/sections/h3-assumptions.md
+tests/fixtures/requirements-sc-acceptance/sections/legacy-undeclared.md
+tests/fixtures/requirements-sc-acceptance/sections/missing-assumptions.md
+tests/fixtures/requirements-sc-acceptance/sections/none-assumptions.md
+tests/fixtures/requirements-sc-acceptance/sections/valid-declared.md
+```
+
+### 3.2 Evidence-sink class (75)
+
+Path-family predicate: `.specify/specs/128-requirements-sc-acceptance/test-evidence/` path
+family + spec-root `coverage-baseline.txt` + spec-root `baseline-failed.txt` (FR-019).
+
+```text
+.specify/specs/128-requirements-sc-acceptance/baseline-failed.txt
+.specify/specs/128-requirements-sc-acceptance/coverage-baseline.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/a1-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/a2-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/a3-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/merged-report.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r2-a1-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r2-a2-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r2-a3-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r3-a1-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r3-a2-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r3-a3-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r4-a1-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r4-a2-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/r4-a3-findings.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/repair-r1.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/repair-r2.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/repair-r3.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/analyze/verifier-dispatch.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-gates.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-selfcheck.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-spec-readings.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-stage-2026-12-16.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/checklist.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/clarify-facts.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/clarify-gates.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/clarify.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/coverage-accounting.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/distribution-check.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/e2-baseline-run.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/flow-class-lookup.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/implement.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/measurements-2026-12-16.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/mirror-parity-final.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/plan-audit.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/plan-baseline.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/plan-gates.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/plan-sweep-readings.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/plan.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/pre-analyze.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/pre-change-measurements.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/red-first-2026-12-16.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/red-first-evidence.md
+.specify/specs/128-requirements-sc-acceptance/test-evidence/repair-r1-gates.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/repair-r1.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/repair-r2-gates.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/repair-r2.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/repair-r3-gates.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/repair-r3.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/requirements-validator.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/requirements.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/scope-closure.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/tasks-gates.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/tasks.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us1-guard-run.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us2-guard-run.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us3-guard-run.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us3-non-retroactive.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us4-osot-check.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us4-scope-readings.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us5-corpus-safety.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us5-repin-check.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-closed-set-claim.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-plan-boundary.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-writing-compliance.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/verbatim-check-implement.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/verbatim-check.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/workspace-analyze.json
+.specify/specs/128-requirements-sc-acceptance/test-evidence/workspace-checklist.json
+.specify/specs/128-requirements-sc-acceptance/test-evidence/workspace-clarify.json
+.specify/specs/128-requirements-sc-acceptance/test-evidence/workspace-plan.json
+.specify/specs/128-requirements-sc-acceptance/test-evidence/workspace-requirements.json
+.specify/specs/128-requirements-sc-acceptance/test-evidence/workspace-tasks.json
+.specify/specs/128-requirements-sc-acceptance/test-evidence/zero-new-mechanism.txt
+```
+
+### 3.3 Named out-of-union classes (33)
+
+EAS-standard-spec-stage later-stage workflow artifacts (7; 124/125 precedent):
+
+```text
+.specify/specs/128-requirements-sc-acceptance/checklists/requirements-quality-2026-12-16.md
+.specify/specs/128-requirements-sc-acceptance/checkpoints/01-requirements.md
+.specify/specs/128-requirements-sc-acceptance/checkpoints/02-clarify.md
+.specify/specs/128-requirements-sc-acceptance/checkpoints/03-plan.md
+.specify/specs/128-requirements-sc-acceptance/checkpoints/04-tasks.md
+.specify/specs/128-requirements-sc-acceptance/checkpoints/05-checklist.md
+.specify/specs/128-requirements-sc-acceptance/checkpoints/06-analyze.md
+```
+
+framework-stage-accounting — declared accounting roots (24; owner
+`tests/contract/test_closure_hard_gate.py` `DECLARED_ACCOUNTING_ROOTS`; stage
+`Wrap-up 记账必需` in `skills/external/sdd-loop-driver/references/stage-prompts.md`):
+
+```text
+.specify/exec-quant/records/20261216T080831295410Z-e07dba02.json
+.specify/exec-quant/records/20261216T081434638152Z-e62364f1.json
+.specify/exec-quant/records/20261216T083406714080Z-288a5eaa.json
+.specify/exec-quant/records/20261216T084454447985Z-6ab6c76a.json
+.specify/exec-quant/records/20261216T085757557157Z-1b2a7f23.json
+.specify/exec-quant/records/20261216T094210348029Z-f357fce6.json
+.specify/feedback/20261216T080831Z-speckit-requirements.md
+.specify/feedback/20261216T081440Z-speckit-clarify.md
+.specify/feedback/20261216T083449Z-speckit-plan.md
+.specify/feedback/20261216T084459Z-speckit-tasks.md
+.specify/feedback/20261216T085804Z-skill-create-checklist.md
+.specify/feedback/20261216T094210Z-speckit-analyze.md
+.specify/retention/closeout/20261216T080835Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-requirements.md
+.specify/retention/closeout/20261216T081444Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-clarify.md
+.specify/retention/closeout/20261216T083453Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-plan.md
+.specify/retention/closeout/20261216T084520Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-tasks.md
+.specify/retention/closeout/20261216T085815Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-checklist.md
+.specify/retention/closeout/20261216T094215Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-analyze.md
+.specify/session/20261216T080826Z-run-determination-speckit-requirements-r20261216t075252z-128.md
+.specify/session/20261216T081431Z-run-determination-speckit-clarify-r20261216t075252z-128a.md
+.specify/session/20261216T083409Z-run-determination-speckit-plan-r20261216t075252z-128a.md
+.specify/session/20261216T084450Z-run-determination-speckit-tasks-r20261216t075252z-128a.md
+.specify/session/20261216T085755Z-run-determination-skill-create-checklist-r20261216t075252z-1.md
+.specify/session/20261216T094210Z-run-determination-speckit-analyze-r20261216t075252z-128a.md
+```
+
+framework-stage-accounting — driver observer instance registration (2;
+`skills/external/sdd-loop-driver/SKILL.md` § Observer Instance, pre-requirements commit
+`801a4837b` acknowledged in requirements.md status anchor):
+
+```text
+.qoder/agents/sdd-observer-128-requirements-sc-acceptance.agent.md
+.specify/agents/instances/sdd-observer-128-requirements-sc-acceptance.agent.md
+```
+
+### 3.4 Violations (0)
+
+None. Every change-set path is in one of the named categories above; no unclassified path
+exists.
+
+## 4. Additional closure assertions
+
+- **Existing spec directories untouched**: `git diff --name-only 3152eaa21..HEAD -- .specify/specs | grep -v '^\.specify/specs/128-requirements-sc-acceptance/' | wc -l` = 0; untracked/porcelain outside the feature dir = 0.
+- **Existing owner body unchanged beyond designated edits** (re-measured vs feature base; `git diff --numstat`):
+  - `shared/guidelines/requirements-guidelines.md`: 48 add / 5 remove — removed lines are the five FR-009/C-205 designated consumer-surface lines (checklist lines 22/33/44, Quick Rule line, SC Guidelines line); rest is designated new sections (Section Contract / Technology-Agnostic Exception / Acceptance Scenarios & SC Citation), checklist items and pointer additions.
+  - `shared/workflow/acceptance-hardening.md`: 18 add / 0 remove — one appended section.
+  - `shared/workflow/expression-gates.md`: 2 add / 2 remove — `G-req-clarity` row (T009) and `G-plan-fact` row (T022) mandated updates only.
+  - `shared/declarations/facts/driver-gate-roster.yaml`: 1 add / 0 remove — one checks line.
+  - `templates/requirements-template.md`: 42 add / 1 remove — FR-009/C-205 line 138 + three new sections/guidance.
+  - `templates/plan-template.md`: 21 add / 0 remove — appended section only.
+  - `skills/internal/create-requirements/SKILL.md`: 22 add / 2 remove — T011 template-load wiring + FR-009/C-205 step 11.
+  - `skills/internal/create-plan/SKILL.md`: 7 add / 2 remove — T023 Step 5 finalization only (§ Phase 1 byte-identical, `us4-scope-readings.txt`).
+  - `docs/reference/commands/requirements.md`: 4 add / 2 remove — FR-009/C-205 lines 39/70 + section list.
+  - `scripts/python/validate-requirements.py`: 63 add / 1 remove — T009 seventh label plumbing; `pre-analyze-check.py`: 133 add / 0 remove — T020 new check.
+  - Four adjacent points: `us4-scope-readings.txt` — three owner files empty `git diff`; `create-plan` § Phase 1 byte-identical (897 B sha256 `05e708b8…`); `manage-constitution` § Step 4 byte-identical (1090 B).
+- **Repository dirty files untouched**: worktree `git status --porcelain` was empty at pkg6 audit start; no pre-existing dirty path converged; no path outside the feature set appears in the working tree.
+- **Legacy exempt and old plans not rewritten**: `us5-corpus-safety.txt` — 49/49 declared-class specs pass `assumptions-required`, legacy 053 spec and `legacy-undeclared.md` fixture emit no finding; existing `.specify/specs/*` other than 128 carry zero edits vs base (`git diff --name-only 3152eaa21..HEAD -- .specify/specs` outside 128 = 0); `us3-non-retroactive.txt` — gate active only for plan stages after this feature; old closed plans untouched.
+- **Forbidden-surface checks**: `shared/guidelines/confirmation-gates.md`, `scripts/python/scan-temp-usage.py`, `scripts/python/scan-confirmation-gates.py` absent from change set; `.specify/constitution.md`, `.specify/instructions.md` absent from change set.
+- **Structural invariants inside allowed set**: 12 changed `.py` files compile clean (0 errors); 2 changed YAML files parse clean (0 errors); 23 changed markdown files retain base headings as subsequence (0 failures); strict placeholder tokens = 0; active clarification markers = 0 (see `us6-writing-compliance.txt`).
+
+## Verdict
+
+Feature-authored change face (EAS 77 named ∪ evidence-sink 75 = 152) is fully classified; no
+unauthorized/unclassified path exists (`violations = 0`), existing specs, existing owner
+body (beyond designated edits), legacy corpus and old plans are untouched. The literal
+containment gap is 33 named out-of-union framework/workflow paths (7 later-stage workflow
+artifacts + 24 framework stage-accounting records + 2 observer instance files); the literal
+`change_set ⊆ EAS ∪ 证据落点类` does not hold for them. Recorded honestly for T037
+(`us6-closed-set-claim.txt`); no in-place scope broadening performed. Pre-disclosure on
+`baseline-failed.txt` handled as evidence-sink allowed artifact per FR-019 unique reading
+with minor enumeration alignment. C-408 / FR-016 / FR-022 / SC-007 closure audit executed.

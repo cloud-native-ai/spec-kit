@@ -249,7 +249,7 @@ tests/fixtures/expression_line/         # requirements.md gains Assumptions sect
 | `.specify/features.md` | lifecycle-target | modify | 128 行 `Draft → Planned` + Last Updated（表头与数据行同趟编辑） |
 
 - **Lifecycle target**: present — `.specify/features/<ID>.md` 详情文件与 `.specify/features.md` 索引行；登记规则 owner 为 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules，本表不复述。
-- Evidence sink (allowed delta class, not members): `.specify/specs/128-requirements-sc-acceptance/test-evidence/` path family.
+- Evidence sink (allowed delta class, not members): `.specify/specs/128-requirements-sc-acceptance/test-evidence/` path family plus spec-root evidence files `coverage-baseline.txt` (tasks-stage coverage baseline freeze) and `baseline-failed.txt` (FR-019 frozen baseline / two-slot test-budget list; spelling owned by `skills/external/sdd-loop-driver/references/efficiency-model.md` §2).
 
 ### Mirror Obligations
 
