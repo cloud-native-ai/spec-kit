@@ -3,9 +3,9 @@
 **Feature ID**: 127
 **Name**: Deterministic Checklist Gate（确定性 checklist 校验门）
 **Description**: 为 checklist 阶段补齐确定性校验门与机械 lint：在 `scripts/python/` 新增只读确定性 checklist 校验器（CHK 编号连续性、可追溯、禁起首、`file:line` 解析）与三条机械 lint（FR/SC scope predicate 漂移、modal-verb 一致性、credential-channel 交叉引用）；修正 checklist 模板缺 Readers/Reading scenario（G-checklist-reader 首跑必败）与 soft cap 40 和 FR/delivery/task 规模区间的冲突；接入 create-checklist 工作流并对 checklist 阶段确定性算子与 `pre-analyze --stage` 划界；相邻修复 create-checklist Wrap-up 缺 `--feature` 与 sanitize unknown-residue 修复入口指向 `/speckit.sanitize --lane layout`；按双身份镜像/副本/编译面机制同步并配定向守卫。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-16
-**Last Updated**: 2026-12-16（requirements 落盘：28 FR / 9 SC / 15 assumptions / 13 RS rows / 8 EPs；clarify 回写 FR-003/004/006/007/008/010/011/012/013/014/015/016/017/018/019/020/021/022/023/024/025 + Edge Cases + Assumptions + 新增 STR-006（5 → 6）+ Clarifications 会话（Q 6 → 11）；绑定复扫保留 127）
+**Last Updated**: 2026-12-16（requirements 落盘：28 FR / 9 SC / 15 assumptions / 13 RS rows / 8 EPs；clarify 回写 FR-003/004/006/007/008/010/011/012/013/014/015/016/017/018/019/020/021/022/023/024/025 + Edge Cases + Assumptions + 新增 STR-006（5 → 6）+ Clarifications 会话（Q 6 → 11）；绑定复扫保留 127；plan 落盘：设计产物 bundle（plan/research/data-model/quickstart/contracts 5 份 42 条款/feature-ref）、Fact Impact Sweep affected 7 test files / 7 fact entries、Constitution Check 26 行全 Pass、门读数与 E3 not-run-docs-only；状态 Draft → Planned）
 
 **Readers**: spec-kit 框架维护者、参与 SDD 工作流的代理与下游项目的 checklist 使用者——需要核对 Feature 127（Deterministic Checklist Gate（确定性 checklist 校验门））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。
 **Reading scenario**: 当需要核对 Feature 127（Deterministic Checklist Gate（确定性 checklist 校验门））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -40,6 +40,12 @@ Clarify 阶段（2026-12-16，Mode A 无人值守自裁，无提问）：
 
 Clarify 门读数：`validate-requirements` status ok（402 行 / 37 definition rows / 6 shared strings，doc-order pass，0 error / 0 warning）；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；`overlap-check` decision=clear；Clarifications Q 行 6 → 11（append-only）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`，stage_base=518ed1349）。
 
+## Planned Delivery
+
+- **Expected artifact set**: `.specify/specs/127-deterministic-checklist-gate/plan.md` § `### Expected Artifact Set` — form `standard`（含 87 编译单元 / 108 per-tool 副本 / 60 技能镜像的机械枚举与证据落点类声明）
+- **Fact impact sweep**: `.specify/specs/127-deterministic-checklist-gate/plan.md` § `## Fact Impact Sweep` — `affected: 7 test files / 7 fact entries`
+- **Design bundle**: `plan.md`、`research.md`（Q1–Q8 + M-01…M-19 + C-D1…C-D6）、`data-model.md`（E-1…E-15 / I-01…I-12 / V-01…V-15）、`contracts/`（5 份 42 条款 C-01…C-42）、`quickstart.md`（S-1…S-4）、`feature-ref.md`
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/127-deterministic-checklist-gate/requirements.md` — 28 FR / 9 SC / 15 assumptions / 13 RS rows / 8 EPs; Flow Class `execution`; commission originals preserved verbatim in `**Input**`.
@@ -56,6 +62,8 @@ Clarify 门读数：`validate-requirements` status ok（402 行 / 37 definition 
 - 固定身份 127 / `deterministic-checklist-gate` 沿用派发简报 §0；未运行 `create-new-requirements.sh`（spec 目录由驱动 scaffold，就地填写）。
 - requirements 阶段默认裁决（A-01…A-15）待 clarify 复扫与 plan 细化；`pre-analyze --stage` 划界与 soft cap 规则方向可在 clarify/plan 依实证修订并留证。
 - 测试预算：文档型阶段，E3 stage-status 记 `not-run-docs-only`（stage_base=`3152eaa216f281b881e5df14ca68180fac3e142c`）。
+- **plan 阶段新增裁决与落点**：单一引擎 `scripts/python/validate-checklist.py`（[[STR-001]]）的四检查/三 lint 契约、JSON schema、退出码与零写盘（C-01…C-23）；`--lint` 为 lint-only、不带时仅四项结构检查（PA2）；闭合常量单一拥有（PA3）；requirements 缺失一律退出 2、仅 repo 根不可解析降级（PA4）；soft-cap 溢出告警形态（PA5）；模板读者两行（C-24/C-25）与 soft-cap 收敛 + 规则/红绿示例（C-26/C-27）；create-checklist 接线与阈值指针化（C-28/C-29）；阶段划界 + driver 一行指针（C-30）；Wrap-up `--feature` 生成源修复经 compile→regen→sync 全量扇出传播（C-33/C-34，87+108+60 派生文件）；sanitize 技能 + `src` 两处 refusal + `docs` migrate 行同指 `/speckit.sanitize --lane layout`（C-35/C-36）；三个新测试模块 + 既有受钉测试同趟更新不削弱（C-37/C-38）；SC-009 包含性五要件与证据落点类（C-39）。本阶段只落设计制品与证据，实现面留给 implement。
+- **plan 门读数**：`validate-requirements` status ok（402 行 / 37 definition rows / 6 shared strings，0 error / 0 warning）；`pre-analyze-check --stage plan` decision=pass；`validate-decision-tensions` 0 error / 0 warning（3 记录）；`overlap-check` 裁决记录于 `test-evidence/plan-gates.txt`；同作者审计落 `test-evidence/plan-audit.md`；E3 `not-run-docs-only`（`test-evidence/plan.jsonl`，stage_base=ab0cf3a9e）。
 
 ## Future Evolution Suggestions
 
@@ -77,3 +85,4 @@ Clarify 门读数：`validate-requirements` status ok（402 行 / 37 definition 
 |------|-------|--------|------|
 | 2026-12-16 | requirements | Draft | 28 FR / 9 SC / 15 assumptions / 13 RS rows / 8 EPs；validator `status ok` 0 error / 0 warning（391 行 / 37 definition rows / 5 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 0 advisory）；E3 `not-run-docs-only`（stage_base=3152eaa216f281b881e5df14ca68180fac3e142c）；Feature 127 行 + 本详情文件已注册；绑定待 clarify 复扫（A-12） |
 | 2026-12-16 | clarify | Draft | Mode A 无人值守自裁 5 条 Clarifications 行（Q 6 → 11，append-only）：校验器/lint 载体与接口/schema/闭合常量 owner；三条 lint 规则细则；读者声明语法与阶段划界（pre-analyze 不变 + driver U4 复跑读数）；Wrap-up `--feature` 生成源修复 + sanitize/migrate 同指 `/speckit.sanitize --lane layout`；同步范围/守卫落点/受钉测试边界 + Feature 绑定复扫保留 127；回写 FR-003/004/006/007/008/010/011/012/013/014/015/016/017/018/019/020/021/022/023/024/025 + Edge Cases + A-02…A-10/A-12/A-15 + 新增 STR-006（5 → 6）；validator `status ok`（402 行 / 37 definition rows / 6 shared strings，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 0 advisory）；overlap `clear`；E3 `not-run-docs-only`（stage_base=518ed1349，`test-evidence/clarify.jsonl`） |
+| 2026-12-16 | plan | Planned | plan 设计产物 bundle 落盘（plan/research/data-model/quickstart/5 contracts 42 条款/feature-ref）；Fact Impact Sweep affected 7 test files / 7 fact entries；Expected Artifact Set standard（含 87 编译单元 + 108 副本 + 60 技能镜像机械枚举）；Constitution Check 26/26 Pass；Decision Tensions T-001…T-003；pre-analyze `--stage plan` pass；validate-decision-tensions ok（3 记录）；E3 `not-run-docs-only`（stage_base=ab0cf3a9e，`test-evidence/plan.jsonl`）；状态 Draft → Planned |

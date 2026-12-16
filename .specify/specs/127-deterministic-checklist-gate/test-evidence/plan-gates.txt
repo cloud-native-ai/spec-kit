@@ -1,0 +1,91 @@
+# Plan-stage deterministic gates — 2026-12-16 (line 127-deterministic-checklist-gate, stage plan)
+# stage_base = ab0cf3a9e (checkpoint 02; per dispatch TEST BUDGET)
+# Readings taken in worktree 127-deterministic-checklist-gate after plan artifacts landed and audit fixes applied.
+
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:127-deterministic-checklist-gate"
+unit_id: spec:127-deterministic-checklist-gate
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/127-deterministic-checklist-gate/requirements.md
+file: .specify/specs/127-deterministic-checklist-gate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 402 lines, 37 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+exit=0
+# requirements.md unchanged by plan (git diff empty for requirements.md); re-run for completeness.
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage plan --repo .
+{"stage": "plan", "decision": "pass", ... "summary": {"errors": 0, "advisories": 47, "waived": 0, "fr": 28, "sc": 9, "tasks": 0, "clauses": 42, "files": 12}, "checked_at": "2026-12-16T08:38:02Z"}
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=47 waived=0
+exit=0
+# Advisories (47) are expected missing-path entries for deliverables named by plan/requirements/contracts and
+# not yet created (implement-stage files: tests/unit/test_validate_checklist.py, tests/contract/test_checklist_validator.py,
+# tests/contract/test_checklist_gate.py, .specify/scripts/python/validate-checklist.py; plus placeholder ellipsis paths
+# in explanatory prose and the archived 069a path recorded as a known baseline defect C-D1). 0 errors.
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=47 waived=0
+exit=0
+# Same advisory set (plan.md/contracts now present in the formal artifact set for stage requirements re-check).
+
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/127-deterministic-checklist-gate
+spec: .specify/specs/127-deterministic-checklist-gate
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 721 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 scripts/python/clause_extract.py .specify/specs/127-deterministic-checklist-gate/contracts/*.md
+adjacent-distribution-guard.contract.md	form=md-bold-closed	clauses=10   # C-33..C-42
+check-rules.contract.md	form=md-bold-closed	clauses=9               # C-08..C-16
+engine-interface.contract.md	form=md-bold-closed	clauses=7          # C-01..C-07
+lint-rules.contract.md	form=md-bold-closed	clauses=7               # C-17..C-23
+template-methodology-wiring.contract.md	form=md-bold-closed	clauses=9  # C-24..C-32
+exit=0
+# clause ids contiguous C-01..C-42; every contract header **FR 覆盖** == union of clause citations;
+# feature-ref FR→clause (28 rows) == actual clause citations for all FR-001..FR-028 (checked programmatically).
+
+$ python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --repo .
+overlap-check: current=127-deterministic-checklist-gate checked=108 overlaps=95 decision=overlap
+exit=1
+# ADJUDICATION (recorded, same handling as sibling plan precedent 125):
+#   decision=overlap is expected for a framework repo whose shared roots are edited by many historical features.
+#   All 95 overlap rows are `same-path` or `nested-path` claims derived from earlier specs' delivered path sets over
+#   EXISTING shared-root files/directories (templates/commands/checklist.md, templates/commands/, src/specify_cli/__init__.py,
+#   scripts/python/run-determination.py, scripts/python/ (directory), skills/internal/create-checklist/SKILL.md,
+#   skills/internal/sanitize-materials/SKILL.md, skills/external/sdd-loop-driver/references/stage-prompts.md,
+#   shared/guidelines/checklist-methodology.md, templates/checklist-template.md, docs/reference/commands/migrate.md,
+#   scripts/bash/run-tests.sh — the last captured from an evidence-column backtick and not edited by this line).
+#   No other feature claims the new file scripts/python/validate-checklist.py (only nested-path directory claims over
+#   scripts/python by earlier specs). All current_paths are intended delivery/read roots declared in feature-ref.md;
+#   no conflicting ownership or overlapping write intent exists. Adjudication: proceed to tasks.
+
+# Plan integrity gates (manual probe, 2026-12-16)
+# - one `# Implementation Plan:` heading; `**Requirement → Feature**` stamp present
+# - residual `[UPPER_SNAKE_CASE]` placeholders: none
+# - Constitution Check rows: 26 (verbatim headings of .specify/constitution.md v1.23.0; all Pass)
+# - Expected Artifact Set: 292 unique member rows (13 standard-spec-stage + 267 feature-delivery + 10 pinned-test +
+#   2 lifecycle-target), zero duplicate member paths
+# - Mirror baseline (pre-edit): compile-embeds --check 87 units zero drift; regen-command-copies --check OK;
+#   sync-mirrors --check rc 0 (templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 140 / shared 140)
+# - TEST BUDGET: targeted-set-v1 with stage_base=ab0cf3a9e; docs-only stage -> not-run-docs-only
+#   (E3 stage-status row in test-evidence/plan.jsonl, six reduced fields)
