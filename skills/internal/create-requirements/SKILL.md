@@ -68,7 +68,11 @@ not been read yet".
 
 ### 4. Load the template
 
-Load `.specify/templates/requirements-template.md` for the required sections.
+Load `.specify/templates/requirements-template.md` for the required sections. The template
+carries the three-section contract — `Assumptions` (mandatory for declared-class specs),
+`Open Questions` (optional, non-blocking) and `Architecture` (optional requirement-level
+context); the rule owner is `.specify/shared/guidelines/requirements-guidelines.md`
+§ Section Contract (三节契约).
 
 ### 5. Execute spec generation
 
@@ -118,6 +122,13 @@ Load `.specify/templates/requirements-template.md` for the required sections.
 10. **Generate testable Functional Requirements.**
 11. **Define measurable, technology-agnostic Success Criteria.**
 12. **Identify Key Entities** (if data involved).
+13. **Fill the three sections** per `.specify/shared/guidelines/requirements-guidelines.md`
+   § Section Contract (三节契约): `Assumptions` (mandatory for declared-class specs —
+   at least one non-empty item or explicit `None`), `Open Questions` (optional,
+   non-blocking only — entries carry a `Q-NN` id and a `deferred` / `resolved`
+   disposition; blocking ambiguity keeps its `[NEEDS CLARIFICATION:` marker in the
+   requirement row) and `Architecture` (optional requirement-level context — define no
+   FR/SC item; detailed design belongs to plan).
 
 ### 6. Write the spec
 
@@ -130,6 +141,11 @@ Run the deterministic checker FIRST — `python3 .specify/scripts/python/validat
 it reports any ERROR, **STOP** and fix the spec, re-running until it exits 0: the
 checklist and the clarification loop both come after, and neither may start while an
 ERROR stands.
+
+The checker's `assumptions-required` label judges the mandatory `Assumptions` section on
+declared-class specs; the checklist records the three-section items (`Open Questions`
+dispositions and `Architecture` traceability) owned by
+`.specify/shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约).
 
 Then follow the validation process in `.specify/shared/guidelines/requirements-guidelines.md`:
 

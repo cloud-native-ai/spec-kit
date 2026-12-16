@@ -10,6 +10,10 @@ After writing the initial spec, validate it against these quality criteria:
 
 Generate a checklist file at `FEATURE_DIR/checklists/requirements.md`:
 
+The three-section contract (`## Section Contract (三节契约)` below) adds two items to record:
+- Open Questions: no blocking item remains and every entry carries a disposition
+- Architecture: every assertion traces to an FR, SC or explicit constraint; plan references rather than repeats
+
 ```markdown
 # Specification Quality Checklist: [FEATURE NAME]
 
@@ -35,6 +39,8 @@ Generate a checklist file at `FEATURE_DIR/checklists/requirements.md`:
 - [ ] Edge cases are identified
 - [ ] Scope is clearly bounded
 - [ ] Dependencies and assumptions identified
+- [ ] Open Questions carries no blocking item and every entry has a disposition
+- [ ] Architecture assertions each trace to an FR, SC or explicit constraint; plan references rather than repeats
 
 ## Feature Readiness
 
@@ -95,6 +101,14 @@ Generate a checklist file at `FEATURE_DIR/checklists/requirements.md`:
   6. Update spec after user responds — record each accepted answer under `## Clarifications` > `### Session YYYY-MM-DD` (same convention as /speckit.clarify), never as loose bullets outside a session heading
   7. Re-run validation after all resolved
 
+## Section Contract (三节契约)
+
+Owner of the three-section rule body for `[[STR-001]]` `## Assumptions`, `[[STR-002]]` `## Open Questions` and `[[STR-003]]` `## Architecture`. `templates/requirements-template.md` carries only the heading skeleton and a short author-guidance comment; the status, body rule and deterministic label mapping live here and nowhere else.
+
+- **Assumptions (`[[STR-001]]`) — mandatory for declared-class specs.** Every spec whose header declares `**Flow Class**` (execution or expression) carries an `Assumptions` section (H2 or H3 heading whose text starts with `Assumptions`) with at least one non-empty content item after HTML comments and fenced code blocks are stripped, or an explicit `None` when the spec rests on no assumptions. The deterministic validator label `assumptions-required` (`scripts/python/validate-requirements.py`) judges it: a missing or empty section fails naming the section, and undeclared legacy specs are exempt (scope, not decidability — same declaration predicate as `path-marker`). Answers settled by `/speckit.clarify` belong under `## Clarifications`, not here.
+- **Open Questions (`[[STR-002]]`) — optional, non-blocking only.** Carries unresolved questions that do not block planning. Every entry has a stable `Q-NN` id and a disposition: `deferred` naming the owner and timing, or `resolved` pointing to the matching `## Clarifications` line. A blocking ambiguity MUST stay in its requirement row as the `[NEEDS CLARIFICATION:` marker — it MUST NOT live only in Open Questions. No validator label is assigned here; the requirements-quality checklist and review judge this section.
+- **Architecture (`[[STR-003]]`) — optional requirement-level context.** Recommended for `execution`-class features with cross-component scope or external interface boundaries. Records requirement-level context: actors, components and boundaries, interfaces and data flow, and constraints. It MUST NOT define or duplicate FR or SC items and MUST NOT contradict them; every assertion traces to an FR, an SC or an explicit constraint, and `plan` references rather than repeats it. Detailed design — technical context, data model, contracts, structure — belongs to plan (`## Technical Context`, `## Project Structure`), not here. No validator label is assigned here; the requirements-quality checklist and review judge this section.
+
 ## General Guidelines
 
 ### Quick Rules
@@ -102,6 +116,7 @@ Generate a checklist file at `FEATURE_DIR/checklists/requirements.md`:
 - Focus on **WHAT** users need and **WHY**
 - Avoid HOW to implement (no tech stack, APIs, code structure)
 - Written for business stakeholders, not developers
+- Fill the three sections per `## Section Contract (三节契约)` above: `Assumptions` mandatory for declared-class specs (an item or explicit `None`), `Open Questions` non-blocking with dispositions, `Architecture` requirement-level only (detailed design belongs to plan)
 - DO NOT create checklists embedded in the spec (separate command)
 - User-facing wording and context rules are defined once in `.specify/shared/guidelines/user-facing-comprehension.md` (this file covers surface classes ⑤ and ⑦); its condition sets MUST NOT be restated here.
 - Recorded gap, deliberately not filled: class ⑦'s plan- and task-artifact side carries no wording rules of its own — a stakeholder / plain-language / business search of those two templates returns zero hits — and this discipline adds none, because a plan and a task list are written for implementers rather than for stakeholders. Adding wording rules there would widen scope, not close a gap.
@@ -114,6 +129,7 @@ A requirement or success criterion that a machine-produced surface changes only 
 
 - **Mandatory sections**: Must be completed for every feature
 - **Optional sections**: Include only when relevant; remove entirely if not applicable
+- **Three-section contract**: `Assumptions` is mandatory for declared-class specs (at least one non-empty item or an explicit `None`); `Open Questions` and `Architecture` are optional — status, item form and the full rule body are owned by `## Section Contract (三节契约)` below
 
 ### For AI Generation
 
@@ -123,6 +139,7 @@ A requirement or success criterion that a machine-produced surface changes only 
 3. **Limit clarifications**: Maximum 3 [NEEDS CLARIFICATION] markers for critical decisions only
 4. **Prioritize clarifications**: scope > security/privacy > user experience > technical details
 5. **Think like a tester**: Every vague requirement should fail "testable and unambiguous"
+6. **Use the three sections per the owner**: record defaults in `Assumptions` (`[[STR-001]]`), non-blocking open items in `Open Questions` (`[[STR-002]]`), and requirement-level context in `Architecture` (`[[STR-003]]`) — rule body in `## Section Contract (三节契约)`; detailed design belongs to plan
 
 **Examples of reasonable defaults (don't ask about these)**:
 - Data retention: Industry-standard for the domain

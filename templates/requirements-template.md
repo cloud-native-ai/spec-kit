@@ -160,6 +160,36 @@
 - **SC-003 Source**: [Data source and collection method for SC-003]
 - **SC-004 Source**: [Data source and collection method for SC-004]
 
+## Assumptions
+
+<!--
+  [[STR-001]] mandatory for declared-class specs (those whose header declares `**Flow Class**`):
+  record at least one non-empty assumption item, or write `None` explicitly when the spec rests on
+  no assumptions. The deterministic validator label `assumptions-required` judges this section on
+  declared-class specs; undeclared legacy specs are exempt. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约).
+-->
+
+## Open Questions
+
+<!--
+  [[STR-002]] optional and non-blocking only: record open questions as items carrying a stable
+  `Q-NN` id plus a disposition — `deferred` with an owner and timing, or `resolved` pointing to the
+  matching `## Clarifications` line. A blocking ambiguity stays in its requirement row as the
+  `[NEEDS CLARIFICATION:` marker; this section carries no validator label. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约).
+-->
+
+## Architecture
+
+<!--
+  [[STR-003]] optional requirement-level context: actors, components and boundaries, interfaces
+  and data flow, and constraints that frame the requirements. An Architecture assertion MUST NOT
+  define or duplicate FR or SC items; detailed design (technical context, data model, contracts,
+  structure) belongs to plan. This section carries no validator label. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约).
+-->
+
 ## Shared Strings *(optional, recommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*
 
 <!--

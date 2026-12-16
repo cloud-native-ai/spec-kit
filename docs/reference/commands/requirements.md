@@ -39,6 +39,7 @@ Create or update a requirements specification from a natural-language feature de
    - Success criteria (measurable, technology-agnostic)
    - Key entities
    - Assumptions and edge cases
+   - Assumptions (mandatory for declared-class specs), Open Questions (optional; non-blocking with dispositions) and Architecture (optional; requirement-level context) — three-section contract owned by `shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约)
 
 6. **Initialize feature linkage** — Sets `Feature ID` and `Feature Name` to `Need clarification` (resolved later by `/speckit.clarify`).
 
@@ -69,6 +70,7 @@ Create or update a requirements specification from a natural-language feature de
 - Every requirement must be testable and unambiguous
 - Success criteria must be measurable and technology-agnostic
 - Document assumptions rather than asking about every unknown
+- Fill `Assumptions` (mandatory for declared-class specs), `Open Questions` (optional, non-blocking) and `Architecture` (optional, requirement-level) per `shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约)
 
 ## Prerequisites
 

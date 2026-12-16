@@ -40,10 +40,11 @@ CLARIFY_TESTS = ROOT / "tests" / "contract" / "test_clarify_semantic_completenes
 
 # C-2: the label set is the pin, never a count (checker-form C-22).
 #
-# Six labels: the five Feature 053 shipped plus `path-marker`, added by Feature 081
+# Seven labels: the five Feature 053 shipped, `path-marker` added by Feature 081
 # (`contracts/artifact-schemas.contract.md` AS-02) with its own section at the bottom of this
-# file. The five keep their meanings untouched — 081 adds a label, it does not re-judge an
-# existing one.
+# file, and `assumptions-required` added by Feature 128 (`contracts/requirements-template-sections.
+# contract.md` C-103/C-104, same declaration-only scope as `path-marker`). The earlier labels keep
+# their meanings untouched — each feature adds a label, it does not re-judge an existing one.
 REQUIREMENTS_CHECKS = {
     "id-contiguous",
     "doc-order",
@@ -51,12 +52,13 @@ REQUIREMENTS_CHECKS = {
     "marker-count",
     "dup-id",
     "path-marker",
+    "assumptions-required",
 }
 
 #: The five labels whose meaning and messages Feature 053 owns. Kept as its own set because
 #: tests/contract/test_checker_form.py C-16 checks each of these against 053's own artifacts,
-#: which predate `path-marker` and document nothing about it.
-REQUIREMENTS_CHECKS_053 = REQUIREMENTS_CHECKS - {"path-marker"}
+#: which predate `path-marker` and `assumptions-required` and document nothing about them.
+REQUIREMENTS_CHECKS_053 = REQUIREMENTS_CHECKS - {"path-marker", "assumptions-required"}
 
 STR_ORDER_BREAK = "ORDER BREAK: {} after {}"
 
@@ -419,7 +421,7 @@ def test_the_contract_still_has_the_clause_count_this_suite_pins():
 # telling anyone anything about 053.
 # --------------------------------------------------------------------------- #
 
-DECLARED_HEADER = "# Spec\n\n**Flow Class**: execution\n\n"
+DECLARED_HEADER = "# Spec\n\n**Flow Class**: execution\n\n## Assumptions\n\n- The fixture assumes a local Python runtime.\n\n"
 
 
 def _path_findings(stdout):
@@ -434,7 +436,7 @@ def test_path_marker_missing_marker_fails_with_file_and_line(tmp_path):
     r = _run([str(p)], expect=1)
     findings = _path_findings(r.stdout)
     assert len(findings) == 1, r.stdout
-    assert findings[0].startswith("8: path-marker: "), (
+    assert findings[0].startswith("12: path-marker: "), (
         "the finding must name the line of the offending criterion: %r" % findings[0]
     )
     assert "SC-002" in findings[0], findings[0]
@@ -534,6 +536,7 @@ def test_path_marker_this_features_own_requirements_are_clean():
 def test_path_marker_the_label_is_a_real_check_row_not_a_message_suffix(tmp_path):
     """Every label appears as a `checks` entry (the JSON surface callers read), never only in prose."""
     p = _write(tmp_path, "clean.md", "# Spec\n\n**Flow Class**: expression\n\n"
+               "## Assumptions\n\n- The fixture assumes a local Python runtime.\n\n"
                "## Success Criteria\n\n- **SC-001**: x. **Path**: supporting\n")
     r = _run([str(p), "--json"], expect=0)
     payload = json.loads(r.stdout)
