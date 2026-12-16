@@ -403,53 +403,287 @@ def evidence_allowed(path, root):
     return True
 
 
-def last_commit_date(path):
-    """``git log -1 --format=%cs -- <path>`` or ``(None, reason)``.
+POINTER_FRAME_WORDS_ASCII = frozenset(
+    {"owner", "pointer", "see", "reference", "ref", "path"}
+)
+POINTER_FRAME_WORDS_CJK = frozenset({"指针", "路径", "路径引用", "见", "链接"})
+POINTER_FRAME_PUNCT = frozenset({"`", ":", "：", "→", "->"})
+CONTENT_TOKEN_RE = re.compile(
+    r"->|[A-Za-z0-9]+(?:[-_'][A-Za-z0-9]+)*|[\u3400-\u4dbf\u4e00-\u9fff]+|[^\s]"
+)
+MARKDOWN_LINK_RE = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
+URL_POINTER_RE = re.compile(r"(?:https?://|ftp://|mailto:)[^\s)\]>\"'，。；！？、]+")
+URL_TRAILING_PUNCT = ".,;:!?)]}>\"'，。；：！？、）】」』"
+PATH_WRAP_CHARS = "`'\"()[]{}<>（）【】「」『』，；：！？、,;!?。"
 
-    Never "pass": an unreadable clock is reported as not-evaluated (C-3).
+
+def _spans_overlap(start, end, spans):
+    return any(start < other_end and end > other_start
+               for other_start, other_end in spans)
+
+
+def split_pointer_tokens(text):
+    """Return ``(pointer_tokens, content_tokens)`` for one revision's text.
+
+    Pointer tokens are Markdown link/image targets, URLs, and slash-bearing
+    path-reference tokens carrying at least one ASCII-letter segment. The
+    remaining text is split by a deterministic token regex and the closed frame
+    words / punctuation are dropped from the content sequence.
     """
+    pointer_spans = []
+    protected_spans = []
+    for match in MARKDOWN_LINK_RE.finditer(text):
+        protected_spans.append((match.start(1), match.end(1)))
+        target_match = re.search(r"\S+", match.group(2))
+        if not target_match:
+            continue
+        target = target_match.group(0)
+        start = match.start(2) + target_match.start()
+        pointer_spans.append((start, start + len(target), target))
+    blocked = [(start, end) for start, end, _token in pointer_spans]
+    blocked.extend(protected_spans)
+
+    for match in URL_POINTER_RE.finditer(text):
+        start, end = match.span()
+        token = match.group(0)
+        while token and token[-1] in URL_TRAILING_PUNCT:
+            token = token[:-1]
+            end -= 1
+        if not token or _spans_overlap(start, end, blocked):
+            continue
+        pointer_spans.append((start, end, token))
+        blocked.append((start, end))
+
+    for match in re.finditer(r"\S+", text):
+        token_start, token_end = match.span()
+        if _spans_overlap(token_start, token_end, blocked):
+            continue
+        raw_token = match.group(0)
+        left = 0
+        right = len(raw_token)
+        while left < right and raw_token[left] in PATH_WRAP_CHARS:
+            left += 1
+        while right > left and raw_token[right - 1] in PATH_WRAP_CHARS:
+            right -= 1
+        core = raw_token[left:right]
+        if not core or "/" not in core:
+            continue
+        body = core
+        while body.startswith("../"):
+            body = body[3:]
+        if body.startswith("./"):
+            body = body[2:]
+        path_part = body.split("#", 1)[0]
+        if not path_part:
+            continue
+        segments = [segment for segment in path_part.split("/") if segment]
+        if not segments:
+            continue
+        if not any(re.search(r"[A-Za-z]", segment) for segment in segments):
+            continue
+        core_start = token_start + left
+        core_end = core_start + len(core)
+        pointer_spans.append((core_start, core_end, core))
+        blocked.append((core_start, core_end))
+
+    pointer_spans.sort(key=lambda item: item[0])
+    pointer_tokens = [token for _start, _end, token in pointer_spans]
+    chars = list(text)
+    for start, end, _token in pointer_spans:
+        for position in range(start, min(end, len(chars))):
+            chars[position] = " "
+    masked = "".join(chars)
+    content_tokens = []
+    for match in CONTENT_TOKEN_RE.finditer(masked):
+        token = match.group(0)
+        if token in POINTER_FRAME_PUNCT:
+            continue
+        if token.lower() in POINTER_FRAME_WORDS_ASCII:
+            continue
+        if token in POINTER_FRAME_WORDS_CJK:
+            continue
+        content_tokens.append(token)
+    return pointer_tokens, content_tokens
+
+
+def classify_commit(old_text, new_text):
+    """``pointer-only`` iff content tokens match and pointer tokens changed."""
+    if old_text is None or new_text is None:
+        return "content"
+    if old_text == new_text:
+        return "content"
+    old_pointers, old_content = split_pointer_tokens(old_text)
+    new_pointers, new_content = split_pointer_tokens(new_text)
+    if old_content == new_content and old_pointers != new_pointers:
+        return "pointer-only"
+    return "content"
+
+
+def _git_run(parent, args):
     try:
         proc = subprocess.run(
-            [
-                "git",
-                "-C",
-                str(path.resolve().parent),
-                "log",
-                "-1",
-                "--format=%cs",
-                "--",
-                path.name,
-            ],
+            ["git", "-C", str(parent), *args],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=30,
         )
     except (OSError, subprocess.SubprocessError) as exc:
         return None, "git unavailable (%s)" % exc
-    if proc.returncode != 0:
-        detail = (proc.stderr or "").strip().splitlines()
-        return None, "not a git working tree or unreadable history: %s" % (
-            detail[-1] if detail else "git log exit %d" % proc.returncode
-        )
-    value = proc.stdout.strip()
-    if not value:
-        return None, "no commit history for %s" % path.name
-    if not ISO_DATE_RE.match(value):
-        return None, "unexpected git date %r" % value
-    return value, None
+    return proc, None
 
 
-def parse_annotation(raw):
-    """Return ``(grade, as_of_token, source_value)`` per the owner's grammar."""
-    marker = None
-    for candidate in GRADE_MARKERS:
-        index = raw.find(candidate)
-        if index >= 0:
-            marker = (index, candidate)
-            break
-    if marker is None:
+def _last_git_detail(proc):
+    lines = [line for line in (proc.stderr or "").strip().splitlines() if line]
+    if lines:
+        return lines[-1]
+    return "git exited %d" % proc.returncode
+
+
+def _commit_first_parent(parent, sha):
+    proc, err = _git_run(parent, ["rev-list", "--parents", "-n", "1", sha])
+    if err is not None or proc.returncode != 0:
         return None
-    index, candidate = marker
+    parts = proc.stdout.strip().split()
+    return parts[1] if len(parts) > 1 else None
+
+
+def _show_blob(parent, rev, rel_path):
+    proc, err = _git_run(parent, ["show", "%s:%s" % (rev, rel_path)])
+    if err is not None or proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def evidence_baseline(path):
+    """Return ``(date, reason)`` for the file's as-of baseline.
+
+    The baseline is the ``%cs`` of the most recent content commit; pointer-only
+    commits are skipped. A path without commit history in a git worktree takes
+    the HEAD commit date. Filesystem mtime is never consulted.
+    """
+    resolved = path.resolve()
+    parent = resolved.parent
+    name = resolved.name
+    proc, err = _git_run(
+        parent,
+        ["-c", "core.quotepath=off", "log", "--format=%H%x00%cs", "--", name],
+    )
+    if err is not None:
+        return None, err
+    if proc.returncode != 0:
+        detail = _last_git_detail(proc)
+        top, top_err = _git_run(parent, ["rev-parse", "--show-toplevel"])
+        if top_err is None and top is not None and top.returncode == 0:
+            return None, "no HEAD commit date for %s: %s" % (name, detail)
+        return None, "not a git working tree or unreadable history: %s" % detail
+    entries = [line for line in proc.stdout.splitlines() if line.strip()]
+    if not entries:
+        head, head_err = _git_run(parent, ["log", "-1", "--format=%cs", "HEAD"])
+        if head_err is not None:
+            return None, head_err
+        if head.returncode != 0:
+            return None, "no HEAD commit date for %s: %s" % (
+                name, _last_git_detail(head)
+            )
+        value = head.stdout.strip()
+        if not value:
+            return None, "no HEAD commit date for %s" % name
+        if not ISO_DATE_RE.match(value):
+            return None, "unexpected git date %r" % value
+        return value, None
+    top, top_err = _git_run(parent, ["rev-parse", "--show-toplevel"])
+    if top_err is not None:
+        return None, top_err
+    if top.returncode != 0:
+        return None, "not a git working tree or unreadable history: %s" % (
+            _last_git_detail(top)
+        )
+    toplevel = top.stdout.strip()
+    try:
+        rel_path = resolved.relative_to(Path(toplevel).resolve()).as_posix()
+    except ValueError:
+        return None, "path outside git worktree: %s" % name
+    fallback = None
+    for line in entries:
+        if "\x00" in line:
+            sha, date = line.split("\x00", 1)
+        else:
+            sha, _, date = line.partition(" ")
+        sha = sha.strip()
+        date = date.strip()
+        if not sha or not ISO_DATE_RE.match(date):
+            return None, "unexpected git date %r" % date
+        if fallback is None:
+            fallback = date
+        parent_sha = _commit_first_parent(parent, sha)
+        if parent_sha is None:
+            return date, None
+        old_text = _show_blob(parent, parent_sha, rel_path)
+        new_text = _show_blob(parent, sha, rel_path)
+        if old_text is None or new_text is None:
+            return date, None
+        if classify_commit(old_text, new_text) == "pointer-only":
+            continue
+        return date, None
+    return fallback, None
+
+
+def prose_view(raw):
+    """Mask closed inline-code spans with equal-length spaces, preserving offsets.
+
+    An opening run of N >= 1 backticks closes at the first later run of exactly
+    N backticks; an unmatched run stays literal.
+    """
+    chars = list(raw)
+    index = 0
+    length = len(raw)
+    while index < length:
+        if raw[index] != "`":
+            index += 1
+            continue
+        start = index
+        while index < length and raw[index] == "`":
+            index += 1
+        run = index - start
+        cursor = index
+        closing = None
+        while cursor < length:
+            if raw[cursor] != "`":
+                cursor += 1
+                continue
+            end = cursor
+            while end < length and raw[end] == "`":
+                end += 1
+            if end - cursor == run:
+                closing = end
+                break
+            cursor = end
+        if closing is None:
+            continue
+        for position in range(start, closing):
+            chars[position] = " "
+        index = closing
+    return "".join(chars)
+
+
+def parse_annotation(raw, prose=None):
+    """Return ``(grade, as_of_token, source_value)`` per the owner's grammar.
+
+    The marker is located on the prose view; field parsing keeps the original
+    line from that marker offset onwards so inline code in values stays intact.
+    """
+    if prose is None:
+        prose = prose_view(raw)
+    matches = []
+    for candidate in GRADE_MARKERS:
+        index = prose.find(candidate)
+        if index >= 0:
+            matches.append((index, candidate))
+    if not matches:
+        return None
+    index, candidate = min(matches)
     rest = raw[index + len(candidate):]
     grade = re.split(r"[，,（(]", rest, 1)[0].strip()
     as_of_match = AS_OF_RE.search(rest)
@@ -471,13 +705,16 @@ def check_evidence(paths, root):
 
         def commit_date(p=path):
             if p not in date_cache:
-                date_cache[p] = last_commit_date(p)
+                date_cache[p] = evidence_baseline(p)
             return date_cache[p]
 
         for number, raw, in_fence in iter_lines(path):
             if in_fence:
                 continue
-            parsed = parse_annotation(raw) if any(m in raw for m in GRADE_MARKERS) else None
+            prose = prose_view(raw)
+            if not any(marker in prose for marker in GRADE_MARKERS):
+                continue
+            parsed = parse_annotation(raw, prose)
             if parsed is None:
                 continue
             grade, as_of, source = parsed
@@ -517,8 +754,8 @@ def check_evidence(paths, root):
                     )
                 )
             else:
-                commit, reason = commit_date()
-                if commit is None:
+                baseline, reason = commit_date()
+                if baseline is None:
                     degradations.append(
                         {
                             "face": "evidence",
@@ -528,7 +765,7 @@ def check_evidence(paths, root):
                             "reason": reason,
                         }
                     )
-                elif as_of < commit:
+                elif as_of < baseline:
                     findings.append(
                         finding(
                             "evidence",
@@ -536,7 +773,7 @@ def check_evidence(paths, root):
                             display,
                             number,
                             raw,
-                            fix_direction="补齐标注（as-of 刷新到该文件最后一次提交日期或之后）",
+                            fix_direction="补齐标注（as-of 刷新到该文件的 as-of 基线或之后）",
                         )
                     )
             if not source:

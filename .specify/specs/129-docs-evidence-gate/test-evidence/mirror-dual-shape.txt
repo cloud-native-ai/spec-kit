@@ -1,0 +1,46 @@
+# T026 mirror parity and dual-shape verification — 129-docs-evidence-gate
+date=2026-12-16
+
+## guard class (h) node-ids via single entry
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py::test_c25h_mirror_pairs_byte_identical_and_sync_check_clean tests/contract/test_docs_evidence_gate.py::test_c25h_source_and_mirror_shapes_agree
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py::test_c25h_mirror_pairs_byte_identical_and_sync_check_clean tests/contract/test_docs_evidence_gate.py::test_c25h_source_and_mirror_shapes_agree
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.65s ===============================
+rc=0
+
+## byte-identical check (cmp) for the four touched pairs
+$ cmp scripts/python/doc-consistency-check.py .specify/scripts/python/doc-consistency-check.py
+cmp_rc=0
+$ cmp skills/external/create-docs/scripts/docs-utils.py .specify/skills/create-docs/scripts/docs-utils.py
+cmp_rc=0
+$ cmp shared/workflow/expression-gates.md .specify/shared/workflow/expression-gates.md
+cmp_rc=0
+$ cmp skills/external/create-docs/references/engine-invocations.md .specify/skills/create-docs/references/engine-invocations.md
+cmp_rc=0
+
+## zero drift via sync-mirrors --check
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+rc=0
