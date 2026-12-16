@@ -20,3 +20,10 @@ carries one `not-applicable` row, so the row shape is exercised instead of the s
 | # | Source row | Disposition | Carrier | Carrier slice | Evidence / note |
 |---|-----------|-------------|---------|---------------|-----------------|
 | IB-001 | (none) | not-applicable | — | — | the fixture has no dependency feature, so no inherited record exists to dispose |
+
+## Success Criteria Acceptance Coverage
+
+| SC | Acceptance scenario | Verification path / evidence |
+|----|---------------------|-----------------------------|
+| SC-001 | Given the fixture main flow starts, When the fixture runs end to end, Then the main flow completes once. | tests/contract/test_acceptance_premises.py |
+| SC-002 | Given the fixture run ends, When the hygiene note is recorded, Then the note is present beside the run. | tests/contract/test_acceptance_premises.py |

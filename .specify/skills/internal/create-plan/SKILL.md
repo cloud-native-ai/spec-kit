@@ -154,8 +154,13 @@ Before finishing, verify the filled IMPL_PLAN contains (a) **no** residual
 `# Implementation Plan:` heading (no duplicated template body appended), and (c) the
 `**Requirement → Feature**` stamp. The template's self-referential **Note** line (the one
 mentioning `[PLACEHOLDER]` replacement) is REMOVED when filling — keeping it
-false-positives check (a). Fix the file if any check fails. Then report branch, IMPL_PLAN
-path, and generated artifacts.
+false-positives check (a). Fix the file if any check fails. Before plan finalization, fill the
+plan template's `## Success Criteria Acceptance Coverage` section — one valid row per `SC-NNN`
+defined in `requirements.md` (semantics owner:
+`.specify/shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance Coverage) —
+then run
+`python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage plan --spec-dir <SPECS_DIR> --repo .`
+and report its gate reading in the completion report. Then report branch, IMPL_PLAN path, and generated artifacts.
 
 ## Feature Integration
 

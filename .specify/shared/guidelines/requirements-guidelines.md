@@ -152,6 +152,10 @@ A requirement or success criterion that a machine-produced surface changes only 
 - **Optional sections**: Include only when relevant; remove entirely if not applicable
 - **Three-section contract**: `Assumptions` is mandatory for declared-class specs (at least one non-empty item or an explicit `None`); `Open Questions` and `Architecture` are optional — status, item form and the full rule body are owned by `## Section Contract (三节契约)` below
 
+### Acceptance Scenarios & SC Citation
+
+Every acceptance scenario line under `**Acceptance Scenarios**` MUST keep the Given/When/Then structure and explicitly reference the `SC-NNN` criterion it covers (for example `(SC-001)`). `scripts/python/validate-requirements.py` keeps resolving those references under `ref-resolvable`. The plan-stage SC acceptance coverage gate consumes these scenario links as coverage source (a) for every defined `SC-NNN`; the coverage semantics, valid-scenario predicate and failure classes are owned by `shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance Coverage, and the plan mapping section is `## Success Criteria Acceptance Coverage` in `templates/plan-template.md`. A mention of an `SC-NNN` outside the scenario block and the plan mapping table is prose only, not a coverage link.
+
 ### For AI Generation
 
 1. **Make informed guesses**: Use context, industry standards, common patterns

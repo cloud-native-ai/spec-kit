@@ -49,6 +49,14 @@
   consumption channel (voice/dictated input vs typed, file import, API-only), record it
   explicitly as a first-class assumption alongside the stories — modality shapes both
   acceptance scenarios and edge cases, and surfacing it here beats burying it later.
+
+  SC CITATION: every acceptance scenario line MUST keep the Given/When/Then structure and
+  explicitly cite the `SC-NNN` criterion it covers (for example `(SC-001)`). The plan coverage
+  gate consumes these links as coverage source (a) for its `## Success Criteria Acceptance
+  Coverage` mapping; a prose mention outside the scenario block is not a coverage link. Rule
+  owner: `.specify/shared/guidelines/requirements-guidelines.md` § Acceptance Scenarios & SC
+  Citation; semantics owner: `.specify/shared/workflow/acceptance-hardening.md` § Success
+  Criteria Acceptance Coverage.
 -->
 
 ### User Story 1 - [Brief Title] (Priority: P1)

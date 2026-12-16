@@ -334,3 +334,24 @@ that does not exist in the repository is `owner-path-missing`; an empty anchor i
 | [e.g. Data model] | [`data-model.md`] | [N entities] |
 | [e.g. Contracts] | [`contracts/`] | [N files: names] |
 | [e.g. Quickstart] | [`quickstart.md`] | [N scenarios] |
+
+## Success Criteria Acceptance Coverage
+
+<!--
+  ACTION REQUIRED (mandatory before plan finalization):
+  Map every `SC-NNN` defined in `requirements.md` to at least one acceptance scenario and a
+  verification path or evidence cell. The mapping derives from the requirements SC definitions
+  and MUST NOT redefine SCs here. The `Acceptance scenario` cell MUST point to a valid acceptance
+  scenario — either a requirements scenario locator `US<n> 场景 <m>` whose `US<n>` names an
+  existing `### User Story <n>` heading in requirements.md, or a plan-level Given/When/Then
+  scenario carrying Given, When and Then in order. An empty cell, an unresolvable locator or an
+  empty verification path/evidence cell fails the plan-stage coverage gate.
+  Fill this section before plan finalization, then run
+  `python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage plan --spec-dir <spec dir> --repo .`
+  and report its gate reading in the plan completion summary. Semantics owner:
+  `shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance Coverage.
+-->
+
+| SC | Acceptance scenario | Verification path / evidence |
+|----|---------------------|-----------------------------|
+| [<SC-NNN>] | [<requirements scenario locator US<n> 场景 <m> or plan-level Given/When/Then scenario>] | [<verification path or evidence pointer>] |
