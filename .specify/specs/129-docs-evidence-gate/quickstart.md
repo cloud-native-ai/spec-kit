@@ -16,8 +16,8 @@ S-4 validate 基线生命周期 fixture 序列（implement 后可用；逐例声
 2. **门禁（提交前）**：对工作树内容运行 `doc-consistency-check.py --action verify --path <文档> --faces evidence`；
    行内代码中的 `证据：` 字面量不算注记行；无 finding 且 face 为 `pass` → 退出 0。不要求先有提交。
 3. **提交**：将文档提交（内容提交）。
-4. **提交后复跑**：同日复跑同一命令，四项读数一致——退出码、evidence face 状态、
-   finding `(rule, path, line)` 集与 degradation `(status, path, line, reason)` 集相同。
+4. **提交后复跑**：同日（「同日」= 新内容提交 `%cs` 与提交前基线同日，基线未推进）复跑同一命令，四项读数一致——退出码、evidence face 状态、
+   finding `(rule, path, line)` 集与 degradation `(status, path, line, reason)` 集相同；跨日提交按既有 as-of 语义（`as-of` 早于新基线 → `as-of-stale`）。
 5. **pointer-only 提交**：随后仅改动指针/链接记号的提交不重置 as-of 基线；复跑仍退出 0。
    内容变更提交推进基线，早于新基线的 `as-of` 报 `as-of-stale`（非零退出）。
 

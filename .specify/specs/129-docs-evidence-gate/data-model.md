@@ -62,7 +62,7 @@ evidence 面行为事实 owner 是 `scripts/python/doc-consistency-check.py`，v
 |------|------|------|
 | `path` | 路径 | 缺省 `<root>/docs/.speckit/validate-baseline.json`；单一声明文件 |
 | `entries` | 数组 | 顶层唯一键；每条为 E-7；规范序列化 `indent=2`、`ensure_ascii=False`、尾随换行 |
-| `schema_closed` | 布尔 | 顶层仅 `entries`；条目恰含四键；任何缺失/多余/类型错误 → 输入错误退出 2 |
+| `schema_closed` | 布尔 | 顶层仅 `entries`；条目恰含四键；任何缺失/多余/类型错误或 `kind`/`path`/`detail` 空串 → 输入错误退出 2（`note` 允许空串） |
 
 ### E-7 Baseline Entry & Violation Identity（基线条目与违规身份）
 
@@ -104,7 +104,7 @@ evidence 面行为事实 owner 是 `scripts/python/doc-consistency-check.py`，v
 | `face_status` | 枚举 | 四项读数之一：`evidence` 面 `pass` / `fail` / `not-evaluated` 一致 |
 | `finding_set` | 集合 | 四项读数之一：finding `(rule, path, line)` 集一致 |
 | `degradation_set` | 集合 | 四项读数之一：degradation `(status, path, line, reason)` 集一致 |
-| `same_day` | 布尔 | 同日提交不翻转；跨日按既有 as-of 语义 |
+| `same_day` | 布尔 | 「同日」= 新内容提交 `%cs` 与提交前 as-of 基线同日（untracked：与 `HEAD` 提交日期同日；tracked 内容改动：与该文件最近内容提交 `%cs` 同日；基线未推进）→ 提交前后四项读数不翻转；跨日（基线推进到新提交 `%cs`）按既有 as-of 语义：`as-of` 早于新基线 → `as-of-stale`（两基线之间的 `as-of` 允许翻转） |
 
 ### E-11 Mirror Projection Pair（源/镜像投影对子）
 
@@ -140,7 +140,7 @@ evidence 面行为事实 owner 是 `scripts/python/doc-consistency-check.py`，v
 | V-04 | `git log --format=%H%x00%cs -- <path>` 空输出且 `HEAD` 存在 → `HEAD` 日期；`HEAD` 不存在 → `not-evaluated` |
 | V-05 | 提交序列中每个提交须能被分类；首个内容提交即基线；根提交/新增文件天然为内容提交 |
 | V-06 | 路径含空格/非 ASCII 时 git 调用使用 argv 列表与 `--`，不得分词误判 |
-| V-07 | 基线文件顶层/条目 schema 闭合校验：缺失、多键、空串、错误类型 → exit 2 + stderr 错误、无成功 JSON |
+| V-07 | 基线文件顶层/条目 schema 闭合校验：缺失、多键、`kind`/`path`/`detail` 空串、错误类型 → exit 2 + stderr 错误、无成功 JSON（`note` 允许空串，与 E-7/E-9/V-10 一致） |
 | V-08 | 违规与基线条目按 `(kind, path, detail)` 计数归一：`known = min(v, b)`；`new = v - known`；`stale = b - known` |
 | V-09 | 带基线退出码：`new` 非空 1 / 空 0；无基线：`violations` 非空 1 / 空 0 |
 | V-10 | `update-baseline` 缺省路径 `<root>/docs/.speckit/validate-baseline.json`；保留留存条目 `note`；新增条目 `note` = `--note` 或 `""`；幂等 |
