@@ -828,12 +828,179 @@ def cmd_audit(root: Path, scope: str, summary: str, items_file: str | None) -> d
     return {"path": rel(root, path), "written": True}
 
 
+# ---------------------------------------------------------------------------
+# Validate baseline store (feature 129) — read helpers plus the explicit
+# update-baseline writer. Lives outside the read-only obligation block above.
+# The storage schema, flags and lifecycle are documented in
+# `references/engine-invocations.md` § Validate.
+# ---------------------------------------------------------------------------
+
+DEFAULT_BASELINE_REL = "docs/.speckit/validate-baseline.json"
+BASELINE_ENTRY_KEYS = ("kind", "path", "detail", "note")
+
+
+class BaselineInputError(Exception):
+    pass
+
+
+def _baseline_input_error(message: str) -> str:
+    return f"docs-utils: input error: {message}"
+
+
+def default_baseline_path(root: Path) -> Path:
+    return root / "docs" / ".speckit" / "validate-baseline.json"
+
+
+def _resolve_baseline_path(root: Path, baseline: str | None) -> Path:
+    if baseline is None:
+        return default_baseline_path(root).resolve()
+    return Path(baseline).resolve()
+
+
+def _display_baseline_path(root: Path, path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
+def load_baseline_entries(path: Path) -> list[dict]:
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise BaselineInputError(f"baseline is not readable: {path} ({exc})") from exc
+    try:
+        payload = json.loads(raw)
+    except ValueError as exc:
+        raise BaselineInputError(f"baseline is not valid JSON: {path} ({exc})") from exc
+    if not isinstance(payload, dict) or set(payload.keys()) != {"entries"}:
+        raise BaselineInputError(
+            f"baseline top level must be an object with the single key 'entries': {path}"
+        )
+    entries = payload["entries"]
+    if not isinstance(entries, list):
+        raise BaselineInputError(f"baseline 'entries' must be an array: {path}")
+    loaded: list[dict] = []
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict) or set(entry.keys()) != set(BASELINE_ENTRY_KEYS):
+            raise BaselineInputError(
+                f"baseline entry {index} must be an object with exactly kind/path/detail/note: {path}"
+            )
+        for field in ("kind", "path", "detail"):
+            if not isinstance(entry[field], str) or not entry[field]:
+                raise BaselineInputError(
+                    f"baseline entry {index} field {field!r} must be a non-empty string: {path}"
+                )
+        if not isinstance(entry["note"], str):
+            raise BaselineInputError(
+                f"baseline entry {index} field 'note' must be a string: {path}"
+            )
+        loaded.append({key: entry[key] for key in BASELINE_ENTRY_KEYS})
+    return loaded
+
+
+def _identity_of(item: dict) -> tuple:
+    return (item["kind"], item["path"], item["detail"])
+
+
+def classify_against_baseline(violations: list[dict], entries: list[dict]) -> dict:
+    buckets: dict[tuple, list[int]] = {}
+    for index, entry in enumerate(entries):
+        buckets.setdefault(_identity_of(entry), []).append(index)
+    consumed = [False] * len(entries)
+    known: list[dict] = []
+    new: list[dict] = []
+    for violation in violations:
+        queue = buckets.get(_identity_of(violation))
+        if queue:
+            consumed[queue.pop(0)] = True
+            known.append(violation)
+        else:
+            new.append(violation)
+    stale = [dict(entries[index]) for index in range(len(entries)) if not consumed[index]]
+    return {"known": known, "new": new, "stale": stale}
+
+
+def cmd_validate_with_baseline(root: Path, extra_special: set[str] | None,
+                               baseline: str) -> tuple[dict, int]:
+    violations = cmd_validate(root, extra_special)["violations"]
+    path = _resolve_baseline_path(root, baseline)
+    entries = load_baseline_entries(path)
+    result = classify_against_baseline(violations, entries)
+    info = {
+        "path": _display_baseline_path(root, path),
+        "known": result["known"],
+        "new": result["new"],
+        "stale": result["stale"],
+        "counts": {
+            "violations": len(violations),
+            "known": len(result["known"]),
+            "new": len(result["new"]),
+            "stale": len(result["stale"]),
+        },
+    }
+    return {"violations": violations, "baseline": info}, (1 if info["new"] else 0)
+
+
+def plan_baseline_update(violations: list[dict], old_entries: list[dict], note: str) -> dict:
+    buckets: dict[tuple, list[int]] = {}
+    for index, entry in enumerate(old_entries):
+        buckets.setdefault(_identity_of(entry), []).append(index)
+    order: list[tuple] = []
+    counts: dict[tuple, int] = {}
+    for violation in violations:
+        key = _identity_of(violation)
+        if key not in counts:
+            order.append(key)
+            counts[key] = 0
+        counts[key] += 1
+    consumed = [False] * len(old_entries)
+    written: list[dict] = []
+    added: list[dict] = []
+    retained: list[dict] = []
+    for key in order:
+        take = buckets.get(key, [])[:counts[key]]
+        for index in take:
+            consumed[index] = True
+            entry = dict(old_entries[index])
+            written.append(entry)
+            retained.append(entry)
+        for _ in range(counts[key] - len(take)):
+            entry = {"kind": key[0], "path": key[1], "detail": key[2], "note": note}
+            written.append(entry)
+            added.append(entry)
+    removed = [dict(old_entries[index]) for index in range(len(old_entries)) if not consumed[index]]
+    return {"entries": written, "added": added, "removed": removed, "retained": retained}
+
+
+def cmd_update_baseline(root: Path, baseline: str | None, note: str,
+                        extra_special: set[str] | None) -> dict:
+    if not root.is_dir():
+        raise BaselineInputError(f"--root does not exist: {root}")
+    path = _resolve_baseline_path(root, baseline)
+    old_entries = load_baseline_entries(path) if path.exists() else []
+    violations = cmd_validate(root, extra_special)["violations"]
+    plan = plan_baseline_update(violations, old_entries, note)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps({"entries": plan["entries"]}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "path": _display_baseline_path(root, path),
+        "added": plan["added"],
+        "removed": plan["removed"],
+        "retained": plan["retained"],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="docs space deterministic engine")
     parser.add_argument(
         "--action", required=True,
         choices=["scan", "expire", "clean", "archive-check", "stats", "validate",
-                 "fix-links", "audit", "obligation"],
+                 "fix-links", "audit", "obligation", "update-baseline"],
     )
     parser.add_argument("--root", default=".")
     parser.add_argument("--yes", action="store_true", help="confirm deletion for clean")
@@ -853,12 +1020,29 @@ def main() -> int:
                         help="additional tool-mandated ALL-CAPS filename to accept at the "
                              "project root (repeatable); extends the ADR-0001 registry "
                              "without editing this engine")
+    parser.add_argument("--baseline", default=None, metavar="FILE",
+                        help="validate/update-baseline: baseline store JSON "
+                             f"(default {DEFAULT_BASELINE_REL}); opt-in for validate, read-only")
+    parser.add_argument("--note", default=None, metavar="TEXT",
+                        help="update-baseline: note recorded on newly added baseline entries")
     args = parser.parse_args()
+
+    if args.baseline is not None and args.action not in ("validate", "update-baseline"):
+        print(_baseline_input_error(
+            f"--baseline is only accepted by validate/update-baseline (got --action {args.action})"
+        ), file=sys.stderr)
+        return 2
+    if args.note is not None and args.action != "update-baseline":
+        print(_baseline_input_error(
+            f"--note is only accepted by update-baseline (got --action {args.action})"
+        ), file=sys.stderr)
+        return 2
 
     # The missing-root check is scoped to `obligation` ALONE (C-015): the other actions keep their pre-existing
     # behaviour on an absent root (an empty report, exit 0), so a caller that relies on that reading is not broken
     # by this feature. The obligation branch performs its own check below.
     root = Path(args.root).resolve()
+    exit_code = 0
     if args.action == "scan":
         out = cmd_scan(root)
     elif args.action == "expire":
@@ -870,7 +1054,22 @@ def main() -> int:
     elif args.action == "stats":
         out = cmd_stats(root)
     elif args.action == "validate":
-        out = cmd_validate(root, set(args.allow_special or []))
+        extra_special = set(args.allow_special or [])
+        if args.baseline is None:
+            out = cmd_validate(root, extra_special)
+        else:
+            try:
+                out, exit_code = cmd_validate_with_baseline(root, extra_special, args.baseline)
+            except BaselineInputError as exc:
+                print(_baseline_input_error(str(exc)), file=sys.stderr)
+                return 2
+    elif args.action == "update-baseline":
+        try:
+            out = cmd_update_baseline(root, args.baseline, args.note or "",
+                                      set(args.allow_special or []))
+        except BaselineInputError as exc:
+            print(_baseline_input_error(str(exc)), file=sys.stderr)
+            return 2
     elif args.action == "fix-links":
         out = cmd_fix_links(root, args.moves, args.apply)
     elif args.action == "obligation":
@@ -882,9 +1081,9 @@ def main() -> int:
         out = cmd_audit(root, args.scope, args.summary, args.items_file)
     json.dump(out, sys.stdout, ensure_ascii=False, indent=2)
     sys.stdout.write("\n")
-    if args.action == "validate" and out.get("violations"):
+    if args.action == "validate" and args.baseline is None and out.get("violations"):
         return 1
-    return 0
+    return exit_code
 
 
 #
@@ -959,12 +1158,12 @@ if _SIG_OWNER not in _sig_sys.path:
     _sig_sys.path.insert(0, _SIG_OWNER)
 
 _SIG_SCRIPT = 'skills/external/create-docs/scripts/docs-utils.py'
-_SIG_DECLARED = ('--action', '--allow-special', '--apply', '--items-file', '--json',
-                 '--moves', '--only', '--record', '--root', '--scope', '--summary', '--yes')
+_SIG_DECLARED = ('--action', '--allow-special', '--apply', '--baseline', '--items-file', '--json',
+                 '--moves', '--note', '--only', '--record', '--root', '--scope', '--summary', '--yes')
 _SIG_HELP = (
     'usage: docs-utils.py [options]\n'
     'options:\n'
-    '  --action\n  --allow-special\n  --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n'
+    '  --action\n  --allow-special\n  --apply\n  --baseline\n  --items-file\n  --json\n  --moves\n  --note\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n'
     '  -h, --help    print this help and exit\n'
     '  --version     print the script name and the framework version, then exit\n'
     +
