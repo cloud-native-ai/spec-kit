@@ -120,7 +120,11 @@ context); the rule owner is `.specify/shared/guidelines/requirements-guidelines.
    into (the template's three slots are open-ended scaffolding, not a quota; delete
    unused slots).
 10. **Generate testable Functional Requirements.**
-11. **Define measurable, technology-agnostic Success Criteria.**
+11. **Define measurable Success Criteria.** Apply the class-scoped technology-agnostic rule:
+    `expression`-class criteria stay strictly technology-agnostic; `execution`-class criteria
+    may name technical carriers only on the machine-observable acceptance surface and must
+    still state a measurable result (owner: `.specify/shared/guidelines/requirements-guidelines.md`
+    § Technology-Agnostic Exception (类作用域例外)).
 12. **Identify Key Entities** (if data involved).
 13. **Fill the three sections** per `.specify/shared/guidelines/requirements-guidelines.md`
    § Section Contract (三节契约): `Assumptions` (mandatory for declared-class specs —

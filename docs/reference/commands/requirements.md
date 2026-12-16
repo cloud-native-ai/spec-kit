@@ -36,7 +36,7 @@ Create or update a requirements specification from a natural-language feature de
    - User scenarios and testing flows
    - Functional requirements (each must be testable)
    - Non-functional requirements
-   - Success criteria (measurable, technology-agnostic)
+   - Success criteria (measurable; class-scoped technology-agnostic rule — see § Technology-Agnostic Exception (类作用域例外) in `shared/guidelines/requirements-guidelines.md`)
    - Key entities
    - Assumptions and edge cases
    - Assumptions (mandatory for declared-class specs), Open Questions (optional; non-blocking with dispositions) and Architecture (optional; requirement-level context) — three-section contract owned by `shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约)
@@ -68,7 +68,7 @@ Create or update a requirements specification from a natural-language feature de
 - Focus on **WHAT** users need and **WHY** — avoid implementation details
 - Write for the reader baseline declared by `shared/guidelines/requirements-guidelines.md`
 - Every requirement must be testable and unambiguous
-- Success criteria must be measurable and technology-agnostic
+- Success criteria must be measurable and follow the class-scoped technology-agnostic exception (`expression` strict; `execution` may name acceptance-surface technical carriers) — owner: `shared/guidelines/requirements-guidelines.md` § Technology-Agnostic Exception (类作用域例外)
 - Document assumptions rather than asking about every unknown
 - Fill `Assumptions` (mandatory for declared-class specs), `Open Questions` (optional, non-blocking) and `Architecture` (optional, requirement-level) per `shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约)
 

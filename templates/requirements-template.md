@@ -135,7 +135,10 @@
 
 <!--
   ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
+  The technology-agnostic rule is class-scoped: `expression`-class specs stay strictly
+  technology-agnostic, while `execution`-class specs may name technical carriers on the
+  machine-observable acceptance surface and must still state a measurable result. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Technology-Agnostic Exception (类作用域例外).
 -->
 
 ### Measurable Outcomes
