@@ -1,0 +1,67 @@
+# Tasks-stage deterministic gates — 2026-12-16 (line 127-deterministic-checklist-gate, stage tasks)
+# stage_base = a0f2403d5 (checkpoint 03; per dispatch TEST BUDGET)
+# Readings taken in worktree 127-deterministic-checklist-gate after tasks.md landed.
+
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/127-deterministic-checklist-gate/tasks.md
+PASS: .specify/specs/127-deterministic-checklist-gate/tasks.md — 0 error(s), 0 warning(s)
+exit=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/127-deterministic-checklist-gate/requirements.md --tasks .specify/specs/127-deterministic-checklist-gate/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 28, "task_count": 48, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-16T08:46:57Z"}
+exit=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage tasks --repo .
+{"stage": "tasks", "decision": "pass", "summary": {"errors": 0, "advisories": 69, "waived": 0, "fr": 28, "sc": 9, "tasks": 48, "clauses": 42, "files": 13}, "checks": ["missing-path"], "advisory_kinds": {"missing-path": 69}, "checked_at": "2026-12-16T08:46:57Z"}
+exit=0
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=69 waived=0
+# Advisories are expected missing-path entries for deliverables named by tasks.md / plan / contracts / requirements / data-model / quickstart / research / feature-ref that the implement stage creates (tests/unit/test_validate_checklist.py, tests/contract/test_checklist_validator.py, tests/contract/test_checklist_gate.py, .specify/scripts/python/validate-checklist.py) plus placeholder ellipsis paths in prose and the archived 069a path (baseline defect C-D1). 0 errors.
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/127-deterministic-checklist-gate
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 422 files: parsed 319 + named-unparseable 103 == 422  [relational sentinel OK]
+  per form (counts owned by notes/clause-form-census.md, re-derive, never restate): md-bold-closed 220 files/2519 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 102 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+  .yaml: parsed 7 / total 7 / named 0
+named-unparseable: 103 (use --list-named to expand)
+clause universe: 3305 distinct names over 319 parsed files (3324 ids extracted)
+  collapsed: 19 extracted ids share a name with another in the same file, so the distinct-name denominator is smaller than the id count — the owner's yaml-openapi form names a clause by its HTTP method key, which one file may declare under several paths. Reported, never absorbed; qualifying those ids is research.md A-8, not this run's call.
+
+== clause coverage (universe: contract files per the owner's forms; claimed: tasks.md [green:] declarations) ==
+claimed clauses (this feature): 42
+baseline: .specify/specs/127-deterministic-checklist-gate/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 28
+FR claimed: 28
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 42, scanned files 422, clause universe 3305, FR universe 28
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 28 of 28 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+exit=0
+# clause-uncovered pass (785) — 0 beyond the frozen baseline; FR lane 28/28; claimed clauses 42 (42 [green:] declarations, one per clause C-01..C-42); status ok; the single warning clause-unparsable (103) is pre-existing corpus-wide (identical to plan-stage reading).
+
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/127-deterministic-checklist-gate/requirements.md
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 402 lines, 37 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+exit=0
+# requirements.md unchanged by tasks (read-only); re-run for completeness.
+
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:127-deterministic-checklist-gate"
+unit_id: spec:127-deterministic-checklist-gate
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0

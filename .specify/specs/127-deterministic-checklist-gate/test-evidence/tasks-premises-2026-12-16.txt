@@ -1,0 +1,117 @@
+# Tasks-stage premise measurements — 2026-12-16
+"$ grep -cE \"^- \\*\\*FR-[0-9]{3}\\*\\*:\" .specify/specs/127-deterministic-checklist-gate/requirements.md"
+28
+"$ grep -cE \"^- \\*\\*SC-[0-9]{3}\\*\\*:\" .specify/specs/127-deterministic-checklist-gate/requirements.md"
+9
+"$ python3 scripts/python/clause_extract.py .specify/specs/127-deterministic-checklist-gate/contracts/*.md"
+adjacent-distribution-guard.contract.md	form=md-bold-closed	clauses=10
+  C-33
+  C-34
+  C-35
+  C-36
+  C-37
+  C-38
+  C-39
+  C-40
+  C-41
+  C-42
+check-rules.contract.md	form=md-bold-closed	clauses=9
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+  C-15
+  C-16
+engine-interface.contract.md	form=md-bold-closed	clauses=7
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+  C-07
+lint-rules.contract.md	form=md-bold-closed	clauses=7
+  C-17
+  C-18
+  C-19
+  C-20
+  C-21
+  C-22
+  C-23
+template-methodology-wiring.contract.md	form=md-bold-closed	clauses=9
+  C-24
+  C-25
+  C-26
+  C-27
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+"$ awk EAS count"
+292
+"$ python3 scripts/python/probe-utils.py --action compile-embeds --check"
+compile-embeds --check: 87 units, zero drift
+"$ python3 scripts/python/regen-command-copies.py --check"
+OK: all per-tool command copies match the source templates.
+"$ python3 scripts/python/sync-mirrors.py --check | tail -3"
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+"$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path templates/checklist-template.md; echo rc=\$?"
+doc-consistency-check: verify
+checked_at: 2026-12-16T08:45:14Z
+faces: reader=fail
+files_scanned: 1
+templates/checklist-template.md:1: reader-declaration-missing: missing or empty reader declaration: readers, reading_scenario
+    fix: 补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）
+findings: 1
+rc=1
+"$ wc -l templates/checklist-template.md shared/guidelines/checklist-methodology.md skills/internal/create-checklist/SKILL.md skills/internal/sanitize-materials/SKILL.md skills/external/sdd-loop-driver/references/stage-prompts.md"
+    44 templates/checklist-template.md
+   178 shared/guidelines/checklist-methodology.md
+   162 skills/internal/create-checklist/SKILL.md
+   510 skills/internal/sanitize-materials/SKILL.md
+   490 skills/external/sdd-loop-driver/references/stage-prompts.md
+  1384 total
+"$ grep -c \"Readers\\|Reading scenario\" templates/checklist-template.md"
+0
+"$ grep -n \"Soft cap\" shared/guidelines/checklist-methodology.md"
+95:- Soft cap: If raw candidate items > 40, prioritize by risk/impact
+"$ grep -n \"--feature\" scripts/python/run-determination.py (parser/identity lines)"
+1664:    identity.add_argument("--feature", default=None,
+"$ sed -n \"103,116p\" scripts/python/run-determination.py"
+ARG_MANIFEST = {
+    "determine": {
+        "required": ["--unit-id", "--run-id", "--complexity"],
+        "source": [
+            "--session-file", "--session-rows", "--tool", "--proxy-paths",
+            "--token-note", "--elapsed-ms", "--elapsed-note",
+            "--names-current", "--names-baseline", "--declared-check",
+            "--green-check", "--red-first-refs", "--collected",
+            "--prev-user-turn-class", "--unresolved-red", "--red-source",
+        ],
+    },
+    "settle": {
+        "required": ["--unit-id", "--user-turn-class"],
+        "source": ["--run-id"],
+"$ grep -n \"STAGES = {\" skills/external/sdd-loop-driver/scripts/pre-analyze-check.py"
+99:STAGES = {
+211:_DECLARED_STAGES = {}
+"$ grep -n \"unknown-residue\" src/specify_cli/__init__.py docs/reference/commands/migrate.md"
+src/specify_cli/__init__.py:4543:                MIGRATE_STORE_DIMENSION, retired, "unknown-residue",
+src/specify_cli/__init__.py:4546:                    f"unknown-residue: the retired container holds "
+src/specify_cli/__init__.py:4548:                    "(current=unknown-residue); expected container-absent at "
+src/specify_cli/__init__.py:5111:        f"unknown-residue: the retired container still holds {len(paths)} path(s) "
+src/specify_cli/__init__.py:5112:        "(current=unknown-residue); expected container-absent at "
+src/specify_cli/__init__.py:5119:            MIGRATE_STORE_DIMENSION, retired, "unknown-residue",
+src/specify_cli/__init__.py:5127:    container_item.current = "unknown-residue"
+docs/reference/commands/migrate.md:83:| unclaimed members remain in the retired container (`draft/`, `git-workflow.md`, user files) | refuse `unknown-residue`, list every remaining path, preserve the container (zero deletion), run outcome `blocked` (exit 3) |
+"$ wc -l scripts/python/validate-requirements.py scripts/python/validate-tasks.py scripts/python/script_interface_cli.py"
+  555 scripts/python/validate-requirements.py
+  704 scripts/python/validate-tasks.py
+  642 scripts/python/script_interface_cli.py
+ 1901 total
