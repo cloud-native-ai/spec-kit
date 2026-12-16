@@ -1,0 +1,145 @@
+# US3 guard run — 2026-12-16 (implement pkg4, line 128-requirements-sc-acceptance, T026)
+
+Package: pkg4 / attempt pkg4-a1 / run r20261216T075252Z-128a
+Subject: SC→acceptance scenario plan gate (T019–T028). Implementation commit: 03ac4b969.
+
+## 1. Mirror parity (T025/T026)
+
+```text
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+exit_code=0
+```
+
+`cmp -s` for the touched source/mirror pairs (mirror obligations rows 2, 4, 5, 6, 8, 9 plus rows 1, 3 re-touched by T024):
+
+```text
+cmp_rc=0 templates/plan-template.md .specify/templates/plan-template.md
+cmp_rc=0 shared/workflow/acceptance-hardening.md .specify/shared/workflow/acceptance-hardening.md
+cmp_rc=0 shared/workflow/expression-gates.md .specify/shared/workflow/expression-gates.md
+cmp_rc=0 shared/declarations/facts/driver-gate-roster.yaml .specify/shared/declarations/facts/driver-gate-roster.yaml
+cmp_rc=0 skills/internal/create-plan/SKILL.md .specify/skills/internal/create-plan/SKILL.md
+cmp_rc=0 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py
+cmp_rc=0 templates/requirements-template.md .specify/templates/requirements-template.md
+cmp_rc=0 shared/guidelines/requirements-guidelines.md .specify/shared/guidelines/requirements-guidelines.md
+```
+
+## 2. Gate fixture matrix (T026)
+
+Command form per case:
+
+```text
+python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir tests/fixtures/requirements-sc-acceptance/gate/<case> --stage plan --repo .
+```
+
+Readings (exit code, decision, errors, `sc-acceptance-coverage` findings):
+
+```text
+covered-source-a: rc=0 decision=pass errors=0 coverage_findings=0 []
+covered-source-b: rc=0 decision=pass errors=0 coverage_findings=0 []
+missing-sc: rc=1 decision=fail errors=1 coverage_findings=1 ['SC-002 has no acceptance-scenario coverage link']
+unknown-sc: rc=1 decision=fail errors=2 coverage_findings=1 ['coverage table row references SC-999 which is not defined in requirements.md']
+empty-scenario: rc=1 decision=fail errors=2 coverage_findings=2 ['SC-002 coverage row has an empty `Acceptance scenario` cell', 'SC-002 has no acceptance-scenario coverage link']
+empty-evidence: rc=1 decision=fail errors=2 coverage_findings=2 ['SC-002 coverage row has an empty `Verification path / evidence` cell', 'SC-002 has no acceptance-scenario coverage link']
+duplicate-invalid: rc=1 decision=fail errors=1 coverage_findings=1 ["SC-001 coverage row's `Acceptance scenario` cell points to no valid acceptance scenario"]
+prose-only: rc=1 decision=fail errors=1 coverage_findings=1 ['SC-001 has no acceptance-scenario coverage link']
+no-sc: rc=0 decision=pass errors=0 coverage_findings=0 []
+```
+
+Note on `unknown-sc`: the second error is the existing `dangling-id` check for the undefined `SC-999`; the `sc-acceptance-coverage` finding itself also names `SC-999`.
+
+## 3. Determinism and class neutrality (T026)
+
+Repeated-run comparison over canonical `(check, path, line, severity, message)` tuples:
+
+```text
+covered-source-b: run1_rc=0 run2_rc=0 run1_decision=pass run2_decision=pass identical=True
+missing-sc: run1_rc=1 run2_rc=1 run1_decision=fail run2_decision=fail identical=True
+```
+
+Class neutrality — copy of `missing-sc` under `.specify/.tmp/` with `**Flow Class**: execution` swapped to
+`**Flow Class**: expression` (temp copy removed after reading):
+
+```text
+missing-sc-expression: rc=1 decision=fail coverage_findings=['SC-002 has no acceptance-scenario coverage link']
+```
+
+## 4. Acceptance-hardening fixtures compatibility (T027)
+
+Command per fixture: `python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir tests/fixtures/acceptance-hardening/<name> --stage plan --repo .`
+
+```text
+positive: rc=0 decision=pass error_checks=[] coverage_findings=[]
+inherited-clean: rc=0 decision=pass error_checks=[] coverage_findings=[]
+inherited-mutation: rc=1 decision=fail error_checks=['inherited-blocker'] coverage_findings=[]
+premise-mutation: rc=1 decision=fail error_checks=['premise-undecided'] coverage_findings=[]
+runtime-gap-mutation: rc=1 decision=fail error_checks=['runtime-contract-incomplete', 'runtime-stack-row'] coverage_findings=[]
+runtime-zero-row: rc=1 decision=fail error_checks=['runtime-stack-row'] coverage_findings=[]
+```
+
+Mutation fixtures keep exactly their designed error classes; no coverage finding fires. `test_c308_*` (six fixture
+sections + inline `_wired_fixture`) passes in section 5.
+
+## 5. US3 contract suite via the unique test entry (T026)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_sc_acceptance_gate_contract.py -q
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_sc_acceptance_gate_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+....................                                                     [100%]
+20 passed, 384 warnings in 7.20s
+exit_code=0
+```
+
+All 20 tests in `tests/contract/test_sc_acceptance_gate_contract.py` (C-301…C-309 matrix, template section and
+columns/position/guidance, H2 pin of 12 entries, roster and G-plan-fact row, create-plan Step 5 with § Phase 1
+unchanged, requirements-side SC citation, fixture compatibility, inline wired fixture) pass.
+
+## 6. Related guard check (baseline comparison)
+
+Targeted related suite run on the same tree:
+
+```text
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_sc_acceptance_gate_contract.py \
+  tests/contract/test_acceptance_premises.py \
+  tests/contract/test_expression_gate_wiring.py \
+  tests/contract/test_expected_artifact_set_contract.py \
+  tests/contract/test_acceptance_schema_ownership.py \
+  tests/contract/test_decision_tension_contract.py \
+  tests/contract/test_plan_fact_impact_contract.py \
+  tests/contract/test_plan_stage_workflow_contract.py -q
+8 failed, 143 passed, 384 warnings in 7.15s
+```
+
+All 8 failing names are already in the frozen implement-entry baseline
+`.specify/specs/128-requirements-sc-acceptance/baseline-failed.txt` (zero NEW failures):
+`test_expression_gate_wiring.py::{test_a6_wiring_inventory_matches_the_frozen_denominator,test_pre_completion_specs_stay_byte_identical}`,
+`test_acceptance_premises.py::{test_d2_the_real_spec_dir_emits_no_phantom_inherited_row,test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it}`,
+and four `test_decision_tension_contract.py` tests (TestScenarioBAnalyzeStructuralChannel::test_channel_only_add_allowed_delta_enumeration,
+TestScenarioFTerminologyZeroHit::test_a3_alias_list_still_exists,
+TestScenarioGClosedSetDelta::test_critique_delta_is_the_declared_allowed_set,
+TestScenarioGClosedSetDelta::test_detection_and_severity_delta_is_the_declared_allowed_set).
+
+Confirmation-gate scanner baseline unchanged:
+
+```text
+$ python3 .specify/scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+```

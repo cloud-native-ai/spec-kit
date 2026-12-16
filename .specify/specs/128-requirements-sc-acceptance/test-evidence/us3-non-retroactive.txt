@@ -1,0 +1,48 @@
+# US3 non-retroactive boundary verification — 2026-12-16 (implement pkg4, T028)
+
+Package: pkg4 / attempt pkg4-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US3 — SC→acceptance scenario plan gate)
+
+## 1. Gate active at the plan stage only
+
+The new `sc-acceptance-coverage` check runs only when `--stage plan`; a requirements-stage run of a fixture with an
+uncovered SC emits no coverage finding:
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py \
+    --spec-dir tests/fixtures/requirements-sc-acceptance/gate/missing-sc \
+    --stage requirements --repo .
+rc=0 decision=pass coverage_findings=0
+```
+
+Plan-stage counterpart (recorded in `test-evidence/us3-guard-run.txt` §2):
+
+```text
+missing-sc: rc=1 decision=fail coverage_findings=1 ['SC-002 has no acceptance-scenario coverage link']
+```
+
+## 2. Existing closed plan/spec directories carry zero edits
+
+Command:
+
+```text
+$ git diff --name-only 3152eaa21..HEAD -- .specify/specs | wc -l
+82
+$ git diff --name-only 3152eaa21..HEAD -- .specify/specs \
+    | grep -vc '^\.specify/specs/128-requirements-sc-acceptance/'
+0
+```
+
+Every path in the base..HEAD spec-tree diff lies under `.specify/specs/128-requirements-sc-acceptance/`; existing
+closed specs (including 053 / 081) carry zero edits. Checked at HEAD `03ac4b969ec1838d9084abe1eea720231327f162`
+(implementation commit for T019–T025/T027).
+
+## 3. Old plans not retroactively rewritten
+
+No file under any other `.specify/specs/<NNN>-*/` directory is created, modified or deleted by this feature; the
+old plans (including `.specify/specs/081-acceptance-hardening/plan.md` and `.specify/specs/053-*/plan.md`) stay as
+they are. Fixture compatibility edits under `tests/fixtures/` change only the declared fixture files (six
+`acceptance-hardening/*/plan.md` and the inline wired fixture in `test_expression_gate_wiring.py`), never a closed
+spec artifact.
+
+Verdict: non-retroactive boundary holds (plan-stage-only activation; zero edits to existing closed spec directories).
