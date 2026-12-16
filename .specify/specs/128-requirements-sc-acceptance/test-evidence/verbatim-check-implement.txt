@@ -1,0 +1,23 @@
+# Verbatim check — 2026-12-16 (implement pkg1 / T002, line 128-requirements-sc-acceptance)
+# Method: python3 character-level extraction from dispatch brief §1 and comparison against requirements.md `**Input**` region
+USER_AUTH present in **Input** line: PASS (60 chars; expected_len_ok=True; present=True)
+BACKLOG_390 verbatim: PASS (211 chars; expected_len_ok=True; present=True)
+BACKLOG_385 verbatim: PASS (306 chars; expected_len_ok=True; present=True)
+assert all present: True
+rc=0
+
+# Reproducible inputs:
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/128-requirements-sc-acceptance/brief-requirements.md
+requirements_path: .specify/specs/128-requirements-sc-acceptance/requirements.md
+auth_len: 60 | backlog_390_len: 211 | backlog_385_len: 306
+extraction: brief §1 — auth from line after `用户授权原文（逐字）：` stripped of `「」`; backlogs from the `> ` lines under `backlog 行 390` / `backlog 行 385`; compared within the region from `**Input**` to `## Related Feature` of requirements.md.
+
+# Comparison harness (executed):
+# python3 - <<'PY'
+# b = brief splitlines(); auth = next line after '用户授权原文（逐字）：' strip '「」';
+# b390/b385 = `> ` lines after 'backlog 行 390' / 'backlog 行 385' stripped of '> '.
+# region = requirements.md[index('**Input**'):index('## Related Feature')]
+# assert len(auth)==60 and auth in region
+# assert len(b390)==211 and b390 in region
+# assert len(b385)==306 and b385 in region
+# PY
