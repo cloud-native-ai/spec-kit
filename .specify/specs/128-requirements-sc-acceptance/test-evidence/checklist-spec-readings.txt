@@ -1,0 +1,36 @@
+== requirements.md ==
+path: .specify/specs/128-requirements-sc-acceptance/requirements.md
+lines (wc -l): 365; validator scanned: 366 lines
+FR definition rows: 22
+SC definition rows: 10
+SC Path markers: 10 (final: 3 / supporting: 7)
+STR rows: 3
+Assumptions (A-NN) bullets: 14
+User stories: 6
+Acceptance Scenarios blocks: 6
+Acceptance scenario items: 20
+Edge-case bullets: 15
+RS rows: 8
+EP rows: 8
+Clarification Q lines: 11
+
+== contracts ==
+requirements-template-sections.contract.md clauses: 9 (C-101…C-109)
+sc-acceptance-coverage-gate.contract.md clauses: 9 (C-301…C-309)
+scope-and-containment.contract.md clauses: 10 (C-401…C-410)
+tech-agnostic-exception.contract.md clauses: 6 (C-201…C-206)
+contract files: 4 total clauses: 34
+
+== plan / data-model / quickstart / tasks ==
+plan EP rows: 8
+plan Constitution Check rows: 26
+plan Decision Tensions: 4
+plan Success Criteria Acceptance Coverage rows: 10
+data-model entities: 10; validation rules: 5; invariants: 9
+quickstart scenarios: 6
+task rows: 45
+task phases: 9
+[green:] claims: 34
+GATE rows: 5
+DoD rows: 6
+checklist files before this stage: requirements.md; after: requirements.md + requirements-quality-2026-12-16.md
