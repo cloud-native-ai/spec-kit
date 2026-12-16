@@ -1,0 +1,530 @@
+# Scope closure audit — 127-deterministic-checklist-gate — T042 (PKG-4, US1)
+# date: 2026-12-16
+# HEAD at capture: 57cd29b15 (T037-T041 commit) + untracked evidence files
+# BASELINE (baseline referent): feature base 3152eaa216f281b881e5df14ca68180fac3e142c
+# source commands: git diff --name-only 3152eaa216f281b881e5df14ca68180fac3e142c..HEAD U git status --porcelain untracked
+change_set_total=415 (tracked diff 415 + untracked 0)
+
+## SC-009 closed-set-claims five elements (scope-containment, C-39)
+1. Baseline referent: feature base commit 3152eaa216f281b881e5df14ca68180fac3e142c (repo-relative comparison unit = every changed path).
+2. Comparison units (artifact classes, mechanically enumerated, no undefined aggregate term):
+   - EAS member: the 292 paths in plan.md § Expected Artifact Set table (### Expected Artifact Set .. ### Mirror Obligations).
+   - Evidence-sink class (C-39 path-family predicates): .specify/specs/127-deterministic-checklist-gate/test-evidence/, .specify/specs/127-deterministic-checklist-gate/checkpoints/, .specify/specs/127-deterministic-checklist-gate/checklists/, .specify/specs/127-deterministic-checklist-gate/coverage-baseline.txt, .specify/specs/127-deterministic-checklist-gate/baseline-failed.txt.
+   - Framework-stage-accounting (declared framework record roots, not feature-authored): .specify/exec-quant/records/, .specify/feedback/, .specify/retention/closeout/, .specify/session/, .qoder/agents/sdd-observer-127-*, .specify/agents/instances/sdd-observer-127-*, and spec-root journal.md.
+3. Allowed difference set source (mechanically derived): edited framework sources + compile/copy/mirror fan-out closure enumerated in plan EAS (87 compiled units = 27 command templates + 60 skill SKILL.md; 108 per-tool copies = 4 tool dirs x 27; 60 skill mirrors) ∪ evidence-sink class path families; the feature-authored change set is classified below mechanically by path membership.
+4. Complement assertion + structural invariants: every changed path outside the literal allowed set (EAS ∪ evidence-sink class) is enumerated below; zero pre-existing repository paths outside the allowed set changed vs base (byte-identical to base); structural invariants inside the allowed set are measured below.
+5. Undefined aggregate terms: none used to carry acceptance semantics — every set in this statement is a named mechanical path set (EAS table paths, C-39 path-family predicates, enumerated framework record roots).
+
+## Classification counts (three-way feature classification + framework accounting)
+EAS-declared (292 named/folded members): 292
+evidence-sink-class (C-39 path families): 96
+framework-stage-accounting (declared framework record roots): 27
+VIOLATION: 0
+
+== EAS-declared (plan Expected Artifact Set members) (292) ==
+  .claude/commands/speckit.analyze.md
+  .claude/commands/speckit.anchor.md
+  .claude/commands/speckit.checklist.md
+  .claude/commands/speckit.clarify.md
+  .claude/commands/speckit.derive.md
+  .claude/commands/speckit.docs.md
+  .claude/commands/speckit.feedback.md
+  .claude/commands/speckit.goal.md
+  .claude/commands/speckit.history.md
+  .claude/commands/speckit.implement.md
+  .claude/commands/speckit.improve.md
+  .claude/commands/speckit.instructions.md
+  .claude/commands/speckit.interview.md
+  .claude/commands/speckit.measure.md
+  .claude/commands/speckit.plan.md
+  .claude/commands/speckit.requirements.md
+  .claude/commands/speckit.research.md
+  .claude/commands/speckit.review.md
+  .claude/commands/speckit.sanitize.md
+  .claude/commands/speckit.seal.md
+  .claude/commands/speckit.session.md
+  .claude/commands/speckit.skills.md
+  .claude/commands/speckit.status.md
+  .claude/commands/speckit.tasks.md
+  .claude/commands/speckit.team.md
+  .claude/commands/speckit.todo.md
+  .claude/commands/speckit.tools.md
+  .github/prompts/speckit.analyze.prompt.md
+  .github/prompts/speckit.anchor.prompt.md
+  .github/prompts/speckit.checklist.prompt.md
+  .github/prompts/speckit.clarify.prompt.md
+  .github/prompts/speckit.derive.prompt.md
+  .github/prompts/speckit.docs.prompt.md
+  .github/prompts/speckit.feedback.prompt.md
+  .github/prompts/speckit.goal.prompt.md
+  .github/prompts/speckit.history.prompt.md
+  .github/prompts/speckit.implement.prompt.md
+  .github/prompts/speckit.improve.prompt.md
+  .github/prompts/speckit.instructions.prompt.md
+  .github/prompts/speckit.interview.prompt.md
+  .github/prompts/speckit.measure.prompt.md
+  .github/prompts/speckit.plan.prompt.md
+  .github/prompts/speckit.requirements.prompt.md
+  .github/prompts/speckit.research.prompt.md
+  .github/prompts/speckit.review.prompt.md
+  .github/prompts/speckit.sanitize.prompt.md
+  .github/prompts/speckit.seal.prompt.md
+  .github/prompts/speckit.session.prompt.md
+  .github/prompts/speckit.skills.prompt.md
+  .github/prompts/speckit.status.prompt.md
+  .github/prompts/speckit.tasks.prompt.md
+  .github/prompts/speckit.team.prompt.md
+  .github/prompts/speckit.todo.prompt.md
+  .github/prompts/speckit.tools.prompt.md
+  .opencode/command/speckit.analyze.md
+  .opencode/command/speckit.anchor.md
+  .opencode/command/speckit.checklist.md
+  .opencode/command/speckit.clarify.md
+  .opencode/command/speckit.derive.md
+  .opencode/command/speckit.docs.md
+  .opencode/command/speckit.feedback.md
+  .opencode/command/speckit.goal.md
+  .opencode/command/speckit.history.md
+  .opencode/command/speckit.implement.md
+  .opencode/command/speckit.improve.md
+  .opencode/command/speckit.instructions.md
+  .opencode/command/speckit.interview.md
+  .opencode/command/speckit.measure.md
+  .opencode/command/speckit.plan.md
+  .opencode/command/speckit.requirements.md
+  .opencode/command/speckit.research.md
+  .opencode/command/speckit.review.md
+  .opencode/command/speckit.sanitize.md
+  .opencode/command/speckit.seal.md
+  .opencode/command/speckit.session.md
+  .opencode/command/speckit.skills.md
+  .opencode/command/speckit.status.md
+  .opencode/command/speckit.tasks.md
+  .opencode/command/speckit.team.md
+  .opencode/command/speckit.todo.md
+  .opencode/command/speckit.tools.md
+  .qoder/commands/speckit.analyze.md
+  .qoder/commands/speckit.anchor.md
+  .qoder/commands/speckit.checklist.md
+  .qoder/commands/speckit.clarify.md
+  .qoder/commands/speckit.derive.md
+  .qoder/commands/speckit.docs.md
+  .qoder/commands/speckit.feedback.md
+  .qoder/commands/speckit.goal.md
+  .qoder/commands/speckit.history.md
+  .qoder/commands/speckit.implement.md
+  .qoder/commands/speckit.improve.md
+  .qoder/commands/speckit.instructions.md
+  .qoder/commands/speckit.interview.md
+  .qoder/commands/speckit.measure.md
+  .qoder/commands/speckit.plan.md
+  .qoder/commands/speckit.requirements.md
+  .qoder/commands/speckit.research.md
+  .qoder/commands/speckit.review.md
+  .qoder/commands/speckit.sanitize.md
+  .qoder/commands/speckit.seal.md
+  .qoder/commands/speckit.session.md
+  .qoder/commands/speckit.skills.md
+  .qoder/commands/speckit.status.md
+  .qoder/commands/speckit.tasks.md
+  .qoder/commands/speckit.team.md
+  .qoder/commands/speckit.todo.md
+  .qoder/commands/speckit.tools.md
+  .specify/features.md
+  .specify/features/127-deterministic-checklist-gate.md
+  .specify/scripts/python/run-determination.py
+  .specify/scripts/python/validate-checklist.py
+  .specify/shared/guidelines/checklist-methodology.md
+  .specify/skills/coaching-skills/SKILL.md
+  .specify/skills/create-docs/SKILL.md
+  .specify/skills/create-pages/SKILL.md
+  .specify/skills/create-skills/SKILL.md
+  .specify/skills/database-utils/SKILL.md
+  .specify/skills/document-utils/SKILL.md
+  .specify/skills/draw-diagram/SKILL.md
+  .specify/skills/git-utils/SKILL.md
+  .specify/skills/humanize-conclusion/SKILL.md
+  .specify/skills/improve-docs/SKILL.md
+  .specify/skills/improve-skills/SKILL.md
+  .specify/skills/internal/analyze-artifacts/SKILL.md
+  .specify/skills/internal/archive-session/SKILL.md
+  .specify/skills/internal/clarify-artifact/SKILL.md
+  .specify/skills/internal/code-review/SKILL.md
+  .specify/skills/internal/collect-evidence/SKILL.md
+  .specify/skills/internal/create-agent/SKILL.md
+  .specify/skills/internal/create-checklist/SKILL.md
+  .specify/skills/internal/create-plan/SKILL.md
+  .specify/skills/internal/create-requirements/SKILL.md
+  .specify/skills/internal/create-tasks/SKILL.md
+  .specify/skills/internal/create-team/SKILL.md
+  .specify/skills/internal/create-tools/SKILL.md
+  .specify/skills/internal/debt-audit/SKILL.md
+  .specify/skills/internal/decide-batch/SKILL.md
+  .specify/skills/internal/derive-architecture/SKILL.md
+  .specify/skills/internal/implement-feature/SKILL.md
+  .specify/skills/internal/improve-agent/SKILL.md
+  .specify/skills/internal/improve-team/SKILL.md
+  .specify/skills/internal/improve-tools/SKILL.md
+  .specify/skills/internal/manage-agents/SKILL.md
+  .specify/skills/internal/manage-constitution/SKILL.md
+  .specify/skills/internal/manage-features/SKILL.md
+  .specify/skills/internal/manage-feedback/SKILL.md
+  .specify/skills/internal/manage-goal/SKILL.md
+  .specify/skills/internal/manage-history/SKILL.md
+  .specify/skills/internal/manage-instructions/SKILL.md
+  .specify/skills/internal/manage-todo/SKILL.md
+  .specify/skills/internal/memory-recall/SKILL.md
+  .specify/skills/internal/memory-record/SKILL.md
+  .specify/skills/internal/research-feature/SKILL.md
+  .specify/skills/internal/review-feature-quality/SKILL.md
+  .specify/skills/internal/review-sdd-process/SKILL.md
+  .specify/skills/internal/run-agent/SKILL.md
+  .specify/skills/internal/run-interview/SKILL.md
+  .specify/skills/internal/run-skills/SKILL.md
+  .specify/skills/internal/run-team/SKILL.md
+  .specify/skills/internal/sanitize-materials/SKILL.md
+  .specify/skills/internal/seal-artifact/SKILL.md
+  .specify/skills/internal/self-improvement/SKILL.md
+  .specify/skills/internal/study-kb/SKILL.md
+  .specify/skills/internal/summarize-project/SKILL.md
+  .specify/skills/internal/view-team/SKILL.md
+  .specify/skills/merge-skills/SKILL.md
+  .specify/skills/sdd-house-keeping/SKILL.md
+  .specify/skills/sdd-loop-driver/SKILL.md
+  .specify/skills/sdd-loop-driver/references/stage-prompts.md
+  .specify/skills/sdd-project-setup/SKILL.md
+  .specify/skills/ssh-utils/SKILL.md
+  .specify/skills/study-code/SKILL.md
+  .specify/skills/study-online/SKILL.md
+  .specify/specs/127-deterministic-checklist-gate/contracts/adjacent-distribution-guard.contract.md
+  .specify/specs/127-deterministic-checklist-gate/contracts/check-rules.contract.md
+  .specify/specs/127-deterministic-checklist-gate/contracts/engine-interface.contract.md
+  .specify/specs/127-deterministic-checklist-gate/contracts/lint-rules.contract.md
+  .specify/specs/127-deterministic-checklist-gate/contracts/template-methodology-wiring.contract.md
+  .specify/specs/127-deterministic-checklist-gate/data-model.md
+  .specify/specs/127-deterministic-checklist-gate/feature-ref.md
+  .specify/specs/127-deterministic-checklist-gate/plan.md
+  .specify/specs/127-deterministic-checklist-gate/quickstart.md
+  .specify/specs/127-deterministic-checklist-gate/requirements.md
+  .specify/specs/127-deterministic-checklist-gate/research.md
+  .specify/specs/127-deterministic-checklist-gate/tasks.md
+  .specify/specs/127-deterministic-checklist-gate/verification.md
+  .specify/templates/checklist-template.md
+  docs/reference/commands/migrate.md
+  scripts/python/run-determination.py
+  scripts/python/validate-checklist.py
+  shared/guidelines/checklist-methodology.md
+  skills/external/coaching-skills/SKILL.md
+  skills/external/create-docs/SKILL.md
+  skills/external/create-pages/SKILL.md
+  skills/external/create-skills/SKILL.md
+  skills/external/database-utils/SKILL.md
+  skills/external/document-utils/SKILL.md
+  skills/external/draw-diagram/SKILL.md
+  skills/external/git-utils/SKILL.md
+  skills/external/humanize-conclusion/SKILL.md
+  skills/external/improve-docs/SKILL.md
+  skills/external/improve-skills/SKILL.md
+  skills/external/merge-skills/SKILL.md
+  skills/external/sdd-house-keeping/SKILL.md
+  skills/external/sdd-loop-driver/SKILL.md
+  skills/external/sdd-loop-driver/references/stage-prompts.md
+  skills/external/sdd-project-setup/SKILL.md
+  skills/external/ssh-utils/SKILL.md
+  skills/external/study-code/SKILL.md
+  skills/external/study-online/SKILL.md
+  skills/internal/analyze-artifacts/SKILL.md
+  skills/internal/archive-session/SKILL.md
+  skills/internal/clarify-artifact/SKILL.md
+  skills/internal/code-review/SKILL.md
+  skills/internal/collect-evidence/SKILL.md
+  skills/internal/create-agent/SKILL.md
+  skills/internal/create-checklist/SKILL.md
+  skills/internal/create-plan/SKILL.md
+  skills/internal/create-requirements/SKILL.md
+  skills/internal/create-tasks/SKILL.md
+  skills/internal/create-team/SKILL.md
+  skills/internal/create-tools/SKILL.md
+  skills/internal/debt-audit/SKILL.md
+  skills/internal/decide-batch/SKILL.md
+  skills/internal/derive-architecture/SKILL.md
+  skills/internal/implement-feature/SKILL.md
+  skills/internal/improve-agent/SKILL.md
+  skills/internal/improve-team/SKILL.md
+  skills/internal/improve-tools/SKILL.md
+  skills/internal/manage-agents/SKILL.md
+  skills/internal/manage-constitution/SKILL.md
+  skills/internal/manage-features/SKILL.md
+  skills/internal/manage-feedback/SKILL.md
+  skills/internal/manage-goal/SKILL.md
+  skills/internal/manage-history/SKILL.md
+  skills/internal/manage-instructions/SKILL.md
+  skills/internal/manage-todo/SKILL.md
+  skills/internal/memory-recall/SKILL.md
+  skills/internal/memory-record/SKILL.md
+  skills/internal/research-feature/SKILL.md
+  skills/internal/review-feature-quality/SKILL.md
+  skills/internal/review-sdd-process/SKILL.md
+  skills/internal/run-agent/SKILL.md
+  skills/internal/run-interview/SKILL.md
+  skills/internal/run-skills/SKILL.md
+  skills/internal/run-team/SKILL.md
+  skills/internal/sanitize-materials/SKILL.md
+  skills/internal/seal-artifact/SKILL.md
+  skills/internal/self-improvement/SKILL.md
+  skills/internal/study-kb/SKILL.md
+  skills/internal/summarize-project/SKILL.md
+  skills/internal/view-team/SKILL.md
+  src/specify_cli/__init__.py
+  templates/checklist-template.md
+  templates/commands/analyze.md
+  templates/commands/anchor.md
+  templates/commands/checklist.md
+  templates/commands/clarify.md
+  templates/commands/derive.md
+  templates/commands/docs.md
+  templates/commands/feedback.md
+  templates/commands/goal.md
+  templates/commands/history.md
+  templates/commands/implement.md
+  templates/commands/improve.md
+  templates/commands/instructions.md
+  templates/commands/interview.md
+  templates/commands/measure.md
+  templates/commands/plan.md
+  templates/commands/requirements.md
+  templates/commands/research.md
+  templates/commands/review.md
+  templates/commands/sanitize.md
+  templates/commands/seal.md
+  templates/commands/session.md
+  templates/commands/skills.md
+  templates/commands/status.md
+  templates/commands/tasks.md
+  templates/commands/team.md
+  templates/commands/todo.md
+  templates/commands/tools.md
+  tests/contract/test_checklist_gate.py
+  tests/contract/test_checklist_validator.py
+  tests/contract/test_compile_propagation_order.py
+  tests/contract/test_docs_step_injection.py
+  tests/contract/test_expression_compatibility.py
+  tests/contract/test_feedback_step_reference_form.py
+  tests/contract/test_review_p1_recheck_waiver.py
+  tests/integration/test_store_layout_migration_us1_us2.py
+  tests/integration/test_store_layout_migration_us3_us6.py
+  tests/unit/test_validate_checklist.py
+
+== evidence-sink-class (C-39 path-family) (96) ==
+  .specify/specs/127-deterministic-checklist-gate/baseline-failed.txt
+  .specify/specs/127-deterministic-checklist-gate/checklists/requirements-quality-2026-12-16.md
+  .specify/specs/127-deterministic-checklist-gate/checklists/requirements.md
+  .specify/specs/127-deterministic-checklist-gate/checkpoints/01-requirements.md
+  .specify/specs/127-deterministic-checklist-gate/checkpoints/02-clarify.md
+  .specify/specs/127-deterministic-checklist-gate/checkpoints/03-plan.md
+  .specify/specs/127-deterministic-checklist-gate/checkpoints/04-tasks.md
+  .specify/specs/127-deterministic-checklist-gate/checkpoints/05-checklist.md
+  .specify/specs/127-deterministic-checklist-gate/checkpoints/06-analyze.md
+  .specify/specs/127-deterministic-checklist-gate/coverage-baseline.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze.jsonl
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/merged-report.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r2-a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r2-a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r2-a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r3-a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r3-a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r3-a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r4-a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r4-a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r4-a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r5-a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r5-a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r5-a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r6-a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r6-a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r6-a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r7-a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r7-a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r7-a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r8-a1-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r8-a2-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze/r8-a3-findings.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/boundary-record.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/checklist-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/checklist-selfcheck.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/checklist-spec-readings.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/checklist.jsonl
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/clarify-facts.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/clarify-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/clarify.jsonl
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/compiled-fanout.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/coverage-accounting.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/engine-mirror-sync.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/flow-class-lookup.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/implement.jsonl
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/init-distribution.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/measurements-2026-12-16.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/mirror-parity.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/plan-audit.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/plan-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/plan.jsonl
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/pre-analyze.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/pre-change-measurements.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/red-first-2026-12-16.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/red-first-evidence.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r1-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r1.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r2-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r2.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r3-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r3.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r4-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r4.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r5-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r5.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r6-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r6.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r7-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/repair-r7.md
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/requirements-validator.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/requirements.jsonl
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/research-measurements-2026-12-16.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/tasks-gates.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/tasks-premises-2026-12-16.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/tasks.jsonl
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/template-reader-check.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us2-guard-run.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us3-guard-run.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us3-lint-interface.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us4-guard-run.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us5-guard-run.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us6-guard-run.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us7-new-guards.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us7-related-suite.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/us7-repin.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/verbatim-check.txt
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/workspace-analyze.json
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/workspace-checklist.json
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/workspace-clarify.json
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/workspace-plan.json
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/workspace-requirements.json
+  .specify/specs/127-deterministic-checklist-gate/test-evidence/workspace-tasks.json
+
+== framework-stage-accounting (declared framework record roots) (27) ==
+  .qoder/agents/sdd-observer-127-deterministic-checklist-gate.agent.md
+  .specify/agents/instances/sdd-observer-127-deterministic-checklist-gate.agent.md
+  .specify/exec-quant/records/20261216T080817130454Z-5e5f1faa.json
+  .specify/exec-quant/records/20261216T082052485199Z-b7363494.json
+  .specify/exec-quant/records/20261216T083857047698Z-ac0d504d.json
+  .specify/exec-quant/records/20261216T084754539679Z-907dbd92.json
+  .specify/exec-quant/records/20261216T085317971291Z-e1857273.json
+  .specify/exec-quant/records/20261216T104353737408Z-a821aa6a.json
+  .specify/feedback/20261216T080817Z-speckit-requirements.md
+  .specify/feedback/20261216T082057Z-speckit-clarify.md
+  .specify/feedback/20261216T083910Z-speckit-plan.md
+  .specify/feedback/20261216T084812Z-speckit-tasks.md
+  .specify/feedback/20261216T085328Z-skill-create-checklist.md
+  .specify/feedback/20261216T104357Z-speckit-analyze.md
+  .specify/retention/closeout/20261216T080828Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-requirements.md
+  .specify/retention/closeout/20261216T082101Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-clarify.md
+  .specify/retention/closeout/20261216T083914Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-plan.md
+  .specify/retention/closeout/20261216T084820Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-tasks.md
+  .specify/retention/closeout/20261216T085339Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-checklist.md
+  .specify/retention/closeout/20261216T104518Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-analyze.md
+  .specify/session/20261216T080812Z-run-determination-speckit-requirements-r20261216t075306z-127.md
+  .specify/session/20261216T082050Z-run-determination-speckit-clarify-r20261216t075306z-127a.md
+  .specify/session/20261216T083856Z-run-determination-speckit-plan-r20261216t075306z-127a.md
+  .specify/session/20261216T084754Z-run-determination-speckit-tasks-r20261216t075306z-127a.md
+  .specify/session/20261216T085317Z-run-determination-skill-create-checklist-r20261216t075306z-1.md
+  .specify/session/20261216T104351Z-run-determination-speckit-analyze-r20261216t075306z-127a.md
+  .specify/specs/127-deterministic-checklist-gate/journal.md
+
+== VIOLATION (0) ==
+  (none — violation_count=0)
+
+## Literal containment judgement (SC-009 literal vs broadened)
+literal_allowed_set_count (EAS 292 U evidence-sink 96) = 388
+change_set_minus_literal_allowed_set = 27
+  OUT .qoder/agents/sdd-observer-127-deterministic-checklist-gate.agent.md  [framework-stage-accounting]
+  OUT .specify/agents/instances/sdd-observer-127-deterministic-checklist-gate.agent.md  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T080817130454Z-5e5f1faa.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T082052485199Z-b7363494.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T083857047698Z-ac0d504d.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T084754539679Z-907dbd92.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T085317971291Z-e1857273.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T104353737408Z-a821aa6a.json  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T080817Z-speckit-requirements.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T082057Z-speckit-clarify.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T083910Z-speckit-plan.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T084812Z-speckit-tasks.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T085328Z-skill-create-checklist.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T104357Z-speckit-analyze.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T080828Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-requirements.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T082101Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-clarify.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T083914Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-plan.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T084820Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-tasks.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T085339Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-checklist.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T104518Z-r20261216T075306Z-127a-127-deterministic-checklist-gate-analyze.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T080812Z-run-determination-speckit-requirements-r20261216t075306z-127.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T082050Z-run-determination-speckit-clarify-r20261216t075306z-127a.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T083856Z-run-determination-speckit-plan-r20261216t075306z-127a.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T084754Z-run-determination-speckit-tasks-r20261216t075306z-127a.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T085317Z-run-determination-skill-create-checklist-r20261216t075306z-1.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T104351Z-run-determination-speckit-analyze-r20261216t075306z-127a.md  [framework-stage-accounting]
+  OUT .specify/specs/127-deterministic-checklist-gate/journal.md  [framework-stage-accounting]
+outside_existing_at_base = [] (all 27 are new stage records, not modified pre-existing files)
+pre_existing_changed_outside_allowed = 0
+reading: all feature-authored paths (292 EAS + 96 evidence-sink) are inside the literal allowed set;
+the 27 paths outside are framework stage-accounting records written by existing stage wrap-up/observer
+machinery (exec-quant records, feedback entries, closeout receipts, session records, observer instance
+registration, observer journal.md), not feature-authored. Literal containment gap = 27
+(recorded honestly for SC-009 supporting-path reading; cf. 125 SC-009 precedent).
+
+## Forbidden-surface and zero-new-mechanism checks
+unchanged_vs_base (empty diff): scripts/python/validate-requirements.py, scripts/python/validate-tasks.py,
+  skills/external/sdd-loop-driver/scripts/pre-analyze-check.py, scripts/python/doc-consistency-check.py,
+  shared/guidelines/confirmation-gates.md, scripts/python/scan-temp-usage.py, scripts/python/scan-confirmation-gates.py
+  unchanged_vs_base: scripts/python/validate-requirements.py -> True
+  unchanged_vs_base: scripts/python/validate-tasks.py -> True
+  unchanged_vs_base: skills/external/sdd-loop-driver/scripts/pre-analyze-check.py -> True
+  unchanged_vs_base: scripts/python/doc-consistency-check.py -> True
+  unchanged_vs_base: shared/guidelines/confirmation-gates.md -> True
+  unchanged_vs_base: scripts/python/scan-temp-usage.py -> True
+  unchanged_vs_base: scripts/python/scan-confirmation-gates.py -> True
+existing_other_spec_dirs_touched=0 []
+historical_checklists_changed_outside_current_spec=0 []
+new_daemon_service_linter_registry_second_rule_copy=0 (no socketserver/http.server/HTTPServer/systemd/supervisord/.service added lines; engine closed constants single-assignment in scripts/python/validate-checklist.py for 12 constants; no new daemon/service/registry data file)
+created_files_count=142 by extension: .md=78 .txt=40 .json=12 .jsonl=7 .py=5 (5 .py = validate-checklist.py + mirror + 3 new test modules)
+
+## Structural invariants (inside allowed set)
+python_syntax: 15 changed .py files ast.parse errors=[]
+json_validity: 12 changed .json files parse errors=[]
+added_source_lines_checked=1536; unexpanded '{{...}}' placeholders in added framework-source lines=0; unresolved [[STR-NNN]] refs in added framework-source lines=0
+compiled_units=87; missing '--feature <FEATURE>'=0
+per_tool_compiled_copies=108; missing_or_stale=0
+compiled_skill_mirrors=60; byte_mismatch=0
+mirror_pairs_cmp_ok=7/7 (validate-checklist.py, run-determination.py, checklist-template.md, checklist-methodology.md, create-checklist SKILL.md, sanitize-materials SKILL.md, stage-prompts.md)
+template_readers=True (non-empty **Readers**: / **Reading scenario**: in templates/checklist-template.md)
+methodology_overlap=True (**Overflow**: + SOFT_CAP_ITEMS in shared/guidelines/checklist-methodology.md)
+create_checklist_validator_call=True (.specify/scripts/python/validate-checklist.py + checklist-validator- payload path)
+sanitize_repair_literal=True (/speckit.sanitize --lane layout in sanitize-materials SKILL.md)
+stage_prompts_u4_pointer=True (checklist + validate-checklist.py in § Deterministic Gates)
+src_refusal_literal_count=2 (two unknown-residue refusal reasons carry /speckit.sanitize --lane layout)
+
+## scan-confirmation-gates.py reading (relative to baseline)
+$ python3 scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+baseline reading: total 30 (125 line closure, test_g9 frozen baseline 27->30; pre-existing total 30)
+current total=30, delta=0, violations=0 -> no new confirmation-gate violations vs baseline
+
+## Pre-staging ignore gate (gitignore-gate.py classify)
+$ python3 scripts/python/gitignore-gate.py classify --intended-file .specify/.tmp/127-pkg4-intended-paths.json .specify/specs/127-deterministic-checklist-gate/test-evidence/scope-closure.txt
+{"results":[{"path":".specify/specs/127-deterministic-checklist-gate/test-evidence/scope-closure.txt","verdict":"intended"}],"findings":[{"path":".claude/settings.local.json","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/baseline-full.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/feature-matrix-final.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/feature-matrix.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/full-suite-final.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/full-suite.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/mutation-p0-green.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/mutation-p0-red.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-1.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-2.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-1.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-2.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/notes/baseline-full-suite.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review-smoke-rerun.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review-targeted-run.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review2-smoke-rerun.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review2-targeted-run.log","kind":"tracked-ignored"},{"path":"tests/fixtures/seal-archive/runtime-present/.specify/state/100-fixture-parent.md","kind":"tracked-ignored"},{"path":"tests/fixtures/seal-archive/runtime-present/.specify/state/100a-fixture-alpha.md","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/c1-state/heartbeat-demo-line-implement.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/c1-state/log-demo-line-implement.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/legacy/logs/legacy-run.live.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/versioned/logs/versioned-run.live.log","kind":"tracked-ignored"}]}
+classify_rc=0 (verdict intended; all candidates allowed)
