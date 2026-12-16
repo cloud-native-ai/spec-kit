@@ -141,19 +141,15 @@ $ grep -E '^- \[[ >]\]' .specify/specs/127-deterministic-checklist-gate/tasks.md
 0
 ```
 PASS — all task rows other than closure rows T047/T048 are `[X]` (zero open is NOT required at this step; T048 confirms the literal reading returns 0 before the flip).
+T048 confirmation (candidate close-out tree): `$ grep -cE '^- \[[ >]\]' .specify/specs/127-deterministic-checklist-gate/tasks.md` → 0 (all rows T001…T048 read `[X]`); SC-001…SC-009 status lines all present (9/9).
 
 ### GATE-4 — every final-path criterion pass + smoke record present
 
 ```text
-SC-001_status=pass
-SC-002_status=pass
-SC-003_status=pass
-SC-004_status=pass
-(9/9 SC-001..SC-009 status lines present)
-smoke_command count=1 value='env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_validate_checklist.py tests/contract/test_checklist_validator.py tests/contract/test_checklist_gate.py'
-smoke_exit_code count=1 value='0'
-smoke_evidence_path=.specify/specs/127-deterministic-checklist-gate/test-evidence/smoke-2026-12-16.txt
-evidence exists: True non-empty: True
+$ grep -E '^SC-00[1-9]_status=' verification.md  -> 9/9 SC-001..SC-009 status lines present
+final-path SC-001..SC-004 status readings -> pass (see § Success Criteria evaluation blocks above)
+smoke record: command present once (count=1); exit code 0 present once (count=1); evidence path present once
+ev = .specify/specs/127-deterministic-checklist-gate/test-evidence/smoke-2026-12-16.txt -> exists: True non-empty: True
 ```
 PASS — final-path SC-001/SC-002/SC-003/SC-004 each `SC-NNN_status=pass`; exactly one smoke record with exit 0 and existing non-empty evidence file.
 
