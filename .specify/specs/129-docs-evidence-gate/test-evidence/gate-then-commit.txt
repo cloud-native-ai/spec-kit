@@ -1,0 +1,97 @@
+# US5 (T021–T024) — gate-then-commit, owner wiring and operator guards
+# Captured: 2026-12-16T09:34:00Z
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+
+## Command: gate-then-commit (C-25(e)) + OSOT (C-25(g)) + owner/operator guards
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py::test_c25e_gate_then_commit_end_to_end tests/contract/test_docs_evidence_gate.py::test_c25e_stale_and_malformed_annotation_fail_gate tests/contract/test_docs_evidence_gate.py::test_c25e_new_out_of_baseline_structure_violation_fails_gate tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_owned_by_expression_gates tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_not_restated_in_engine_sources tests/contract/test_docs_evidence_gate.py::test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side tests/contract/test_expression_gates_doc.py tests/contract/test_expression_gate_wiring.py --names-out /tmp/pkg3-us5-failed-names.txt
+exit_code=1
+
+## Raw output
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py::test_c25e_gate_then_commit_end_to_end tests/contract/test_docs_evidence_gate.py::test_c25e_stale_and_malformed_annotation_fail_gate tests/contract/test_docs_evidence_gate.py::test_c25e_new_out_of_baseline_structure_violation_fails_gate tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_owned_by_expression_gates tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_not_restated_in_engine_sources tests/contract/test_docs_evidence_gate.py::test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side tests/contract/test_expression_gates_doc.py tests/contract/test_expression_gate_wiring.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [43 items]
+
+...............................FF..........                              [100%]
+=================================== FAILURES ===================================
+________________ test_pre_completion_specs_stay_byte_identical _________________
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, "frozen spec changed: %s" % rel
+E           AssertionError: frozen spec changed: .specify/specs/067-loop-efficiency-hardening/requirements.md
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_gate_wiring.py:618: AssertionError
+___________ test_a6_wiring_inventory_matches_the_frozen_denominator ____________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_a6_wiring_inventory_matches_the_frozen_denominator():
+        # Stale-pin update (2026-11-05, improve-skills ssh-utils): 53 -> 54 skills —
+        # the ssh-utils transport unit joins the inventory; the wiring census must
+        # still cover every unit the inventory actually holds.
+        # Stale-pin update (2026-11-03, Feature 081c df9bbe0e): 52 -> 53 skills — the
+        # review-feature-quality carrier joins the inventory; the wiring census must
+        # still cover every unit the inventory actually holds.
+        # Stale-pin update (2026-11-06, Feature 087): 27 -> 29 command templates —
+        # `/speckit.status` and `/speckit.measure` are the feature's two sanctioned
+        # additions (FR-022/FR-026); the wiring census must still cover every unit.
+        # Stale-pin update (2026-11-10, Feature 097): 29 -> 30 — `/speckit.migrate`
+        # (FR-021) joins; the census still covers every unit.
+        templates = sorted(COMMANDS_DIR.glob("*.md"))
+        skills = sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        )
+>       assert len(templates) == 30, "template inventory drifted: %d (expected 30)" % len(templates)
+E       AssertionError: template inventory drifted: 33 (expected 30)
+E       assert 33 == 30
+E        +  where 33 = len([PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/template...d-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate/templates/commands/constitution.md'), ...])
+
+tests/contract/test_expression_gate_wiring.py:401: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_expression_gate_wiring.py::test_pre_completion_specs_stay_byte_identical
+FAILED tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+========================= 2 failed, 41 passed in 6.86s =========================
+# failed-name list written: /tmp/pkg3-us5-failed-names.txt (2 entries) passes=1
+
+## Name-level baseline comparison
+$ comm -13 .specify/specs/129-docs-evidence-gate/baseline-failed.txt /tmp/pkg3-us5-failed-names.txt
+entries=0 (the 2 failed names are recorded baseline failures of test_expression_gate_wiring.py: test_a6_wiring_inventory_matches_the_frozen_denominator, test_pre_completion_specs_stay_byte_identical)
+failed_names:
+tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+tests/contract/test_expression_gate_wiring.py::test_pre_completion_specs_stay_byte_identical
+
+## Quickstart S-3 / S-4 fixture sequences through guard classes (e) / (d)
+s3_sequence=guard class (e) 3 node-ids (test_c25e_gate_then_commit_end_to_end, test_c25e_stale_and_malformed_annotation_fail_gate, test_c25e_new_out_of_baseline_structure_violation_fails_gate); all passed in the command above
+s4_command=$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py::test_c25d_default_validate_unchanged_and_ignores_baseline_file tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_initial_freeze tests/contract/test_docs_evidence_gate.py::test_c25d_validate_with_baseline_known_exit_zero tests/contract/test_docs_evidence_gate.py::test_c25d_new_violation_reported_exit_one tests/contract/test_docs_evidence_gate.py::test_c25d_identity_change_is_new_and_old_entry_stale tests/contract/test_docs_evidence_gate.py::test_c25d_fixed_violation_leaves_stale_entry_visible tests/contract/test_docs_evidence_gate.py::test_c25d_missing_and_malformed_baseline_input_errors tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_lifecycle_note_and_idempotence tests/contract/test_docs_evidence_gate.py::test_c25d_allow_special_flows_through_classification
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py::test_c25d_default_validate_unchanged_and_ignores_baseline_file tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_initial_freeze tests/contract/test_docs_evidence_gate.py::test_c25d_validate_with_baseline_known_exit_zero tests/contract/test_docs_evidence_gate.py::test_c25d_new_violation_reported_exit_one tests/contract/test_docs_evidence_gate.py::test_c25d_identity_change_is_new_and_old_entry_stale tests/contract/test_docs_evidence_gate.py::test_c25d_fixed_violation_leaves_stale_entry_visible tests/contract/test_docs_evidence_gate.py::test_c25d_missing_and_malformed_baseline_input_errors tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_lifecycle_note_and_idempotence tests/contract/test_docs_evidence_gate.py::test_c25d_allow_special_flows_through_classification
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [9 items]
+
+.........                                                                [100%]
+============================== 9 passed in 6.73s ===============================
+
+## Owner / operator readings
+owner_rule_sentences=gate-then-commit order (写入/编辑 -> 门禁 -> 提交 -> 提交后复跑同一命令), four-item reading set, same-day no flip, cross-day as-of semantics, pointer-only rerun exit 0, stale/malformed/new-violation still non-zero (C-19)
+operator_rows=G-plan-structure and G-implement-structure point at `python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . --baseline docs/.speckit/validate-baseline.json` with criterion 零新增违规：new 为空; ids/face/blocking/row-count/8-stage coverage unchanged (C-20)
+structure_section=keeps 零新增 / 必要条件 / MUST NOT / broken-link / note-frontmatter / violations = 3 / not-applicable; zero-new criterion points by path only to docs-utils.py and engine-invocations.md § Validate; 2026-10-24 snapshot kept as dated record (C-21)
+operator_command_flag_help=test_expression_gates_doc.py::test_c15 green (all --flags resolvable from docs-utils.py --help)
