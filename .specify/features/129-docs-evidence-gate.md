@@ -3,9 +3,9 @@
 **Feature ID**: 129
 **Name**: Docs Evidence Gate（文档证据门禁）
 **Description**: 修正 doc-consistency evidence 面三处确定性判定缺陷（注解行判定须剥离行内代码，不再把行内代码中的 `证据：` 当作注记行；untracked 文件获得确定性 git 派生基线而非 `not-evaluated` 降级；pointer-only commit 不重置 as-of 基线）；为 docs-utils validate 引入可复用豁免清单/基线机制，使已知上游快照违规不被每次重复报告为新增；接线 `shared/workflow/expression-gates.md` 并定义 gate-then-commit 顺序与读数；保持 CLI/JSON 接口契约与源+镜像双身份一致。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-16
-**Last Updated**: 2026-12-16（requirements 落盘：FR-001…FR-020 / SC-001…SC-010 / A-01…A-16 / RS-001…RS-008 / EP-001…EP-006；门读数与 E3 not-run-docs-only；clarify 回写：Q1–Q7 裁决写入 § Clarifications，FR-004…FR-014 / Edge Cases / Assumptions 更新，复扫维持绑定 129，门读数与 E3 not-run-docs-only）
+**Last Updated**: 2026-12-16（requirements 落盘：FR-001…FR-020 / SC-001…SC-010 / A-01…A-16 / RS-001…RS-008 / EP-001…EP-006；门读数与 E3 not-run-docs-only；clarify 回写：Q1–Q7 裁决写入 § Clarifications，FR-004…FR-014 / Edge Cases / Assumptions 更新，复扫维持绑定 129，门读数与 E3 not-run-docs-only）；2026-12-16（plan 落盘：plan/research/data-model/contracts（4 份 28 条款）/quickstart/feature-ref；状态 Draft → Planned；Fact Impact Sweep affected 0；pre-analyze --stage plan pass；validate-decision-tensions ok；decomposition-check proceed；E3 not-run-docs-only）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 129（Docs Evidence Gate（文档证据门禁））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 129（Docs Evidence Gate（文档证据门禁））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -42,6 +42,13 @@ Clarify 阶段（2026-12-16，Mode A 无人值守自裁，无用户提问）：
 
 Clarify 门读数：`validate-requirements.py` status ok（0 error / 0 warning；352 行 / 30 definition rows / 0 shared strings，doc-order pass）；`pre-analyze-check --stage requirements` decision=pass（0 error / 5 预期 missing-path advisory；均为 `docs/.speckit/validate-baseline.json` 消费项目运行时数据文件路径）；`overlap-check` decision=clear；`## Clarifications` 追加 7 行（append-only 0 → 7）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`，stage_base=8c1b096a9）。
 
+Plan 阶段（2026-12-16，设计产物落盘）：
+
+- **Phase 0 实测（`research.md` Q1–Q8 / M-01…M-08）**：evidence 面三处缺陷根因锚定（L480 未剥离行内代码、L520–530 无历史降级、基线取最后提交日期）；git 语义探针确认未跟踪文件 `git log -- <path>` rc 0 空输出与 `HEAD` 日期可取、unborn/非 git rc 128；镜像基线 `--check` rc 0；既有测试零缺陷钉值（`no commit history` 等零命中）。
+- **设计 bundle**：`contracts/` 4 份 28 条款（C-01…C-28：evidence-face / validate-baseline / expression-gates-wiring / dual-identity-and-guards）；`data-model.md` E-1…E-11 / I-01…I-10 / V-01…V-14；`quickstart.md` S-1…S-4；`feature-ref.md` FR→条款 20 行 / SC→证据 10 行 / 跨特性边界 5 行。
+- **关键裁决**：等长掩码散文视图（偏移保持，字段在原始行解析）；untracked 基线 = `HEAD` 提交日期（无 HEAD/非 git 保持 `not-evaluated`）；pointer-only = 逐提交首父旧/新全文 token 归一（封闭框架词/标点 + 保守条款）；validate 基线 `docs/.speckit/validate-baseline.json` + `--baseline` 只读分类 + `--action update-baseline` 幂等生命周期；`expression-gates.md` 四条规则句唯一定义点 + `G-plan-structure`/`G-implement-structure` 基线调用接线；框架源先行、镜像由 `sync-mirrors.py --write` 生成。
+- **三条决策张力**：T-001 pointer-only 逐提交 blob 对 vs 路径级启发式；T-002 精确身份多重集 vs 归一化匹配；T-003 等长掩码 vs 删除 span 后解析。
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/129-docs-evidence-gate/requirements.md` — 20 FR / 10 SC / 16 assumptions / 8 RS rows / 6 EPs; Flow Class `execution`; the delegation originals preserved verbatim in `**Input**`.
@@ -55,8 +62,8 @@ Clarify 门读数：`validate-requirements.py` status ok（0 error / 0 warning�
 
 ## Planned Delivery
 
-- **Expected artifact set**: 待 plan 阶段落盘（`plan.md` § `### Expected Artifact Set`）
-- **Fact impact sweep**: 待 plan 阶段落盘（`plan.md` § `## Fact Impact Sweep`）
+- **Expected artifact set**: `.specify/specs/129-docs-evidence-gate/plan.md` § `### Expected Artifact Set` — form `standard`
+- **Fact impact sweep**: `.specify/specs/129-docs-evidence-gate/plan.md` § `## Fact Impact Sweep` — `affected: 0`
 
 ## Implementation Notes
 
@@ -67,6 +74,9 @@ Clarify 门读数：`validate-requirements.py` status ok（0 error / 0 warning�
 - Feature Index: .specify/features.md
 - Feature Detail: .specify/features/129-docs-evidence-gate.md
 - Requirements: .specify/specs/129-docs-evidence-gate/requirements.md
+- Plan: .specify/specs/129-docs-evidence-gate/plan.md
+- Design bundle: .specify/specs/129-docs-evidence-gate/research.md / data-model.md / quickstart.md / feature-ref.md / contracts/
+- Plan Evidence: .specify/specs/129-docs-evidence-gate/test-evidence/（research-measurements.txt / plan-gates.txt / plan-audit.md / plan.jsonl）
 - Quality Checklist: .specify/specs/129-docs-evidence-gate/checklists/requirements.md
 - Evidence: .specify/specs/129-docs-evidence-gate/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
 
@@ -76,3 +86,4 @@ Clarify 门读数：`validate-requirements.py` status ok（0 error / 0 warning�
 |------|-------|--------|------|
 | 2026-12-16 | requirements | Draft | 20 FR / 10 SC / 16 assumptions / 8 RS rows / 6 EPs；`validate-requirements.py` `status ok` 0 error / 0 warning（342 行 / 30 definition rows / 0 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；E3 `not-run-docs-only`（stage_base=c1a77f060）；Feature 129 行 + 本详情文件已注册；绑定待 clarify 复扫（A-08） |
 | 2026-12-16 | clarify | Draft | Mode A 无人值守自裁：Q1–Q7 裁决回写 FR-004…FR-014 / Edge Cases / Assumptions（A-02…A-06、A-08、A-11、A-15）与 Related Feature（复扫维持绑定 129）；`## Clarifications` 追加 7 行（append-only 0 → 7）；`validate-requirements.py` status ok 0 error / 0 warning（352 行 / 30 definition rows）；`pre-analyze-check --stage requirements` decision=pass（0 error / 5 预期 missing-path advisory）；`overlap-check` decision=clear；E3 not-run-docs-only（stage_base=8c1b096a9）；状态保持 Draft |
+| 2026-12-16 | plan | Planned | 设计产物落盘（plan/research/data-model/contracts 4 份 28 条款/quickstart/feature-ref）；Fact Impact Sweep affected 0；`pre-analyze-check --stage plan` decision=pass（0 error / 24 预期 missing-path advisory）；`validate-decision-tensions` status ok 0 error / 0 warning（3 records）；`decomposition-check --mode plan` proceed（fr=20）；E3 not-run-docs-only（stage_base=68bea8a33）；同作者审计两席（待回填读数） |
