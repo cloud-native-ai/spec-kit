@@ -142,8 +142,9 @@
   `soft-cap-overflow-undeclared`；有效声明 → 无 finding；≤ 上限 → 无需声明。
 - **V-10** `--lint` 非法规则名/未知选项 → 退出 2；`--lint all` 展开为三条规则全集；重复/逗号枚举去重保序。
 - **V-11** scope-predicate 漂移：双端同维集合不等 → error finding 点名源行与目标行；一致/单边缺失 → 不报。
-- **V-12** modal-verb：FR/SC 定义行缺规范情态或大小写变体 → error finding；双端均带规范情态且档位不同 →
-  error finding 点名双方行号；纯叙述/无规范情态问句项不参与。
+- **V-12** modal-verb：FR 定义行缺规范情态或 FR/SC 定义行出现小写/混合大小写变体 → error finding（缺失检查仅对
+  FR 定义行；反引号内代码跨度与围栏代码块不参与提取/判定；SC 定义行可为描述式、缺模态不报 finding）；双端均带
+  规范情态且档位不同（SC 仅在双端均带规范情态时参与）→ error finding 点名双方行号；纯叙述/无规范情态问句项不参与。
 - **V-13** credential-channel：触发集命中行的悬空锚 → error；单向缺回引 → error；改引其他互补触发行或自引 →
   conflict error；不命中触发集 → 零 finding。
 - **V-14** 模板/方法指引/技能/命令模板/指令面：模板读者两行在前 40 非空行内、精确 `READER_MARKERS`、非空值、
