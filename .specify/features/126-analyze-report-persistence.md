@@ -5,7 +5,7 @@
 **Description**: 把 analyze 的报告与发现记录变成 spec 目录下的一等持久化制品：人类可读报告 + 机器可读 JSONL findings ledger + 按 stable finding ID 键入的 locus/after-text digest；stable finding IDs 与 dispositions 跨轮次一致（round 2 沿用上一轮 ID、不重复列旧 ID、C/H-only 轮残留行）；持久化契约拥有唯一 owner 文档，其余分析面按指针引用；修正 analyze 面 coverage 命令 `--spec` 与引擎接口不一致（exit 2）；driver 的 analyze 产物核验改为指向持久化产物；改动落框架源并经既有镜像/命令副本/init 分发给下游；以确定性守卫覆盖红/绿用例；segmented-run 每阶段边界全量基线回归明确不采纳（归既有两槽位测试预算 owner）。
 **Status**: Draft
 **Created**: 2026-12-16
-**Last Updated**: 2026-12-16（requirements 落盘：23 FR / 10 SC / 15 assumptions / 8 RS rows / 6 EPs；validator ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze requirements pass 0 error / 预期 missing-path advisory；E3 not-run-docs-only；Feature 126 行 + 本详情文件已注册）
+**Last Updated**: 2026-12-16（requirements 落盘：23 FR / 10 SC / 15 assumptions / 8 RS rows / 6 EPs；validator ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze requirements pass 0 error / 预期 missing-path advisory；E3 not-run-docs-only；Feature 126 行 + 本详情文件已注册；clarify 落盘：6 项裁决回写 FR-002…FR-017/021、Key Entities、Assumptions A-02…A-10 与 Clarifications Q 8→14 append-only；validator ok 0/0（401 行 / 33 definition rows / 0 shared strings）；pre-analyze pass 0 error / 10 预期 advisory；overlap clear；E3 not-run-docs-only（stage_base=94164f607）；绑定复扫保留 126）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 126（Analyze Report Persistence（分析报告持久化））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。
 **Reading scenario**: 当需要核对 Feature 126 的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -30,6 +30,17 @@ Requirements 阶段（2026-12-16，无人值守自裁决）：
 
 门读数：`validate-requirements` status ok（0 error / 0 warning；390 行 / 33 definition rows / 0 shared strings，doc-order pass）；`flow-class-check --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 预期 missing-path advisory）。
 
+Clarify 阶段（2026-12-16，无人值守自裁决，Mode A：只写回 requirements.md 及其 checklist 与 test-evidence；6 项裁决追加为 `## Clarifications` Session clarify，Q 8→14 append-only）：
+
+- **载体路径与轮次规则定稿**：`<spec-dir>/analyze-reports/round-<NN>/` 四件固定拼写文件（`report.md`、`findings.jsonl`、`digest.json`、`round.json`），轮次号两位零填充从 `01` 起、新轮 = 最大编号 + 1、既有轮不覆盖/不删除；零 finding 四文件俱在（ledger 0 行、digest 空 entries、round record `verdict: "zero-findings"`）。
+- **Owner 与检查器定稿**：owner = `shared/definitions/analyze-report-definitions.md`（镜像经 `sync-mirrors.py`，定义点计数 = 1）；检查器 = `scripts/python/analyze-report-check.py`，CLI `--spec-dir <spec-dir> [--round <NN>] [--repo <repo-root>] [--json]`，退出码 0/1/2。
+- **ID / disposition / 跨轮字段定稿**：ID `^[A-Z]-\d{2}$`；disposition 封闭词表 `open`/`fixed`/`deferred`/`rejected`（`deferred`/`rejected` 与 residue row 必填 `reason`）；residue 集合 = 上一轮 open MEDIUM/LOW；`round.json` 字段（`schema_version`/`round`/`recorded_at`/`mode`/`verdict`/`scope`/`passes_run`/`sampling`/`touched_loci`/`reused_domains`/`carried`）；增量复检方法仍归 analyze-artifacts SKILL.md。
+- **Digest 形态与核对定稿**：`digest.json` 的 `entries` 按 ID 键入，含 `locus`/`after_text`/`sha256`；`fixed` 缺 digest 判 `missing-digest`，文件缺失/行漂移/文本不同/sha256 矛盾判 `stale`，皆不计 fixed。
+- **`--spec` 接口修复定稿**：统一 `account-clause-coverage.py --spec-dir <spec-dir>`（不传 `--freeze`），保留既有 `test_clause_coverage.py` 的 `--spec` 子串断言不改写；6 个 analyze 面陈旧形态清零；CLI 事实源 = 引擎 argparse/`--help`。
+- **绑定复扫**：保留绑定 126、不改绑（候选 002/063/105/114/119/124 复核不绑定）。
+
+门读数（clarify U4）：`validate-requirements` status ok（0 error / 0 warning；401 行 / 33 definition rows / 0 shared strings，doc-order pass）；`pre-analyze-check --stage requirements` decision=pass（0 error / 10 预期 missing-path advisory：owner 文档与校验器镜像尚待 plan/implement 创建）；`overlap-check` decision=clear（checked=1，overlaps=0，无 declaration artifact）；E3 `not-run-docs-only`（stage_base=94164f607）。
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/126-analyze-report-persistence/requirements.md` — 23 FR / 10 SC / 15 assumptions / 8 RS rows / 6 EPs; Flow Class `execution`; brief §1 and §2 verbatim blocks.
@@ -40,15 +51,16 @@ Requirements 阶段（2026-12-16，无人值守自裁决）：
 6. Related-point fixes: coverage command argument alignment (`--spec` exit 2 → engine-accepted form) and explicit boundary for segmented-run full baseline regression (FR-016, FR-022).
 7. Distribution & wiring: framework source → mirrors/per-tool copies/`specify init`; driver analyze artifact verification points at persisted report/ledger; docs page read-only wording aligned (FR-017…FR-019).
 8. Deterministic guard direction: red/green pytest contract tests via `scripts/bash/run-tests.sh` covering persistence fields, two-round ID/residue, digest match/stale, coverage invocation, owner single-point and mirror/distribution (FR-020).
+9. Clarify adjudications (2026-12-16): carrier path convention `<spec-dir>/analyze-reports/round-<NN>/{report.md,findings.jsonl,digest.json,round.json}` with retention/numbering; owner page `shared/definitions/analyze-report-definitions.md` (+ mirror); deterministic checker `scripts/python/analyze-report-check.py` (`--spec-dir/--round/--repo/--json`, exit 0/1/2); ID `^[A-Z]-\d{2}$`, disposition closed set with required reasons, residue rows and `round.json` fields; digest `locus`/`after_text`/`sha256` match/stale rules; `--spec-dir` compatibility pinned against the existing `--spec` substring guard; feature binding re-scan keeps 126.
 
 ## Implementation Notes
 
 - **单一定义点**：持久化契约的规则正文只落 owner 文档；analyze 技能/模板/driver 文案/docs 页只按路径引用，不复述规则表（FR-014、FR-015）。
 - **不新增运行期 store**：持久化文件在 per-feature spec 目录内，不改 `runtime-store-layout`，不新增常驻服务（FR-004、A-14）。
-- **只读保证不削弱**：analyze 只读于分析对象产物；落盘时序或只读证明排除声明路径由 plan 定稿，但不得放宽只读本身（A-07）。
+- **只读保证不削弱**：analyze 只读于分析对象产物；clarify 定稿持久化落盘发生在 validation wave 完成且 `git status --porcelain` 只读证明通过之后，证明不排除路径，不放宽只读本身（A-07）。
 - **两顶帽子**：规则与脚本落框架源，镜像/副本由既有生成器产生，不手改（FR-018）。
-- **覆盖命令守卫兼容**：改用 `--spec-dir` 同时满足引擎与既有 `test_clause_coverage.py` 的 `--spec` 子串断言；若选择位置参数须同趟重钉且不削弱（FR-016）。
-- **测试预算**：requirements 为文档型阶段，E3 记 `not-run-docs-only`；后续阶段经唯一入口 `scripts/bash/run-tests.sh` 采集守卫证据。
+- **覆盖命令守卫兼容**：clarify 定稿统一 `--spec-dir <spec-dir>`，同时满足引擎与既有 `test_clause_coverage.py` 的 `--spec` 子串断言（该断言不改写不削弱）（FR-016）。
+- **测试预算**：requirements 与 clarify 为文档型阶段，E3 记 `not-run-docs-only`；后续阶段经唯一入口 `scripts/bash/run-tests.sh` 采集守卫证据。
 
 ## Future Evolution Suggestions
 
@@ -62,10 +74,11 @@ Requirements 阶段（2026-12-16，无人值守自裁决）：
 - Feature Detail: .specify/features/126-analyze-report-persistence.md
 - Requirements: .specify/specs/126-analyze-report-persistence/requirements.md
 - Quality Checklist: .specify/specs/126-analyze-report-persistence/checklists/requirements.md
-- Evidence: .specify/specs/126-analyze-report-persistence/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl）
+- Evidence: .specify/specs/126-analyze-report-persistence/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
 
 ## Status Tracking
 
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-16 | requirements | Draft | 23 FR / 10 SC / 15 assumptions / 8 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（390 行 / 33 definition rows / 0 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 预期 advisory）；E3 `not-run-docs-only`（stage_base=3152eaa21）；Feature 126 行 + 本详情文件已注册；绑定待 clarify 复扫（A-10） |
+| 2026-12-16 | clarify | Draft | Mode A 无人值守自裁决：6 项裁决追加 Clarifications（Q 8→14，append-only）并回写 FR-002/003/004/005/006/007/008/009/010/011/012/013/014/015/016/017/021、Key Entities 与 Assumptions A-02…A-10；A-10 复扫保留绑定 126；validator `status ok` 0 error / 0 warning（401 行 / 33 definition rows / 0 shared strings，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 10 预期 missing-path advisory）；overlap `clear`；E3 `not-run-docs-only`（stage_base=94164f607） |

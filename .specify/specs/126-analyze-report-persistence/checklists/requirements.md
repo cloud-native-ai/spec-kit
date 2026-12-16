@@ -6,7 +6,7 @@
 
 ## Content Quality
 
-- [x] No implementation details (languages, frameworks, APIs) — 需求聚焦可判定的持久化契约、ID/disposition/digest 行为与只读边界；文件名/目录名与脚本落点保留给 plan 裁定（A-02、A-03、A-06、A-09），既有机制仅作为接口事实源被点名（`account-clause-coverage.py` argparse、`sync-mirrors.py`、`regen-command-copies.py`、`specify init`、`run-tests.sh`）
+- [x] No implementation details (languages, frameworks, APIs) — 需求聚焦可判定的持久化契约、ID/disposition/digest 行为与只读边界；clarify 已定稿路径拼写、owner 落点与检查器接口并作为可判定契约保留（FR-002/003/012/014/021；A-02、A-03、A-06、A-09），其余设计与实现细节归 plan；既有机制仅作为接口事实源被点名（`account-clause-coverage.py` argparse、`sync-mirrors.py`、`regen-command-copies.py`、`specify init`、`run-tests.sh`）
 - [x] Focused on user value and business needs — 核心价值：analyze 报告/ledger 一等持久化、稳定 finding ID 跨轮次一致、finding→locus+after-text digest 可复算核对
 - [x] Written for non-technical stakeholders — 按全局基准读者写作；术语首次出现带解释或指针（ledger / disposition / locus / digest / owner / OSOT）
 - [x] All mandatory sections completed — Related Feature / Overview / 特性切片 / 既有约束 / 现状锚点 / 边界 / User Scenarios & Testing / Requirements / Key Entities / Assumptions / Runtime Stack & Dependency Ownership / Execution Premises / Inherited Blockers / Success Criteria / Clarifications 齐备
@@ -28,7 +28,7 @@
 - [x] All functional requirements have clear acceptance criteria — 每条 FR 在本文件内有「可复算判据」并被至少一个 Acceptance Scenario 或 SC 承载
 - [x] User scenarios cover primary flows — 持久化载体（US1）、ID 与跨轮次（US2）、digest（US3）、OSOT（US4）、相关点修复（US5）、自托管分发与接线（US6）、边界裁定（US7）
 - [x] Feature meets measurable outcomes defined in Success Criteria — SC-001…SC-010 均为可判定表述，且至少一条 final 路径 SC
-- [x] No implementation details leak into specification — 具体路径拼写、文件命名、检查脚本旗标归 plan；本规格只固定可判定的行为契约
+- [x] No implementation details leak into specification — clarify 已定稿的路径/文件拼写、owner 落点与检查器接口作为可判定契约写入（FR-002/003/012/014/021），实现算法与设计细节归 plan
 
 ## Notes
 
@@ -37,3 +37,4 @@
 - Pre-analyze gate（`../test-evidence/pre-analyze.txt`）：`decision=pass`，0 error；advisory 均为尚待实施创建的 owner 文档路径等预期 missing-path。
 - 本阶段为文档型阶段：测试预算 `status=not-run-docs-only`（E3 行见 `../test-evidence/requirements.jsonl`）。
 - 委托原文逐字校验见 `../test-evidence/verbatim-check.txt`；现状读数见 `../test-evidence/measurements-2026-12-16.txt`。
+- Clarify stage（2026-12-16，无人值守自裁决，6 项裁决追加为 Session clarify：Q 8→14，append-only）：`validate-requirements` status ok（401 lines / 33 definition rows / 0 shared strings，doc-order pass，0 error / 0 warning）；`pre-analyze --stage requirements` decision=pass（0 error / 10 预期 missing-path advisory：owner 文档与校验器镜像尚未创建）；`overlap-check` decision=clear（无 declaration artifact）；E3 `not-run-docs-only`（`../test-evidence/clarify.jsonl`，stage_base=94164f607）；读数见 `../test-evidence/clarify-gates.txt` 与 `../test-evidence/clarify-facts.txt`。
