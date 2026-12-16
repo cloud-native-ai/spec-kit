@@ -1,0 +1,49 @@
+# Measurements — 2026-12-16 (requirements stage, line 126-analyze-report-persistence)
+# Dated record of repo facts measured during requirements authoring; feasibility input, not a runtime guarantee.
+
+## Analyze surfaces (framework source)
+- skills/internal/analyze-artifacts/SKILL.md: 246 lines
+  - line 21: strictly read-only on artifacts (single sanctioned exception: wrap-up bookkeeping)
+  - line 34: "residue row in the findings JSONL" (no on-disk carrier exists today)
+  - line 55: "worker returns findings ... in the findings JSONL" (same)
+  - line 110: python3 .specify/scripts/python/account-clause-coverage.py --spec <spec-dir>
+- skills/internal/analyze-artifacts/references/validation-and-report.md: 123 lines; line 76 "Output a Markdown report. **No file writes.**"
+- skills/internal/analyze-artifacts/references/detection-and-severity.md: 173 lines
+- templates/commands/analyze.md: 87 lines
+  - line 50: strictly read-only ... on artifacts; single sanctioned exception = Wrap-up bookkeeping entries
+  - line 54: account-clause-coverage.py --spec <spec-dir>
+  - line 55: Outputs: one compact findings report, no artifact writes
+- docs/reference/commands/analyze.md: 86 lines; line 74 "**Strictly read-only** — does not modify any files"
+
+## Driver surfaces
+- skills/external/sdd-loop-driver/references/stage-prompts.md: 490 lines; line 92 defines analyze stage artifact as findings report body output in the stage log (no new commit)
+- skills/external/sdd-loop-driver/references/dispatch-recipes.md: 423 lines; line 199 analyze gate: 产物 = findings 报告正文（只读命令，不产新提交）
+- skills/external/sdd-loop-driver/references/efficiency-model.md §2.1 owns the two-slot test budget (baseline / closure); intermediate stages use targeted-set-v1 (§2.3)
+
+## Mirrors and generators (observed identical / present)
+- diff -q skills/internal/analyze-artifacts/SKILL.md .specify/skills/internal/analyze-artifacts/SKILL.md -> identical
+- diff -q skills/external/sdd-loop-driver/references/stage-prompts.md .specify/skills/sdd-loop-driver/references/stage-prompts.md -> identical
+- scripts/python/sync-mirrors.py, scripts/python/regen-command-copies.py, scripts/python/account-clause-coverage.py (643 lines), scripts/bash/run-tests.sh, src/specify_cli/__init__.py -> present
+- per-tool analyze copies present: .claude/commands/speckit.analyze.md, .qoder/commands/speckit.analyze.md, .opencode/command/speckit.analyze.md
+
+## Coverage engine CLI facts (reproduced)
+- python3 scripts/python/account-clause-coverage.py --spec .specify/specs/125-gitignore-discipline
+  -> rc=2, stderr: "error: unrecognized option: --spec"
+- python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/125-gitignore-discipline
+  -> rc=0 (prints spec-dir / corpus / owner forms ...)
+- argparse declares positional target and --spec-dir (and --corpus-root, --baseline, --json, --list-named, --freeze)
+- existing guard: tests/contract/test_clause_coverage.py line 1061-1062 ANALYZE_SKILL/ANALYZE_CMD; test_c5_analyze_skill_runs_the_accountant_as_a_fixed_read_only_step asserts "--spec" in line (substring satisfied by --spec-dir) and "--freeze" not in line
+
+## "findings JSONL" mentions (framework source)
+- skills/internal/analyze-artifacts/SKILL.md:34, :55 (only these two in normative source; mirror mirrors them)
+- no script in the repository parses *findings*.jsonl (observed earlier in .specify/specs/119-driver-gate-batch/review-20261207T112058Z.md:641-646; source grep found none)
+
+## Registry / identity
+- git rev-parse HEAD (at authoring start): a8b869877e1b5eda7ca98768a2df69df2186a47a (observer instance); feature base: 3152eaa216f281b881e5df14ca68180fac3e142c
+- .specify/features.md: **Total Features**: 120 before this stage; 120 data rows (^| NNN |); latest spec dir before this stage: 125-gitignore-discipline
+- .specify/specs/ has 125 numbering top; 126 spec dir created by this stage
+- flow-class lookup before requirements.md existed: owner-unavailable (input missing); after landing: flow_class=execution, flow_type=-, source=declaration (see flow-class-lookup.txt)
+
+## Reproduced defects feeding requirements
+- --spec vs engine interface mismatch (SKILL.md:110, templates/commands/analyze.md:54, mirror, per-tool overlay)
+- segment-run per-stage-boundary full baseline regression conflicts with efficiency-model §2.1 two-slot budget (explicit boundary FR-022)

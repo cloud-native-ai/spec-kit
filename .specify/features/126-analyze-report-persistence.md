@@ -1,0 +1,71 @@
+# Feature Detail: Analyze Report Persistence（分析报告持久化）
+
+**Feature ID**: 126
+**Name**: Analyze Report Persistence（分析报告持久化）
+**Description**: 把 analyze 的报告与发现记录变成 spec 目录下的一等持久化制品：人类可读报告 + 机器可读 JSONL findings ledger + 按 stable finding ID 键入的 locus/after-text digest；stable finding IDs 与 dispositions 跨轮次一致（round 2 沿用上一轮 ID、不重复列旧 ID、C/H-only 轮残留行）；持久化契约拥有唯一 owner 文档，其余分析面按指针引用；修正 analyze 面 coverage 命令 `--spec` 与引擎接口不一致（exit 2）；driver 的 analyze 产物核验改为指向持久化产物；改动落框架源并经既有镜像/命令副本/init 分发给下游；以确定性守卫覆盖红/绿用例；segmented-run 每阶段边界全量基线回归明确不采纳（归既有两槽位测试预算 owner）。
+**Status**: Draft
+**Created**: 2026-12-16
+**Last Updated**: 2026-12-16（requirements 落盘：23 FR / 10 SC / 15 assumptions / 8 RS rows / 6 EPs；validator ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze requirements pass 0 error / 预期 missing-path advisory；E3 not-run-docs-only；Feature 126 行 + 本详情文件已注册）
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 126（Analyze Report Persistence（分析报告持久化））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。
+**Reading scenario**: 当需要核对 Feature 126 的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `126-analyze-report-persistence` (2026-12-16, per the dispatch brief's fixed identity). Motivation: analyze reports only live inside large stage logs and chat transcripts; `skills/internal/analyze-artifacts/SKILL.md` references a “findings JSONL” that has no on-disk carrier; `references/validation-and-report.md` states “No file writes”; `skills/external/sdd-loop-driver/references/stage-prompts.md` defines the analyze stage artifact as report body output in the stage log; and analyze → fix → re-check round trips lack per-finding locus (`file:line`) + after-text digests (7+ feedback entries).
+
+The feature establishes a first-class persisted carrier under the analyzed feature's spec directory (human-readable report + machine-readable JSONL findings ledger + per-ID locus/after-text digest), stable finding IDs and dispositions consistent across rounds (reuse prior IDs, no renumber/residue prose-only gate input, C/H-only residue rows, deterministic rerun delta), a single owner document for the persistence contract with pointer-only references from consumer surfaces, the fix for the reproduced coverage-command mismatch (`--spec` → exit 2; engine accepts `--spec-dir`/positional), driver wiring to the persisted artifact, framework-source distribution through existing mirrors/command-copy/init paths, deterministic red/green guards, and an explicit boundary: segmented-run per-stage-boundary full baseline regression is not adopted (owned by the two-slot test budget).
+
+## Latest Review
+
+Requirements 阶段（2026-12-16，无人值守自裁决）：
+
+- **委托原文与切片逐字承载**：`**Input**` 逐字保留派发简报 §1 授权原文（两段）；`## 特性切片（逐字自派发简报 §2）` 逐字保留 §2 原文与两条 backlog 引文（FR-001）。
+- **一等持久化载体**：`<spec-dir>` 下确定性路径的报告 + 真实 JSONL ledger（“findings JSONL” 措辞必须解析到真实文件）；零 finding 也落盘显式结论；analyze 对分析对象产物保持只读，获准写面仅限声明文件与 Wrap-up 记账（FR-002…FR-005、A-03、A-04）。
+- **stable IDs / dispositions / 跨轮次**：既有类别首字母前缀 ID、唯一且不复用；disposition 封闭词表默认 `open`/`fixed`/`deferred`/`rejected`（理由必填规则）；C/H-only residue row 规则进入持久化 ledger；rerun delta 可由前后 ledger 确定性派生；逐轮记录保留（FR-006…FR-010、A-05）。
+- **finding→locus+after-text digest**：`path:line` locus 与按同一 stable ID 键入的 digest；确定性检查器判 match / stale / 缺 digest 不算 fixed（FR-011…FR-013、FR-021、A-06）。
+- **OSOT owner**：持久化契约默认落 `shared/definitions/analyze-report-definitions.md`（镜像经 `sync-mirrors.py` 生成）；消费面按指针引用；既有 owner 边界保留（FR-014、FR-015、A-02）。
+- **相关点裁定**：`--spec` 接口不一致纳入修复（默认 `--spec-dir <spec-dir>`，兼顾引擎接受与既有 `--spec` 子串断言，FR-016）；segmented-run 每阶段边界全量基线回归明确不采纳，归 `efficiency-model.md` §2.1 两槽位预算 owner（FR-022、A-13）。
+- **分发与 driver 接线**：改动落框架源，经 `sync-mirrors.py` / `regen-command-copies.py` / `specify init` 分发；driver 的 analyze 产物核验指向持久化报告/ledger（FR-017…FR-019）。
+
+门读数：`validate-requirements` status ok（0 error / 0 warning；390 行 / 33 definition rows / 0 shared strings，doc-order pass）；`flow-class-check --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 预期 missing-path advisory）。
+
+## Key Changes
+
+1. Requirements artifact landed: `.specify/specs/126-analyze-report-persistence/requirements.md` — 23 FR / 10 SC / 15 assumptions / 8 RS rows / 6 EPs; Flow Class `execution`; brief §1 and §2 verbatim blocks.
+2. First-class persistence carrier: report + real JSONL findings ledger under `<spec-dir>` (deterministic path convention), zero-finding verdict persisted, read-only boundary reconciled with sanctioned write surface (FR-002…FR-005).
+3. Finding lifecycle: stable IDs, minimal row fields, disposition closed set, residue rows, cross-round ID reuse and deterministic rerun delta, per-round record retention (FR-006…FR-010).
+4. Finding digest: `path:line` locus + per-ID after-text digest + deterministic match/stale checker; missing digest is not closure evidence (FR-011…FR-013, FR-021).
+5. OSOT: single owner document for the persistence contract; consumer surfaces carry pointers; existing owner boundaries preserved (FR-014, FR-015).
+6. Related-point fixes: coverage command argument alignment (`--spec` exit 2 → engine-accepted form) and explicit boundary for segmented-run full baseline regression (FR-016, FR-022).
+7. Distribution & wiring: framework source → mirrors/per-tool copies/`specify init`; driver analyze artifact verification points at persisted report/ledger; docs page read-only wording aligned (FR-017…FR-019).
+8. Deterministic guard direction: red/green pytest contract tests via `scripts/bash/run-tests.sh` covering persistence fields, two-round ID/residue, digest match/stale, coverage invocation, owner single-point and mirror/distribution (FR-020).
+
+## Implementation Notes
+
+- **单一定义点**：持久化契约的规则正文只落 owner 文档；analyze 技能/模板/driver 文案/docs 页只按路径引用，不复述规则表（FR-014、FR-015）。
+- **不新增运行期 store**：持久化文件在 per-feature spec 目录内，不改 `runtime-store-layout`，不新增常驻服务（FR-004、A-14）。
+- **只读保证不削弱**：analyze 只读于分析对象产物；落盘时序或只读证明排除声明路径由 plan 定稿，但不得放宽只读本身（A-07）。
+- **两顶帽子**：规则与脚本落框架源，镜像/副本由既有生成器产生，不手改（FR-018）。
+- **覆盖命令守卫兼容**：改用 `--spec-dir` 同时满足引擎与既有 `test_clause_coverage.py` 的 `--spec` 子串断言；若选择位置参数须同趟重钉且不削弱（FR-016）。
+- **测试预算**：requirements 为文档型阶段，E3 记 `not-run-docs-only`；后续阶段经唯一入口 `scripts/bash/run-tests.sh` 采集守卫证据。
+
+## Future Evolution Suggestions
+
+- 若后续 analyze 需要跨 feature 汇总报告，可评估在 owner 文档中增补聚合指针，不改变 per-feature 载体约定。
+- 若 ledger 消费面增多，可评估让更多确定性检查器复用同一校验入口，而非各自解析 JSONL。
+- 若测试预算 owner 后续决定引入阶段边界全量回归，应按新事实在该 owner 下另行变更，而不在本特性内暗改。
+
+## Related Files
+
+- Feature Index: .specify/features.md
+- Feature Detail: .specify/features/126-analyze-report-persistence.md
+- Requirements: .specify/specs/126-analyze-report-persistence/requirements.md
+- Quality Checklist: .specify/specs/126-analyze-report-persistence/checklists/requirements.md
+- Evidence: .specify/specs/126-analyze-report-persistence/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl）
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-16 | requirements | Draft | 23 FR / 10 SC / 15 assumptions / 8 RS rows / 6 EPs；validator `status ok` 0 error / 0 warning（390 行 / 33 definition rows / 0 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 预期 advisory）；E3 `not-run-docs-only`（stage_base=3152eaa21）；Feature 126 行 + 本详情文件已注册；绑定待 clarify 复扫（A-10） |
