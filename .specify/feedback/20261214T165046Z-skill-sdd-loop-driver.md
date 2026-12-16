@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T16:50:46Z"
 summary: "无人值守 SDD 自迭代驱动完成 125-gitignore-discipline 全链：requirements→clarify→plan→tasks→checklist→analyze(3 轮+2 修复+验证波)→implement(3 包+集成器+U4)→review(2 轮+修复)→closure→merge(6d4e551ad)→post-merge gate(pass-with-att"
+introspection_ref: "introspection-20261216T074125Z#F-03"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-03"
 ---
 
 ## Review

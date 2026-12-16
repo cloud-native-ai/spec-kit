@@ -1,0 +1,111 @@
+{
+  "aggregation_envelope": {
+    "schema_version": 1,
+    "kind": "speckit.exec-quant-aggregated",
+    "source_project": "xuanji-jobs",
+    "source_commit": "192d850206ed6207c0ccd8af3c33f6c0fca7af8e",
+    "identity_status": "identified",
+    "identity_key": "8cacd608dcdf38b290e4e076edbf43b99de12b96b7be6b894408b844524fc72c",
+    "content_hash": "87917c0e4d8178a41f85135aa61166689dd9451c6ba58d45175589165e420a8f",
+    "package_file": "feedback-xuanji-jobs-20261209T211811.zip",
+    "ingested_at": "2026-12-16T07:38:57Z"
+  },
+  "record": {
+    "kind": "speckit.exec-quant",
+    "schema_version": 2,
+    "unit_id": "skill:clarify-artifact",
+    "unit_type": "skill",
+    "run_id": "r20261122T021558Z-a718",
+    "run_id_resolution": "explicit",
+    "collected_at": "2026-11-22T03:32:39Z",
+    "agent": {
+      "name": {
+        "value": "qodercli",
+        "provenance": "measured"
+      },
+      "version": {
+        "value": "1.1.95",
+        "provenance": "measured"
+      },
+      "binary": {
+        "value": "/home/develop/.local/bin/qodercli",
+        "provenance": "measured"
+      },
+      "argv": {
+        "value": [
+          "-w",
+          "/cws_work/xuanji-jobs",
+          "--permission-mode",
+          "auto",
+          "-p",
+          "--output-format",
+          "stream-json"
+        ],
+        "provenance": "measured"
+      },
+      "cwd": {
+        "value": "/cws_work/xuanji-jobs",
+        "provenance": "measured"
+      },
+      "resolution": "resolved"
+    },
+    "config": {
+      "config_id": "not_evaluated",
+      "source_chain": "not_evaluated",
+      "method_requested": "not_evaluated",
+      "method_resolved": "not_evaluated",
+      "mode": "not_evaluated",
+      "cli": "not_evaluated",
+      "model": "not_evaluated",
+      "reasoning_effort": "not_evaluated",
+      "context_window": "not_evaluated",
+      "extra_flags": "not_evaluated",
+      "snapshot": "not_evaluated"
+    },
+    "llm": {
+      "model": {
+        "value": "kmodel_latest",
+        "provenance": "measured"
+      },
+      "context_window": "not_evaluated",
+      "reasoning_effort": "not_evaluated",
+      "config_source": {
+        "value": "/home/develop/.qoder/settings.json",
+        "provenance": "measured"
+      },
+      "endpoint_candidates": "not_evaluated",
+      "connection_evidence": {
+        "value": [
+          "39.108.79.164:443",
+          "106.14.225.66:443",
+          "39.106.176.70:443",
+          "8.212.124.35:443",
+          "8.223.13.163:443",
+          "47.57.188.188:443",
+          "47.57.243.249:443",
+          "47.103.128.242:443",
+          "39.107.85.235:443",
+          "47.106.88.164:443",
+          "39.107.242.82:443",
+          "101.132.70.5:443",
+          "39.106.211.206:443",
+          "116.62.218.93:443",
+          "47.107.125.11:443",
+          "120.79.243.153:443",
+          "47.103.9.44:443",
+          "47.96.65.160:443"
+        ],
+        "provenance": "measured"
+      }
+    },
+    "quality": {
+      "elapsed_ms": "not_evaluated",
+      "tokens": "not_evaluated",
+      "errors": "not_evaluated",
+      "satisfaction": "not_evaluated",
+      "exit_code": "not_evaluated"
+    },
+    "qualification": "not_evaluated",
+    "truncated": []
+  }
+}

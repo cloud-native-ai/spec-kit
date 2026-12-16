@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T16:28:39Z"
 summary: "review 阶段（四段 + ARC）125-gitignore-discipline：区间 64960108e..1ad36eefc（47 files）。过程 pass / 制品 pass（43/43，P1×1 F2 + P2×2 F4/F5）/ 实现 blocked（P0×1：1 个基线外新失败名 test_channel_engineering.py::test_instructions_p"
+introspection_ref: "introspection-20261216T074125Z#F-02"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-02"
 ---
 
 ## Review

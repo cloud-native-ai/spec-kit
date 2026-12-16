@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T13:39:17Z"
 summary: "Tasks stage for line 125-gitignore-discipline (unattended): generated tasks.md (30 task rows across 9 phases — Setup 3, Foundational 2, US1 2, US2 3, US3 3, US4 2, US5 2, US6 6, Polish 7) from require"
+introspection_ref: "introspection-20261216T074125Z#F-04"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-04"
 ---
 
 ## Review

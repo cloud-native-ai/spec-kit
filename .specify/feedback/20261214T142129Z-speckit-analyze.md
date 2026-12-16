@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T14:21:29Z"
 summary: "analyze 阶段（stage attempt 1，3 轮收敛 + 2 次上游修复 + 2 轮独立验证波 + 确定性归并）：R1 新增 C0/H8/M33/L15，验证 sent8→confirm6/downgrade1/reject1，修复 763cdc3f9；R2 新增 C0/H5/M35/L16，验证 sent5→confirm4/reject1，修复 7b9d62e72；R3 新增 C0"
+introspection_ref: "introspection-20261216T074125Z#F-03"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-03"
 ---
 
 ## Review

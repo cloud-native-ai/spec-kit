@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "124-docs-pattern-discipline"
 feature_id: "124"
+disposition: "processed"
 partial: false
 created: "2026-12-11T09:32:36Z"
 summary: "Review round 2 (repair re-review) for line 124-docs-pattern-discipline (REVIEW_BASE=2d84fbbc0; REVIEW_HEAD=e645442d9; round-1 head f02be7fa5 superseded by the repair commits 0260767f0 / 2b613f983 / e6"
+introspection_ref: "introspection-20261216T074125Z#F-02"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-02"
 ---
 
 ## Review

@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T16:43:20Z"
 summary: "Review round 2 (repair re-review) for line 125-gitignore-discipline (REVIEW_BASE=64960108e; REVIEW_HEAD=64928b60d; round-1 head 1ad36eefc superseded by repair commit 64928b60d as a declared superset; "
+introspection_ref: "introspection-20261216T074125Z#F-02"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-02"
 ---
 
 ## Review
