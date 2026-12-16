@@ -1,0 +1,75 @@
+# US4 adjacent-point scope readings — 2026-12-16 (implement pkg5, T029)
+
+Package: pkg5 / attempt pkg5-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US4 — adjacent four points zero-change)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (short `3152eaa21`)
+
+## 1. Full-file diff of the four adjacent-point owner files
+
+```text
+$ for p in skills/internal/analyze-artifacts/SKILL.md \
+           skills/internal/analyze-artifacts/references/validation-and-report.md \
+           shared/constants/clarify-taxonomy.md \
+           skills/internal/manage-constitution/SKILL.md; do
+    git diff 3152eaa21 -- "$p" | wc -l
+  done
+0
+0
+0
+0
+```
+
+Base-vs-current sha256 readings (identical):
+
+```text
+skills/internal/analyze-artifacts/SKILL.md                                base=38a39f75ac984ac8635f9ee668613ada7f8b53121b909b1ced99bc4ae8d4ac27 cur=38a39f75ac984ac8635f9ee668613ada7f8b53121b909b1ced99bc4ae8d4ac27
+skills/internal/analyze-artifacts/references/validation-and-report.md    base=8b68c565af3809a0c4a9caed77a8604ec03360ced30283a7b7b882ea6dab3728 cur=8b68c565af3809a0c4a9caed77a8604ec03360ced30283a7b7b882ea6dab3728
+shared/constants/clarify-taxonomy.md                                      base=b050ea57fe4342cb7952ba6128d9c46001dcc05ce22462c2d437b5e78bc4e426 cur=b050ea57fe4342cb7952ba6128d9c46001dcc05ce22462c2d437b5e78bc4e426
+skills/internal/manage-constitution/SKILL.md                              base=0f5bc3e69ed981b00ed718a5b7a28b99c408b754c0ff2d6a0bab4a92eeb0c715 cur=0f5bc3e69ed981b00ed718a5b7a28b99c408b754c0ff2d6a0bab4a92eeb0c715
+```
+
+## 2. `skills/internal/create-plan/SKILL.md` — § Phase 1 owner region
+
+The file carries one designated edit from T023 in `### Step 5 — Plan integrity gate + stop and
+report` (diff hunk `@@ -154,8 +154,13 @@`, 7 insertions / 2 deletions); the `## Phase 1: Design
+& Contracts` owner region is byte-identical to the base:
+
+```text
+$ python3 - <<'PY'   # extract heading section from base blob and working tree, compare bytes
+section(base, '## Phase 1: Design & Contracts') # base_bytes=897 base_sha256=05e708b85ca34ae1d3ca0b65380c9594f5f9b29e2cfdd1a1bee641b4693da5aa
+                                                # cur_bytes=897  cur_sha256=05e708b85ca34ae1d3ca0b65380c9594f5f9b29e2cfdd1a1bee641b4693da5aa
+identical=True
+```
+
+Diff hunk header census of the file (proves the only edit sits at Step 5, not in § Phase 1):
+
+```text
+$ git diff 3152eaa21 -- skills/internal/create-plan/SKILL.md | grep '^@@'
+@@ -154,8 +154,13 @@ Before finishing, verify the filled IMPL_PLAN contains (a) **no** residual
+```
+
+## 3. Owner anchors
+
+```text
+$ sed -n 43p skills/internal/analyze-artifacts/SKILL.md
+- **Re-check scope**: round N+1 re-checks exactly (i) the loci repaired in round N and (ii) their one-hop neighbors (a repaired FR/contract clause pulls the artifact sections that cite it).
+
+$ grep -n "Rerun delta" skills/internal/analyze-artifacts/references/validation-and-report.md
+102:**Rerun delta** (post-remediation runs). When a prior analysis of the same requirement is
+
+$ sed -n 95p shared/constants/clarify-taxonomy.md
+- **Derived-count revisit**: renumbering does not stop at the spec. `checklists/requirements.md` carries derived counts (how many FR / SC / STR / Entity / Story rows the spec has) that the renumbering just falsified, and nothing else in this checkpoint revisits them — `/speckit.checklist` only ever creates a new file, so a stale count survives until a downstream phase trips over it. After any FR/SC addition, removal, or renumbering, re-check that checklist:
+
+$ grep -n "### Step 4 — Consistency propagation checklist" skills/internal/manage-constitution/SKILL.md
+316:### Step 4 — Consistency propagation checklist
+
+$ # manage-constitution § Step 4 section byte comparison (base vs working tree)
+base_sha256=065d0899cd7928269778962c7daaca3e1129bff4456eaafd4884640cb5701ea2 cur_sha256=065d0899cd7928269778962c7daaca3e1129bff4456eaafd4884640cb5701ea2 identical=True bytes=1090
+```
+
+## 4. Verdict
+
+All four adjacent points are untouched relative to feature base `3152eaa21`: three owner files have
+an empty `git diff`, the fourth (`create-plan/SKILL.md`) carries only the T023 Step 5 edit while its
+§ Phase 1 section is byte-identical (897 bytes, sha256 `05e708b8…`), and the manage-constitution
+§ Step 4 region is byte-identical (1090 bytes). C-402 / FR-016 holds.

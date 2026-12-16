@@ -1,0 +1,73 @@
+# US5 distribution check — 2026-12-16 (implement pkg5, T032)
+
+Package: pkg5 / attempt pkg5-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US5 — fresh `specify init` template distribution)
+Sandbox: sanctioned temp root `.specify/.tmp/` (git-ignored; removed after capture)
+
+## 1. Fresh `specify init` fixture (worktree source via `PYTHONPATH=src`)
+
+```text
+$ PYTHONPATH=src /usr/bin/python3 -c "import specify_cli; specify_cli.main()" \
+    init .specify/.tmp/pkg5-fresh-init-128 --ai qoder --ignore-agent-tools --no-git --script sh
+...
+   ok Using local templates: constitution.md copied
+   ok Using local templates: features.md copied
+   ok Using local templates: seed/knowledge copied
+   ok Using local templates: seed/session copied
+   ok Using local templates: no flat internal skills to migrate
+   ok Using local templates: skills (external) copied
+   ok Using local templates: skills (internal) copied
+   ok Using local templates: agents copied
+   ok Using local templates: shared copied
+   ok Using local templates: .qoder/skills symlink ready
+   ok Using local templates: rendered 20 agents for qoder; ...
+   ok Using local templates: no obsolete assets to remove
+...
+Project ready.
+exit_code=0
+```
+
+`specify init` copies the local template tree through `copy_local_templates`
+(`src/specify_cli/__init__.py:2441`, called at line 6115 from `init`); under `PYTHONPATH=src`,
+`get_resource_path()` resolves the worktree root, so the working-tree `templates/` are the copy
+source.
+
+## 2. Updated templates arrived in the fresh tree
+
+```text
+$ ls -l .specify/.tmp/pkg5-fresh-init-128/.specify/templates/{requirements-template.md,plan-template.md}
+-rw------- ... 23175 ... plan-template.md
+-rw------- ... 10485 ... requirements-template.md
+
+$ cmp -s templates/requirements-template.md .specify/.tmp/pkg5-fresh-init-128/.specify/templates/requirements-template.md; echo $?
+0
+$ cmp -s templates/plan-template.md .specify/.tmp/pkg5-fresh-init-128/.specify/templates/plan-template.md; echo $?
+0
+
+$ grep -c "^## Success Criteria Acceptance Coverage$" .specify/.tmp/pkg5-fresh-init-128/.specify/templates/plan-template.md
+1
+$ grep -c "^## Assumptions$" .specify/.tmp/pkg5-fresh-init-128/.specify/templates/requirements-template.md
+1
+
+source templates/requirements-template.md                                         7298d273e9b759b7b01f2a5ab81fdc9b5ba9dbba6764b3fefb86e9974bcd9b67
+fresh  requirements-template.md                                                    7298d273e9b759b7b01f2a5ab81fdc9b5ba9dbba6764b3fefb86e9974bcd9b67
+source templates/plan-template.md                                                 0f8d6fb902179f4039d9580d1e40b0b4a73caae7542dff1c9f1f8bda49b001ea
+fresh  plan-template.md                                                           0f8d6fb902179f4039d9580d1e40b0b4a73caae7542dff1c9f1f8bda49b001ea
+```
+
+The updated `templates/requirements-template.md` (three sections) and `templates/plan-template.md`
+(`## Success Criteria Acceptance Coverage`) arrive byte-identical in the fresh tree.
+
+## 3. Cleanup
+
+```text
+$ rm -rf .specify/.tmp/pkg5-fresh-init-128 .specify/.tmp/pkg5-init-full.log
+$ ls .specify/.tmp/
+line-registry-registration
+s094
+```
+
+## 4. Verdict
+
+Fresh `specify init` fixture receives both updated templates through `copy_local_templates`;
+C-404 (distribution half) / FR-018 / SC-005 holds.
