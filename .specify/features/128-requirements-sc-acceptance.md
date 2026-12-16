@@ -3,9 +3,9 @@
 **Feature ID**: 128
 **Name**: Requirements SC Acceptance (需求模板与 SC 验收门)
 **Description**: requirements 模板补齐 Assumptions / Open Questions / Architecture 三节并在 requirements 工作流与确定性校验中给出明确地位（必填/可选、校验规则、与既有章节的关系）；声明 technology-agnostic 指南与 execution-class 契约规范冲突的类作用域例外（expression 保持严格、execution 允许可判定验收面所需技术载体、边界三条件、单一 owner）；在 plan 阶段新增 SC→acceptance scenario 覆盖的确定性门禁（每条 SC 至少一条有效场景链接，缺失/悬空/空场景 blocking 点名，接入既有 plan 门禁入口）；四条相邻点（expression-class Phase-1 artifacts 无条件、post-remediation restatement sweep 仅一跳、derived-count revisit、constitution sync propagation 固定模板）明确划界不纳入；不新增机制、不重写既有 spec，框架源经既有镜像与分发到达下游。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-16
-**Last Updated**: 2026-12-16（requirements 落盘：22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；clarify Mode A 无人值守自裁回写 FR-003/004/005/011/012/014 与 A-02/03/04/07/10 + Clarifications Q 6→11；绑定复扫保留 128）
+**Last Updated**: 2026-12-16（requirements 落盘：22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；clarify Mode A 无人值守自裁回写 FR-003/004/005/011/012/014 与 A-02/03/04/07/10 + Clarifications Q 6→11；绑定复扫保留 128）；plan 阶段（2026-12-16）：状态 Draft → Planned；设计产物落盘；pre-analyze --stage plan pass；validate-decision-tensions ok；E3 not-run-docs-only（stage_base=297151456）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 128（Requirements SC Acceptance (需求模板与 SC 验收门)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 128 的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -39,6 +39,13 @@ Clarify 阶段（2026-12-16，Mode A 无人值守自裁，无提问）：
 
 Clarify 门读数：`validate-requirements` status ok（0 error / 0 warning；366 行 / 32 definition rows / 3 shared strings，doc-order pass）；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；`overlap-check` decision=clear；追加后 Clarifications Q 行 6 → 11（append-only）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`）。
 
+
+Plan 阶段（2026-12-16，无人值守 plan 落盘）：
+
+- **设计制品**：`plan.md`（26/26 宪法检查 Pass；4 条 Decision Tensions T-001…T-004；Expected Artifact Set 77 成员；Fact Impact Sweep 10 facts / affected 4 test files + 7 既有 fixture；EP-001…EP-008；Inherited Blockers 16 行处置；自身 `## Success Criteria Acceptance Coverage` 表 10/10 SC）、`research.md`（M-1…M-12 / D-1…D-8 / R-1…R-3）、`data-model.md`（E-1…E-10 / V-1…V-5 / I-1…I-9）、`contracts/`（4 份 34 条款：C-101…C-109 / C-201…C-206 / C-301…C-309 / C-401…C-410）、`quickstart.md`（Scenario 0 已执行 + Scenario 1–5 前提清单）、`feature-ref.md`（FR 22/22、SC 10/10）。
+- **关键设计裁决**：`assumptions-required` 标签作用域限定声明 Flow Class 的 spec；technology-agnostic 例外的唯一 owner 为 `shared/guidelines/requirements-guidelines.md` 新节 `## Technology-Agnostic Exception (类作用域例外)`；SC 覆盖门禁 `sc-acceptance-coverage` 复用 `pre-analyze-check.py --stage plan` 与 roster；plan 模板新 H2 `## Success Criteria Acceptance Coverage` 追加为末位 H2（保护相邻性 pin）；既有 plan 阶段 fixture 同趟补齐覆盖链接（不重写旧 spec）。
+- **门读数**：`validate-requirements.py` status ok（0 error / 0 warning，366 行 / 32 definition rows / 3 shared strings）；`pre-analyze-check --stage plan` decision=pass；`validate-decision-tensions.py` 0 error / 0 warning；判定证据落 `test-evidence/plan-gates.txt` / `plan-audit.md` / `plan.jsonl`（E3 `not-run-docs-only`，stage_base=297151456）。
+
 ## Key Changes
 
 1. `templates/requirements-template.md`（+ 镜像）：新增 `## Assumptions`、`## Open Questions`、`## Architecture` 三节骨架与作者指引；校验地位写入规则 owner 与清单。
@@ -49,10 +56,16 @@ Clarify 门读数：`validate-requirements` status ok（0 error / 0 warning；36
 
 ## Planned Delivery
 
-Pending — plan 阶段尚未运行；本阶段仅登记 requirements 制品与证据。
+plan 阶段（2026-12-16）交付设计制品与注册表迁移：
+
+- `plan.md` 与 `research.md` / `data-model.md` / `contracts/` / `quickstart.md` / `feature-ref.md`；
+- Expected Artifact Set（77 成员）与 Mirror Obligations：框架源编辑面（templates / shared / skills / scripts）与 `.specify/` 镜像、4 个新契约测试模块、`tests/fixtures/requirements-sc-acceptance/` fixture 树、7 个既有 fixture 兼容更新、4 个受钉测试同趟重钉、2 个 lifecycle-target 载体；
+- 实现（implement）阶段按 `tasks.md` 落：`validate-requirements.py` 的 `assumptions-required`、`pre-analyze-check.py` 的 `sc-acceptance-coverage`、模板/规则/技能/文档接线、红先契约测试与 fixture。
 
 ## Implementation Notes
 
+- plan 阶段为文档型阶段：不运行 pytest；E3 stage-status 行记 `status=not-run-docs-only`（`test-evidence/plan.jsonl`，stage_base `297151456`）；确定性门读数落 `test-evidence/plan-gates.txt` 与 `plan-baseline.txt`。
+- plan 阶段找到的新门禁行为影响：6 个既有 plan 阶段 fixture 的 requirements 定义 SC 但无覆盖链接、`tests/fixtures/expression_line/requirements.md` 声明 expression 但缺 Assumptions、`tests/contract/test_expression_gate_wiring.py` 内联 fixture 有 SC-001 无覆盖；已按同趟维护列入 Expected Artifact Set（feature-delivery / pinned-test）。
 - 本阶段（requirements）为文档型阶段：不运行测试；E3 stage-status 行记 `status=not-run-docs-only`（`test-evidence/requirements.jsonl`）。
 - 已知摩擦：派发简报要求固定身份 128、不得运行 `create-new-requirements.sh` 另推编号，spec 目录按固定身份手工 scaffold；记入 `test-evidence/` 与回传。
 - 相邻四点保持开放 backlog：expression-class Phase-1 artifacts 无条件、post-remediation restatement sweep 仅一跳、derived-count revisit、constitution sync propagation 固定模板。
@@ -67,6 +80,9 @@ Pending — plan 阶段尚未运行；本阶段仅登记 requirements 制品与�
 - Feature Index: `.specify/features.md`
 - Feature Detail: `.specify/features/128-requirements-sc-acceptance.md`
 - Requirements: `.specify/specs/128-requirements-sc-acceptance/requirements.md`
+- Plan: `.specify/specs/128-requirements-sc-acceptance/plan.md`
+- Plan design artifacts: `research.md` / `data-model.md` / `quickstart.md` / `feature-ref.md` / `contracts/`（4 份）
+- Plan evidence: `test-evidence/plan-baseline.txt` / `plan-sweep-readings.txt` / `plan-gates.txt` / `plan-audit.md` / `plan.jsonl`
 - Quality Checklist: `.specify/specs/128-requirements-sc-acceptance/checklists/requirements.md`
 - Evidence: `.specify/specs/128-requirements-sc-acceptance/test-evidence/`（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
 
@@ -76,3 +92,4 @@ Pending — plan 阶段尚未运行；本阶段仅登记 requirements 制品与�
 |------|-------|--------|------|
 | 2026-12-16 | requirements | Draft | 22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；validator `status ok` 0 error / 0 warning（356 行 / 32 definition rows / 3 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error）；E3 `not-run-docs-only`（stage_base=801a4837b）；Feature 128 行 + 本详情文件登记 Draft；绑定待 clarify 复扫 |
 | 2026-12-16 | clarify | Draft | Mode A 无人值守自裁（5 条 Clarifications 行追加，Q 6→11）：三节校验落点与作用域（`assumptions-required`）/ technology-agnostic 例外 owner·类开关·消费面 / SC 覆盖计划门节名 `## Success Criteria Acceptance Coverage`·链接来源·门禁接入·检查名 `sc-acceptance-coverage`·判决形态 / 相邻四点·单一定义点·零新机制·写作合规复核 / 绑定复扫保留 128；回写 FR-003/004/005/011/012/014 与 A-02/03/04/07/10；validator `status ok`（366 行 / 32 definition rows / 3 shared strings，doc-order pass）；pre-analyze `--stage requirements` pass（0 error）；overlap `clear`；E3 `not-run-docs-only`（stage_base=d1b683299，`test-evidence/clarify.jsonl`） |
+| 2026-12-16 | plan | Planned | 状态 Draft → Planned；设计产物 plan / research / data-model / 4 契约 34 条款 / quickstart / feature-ref；26/26 宪法检查 Pass；4 条 Decision Tensions；EAS 77 成员；Fact Impact Sweep affected 4 test files + 7 既有 fixture；EP-001…EP-008（6 verified / 2 unverified）；Inherited Blockers 16 行处置；pre-analyze --stage plan pass；validate-decision-tensions ok；validator ok 0/0；E3 not-run-docs-only（stage_base=297151456） |
