@@ -416,6 +416,11 @@ documents).
   a move whose target already exists is reported `skipped` and left in place (never forced).
 - **L4 verify** — `--action check` clean; report the reference-update list and every merge/archive location
   (the project's own documents carry the old paths; the script reports them, the lane does not rewrite them).
+- **migrate `unknown-residue` repair entry** — when `specify migrate` refuses a retired container with
+  `unknown-residue` (unclaimed residue is listed and preserved with zero deletion; run outcome `blocked`,
+  exit 3), the repair entry is `/speckit.sanitize --lane layout`: run this layout lane (L1–L4,
+  archive-not-delete) to converge the retired-container residue into the `.specify/` layout root, then
+  re-run `specify migrate`.
 
 ## Behavior Rules (red lines)
 
