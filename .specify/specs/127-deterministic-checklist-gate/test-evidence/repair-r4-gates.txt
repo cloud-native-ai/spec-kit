@@ -1,0 +1,119 @@
+# analyze gate repair round 4 — deterministic gate readings
+
+- Line: `127-deterministic-checklist-gate`
+- Date: 2026-12-16
+- Worktree: `.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate`
+- Branch: `127-deterministic-checklist-gate`（base_sha `3152eaa216f281b881e5df14ca68180fac3e142c`）
+- Plan constraint: active（approved_baseline_commit=`5db624b36`）
+- Input findings: `r4-a1-F001`（HIGH）、`r4-a3-F001`（HIGH）；2 份 verify verdict 均 `confirm`
+
+## 1) validate-requirements.py (0/0)
+
+```text
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/127-deterministic-checklist-gate/requirements.md
+file: .specify/specs/127-deterministic-checklist-gate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 402 lines, 37 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+rc=0
+```
+
+## 2) validate-tasks.py (0/0)
+
+```text
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/127-deterministic-checklist-gate/tasks.md
+PASS: .specify/specs/127-deterministic-checklist-gate/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+```
+
+## 3) pre-analyze-check.py — stage requirements (pass)
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=72 waived=0
+rc=0
+```
+
+## 4) pre-analyze-check.py — stage plan (pass)
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=72 waived=0
+rc=0
+```
+
+## 5) pre-analyze-check.py — stage tasks (pass)
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=72 waived=0
+rc=0
+```
+
+## 6) decomposition-check.py — mode tasks (proceed; task ≤ 160)
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/127-deterministic-checklist-gate/requirements.md --tasks .specify/specs/127-deterministic-checklist-gate/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 28, "task_count": 48, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-16T09:54:20Z"}
+rc=0
+```
+
+## 7) validate-decision-tensions.py (0/0)
+
+```text
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/127-deterministic-checklist-gate
+spec: .specify/specs/127-deterministic-checklist-gate
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 722 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+rc=0
+```
+
+## 8) account-clause-coverage.py (claimed 42 / FR 28/28)
+
+```text
+$ python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/127-deterministic-checklist-gate --baseline .specify/specs/127-deterministic-checklist-gate/coverage-baseline.txt
+claimed clauses (this feature): 42
+uncovered beyond baseline: 0
+FR universe: 28
+FR claimed: 28
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 42, scanned files 422, clause universe 3305, FR universe 28
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 28 of 28 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+rc=0
+```
+
+注：[clause-unparsable] warning 为既有跨 corpus 基线读数（0 errors、status ok；与 repair 前一致），非本特性新增。
+
+## 9) mechanical counts / invariants after repair
+
+```text
+FR definition rows:        28
+SC definition rows:        9
+Task rows:                 48
+[green: contracts/...] task claims: 42 unique (plus 1 format-spec literal at tasks.md:97, not a claim)
+Input/Flow lines diff vs 5db624b36: none
+```
+
+## Verdict
+
+- 上述 8 项确定性门全部通过（validate-requirements 0/0；validate-tasks 0/0；pre-analyze requirements/plan/tasks 均 pass errors=0；decomposition-check proceed，fr 28 / task 48 ≤ 160；validate-decision-tensions 0/0；account-clause-coverage claimed 42 / FR 28/28 / uncovered beyond baseline 0 / status ok）。
+- 2 条经确认 HIGH findings（r4-a1-F001、r4-a3-F001）已在制品中闭合；42 条款 `[green:]` 认领与 48 任务保持不变。

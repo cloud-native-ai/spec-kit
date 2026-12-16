@@ -169,14 +169,15 @@
   单面 + 108 个 per-tool 副本 + 60 个技能镜像（EAS 逐文件枚举，总数 255 个扇出成员）。字节余量实测仍足
   （M-10）；`compile-embeds --check` 指纹由 registry 派生，registry 未改则指纹不变，`test_compile_propagation_order.py`
   仍绿。
-- **C-D3 — `--lint` 模式语义**：不带 `--lint` 仅跑四项结构检查；带 `--lint <rule|all>` 仅跑所选 lint 规则
-  （`checks` 与 `findings` 以规则名承载 lint 结果），不隐式叠加结构检查——与 FR-010「不带 `--lint` 时仅运行
-  四项结构检查」对偶，避免同一 JSON 的 `checks` 混合两套标签集。
+- **C-D3 — `--lint` 模式语义**：不带 `--lint` 跑默认结构模式五项检查——四项结构检查加 soft-cap 检查
+  （`checks[]` label `soft-cap`）；带 `--lint <rule|all>` 仅跑所选 lint 规则（`checks` 与 `findings` 以规则名
+  承载 lint 结果），不隐式叠加结构检查——与 FR-010 对偶，避免同一 JSON 的 `checks` 混合两套标签集。
 - **C-D4 — subject 提取的确定性边界**：见 Q3；`QUESTION_AUXILIARIES` 与 `PREDICATE_LEADERS` 为引擎模块级常量，
   随 `QUANTIFIERS`/`CONDITION_LEADERS` 一并单一定义。
 - **C-D5 — soft-cap 声明位置与告警形态**：`**Overflow**:` 声明只在头部 meta 块（首个 `##` 标题之前的行）识别；
   > `SOFT_CAP_ITEMS` 且缺声明时发一条 `label=soft-cap-overflow-undeclared`、`severity=warning` 的 finding；
-  它不是 `checks` 数组中的独立检查行（checks 在结构模式恒为四项）；不改变退出码。
+  以 `checks[]` 条目 `label=soft-cap` 承载（无声明超限 `count=1`、`status=pass`；有效声明或 ≤ 上限 `count=0`、
+  `status=pass`；`warnings` 计数 +1，不改变由 error 决定的退出码与总 `status=ok`）。
 - **C-D6 — `--requirements` 默认推导与缺省失败**：checklist 位于 `checklists/` 时取其上两级目录
   （`<spec>/requirements.md`，即 checklist 的 `parent.parent`），否则取同目录 `requirements.md`；缺失/不可读/
   不可解析一律退出 2（不允许降级为「跳过追溯解析」的假绿）。
@@ -184,7 +185,7 @@
 ## 设计结论（供 plan 收敛）
 
 1. 单一引擎 `scripts/python/validate-checklist.py`（[[STR-001]]）+ strict 镜像：CLI/接口/退出码/JSON schema
-   见 `contracts/engine-interface.contract.md`；四项结构检查与 soft-cap 见 `contracts/check-rules.contract.md`；
+   见 `contracts/engine-interface.contract.md`；默认结构模式四项结构检查 + soft-cap 检查见 `contracts/check-rules.contract.md`；
    三条 lint 见 `contracts/lint-rules.contract.md`。
 2. 模板/方法指引/技能/命令模板/驱动指针/分发见 `contracts/template-methodology-wiring.contract.md`；
    相邻修复/传播/守卫/范围闭合见 `contracts/adjacent-distribution-guard.contract.md`。

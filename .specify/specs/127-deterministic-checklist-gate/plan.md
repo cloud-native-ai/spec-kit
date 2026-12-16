@@ -14,9 +14,9 @@
 可判定的 checklist 确定性门闭环：
 
 - **单一校验器/lint 引擎**：新建只读确定性引擎 `scripts/python/validate-checklist.py`（[[STR-001]]，镜像经 strict
-  `sync-mirrors.py` 同步）——四项结构检查 `chk-contiguous` / `traceability` / `forbidden-leading` / `file-line`
-  （解析 `file:line` 引用）
-  （默认模式）与三条机械 lint `scope-predicate-drift` / `modal-verb-consistency` /
+  `sync-mirrors.py` 同步）——默认结构模式五项检查：四项结构检查 `chk-contiguous` / `traceability` / `forbidden-leading` / `file-line`
+  （解析 `file:line` 引用）加 soft-cap 检查（`checks[]` label `soft-cap`，finding label `soft-cap-overflow-undeclared`）；
+  三条机械 lint `scope-predicate-drift` / `modal-verb-consistency` /
   `credential-channel-cross-reference`（`--lint <rule|all>` 模式）；接口经 `script_interface_cli.py`
   （位置 checklist 文件、`--requirements`、`--repo`、`--json`、`--lint`、`-h/--help`、`--version`、未知选项退出 2），
   退出码 0/1/2、零写盘、标准库、Python `>=3.8`；闭合词汇与阈值（`FORBIDDEN_LEADING`、`TRACE_MARKERS`、
@@ -48,7 +48,7 @@
 **Fidelity ledger**（owner: `shared/definitions/commission-fidelity-definitions.md`；按 `source_span` 原文出现序）：
 
 - `source_span`: `requirements.md **Input** L10「处理所有的feedback,对于较大的改动可以使用并发的子代理执行sdd-loop-driver技能进行完整的sdd流程」` · `kind`: `carried` · `target_span`: `Summary 交付面 / C-39, C-42 范围与提交纪律`
-- `source_span`: `requirements.md **Input** L11（backlog 行 377：无确定性 checklist validator …）` · `kind`: `carried` · `target_span`: `Summary 引擎与四检查 / C-01…C-18`；字面词 `checklist validator` 以 Grounded Naming 落为 `validate-checklist.py`（[[STR-001]]）
+- `source_span`: `requirements.md **Input** L11（backlog 行 377：无确定性 checklist validator …）` · `kind`: `carried` · `target_span`: `Summary 引擎与结构检查 / C-01…C-18`；字面词 `checklist validator` 以 Grounded Naming 落为 `validate-checklist.py`（[[STR-001]]）
 - `source_span`: `requirements.md **Input** L12（backlog 行 381：checklist 模板缺 Readers/Reading scenario … soft cap 40 …）` · `kind`: `carried` · `target_span`: `Summary 模板/方法指引 / C-24…C-27`
 - `source_span`: `requirements.md **Input** L13（backlog 行 389：checklist 机械 lint …）` · `kind`: `carried` · `target_span`: `Summary 三条 lint / C-17…C-23`
 - `source_span`: `requirements.md **Input** L14（backlog 行 372：create-checklist Wrap-up 缺 --feature；sanitize migrate unknown-residue 修复入口 …）` · `kind`: `carried` · `target_span`: `Summary 相邻修复与传播 / C-33…C-36`
@@ -68,10 +68,10 @@
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
 
 - **PA1 — 引擎与测试落点固定**：引擎 = `scripts/python/validate-checklist.py`（[[STR-001]]，镜像 `.specify/scripts/python/validate-checklist.py`）；引擎测试 = `tests/unit/test_validate_checklist.py`，接口/schema 契约测试 = `tests/contract/test_checklist_validator.py`，内容/接线守卫 = `tests/contract/test_checklist_gate.py`（requirements FR-025 的「或」由 plan 定名为二者并存：行为单位测试与接口契约分层）。
-- **PA2 — `--lint` 模式语义（C-D3）**：不带 `--lint` 仅运行四项结构检查；带 `--lint <rule|all>` 仅运行所选 lint 规则（lint 规则名即 `checks[].label` 与 `findings[].label`）；非法规则名退出 2。
+- **PA2 — `--lint` 模式语义（C-D3）**：不带 `--lint` 运行默认结构模式五项检查——四项结构检查（C-08…C-12）加 soft-cap 检查（C-14，`checks[]` label `soft-cap`），`checks[]` 按固定顺序含 `chk-contiguous` / `traceability` / `forbidden-leading` / `file-line` / `soft-cap` 五条；带 `--lint <rule|all>` 仅运行所选 lint 规则（lint 规则名即 `checks[].label` 与 `findings[].label`，不运行结构检查与 soft-cap 检查）；非法规则名退出 2。
 - **PA3 — 闭合常量单一拥有（C-D4）**：`QUANTIFIERS`、`CONDITION_LEADERS`、`QUESTION_AUXILIARIES`、`PREDICATE_LEADERS`、`MODAL_VERBS` 与档位、`CREDENTIAL_TERMS`、`CHANNEL_TERMS`、`FORBIDDEN_LEADING`、`TRACE_MARKERS`、`TRACEABILITY_FLOOR_PERCENT`、`SOFT_CAP_ITEMS` 全部为引擎模块级常量；方法指引按路径+常量名引用；`PREDICATE_LEADERS` 为 methodogy Required Patterns 谓词的封闭集合（Q3）。
 - **PA4 — 输入失败语义（C-D6）**：requirements 缺失/不可读/不可解析一律退出 2（不降级）；`--repo` 显式给出且非存在目录 → 退出 2；未给 `--repo` 且默认仓库根不可解析（非 git 工作树）时仅 `file-line` 检查 `degraded` + `repo-unresolvable` warning + 总 `status=degraded`（无 error 时退出 0）。
-- **PA5 — soft-cap 告警形态（C-D5）**：`**Overflow**:` 仅从头部 meta 块（首个 `##` 之前）识别值非空的行；`> SOFT_CAP_ITEMS` 缺声明发 `label=soft-cap-overflow-undeclared`、`severity=warning` 的 finding；不新增 `checks` 行。
+- **PA5 — soft-cap 告警形态（C-D5）**：`**Overflow**:` 仅从头部 meta 块（首个 `##` 之前）识别值非空的行；`> SOFT_CAP_ITEMS` 缺声明发 `label=soft-cap-overflow-undeclared`、`severity=warning` 的 finding；以 `checks[]` 条目 `label=soft-cap` 承载（无声明超限 `count=1`、`status=pass`；有效声明或 ≤ 上限 `count=0`、`status=pass`；warning-only 不改变由 error 决定的退出码与总 `status=ok`）。
 - **PA6 — 同作者评分已委派**：Constitution Check 与生成后质量门的评分对象由本会话作者所写，按 `.specify/shared/workflow/objective-analysis-gate.md` 派发两个不相交作用域的 fresh-context 只读审计（宪法合规 / 生成后质量与完整性），回传带显式异常行；结果落 `test-evidence/plan-audit.md`。
 - **PA7 — 文档型阶段测试预算**：plan 不跑 pytest；E3 行 `status=not-run-docs-only`（`test-evidence/plan.jsonl`，`stage_base=ab0cf3a9e`）；仅执行确定性门与只读测量（`test-evidence/research-measurements-2026-12-16.txt`）。
 - **PA8 — 全量编译面扇出接受**：`ARG_MANIFEST` 增列 `--feature` 会重写 87 编译单元 + 108 per-tool 副本 + 60 技能镜像（EAS 逐文件枚举）；字节上限余量实测充足（最大段 2389 → 约 2409 B < 2500 B）；`test_feedback_step_reference_form.py` 与 `test_docs_step_injection.py` 只刷新陈旧尺寸注释、阈值断言不变；`test_compile_propagation_order.py` 同趟补强 `--feature` 传播断言。
@@ -127,11 +127,11 @@
 
 ### T-001 — 单一引擎以 `--lint` 模式承载三条机械 lint，不建兄弟脚本/模块
 
-- **decision**: 四项结构检查与三条机械 lint 同落 `scripts/python/validate-checklist.py` 一个模块（`--lint` 模式切换规则集，闭合常量同源单一拥有）。
+- **decision**: 四项结构检查、soft-cap 检查与三条机械 lint 同落 `scripts/python/validate-checklist.py` 一个模块（默认结构模式五项检查；`--lint` 模式切换规则集，闭合常量同源单一拥有）。
 - **antithesis**: 新建兄弟模块或兄弟脚本（如 `scripts/python/lint-checklist.py`）承载三条 lint；当 lint 规则预计独立演化、或单文件体量需要物理拆分时它更优——职责边界清晰、可单独演进与发布。
 - **binding_constraints**:
   - pole_a: FR-010 与 FR-014 要求三条 lint 以同一校验器引擎的 `--lint` 模式实现、闭合常量同源单一模块并沿用同一接口契约；两套脚本会复制常量与接口探针面。
-  - pole_b: 单引擎载荷 = 四检查 + 三 lint + 常量 + 两阶段解析器，模块规模与回归面集中，评审须同时看两套规则。
+  - pole_b: 单引擎载荷 = 四结构检查 + soft-cap 检查 + 三 lint + 常量 + 两阶段解析器，模块规模与回归面集中，评审须同时看两套规则。
 - **discriminating_evidence**: 检查既有校验器家族（`validate-requirements.py` 555 行、`validate-tasks.py` 704 行）是否均为单文件 CLI 并复用同一 `script_interface_cli.py` helper，且 requirements FR-010 是否把「同一校验器引擎的 `--lint` 模式」钉为裁定；结果二值：单文件同形成立且 FR-010 钉死（决策成立）/ 任一无（反题成立）。实测（M-01/M-02、requirements FR-010）：**两者皆真**。
 - **expected_sacrifice**: SC-002 Source ↓ 单模块同时维护结构检查与 lint 两套规则面，任一内部改动共享解析器与常量，回归面集中在同一文件、测试须覆盖两种模式。
 - **revision_trigger**: 连续两个版本出现引擎内 lint 与结构检查相互回归 ≥2 次，或单文件体量超过既有家族最大（704 行）两倍（>1408 行）→ 重开，评估拆分兄弟模块并同步修订 FR-010/FR-014。
@@ -182,7 +182,7 @@
 ### Source Code (repository root)
 
 ```text
-scripts/python/validate-checklist.py                       # new: 只读引擎（4 结构检查 + --lint 三规则 + 常量）
+scripts/python/validate-checklist.py                       # new: 只读引擎（4 结构检查 + soft-cap 检查 + --lint 三规则 + 常量）
 scripts/python/run-determination.py                        # modify: ARG_MANIFEST["determine"]["source"] += --feature
 templates/checklist-template.md                            # modify: **Readers**: / **Reading scenario**:
 templates/commands/checklist.md                            # modify: 阈值表述按 owner 指针收敛（+ 编译面）
@@ -554,9 +554,9 @@ skills/{external,internal}/<60 skills>/SKILL.md            # compiled faces (60)
 
 ### F2 — token: 新规则名 / 检查标签 / 闭合常量标识符
 
-- **pattern**: `'scope-predicate-drift|modal-verb-consistency|credential-channel-cross-reference|chk-contiguous|forbidden-leading|soft-cap-overflow-undeclared|TRACEABILITY_FLOOR_PERCENT|SOFT_CAP_ITEMS|FORBIDDEN_LEADING|TRACE_MARKERS|MODAL_VERBS|CREDENTIAL_TERMS|CHANNEL_TERMS'`
+- **pattern**: `'scope-predicate-drift|modal-verb-consistency|credential-channel-cross-reference|chk-contiguous|forbidden-leading|soft-cap-overflow-undeclared|soft-cap|TRACEABILITY_FLOOR_PERCENT|SOFT_CAP_ITEMS|FORBIDDEN_LEADING|TRACE_MARKERS|MODAL_VERBS|CREDENTIAL_TERMS|CHANNEL_TERMS'`
 - **scope**: `tests/`（`--include=*.py`）
-- **command**: `grep -rnE 'scope-predicate-drift|modal-verb-consistency|credential-channel-cross-reference|chk-contiguous|forbidden-leading|soft-cap-overflow-undeclared|TRACEABILITY_FLOOR_PERCENT|SOFT_CAP_ITEMS|FORBIDDEN_LEADING|TRACE_MARKERS|MODAL_VERBS|CREDENTIAL_TERMS|CHANNEL_TERMS' tests/ --include='*.py'`
+- **command**: `grep -rnE 'scope-predicate-drift|modal-verb-consistency|credential-channel-cross-reference|chk-contiguous|forbidden-leading|soft-cap-overflow-undeclared|soft-cap|TRACEABILITY_FLOOR_PERCENT|SOFT_CAP_ITEMS|FORBIDDEN_LEADING|TRACE_MARKERS|MODAL_VERBS|CREDENTIAL_TERMS|CHANNEL_TERMS' tests/ --include='*.py'`
 - **hits**:
   - 零命中（zero-hit reading, 2026-12-16；grep rc=1）。
 

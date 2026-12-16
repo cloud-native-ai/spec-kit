@@ -13,11 +13,13 @@ S-3 镜像/编译/副本基线核对（本阶段已执行，输出为实测）�
 1. **生成**：按 `shared/guidelines/checklist-methodology.md` 与 `templates/checklist-template.md` 生成
    `checklists/<domain>.md`，条目从 `CHK001` 起连续编号，正文为问句式；头部 meta 块保留模板的
    `**Readers**:` / `**Reading scenario**:` 两行。
-2. **结构校验**：运行 [[STR-001]]（不带 `--lint`）——四项检查 `chk-contiguous` / `traceability` /
-   `forbidden-leading` / `file-line`（解析 `file:line` 引用）逐项给出 pass/fail 与计数；退出码 0 = 无 error、1 = 有 error（先修复再重跑）、
+2. **结构校验**：运行 [[STR-001]]（不带 `--lint`）——默认结构模式五项检查 `chk-contiguous` / `traceability` /
+   `forbidden-leading` / `file-line`（解析 `file:line` 引用）/ `soft-cap`（finding label `soft-cap-overflow-undeclared`）
+   逐项给出 pass/fail 与计数（`soft-cap` warning-only 仍为 `pass`、`count=1`）；退出码 0 = 无 error、1 = 有 error（先修复再重跑）、
    2 = 输入错误（停下报告）。`--json` 载荷写入 `test-evidence/checklist-validator-<stem>.json`（FR-018）。
-3. **规模裁决**：item 数 ≤ `SOFT_CAP_ITEMS` 直接通过；超过时若覆盖 FR/SC 与交付/任务范围需要，则在头部 meta
-   块写一行非空 `**Overflow**:`（[[STR-006]]）声明理由与覆盖映射（FR-016）；不设第二数字硬顶。
+3. **规模裁决**：item 数 ≤ `SOFT_CAP_ITEMS` 在 soft-cap 维度直接通过；超过时若覆盖 FR/SC 与交付/任务范围需要，则在头部 meta
+   块写一行非空 `**Overflow**:`（[[STR-006]]）声明理由与覆盖映射（soft-cap 维度判过且无 soft-cap finding，不豁免其它检查 error）；
+   超限无声明报 `soft-cap-overflow-undeclared` warning（不改变由 error 决定的退出码）（FR-016）；不设第二数字硬顶。
 4. **机械 lint**：按需运行 `--lint all`（或单条规则）——`scope-predicate-drift` / `modal-verb-consistency` /
    `credential-channel-cross-reference` 的 finding 以规则名为 label；红 fixture 退出 1、绿 fixture 退出 0。
 5. **阶段读数**：checklist 阶段 deterministic 算子边界已裁定为**划界**——`pre-analyze-check.py --stage` 花名册
@@ -38,7 +40,7 @@ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_v
 应复测而非继承）：
 
 - 前提 1：引擎路径 = `scripts/python/validate-checklist.py`（C-01）；参数集合与 helper 契约 = C-02、C-06、C-07。
-- 前提 2：`test_validate_checklist.py` 覆盖四项检查与三条 lint 的红/绿 fixture、退出码 0/1/2、help/version/
+- 前提 2：`test_validate_checklist.py` 覆盖四项结构检查、soft-cap 检查与三条 lint 的红/绿 fixture、退出码 0/1/2、help/version/
   未知选项、零写盘（C-37 / C-22）。
 - 前提 3：`test_checklist_validator.py` 断言 `--json` 顶层 schema 与 lint 模式同形（C-05、C-23）。
 - 前提 4：唯一入口 `scripts/bash/run-tests.sh` 能收集新测试模块（本阶段已实测收集能力与 `--names-out`，见

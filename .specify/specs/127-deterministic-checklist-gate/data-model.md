@@ -30,10 +30,8 @@
 - 顺序：按 `(line, emission_index)` 稳定排序（确定性）。
 
 ### E-4 CheckResult（逐检查结果）
-- 字段：`label`（检查/lint 名）、`status`（`pass` / `fail` / `degraded`）、`count`（该检查产出的 finding 数）。
-- 语义：`count == 0` → `pass`；存在该 label 的 error finding → `fail`；`file-line` 检查在未给 `--repo` 且默认仓库根不可解析时 →
-  `degraded`（即使 count 仅为 warning）；lint 标签同形。结构检查第四项 label 逐字为 `file-line`（FR-008/Edge Cases
-  规范名）；`file:line` 指被解析的引用语法与 SC-001 中的习惯称法，同一检查。
+- 字段：`label`（检查/lint 名）、`status`（`pass` / `fail` / `degraded`）、`count`（归属该检查的 finding 数：error + warning；finding label 不要求与 checks label 同名，如 `file-line` → `repo-unresolvable`、`soft-cap` → `soft-cap-overflow-undeclared`）。
+- 语义：默认结构模式 `checks` 数组固定顺序五条：`chk-contiguous`、`traceability`、`forbidden-leading`、`file-line`、`soft-cap`；存在归属该检查的 error finding → `fail`；`file-line` 检查在未给 `--repo` 且默认仓库根不可解析时 → `degraded`（即使 count 仅为 warning）；否则 `pass`（含仅 warning finding 的检查，如超限未声明的 `soft-cap` 条目 `count=1`、`status=pass`）；lint 标签同形（每个选中规则一条，规则名即 finding label）。结构检查第四项 label 逐字为 `file-line`（FR-008/Edge Cases 规范名）；`file:line` 指被解析的引用语法与 SC-001 中的习惯称法，同一检查。
 
 ### E-5 ScanSummary（扫描读数）
 - 字段：`lines`（文档总行数）、`items`（E-2 候选条目数）、`traceable`（携带任一追溯元素的条目数）、
@@ -53,7 +51,7 @@
 - lint 常量：`MODAL_VERBS`（三档：strong=`MUST`/`MUST NOT`/`SHALL`/`SHALL NOT`；medium=`SHOULD`/`SHOULD NOT`；
   weak=`MAY`）、`CREDENTIAL_TERMS`、`CHANNEL_TERMS`、`QUANTIFIERS`、`CONDITION_LEADERS`、
   `QUESTION_AUXILIARIES`、`PREDICATE_LEADERS`。
-- 规则名常量：结构检查标签元组、`LINT_RULES = ("scope-predicate-drift", "modal-verb-consistency",
+- 规则名常量：检查标签元组（`chk-contiguous`, `traceability`, `forbidden-leading`, `file-line`, `soft-cap`）、`LINT_RULES = ("scope-predicate-drift", "modal-verb-consistency",
   "credential-channel-cross-reference")`。
 - 不变量：每一词表/阈值只在本模块出现一次；方法指引按路径+常量名引用；模板/技能/命令模板只按指针引用。
 
@@ -139,7 +137,8 @@
 - **V-08** `file:line` 引用不可解析（文件缺失、行号非数字/≤0/超范围、路径越出仓库根（含 realpath））→ error finding
   + 行号；符号链接目标在根内 → 通过。
 - **V-09** item 数 > `SOFT_CAP_ITEMS` 且 preamble 无有效 `**Overflow**:` 声明 → warning
-  `soft-cap-overflow-undeclared`；有效声明 → 无 finding；≤ 上限 → 无需声明。
+  `soft-cap-overflow-undeclared`（`checks[]` 的 `soft-cap` 条目 `count=1`、`status=pass`，`warnings`+1，退出码不变）；
+  有效声明 → soft-cap 维度无 finding（`count=0`、`status=pass`；不豁免其它检查 error）；≤ 上限 → 无需声明（`count=0`、`status=pass`）。
 - **V-10** `--lint` 非法规则名/未知选项 → 退出 2；`--lint all` 展开为三条规则全集；重复/逗号枚举去重保序。
 - **V-11** scope-predicate 漂移：双端同维集合不等 → error finding 点名源行与目标行；一致/单边缺失 → 不报。
 - **V-12** modal-verb：FR 定义行缺规范情态或 FR/SC 定义行出现小写/混合大小写变体 → error finding（缺失检查仅对
