@@ -1,0 +1,48 @@
+# Checklist-stage structural readings — 129-docs-evidence-gate — 2026-12-16
+# Captured at: 2026-12-16T08:42Z (UTC); program-derived counts, commands shown with outputs
+
+## requirements.md
+FR:   20   (# grep -cE '^- \*\*FR-[0-9]{3}\*\*')
+SC:   10   (Path final: 5 / supporting: 5)
+US:   6
+Edge: 14   (bullets in Edge Cases section)
+A:    16
+RS:   8
+EP:   6
+Q rows (Clarifications): 7
+Shared strings: 0   (validate-requirements reading: 0 shared strings)
+lines: 352 scanned by validate-requirements.py (30 definition rows); wc -l reports 351
+
+## contracts/
+Files: 4
+Clause bodies (primary): 28   (C-01…C-28)
+  evidence-face.contract.md: 8 clause bodies (C-01…C-08)
+  validate-baseline.contract.md: 8 clause bodies (C-09…C-16)
+  expression-gates-wiring.contract.md: 6 clause bodies (C-17…C-22)
+  dual-identity-and-guards.contract.md: 6 clause bodies (C-23…C-28)
+
+## plan.md
+lines: 419
+Tensions: 3   (T-001…T-003)
+Plan assumptions (PA): 10   (PA1…PA10)
+Expected Artifact Set members: 22   (table data rows)
+Fact Impact Sweep fact headings: 12   (F-1, F-2, F-2b, F-3…F-11; affected 0)
+Execution premises rows: 6   (verified 5 / unverified 1: EP-003)
+
+## tasks.md
+lines: 335
+Task rows: 35   (open: 35)
+Phases: 9   (Phase 1 Setup, Phase 2 Foundational, Phase 3–8 US1–US6, Phase 9 Polish)
+DoD rows: 6   (DoD-1…DoD-6)
+Gates: 5   (GATE-1…GATE-5)
+Green-claim tags: 29 occurrences = 28 clause claims + 1 format mention (`contracts/<file>#<C-NN>`); distinct clause ids claimed: 28 (C-01…C-28)
+
+## Feature registry
+features.md 129 row status: Planned
+Feature detail: **Status**: Planned
+Checklist stage is pre-implement: per feature-integration.md § Status State Machine the checklist command initiates no transition before implement; registry carriers left unchanged (same as 124 / 125 precedent)
+
+## Gate readings
+validate-requirements: status ok (0 error / 0 warning; 352 lines / 30 definition rows / 0 shared strings) — full output in test-evidence/checklist-gates.txt
+pre-analyze-check: no checklist stage operator (usage error exit 2) — recorded as tool coverage in test-evidence/checklist-gates.txt
+flow-class-check: flow_class=execution, flow_type=-, source=declaration, marker=null — test-evidence/checklist-gates.txt
