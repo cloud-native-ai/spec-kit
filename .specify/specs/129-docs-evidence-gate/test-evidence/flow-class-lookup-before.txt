@@ -1,0 +1,22 @@
+# flow-class lookup BEFORE requirements.md scaffold (captured 2026-12-16T07:59:51Z)
+# command: python3 scripts/python/flow-class-check.py --action lookup --unit-id "spec:129-docs-evidence-gate" --format json
+# stderr:
+owner-unavailable: spec input not found: .specify/specs/129-docs-evidence-gate/requirements.md
+# stdout:
+{
+  "action": "lookup",
+  "checked_at": "2026-12-16T07:59:51Z",
+  "unit_id": "spec:129-docs-evidence-gate",
+  "flow_class": null,
+  "flow_type": null,
+  "source": "default",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": {
+    "label": "owner-unavailable",
+    "detail": "spec input not found: .specify/specs/129-docs-evidence-gate/requirements.md"
+  }
+}
+rc=2
+# classification: dispatch class quartet owner-unavailable degraded form (state spine § Dispatch Class Quartet); resolved to execution / - / source=declaration after requirements.md landed — see flow-class-lookup.txt
