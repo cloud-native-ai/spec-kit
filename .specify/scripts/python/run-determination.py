@@ -109,6 +109,7 @@ ARG_MANIFEST = {
             "--names-current", "--names-baseline", "--declared-check",
             "--green-check", "--red-first-refs", "--collected",
             "--prev-user-turn-class", "--unresolved-red", "--red-source",
+            "--feature",
         ],
     },
     "settle": {
