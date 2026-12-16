@@ -1,0 +1,81 @@
+# Measurements — 2026-12-16 (requirements stage, line 128-requirements-sc-acceptance)
+# Date: 2026-12-16; worktree base_sha: 3152eaa216f281b881e5df14ca68180fac3e142c (HEAD 801a4837b); dated record of readings taken on this worktree at requirements authoring; not a runtime guarantee.
+
+## Identity
+- branch: 128-requirements-sc-acceptance | HEAD: 801a4837b
+- feature base: 3152eaa216f281b881e5df14ca68180fac3e142c
+- feature registry before 128 registration: Total Features 120, data rows 120 (latest 125)
+- spec dir .specify/specs/128-requirements-sc-acceptance absent before scaffold: yes
+
+## requirements template
+- .specify/templates/requirements-template.md: 193 lines; 6 H2: ## Related Feature *(mandatory)* | ## User Scenarios & Testing *(mandatory)* | ## Requirements *(mandatory)* | ## Success Criteria *(mandatory)* | ## Shared Strings *(optional, recommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)* | ## Clarifications
+- has Assumptions section: False
+- has Open Questions section: False
+- has Architecture section: False
+- cmp templates/requirements-template.md .specify/templates/requirements-template.md: identical
+
+## plan template
+- templates/plan-template.md: 336 lines; 11 H2
+- H2 sequence: ## Summary | ## Technical Context | ## Constitution Check | ## Decision Tensions | ## Project Structure | ## Fact Impact Sweep | ## Execution Premises | ## Inherited Blockers | ## Document Structure | ## Complexity Tracking | ## Phase 1: Design Artifacts Summary
+- cmp templates/plan-template.md .specify/templates/plan-template.md: identical
+- has SC acceptance coverage section: False
+
+## requirements rules / skill
+- requirements-guidelines.md:22: - [ ] No implementation details (languages, frameworks, APIs)
+- requirements-guidelines.md:33: - [ ] Success criteria are technology-agnostic (no implementation details)
+- requirements-guidelines.md:44: - [ ] No implementation details leak into specification
+- requirements-guidelines.md lines: 150
+- cmp shared/guidelines/requirements-guidelines.md mirror: identical
+- create-requirements SKILL line 119: 11. **Define measurable, technology-agnostic Success Criteria.**
+- cmp skills/internal/create-requirements/SKILL.md mirror: identical
+- requirements-template.md line 138: These must be technology-agnostic and measurable.
+- docs/reference/commands/requirements.md line 39: - Success criteria (measurable, technology-agnostic)
+- docs/reference/commands/requirements.md line 70: - Success criteria must be measurable and technology-agnostic
+
+## validators / gate owners
+- validate-requirements.py lines: 555
+- LABELS tuple: six (id-contiguous / doc-order / ref-resolvable / marker-count / dup-id / path-marker)
+- pre-analyze-check.py lines: 1627
+- driver-gate-roster.yaml lines: 42
+- roster checks: dangling-id / external-clause / blocked-by / count-claim / missing-path / duplicate-id / clause-form (7)
+- roster stages: requirements / plan / tasks
+- expression-gates.md lines: 190
+- acceptance-hardening.md lines: 852
+- acceptance-hardening.md Path contract line: 381
+- acceptance-hardening.md Runtime Stack heading line: 404
+
+## declared-class spec corpus
+- existing declared Flow Class specs (excluding 128): 48
+- existing with Assumptions heading: 48 (missing: 0 ; empty: 0)
+- existing with Open Questions heading: 0; with Architecture heading: 0
+- existing SC definition rows: 425
+- including 128: declared specs 49; Assumptions missing 0 / empty 0; Open Questions 1; Architecture 1; SC rows 435
+
+## pinned tests (measured anchors)
+- tests/contract/test_expected_artifact_set_contract.py: 276 lines; 'PLAN_H2_SEQUENCE' at lines [31, 93]
+- tests/contract/test_requirements_checker.py: 542 lines; 'REQUIREMENTS_CHECKS' at lines [6, 47, 59, 107, 119, 541]
+- tests/contract/test_checker_form.py: 506 lines; 'VR_CHECKS' at lines [54, 57, 77, 313]
+- tests/contract/test_flow_class_spec_declaration.py: 579 lines; 'test_template_carries_the_field_between_status_and_input' at lines [387]
+- tests/contract/test_acceptance_state_machine.py: 600 lines; 'requirements template must document' at lines [598]
+- tests/contract/test_requirements_convention_entry_points.py: 256 lines; 'templates/requirements-template.md' at lines [109]
+- tests/contract/test_expression_gates_doc.py: 793 lines; 'test_c16_the_declared_check_count_equals_the_scripts_label_count' at lines [767]
+
+## adjacent-point anchors
+- skills/internal/create-plan/SKILL.md: '## Phase 1: Design & Contracts' at lines [239]
+- skills/internal/create-plan/SKILL.md: '**Output**: data-model.md, /contracts/*, quickstart.md, feature-ref.md' at lines [257]
+- skills/internal/analyze-artifacts/SKILL.md: 'one-hop neighbors' at lines [43]
+- shared/constants/clarify-taxonomy.md: 'Derived-count revisit' at lines [95]
+- skills/internal/manage-constitution/SKILL.md: '### Step 4 — Consistency propagation checklist' at lines [316]
+- Derived-count revisit occurrences: total 1; Mode A 1; Mode B/C 0
+
+## tools in place
+- scripts/python/sync-mirrors.py: present
+- scripts/bash/run-tests.sh: present
+- scripts/python/flow-class-check.py: present
+- scripts/python/scan-confirmation-gates.py: present
+- src/specify_cli/__init__.py: present
+
+## gate readings (requirements stage)
+- validate-requirements.py: rc=0; status: ok | scanned: 356 lines, 32 definition rows, 3 shared strings | 0 error(s), 0 warning(s)
+- flow-class lookup: rc=0; flow_class: execution | flow_type: - | source: declaration
+- pre-analyze-check --stage requirements: rc=0; pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0

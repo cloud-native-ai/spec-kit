@@ -40,6 +40,7 @@ PLAN_H2_SEQUENCE = [
     "## Document Structure",
     "## Complexity Tracking",
     "## Phase 1: Design Artifacts Summary",
+    "## Success Criteria Acceptance Coverage",
 ]
 
 QUICKSTART = ".specify/specs/900-fixture-feature/quickstart.md"

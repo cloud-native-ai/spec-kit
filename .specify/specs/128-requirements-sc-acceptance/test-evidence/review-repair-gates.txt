@@ -1,0 +1,85 @@
+# review-repair-r1 gates evidence — 2026-12-16 (tree at repair commit f173a0bf1 + verification readings)
+
+$ python3 scripts/python/validate-requirements.py .specify/specs/128-requirements-sc-acceptance/requirements.md
+file: .specify/specs/128-requirements-sc-acceptance/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 366 lines, 32 definition rows, 3 shared strings
+0 error(s), 0 warning(s)
+exit_code=0
+
+$ python3 scripts/python/validate-tasks.py .specify/specs/128-requirements-sc-acceptance/tasks.md
+PASS: .specify/specs/128-requirements-sc-acceptance/tasks.md — 0 error(s), 0 warning(s)
+exit_code=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 45, "clauses": 34, "files": 13}, "checked_at": "2026-12-16T11:23:13Z"}
+exit_code=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=0 waived=0
+{"stage": "plan", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 45, "clauses": 34, "files": 13}, "checked_at": "2026-12-16T11:23:13Z"}
+exit_code=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=0 waived=0
+{"stage": "tasks", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 45, "clauses": 34, "files": 13}, "checked_at": "2026-12-16T11:23:13Z"}
+exit_code=0
+
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+exit_code=0
+
+$ python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --repo .
+verdict: accept
+spec_dir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/.specify/specs/128-requirements-sc-acceptance
+flow_class: execution
+claimed_status: Implemented
+final_path: pass=3 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=3
+reason: none
+exit_code=0
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_pre_analyze_clause_form.py tests/contract/test_isomorphism_map.py -q
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_pre_analyze_clause_form.py tests/contract/test_isomorphism_map.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................                                 [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+40 passed, 384 warnings in 7.73s
+exit_code=0
+
+$ LC_ALL=C comm -13 <(LC_ALL=C sort -u .specify/specs/128-requirements-sc-acceptance/baseline-failed.txt) <(LC_ALL=C sort -u .specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-targeted.names.txt)
+exit_code=0 (empty output = zero NEW failed names)
+
+$ sha256sum .specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-selection.txt
+dc1f00b10f0c93207e03bdbde1559b60643901eb3f73daa7750114b5568cd556  .specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-selection.txt

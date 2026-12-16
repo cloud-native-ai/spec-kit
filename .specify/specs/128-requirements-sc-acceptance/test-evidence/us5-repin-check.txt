@@ -1,0 +1,112 @@
+# US5 pinned-test re-pin check — 2026-12-16 (implement pkg5, T033)
+
+Package: pkg5 / attempt pkg5-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US5 — affected pinned tests re-pinned in the same trip)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (`3152eaa21`)
+
+## 1. Re-pin edits are present (landed with the source edits in pkg2/pkg4)
+
+Provenance:
+
+```text
+$ git show --stat --format='%h %s' 01c9a6816
+01c9a6816 feat(128-requirements-sc-acceptance): pkg2 us1 — requirements template three sections, assumptions-required label, owner rules and wiring (T008–T013)
+ tests/contract/test_checker_form.py                | 10 ++--
+ tests/contract/test_requirements_checker.py        | 17 +++---
+
+$ git show --stat --format='%h %s' 03ac4b969
+03ac4b969 feat(128-requirements-sc-acceptance): pkg4 us3 — SC acceptance coverage plan gate, template section, roster, plan skill, requirements-side SC citation and fixture compatibility (T019–T025, T027)
+ .../test_expected_artifact_set_contract.py         |   1 +
+ tests/contract/test_expression_gate_wiring.py      |   6 +-
+```
+
+Current pinned contents:
+
+```text
+$ grep -n "PLAN_H2_SEQUENCE = \[" -A 13 tests/contract/test_expected_artifact_set_contract.py | tail -4
+41-    "## Complexity Tracking",
+42-    "## Phase 1: Design Artifacts Summary",
+43-    "## Success Criteria Acceptance Coverage",
+44-]
+# 12 entries; last entry is "## Success Criteria Acceptance Coverage".
+
+$ grep -n "REQUIREMENTS_CHECKS = {" -A 8 tests/contract/test_requirements_checker.py | head -9
+48:REQUIREMENTS_CHECKS = {
+49-    "id-contiguous",
+50-    "doc-order",
+51-    "ref-resolvable",
+52-    "marker-count",
+53-    "dup-id",
+54-    "path-marker",
+55-    "assumptions-required",
+56-}
+
+$ grep -n "REQUIREMENTS_CHECKS_053 =" tests/contract/test_requirements_checker.py
+61:REQUIREMENTS_CHECKS_053 = REQUIREMENTS_CHECKS - {"path-marker", "assumptions-required"}
+
+$ grep -n "VR_CHECKS - {" tests/contract/test_checker_form.py
+315:    for label in VR_CHECKS - {"path-marker", "assumptions-required"}:
+# named exemption reason comment in test_c16_denominator_owner_is_enumerated_not_typed:
+#   "`assumptions-required` is Feature 128's seventh label ... 053's artifacts predate it
+#    and are not rewritten. Exempted by name with those reasons ..."
+
+$ grep -n "DECLARED_HEADER = " tests/contract/test_requirements_checker.py
+424:DECLARED_HEADER = "# Spec\n\n**Flow Class**: execution\n\n## Assumptions\n\n- The fixture assumes a local Python runtime.\n\n"
+
+$ grep -n "## Assumptions" tests/contract/test_requirements_checker.py
+424:DECLARED_HEADER = "# Spec\n\n**Flow Class**: execution\n\n## Assumptions\n\n- The fixture assumes a local Python runtime.\n\n"
+539:               "## Assumptions\n\n- The fixture assumes a local Python runtime.\n\n"   # clean expression fixture
+```
+
+Inline `_wired_fixture` coverage link owned by T027 is present in
+`tests/contract/test_expression_gate_wiring.py` (only the plan fixture string was extended with a
+`## Success Criteria Acceptance Coverage` table; no assertion changed):
+
+```text
+$ git diff 3152eaa21 -- tests/contract/test_expression_gate_wiring.py
+-        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n",
++        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n"
++        "\n## Success Criteria Acceptance Coverage\n\n"
++        "| SC | Acceptance scenario | Verification path / evidence |\n"
++        "|----|---------------------|-----------------------------|\n"
++        "| SC-001 | Given the wired document is consistent, When the count face runs, Then the plan gate passes. | docs/note.md |\n",
+```
+
+## 2. Assertion strength preserved (removed lines vs base)
+
+```text
+tests/contract/test_expected_artifact_set_contract.py: 0 removed lines (append-only pin entry)
+tests/contract/test_requirements_checker.py: removed lines are comment updates, the pin set
+  membership shift, `DECLARED_HEADER` content, and the expected finding line `8:` -> `12:`
+  (line offset from the added Assumptions section); no assertion removed or weakened.
+tests/contract/test_checker_form.py: removed lines are the docstring exemption text and
+  `VR_CHECKS - {"path-marker"}` updated to `VR_CHECKS - {"path-marker", "assumptions-required"}`
+  with the named exemption reason; no assertion removed or weakened.
+tests/contract/test_expression_gate_wiring.py: removed line is the old fixture-string terminator
+  (string extended); assertion strength unchanged.
+```
+
+## 3. Related guard run via the unique test entry
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_expected_artifact_set_contract.py \
+    tests/contract/test_requirements_checker.py \
+    tests/contract/test_checker_form.py \
+    tests/contract/test_requirements_sc_scope_contract.py -q
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" ... -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+...
+107 passed, 384 warnings in 6.88s
+exit_code=0
+```
+
+The 107 passed tests include the C-405 pin assertions (`test_c405_pins_are_maintained_without_weakening`)
+in `test_requirements_sc_scope_contract.py`, the C-104 pin assertions in
+`test_requirements_checker.py` / `test_checker_form.py`, and the 12-entry `PLAN_H2_SEQUENCE`
+assertion in `test_expected_artifact_set_contract.py`.
+
+## 4. Verdict
+
+All T033 re-pins are in place, no existing assertion is weakened, and the related pinned/guard
+tests pass via `scripts/bash/run-tests.sh`. C-405 / FR-019 / FR-007 / SC-005 holds.

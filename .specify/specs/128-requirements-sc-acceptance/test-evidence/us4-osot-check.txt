@@ -1,0 +1,172 @@
+# US4 single-owner / pointer-not-copy check — 2026-12-16 (implement pkg5, T030)
+
+Package: pkg5 / attempt pkg5-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US4 — single definition point, pointer-not-copy)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (`3152eaa21`)
+
+## 1. Definition-point counts (source dirs: shared, templates, skills, docs, scripts)
+
+```text
+$ grep -rnE --include='*.md' '^## Section Contract \(三节契约\)$' shared templates skills docs scripts
+shared/guidelines/requirements-guidelines.md:104:## Section Contract (三节契约)
+count=1   # unique owner: shared/guidelines/requirements-guidelines.md
+
+$ grep -rnE --include='*.md' '^## Technology-Agnostic Exception \(类作用域例外\)$' shared templates skills docs scripts
+shared/guidelines/requirements-guidelines.md:112:## Technology-Agnostic Exception (类作用域例外)
+count=1   # unique owner: shared/guidelines/requirements-guidelines.md
+
+$ grep -rnE --include='*.md' '^## Success Criteria Acceptance Coverage$' shared templates skills docs scripts
+shared/workflow/acceptance-hardening.md:842:## Success Criteria Acceptance Coverage
+templates/plan-template.md:338:## Success Criteria Acceptance Coverage
+# semantics owner (shared/docs scan) unique to acceptance-hardening = 1;
+# template skeleton heading count in templates/plan-template.md = 1 (C-403);
+# other occurrences in source dirs are pointer references ("§ Success Criteria Acceptance Coverage"), not headings.
+
+$ # distinctive rule-body sentence uniqueness (source dirs)
+An empty cell (`""`, `-`, `--`, `—`, `–` after stripping) => 1 (acceptance-hardening.md only)
+### Three boundary conditions (三条边界条件) => 1 (requirements-guidelines.md only)
+Acceptance surface, not internal implementation design => 1
+Necessary for decidability => 1
+Duplicate rows for one `SC-NNN` are all judged => 1
+```
+
+Gate operator / call point (`shared/workflow/expression-gates.md`):
+
+```text
+$ grep -n '^| plan |' shared/workflow/expression-gates.md
+48:| plan | `G-plan-fact` | `pre-analyze-check.py --stage plan`（...；SC→acceptance scenario 覆盖判定语义 owner：`shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance Coverage，检查名登记：`shared/declarations/facts/driver-gate-roster.yaml`） | fact-consistency | blocking |
+49:| plan | `G-plan-structure` | 结构面复核（`docs-utils.py --action validate`，判据为零新增违规） | structure-links-build | blocking |
+
+# plan-stage operator ids = {G-plan-fact, G-plan-structure} — no new operator row;
+# "sc-acceptance-coverage" does not appear in expression-gates.md (0 hits: points at the roster);
+# "**面数 = 6**（封闭集）" unchanged.
+```
+
+Check-name roster (`shared/declarations/facts/driver-gate-roster.yaml`):
+
+```text
+checks: ['dangling-id', 'external-clause', 'blocked-by', 'count-claim', 'missing-path', 'duplicate-id', 'clause-form', 'sc-acceptance-coverage']
+sc-acceptance-coverage count: 1
+sc-acceptance-coverage in strict_exempt: False
+# diff vs base: 1 added line ("    - sc-acceptance-coverage"), 0 removed lines; stages/severities untouched.
+
+# engine-side reference is not a second declaration point (existing precedent):
+skills/external/sdd-loop-driver/scripts/pre-analyze-check.py:601: CHECK_CLAUSE_FORM = "clause-form"
+skills/external/sdd-loop-driver/scripts/pre-analyze-check.py:696: declared_check(CHECK_CLAUSE_FORM)
+skills/external/sdd-loop-driver/scripts/pre-analyze-check.py:1365: CHECK_SC_ACCEPTANCE_COVERAGE = "sc-acceptance-coverage"
+# 4 call sites wrap the name through declared_check(CHECK_SC_ACCEPTANCE_COVERAGE), so the
+# rendered check name comes from the roster declaration (same pattern as clause-form).
+```
+
+## 2. Templates carry skeleton + pointer only; pointer resolution
+
+- `templates/requirements-template.md`: added `## Assumptions`, `## Open Questions`,
+  `## Architecture` headings with short author-guidance comments; each comment ends with
+  `Rule owner: .specify/shared/guidelines/requirements-guidelines.md § Section Contract (三节契约)`.
+  The Success Criteria comment carries class-scoped wording and ends with
+  `Rule owner: .specify/shared/guidelines/requirements-guidelines.md § Technology-Agnostic Exception (类作用域例外)`.
+  The Acceptance Scenarios note points at both owners (`requirements-guidelines.md` § Acceptance
+  Scenarios & SC Citation; `acceptance-hardening.md` § Success Criteria Acceptance Coverage).
+  No boundary-condition list or rule table is copied (phrase counts above = 1, owner-only).
+- `templates/plan-template.md`: trailing `## Success Criteria Acceptance Coverage` skeleton
+  (guidance comment + table header `| SC | Acceptance scenario | Verification path / evidence |`
+  + one placeholder row); states the guidance pointer to `shared/workflow/acceptance-hardening.md`
+  § Success Criteria Acceptance Coverage and the gate command; no operator table or rule
+  enumeration copied.
+- Skills / commands / docs point at owners: `skills/internal/create-requirements/SKILL.md`
+  points at `requirements-guidelines.md` § Section Contract / § Technology-Agnostic Exception;
+  `skills/internal/create-plan/SKILL.md` points at `acceptance-hardening.md` § Success Criteria
+  Acceptance Coverage; `docs/reference/commands/requirements.md` points at both owner sections;
+  the guidelines checklist/Quick Rules/For AI Generation/SC Guidelines point at the owner
+  sections without restating the boundary list.
+
+Pointer resolution over every backticked repo path added in the nine edited feature-delivery
+files (`templates/requirements-template.md`, `templates/plan-template.md`,
+`shared/guidelines/requirements-guidelines.md`, `shared/workflow/acceptance-hardening.md`,
+`shared/workflow/expression-gates.md`, `shared/declarations/facts/driver-gate-roster.yaml`,
+`skills/internal/create-requirements/SKILL.md`, `skills/internal/create-plan/SKILL.md`,
+`docs/reference/commands/requirements.md`):
+
+```text
+referenced_paths=11 missing=0
+  ok .specify/shared/guidelines/requirements-guidelines.md
+  ok .specify/shared/workflow/acceptance-hardening.md
+  ok .specify/templates/requirements-template.md
+  ok scripts/python/validate-requirements.py
+  ok shared/declarations/facts/driver-gate-roster.yaml
+  ok shared/declarations/facts/driver-gate-roster.yaml#/statement   (fragment anchor; target file exists)
+  ok shared/definitions/flow-class-definitions.md
+  ok shared/guidelines/requirements-guidelines.md
+  ok shared/workflow/acceptance-hardening.md
+  ok templates/plan-template.md
+  ok templates/requirements-template.md
+```
+
+## 3. Existing owner body rewrite census vs base `3152eaa21`
+
+```text
+file                                                        removed  added
+shared/guidelines/requirements-guidelines.md               5        48
+shared/workflow/acceptance-hardening.md                   0        18
+shared/workflow/expression-gates.md                        2        2
+shared/declarations/facts/driver-gate-roster.yaml         0        1
+templates/requirements-template.md                         1        42
+templates/plan-template.md                                 0        21
+skills/internal/create-requirements/SKILL.md               2        22
+skills/internal/create-plan/SKILL.md                       2        7
+docs/reference/commands/requirements.md                    2        4
+```
+
+Removed content lines and their classification:
+
+```text
+shared/guidelines/requirements-guidelines.md (removed = 5):
+  base:22  - [ ] No implementation details (languages, frameworks, APIs)                  -> FR-009/C-205 designated checklist line 22
+  base:33  - [ ] Success criteria are technology-agnostic (no implementation details)    -> FR-009/C-205 designated checklist line 33
+  base:44  - [ ] No implementation details leak into specification                       -> FR-009/C-205 designated checklist line 44
+  base:103 - Avoid HOW to implement (no tech stack, APIs, code structure)                -> FR-009/C-205 designated Quick Rules line
+  base:138 2. **Technology-agnostic**: No frameworks, languages, databases, or tools     -> FR-009/C-205 designated Success Criteria Guidelines line
+  # all other changes are additive: designated new sections (Section Contract; Technology-Agnostic
+  # Exception; Acceptance Scenarios & SC Citation), checklist/section items, pointer additions.
+
+shared/workflow/acceptance-hardening.md (removed = 0, added = 18):
+  # one appended section `## Success Criteria Acceptance Coverage`; existing owner body byte-unchanged.
+
+shared/workflow/expression-gates.md (removed = 2, added = 2):
+  # G-req-clarity row: 六项 -> 七项 labels (+assumptions-required) [T009];
+  # G-plan-fact row: added ownership/roster pointer [T022]. No other row edited.
+
+shared/declarations/facts/driver-gate-roster.yaml (removed = 0, added = 1):
+  # appended `    - sc-acceptance-coverage` to checks [T022].
+
+templates/requirements-template.md (removed = 1, added = 42):
+  base:138 "  These must be technology-agnostic and measurable." -> FR-009/C-205 designated SC comment line
+  # rest additive (three section skeletons + guidance, SC citation note).
+
+skills/internal/create-requirements/SKILL.md (removed = 2, added = 22):
+  base:71  template-load sentence -> T011 three-section wiring;
+  base:119 step 11 line -> FR-009/C-205 designated consumer-surface rewrite.
+  # rest additive (step 13, validation note).
+
+skills/internal/create-plan/SKILL.md (removed = 2, added = 7):
+  # Step 5 finalization paragraph only [T023]; § Phase 1 region untouched (see us4-scope-readings.txt).
+
+docs/reference/commands/requirements.md (removed = 2, added = 4):
+  base:39  "-   - Success criteria (measurable, technology-agnostic)" -> FR-009/C-205 designated line 39
+  base:70  "- Success criteria must be measurable and technology-agnostic" -> FR-009/C-205 designated line 70
+  # rest additive (section-list line + pointer line).
+
+templates/plan-template.md (removed = 0, added = 21):
+  # appended trailing section only.
+```
+
+## 4. Verdict
+
+Each new rule definition point is unique (count = 1): three-section contract and
+technology-agnostic exception -> `shared/guidelines/requirements-guidelines.md`; coverage semantics
+-> `shared/workflow/acceptance-hardening.md`; gate operator/call point ->
+`shared/workflow/expression-gates.md` (pointer only, no new operator row); check name ->
+`shared/declarations/facts/driver-gate-roster.yaml`. Templates carry skeleton + pointer only; all
+11 referenced owner paths resolve (missing = 0); existing owner body is byte-unchanged except the
+designated added sections, pointer additions and the five FR-009/C-205 line-limited consumer-surface
+rewrites. C-403 / FR-017 / SC-009 holds.

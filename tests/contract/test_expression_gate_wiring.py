@@ -519,7 +519,11 @@ def _wired_fixture(root: Path) -> tuple[Path, Path]:
         "Dependency set: none.\n\n"
         "| # | Source row | Disposition | Carrier | Carrier slice | Evidence / note |\n"
         "|---|-----------|-------------|---------|---------------|-----------------|\n"
-        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n",
+        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n"
+        "\n## Success Criteria Acceptance Coverage\n\n"
+        "| SC | Acceptance scenario | Verification path / evidence |\n"
+        "|----|---------------------|-----------------------------|\n"
+        "| SC-001 | Given the wired document is consistent, When the count face runs, Then the plan gate passes. | docs/note.md |\n",
         encoding="utf-8",
     )
     (spec / "tasks.md").write_text(

@@ -1,0 +1,137 @@
+# US5 corpus safety re-run — 2026-12-16 (implement pkg5, T031)
+
+Package: pkg5 / attempt pkg5-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US5 — existing declared-class corpus safety)
+Validator: `scripts/python/validate-requirements.py` (seventh label `assumptions-required`)
+
+## 1. Declared-class corpus scope
+
+```text
+$ python3 - <<'PY'
+import re, pathlib
+root = pathlib.Path('.specify/specs')
+declared = []
+for p in sorted(root.glob('*/requirements.md')):
+    text = p.read_text(encoding='utf-8')
+    if re.search(r'^\*\*Flow Class\*\*\s*:', text, re.MULTILINE):
+        declared.append(p)
+print('declared_count=%d' % len(declared))
+print('has_128=%s' % any('128-requirements-sc-acceptance' in str(p) for p in declared))
+PY
+declared_count=49
+has_128=True
+```
+
+## 2. Re-run over every declared-class spec (49/49)
+
+Command per spec: `python3 scripts/python/validate-requirements.py <path> --json`, looped over the
+49 declared-class `requirements.md` files and inspecting the `assumptions-required` check row:
+
+```text
+$ python3 - <<'PY'
+import json, pathlib, re, subprocess, sys
+root = pathlib.Path('.specify/specs')
+declared = [p for p in sorted(root.glob('*/requirements.md'))
+            if re.search(r'^\*\*Flow Class\*\*\s*:', p.read_text(encoding='utf-8'), re.MULTILINE)]
+passed, failed, other_fail = [], [], []
+for p in declared:
+    r = subprocess.run([sys.executable, 'scripts/python/validate-requirements.py', str(p), '--json'],
+                       capture_output=True, text=True)
+    payload = json.loads(r.stdout)
+    checks = {row['label']: row for row in payload.get('checks', [])}
+    ar = checks.get('assumptions-required')
+    if ar is None or ar.get('status') != 'pass':
+        failed.append((str(p), ar))
+    else:
+        passed.append(str(p))
+    if r.returncode != 0:
+        other_fail.append((str(p), r.returncode,
+                           [c['label'] for c in checks.values() if c.get('status') != 'pass']))
+print('declared_total=%d' % len(declared))
+print('assumptions_required_pass=%d' % len(passed))
+print('assumptions_required_fail=%d' % len(failed))
+print('validator_nonzero_rc_count=%d' % len(other_fail))
+for f in other_fail: print('NONZERO', f)
+print('own_spec_passed=%s' % ('.specify/specs/128-requirements-sc-acceptance/requirements.md' in passed))
+PY
+declared_total=49
+assumptions_required_pass=49
+assumptions_required_fail=0
+validator_nonzero_rc_count=4
+NONZERO ('.specify/specs/077-doc-sdd-integration/requirements.md', 1, ['path-marker'])
+NONZERO ('.specify/specs/078-coaching-skills/requirements.md', 1, ['path-marker'])
+NONZERO ('.specify/specs/079-bilingual-expression/requirements.md', 1, ['path-marker'])
+NONZERO ('.specify/specs/090-re-anchoring/requirements.md', 1, ['ref-resolvable'])
+own_spec_passed=True
+```
+
+The four non-zero rc readings carry only pre-existing labels (`path-marker`, `ref-resolvable`),
+never `assumptions-required`. Confirmed pre-existing at feature base `3152eaa21` by running the
+base validator blob on the same four specs:
+
+```text
+$ git show 3152eaa21:scripts/python/validate-requirements.py > .specify/.tmp/pkg5-base-validator.py
+$ PYTHONPATH=scripts/python python3 .specify/.tmp/pkg5-base-validator.py .specify/specs/077-doc-sdd-integration/requirements.md
+  [path-marker] fail (8)        -> 8 error(s), 0 warning(s)
+$ PYTHONPATH=scripts/python python3 .specify/.tmp/pkg5-base-validator.py .specify/specs/078-coaching-skills/requirements.md
+  [path-marker] fail (9)        -> 9 error(s), 0 warning(s)
+$ PYTHONPATH=scripts/python python3 .specify/.tmp/pkg5-base-validator.py .specify/specs/079-bilingual-expression/requirements.md
+  [path-marker] fail (5)        -> 5 error(s), 0 warning(s)
+$ PYTHONPATH=scripts/python python3 .specify/.tmp/pkg5-base-validator.py .specify/specs/090-re-anchoring/requirements.md
+  [ref-resolvable] fail         -> 121 error(s), 0 warning(s)
+# (scratch validator copy removed after reading; the base label set has no assumptions-required)
+```
+
+## 3. Legacy (undeclared) exemption sample
+
+```text
+$ python3 scripts/python/validate-requirements.py .specify/specs/053-machine-decidable-artifacts/requirements.md
+file: .specify/specs/053-machine-decidable-artifacts/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 324 lines, 60 definition rows, 10 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+$ grep -c "^\*\*Flow Class\*\*" .specify/specs/053-machine-decidable-artifacts/requirements.md
+0
+$ grep -c "^## Assumptions" .specify/specs/053-machine-decidable-artifacts/requirements.md
+0
+$ python3 scripts/python/validate-requirements.py tests/fixtures/requirements-sc-acceptance/sections/legacy-undeclared.md
+file: tests/fixtures/requirements-sc-acceptance/sections/legacy-undeclared.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 23 lines, 2 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+rc=0
+```
+
+The legacy spec declares no `**Flow Class**` and carries no `Assumptions` section yet emits no
+`assumptions-required` finding (exempt by declaration scope).
+
+## 4. Existing spec directories not rewritten
+
+```text
+$ git diff --name-only 3152eaa21..HEAD -- .specify/specs | grep -v '^\.specify/specs/128-requirements-sc-acceptance/' | wc -l
+0
+$ git status --porcelain -- .specify/specs | grep -v '128-requirements-sc-acceptance' | wc -l
+0
+```
+
+## 5. Verdict
+
+All 49 declared-class specs pass `assumptions-required` (49/49, zero failures); legacy undeclared
+corpus is exempt (053 sample and legacy fixture carry no finding); no existing spec directory is
+rewritten. C-109 / FR-003 / FR-022 / SC-010 holds.

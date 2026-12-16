@@ -1,0 +1,94 @@
+# US6 plan-stage boundary verification — 2026-12-16 (implement pkg6, T038)
+
+Package: pkg6 / attempt pkg6-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US6 — plan-stage boundary, C-410)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (`3152eaa21`)
+
+## 1. Plan-stage commit range
+
+```text
+$ git log --oneline 297151456..29636b966
+29636b966 chore(128-requirements-sc-acceptance): checkpoint 03 — plan (U4 pass) + workspace signature
+66b733380 chore(128-requirements-sc-acceptance): close-out — run-determination / exec-quant / feedback records + receipt
+6b04258ce docs(128-requirements-sc-acceptance): plan — design artifacts (4 contracts 34 clauses, data-model, quickstart, fact-impact sweep, EAS 77)
+```
+
+Range diff (`git diff --name-only 297151456..29636b966`): 22 paths total, classified:
+
+```text
+design artifacts + evidence under .specify/specs/128-requirements-sc-acceptance/ : 16
+  checkpoints/03-plan.md
+  contracts/requirements-template-sections.contract.md
+  contracts/sc-acceptance-coverage-gate.contract.md
+  contracts/scope-and-containment.contract.md
+  contracts/tech-agnostic-exception.contract.md
+  data-model.md
+  feature-ref.md
+  plan.md
+  quickstart.md
+  research.md
+  test-evidence/plan-audit.md
+  test-evidence/plan-baseline.txt
+  test-evidence/plan-gates.txt
+  test-evidence/plan-sweep-readings.txt
+  test-evidence/plan.jsonl
+  test-evidence/workspace-plan.json
+carriers : 2
+  .specify/features/128-requirements-sc-acceptance.md
+  .specify/features.md
+framework stage-accounting records (close-out commit 66b733380; existing wrap-up machinery) : 4
+  .specify/exec-quant/records/20261216T083406714080Z-288a5eaa.json
+  .specify/feedback/20261216T083449Z-speckit-plan.md
+  .specify/retention/closeout/20261216T083453Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-plan.md
+  .specify/session/20261216T083409Z-run-determination-speckit-plan-r20261216t075252z-128a.md
+other : 0
+```
+
+Per-commit file lists: `6b04258ce` = 16 files (2 carriers + 4 contracts + 6 design docs
+[plan/research/data-model/quickstart/feature-ref] + 4 test-evidence files + `plan.jsonl`);
+`66b733380` = 4 accounting records listed above; `29636b966` = `checkpoints/03-plan.md` +
+`test-evidence/workspace-plan.json`.
+
+## 2. Implementation-change check
+
+```text
+$ git diff --name-only 297151456..29636b966 -- templates shared skills scripts tests docs src | wc -l
+0
+```
+
+Zero implementation changes under `templates/`, `shared/`, `skills/`, `scripts/`, `tests/`
+(and `docs/`, `src/`) at the plan stage.
+
+Only paths outside the literal "design artifacts and evidence under the feature spec dir +
+two carriers" list are the 4 framework stage-accounting records of the existing close-out
+machinery (same named class as T036 scope closure: `DECLARED_ACCOUNTING_ROOTS`, owner
+`tests/contract/test_closure_hard_gate.py`; not implementation changes). No other
+`.specify/specs/*` directory, no `.specify/state` / journal path, no other-line artifact
+appears in the range.
+
+## 3. Push and isolation
+
+```text
+$ git rev-parse --abbrev-ref 128-requirements-sc-acceptance
+128-requirements-sc-acceptance
+$ git rev-parse --abbrev-ref --symbolic-full-name 128-requirements-sc-acceptance@{u}
+fatal: no upstream configured for branch '128-requirements-sc-acceptance'
+$ git config --get branch.128-requirements-sc-acceptance.remote
+(no output)
+$ git branch -r --contains HEAD | wc -l
+0
+$ git for-each-ref --format='%(refname)' refs/remotes | grep -c '128-requirements-sc-acceptance'
+0
+```
+
+No push: branch has no upstream, no remote-tracking ref contains HEAD or names the line
+branch. Isolation items untouched in the range: no other-line spec/worktree paths, no state
+spine or journal paths, no branch switch, no worktree create/delete.
+
+## Verdict
+
+Plan-stage commits (`297151456..29636b966`, including design commit `6b04258ce`) touch only
+design artifacts and evidence under `.specify/specs/128-requirements-sc-acceptance/` plus the
+two feature carriers and four framework stage-accounting records written by the existing
+close-out machinery; zero `templates/` / `shared/` / `skills/` / `scripts/` / `tests/`
+implementation changes at plan stage; no push; isolation intact. C-410 / FR-022 holds.

@@ -1,0 +1,81 @@
+# US5 zero-new-mechanism and confirmation-gate baseline — 2026-12-16 (implement pkg5, T034)
+
+Package: pkg5 / attempt pkg5-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US5 — zero new mechanism, baseline 30/0 unchanged)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (`3152eaa21`)
+
+## 1. Confirmation-gate scanner baseline
+
+```text
+$ python3 .specify/scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+rc=0
+```
+
+Identical to the feature-base baseline reading 30 blocking gates / 0 violations
+(`test-evidence/plan-baseline.txt` § B, `test-evidence/pre-change-measurements.md`): zero new
+blocking gate pattern from the added/modified text; no non-destructive blocking confirmation.
+
+## 2. Structured zero-new-mechanism search
+
+```text
+$ git diff --diff-filter=A --name-only 3152eaa21..HEAD -- scripts skills shared templates docs src | wc -l
+0                                   # no new source file under any source surface
+
+$ git diff --diff-filter=A --name-only 3152eaa21..HEAD -- shared/declarations | wc -l
+0                                   # no new declaration/classification data file; only roster line added
+
+$ git diff --diff-filter=A --name-only 3152eaa21..HEAD -- skills/external/sdd-loop-driver/scripts scripts/python | wc -l
+0                                   # no new gate/validator script
+
+$ git diff --name-only 3152eaa21..HEAD -- templates/commands | wc -l
+0                                   # no new /speckit.* command template
+
+$ git diff --diff-filter=A --name-only 3152eaa21..HEAD -- templates/commands skills | grep -ic 'speckit\|command'
+0
+
+$ grep -n '^| plan |' shared/workflow/expression-gates.md | grep -o '`G-plan-[a-z-]*`' | sort -u
+`G-plan-fact`
+`G-plan-structure`
+# the plan stage keeps its two existing operators; `**面数 = 6**` closed set unchanged.
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --help
+usage: pre-analyze-check.py [options]
+options:
+  --json-out
+  --repo
+  --spec-dir
+  --stage
+  --strict
+  --triple-structure
+  --waive
+  -h, --help    print this help and exit
+  --version     print the script name and the framework version, then exit
+# no new option; the check is invoked inside the existing plan-stage run() at
+# `if args.stage == "plan": check_sc_acceptance_coverage(...)`.
+
+$ git diff 3152eaa21 -- skills/external/sdd-loop-driver/scripts/pre-analyze-check.py | grep '^+' | grep -v '^+++' | grep -Eic 'daemon|service|socket|http|urllib|requests|thread|schedule'
+0                                   # added code introduces no daemon/service/network/thread/scheduler
+
+# check name declared once in the roster; engine routes through declared_check() (same pattern as
+# the existing `clause-form` key):
+roster `sc-acceptance-coverage` count = 1
+pre-analyze-check.py: `CHECK_SC_ACCEPTANCE_COVERAGE = "sc-acceptance-coverage"` + 4
+`declared_check(CHECK_SC_ACCEPTANCE_COVERAGE)` call sites (precedent: `CHECK_CLAUSE_FORM` line 601,
+`declared_check(CHECK_CLAUSE_FORM)` line 696).
+```
+
+Structural search confirms: no new daemon, service, linter service, second classification data
+file, registry system, or new `/speckit.*` command; the coverage gate reuses the existing plan
+entry (`pre-analyze-check.py --stage plan`) and the declaration layer
+(`driver-gate-roster.yaml`).
+
+## 3. Verdict
+
+Confirmation-gate baseline remains 30 blocking gates / 0 violations; no new mechanism or command
+was introduced; the gate reuses the existing plan entry and declaration layer. C-406 / FR-020 /
+SC-008 holds.

@@ -64,7 +64,11 @@ def _spec(tmp_path, contract_texts=None, plan_extra="", contract_dir=True):
         "Dependency set: none.\n\n"
         "| # | Source row | Disposition | Carrier | Carrier slice | Evidence / note |\n"
         "|---|-----------|-------------|---------|---------------|-----------------|\n"
-        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n",
+        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n"
+        "\n## Success Criteria Acceptance Coverage\n\n"
+        "| SC | Acceptance scenario | Verification path / evidence |\n"
+        "|----|---------------------|-----------------------------|\n"
+        "| SC-001 | Given a fixture input, When the gate runs, Then one finding is recorded. | fixture-local |\n",
         encoding="utf-8")
     (spec / "tasks.md").write_text(
         "# Tasks\n\n- [ ] T001 first (FR-001)\n- [ ] T002 second [blockedBy: T001]\n",

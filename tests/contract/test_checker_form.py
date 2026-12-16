@@ -304,13 +304,15 @@ def test_c16_denominator_owner_is_enumerated_not_typed():
 
     One deliberate exemption: `path-marker` is Feature 081's sixth label
     (`contracts/artifact-schemas.contract.md` AS-02) and is documented in 081's own contract, not
-    in 053's artifacts, which predate it. Exempted by name with that reason instead of back-filled
-    into an earlier feature's specification — a retro-documented label would be a second owner
-    wearing a citation.
+    in 053's artifacts, which predate it. `assumptions-required` is Feature 128's seventh label
+    (`contracts/requirements-template-sections.contract.md` C-103/C-104), judged only on
+    declared-class specs; 053's artifacts predate it and are not rewritten. Exempted by name with
+    those reasons instead of back-filled into an earlier feature's specification — a
+    retro-documented label would be a second owner wearing a citation.
     """
     dm = (SPEC / "data-model.md").read_text(encoding="utf-8")
     assert "标签集" in dm
-    for label in VR_CHECKS - {"path-marker"}:
+    for label in VR_CHECKS - {"path-marker", "assumptions-required"}:
         assert label in dm or label in (SPEC / "contracts" / "requirements-checker.md").read_text(encoding="utf-8")
 
 

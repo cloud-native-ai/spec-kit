@@ -40,6 +40,15 @@ least two spaces before each description are load-bearing, not cosmetic):
                   Every requirements.md in the checkout that carries no declaration would then be
                   reported as a format violation, which is a migration decision this rule does not
                   contain.
+  assumptions-required  every spec that DECLARES its flow class carries an `Assumptions` section
+                  (an H2 or H3 heading whose text starts with `Assumptions`, body running to the
+                  next same-or-higher heading) with at least one non-empty content line after HTML
+                  comments and fenced code blocks are stripped, or an explicit `None` (optionally
+                  list-prefixed); a missing or empty section is an error naming the section. Judged
+                  only on a spec that declares `**Flow Class**` in the header block for the same
+                  scope reason as `path-marker`: undeclared legacy specs are exempt. Owner of the
+                  rule: the three-section contract in `shared/guidelines/requirements-guidelines.md`
+                  § Section Contract (三节契约).
 
 Skeleton criterion (checker-form C-12 — a semantic judgement, so it is written down here
 rather than left to the reader): an artifact is skeleton-only when a requirement row still
@@ -77,7 +86,7 @@ STATUS_EMPTY = "empty"
 STATUS_SKELETON = "skeleton"
 
 LABELS = ("id-contiguous", "doc-order", "ref-resolvable", "marker-count", "dup-id",
-          "path-marker")
+          "path-marker", "assumptions-required")
 
 DEFINITION_RE = re.compile(r"^- \*\*(FR|SC)-(\d+)([a-z]?)\*\*")
 STR_ROW_RE = re.compile(r"^\|\s*`(STR-\d+)`\s*\|")
@@ -425,6 +434,58 @@ def check_path_marker(lines, defs, name):
     return findings
 
 
+# --- the three-section contract's mandatory `Assumptions` section (Feature 128) -------------- #
+# Owner: shared/guidelines/requirements-guidelines.md § Section Contract (三节契约). Scope is the
+# same declaration-only predicate as `path-marker`: undeclared legacy specs are exempt.
+ASSUMPTIONS_HEADING_RE = re.compile(r"^(#{2,3})\s+(.*)$")
+ANY_HEADING_RE = re.compile(r"^(#{1,6})\s")
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+
+
+def _assumptions_section(raw_lines):
+    """(heading line number, body text) for the first H2/H3 section whose heading text starts
+    with `Assumptions`, or None when the spec carries no such section."""
+    for i, line in enumerate(raw_lines):
+        m = ASSUMPTIONS_HEADING_RE.match(line)
+        if not m or not m.group(2).strip().startswith("Assumptions"):
+            continue
+        level = len(m.group(1))
+        body = []
+        for nxt in raw_lines[i + 1:]:
+            h = ANY_HEADING_RE.match(nxt)
+            if h and len(h.group(1)) <= level:
+                break
+            body.append(nxt)
+        return i + 1, "\n".join(body)
+    return None
+
+
+def check_assumptions_required(raw_lines, lines, name):
+    """A declared-class spec carries a non-empty `Assumptions` section or an explicit `None`."""
+    findings = []
+    if _flow_class(lines) is None:
+        return findings  # undeclared legacy spec — same scope predicate as `path-marker`
+    found = _assumptions_section(raw_lines)
+    if found is None:
+        findings.append(Finding(
+            1, "assumptions-required",
+            "%s declares `**Flow Class**` but carries no `Assumptions` section — add an "
+            "`## Assumptions` (or `### Assumptions`) section with at least one non-empty item, "
+            "or write `None` explicitly (owner: shared/guidelines/requirements-guidelines.md "
+            "§ Section Contract)" % name))
+        return findings
+    line_no, body = found
+    cleaned = HTML_COMMENT_RE.sub("", body)
+    content = [l.strip() for l in cleaned.splitlines() if l.strip()]
+    if not content:
+        findings.append(Finding(
+            line_no, "assumptions-required",
+            "%s carries an empty `Assumptions` section — a spec that declares `**Flow Class**` "
+            "must state at least one non-empty assumption item or an explicit `None` (owner: "
+            "shared/guidelines/requirements-guidelines.md § Section Contract)" % name))
+    return findings
+
+
 def _skeleton(raw_lines, lines, defs):
     """Skeleton = the template was never filled in. Two shapes, both narrow on purpose so a real
     spec is never mistaken for one: a placeholder inside the first few lines (the title/header
@@ -470,6 +531,7 @@ def validate(path):
         "ref-resolvable": check_ref_resolvable(raw_lines, lines, defs, str_rows),
         "marker-count": check_marker_count(raw_lines),
         "path-marker": check_path_marker(lines, defs, p.name),
+        "assumptions-required": check_assumptions_required(raw_lines, lines, p.name),
     }
     findings = [f for label in LABELS for f in buckets[label]]
     checks = [{"label": label, "status": "fail" if buckets[label] else "pass",

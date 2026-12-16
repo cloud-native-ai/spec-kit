@@ -1357,6 +1357,137 @@ def check_ownership(spec_dir, stage, requirements_text, fr, findings,
             plan_text, requirements_text, carrier_tasks_text, spec_dir, repo, findings)
 
 
+# --- SC→acceptance scenario coverage (Feature 128) -------------------------------------------
+# Semantics owner: `shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance
+# Coverage. The call site's key is the roster name; declared_check() renders it from the
+# declaration and the findings name the judged SC id.
+
+CHECK_SC_ACCEPTANCE_COVERAGE = "sc-acceptance-coverage"
+COVERAGE_SECTION = re.compile(r"^#{2,4}\s+Success Criteria Acceptance Coverage\s*$")
+ACCEPTANCE_SCENARIOS_LABEL = re.compile(r"^\s*\*\*Acceptance Scenarios\*\*\s*:?\s*$")
+SCENARIO_ITEM = re.compile(r"^\s*(?:\d+[.)]|[-*+])\s+")
+BOLD_LABEL = re.compile(r"^\s*\*\*[^*]+\*\*\s*:?\s*$")
+HORIZONTAL_RULE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
+USER_STORY_HEADING = re.compile(r"^\s*###\s+User Story\s+(\d+)\b", re.M)
+SCENARIO_LOCATOR = re.compile(r"US(\d+)\s*场景\s*\d+")
+GIVEN_WHEN_THEN = (
+    re.compile(r"\bGiven\b", re.IGNORECASE),
+    re.compile(r"\bWhen\b", re.IGNORECASE),
+    re.compile(r"\bThen\b", re.IGNORECASE),
+)
+
+
+def acceptance_scenario_references(requirements_text):
+    """`[(line_no, SC-id)]` for item lines inside requirements `**Acceptance Scenarios**` blocks."""
+    references = []
+    in_block = False
+    for number, line in enumerate(requirements_text.splitlines(), 1):
+        if HEADING.match(line) or HORIZONTAL_RULE.match(line):
+            in_block = False
+            continue
+        if ACCEPTANCE_SCENARIOS_LABEL.match(line):
+            in_block = True
+            continue
+        if not in_block:
+            continue
+        if not SCENARIO_ITEM.match(line):
+            if BOLD_LABEL.match(line):
+                in_block = False
+            continue
+        for match in SC_REF.finditer(line):
+            references.append((number, "SC-" + match.group(1)))
+    return references
+
+
+def coverage_section_body(text):
+    """`(heading_line, [(line_no, line)])` for the plan coverage section; absent -> `(None, [])`."""
+    lines = text.splitlines()
+    start = None
+    for index, line in enumerate(lines):
+        if COVERAGE_SECTION.match(line):
+            start = index
+            break
+    if start is None:
+        return None, []
+    body = []
+    for offset in range(start + 1, len(lines)):
+        if HEADING.match(lines[offset]):
+            break
+        body.append((offset + 1, lines[offset]))
+    return start + 1, body
+
+
+def valid_scenario_cell(cell, stories):
+    """The decidable valid-scenario predicate of C-301 (locator, else ordered Given/When/Then)."""
+    if blank_cell(cell):
+        return False
+    locators = list(SCENARIO_LOCATOR.finditer(cell))
+    if locators and all(int(match.group(1)) in stories for match in locators):
+        return True
+    positions = []
+    for pattern in GIVEN_WHEN_THEN:
+        match = pattern.search(cell)
+        if match is None:
+            return False
+        positions.append(match.start())
+    return positions == sorted(positions)
+
+
+def check_sc_acceptance_coverage(requirements_text, plan_text, defined_sc, findings):
+    """Emit blocking `sc-acceptance-coverage` findings naming the judged SC id (C-301/C-302)."""
+    stories = {int(number) for number in USER_STORY_HEADING.findall(requirements_text)}
+    covered = set()
+    unknown_reported = set()
+    for number, sc_id in acceptance_scenario_references(requirements_text):
+        if sc_id in defined_sc:
+            covered.add(sc_id)
+        elif sc_id not in unknown_reported:
+            unknown_reported.add(sc_id)
+            add(findings, declared_check(CHECK_SC_ACCEPTANCE_COVERAGE), "error",
+                "requirements.md", number,
+                "acceptance scenario references %s which is not defined in requirements.md" % sc_id)
+
+    section_line, body = coverage_section_body(plan_text)
+    anchor = section_line or 1
+    for number, row in section_rows(body):
+        normalized = {re.sub(r"\s+", " ", key.strip().lower()): value
+                      for key, value in row.items()}
+        sc_cell = clean_cell(normalized.get("sc", ""))
+        sc_ids = ["SC-" + digits for digits in SC_REF.findall(sc_cell)]
+        if not sc_ids:
+            continue
+        scenario = normalized.get("acceptance scenario", "")
+        evidence = normalized.get("verification path / evidence", "")
+        for sc_id in sc_ids:
+            if sc_id not in defined_sc:
+                add(findings, declared_check(CHECK_SC_ACCEPTANCE_COVERAGE), "error",
+                    "plan.md", number,
+                    "coverage table row references %s which is not defined in requirements.md"
+                    % sc_id)
+                continue
+            problems = []
+            if blank_cell(scenario):
+                problems.append("%s coverage row has an empty `Acceptance scenario` cell" % sc_id)
+            elif not valid_scenario_cell(scenario, stories):
+                problems.append(
+                    "%s coverage row's `Acceptance scenario` cell points to no valid "
+                    "acceptance scenario" % sc_id)
+            if blank_cell(evidence):
+                problems.append(
+                    "%s coverage row has an empty `Verification path / evidence` cell" % sc_id)
+            if problems:
+                add(findings, declared_check(CHECK_SC_ACCEPTANCE_COVERAGE), "error",
+                    "plan.md", number, "; ".join(problems))
+            else:
+                covered.add(sc_id)
+
+    for sc_id in sorted(defined_sc):
+        if sc_id in covered:
+            continue
+        add(findings, declared_check(CHECK_SC_ACCEPTANCE_COVERAGE), "error",
+            "plan.md", anchor, "%s has no acceptance-scenario coverage link" % sc_id)
+
+
 def apply_waivers(findings, waivers):
     waived = 0
     for finding in findings:
@@ -1437,6 +1568,8 @@ def run(args):
         repo=repo,
         carrier_tasks_text=carrier_tasks,
     )
+    if args.stage == "plan":
+        check_sc_acceptance_coverage(requirements_text, plan_text, set(sc), findings)
 
     # Opt-in, default off (D8): one delegation, then the verdict above is unchanged.
     if args.triple_structure:

@@ -1,0 +1,54 @@
+# P0 finding validation — 128-requirements-sc-acceptance review (2026-12-16)
+
+Two P0 findings were raised by the review session (detection pass). Each was handed, alone
+(id, claim, severity, locations, quoted evidence — no sibling findings, no diagnostic
+reasoning), to a fresh-context read-only validation subagent (disjoint from the detecting
+session). Both validators were instructed not to modify files and returned a verdict over the
+independent re-measurement.
+
+## F1 — plan-stage `sc-acceptance-coverage` breaks 4 existing clause-form unit tests (P0)
+
+- Validator verdict: **confirm** — severity P0 stands.
+- Validator confirmation points:
+  - `pre-analyze-check.py` at base `fe42d3166` has 0 occurrences of `sc-acceptance-coverage`;
+    the delta adds the check and the call at `if args.stage == "plan":` (current lines 1571-1572).
+  - `tests/unit/test_pre_analyze_clause_form.py` is unchanged in the delta; `_spec()` defines
+    `- **SC-001**: criterion` and a plan without any coverage link; the four tests assert
+    `returncode == 0` at lines 98, 197, 211, 228.
+  - Re-run: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_pre_analyze_clause_form.py -q`
+    → `4 failed, 9 passed`; each failure carries `{"check": "sc-acceptance-coverage",
+    "severity": "error", "path": "plan.md", "line": 1, "message": "SC-001 has no
+    acceptance-scenario coverage link"}` and `returncode == 1`.
+  - Roster: `sc-acceptance-coverage` is in `checks`, not in `strict_exempt`/`severities`, so
+    the finding stays error/blocking on every `--stage plan` run.
+  - Baseline: none of the four names is in the 285-name `baseline-failed.txt`
+    (`grep -c test_pre_analyze_clause_form` → 0); the four names appear at lines 170-173 of
+    `test-evidence/review-targeted.names.txt`.
+  - `plan.md:401` (F10) classified the module as `coincidental ... no assertion changes`;
+    this is an unacknowledged regression, not a named deviation.
+
+## F2 — `G-plan-fact` operator cell's `coverage` token breaks 2 isomorphism-map guards (P0)
+
+- Validator verdict: **confirm** — severity P0 stands.
+- Validator confirmation points:
+  - Base `fe42d3166` `shared/workflow/expression-gates.md` contains no code-operator token;
+    the delta (commit `03ac4b969`) line 48 gains the pointer sentence containing
+    `Success Criteria Acceptance Coverage`.
+  - `tests/contract/test_isomorphism_map.py:84` (`CODE_OPERATORS` includes `"coverage"`) and
+    the engine check (`scripts/python/flow-class-check.py:2007-2022`, lowercase substring
+    match) are unchanged in the delta.
+  - Re-run (read-only): `bash scripts/bash/run-tests.sh tests/contract/test_isomorphism_map.py -q`
+    → `2 failed, 25 passed`; failures: `test_gate_operator_column_carries_no_code_type_operator`
+    (`code-type operators transplanted into the gate owner (C-11): [('plan', 'coverage', ...)]`)
+    and `test_engine_reports_eight_stages_six_gates_and_zero_findings`
+    (`code-operator-in-expression-gates`).
+  - Baseline: no test in that file appears in the 285-name baseline; both names are at lines
+    82-83 of `test-evidence/review-targeted.names.txt`.
+
+## Validation audit trail
+
+- Validator dispatch: two parallel fresh-context read-only subagents (`general-purpose`,
+  read-only instruction; the brief carried only the finding's id, claim, severity, locations and
+  quoted evidence).
+- Validator-observed `git status --porcelain` before/after its run: identical (read-only).
+- Result: 2 sent → confirm 2 / downgrade 0 / reject 0.

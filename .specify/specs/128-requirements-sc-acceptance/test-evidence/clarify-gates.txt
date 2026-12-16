@@ -1,0 +1,60 @@
+# Clarify gates — 2026-12-16 (line 128-requirements-sc-acceptance, stage clarify)
+# stage_base = d1b683299 (requirements close-out). Readings taken in worktree 128-requirements-sc-acceptance.
+
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/128-requirements-sc-acceptance/requirements.md
+file: .specify/specs/128-requirements-sc-acceptance/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 366 lines, 32 definition rows, 3 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-16T08:13:36Z"}
+exit=0
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --repo .
+overlap-check: current=128-requirements-sc-acceptance checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "128-requirements-sc-acceptance", "checked_specs": ["128-requirements-sc-acceptance"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-16T08:13:36Z"}
+exit=0
+
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:128-requirements-sc-acceptance"
+unit_id: spec:128-requirements-sc-acceptance
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+$ python3 .specify/scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+exit=0
+
+# Append-only invariant: Clarifications Q rows strictly increased
+$ grep -c '^- Q:' .specify/specs/128-requirements-sc-acceptance/requirements.md -> 11 (6 prior + 5 new)
+
+# Counts unchanged by clarify integration: 22 FR / 10 SC (32 definition rows), 3 shared strings (STR-001..STR-003),
+# 14 assumptions, 6 user stories / 20 acceptance scenarios; checklist derived counts still accurate (no renumbering).
+
+# Verbatim inputs re-check: **Input** user authorization (60 chars), backlog 390 (211 chars),
+# backlog 385 (306 chars) all present verbatim (same inputs as test-evidence/verbatim-check.txt).
+
+# Write-back targets (Mode A integration):
+#   Related Feature (clarify re-scan note keeping 128), FR-003 (assumptions-required label; G-req-clarity row re-pin),
+#   FR-004 (Open Questions: no new deterministic label; shape by checklist/review), FR-005 (Architecture: no deterministic label),
+#   FR-011 (coverage link source precision), FR-012 (section name pinned), FR-014 (check name sc-acceptance-coverage pinned),
+#   Assumptions A-02/A-03/A-04/A-07/A-10, Clarifications session appended (Session 2026-12-16 无人值守 clarify 阶段, 5 rows).
+
+# TEST BUDGET: targeted-set-v1, stage_base=d1b683299; docs-only -> not-run-docs-only (E3 row in clarify.jsonl)

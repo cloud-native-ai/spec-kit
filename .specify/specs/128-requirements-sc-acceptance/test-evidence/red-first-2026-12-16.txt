@@ -1,0 +1,798 @@
+# Red-first run capture — 2026-12-16 (implement pkg1 / T007, line 128-requirements-sc-acceptance)
+# captured_at: start 2026-12-16T09:51:07Z; end 2026-12-16T09:51:16Z; duration 9s
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_requirements_sections_contract.py tests/contract/test_tech_agnostic_exception_contract.py tests/contract/test_sc_acceptance_gate_contract.py tests/contract/test_requirements_sc_scope_contract.py
+# exit_code: 1
+# runner_summary: 42 failed, 17 passed, 384 warnings in 6.85s
+# failing_count: 42
+# tree_state: pre-implementation tree — template sections, owner sections, validator assumptions-required label and plan gate check still absent; only the 4 contract modules and 26 fixtures were added
+# failure_audit: all 42 failures are missing-subject assertion failures (missing template/owner sections, missing validator label/pins, missing gate coverage findings, missing wiring/pointers, missing fixture compatibility); no import, regex, or fixture errors
+# ---- complete raw stdout+stderr follow ----
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_requirements_sections_contract.py tests/contract/test_tech_agnostic_exception_contract.py tests/contract/test_sc_acceptance_gate_contract.py tests/contract/test_requirements_sc_scope_contract.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [59 items]
+
+.......FFFFFFFF.FFFFFFF.FFFFFF..FF.FF.FFFFFFFFFFFFFFFFF....              [100%]
+=================================== FAILURES ===================================
+_ test_c107_create_requirements_skill_wires_three_sections_and_preserves_pinned_step _
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c107_create_requirements_skill_wires_three_sections_and_preserves_pinned_step():
+        text = _read(SKILL)
+        for section in ("Assumptions", "Open Questions", "Architecture"):
+>           assert section in text, "C-107: create-requirements SKILL must reflect %s" % section
+E           AssertionError: C-107: create-requirements SKILL must reflect Open Questions
+E           assert 'Open Questions' in '---\nname: create-requirements\ndescription: Create or update the feature\'s requirements specification (requirements...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/contract/test_requirements_sections_contract.py:373: AssertionError
+________ test_c104_expression_gates_req_clarity_row_names_seven_labels _________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c104_expression_gates_req_clarity_row_names_seven_labels():
+        line = next((l for l in EXPRESSION_GATES.read_text(encoding="utf-8").splitlines()
+                     if "G-req-clarity" in l), "")
+        assert line, "C-104: expression-gates.md carries no G-req-clarity row"
+        for label in ("id-contiguous", "doc-order", "ref-resolvable", "marker-count",
+                      "dup-id", "path-marker", "assumptions-required"):
+>           assert label in line, "C-104: G-req-clarity row must name %s: %s" % (label, line)
+E           AssertionError: C-104: G-req-clarity row must name assumptions-required: | requirements | `G-req-clarity` | `python3 scripts/python/validate-requirements.py <spec dir>/requirements.md`（六项结构检查：`id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` / `path-marker`；位置参数是 `requirements.md` 路径，该脚本**不**接受 `--spec-dir`）+ `pre-analyze-check.py --stage requirements`（运行时行类第 1、2 条发现、`in-scope` 义务 ① 的输入错误判决、散文声明规则） | requirements-clarity | blocking |
+E           assert 'assumptions-required' in '| requirements | `G-req-clarity` | `python3 scripts/python/validate-requirements.py <spec dir>/requirements.md`（六项结构检...lyze-check.py --stage requirements`（运行时行类第 1、2 条发现、`in-scope` 义务 ① 的输入错误判决、散文声明规则） | requirements-clarity | blocking |'
+
+tests/contract/test_requirements_sections_contract.py:315: AssertionError
+___ test_c202_owner_section_states_class_scope_for_expression_and_execution ____
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c202_owner_section_states_class_scope_for_expression_and_execution():
+>       body = _section_body(_read(OWNER), EXCEPTION_HEADING)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_tech_agnostic_exception_contract.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Requirements Guidelines\n\nThis document contains the detailed specification quality validation logic and guideline...Database can handle 1000 TPS" → use user-facing metric\n- "React components render efficiently" → framework-specific\n'
+heading = '## Technology-Agnostic Exception (类作用域例外)'
+
+    def _section_body(text: str, heading: str) -> str:
+        lines = text.splitlines()
+        idx = next((i for i, line in enumerate(lines) if line.strip() == heading), None)
+>       assert idx is not None, "missing owner section %r" % heading
+E       AssertionError: missing owner section '## Technology-Agnostic Exception (类作用域例外)'
+E       assert None is not None
+
+tests/contract/test_tech_agnostic_exception_contract.py:42: AssertionError
+_______________ test_c104_053_exemption_pins_name_the_new_label ________________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c104_053_exemption_pins_name_the_new_label():
+        pin_lines = PIN_TEST.read_text(encoding="utf-8").splitlines()
+        line = next((l for l in pin_lines if "REQUIREMENTS_CHECKS_053 =" in l), "")
+>       assert '"assumptions-required"' in line, (
+            "C-104: REQUIREMENTS_CHECKS_053 must exempt assumptions-required too; got %r" % line
+        )
+E       AssertionError: C-104: REQUIREMENTS_CHECKS_053 must exempt assumptions-required too; got 'REQUIREMENTS_CHECKS_053 = REQUIREMENTS_CHECKS - {"path-marker"}'
+E       assert '"assumptions-required"' in 'REQUIREMENTS_CHECKS_053 = REQUIREMENTS_CHECKS - {"path-marker"}'
+
+tests/contract/test_requirements_sections_contract.py:299: AssertionError
+___________ test_c203_owner_section_states_three_boundary_conditions ___________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c203_owner_section_states_three_boundary_conditions():
+>       body = _section_body(_read(OWNER), EXCEPTION_HEADING)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_tech_agnostic_exception_contract.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Requirements Guidelines\n\nThis document contains the detailed specification quality validation logic and guideline...Database can handle 1000 TPS" → use user-facing metric\n- "React components render efficiently" → framework-specific\n'
+heading = '## Technology-Agnostic Exception (类作用域例外)'
+
+    def _section_body(text: str, heading: str) -> str:
+        lines = text.splitlines()
+        idx = next((i for i, line in enumerate(lines) if line.strip() == heading), None)
+>       assert idx is not None, "missing owner section %r" % heading
+E       AssertionError: missing owner section '## Technology-Agnostic Exception (类作用域例外)'
+E       assert None is not None
+
+tests/contract/test_tech_agnostic_exception_contract.py:42: AssertionError
+_ test_c205_consumer_surfaces_remove_unconditional_contradictions_and_point_at_owner _
+[gw25] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c205_consumer_surfaces_remove_unconditional_contradictions_and_point_at_owner():
+        for path in (TEMPLATE, SKILL, DOCS, OWNER):
+            text = _read(path)
+            for line in text.splitlines():
+                lower = line.lower()
+                if "technology-agnostic" in lower or "no implementation details" in lower:
+>                   assert _class_scoped(line), (
+                        "C-205: %s carries an unconditional statement without class scope: %r"
+                        % (path.relative_to(ROOT), line)
+                    )
+E                   AssertionError: C-205: templates/requirements-template.md carries an unconditional statement without class scope: '  These must be technology-agnostic and measurable.'
+E                   assert False
+E                    +  where False = _class_scoped('  These must be technology-agnostic and measurable.')
+
+tests/contract/test_tech_agnostic_exception_contract.py:258: AssertionError
+_ test_c101_three_sections_sit_between_success_criteria_and_shared_strings_in_order _
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c101_three_sections_sit_between_success_criteria_and_shared_strings_in_order():
+        text = _read(TEMPLATE)
+        headings = _h2(text)
+        for heading in THREE_SECTIONS:
+>           assert headings.count(heading) == 1, (
+                "C-101: the template must carry exactly one %r heading; found %r" % (heading, headings)
+            )
+E           AssertionError: C-101: the template must carry exactly one '## Assumptions' heading; found ['## Related Feature *(mandatory)*', '## User Scenarios & Testing *(mandatory)*', '## Requirements *(mandatory)*', '## Success Criteria *(mandatory)*', '## Shared Strings *(optional, recommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*', '## Clarifications']
+E           assert 0 == 1
+E            +  where 0 = <built-in method count of list object at 0x7fb3dde58c80>('## Assumptions')
+E            +    where <built-in method count of list object at 0x7fb3dde58c80> = ['## Related Feature *(mandatory)*', '## User Scenarios & Testing *(mandatory)*', '## Requirements *(mandatory)*', '##...ommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*', '## Clarifications'].count
+
+tests/contract/test_requirements_sections_contract.py:134: AssertionError
+___ test_c107_command_docs_list_three_sections_with_status_and_owner_pointer ___
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c107_command_docs_list_three_sections_with_status_and_owner_pointer():
+        text = _read(DOCS_CMD)
+        for section in ("Assumptions", "Open Questions", "Architecture"):
+>           assert section in text, "C-107: docs command page section list must add %s" % section
+E           AssertionError: C-107: docs command page section list must add Open Questions
+E           assert 'Open Questions' in '# /speckit.requirements\n\n**Readers**: developers and agents invoking `/speckit.requirements` — 从自然语言特性描述创建或更新 requi...al requirements, success criteria, and key entities — all focused on what the feature does, not how to implement it.\n'
+
+tests/contract/test_requirements_sections_contract.py:390: AssertionError
+______ test_c205_consumer_pointers_resolve_to_the_owner_exception_section ______
+[gw26] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c205_consumer_pointers_resolve_to_the_owner_exception_section():
+        section_tokens = ("Technology-Agnostic Exception", "类作用域例外", "technology-agnostic-exception")
+        for path in (TEMPLATE, SKILL, DOCS):
+            lines = _read(path).splitlines()
+            resolved = False
+            for i, line in enumerate(lines):
+                if "requirements-guidelines.md" not in line:
+                    continue
+                window = "\n".join(lines[max(0, i - 3): i + 4])
+                if any(token in window for token in section_tokens):
+                    resolved = True
+                    break
+>           assert resolved, (
+                "C-205: %s must carry a resolvable pointer to the owner exception section"
+                % path.relative_to(ROOT)
+            )
+E           AssertionError: C-205: templates/requirements-template.md must carry a resolvable pointer to the owner exception section
+E           assert False
+
+tests/contract/test_tech_agnostic_exception_contract.py:303: AssertionError
+_______________ test_c102_existing_sections_and_order_preserved ________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c102_existing_sections_and_order_preserved():
+        text = _read(TEMPLATE)
+        headings = _h2(text)
+>       assert len(headings) == len(EXPECTED_H2), (
+            "C-102: template H2 set changed beyond the three added sections: %r" % headings
+        )
+E       AssertionError: C-102: template H2 set changed beyond the three added sections: ['## Related Feature *(mandatory)*', '## User Scenarios & Testing *(mandatory)*', '## Requirements *(mandatory)*', '## Success Criteria *(mandatory)*', '## Shared Strings *(optional, recommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*', '## Clarifications']
+E       assert 6 == 9
+E        +  where 6 = len(['## Related Feature *(mandatory)*', '## User Scenarios & Testing *(mandatory)*', '## Requirements *(mandatory)*', '##...ommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*', '## Clarifications'])
+E        +  and   9 = len(('## Related Feature', '## User Scenarios & Testing', '## Requirements', '## Success Criteria', '## Assumptions', '## Open Questions', ...))
+
+tests/contract/test_requirements_sections_contract.py:197: AssertionError
+_ test_c101_each_section_carries_author_guidance_comment_with_its_status_and_form _
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c101_each_section_carries_author_guidance_comment_with_its_status_and_form():
+        text = _read(TEMPLATE)
+>       bodies = {heading: _section_body(text, heading) for heading in THREE_SECTIONS}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_requirements_sections_contract.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_requirements_sections_contract.py:148: in <dictcomp>
+    bodies = {heading: _section_body(text, heading) for heading in THREE_SECTIONS}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Requirements Specification: [REQUIREMENT NAME]\n\n**Requirement Branch**: `[###-requirement-name]`  \n**Created**: ...ill be populated by /speckit.clarify command with questions and answers.\nFormat: - Q: <question> → A: <answer>\n-->\n'
+heading = '## Assumptions'
+
+    def _section_body(text: str, heading: str) -> str:
+        lines = text.splitlines()
+        idx = next((i for i, line in enumerate(lines) if line.strip() == heading), None)
+>       assert idx is not None, "missing section %r" % heading
+E       AssertionError: missing section '## Assumptions'
+E       assert None is not None
+
+tests/contract/test_requirements_sections_contract.py:72: AssertionError
+_ test_c201_owner_section_exists_as_single_definition_point_and_mirror_matches _
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c201_owner_section_exists_as_single_definition_point_and_mirror_matches():
+        text = _read(OWNER)
+>       assert text.splitlines().count(EXCEPTION_HEADING) == 1, (
+            "C-201: %s must exist exactly once in the owner page" % EXCEPTION_HEADING
+        )
+E       AssertionError: C-201: ## Technology-Agnostic Exception (类作用域例外) must exist exactly once in the owner page
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7f155df43140>('## Technology-Agnostic Exception (类作用域例外)')
+E        +    where <built-in method count of list object at 0x7f155df43140> = ['# Requirements Guidelines', '', 'This document contains the detailed specification quality validation logic and guidelines for `/speckit.requirements`.', '', '## Specification Quality Validation', '', ...].count
+E        +      where ['# Requirements Guidelines', '', 'This document contains the detailed specification quality validation logic and guidelines for `/speckit.requirements`.', '', '## Specification Quality Validation', '', ...] = <built-in method splitlines of str object at 0x558180148bf0>()
+E        +        where <built-in method splitlines of str object at 0x558180148bf0> = '# Requirements Guidelines\n\nThis document contains the detailed specification quality validation logic and guideline...Database can handle 1000 TPS" → use user-facing metric\n- "React components render efficiently" → framework-specific\n'.splitlines
+
+tests/contract/test_tech_agnostic_exception_contract.py:116: AssertionError
+_______ test_c105_c106_guidelines_carries_section_contract_owner_section _______
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c105_c106_guidelines_carries_section_contract_owner_section():
+        text = _read(GUIDELINES)
+        heading = "## Section Contract (三节契约)"
+>       assert text.splitlines().count(heading) == 1, (
+            "C-105/C-106: %s must exist exactly once" % heading
+        )
+E       AssertionError: C-105/C-106: ## Section Contract (三节契约) must exist exactly once
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7f2dfdfaf340>('## Section Contract (三节契约)')
+E        +    where <built-in method count of list object at 0x7f2dfdfaf340> = ['# Requirements Guidelines', '', 'This document contains the detailed specification quality validation logic and guidelines for `/speckit.requirements`.', '', '## Specification Quality Validation', '', ...].count
+E        +      where ['# Requirements Guidelines', '', 'This document contains the detailed specification quality validation logic and guidelines for `/speckit.requirements`.', '', '## Specification Quality Validation', '', ...] = <built-in method splitlines of str object at 0x55c5bce28f40>()
+E        +        where <built-in method splitlines of str object at 0x55c5bce28f40> = '# Requirements Guidelines\n\nThis document contains the detailed specification quality validation logic and guideline...Database can handle 1000 TPS" → use user-facing metric\n- "React components render efficiently" → framework-specific\n'.splitlines
+
+tests/contract/test_requirements_sections_contract.py:328: AssertionError
+__________ test_c304_roster_declares_check_blocking_not_strict_exempt __________
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c304_roster_declares_check_blocking_not_strict_exempt():
+        text = _read(ROSTER)
+        checks = _yaml_list(text, "checks")
+>       assert "sc-acceptance-coverage" in checks, (
+            "C-304: roster statement.checks must declare sc-acceptance-coverage: %r" % checks
+        )
+E       AssertionError: C-304: roster statement.checks must declare sc-acceptance-coverage: ['dangling-id', 'external-clause', 'blocked-by', 'count-claim', 'missing-path', 'duplicate-id', 'clause-form']
+E       assert 'sc-acceptance-coverage' in ['dangling-id', 'external-clause', 'blocked-by', 'count-claim', 'missing-path', 'duplicate-id', ...]
+
+tests/contract/test_sc_acceptance_gate_contract.py:427: AssertionError
+________ test_c303_plan_template_section_columns_position_and_guidance _________
+[gw40] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c303_plan_template_section_columns_position_and_guidance():
+        text = _read(PLAN_TEMPLATE)
+        headings = [l.strip() for l in text.splitlines() if l.startswith("## ")]
+        new_heading = "## Success Criteria Acceptance Coverage"
+>       assert headings.count(new_heading) == 1, (
+            "C-303: template must carry exactly one %s H2: %r" % (new_heading, headings)
+        )
+E       AssertionError: C-303: template must carry exactly one ## Success Criteria Acceptance Coverage H2: ['## Summary', '## Technical Context', '## Constitution Check', '## Decision Tensions', '## Project Structure', '## Fact Impact Sweep', '## Execution Premises', '## Inherited Blockers', '## Document Structure', '## Complexity Tracking', '## Phase 1: Design Artifacts Summary']
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of list object at 0x7f717fabcec0>('## Success Criteria Acceptance Coverage')
+E        +    where <built-in method count of list object at 0x7f717fabcec0> = ['## Summary', '## Technical Context', '## Constitution Check', '## Decision Tensions', '## Project Structure', '## Fact Impact Sweep', ...].count
+
+tests/contract/test_sc_acceptance_gate_contract.py:356: AssertionError
+_____ test_c105_c106_checklist_adds_open_questions_and_architecture_items ______
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c105_c106_checklist_adds_open_questions_and_architecture_items():
+        text = _read(GUIDELINES)
+        checklist = _sub_body(text, "### Create Spec Quality Checklist")
+        lower = checklist.lower()
+        oq_lines = [l for l in checklist.splitlines() if "Open Questions" in l]
+>       assert oq_lines, "C-105: checklist must add an Open Questions item"
+E       AssertionError: C-105: checklist must add an Open Questions item
+E       assert []
+
+tests/contract/test_requirements_sections_contract.py:349: AssertionError
+______________ test_c303_plan_h2_sequence_pin_re_pinned_to_twelve ______________
+[gw41] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c303_plan_h2_sequence_pin_re_pinned_to_twelve():
+        source = _read(PLAN_H2_PIN_TEST)
+        tree = ast.parse(source)
+        value = None
+        for node in tree.body:
+            if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name)
+                    and node.targets[0].id == "PLAN_H2_SEQUENCE"):
+                value = [elt.value for elt in node.value.elts if isinstance(elt, ast.Constant)]
+        assert value is not None, "PLAN_H2_SEQUENCE pin is missing"
+>       assert value == PLAN_H2_EXPECTED, (
+            "C-303: PLAN_H2_SEQUENCE pin must be re-pinned to the 12-entry sequence: %r" % value
+        )
+E       AssertionError: C-303: PLAN_H2_SEQUENCE pin must be re-pinned to the 12-entry sequence: ['## Summary', '## Technical Context', '## Constitution Check', '## Decision Tensions', '## Project Structure', '## Fact Impact Sweep', '## Execution Premises', '## Inherited Blockers', '## Document Structure', '## Complexity Tracking', '## Phase 1: Design Artifacts Summary']
+E       assert ['## Summary'...t Sweep', ...] == ['## Summary'...t Sweep', ...]
+E         
+E         Right contains one more item: '## Success Criteria Acceptance Coverage'
+E         Use -v to get more diff
+
+tests/contract/test_sc_acceptance_gate_contract.py:415: AssertionError
+_ test_c305_create_plan_step5_requires_coverage_and_gate_run_with_phase1_unchanged _
+[gw44] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c305_create_plan_step5_requires_coverage_and_gate_run_with_phase1_unchanged():
+        text = _read(CREATE_PLAN_SKILL)
+        lines = text.splitlines()
+        idx = next((i for i, l in enumerate(lines) if l.startswith("### Step 5")), None)
+        assert idx is not None, "C-305: create-plan SKILL carries no Step 5 section"
+        step5 = []
+        for line in lines[idx + 1:]:
+            if line.startswith("## ") or line.startswith("### "):
+                break
+            step5.append(line)
+        step5_text = "\n".join(step5)
+>       assert "Success Criteria Acceptance Coverage" in step5_text, (
+            "C-305: Step 5 finalization must require filling the coverage section"
+        )
+E       AssertionError: C-305: Step 5 finalization must require filling the coverage section
+E       assert 'Success Criteria Acceptance Coverage' in '\nBefore finishing, verify the filled IMPL_PLAN contains (a) **no** residual\n`[UPPER_SNAKE_CASE]` placeholder tokens...-positives check (a). Fix the file if any check fails. Then report branch, IMPL_PLAN\npath, and generated artifacts.\n'
+
+tests/contract/test_sc_acceptance_gate_contract.py:482: AssertionError
+_____ test_c102_guidance_comments_carry_no_criteria_or_how_to_decide_text ______
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c102_guidance_comments_carry_no_criteria_or_how_to_decide_text():
+        text = _read(TEMPLATE)
+        for token in ("behavior-oracle", "reader-oracle", "mixed-oracle"):
+            assert token not in text, "C-102: template must not restate classification criteria (%r)" % token
+        assert not re.search(r"^[^\n]*(判据|如何判定)", text, re.MULTILINE), (
+            "C-102: template must not carry a how-to-decide sentence"
+        )
+        for heading in THREE_SECTIONS:
+>           comments = "\n".join(_comments(_section_body(text, heading)))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_requirements_sections_contract.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Requirements Specification: [REQUIREMENT NAME]\n\n**Requirement Branch**: `[###-requirement-name]`  \n**Created**: ...ill be populated by /speckit.clarify command with questions and answers.\nFormat: - Q: <question> → A: <answer>\n-->\n'
+heading = '## Assumptions'
+
+    def _section_body(text: str, heading: str) -> str:
+        lines = text.splitlines()
+        idx = next((i for i, line in enumerate(lines) if line.strip() == heading), None)
+>       assert idx is not None, "missing section %r" % heading
+E       AssertionError: missing section '## Assumptions'
+E       assert None is not None
+
+tests/contract/test_requirements_sections_contract.py:72: AssertionError
+_________ test_c403_consumer_pointers_resolve_to_existing_owner_files __________
+[gw51] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c403_consumer_pointers_resolve_to_existing_owner_files():
+        owners = (GUIDELINES, ACCEPTANCE_HARDENING, EXPRESSION_GATES, ROSTER)
+        for owner in owners:
+            assert owner.is_file(), "C-403: owner file missing: %s" % owner
+        template_text = _read(TEMPLATE_REQ)
+>       assert "requirements-guidelines.md" in template_text, (
+            "C-403: requirements template must point at the rules owner"
+        )
+E       AssertionError: C-403: requirements template must point at the rules owner
+E       assert 'requirements-guidelines.md' in '# Requirements Specification: [REQUIREMENT NAME]\n\n**Requirement Branch**: `[###-requirement-name]`  \n**Created**: ...ill be populated by /speckit.clarify command with questions and answers.\nFormat: - Q: <question> → A: <answer>\n-->\n'
+
+tests/contract/test_requirements_sc_scope_contract.py:207: AssertionError
+_______________ test_c405_pins_are_maintained_without_weakening ________________
+[gw54] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c405_pins_are_maintained_without_weakening():
+        checker_src = _read(PIN_CHECKER_TEST)
+        checks_pin = _findings_with_checks(checker_src, "REQUIREMENTS_CHECKS")
+>       assert "assumptions-required" in checks_pin, "C-405: REQUIREMENTS_CHECKS pin must include the new label"
+E       AssertionError: C-405: REQUIREMENTS_CHECKS pin must include the new label
+E       assert 'assumptions-required' in {'doc-order', 'dup-id', 'id-contiguous', 'marker-count', 'path-marker', 'ref-resolvable'}
+
+tests/contract/test_requirements_sc_scope_contract.py:266: AssertionError
+_______ test_c204_class_switch_reads_declaration_only_via_lookup_engine ________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c204_class_switch_reads_declaration_only_via_lookup_engine():
+>       body = _section_body(_read(OWNER), EXCEPTION_HEADING)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_tech_agnostic_exception_contract.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Requirements Guidelines\n\nThis document contains the detailed specification quality validation logic and guideline...Database can handle 1000 TPS" → use user-facing metric\n- "React components render efficiently" → framework-specific\n'
+heading = '## Technology-Agnostic Exception (类作用域例外)'
+
+    def _section_body(text: str, heading: str) -> str:
+        lines = text.splitlines()
+        idx = next((i for i, line in enumerate(lines) if line.strip() == heading), None)
+>       assert idx is not None, "missing owner section %r" % heading
+E       AssertionError: missing owner section '## Technology-Agnostic Exception (类作用域例外)'
+E       assert None is not None
+
+tests/contract/test_tech_agnostic_exception_contract.py:42: AssertionError
+_______________ test_c101_three_sections_prefill_no_real_content _______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c101_three_sections_prefill_no_real_content():
+        text = _read(TEMPLATE)
+        for heading in THREE_SECTIONS:
+>           body = _section_body(text, heading)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_requirements_sections_contract.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Requirements Specification: [REQUIREMENT NAME]\n\n**Requirement Branch**: `[###-requirement-name]`  \n**Created**: ...ill be populated by /speckit.clarify command with questions and answers.\nFormat: - Q: <question> → A: <answer>\n-->\n'
+heading = '## Assumptions'
+
+    def _section_body(text: str, heading: str) -> str:
+        lines = text.splitlines()
+        idx = next((i for i, line in enumerate(lines) if line.strip() == heading), None)
+>       assert idx is not None, "missing section %r" % heading
+E       AssertionError: missing section '## Assumptions'
+E       assert None is not None
+
+tests/contract/test_requirements_sections_contract.py:72: AssertionError
+____________ test_c308_inline_wired_fixture_carries_a_coverage_link ____________
+[gw47] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c308_inline_wired_fixture_carries_a_coverage_link():
+        text = _read(WIRED_TEST)
+        start = text.find("def _wired_fixture")
+        assert start != -1, "the wired fixture helper is missing"
+        end = text.find("\ndef ", start + 1)
+        segment = text[start:] if end == -1 else text[start:end]
+        has_coverage = (
+            "Success Criteria Acceptance Coverage" in segment
+            or ("Acceptance Scenarios" in segment and "SC-001" in segment)
+        )
+>       assert has_coverage, (
+            "C-308: the inline _wired_fixture must carry a coverage link (source a or b)"
+        )
+E       AssertionError: C-308: the inline _wired_fixture must carry a coverage link (source a or b)
+E       assert False
+
+tests/contract/test_sc_acceptance_gate_contract.py:595: AssertionError
+____________ test_c308_existing_plan_fixtures_carry_valid_coverage _____________
+[gw46] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c308_existing_plan_fixtures_carry_valid_coverage():
+        for name in SIX_PLAN_FIXTURES:
+            plan = _read(ACCEPTANCE_FIXTURES / name / "plan.md")
+            body = _plan_section_body(plan, "## Success Criteria Acceptance Coverage")
+>           assert body is not None, (
+                "C-308: fixture %s/plan.md must carry ## Success Criteria Acceptance Coverage" % name
+            )
+E           AssertionError: C-308: fixture positive/plan.md must carry ## Success Criteria Acceptance Coverage
+E           assert None is not None
+
+tests/contract/test_sc_acceptance_gate_contract.py:571: AssertionError
+_ test_c304_expression_gates_plan_row_points_to_owner_and_roster_without_new_operator _
+[gw43] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c304_expression_gates_plan_row_points_to_owner_and_roster_without_new_operator():
+        text = _read(EXPRESSION_GATES)
+        assert "sc-acceptance-coverage" not in text, (
+            "C-304: expression-gates.md must not restate the check-name roster (pointer only)"
+        )
+        plan_rows = [l for l in text.splitlines() if l.strip().startswith("| plan |")]
+        assert len(plan_rows) == 2, "C-304: the stage operator table must keep exactly two plan rows: %r" % plan_rows
+        operator_ids = set()
+        for row in plan_rows:
+            operator_ids.update(re.findall(r"`(G-plan-[a-z-]+)`", row))
+        assert operator_ids == {"G-plan-fact", "G-plan-structure"}, operator_ids
+        fact_row = next((r for r in plan_rows if "G-plan-fact" in r), "")
+        assert "pre-analyze-check.py --stage plan" in fact_row, (
+            "C-304: G-plan-fact row must still name the plan-stage gate entry"
+        )
+>       assert "acceptance-hardening.md" in fact_row and "Success Criteria Acceptance Coverage" in fact_row, (
+            "C-304: G-plan-fact row must point at the coverage semantics owner section"
+        )
+E       AssertionError: C-304: G-plan-fact row must point at the coverage semantics owner section
+E       assert ('acceptance-hardening.md' in '| plan | `G-plan-fact` | `pre-analyze-check.py --stage plan`（事实唯一性与悬空引用一次比对；运行时行类第 1、2 条在本阶段以 `plan.md` 可读面复读一次，`falsified` premise 缺 `Decision` 与继承 blocker 未处置两类**只**在本阶段判） | fact-consistency | blocking |')
+
+tests/contract/test_sc_acceptance_gate_contract.py:459: AssertionError
+_ test_c306_requirements_side_requires_sc_citation_and_ref_resolvable_covers_it _
+[gw45] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30886/popen-gw45/test_c306_requirements_side_re0')
+
+    def test_c306_requirements_side_requires_sc_citation_and_ref_resolvable_covers_it(tmp_path):
+        template = _read(REQUIREMENTS_TEMPLATE)
+        lines = template.splitlines()
+        start = next((i for i, l in enumerate(lines) if l.startswith("## User Scenarios & Testing")), None)
+        assert start is not None, "requirements template lost its User Scenarios section"
+        body = []
+        for line in lines[start + 1:]:
+            if line.startswith("## "):
+                break
+            body.append(line)
+        body_text = "\n".join(body)
+        lower = body_text.lower()
+        assert "**Acceptance Scenarios**" in body_text, "C-306: template must keep Acceptance Scenarios"
+>       assert "SC-" in body_text, (
+            "C-306: Acceptance Scenarios guidance must require referencing the covered SC-NNN"
+        )
+E       AssertionError: C-306: Acceptance Scenarios guidance must require referencing the covered SC-NNN
+E       assert 'SC-' in '\n<!--\n  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.\n  Each user story/jo... the right edge cases.\n-->\n\n- What happens when [boundary condition]?\n- How does system handle [error scenario]?\n'
+
+tests/contract/test_sc_acceptance_gate_contract.py:528: AssertionError
+_____ test_c109_declared_class_corpus_has_no_assumptions_required_findings _____
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c109_declared_class_corpus_has_no_assumptions_required_findings():
+        mod = load_engine_module(VALIDATOR)
+>       assert "assumptions-required" in mod.LABELS, (
+            "C-109: validator must expose the assumptions-required label before corpus safety can pass"
+        )
+E       AssertionError: C-109: validator must expose the assumptions-required label before corpus safety can pass
+E       assert 'assumptions-required' in ('id-contiguous', 'doc-order', 'ref-resolvable', 'marker-count', 'dup-id', 'path-marker')
+E        +  where ('id-contiguous', 'doc-order', 'ref-resolvable', 'marker-count', 'dup-id', 'path-marker') = <module '_engine_validate_requirements_2f0ce60822a3' from '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/scripts/python/validate-requirements.py'>.LABELS
+
+tests/contract/test_requirements_sections_contract.py:409: AssertionError
+__________ test_c104_requirements_checks_pin_matches_validator_labels __________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c104_requirements_checks_pin_matches_validator_labels():
+        mod = load_engine_module(VALIDATOR)
+        pin_source = PIN_TEST.read_text(encoding="utf-8")
+        pinned = _pin_set(pin_source, "REQUIREMENTS_CHECKS")
+>       assert "assumptions-required" in pinned, (
+            "C-104: tests/contract/test_requirements_checker.py REQUIREMENTS_CHECKS pin must add assumptions-required"
+        )
+E       AssertionError: C-104: tests/contract/test_requirements_checker.py REQUIREMENTS_CHECKS pin must add assumptions-required
+E       assert 'assumptions-required' in {'doc-order', 'dup-id', 'id-contiguous', 'marker-count', 'path-marker', 'ref-resolvable'}
+
+tests/contract/test_requirements_sections_contract.py:288: AssertionError
+______________ test_c104_labels_tuple_has_seventh_label_appended _______________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c104_labels_tuple_has_seventh_label_appended():
+        mod = load_engine_module(VALIDATOR)
+>       assert mod.LABELS == (
+            "id-contiguous", "doc-order", "ref-resolvable", "marker-count", "dup-id",
+            "path-marker", "assumptions-required",
+        ), "C-104: LABELS must carry the six existing labels plus appended assumptions-required: %r" % (mod.LABELS,)
+E       AssertionError: C-104: LABELS must carry the six existing labels plus appended assumptions-required: ('id-contiguous', 'doc-order', 'ref-resolvable', 'marker-count', 'dup-id', 'path-marker')
+E       assert ('id-contiguo...'path-marker') == ('id-contiguo...-marker', ...)
+E         
+E         Right contains one more item: 'assumptions-required'
+E         Use -v to get more diff
+
+tests/contract/test_requirements_sections_contract.py:267: AssertionError
+________ test_c103_missing_assumptions_fixture_fails_naming_the_section ________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c103_missing_assumptions_fixture_fails_naming_the_section():
+        r = _run_validator([str(FIXTURES / "missing-assumptions.md")])
+>       assert r.returncode == 1, "C-103: missing Assumptions must exit 1: %s" % r.stdout
+E       AssertionError: C-103: missing Assumptions must exit 1: file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/tests/fixtures/requirements-sc-acceptance/sections/missing-assumptions.md
+E         status: ok
+E           [id-contiguous] pass (0)
+E           [doc-order] pass (0)
+E           [ref-resolvable] pass (0)
+E           [marker-count] pass (0)
+E           [dup-id] pass (0)
+E           [path-marker] pass (0)
+E         scanned: 25 lines, 2 definition rows, 0 shared strings
+E         0 error(s), 0 warning(s)
+E         
+E       assert 0 == 1
+E        +  where 0 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc...28-requirements-sc-acceptance/tests/fixtures/requirements-sc-acceptance/sections/missing-assumptions.md'] returncode=0>.returncode
+
+tests/contract/test_requirements_sections_contract.py:238: AssertionError
+_________ test_c103_empty_assumptions_fixture_fails_naming_the_section _________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c103_empty_assumptions_fixture_fails_naming_the_section():
+        r = _run_validator([str(FIXTURES / "empty-assumptions.md")])
+>       assert r.returncode == 1, "C-103: empty Assumptions must exit 1: %s" % r.stdout
+E       AssertionError: C-103: empty Assumptions must exit 1: file: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/tests/fixtures/requirements-sc-acceptance/sections/empty-assumptions.md
+E         status: ok
+E           [id-contiguous] pass (0)
+E           [doc-order] pass (0)
+E           [ref-resolvable] pass (0)
+E           [marker-count] pass (0)
+E           [dup-id] pass (0)
+E           [path-marker] pass (0)
+E         scanned: 29 lines, 2 definition rows, 0 shared strings
+E         0 error(s), 0 warning(s)
+E         
+E       assert 0 == 1
+E        +  where 0 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc.../128-requirements-sc-acceptance/tests/fixtures/requirements-sc-acceptance/sections/empty-assumptions.md'] returncode=0>.returncode
+
+tests/contract/test_requirements_sections_contract.py:246: AssertionError
+___________________ test_c302_missing_sc_fails_naming_sc_002 ___________________
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c302_missing_sc_fails_naming_sc_002():
+        r, record = _gate(FIXTURES / "missing-sc")
+>       assert r.returncode == 1, "missing-sc must exit 1: %s" % r.stdout
+E       AssertionError: missing-sc must exit 1: {"stage": "plan", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 1, "sc": 2, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-16T09:51:15Z"}
+E         
+E       assert 0 == 1
+E        +  where 0 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc...torage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance'] returncode=0>.returncode
+
+tests/contract/test_sc_acceptance_gate_contract.py:223: AssertionError
+__________________ test_c301_prose_only_mention_is_not_a_link __________________
+[gw35] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c301_prose_only_mention_is_not_a_link():
+        r, record = _gate(FIXTURES / "prose-only")
+>       assert r.returncode == 1, "prose-only must fail the uncovered SC-001: %s" % r.stdout
+E       AssertionError: prose-only must fail the uncovered SC-001: {"stage": "plan", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 1, "sc": 1, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-16T09:51:15Z"}
+E         
+E       assert 0 == 1
+E        +  where 0 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc...torage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance'] returncode=0>.returncode
+
+tests/contract/test_sc_acceptance_gate_contract.py:283: AssertionError
+______________ test_c302_empty_evidence_cell_fails_naming_sc_002 _______________
+[gw33] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c302_empty_evidence_cell_fails_naming_sc_002():
+        r, record = _gate(FIXTURES / "empty-evidence")
+>       assert r.returncode == 1, "empty-evidence must exit 1: %s" % r.stdout
+E       AssertionError: empty-evidence must exit 1: {"stage": "plan", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 1, "sc": 2, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-16T09:51:15Z"}
+E         
+E       assert 0 == 1
+E        +  where 0 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc...torage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance'] returncode=0>.returncode
+
+tests/contract/test_sc_acceptance_gate_contract.py:252: AssertionError
+______________ test_c302_unknown_sc_reference_fails_naming_sc_999 ______________
+[gw31] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c302_unknown_sc_reference_fails_naming_sc_999():
+        r, record = _gate(FIXTURES / "unknown-sc")
+        assert r.returncode == 1, "unknown-sc must exit 1: %s" % r.stdout
+        assert record["decision"] == "fail", record
+        findings = _coverage_findings(record)
+>       assert findings, "unknown-sc must emit an sc-acceptance-coverage finding: %r" % record
+E       AssertionError: unknown-sc must emit an sc-acceptance-coverage finding: {'stage': 'plan', 'decision': 'fail', 'findings': [{'check': 'dangling-id', 'severity': 'error', 'path': 'plan.md', 'line': 24, 'message': 'references SC-999 which is not defined'}], 'summary': {'errors': 1, 'advisories': 0, 'waived': 0, 'fr': 1, 'sc': 1, 'tasks': 0, 'clauses': 0, 'files': 2}, 'checked_at': '2026-12-16T09:51:15Z'}
+E       assert []
+
+tests/contract/test_sc_acceptance_gate_contract.py:236: AssertionError
+_____ test_c307_non_empty_invalid_scenario_locator_and_duplicate_rows_fail _____
+[gw34] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c307_non_empty_invalid_scenario_locator_and_duplicate_rows_fail():
+        plan = _read(FIXTURES / "duplicate-invalid" / "plan.md")
+        requirements = _read(FIXTURES / "duplicate-invalid" / "requirements.md")
+        body = _plan_section_body(plan, "## Success Criteria Acceptance Coverage")
+        assert body is not None, "duplicate-invalid fixture must carry a coverage section"
+        _, rows = _parse_table(body)
+        sc001_rows = [row for row in rows if row and row[0] == "SC-001"]
+        assert len(sc001_rows) >= 2, "duplicate-invalid must carry duplicate SC-001 rows: %r" % rows
+        invalid_cells = [row[1] for row in sc001_rows if not _valid_scenario_cell(row[1], requirements)]
+        assert invalid_cells and any(cell.strip() not in ("", "-", "--", "—", "–") for cell in invalid_cells), (
+            "duplicate-invalid must carry a non-empty scenario cell with no valid locator: %r" % sc001_rows
+        )
+        r, record = _gate(FIXTURES / "duplicate-invalid")
+>       assert r.returncode == 1, "duplicate-invalid must exit 1: %s" % r.stdout
+E       AssertionError: duplicate-invalid must exit 1: {"stage": "plan", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 1, "sc": 2, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-16T09:51:15Z"}
+E         
+E       assert 0 == 1
+E        +  where 0 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc...torage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance'] returncode=0>.returncode
+
+tests/contract/test_sc_acceptance_gate_contract.py:273: AssertionError
+___________ test_c104_docstring_enumerates_exactly_the_pinned_labels ___________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c104_docstring_enumerates_exactly_the_pinned_labels():
+        mod = load_engine_module(VALIDATOR)
+        extracted = set(re.findall(r"^  ([A-Za-z][A-Za-z-]*)\s{2,}", mod.__doc__ or "", re.M))
+>       assert "assumptions-required" in extracted, (
+            "C-104: module docstring must enumerate assumptions-required"
+        )
+E       AssertionError: C-104: module docstring must enumerate assumptions-required
+E       assert 'assumptions-required' in {'doc-order', 'dup-id', 'id-contiguous', 'marker-count', 'path-marker', 'ref-resolvable'}
+
+tests/contract/test_requirements_sections_contract.py:276: AssertionError
+_____________ test_c307_execution_and_expression_plans_both_judged _____________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30886/popen-gw38/test_c307_execution_and_expres0')
+
+    def test_c307_execution_and_expression_plans_both_judged(tmp_path):
+        r_exec, rec_exec = _gate(FIXTURES / "missing-sc")
+>       assert rec_exec["decision"] == "fail", rec_exec
+E       AssertionError: {'checked_at': '2026-12-16T09:51:15Z', 'decision': 'pass', 'findings': [], 'stage': 'plan', ...}
+E       assert 'pass' == 'fail'
+E         
+E         - fail
+E         + pass
+
+tests/contract/test_sc_acceptance_gate_contract.py:312: AssertionError
+______________ test_c302_empty_scenario_cell_fails_naming_sc_002 _______________
+[gw32] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c302_empty_scenario_cell_fails_naming_sc_002():
+        r, record = _gate(FIXTURES / "empty-scenario")
+>       assert r.returncode == 1, "empty-scenario must exit 1: %s" % r.stdout
+E       AssertionError: empty-scenario must exit 1: {"stage": "plan", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 1, "sc": 2, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-16T09:51:15Z"}
+E         
+E       assert 0 == 1
+E        +  where 0 = <InProcessResult args=['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc...torage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance'] returncode=0>.returncode
+
+tests/contract/test_sc_acceptance_gate_contract.py:242: AssertionError
+__________________ test_c307_repeated_runs_are_deterministic ___________________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c307_repeated_runs_are_deterministic():
+        for case in ("covered-source-b", "missing-sc"):
+            r1, rec1 = _gate(FIXTURES / case)
+            r2, rec2 = _gate(FIXTURES / case)
+            assert r1.returncode == r2.returncode, case
+            assert rec1["decision"] == rec2["decision"], case
+            assert _canon_findings(rec1) == _canon_findings(rec2), case
+            if case == "missing-sc":
+>               assert rec1["decision"] == "fail", rec1
+E               AssertionError: {'checked_at': '2026-12-16T09:51:15Z', 'decision': 'pass', 'findings': [], 'stage': 'plan', ...}
+E               assert 'pass' == 'fail'
+E                 
+E                 - fail
+E                 + pass
+
+tests/contract/test_sc_acceptance_gate_contract.py:307: AssertionError
+___________ test_c403_single_definition_points_and_check_name_roster ___________
+[gw50] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c403_single_definition_points_and_check_name_roster():
+        section_hits = _files_with_heading("## Section Contract (三节契约)")
+>       assert section_hits == [GUIDELINES], (
+            "C-403: Section Contract definition point must be unique to guidelines; found %r"
+            % [str(p.relative_to(ROOT)) for p in section_hits]
+        )
+E       AssertionError: C-403: Section Contract definition point must be unique to guidelines; found []
+E       assert [] == [PosixPath('/...idelines.md')]
+E         
+E         Right contains one more item: PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/shared/guidelines/requirements-guidelines.md')
+E         Use -v to get more diff
+
+tests/contract/test_requirements_sc_scope_contract.py:170: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_requirements_sections_contract.py::test_c107_create_requirements_skill_wires_three_sections_and_preserves_pinned_step
+FAILED tests/contract/test_requirements_sections_contract.py::test_c104_expression_gates_req_clarity_row_names_seven_labels
+FAILED tests/contract/test_tech_agnostic_exception_contract.py::test_c202_owner_section_states_class_scope_for_expression_and_execution
+FAILED tests/contract/test_requirements_sections_contract.py::test_c104_053_exemption_pins_name_the_new_label
+FAILED tests/contract/test_tech_agnostic_exception_contract.py::test_c203_owner_section_states_three_boundary_conditions
+FAILED tests/contract/test_tech_agnostic_exception_contract.py::test_c205_consumer_surfaces_remove_unconditional_contradictions_and_point_at_owner
+FAILED tests/contract/test_requirements_sections_contract.py::test_c101_three_sections_sit_between_success_criteria_and_shared_strings_in_order
+FAILED tests/contract/test_requirements_sections_contract.py::test_c107_command_docs_list_three_sections_with_status_and_owner_pointer
+FAILED tests/contract/test_tech_agnostic_exception_contract.py::test_c205_consumer_pointers_resolve_to_the_owner_exception_section
+FAILED tests/contract/test_requirements_sections_contract.py::test_c102_existing_sections_and_order_preserved
+FAILED tests/contract/test_requirements_sections_contract.py::test_c101_each_section_carries_author_guidance_comment_with_its_status_and_form
+FAILED tests/contract/test_tech_agnostic_exception_contract.py::test_c201_owner_section_exists_as_single_definition_point_and_mirror_matches
+FAILED tests/contract/test_requirements_sections_contract.py::test_c105_c106_guidelines_carries_section_contract_owner_section
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c304_roster_declares_check_blocking_not_strict_exempt
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c303_plan_template_section_columns_position_and_guidance
+FAILED tests/contract/test_requirements_sections_contract.py::test_c105_c106_checklist_adds_open_questions_and_architecture_items
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c303_plan_h2_sequence_pin_re_pinned_to_twelve
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c305_create_plan_step5_requires_coverage_and_gate_run_with_phase1_unchanged
+FAILED tests/contract/test_requirements_sections_contract.py::test_c102_guidance_comments_carry_no_criteria_or_how_to_decide_text
+FAILED tests/contract/test_requirements_sc_scope_contract.py::test_c403_consumer_pointers_resolve_to_existing_owner_files
+FAILED tests/contract/test_requirements_sc_scope_contract.py::test_c405_pins_are_maintained_without_weakening
+FAILED tests/contract/test_tech_agnostic_exception_contract.py::test_c204_class_switch_reads_declaration_only_via_lookup_engine
+FAILED tests/contract/test_requirements_sections_contract.py::test_c101_three_sections_prefill_no_real_content
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c308_inline_wired_fixture_carries_a_coverage_link
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c308_existing_plan_fixtures_carry_valid_coverage
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c304_expression_gates_plan_row_points_to_owner_and_roster_without_new_operator
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c306_requirements_side_requires_sc_citation_and_ref_resolvable_covers_it
+FAILED tests/contract/test_requirements_sections_contract.py::test_c109_declared_class_corpus_has_no_assumptions_required_findings
+FAILED tests/contract/test_requirements_sections_contract.py::test_c104_requirements_checks_pin_matches_validator_labels
+FAILED tests/contract/test_requirements_sections_contract.py::test_c104_labels_tuple_has_seventh_label_appended
+FAILED tests/contract/test_requirements_sections_contract.py::test_c103_missing_assumptions_fixture_fails_naming_the_section
+FAILED tests/contract/test_requirements_sections_contract.py::test_c103_empty_assumptions_fixture_fails_naming_the_section
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c302_missing_sc_fails_naming_sc_002
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c301_prose_only_mention_is_not_a_link
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c302_empty_evidence_cell_fails_naming_sc_002
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c302_unknown_sc_reference_fails_naming_sc_999
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c307_non_empty_invalid_scenario_locator_and_duplicate_rows_fail
+FAILED tests/contract/test_requirements_sections_contract.py::test_c104_docstring_enumerates_exactly_the_pinned_labels
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c307_execution_and_expression_plans_both_judged
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c302_empty_scenario_cell_fails_naming_sc_002
+FAILED tests/contract/test_sc_acceptance_gate_contract.py::test_c307_repeated_runs_are_deterministic
+FAILED tests/contract/test_requirements_sc_scope_contract.py::test_c403_single_definition_points_and_check_name_roster
+================= 42 failed, 17 passed, 384 warnings in 6.85s ==================

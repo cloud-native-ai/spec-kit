@@ -1,0 +1,112 @@
+# US2 guard run — 2026-12-16 (implement pkg3, T018)
+
+## 1. Mirror drift check
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+exit_code=0
+
+## 2. Mirror byte-identity — mirror obligations rows 1, 3, 7
+$ cmp templates/requirements-template.md .specify/templates/requirements-template.md
+exit_code=0
+$ cmp shared/guidelines/requirements-guidelines.md .specify/shared/guidelines/requirements-guidelines.md
+exit_code=0
+$ cmp skills/internal/create-requirements/SKILL.md .specify/skills/internal/create-requirements/SKILL.md
+exit_code=0
+
+## 3. Owner section — class scope and three boundary conditions
+- `shared/guidelines/requirements-guidelines.md:112` `## Technology-Agnostic Exception (类作用域例外)` — single definition point across shared/templates/skills/docs/scripts (contract test C-201).
+- Class scope (lines 116-119): `expression` class (`**Flow Class**: expression`) stays strictly technology-agnostic — FR/SC MUST NOT name languages, frameworks, databases, internal APIs or other implementation details; `execution` class MAY name concrete technical carriers (path 路径, script/command 脚本/命令, protocol/schema 协议/schema, tool/version 工具/版本, reproducible command 可复现命令) only when the carrier belongs to the machine-observable acceptance surface (验收面) and removing it makes the criterion undecidable; an `execution`-class criterion MUST still state a measurable result (可测结果).
+- Three boundary conditions (lines 121-127): (1) resolved class is `execution`; (2) acceptance surface, not internal implementation design (内部实现设计: data model, algorithms, module internals belong to plan); (3) necessary for decidability (可判定).
+- Class switch read (lines 129-131): header `**Flow Class**` declaration line only via `scripts/python/flow-class-check.py --action lookup`; criteria and values owned by `shared/definitions/flow-class-definitions.md`; undeclared spec defaults to `execution` with the existing marker; class MUST NOT be inferred from content (不按内容推断); declaration change re-baselines requirements gates.
+
+## 4. Consumer surfaces — no unconditional contradiction, resolvable pointers
+Pre-edit trigger scan (`grep -niE "technology-agnostic|no implementation details"`):
+- templates/requirements-template.md:138 `  These must be technology-agnostic and measurable.` (removed)
+- skills/internal/create-requirements/SKILL.md:123 `11. **Define measurable, technology-agnostic Success Criteria.**` (removed)
+- shared/guidelines/requirements-guidelines.md:26, 37, 50, 155 (rewritten)
+- docs/reference/commands/requirements.md:39, 71 (rewritten)
+
+Post-edit trigger scan (every remaining line carries class-scoped wording; no unconditional "all SC technology-agnostic" sentence remains):
+- templates/requirements-template.md:138-141 — class-scoped comment + `.specify/shared/guidelines/requirements-guidelines.md` § Technology-Agnostic Exception (类作用域例外) pointer (lines 138-139 triggered by the scan word, class-scoped via `class-scoped`/`expression`/`execution`).
+- skills/internal/create-requirements/SKILL.md:123-127 — step 11 class-scoped wording + owner exception-section pointer.
+- shared/guidelines/requirements-guidelines.md:26, 37, 50 (checklist three lines), 138 (Quick Rules), 164 (For AI Generation item 7), 177 (Success Criteria Guidelines item 2) — class-scoped wording + `§ Technology-Agnostic Exception (类作用域例外)` pointer.
+- docs/reference/commands/requirements.md:39, 71 — class-scoped wording + `shared/guidelines/requirements-guidelines.md` § Technology-Agnostic Exception (类作用域例外) pointer.
+
+Pointer resolution check (contract test C-205): a line naming `requirements-guidelines.md` within ±3 lines of `Technology-Agnostic Exception` / `类作用域例外` exists in each of templates/requirements-template.md, skills/internal/create-requirements/SKILL.md, docs/reference/commands/requirements.md — passed.
+
+## 5. Sample judgment record (execution passes / expression fails)
+Contract test `tests/contract/test_tech_agnostic_exception_contract.py::test_c206_samples_are_judged_oppositely_by_the_checklist` — passed.
+- execution sample: `tests/fixtures/requirements-sc-acceptance/class/execution-sample/requirements.md` — `**Flow Class**: execution`; SC-001 names the path/command acceptance carrier `bash scripts/bash/run-tests.sh tests/contract/test_example.py -q` and states a measurable result (`exits with status 0 and writes a non-empty result record`) → checklist judgment: pass.
+- expression sample: `tests/fixtures/requirements-sc-acceptance/class/expression-sample/requirements.md` — `**Flow Class**: expression`; SC-001 names a framework implementation detail (`The React component renders within 100 ms using the internal useMemo cache.`) → checklist judgment: fail.
+
+## 6. Class lookup reads the declaration line (`flow-class-check.py --action lookup`)
+Temp repo under `.specify/.tmp/` (ignored, removed after run) carrying each sample's declaration line:
+$ python3 scripts/python/flow-class-check.py --action lookup --unit-id spec:900-class-execution-sample --repo <tmp>/repo --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-16T10:13:53Z",
+  "unit_id": "spec:900-class-execution-sample",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+$ python3 scripts/python/flow-class-check.py --action lookup --unit-id spec:900-class-expression-sample --repo <tmp>/repo --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-16T10:13:53Z",
+  "unit_id": "spec:900-class-expression-sample",
+  "flow_class": "expression",
+  "flow_type": "technique-document",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+$ # declaration swapped to `expression` on the execution sample content (proves declaration-only, no content inference)
+$ python3 scripts/python/flow-class-check.py --action lookup --unit-id spec:900-class-swapped-sample --repo <tmp>/repo --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-16T10:13:53Z",
+  "unit_id": "spec:900-class-swapped-sample",
+  "flow_class": "expression",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+exit_code=0
+
+## 7. US2 contract guard via unique runner
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_tech_agnostic_exception_contract.py -q
+........                                                                 [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 384 warnings in 6.59s
+exit_code=0
