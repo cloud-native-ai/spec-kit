@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "line_id": "126-analyze-report-persistence",
+  "run_id": "r20261216T075255Z-126a",
+  "stage": "tasks",
+  "loop_state": "DONE",
+  "verdict_source": "watcher",
+  "loop_state_reason": "watcher-verdict",
+  "watch_verdict": {
+    "present": true,
+    "status": "present",
+    "value_state": "known",
+    "verdict": "DONE",
+    "reason": "exit-record-sentinel",
+    "exit_code": 0,
+    "attribution": "own",
+    "detail": null
+  },
+  "recovery_action": "verify",
+  "recovery_reason": "commit-baseline-unknown",
+  "recovery_decision": {
+    "action": "verify",
+    "reason": "commit-baseline-unknown",
+    "preconditions": [
+      "loop_state=DONE",
+      "stage_base_commit missing or unresolvable"
+    ],
+    "blocked_by": []
+  },
+  "false_completion": false,
+  "spine": {
+    "path": "/storage/project/cloud-native-ai/spec-kit/.specify/state/126-analyze-report-persistence.md",
+    "status": "present",
+    "schema": "legacy",
+    "state": null,
+    "state_value_state": "unknown",
+    "consistent": null,
+    "fields": {
+      "stage_started_at": null,
+      "stage_deadline_epoch": null,
+      "stage_base_commit": null,
+      "attempt": null,
+      "retry_limit": null,
+      "last_verdict": null,
+      "salvage": null,
+      "salvage_evidence": null,
+      "salvage_at": null,
+      "pid_path": null,
+      "status_path": null,
+      "log_path": null,
+      "heartbeat_path": null,
+      "run_id": null
+    },
+    "missing_fields": [
+      "stage_started_at",
+      "stage_deadline_epoch",
+      "stage_base_commit",
+      "attempt",
+      "retry_limit",
+      "run_id"
+    ]
+  },
+  "registry": {
+    "status": "present",
+    "path": "/home/agent/.local/state/spec-kit/lines/126-analyze-report-persistence.json",
+    "state": "active",
+    "stage": "tasks",
+    "run_id": "r20261216T075255Z-126a",
+    "spine_path": "/storage/project/cloud-native-ai/spec-kit/.specify/state/126-analyze-report-persistence.md"
+  },
+  "paths": {
+    "state_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence",
+    "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/.specify/specs/126-analyze-report-persistence",
+    "repo": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence",
+    "spine": "/storage/project/cloud-native-ai/spec-kit/.specify/state/126-analyze-report-persistence.md",
+    "probe": null
+  },
+  "thresholds": {
+    "source": "watch-target-help",
+    "value_state": "known",
+    "start_grace": 30,
+    "deadline_grace": 120,
+    "heartbeat_max_age": 120,
+    "retry_limit": 3
+  },
+  "evidence": {
+    "evidence_source": "local",
+    "pid": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence/pid-126-analyze-report-persistence-tasks",
+      "pid": 3395765,
+      "start": "2634610508",
+      "at": 1797409843,
+      "alive": false,
+      "identity": "unknown",
+      "attribution": "legacy"
+    },
+    "status": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence/status-126-analyze-report-persistence-tasks",
+      "exit_code": 0,
+      "at": 1797410231,
+      "sentinel": 1,
+      "run_id": "r20261216T075255Z-126a",
+      "stage": "tasks",
+      "event": "status",
+      "legacy": false,
+      "attribution": "legacy"
+    },
+    "log": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence/log-126-analyze-report-persistence-tasks.log",
+      "last_line": "TASKS-DONE",
+      "sentinel_present": true,
+      "sentinel": "TASKS-DONE",
+      "anomaly": false
+    },
+    "heartbeat": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence/heartbeat-126-analyze-report-persistence-tasks.log",
+      "at": 1797410203,
+      "mtime_ns": 1797410203658055730,
+      "fresh": true,
+      "attribution": "legacy"
+    },
+    "watchbeat": {
+      "status": "missing",
+      "value_state": "na",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence/watchbeat-126-analyze-report-persistence-tasks",
+      "run_id": null,
+      "stage": null,
+      "window": null,
+      "at": null,
+      "event": null,
+      "fresh": null
+    },
+    "hook": {
+      "status": "na",
+      "value_state": "na",
+      "path": null,
+      "observed_at": null
+    },
+    "artifacts": {
+      "status": "present",
+      "value_state": "unknown",
+      "stage": "tasks",
+      "complete": null,
+      "commit_required": true,
+      "no_change_allowed": false,
+      "items": [
+        {
+          "path": "tasks.md",
+          "required": true,
+          "status": "present",
+          "size": 61813
+        }
+      ]
+    },
+    "commits": {
+      "status": "present",
+      "value_state": "unknown",
+      "base": null,
+      "pathspec": [
+        ".specify/specs/126-analyze-report-persistence/tasks.md"
+      ],
+      "commits": [],
+      "touching": null
+    }
+  },
+  "interruptions": [],
+  "missing_artifacts": [],
+  "uncommitted_artifacts": [],
+  "stale_signals": [],
+  "evaluated_at": "2026-12-16T08:37:23Z"
+}
