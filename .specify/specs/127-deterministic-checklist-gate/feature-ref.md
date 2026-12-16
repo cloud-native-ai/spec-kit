@@ -91,9 +91,9 @@
 | SC-004 | `create-checklist` 调用点与 verdict 证据记录；边界裁定记录；编译后 Wrap-up 行含 `--feature <FEATURE>`；`probe-utils.py --action compile-embeds --check` 输出 |
 | SC-005 | `sanitize-materials` 技能字面量检索（含镜像）、`src` 两处 refusal 与 `docs` migrate 行检索、守卫测试输出 |
 | SC-006 | `sync-mirrors.py --check` / `regen-command-copies.py --check` / `compile-embeds --check` 输出与 fresh `specify init` fixture 产物清单 |
-| SC-007 | 经 `scripts/bash/run-tests.sh` 的定向测试输出、相对冻结基线 `<spec-dir>/baseline-failed.txt` 的失败名 `comm -13 <spec-dir>/baseline-failed.txt <post-suite-failed-names.txt>` 比较读数、`script-interface-check.py` 输出（基线面 = feature base `3152eaa216f281b881e5df14ca68180fac3e142c` 零新增违规） |
+| SC-007 | 经 `scripts/bash/run-tests.sh` 的定向测试输出、相对冻结基线 `<spec-dir>/baseline-failed.txt`（即 spec 根 `.specify/specs/127-deterministic-checklist-gate/baseline-failed.txt`，属证据落点类；implement 起点全量槽位经 `scripts/bash/run-tests.sh --full --names-out .specify/specs/127-deterministic-checklist-gate/baseline-failed.txt` 产生并冻结；owner = implement 阶段 E2 台账（状态脊 test-budget 围栏）/ implement U4）的失败名 `comm -13 <spec-dir>/baseline-failed.txt <post-suite-failed-names.txt>` 比较读数、`script-interface-check.py` 输出（基线面 = feature base `3152eaa216f281b881e5df14ca68180fac3e142c` 零新增违规） |
 | SC-008 | `test-evidence/verbatim-check.txt`（requirements 阶段已采集；Input 五段逐字符比对） |
-| SC-009 | 相对 `3152eaa216f281b881e5df14ca68180fac3e142c` 的变更集清单与逐文件归类记录、plan 的 Expected Artifact Set 与证据落点类（含 `.specify/specs/127-deterministic-checklist-gate/checklists/` 下后续阶段 dated checklist 产物类，以及 spec 根 `coverage-baseline.txt`）、`scan-confirmation-gates.py` 输出 |
+| SC-009 | 相对 `3152eaa216f281b881e5df14ca68180fac3e142c` 的变更集清单与逐文件归类记录、plan 的 Expected Artifact Set 与证据落点类（含 `.specify/specs/127-deterministic-checklist-gate/checklists/` 下后续阶段 dated checklist 产物类，以及 spec 根 `coverage-baseline.txt` 与 `baseline-failed.txt`）、`scan-confirmation-gates.py` 输出 |
 
 ## 跨特性边界（reference-not-copy）
 
