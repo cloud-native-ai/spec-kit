@@ -170,5 +170,6 @@ PASS — red-run record complete, valid, count/names agree (88), evidence file e
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c
-HARD_GATE_END_SHA=840f4cc7407220f9f257cac1348e6a6c10c6f004
+HARD_GATE_END_SHA=edcfc39c041164c5e3ee4dcf8162a5d6a941e0db
+（`end` 已由驱动 U4 在收尾提交落账后重写为被校验收尾提交本身 `edcfc39c0`；其第一父 = `CLOSURE_READING_COMMIT` = `840f4cc74`。）
 `base` 取本线 feature base `3152eaa21`（`requirements.md` 首次落盘提交 `4f3d4bfd0` 的基线参照物；`4f3d4bfd0` 的第一父提交为 observer 实例提交 `dee4b77db`，其第一父即 `3152eaa21`）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
