@@ -1,0 +1,51 @@
+# Clause coverage accounting — 126-analyze-report-persistence (tasks stage)
+
+**Date**: 2026-12-16
+**Stage**: tasks (T002 in tasks.md; generation-time freeze re-captured at implement pre-flight)
+**Commands** (repo root; read-only engine; the freeze command's redirect is the only write):
+
+```text
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence --freeze > .specify/specs/126-analyze-report-persistence/coverage-baseline.txt
+# rc 0; baseline = 787 lines (2 header lines + 785 sorted names); header base-sha 403894c53562;
+# frozen-from: .specify/specs/*/contracts/* excluding 126-analyze-report-persistence;
+# files: 417 (parsed 314 + named 103)
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence
+# rc 0
+```
+
+**Readings** (claim-time reading, not a gate verdict; from the accounting command's own output; 785 baseline-internal UNCOVERED lines elided):
+
+```text
+spec-dir: .specify/specs/126-analyze-report-persistence
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 422 files: parsed 319 + named-unparseable 103 == 422  [relational sentinel OK]
+  per form (counts owned by notes/clause-form-census.md, re-derive, never restate): md-bold-closed 220 files/2510 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 102 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+  .yaml: parsed 7 / total 7 / named 0
+named-unparseable: 103 (use --list-named to expand)
+clause universe: 3296 distinct names over 319 parsed files (3315 ids extracted)
+  collapsed: 19 extracted ids share a name with another in the same file, so the distinct-name denominator is smaller than the id count — the owner's yaml-openapi form names a clause by its HTTP method key, which one file may declare under several paths. Reported, never absorbed; qualifying those ids is research.md A-8, not this run's call.
+
+== clause coverage (universe: contract files per the owner's forms; claimed: tasks.md [green:] declarations) ==
+claimed clauses (this feature): 33
+baseline: .specify/specs/126-analyze-report-persistence/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 23
+FR claimed: 23
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 33, scanned files 422, clause universe 3296, FR universe 23
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 23 of 23 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+```
+
+**Verdict boundary**: claim-time reading only — not a gate verdict.
