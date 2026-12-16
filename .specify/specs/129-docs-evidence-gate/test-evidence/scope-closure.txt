@@ -239,3 +239,10 @@ SC-010 closed-set-claims five elements (requirements.md):
   4. complement assertion + structural invariants -> True
   5. undefined aggregate terms cleared -> True
   SC-010 statement: - **SC-010**: 范围闭合与写作合规（closed-set-claims 五要件）：基线参照物 = feature base 提交 `3152eaa21`；比较单元 = `plan.md` 声明的产物类（框架源脚本、共享规则文档、技能引用文档、测试模块、特性产物/证据类）；允许差异集 = `plan.md` § Expected Artifact Set 的具名成员（按被编辑源经依赖映射派生，或由守卫测试钉住）∪ 本特性规格子树证据类；允许集之外与基线逐字节一致；允许集之内通过结构不变量（语法、无未展开占位、既有节/算子表序不变、指针可解析）；未定义聚合词清零；新增机制/服务/数据文件为零（承载：FR-015、FR-017、FR-019、FR-020；判据：变更集与允许集之差为空 + 搜索/扫描读数 + 结构不变量；证据指针：变更集清单与扫描输出） **Path**: supporting
+
+# Note (post-audit): later same-package additions after this capture are all in the named
+# evidence class or EAS: notes/quickstart-run.md, test-evidence/scope-closure.txt,
+# test-evidence/smoke-2026-12-16.txt, test-evidence/pkg4-gate1.txt,
+# test-evidence/pkg4-gate1-failed-names.txt, verification.md readings, tasks.md closure
+# marks, test-evidence/implement.jsonl E3 row; classification counts above unchanged
+# (all inside EAS-named or evidence-class; violations remain 0).

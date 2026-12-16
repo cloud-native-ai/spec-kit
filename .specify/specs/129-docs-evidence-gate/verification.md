@@ -10,7 +10,7 @@ baseline_tree_clean=clean
 # -- /speckit.implement results --
 
 implementation_date=2026-12-16
-post_change_commit=pending-pkg4
+post_change_commit=523289f8824e93c3b4517776643baec044b8582b
 
 # -- Red-run record (labeled blocks; exactly when the feature claims red-first) --
 
@@ -88,9 +88,51 @@ RS-007_joint_acceptance=pass（deterministic guard + end-to-end scenario: red-fi
 **T032 — scope closure audit (2026-12-16; feature base `3152eaa21`, HEAD `6bdacf373` + untracked evidence)**
 
 - **Command**: `git diff --name-only 3152eaa21..HEAD` union `git status --porcelain` untracked (per-path classification in `.specify/specs/129-docs-evidence-gate/test-evidence/scope-closure.txt`).
-- **Change set (capture snapshot)**: 129 paths = EAS named members 22 (of 22 declared, all present) + spec-subtree evidence class 70 (`test-evidence/` / `notes/` / `coverage-baseline.txt`) + spec-subtree workflow artifacts 9 (`requirements.md`, `checklists/` ×2, `checkpoints/` ×6) + driver slot `baseline-failed.txt` 1 + framework stage-accounting 27 (exec-quant 6 / feedback 6 / retention 6 / session 7 / observer instance 2) + **VIOLATION 0**. Later same-class additions in this package (`notes/quickstart-run.md`, `test-evidence/scope-closure.txt`, `test-evidence/smoke-2026-12-16.txt`, `verification.md` readings) stay inside the same classes.
+- **Change set (capture snapshot)**: 129 paths = EAS named members 22 (of 22 declared, all present) + spec-subtree evidence class 70 (`test-evidence/` / `notes/` / `coverage-baseline.txt`) + spec-subtree workflow artifacts 9 (`requirements.md`, `checklists/` ×2, `checkpoints/` ×6) + driver slot `baseline-failed.txt` 1 + framework stage-accounting 27 (exec-quant 6 / feedback 6 / retention 6 / session 7 / observer instance 2) + **VIOLATION 0**. Later same-class additions in this package (`notes/quickstart-run.md`, `test-evidence/scope-closure.txt`, `test-evidence/smoke-2026-12-16.txt`, `test-evidence/pkg4-gate1.txt`, `test-evidence/pkg4-gate1-failed-names.txt`, `verification.md` readings, `tasks.md` closure marks) stay inside the same classes.
 - **Literal containment reading (SC-010)**: literal allowed set `22 EAS named ∪ named spec-subtree evidence class` = 92; `change_set − allowed_set = 37` paths, all disclosed orchestration/framework-produced classes above (same disclosed form as 125 SC-009), none feature-authored outside declared artifact classes; zero path touches `docs/`, existing spec dirs, `.specify/history/`, command templates, or product surfaces outside EAS.
 - **Forbidden-surface checks**: `docs/` touched 0; existing spec dirs touched 0; `.specify/history/` touched 0; command templates touched 0; added `.py` files = only the declared guard `tests/contract/test_docs_evidence_gate.py`; new command files 0; `docs/.speckit/validate-baseline.json` not created in this repo; `shared/guidelines/confirmation-gates.md` / `shared/workflow/evidence-step.md` / `shared/guidelines/single-run-evidence.md` / `scripts/python/scan-confirmation-gates.py` / `scripts/python/scan-temp-usage.py` unchanged vs base; network imports 0 in changed scripts/tests; auto-commit calls 0 in changed scripts; removed evidence-annotation lines in `*.md` diff = 2 (the superseded marker rule sentence in owner + mirror replaced per C-17a), zero in `docs/` or existing specs.
 - **Structural invariants inside allowed set**: 3 changed `.py` files compile; unresolved placeholders added = 0 in product diff; `shared/workflow/expression-gates.md` heading sequence unchanged (18→18, base subsequence true); `engine-invocations.md` `##` section order preserved (Notes lifecycle → Validate → Audit; `## Validate` title extended with "and the baseline store" + 3 `###` subsections added by T015); key pointers resolve (4 contracts, feature detail, § Validate, expression-gates path pointers, all 22 EAS members exist); four source/mirror pairs byte-identical.
 - **Writing discipline**: bilingual core concepts present (散文视图 / prose view; untracked 基线 / untracked baseline; pointer-only commit / 指针提交; gate-then-commit); docs-utils input-error prefix present (`docs-utils: input error:`); SC-010 statement in `requirements.md` carries the closed-set-claims five elements (baseline `3152eaa21`; comparison unit = plan-declared artifact classes; allowed-delta source = EAS named members mapped/guarded ∪ spec-subtree evidence class; complement assertion + structural invariants; undefined aggregate terms cleared).
 - **Evidence**: `.specify/specs/129-docs-evidence-gate/test-evidence/scope-closure.txt` (full per-path classification).
+
+## Completion Gate readings
+
+**T035 — Completion Gate final re-validation (2026-12-16; check commands from `tasks.md` § Completion Gate; run after T025–T034 closed and T035 marked)**
+
+### GATE-1 — related guard suite zero NEW failures vs recorded baseline
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py tests/contract/test_doc_consistency_checker.py tests/contract/test_docs_utils_cli.py tests/unit/test_doc_consistency_rules.py tests/contract/test_expression_gates_doc.py tests/contract/test_expression_gate_wiring.py tests/integration/test_expression_line_pilot.py tests/unit/test_docs_utils_obligation.py tests/integration/test_docs_command_scenarios.py tests/unit/test_sanitize_checks_refs.py tests/contract/test_expression_compatibility.py tests/contract/test_isomorphism_map.py tests/contract/test_expression_faces.py tests/contract/test_harness_triple_structure.py --names-out .specify/specs/129-docs-evidence-gate/test-evidence/pkg4-gate1-failed-names.txt`
+
+Reading:
+- pytest: `18 failed, 337 passed, 384 warnings`, exit code 1 (all 18 failures are pre-existing baseline names); guard module 39/39 passed within the run.
+- names-out: 18 entries; `LC_ALL=C sort` on both sides + `LC_ALL=C comm -13 baseline-failed.txt current` → 0 lines; membership sanity `failed_names_outside_baseline=0`, `failed_names_in_baseline=18`.
+- raw capture: `test-evidence/pkg4-gate1.txt`; names-out: `test-evidence/pkg4-gate1-failed-names.txt`.
+- Verdict: **PASS** — zero NEW failures vs implement-entry frozen baseline (`baseline-failed.txt`, 285 names).
+
+### GATE-2 — mirror obligations byte-identical
+
+Command: `python3 scripts/python/sync-mirrors.py --check` + `cmp` per touched pair.
+Reading: `--check` rc 0 — six pairs byte-identical (templates 23 / skills-external 540 / skills-internal 163 / agents 20 / scripts 140 / shared 140) and six projection checks ok (bash-version-guard x3, python-version-bridge x3); `cmp` rc 0 for all four touched source/mirror pairs (`doc-consistency-check.py`, `docs-utils.py`, `expression-gates.md`, `engine-invocations.md`). No NEW drift against the T001 pre-edit baseline (rc 0).
+- Verdict: **PASS**.
+
+### GATE-3 — no open/claimed task rows
+
+Command: `grep -cE '^- \[[ >]\]' .specify/specs/129-docs-evidence-gate/tasks.md`
+Reading: `0` (all 35 task rows are `[X]`; 0 open, 0 in-progress).
+- Verdict: **PASS**.
+
+### GATE-4 — every final-path SC is pass and the smoke record is present
+
+- Reading: final-path criteria SC-001…SC-005 are all `status=pass` (5/5); supporting criteria SC-006…SC-009 `pass` and SC-010 `partial` with complete five-field ladder; the smoke record carries exactly one `smoke_command` (bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py), one `smoke_exit_code` (0), one `smoke_evidence_path` (.specify/specs/129-docs-evidence-gate/test-evidence/smoke-2026-12-16.txt) and the evidence file exists and is non-empty (39 passed, exit 0 raw capture).
+- Verdict: **PASS**.
+
+### GATE-5 — red-run record complete and valid
+
+- Reading (A): awk block scan exits 0 — one `## Red-run record — tests/contract/test_docs_evidence_gate.py (C-25 guard suite, implement entry red run)` block, each of the five keys once, no key outside a labeled block.
+- Reading (B): exit_code key count 1 equals numeric-nonzero count 1 (`1`).
+- Reading (C): failing_count key count 1 equals numeric-positive count 1 (`23`).
+- Reading (D): every evidence_path value resolves to an existing non-empty file (`test-evidence/red-first-2026-12-16.txt`).
+- Reading (E): command key count 1 equals non-empty count 1.
+- RUN→READ: `red_run_failing_count=23` matches `red_run_failing_names` entries 23 (unique 23, sorted); the label exists and covers the same test set `tests/contract/test_docs_evidence_gate.py` (C-25 guard suite, implement-entry red run, `test-evidence/red-first-2026-12-16.txt`).
+- Verdict: **PASS**.
