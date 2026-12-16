@@ -140,5 +140,5 @@ Reading: `0` (all 35 task rows are `[X]`; 0 open, 0 in-progress).
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c
-HARD_GATE_END_SHA=6fb04ae6fb99f33ed4cc65a7e3018b96afc36083
+HARD_GATE_END_SHA=55800a7c2248a2c710829ea0065e87e9069f266b
 `base` 取本线 feature base `3152eaa21`（具名偏差：非 `1a4f85e7b^`=`c1a77f060`，同 125 先例披露——`1a4f85e7b` 的第一父为 observer 实例提交 `c1a77f060`，其第一父即本线 feature base `3152eaa21`）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
