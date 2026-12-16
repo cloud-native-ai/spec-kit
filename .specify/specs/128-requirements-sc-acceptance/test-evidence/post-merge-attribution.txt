@@ -1,0 +1,19 @@
+# Post-merge gate (114) new-failure attribution — 128-requirements-sc-acceptance (2026-12-16)
+
+- merge commit: be3c6c48313bfdf81cb196fd1ca323782fe97cf0 (master)
+- command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/128-requirements-sc-acceptance/test-evidence/final-failed-merged.txt
+- result: rc=1; parallel 278 failed / 11179 passed / 4 skipped; serial 2 failed / 16 passed; failed names 280 (final-failed-merged.txt)
+- baseline: baseline-failed.txt 285 names (sha256 d7399d052c75b5a7a1a61f629f3978eb67b166025f0898b2068690cdf10cfbfc)
+- comm -13 baseline merged: NEW 2; comm -23: FIXED 7
+- NEW names:
+  1. tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured
+  2. tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+- root cause: both assert over live repo-root runtime state, which is non-hermetic in the main repo
+  while sibling lines are active: live classify counts teams dirs (`.specify/teams/.work` etc.) and
+  line_run digest sees active `.specify/state/pid-*` residues owned by other lines; same family as
+  125/129 post-merge attribution (125: 274 names, new 1 attributed env; 129: 282 names, new 4 attributed env).
+- decisive experiment (post-merge-probe-clean-worktree.txt):
+  * clean worktree at merge commit be3c6c483: `run-tests.sh tests/contract/test_concurrency_class_table.py tests/integration/test_line_run_behavior.py -q` -> 11 passed (rc 0)
+  * main repo dirty live tree: same command -> 2 failed, 9 passed (exact same 2 names)
+- verdict: pass-with-attribution — 0 feature-attributable new failures; both new names reproduce only under the
+  live main-repo environment and pass on the exact merged tree in a clean worktree.

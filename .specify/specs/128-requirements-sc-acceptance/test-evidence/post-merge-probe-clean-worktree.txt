@@ -1,0 +1,11 @@
+# Post-merge decisive probe (clean merged worktree vs live main repo) — 128-requirements-sc-acceptance
+# clean worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance
+#   at be3c6c483 (merged master tree), git status clean
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_concurrency_class_table.py tests/integration/test_line_run_behavior.py -q
+11 passed, 384 warnings in 9.62s   (rc=0)
+
+# main repo live tree (master be3c6c483 + pre-existing uncommitted feedback records + sibling lines active)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_concurrency_class_table.py tests/integration/test_line_run_behavior.py -q
+FAILED tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured
+FAILED tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+2 failed, 9 passed, 384 warnings in 9.75s   (rc=1)
