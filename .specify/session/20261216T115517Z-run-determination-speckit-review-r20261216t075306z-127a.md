@@ -21,7 +21,7 @@ summary: "/speckit.review run=r20261216T075306Z-127a token=not_evaluated elapsed
   "feature": "127-deterministic-checklist-gate",
   "feature_id": "127",
   "determined_at": "2026-12-16T11:55:17Z",
-  "settled_at": null,
+  "settled_at": "2026-12-16T12:15:24Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -87,7 +87,7 @@ summary: "/speckit.review run=r20261216T075306Z-127a token=not_evaluated elapsed
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "unknown",
@@ -169,8 +169,8 @@ summary: "/speckit.review run=r20261216T075306Z-127a token=not_evaluated elapsed
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -200,7 +200,7 @@ summary: "/speckit.review run=r20261216T075306Z-127a token=not_evaluated elapsed
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
