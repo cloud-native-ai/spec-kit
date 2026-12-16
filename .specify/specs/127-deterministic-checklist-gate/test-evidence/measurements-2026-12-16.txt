@@ -1,0 +1,35 @@
+# Measurements — 2026-12-16 (requirements stage, line 127-deterministic-checklist-gate)
+# Date: 2026-12-16; worktree HEAD: dee4b77db (feature base 3152eaa216f281b881e5df14ca68180fac3e142c);
+# dated record of readings taken on this worktree at requirements authoring; not a runtime guarantee.
+
+## Engines & absence
+- scripts/python/validate-requirements.py: 555 lines; LABELS 6 (id-contiguous / doc-order / ref-resolvable / marker-count / dup-id / path-marker); positional path + --json; exit 0/1/2
+- scripts/python/validate-tasks.py: 704 lines; same family interface
+- scripts/python/script_interface_cli.py: present (helper for -h/--help/--version/unknown-option)
+- scripts/python/checklist engine: ABSENT — `ls scripts/python | grep -i 'checklist\|lint'` returned no match (2026-12-16)
+- scripts/python/run-determination.py: 1829 lines; ARG_MANIFEST lines 103–123 (`determine.source` lacks --feature / --feature-id); parser accepts --feature / --feature-id at lines 1663–1667
+- scripts/python/probe-utils.py: 1544 lines; `_IDENTITY_FLAGS = ("--unit-id", "--unit-type")` line 945; manifest-driven render lines 1037–1044
+- `python3 scripts/python/probe-utils.py --action compile-embeds --check` -> `compile-embeds --check: 87 units, zero drift`, rc 0 (2026-12-16)
+- scripts/python/doc-consistency-check.py: 1756 lines; READER_MARKERS lines 44–46; READER_WINDOW = 40 line 48; reader-declaration-missing at check_reader
+- skills/external/sdd-loop-driver/scripts/pre-analyze-check.py: 1627 lines; STAGES lines 99–103 = requirements/plan/tasks (no checklist); declaration override hook `_DECLARED_STAGES` lines 211–216
+- skills/external/sdd-loop-driver/scripts/admission-check.py: FR_MIN=8 / FR_MAX=120 / TASK_MIN=10 / TASK_MAX=160 (lines 28–31)
+
+## Checklist template, methodology, skills (framework source vs runtime mirror)
+- templates/checklist-template.md: 44 lines, 1857 bytes; `cmp` vs .specify/templates/checklist-template.md rc 0 (byte-identical); no **Readers**: / **Reading scenario**: lines
+- shared/guidelines/checklist-methodology.md: 178 lines, 9256 bytes; `cmp` vs .specify/shared/guidelines/checklist-methodology.md rc 0; line 95 `- Soft cap: If raw candidate items > 40, prioritize by risk/impact`; line 99 `## Prohibited Patterns (makes it an implementation test)`; no validator/lint rules section
+- skills/internal/create-checklist/SKILL.md: 162 lines, 10624 bytes; `cmp` vs .specify/skills/internal/create-checklist/SKILL.md rc 0; line 3 description contains `soft-capped at 40`; line 109 `**soft cap 40 items**`; line 151 AUTO-GENERATED banner; line 155 Run Determination compiled line source args lack `--feature`
+- templates/commands/checklist.md: line 47 Outputs text contains `soft cap 40`
+- skills/internal/sanitize-materials/SKILL.md: 510 lines, 33753 bytes; `cmp` vs .specify/skills/internal/sanitize-materials/SKILL.md rc 0; Layout lane section starts line 399 (`anchor-layout-migrate.py`, L1–L4); no `unknown-residue` occurrence in skill text
+- src/specify_cli/__init__.py: unknown-residue refusal reasons at lines 4543–4553 and 5111–5117 read `repair entry: move or remove these objects manually after review, then re-run specify migrate` (no `/speckit.sanitize --lane layout`)
+
+## Registry, runner, specs
+- .specify/features.md: `**Total Features**: 120`; 120 data rows matching `^\| [0-9]{3} \|`; latest row 125; no 127 row at read time
+- .specify/features/127-deterministic-checklist-gate.md: absent at read time (created this stage)
+- scripts/bash/run-tests.sh: present (19001 bytes); .specify/scripts/bash/run-tests.sh present (22043 bytes); pyproject.toml `requires-python = ">=3.8"` (line 7)
+- .specify/feedback/backlog.md: 363 lines (earlier snapshot, 2026-12-11 era) — does NOT contain backlog rows 377/381/389/372; canonical source is dispatch brief §1.2 (verbatim, see test-evidence/verbatim-check.txt)
+
+## Gate readings after requirements.md + feature registration landed
+- validate-requirements.py: status ok; 391 lines, 37 definition rows (28 FR + 9 SC), 5 shared strings; 0 error / 0 warning; rc 0 -> test-evidence/requirements-validator.txt
+- flow-class-check.py --action lookup --unit-id "spec:127-deterministic-checklist-gate": flow_class=execution, flow_type=-, source=declaration; rc 0 -> test-evidence/flow-class-lookup.txt
+- pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage requirements --repo .: decision=pass, errors=0, advisories=0, waived=0; summary fr=28 sc=9; rc 0 -> test-evidence/pre-analyze.txt
+- verbatim check: INPUT verbatim PASS (5 blocks, 60/101/222/161/220 chars) -> test-evidence/verbatim-check.txt
