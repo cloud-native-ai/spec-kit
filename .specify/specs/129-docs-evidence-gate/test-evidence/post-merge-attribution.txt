@@ -1,0 +1,44 @@
+# 114 post-merge gate — attribution record (129-docs-evidence-gate, 2026-12-16)
+
+Merge commit: dabef2cb7 (129-docs-evidence-gate → master; --no-ff; 无冲突; 主仓未提交 feedback 记账改动未触碰)
+Post-merge full suite (integration tree, main repo): rc=1, 282 failed (final-failed-merged.txt, 282 names)
+Baseline (implement entry, worktree): baseline-failed.txt 285 names
+Name-level compare: comm -13 baseline final-failed-merged -> NEW = 4; fixed = 7 (285 → 282)
+
+## New failure names (4) and attribution
+
+1. tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured
+   - failure: `teams: measured 25 != enumerated 26`
+   - root cause (env, main tree only): main repo carries git-ignored scratch dir `.specify/teams/.work/`
+     (created 2026-12-15 15:20 by five-layer-alignment run; `.specify/.gitignore:9 teams/.work/`).
+     Python pathlib glob matches the dot-directory (26) while the engine's count excludes it (25).
+     Absent in clean worktree. Not caused by the merge.
+
+2. tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+   - root cause (env, main tree only): status-digest reads `<workspace>/.specify/state/pid-*` leftovers in the
+     main repo state dir (old line runs r20261125T113505Z-106a / r20261125T134500Z-107a /
+     r20261126T071500Z-108a / root still render as 运行中). Same non-hermetic class recorded by 125's
+     post-merge gate on the same test.
+
+3. tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+   - failure: `age_seconds` differed by 1 (3484958 vs 3484959) — two renders crossed a second boundary.
+   - root cause (timing flake, not deterministic; independent of the merge).
+
+4. tests/contract/test_isomorphism_map.py::test_no_second_document_claims_map_ownership
+   - failure: FileNotFoundError scanning `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/tools-refresh.ktA9Ud`
+     — a temp dir removed mid-scan during the parallel suite (concurrent line/process).
+   - root cause (env/concurrency, main tree only).
+
+## Decisive experiment
+
+Clean detached worktree at the merge commit dabef2cb7 (no `.specify/state`, no `.specify/teams/.work`,
+no concurrent temp dirs) ran the exact 4 node-ids via the same runner:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <4 node-ids> -q
+  -> rc=0, **4 passed** in 9.67s (`test-evidence/post-merge-probe-clean-worktree.txt`)
+Main-tree rerun of #1 reproduces (1 failed), confirming the main-tree environment dependency.
+
+## Verdict
+
+**pass-with-attribution** — all 4 new names are attributable to main-tree environment state /
+parallel-suite concurrency / timing flake; the same tests pass on the clean merge-commit tree.
+No merge-caused regression. (Precedent: 125 post-merge gate `a2972357e`, pass-with-attribution.)
