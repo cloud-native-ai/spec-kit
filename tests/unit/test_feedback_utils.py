@@ -74,6 +74,51 @@ def test_should_prompt_boundary():
 
 
 # --------------------------------------------------------------------------- #
+# hat-aware threshold basis
+# --------------------------------------------------------------------------- #
+def test_count_open_entries_counts_only_undisposed():
+    entries = [
+        {"disposition": ""},
+        {},
+        {"disposition": "processed"},
+        {"disposition": "ignored"},
+    ]
+    assert feedback_utils.count_open_entries(entries) == 2
+
+
+def test_is_framework_project_requires_all_canonical_source_dirs(tmp_path):
+    for name in ("templates", "skills", "shared", "scripts"):
+        (tmp_path / name).mkdir()
+    (tmp_path / "src" / "specify_cli").mkdir(parents=True)
+    assert feedback_utils.is_framework_project(tmp_path) is True
+    (tmp_path / "shared").rmdir()
+    assert feedback_utils.is_framework_project(tmp_path) is False
+
+
+def test_prompt_reading_client_hat_uses_submission_count(tmp_path):
+    reading = feedback_utils.prompt_reading(tmp_path, open_count=2, count_since_submission=9)
+    assert reading == {
+        "framework_hat": False,
+        "open_count": 2,
+        "prompt_count": 9,
+        "prompt_basis": "submitted",
+    }
+
+
+def test_prompt_reading_framework_hat_uses_open_count(tmp_path):
+    (tmp_path / "src" / "specify_cli").mkdir(parents=True)
+    for name in ("templates", "skills", "shared", "scripts"):
+        (tmp_path / name).mkdir()
+    reading = feedback_utils.prompt_reading(tmp_path, open_count=2, count_since_submission=9)
+    assert reading == {
+        "framework_hat": True,
+        "open_count": 2,
+        "prompt_count": 2,
+        "prompt_basis": "open",
+    }
+
+
+# --------------------------------------------------------------------------- #
 # make_summary
 # --------------------------------------------------------------------------- #
 def test_make_summary_first_nonempty_line_capped():

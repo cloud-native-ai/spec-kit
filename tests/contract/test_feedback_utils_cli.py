@@ -115,10 +115,11 @@ class TestStatusAction:
         ])
         out = json.loads(capsys.readouterr().out)
         assert set(out.keys()) >= {
-            "count_since_submission", "threshold", "should_prompt",
+            "count_since_submission", "open_count", "threshold", "should_prompt",
+            "prompt_count", "prompt_basis", "framework_hat",
             "total_entries", "submitted_at",
         }
-        assert out["should_prompt"] == (out["count_since_submission"] >= out["threshold"])
+        assert out["should_prompt"] == (out["prompt_count"] >= out["threshold"])
 
 
 @pytest.mark.contract
@@ -137,6 +138,22 @@ class TestListAction:
         out = json.loads(capsys.readouterr().out)
         assert "matches" in out and "count" in out
         assert out["count"] >= 1
+
+    def test_list_count_is_total_matches_before_limit(self, feedback_store: Path, capsys):
+        for i in range(7):
+            feedback_utils.main([
+                "--action", "record", "--workspace-root", str(feedback_store),
+                "--unit-id", "/speckit.plan", "--unit-type", "command",
+                "--run-id", f"limit-run-{i}", "--review", "R", "--points", "P",
+            ])
+        capsys.readouterr()
+        feedback_utils.main([
+            "--action", "list", "--workspace-root", str(feedback_store),
+            "--format", "json",
+        ])
+        out = json.loads(capsys.readouterr().out)
+        assert out["count"] == 7
+        assert len(out["matches"]) == 5
 
 
 @pytest.mark.contract

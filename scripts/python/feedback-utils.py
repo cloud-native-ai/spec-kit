@@ -188,6 +188,52 @@ def count_since_submission(entries: List[Dict[str, Any]], submitted_at: Optional
     return sum(1 for e in entries if str(e.get("created", "")) > submitted_at)
 
 
+_FRAMEWORK_ROOT_PROBES = ("templates", "skills", "shared", "scripts")
+
+
+def is_framework_project(workspace_root: Path) -> bool:
+    """Whether *workspace_root* wears the framework-author hat.
+
+    Criterion owner: ``.specify/shared/definitions/dogfooding-definitions.md`` § 2.1
+    as operationalised by ``manage-feedback/SKILL.md`` step 2 — the repository root
+    owns the canonical framework source directories (a client project keeps them
+    only under ``.specify/``).
+    """
+    return (
+        (workspace_root / "src" / "specify_cli").is_dir()
+        and all((workspace_root / name).is_dir() for name in _FRAMEWORK_ROOT_PROBES)
+    )
+
+
+def entry_disposition(entry: Dict[str, Any]) -> str:
+    """The entry's disposition, with an absent/blank value read as ``open``."""
+    return str(entry.get("disposition", "") or "").strip() or "open"
+
+
+def count_open_entries(entries: List[Dict[str, Any]]) -> int:
+    """Entries without a disposition — the same set ``list --disposition open`` matches."""
+    return sum(1 for e in entries if entry_disposition(e) == "open")
+
+
+def prompt_reading(workspace_root: Path, open_count: int,
+                   count_since_submission: int) -> Dict[str, Any]:
+    """Select the threshold basis for the repo's hat and report both counts.
+
+    A client project's threshold tracks Path B packaging (``count_since_submission``,
+    reset only by ``mark-submitted``). A framework project digests in place (Path A)
+    and never submits upstream, so its threshold tracks undisposed entries
+    (``open_count``); a completed digest clears it without ``mark-submitted``.
+    """
+    framework_hat = is_framework_project(workspace_root)
+    prompt_count = open_count if framework_hat else count_since_submission
+    return {
+        "framework_hat": framework_hat,
+        "open_count": open_count,
+        "prompt_count": prompt_count,
+        "prompt_basis": "open" if framework_hat else "submitted",
+    }
+
+
 def should_prompt(count: int, threshold: int) -> bool:
     return count >= threshold
 
@@ -488,6 +534,7 @@ def load_store_state(workspace_root: Path) -> Dict[str, Any]:
         "submitted_at": submitted_at,
         "upstream_repo": scalar("upstream_repo"),
         "count_since_submission": count_since_submission(entries, submitted_at),
+        "open_count": count_open_entries(entries),
         "legacy": legacy_data is not None,
     }
 
@@ -899,13 +946,18 @@ def action_record(args: argparse.Namespace) -> Dict[str, Any]:
     if existing:
         rel = (FEEDBACK_SUBDIR / existing["file"]).as_posix()
         count = state["count_since_submission"]
+        reading = prompt_reading(workspace_root, state["open_count"], count)
         return with_threshold_label({
             "id": existing.get("id", ""),
             "path": rel,
             "duplicate": True,
             "count_since_submission": count,
+            "open_count": reading["open_count"],
             "threshold": threshold,
-            "should_prompt": should_prompt_or_degrade(count, threshold),
+            "should_prompt": should_prompt_or_degrade(reading["prompt_count"], threshold),
+            "prompt_count": reading["prompt_count"],
+            "prompt_basis": reading["prompt_basis"],
+            "framework_hat": reading["framework_hat"],
             "migrated": False,
         })
 
@@ -950,13 +1002,18 @@ def action_record(args: argparse.Namespace) -> Dict[str, Any]:
     migrated = migrate_legacy_index(workspace_root)
     count = state["count_since_submission"] + 1
     rel = (FEEDBACK_SUBDIR / filename).as_posix()
+    reading = prompt_reading(workspace_root, state["open_count"] + 1, count)
     return with_threshold_label({
         "id": entry_id,
         "path": rel,
         "duplicate": False,
         "count_since_submission": count,
+        "open_count": reading["open_count"],
         "threshold": threshold,
-        "should_prompt": should_prompt_or_degrade(count, threshold),
+        "should_prompt": should_prompt_or_degrade(reading["prompt_count"], threshold),
+        "prompt_count": reading["prompt_count"],
+        "prompt_basis": reading["prompt_basis"],
+        "framework_hat": reading["framework_hat"],
         "migrated": migrated,
     })
 
@@ -967,10 +1024,15 @@ def action_status(args: argparse.Namespace) -> Dict[str, Any]:
     threshold = resolve_threshold(args.threshold, state["threshold"])
     count = state["count_since_submission"]
     entries = state["entries"]
+    reading = prompt_reading(workspace_root, state["open_count"], count)
     return with_threshold_label({
         "count_since_submission": count,
+        "open_count": reading["open_count"],
         "threshold": threshold,
-        "should_prompt": should_prompt_or_degrade(count, threshold),
+        "should_prompt": should_prompt_or_degrade(reading["prompt_count"], threshold),
+        "prompt_count": reading["prompt_count"],
+        "prompt_basis": reading["prompt_basis"],
+        "framework_hat": reading["framework_hat"],
         "total_entries": len(entries),
         "submitted_at": state["submitted_at"],
         "legacy_remaining": sum(1 for e in entries if not e.get("probe")),
@@ -1003,8 +1065,7 @@ def action_list(args: argparse.Namespace) -> Dict[str, Any]:
         if kind_filter and entry.get("kind", "") != kind_filter:
             continue
         if disposition:
-            current = entry.get("disposition", "") or "open"
-            if current != disposition:
+            if entry_disposition(entry) != disposition:
                 continue
         if contains:
             haystack = str(entry.get("summary", ""))
@@ -1018,7 +1079,7 @@ def action_list(args: argparse.Namespace) -> Dict[str, Any]:
         items.append(item)
     items.sort(key=lambda e: e.get("created", ""), reverse=True)
     matches = items if limit is None else items[:limit]
-    return {"count": len(matches), "matches": matches}
+    return {"count": len(items), "matches": matches}
 
 
 _VALID_DISPOSITIONS = ("processed", "ignored")

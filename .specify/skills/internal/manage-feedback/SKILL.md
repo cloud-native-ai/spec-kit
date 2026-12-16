@@ -109,9 +109,11 @@ prompt MUST NOT recommend it.
    rendered from the truth source — never a hand-maintained list. Empty external
    section: show the `external-custom` class with its zero-object marker, no error.
    With `--format json` the list action emits `{"count": N, "matches": [...]}` where
-   each match carries `id`, `file`, `unit_id`, `unit_type`, `run_id`, `probe`,
-   `kind`, `slice`, `disposition`, `introspection_ref`, `partial`, `created`,
-   `summary`, `path` — parse that shape, never a bare array.
+   `count` is the total number of filtered matches before `--limit` is applied and
+   `matches` is the returned page; each match carries `id`, `file`, `unit_id`,
+   `unit_type`, `run_id`, `probe`, `kind`, `slice`, `disposition`,
+   `introspection_ref`, `partial`, `created`, `summary`, `path` — parse that shape,
+   never a bare array.
 
    **Read the routing backlog** (`.specify/feedback/backlog.md`) — the single
    carrier for findings prior consume runs routed but did not execute. Report how many
