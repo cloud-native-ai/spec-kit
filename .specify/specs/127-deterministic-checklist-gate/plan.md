@@ -62,7 +62,7 @@
 **Target Platform**: 框架仓（framework sources + `.specify/` 运行时镜像 + per-tool 命令副本）；分发经既有 `specify init` → `copy_tree_with_rewrite` 抵达下游项目；`tests/` 与规格子树是本仓测试/设计面（不随框架分发）。
 **Project Type**: prompt/document framework + CLI 分发包（Markdown 规范/模板 + 只读 Python 引擎 + pytest 契约守卫；无 UI、无网络、无常驻服务）。
 **Performance Goals**: 无运行时性能 SLA；校验器对 |checklist| 行文本做线性正则扫描，毫秒级。
-**Constraints**: 变更集 MUST ⊆ Expected Artifact Set ∪ 证据落点类（SC-009 五要件，`contracts/adjacent-distribution-guard.contract.md` C-39；基线 = feature base `3152eaa216f281b881e5df14ca68180fac3e142c`）；既有校验器语义/标签集零改动（C-40）；不手改 `.specify/` 镜像与 `AUTO-GENERATED` 编译段；编译面/副本/镜像按 `compile-embeds` → `regen-command-copies.py` → `sync-mirrors.py --write` 固定顺序同步，`--check` 零新增漂移（C-32/C-34）；既有测试断言不削弱（C-38）；新引擎满足脚本接口契约（`-h/--help`/`--version`/未知选项退出 2/零写盘，C-01/C-02）；不 push、不提交既有脏文件、只提交本特性产物。
+**Constraints**: 变更集 MUST ⊆ Expected Artifact Set ∪ 证据落点类（证据落点类含 `test-evidence/`、`checkpoints/` 与 `checklists/` 下全部文件；SC-009 五要件，`contracts/adjacent-distribution-guard.contract.md` C-39；基线 = feature base `3152eaa216f281b881e5df14ca68180fac3e142c`）；既有校验器语义/标签集零改动（C-40）；不手改 `.specify/` 镜像与 `AUTO-GENERATED` 编译段；编译面/副本/镜像按 `compile-embeds` → `regen-command-copies.py` → `sync-mirrors.py --write` 固定顺序同步，`--check` 零新增漂移（C-32/C-34）；既有测试断言不削弱（C-38）；新引擎满足脚本接口契约（`-h/--help`/`--version`/未知选项退出 2/零写盘，C-01/C-02）；不 push、不提交既有脏文件、只提交本特性产物。
 **Scale/Scope**: 规格子树 1 plan + 1 research + 1 data-model + 1 quickstart + 5 contracts（42 条款 C-01…C-42）+ 1 feature-ref + 证据；框架源 10 个编辑/新建面 + 编译面扇出（27 命令模板 + 60 技能 `SKILL.md` = 87 编译单元；108 个 per-tool 命令副本；60 个技能镜像 + 5 个非编译源镜像 = 65 镜像）；测试面 3 个新模块 + 6 个受钉测试更新；生命周期载体 2 个。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
@@ -70,14 +70,14 @@
 - **PA1 — 引擎与测试落点固定**：引擎 = `scripts/python/validate-checklist.py`（[[STR-001]]，镜像 `.specify/scripts/python/validate-checklist.py`）；引擎测试 = `tests/unit/test_validate_checklist.py`，接口/schema 契约测试 = `tests/contract/test_checklist_validator.py`，内容/接线守卫 = `tests/contract/test_checklist_gate.py`（requirements FR-025 的「或」由 plan 定名为二者并存：行为单位测试与接口契约分层）。
 - **PA2 — `--lint` 模式语义（C-D3）**：不带 `--lint` 仅运行四项结构检查；带 `--lint <rule|all>` 仅运行所选 lint 规则（lint 规则名即 `checks[].label` 与 `findings[].label`）；非法规则名退出 2。
 - **PA3 — 闭合常量单一拥有（C-D4）**：`QUANTIFIERS`、`CONDITION_LEADERS`、`QUESTION_AUXILIARIES`、`PREDICATE_LEADERS`、`MODAL_VERBS` 与档位、`CREDENTIAL_TERMS`、`CHANNEL_TERMS`、`FORBIDDEN_LEADING`、`TRACE_MARKERS`、`TRACEABILITY_FLOOR_PERCENT`、`SOFT_CAP_ITEMS` 全部为引擎模块级常量；方法指引按路径+常量名引用；`PREDICATE_LEADERS` 为 methodogy Required Patterns 谓词的封闭集合（Q3）。
-- **PA4 — 输入失败语义（C-D6）**：requirements 缺失/不可读/不可解析一律退出 2（不降级）；`--repo` 不可解析仅 `file-line` 检查 `degraded` + `repo-unresolvable` warning + 总 `status=degraded`（无 error 时退出 0）。
+- **PA4 — 输入失败语义（C-D6）**：requirements 缺失/不可读/不可解析一律退出 2（不降级）；`--repo` 显式给出且非存在目录 → 退出 2；未给 `--repo` 且默认仓库根不可解析（非 git 工作树）时仅 `file-line` 检查 `degraded` + `repo-unresolvable` warning + 总 `status=degraded`（无 error 时退出 0）。
 - **PA5 — soft-cap 告警形态（C-D5）**：`**Overflow**:` 仅从头部 meta 块（首个 `##` 之前）识别值非空的行；`> SOFT_CAP_ITEMS` 缺声明发 `label=soft-cap-overflow-undeclared`、`severity=warning` 的 finding；不新增 `checks` 行。
 - **PA6 — 同作者评分已委派**：Constitution Check 与生成后质量门的评分对象由本会话作者所写，按 `.specify/shared/workflow/objective-analysis-gate.md` 派发两个不相交作用域的 fresh-context 只读审计（宪法合规 / 生成后质量与完整性），回传带显式异常行；结果落 `test-evidence/plan-audit.md`。
 - **PA7 — 文档型阶段测试预算**：plan 不跑 pytest；E3 行 `status=not-run-docs-only`（`test-evidence/plan.jsonl`，`stage_base=ab0cf3a9e`）；仅执行确定性门与只读测量（`test-evidence/research-measurements-2026-12-16.txt`）。
 - **PA8 — 全量编译面扇出接受**：`ARG_MANIFEST` 增列 `--feature` 会重写 87 编译单元 + 108 per-tool 副本 + 60 技能镜像（EAS 逐文件枚举）；字节上限余量实测充足（最大段 2389 → 约 2409 B < 2500 B）；`test_feedback_step_reference_form.py` 与 `test_docs_step_injection.py` 只刷新陈旧尺寸注释、阈值断言不变；`test_compile_propagation_order.py` 同趟补强 `--feature` 传播断言。
 - **PA9 — `test_expression_compatibility.py` 同趟更新**：`skills/internal/create-checklist/SKILL.md` 从 `_FEATURE_087_BANNER_ONLY` 移出，改为带新内容 markers 的 authored allowance（不削弱其它条目）；`templates/commands/checklist.md` 的 stage allowance 与 `sanitize-materials` 的既有 markers 保留；该测试引用的 069a 清单归档路径缺陷属既存基线（C-D1），本线不修。
 - **PA10 — 边界裁定沿用**：`pre-analyze-check.py --stage` 三值不变；driver 修改限 `stage-prompts.md` § Deterministic Gates 一行 checklist U4 指针（镜像同步）；U4 复跑命令 `validate-checklist.py <new checklist> --requirements <spec-dir>/requirements.md --json`，完成条件 exit 0 且 `status=ok`。
-- **PA11 — 证据落点类与范围**：证据落点类 = `.specify/specs/127-deterministic-checklist-gate/test-evidence/` 与 `.specify/specs/127-deterministic-checklist-gate/checkpoints/` 下全部文件（路径族谓词）；`requirements.md` 在 plan 阶段只读（不改 FR/SC/Input）；`checklists/` 后续阶段产物按阶段规则另行计入。
+- **PA11 — 证据落点类与范围**：证据落点类 = `.specify/specs/127-deterministic-checklist-gate/test-evidence/`、`.specify/specs/127-deterministic-checklist-gate/checkpoints/` 与 `.specify/specs/127-deterministic-checklist-gate/checklists/`（后续阶段 dated checklist 产物类）下全部文件（路径族谓词）；`requirements.md` 在 plan 阶段只读（不改 FR/SC/Input）；`checklists/` 后续阶段新增 dated checklist 产物显式纳入允许集。
 - **PA12 — 零新机制**：无新守护进程/linter 服务/登记表/第二规则副本/新目录/新 `.gitignore` 规则；新校验器只由 `create-checklist`（生成后）与 driver U4（复跑）以及测试按路径调用；框架源先行、镜像由既有生成器产出。
 
 ## Constitution Check
@@ -119,7 +119,7 @@
 
 **Gates Status**: ✅ All gates pass — 26/26 rows Pass，无 Fail / Partial 行。
 
-**Re-check after Phase 1**: 2026-12-16 — 设计产物（`data-model.md`、5 份契约 C-01…C-42、`quickstart.md`、`feature-ref.md`、`research.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 42 条款与 FR-001…FR-028 全覆盖（`feature-ref.md` 映射表）；② 常量/阈值单一定义与 pointer 引用（C-15/C-27）在方法指引/模板/技能之间一致；③ 引擎接口/退出码/JSON schema 在 `data-model.md` 与 `engine-interface.contract.md` 一致；④ 变更集 ⊆ Expected Artifact Set ∪ 证据落点类（SC-009 五要件）；⑤ Fact Impact Sweep 的 affected 文件全部进入 Expected Artifact Set。
+**Re-check after Phase 1**: 2026-12-16 — 设计产物（`data-model.md`、5 份契约 C-01…C-42、`quickstart.md`、`feature-ref.md`、`research.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 42 条款与 FR-001…FR-028 全覆盖（`feature-ref.md` 映射表）；② 常量/阈值单一定义与 pointer 引用（C-15/C-27）在方法指引/模板/技能之间一致；③ 引擎接口/退出码/JSON schema 在 `data-model.md` 与 `engine-interface.contract.md` 一致；④ 变更集 ⊆ Expected Artifact Set ∪ 证据落点类（含 `test-evidence/`、`checkpoints/` 与 `checklists/` 下全部文件；SC-009 五要件）；⑤ Fact Impact Sweep 的 affected 文件全部进入 Expected Artifact Set。
 
 ## Decision Tensions
 
@@ -136,14 +136,14 @@
 - **expected_sacrifice**: SC-002 Source ↓ 单模块同时维护结构检查与 lint 两套规则面，任一内部改动共享解析器与常量，回归面集中在同一文件、测试须覆盖两种模式。
 - **revision_trigger**: 连续两个版本出现引擎内 lint 与结构检查相互回归 ≥2 次，或单文件体量超过既有家族最大（704 行）两倍（>1408 行）→ 重开，评估拆分兄弟模块并同步修订 FR-010/FR-014。
 
-### T-002 — requirements 缺失坚持退出 2，仅仓库根不可解析降级
+### T-002 — requirements 缺失与显式非法 --repo 坚持退出 2，仅默认仓库根不可解析降级
 
-- **decision**: `--requirements` 显式或默认推导缺失/不可读/不可解析一律退出 2；仅 `--repo`/仓库根不可解析时 `file-line` 检查降级（`degraded` + `repo-unresolvable` warning + 总 `status=degraded`）。
+- **decision**: `--requirements` 显式或默认推导缺失/不可读/不可解析一律退出 2；显式 `--repo` 非存在目录 → 退出 2；仅未给 `--repo` 且默认仓库根不可解析（非 git 工作树）时 `file-line` 检查降级（`degraded` + `repo-unresolvable` warning + 总 `status=degraded`，无 error 时退出 0）。
 - **antithesis**: requirements 缺失同样降级——跳过锚解析与追溯率判定、只跑可判的检查并报 `status=degraded`；当用户希望对孤立 checklist（无同目录 requirements）仍获得部分结构读数时它更优——可用性更高。
 - **binding_constraints**:
   - pole_a: FR-004、FR-006 与 Edge Cases 明确要求 requirements 缺失/不可解析按退出码 2 报输入错误，不得静默判绿；离开 requirements 无法判定追溯底线与悬空锚。
   - pole_b: 对独立 checklist 严格退出 2 使其余检查完全不可用，调用方拿不到任何部分读数。
-- **discriminating_evidence**: 读取 requirements FR-004 / FR-006 / Edge Cases 与 FR-008 文本，确认 requirements 缺失败语义是否显式退出 2、repo 不可解析是否显式 degraded；结果二值：两处均明示（决策成立）/ requirements 缺失败未钉死（反题成立）。实测（requirements FR-004/FR-006/FR-008 + Edge Cases）：**两处均明示**。
+- **discriminating_evidence**: 读取 requirements FR-004 / FR-006 / Edge Cases 与 FR-008 文本、contract C-04，确认 requirements 缺失败语义是否显式退出 2、显式非法 `--repo` 是否退出 2、默认仓库根不可解析是否显式 degraded；结果二值：三处均明示（决策成立）/ requirements 缺失败未钉死（反题成立）。实测（requirements FR-004/FR-006/FR-008 + Edge Cases + contract C-04）：**三处均明示**。
 - **expected_sacrifice**: SC-001 Source ↓ 缺少 `requirements.md` 时校验器不给出部分结构读数（调用方只得到退出 2 错误）；create-checklist 与 driver U4 在输入缺失时必须显式停下而非收部分结果。
 - **revision_trigger**: 出现 ≥2 次「合法独立 checklist 因缺 requirements 无法运行」的真实用例 → 重开，评估在 FR-004/FR-006 增设显式 opt-in 降级开关并同步契约与测试。
 
@@ -172,7 +172,7 @@
 ├── contracts/           # Phase 1 output — 五份契约（42 条款 C-01…C-42）
 ├── feature-ref.md       # Phase 1 output — 交付根、镜像映射、FR→条款（28 行）、SC→证据（9 行）
 ├── test-evidence/       # 阶段证据（research-measurements / plan-gates / plan-audit / plan.jsonl 等）
-├── checklists/          # requirements 阶段检查清单（既有）
+├── checklists/          # 阶段 checklist 产物（dated checklist；证据落点类路径族）
 ├── checkpoints/         # 驱动检查点（既有）
 ├── tasks.md             # Phase 2 output (/speckit.tasks command — NOT created by /speckit.plan)
 └── verification.md      # Implementation output (/speckit.implement command)
@@ -516,7 +516,7 @@ skills/{external,internal}/<60 skills>/SKILL.md            # compiled faces (60)
 | .specify/features.md | lifecycle-target | modify | 127 行状态 `Draft → Planned` + Last Updated（表头与数据行同趟） |
 
 - **Lifecycle target**: present — `.specify/features/<ID>.md` 详情文件与 `.specify/features.md` 索引行；登记规则由 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules 拥有，本节不复述。
-- **Evidence-sink class**: `.specify/specs/127-deterministic-checklist-gate/test-evidence/` 与 `.specify/specs/127-deterministic-checklist-gate/checkpoints/` 下全部文件（路径族谓词，机械复算；不属于 EAS 逐文件成员枚举，按 C-39 与 EAS 并集构成允许差异集）。
+- **Evidence-sink class**: `.specify/specs/127-deterministic-checklist-gate/test-evidence/`、`.specify/specs/127-deterministic-checklist-gate/checkpoints/` 与 `.specify/specs/127-deterministic-checklist-gate/checklists/`（后续阶段 dated checklist 产物类）下全部文件（路径族谓词，机械复算；不属于 EAS 逐文件成员枚举，按 C-39 与 EAS 并集构成允许差异集）。
 - **Fan-out closure**: 87 编译单元（27 命令 + 60 技能 `SKILL.md`，其中 `templates/commands/checklist.md`、`skills/internal/create-checklist/SKILL.md`、`skills/internal/sanitize-materials/SKILL.md` 已在上表列出，余 84 个已在上表逐文件列出）、108 per-tool 命令副本（其中 checklist 命令的 4 副本亦在上表逐文件列出）与 60 技能镜像（其中 2 个技能镜像已在上表列出，余 58 个已在上表逐文件列出）由共享源扇出闭包机械枚举；`tests/contract/test_checklist_gate.py` 以 `AUTO-GENERATED` banner 与 `regen-command-copies.py` 目录枚举断言真实扇出与清单相等（C-34/C-37）。
 
 ### Mirror Obligations

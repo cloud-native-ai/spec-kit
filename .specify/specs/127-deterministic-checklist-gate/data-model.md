@@ -31,7 +31,7 @@
 
 ### E-4 CheckResult（逐检查结果）
 - 字段：`label`（检查/lint 名）、`status`（`pass` / `fail` / `degraded`）、`count`（该检查产出的 finding 数）。
-- 语义：`count == 0` → `pass`；存在该 label 的 error finding → `fail`；`file-line` 检查在仓库根不可解析时 →
+- 语义：`count == 0` → `pass`；存在该 label 的 error finding → `fail`；`file-line` 检查在未给 `--repo` 且默认仓库根不可解析时 →
   `degraded`（即使 count 仅为 warning）；lint 标签同形。结构检查第四项 label 逐字为 `file-line`（FR-008/Edge Cases
   规范名）；`file:line` 指被解析的引用语法与 SC-001 中的习惯称法，同一检查。
 
@@ -100,8 +100,9 @@
 ### E-15 MirrorPair / EvidenceSinkClass
 - `MirrorPair`：`sync-mirrors.py` `MIRROR_PAIRS` 六对（`scripts` strict）；`regen-command-copies.py` 四工具目录；
   `probe-utils.py --action compile-embeds` 编译面。
-- `EvidenceSinkClass`（证据落点类）：`.specify/specs/127-deterministic-checklist-gate/test-evidence/` 与
-  `.specify/specs/127-deterministic-checklist-gate/checkpoints/` 下全部文件（路径族谓词，机械复算）。
+- `EvidenceSinkClass`（证据落点类）：`.specify/specs/127-deterministic-checklist-gate/test-evidence/`、
+  `.specify/specs/127-deterministic-checklist-gate/checkpoints/` 与 `.specify/specs/127-deterministic-checklist-gate/checklists/`
+  （后续阶段 dated checklist 产物类）下全部文件（路径族谓词，机械复算）。
 
 ## 不变量（Invariants）
 
@@ -118,7 +119,8 @@
 - **I-10 soft-cap 唯一数值**：引擎 `SOFT_CAP_ITEMS` 是唯一数值；无第二数字硬顶；历史 dated checklist 不回扫。
 - **I-11 编译传播顺序**：`compile-embeds` → `regen-command-copies.py` → `sync-mirrors.py --write`；任何镜像/
   编译段/副本都由既有生成器产出，不手改；`--check` 为最终判据（相对编辑前基线无新增漂移）。
-- **I-12 范围包含**：变更集 ⊆ Expected Artifact Set ∪ EvidenceSinkClass；允许集之外逐字节一致；允许集之内
+- **I-12 范围包含**：变更集 ⊆ Expected Artifact Set ∪ EvidenceSinkClass（EvidenceSinkClass 显式含 `test-evidence/`、
+  `checkpoints/` 与后续阶段 dated checklist 的 `checklists/` 下全部文件）；允许集之外逐字节一致；允许集之内
   通过结构不变量（无未展开占位、既有节序列不变、指针可解析）；无未定义聚合词（SC-009 五要件）。
 
 ## 校验规则（Validation Rules）

@@ -93,7 +93,7 @@
 | SC-006 | `sync-mirrors.py --check` / `regen-command-copies.py --check` / `compile-embeds --check` 输出与 fresh `specify init` fixture 产物清单 |
 | SC-007 | 经 `scripts/bash/run-tests.sh` 的定向测试输出、相对冻结基线的失败名 `comm -13` 比较读数、`script-interface-check.py` 输出 |
 | SC-008 | `test-evidence/verbatim-check.txt`（requirements 阶段已采集；Input 五段逐字符比对） |
-| SC-009 | 相对 `3152eaa216f281b881e5df14ca68180fac3e142c` 的变更集清单与逐文件归类记录、plan 的 Expected Artifact Set、`scan-confirmation-gates.py` 输出 |
+| SC-009 | 相对 `3152eaa216f281b881e5df14ca68180fac3e142c` 的变更集清单与逐文件归类记录、plan 的 Expected Artifact Set 与证据落点类（含 `.specify/specs/127-deterministic-checklist-gate/checklists/` 下后续阶段 dated checklist 产物类）、`scan-confirmation-gates.py` 输出 |
 
 ## 跨特性边界（reference-not-copy）
 
