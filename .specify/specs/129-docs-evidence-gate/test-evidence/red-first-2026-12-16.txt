@@ -1,0 +1,586 @@
+# Red-run raw capture — 2026-12-16 (implement PKG-1, T005)
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+# HEAD: ad7785b3d7415c0151057b8d2281424996248c27
+# Run at: 2026-12-16T09:14:04Z
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [39 items]
+
+.F....FFFFFFFFFF.FFF.F.FF..F..F.FF..FF.                                  [100%]
+=================================== FAILURES ===================================
+______________ test_c25g_rule_sentences_owned_by_expression_gates ______________
+[gw33] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c25g_rule_sentences_owned_by_expression_gates():
+        assert EXPRESSION_GATES.is_file(), "expression-gates owner file missing"
+        text = EXPRESSION_GATES.read_text(encoding="utf-8")
+>       assert "散文视图" in text, "marker rule sentence missing from expression-gates owner"
+E       AssertionError: marker rule sentence missing from expression-gates owner
+E       assert '散文视图' in '# Expression Gates — 文档型门禁算子集\n\n**Owner（唯一所有者）**: 本文件 `shared/workflow/expression-gates.md` 是「文档型门禁」的唯一所有者。\n它拥有：**封...scripts/python/flow-class-check.py` |\n| 事实一致性检查器（读者 / 证据 / 副本 / 计数四面） | `scripts/python/doc-consistency-check.py` |\n'
+
+tests/contract/test_docs_evidence_gate.py:1223: AssertionError
+___________________ test_c25d_update_baseline_initial_freeze ___________________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw14/test_c25d_update_baseline_init0')
+
+    def test_c25d_update_baseline_initial_freeze(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        before_files = set(_tree_file_map(root).keys())
+        proc = _run(
+            DOCS_UTILS, "--action", "update-baseline",
+            "--root", str(root), "--note", "upstream snapshot",
+        )
+>       assert proc.returncode == 0, (
+            "update-baseline must be an accepted action: rc=%d stderr=%r"
+            % (proc.returncode, proc.stderr[-400:])
+        )
+E       AssertionError: update-baseline must be an accepted action: rc=2 stderr=' --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the framework version, then exit\nside-effects: writes only through the options it documents; a flag-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:614: AssertionError
+_____________ test_c25d_fixed_violation_leaves_stale_entry_visible _____________
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw18/test_c25d_fixed_violation_leav0')
+
+    def test_c25d_fixed_violation_leaves_stale_entry_visible(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        freeze = _run(
+            DOCS_UTILS, "--action", "update-baseline",
+            "--root", str(root), "--note", "snap",
+        )
+>       assert freeze.returncode == 0, "update-baseline precondition failed"
+E       AssertionError: update-baseline precondition failed
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:763: AssertionError
+_____________ test_c25d_allow_special_flows_through_classification _____________
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw21/test_c25d_allow_special_flows_0')
+
+    def test_c25d_allow_special_flows_through_classification(tmp_path: Path):
+        root = tmp_path / "root"
+        _write(root / "CUSTOM.md", "# Custom\n")
+        _write(root / "DESIGN.md", "# Design\n")
+        freeze = _run(
+            DOCS_UTILS, "--action", "update-baseline",
+            "--root", str(root), "--allow-special", "CUSTOM.md", "--note", "n",
+        )
+>       assert freeze.returncode == 0, (
+            "update-baseline with --allow-special failed: rc=%d stderr=%r"
+            % (freeze.returncode, freeze.stderr[-400:])
+        )
+E       AssertionError: update-baseline with --allow-special failed: rc=2 stderr=' --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the framework version, then exit\nside-effects: writes only through the options it documents; a flag-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:954: AssertionError
+_______________ test_c25d_validate_with_baseline_known_exit_zero _______________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw15/test_c25d_validate_with_baseli0')
+
+    def test_c25d_validate_with_baseline_known_exit_zero(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        freeze = _run(
+            DOCS_UTILS, "--action", "update-baseline",
+            "--root", str(root), "--note", "snap",
+        )
+>       assert freeze.returncode == 0, (
+            "update-baseline precondition failed: rc=%d stderr=%r"
+            % (freeze.returncode, freeze.stderr[-400:])
+        )
+E       AssertionError: update-baseline precondition failed: rc=2 stderr=' --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the framework version, then exit\nside-effects: writes only through the options it documents; a flag-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:669: AssertionError
+_____________ test_c25f_docs_utils_accepts_update_baseline_action ______________
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw30/test_c25f_docs_utils_accepts_u0')
+
+    def test_c25f_docs_utils_accepts_update_baseline_action(tmp_path: Path):
+        root = tmp_path / "empty-root"
+        root.mkdir()
+        proc = _run(
+            DOCS_UTILS, "--action", "update-baseline", "--root", str(root),
+        )
+>       assert proc.returncode == 0, (
+            "--action update-baseline must be accepted: rc=%d stderr=%r"
+            % (proc.returncode, proc.stderr[-400:])
+        )
+E       AssertionError: --action update-baseline must be accepted: rc=2 stderr="--apply] [--moves MOVES]\n                     [--scope SCOPE] [--summary SUMMARY]\n                     [--items-file ITEMS_FILE] [--record FILE] [--only DOC]\n                     [--json] [--allow-special NAME]\ndocs-utils.py: error: argument --action: invalid choice: 'update-baseline' (choose from 'scan', 'expire', 'clean', 'archive-check', 'stats', 'validate', 'fix-links', 'audit', 'obligation')\n"
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...' (choose from 'scan', 'expire', 'clean', 'archive-check', 'stats', 'validate', 'fix-links', 'audit', 'obligation')\n").returncode
+
+tests/contract/test_docs_evidence_gate.py:1159: AssertionError
+_________ test_c25e_new_out_of_baseline_structure_violation_fails_gate _________
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw24/test_c25e_new_out_of_baseline_0')
+
+    def test_c25e_new_out_of_baseline_structure_violation_fails_gate(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        freeze = _run(
+            DOCS_UTILS, "--action", "update-baseline",
+            "--root", str(root), "--note", "snap",
+        )
+>       assert freeze.returncode == 0, (
+            "apply this action before the structure gate: rc=%d stderr=%r"
+            % (freeze.returncode, freeze.stderr[-400:])
+        )
+E       AssertionError: apply this action before the structure gate: rc=2 stderr=' --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the framework version, then exit\nside-effects: writes only through the options it documents; a flag-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:1054: AssertionError
+____________ test_c25f_docs_utils_help_advertises_baseline_and_note ____________
+[gw26] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c25f_docs_utils_help_advertises_baseline_and_note():
+        proc = _run(DOCS_UTILS, "--help")
+        assert proc.returncode == 0, "docs-utils --help must exit 0"
+        for option in ("--baseline", "--note"):
+>           assert option in proc.stdout, (
+                "docs-utils --help must list %s; got %r" % (option, proc.stdout[:400])
+            )
+E           AssertionError: docs-utils --help must list --baseline; got 'usage: docs-utils.py [options]\noptions:\n  --action\n  --allow-special\n  --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the framework version, then exit\nside-effects: writes only through the options it documents; a flag-only invocation writes nothing\nexit-codes: 0 '
+E           assert '--baseline' in 'usage: docs-utils.py [options]\noptions:\n  --action\n  --allow-special\n  --apply\n  --items-file\n  --json\n  --mov...-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'
+E            +  where 'usage: docs-utils.py [options]\noptions:\n  --action\n  --allow-special\n  --apply\n  --items-file\n  --json\n  --mov...-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n' = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...tion writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n', stderr='').stdout
+
+tests/contract/test_docs_evidence_gate.py:1109: AssertionError
+_____________ test_c25d_identity_change_is_new_and_old_entry_stale _____________
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw17/test_c25d_identity_change_is_n0')
+
+    def test_c25d_identity_change_is_new_and_old_entry_stale(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        freeze = _run(
+            DOCS_UTILS, "--action", "update-baseline",
+            "--root", str(root), "--note", "snap",
+        )
+>       assert freeze.returncode == 0, "update-baseline precondition failed"
+E       AssertionError: update-baseline precondition failed
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:732: AssertionError
+___________ test_c25d_update_baseline_lifecycle_note_and_idempotence ___________
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw20/test_c25d_update_baseline_life0')
+
+    def test_c25d_update_baseline_lifecycle_note_and_idempotence(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        first = _run(
+            DOCS_UTILS, "--action", "update-baseline",
+            "--root", str(root), "--note", "first",
+        )
+>       assert first.returncode == 0, (
+            "update-baseline initial run failed: rc=%d stderr=%r"
+            % (first.returncode, first.stderr[-400:])
+        )
+E       AssertionError: update-baseline initial run failed: rc=2 stderr=' --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the framework version, then exit\nside-effects: writes only through the options it documents; a flag-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:856: AssertionError
+____________ test_c25a_inline_code_only_marker_produces_no_finding _____________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw0/test_c25a_inline_code_only_mar0')
+
+    def test_c25a_inline_code_only_marker_produces_no_finding(tmp_path: Path):
+        doc = _write(
+            tmp_path / "inline.md",
+            "# Fixture\n\n"
+            "单反引号 `证据：` 只是语法示例。\n"
+            "半角 `证据:` 也只是示例。\n"
+            "多反引号 ``证据：实测`` 与 ```证据:``` 仍只是示例。\n",
+        )
+        proc, payload = _verify(doc)
+>       assert proc.returncode == 0, (
+            "inline-code-only markers must not be judged as annotated assertions: rc=%d stdout=%r"
+            % (proc.returncode, proc.stdout[:600])
+        )
+E       AssertionError: inline-code-only markers must not be judged as annotated assertions: rc=1 stdout='{"action": "verify", "checked_at": "2026-12-16T09:14:12Z", "scope": {"spec_dir": null, "paths": ["/tmp/pytest-of-agent/pytest-30789/popen-gw0/test_c25a_inline_code_only_mar0/inline.md"], "files_scanned": 1, "owners": ["shared/guidelines/requirements-guidelines.md", "shared/guidelines/user-facing-comprehension.md", "shared/workflow/expression-gates.md", "shared/guidelines/one-source-of-truth.md", "skills/external/create-docs/SKILL.md", "skills/external/create-docs/scripts/docs-utils.py", "skills/internal/review-sdd-process/SKILL.md", "templates/review-template.md", "scripts/python/validate-requ'
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...组出现）"}], "count_check": {"status": "not-run", "reason": "count face not requested"}, "degradations": []}\n', stderr='').returncode
+
+tests/contract/test_docs_evidence_gate.py:303: AssertionError
+____________________ test_c25f_flag_scope_baseline_and_note ____________________
+[gw31] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw31/test_c25f_flag_scope_baseline_0')
+
+    def test_c25f_flag_scope_baseline_and_note(tmp_path: Path):
+        root = tmp_path / "root"
+        root.mkdir()
+        wrong_baseline = _run(
+            DOCS_UTILS, "--action", "scan", "--root", str(root),
+            "--baseline", str(root / "b.json"),
+        )
+        assert wrong_baseline.returncode == 2, (
+            "--baseline outside validate/update-baseline must be an input error exit 2"
+        )
+>       assert _input_error_prefix_on_stderr(wrong_baseline), (
+            "--baseline scope error must use the input-error prefix; stderr=%r"
+            % wrong_baseline.stderr[:300]
+        )
+E       AssertionError: --baseline scope error must use the input-error prefix; stderr='error: unrecognized option: --baseline\nusage: docs-utils.py [options]\noptions:\n  --action\n  --allow-special\n  --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the fr'
+E       assert False
+E        +  where False = _input_error_prefix_on_stderr(CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'))
+
+tests/contract/test_docs_evidence_gate.py:1179: AssertionError
+__________________ test_c25d_new_violation_reported_exit_one ___________________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw16/test_c25d_new_violation_report0')
+
+    def test_c25d_new_violation_reported_exit_one(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        freeze = _run(DOCS_UTILS, "--action", "update-baseline", "--root", str(root))
+>       assert freeze.returncode == 0, "update-baseline precondition failed"
+E       AssertionError: update-baseline precondition failed
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...' (choose from 'scan', 'expire', 'clean', 'archive-check', 'stats', 'validate', 'fix-links', 'audit', 'obligation')\n").returncode
+
+tests/contract/test_docs_evidence_gate.py:709: AssertionError
+____ test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side ____
+[gw35] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side():
+        expected_docs_owner = "skills/external/create-docs/scripts/docs-utils.py"
+        expected_ref_owner = "skills/external/create-docs/references/engine-invocations.md"
+        baseline_owners = {
+            expected_docs_owner,
+            expected_ref_owner,
+            "shared/workflow/expression-gates.md",
+            "skills/external/create-docs/SKILL.md",
+        }
+        update_owners = {expected_docs_owner, expected_ref_owner}
+        update_hits = set()
+        path_hits = set()
+        for path in _owner_surface_files():
+            rel = path.relative_to(REPO_ROOT).as_posix()
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            if "update-baseline" in text:
+                update_hits.add(rel)
+            if "validate-baseline.json" in text:
+                path_hits.add(rel)
+>       assert update_hits == update_owners, (
+            "update-baseline definition points must be exactly docs-utils + engine-invocations, "
+            "got %r" % sorted(update_hits)
+        )
+E       AssertionError: update-baseline definition points must be exactly docs-utils + engine-invocations, got []
+E       assert set() == {'skills/exte...ocs-utils.py'}
+E         
+E         Extra items in the right set:
+E         'skills/external/create-docs/scripts/docs-utils.py'
+E         'skills/external/create-docs/references/engine-invocations.md'
+E         Use -v to get more diff
+
+tests/contract/test_docs_evidence_gate.py:1299: AssertionError
+________________ test_c25b_untracked_stale_reports_as_of_stale _________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw5/test_c25b_untracked_stale_repo0')
+
+    def test_c25b_untracked_stale_reports_as_of_stale(tmp_path: Path):
+        repo = _repo_with_head(tmp_path / "repo", date=DAY)
+        doc = _write(repo / "newdoc.md", _doc_text([_annotation(PREV_DAY)]))
+        proc, payload = _verify(doc, cwd=repo)
+        assert proc.returncode == 1, "an untracked stale annotation must fail the evidence face"
+>       assert "as-of-stale" in _rule_names(payload), (
+            "as-of %s earlier than HEAD date %s must report as-of-stale, got %r"
+            % (PREV_DAY, DAY, _rule_names(payload))
+        )
+E       AssertionError: as-of 2019-12-31 earlier than HEAD date 2020-01-01 must report as-of-stale, got []
+E       assert 'as-of-stale' in []
+E        +  where [] = _rule_names({'action': 'verify', 'checked_at': '2026-12-16T09:14:12Z', 'count_check': {'reason': 'count face not requested', 'stat...789/popen-gw5/test_c25b_untracked_stale_repo0/repo/newdoc.md', 'reason': 'no commit history for newdoc.md', ...}], ...})
+
+tests/contract/test_docs_evidence_gate.py:405: AssertionError
+____________ test_c25d_missing_and_malformed_baseline_input_errors _____________
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw19/test_c25d_missing_and_malforme0')
+
+    def test_c25d_missing_and_malformed_baseline_input_errors(tmp_path: Path):
+        root = _docs_root(tmp_path)
+        bad_dir = tmp_path / "bad"
+        cases: list[tuple[str, Path]] = []
+        cases.append(("missing", tmp_path / "absent-baseline.json"))
+        cases.append(("directory", root))
+        cases.append(("invalid-json", _write(bad_dir / "invalid.json", "{not json")))
+        cases.append(("top-list", _write(bad_dir / "top-list.json", json.dumps([]))))
+        cases.append(("extra-top-key", _write(
+            bad_dir / "extra-top.json", json.dumps({"entries": [], "extra": 1})
+        )))
+        cases.append(("missing-entries", _write(
+            bad_dir / "missing-entries.json", json.dumps({"other": []})
+        )))
+        cases.append(("entries-not-list", _write(
+            bad_dir / "entries-not-list.json", json.dumps({"entries": {}})
+        )))
+        cases.append(("entry-not-object", _write(
+            bad_dir / "entry-not-object.json", json.dumps({"entries": ["x"]})
+        )))
+        cases.append(("entry-missing-note", _write(
+            bad_dir / "entry-missing-note.json",
+            json.dumps({"entries": [{"kind": "k", "path": "p", "detail": "d"}]}),
+        )))
+        cases.append(("entry-extra-key", _write(
+            bad_dir / "entry-extra-key.json",
+            json.dumps({"entries": [
+                {"kind": "k", "path": "p", "detail": "d", "note": "", "extra": 1}
+            ]}),
+        )))
+        for field in ("kind", "path", "detail"):
+            entry = {"kind": "k", "path": "p", "detail": "d", "note": ""}
+            entry[field] = ""
+            cases.append(("empty-" + field, _write(
+                bad_dir / ("empty-" + field + ".json"),
+                json.dumps({"entries": [entry]}),
+            )))
+        cases.append(("wrong-type-note", _write(
+            bad_dir / "wrong-type-note.json",
+            json.dumps({"entries": [
+                {"kind": "k", "path": "p", "detail": "d", "note": 1}
+            ]}),
+        )))
+        cases.append(("wrong-type-kind", _write(
+            bad_dir / "wrong-type-kind.json",
+            json.dumps({"entries": [
+                {"kind": 1, "path": "p", "detail": "d", "note": ""}
+            ]}),
+        )))
+    
+        for label, baseline_path in cases:
+            proc = _run(
+                DOCS_UTILS, "--action", "validate",
+                "--root", str(root), "--baseline", str(baseline_path),
+            )
+            assert proc.returncode == 2, (
+                "%s baseline must be an input error (exit 2), got rc=%d stdout=%r stderr=%r"
+                % (label, proc.returncode, proc.stdout[:200], proc.stderr[:300])
+            )
+>           assert _input_error_prefix_on_stderr(proc), (
+                "%s baseline: stderr must carry a line starting with "
+                "'docs-utils: input error:'; got %r" % (label, proc.stderr[:300])
+            )
+E           AssertionError: missing baseline: stderr must carry a line starting with 'docs-utils: input error:'; got 'error: unrecognized option: --baseline\nusage: docs-utils.py [options]\noptions:\n  --action\n  --allow-special\n  --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the fr'
+E           assert False
+E            +  where False = _input_error_prefix_on_stderr(CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'))
+
+tests/contract/test_docs_evidence_gate.py:843: AssertionError
+______________ test_c25e_stale_and_malformed_annotation_fail_gate ______________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw23/test_c25e_stale_and_malformed_0')
+
+    def test_c25e_stale_and_malformed_annotation_fail_gate(tmp_path: Path):
+        repo = _repo_with_head(tmp_path / "repo", date=DAY)
+        stale_doc = _write(repo / "stale.md", _doc_text([_annotation(PREV_DAY)]))
+        p1, pay1 = _verify(stale_doc, cwd=repo)
+        assert p1.returncode == 1, "a stale annotation must make the gate exit non-zero"
+>       assert "as-of-stale" in _rule_names(pay1), (
+            "stale annotation must surface as-of-stale, got %r" % _rule_names(pay1)
+        )
+E       AssertionError: stale annotation must surface as-of-stale, got []
+E       assert 'as-of-stale' in []
+E        +  where [] = _rule_names({'action': 'verify', 'checked_at': '2026-12-16T09:14:12Z', 'count_check': {'reason': 'count face not requested', 'stat...0789/popen-gw23/test_c25e_stale_and_malformed_0/repo/stale.md', 'reason': 'no commit history for stale.md', ...}], ...})
+
+tests/contract/test_docs_evidence_gate.py:1034: AssertionError
+___________ test_c25a_prose_offset_after_earlier_inline_code_marker ____________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw3/test_c25a_prose_offset_after_e0')
+
+    def test_c25a_prose_offset_after_earlier_inline_code_marker(tmp_path: Path):
+        repo, doc = _repo_with_doc(
+            tmp_path / "repo",
+            ["语法示例 `证据：` 之后才是真断言（证据：实测，as-of 2020-01-01，source: `pytest -q` exit 0）。"],
+            date=DAY,
+        )
+        proc, payload = _verify(doc, cwd=repo)
+>       assert proc.returncode == 0, (
+            "the prose marker offset must drive field parsing; inline-code marker earlier in "
+            "the line must not poison grade/source: rc=%d findings=%r"
+            % (proc.returncode, _rule_names(payload))
+        )
+E       AssertionError: the prose marker offset must drive field parsing; inline-code marker earlier in the line must not poison grade/source: rc=1 findings=['grade-invalid']
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees... 引用）"}], "count_check": {"status": "not-run", "reason": "count face not requested"}, "degradations": []}\n', stderr='').returncode
+
+tests/contract/test_docs_evidence_gate.py:362: AssertionError
+________________ test_c25b_same_day_before_after_commit_parity _________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw8/test_c25b_same_day_before_afte0')
+
+    def test_c25b_same_day_before_after_commit_parity(tmp_path: Path):
+        repo = _repo_with_head(tmp_path / "repo", date=DAY)
+        doc = _write(repo / "newdoc.md", _doc_text([_annotation(DAY)]))
+        pre_proc, pre_payload = _verify(doc, cwd=repo)
+        pre_reading = _reading(pre_proc, pre_payload)
+>       assert pre_reading[0] == 0 and pre_reading[1] == "pass", (
+            "pre-commit untracked gate must pass; got %r" % (pre_reading,)
+        )
+E       AssertionError: pre-commit untracked gate must pass; got (1, 'not-evaluated', (), (('not-evaluated', '/tmp/pytest-of-agent/pytest-30789/popen-gw8/test_c25b_same_day_before_afte0/repo/newdoc.md', 3, 'no commit history for newdoc.md'),))
+E       assert (1 == 0)
+
+tests/contract/test_docs_evidence_gate.py:458: AssertionError
+____________________ test_c25e_gate_then_commit_end_to_end _____________________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw22/test_c25e_gate_then_commit_end0')
+
+    def test_c25e_gate_then_commit_end_to_end(tmp_path: Path):
+        repo = _repo_with_head(tmp_path / "repo", date=DAY)
+        lines = [_annotation(DAY), "参考：[详情](docs/a.md)"]
+        doc = _write(repo / "doc.md", _doc_text(lines))
+    
+        def gate() -> tuple[tuple, dict]:
+            proc, payload = _verify(doc, cwd=repo)
+            return _reading(proc, payload), payload
+    
+        r1, pay1 = gate()
+>       assert r1[0] == 0 and r1[1] == "pass", (
+            "pre-commit gate on an untracked fresh document must exit 0/pass; got %r findings=%r"
+            % (r1, _rule_names(pay1))
+        )
+E       AssertionError: pre-commit gate on an untracked fresh document must exit 0/pass; got (1, 'not-evaluated', (), (('not-evaluated', '/tmp/pytest-of-agent/pytest-30789/popen-gw22/test_c25e_gate_then_commit_end0/repo/doc.md', 3, 'no commit history for doc.md'),)) findings=[]
+E       assert (1 == 0)
+
+tests/contract/test_docs_evidence_gate.py:1002: AssertionError
+_____________ test_c25b_untracked_fresh_passes_with_head_baseline ______________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw4/test_c25b_untracked_fresh_pass0')
+
+    def test_c25b_untracked_fresh_passes_with_head_baseline(tmp_path: Path):
+        repo = _repo_with_head(tmp_path / "repo", date=DAY)
+        doc = _write(repo / "newdoc.md", _doc_text([_annotation(DAY)]))
+        os.utime(doc, (0, 0))
+        proc, payload = _verify(doc, cwd=repo)
+>       assert proc.returncode == 0, (
+            "an untracked fresh annotation must pass against the HEAD date, not filesystem "
+            "mtime: rc=%d findings=%r degradations=%r"
+            % (proc.returncode, _rule_names(payload), payload.get("degradations"))
+        )
+E       AssertionError: an untracked fresh annotation must pass against the HEAD date, not filesystem mtime: rc=1 findings=[] degradations=[{'face': 'evidence', 'status': 'not-evaluated', 'path': '/tmp/pytest-of-agent/pytest-30789/popen-gw4/test_c25b_untracked_fresh_pass0/repo/newdoc.md', 'line': 3, 'reason': 'no commit history for newdoc.md'}]
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...st_c25b_untracked_fresh_pass0/repo/newdoc.md", "line": 3, "reason": "no commit history for newdoc.md"}]}\n', stderr='').returncode
+
+tests/contract/test_docs_evidence_gate.py:380: AssertionError
+__________________ test_c25c_content_pointer_content_sequence __________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw9/test_c25c_content_pointer_cont0')
+
+    def test_c25c_content_pointer_content_sequence(tmp_path: Path):
+        repo = _git_init(tmp_path / "repo")
+        lines = [
+            _annotation(ASOF_MID),
+            "参考：[详情](docs/a.md)",
+        ]
+        doc = _write(repo / "doc.md", _doc_text(lines))
+        _commit(repo, "content", date=DAY)
+        p1, pay1 = _verify(doc, cwd=repo)
+        assert p1.returncode == 0 and (pay1.get("faces") or {}).get("evidence") == "pass", (
+            "content commit %s is the baseline; as-of %s must pass; findings=%r"
+            % (DAY, ASOF_MID, _rule_names(pay1))
+        )
+    
+        _write(doc, _doc_text([lines[0], "参考：[详情](docs/b.md)"]))
+        _commit(repo, "pointer only", date=LATER_DAY)
+        p2, pay2 = _verify(doc, cwd=repo)
+>       assert p2.returncode == 0, (
+            "a pointer-only commit must not reset the as-of baseline: rc=%d findings=%r"
+            % (p2.returncode, _rule_names(pay2))
+        )
+E       AssertionError: a pointer-only commit must not reset the as-of baseline: rc=1 findings=['as-of-stale']
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...或之后）"}], "count_check": {"status": "not-run", "reason": "count face not requested"}, "degradations": []}\n', stderr='').returncode
+
+tests/contract/test_docs_evidence_gate.py:493: AssertionError
+___________________ test_c25h_source_and_mirror_shapes_agree ___________________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-30789/popen-gw37/test_c25h_source_and_mirror_sh0')
+
+    def test_c25h_source_and_mirror_shapes_agree(tmp_path: Path):
+        repo, doc = _repo_with_doc(
+            tmp_path / "repo",
+            [
+                "行内代码 `证据：` 不是注记。",
+                _annotation(DAY),
+                "参考：[详情](docs/a.md)",
+            ],
+            date=DAY,
+        )
+        checker_readings = []
+        for checker in (CHECKER, CHECKER_MIRROR):
+            proc, payload = _verify(doc, cwd=repo, checker=checker)
+            checker_readings.append(_reading(proc, payload))
+        assert checker_readings[0] == checker_readings[1], (
+            "source and mirror checker shapes must agree: %r" % (checker_readings,)
+        )
+    
+        docs_readings = []
+        for script, label in ((DOCS_UTILS, "src"), (DOCS_UTILS_MIRROR, "mirror")):
+            root = _docs_root(tmp_path / ("docs-" + label))
+            update = _run(
+                script, "--action", "update-baseline",
+                "--root", str(root), "--note", "shared",
+            )
+>           assert update.returncode == 0, (
+                "%s update-baseline failed: rc=%d stderr=%r"
+                % (label, update.returncode, update.stderr[-400:])
+            )
+E           AssertionError: src update-baseline failed: rc=2 stderr=' --apply\n  --items-file\n  --json\n  --moves\n  --only\n  --record\n  --root\n  --scope\n  --summary\n  --yes\n  -h, --help    print this help and exit\n  --version     print the script name and the framework version, then exit\nside-effects: writes only through the options it documents; a flag-only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n'
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...only invocation writes nothing\nexit-codes: 0 success; 1 a documented check failed; 2 argument or environment error\n').returncode
+
+tests/contract/test_docs_evidence_gate.py:1399: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_owned_by_expression_gates
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_initial_freeze
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_fixed_violation_leaves_stale_entry_visible
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_allow_special_flows_through_classification
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_validate_with_baseline_known_exit_zero
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_accepts_update_baseline_action
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25e_new_out_of_baseline_structure_violation_fails_gate
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25f_docs_utils_help_advertises_baseline_and_note
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_identity_change_is_new_and_old_entry_stale
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_update_baseline_lifecycle_note_and_idempotence
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25a_inline_code_only_marker_produces_no_finding
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25f_flag_scope_baseline_and_note
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_new_violation_reported_exit_one
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_stale_reports_as_of_stale
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25d_missing_and_malformed_baseline_input_errors
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25e_stale_and_malformed_annotation_fail_gate
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25a_prose_offset_after_earlier_inline_code_marker
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25b_same_day_before_after_commit_parity
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25e_gate_then_commit_end_to_end
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_fresh_passes_with_head_baseline
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25c_content_pointer_content_sequence
+FAILED tests/contract/test_docs_evidence_gate.py::test_c25h_source_and_mirror_shapes_agree
+======================== 23 failed, 16 passed in 6.64s =========================
+
+# exit status: 1
