@@ -421,3 +421,9 @@ verdict `accept`, final_path 3/3 pass, four completion conditions all true, task
 smoke record pass, reasons empty). The status-landing procedure of
 `.specify/skills/internal/implement-feature/SKILL.md` § Step 9 was followed: accept first, then the
 two carriers `Planned → Implemented`, then re-validation on the tree being closed.
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c
+HARD_GATE_END_SHA=935b9d983cadc46d88618595c160417da9f1bcbc
+`base` 取本线 feature base `3152eaa21`（`requirements.md` 首次落盘提交 `1ea8eff48` 的祖父：`1ea8eff48` 的第一父提交为 observer 实例提交 `801a4837b`，其第一父即 `3152eaa21`）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
