@@ -1,0 +1,156 @@
+# Review round 2 deterministic gates — 127-deterministic-checklist-gate — 2026-12-16T12:05:05Z
+
+## validate-requirements
+file: .specify/specs/127-deterministic-checklist-gate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 402 lines, 37 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+ rc=0
+
+## validate-tasks
+PASS: .specify/specs/127-deterministic-checklist-gate/tasks.md — 0 error(s), 0 warning(s)
+ rc=0
+
+## tasks row counts (tasks.md)
+total_task_rows=48
+done_X=48
+open_bracket=0
+deferred_tilde=0
+inprogress_gt=0
+open_or_gt_any=0
+green_mark_count=44
+
+## validate-decision-tensions
+spec: .specify/specs/127-deterministic-checklist-gate
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 725 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+ rc=0
+
+## pre-analyze requirements
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=7 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 534, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 537, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 94, "message": "path does not exist under the repo: .specify/skills/..."}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 131, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 165, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/..."}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 46, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements-quality-2026-12-16.md", "line": 17, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md"}], "summary": {"errors": 0, "advisories": 7, "waived": 0, "fr": 28, "sc": 9, "tasks": 48, "clauses": 42, "files": 14}, "checked_at": "2026-12-16T12:05:06Z"}
+ rc=0
+
+## pre-analyze plan
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=7 waived=0
+{"stage": "plan", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 534, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 537, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 94, "message": "path does not exist under the repo: .specify/skills/..."}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 131, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 165, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/..."}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 46, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements-quality-2026-12-16.md", "line": 17, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md"}], "summary": {"errors": 0, "advisories": 7, "waived": 0, "fr": 28, "sc": 9, "tasks": 48, "clauses": 42, "files": 14}, "checked_at": "2026-12-16T12:05:06Z"}
+ rc=0
+
+## pre-analyze tasks
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=7 waived=0
+{"stage": "tasks", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 534, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 537, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 94, "message": "path does not exist under the repo: .specify/skills/..."}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 131, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 165, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/..."}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 46, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements-quality-2026-12-16.md", "line": 17, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md"}], "summary": {"errors": 0, "advisories": 7, "waived": 0, "fr": 28, "sc": 9, "tasks": 48, "clauses": 42, "files": 14}, "checked_at": "2026-12-16T12:05:06Z"}
+ rc=0
+
+## decomposition-check mode tasks
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 28, "task_count": 48, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-16T12:05:06Z"}
+ rc=0
+
+## green marks on task rows only
+task_row_green_marks=42
+validate-tasks --json green summary:
+{'status': 'PASS', 'errors': [], 'warnings': []}
+{"file": ".specify/specs/127-deterministic-checklist-gate/tasks.md", "errors": [], "warnings": [], "status": "PASS", "green_claims": [{"contract_file": "contracts/engine-interface.contract.md", "clause_id": "C-01", "task_id": "T007", "phase": "## Phase 3: User Story 2 - 确定性 checklist 校验器：CHK 连续性、可追溯、禁起首、`file:line` (Priority: P1)"}, {"contract_file": "contracts/engine-interface.contract.md", "clau
+
+## account-clause-coverage
+ rc=0
+spec-dir: .specify/specs/127-deterministic-checklist-gate
+corpus:   .specify/specs/*/contracts/*
+scanned 422 files: parsed 319 + named-unparseable 103 == 422  [relational sentinel OK]
+clause universe: 3305 distinct names over 319 parsed files (3324 ids extracted)
+claimed clauses (this feature): 42
+baseline: .specify/specs/127-deterministic-checklist-gate/coverage-baseline.txt (785 names)
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 28 of 28 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+
+## doc-consistency reader on checklist
+doc-consistency-check: verify
+checked_at: 2026-12-16T12:05:37Z
+faces: reader=pass
+files_scanned: 14
+findings: 0
+ rc=0
+
+## compile-embeds --check
+compile-embeds --check: 87 units, zero drift
+ rc=0
+
+## regen-command-copies --check
+OK: all per-tool command copies match the source templates.
+ rc=0
+
+## sync-mirrors --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (141 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+ rc=0
+
+## script-interface-check (corrected invocation)
+candidates=3 applicable=3 exempt=3 violations=0
+ rc=0
+
+## audit-plan-changes (repair commit vs 629de9e2b; declarations from review-repair-r1 PLAN-EDIT line)
+PLAN-EDIT: .specify/specs/127-deterministic-checklist-gate/plan.md — Fact Impact Sweep F7 pattern 增加 BASELINE_SHA256|UNCHANGED_SHA256 字节钉命中面、补记两个 affected 模块并把 Reading 更新为 9 test files / 9 fact entries（review-repair-r1）；分类=minor
+{
+  "base": "629de9e2b1284be7f33e938f50ece3fed5338c49",
+  "head": "6871f2aeea406f5247db42e9b2b478aadbdefb95",
+  "plan_owned": [
+    ".specify/specs/127-deterministic-checklist-gate/plan.md",
+    ".specify/specs/127-deterministic-checklist-gate/data-model.md",
+    ".specify/specs/127-deterministic-checklist-gate/contracts",
+    ".specify/specs/127-deterministic-checklist-gate/quickstart.md",
+    ".specify/specs/127-deterministic-checklist-gate/research.md",
+    ".specify/specs/127-deterministic-checklist-gate/feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/127-deterministic-checklist-gate/plan.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: .specify/specs/127-deterministic-checklist-gate/plan.md — Fact Impact Sweep F7 pattern 增加 BASELINE_SHA256|UNCHANGED_SHA256 字节钉命中面、补记两个 affected 模块并把 Reading 更新为 9 test files / 9 fact entries（review-repair-r1）；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/127-deterministic-checklist-gate/plan.md",
+      "added": 6,
+      "deleted": 4
+    }
+  ]
+}
+ rc=0
+
+## verification.md SC-007 lines
+58:SC-007_status=pass
+59:SC-007_value=new guards green (77 passed); wider related guard suite after review-repair-r1: 12 modules (original 10 + tests/contract/test_stage_class_wiring.py + tests/contract/test_humanize_command_surface.py) 584 passed / 10 failed all within frozen baseline-failed.txt (285 entries), comm -13 empty (zero new failure names); byte pins re-measured same trip with no weakened assertions (test_stage_class_wiring.py BASELINE_SHA256 7 stage rows + docs UNCHANGED_SHA256; test_humanize_command_surface.py test_wc13_stage_class_pin_remeasured re-asserts the same pins; strip/sha assertion strength unchanged); seven affected pinned tests re-pinned same trip with no weakened assertions (5 T005-authored assertions green; 2 comment-only size refreshes); script-interface-check violations=0 for scripts/python/validate-checklist.py, its mirror and run-determination.py; existing validators untouched
+60:SC-007_note=supporting path: name-level baseline comparison + pinned re-pin + script-interface reading
+61:SC-007_evidence=test-evidence/us7-new-guards.txt; test-evidence/us7-repin.txt; test-evidence/us7-related-suite.txt; test-evidence/review-repair-r1-guard-run.txt; test-evidence/out-of-scope-preservation.txt
