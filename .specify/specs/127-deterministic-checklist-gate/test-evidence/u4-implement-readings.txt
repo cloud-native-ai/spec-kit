@@ -1,0 +1,25 @@
+# U4 — implement 独立校验读数（127-deterministic-checklist-gate）
+
+- U4 时间: 2026-12-16T11:45Z
+- 四条件:
+  1. 哨兵: `IMPLEMENT-DONE`（exit=0 sentinel=1；log 末行）✓
+  2. 产物: 4 包提交链 + `implement-integrate` 收尾提交 `629de9e2b`（closure-verdict-rerun.json + HARD_GATE 两行）✓
+  3. 纪律: 工作树 clean（提交后）；无 push；PLAN-EDIT 无（`audit-plan-changes` spec 相对路径 `touched_paths=[]` `undeclared=false`）；`git status --porcelain` 空 ✓
+  4. Wrap-up 记账: 驱动侧补跑 `/speckit.implement`（session `20261216T114209Z-run-determination-speckit-implement-r20261216t075306z-127a.md`、feedback `20261216T114210Z-speckit-implement.md` feature=127、exec-quant `20261216T114210300203Z-46ac7adc.json`、closeout receipt `20261216T114500Z-…-implement.md`）✓
+- 115 记录式硬门读数:
+  - 载荷: `.specify/specs/127-deterministic-checklist-gate/test-evidence/closure-verdict.json` — `verdict=accept`、`claimed_status=Planned`（候选树读数，预期）、`final_path pass=4/4`、`waived=[]` ✓
+  - 身份行: `stage-evidence-index.md` — `CLOSURE_READING_COMMIT=840f4cc7407220f9f257cac1348e6a6c10c6f004`；`CLOSURE_READING_TREE_STATE=candidate-close-out-tree`；`CLOSURE_READING_AT=2026-12-16T11:33:19Z` ✓
+  - 身份匹配: `git rev-parse edcfc39c041164c5e3ee4dcf8162a5d6a941e0db^` = `840f4cc7407220f9f257cac1348e6a6c10c6f004` == CLOSURE_READING_COMMIT ✓；收尾提交 `edcfc39c0` 文件含 payload + index + 两载体（均 `Implemented`）✓
+  - U4 独立复跑（在 `edcfc39c0` 确切树 `git archive` 解包目录上运行同一引擎）: `closure-acceptance-check.py --spec-dir … --repo …` → rc=0，`verdict=accept`、`claimed_status=Implemented`、`final_path pass=4/4`、`waived=[]` → 与载荷 verdict 一致 ✓（输出 `test-evidence/u4-rerun.json`）
+  - `HARD_GATE_END_SHA` 重写: 由收尾前值 `840f4cc74` 重写为被校验收尾提交 `edcfc39c041164c5e3ee4dcf8162a5d6a941e0db` 并提交记录行（本 commit）✓
+  - `HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c` ✓
+- 收口后包含性读数（115 (6) 守卫）:
+  - 命令: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py -q`
+  - 结果: rc=1，**14 passed / 2 failed**；失败名 = `test_u4_additive_readings_present`、`test_in_set_structural_invariants` —— 两失败名均在 E2 baseline `baseline-failed.txt`（285 名）内，无新增失败（该守卫模块面向 115 自身 spec，本线改变集不改变其既有基线状态）；原始输出 `test-evidence/u4-guard-run.txt`
+- 其它确定性检查:
+  - 两载体状态：`.specify/features.md` 127 行 = `Implemented`；`.specify/features/127-deterministic-checklist-gate.md` `**Status**: Implemented`（一致）✓
+  - `tasks.md` 开放行 `^- \[[ >]\]` 计数 = 0（48/48 `[X]`）✓
+  - `verification.md` `SC-001…SC-009` 各带 `SC-NNN_status=` 行（9/9；SC-001…008 pass、SC-009 partial supporting）；smoke 三键齐备（`smoke_command=` / `smoke_exit_code=0` / `smoke_evidence_path=` 存在非空）✓
+  - test budget 审计（implement）: `slots=baseline:1 closure:0 reruns=0 exceptions=0 unknown=1 environment_failures=0`；`stages=6 complete=5`；fail 原因 = `review` 阶段证据缺失（预期，review 未跑）→ `test-evidence/test-budget-audit-implement.txt` ✓
+  - `audit-plan-changes --base a5627d6b7 --head HEAD --plan-owned .specify/specs/127-deterministic-checklist-gate/{plan.md,data-model.md,contracts,quickstart.md,research.md,feature-ref.md} --declarations 空` → `touched_paths=[]`、`undeclared=false`、`classification=none` ✓（注：首轮用 basename pathspec 曾误匹配 `templates/commands/{plan,research}.md` —— 属 pathspec 宽匹配，非 plan-owned 触碰；已以 spec 相对路径复核为 0）
+- 四包 verifier verdict: pkg1 pass(7/7)、pkg2 pass(15/15)、pkg3 pass(16/16)、pkg4 pass(13/13)

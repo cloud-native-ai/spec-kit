@@ -1,0 +1,43 @@
+# Out-of-scope preservation audit — 127-deterministic-checklist-gate — T043 (PKG-4, US1)
+# date: 2026-12-16
+# baseline: feature base 3152eaa216f281b881e5df14ca68180fac3e142c
+
+## Existing validators unchanged (C-40 / FR-002 / FR-019)
+
+$ git diff --name-only 3152eaa216f281b881e5df14ca68180fac3e142c -- \
+    scripts/python/validate-requirements.py scripts/python/validate-tasks.py \
+    skills/external/sdd-loop-driver/scripts/pre-analyze-check.py \
+    scripts/python/doc-consistency-check.py
+(empty — diff_names=0)
+
+- validate-requirements.py / validate-tasks.py: rules, label sets and thresholds unchanged (byte-identical to base).
+- doc-consistency-check.py: unchanged (consumed read-only via --faces reader in tests/evidence).
+- pre-analyze-check.py: unchanged; pre-analyze `--stage` roster stays three values:
+
+$ grep -n -A 6 '^STAGES = {' skills/external/sdd-loop-driver/scripts/pre-analyze-check.py
+99:STAGES = {
+100-    "requirements": ("requirements.md",),
+101-    "plan": ("requirements.md", "plan.md"),
+102-    "tasks": ("requirements.md", "plan.md", "tasks.md"),
+103-}
+
+## src/specify_cli/__init__.py — text alignment only (no migrate engine semantics change)
+
+$ git diff --stat 3152eaa216f281b881e5df14ca68180fac3e142c -- src/specify_cli/__init__.py
+ src/specify_cli/__init__.py | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+Diff hunks (only the two `unknown-residue` refusal reason string literals changed):
+- `_migrate_plan_store_layout` refusal reason: `repair entry: move or remove these objects manually
+  after review, then re-run specify migrate` → `repair entry: /speckit.sanitize --lane layout
+  (converge the retired-container residue into the .specify/ layout root, then re-run specify migrate)`.
+- `_migrate_store_container_refuse` refusal reason: same text alignment to
+  `/speckit.sanitize --lane layout (...)`.
+- No control-flow, status/outcome, exit-code, zero-deletion, container-preservation or data-structure
+  change; no `specify migrate` engine semantics change.
+
+## Verdict
+
+PASS — existing validators' rules/labels/thresholds unchanged (only declared consumers), `--stage`
+roster stays requirements/plan/tasks (three values), and `src/specify_cli/__init__.py` carries only the
+pure-text repair-entry alignment (C-40).

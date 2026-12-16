@@ -126,6 +126,7 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 | requirements U4 | `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage requirements --repo <repo>` | `fail` → 修复制品后重跑；连续两轮失败按 stall 处置 |
 | plan U4（tasks 派发前） | `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage plan --repo <repo>` | 同上 |
 | tasks U4（analyze 派发前） | `python3 <skill-dir>/scripts/decomposition-check.py --mode tasks --requirements <spec-dir>/requirements.md --tasks <spec-dir>/tasks.md`，随后 `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage tasks --repo <repo>` | `split-required` 或 `fail` → 不得派发 analyze |
+| checklist U4（implement 派发前） | `python3 .specify/scripts/python/validate-checklist.py <new checklist> --requirements <spec-dir>/requirements.md --json` | exit 0 且 `status=ok` 为完成条件之一；非 0 或非 ok → 修复 checklist 后重跑 |
 
 - 预检失败是**阶段门失败**，不是 analyze 的替代：修复后仍必须派发 analyze 并满足其 CRITICAL/HIGH 判据。
 - `--strict` 把 `missing-path` advisory 升级为阻挡；`--waive CHECK:path:line` 只做逐行豁免，理由写入状态脊。

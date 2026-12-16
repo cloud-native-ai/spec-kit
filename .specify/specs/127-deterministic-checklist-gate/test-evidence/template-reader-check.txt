@@ -1,0 +1,75 @@
+# Template reader face check — 127-deterministic-checklist-gate — T024 (PKG-3, US4)
+# date: 2026-12-16
+# sanctioned temp root: .specify/.tmp/127-template-reader-check (cleaned in the same operation)
+
+## Pre-write ignore check (`.specify/shared/guidelines/gitignore-discipline.md` § 2–3)
+
+$ python3 scripts/python/gitignore-gate.py check-ignore .specify/.tmp/127-template-reader-check
+{"results":[{"path":".specify/.tmp/127-template-reader-check","verdict":"ignored"}]}
+rc=0
+
+## Derived minimal checklist reader face (template copied verbatim)
+
+$ cp templates/checklist-template.md .specify/.tmp/127-template-reader-check/derived-checklist.md
+$ python3 scripts/python/doc-consistency-check.py --faces reader --path .specify/.tmp/127-template-reader-check/derived-checklist.md
+doc-consistency-check: verify
+checked_at: 2026-12-16T11:16:33Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+
+## Mutation probes (each expects `reader-declaration-missing` exit 1)
+
+== mutation deleted-Readers ==
+doc-consistency-check: verify
+checked_at: 2026-12-16T11:16:33Z
+faces: reader=fail
+files_scanned: 1
+.specify/.tmp/127-template-reader-check/deleted-Readers.md:1: reader-declaration-missing: missing or empty reader declaration: readers
+    fix: 补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）
+findings: 1
+rc=1
+
+== mutation cleared-Readers ==
+doc-consistency-check: verify
+checked_at: 2026-12-16T11:16:33Z
+faces: reader=fail
+files_scanned: 1
+.specify/.tmp/127-template-reader-check/cleared-Readers.md:1: reader-declaration-missing: missing or empty reader declaration: readers
+    fix: 补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）
+findings: 1
+rc=1
+
+== mutation deleted-Reading-scenario ==
+doc-consistency-check: verify
+checked_at: 2026-12-16T11:16:33Z
+faces: reader=fail
+files_scanned: 1
+.specify/.tmp/127-template-reader-check/deleted-Reading-scenario.md:1: reader-declaration-missing: missing or empty reader declaration: reading_scenario
+    fix: 补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）
+findings: 1
+rc=1
+
+== mutation cleared-Reading-scenario ==
+doc-consistency-check: verify
+checked_at: 2026-12-16T11:16:33Z
+faces: reader=fail
+files_scanned: 1
+.specify/.tmp/127-template-reader-check/cleared-Reading-scenario.md:1: reader-declaration-missing: missing or empty reader declaration: reading_scenario
+    fix: 补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）
+findings: 1
+rc=1
+
+ALL MUTATION PROBES RED AS EXPECTED
+cleanup: .specify/.tmp/127-template-reader-check removed in the same operation (exists=no)
+
+## Mirror parity (template)
+
+$ python3 scripts/python/sync-mirrors.py --write --only templates/checklist-template.md
+scope --only: templates/checklist-template.md
+DIFF .specify/templates/checklist-template.md
+sync  templates/ -> .specify/templates/ (1 files)
+rc=0
+$ cmp templates/checklist-template.md .specify/templates/checklist-template.md
+cmp_identical=yes (rc=0)

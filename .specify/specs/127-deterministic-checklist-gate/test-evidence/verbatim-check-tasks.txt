@@ -1,0 +1,31 @@
+# Verbatim final re-check (tasks stage) — 127-deterministic-checklist-gate — T044 (PKG-4, US1)
+# date: 2026-12-16
+# method: character-for-character Python comparison of brief §1.1/§1.2 originals vs requirements.md **Input** quoted payloads
+# brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md
+# requirements_path: .specify/specs/127-deterministic-checklist-gate/requirements.md (read-only; not modified)
+
+## Five **Input** quotes vs brief §1.1 / §1.2 (diff must be empty)
+
+1.1 授权行: exact=True brief_chars=60 requirements_chars=60 equal=True
+行 377: exact=True brief_chars=101 requirements_chars=101 equal=True
+行 381: exact=True brief_chars=222 requirements_chars=222 equal=True
+行 389: exact=True brief_chars=161 requirements_chars=161 equal=True
+行 372: exact=True brief_chars=220 requirements_chars=220 equal=True
+ALL_VERBATIM: True (five payloads compared character-for-character; diff empty)
+
+## requirements.md unchanged / read-only (C-41)
+
+$ git diff --name-only a5627d6b7ee6c1f78ea5fbf1c14e0468f3825ffe..HEAD -- .specify/specs/127-deterministic-checklist-gate/requirements.md
+(empty)
+
+- requirements_diff_vs_implement_entry = '' (no implement-stage write to requirements.md)
+- Input_lines_unchanged_since_requirements_commit (4f3d4bfd0) = True
+- FR_count=28 (FR-001…FR-028); SC_count=9 (SC-001…SC-009); definition sets unchanged
+- FR_sha256=d2606c797ef7fbc6e8b02a45999287cf1edbc1debbc376bad5bb6e4614519d6d
+- SC_sha256=3b8ed4ac6942aa0505e640fc6d1e43681baf50bffeb01eab23fddd43e60662eb
+- Input_sha256=1cbc0d9324a71d823b6512e2922e6809d1c688c7c67985d4a6eb5b7f4e1c806f
+
+## Verdict
+
+PASS — five `**Input**` quotes match the dispatch brief §1.1/§1.2 character-for-character;
+requirements.md FR/SC/Input unchanged since requirements commit and untouched during implement (C-41).

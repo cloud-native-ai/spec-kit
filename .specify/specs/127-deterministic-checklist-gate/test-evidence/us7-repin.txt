@@ -1,0 +1,231 @@
+# US7 pinned-test same-trip re-pin — 127-deterministic-checklist-gate — T038 (PKG-4, US7)
+# date: 2026-12-16
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_compile_propagation_order.py tests/contract/test_feedback_step_reference_form.py tests/contract/test_docs_step_injection.py tests/contract/test_review_p1_recheck_waiver.py tests/contract/test_expression_compatibility.py tests/integration/test_store_layout_migration_us1_us2.py tests/integration/test_store_layout_migration_us3_us6.py --names-out .specify/.tmp/127-pkg4-t038-names.txt
+# five T005-authored pinned files verified green, assertions unchanged (no weakening): test_compile_propagation_order.py (manifest --feature + compiled-face --feature <FEATURE>), test_review_p1_recheck_waiver.py (validator-call assertion; §5 recheck literals kept), test_expression_compatibility.py (create-checklist moved out of _FEATURE_087_BANNER_ONLY into authored ALLOWED_POST_BASELINE_CHANGES entry with markers validate-checklist.py / checklist-validator-), test_store_layout_migration_us1_us2.py + test_store_layout_migration_us3_us6.py (existing unknown-residue assertions kept + repair-entry literal assertion)
+# two comment-only size refreshes (measured 2026-12-16 after T031 --feature propagation): tests/contract/test_feedback_step_reference_form.py L39 ~2135 B -> ~2409 B (largest compiled face = skills/external/humanize-conclusion/SKILL.md Wrap-up 2409 B; MAX_SECTION_BYTES = 2500 unchanged); tests/contract/test_docs_step_injection.py L163 ~1777 B -> ~2018 B (largest compiled command face = requirements.md Wrap-up 2018 B; len(body)=1898 chars; "< 2500" assertion unchanged)
+# result: rc=1; 338 passed, 7 failed; all 7 failed names are pre-existing baseline names (comm -13 baseline-failed.txt names-out = empty)
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_compile_propagation_order.py tests/contract/test_feedback_step_reference_form.py tests/contract/test_docs_step_injection.py tests/contract/test_review_p1_recheck_waiver.py tests/contract/test_expression_compatibility.py tests/integration/test_store_layout_migration_us1_us2.py tests/integration/test_store_layout_migration_us3_us6.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [345 items]
+
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 83%]
+........F.........F.FFFFF................................                [100%]
+=================================== FAILURES ===================================
+______________________ test_c1_skill_inventory_is_frozen _______________________
+[gw128] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_skill_inventory_is_frozen():
+        found = sorted(
+            "%s/%s" % (layer, directory.name)
+            for layer in ("external", "internal")
+            for directory in (SKILLS_DIR / layer).iterdir()
+            if directory.is_dir() and (directory / "SKILL.md").is_file()
+        )
+>       assert found == sorted(FROZEN_SKILLS), (
+            "skill inventory drifted (C-1: zero new / renamed / deleted skills). "
+            "expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_SKILLS),
+                len(found),
+                sorted(set(found) ^ set(FROZEN_SKILLS)),
+            )
+        )
+E       AssertionError: skill inventory drifted (C-1: zero new / renamed / deleted skills). expected 60, found 61; symmetric difference: ['internal/decide-batch']
+E       assert ['external/co...t-utils', ...] == ['external/co...t-utils', ...]
+E         
+E         At index 31 diff: 'internal/decide-batch' != 'internal/derive-architecture'
+E         Left contains one more item: 'internal/view-team'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:473: AssertionError
+_______________________ test_c5_wiring_surface_is_closed _______________________
+[gw132] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_wiring_surface_is_closed():
+        offenders: list[str] = []
+        for path in sorted(COMMANDS_DIR.glob("*.md")):
+            if path.name in WIRING_TEMPLATES + POST_077_WIRING_TEMPLATES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (path.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+        for skill_file in sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        ):
+            if skill_file.relative_to(REPO_ROOT).as_posix() in WIRING_SKILLS:
+                continue
+            text = skill_file.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (skill_file.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+>       assert not offenders, (
+            "C-5: wiring is closed to W1-W4; extra references found:\n- "
+            + "\n- ".join(offenders)
+        )
+E       AssertionError: C-5: wiring is closed to W1-W4; extra references found:
+E         - templates/commands/feedback.md -> flow-class-check.py
+E         - skills/external/improve-docs/SKILL.md -> doc-consistency-check.py
+E         - skills/internal/create-team/SKILL.md -> flow-class-check.py
+E       assert not ['templates/commands/feedback.md -> flow-class-check.py', 'skills/external/improve-docs/SKILL.md -> doc-consistency-check.py', 'skills/internal/create-team/SKILL.md -> flow-class-check.py']
+
+tests/contract/test_expression_compatibility.py:1223: AssertionError
+__________________________ test_c1_zero_new_commands ___________________________
+[gw127] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_zero_new_commands():
+        template_files = sorted(COMMANDS_DIR.glob("*.md"))
+        stems = sorted(path.stem for path in template_files)
+>       assert stems == sorted(FROZEN_COMMANDS), (
+            "command template name set drifted (C-1: zero new / renamed / deleted "
+            "commands). expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_COMMANDS),
+                len(stems),
+                sorted(set(stems) ^ set(FROZEN_COMMANDS)),
+            )
+        )
+E       AssertionError: command template name set drifted (C-1: zero new / renamed / deleted commands). expected 32, found 33; symmetric difference: ['decide']
+E       assert ['agents', 'a...itution', ...] == ['agents', 'a...itution', ...]
+E         
+E         At index 6 diff: 'decide' != 'derive'
+E         Left contains one more item: 'tools'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:447: AssertionError
+______________ test_c5_non_wiring_files_keep_their_frozen_hashes _______________
+[gw129] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_non_wiring_files_keep_their_frozen_hashes():
+>       manifest = _hash_manifest()
+                   ^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_compatibility.py:1048: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expression_compatibility.py:399: in _hash_manifest
+    text = _read(HASH_MANIFEST)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), "expected file missing: %s" % path.relative_to(REPO_ROOT)
+E       AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt').is_file
+
+tests/contract/test_expression_compatibility.py:325: AssertionError
+_______________ test_c9_pre_completion_specs_stay_byte_identical _______________
+[gw138] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c9_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, (
+                "SC-008: %s changed — 062 / 067 / 068 are referenced, never rewritten" % rel
+            )
+E           AssertionError: SC-008: .specify/specs/067-loop-efficiency-hardening/requirements.md changed — 062 / 067 / 068 are referenced, never rewritten
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_compatibility.py:1385: AssertionError
+______________ test_c5_untouchable_framework_paths_are_unchanged _______________
+[gw130] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_untouchable_framework_paths_are_unchanged():
+        # Slice-scoped completion guard: it answers "did 069a touch these?" — a later
+        # feature that legitimately edits them refreshes its own baseline record.
+        proc = _git(
+            "diff",
+            "--name-only",
+            PRE_CHANGE_HEAD,
+            "--",
+            "src/specify_cli",
+            "AGENTS.md",
+            ".specify/instructions.md",
+        )
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        changed = [
+            line.strip() for line in proc.stdout.splitlines()
+            if line.strip() and line.strip() not in ALLOWED_POST_BASELINE_PATHS
+        ]
+>       assert not changed, (
+            "paths the slice must not touch changed relative to %s: %r"
+            % (PRE_CHANGE_HEAD[:8], changed)
+        )
+E       AssertionError: paths the slice must not touch changed relative to 01d1feaa: ['src/specify_cli/_provenance.py']
+E       assert not ['src/specify_cli/_provenance.py']
+
+tests/contract/test_expression_compatibility.py:1157: AssertionError
+______________ test_c6_feedback_step_edit_is_additive_single_line ______________
+[gw142] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c6_feedback_step_edit_is_additive_single_line():
+        proc = _git("diff", "-U0", PRE_CHANGE_HEAD, "--", "shared/workflow/feedback-step.md")
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        removed: list[str] = []
+        added: list[str] = []
+        for line in proc.stdout.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+            if line.startswith("-"):
+                removed.append(line)
+            elif line.startswith("+") and line[1:].strip():
+                added.append(line[1:])
+        declared_removals = {
+            text for texts in C6_LATER_REMOVALS.values() for text in texts
+        }
+        undeclared = [line for line in removed if line[1:] not in declared_removals]
+>       assert not undeclared, (
+            "C-6: the existing complexity criterion and red-line paragraphs must stay "
+            "byte-identical — undeclared removed lines: %r (declared: %r)"
+            % (undeclared, sorted(declared_removals))
+        )
+E       AssertionError: C-6: the existing complexity criterion and red-line paragraphs must stay byte-identical — undeclared removed lines: ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.specify/memory/trigger/telemetry.jsonl` MUST NOT be read', '-mutation authority, and it is never written under `.specify/memory/feedback/`. It feeds', '-   The engine zips all pending entries into `.specify/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`'] (declared: ['  (`--threshold` / `SPECKIT_FEEDBACK_THRESHOLD`).', '- The engine store lives at `.specify/feedback/`; threshold defaults to `10`'])
+E       assert not ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.sp...fy/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`']
+
+tests/contract/test_expression_compatibility.py:1515: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+FAILED tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+FAILED tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+FAILED tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+FAILED tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+FAILED tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+FAILED tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+================= 7 failed, 338 passed, 384 warnings in 12.67s =================
+# failed-name list written: .specify/.tmp/127-pkg4-t038-names.txt (7 entries) passes=1
+
+# comm -13 baseline-failed.txt names-out (sorted):
+# (empty above = zero new failures)
+# exit_status=1

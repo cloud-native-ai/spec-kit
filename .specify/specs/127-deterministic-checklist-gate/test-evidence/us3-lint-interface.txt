@@ -1,0 +1,20 @@
+# US3 lint interface parity — 127-deterministic-checklist-gate — T022 (PKG-3, US3)
+# date: 2026-12-16
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_checklist_validator.py::test_lint_mode_selection_dedup_and_parity
+# scope: lint-mode parity subset authored in T004 — same positional/--requirements/--repo/--json/-h/--help/--version/unknown-option rejection/exit codes 0-1-2/zero-write surface and identical JSON schema with rule names as labels
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_checklist_validator.py::test_lint_mode_selection_dedup_and_parity
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.67s ===============================
+
+# exit_status=0

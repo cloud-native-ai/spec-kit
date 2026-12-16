@@ -1,0 +1,69 @@
+# review round 2 — independent byte-pin re-measure — 127-deterministic-checklist-gate
+# date: 2026-12-16 (UTC)
+# method: import tests/contract/test_stage_class_wiring.py as module; use its own strip_wiring/_sha256_text;
+#         hash live templates/commands/<stem>.md; compare to BASELINE_SHA256 / UNCHANGED_SHA256 values in the module.
+
+## BASELINE_SHA256 (7 stage templates; strip_wiring then sha256)
+requirements: live=290a8f6131cca61a6f98597a12be77be8c97a09c6f6e5de2c0e57ee84b3fa855 pin=290a8f6131cca61a6f98597a12be77be8c97a09c6f6e5de2c0e57ee84b3fa855 match=True
+clarify: live=392e16db981c6a4feafc45e9ba188ead1b28006cdb1430ae9632f05242d3b3d3 pin=392e16db981c6a4feafc45e9ba188ead1b28006cdb1430ae9632f05242d3b3d3 match=True
+plan: live=744560506c3e58862833b67fd15bb73031ae6ac29c34d595671475b4c2848549 pin=744560506c3e58862833b67fd15bb73031ae6ac29c34d595671475b4c2848549 match=True
+tasks: live=402d9331996e4b62886e9e97dc62cfa7bbc5d0e91e266e884bd69cbae1f292b0 pin=402d9331996e4b62886e9e97dc62cfa7bbc5d0e91e266e884bd69cbae1f292b0 match=True
+checklist: live=6d9b9f5fe508793eaac5e112093e45c2c77ba430f193fc16be3e3ea1c9f5ea95 pin=6d9b9f5fe508793eaac5e112093e45c2c77ba430f193fc16be3e3ea1c9f5ea95 match=True
+analyze: live=4f8fe2ee72018b77d63be25412d23df23a7a6a3af28a6d3d726ea6c8546d22a3 pin=4f8fe2ee72018b77d63be25412d23df23a7a6a3af28a6d3d726ea6c8546d22a3 match=True
+implement: live=31d3f77de2edb667427e1a206c16ac412885259e630b1e241ea9e37aeefa96c9 pin=31d3f77de2edb667427e1a206c16ac412885259e630b1e241ea9e37aeefa96c9 match=True
+
+## UNCHANGED_SHA256 (full-file sha256; docs + humanize)
+docs: live=1a7ff9bd338a5d37ae2f227518f229b7c99d035faf1b5ec541e3445b3fea3d57 pin=1a7ff9bd338a5d37ae2f227518f229b7c99d035faf1b5ec541e3445b3fea3d57 match=True
+humanize: live=0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1 pin=0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1 match=True
+
+## Cross-check: humanize.md byte equality across review interval (a5627d6b7..HEAD)
+humanize.md sha(a5627d6b7)= 0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1
+humanize.md sha(HEAD)=      0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1
+identical across interval: True
+
+## Cross-check: old pins (git show 629de9e2b) vs new pins in working tree
+old BASELINE rows: 7 new BASELINE rows: 7
+requirements: old=2cb26c3e714f… new=290a8f6131cc… changed=True live_matches_new=True
+clarify: old=8e60025769dd… new=392e16db981c… changed=True live_matches_new=True
+plan: old=0b31723f58f5… new=744560506c3e… changed=True live_matches_new=True
+tasks: old=f5c50f47ba75… new=402d9331996e… changed=True live_matches_new=True
+checklist: old=f26a112cfa6a… new=6d9b9f5fe508… changed=True live_matches_new=True
+analyze: old=be7cc9a7dcf1… new=4f8fe2ee7201… changed=True live_matches_new=True
+implement: old=a25cce082875… new=31d3f77de2ed… changed=True live_matches_new=True
+old UNCHANGED: {'docs': '35d5c61db794435cb8864f533b5ad5ea64d8b90bffc3b61061bc7af15143cf38', 'humanize': '0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1'}
+new UNCHANGED: {'docs': '1a7ff9bd338a5d37ae2f227518f229b7c99d035faf1b5ec541e3445b3fea3d57', 'humanize': '0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1'}
+
+## Assertion-strength check: git diff 3711d616e..6871f2aee -- tests/contract/test_stage_class_wiring.py
+diff added/removed lines: 28 | non-comment non-pin-hex lines: 0
+  +#: Re-measured 2026-12-16 (Feature 127): adding `--feature` to
+  +#: `ARG_MANIFEST["determine"]["source"]` recompiled every command template's Wrap-up
+  +#: Run Determination line with the `--feature <FEATURE>` placeholder (27 command
+  +#: templates, including all seven stage templates). The compiled fan-out sits outside
+  +#: the 077 wiring card, so the C-007 judgement keeps its shape — stripping the card
+  +#: restores the pinned bytes — and only the pinned values move. Freshly computed with
+  +#: the module's own strip_wiring; disclosed in the feature's verification record.
+  -    "requirements": "2cb26c3e714f56b7e6af40beab720d12d47736cc5ed78b25da6e66a2648f2f75",
+  -    "clarify": "8e60025769ddbdc317455b4b9f6157065906353f3e4432fce86b310412ca8bcd",
+  -    "plan": "0b31723f58f509c51d0b7de72e2fc8442b62d90ec72d40cdcd6f0ba900ccfb17",
+  -    "tasks": "f5c50f47ba755ef23e9d61f315806722221536ff93d1a91ffc437fc27ec0dc30",
+  -    "checklist": "f26a112cfa6a322060d9f6fcc0f09c40ba7258c6a9138f1023bd29a4fcfe0ce8",
+  -    "analyze": "be7cc9a7dcf1dea439f39f7a050b0d4d2e4971c03e691acfb94facf57b89f826",
+  -    "implement": "a25cce08287574a898ee13a8d8012974114f7b06f70afc906edf07d57f280131",
+  +    "requirements": "290a8f6131cca61a6f98597a12be77be8c97a09c6f6e5de2c0e57ee84b3fa855",
+  +    "clarify": "392e16db981c6a4feafc45e9ba188ead1b28006cdb1430ae9632f05242d3b3d3",
+  +    "plan": "744560506c3e58862833b67fd15bb73031ae6ac29c34d595671475b4c2848549",
+  +    "tasks": "402d9331996e4b62886e9e97dc62cfa7bbc5d0e91e266e884bd69cbae1f292b0",
+  +    "checklist": "6d9b9f5fe508793eaac5e112093e45c2c77ba430f193fc16be3e3ea1c9f5ea95",
+  +    "analyze": "4f8fe2ee72018b77d63be25412d23df23a7a6a3af28a6d3d726ea6c8546d22a3",
+  +    "implement": "31d3f77de2edb667427e1a206c16ac412885259e630b1e241ea9e37aeefa96c9",
+  +#: docs re-measured 2026-12-16 (Feature 127): the same `--feature <FEATURE>` compiled
+  +#: fan-out reaches this command template's Wrap-up Run Determination line; its authored
+  +#: non-wiring body is untouched and the template still carries zero wiring cards, which
+  +#: is what this row asserts. Re-pinned to the live (post-127) bytes; humanize remains
+  +#: byte-identical (it carries no compiled face).
+  -    "docs": "35d5c61db794435cb8864f533b5ad5ea64d8b90bffc3b61061bc7af15143cf38",
+  +    "docs": "1a7ff9bd338a5d37ae2f227518f229b7c99d035faf1b5ec541e3445b3fea3d57",
+pin-test bodies identical old vs new: True
+assertion statement lines old==new: True
+
+OVERALL_PIN_AND_ASSERTION_CHECK: PASS

@@ -1,0 +1,9 @@
+# review round 2 — artifact checks — 127-deterministic-checklist-gate — 2026-12-16T12:07:15Z
+FR count: 28
+SC definitions (- **SC-NNN**:): 9
+verification SC status lines: 9
+final-path SC lines (001-004): 4
+tasks rows total: 48 ; open/gt: 0 ; deferred: 0
+deletions in interval a5627d6b7..HEAD: 0
+EAS denominator (round 1): 301 = plan EAS 292 + dated stage-rule 9; repair commit deleted 0 files; new files are evidence/records only
+records-only additions in repair commit: 3

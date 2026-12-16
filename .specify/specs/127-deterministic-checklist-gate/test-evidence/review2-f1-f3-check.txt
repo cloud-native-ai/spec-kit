@@ -1,0 +1,40 @@
+# review round 2 — F1/F3 closure re-verification — 127-deterministic-checklist-gate — 2026-12-16T12:06:15Z
+
+## GATE-1 module list (must be 12 modules incl. the two byte-pin guards)
+GATE-1 module count: 12
+  - tests/unit/test_validate_checklist.py
+  - tests/contract/test_checklist_validator.py
+  - tests/contract/test_checklist_gate.py
+  - tests/contract/test_compile_propagation_order.py
+  - tests/contract/test_feedback_step_reference_form.py
+  - tests/contract/test_docs_step_injection.py
+  - tests/contract/test_review_p1_recheck_waiver.py
+  - tests/contract/test_expression_compatibility.py
+  - tests/integration/test_store_layout_migration_us1_us2.py
+  - tests/integration/test_store_layout_migration_us3_us6.py
+  - tests/contract/test_stage_class_wiring.py
+  - tests/contract/test_humanize_command_surface.py
+has test_stage_class_wiring.py: True
+has test_humanize_command_surface.py: True
+
+T041 line mentions 12 modules: True
+T041 names both modules: True
+
+Fact Impact Sweep affected counts:
+  .specify/specs/127-deterministic-checklist-gate/plan.md: **Reading**: hits — `affected: 9 test files / 9 fact entries`（`test_compile_propagation_order.py`、`test_feedback_step_reference_form.py`、`test_docs_step_injection.py`、`test_review_p1_recheck_waiver.py`、`test_expression_c
+  .specify/specs/127-deterministic-checklist-gate/tasks.md: **Basis**: plan commit `9be935a54`（requirements.md 28 FR / 9 SC；Expected Artifact Set standard：292 成员 = 13 standard-spec-stage + 267 feature-delivery + 10 pinned-test + 2 lifecycle-target；Mirror Obligations 7 source rows
+
+F7 pattern includes BASELINE_SHA256|UNCHANGED_SHA256: True
+tasks.md affected-pinned-test rows for 2 guard modules:
+   | 48 | affected-pinned-test | `tests/contract/test_stage_class_wiring.py` | execute re-pin | T038, T041 | F7：review-repair-r1 同趟重测 7 条 `BASELINE_SHA256` 与 `docs` 的 `UNCHANGED_SHA256` 字节钉（断言强度不变）；纳入 related-suite / GATE-1 |
+   | 49 | affected-pinned-test | `tests/contract/test_humanize_command_surface.py` | execute re-pin | T038, T041 | F7：`test_wc13_stage_class_pin_remeasured` 复断言同一组字节钉；同趟复跑并纳入 related-suite / GATE-1 |
+
+## requirements.md unchanged since requirements commit / in review interval
+commits touching requirements.md in a5627d6b7..HEAD: 0
+deletions in review interval: 0
+
+## verification.md SC-007 block
+58:SC-007_status=pass
+59:SC-007_value=new guards green (77 passed); wider related guard suite after review-repair-r1: 12 modules (original 10 + tests/contract/test_stage_class_wiring.py + tests/contract/test_humanize_command_surface.py) 584 passed / 10 failed all within frozen baseline-failed.txt (285 entries), comm -13 empty (zero new failure names); byte pins re-measured same trip with no weakened assertions (test_stage_class_wiring.py BASELINE_SHA256 7 stage rows + docs UNCHANGED_SHA256; test_humanize_command_surface.py test_wc13_stage_class_pin_remeasured re-asserts the same pins; strip/sha assertion strength unchanged); seven affected pinned tests re-pinned same trip with no weakened assertions (5 T005-authored assertions green; 2 comment-only size refreshes); script-interface-check violations=0 for scripts/python/validate-checklist.py, its mirror and run-determination.py; existing validators untouched
+60:SC-007_note=supporting path: name-level baseline comparison + pinned re-pin + script-interface reading
+61:SC-007_evidence=test-evidence/us7-new-guards.txt; test-evidence/us7-repin.txt; test-evidence/us7-related-suite.txt; test-evidence/review-repair-r1-guard-run.txt; test-evidence/out-of-scope-preservation.txt

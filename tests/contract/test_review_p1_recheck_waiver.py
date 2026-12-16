@@ -125,3 +125,26 @@ def test_c10_waiver_storage_is_the_feature_spec_directory():
     step = _implement_step_2()
     assert "waivers.md" in step, "waivers MUST land in the feature's waivers.md"
     assert re.search(r"REQUIREMENTS_DIR|<spec-dir>", step)
+
+
+# --------------------------------------------------------------------------- #
+# Feature 127 (C-28) — create-checklist invokes the deterministic validator
+# --------------------------------------------------------------------------- #
+
+def test_create_checklist_calls_the_validator_with_json_evidence():
+    """Red-first: before T028 the skill names no validator call or json evidence path."""
+    text = CREATE_CHECKLIST.read_text(encoding="utf-8")
+    call_lines = [
+        line for line in text.splitlines()
+        if ".specify/scripts/python/validate-checklist.py" in line
+    ]
+    assert call_lines, (
+        "create-checklist MUST invoke .specify/scripts/python/validate-checklist.py "
+        "after generation (C-28)"
+    )
+    assert any("--json" in line for line in call_lines), (
+        "the validator invocation MUST pass --json (C-28)"
+    )
+    assert "checklist-validator-" in text, (
+        "the --json payload MUST land at test-evidence/checklist-validator-<stem>.json (C-28)"
+    )

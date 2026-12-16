@@ -1,0 +1,33 @@
+# Engine mirror sync — 127-deterministic-checklist-gate — PKG-2 (T007–T021)
+
+**Date**: 2026-12-16
+**Source**: `scripts/python/validate-checklist.py`
+**Mirror**: `.specify/scripts/python/validate-checklist.py` (pair `scripts → .specify/scripts`, strict)
+
+## Write (create strict mirror via sync-mirrors.py mechanism)
+
+```text
+$ python3 scripts/python/sync-mirrors.py --write --only scripts/python/validate-checklist.py
+scope --only: scripts/python/validate-checklist.py
+MISS  .specify/scripts/python/validate-checklist.py
+sync  scripts/ -> .specify/scripts/ (1 files)
+rc=0
+```
+
+## Check (scoped parity)
+
+```text
+$ python3 scripts/python/sync-mirrors.py --check --only scripts/python/validate-checklist.py
+scope --only: scripts/python/validate-checklist.py
+ok    scripts/ == .specify/scripts/ (1 files, byte-identical)
+rc=0
+```
+
+## Byte identity
+
+```text
+$ cmp scripts/python/validate-checklist.py .specify/scripts/python/validate-checklist.py
+cmp_identical=yes (rc=0)
+```
+
+Full `sync-mirrors.py --write` / `--check` (all pairs) remains owned by T040.

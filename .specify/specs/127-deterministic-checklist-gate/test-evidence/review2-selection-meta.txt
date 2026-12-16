@@ -1,0 +1,22 @@
+# review round 2 — targeted-set-v1 selection metadata — 127-deterministic-checklist-gate
+date_utc: 2026-12-16T12:07:15Z
+stage_base: a5627d6b7ee6c1f78ea5fbf1c14e0468f3825ffe (REVIEW_BASE; F2 fix: anchor selection to the review delta)
+head: 6871f2aeea406f5247db42e9b2b478aadbdefb95 (REVIEW_HEAD, declared interval advance)
+spec_dir: .specify/specs/127-deterministic-checklist-gate
+feature_short_name: deterministic-checklist-gate
+changed_paths_source: git diff --name-only --diff-filter=ACMR a5627d6b7..6871f2aee  U  git status --porcelain (clean tree at selection; 0 dirty paths)
+changed_paths_count: 343
+test_roots: tests/unit tests/contract tests/integration tests/scenarios
+candidate_universe: 656 test_*.py files
+selection_rule: targeted-set-v1 (efficiency-model §2.3 / contracts/test-budget.md TB-05)
+  (a) changed-path coverage: for each changed_path outside test_roots, candidate tests whose content contains the repo-relative path or its basename stem (grep -lF fixed string)
+  (b) delivery-contract tests: contract/integration tests whose content contains the feature short name or delivery-surface paths (skills/external/sdd-loop-driver, docs/reference/skills/sdd-loop-driver.md)
+  (c) fixture changes: changed_path inside test_roots selected itself; tests/fixtures/ referenced tests
+  sort -u (LC_ALL=C), one repo-relative path per line
+calibration: same implementation reproduces round-1 selection exactly (stage_base=629de9e2b, head=803927e45 -> 240 paths, byte-identical to review-selection.txt sha256 da2a03bc2bc98a641f5306376b0ddcd993b5799a1c27624212580365317b6279)
+selected_paths_count: 637
+selected_paths_file: test-evidence/review2-selection.txt
+selected_paths_sha256: 5b4f2c247f0e07b8053bac83acab12d54e33fdaa0b8469d2b89b84c300026ba5
+selection_command: inline python3 implementation of targeted-set-v1 (a)(b)(c) over git diff --name-only --diff-filter=ACMR a5627d6b7..HEAD + git status --porcelain; output written to test-evidence/review2-selection.txt
+run_command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh $(cat .specify/specs/127-deterministic-checklist-gate/test-evidence/review2-selection.txt) --names-out .specify/.tmp/127-review2-failed-names.txt
+sufficiency: stage_base is REVIEW_BASE per F2 fix, so selection covers the full review delta (feature delivery 311 files + review-repair/record commits 32 files); 637/656 candidate modules selected by the fixed program; the two byte-pin guard modules test_stage_class_wiring.py / test_humanize_command_surface.py are selected (as contract tests containing the feature short name / delivery surface); the three new feature test modules are selected via (a)+(b); wider related suite (12 modules) additionally re-run as GATE-1 evidence.

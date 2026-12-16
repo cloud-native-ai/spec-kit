@@ -1,0 +1,107 @@
+# Measurements — 2026-12-16 (plan stage, line 127-deterministic-checklist-gate)
+# Date: 2026-12-16; worktree HEAD at stage start: ab0cf3a9e (checkpoint 02); feature base: 3152eaa216f281b881e5df14ca68180fac3e142c;
+# dated record of readings taken in this worktree; not a runtime guarantee.
+
+M-01 engine family / absence
+  - scripts/python/validate-requirements.py: 555 lines; LABELS 6 (id-contiguous / doc-order / ref-resolvable / marker-count / dup-id / path-marker); positional path + --json; exit 0/1/2; JSON keys file/status/checks/errors/warnings/scanned (no findings array)
+  - scripts/python/validate-tasks.py: 704 lines; same family interface
+  - scripts/python/script_interface_cli.py: 642 lines (configure_parser / VersionAction / guard_argv / version_text)
+  - checklist validator/lint engine: ABSENT — `ls scripts/python | grep -i 'checklist\|lint'` no match (2026-12-16)
+
+M-02 script interface helper usage (family shape)
+  - validate-requirements.py L495-505: `_sig_guard(argv, declared=['--json'])` + `_sig_configure(parser)`
+
+M-03 engine landing + mirror
+  - new: scripts/python/validate-checklist.py
+  - mirror: .specify/scripts/python/validate-checklist.py (pair scripts -> .specify/scripts, strict)
+  - pyproject.toml requires-python = ">=3.8"
+
+M-04 checklist template + current reader face
+  - templates/checklist-template.md: 44 lines / 1857 bytes; cmp vs .specify/templates/checklist-template.md rc 0
+  - header meta block L3-L7 has no **Readers**: / **Reading scenario**: lines
+  - python3 scripts/python/doc-consistency-check.py --faces reader --path templates/checklist-template.md -> faces: reader=fail; templates/checklist-template.md:1: reader-declaration-missing; rc 1 (expected baseline)
+  - READER_MARKERS L44-46; READER_WINDOW = 40 (L48)
+
+M-05 methodology owner page
+  - shared/guidelines/checklist-methodology.md: 178 lines / 9256 bytes; cmp vs mirror rc 0
+  - L80 `MINIMUM: ≥80% of items MUST include at least one traceability reference`
+  - L95 `- Soft cap: If raw candidate items > 40, prioritize by risk/impact`
+  - L99 `## Prohibited Patterns (makes it an implementation test)`; no validator/lint rules section; no **Overflow**: syntax
+
+M-06 create-checklist skill + command template
+  - skills/internal/create-checklist/SKILL.md: 162 lines / 10624 bytes; cmp vs mirror rc 0
+  - L3 description contains `≥80% traceable ... soft-capped at 40`; L109 `**soft cap 40 items**`; L151 AUTO-GENERATED banner; L155 Run Determination source args lack --feature
+  - §5 L94-115 carries recheck-<date>-<topic>.md / append-only / NEW file / requirement line / MUST NOT / refresh / in place / history (pinned by tests/contract/test_review_p1_recheck_waiver.py)
+  - templates/commands/checklist.md: 73 lines; L47 Outputs contains `≥80% traceability, soft cap 40`; 4 per-tool copies exist (.claude/.github/.qoder/.opencode)
+
+M-07 requirements definition-line forms
+  - FR/SC definitions `- **FR-nnn**:` / `- **SC-nnn**:`; SC lines use `（承载：FR-xxx、SC-yyy）`; ## Clarifications is append-only history (excluded from lint endpoints)
+
+M-08 wrap-up generation source
+  - scripts/python/run-determination.py: 1829 lines; ARG_MANIFEST L103-113 (determine.source lacks --feature / --feature-id); parser accepts --feature L1664, --feature-id L1666-1667
+  - scripts/python/probe-utils.py: 1544 lines; _IDENTITY_FLAGS = ("--unit-id", "--unit-type") L945; manifest-driven render L1037-1044
+
+M-09 fan-out census + compile baseline
+  - python3 scripts/python/probe-utils.py --action compile-embeds --check -> `compile-embeds --check: 87 units, zero drift` rc 0
+  - compiled units = 27 command templates + 60 skill SKILL.md (18 external + 42 internal)
+  - non-compiled command templates (6): agents, constitution, decide, feature, humanize, migrate
+  - non-compiled skill (1): skills/internal/manage-anchor/SKILL.md
+  - per-tool command copies: 4 dirs x 33 = 132 files total; compiled command copies touched = 4 x 27 = 108
+  - skill mirrors (compiled skills): 60 (.specify/skills/**/SKILL.md)
+
+M-10 byte caps
+  - tests/contract/test_feedback_step_reference_form.py MAX_SECTION_BYTES = 2500 (L43); current largest compiled section = skills/external/humanize-conclusion/SKILL.md 2389 B (margin 111 B); + ` --feature <FEATURE>` (~20 B) -> ~2409 B < 2500
+  - tests/contract/test_docs_step_injection.py command face budget `< 2500`; current largest command face = templates/commands/requirements.md 2008 B
+  - tests/contract/test_stateful_skill_notice.py MAX_SECTION_BYTES = 2500 (same margin)
+
+M-11 sanitize / migrate repair entry
+  - skills/internal/sanitize-materials/SKILL.md: 510 lines / 33753 bytes; cmp vs mirror rc 0; Layout lane starts L399; no `unknown-residue` occurrence
+  - src/specify_cli/__init__.py unknown-residue refusal reasons L4543-4553 and L5111-5117 (`repair entry: move or remove these objects manually after review, then re-run specify migrate`)
+  - docs/reference/commands/migrate.md L83 unknown-residue row (no repair entry)
+  - existing tests assert `"unknown-residue" in reason` only (test_store_layout_migration_us1_us2.py:323; us3_us6.py:169,171,284; test_migrate_us2_safety.py:186)
+
+M-12 mirror / copy / compile baseline
+  - python3 scripts/python/regen-command-copies.py --check -> `OK: all per-tool command copies match the source templates.` rc 0
+  - python3 scripts/python/sync-mirrors.py --check -> rc 0; templates/ 23, skills/external/ 540, skills/internal/ 163, agents/ 20, scripts/ 140, shared/ 140 byte-identical; six projections ok
+  - MIRROR_PAIRS L93-100: templates (excl. commands), skills/external (excl. site/internal), skills/internal (excl. site), agents, scripts (strict), shared
+
+M-13 fresh init fixture (sanctioned temp root .specify/.tmp/127-plan-fixture-*, cleaned up in same operation)
+  - specify_cli.copy_local_templates(project, "claude", "sh") with resource root = repo root
+  - present: .specify/templates/checklist-template.md (1857 B), .specify/shared/guidelines/checklist-methodology.md (9256 B), .specify/scripts/python/validate-requirements.py (26321 B; scripts tree copy entry), .specify/skills/internal/create-checklist/SKILL.md (10624 B)
+  - .specify/scripts/python/ has 59 .py files copied; temp dir removed (remaining: [])
+
+M-14 test runner capability
+  - SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --collect-only tests/contract/test_validate_tasks_green_semantics.py -> 9 tests collected, rc 0
+  - run-tests.sh --help lists `--names-out <file>` (sorted FAILED test-id list) and `--full`
+
+M-15 flow-class lookup
+  - python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:127-deterministic-checklist-gate" -> flow_class: execution; flow_type: -; source: declaration; marker: null; rc 0
+
+M-16 pinned-test sweep hits (full records in plan.md Fact Impact Sweep F1-F13)
+  - affected test files (7): tests/contract/test_compile_propagation_order.py, tests/contract/test_feedback_step_reference_form.py, tests/contract/test_docs_step_injection.py, tests/contract/test_review_p1_recheck_waiver.py, tests/contract/test_expression_compatibility.py, tests/integration/test_store_layout_migration_us1_us2.py, tests/integration/test_store_layout_migration_us3_us6.py
+  - zero-hit facts: new engine/lint names, closed-constant identifiers, removed threshold copies, **Overflow** (F1-F4 rc=1)
+  - expression_compatibility: create-checklist in _FEATURE_087_BANNER_ONLY L941; stage template allowance L898-902 (checklist.md markers remain); sanitize-materials authored allowance markers remain
+
+M-17 code-surface constraints (static read)
+  - test_shipped_surface_client_neutrality.py bans `Feature \d{3}` / `(?:req|requirement) \d{3}` / `.specify/specs/\d{3}-` in shipped roots
+  - test_bilingual_expression.py STR literal uniqueness scan over shared/templates/scripts/tests
+  - test_expression_gate_wiring.py ENGINE_TOKENS = flow-class-check.py / expression-gates.md / doc-consistency-check.py
+  - test_command_family.py scans scripts/**/*.py: forbids >=2 /speckit.* literals on one line and command-whitelist collections
+  - test_expression_compatibility.py references archived 069a manifest path (.specify/specs/069a-... missing; archived at .specify/archive/specs/069a-... by commit c5b17a9fc) — pre-existing baseline defect (C-D1)
+
+M-18 dependency extraction (003/010/114/115/119)
+  - details all exist, no ## Deferred section
+  - verification: 114 (SC-001..007 pass), 115 (SC-001..006 pass), 119 (SC-001..008 pass; deferred_tasks= empty); 003/010 no spec dir / no verification.md
+  - extracted locators = 0 rows
+
+M-19 gate readings at plan integration (raw in test-evidence/plan-gates.txt)
+  - validate-requirements.py requirements.md -> status ok; 402 lines, 37 definition rows, 6 shared strings; 0 error / 0 warning; rc 0
+  - pre-analyze-check.py --stage plan -> decision=pass errors=0 advisories=46 waived=0; summary fr=28 sc=9 clauses=42 files=12; rc 0
+  - validate-decision-tensions.py -> status ok; 3 records; 0 error / 0 warning; rc 0
+  - clause_extract.py contracts/*.md -> 5 files md-bold-closed; 42 clauses C-01..C-42
+  - overlap-check.py -> decision=overlap checked=108 overlaps=95; rc 1; adjudicated (all same-path/nested-path historical claims over existing shared-root files; new file scripts/python/validate-checklist.py claimed by no other feature; see plan-gates.txt)
+
+M-20 dependency declaration block format (pre-analyze-check.py declared_dependency_files)
+  - reads only backticked .md paths inside the `**Dependency artifacts (declared, never implied)**` block
+  - missing paths are skipped; own artifacts (requirements.md/plan.md/tasks.md/verification.md) are excluded
+  - declaration carries existing detail/verification paths only (003/010 detail; 114/115/119 detail + verification)

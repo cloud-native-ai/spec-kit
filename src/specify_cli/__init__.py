@@ -4548,8 +4548,9 @@ def _migrate_plan_store_layout(ctx):
                     "(current=unknown-residue); expected container-absent at "
                     f"{retired} (expected=container-absent); every remaining path "
                     "is preserved (zero deletion): " + ", ".join(sorted(set(listing)))
-                    + "; repair entry: move or remove these objects manually after "
-                    "review, then re-run specify migrate"
+                    + "; repair entry: /speckit.sanitize --lane layout (converge the "
+                    "retired-container residue into the .specify/ layout root, then "
+                    "re-run specify migrate)"
                 ),
             )
         else:
@@ -5111,8 +5112,9 @@ def _migrate_store_container_refuse(plan, container_item, retired, ctx, paths) -
         f"unknown-residue: the retired container still holds {len(paths)} path(s) "
         "(current=unknown-residue); expected container-absent at "
         f"{retired} (expected=container-absent); every remaining path is listed "
-        f"and preserved (zero deletion): {listing}; repair entry: move or remove "
-        "these objects manually after review, then re-run specify migrate"
+        f"and preserved (zero deletion): {listing}; repair entry: "
+        "/speckit.sanitize --lane layout (converge the retired-container residue "
+        "into the .specify/ layout root, then re-run specify migrate)"
     )
     if container_item is None:
         container_item = MigrateItem(

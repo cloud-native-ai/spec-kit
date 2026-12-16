@@ -1,0 +1,40 @@
+# US7 new guards green — 127-deterministic-checklist-gate — T037 (PKG-4, US7)
+# date: 2026-12-16
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_validate_checklist.py tests/contract/test_checklist_validator.py tests/contract/test_checklist_gate.py --names-out .specify/.tmp/127-pkg4-t037-names.txt
+# scope: three new read-only guard modules — engine behavior/fixture unit suite, engine CLI/JSON-schema/exit-code contract, template/methodology/wiring/adjacent/distribution gate
+# pre-write ignore check: deliverable path not-ignored (declared intended); scratch .specify/.tmp/127-pkg4-t037-names.txt ignored
+# result: rc=0; 77 passed, 0 failed; failed-name list entries=0
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_validate_checklist.py tests/contract/test_checklist_validator.py tests/contract/test_checklist_gate.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [77 items]
+
+........................................................................ [ 93%]
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+tests/unit/test_validate_checklist.py:35: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/tests/unit/test_validate_checklist.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+tests/contract/test_checklist_gate.py::test_fanout_enumeration_matches_banner_and_regen_dirs
+tests/contract/test_checklist_gate.py::test_fresh_init_distribution_receives_updated_assets
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+tests/contract/test_checklist_gate.py::test_fanout_enumeration_matches_banner_and_regen_dirs
+tests/contract/test_checklist_gate.py::test_fresh_init_distribution_receives_updated_assets
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 77 passed, 196 warnings in 7.64s =======================
+# failed-name list written: .specify/.tmp/127-pkg4-t037-names.txt (0 entries) passes=1
+
+# exit_status=0
