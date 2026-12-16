@@ -166,3 +166,9 @@ names/count agreement: declared_count=88 names_entries=88 agreement=True sorted_
 label: tests/unit/test_validate_checklist.py + tests/contract/test_checklist_validator.py + tests/contract/test_checklist_gate.py + tests/contract/test_compile_propagation_order.py + tests/contract/test_review_p1_recheck_waiver.py + tests/contract/test_expression_compatibility.py + tests/integration/test_store_layout_migration_us1_us2.py + tests/integration/test_store_layout_migration_us3_us6.py (covers the same test set as the red-first capture)
 ```
 PASS — red-run record complete, valid, count/names agree (88), evidence file exists and is non-empty.
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c
+HARD_GATE_END_SHA=840f4cc7407220f9f257cac1348e6a6c10c6f004
+`base` 取本线 feature base `3152eaa21`（`requirements.md` 首次落盘提交 `4f3d4bfd0` 的基线参照物；`4f3d4bfd0` 的第一父提交为 observer 实例提交 `dee4b77db`，其第一父即 `3152eaa21`）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
