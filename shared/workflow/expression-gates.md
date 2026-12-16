@@ -82,9 +82,10 @@
 - 行形态（机器可读，`doc-consistency-check.py` 的 `evidence` 面据此执行）：
   - 标记：一行只有在其**散文视图（prose view）**——剥离行内代码 span（单反引号或多反引号代码段）后的文本——中出现标记 `证据：` 或 `证据:` 时才被视为带标注的断言行；标记字面量只出现在行内代码 span 内时不构成注记行、不产生 finding。围栏代码块（``` / ~~~）按既有规则整段跳过；用于标记判定的剥离 MUST NOT 破坏合法标注字段中的行内代码（`source:` 值仍被正确解析）。
   - 等级：标记后的第一个 token（到 `，` 或 `（` 或行尾）；不在封闭三值内 → `grade-invalid`。
-  - `as-of`：写作 `as-of <YYYY-MM-DD>`；格式不符 → `as-of-malformed`；早于该文件最后一次提交日期 → `as-of-stale`。
+  - `as-of`：写作 `as-of <YYYY-MM-DD>`；格式不符 → `as-of-malformed`；早于该文件的 as-of 基线 → `as-of-stale`。
   - 来源：写作 `source: <文本>`；缺失或空值 → `source-missing`；只有等级或只有 `as-of` → `grade-asof-unpaired`。
 - **untracked 基线（untracked baseline）**：git 工作树内无提交历史的受检路径（untracked、已 `git add` 未提交、被忽略但经 `--path` 显式指定）的 `as-of` 基线取 `HEAD` 提交日期（`git log -1 --format=%cs HEAD`，与 tracked 文件的 `%cs` 同钟），MUST NOT 使用文件系统 mtime；其 `as-of` 早于基线时仍报 `as-of-stale`；仓库无 `HEAD`（unborn）或非 git 上下文保持显式 `not-evaluated` 降级（退出 1，`--allow-degraded` 为唯一显式放宽）；同一工作树内容同日提交前后读数一致（「同日」= 新内容提交 `%cs` 与提交前基线同日、基线未推进；跨日按既有 as-of 语义）。
+- **pointer-only commit（指针提交）**：针对某文件的某次提交相对其首父 `C^1` 的该文件旧/新全文，只改动指针/引用记号而不改动断言内容。机械判据为确定性 token 归一比较（不读提交信息措辞）：先提取指针 token 序列——Markdown 链接/图片目标（`[label](target)` / `![alt](target)` 的 target，标签文本仍按散文 token 参与内容比较）、URL（`http://` / `https://` / `ftp://` / `mailto:` 开头）、路径引用 token（含 `/` 的空白分隔 token 核心，可带 `#anchor` 与前导 `./` / `../`，且至少一个路径段含 ASCII 字母；纯数字段形态如日期 `2026/10/24` 不算路径 token）——并从文本移除指针 token 后切分剩余内容 token（ASCII 词含内部 `-` / `_` / `'`、CJK 连续段、`->`、其余非空白单字符标点），丢弃封闭的指针框架词（ASCII 不分大小写：`owner` / `pointer` / `see` / `reference` / `ref` / `path`；CJK 精确：`指针` / `路径` / `路径引用` / `见` / `链接`）与封闭的指针框架标点（反引号 `` ` ``、`:`、`：`、`→`、`->`）；当且仅当旧/新内容 token 序列逐项相等**且**指针 token 序列确有变化时判为 pointer-only，否则为内容变更提交。保守条款：文件首次提交（无首父）、文件在首父中不存在或任一 blob 不可读、`old == new`、指针与内容同时改动的混合提交、仅空白或标点改动的提交，均 MUST 按内容变更提交处理。`as-of` 基线 MUST 取该文件最近一次非 pointer-only（内容提交）的 `%cs` 提交日期：pointer-only 提交 MUST NOT 重置 as-of 基线（一次 pointer-only 提交 MUST NOT 使既有完整标注被判 `as-of-stale`），一次内容变更提交 MUST 仍推进基线到该提交的 `%cs`（早于新基线的 `as-of` 仍报 `as-of-stale`）。
 - 对象边界：本面描述**文档断言**。`shared/workflow/evidence-step.md` 的七态描述机制证据，`shared/guidelines/single-run-evidence.md` 描述一次执行的记录留存——两者的取值域 MUST NOT 被本面重定义、收窄或并入。
 
 ## 结构/链接/构建只是必要条件
