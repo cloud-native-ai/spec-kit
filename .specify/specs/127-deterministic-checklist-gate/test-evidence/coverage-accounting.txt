@@ -26,3 +26,34 @@ $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify
 - 0 error(s), 1 warning(s); status: ok
 
 **Verdict boundary**: claim-time reading only — not a gate verdict. The full gate transcript is in `tasks-gates.txt`.
+
+---
+
+# Clause coverage accounting — 127-deterministic-checklist-gate (implement PKG-1, T002 re-freeze)
+
+**Date**: 2026-12-16
+**Stage**: implement / Setup (T002)
+**Commands** (repo root; read-only engine; the freeze command's redirect is the only write):
+
+```text
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/127-deterministic-checklist-gate --freeze > .specify/specs/127-deterministic-checklist-gate/coverage-baseline.txt
+# rc 0; baseline = 787 lines (2 header lines + 785 sorted names);
+# header base-sha: a5627d6b7ee6 (captured referent HEAD); files: 417 (parsed 314 + named 103);
+# corpus excludes 127-deterministic-checklist-gate
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/127-deterministic-checklist-gate
+# rc 0; status: ok
+```
+
+**Readings** (claim-time reading, not a gate verdict; from the accounting command's own output):
+
+- scanned 422 files: parsed 319 + named-unparseable 103 == 422  [relational sentinel OK]
+- clause universe: 3305 distinct names over 319 parsed files
+- claimed clauses (this feature): 42
+- uncovered beyond baseline: 0 — `[clause-uncovered] pass (785)` — 785 uncovered, 0 beyond the frozen baseline
+- FR lane: FR universe 28, FR claimed 28, FR uncovered 0 — `[fr-uncovered] pass (0)`
+- `[coverage-baseline-delta] pass (0)` — baseline holds 785 names; baseline-internal uncovered do not block
+- `[clause-unparsable] fail (103)` — pre-existing corpus-wide warning, identical to the plan/tasks-stage reading; not produced by this feature
+- 0 error(s), 1 warning(s); status: ok
+
+**Verdict boundary**: claim-time reading only — not a gate verdict.
