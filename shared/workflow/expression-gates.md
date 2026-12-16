@@ -84,6 +84,7 @@
   - 等级：标记后的第一个 token（到 `，` 或 `（` 或行尾）；不在封闭三值内 → `grade-invalid`。
   - `as-of`：写作 `as-of <YYYY-MM-DD>`；格式不符 → `as-of-malformed`；早于该文件最后一次提交日期 → `as-of-stale`。
   - 来源：写作 `source: <文本>`；缺失或空值 → `source-missing`；只有等级或只有 `as-of` → `grade-asof-unpaired`。
+- **untracked 基线（untracked baseline）**：git 工作树内无提交历史的受检路径（untracked、已 `git add` 未提交、被忽略但经 `--path` 显式指定）的 `as-of` 基线取 `HEAD` 提交日期（`git log -1 --format=%cs HEAD`，与 tracked 文件的 `%cs` 同钟），MUST NOT 使用文件系统 mtime；其 `as-of` 早于基线时仍报 `as-of-stale`；仓库无 `HEAD`（unborn）或非 git 上下文保持显式 `not-evaluated` 降级（退出 1，`--allow-degraded` 为唯一显式放宽）；同一工作树内容同日提交前后读数一致（「同日」= 新内容提交 `%cs` 与提交前基线同日、基线未推进；跨日按既有 as-of 语义）。
 - 对象边界：本面描述**文档断言**。`shared/workflow/evidence-step.md` 的七态描述机制证据，`shared/guidelines/single-run-evidence.md` 描述一次执行的记录留存——两者的取值域 MUST NOT 被本面重定义、收窄或并入。
 
 ## 结构/链接/构建只是必要条件
