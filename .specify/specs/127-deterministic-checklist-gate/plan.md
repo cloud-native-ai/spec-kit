@@ -70,7 +70,7 @@
 - **PA1 — 引擎与测试落点固定**：引擎 = `scripts/python/validate-checklist.py`（[[STR-001]]，镜像 `.specify/scripts/python/validate-checklist.py`）；引擎测试 = `tests/unit/test_validate_checklist.py`，接口/schema 契约测试 = `tests/contract/test_checklist_validator.py`，内容/接线守卫 = `tests/contract/test_checklist_gate.py`（requirements FR-025 的「或」由 plan 定名为二者并存：行为单位测试与接口契约分层）。
 - **PA2 — `--lint` 模式语义（C-D3）**：不带 `--lint` 运行默认结构模式五项检查——四项结构检查（C-08…C-12）加 soft-cap 检查（C-14，`checks[]` label `soft-cap`），`checks[]` 按固定顺序含 `chk-contiguous` / `traceability` / `forbidden-leading` / `file-line` / `soft-cap` 五条；带 `--lint <rule|all>` 仅运行所选 lint 规则（lint 规则名即 `checks[].label` 与 `findings[].label`，不运行结构检查与 soft-cap 检查）；非法规则名退出 2。
 - **PA3 — 闭合常量单一拥有（C-D4）**：`QUANTIFIERS`、`CONDITION_LEADERS`、`QUESTION_AUXILIARIES`、`PREDICATE_LEADERS`、`MODAL_VERBS` 与档位、`CREDENTIAL_TERMS`、`CHANNEL_TERMS`、`FORBIDDEN_LEADING`、`TRACE_MARKERS`、`TRACEABILITY_FLOOR_PERCENT`、`SOFT_CAP_ITEMS` 全部为引擎模块级常量；方法指引按路径+常量名引用；`PREDICATE_LEADERS` 为 methodogy Required Patterns 谓词的封闭集合（Q3）。
-- **PA4 — 输入失败语义（C-D6）**：requirements 缺失/不可读/不可解析一律退出 2（不降级）；`--repo` 显式给出且非存在目录 → 退出 2；未给 `--repo` 且默认仓库根不可解析（非 git 工作树）时仅 `file-line` 检查 `degraded` + `repo-unresolvable` warning + 总 `status=degraded`（无 error 时退出 0）。
+- **PA4 — 输入失败语义（C-D6）**：requirements 缺失/不可读/不可解析一律退出 2（不降级）；`--repo` 显式给出且非存在目录 → 退出 2；未给 `--repo` 且默认仓库根不可解析（非 git 工作树）时仅 `file-line` 检查 `degraded` + `repo-unresolvable` warning；无 error finding 时总 `status=degraded`（存在 error finding 时按 C-06 优先级为 `error`），无 error 时退出 0。
 - **PA5 — soft-cap 告警形态（C-D5）**：`**Overflow**:` 仅从头部 meta 块（首个 `##` 之前）识别值非空的行；`> SOFT_CAP_ITEMS` 缺声明发 `label=soft-cap-overflow-undeclared`、`severity=warning` 的 finding；以 `checks[]` 条目 `label=soft-cap` 承载（无声明超限 `count=1`、`status=pass`；有效声明或 ≤ 上限 `count=0`、`status=pass`；warning-only 不改变由 error 决定的退出码与总 `status=ok`）。
 - **PA6 — 同作者评分已委派**：Constitution Check 与生成后质量门的评分对象由本会话作者所写，按 `.specify/shared/workflow/objective-analysis-gate.md` 派发两个不相交作用域的 fresh-context 只读审计（宪法合规 / 生成后质量与完整性），回传带显式异常行；结果落 `test-evidence/plan-audit.md`。
 - **PA7 — 文档型阶段测试预算**：plan 不跑 pytest；E3 行 `status=not-run-docs-only`（`test-evidence/plan.jsonl`，`stage_base=ab0cf3a9e`）；仅执行确定性门与只读测量（`test-evidence/research-measurements-2026-12-16.txt`）。
@@ -138,7 +138,7 @@
 
 ### T-002 — requirements 缺失与显式非法 --repo 坚持退出 2，仅默认仓库根不可解析降级
 
-- **decision**: `--requirements` 显式或默认推导缺失/不可读/不可解析一律退出 2；显式 `--repo` 非存在目录 → 退出 2；仅未给 `--repo` 且默认仓库根不可解析（非 git 工作树）时 `file-line` 检查降级（`degraded` + `repo-unresolvable` warning + 总 `status=degraded`，无 error 时退出 0）。
+- **decision**: `--requirements` 显式或默认推导缺失/不可读/不可解析一律退出 2；显式 `--repo` 非存在目录 → 退出 2；仅未给 `--repo` 且默认仓库根不可解析（非 git 工作树）时 `file-line` 检查降级（`degraded` + `repo-unresolvable` warning；无 error finding 时总 `status=degraded`、存在 error finding 时按 C-06 优先级为 `error`；无 error 时退出 0）。
 - **antithesis**: requirements 缺失同样降级——跳过锚解析与追溯率判定、只跑可判的检查并报 `status=degraded`；当用户希望对孤立 checklist（无同目录 requirements）仍获得部分结构读数时它更优——可用性更高。
 - **binding_constraints**:
   - pole_a: FR-004、FR-006 与 Edge Cases 明确要求 requirements 缺失/不可解析按退出码 2 报输入错误，不得静默判绿；离开 requirements 无法判定追溯底线与悬空锚。

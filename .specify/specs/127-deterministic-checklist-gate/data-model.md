@@ -42,7 +42,7 @@
 - 顶层键（固定且唯一）：`file`（字符串路径）、`status`（`ok` / `error` / `degraded`）、`checks`（E-4 数组）、
   `errors`（int，error finding 数）、`warnings`（int，warning finding 数）、`findings`（E-3 数组）、
   `scanned`（E-5 对象）。
-- `status` 派生：任一 error finding → `error`；否则 `file-line` 检查 `degraded` → `degraded`；否则 `ok`。
+- `status` 派生（唯一优先级 `error` > `degraded` > `ok`，owner C-06）：任一 error finding → `error`；否则任一 degraded 检查（`file-line` 因仓库根不可解析）→ `degraded`；否则 `ok`。
 - 人类可读输出与 `--json` 同构：`file`、`status`、逐检查 `[label] status (count)`、`scanned` 摘要、逐 finding、
   `N error(s), M warning(s)`。
 
@@ -109,7 +109,7 @@
   相同输入两次运行输出逐字节一致。
 - **I-02 常量单一定义**：E-7 的每个闭合词表/阈值只在引擎出现一次；其它载体只按路径+常量名引用。
 - **I-03 退出码映射**：E-12；错误 finding 只来自 error severity，warning 不改变退出码。
-- **I-04 状态派生**：E-6；`status=ok` 当且仅当无 error 且无 degraded 检查。
+- **I-04 状态派生**：E-6（优先级 `error` > `degraded` > `ok`，owner C-06）；`status=ok` 当且仅当无 error 且无 degraded 检查。
 - **I-05 追溯比例**：整数交叉乘法判定；`traceability_ratio` 与 `scanned.traceable/items` 一致。
 - **I-06 围栏隔离**：围栏代码块内的行不参与 item 识别、meta 声明识别与锚提取。
 - **I-07 历史隔离**：`## Clarifications` 节行不参与任何 lint 端点与配对；纯叙述行不参与。
@@ -127,7 +127,7 @@
 - **V-01** checklist 文件缺失/不可读/非 UTF-8/0 个 item → 退出 2（不产生假绿报告）。
 - **V-02** requirements 显式或推导缺失/不可读/不可解析 → 退出 2。
 - **V-03** `--repo` 显式非存在目录 → 退出 2；默认仓库根不可推导 → `file-line` 检查 `degraded` + warning
-  `repo-unresolvable` + 总 `status=degraded`。
+  `repo-unresolvable` + 无 error finding 时总 `status=degraded`（存在 error finding 时按 C-06 优先级为 `error`）。
 - **V-04** CHK 编号格式违规（非三位/字母后缀/缺空格/缺 ID）逐项 error finding + 行号。
 - **V-05** CHK 缺号/重复/乱序逐项 error finding + 行号（期望值与实测值写入 message）。
 - **V-06** 每 item 无追溯元素 → warning finding + 行号；追溯率低于 `TRACEABILITY_FLOOR_PERCENT` → error finding；
