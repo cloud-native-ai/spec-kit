@@ -26,6 +26,8 @@
 
 裁定理由：无候选 Feature 以「doc-consistency evidence 面三处判定缺陷修正 + docs-utils validate 豁免清单/基线 + `expression-gates.md` 接线 + gate-then-commit 流程」为范围。本特性需要修正两个框架源引擎（`scripts/python/doc-consistency-check.py`、`skills/external/create-docs/scripts/docs-utils.py`）、修订共享门禁 owner 文档（`shared/workflow/expression-gates.md`），并新增确定性守卫；注册义务：`.specify/features.md` 的 `129` 行与 `.specify/features/129-docs-evidence-gate.md` 已在本阶段建立，状态读数为 `Draft`（值域与迁移归 `.specify/shared/workflow/acceptance-hardening.md` § Feature Status，本文件不另立状态表）。
 
+**Clarify 复扫（2026-12-16）**：按 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules 复扫候选 `037`（Implemented）/ `069`（Implemented）/ `077`（Ready for Review）/ `124`（Ready for Review）/ `125`（Ready for Review），无候选以本特性范围（evidence 面三处修正 + validate 豁免/基线 + `expression-gates.md` 接线 + gate-then-commit）为职责；裁定**维持绑定 Feature 129（Draft），不改绑**（§ Clarifications Session 2026-12-16 Q6；A-08）。
+
 ## Overview
 
 用户授权（本轮，逐字）：`处理所有的feedback,对于较大的改动可以使用并发的子代理执行sdd-loop-driver技能进行完整的sdd流程`。本线切片来自 2026-12-16 feedback 消化（backlog 行 374 + 391，原文逐字承载于 `**Input**`），主题是 **doc-consistency 证据面修正 + docs-utils validate 豁免清单/基线**。
@@ -40,7 +42,7 @@
 
 本特性把上述缺陷收敛为可判定、可复算的需求：evidence 面按剥离行内代码后的散文视图判定注解行；untracked 文件获得确定性、git 派生的基线（不外挂 mtime）；pointer-only commit 不重置 as-of 基线（基线取最近一次非 pointer-only 提交）；docs-utils validate 引入可复用的豁免清单/基线（存储形态、身份匹配、生命周期、输出与退出码语义、`expression-gates.md` 接线）；明确 gate-then-commit 的「写入 → 门禁 → 提交」顺序与读数；保持 CLI/JSON 接口契约与 OSOT 归属；修正落在框架源并经既有 `sync-mirrors.py` 同步到 `.specify/` 镜像（本仓 self-hosting 双身份）。
 
-明确不做（详见 § 显式排除项）：不新增守护进程/服务/登记系统/新命令；不改证据等级封闭三值与注记语法（除标记判定外）；不改六面封闭集、算子 id 或确认门控判据；不批量重写既有文档的证据标注；不改写既有 spec 目录；不把 docs-utils 基线与 `--action structure` 的 `structure-baseline.txt` 合并。实现形态细节（旗标拼写、基线文件命名、pointer-only diff 判据的 token 归一形态）归 clarify/plan 裁定（A-11），但 MUST NOT 改变本规格的语义与判据。
+明确不做（详见 § 显式排除项）：不新增守护进程/服务/登记系统/新命令；不改证据等级封闭三值与注记语法（除标记判定外）；不改六面封闭集、算子 id 或确认门控判据；不批量重写既有文档的证据标注；不改写既有 spec 目录；不把 docs-utils 基线与 `--action structure` 的 `structure-baseline.txt` 合并。实现形态细节（旗标拼写、基线文件命名、pointer-only diff 判据的 token 归一形态）已在 clarify 阶段裁定（见 § Clarifications Session 2026-12-16；A-11），MUST NOT 改变本规格的语义与判据。
 
 ## 现状锚点（2026-12-16 本仓实测；dated record，仅作可行性输入，非运行时保证）
 
@@ -173,13 +175,13 @@
 - **注记字段内含行内代码**：合法标注的 `source:` 经常是反引号命令（如 `` `pytest -q` exit 0 ``）；用于标记判定的行内代码剥离不得破坏 source/as-of 的解析。
 - **`证据:` 半角冒号形态**：两种冒号形态都在 `GRADE_MARKERS` 中，剥离与判定对两者一致。
 - **untracked 的多种「无提交历史」情形**：完全未跟踪文件、已 `git add` 未提交文件、被忽略但被显式 `--path` 指定检查的文件——都落在 FR-004 的无提交历史基线规则内；不得因 `git log` 空输出降级。
-- **无任何提交的仓库**：仓库没有任何 `HEAD` 可比基线时，不得凭空捏造通过——保持显式降级（`not-evaluated`）或按 owner 定义的确定性口径处理（A-02）。
+- **无任何提交的仓库**：仓库没有任何 `HEAD` 可比基线时，不得凭空捏造通过——保持显式 `not-evaluated` 降级（不接受空基线或 mtime；澄清裁定 Q1，A-02）。
 - **非 git 上下文 / git 不可用**：保持既有 `not-evaluated` 降级（退出 1，绝不判通过；`--allow-degraded` 是唯一显式放宽）。
-- **pointer-only 判定的边界**：提交同时包含指针改动与内容改动 → 视为内容变更提交（推进基线）；连续多次 pointer-only 提交 → 基线不变；提交信息措辞不参与判定；初次提交（内容提交）建立基线。
+- **pointer-only 判定的边界**：提交同时包含指针改动与内容改动 → 视为内容变更提交（推进基线）；连续多次 pointer-only 提交 → 基线不变；提交信息措辞不参与判定；初次提交（内容提交）建立基线；仅空白/标点改动或无指针 token 变化 → 内容变更提交（保守，澄清裁定 Q2）。
 - **路径含空格/非 ASCII**：git 查询与基线判定须正确引用路径，不因分词误判。
-- **validate 基线的身份漂移**：同一路径的违规 `detail` 变化（如行号/目标文本变化）视为不同身份 → 新增；`--allow-special` 扩展后仍按同一分类流程判定。
-- **validate 基线的缺失与畸形**：显式声明但缺失/不可读的基线文件 → 输入错误（非零退出）；格式非法条目 → 输入错误；不得静默按空基线通过。
-- **validate 基线的生命周期**：validate 只读、绝不自动写基线；陈旧条目在更新/读取时可见，不得无声累积；豁免项在输出中可见（不是通过、不是静默省略）。
+- **validate 基线的身份漂移**：同一路径的违规 `detail` 变化（如行号/目标文本变化）视为不同身份 → 新增（身份键 = `(kind, path, detail)` 精确多重集匹配，澄清裁定 Q3）；`--allow-special` 扩展后仍按同一分类流程判定。
+- **validate 基线的缺失与畸形**：显式 `--baseline` 声明但文件缺失/不可读 → 输入错误（stderr 错误 + 退出 2）；格式非法或条目畸形 → 输入错误；不得静默按空基线通过；validate 缺省不自动加载任何基线文件。
+- **validate 基线的生命周期**：validate 只读、绝不自动写基线；陈旧条目在读取时（`baseline.stale`）与更新时（`removed`）均可见，不得无声累积；更新经显式 `--action update-baseline` 输出 `added` / `removed` / `retained`；豁免项在输出中可见（不是通过、不是静默省略）。
 - **gate-then-commit 跨日**：`as-of` 语义保持既有规则（等于基线日期为新鲜，早于基线为 stale）；同日提交后复跑不得翻转。
 - **gate-then-commit 的失败侧**：过期 `as-of`、畸形标注、基线外新增结构违规仍必须阻断（非零退出）。
 - **CLI 新旗标与 `--`**：新增旗标需进入脚本声明的选项词表（否则被当作未声明选项拒绝）；`--` 之后出现的未声明选项同样被拒绝（Script Interface Contract）。
@@ -199,29 +201,29 @@
 
 #### untracked 文件读数（US2）
 
-- **FR-004**: 对位于 git 工作树内、尚无提交历史的受检 Markdown 路径（untracked 或已 `git add` 未提交），`evidence` 面的 as-of 新鲜度判定 MUST 给出确定性评估，MUST NOT 仅因无提交历史就把该行降级为 `not-evaluated`；基线来源 MUST 来自 git 状态且确定性、可复算（缺省假设 A-02：以 `HEAD` 提交日期为基线；最终口径由 `shared/workflow/expression-gates.md` § 证据分级与 as-of 成文），MUST NOT 使用文件系统 mtime 作为基线；对同一工作树内容，门禁（提交前）与提交后复跑的读数 MUST 一致（同日提交不翻转）。**可复算判据**：git 仓库内新建未跟踪文档（完整标注、as-of ≥ 基线）→ `evidence: pass`、退出 0、无 `not-evaluated` 降级（SC-002、SC-005）。
-- **FR-005**: untracked 判定 MUST 保留失败信号与既有降级边界：未跟踪文件的 `as-of` 早于定义基线时 MUST 报告 `as-of-stale`；位于 git 工作树之外或 git 不可用时 MUST 保持既有 `not-evaluated` 降级（退出 1，绝不算通过）。**可复算判据**：untracked + 过期 as-of → `as-of-stale`；非 git 目录 → `not-evaluated`（SC-002）。
+- **FR-004**: 对位于 git 工作树内、尚无提交历史的受检 Markdown 路径（untracked、已 `git add` 未提交、或被忽略但经 `--path` 显式指定），`evidence` 面的 as-of 新鲜度判定 MUST 给出确定性评估，MUST NOT 仅因无提交历史就把该行降级为 `not-evaluated`；基线来源 MUST 来自 git 状态且确定性、可复算——**澄清裁定（Q1，2026-12-16）**：基线取 `HEAD` 提交日期（`git log -1 --format=%cs HEAD`，与 tracked 文件的 `%cs` 提交日期同钟），MUST NOT 使用文件系统 mtime 作为基线；对同一工作树内容，门禁（提交前）与提交后复跑的读数 MUST 一致（同日提交不翻转）。**可复算判据**：git 仓库内新建未跟踪文档（完整标注、as-of ≥ 基线）→ `evidence: pass`、退出 0、无 `not-evaluated` 降级（SC-002、SC-005）。
+- **FR-005**: untracked 判定 MUST 保留失败信号与既有降级边界：未跟踪文件的 `as-of` 早于定义基线时 MUST 报告 `as-of-stale`；位于 git 工作树之外、git 不可用、或仓库尚无任何提交（unborn `HEAD`，无可比基线）时 MUST 保持既有 `not-evaluated` 降级（退出 1，绝不算通过，不伪造通过）。**可复算判据**：untracked + 过期 as-of → `as-of-stale`；非 git 目录 / 无 `HEAD` 仓库 → `not-evaluated`（SC-002）。
 
 #### pointer-only commit 与 as-of 基线（US3）
 
-- **FR-006**: `shared/workflow/expression-gates.md` § 证据分级与 as-of MUST 定义 **pointer-only commit（指针提交）**：针对某文件的、只改动指针/引用记号（如 owner 路径指针、Markdown 链接目标、路径引用）而不改动断言内容的提交；并 MUST 声明此类提交 MUST NOT 重置 as-of 基线——基线 MUST 取该文件最近一次非 pointer-only（内容变更）提交的日期。定义 MUST 可机械判定（对提交 diff 可判定），不得依赖提交信息措辞或人工标注。**可复算判据**：定义句在 owner 章节可定位且给出判定形态；fixture 见 SC-003。
-- **FR-007**: `scripts/python/doc-consistency-check.py` 的 `evidence` 面 MUST 按 FR-006 的基线实现：一次 pointer-only commit MUST NOT 使既有完整标注被判 `as-of-stale`；一次内容变更提交 MUST 仍推进基线，早于新基线的 `as-of` MUST 仍报 `as-of-stale`。基线判定 MUST 由 git 历史确定性复算，MUST NOT 引入人工时间戳文件。**可复算判据**：pointer-only 提交后 `evidence: pass`；内容变更提交后旧 as-of → `as-of-stale`（SC-003）。pointer-only 的 diff 判据细节（token 归一形态等）可由 clarify/plan 精化，但 MUST NOT 放宽「指针提交不重置基线、内容提交推进基线」两条。
+- **FR-006**: `shared/workflow/expression-gates.md` § 证据分级与 as-of MUST 定义 **pointer-only commit（指针提交）**：针对某文件的、只改动指针/引用记号（如 owner 路径指针、Markdown 链接目标、路径引用）而不改动断言内容的提交；并 MUST 声明此类提交 MUST NOT 重置 as-of 基线——基线 MUST 取该文件最近一次非 pointer-only（内容变更）提交的日期。定义 MUST 可机械判定（对提交 diff 可判定），不得依赖提交信息措辞或人工标注。**澄清裁定（Q2，2026-12-16）**：机械判据 = 对提交相对首父的该文件旧/新全文做确定性 token 归一——去掉**指针 token**（Markdown 链接目标的 target、URL、含 `/` 的路径引用 token（可带 `#anchor`））与封闭的**指针框架词/标点**后，新旧剩余 token 序列逐项相等 **且** 指针 token 序列确有变化 → pointer-only；否则为内容变更提交；混合改动（指针+内容）、文件首次提交（无父版本）、仅空白/标点改动均按内容变更提交（保守侧，不误放内容改动）；封闭框架词集由 owner 成文。**可复算判据**：定义句在 owner 章节可定位且给出判定形态；fixture 见 SC-003。
+- **FR-007**: `scripts/python/doc-consistency-check.py` 的 `evidence` 面 MUST 按 FR-006 的基线实现：一次 pointer-only commit MUST NOT 使既有完整标注被判 `as-of-stale`；一次内容变更提交 MUST 仍推进基线，早于新基线的 `as-of` MUST 仍报 `as-of-stale`。基线判定 MUST 由 git 历史确定性复算，MUST NOT 引入人工时间戳文件。**可复算判据**：pointer-only 提交后 `evidence: pass`；内容变更提交后旧 as-of → `as-of-stale`（SC-003）。pointer-only 的 diff 判据取 FR-006 的澄清裁定形态（token 归一，见 Q2）；该判据 MUST NOT 放宽「指针提交不重置基线、内容提交推进基线」两条。
 
 #### docs-utils validate 豁免清单/基线（US4）
 
 - **FR-008**: `skills/external/create-docs/scripts/docs-utils.py --action validate` MUST 支持可复用的 exemption list / baseline（豁免清单/基线）机制：validate 接受一个显式声明的基线/豁免输入（非交互、确定性），把每条违规按稳定身份分类为已记录（baseline/exempted）或新增（new）；已记录的既有违规 MUST NOT 作为新增违规重复阻断，未匹配的新增违规 MUST 仍使 validate 失败（退出 1）。未提供基线/豁免输入时，默认 validate 行为 MUST 保持不变（报告全部违规、非空即退出 1）。**可复算判据**：带基线时只有已知违规 → 退出 0 且新增为 0；出现基线外新违规 → 退出 1 且列为新增（SC-004）。
-- **FR-009**: 豁免/基线的存储形态与匹配 MUST 由 `skills/external/create-docs/scripts/docs-utils.py`（及其随技能分发的引用文档）拥有并成文：存储为仓库内确定性、机器可读的单一声明文件（缺省落于 docs 机器区 `docs/.speckit/`，假设 A-04），每条目至少含稳定的违规身份（如 kind + path + detail）与记录说明/依据字段；匹配 MUST 为精确身份匹配（身份变化的违规视为新增，不被旧条目吞掉）；文件缺失/不可读/格式非法 MUST 作为输入错误（非零退出，MUST NOT 静默当作空基线通过）。`shared/workflow/expression-gates.md` MUST 只按路径指针引用该形态，不复述其字段/格式。**可复算判据**：畸形/不可读基线 → 输入错误退出；身份变化的违规 → 新增而非豁免（SC-004、SC-007）。
-- **FR-010**: 豁免/基线的生命周期 MUST 明确且可判定：validate 自身 MUST 保持只读（MUST NOT 自动写基线）；基线只能经显式更新/冻结入口（显式旗标或动作）创建或更新，更新 MUST 输出条目变化且 MUST NOT 静默丢弃条目；已不存在违规的基线条目 MUST 被报告为陈旧/已解决（下一次读取或更新时可见），不得静默堆积；豁免项在输出中 MUST 保持可见（不得静默省略；豁免不是通过）。**可复算判据**：重复 validate 不写盘；已修复违规的旧条目被报告为陈旧；豁免项出现在输出中（SC-004）。
-- **FR-011**: validate 的输出与 CLI 契约：JSON 输出 MUST 保留既有的 `violations` 列表与键（缺省调用语义不变）；新增分类（已知/豁免 vs 新增、计数、基线路径）MUST 以增量字段呈现并文档化；既有动作集合与 `--allow-special` 语义不变；任何新增旗标/动作 MUST 满足 Script Interface Contract（`-h`/`--help`、`--version`、未声明选项非零退出）。**可复算判据**：既有 `test_docs_utils_cli.py` 断言不削弱；新旗标被 `--help` / `--version` / 未声明选项契约覆盖（SC-004、SC-006、SC-008）。
+- **FR-009**: 豁免/基线的存储形态与匹配 MUST 由 `skills/external/create-docs/scripts/docs-utils.py`（及其随技能分发的引用文档 `skills/external/create-docs/references/engine-invocations.md` § Validate）拥有并成文：存储为仓库内单一、确定性、机器可读的 JSON 声明文件 `docs/.speckit/validate-baseline.json`（缺省落于 docs 机器区，**澄清裁定 Q3**），顶层对象含 `entries` 数组，每条目含稳定违规身份 `kind` / `path` / `detail`（非空字符串）与记录说明/依据字段 `note`（字符串）；匹配 MUST 为精确身份匹配——身份键 = `(kind, path, detail)` 三元组，按多重集计数一对一吸收（同身份违规超出基线条目数即计为新增；无归一化、无前缀/模糊匹配；身份变化的违规视为新增，不被旧条目吞掉）；文件缺失/不可读/格式非法/条目畸形 MUST 作为输入错误（非零退出，MUST NOT 静默当作空基线通过）。`shared/workflow/expression-gates.md` MUST 只按路径指针引用该形态，不复述其字段/格式。**可复算判据**：畸形/不可读基线 → 输入错误退出；身份变化的违规 → 新增而非豁免（SC-004、SC-007）。
+- **FR-010**: 豁免/基线的生命周期 MUST 明确且可判定：validate 自身 MUST 保持只读（MUST NOT 自动写基线）；基线只能经显式更新/冻结入口创建或更新——**澄清裁定（Q3，2026-12-16）**：显式更新入口为 `--action update-baseline --root <R> [--baseline <FILE>] [--note <TEXT>] [--allow-special <NAME>…]`（缺省写 `<root>/docs/.speckit/validate-baseline.json`），输出 `added` / `removed` / `retained` 条目变化并保留留存条目的 `note`，MUST NOT 静默丢弃条目；已不存在违规的基线条目 MUST 被报告为陈旧/已解决（validate 输出的 `baseline.stale` 与 update 输出的 `removed` 均可见），不得静默堆积；豁免项在输出中 MUST 保持可见（不得静默省略；豁免不是通过）。**可复算判据**：重复 validate 不写盘；已修复违规的旧条目被报告为陈旧；豁免项出现在输出中（SC-004）。
+- **FR-011**: validate 的输出与 CLI 契约：JSON 输出 MUST 保留既有的 `violations` 列表与键（缺省调用语义不变）；新增分类（已知/豁免 vs 新增、计数、基线路径）MUST 以增量字段呈现并文档化；既有动作集合与 `--allow-special` 语义不变；任何新增旗标/动作 MUST 满足 Script Interface Contract（`-h`/`--help`、`--version`、未声明选项非零退出）。**澄清裁定（Q3，2026-12-16）**：读取旗标拼写为 `--baseline <FILE>`（validate 缺省不自动加载基线；传入时保留 `violations` 全量列表并增量输出 `baseline` 对象：`path` / `known` / `new` / `stale` / `counts`）；带基线时退出码 = `new` 非空 → 1、`new` 为空 → 0（`known` / `stale` 可见但不阻断）；基线文件缺失/不可读/格式非法 → 输入错误（stderr 错误 + 退出 2，不输出成功 JSON）；新增动作 `update-baseline` 与新增旗标（`--baseline`、`--note`）进入声明选项词表并由 `--help` 可见。**可复算判据**：既有 `test_docs_utils_cli.py` 断言不削弱；新旗标被 `--help` / `--version` / 未声明选项契约覆盖（SC-004、SC-006、SC-008）。
 
 #### expression-gates.md 接线与 gate-then-commit（US5）
 
-- **FR-012**: `shared/workflow/expression-gates.md` MUST 完成接线与读数定义：(a) 阶段算子表 `G-plan-structure` 与 `G-implement-structure` 行的「零新增违规」判据 MUST 指向可复用基线/豁免的调用形态（命令与参数可被引擎 `--help` 接住），而非让调用方各自外挂 diff；(b) `## 证据分级与 as-of` MUST 承载 FR-002 / FR-004 / FR-006 的规则句；(c) `## 结构/链接/构建只是必要条件` MUST 与可复用基线机制一致（2026-10-24 快照可保留为 dated 记录，但不得与机制句冲突）；(d) 文件 MUST 定义 gate-then-commit 顺序与读数：写入/编辑 → 门禁（对工作树内容判定）→ 提交，且门禁 MUST 可在提交存在之前完成判定（不得要求先提交后过门禁）。**可复算判据**：owner 文档可定位上述四处；算子行命令形态经既有算子表守卫成立（SC-005、SC-007）。
-- **FR-013**: gate-then-commit 端到端流程 MUST 可在 git fixture 仓库跑通：写入带完整新鲜证据标注的新文档 → 提交前运行 evidence 门禁退出 0 → 提交 → 提交后复跑仍退出 0；随后 pointer-only 提交后复跑仍退出 0；任一过期/畸形标注、或 validate 基线外新增违规 MUST 阻断（非零退出）。**可复算判据**：端到端 fixture 场景逐步断言成立（SC-005）。
+- **FR-012**: `shared/workflow/expression-gates.md` MUST 完成接线与读数定义：(a) 阶段算子表 `G-plan-structure` 与 `G-implement-structure` 行的「零新增违规」判据 MUST 指向可复用基线/豁免的调用形态（命令与参数可被引擎 `--help` 接住），而非让调用方各自外挂 diff；(b) `## 证据分级与 as-of` MUST 承载 FR-002 / FR-004 / FR-006 的规则句；(c) `## 结构/链接/构建只是必要条件` MUST 与可复用基线机制一致（2026-10-24 快照可保留为 dated 记录，但不得与机制句冲突）；(d) 文件 MUST 定义 gate-then-commit 顺序与读数：写入/编辑 → 门禁（对工作树内容判定）→ 提交，且门禁 MUST 可在提交存在之前完成判定（不得要求先提交后过门禁）。**澄清裁定（Q4，2026-12-16）**：顺序固定为「写入/编辑（工作树）→ 门禁（对工作树内容判定，不要求先有提交）→ 提交 → 提交后复跑同一命令」；「提交后复跑一致」= 同一工作树内容下提交前与提交后的读数三元组相同：退出码、evidence face 状态、finding `(rule, path, line)` 集与 degradation `(status, path, line, reason)` 集；同日提交不翻转，跨日按既有 as-of 语义。**可复算判据**：owner 文档可定位上述四处；算子行命令形态经既有算子表守卫成立（SC-005、SC-007）。
+- **FR-013**: gate-then-commit 端到端流程 MUST 可在 git fixture 仓库跑通：写入带完整新鲜证据标注的新文档 → 提交前运行 evidence 门禁退出 0 → 提交 → 提交后复跑仍退出 0；随后 pointer-only 提交后复跑仍退出 0；任一过期/畸形标注、或 validate 基线外新增违规 MUST 阻断（非零退出）。**可复算判据**：端到端 fixture 场景逐步断言成立（SC-005）；提交前后读数一致的定义见 FR-012 Q4。
 
 #### OSOT 归属与值域保持
 
-- **FR-014**: OSOT 归属 MUST 保持单一定义点：证据语法与 as-of / untracked 基线 / pointer-only 基线 / gate-then-commit 规则句归 `shared/workflow/expression-gates.md`；evidence 面机械判定归 `scripts/python/doc-consistency-check.py`；validate 引擎、豁免/基线存储形态与旗标归 `skills/external/create-docs/scripts/docs-utils.py`（及其技能引用文档）；其他位置（命令模板、技能、特性文档）MUST 以路径指针引用，MUST NOT 复述面表、阈值或枚举；既有 owner 页（如 `skills/external/create-docs/SKILL.md` 与引用文档）只允许必要的指针加法。**可复算判据**：各规则定义点计数为 1；指针可解析（SC-007）。
+- **FR-014**: OSOT 归属 MUST 保持单一定义点：证据语法与 as-of / untracked 基线 / pointer-only 基线 / gate-then-commit 规则句归 `shared/workflow/expression-gates.md`；evidence 面机械判定归 `scripts/python/doc-consistency-check.py`；validate 引擎、豁免/基线存储形态与旗标归 `skills/external/create-docs/scripts/docs-utils.py`（及其技能引用文档 `skills/external/create-docs/references/engine-invocations.md` § Validate，`--help` 为旗标词表 owner）；其他位置（命令模板、技能、特性文档）MUST 以路径指针引用，MUST NOT 复述面表、阈值或枚举；既有 owner 页（如 `skills/external/create-docs/SKILL.md` 与引用文档）只允许必要的指针加法。**澄清裁定（Q5，2026-12-16）**：四条规则句唯一定义点 = `shared/workflow/expression-gates.md`（§ 证据分级与 as-of 及其同文件 gate-then-commit 规则句）；`expression-gates.md` 只按路径指针引用 validate 基线形态、不复述字段/格式。**可复算判据**：各规则定义点计数为 1；指针可解析（SC-007）。
 - **FR-015**: 既有边界与值域 MUST 保持不变：证据等级封闭三值、注记语法（除标记判定外）、`doc-consistency-check.py --action structure` 的 `structure-baseline.txt` 机制、`shared/workflow/evidence-step.md` 的七态与 `shared/guidelines/single-run-evidence.md` 的值域、六面封闭集与算子 id、`shared/guidelines/confirmation-gates.md` 判据 MUST NOT 被重定义、合并或放宽。**可复算判据**：相关既有断言与结构守卫不回退（SC-006、SC-010）。
 
 #### 双身份落点、接口兼容与守卫（US6）
@@ -258,20 +260,20 @@
 ### Assumptions（对开放点的缺省裁决，clarify 阶段可推翻）
 
 - **A-01 委托原文与语言**：派发简报 §1 的两条 backlog 原文即委托切片，逐字进入 `**Input**`（FR-001）；原文及其语言为 canonical；FR/SC 是对委托的可判定解读，不替代原文。
-- **A-02 untracked 基线口径**：缺省以 `HEAD` 提交日期为 untracked/无提交历史文件的 as-of 基线（git 派生、确定性、可复算；不使用文件系统 mtime）；仓库无任何提交时保持显式 `not-evaluated` 降级而不伪造通过；最终口径由 clarify/plan 在 `expression-gates.md` 成文（FR-004、FR-005）。
-- **A-03 pointer-only 判据形态**：缺省按「该提交对该文件的 diff 只改动指针/引用记号（路径、链接目标等），断言内容不变」机械判定；具体 token 归一形态由 clarify/plan 精化，但不得改变「指针提交不重置基线、内容提交推进基线」（FR-006、FR-007）。
-- **A-04 validate 基线存储形态**：缺省为 docs 机器区 `docs/.speckit/` 下的单一机器可读声明文件（例如 JSON），并由 validate 的显式旗标接受；文件名、旗标拼写与更新入口形态由 clarify/plan 定稿（FR-008、FR-009、FR-010）。
-- **A-05 gate-then-commit 顺序**：写入/编辑 → 门禁（工作树内容）→ 提交；提交后复跑与提交前一致（同日提交）；跨日时按既有 as-of 语义（FR-012、FR-013）。
-- **A-06 owner 归属**：证据语法/基线/顺序规则句归 `shared/workflow/expression-gates.md`；validate 存储形态与旗标归 `skills/external/create-docs/scripts/docs-utils.py` 侧；机械判定各归对应引擎（FR-014）。
+- **A-02 untracked 基线口径（clarify 裁定 Q1）**：untracked／已 `git add` 未提交／被忽略但显式 `--path` 的 git 工作树内文件以 `HEAD` 提交日期（`git log -1 --format=%cs HEAD`）为 as-of 基线（git 派生、确定性、可复算；不使用文件系统 mtime）；仓库无任何提交（unborn `HEAD`）时保持显式 `not-evaluated` 降级而不伪造通过；口径由 `shared/workflow/expression-gates.md` § 证据分级与 as-of 成文（FR-004、FR-005）。
+- **A-03 pointer-only 判据形态（clarify 裁定 Q2）**：机械判据 = 旧/新全文 token 归一后比较——去掉指针 token（链接目标、URL、路径引用）与封闭指针框架词/标点后剩余 token 序列相等且指针 token 有变化 → pointer-only；混合改动、首次提交、仅空白/标点改动按内容变更；token 归一词法与框架词封闭集由 owner 成文；不得改变「指针提交不重置基线、内容提交推进基线」（FR-006、FR-007）。
+- **A-04 validate 基线存储形态（clarify 裁定 Q3）**：单一声明文件 `docs/.speckit/validate-baseline.json`（JSON 对象 `entries[]`，条目字段 `kind` / `path` / `detail` / `note`）；读取旗标 `--baseline <FILE>`（validate 缺省不自动加载）；显式更新入口 `--action update-baseline --root <R> [--baseline <FILE>] [--note <TEXT>]`；身份键 `(kind, path, detail)` 精确多重集匹配；存储形态/schema 成文于 docs-utils 侧（`--help` + `skills/external/create-docs/references/engine-invocations.md` § Validate）（FR-008、FR-009、FR-010）。
+- **A-05 gate-then-commit 顺序（clarify 裁定 Q4）**：写入/编辑 → 门禁（对工作树内容判定，不要求先提交）→ 提交 → 提交后复跑同一命令；「一致」= 退出码、evidence face 状态、finding `(rule, path, line)` 集与 degradation `(status, path, line, reason)` 集相同（同日提交不翻转；跨日按既有 as-of 语义）（FR-012、FR-013）。
+- **A-06 owner 归属（clarify 裁定 Q5）**：四条规则句（标记判定、untracked 基线、pointer-only 定义与基线、gate-then-commit 顺序/读数）归 `shared/workflow/expression-gates.md`；evidence 面机械判定归 `scripts/python/doc-consistency-check.py`；validate 引擎、豁免/基线存储形态与旗标归 `skills/external/create-docs/scripts/docs-utils.py` 与其 `references/engine-invocations.md` § Validate；`expression-gates.md` 只按路径指针引用基线形态、不复述字段/格式（FR-014）。
 - **A-07 测试与证据**：守卫与场景证据在后续阶段采集；requirements 阶段为文档型阶段，E3 记录 `status=not-run-docs-only`（六字段）。
-- **A-08 特性绑定**：固定身份 129 按派发简报 §0 建立；Feature 129 注册为 `Draft`；clarify MUST 按 reuse-first 门复扫并裁定保留或改绑。
+- **A-08 特性绑定（clarify 裁定 Q6）**：固定身份 129 按派发简报 §0 建立；Feature 129 注册为 `Draft`；clarify 按 reuse-first 门复扫候选 037/069/077/124/125（Implemented ×2 + Ready for Review ×3），无候选以本特性为职责 → **保留绑定 129、不改绑**（§ Related Feature、§ Clarifications Session 2026-12-16）。
 - **A-09 注册时机**：`.specify/features.md` 的 129 行（`**Total Features**` 120 → 121）与 `.specify/features/129-docs-evidence-gate.md` 在本阶段同趟建立。
 - **A-10 本线范围**：只改框架源 + 本仓 live 副本 + 本特性产物；既有 spec、历史特性行与既有 owner 页正文不重写（指针加法与守卫钉值除外）。
-- **A-11 细节下放**：旗标拼写、基线文件命名、pointer-only diff 判据细节、update/freeze 入口形态可由 clarify/plan 裁定，但 MUST NOT 改变 FR-002…FR-013 的语义与可判定判据。
+- **A-11 细节定稿（clarify 裁定 Q2/Q3）**：旗标拼写（`--baseline`、`--note`）、基线文件名（`docs/.speckit/validate-baseline.json`）、pointer-only diff 判据形态与 `update-baseline` 入口已由 clarify 定稿（见 § Clarifications）；plan 只可细化实现落点，MUST NOT 改变 FR-002…FR-013 的语义与可判定判据。
 - **A-12 非 git 降级**：非 git 工作树或 git 不可用时，evidence 面保持既有 `not-evaluated` 降级（FR-005）。
 - **A-13 上游快照违规的含义**：validate 基线解决的是「项目既有（上游快照）违规不被每次重复当作新增」；本仓当前 `--action validate --root .` 实测 `violations = []`（2026-12-16），机制须对任意项目成立（FR-008）。
 - **A-14 两套基线不合并**：`structure-baseline.txt` 与 validate 基线存储互不替代（FR-015）。
-- **A-15 旧测试钉值**：若既有测试把缺陷行为写成断言（例如「无提交历史 → not-evaluated」若存在），仅可按修正后的行为更新该断言；不得削弱其他断言（FR-017）。
+- **A-15 旧测试钉值（clarify 裁定 Q7）**：复核现有守卫——仅非 git 上下文的 `not-evaluated` 断言在位（`test_c04_evidence_asof_stale_not_evaluated_outside_git`、`test_c08_not_evaluated_is_never_a_pass`、`test_asof_staleness_outside_git_is_not_evaluated_with_reason`），修订后仍成立、MUST NOT 改动；未发现「git 仓库内无提交历史 → not-evaluated」的既有断言（`grep 'no commit history' tests/` 零命中）、也未发现 pointer-only/行内代码标记的缺陷钉值。仅当实现时发现断言钉住缺陷行为时，才可按 FR-017 将该断言更新为修正后的行为并披露；其他断言不得削弱（FR-017）。
 - **A-16 无新增外部依赖**：修正与守卫只依赖 CPython 标准库、pytest 与 git CLI（见 Runtime Stack）。
 
 ### Runtime Stack & Dependency Ownership
@@ -338,4 +340,12 @@
 
 ## Clarifications
 
-<!-- 本节由 /speckit.clarify 填充：- Q: <question> → A: <answer> -->
+### Session 2026-12-16（无人值守 clarify 阶段，Mode A，自行裁决并记录）
+
+- Q: untracked／无提交历史文件的 as-of 基线取什么 git 派生读数，无 HEAD 仓库与 git 外部的降级边界如何裁定？ → A: 基线取 `HEAD` 提交日期（`git log -1 --format=%cs HEAD`，与 tracked 文件的 `%cs` 提交日期同钟）；适用于未跟踪、已 `git add` 未提交、被忽略但显式 `--path` 指定的 git 工作树内路径；不使用文件系统 mtime。仓库无任何提交（unborn `HEAD`）、非 git 目录或 git 不可用一律保持 `not-evaluated` 降级（退出 1，`--allow-degraded` 为唯一显式放宽）。提交前（untracked，基线 = HEAD 日期）与同日提交后（tracked，最近内容提交日为同日）读数一致（FR-004、FR-005、SC-002、SC-005；A-02）。
+- Q: pointer-only commit 的机械 diff 判据（token 归一形态）如何界定「只改指针/引用记号而不改断言内容」并避免误放内容改动？ → A: 对提交相对首父的该文件旧/新全文做确定性 token 归一：去掉**指针 token**（Markdown 链接目标的 target、URL、含 `/` 的路径引用 token（可带 `#anchor`））与封闭的**指针框架词/标点**（由 owner 成文，至少覆盖 `owner` / `指针` / `pointer` / `路径` / `路径引用` / `见` / `see` / `reference` / `ref` / `链接` / `path` 等引导词）后，新旧剩余 token 序列逐项相等 **且** 指针 token 序列确有变化 → pointer-only；否则为内容变更提交。混合改动（指针+内容）、文件首次提交（无父版本）、仅空白/标点改动均按内容变更提交（保守侧，不误放内容改动）；不读提交信息措辞。基线取该文件最近一次非 pointer-only（内容变更）提交的 `%cs` 日期（FR-006、FR-007、SC-003；A-03）。
+- Q: docs-utils validate 豁免/基线的存储形态、文件名、旗标拼写、身份匹配键、显式更新入口与输出/退出语义如何裁定？ → A: 存储 = `docs/.speckit/validate-baseline.json` 单一声明文件（JSON 对象 `entries[]`，每条 `kind` + `path` + `detail` + `note`；前三者非空字符串，`note` 为字符串）；读取旗标 `--baseline <FILE>`（validate 缺省不自动加载——不传时输出与退出码逐字不变）；身份键 = `(kind, path, detail)` 精确多重集一对一匹配（无归一化/模糊；同身份超出条目数计新增）；显式更新入口 = 新动作 `--action update-baseline --root <R> [--baseline <FILE>] [--note <TEXT>] [--allow-special <NAME>…]`（缺省写 `<root>/docs/.speckit/validate-baseline.json`，输出 `added` / `removed` / `retained` 条目变化，保留留存条目的 `note`，移除已修复条目但显式列出）。validate 只读（不写盘）；带基线输出保留 `violations` 原键并新增 `baseline` 对象（`path` / `known` / `new` / `stale` / `counts`）；退出码 = `new` 非空 → 1、`new` 为空 → 0（`known` / `stale` 可见但不阻断）；基线文件缺失/不可读/格式非法/条目畸形 → 输入错误（stderr 错误 + 退出 2，不当作空基线通过）；`stale` 基线条目读取时报告（`baseline.stale`）、更新时列为 `removed`，不静默堆积（FR-008…FR-011、SC-004、SC-006；A-04、A-11）。
+- Q: gate-then-commit 的顺序与「提交后复跑一致」的读数定义如何裁定？ → A: 顺序固定为「写入/编辑（工作树）→ 门禁（对工作树内容判定，不要求先有提交）→ 提交 → 提交后复跑同一命令」；「一致」= 同一工作树内容下提交前与提交后的读数三元组完全相同：退出码、evidence face 状态（`pass` / `fail` / `not-evaluated`）、finding `(rule, path, line)` 集与 degradation `(status, path, line, reason)` 集；同日提交不翻转（提交前基线 = HEAD 日期，提交后基线 = 同一日期），跨日按既有 as-of 语义（`as-of` 早于新基线 → `as-of-stale`）。pointer-only 提交后复跑仍退出 0；过期/畸形标注或基线外新增结构违规仍非零退出（FR-012、FR-013、SC-005；A-05）。
+- Q: 规则 owner 与 OSOT 单一定义点如何切分（`expression-gates.md` / `doc-consistency-check.py` / docs-utils 侧）？ → A: 四条规则句（标记判定 = 剥离行内代码后的散文视图、untracked 基线、pointer-only 定义与基线、gate-then-commit 顺序/读数）唯一定义点 = `shared/workflow/expression-gates.md`（§ 证据分级与 as-of 及其同文件 gate-then-commit 规则句）；evidence 面机械判定归 `scripts/python/doc-consistency-check.py`；validate 引擎与基线存储形态/schema/旗标/身份/生命周期归 `skills/external/create-docs/scripts/docs-utils.py` 及其随技能分发的 `skills/external/create-docs/references/engine-invocations.md` § Validate（`--help` 为旗标词表 owner）；`expression-gates.md` 只按路径指针引用基线形态、不复述字段/格式；其他位置只按路径引用，`skills/external/create-docs/SKILL.md` 仅允许必要指针加法（FR-012、FR-014、SC-007；A-06）。
+- Q: Feature 绑定的 reuse-first 复扫（A-08）结果——保留绑定 129 还是改绑到候选 037/069/077/124/125？ → A: **保留绑定 Feature 129（新建，Draft），不改绑**。复扫读数（2026-12-16，`.specify/features.md`）：`037` Docs Command = Implemented（docs 空间收敛引擎与审计；本线不重写其动作）；`069` 执行/表达二元分类与文档型 SDD 同构 = Implemented（六面/算子集；本线不改六面与算子 id）；`077` 项目文档 SDD 接入 = Ready for Review（阶段门禁表与调用面；本线只增量接线）；`124` Documentation Pattern Discipline = Ready for Review（docs 内容/索引纪律，正交）；`125` Gitignore Discipline = Ready for Review（忽略纪律，正交）；无候选以「evidence 面三处修正 + validate 豁免/基线 + expression-gates 接线 + gate-then-commit」为范围；129 行与详情文件已在位（Draft）（FR-014、§ Related Feature；A-08）。
+- Q: 既有测试钉值的更新边界（尤其「无提交历史 → not-evaluated」类断言）如何裁定？ → A: 复核现有守卫：`tests/contract/test_doc_consistency_checker.py` 与 `tests/unit/test_doc_consistency_rules.py` 中仅非 git 上下文的 `not-evaluated` 断言在位（`test_c04_evidence_asof_stale_not_evaluated_outside_git`、`test_c08_not_evaluated_is_never_a_pass`、`test_asof_staleness_outside_git_is_not_evaluated_with_reason`），钉住的是修订后仍成立的边界（非 git 保持降级），MUST NOT 改动；仓内 git fixture 的现有 evidence 测试都先提交（content commit）→ 基线语义不变；未发现「git 仓库内无提交历史 → not-evaluated」的既有断言（`grep 'no commit history' tests/` 零命中）。仅当实现时发现断言钉住缺陷行为（无历史降级、pointer-only 重置基线、行内代码标记误判）时，才可按 FR-017 把该断言更新为修正后的行为并在提交说明披露；其余既有断言一律不得削弱（SC-006、SC-010；A-15）。

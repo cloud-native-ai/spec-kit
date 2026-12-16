@@ -1,0 +1,106 @@
+# Clarify fact readings — 2026-12-16 (line 129-docs-evidence-gate, stage clarify)
+# Dated record: inputs to the seven clarify adjudications; not runtime guarantees.
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+# stage_base = 8c1b096a9 (requirements checkpoint); HEAD = 8c1b096a9f2b4a16b2aa589c3d736de5f9b1a96a
+# head_date = `git log -1 --format=%cs HEAD` -> 2026-12-16
+# git status --porcelain at clarify start: clean
+
+# F0 — clarify mode detection, writability probe, append-only baseline
+# plan.md: absent -> Mode A (target = requirements.md)
+# writability probe: `test -w requirements.md` -> writable; `test -w` spec dir -> writable
+# pre-clarify Clarifications rows: `grep -c '^- Q:' requirements.md` -> 0
+# pre-clarify `validate-requirements.py` -> status ok, 342 lines / 30 definition rows / 0 shared strings, rc 0
+# flow-class lookup `--action lookup --unit-id "spec:129-docs-evidence-gate"` -> flow_class=execution,
+#   flow_type=-, source=declaration, marker=null, error=null, rc 0
+
+# F1 — untracked baseline inputs (Q1)
+# scripts/python/doc-consistency-check.py (1756 lines):
+#   L406 def last_commit_date(path): `git -C <parent> log -1 --format=%cs -- <name>`
+#   L436 empty stdout -> (None, "no commit history for <name>")
+#   L480 parsed = parse_annotation(raw) if any(m in raw for m in GRADE_MARKERS) else None  (no inline-code stripping)
+#   L520-530 commit is None -> degradation {face: evidence, status: not-evaluated, reason}
+#   L531-541 `as_of < commit` -> finding rule=as-of-stale (equal is fresh)
+# defect probe evidence: test-evidence/measurements-2026-12-16.txt § 3 (probe 2: untracked -> not-evaluated, rc 1)
+# `git log -1 --format=%cs HEAD` -> 2026-12-16 (the HEAD commit exists; usable as git-derived baseline)
+# `git log -1 --format=%cs -- <untracked-file>` exits 0 with empty stdout (no commit history branch)
+# docs/.speckit/ current contents: audit/ plans/ runs/ target-structure.md (machine area exists; baseline file absent)
+# `test -e docs/.speckit/validate-baseline.json` -> absent
+
+# F2 — pointer-only commit criterion inputs (Q2)
+# scripts/python/doc-consistency-check.py L406-439: baseline = latest commit date touching the path (no diff filter)
+# defect probe evidence: test-evidence/measurements-2026-12-16.txt § 4 (probe 3: pointer edit commit -> as-of-stale, rc 1)
+# no existing pointer-only helper in scripts/ or tests/ (grep `pointer-only` -> doc coverage only)
+# path-token precedents in repo: tests/contract/test_expression_gates_doc.py PATH_TOKEN_RE =
+#   `(?:shared|scripts|skills|templates|tests|docs)/[A-Za-z0-9._/-]+`; scripts/skills/sdd-loop-driver/scripts/overlap-check.py
+#   PATH_TOKEN = `^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)+/?$`
+# existing link form in docs-utils.py: LINK_RE = `\[[^\]]*\]\(([^)\s]+)\)`; inline-code stripping precedent:
+#   `re.sub(r"`[^`\n]*`", "", text)` in docs-utils.py check_links (L204)
+
+# F3 — validate baseline storage/flag/identity/lifecycle inputs (Q3)
+# skills/external/create-docs/scripts/docs-utils.py (1008 lines):
+#   L221 def cmd_validate(root: Path, extra_special: set[str] | None = None) -> dict  (no baseline/exemption parameter)
+#   L362 `# --action obligation` ... L791 `# End of the read-only obligation block` (read-only span; cmd_audit L797 after it)
+#   guard: tests/unit/test_docs_utils_obligation.py::test_c002_open_for_write_never_seen scans L362..L791 for write ops
+#   L835-837 argparse `--action` choices = scan|expire|clean|archive-check|stats|validate|fix-links|audit|obligation
+#   L852 `--allow-special` (append, validate only usage); L962 `_SIG_DECLARED` vocabulary (12 options; no --baseline/--note);
+#   L967 `_SIG_HELP` option list (must carry any declared flag; expression-gate operator guard reads `--help`)
+#   validate output: {"violations": [...]} only; `main` returns 1 when violations non-empty
+# repo-root reading (2026-12-16 clarify): `python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root .`
+#   -> {"violations": []}, rc 0
+# existing validate pins: tests/contract/test_docs_utils_cli.py ACTIONS L23 (presence only),
+#   test_c7 (validate dimensions, rc 1 on messy_project), test_c9 (rc 1 dirty / rc 0 clean);
+#   tests/contract/test_docs_pattern_discipline.py::_validate_json asserts expected_rc = 1 if violations else 0 (default call);
+#   tests/unit/test_docs_utils_obligation.py::test_c015_validate_zero_new_violations (stable output on clean fixture)
+# docs machine area precedent: docs/.speckit/{audit,plans,runs}/ + target-structure.md (JSON trace record in docs/.speckit/runs/)
+# validate reference doc: skills/external/create-docs/references/engine-invocations.md § Validate (L20-24) — finding kinds only
+
+# F4 — gate-then-commit order/readings inputs (Q4)
+# shared/workflow/expression-gates.md (190 lines):
+#   L75-87 § 证据分级与 as-of; L85 `早于该文件最后一次提交日期 → as-of-stale` (single commit-policy sentence)
+#   L49 G-plan-structure / L56 G-implement-structure: `docs-utils.py --action validate，判据为零新增违规`
+#   L89-93 § 结构/链接/构建只是必要条件 (2026-10-24 snapshot violations = 3)
+#   no existing gate-then-commit clause or reading-equality definition in the owner
+# operator-command guard: tests/contract/test_expression_gates_doc.py::test_c15 (every backticked `--flag` in an
+#   operator row must appear in that script's `--help`) and test_c16 (validate-requirements check count pin)
+# wiring guard: tests/contract/test_expression_gate_wiring.py (A1-A8; wired invocation executed in both shapes)
+
+# F5 — OSOT owner split inputs (Q5)
+# expression-gates.md L3-4 owner declaration; L16-23 six-face owner_pointer table (evidence-asof owner = this file);
+#   L75-87 held by `## 证据分级与 as-of`
+# doc-consistency-check.py docstring L3-12: evidence face implements grammar owned by
+#   `shared/workflow/expression-gates.md` § 证据分级与 as-of; never re-defines a value domain
+# docs-utils SKILL.md L30 declares the section as single source of truth for docs static baseline;
+#   references/engine-invocations.md § Validate is the shipped invocation/payload reference
+# single-definition-point assertion: SC-007 (definition search count = 1 + pointer resolution + operator guard)
+
+# F6 — feature binding reuse-first re-scan (Q6)
+# .specify/features.md candidate rows (status read 2026-12-16):
+#   037 Docs Command = Implemented (spec 033-docs-command; docs reconcile engine/audit; nine actions)
+#   069 执行/表达二元分类与文档型 SDD 同构 = Implemented (six faces / operator set)
+#   077 项目文档的 SDD 接入 = Ready for Review (stage operator table / call sites)
+#   124 Documentation Pattern Discipline = Ready for Review (docs content/index discipline, orthogonal)
+#   125 Gitignore Discipline = Ready for Review (ignore discipline, orthogonal)
+#   129 Docs Evidence Gate = Draft (this line; .specify/features/129-docs-evidence-gate.md in place)
+# none of the candidates owns "evidence-face defect fixes + validate exemption/baseline + expression-gates wiring
+#   + gate-then-commit"; 129's scope remains unclaimed by them -> keep binding 129 (no rebind)
+# features.md schema guard: tests/contract/test_spec_feature_binding_integrity.py C-0 (seven columns, no bare `|`);
+#   Total Features stays 121
+
+# F7 — existing test-pin boundary inputs (Q7)
+# `grep -rn 'no commit history' tests/` -> 0 hits
+# `grep -rn 'commit history' tests/` -> 1 hit (unrelated: tests/contract/test_mechanism_policy_guard.py:538 docstring
+#   "two-commit history")
+# existing not-evaluated pins are outside-git only (remain valid after the fix):
+#   tests/contract/test_doc_consistency_checker.py:405 test_c04_evidence_asof_stale_not_evaluated_outside_git
+#   tests/contract/test_doc_consistency_checker.py:547 test_c08_not_evaluated_is_never_a_pass
+#   tests/unit/test_doc_consistency_rules.py:240 test_asof_staleness_outside_git_is_not_evaluated_with_reason
+# in-git evidence fixtures always commit the doc before verification:
+#   test_doc_consistency_checker.py L369/383/430 (_git_repo + _git_commit_all); tests/integration/test_expression_line_pilot.py
+#   L167-169 git init + add + commit; tests/contract/test_expression_gate_wiring.py::_wired_fixture commits the doc
+# -> no existing assertion pins "untracked in-git -> not-evaluated" or pointer-only reset or inline-code misdetection
+
+# F8 — same-author detection gate (objective-analysis-gate.md)
+# requirements.md was authored in the requirements-stage session (commit 1a4f85e7b, 2026-12-16 16:04:30 +0800 =
+#   08:04:30Z, `git log -1 --format='%h %ci' -- requirements.md`); the clarify stage was dispatched at
+#   2026-12-16T08:06:15Z (state spine U2 clarify). The artifact was NOT produced by the agent running this command
+#   in the current session -> the gate does not fire; the taxonomy scan is a direct bounded read.
