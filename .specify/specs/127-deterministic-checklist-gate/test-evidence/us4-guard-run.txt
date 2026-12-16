@@ -1,0 +1,20 @@
+# US4 guard run — 127-deterministic-checklist-gate — T027 (PKG-3, US4)
+# date: 2026-12-16
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_checklist_gate.py::test_template_and_mirror_carry_reader_declarations tests/contract/test_checklist_gate.py::test_template_derived_checklist_reader_face_and_mutations tests/contract/test_checklist_gate.py::test_methodology_softcap_convergence tests/contract/test_checklist_gate.py::test_methodology_rule_narratives_and_example_pairs
+# scope: template/methodology subset of read-only tests/contract/test_checklist_gate.py (reader-face pass + mutation red, soft-cap convergence, rule narratives and red/green example pairs, constants cited by name)
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_checklist_gate.py::test_template_and_mirror_carry_reader_declarations tests/contract/test_checklist_gate.py::test_template_derived_checklist_reader_face_and_mutations tests/contract/test_checklist_gate.py::test_methodology_softcap_convergence tests/contract/test_checklist_gate.py::test_methodology_rule_narratives_and_example_pairs
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [4 items]
+
+....                                                                     [100%]
+============================== 4 passed in 6.34s ===============================
+
+# exit_status=0
