@@ -35,13 +35,13 @@
 |----|----------|--------|
 | SC-001 | template structure assertion + validator red/green fixture rc + mirror cmp + affected pin re-pin + corpus 49/49 reading | `tests/contract/test_requirements_sections_contract.py`; `test_requirements_checker.py` pin; `test-evidence/plan-baseline.txt` |
 | SC-002 | owner section assertion (class scope + three conditions) + consumer surface text/pointer assertions + two sample judgments + class lookup | `tests/contract/test_tech_agnostic_exception_contract.py`; `tests/fixtures/requirements-sc-acceptance/class/` |
-| SC-003 | plan gate fixture matrix (pass/missing/unknown/empty/dup/prose-only/no-SC/determinism/both classes) + roster & operator-row assertions + plan-stage evidence | `tests/contract/test_sc_acceptance_gate_contract.py`; `tests/fixtures/requirements-sc-acceptance/gate/` |
+| SC-003 | plan gate fixture matrix (pass/missing/unknown/empty/invalid scenario locator/dup/prose-only/no-SC/determinism/both classes) + roster & operator-row assertions + plan-stage evidence | `tests/contract/test_sc_acceptance_gate_contract.py`; `tests/fixtures/requirements-sc-acceptance/gate/` |
 | SC-004 | adjacent four points anchor assertions + single-owner definition-point search + pointer resolution | `tests/contract/test_requirements_sc_scope_contract.py`; change-set classification |
 | SC-005 | `sync-mirrors.py --check` zero new drift + mirror `cmp` + `copy_local_templates` fresh fixture + pinned test re-pin + failure-name diff `comm -13` empty | `tests/contract/test_requirements_sc_scope_contract.py`; `test-evidence/plan-baseline.txt`; implement evidence |
 | SC-006 | verbatim comparison of `**Input**` against dispatch brief §1 | `test-evidence/verbatim-check.txt` |
 | SC-007 | change-set classification against Expected Artifact Set ∪ evidence sink (baseline = feature base commit `3152eaa216f281b881e5df14ca68180fac3e142c`) + structural invariants | `plan.md` § Expected Artifact Set; change-set manifest |
 | SC-008 | zero-new-mechanism structural search + `scan-confirmation-gates.py` reading (30/0 baseline) + bilingual/comprehension/naming checks | `tests/contract/test_requirements_sc_scope_contract.py`; `test-evidence/plan-baseline.txt` |
-| SC-009 | definition-point counts (=1) + pointer resolution + existing owner body untouched assertions | `tests/contract/test_requirements_sc_scope_contract.py`; pointer/definition-point search |
+| SC-009 | definition-point counts (=1) + pointer resolution + existing owner body untouched assertions (except designated added sections/pointers and the C-205 consumer-surface line rewrites) | `tests/contract/test_requirements_sc_scope_contract.py`; pointer/definition-point search |
 | SC-010 | declared-class corpus zero new failures (49/49 incl. this spec; 48/48 baseline) + legacy exemption + existing specs unchanged + regression checks | `tests/contract/test_requirements_sections_contract.py`; `test-evidence/plan-baseline.txt` |
 
 ## Counts

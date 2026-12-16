@@ -72,7 +72,7 @@ Premises: `templates/plan-template.md` carries `## Success Criteria Acceptance C
 python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir tests/fixtures/requirements-sc-acceptance/gate/<case> --stage plan --repo .
 ```
 
-The contract test pins this invocation form (it asserts `--spec-dir` / `--stage` / `--repo` parse against the script's own interface while running the fixture cases) and pins these examples and cases: covered via source (a) and via source (b), missing SC (named in the finding), undefined SC reference, empty scenario cell, empty verification/evidence cell, duplicate rows with one invalid row, prose-only mention, no-SC requirements, repeated-run determinism, and both execution and expression class plans.
+The contract test pins this invocation form (it asserts `--spec-dir` / `--stage` / `--repo` parse against the script's own interface while running the fixture cases) and pins these examples and cases: covered via source (a) and via source (b), missing SC (named in the finding), undefined SC reference, empty scenario cell, empty verification/evidence cell, non-empty scenario cell without a valid scenario locator (proved by the `duplicate-invalid` invalid row), duplicate rows with one invalid row, prose-only mention, no-SC requirements, repeated-run determinism, and both execution and expression class plans.
 
 ## Scenario 4 — existing plan-stage fixtures and mirrors stay green
 

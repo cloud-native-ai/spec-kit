@@ -56,17 +56,17 @@ Carrier: plan `## Success Criteria Acceptance Coverage` (H2, exactly once in the
 | Column (in order) | Rule |
 |-------------------|------|
 | `SC` | carries `SC-NNN`; an id not defined in requirements is an unknown-SC failure naming that id |
-| `Acceptance scenario` | non-empty cell; requirements scenario locator or plan-level Given/When/Then; blank/`—`-style empty cell is the empty-scenario failure naming that SC |
+| `Acceptance scenario` | valid scenario cell: non-empty and pointing to a valid acceptance scenario — either a requirements scenario locator matching `US(\d+)\s*场景\s*\d+` whose `US<n>` resolves to an existing `### User Story <n>` heading in requirements.md, or a plan-level Given/When/Then scenario carrying the whole-word markers `Given`, `When`, `Then` in order (case-insensitive); blank/`—`-style empty cell is the empty-scenario failure; a non-empty cell matching neither form is the invalid-scenario-locator failure naming that SC |
 | `Verification path / evidence` | non-empty cell pointing at the verification path or evidence; empty cell makes the row invalid and names the SC |
 
-Row validity: defined SC + non-empty scenario cell + non-empty verification/evidence cell. Duplicate rows for one SC are all judged; one invalid row fails even beside a valid row.
+Row validity: defined SC + valid scenario cell (non-empty with a valid locator per above) + non-empty verification/evidence cell. Duplicate rows for one SC are all judged; one invalid row fails even beside a valid row.
 
 ## E-6 — Plan Gate Finding (`sc-acceptance-coverage`)
 
 | Field | Rule |
 |-------|------|
 | `check` | `sc-acceptance-coverage` (name owned by `shared/declarations/facts/driver-gate-roster.yaml` `statement.checks`; severity `error`; NOT in `strict_exempt`) |
-| `failure classes` | (1) uncovered `SC-NNN`; (2) undefined SC reference in a coverage-link surface; (3) empty scenario cell; (4) empty verification/evidence cell |
+| `failure classes` | (1) uncovered `SC-NNN`; (2) undefined SC reference in a coverage-link surface; (3) empty scenario cell; (4) empty verification/evidence cell; (5) non-empty scenario cell not pointing to a valid acceptance scenario (invalid scenario locator) |
 | `named id` | every finding message names the specific SC id (or ids) it judges |
 | `stage` | plan stage only, executed via `pre-analyze-check.py --stage plan` at the existing `G-plan-fact` call point (no new operator row) |
 | `determinism` | same input → same findings/decision; no network; no model judgement; class-neutral (no `flow_class` branch in the check) |
@@ -106,7 +106,7 @@ Lives under `tests/fixtures/requirements-sc-acceptance/` and `tests/fixtures/acc
 | Fixture group | Shape | Proves |
 |---------------|-------|--------|
 | `sections/` | declared valid / missing-Assumptions / empty-Assumptions / explicit-`None` / H3-Assumptions / legacy-undeclared requirement docs | validator label red/green + scope exemption (FR-003, FR-007) |
-| `gate/` | plan+requirements pairs: covered (both sources), missing SC, unknown SC, empty scenario, empty evidence, duplicate invalid row, prose-only omission, no-SC | gate pass/fail, named ids, determinism, class neutrality (FR-011, FR-015) |
+| `gate/` | plan+requirements pairs: covered (both sources), missing SC, unknown SC, empty scenario, empty evidence, duplicate invalid row (its invalid row carries a non-empty scenario cell failing the valid-locator predicate), prose-only omission, no-SC | gate pass/fail, named ids, determinism, class neutrality (FR-011, FR-015) |
 | `class/` | execution sample (SC with path/command acceptance carrier) + expression sample (SC with framework detail) | exception judgment + class lookup (FR-010) |
 | `tests/fixtures/acceptance-hardening/{positive,inherited-clean,inherited-mutation,premise-mutation,runtime-gap-mutation,runtime-zero-row}/plan.md` | updated to carry a valid coverage section | existing plan-stage fixtures stay green under the new blocking check (FR-015, FR-019) |
 | `tests/fixtures/expression_line/requirements.md` | updated to carry `## Assumptions` | existing validator integration fixture stays green (FR-003) |
@@ -117,7 +117,7 @@ Lives under `tests/fixtures/requirements-sc-acceptance/` and `tests/fixtures/acc
 - **V-2** A section heading is detected at H2 or H3 and the heading text starts with the section name literal; body runs to the next heading of the same or higher level.
 - **V-3** "Empty" content means no non-whitespace line remains after removing HTML comments and fence-blanked lines; a sole `None` (optionally list-prefixed) or any non-empty item satisfies.
 - **V-4** Coverage source (a) requires the SC reference to sit inside a `**Acceptance Scenarios**` block item line; a mention anywhere else is not a link.
-- **V-5** Coverage source (b) cells are positional (SC / scenario / verification path-evidence) per the template column set; empty cells use the existing `blank_cell` set (`""`, `-`, `--`, `—`, `–`).
+- **V-5** Coverage source (b) cells are positional (SC / scenario / verification path-evidence) per the template column set; empty cells use the existing `blank_cell` set (`""`, `-`, `--`, `—`, `–`); scenario-cell validity follows the decidable locator predicate in E-5 (an empty cell or a non-empty cell carrying no valid locator is an invalid row).
 
 ## Invariants
 
