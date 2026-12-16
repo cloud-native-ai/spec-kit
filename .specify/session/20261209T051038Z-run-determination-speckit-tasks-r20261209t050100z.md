@@ -21,7 +21,7 @@ summary: "/speckit.tasks run=r20261209t050100z token=not_evaluated elapsed=not_e
   "feature": "122-super-sub-channel",
   "feature_id": "122",
   "determined_at": "2026-12-09T05:10:38Z",
-  "settled_at": null,
+  "settled_at": "2026-12-16T08:38:45Z",
   "complexity": "complex",
   "qualification": "qualified",
   "axes": {
@@ -86,7 +86,7 @@ summary: "/speckit.tasks run=r20261209t050100z token=not_evaluated elapsed=not_e
     },
     "satisfaction": {
       "verdict": "not_evaluated",
-      "reason": "pending_next_turn",
+      "reason": "no_user_input",
       "user_turn_class": "no_user_input",
       "unresolved_red": {
         "present": "false",
@@ -174,8 +174,8 @@ summary: "/speckit.tasks run=r20261209t050100z token=not_evaluated elapsed=not_e
       {
         "axis": "satisfaction",
         "verdict": "not_evaluated",
-        "reason": "pending_next_turn",
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "reason": "no_user_input",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "signal": {
           "key": "satisfaction",
           "direction": "improve"
@@ -205,7 +205,7 @@ summary: "/speckit.tasks run=r20261209t050100z token=not_evaluated elapsed=not_e
         "ref": null
       },
       {
-        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=pending_next_turn",
+        "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=false adjacent=False reason=no_user_input",
         "parked_via": "none",
         "ref": null
       }
