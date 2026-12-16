@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "line_id": "129-docs-evidence-gate",
+  "run_id": "r20261216T075246Z-129a",
+  "stage": "implement-integrate",
+  "loop_state": "INCOMPLETE",
+  "verdict_source": "derived",
+  "loop_state_reason": "exit-zero-incomplete",
+  "watch_verdict": {
+    "present": false,
+    "status": "missing",
+    "value_state": "na",
+    "verdict": null,
+    "reason": "unavailable",
+    "exit_code": null,
+    "attribution": null,
+    "detail": "script-missing"
+  },
+  "recovery_action": "retry",
+  "recovery_reason": "terminal-retry",
+  "recovery_decision": {
+    "action": "retry",
+    "reason": "terminal-retry",
+    "preconditions": [
+      "terminal evidence is not completion evidence"
+    ],
+    "blocked_by": []
+  },
+  "false_completion": false,
+  "spine": {
+    "path": "/storage/project/cloud-native-ai/spec-kit/.specify/state/129-docs-evidence-gate.md",
+    "status": "present",
+    "schema": "legacy",
+    "state": null,
+    "state_value_state": "unknown",
+    "consistent": null,
+    "fields": {
+      "stage_started_at": null,
+      "stage_deadline_epoch": null,
+      "stage_base_commit": null,
+      "attempt": null,
+      "retry_limit": null,
+      "last_verdict": null,
+      "salvage": null,
+      "salvage_evidence": null,
+      "salvage_at": null,
+      "pid_path": null,
+      "status_path": null,
+      "log_path": null,
+      "heartbeat_path": null,
+      "run_id": null
+    },
+    "missing_fields": [
+      "stage_started_at",
+      "stage_deadline_epoch",
+      "stage_base_commit",
+      "attempt",
+      "retry_limit",
+      "run_id"
+    ]
+  },
+  "registry": {
+    "status": "present",
+    "path": "/home/agent/.local/state/spec-kit/lines/129-docs-evidence-gate.json",
+    "state": "active",
+    "stage": "implement-integrate",
+    "run_id": "r20261216T075246Z-129a",
+    "spine_path": "/storage/project/cloud-native-ai/spec-kit/.specify/state/129-docs-evidence-gate.md"
+  },
+  "paths": {
+    "state_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate",
+    "spec_dir": ".specify/specs/129-docs-evidence-gate",
+    "repo": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate",
+    "spine": "/storage/project/cloud-native-ai/spec-kit/.specify/state/129-docs-evidence-gate.md",
+    "probe": null
+  },
+  "thresholds": {
+    "source": "unknown",
+    "value_state": "unknown",
+    "start_grace": null,
+    "deadline_grace": null,
+    "heartbeat_max_age": null,
+    "retry_limit": 3
+  },
+  "evidence": {
+    "evidence_source": "local",
+    "pid": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate/pid-129-docs-evidence-gate-implement-integrate",
+      "pid": 304918,
+      "start": "2635081271",
+      "at": 1797414551,
+      "alive": false,
+      "identity": "unknown",
+      "attribution": "legacy"
+    },
+    "status": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate/status-129-docs-evidence-gate-implement-integrate",
+      "exit_code": 0,
+      "at": 1797414588,
+      "sentinel": 1,
+      "run_id": "r20261216T075246Z-129a",
+      "stage": "implement-integrate",
+      "event": "status",
+      "legacy": false,
+      "attribution": "legacy"
+    },
+    "log": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate/log-129-docs-evidence-gate-implement-integrate.log",
+      "last_line": "IMPLEMENT-DONE",
+      "sentinel_present": false,
+      "sentinel": "IMPLEMENT-INTEGRATE-DONE",
+      "anomaly": false
+    },
+    "heartbeat": {
+      "status": "present",
+      "value_state": "known",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate/heartbeat-129-docs-evidence-gate-implement-integrate.log",
+      "at": 1797414581,
+      "mtime_ns": 1797414581250240763,
+      "fresh": null,
+      "attribution": "legacy"
+    },
+    "watchbeat": {
+      "status": "missing",
+      "value_state": "na",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate/watchbeat-129-docs-evidence-gate-implement-integrate",
+      "run_id": null,
+      "stage": null,
+      "window": null,
+      "at": null,
+      "event": null,
+      "fresh": null
+    },
+    "hook": {
+      "status": "na",
+      "value_state": "na",
+      "path": null,
+      "observed_at": null
+    },
+    "artifacts": {
+      "status": "present",
+      "value_state": "unknown",
+      "stage": "implement-integrate",
+      "complete": null,
+      "commit_required": null,
+      "no_change_allowed": null,
+      "items": []
+    },
+    "commits": {
+      "status": "missing",
+      "value_state": "na",
+      "base": null,
+      "pathspec": [],
+      "commits": [],
+      "touching": null
+    }
+  },
+  "interruptions": [],
+  "missing_artifacts": [],
+  "uncommitted_artifacts": [],
+  "stale_signals": [],
+  "evaluated_at": "2026-12-16T09:50:38Z"
+}
