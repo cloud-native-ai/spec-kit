@@ -5,7 +5,7 @@
 **Description**: 为 checklist 阶段补齐确定性校验门与机械 lint：在 `scripts/python/` 新增只读确定性 checklist 校验器（CHK 编号连续性、可追溯、禁起首、`file:line` 解析）与三条机械 lint（FR/SC scope predicate 漂移、modal-verb 一致性、credential-channel 交叉引用）；修正 checklist 模板缺 Readers/Reading scenario（G-checklist-reader 首跑必败）与 soft cap 40 和 FR/delivery/task 规模区间的冲突；接入 create-checklist 工作流并对 checklist 阶段确定性算子与 `pre-analyze --stage` 划界；相邻修复 create-checklist Wrap-up 缺 `--feature` 与 sanitize unknown-residue 修复入口指向 `/speckit.sanitize --lane layout`；按双身份镜像/副本/编译面机制同步并配定向守卫。
 **Status**: Draft
 **Created**: 2026-12-16
-**Last Updated**: 2026-12-16（requirements 落盘：28 FR / 9 SC / 15 assumptions / 13 RS rows / 8 EPs；validator status ok 0/0；flow-class lookup execution/-/declaration；pre-analyze --stage requirements pass；E3 not-run-docs-only；127 行注册与表头同趟编辑）
+**Last Updated**: 2026-12-16（requirements 落盘：28 FR / 9 SC / 15 assumptions / 13 RS rows / 8 EPs；clarify 回写 FR-003/004/006/007/008/010/011/012/013/014/015/016/017/018/019/020/021/022/023/024/025 + Edge Cases + Assumptions + 新增 STR-006（5 → 6）+ Clarifications 会话（Q 6 → 11）；绑定复扫保留 127）
 
 **Readers**: spec-kit 框架维护者、参与 SDD 工作流的代理与下游项目的 checklist 使用者——需要核对 Feature 127（Deterministic Checklist Gate（确定性 checklist 校验门））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。
 **Reading scenario**: 当需要核对 Feature 127（Deterministic Checklist Gate（确定性 checklist 校验门））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -29,6 +29,16 @@ Requirements 阶段（2026-12-16，无人值守自行裁决并记录）：
 - **双身份与守卫**：框架源先行、镜像/命令副本/编译面按既有机制同步、fresh init 分发验证、定向守卫测试与既有钉值同趟更新（FR-022…FR-025）。
 
 门读数：`validate-requirements` status ok（0 error / 0 warning；391 行 / 37 definition rows / 5 shared strings）；`flow-class-check --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`）。
+
+Clarify 阶段（2026-12-16，Mode A 无人值守自裁，无提问）：
+
+- **校验器与 lint 载体/接口**：单一引擎 `scripts/python/validate-checklist.py` 同时承载四项结构检查与 `--lint <rule>`（或 `all`） 三条 lint；接口 = 位置 `<checklist.md>` + `--requirements`/`--repo`/`--json` + `script_interface_cli.py` 的 `-h/--help`/`--version`/未知选项拒绝（退出 2）；退出码 0/1/2；`--json` 顶层键 `file`/`status`(`ok`/`error`/`degraded`)/`checks`/`errors`/`warnings`/`findings`/`scanned`；闭合词汇与阈值（`FORBIDDEN_LEADING`/`TRACE_MARKERS`/`MODAL_VERBS`+档位/`CREDENTIAL_TERMS`/`CHANNEL_TERMS`/`TRACEABILITY_FLOOR_PERCENT=80`/`SOFT_CAP_ITEMS=40`）= 引擎模块级常量唯一定义点，`shared/guidelines/checklist-methodology.md` 按路径+常量名指针引用并承载规则叙述、溢出声明语法 `**Overflow**:`（`STR-006`）与红/绿示例（FR-004/010/014）。
+- **三条 lint 规则细则**：`scope-predicate-drift` 三维（quantifier/condition/subject）归一化键与双端同维比对（被引用 FR/SC ↔ checklist 项、配对 FR ↔ 承载 SC）；`modal-verb-consistency` 闭合七形三档（强 `MUST`/`MUST NOT`/`SHALL`/`SHALL NOT`、中 `SHOULD`/`SHOULD NOT`、弱 `MAY`）缺失/变体/档位冲突；`credential-channel-cross-reference` 触发集（credential(s)/凭据、channel(s)/通道）+ 锚可解析 + 互补触发行双向回引 + 冲突判定（FR-011/012/013）。
+- **读者声明与阶段边界**：模板读者行按 `doc-consistency-check.py` `READER_MARKERS` 精确语法（半角/全角冒号、值 strip 非空、前 40 非空行、围栏代码块外），模板派生最小 checklist 经 `--faces reader --path <checklist>` 首跑 exit 0（删行/清值变异报 `reader-declaration-missing`）；边界**划界**——`pre-analyze-check.py --stage` 保持 requirements/plan/tasks 三值不变，`create-checklist` 调用校验器并把 `--json` 落 `test-evidence/checklist-validator-<stem>.json`，driver checklist 阶段 U4 复跑同一命令读取 verdict，driver `stage-prompts.md` § Deterministic Gates 增一行 checklist U4 指针（FR-015/018/019）。
+- **Wrap-up `--feature` 与 sanitize/migrate 入口**：生成源修复——`run-determination.py` 的 `ARG_MANIFEST["determine"]["source"]` 增列 `--feature`（`probe-utils.py` 零改动渲染 `--feature <FEATURE>` 占位），按 `compile-embeds` → `regen-command-copies.py` → `sync-mirrors.py --write` 整体传播；`sanitize-materials` layout 指引、`src/specify_cli/__init__.py` 两处 `unknown-residue` 拒绝理由与 `docs/reference/commands/migrate.md` 对应行同指 `/speckit.sanitize --lane layout`（纯文本对齐，语义与既有断言不变）（FR-020/021，A-08 关闭）。
+- **同步范围、守卫落点与 Feature 绑定**：compile → regen（4 个已有工具目录副本全量再生）→ sync（`scripts` strict 镜像对）；守卫落点 = 引擎测试（`tests/unit/test_validate_checklist.py` 或 `tests/contract/test_checklist_validator.py`，plan 定名）+ `tests/contract/test_checklist_gate.py`；受钉既有测试（编译传播链、`MAX_SECTION_BYTES=2500`（实测最大 2389 B）、create-checklist §5 recheck 形态、store-layout migration 断言）同趟更新不削弱；Feature 绑定 reuse-first 复扫（003/010/119/114/115 及关键词命中）**保留绑定 127、不改绑**（FR-022…FR-025，A-09/A-12 关闭）。
+
+Clarify 门读数：`validate-requirements` status ok（402 行 / 37 definition rows / 6 shared strings，doc-order pass，0 error / 0 warning）；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；`overlap-check` decision=clear；Clarifications Q 行 6 → 11（append-only）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`，stage_base=518ed1349）。
 
 ## Key Changes
 
@@ -58,11 +68,12 @@ Requirements 阶段（2026-12-16，无人值守自行裁决并记录）：
 - Feature Detail: .specify/features/127-deterministic-checklist-gate.md
 - Requirements: .specify/specs/127-deterministic-checklist-gate/requirements.md
 - Quality Checklist: .specify/specs/127-deterministic-checklist-gate/checklists/requirements.md
-- Evidence: .specify/specs/127-deterministic-checklist-gate/test-evidence/（measurements-2026-12-16.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / requirements.jsonl）
-- Candidate framework sources (to touch in implementation): `scripts/python/validate-checklist.py`（新引擎 + 镜像）、lint 载体（`scripts/python/`）、`templates/checklist-template.md`（+ 镜像）、`shared/guidelines/checklist-methodology.md`（+ 镜像）、`skills/internal/create-checklist/SKILL.md`（+ 镜像）、`skills/internal/sanitize-materials/SKILL.md`（+ 镜像）、`scripts/python/run-determination.py` 与 `scripts/python/probe-utils.py` 相关生成面（若采用 manifest/重编译修复）、定向测试守卫
+- Evidence: .specify/specs/127-deterministic-checklist-gate/test-evidence/（measurements-2026-12-16.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
+- Candidate framework sources (to touch in implementation): `scripts/python/validate-checklist.py`（新引擎 = 结构校验 + `--lint` 三条 lint + 单一定义点常量，+ 镜像）、`templates/checklist-template.md`（`**Readers**:`/`**Reading scenario**:` 行，+ 镜像）、`shared/guidelines/checklist-methodology.md`（soft cap 收敛 + 规则/示例/指针，+ 镜像）、`skills/internal/create-checklist/SKILL.md`（调用校验器 + 指针化阈值 + description，+ 镜像）、`skills/internal/sanitize-materials/SKILL.md`（layout 指引点名 `/speckit.sanitize --lane layout`，+ 镜像）、`templates/commands/checklist.md`（阈值指针化 + per-tool 副本再生）、`scripts/python/run-determination.py`（`ARG_MANIFEST["determine"]["source"]` 增 `--feature`）与 `probe-utils.py --action compile-embeds` 重编译面、`skills/external/sdd-loop-driver/references/stage-prompts.md`（§ Deterministic Gates checklist U4 一行指针）、`src/specify_cli/__init__.py` 两处 `unknown-residue` 报文文本对齐与 `docs/reference/commands/migrate.md` 对应行、定向测试守卫（`tests/contract/test_checklist_gate.py` 等）
 
 ## Status Tracking
 
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-16 | requirements | Draft | 28 FR / 9 SC / 15 assumptions / 13 RS rows / 8 EPs；validator `status ok` 0 error / 0 warning（391 行 / 37 definition rows / 5 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error / 0 advisory）；E3 `not-run-docs-only`（stage_base=3152eaa216f281b881e5df14ca68180fac3e142c）；Feature 127 行 + 本详情文件已注册；绑定待 clarify 复扫（A-12） |
+| 2026-12-16 | clarify | Draft | Mode A 无人值守自裁 5 条 Clarifications 行（Q 6 → 11，append-only）：校验器/lint 载体与接口/schema/闭合常量 owner；三条 lint 规则细则；读者声明语法与阶段划界（pre-analyze 不变 + driver U4 复跑读数）；Wrap-up `--feature` 生成源修复 + sanitize/migrate 同指 `/speckit.sanitize --lane layout`；同步范围/守卫落点/受钉测试边界 + Feature 绑定复扫保留 127；回写 FR-003/004/006/007/008/010/011/012/013/014/015/016/017/018/019/020/021/022/023/024/025 + Edge Cases + A-02…A-10/A-12/A-15 + 新增 STR-006（5 → 6）；validator `status ok`（402 行 / 37 definition rows / 6 shared strings，doc-order pass）；pre-analyze `--stage requirements` pass（0 error / 0 advisory）；overlap `clear`；E3 `not-run-docs-only`（stage_base=518ed1349，`test-evidence/clarify.jsonl`） |
