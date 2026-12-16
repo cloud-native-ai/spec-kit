@@ -1,0 +1,3027 @@
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_validate_checklist.py tests/contract/test_checklist_validator.py tests/contract/test_checklist_gate.py tests/contract/test_compile_propagation_order.py tests/contract/test_review_p1_recheck_waiver.py tests/contract/test_expression_compatibility.py tests/integration/test_store_layout_migration_us1_us2.py tests/integration/test_store_layout_migration_us3_us6.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_validate_checklist.py tests/contract/test_checklist_validator.py tests/contract/test_checklist_gate.py tests/contract/test_compile_propagation_order.py tests/contract/test_review_p1_recheck_waiver.py tests/contract/test_expression_compatibility.py tests/integration/test_store_layout_migration_us1_us2.py tests/integration/test_store_layout_migration_us3_us6.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [116 items]
+
+...........F.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 62%]
+FFFFFFFFFFFFFFFFFFFFFFFF...F..FF.F..........                             [100%]
+=================================== FAILURES ===================================
+_______ test_compiled_create_checklist_run_determination_carries_feature _______
+[gw71] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_compiled_create_checklist_run_determination_carries_feature():
+        text = _read(CREATE_CHECKLIST)
+        lines = [line for line in text.splitlines() if "Run Determination" in line]
+        assert lines, "create-checklist SKILL.md has no Run Determination line"
+>       assert any("--feature <FEATURE>" in line for line in lines), (
+            "compiled create-checklist Run Determination line must carry --feature <FEATURE>"
+        )
+E       AssertionError: compiled create-checklist Run Determination line must carry --feature <FEATURE>
+E       assert False
+E        +  where False = any(<generator object test_compiled_create_checklist_run_determination_carries_feature.<locals>.<genexpr> at 0x7ff65c7e2dc0>)
+
+tests/contract/test_checklist_gate.py:341: AssertionError
+_______ test_stage_prompts_deterministic_gates_has_checklist_u4_pointer ________
+[gw72] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_stage_prompts_deterministic_gates_has_checklist_u4_pointer():
+        text = _read(STAGE_PROMPTS)
+        section = _h2_section(text, "Deterministic Gates")
+        assert section is not None, (
+            "stage-prompts.md lacks the ## Deterministic Gates section"
+        )
+        pointer_lines = [
+            line for line in section.splitlines()
+            if "validate-checklist.py" in line
+            and "checklist" in line.lower()
+            and "--json" in line
+        ]
+>       assert pointer_lines, (
+            "§ Deterministic Gates must carry a checklist U4 pointer line naming "
+            "validate-checklist.py, the checklist stage, and --json"
+        )
+E       AssertionError: § Deterministic Gates must carry a checklist U4 pointer line naming validate-checklist.py, the checklist stage, and --json
+E       assert []
+
+tests/contract/test_checklist_gate.py:362: AssertionError
+_________ test_create_checklist_calls_the_validator_with_json_evidence _________
+[gw89] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_create_checklist_calls_the_validator_with_json_evidence():
+        """Red-first: before T028 the skill names no validator call or json evidence path."""
+        text = CREATE_CHECKLIST.read_text(encoding="utf-8")
+        call_lines = [
+            line for line in text.splitlines()
+            if ".specify/scripts/python/validate-checklist.py" in line
+        ]
+>       assert call_lines, (
+            "create-checklist MUST invoke .specify/scripts/python/validate-checklist.py "
+            "after generation (C-28)"
+        )
+E       AssertionError: create-checklist MUST invoke .specify/scripts/python/validate-checklist.py after generation (C-28)
+E       assert []
+
+tests/contract/test_review_p1_recheck_waiver.py:141: AssertionError
+______________________ test_help_four_labels_and_aliases _______________________
+[gw54] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_help_four_labels_and_aliases():
+>       short = _run("-h")
+                ^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None, args = ('-h',)
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+______________ test_methodology_rule_narratives_and_example_pairs ______________
+[gw70] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_methodology_rule_narratives_and_example_pairs():
+        text = _read(METHODOLOGY)
+        for rule in RULE_KEYS:
+            sections = list(_headed_sections(text, rule))
+>           assert sections, (
+                f"methodology must carry a headed rule narrative for {rule!r}"
+            )
+E           AssertionError: methodology must carry a headed rule narrative for 'chk-contiguous'
+E           assert []
+
+tests/contract/test_checklist_gate.py:316: AssertionError
+____________________ test_repeated_stdout_is_byte_identical ____________________
+[gw64] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw64/test_repeated_stdout_is_byte_i0')
+
+    def test_repeated_stdout_is_byte_identical(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Verify requirements are defined. [FR-001]",
+        ])
+>       json_first = _run(str(checklist), "--json")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:484: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw64/test_repeated_stdout_is_byte_i0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+__________ test_sanitize_materials_layout_guidance_names_repair_entry __________
+[gw73] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_sanitize_materials_layout_guidance_names_repair_entry():
+        text = _read(SANITIZE)
+        section = _h2_section(text, "Layout lane")
+        assert section is not None, (
+            "sanitize-materials SKILL.md lacks the ## Layout lane section"
+        )
+>       assert REPAIR_ENTRY in section, (
+            f"Layout lane guidance must name {REPAIR_ENTRY!r} as the migrate "
+            "unknown-residue repair entry"
+        )
+E       AssertionError: Layout lane guidance must name '/speckit.sanitize --lane layout' as the migrate unknown-residue repair entry
+E       assert '/speckit.sanitize --lane layout' in "## Layout lane (L1–L4)\n\nRuns when `--lane layout` or `--lane all`. The anchor layout — `features.md`, `constitution...ation\n  (the project's own documents carry the old paths; the script reports them, the lane does not rewrite them).\n"
+
+tests/contract/test_checklist_gate.py:379: AssertionError
+______________ test_template_and_mirror_carry_reader_declarations ______________
+[gw67] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_template_and_mirror_carry_reader_declarations():
+>       _assert_reader_declarations(TEMPLATE)
+
+tests/contract/test_checklist_gate.py:228: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/templates/checklist-template.md')
+
+    def _assert_reader_declarations(path: Path):
+        text = _read(path)
+        declared = _scan_reader_declarations(text)
+        for key in READER_MARKERS:
+>           assert key in declared, (
+                f"{path.relative_to(ROOT)} lacks a **{key}**: declaration within the first "
+                f"{READER_WINDOW} non-empty lines outside fenced blocks"
+            )
+E           AssertionError: templates/checklist-template.md lacks a **Readers**: declaration within the first 40 non-empty lines outside fenced blocks
+E           assert 'Readers' in {}
+
+tests/contract/test_checklist_gate.py:150: AssertionError
+__________________ test_version_single_line_matches_pyproject __________________
+[gw55] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw55/test_version_single_line_match0')
+
+    def test_version_single_line_matches_pyproject(tmp_path):
+        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        match = re.search(r'(?m)^version\s*=\s*"([^"]+)"', pyproject)
+        assert match, "pyproject.toml carries no version literal"
+        expected_version = match.group(1)
+    
+>       version = _run("--version")
+                  ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None, args = ('--version',)
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+_________ test_migrate_refusal_reasons_and_docs_point_to_same_literal __________
+[gw74] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_migrate_refusal_reasons_and_docs_point_to_same_literal():
+        src = _read(CLI_INIT)
+        prefixes = (
+            "unknown-residue: the retired container holds ",
+            "unknown-residue: the retired container still holds ",
+        )
+        for prefix in prefixes:
+            index = src.find(prefix)
+            assert index != -1, f"missing unknown-residue refusal reason prefix: {prefix!r}"
+            window = src[index:index + 1200]
+>           assert REPAIR_ENTRY in window, (
+                f"the refusal reason starting {prefix!r} must name the repair entry "
+                f"{REPAIR_ENTRY!r}"
+            )
+E           AssertionError: the refusal reason starting 'unknown-residue: the retired container holds ' must name the repair entry '/speckit.sanitize --lane layout'
+E           assert '/speckit.sanitize --lane layout' in 'unknown-residue: the retired container holds "\n                    f"{len(set(listing))} unclaimed path(s) "\n      ...mirror-consistency": _migrate_plan_mirror_consistency,\n    "migration-residue": _migrate_plan_migration_residue,\n   '
+
+tests/contract/test_checklist_gate.py:398: AssertionError
+__________ test_manifest_and_compiled_faces_carry_feature_placeholder __________
+[gw79] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_manifest_and_compiled_faces_carry_feature_placeholder():
+        """Feature 127 (C-33 / C-34): ARG_MANIFEST carries --feature and every compiled face renders it.
+    
+        Red-first: before the generation-source fix ``ARG_MANIFEST["determine"]["source"]``
+        lacks ``--feature`` and no compiled face carries ``--feature <FEATURE>``.
+        """
+        proc = run_engine_in_process(
+            REPO_ROOT / "scripts" / "python" / "run-determination.py",
+            ["--action", "args-manifest"],
+        )
+        assert proc.returncode == 0, proc.stderr
+        manifest = json.loads(proc.stdout)
+        source = manifest["determine"]["source"]
+>       assert "--feature" in source, (
+            "ARG_MANIFEST['determine']['source'] must carry --feature (C-33)"
+        )
+E       AssertionError: ARG_MANIFEST['determine']['source'] must carry --feature (C-33)
+E       assert '--feature' in ['--session-file', '--session-rows', '--tool', '--proxy-paths', '--token-note', '--elapsed-ms', ...]
+
+tests/contract/test_compile_propagation_order.py:105: AssertionError
+____________________________ test_exit_codes_0_1_2 _____________________________
+[gw62] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw62/test_exit_codes_0_1_20')
+
+    def test_exit_codes_0_1_2(tmp_path):
+        # 0: clean checklist
+        repo = _make_repo(tmp_path, "repo-0")
+        _, clean = _write_spec(repo)
+>       assert _run(str(clean)).returncode == 0
+               ^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:403: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw62/test_exit_codes_0_1_20/repo-0/spec/checklists/ux.md',)
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+__________________ test_lint_mode_selection_dedup_and_parity ___________________
+[gw66] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw66/test_lint_mode_selection_dedup0')
+
+    def test_lint_mode_selection_dedup_and_parity(tmp_path):
+        repo, checklist = _lint_spec(
+            tmp_path,
+            "- **FR-001**: The system must validate checklists.\n",
+        )
+    
+        # single rule: rule name is checks[].label and findings[].label; identical schema
+>       proc, payload = _run_json(str(checklist), "--lint", "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:544: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_checklist_validator.py:95: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw66/test_lint_mode_selection_dedup0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+_____________________ test_methodology_softcap_convergence _____________________
+[gw69] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_methodology_softcap_convergence():
+        text = _read(METHODOLOGY)
+        for heading in (
+            "Core Concept",
+            "Category Structure",
+            "How To Write Checklist Items",
+            "Content Consolidation Rules",
+            "Prohibited Patterns",
+            "Required Patterns",
+            "Example Checklist Types",
+            "Anti-Examples",
+        ):
+            assert re.search(rf"(?m)^##\s+.*{re.escape(heading)}", text), (
+                f"existing methodology section {heading!r} must be preserved"
+            )
+>       assert "**Overflow**:" in text, (
+            "methodology must carry the **Overflow**: declaration syntax"
+        )
+E       AssertionError: methodology must carry the **Overflow**: declaration syntax
+E       assert '**Overflow**:' in '# Checklist Methodology\n\nThis document contains detailed examples, anti-examples, and methodology guidance for the ...behavior → Correct: Validation of requirement quality\n- Wrong: "Does it do X?" → Correct: "Is X clearly specified?"\n'
+
+tests/contract/test_checklist_gate.py:286: AssertionError
+__________________________ test_c1_zero_new_commands ___________________________
+[gw90] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_zero_new_commands():
+        template_files = sorted(COMMANDS_DIR.glob("*.md"))
+        stems = sorted(path.stem for path in template_files)
+>       assert stems == sorted(FROZEN_COMMANDS), (
+            "command template name set drifted (C-1: zero new / renamed / deleted "
+            "commands). expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_COMMANDS),
+                len(stems),
+                sorted(set(stems) ^ set(FROZEN_COMMANDS)),
+            )
+        )
+E       AssertionError: command template name set drifted (C-1: zero new / renamed / deleted commands). expected 32, found 33; symmetric difference: ['decide']
+E       assert ['agents', 'a...itution', ...] == ['agents', 'a...itution', ...]
+E         
+E         At index 6 diff: 'decide' != 'derive'
+E         Left contains one more item: 'tools'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:447: AssertionError
+_________________________ test_unknown_option_exits_2 __________________________
+[gw50] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_unknown_option_exits_2():
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:944: AssertionError
+__________________ test_help_aliases_and_version_single_line ___________________
+[gw49] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_help_aliases_and_version_single_line():
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:929: AssertionError
+____________ test_requirements_default_derivation_and_explicit_path ____________
+[gw60] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw60/test_requirements_default_deri0')
+
+    def test_requirements_default_derivation_and_explicit_path(tmp_path):
+        # checklists/ layout -> parent.parent / requirements.md
+        repo = _make_repo(tmp_path, "repo-checklists")
+        _, in_checklists = _write_spec(repo)
+>       proc, payload = _run_json(str(in_checklists))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_checklist_validator.py:95: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw60/test_requirements_default_deri0/repo-checklists/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+______________________ test_c1_skill_inventory_is_frozen _______________________
+[gw91] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_skill_inventory_is_frozen():
+        found = sorted(
+            "%s/%s" % (layer, directory.name)
+            for layer in ("external", "internal")
+            for directory in (SKILLS_DIR / layer).iterdir()
+            if directory.is_dir() and (directory / "SKILL.md").is_file()
+        )
+>       assert found == sorted(FROZEN_SKILLS), (
+            "skill inventory drifted (C-1: zero new / renamed / deleted skills). "
+            "expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_SKILLS),
+                len(found),
+                sorted(set(found) ^ set(FROZEN_SKILLS)),
+            )
+        )
+E       AssertionError: skill inventory drifted (C-1: zero new / renamed / deleted skills). expected 60, found 61; symmetric difference: ['internal/decide-batch']
+E       assert ['external/co...t-utils', ...] == ['external/co...t-utils', ...]
+E         
+E         At index 31 diff: 'internal/decide-batch' != 'internal/derive-architecture'
+E         Left contains one more item: 'internal/view-team'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:473: AssertionError
+_________________________ test_zero_write_side_effects _________________________
+[gw63] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw63/test_zero_write_side_effects0')
+
+    def test_zero_write_side_effects(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo)
+        before_workspace = _snapshot(repo)
+        before_engine_dir = _snapshot(ENGINE.parent)
+>       _run(str(checklist), "--json")
+
+tests/contract/test_checklist_validator.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw63/test_zero_write_side_effects0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+_________________ test_undeclared_option_exits_2_before_action _________________
+[gw56] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw56/test_undeclared_option_exits_20')
+
+    def test_undeclared_option_exits_2_before_action(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo)
+        before = _snapshot(repo)
+>       proc = _run("--bogus-option", str(checklist))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('--bogus-option', '/tmp/pytest-of-agent/pytest-31328/popen-gw56/test_undeclared_option_exits_20/repo/spec/checklists/ux.md')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+_______________ test_softcap_over_cap_undeclared_is_warning_only _______________
+[gw59] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw59/test_softcap_over_cap_undeclar0')
+
+    def test_softcap_over_cap_undeclared_is_warning_only(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=_over_cap_items(41))
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_checklist_validator.py:95: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw59/test_softcap_over_cap_undeclar0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+_____________________ test_missing_checklist_file_exits_2 ______________________
+[gw51] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw51/test_missing_checklist_file_ex0')
+
+    def test_missing_checklist_file_exits_2(tmp_path):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:950: AssertionError
+____________________ test_chk_contiguous_zero_items_exits_2 ____________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw5/test_chk_contiguous_zero_items0')
+
+    def test_chk_contiguous_zero_items_exits_2(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(
+            repo, items=[],
+            checklist_text="# Checklist\n\n## Completeness\n\nNo items here.\n",
+        )
+>       proc = _run(str(checklist))
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw5/test_chk_contiguous_zero_items0/repo/spec/checklists/ux.md',)
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+___________________ test_checks_count_sum_and_status_mapping ___________________
+[gw58] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw58/test_checks_count_sum_and_stat0')
+
+    def test_checks_count_sum_and_status_mapping(tmp_path):
+        # clean: zero findings, every check pass
+        repo = _make_repo(tmp_path, "repo-clean")
+        _, clean = _write_spec(repo)
+>       proc, payload = _run_json(str(clean))
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_checklist_validator.py:95: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw58/test_checks_count_sum_and_stat0/repo-clean/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+______________________ test_json_top_level_schema_strict _______________________
+[gw57] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw57/test_json_top_level_schema_str0')
+
+    def test_json_top_level_schema_strict(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo)
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_checklist_validator.py:95: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw57/test_json_top_level_schema_str0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+_________ test_soft_cap_over_with_valid_declaration_yields_no_finding __________
+[gw28] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw28/test_soft_cap_over_with_valid_0')
+
+    def test_soft_cap_over_with_valid_declaration_yields_no_finding(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(
+            repo,
+            items=_over_cap_items(41),
+            checklist_text=_checklist_text(
+                _over_cap_items(41),
+                extra_meta=("**Overflow**: Coverage requires 41 items spanning FR-001 and delivery checks.",),
+            ),
+        )
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:581: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw28/test_soft_cap_over_with_valid_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________________ test_human_output_isomorphic_with_json ____________________
+[gw65] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw65/test_human_output_isomorphic_w0')
+
+    def test_human_output_isomorphic_with_json(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Verify requirements are defined. [FR-001]",
+            "- [ ] CHK002 Are success criteria traceable? [SC-001]",
+        ])
+>       json_proc, payload = _run_json(str(checklist))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:500: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_checklist_validator.py:95: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw65/test_human_output_isomorphic_w0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+__________________ test_chk_contiguous_duplicate_reports_line __________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw2/test_chk_contiguous_duplicate_0')
+
+    def test_chk_contiguous_duplicate_reports_line(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are all requirements defined? [FR-001]",
+            "- [ ] CHK002 Are success criteria measurable? [SC-001]",
+            "- [ ] CHK002 Are success criteria measurable again? [SC-001]",
+        ])
+        line = _line_of(checklist, "measurable again")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw2/test_chk_contiguous_duplicate_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_repo_resolution_explicit_and_git_ancestor ________________
+[gw61] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw61/test_repo_resolution_explicit_0')
+
+    def test_repo_resolution_explicit_and_git_ancestor(tmp_path):
+        repo = _make_repo(tmp_path, "repo-root")
+        (repo / "src").mkdir()
+        (repo / "src" / "app.py").write_text("a\nb\nc\n", encoding="utf-8")
+    
+        # default: nearest ancestor containing .git is resolved
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Is src/app.py:2 covered by requirements? [FR-001]",
+        ])
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_checklist_validator.py:375: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_checklist_validator.py:95: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw61/test_repo_resolution_explicit_0/repo-root/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/contract/test_checklist_validator.py:82: AssertionError
+_______________ test_c9_pre_completion_specs_stay_byte_identical _______________
+[gw101] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c9_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, (
+                "SC-008: %s changed — 062 / 067 / 068 are referenced, never rewritten" % rel
+            )
+E           AssertionError: SC-008: .specify/specs/067-loop-efficiency-hardening/requirements.md changed — 062 / 067 / 068 are referenced, never rewritten
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_compatibility.py:1385: AssertionError
+______________ test_zero_write_and_deterministic_repeated_output _______________
+[gw52] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw52/test_zero_write_and_determinis0')
+
+    def test_zero_write_and_deterministic_repeated_output(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are requirements defined? [FR-001]",
+            "- [ ] CHK002 Are success criteria measurable? [SC-001]",
+        ])
+        before_workspace = _snapshot(repo)
+        before_engine_dir = _snapshot(ENGINE.parent)
+    
+>       first = _run(str(checklist), "--json")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:964: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw52/test_zero_write_and_determinis0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_chk_contiguous_out_of_order_reports_line _________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw3/test_chk_contiguous_out_of_ord0')
+
+    def test_chk_contiguous_out_of_order_reports_line(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are all requirements defined? [FR-001]",
+            "- [ ] CHK003 Are success criteria measurable? [SC-001]",
+            "- [ ] CHK002 Are success criteria measurable? [SC-001]",
+        ])
+        line_two = _line_of(checklist, "CHK002")
+        line_three = _line_of(checklist, "CHK003")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw3/test_chk_contiguous_out_of_ord0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+___________ test_file_line_bad_references_are_errors[src/app.py:abc] ___________
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw21/test_file_line_bad_references_0')
+reference = 'src/app.py:abc'
+
+    @pytest.mark.parametrize("reference", [
+        "src/missing.py:1",
+        "src/app.py:0",
+        "src/app.py:-1",
+        "src/app.py:abc",
+        "src/app.py:4",
+        "../outside.txt:1",
+    ])
+    def test_file_line_bad_references_are_errors(tmp_path, reference):
+        repo = _repo_with_source(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 Is {reference} covered by requirements? [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw21/test_file_line_bad_references_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_____________ test_soft_cap_exactly_at_limit_needs_no_declaration ______________
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw30/test_soft_cap_exactly_at_limit0')
+
+    def test_soft_cap_exactly_at_limit_needs_no_declaration(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=_over_cap_items(40))
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:614: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw30/test_soft_cap_exactly_at_limit0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_forbidden_leading_hits_are_errors[vERIFY] ________________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw15/test_forbidden_leading_hits_ar0')
+leading = 'vERIFY'
+
+    @pytest.mark.parametrize("leading", ["Verify", "Test", "Confirm", "Check", "vERIFY"])
+    def test_forbidden_leading_hits_are_errors(tmp_path, leading):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 {leading} the requirement is defined. [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw15/test_forbidden_leading_hits_ar0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_forbidden_leading_hits_are_errors[Check] _________________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw14/test_forbidden_leading_hits_ar0')
+leading = 'Check'
+
+    @pytest.mark.parametrize("leading", ["Verify", "Test", "Confirm", "Check", "vERIFY"])
+    def test_forbidden_leading_hits_are_errors(tmp_path, leading):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 {leading} the requirement is defined. [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw14/test_forbidden_leading_hits_ar0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________________ test_traceability_dangling_anchor_is_error __________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw9/test_traceability_dangling_anc0')
+
+    def test_traceability_dangling_anchor_is_error(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are requirements defined? [FR-001]",
+            "- [ ] CHK002 Is the dangling reference caught? [FR-999]",
+        ])
+        bad_line = _line_of(checklist, "FR-999")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:402: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw9/test_traceability_dangling_anc0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________ test_chk_contiguous_format_violations_report_each_line ____________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw4/test_chk_contiguous_format_vio0')
+
+    def test_chk_contiguous_format_violations_report_each_line(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are all requirements defined? [FR-001]",
+            "- [ ] CHK1 Are non-padded ids flagged? [FR-001]",
+            "- [ ] CHK0001 Are four-digit ids flagged? [FR-001]",
+            "- [ ] CHK001a Are letter suffixes flagged? [FR-001]",
+            "- [ ] CHK003Are missing-space rows flagged? [FR-001]",
+            "- [ ] Are rows missing an id flagged? [FR-001]",
+        ])
+        bad_needles = ["CHK1 ", "CHK0001", "CHK001a", "CHK003Are", "missing an id"]
+        bad_lines = [_line_of(checklist, needle) for needle in bad_needles]
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw4/test_chk_contiguous_format_vio0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_________ test_soft_cap_declaration_does_not_exempt_other_error_checks _________
+[gw29] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw29/test_soft_cap_declaration_does0')
+
+    def test_soft_cap_declaration_does_not_exempt_other_error_checks(tmp_path):
+        repo = _make_repo(tmp_path)
+        items = _over_cap_items(41)
+        items[0] = "- [ ] CHK001 Verify requirements are defined. [FR-001]"
+        _, checklist = _write_spec(
+            repo,
+            items=items,
+            checklist_text=_checklist_text(
+                items,
+                extra_meta=("**Overflow**: Coverage requires 41 items; declaration valid.",),
+            ),
+        )
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:602: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw29/test_soft_cap_declaration_does0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________ test_file_line_bad_references_are_errors[src/app.py:4] ____________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw22/test_file_line_bad_references_0')
+reference = 'src/app.py:4'
+
+    @pytest.mark.parametrize("reference", [
+        "src/missing.py:1",
+        "src/app.py:0",
+        "src/app.py:-1",
+        "src/app.py:abc",
+        "src/app.py:4",
+        "../outside.txt:1",
+    ])
+    def test_file_line_bad_references_are_errors(tmp_path, reference):
+        repo = _repo_with_source(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 Is {reference} covered by requirements? [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw22/test_file_line_bad_references_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+______________ test_c5_non_wiring_files_keep_their_frozen_hashes _______________
+[gw92] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_non_wiring_files_keep_their_frozen_hashes():
+>       manifest = _hash_manifest()
+                   ^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_compatibility.py:1048: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expression_compatibility.py:399: in _hash_manifest
+    text = _read(HASH_MANIFEST)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), "expected file missing: %s" % path.relative_to(REPO_ROOT)
+E       AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt').is_file
+
+tests/contract/test_expression_compatibility.py:325: AssertionError
+_______________ test_forbidden_leading_hits_are_errors[Confirm] ________________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw13/test_forbidden_leading_hits_ar0')
+leading = 'Confirm'
+
+    @pytest.mark.parametrize("leading", ["Verify", "Test", "Confirm", "Check", "vERIFY"])
+    def test_forbidden_leading_hits_are_errors(tmp_path, leading):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 {leading} the requirement is defined. [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw13/test_forbidden_leading_hits_ar0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_______________________ test_c5_wiring_surface_is_closed _______________________
+[gw95] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_wiring_surface_is_closed():
+        offenders: list[str] = []
+        for path in sorted(COMMANDS_DIR.glob("*.md")):
+            if path.name in WIRING_TEMPLATES + POST_077_WIRING_TEMPLATES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (path.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+        for skill_file in sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        ):
+            if skill_file.relative_to(REPO_ROOT).as_posix() in WIRING_SKILLS:
+                continue
+            text = skill_file.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (skill_file.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+>       assert not offenders, (
+            "C-5: wiring is closed to W1-W4; extra references found:\n- "
+            + "\n- ".join(offenders)
+        )
+E       AssertionError: C-5: wiring is closed to W1-W4; extra references found:
+E         - templates/commands/feedback.md -> flow-class-check.py
+E         - skills/external/improve-docs/SKILL.md -> doc-consistency-check.py
+E         - skills/internal/create-team/SKILL.md -> flow-class-check.py
+E       assert not ['templates/commands/feedback.md -> flow-class-check.py', 'skills/external/improve-docs/SKILL.md -> doc-consistency-check.py', 'skills/internal/create-team/SKILL.md -> flow-class-check.py']
+
+tests/contract/test_expression_compatibility.py:1223: AssertionError
+___________ test_file_line_bad_references_are_errors[src/app.py:-1] ____________
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw20/test_file_line_bad_references_0')
+reference = 'src/app.py:-1'
+
+    @pytest.mark.parametrize("reference", [
+        "src/missing.py:1",
+        "src/app.py:0",
+        "src/app.py:-1",
+        "src/app.py:abc",
+        "src/app.py:4",
+        "../outside.txt:1",
+    ])
+    def test_file_line_bad_references_are_errors(tmp_path, reference):
+        repo = _repo_with_source(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 Is {reference} covered by requirements? [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw20/test_file_line_bad_references_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________________ test_file_line_valid_reference_passes _____________________
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw17/test_file_line_valid_reference0')
+
+    def test_file_line_valid_reference_passes(tmp_path):
+        repo = _repo_with_source(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Is src/app.py:2 covered by requirements? [FR-001]",
+        ])
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw17/test_file_line_valid_reference0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+___________________ test_traceability_ratio_79_percent_fails ___________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw8/test_traceability_ratio_79_per0')
+
+    def test_traceability_ratio_79_percent_fails(tmp_path):
+        repo = _make_repo(tmp_path)
+        items = [
+            f"- [ ] CHK{i:03d} Are requirement aspects covered? [FR-001]"
+            for i in range(1, 80)
+        ] + [
+            f"- [ ] CHK{i:03d} Are unlabeled quality concerns recorded?"
+            for i in range(80, 101)
+        ]
+        _, checklist = _write_spec(repo, items=items)
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:385: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw8/test_traceability_ratio_79_per0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________ test_file_line_bad_references_are_errors[src/missing.py:1] __________
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw18/test_file_line_bad_references_0')
+reference = 'src/missing.py:1'
+
+    @pytest.mark.parametrize("reference", [
+        "src/missing.py:1",
+        "src/app.py:0",
+        "src/app.py:-1",
+        "src/app.py:abc",
+        "src/app.py:4",
+        "../outside.txt:1",
+    ])
+    def test_file_line_bad_references_are_errors(tmp_path, reference):
+        repo = _repo_with_source(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 Is {reference} covered by requirements? [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw18/test_file_line_bad_references_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_________________ test_forbidden_leading_hits_are_errors[Test] _________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw12/test_forbidden_leading_hits_ar0')
+leading = 'Test'
+
+    @pytest.mark.parametrize("leading", ["Verify", "Test", "Confirm", "Check", "vERIFY"])
+    def test_forbidden_leading_hits_are_errors(tmp_path, leading):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 {leading} the requirement is defined. [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw12/test_forbidden_leading_hits_ar0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_traceability_missing_requirements_exits_2 ________________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw10/test_traceability_missing_requ0')
+
+    def test_traceability_missing_requirements_exits_2(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are requirements defined? [FR-001]",
+        ], requirements=None)
+>       proc = _run(str(checklist))
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:414: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw10/test_traceability_missing_requ0/repo/spec/checklists/ux.md',)
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_______ test_traceability_all_anchor_forms_and_gap_markers_are_traceable _______
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw6/test_traceability_all_anchor_f0')
+
+    def test_traceability_all_anchor_forms_and_gap_markers_are_traceable(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are requirements enumerated per the section? [Req §Requirements]",
+            "- [ ] CHK002 Are functional requirements validated? [FR-001]",
+            "- [ ] CHK003 Are success criteria measurable? [SC-001]",
+            "- [ ] CHK004 Are user story requirements complete? [US-1]",
+            "- [ ] CHK005 Are Edge Case scenarios explicitly addressed?",
+            "- [ ] CHK006 Are contract clauses referenced? [C-01]",
+            "- [ ] CHK007 Are gaps recorded? [Gap]",
+            "- [ ] CHK008 Are ambiguities recorded? [Ambiguity]",
+            "- [ ] CHK009 Are conflicts recorded? [Conflict]",
+            "- [ ] CHK010 Are assumptions recorded? [Assumption]",
+        ])
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:340: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw6/test_traceability_all_anchor_f0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+___________________ test_structural_mode_checks_fixed_order ____________________
+[gw31] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw31/test_structural_mode_checks_fi0')
+
+    def test_structural_mode_checks_fixed_order(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are requirements defined? [FR-001]",
+            "- [ ] CHK002 Are success criteria measurable? [SC-001]",
+        ])
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:627: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw31/test_structural_mode_checks_fi0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_ test_forbidden_leading_no_false_positive_for_checklist_prefix_and_questions __
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw16/test_forbidden_leading_no_fals0')
+
+    def test_forbidden_leading_no_false_positive_for_checklist_prefix_and_questions(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Checklist-driven acceptance criteria are defined? [FR-001]",
+            "- [ ] CHK002 Are checklist items question-form? [FR-001]",
+            "- [ ] CHK003 Are requirements measurable? [FR-001]",
+        ])
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:445: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw16/test_forbidden_leading_no_fals0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________ test_file_line_bad_references_are_errors[src/app.py:0] ____________
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw19/test_file_line_bad_references_0')
+reference = 'src/app.py:0'
+
+    @pytest.mark.parametrize("reference", [
+        "src/missing.py:1",
+        "src/app.py:0",
+        "src/app.py:-1",
+        "src/app.py:abc",
+        "src/app.py:4",
+        "../outside.txt:1",
+    ])
+    def test_file_line_bad_references_are_errors(tmp_path, reference):
+        repo = _repo_with_source(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 Is {reference} covered by requirements? [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw19/test_file_line_bad_references_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________________ test_lint_modal_variant_is_red[Should] ____________________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw38/test_lint_modal_variant_is_red0')
+variant = 'Should'
+
+    @pytest.mark.parametrize("variant", ["must", "Should"])
+    def test_lint_modal_variant_is_red(tmp_path, variant):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            f"- **FR-001**: The system {variant} validate checklists.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+        fr_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "FR-001")
+>       proc, payload = _lint_run(checklist, "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:757: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw38/test_lint_modal_variant_is_red0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________ test_soft_cap_over_without_declaration_is_warning_only ____________
+[gw27] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw27/test_soft_cap_over_without_dec0')
+
+    def test_soft_cap_over_without_declaration_is_warning_only(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=_over_cap_items(41))
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:556: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw27/test_soft_cap_over_without_dec0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_forbidden_leading_hits_are_errors[Verify] ________________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw11/test_forbidden_leading_hits_ar0')
+leading = 'Verify'
+
+    @pytest.mark.parametrize("leading", ["Verify", "Test", "Confirm", "Check", "vERIFY"])
+    def test_forbidden_leading_hits_are_errors(tmp_path, leading):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 {leading} the requirement is defined. [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw11/test_forbidden_leading_hits_ar0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_____________ test_lint_scope_predicate_consistent_sample_is_green _____________
+[gw32] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw32/test_lint_scope_predicate_cons0')
+
+    def test_lint_scope_predicate_consistent_sample_is_green(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: All requirements MUST be validated deterministically.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements, [
+            "- [ ] CHK001 Are all requirements validated deterministically? [FR-001]",
+        ])
+>       proc, payload = _lint_run(checklist, "scope-predicate-drift")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:661: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw32/test_lint_scope_predicate_cons0/repo/spec/checklists/ux.md', '--lint', 'scope-predicate-drift', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+____________________ test_file_line_in_root_symlink_passes _____________________
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw24/test_file_line_in_root_symlink0')
+
+    def test_file_line_in_root_symlink_passes(tmp_path):
+        repo = _repo_with_source(tmp_path)
+        (repo / "alias.py").symlink_to(repo / "src" / "app.py")
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Is alias.py:2 covered by requirements? [FR-001]",
+        ])
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:506: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw24/test_file_line_in_root_symlink0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________ test_module_closed_constants_values_and_single_assignment ___________
+[gw53] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_module_closed_constants_values_and_single_assignment():
+>       module = _load_engine_module()
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:982: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_engine_module():
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:197: AssertionError
+_______________ test_chk_contiguous_missing_number_reports_line ________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw1/test_chk_contiguous_missing_nu0')
+
+    def test_chk_contiguous_missing_number_reports_line(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are all requirements defined? [FR-001]",
+            "- [ ] CHK003 Are success criteria measurable? [SC-001]",
+        ])
+        bad_line = _line_of(checklist, "CHK003")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw1/test_chk_contiguous_missing_nu0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_file_line_unresolvable_repo_root_degrades ________________
+[gw26] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw26/test_file_line_unresolvable_re0')
+
+    def test_file_line_unresolvable_repo_root_degrades(tmp_path):
+        work = tmp_path / "nogit"
+        spec = work / "spec"
+        (spec / "checklists").mkdir(parents=True)
+        (spec / "requirements.md").write_text(BASE_REQUIREMENTS, encoding="utf-8")
+        checklist = spec / "checklists" / "ux.md"
+        checklist.write_text(
+            _checklist_text(["- [ ] CHK001 Are requirements defined? [FR-001]"]),
+            encoding="utf-8",
+        )
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw26/test_file_line_unresolvable_re0/nogit/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+______________ test_file_line_symlink_escaping_repo_root_is_error ______________
+[gw25] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw25/test_file_line_symlink_escapin0')
+
+    def test_file_line_symlink_escaping_repo_root_is_error(tmp_path):
+        repo = _repo_with_source(tmp_path)
+        (repo / "escape.txt").symlink_to(tmp_path / "outside.txt")
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Is escape.txt:1 covered by requirements? [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw25/test_file_line_symlink_escapin0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________ test_lint_red_fixtures_emit_rule_named_findings_and_exit_1 __________
+[gw48] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw48/test_lint_red_fixtures_emit_ru0')
+
+    def test_lint_red_fixtures_emit_rule_named_findings_and_exit_1(tmp_path):
+        """C-22: each lint red fixture emits a finding labelled with the rule name and exits 1."""
+        cases = {
+            "scope-predicate-drift": (
+                "- **FR-001**: All requirements MUST be validated deterministically.\n",
+                ["- [ ] CHK001 Are all requirements validated for every release? [FR-001]"],
+            ),
+            "modal-verb-consistency": (
+                "- **FR-001**: The system must validate checklists.\n",
+                None,
+            ),
+            "credential-channel-cross-reference": (
+                "- **FR-001**: The credential store MUST validate tokens referenced by FR-999.\n",
+                None,
+            ),
+        }
+        for rule, (fr_line, items) in cases.items():
+            case_dir = tmp_path / rule
+            case_dir.mkdir()
+            requirements = "# Requirements: Sample\n\n## Requirements\n\n" + fr_line
+            _, checklist = _write_lint_spec(case_dir, requirements, items)
+>           proc, payload = _lint_run(checklist, rule)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:915: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw48/test_lint_red_fixtures_emit_ru0/scope-predicate-drift/repo/spec/checklists/ux.md', '--lint', 'scope-predicate-drift', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+______________ test_c5_untouchable_framework_paths_are_unchanged _______________
+[gw93] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_untouchable_framework_paths_are_unchanged():
+        # Slice-scoped completion guard: it answers "did 069a touch these?" — a later
+        # feature that legitimately edits them refreshes its own baseline record.
+        proc = _git(
+            "diff",
+            "--name-only",
+            PRE_CHANGE_HEAD,
+            "--",
+            "src/specify_cli",
+            "AGENTS.md",
+            ".specify/instructions.md",
+        )
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        changed = [
+            line.strip() for line in proc.stdout.splitlines()
+            if line.strip() and line.strip() not in ALLOWED_POST_BASELINE_PATHS
+        ]
+>       assert not changed, (
+            "paths the slice must not touch changed relative to %s: %r"
+            % (PRE_CHANGE_HEAD[:8], changed)
+        )
+E       AssertionError: paths the slice must not touch changed relative to 01d1feaa: ['src/specify_cli/_provenance.py']
+E       assert not ['src/specify_cli/_provenance.py']
+
+tests/contract/test_expression_compatibility.py:1157: AssertionError
+__________________ test_lint_modal_fr_sc_tier_mismatch_is_red __________________
+[gw39] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw39/test_lint_modal_fr_sc_tier_mis0')
+
+    def test_lint_modal_fr_sc_tier_mismatch_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The system MUST validate checklists.\n"
+            "- **SC-001**: The system MAY validate checklists. （承载：FR-001）\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+        fr_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "FR-001")
+        sc_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "SC-001")
+>       proc, payload = _lint_run(checklist, "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:773: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw39/test_lint_modal_fr_sc_tier_mis0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________ test_file_line_bad_references_are_errors[../outside.txt:1] __________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw23/test_file_line_bad_references_0')
+reference = '../outside.txt:1'
+
+    @pytest.mark.parametrize("reference", [
+        "src/missing.py:1",
+        "src/app.py:0",
+        "src/app.py:-1",
+        "src/app.py:abc",
+        "src/app.py:4",
+        "../outside.txt:1",
+    ])
+    def test_file_line_bad_references_are_errors(tmp_path, reference):
+        repo = _repo_with_source(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            f"- [ ] CHK001 Is {reference} covered by requirements? [FR-001]",
+        ])
+        line = _line_of(checklist, "CHK001")
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw23/test_file_line_bad_references_0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+___________________ test_lint_modal_fr_missing_modal_is_red ____________________
+[gw36] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw36/test_lint_modal_fr_missing_mod0')
+
+    def test_lint_modal_fr_missing_modal_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The system validates checklists.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+        fr_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "FR-001")
+>       proc, payload = _lint_run(checklist, "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:741: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw36/test_lint_modal_fr_missing_mod0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+___________________ test_lint_modal_descriptive_sc_is_exempt ___________________
+[gw40] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw40/test_lint_modal_descriptive_sc0')
+
+    def test_lint_modal_descriptive_sc_is_exempt(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The system MUST validate checklists.\n"
+            "- **SC-001**: A clean checklist passes validation.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+>       proc, payload = _lint_run(checklist, "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:789: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw40/test_lint_modal_descriptive_sc0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_________________ test_lint_credential_conflict_pairing_is_red _________________
+[gw45] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw45/test_lint_credential_conflict_0')
+
+    def test_lint_credential_conflict_pairing_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The credential store MUST comply with FR-002.\n"
+            "- **FR-002**: The transport channel MUST comply with FR-001 and FR-002.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+>       proc, payload = _lint_run(checklist, "credential-channel-cross-reference")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:862: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw45/test_lint_credential_conflict_0/repo/spec/checklists/ux.md', '--lint', 'credential-channel-cross-reference', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________________ test_traceability_ratio_80_percent_passes ___________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw7/test_traceability_ratio_80_per0')
+
+    def test_traceability_ratio_80_percent_passes(tmp_path):
+        repo = _make_repo(tmp_path)
+        items = [
+            f"- [ ] CHK{i:03d} Are requirement aspects covered? [FR-001]"
+            for i in range(1, 9)
+        ] + [
+            "- [ ] CHK009 Are unlabeled quality concerns recorded?",
+            "- [ ] CHK010 Are remaining concerns recorded?",
+        ]
+        _, checklist = _write_spec(repo, items=items)
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw7/test_traceability_ratio_80_per0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________ test_lint_modal_inline_code_span_examples_are_not_matched ___________
+[gw41] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw41/test_lint_modal_inline_code_sp0')
+
+    def test_lint_modal_inline_code_span_examples_are_not_matched(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The engine MUST reject the variants `must` and `Should`.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+>       proc, payload = _lint_run(checklist, "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:802: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw41/test_lint_modal_inline_code_sp0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_________________ test_lint_credential_dangling_anchor_is_red __________________
+[gw43] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw43/test_lint_credential_dangling_0')
+
+    def test_lint_credential_dangling_anchor_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The credential store MUST validate tokens referenced by FR-999.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+>       proc, payload = _lint_run(checklist, "credential-channel-cross-reference")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:829: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw43/test_lint_credential_dangling_0/repo/spec/checklists/ux.md', '--lint', 'credential-channel-cross-reference', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+______________ test_c6_feedback_step_edit_is_additive_single_line ______________
+[gw105] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c6_feedback_step_edit_is_additive_single_line():
+        proc = _git("diff", "-U0", PRE_CHANGE_HEAD, "--", "shared/workflow/feedback-step.md")
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        removed: list[str] = []
+        added: list[str] = []
+        for line in proc.stdout.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+            if line.startswith("-"):
+                removed.append(line)
+            elif line.startswith("+") and line[1:].strip():
+                added.append(line[1:])
+        declared_removals = {
+            text for texts in C6_LATER_REMOVALS.values() for text in texts
+        }
+        undeclared = [line for line in removed if line[1:] not in declared_removals]
+>       assert not undeclared, (
+            "C-6: the existing complexity criterion and red-line paragraphs must stay "
+            "byte-identical — undeclared removed lines: %r (declared: %r)"
+            % (undeclared, sorted(declared_removals))
+        )
+E       AssertionError: C-6: the existing complexity criterion and red-line paragraphs must stay byte-identical — undeclared removed lines: ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.specify/memory/trigger/telemetry.jsonl` MUST NOT be read', '-mutation authority, and it is never written under `.specify/memory/feedback/`. It feeds', '-   The engine zips all pending entries into `.specify/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`'] (declared: ['  (`--threshold` / `SPECKIT_FEEDBACK_THRESHOLD`).', '- The engine store lives at `.specify/feedback/`; threshold defaults to `10`'])
+E       assert not ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.sp...fy/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`']
+
+tests/contract/test_expression_compatibility.py:1515: AssertionError
+__________________ test_lint_modal_consistent_sample_is_green __________________
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw42/test_lint_modal_consistent_sam0')
+
+    def test_lint_modal_consistent_sample_is_green(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The system MUST validate checklists.\n"
+            "- **SC-001**: The system MUST validate checklists. （承载：FR-001）\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+>       proc, payload = _lint_run(checklist, "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:814: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw42/test_lint_modal_consistent_sam0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_______________ test_lint_scope_predicate_condition_drift_is_red _______________
+[gw34] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw34/test_lint_scope_predicate_cond0')
+
+    def test_lint_scope_predicate_condition_drift_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-002**: Checklists MUST be validated when run from the CLI.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements, [
+            "- [ ] CHK002 Are checklists validated if run from the CLI? [FR-002]",
+        ])
+        fr_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "FR-002")
+        item_line = _line_of(checklist, "CHK002")
+>       proc, payload = _lint_run(checklist, "scope-predicate-drift")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw34/test_lint_scope_predicate_cond0/repo/spec/checklists/ux.md', '--lint', 'scope-predicate-drift', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________________ test_chk_contiguous_clean_sequence_passes ___________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw0/test_chk_contiguous_clean_sequ0')
+
+    def test_chk_contiguous_clean_sequence_passes(tmp_path):
+        repo = _make_repo(tmp_path)
+        _, checklist = _write_spec(repo, items=[
+            "- [ ] CHK001 Are all requirements defined with measurable criteria? [FR-001]",
+            "- [x] CHK002 Is the error handling requirement documented? [FR-001]",
+            "- [X] CHK003 Are acceptance criteria traceable to definitions? [SC-001]",
+        ])
+>       proc, payload = _run_json(str(checklist))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw0/test_chk_contiguous_clean_sequ0/repo/spec/checklists/ux.md', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_____________________ test_lint_modal_variant_is_red[must] _____________________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw37/test_lint_modal_variant_is_red0')
+variant = 'must'
+
+    @pytest.mark.parametrize("variant", ["must", "Should"])
+    def test_lint_modal_variant_is_red(tmp_path, variant):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            f"- **FR-001**: The system {variant} validate checklists.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+        fr_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "FR-001")
+>       proc, payload = _lint_run(checklist, "modal-verb-consistency")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:757: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw37/test_lint_modal_variant_is_red0/repo/spec/checklists/ux.md', '--lint', 'modal-verb-consistency', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_lint_scope_predicate_subject_drift_is_red ________________
+[gw35] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw35/test_lint_scope_predicate_subj0')
+
+    def test_lint_scope_predicate_subject_drift_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-003**: The system MUST validate checklists.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements, [
+            "- [ ] CHK003 Are checklists validated by the engine? [FR-003]",
+        ])
+        fr_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "FR-003")
+        item_line = _line_of(checklist, "CHK003")
+>       proc, payload = _lint_run(checklist, "scope-predicate-drift")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw35/test_lint_scope_predicate_subj0/repo/spec/checklists/ux.md', '--lint', 'scope-predicate-drift', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+______________ test_lint_scope_predicate_quantifier_drift_is_red _______________
+[gw33] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw33/test_lint_scope_predicate_quan0')
+
+    def test_lint_scope_predicate_quantifier_drift_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: All requirements MUST be validated deterministically.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements, [
+            "- [ ] CHK001 Are all requirements validated for every release? [FR-001]",
+        ])
+        fr_line = _line_of(Path(tmp_path / "repo" / "spec" / "requirements.md"), "FR-001")
+        item_line = _line_of(checklist, "CHK001")
+>       proc, payload = _lint_run(checklist, "scope-predicate-drift")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:680: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw33/test_lint_scope_predicate_quan0/repo/spec/checklists/ux.md', '--lint', 'scope-predicate-drift', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+______________ test_lint_credential_non_triggered_sample_is_green ______________
+[gw46] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw46/test_lint_credential_non_trigg0')
+
+    def test_lint_credential_non_triggered_sample_is_green(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The engine MUST validate checklists.\n"
+            "- **SC-001**: A clean checklist passes validation.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+>       proc, payload = _lint_run(checklist, "credential-channel-cross-reference")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:875: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw46/test_lint_credential_non_trigg0/repo/spec/checklists/ux.md', '--lint', 'credential-channel-cross-reference', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+_______________ test_lint_credential_consistent_pairing_is_green _______________
+[gw47] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw47/test_lint_credential_consisten0')
+
+    def test_lint_credential_consistent_pairing_is_green(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The credential store MUST comply with FR-002.\n"
+            "- **FR-002**: The transport channel MUST comply with FR-001.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+>       proc, payload = _lint_run(checklist, "credential-channel-cross-reference")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:889: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw47/test_lint_credential_consisten0/repo/spec/checklists/ux.md', '--lint', 'credential-channel-cross-reference', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+________________ test_lint_credential_one_way_reference_is_red _________________
+[gw44] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw44/test_lint_credential_one_way_r0')
+
+    def test_lint_credential_one_way_reference_is_red(tmp_path):
+        requirements = (
+            "# Requirements: Sample\n\n## Requirements\n\n"
+            "- **FR-001**: The credential store MUST comply with FR-002.\n"
+            "- **FR-002**: The transport channel MUST encrypt payloads.\n"
+        )
+        _, checklist = _write_lint_spec(tmp_path, requirements)
+        req_path = Path(tmp_path / "repo" / "spec" / "requirements.md")
+        fr1_line = _line_of(req_path, "FR-001")
+        fr2_line = _line_of(req_path, "FR-002")
+>       proc, payload = _lint_run(checklist, "credential-channel-cross-reference")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_validate_checklist.py:846: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_validate_checklist.py:647: in _lint_run
+    return _run_json(str(checklist), "--lint", rule)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_validate_checklist.py:106: in _run_json
+    proc = _run(*args, "--json", cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cwd = None
+args = ('/tmp/pytest-of-agent/pytest-31328/popen-gw44/test_lint_credential_one_way_r0/repo/spec/checklists/ux.md', '--lint', 'credential-channel-cross-reference', '--json')
+@py_assert1 = <bound method Path.is_file of PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py')>
+@py_assert3 = False
+
+    def _run(*args, cwd=None):
+>       assert ENGINE.is_file(), f"missing validator engine: {ENGINE}"
+E       AssertionError: missing validator engine: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/scripts/python/validate-checklist.py').is_file
+
+tests/unit/test_validate_checklist.py:93: AssertionError
+__________ test_template_derived_checklist_reader_face_and_mutations ___________
+[gw68] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw68/test_template_derived_checklis0')
+
+    def test_template_derived_checklist_reader_face_and_mutations(tmp_path):
+        template_text = _read(TEMPLATE)
+        derived = tmp_path / "derived-checklist.md"
+        derived.write_text(template_text, encoding="utf-8")
+        proc = _doc_check(derived)
+>       assert proc.returncode == 0, (
+            "a minimal checklist derived from templates/checklist-template.md must pass "
+            f"doc-consistency-check --faces reader:\n{proc.stdout}{proc.stderr}"
+        )
+E       AssertionError: a minimal checklist derived from templates/checklist-template.md must pass doc-consistency-check --faces reader:
+E         doc-consistency-check: verify
+E         checked_at: 2026-12-16T10:55:50Z
+E         faces: reader=fail
+E         files_scanned: 1
+E         /tmp/pytest-of-agent/pytest-31328/popen-gw68/test_template_derived_checklis0/derived-checklist.md:1: reader-declaration-missing: missing or empty reader declaration: readers, reading_scenario
+E             fix: 补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）
+E         findings: 1
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...aders, reading_scenario\n    fix: 补齐标注（前 40 非空行内 **Readers** / **Reading scenario** 两行且值非空）\nfindings: 1\n', stderr='').returncode
+
+tests/contract/test_checklist_gate.py:237: AssertionError
+_____________ test_fresh_init_distribution_receives_updated_assets _____________
+[gw75] linux -- Python 3.11.11 /usr/bin/python3
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa2803086d0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw75/test_fresh_init_distribution_r0')
+
+    def test_fresh_init_distribution_receives_updated_assets(monkeypatch, tmp_path):
+        from specify_cli import copy_local_templates
+    
+        monkeypatch.setattr("specify_cli.get_resource_path", lambda: ROOT)
+        project = tmp_path / "fresh-project"
+        copy_local_templates(project, "claude", "sh")
+    
+        template = project / ".specify" / "templates" / "checklist-template.md"
+        assert template.is_file(), "fresh init project lacks .specify/templates/checklist-template.md"
+        declared = _scan_reader_declarations(template.read_text(encoding="utf-8"))
+        for key in READER_MARKERS:
+>           assert key in declared and declared[key][2], (
+                f"fresh init template lacks a non-empty {key!r} declaration"
+            )
+E           AssertionError: fresh init template lacks a non-empty 'Readers' declaration
+E           assert ('Readers' in {})
+
+tests/contract/test_checklist_gate.py:426: AssertionError
+_________ test_residue_lists_every_remaining_path_and_deletes_nothing __________
+[gw112] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw112/test_residue_lists_every_remai0')
+
+    def test_residue_lists_every_remaining_path_and_deletes_nothing(tmp_path):
+        builders = _builders()
+        workspace = builders.build_residue(tmp_path / "residue")
+        roster = builders.store_names()
+        residue_files = {
+            "draft/parked-idea.md": _sha256(
+                workspace / CONTAINER / "draft" / "parked-idea.md"
+            ),
+            "git-workflow.md": _sha256(workspace / CONTAINER / "git-workflow.md"),
+        }
+    
+        payload = _json_payload(_apply(workspace), 3)
+    
+        assert payload["outcome"] == "blocked"
+        assert payload["exitCode"] == 3
+        store_items = _store_targets(payload)
+        assert len(store_items) == len(roster)
+        assert all(
+            item["status"] == "done" and item["disposition"] == "archive"
+            for item in store_items
+        ), "every declared store must converge before the container pass reports residue"
+        for name in roster:
+            assert (workspace / ".specify" / name).is_dir()
+            assert not (workspace / CONTAINER / name).exists()
+    
+        container = _container_item(payload)
+        assert container["disposition"] == "refuse"
+        assert container["status"] == "refused"
+        assert container["current"] == "unknown-residue"
+        reason = container["reason"]
+        assert "unknown-residue" in reason
+>       assert "/speckit.sanitize --lane layout" in reason, (
+            "the unknown-residue refusal must name the repair entry (C-36)"
+        )
+E       AssertionError: the unknown-residue refusal must name the repair entry (C-36)
+E       assert '/speckit.sanitize --lane layout' in 'unknown-residue: the retired container still holds 3 path(s) (current=unknown-residue); expected container-absent at .../memory/git-workflow.md; repair entry: move or remove these objects manually after review, then re-run specify migrate'
+
+tests/integration/test_store_layout_migration_us3_us6.py:172: AssertionError
+_______ test_dual_content_refuses_with_both_paths_and_leaves_both_trees ________
+[gw109] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw109/test_dual_content_refuses_with0')
+
+    def test_dual_content_refuses_with_both_paths_and_leaves_both_trees(tmp_path):
+        builders = _builders()
+        workspace = builders.build_dual(tmp_path / "dual", store="feedback")
+        old_root = workspace / ".specify" / "memory" / "feedback"
+        new_root = workspace / ".specify" / "feedback"
+        old_before = _store_files(old_root)
+        new_before = _store_files(new_root)
+        assert old_before and new_before
+    
+        payload = _json_payload(_apply(workspace), 3)
+    
+        assert payload["outcome"] == "blocked"
+        item = next(
+            item
+            for item in _store_items(payload)
+            if item["target"] == ".specify/feedback"
+        )
+        assert item["disposition"] == "refuse"
+        assert item["status"] == "refused"
+        reason = item["reason"]
+        assert "dual-content" in reason
+        assert ".specify/memory/feedback" in reason and ".specify/feedback" in reason
+        assert "human adjudication" in reason, (
+            "the refusal must name the repair entry, not only the conflict"
+        )
+        assert _store_files(old_root) == old_before, "the old side changed on a refusal"
+        assert _store_files(new_root) == new_before, "the new side changed on a refusal"
+    
+        # The container is preserved because the refused store still lives there, and the
+        # container pass reports it as residue instead of deleting it.
+        assert (workspace / ".specify" / "memory").is_dir()
+        container = next(
+            item
+            for item in _store_items(payload)
+            if item["target"] == ".specify/memory"
+        )
+        assert container["status"] == "refused"
+        assert "unknown-residue" in container["reason"]
+>       assert "/speckit.sanitize --lane layout" in container["reason"], (
+            "the unknown-residue refusal must name the repair entry (C-36)"
+        )
+E       AssertionError: the unknown-residue refusal must name the repair entry (C-36)
+E       assert '/speckit.sanitize --lane layout' in 'unknown-residue: the retired container still holds 3 path(s) (current=unknown-residue); expected container-absent at ...emory/feedback/entry.md; repair entry: move or remove these objects manually after review, then re-run specify migrate'
+
+tests/integration/test_store_layout_migration_us1_us2.py:324: AssertionError
+____ test_readonly_target_refuses_permission_denied_without_partial_success ____
+[gw114] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-31328/popen-gw114/test_readonly_target_refuses_p0')
+
+    @pytest.mark.skipif(
+        os.geteuid() == 0,
+        reason=(
+            "platform fact: running as root bypasses directory modes, so os.access "
+            "answers writable and the fixture cannot exhibit a permission refusal"
+        ),
+    )
+    def test_readonly_target_refuses_permission_denied_without_partial_success(tmp_path):
+        builders = _builders()
+        workspace = builders.build_readonly(tmp_path / "readonly", store="feedback")
+        old_root = workspace / CONTAINER / "feedback"
+        target_root = workspace / ".specify" / "feedback"
+        old_before = _store_files(old_root)
+        assert old_before
+    
+        try:
+            payload = _json_payload(_apply(workspace), 3)
+    
+            assert payload["outcome"] == "blocked"
+            item = next(
+                item
+                for item in _store_targets(payload)
+                if item["target"] == ".specify/feedback"
+            )
+            assert item["disposition"] == "refuse"
+            assert item["status"] == "refused"
+            assert item["current"] == "unreadable"
+            assert "permission-denied" in item["reason"]
+            assert f"{CONTAINER}/feedback" in item["reason"]
+            assert ".specify/feedback" in item["reason"]
+    
+            # No partial success: the refused store did not move a single byte.
+            assert _store_files(old_root) == old_before
+            assert target_root.is_dir()
+            assert _store_files(target_root) == {}
+    
+            # The writable stores still converge; the container keeps the refused store.
+            session_item = next(
+                item
+                for item in _store_targets(payload)
+                if item["target"] == ".specify/session"
+            )
+            assert session_item["status"] == "done"
+            assert (workspace / ".specify" / "session" / "entry.md").is_file()
+            assert (workspace / CONTAINER).is_dir()
+            container = _container_item(payload)
+            assert container["status"] == "refused"
+            assert "unknown-residue" in container["reason"]
+>           assert "/speckit.sanitize --lane layout" in container["reason"], (
+                "the unknown-residue refusal must name the repair entry (C-36)"
+            )
+E           AssertionError: the unknown-residue refusal must name the repair entry (C-36)
+E           assert '/speckit.sanitize --lane layout' in 'unknown-residue: the retired container still holds 3 path(s) (current=unknown-residue); expected container-absent at ...emory/feedback/entry.md; repair entry: move or remove these objects manually after review, then re-run specify migrate'
+
+tests/integration/test_store_layout_migration_us3_us6.py:288: AssertionError
+=============================== warnings summary ===============================
+tests/unit/test_validate_checklist.py:35: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/tests/unit/test_validate_checklist.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_checklist_gate.py::test_compiled_create_checklist_run_determination_carries_feature
+FAILED tests/contract/test_checklist_gate.py::test_stage_prompts_deterministic_gates_has_checklist_u4_pointer
+FAILED tests/contract/test_review_p1_recheck_waiver.py::test_create_checklist_calls_the_validator_with_json_evidence
+FAILED tests/contract/test_checklist_validator.py::test_help_four_labels_and_aliases
+FAILED tests/contract/test_checklist_gate.py::test_methodology_rule_narratives_and_example_pairs
+FAILED tests/contract/test_checklist_validator.py::test_repeated_stdout_is_byte_identical
+FAILED tests/contract/test_checklist_gate.py::test_sanitize_materials_layout_guidance_names_repair_entry
+FAILED tests/contract/test_checklist_gate.py::test_template_and_mirror_carry_reader_declarations
+FAILED tests/contract/test_checklist_validator.py::test_version_single_line_matches_pyproject
+FAILED tests/contract/test_checklist_gate.py::test_migrate_refusal_reasons_and_docs_point_to_same_literal
+FAILED tests/contract/test_compile_propagation_order.py::test_manifest_and_compiled_faces_carry_feature_placeholder
+FAILED tests/contract/test_checklist_validator.py::test_exit_codes_0_1_2 - As...
+FAILED tests/contract/test_checklist_validator.py::test_lint_mode_selection_dedup_and_parity
+FAILED tests/contract/test_checklist_gate.py::test_methodology_softcap_convergence
+FAILED tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+FAILED tests/unit/test_validate_checklist.py::test_unknown_option_exits_2 - A...
+FAILED tests/unit/test_validate_checklist.py::test_help_aliases_and_version_single_line
+FAILED tests/contract/test_checklist_validator.py::test_requirements_default_derivation_and_explicit_path
+FAILED tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+FAILED tests/contract/test_checklist_validator.py::test_zero_write_side_effects
+FAILED tests/contract/test_checklist_validator.py::test_undeclared_option_exits_2_before_action
+FAILED tests/contract/test_checklist_validator.py::test_softcap_over_cap_undeclared_is_warning_only
+FAILED tests/unit/test_validate_checklist.py::test_missing_checklist_file_exits_2
+FAILED tests/unit/test_validate_checklist.py::test_chk_contiguous_zero_items_exits_2
+FAILED tests/contract/test_checklist_validator.py::test_checks_count_sum_and_status_mapping
+FAILED tests/contract/test_checklist_validator.py::test_json_top_level_schema_strict
+FAILED tests/unit/test_validate_checklist.py::test_soft_cap_over_with_valid_declaration_yields_no_finding
+FAILED tests/contract/test_checklist_validator.py::test_human_output_isomorphic_with_json
+FAILED tests/unit/test_validate_checklist.py::test_chk_contiguous_duplicate_reports_line
+FAILED tests/contract/test_checklist_validator.py::test_repo_resolution_explicit_and_git_ancestor
+FAILED tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+FAILED tests/unit/test_validate_checklist.py::test_zero_write_and_deterministic_repeated_output
+FAILED tests/unit/test_validate_checklist.py::test_chk_contiguous_out_of_order_reports_line
+FAILED tests/unit/test_validate_checklist.py::test_file_line_bad_references_are_errors[src/app.py:abc]
+FAILED tests/unit/test_validate_checklist.py::test_soft_cap_exactly_at_limit_needs_no_declaration
+FAILED tests/unit/test_validate_checklist.py::test_forbidden_leading_hits_are_errors[vERIFY]
+FAILED tests/unit/test_validate_checklist.py::test_forbidden_leading_hits_are_errors[Check]
+FAILED tests/unit/test_validate_checklist.py::test_traceability_dangling_anchor_is_error
+FAILED tests/unit/test_validate_checklist.py::test_chk_contiguous_format_violations_report_each_line
+FAILED tests/unit/test_validate_checklist.py::test_soft_cap_declaration_does_not_exempt_other_error_checks
+FAILED tests/unit/test_validate_checklist.py::test_file_line_bad_references_are_errors[src/app.py:4]
+FAILED tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+FAILED tests/unit/test_validate_checklist.py::test_forbidden_leading_hits_are_errors[Confirm]
+FAILED tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+FAILED tests/unit/test_validate_checklist.py::test_file_line_bad_references_are_errors[src/app.py:-1]
+FAILED tests/unit/test_validate_checklist.py::test_file_line_valid_reference_passes
+FAILED tests/unit/test_validate_checklist.py::test_traceability_ratio_79_percent_fails
+FAILED tests/unit/test_validate_checklist.py::test_file_line_bad_references_are_errors[src/missing.py:1]
+FAILED tests/unit/test_validate_checklist.py::test_forbidden_leading_hits_are_errors[Test]
+FAILED tests/unit/test_validate_checklist.py::test_traceability_missing_requirements_exits_2
+FAILED tests/unit/test_validate_checklist.py::test_traceability_all_anchor_forms_and_gap_markers_are_traceable
+FAILED tests/unit/test_validate_checklist.py::test_structural_mode_checks_fixed_order
+FAILED tests/unit/test_validate_checklist.py::test_forbidden_leading_no_false_positive_for_checklist_prefix_and_questions
+FAILED tests/unit/test_validate_checklist.py::test_file_line_bad_references_are_errors[src/app.py:0]
+FAILED tests/unit/test_validate_checklist.py::test_lint_modal_variant_is_red[Should]
+FAILED tests/unit/test_validate_checklist.py::test_soft_cap_over_without_declaration_is_warning_only
+FAILED tests/unit/test_validate_checklist.py::test_forbidden_leading_hits_are_errors[Verify]
+FAILED tests/unit/test_validate_checklist.py::test_lint_scope_predicate_consistent_sample_is_green
+FAILED tests/unit/test_validate_checklist.py::test_file_line_in_root_symlink_passes
+FAILED tests/unit/test_validate_checklist.py::test_module_closed_constants_values_and_single_assignment
+FAILED tests/unit/test_validate_checklist.py::test_chk_contiguous_missing_number_reports_line
+FAILED tests/unit/test_validate_checklist.py::test_file_line_unresolvable_repo_root_degrades
+FAILED tests/unit/test_validate_checklist.py::test_file_line_symlink_escaping_repo_root_is_error
+FAILED tests/unit/test_validate_checklist.py::test_lint_red_fixtures_emit_rule_named_findings_and_exit_1
+FAILED tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+FAILED tests/unit/test_validate_checklist.py::test_lint_modal_fr_sc_tier_mismatch_is_red
+FAILED tests/unit/test_validate_checklist.py::test_file_line_bad_references_are_errors[../outside.txt:1]
+FAILED tests/unit/test_validate_checklist.py::test_lint_modal_fr_missing_modal_is_red
+FAILED tests/unit/test_validate_checklist.py::test_lint_modal_descriptive_sc_is_exempt
+FAILED tests/unit/test_validate_checklist.py::test_lint_credential_conflict_pairing_is_red
+FAILED tests/unit/test_validate_checklist.py::test_traceability_ratio_80_percent_passes
+FAILED tests/unit/test_validate_checklist.py::test_lint_modal_inline_code_span_examples_are_not_matched
+FAILED tests/unit/test_validate_checklist.py::test_lint_credential_dangling_anchor_is_red
+FAILED tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+FAILED tests/unit/test_validate_checklist.py::test_lint_modal_consistent_sample_is_green
+FAILED tests/unit/test_validate_checklist.py::test_lint_scope_predicate_condition_drift_is_red
+FAILED tests/unit/test_validate_checklist.py::test_chk_contiguous_clean_sequence_passes
+FAILED tests/unit/test_validate_checklist.py::test_lint_modal_variant_is_red[must]
+FAILED tests/unit/test_validate_checklist.py::test_lint_scope_predicate_subject_drift_is_red
+FAILED tests/unit/test_validate_checklist.py::test_lint_scope_predicate_quantifier_drift_is_red
+FAILED tests/unit/test_validate_checklist.py::test_lint_credential_non_triggered_sample_is_green
+FAILED tests/unit/test_validate_checklist.py::test_lint_credential_consistent_pairing_is_green
+FAILED tests/unit/test_validate_checklist.py::test_lint_credential_one_way_reference_is_red
+FAILED tests/contract/test_checklist_gate.py::test_template_derived_checklist_reader_face_and_mutations
+FAILED tests/contract/test_checklist_gate.py::test_fresh_init_distribution_receives_updated_assets
+FAILED tests/integration/test_store_layout_migration_us3_us6.py::test_residue_lists_every_remaining_path_and_deletes_nothing
+FAILED tests/integration/test_store_layout_migration_us1_us2.py::test_dual_content_refuses_with_both_paths_and_leaves_both_trees
+FAILED tests/integration/test_store_layout_migration_us3_us6.py::test_readonly_target_refuses_permission_denied_without_partial_success
+================= 88 failed, 28 passed, 576 warnings in 12.63s =================
+exit_status=1
