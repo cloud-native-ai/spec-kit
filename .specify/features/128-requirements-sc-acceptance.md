@@ -5,7 +5,7 @@
 **Description**: requirements 模板补齐 Assumptions / Open Questions / Architecture 三节并在 requirements 工作流与确定性校验中给出明确地位（必填/可选、校验规则、与既有章节的关系）；声明 technology-agnostic 指南与 execution-class 契约规范冲突的类作用域例外（expression 保持严格、execution 允许可判定验收面所需技术载体、边界三条件、单一 owner）；在 plan 阶段新增 SC→acceptance scenario 覆盖的确定性门禁（每条 SC 至少一条有效场景链接，缺失/悬空/空场景 blocking 点名，接入既有 plan 门禁入口）；四条相邻点（expression-class Phase-1 artifacts 无条件、post-remediation restatement sweep 仅一跳、derived-count revisit、constitution sync propagation 固定模板）明确划界不纳入；不新增机制、不重写既有 spec，框架源经既有镜像与分发到达下游。
 **Status**: Draft
 **Created**: 2026-12-16
-**Last Updated**: 2026-12-16（requirements 阶段落盘：requirements.md 22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；checklists/requirements.md；test-evidence 六件；Feature 128 行与详情登记 Draft；validator status ok（356 行 / 32 definition rows / 3 shared strings，0 error / 0 warning）；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements pass（0 error）；E3 not-run-docs-only stage_base=801a4837b）
+**Last Updated**: 2026-12-16（requirements 落盘：22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；clarify Mode A 无人值守自裁回写 FR-003/004/005/011/012/014 与 A-02/03/04/07/10 + Clarifications Q 6→11；绑定复扫保留 128）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 128（Requirements SC Acceptance (需求模板与 SC 验收门)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 128 的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -28,6 +28,16 @@ Requirements 阶段（2026-12-16，无人值守自裁决）：
 - **存量安全与零新机制**：48/48 声明类既有 spec 已含非空 Assumptions（实测），新规则不造成存量回退；不新增服务/命令/分类数据/登记系统（FR-020、FR-022）。
 
 门读数：`validate-requirements` status ok（0 error / 0 warning；356 行 / 32 definition rows / 3 shared strings，doc-order pass）；`flow-class-check --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error）。
+
+Clarify 阶段（2026-12-16，Mode A 无人值守自裁，无提问）：
+
+- **三节校验落点与作用域**：Assumptions 必填由 `validate-requirements.py` 新标签 `assumptions-required` 判定（声明类 spec 作用域；legacy 豁免；48/48 复核零回退）；Open Questions 与 Architecture 不新增确定性标签（由模板结构断言、清单与评审判定）（FR-003、FR-004、FR-005）。
+- **technology-agnostic 例外**：唯一正文 owner `shared/guidelines/requirements-guidelines.md`（镜像经 `sync-mirrors.py` 投影、byte-identical）；类开关只读 `**Flow Class**` 声明行经 `flow-class-check.py --action lookup`（未声明按默认 execution 并带标记，不推断）；消费面只写类作用域措辞 + owner 指针（FR-008、FR-009、FR-010）。
+- **SC 覆盖计划门**：节名定稿 `## Success Criteria Acceptance Coverage`、检查名定稿 `sc-acceptance-coverage`（roster `checks`，blocking；复用 `G-plan-fact` 调用点，不新增算子行）；覆盖链接来源 (a)/(b) 任一满足；未覆盖/未定义引用/空场景 blocking 点名；同输入同判决、类中立（FR-011、FR-012、FR-014）。
+- **相邻四点、单一 owner、零新机制与写作合规**：四点维持划界不纳入且 owner 段落零改动；定义点计数 = 1；零新机制；SC-007 五要件保持；`scan-confirmation-gates.py` 30/0 基线不变、回写零新增违规。
+- **Feature 绑定复扫**：保留绑定 128、不改绑（候选 053/069/077/081/084/117/119/123/124/125 复核；`features.md` 与详情已在位，Status `Draft`）。
+
+Clarify 门读数：`validate-requirements` status ok（0 error / 0 warning；366 行 / 32 definition rows / 3 shared strings，doc-order pass）；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；`overlap-check` decision=clear；追加后 Clarifications Q 行 6 → 11（append-only）；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`）。
 
 ## Key Changes
 
@@ -58,10 +68,11 @@ Pending — plan 阶段尚未运行；本阶段仅登记 requirements 制品与�
 - Feature Detail: `.specify/features/128-requirements-sc-acceptance.md`
 - Requirements: `.specify/specs/128-requirements-sc-acceptance/requirements.md`
 - Quality Checklist: `.specify/specs/128-requirements-sc-acceptance/checklists/requirements.md`
-- Evidence: `.specify/specs/128-requirements-sc-acceptance/test-evidence/`（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl）
+- Evidence: `.specify/specs/128-requirements-sc-acceptance/test-evidence/`（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl / clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
 
 ## Status Tracking
 
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-16 | requirements | Draft | 22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；validator `status ok` 0 error / 0 warning（356 行 / 32 definition rows / 3 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error）；E3 `not-run-docs-only`（stage_base=801a4837b）；Feature 128 行 + 本详情文件登记 Draft；绑定待 clarify 复扫 |
+| 2026-12-16 | clarify | Draft | Mode A 无人值守自裁（5 条 Clarifications 行追加，Q 6→11）：三节校验落点与作用域（`assumptions-required`）/ technology-agnostic 例外 owner·类开关·消费面 / SC 覆盖计划门节名 `## Success Criteria Acceptance Coverage`·链接来源·门禁接入·检查名 `sc-acceptance-coverage`·判决形态 / 相邻四点·单一定义点·零新机制·写作合规复核 / 绑定复扫保留 128；回写 FR-003/004/005/011/012/014 与 A-02/03/04/07/10；validator `status ok`（366 行 / 32 definition rows / 3 shared strings，doc-order pass）；pre-analyze `--stage requirements` pass（0 error）；overlap `clear`；E3 `not-run-docs-only`（stage_base=d1b683299，`test-evidence/clarify.jsonl`） |

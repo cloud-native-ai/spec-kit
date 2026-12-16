@@ -38,3 +38,4 @@
 - 本阶段为文档型阶段：测试预算 `status=not-run-docs-only`（E3 行见 `../test-evidence/requirements.jsonl`）。
 - 委托原文逐字校验见 `../test-evidence/verbatim-check.txt`；现状读数见 `../test-evidence/measurements-2026-12-16.txt`。
 - 已知摩擦：派发简报要求固定身份 128、不得运行 `create-new-requirements.sh` 另推编号；spec 目录按固定身份手工 scaffold（未运行创建脚本）。
+- clarify 已运行（2026-12-16，Mode A 无人值守自裁，无提问）：5 项裁决（三节校验落点与作用域含标签 `assumptions-required` / technology-agnostic 例外 owner·类开关·消费面 / SC 覆盖计划门节名 `## Success Criteria Acceptance Coverage`·链接来源·门禁接入·检查名 `sc-acceptance-coverage`·判决形态 / 相邻四点·单一定义点·零新机制·写作合规复核 / 绑定复扫保留 128）回写 FR-003 / FR-004 / FR-005 / FR-011 / FR-012 / FR-014 与 A-02 / A-03 / A-04 / A-07 / A-10，并追加 `## Clarifications` 会话（Q 6 → 11，append-only）；FR / SC 计数不变（22 / 10），其余派生计数（3 STR / 14 Assumptions / 6 stories / 20 scenarios）不变；裁决后门读数见 `../test-evidence/clarify-gates.txt`（validator `status ok`，366 行 / 32 definition rows / 3 shared strings，doc-order pass；pre-analyze `--stage requirements` `decision=pass` 0 error；overlap `clear`）。

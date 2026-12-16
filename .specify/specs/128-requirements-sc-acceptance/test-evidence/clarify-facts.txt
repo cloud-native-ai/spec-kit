@@ -1,0 +1,94 @@
+# Clarify fact readings — 2026-12-16 (line 128-requirements-sc-acceptance, stage clarify)
+# Dated record: inputs to the five clarify adjudications and the writing-compliance recheck; not runtime guarantees.
+# All readings taken in worktree 128-requirements-sc-acceptance at stage_base d1b683299
+# (git status --porcelain empty at clarify start).
+
+# F1 — 三节契约、校验作用域与存量语料复测
+# requirements template: .specify/templates/requirements-template.md 193 lines, 6 H2 (Related Feature /
+#   User Scenarios & Testing / Requirements / Success Criteria / Shared Strings / Clarifications);
+#   Assumptions / Open Questions / Architecture headings absent; cmp with templates/requirements-template.md -> identical (rc 0).
+# plan template: templates/plan-template.md 336 lines, 11 H2 (Summary / Technical Context / Constitution Check /
+#   Decision Tensions / Project Structure / Fact Impact Sweep / Execution Premises / Inherited Blockers /
+#   Document Structure / Complexity Tracking / Phase 1: Design Artifacts Summary); no SC coverage section;
+#   cmp with .specify/templates/plan-template.md -> identical (rc 0).
+# declared-class corpus (excluding 128): 48 declared **Flow Class** specs; Assumptions heading missing 0, empty 0,
+#   non-empty 48; Open Questions heading 0; Architecture heading 0; SC definition rows 425.
+# including 128: 49 declared-class specs; SC definition rows 435; total **Flow Class** lines 49.
+# validator: scripts/python/validate-requirements.py 555 lines; LABELS tuple = 6 labels
+#   (id-contiguous, doc-order, ref-resolvable, marker-count, dup-id, path-marker);
+#   check_path_marker scope gate = _flow_class(lines) is None -> no findings (declaration-only scope);
+#   tests/contract/test_requirements_checker.py REQUIREMENTS_CHECKS = 6 labels (same source read by test_checker_form.py VR_CHECKS);
+#   shared/workflow/expression-gates.md G-req-clarity row names 六项结构检查 and the six labels;
+#   tests/contract/test_expression_gates_doc.py pins declared check count == len(LABELS) (lines 766-800).
+# requirements.md after clarify write-back: 366 lines (validator scanned), 32 definition rows (22 FR + 10 SC),
+#   3 shared strings, 14 assumptions, 6 user stories / 20 Given/When/Then acceptance scenarios, 15 edge-case bullets,
+#   Clarifications Q rows 11 (6 prior + 5 new).
+# -> label chosen for the new deterministic check: assumptions-required.
+
+# F2 — technology-agnostic exception surfaces and mirror parity
+# guidelines owner: shared/guidelines/requirements-guidelines.md 150 lines;
+#   checklist lines 22 / 33 / 44; Quick Rules ~line 102; Success Criteria Guidelines ~lines 134-150;
+#   cmp with .specify/shared/guidelines/requirements-guidelines.md -> identical (rc 0).
+# consumer surfaces (measured line anchors):
+#   templates/requirements-template.md:138 "These must be technology-agnostic and measurable."
+#   skills/internal/create-requirements/SKILL.md:119 step 11 "Define measurable, technology-agnostic Success Criteria."
+#   docs/reference/commands/requirements.md:39 and :70
+#   (mirrors cmp identical per requirements-stage measurements-2026-12-16.txt).
+# flow-class lookup: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:128-requirements-sc-acceptance"
+#   -> flow_class: execution | flow_type: - | source: declaration | marker: null | basis: null | neutral: false (rc 0)
+# flow-class owner: shared/definitions/flow-class-definitions.md § 未登记单元 → 默认 execution 并在消费点标注;
+#   shared/declarations/facts/flow-class-classes.yaml ordered closed-set [execution, expression] (member 0 = default).
+# -> owner page landing + mirror projection via scripts/python/sync-mirrors.py; class switch = declaration line only.
+
+# F3 — SC→acceptance scenario plan gate anchors
+# roster: shared/declarations/facts/driver-gate-roster.yaml 42 lines; checks (7): dangling-id / external-clause /
+#   blocked-by / count-claim / missing-path / duplicate-id / clause-form; stages: requirements / plan / tasks
+#   (plan inputs: requirements.md, plan.md).
+# pre-analyze-check.py: STAGES plan inputs requirements.md + plan.md; --stage choices derived from the roster;
+#   checks rendered via declared_check(name) from the roster (adding a name to roster checks is the declared path).
+# expression-gates.md: plan row G-plan-fact names pre-analyze-check.py --stage plan (fact-consistency, blocking);
+#   clarify rows G-clarify-clarity / G-clarify-reader; requirements row G-req-clarity.
+# plan H2 pin: tests/contract/test_expected_artifact_set_contract.py PLAN_H2_SEQUENCE 11 entries (lines 31-43).
+# requirements SC coverage source: all 10 SC-001..SC-010 are cited inside the 6 **Acceptance Scenarios** blocks
+#   (script measurement: missing = []); SC definitions read 10.
+# -> section name pinned: ## Success Criteria Acceptance Coverage; check name pinned: sc-acceptance-coverage.
+
+# F4 — adjacent-point anchors (re-measured, unchanged)
+# skills/internal/create-plan/SKILL.md:239 ## Phase 1: Design & Contracts; :257 **Output**: data-model.md, ...
+# skills/internal/analyze-artifacts/SKILL.md:43 one-hop neighbors; references/validation-and-report.md rerun delta
+# shared/constants/clarify-taxonomy.md:95 Derived-count revisit (total 1 occurrence; Mode A 1; Mode B/C 0)
+# skills/internal/manage-constitution/SKILL.md:316 ### Step 4 — Consistency propagation checklist
+# -> all four remain out of scope; their rule paragraphs untouched by this feature diff.
+
+# F5 — feature binding re-scan (A-02 reuse-first gate)
+# .specify/features.md: **Total Features**: 121; data rows 121; 128 row present (Status Draft);
+#   .specify/features/128-requirements-sc-acceptance.md present (Status Draft).
+# candidate rows (ID, status): 053 Implemented / 069 Implemented / 077 Ready for Review / 081 Completed /
+#   084 Completed / 117 Ready for Review / 119 Ready for Review / 123 Implemented / 124 Ready for Review /
+#   125 Ready for Review.
+# keyword scan (.specify/features.md + .specify/features/*.md) for
+#   assumptions|open questions|architecture|technology-agnostic|acceptance scenario|SC coverage|
+#   success criteria coverage|requirements-template: hits are incumbent owners only
+#   (e.g. 053 checker, 069 class axis, 077 template flow-class declaration, 081 Path/closure contract,
+#    084 declarations/harness, 117 plan sweep, 119 gate batch, 123 commission fidelity, 124 docs pattern, 125 gitignore);
+#   no candidate owns the three requirement-scope areas.
+# -> keep binding 128 (no rebind).
+
+# F6 — definition point, zero-new-mechanism and compliance recheck
+# owner pages exist: shared/guidelines/requirements-guidelines.md, shared/workflow/acceptance-hardening.md (852 lines),
+#   shared/workflow/expression-gates.md (190 lines), shared/declarations/facts/driver-gate-roster.yaml (42 lines);
+#   mirrors present; two owner surfaces cmp-identical at requirements stage.
+# scan-confirmation-gates.py before/after clarify write-back:
+#   blocking confirmation gates: 30 (destructive 22 / governance_kept 7 / reversible 1); violations 0; rc 0
+#   (baseline unchanged; zero new blocking violations from clarify text).
+# closed-set claims (SC-007) five elements present: baseline referent (feature base 3152eaa216f281b881e5df14ca68180fac3e142c);
+#   comparison unit (Expected Artifact Set product classes + evidence landing classes); allowed-delta source (edited source
+#   via dependency map + drift guard); complement byte-identical + structural invariants inside; undefined aggregate words cleared.
+# active clarification markers: validate-requirements marker-count pass (0); placeholders none (validator status ok).
+# no new service/daemon/command/classification-data/registry: zero mechanism delta in this stage (docs-only).
+
+# F7 — same-author detection gate (objective-analysis-gate.md)
+# requirements.md was authored in the requirements-stage session (artifact commit 1ea8eff48, closeout df8f0d64d,
+#   2026-12-16T08:09Z) before this clarify run started (stage_base d1b683299, clarify start 2026-12-16T08:10Z).
+# The gate fires only for artifacts produced by the agent running the command in the current session;
+# authorship differs here, so the gate does not fire. The scan is a direct bounded read.
