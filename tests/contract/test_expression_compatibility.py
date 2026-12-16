@@ -931,6 +931,9 @@ for _stage in ("requirements", "clarify", "plan", "tasks", "checklist",
 # 2026-11-18 (spec-kit fork, P0a): `skills/external/database-utils/SKILL.md` left the
 # tuple the same way — the MIT rewrite is authored drift, its own entry above wins, and
 # `_banner_only_drift` now covers 32 rows.
+# 2026-12-16 (Feature 127): `skills/internal/create-checklist/SKILL.md` left the tuple the
+# same way — the validator wiring and json evidence path are authored drift, its own entry
+# below wins, and `_banner_only_drift` now covers 31 rows.
 _FEATURE_087_BANNER_ONLY = (
     "skills/external/create-pages/SKILL.md",
     "skills/external/document-utils/SKILL.md",
@@ -938,7 +941,6 @@ _FEATURE_087_BANNER_ONLY = (
     "skills/external/git-utils/SKILL.md",
     "skills/internal/archive-session/SKILL.md",
     "skills/internal/clarify-artifact/SKILL.md",
-    "skills/internal/create-checklist/SKILL.md",
     "skills/internal/create-plan/SKILL.md",
     "skills/internal/create-requirements/SKILL.md",
     "skills/internal/create-tools/SKILL.md",
@@ -975,6 +977,22 @@ for _rel in _FEATURE_087_BANNER_ONLY:
         ),
         "markers": ("COMPILED_BANNER_ONLY",),
     }
+
+# 2026-12-16 Feature 127 (deterministic checklist gate): `create-checklist` gains the
+# deterministic validator invocation, the `--json` evidence path and the threshold
+# pointer convergence (C-28). The drift is authored, so the path left
+# `_FEATURE_087_BANNER_ONLY` above (that loop writes the banner-only shape
+# unconditionally and would otherwise overwrite this entry).
+ALLOWED_POST_BASELINE_CHANGES["skills/internal/create-checklist/SKILL.md"] = {
+    "reason": (
+        "2026-12-16 Feature 127 deterministic checklist gate: create-checklist invokes "
+        ".specify/scripts/python/validate-checklist.py after generation, writes the "
+        "--json payload to test-evidence/checklist-validator-<stem>.json and points "
+        "thresholds at the owner page / engine constants (C-28)"
+    ),
+    "markers": ("validate-checklist.py", "checklist-validator-"),
+    "added_markers": True,
+}
 
 # 2026-11-10 research/study fusion: two of the banner-only paths gained material
 # content — the SDD research flow's project-context study is now carried by

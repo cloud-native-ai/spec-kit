@@ -321,6 +321,9 @@ def test_dual_content_refuses_with_both_paths_and_leaves_both_trees(tmp_path):
     )
     assert container["status"] == "refused"
     assert "unknown-residue" in container["reason"]
+    assert "/speckit.sanitize --lane layout" in container["reason"], (
+        "the unknown-residue refusal must name the repair entry (C-36)"
+    )
     assert ".specify/memory/feedback" in container["reason"]
 
 
