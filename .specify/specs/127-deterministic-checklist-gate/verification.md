@@ -56,9 +56,9 @@ SC-006_note=supporting path: three --check readings + cmp + fresh init fixture
 SC-006_evidence=test-evidence/mirror-parity.txt; test-evidence/init-distribution.txt; test-evidence/compiled-fanout.txt; test-evidence/quickstart-run.md
 
 SC-007_status=pass
-SC-007_value=new guards green (77 passed); related guard suite 415 passed / 7 failed all within frozen baseline-failed.txt (285 entries), comm -13 empty (zero new failure names); seven affected pinned tests re-pinned same trip with no weakened assertions (5 T005-authored assertions green; 2 comment-only size refreshes); script-interface-check violations=0 for scripts/python/validate-checklist.py, its mirror and run-determination.py; existing validators untouched
+SC-007_value=new guards green (77 passed); wider related guard suite after review-repair-r1: 12 modules (original 10 + tests/contract/test_stage_class_wiring.py + tests/contract/test_humanize_command_surface.py) 584 passed / 10 failed all within frozen baseline-failed.txt (285 entries), comm -13 empty (zero new failure names); byte pins re-measured same trip with no weakened assertions (test_stage_class_wiring.py BASELINE_SHA256 7 stage rows + docs UNCHANGED_SHA256; test_humanize_command_surface.py test_wc13_stage_class_pin_remeasured re-asserts the same pins; strip/sha assertion strength unchanged); seven affected pinned tests re-pinned same trip with no weakened assertions (5 T005-authored assertions green; 2 comment-only size refreshes); script-interface-check violations=0 for scripts/python/validate-checklist.py, its mirror and run-determination.py; existing validators untouched
 SC-007_note=supporting path: name-level baseline comparison + pinned re-pin + script-interface reading
-SC-007_evidence=test-evidence/us7-new-guards.txt; test-evidence/us7-repin.txt; test-evidence/us7-related-suite.txt; test-evidence/out-of-scope-preservation.txt
+SC-007_evidence=test-evidence/us7-new-guards.txt; test-evidence/us7-repin.txt; test-evidence/us7-related-suite.txt; test-evidence/review-repair-r1-guard-run.txt; test-evidence/out-of-scope-preservation.txt
 
 SC-008_status=pass
 SC-008_value=commission verbatim: five **Input** quotes in requirements.md equal dispatch brief §1.1/§1.2 character-for-character (60/101/222/161/220 chars; ALL_VERBATIM True); requirements.md FR/SC/Input unchanged since requirements commit and untouched during implement (FR 28 / SC 9)
@@ -107,6 +107,20 @@ $ LC_ALL=C comm -13 <(LC_ALL=C sort .specify/specs/127-deterministic-checklist-g
 # (empty; gate1_comm_lines=0)
 ```
 PASS — zero new failure names vs frozen baseline (285 names).
+
+Review-repair-r1 wider related-suite re-reading (2026-12-16; F4 byte pins re-measured; GATE-1 module list updated to 12 modules = original 10 + `tests/contract/test_stage_class_wiring.py` + `tests/contract/test_humanize_command_surface.py`):
+
+Command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_validate_checklist.py tests/contract/test_checklist_validator.py tests/contract/test_checklist_gate.py tests/contract/test_compile_propagation_order.py tests/contract/test_feedback_step_reference_form.py tests/contract/test_docs_step_injection.py tests/contract/test_review_p1_recheck_waiver.py tests/contract/test_expression_compatibility.py tests/integration/test_store_layout_migration_us1_us2.py tests/integration/test_store_layout_migration_us3_us6.py tests/contract/test_stage_class_wiring.py tests/contract/test_humanize_command_surface.py --names-out .specify/.tmp/127-review-repair-r1-names.txt`
+
+Reading:
+```text
+================ 10 failed, 584 passed, 576 warnings in 12.92s =================
+# failed-name list written: .specify/.tmp/127-review-repair-r1-names.txt (10 entries) passes=1
+# exit_code: 1 (pytest failures pre-existing; every failed name present in frozen baseline)
+$ LC_ALL=C comm -13 <(LC_ALL=C sort .specify/specs/127-deterministic-checklist-gate/baseline-failed.txt) <(LC_ALL=C sort .specify/.tmp/127-review-repair-r1-names.txt)
+# (empty; new_failures_count=0)
+```
+PASS — zero new failure names vs frozen baseline (285 names); full capture: `test-evidence/review-repair-r1-guard-run.txt`.
 
 ### GATE-2 — mirror obligations byte-identical
 

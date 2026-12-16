@@ -543,7 +543,7 @@ skills/{external,internal}/<60 skills>/SKILL.md            # compiled faces (60)
 **Record shape**: this section carries one instance of the fact-impact-sweep record as defined by `templates/plan-template.md` § `## Fact Impact Sweep`（record-shape owner）；本 spec 的契约与 `data-model.md` 不复写该形状。
 
 **Scope**: `tests/`（`--include=*.py`）——扫描面判据是「既有钉住断言的宿主树」；本特性变更的 token/计数/措辞若会改动既有断言，只可能通过 `tests/` 下的断言发生。所有命令以仓库根为相对基准、可复算。
-**Reading**: hits — `affected: 7 test files / 7 fact entries`（`test_compile_propagation_order.py`、`test_feedback_step_reference_form.py`、`test_docs_step_injection.py`、`test_review_p1_recheck_waiver.py`、`test_expression_compatibility.py`、`test_store_layout_migration_us1_us2.py`、`test_store_layout_migration_us3_us6.py`；`test_expression_compatibility.py` 跨 F10/F12 只计一次）；其余命中全部 `coincidental`。
+**Reading**: hits — `affected: 9 test files / 9 fact entries`（`test_compile_propagation_order.py`、`test_feedback_step_reference_form.py`、`test_docs_step_injection.py`、`test_review_p1_recheck_waiver.py`、`test_expression_compatibility.py`、`test_store_layout_migration_us1_us2.py`、`test_store_layout_migration_us3_us6.py`、`test_stage_class_wiring.py`、`test_humanize_command_surface.py`；`test_expression_compatibility.py` 跨 F10/F12 只计一次；后两个字节钉守卫模块经 review-repair-r1 补记为 F7 affected）；其余命中全部 `coincidental`。
 
 ### F1 — token: 新引擎与新守卫文件名
 
@@ -602,14 +602,16 @@ skills/{external,internal}/<60 skills>/SKILL.md            # compiled faces (60)
   - coincidental `tests/contract/test_engine_face_contract.py:187,331` — reason: 断言 `source args when available` 在编译面存在；加 `--feature` 不删改该串，C-20/C-21 断言不变量不变。
   - coincidental（其余 `--feature` 同形命中均属其它 CLI/夹具域，无断言变更）。
 
-### F7 — count: 编译面字节上限与陈旧尺寸注释
+### F7 — count/bytes: 编译面字节上限、字节钉与陈旧尺寸注释
 
-- **pattern**: `'MAX_SECTION_BYTES|2389|2135|1777'`
+- **pattern**: `'MAX_SECTION_BYTES|2389|2135|1777|BASELINE_SHA256|UNCHANGED_SHA256'`
 - **scope**: `tests/`（`--include=*.py`）
-- **command**: `grep -rn 'MAX_SECTION_BYTES\|2389\|2135\|1777' tests/ --include='*.py'`
+- **command**: `grep -rnE 'MAX_SECTION_BYTES|2389|2135|1777|BASELINE_SHA256|UNCHANGED_SHA256' tests/ --include='*.py'`
 - **hits**:
   - affected `tests/contract/test_feedback_step_reference_form.py:39` — current: `# convention line), growing the largest compiled face to ~2135 B. The budget rises` — expected re-pin: comment `~2135 B` → `~2409 B`（2389 B baseline + 20 B `--feature <FEATURE>` placeholder；implement 重测确认）while `MAX_SECTION_BYTES = 2500` (L43) unchanged.
   - affected `tests/contract/test_docs_step_injection.py:163` — current: `# args-manifest inline; the compiled command face grew to ~1777 B. Budget` — expected re-pin: comment `~1777 B` → `~2028 B`（2008 B baseline + 20 B；implement 重测确认）while `< 2500` assertion unchanged.
+  - affected `tests/contract/test_stage_class_wiring.py:176,234` — current: `BASELINE_SHA256` pins the seven stage templates' wiring-card-stripped bytes; `UNCHANGED_SHA256` pins `docs.md` / `humanize.md` — expected re-pin: re-measure the seven stage rows and the `docs` row after the `--feature <FEATURE>` compiled fan-out（断言强度不变；review-repair-r1）and keep the module in the related-suite / GATE-1 list.
+  - affected `tests/contract/test_humanize_command_surface.py:1824-1851` — current: `test_wc13_stage_class_pin_remeasured` re-asserts the humanize pin and every `BASELINE_SHA256` stage row — expected re-pin: same-trip re-measure via `test_stage_class_wiring.py`（review-repair-r1）and keep the module in the related-suite / GATE-1 list.
   - coincidental `tests/contract/test_feedback_step_reference_form.py:43,169,171` — reason: 常量定义与断言比较逻辑；阈值不变、不削弱。
   - coincidental `tests/contract/test_stateful_skill_notice.py:41,267,269` — reason: 独立 2500 B 上限（技能 Wrap-up 段）；最大段含增量仍约 2409 B < 2500 B，无断言变更。
   - coincidental `tests/contract/test_requirements_convention_entry_points.py:61` — reason: 注释引用兄弟上限常量；不改该测试。
