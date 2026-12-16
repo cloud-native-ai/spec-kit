@@ -32,9 +32,9 @@ SC-002_note=final path: owner section assertions + consumer surface assertions +
 SC-002_evidence=test-evidence/us2-guard-run.txt; test-evidence/quickstart-run.md; test-evidence/smoke-2026-12-16.txt
 
 SC-003_status=pass
-SC-003_value=SC→acceptance scenario 计划门落地：templates/plan-template.md 末位 H2 ## Success Criteria Acceptance Coverage（列 SC / Acceptance scenario / Verification path / evidence）；pre-analyze-check.py --stage plan 实现 sc-acceptance-coverage 并经 driver-gate-roster.yaml 声明（blocking、非 strict_exempt）与 G-plan-fact 行指针；9 例 fixture 矩阵：covered-source-a/b pass、no-sc pass、missing-sc 点名 SC-002、unknown-sc 点名 SC-999、empty-scenario/empty-evidence 点名 SC-002、duplicate-invalid/prose-only 点名 SC-001；本 spec --stage plan decision=pass
-SC-003_note=final path: gate fixture matrix + plan template section assertions + roster/operator assertions + plan-stage invocation reading
-SC-003_evidence=test-evidence/us3-guard-run.txt; test-evidence/quickstart-run.md; test-evidence/smoke-2026-12-16.txt
+SC-003_value=SC→acceptance scenario 计划门落地：templates/plan-template.md 末位 H2 ## Success Criteria Acceptance Coverage（列 SC / Acceptance scenario / Verification path / evidence）；pre-analyze-check.py --stage plan 实现 sc-acceptance-coverage 并经 driver-gate-roster.yaml 声明（blocking、非 strict_exempt）与 G-plan-fact 行指针；9 例 fixture 矩阵：covered-source-a/b pass、no-sc pass、missing-sc 点名 SC-002、unknown-sc 点名该 fixture 的未定义 SC id、empty-scenario/empty-evidence 点名 SC-002、duplicate-invalid/prose-only 点名 SC-001；本 spec 终态树（review-repair-r1 改写未定义 SC id 的散文引用后）--stage requirements|plan|tasks 均 decision=pass errors=0
+SC-003_note=final path: gate fixture matrix + plan template section assertions + roster/operator assertions + final-tree plan-stage invocation reading (requirements|plan|tasks)
+SC-003_evidence=test-evidence/us3-guard-run.txt; test-evidence/quickstart-run.md; test-evidence/smoke-2026-12-16.txt; test-evidence/review-repair-r1.md; verification.md § Completion Gate readings — final-tree pre-analyze gate readings
 
 SC-004_status=pass
 SC-004_value=四条相邻点划界且 owner 段落相对 feature base 3152eaa21 零改动（create-plan § Phase 1、analyze-artifacts line 43 + references/validation-and-report.md、clarify-taxonomy line 95、manage-constitution § Step 4）；每条新规则定义点计数 = 1（三节契约 + 例外 → requirements-guidelines.md；覆盖语义 → acceptance-hardening.md；算子/调用点 → expression-gates.md；检查名 → driver-gate-roster.yaml）；消费面指针可解析
@@ -52,11 +52,11 @@ SC-006_note=supporting path: SC-006 evidence pointer = test-evidence/verbatim-ch
 SC-006_evidence=test-evidence/verbatim-check.txt; test-evidence/verbatim-check-implement.txt
 
 SC-007_status=partial
-SC-007_value=变更集（相对 feature base 3152eaa21）= 190 路径 = EAS 77 具名 + 证据落点类 80（75 pkg6 + 5 pkg7 evidence）+ 具名 out-of-union 33（7 later-stage workflow artifacts + 24 framework stage-accounting records + 2 observer instance registration）；violations 0；结构不变量成立；字面 change_set − (EAS 77 ∪ sink 80) = 33 路径
+SC-007_value=变更集（相对 feature base 3152eaa21，REVIEW_HEAD db1e4ecbd 量测）= 192 路径 = EAS 77 具名 + 证据落点类 82（75 pkg6 + 5 pkg7 evidence + 2 close-out evidence：test-evidence/closure-verdict.json、test-evidence/stage-evidence-index.md）+ 具名 out-of-union 33（7 later-stage workflow artifacts + 24 framework stage-accounting records + 2 observer instance registration）；violations 0；结构不变量成立；字面 change_set − (EAS 77 ∪ sink 82) = 33 路径
 SC-007_note=supporting path honest reading: five elements present (referent, comparison unit, derivable allowed-delta, complement/invariants, zero undefined aggregates); authored/evidence face fully classified with violations 0; literal complement gap = 33 named out-of-union framework/workflow paths; full change-set list quoted in § Scope readings — SC-007 change-set list
 SC-007_evidence=test-evidence/scope-closure.txt; test-evidence/us6-closed-set-claim.txt; verification.md § Scope readings — SC-007 change-set list
 SC-007_blocked_at=2026-12-16 (non-environment scope boundary: literal allowed set = EAS 77 named ∪ evidence-sink path family does not explicitly include framework wrap-up accounting records, observer instance registration, or later-stage workflow artifacts)
-SC-007_reduced_measurement=feature-authored and evidence face (EAS 77 named + evidence-sink 80) classified into EAS classes ∪ evidence-sink class; violations 0; existing specs, existing owner body beyond designated edits, legacy corpus and old plans untouched; structural invariants hold
+SC-007_reduced_measurement=feature-authored and evidence face (EAS 77 named + evidence-sink 82 at REVIEW_HEAD db1e4ecbd) classified into EAS classes ∪ evidence-sink class; violations 0; existing specs, existing owner body beyond designated edits, legacy corpus and old plans untouched; structural invariants hold
 SC-007_reduced_measurement_run=yes
 SC-007_why_reduced_insufficient=reduced reading covers only this line's authoring and evidence changes; literal change-set still contains 33 named out-of-union paths (7 later-stage workflow artifacts, 24 framework stage-accounting records, 2 observer files written by existing wrap-up/observer machinery), so literal change_set ⊆ EAS ∪ evidence-sink does not hold for them and the reduced reading cannot substitute
 SC-007_unblock=owner revises requirements/plan/contract allowed-set definition to explicitly include or exclude framework stage-accounting / observer-instance / later-stage workflow artifacts (123 T027 / 124 SC-008 / 125 SC-009 precedent) or a user ruling waives them; then recompute under the literal reading
@@ -82,21 +82,24 @@ RS-002_joint_acceptance=pass
 RS-003_joint_acceptance=pass
 RS-004_joint_acceptance=pass
 
-## Scope readings — SC-007 change-set list (T043)
+## Scope readings — SC-007 change-set list (REVIEW_HEAD db1e4ecbd)
 
-Change set = `git diff --name-only 3152eaa21..HEAD` ∪ untracked (`git status --porcelain`) at the
-T043 close-out tree = **190 paths** (coverage audit baseline in `test-evidence/scope-closure.txt`,
-T036/T037 185 paths + 5 pkg7 evidence-sink files):
+Change set = `git diff --name-only 3152eaa21..REVIEW_HEAD` at the REVIEW_HEAD tree (`db1e4ecbd`)
+= **192 paths**. Measurement point: REVIEW_HEAD `db1e4ecbd`; the earlier T043 close-out tree
+(`935b9d983`) measured 190 paths (coverage audit baseline in `test-evidence/scope-closure.txt`,
+T036/T037 185 paths + 5 pkg7 evidence-sink files), and the close-out commit `db1e4ecbd` adds 2
+close-out evidence-sink files (`test-evidence/closure-verdict.json`,
+`test-evidence/stage-evidence-index.md`):
 
 ```text
 Expected Artifact Set named members:              77
-Evidence-sink class:                              80  (75 T036 + 5 pkg7)
+Evidence-sink class:                              82  (75 T036 + 5 pkg7 + 2 close-out)
 Named out-of-union classes:                       33
   later-stage workflow artifacts:                  7
   framework stage-accounting (declared roots):    24
   framework stage-accounting (observer):           2
 violations (unclassified / unauthorized):          0
-literal change_set − (EAS 77 ∪ evidence-sink 80): 33  (the named out-of-union paths)
+literal change_set − (EAS 77 ∪ evidence-sink 82): 33  (the named out-of-union paths)
 ```
 
 SC-006 evidence pointer: `test-evidence/verbatim-check.txt`（requirements 阶段逐字符比对）与
@@ -184,7 +187,7 @@ tests/fixtures/requirements-sc-acceptance/sections/none-assumptions.md
 tests/fixtures/requirements-sc-acceptance/sections/valid-declared.md
 ```
 
-### Evidence-sink class (80)
+### Evidence-sink class (82)
 
 ```text
 .specify/specs/128-requirements-sc-acceptance/baseline-failed.txt
@@ -217,6 +220,7 @@ tests/fixtures/requirements-sc-acceptance/sections/valid-declared.md
 .specify/specs/128-requirements-sc-acceptance/test-evidence/clarify-facts.txt
 .specify/specs/128-requirements-sc-acceptance/test-evidence/clarify-gates.txt
 .specify/specs/128-requirements-sc-acceptance/test-evidence/clarify.jsonl
+.specify/specs/128-requirements-sc-acceptance/test-evidence/closure-verdict.json
 .specify/specs/128-requirements-sc-acceptance/test-evidence/coverage-accounting.txt
 .specify/specs/128-requirements-sc-acceptance/test-evidence/distribution-check.txt
 .specify/specs/128-requirements-sc-acceptance/test-evidence/e2-baseline-run.txt
@@ -245,6 +249,7 @@ tests/fixtures/requirements-sc-acceptance/sections/valid-declared.md
 .specify/specs/128-requirements-sc-acceptance/test-evidence/requirements.jsonl
 .specify/specs/128-requirements-sc-acceptance/test-evidence/scope-closure.txt
 .specify/specs/128-requirements-sc-acceptance/test-evidence/smoke-2026-12-16.txt
+.specify/specs/128-requirements-sc-acceptance/test-evidence/stage-evidence-index.md
 .specify/specs/128-requirements-sc-acceptance/test-evidence/tasks-gates.txt
 .specify/specs/128-requirements-sc-acceptance/test-evidence/tasks.jsonl
 .specify/specs/128-requirements-sc-acceptance/test-evidence/us1-guard-run.txt
@@ -400,6 +405,25 @@ RUN→READ: names count=42 == failing_count=42 ; entries de-duplicated and sorte
 ```
 
 All five legs hold; the red-run record is valid and matches the T007 red-first evidence → **PASS**.
+
+### Final-tree pre-analyze gate readings (review-repair round 1, 2026-12-16)
+
+The T040 checklist note originally quoted an undefined SC id literal; `dangling-id` scans
+formal spec markdown for `SC-NNN` references, so all three stages read `decision=fail` on the
+REVIEW_HEAD tree (F3/F7). The note now names the fixture's undefined SC id without a literal,
+and the final tree re-run reads:
+
+```text
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=0 waived=0
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=0 waived=0
+```
+
+All three stages read `decision=pass`, `errors=0`, `advisories=0`, `waived=0`
+(`fr=22`, `sc=10`, `tasks=45`, `clauses=34`, `files=13`). Evidence: `test-evidence/review-repair-gates.txt`, `test-evidence/review-repair-r1.md`.
 
 ### Closure verdict (status-landing judgement)
 

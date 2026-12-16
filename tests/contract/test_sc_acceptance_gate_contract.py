@@ -456,7 +456,7 @@ def test_c304_expression_gates_plan_row_points_to_owner_and_roster_without_new_o
     assert "pre-analyze-check.py --stage plan" in fact_row, (
         "C-304: G-plan-fact row must still name the plan-stage gate entry"
     )
-    assert "acceptance-hardening.md" in fact_row and "Success Criteria Acceptance Coverage" in fact_row, (
+    assert "acceptance-hardening.md" in fact_row and "覆盖语义" in fact_row, (
         "C-304: G-plan-fact row must point at the coverage semantics owner section"
     )
     assert "driver-gate-roster.yaml" in fact_row, (

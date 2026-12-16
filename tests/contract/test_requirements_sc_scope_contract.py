@@ -241,7 +241,7 @@ def test_c404_mirror_and_runner_invocation_forms_parse_against_help():
         assert flag in gate_help.stdout + gate_help.stderr, "gate interface lacks %s" % flag
 
 
-def test_c404_fresh_init_distribution_shape_covers_both_templates():
+def test_c404_fresh_init_distribution_shape_covers_both_templates(tmp_path):
     text = _read(SRC_INIT)
     start = text.find("def copy_local_templates")
     assert start != -1, "C-404: copy_local_templates is missing"
@@ -254,6 +254,24 @@ def test_c404_fresh_init_distribution_shape_covers_both_templates():
         assert template.is_file(), "C-404: distribution source template missing: %s" % template
         mirror = ROOT / ".specify" / "templates" / template.name
         assert mirror.is_file(), "C-404: template mirror missing: %s" % mirror
+
+    from specify_cli import copy_local_templates
+
+    fresh = tmp_path / "fresh-init"
+    copy_local_templates(fresh, "qoder", "sh")
+    copied_plan = fresh / ".specify" / "templates" / "plan-template.md"
+    copied_req = fresh / ".specify" / "templates" / "requirements-template.md"
+    assert copied_plan.is_file() and copied_req.is_file(), (
+        "C-404: fresh copy_local_templates must deliver both templates"
+    )
+    assert "## Success Criteria Acceptance Coverage" in copied_plan.read_text(encoding="utf-8"), (
+        "C-404: fresh copy of plan template must carry the coverage section"
+    )
+    req_text = copied_req.read_text(encoding="utf-8")
+    for heading in ("## Assumptions", "## Open Questions", "## Architecture"):
+        assert heading in req_text, (
+            "C-404: fresh copy of requirements template must carry %s" % heading
+        )
 
 
 # --------------------------------------------------------------------------- #

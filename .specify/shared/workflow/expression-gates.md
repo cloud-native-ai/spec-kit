@@ -45,7 +45,7 @@
 | requirements | `G-req-evidence` | 证据三件套语法预检（`doc-consistency-check.py --faces evidence`） | evidence-asof | blocking |
 | clarify | `G-clarify-clarity` | `pre-analyze-check.py --stage requirements`（仅在需求变更后重跑一次） | requirements-clarity | blocking |
 | clarify | `G-clarify-reader` | 读者声明与阅读场景补齐（`doc-consistency-check.py --faces reader`） | reader-purpose | blocking |
-| plan | `G-plan-fact` | `pre-analyze-check.py --stage plan`（事实唯一性与悬空引用一次比对；运行时行类第 1、2 条在本阶段以 `plan.md` 可读面复读一次，`falsified` premise 缺 `Decision` 与继承 blocker 未处置两类**只**在本阶段判；SC→acceptance scenario 覆盖判定语义 owner：`shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance Coverage，检查名登记：`shared/declarations/facts/driver-gate-roster.yaml`） | fact-consistency | blocking |
+| plan | `G-plan-fact` | `pre-analyze-check.py --stage plan`（事实唯一性与悬空引用一次比对；运行时行类第 1、2 条在本阶段以 `plan.md` 可读面复读一次，`falsified` premise 缺 `Decision` 与继承 blocker 未处置两类**只**在本阶段判；SC→acceptance scenario 覆盖判定语义 owner：`shared/workflow/acceptance-hardening.md` 的覆盖语义章节（标题与锚由 owner 持有，不复写），检查名登记：`shared/declarations/facts/driver-gate-roster.yaml`） | fact-consistency | blocking |
 | plan | `G-plan-structure` | 结构面复核（`docs-utils.py --action validate`，判据为零新增违规） | structure-links-build | blocking |
 | tasks | `G-tasks-fact` | `pre-analyze-check.py --stage tasks`（计数判定，委派；并承载 `in-scope` 的第 ② 项义务——`tasks.md` 中**行级**引用该 FR 的必做任务行 `^- \[.\] T\d{3}.*\bFR-0NN\b`，`tasks.md` 首次成为阶段输入即在此） | fact-consistency | blocking |
 | tasks | `G-tasks-evidence` | 证据等级与 as-of 复核（`doc-consistency-check.py --faces evidence`） | evidence-asof | blocking |

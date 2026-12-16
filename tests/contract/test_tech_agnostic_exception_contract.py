@@ -237,16 +237,13 @@ def test_c204_lookup_engine_reads_declaration_line_only(tmp_path):
 
 SCOPE_WORDS = (
     "expression", "execution", "flow class", "flow_class", "class-scoped",
-    "class scoped", "class-scope", "类作用域", "按类", "owner", "requirements-guidelines.md",
-    "exception", "例外", "scope", "作用域",
+    "class scoped", "class-scope", "类作用域", "按类",
 )
 
 
 def _class_scoped(line: str) -> bool:
     lower = line.lower()
-    if any(word in lower for word in SCOPE_WORDS):
-        return True
-    return re.search(r"\bclass\b", lower) is not None
+    return any(word in lower for word in SCOPE_WORDS)
 
 
 def test_c205_consumer_surfaces_remove_unconditional_contradictions_and_point_at_owner():
