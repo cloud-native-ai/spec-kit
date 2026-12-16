@@ -1,0 +1,76 @@
+# review2 deterministic gates — 2026-12-16 — REVIEW_BASE=fe42d3166 REVIEW_HEAD=6dba1bc73
+
+## validate-requirements
+file: .specify/specs/128-requirements-sc-acceptance/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 366 lines, 32 definition rows, 3 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## validate-tasks
+PASS: .specify/specs/128-requirements-sc-acceptance/tasks.md — 0 error(s), 0 warning(s)
+exit=0
+
+## pre-analyze-check (three stages)
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 45, "clauses": 34, "files": 13}, "checked_at": "2026-12-16T11:30:18Z"}
+exit=0
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=0 waived=0
+{"stage": "plan", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 45, "clauses": 34, "files": 13}, "checked_at": "2026-12-16T11:30:18Z"}
+exit=0
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=0 waived=0
+{"stage": "tasks", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 45, "clauses": 34, "files": 13}, "checked_at": "2026-12-16T11:30:18Z"}
+exit=0
+
+## tasks row counts / Tests Mode
+task[X]=45 open_or_deferred=0
+**Tests Mode**: ON — 宪法 Principle IV「Test-First & Contract-Driven Implementation」（`.specify/constitution.md`）要求 Write or
+
+## sync-mirrors --check
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+exit=0
+
+## expression-gates source/mirror cmp
+cmp_exit=0
+
+## baseline
+d7399d052c75b5a7a1a61f629f3978eb67b166025f0898b2068690cdf10cfbfc  .specify/specs/128-requirements-sc-acceptance/baseline-failed.txt
+285
+
+## fixed-modules names diff vs baseline
+names_count=0
+comm13_count=0
+
+## targeted names diff vs baseline
+names_count=39
+comm13_count=0
+in_baseline=39
+ABSENT tests/contract/test_isomorphism_map.py::test_engine_reports_eight_stages_six_gates_and_zero_findings
+ABSENT tests/contract/test_isomorphism_map.py::test_gate_operator_column_carries_no_code_type_operator
+ABSENT tests/unit/test_pre_analyze_clause_form.py::test_deficient_contracts_each_get_one_finding_with_the_five_keys
+ABSENT tests/unit/test_pre_analyze_clause_form.py::test_missing_path_strict_escalation_is_unchanged
+ABSENT tests/unit/test_pre_analyze_clause_form.py::test_strict_keeps_the_advisory_non_blocking
+ABSENT tests/unit/test_pre_analyze_clause_form.py::test_waiver_clears_the_finding_and_counts
+
+## smoke re-run
+59 passed, 384 warnings in 7.96s
+exit_code=0
+
+## selection
+# review2 selection — targeted-set-v1 (TB-05) — 2026-12-16
+# stage_base=6dba1bc73 (REVIEW_HEAD, review-repair round-1 head; round 2 declarative advance from db1e4ecbd)
+# spec_dir=.specify/specs/128-requirements-sc-acceptance
+# inputs: changed_paths = git diff --name-only --diff-filter=ACMR 6dba1bc73..HEAD (0) UNION git status --porcelain (2) = 2 paths
+# candidates = find tests/unit tests/contract tests/integration tests/scenarios -type f -name 'test_*.py' | LC_ALL=C sort  (657 files)
+# rule: (a) per non-test-root changed path, grep -lF of the repo-relative path or its module stem; (b) feature short name 'requirements-sc-acceptance' + delivery surfaces (skills/external/sdd-loop-driver, docs/reference/skills/sdd-loop-driver.md); (c) fixture changes (none); test-root changed paths select themselves
+# selected = 53 files; LC_ALL=C sort -u; sha256=e564dfd81a24803645cec65cfd0e73197432db51c86f60bae2f02c1a60d315dc
+selected_paths_lines=53

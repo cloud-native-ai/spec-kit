@@ -4,18 +4,22 @@
 |------|-----|
 | **分支** | `128-requirements-sc-acceptance` |
 | **基准** | `fe42d3166f78b200eacf8036fc195ba8566817b8` (`fe42d3166`) |
-| **目标** | `db1e4ecbdea4caa8091ae28126308365f3f0605f` (`db1e4ecbd`) |
+| **目标** | `6dba1bc73bac982f349678cd14b484878067d320` (`6dba1bc73`) |
 | **基准来源** | `explicit` |
 | **渲染模式** | `renderer: text` |
 | **Reviewer** | `Qiming Liu (John)` |
-| **日期** | `2026-12-16T11:08:16Z` |
+| **日期** | `2026-12-16T11:29:19Z` |
 
 ## 变更概览
 
 ```
+ .../records/20261216T111028558635Z-afad5882.json   |     1 +
  .specify/features.md                               |     4 +-
  .../features/128-requirements-sc-acceptance.md     |     7 +-
+ .../feedback/20261216T111036Z-speckit-review.md    |    26 +
+ ...Z-128a-128-requirements-sc-acceptance-review.md |    32 +
  .specify/scripts/python/validate-requirements.py   |    64 +-
+ ...nation-speckit-review-r20261216t075252z-128a.md |   202 +
  .../declarations/facts/driver-gate-roster.yaml     |     1 +
  .../shared/guidelines/requirements-guidelines.md   |    53 +-
  .specify/shared/workflow/acceptance-hardening.md   |    18 +
@@ -25,24 +29,44 @@
  .../sdd-loop-driver/scripts/pre-analyze-check.py   |   133 +
  .../baseline-failed.txt                            |   285 +
  .../checklists/requirements.md                     |     7 +
+ .../checkpoints/07-implement.md                    |    49 +
+ .../128-requirements-sc-acceptance/code-review.md  |   410 +
  .../128-requirements-sc-acceptance/data-model.md   |     2 +-
- .../specs/128-requirements-sc-acceptance/plan.md   |     2 +-
- .../specs/128-requirements-sc-acceptance/tasks.md  |    92 +-
+ .../specs/128-requirements-sc-acceptance/plan.md   |    10 +-
+ .../specs/128-requirements-sc-acceptance/review.md |   403 +
+ .../specs/128-requirements-sc-acceptance/tasks.md  |    94 +-
  .../test-evidence/affected-suite-failed.names.txt  |    10 +
  .../test-evidence/affected-suite-run.txt           |   363 +
  .../test-evidence/closure-verdict.json             |    38 +
  .../test-evidence/distribution-check.txt           |    73 +
  .../test-evidence/e2-baseline-run.txt              | 11421 +++++++++++++++++++
- .../test-evidence/implement.jsonl                  |     1 +
+ .../test-evidence/implement.jsonl                  |     2 +
  .../test-evidence/mirror-parity-final.txt          |    48 +
  .../test-evidence/mirror-refresh-verify.txt        |    64 +
  .../test-evidence/pre-change-measurements.md       |   208 +
  .../test-evidence/quickstart-run.md                |   399 +
  .../test-evidence/red-first-2026-12-16.txt         |   798 ++
  .../test-evidence/red-first-evidence.md            |    15 +
+ .../test-evidence/review-arc.json                  |    38 +
+ .../test-evidence/review-arc.stdout.txt            |     6 +
+ .../test-evidence/review-code-review-steps.txt     |   301 +
+ .../test-evidence/review-new-failures.txt          |     6 +
+ .../test-evidence/review-p0-validation.txt         |    54 +
+ .../test-evidence/review-repair-gates.txt          |    85 +
+ .../test-evidence/review-repair-r1.md              |    69 +
+ .../test-evidence/review-repair-selection.txt      |   481 +
+ .../test-evidence/review-repair-targeted.names.txt |   206 +
+ .../test-evidence/review-repair-targeted.txt       |  8801 ++++++++++++++
+ .../test-evidence/review-selection.txt             |   263 +
+ .../test-evidence/review-targeted.names.txt        |   173 +
+ .../test-evidence/review-targeted.txt              |  7647 +++++++++++++
+ .../test-evidence/review.jsonl                     |     1 +
  .../test-evidence/scope-closure.txt                |   309 +
  .../test-evidence/smoke-2026-12-16.txt             |    21 +
  .../test-evidence/stage-evidence-index.md          |    45 +
+ .../test-evidence/test-budget-audit-implement.txt  |     5 +
+ .../test-evidence/u4-guard-run.txt                 |   116 +
+ .../test-evidence/u4-rerun.json                    |    38 +
  .../test-evidence/us1-guard-run.txt                |    49 +
  .../test-evidence/us2-guard-run.txt                |   112 +
  .../test-evidence/us3-guard-run.txt                |   145 +
@@ -55,8 +79,9 @@
  .../test-evidence/us6-plan-boundary.txt            |    94 +
  .../test-evidence/us6-writing-compliance.txt       |   235 +
  .../test-evidence/verbatim-check-implement.txt     |    23 +
+ .../test-evidence/workspace-implement.json         |   298 +
  .../test-evidence/zero-new-mechanism.txt           |    81 +
- .../128-requirements-sc-acceptance/verification.md |   429 +
+ .../128-requirements-sc-acceptance/verification.md |   477 +
  .specify/templates/plan-template.md                |    21 +
  .specify/templates/requirements-template.md        |    43 +-
  docs/reference/commands/requirements.md            |     6 +-
@@ -74,10 +99,10 @@
  .../test_expected_artifact_set_contract.py         |     1 +
  tests/contract/test_expression_gate_wiring.py      |     6 +-
  tests/contract/test_requirements_checker.py        |    17 +-
- .../test_requirements_sc_scope_contract.py         |   425 +
+ .../test_requirements_sc_scope_contract.py         |   443 +
  .../test_requirements_sections_contract.py         |   430 +
  tests/contract/test_sc_acceptance_gate_contract.py |   597 +
- .../test_tech_agnostic_exception_contract.py       |   334 +
+ .../test_tech_agnostic_exception_contract.py       |   331 +
  .../acceptance-hardening/inherited-clean/plan.md   |     7 +
  .../inherited-mutation/plan.md                     |     7 +
  .../fixtures/acceptance-hardening/positive/plan.md |     7 +
@@ -111,7 +136,8 @@
  .../sections/missing-assumptions.md                |    24 +
  .../sections/none-assumptions.md                   |    28 +
  .../sections/valid-declared.md                     |    28 +
- 98 files changed, 19234 insertions(+), 92 deletions(-)
+ tests/unit/test_pre_analyze_clause_form.py         |     6 +-
+ 124 files changed, 39020 insertions(+), 97 deletions(-)
 ```
 
 ---
@@ -119,292 +145,348 @@
 ## Review 意见
 
 
-### 🔴 [BLOCKING] skills/external/sdd-loop-driver/scripts/pre-analyze-check.py (Line 1571)
+### 👍 [PRAISE] tests/unit/test_pre_analyze_clause_form.py (Line 68)
 
-> The new blocking plan-stage check sc-acceptance-coverage (invoked here at if args.stage == "plan") breaks 4 existing unit tests in tests/unit/test_pre_analyze_clause_form.py: their _spec() plan fixtures define SC-001 with no acceptance-scenario link, so _run(spec, "plan") returns decision=fail errors=1 (sc-acceptance-coverage: SC-001 has no acceptance-scenario coverage link) and the four returncode == 0 assertions fail. None of the 4 failing names is in the frozen baseline baseline-failed.txt (285 names); the review targeted-set-v1 run (245 files, stage_base=db1e4ecbd) reports all 4 as NEW failures. Update the fixture helper or callers in the same trip (C-308 fixture compatibility) or narrow the check scope so existing plan-stage unit fixtures stay green; blocking.
+> Review round-1 blocking F1 closed: the _spec() plan fixture now appends a valid ## Success Criteria Acceptance Coverage row covering SC-001 (ordered Given/When/Then scenario + non-empty evidence cell, C-301 predicate satisfied). The four returncode==0 assertions are unchanged between db1e4ecbd and 6dba1bc73 (diff touches only the fixture). Independent re-runs via scripts/bash/run-tests.sh: fixed modules 40 passed (rc 0, names empty); round-2 targeted-set-v1 53-file set (stage_base=6dba1bc73) 39 failed / 748 passed, all 39 failed names in the frozen 285 baseline, comm -13 = 0, FIXED 6 / NEW 0.
 
-<sub>19:08:22</sub>
-
-
-### 🔴 [BLOCKING] shared/workflow/expression-gates.md (Line 48)
-
-> The G-plan-fact operator cell now contains the word Coverage via the pointer text "Success Criteria Acceptance Coverage". tests/contract/test_isomorphism_map.py CODE_OPERATORS includes "coverage" (line 84), so the C-11 guard test_gate_operator_column_carries_no_code_type_operator and the real-tree test_engine_reports_eight_stages_six_gates_and_zero_findings both fail with code-operator-in-expression-gates for the plan row. Neither test name is in the frozen baseline baseline-failed.txt; the review targeted-set-v1 run reports both as NEW failures. Reword the pointer so the gate-owner operator column carries no code-type operator token while still pointing at the semantics owner and roster; blocking.
-
-<sub>19:08:22</sub>
+<sub>19:29:30</sub>
 
 
-### 🟠 [IMPORTANT] .specify/specs/128-requirements-sc-acceptance/checklists/requirements.md (Line 44)
+### 👍 [PRAISE] shared/workflow/expression-gates.md (Line 48)
 
-> The T040 notes quote the fixture example id SC-999 inside the spec directory. pre-analyze-check.py dangling-id scans every markdown file under the spec dir for SC-\d{3}; on the reviewed tree --stage plan / requirements / tasks return decision=fail errors=1 (checklists/requirements.md line 44 references SC-999 which is not defined), contradicting verification.md SC-003 claim 本 spec --stage plan decision=pass. Reword the note to avoid an undefined SC-NNN literal, then re-run pre-analyze-check and refresh the SC-003 reading. important; answer: agreed (fix before seal).
+> Review round-1 blocking F2 closed: the G-plan-fact operator cell points at the coverage-semantics owner section without restating its title (shared/workflow/acceptance-hardening.md 的覆盖语义章节（标题与锚由 owner 持有，不复写）) and keeps the check-name roster pointer (shared/declarations/facts/driver-gate-roster.yaml); no code-type operator token (coverage) remains in the cell. Mirror byte-identical (cmp rc 0) and sync-mirrors.py --check rc 0; tests/contract/test_isomorphism_map.py 27 passed. C-304 assertion in test_sc_acceptance_gate_contract.py:459 tracks owner path + semantics wording, within the C-304 contract boundary (owner pointer + roster pointer, no roster copy).
 
-<sub>19:08:22</sub>
-
-
-### 🟢 [SUGGESTION] tests/contract/test_tech_agnostic_exception_contract.py (Line 245)
-
-> The per-line helper _class_scoped accepts any line containing generic words such as owner, exception, scope or requirements-guidelines.md, so an unconditional sentence that merely mentions a pointer would pass the C-205 scan. Restricting the accepted tokens to class-scoped wording (expression, execution, class-scoped, 类作用域, 按类) would make the guard test the wording rather than the presence of a pointer; non-blocking.
-
-<sub>19:08:22</sub>
+<sub>19:29:30</sub>
 
 
-### 🟢 [SUGGESTION] tests/contract/test_requirements_sc_scope_contract.py (Line 244)
+### 👍 [PRAISE] tests/contract/test_tech_agnostic_exception_contract.py (Line 238)
 
-> test_c404_fresh_init_distribution_shape_covers_both_templates only asserts that copy_local_templates mentions templates and shutil.copy2 and that source/mirror template files exist; it does not exercise a fresh init copy or assert that the new sections arrive. The actual fresh-init run lives only in test-evidence/distribution-check.txt (dated evidence). A fixture-level assertion (copy via copy_local_templates into tmp_path and assert the new headings) would make the distribution leg regression-proof; non-blocking.
+> Round-1 suggestion 1 applied: SCOPE_WORDS now carries class-scoped wording only (expression / execution / flow class / flow_class / class-scoped / class scoped / class-scope / 类作用域 / 按类); generic owner / exception / scope / requirements-guidelines.md tokens and the \bclass\b fallback were removed, so the C-205 scan tests the wording rather than mere pointer presence. Module stays green in the round-2 targeted run.
 
-<sub>19:08:22</sub>
-
-
-### 👍 [PRAISE] skills/external/sdd-loop-driver/scripts/pre-analyze-check.py (Line 1420)
-
-> valid_scenario_cell implements the C-301 decidable predicate faithfully: the US<n> 场景 <m> locator resolving every US<n> against an existing ### User Story <n> heading, else ordered whole-word Given/When/Then. check_sc_acceptance_coverage judges duplicate rows, prose-only mentions and no-SC definitions as specified, and the 9-pair fixture matrix pins each failure class with named SC ids.
-
-<sub>19:08:22</sub>
+<sub>19:29:30</sub>
 
 
-### 👍 [PRAISE] scripts/python/validate-requirements.py (Line 463)
+### 👍 [PRAISE] tests/contract/test_requirements_sc_scope_contract.py (Line 261)
 
-> check_assumptions_required reuses the declaration-only scope predicate of path-marker (undeclared legacy specs exempt) and reads fence-stripped raw lines via clause_extract for the H2/H3 Assumptions section. The seventh label is registered in LABELS, the module docstring and the REQUIREMENTS_CHECKS pin in the same trip; six fixtures cover missing, empty, explicit None, H3 and legacy.
+> Round-1 suggestion 2 applied: C-404 now calls copy_local_templates(tmp_path / 'fresh-init', 'qoder', 'sh') and asserts the fresh copies of plan-template.md (coverage heading) and requirements-template.md (three new section headings) arrive, making the distribution leg regression-proof. Module stays green in the round-2 targeted run.
 
-<sub>19:08:22</sub>
+<sub>19:29:30</sub>
 
 
-> **未提交范围（未评审）**: 7 个未提交路径未计入本次评审对象（.specify/specs/128-requirements-sc-acceptance/test-evidence/review-arc.json, .specify/specs/128-requirements-sc-acceptance/test-evidence/review-arc.stdout.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review-code-review-steps.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review-new-failures.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review-selection.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review-targeted.names.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review-targeted.txt）；本回执不对该范围给出任何结论。
+> **未提交范围（未评审）**: 9 个未提交路径未计入本次评审对象（.specify/specs/128-requirements-sc-acceptance/test-evidence/review2-arc.json, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-arc.stdout.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-code-review-steps.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-fixed-modules.names.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-fixed-modules.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-new-failures.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-selection.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-targeted.names.txt, .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-targeted.txt）；本回执不对该范围给出任何结论。
 
 <!-- coverage-receipt:begin -->
 receipt_version=1
 base=fe42d3166f78b200eacf8036fc195ba8566817b8
-head=db1e4ecbdea4caa8091ae28126308365f3f0605f
+head=6dba1bc73bac982f349678cd14b484878067d320
 base_source=explicit
 renderer=text
-changed_files=98
-judged_files=69
-skipped_files=29
+changed_files=124
+judged_files=70
+skipped_files=54
 gap_files=0
-lines_added=3777
-lines_deleted=92
-file.01.path=.specify/features.md
-file.01.verdict=reviewed
-file.02.path=.specify/features/128-requirements-sc-acceptance.md
-file.02.verdict=reviewed
-file.03.path=.specify/scripts/python/validate-requirements.py
-file.03.verdict=reviewed
-file.04.path=.specify/shared/declarations/facts/driver-gate-roster.yaml
-file.04.verdict=reviewed
-file.05.path=.specify/shared/guidelines/requirements-guidelines.md
-file.05.verdict=reviewed
-file.06.path=.specify/shared/workflow/acceptance-hardening.md
-file.06.verdict=reviewed
-file.07.path=.specify/shared/workflow/expression-gates.md
-file.07.verdict=reviewed
-file.08.path=.specify/skills/internal/create-plan/SKILL.md
-file.08.verdict=reviewed
-file.09.path=.specify/skills/internal/create-requirements/SKILL.md
-file.09.verdict=reviewed
-file.10.path=.specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py
-file.10.verdict=reviewed
-file.11.path=.specify/specs/128-requirements-sc-acceptance/baseline-failed.txt
-file.11.verdict=skipped
-file.11.reason=generated
-file.12.path=.specify/specs/128-requirements-sc-acceptance/checklists/requirements.md
-file.12.verdict=reviewed
-file.13.path=.specify/specs/128-requirements-sc-acceptance/data-model.md
-file.13.verdict=reviewed
-file.14.path=.specify/specs/128-requirements-sc-acceptance/plan.md
-file.14.verdict=reviewed
-file.15.path=.specify/specs/128-requirements-sc-acceptance/tasks.md
-file.15.verdict=reviewed
-file.16.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-failed.names.txt
-file.16.verdict=skipped
-file.16.reason=generated
-file.17.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-run.txt
-file.17.verdict=skipped
-file.17.reason=generated
-file.18.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/closure-verdict.json
-file.18.verdict=skipped
-file.18.reason=generated
-file.19.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/distribution-check.txt
-file.19.verdict=skipped
-file.19.reason=generated
-file.20.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/e2-baseline-run.txt
-file.20.verdict=skipped
-file.20.reason=generated
-file.21.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/implement.jsonl
-file.21.verdict=skipped
-file.21.reason=generated
-file.22.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/mirror-parity-final.txt
-file.22.verdict=skipped
-file.22.reason=generated
-file.23.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/mirror-refresh-verify.txt
-file.23.verdict=skipped
-file.23.reason=generated
-file.24.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/pre-change-measurements.md
-file.24.verdict=skipped
-file.24.reason=generated
-file.25.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/quickstart-run.md
-file.25.verdict=skipped
-file.25.reason=generated
-file.26.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/red-first-2026-12-16.txt
-file.26.verdict=skipped
-file.26.reason=generated
-file.27.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/red-first-evidence.md
-file.27.verdict=skipped
-file.27.reason=generated
-file.28.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/scope-closure.txt
-file.28.verdict=skipped
-file.28.reason=generated
-file.29.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/smoke-2026-12-16.txt
-file.29.verdict=skipped
-file.29.reason=generated
-file.30.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/stage-evidence-index.md
-file.30.verdict=skipped
-file.30.reason=generated
-file.31.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us1-guard-run.txt
-file.31.verdict=skipped
-file.31.reason=generated
-file.32.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us2-guard-run.txt
-file.32.verdict=skipped
-file.32.reason=generated
-file.33.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us3-guard-run.txt
-file.33.verdict=skipped
-file.33.reason=generated
-file.34.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us3-non-retroactive.txt
-file.34.verdict=skipped
-file.34.reason=generated
-file.35.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us4-osot-check.txt
-file.35.verdict=skipped
-file.35.reason=generated
-file.36.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us4-scope-readings.txt
-file.36.verdict=skipped
-file.36.reason=generated
-file.37.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us5-corpus-safety.txt
-file.37.verdict=skipped
-file.37.reason=generated
-file.38.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us5-repin-check.txt
-file.38.verdict=skipped
-file.38.reason=generated
-file.39.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-closed-set-claim.txt
-file.39.verdict=skipped
-file.39.reason=generated
-file.40.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-plan-boundary.txt
-file.40.verdict=skipped
-file.40.reason=generated
-file.41.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-writing-compliance.txt
-file.41.verdict=skipped
-file.41.reason=generated
-file.42.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/verbatim-check-implement.txt
-file.42.verdict=skipped
-file.42.reason=generated
-file.43.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/zero-new-mechanism.txt
-file.43.verdict=skipped
-file.43.reason=generated
-file.44.path=.specify/specs/128-requirements-sc-acceptance/verification.md
-file.44.verdict=reviewed
-file.45.path=.specify/templates/plan-template.md
-file.45.verdict=reviewed
-file.46.path=.specify/templates/requirements-template.md
-file.46.verdict=reviewed
-file.47.path=docs/reference/commands/requirements.md
-file.47.verdict=reviewed
-file.48.path=scripts/python/validate-requirements.py
-file.48.verdict=reviewed
-file.49.path=shared/declarations/facts/driver-gate-roster.yaml
-file.49.verdict=reviewed
-file.50.path=shared/guidelines/requirements-guidelines.md
-file.50.verdict=reviewed
-file.51.path=shared/workflow/acceptance-hardening.md
-file.51.verdict=reviewed
-file.52.path=shared/workflow/expression-gates.md
-file.52.verdict=reviewed
-file.53.path=skills/external/sdd-loop-driver/scripts/pre-analyze-check.py
-file.53.verdict=reviewed
-file.54.path=skills/internal/create-plan/SKILL.md
-file.54.verdict=reviewed
-file.55.path=skills/internal/create-requirements/SKILL.md
-file.55.verdict=reviewed
-file.56.path=templates/plan-template.md
-file.56.verdict=reviewed
-file.57.path=templates/requirements-template.md
-file.57.verdict=reviewed
-file.58.path=tests/contract/test_checker_form.py
-file.58.verdict=reviewed
-file.59.path=tests/contract/test_expected_artifact_set_contract.py
-file.59.verdict=reviewed
-file.60.path=tests/contract/test_expression_gate_wiring.py
-file.60.verdict=reviewed
-file.61.path=tests/contract/test_requirements_checker.py
-file.61.verdict=reviewed
-file.62.path=tests/contract/test_requirements_sc_scope_contract.py
-file.62.verdict=reviewed
-file.63.path=tests/contract/test_requirements_sections_contract.py
-file.63.verdict=reviewed
-file.64.path=tests/contract/test_sc_acceptance_gate_contract.py
-file.64.verdict=reviewed
-file.65.path=tests/contract/test_tech_agnostic_exception_contract.py
-file.65.verdict=reviewed
-file.66.path=tests/fixtures/acceptance-hardening/inherited-clean/plan.md
-file.66.verdict=reviewed
-file.67.path=tests/fixtures/acceptance-hardening/inherited-mutation/plan.md
-file.67.verdict=reviewed
-file.68.path=tests/fixtures/acceptance-hardening/positive/plan.md
-file.68.verdict=reviewed
-file.69.path=tests/fixtures/acceptance-hardening/premise-mutation/plan.md
-file.69.verdict=reviewed
-file.70.path=tests/fixtures/acceptance-hardening/runtime-gap-mutation/plan.md
-file.70.verdict=reviewed
-file.71.path=tests/fixtures/acceptance-hardening/runtime-zero-row/plan.md
-file.71.verdict=reviewed
-file.72.path=tests/fixtures/expression_line/requirements.md
-file.72.verdict=reviewed
-file.73.path=tests/fixtures/requirements-sc-acceptance/class/execution-sample/requirements.md
-file.73.verdict=reviewed
-file.74.path=tests/fixtures/requirements-sc-acceptance/class/expression-sample/requirements.md
-file.74.verdict=reviewed
-file.75.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-a/plan.md
-file.75.verdict=reviewed
-file.76.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-a/requirements.md
-file.76.verdict=reviewed
-file.77.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-b/plan.md
-file.77.verdict=reviewed
-file.78.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-b/requirements.md
-file.78.verdict=reviewed
-file.79.path=tests/fixtures/requirements-sc-acceptance/gate/duplicate-invalid/plan.md
-file.79.verdict=reviewed
-file.80.path=tests/fixtures/requirements-sc-acceptance/gate/duplicate-invalid/requirements.md
-file.80.verdict=reviewed
-file.81.path=tests/fixtures/requirements-sc-acceptance/gate/empty-evidence/plan.md
-file.81.verdict=reviewed
-file.82.path=tests/fixtures/requirements-sc-acceptance/gate/empty-evidence/requirements.md
-file.82.verdict=reviewed
-file.83.path=tests/fixtures/requirements-sc-acceptance/gate/empty-scenario/plan.md
-file.83.verdict=reviewed
-file.84.path=tests/fixtures/requirements-sc-acceptance/gate/empty-scenario/requirements.md
-file.84.verdict=reviewed
-file.85.path=tests/fixtures/requirements-sc-acceptance/gate/missing-sc/plan.md
-file.85.verdict=reviewed
-file.86.path=tests/fixtures/requirements-sc-acceptance/gate/missing-sc/requirements.md
-file.86.verdict=reviewed
-file.87.path=tests/fixtures/requirements-sc-acceptance/gate/no-sc/plan.md
-file.87.verdict=reviewed
-file.88.path=tests/fixtures/requirements-sc-acceptance/gate/no-sc/requirements.md
-file.88.verdict=reviewed
-file.89.path=tests/fixtures/requirements-sc-acceptance/gate/prose-only/plan.md
-file.89.verdict=reviewed
-file.90.path=tests/fixtures/requirements-sc-acceptance/gate/prose-only/requirements.md
-file.90.verdict=reviewed
-file.91.path=tests/fixtures/requirements-sc-acceptance/gate/unknown-sc/plan.md
-file.91.verdict=reviewed
-file.92.path=tests/fixtures/requirements-sc-acceptance/gate/unknown-sc/requirements.md
-file.92.verdict=reviewed
-file.93.path=tests/fixtures/requirements-sc-acceptance/sections/empty-assumptions.md
-file.93.verdict=reviewed
-file.94.path=tests/fixtures/requirements-sc-acceptance/sections/h3-assumptions.md
-file.94.verdict=reviewed
-file.95.path=tests/fixtures/requirements-sc-acceptance/sections/legacy-undeclared.md
-file.95.verdict=reviewed
-file.96.path=tests/fixtures/requirements-sc-acceptance/sections/missing-assumptions.md
-file.96.verdict=reviewed
-file.97.path=tests/fixtures/requirements-sc-acceptance/sections/none-assumptions.md
-file.97.verdict=reviewed
-file.98.path=tests/fixtures/requirements-sc-acceptance/sections/valid-declared.md
-file.98.verdict=reviewed
+lines_added=3851
+lines_deleted=97
+file.001.path=.specify/exec-quant/records/20261216T111028558635Z-afad5882.json
+file.001.verdict=skipped
+file.001.reason=generated
+file.002.path=.specify/features.md
+file.002.verdict=reviewed
+file.003.path=.specify/features/128-requirements-sc-acceptance.md
+file.003.verdict=reviewed
+file.004.path=.specify/feedback/20261216T111036Z-speckit-review.md
+file.004.verdict=skipped
+file.004.reason=generated
+file.005.path=.specify/retention/closeout/20261216T111049Z-r20261216T075252Z-128a-128-requirements-sc-acceptance-review.md
+file.005.verdict=skipped
+file.005.reason=generated
+file.006.path=.specify/scripts/python/validate-requirements.py
+file.006.verdict=reviewed
+file.007.path=.specify/session/20261216T111028Z-run-determination-speckit-review-r20261216t075252z-128a.md
+file.007.verdict=skipped
+file.007.reason=generated
+file.008.path=.specify/shared/declarations/facts/driver-gate-roster.yaml
+file.008.verdict=reviewed
+file.009.path=.specify/shared/guidelines/requirements-guidelines.md
+file.009.verdict=reviewed
+file.010.path=.specify/shared/workflow/acceptance-hardening.md
+file.010.verdict=reviewed
+file.011.path=.specify/shared/workflow/expression-gates.md
+file.011.verdict=reviewed
+file.012.path=.specify/skills/internal/create-plan/SKILL.md
+file.012.verdict=reviewed
+file.013.path=.specify/skills/internal/create-requirements/SKILL.md
+file.013.verdict=reviewed
+file.014.path=.specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py
+file.014.verdict=reviewed
+file.015.path=.specify/specs/128-requirements-sc-acceptance/baseline-failed.txt
+file.015.verdict=skipped
+file.015.reason=generated
+file.016.path=.specify/specs/128-requirements-sc-acceptance/checklists/requirements.md
+file.016.verdict=reviewed
+file.017.path=.specify/specs/128-requirements-sc-acceptance/checkpoints/07-implement.md
+file.017.verdict=skipped
+file.017.reason=non-code-file
+file.018.path=.specify/specs/128-requirements-sc-acceptance/code-review.md
+file.018.verdict=skipped
+file.018.reason=non-code-file
+file.019.path=.specify/specs/128-requirements-sc-acceptance/data-model.md
+file.019.verdict=reviewed
+file.020.path=.specify/specs/128-requirements-sc-acceptance/plan.md
+file.020.verdict=reviewed
+file.021.path=.specify/specs/128-requirements-sc-acceptance/review.md
+file.021.verdict=skipped
+file.021.reason=non-code-file
+file.022.path=.specify/specs/128-requirements-sc-acceptance/tasks.md
+file.022.verdict=reviewed
+file.023.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-failed.names.txt
+file.023.verdict=skipped
+file.023.reason=generated
+file.024.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-run.txt
+file.024.verdict=skipped
+file.024.reason=generated
+file.025.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/closure-verdict.json
+file.025.verdict=skipped
+file.025.reason=generated
+file.026.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/distribution-check.txt
+file.026.verdict=skipped
+file.026.reason=generated
+file.027.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/e2-baseline-run.txt
+file.027.verdict=skipped
+file.027.reason=generated
+file.028.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/implement.jsonl
+file.028.verdict=skipped
+file.028.reason=generated
+file.029.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/mirror-parity-final.txt
+file.029.verdict=skipped
+file.029.reason=generated
+file.030.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/mirror-refresh-verify.txt
+file.030.verdict=skipped
+file.030.reason=generated
+file.031.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/pre-change-measurements.md
+file.031.verdict=skipped
+file.031.reason=generated
+file.032.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/quickstart-run.md
+file.032.verdict=skipped
+file.032.reason=generated
+file.033.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/red-first-2026-12-16.txt
+file.033.verdict=skipped
+file.033.reason=generated
+file.034.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/red-first-evidence.md
+file.034.verdict=skipped
+file.034.reason=generated
+file.035.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-arc.json
+file.035.verdict=skipped
+file.035.reason=generated
+file.036.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-arc.stdout.txt
+file.036.verdict=skipped
+file.036.reason=generated
+file.037.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-code-review-steps.txt
+file.037.verdict=skipped
+file.037.reason=generated
+file.038.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-new-failures.txt
+file.038.verdict=skipped
+file.038.reason=generated
+file.039.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-p0-validation.txt
+file.039.verdict=skipped
+file.039.reason=generated
+file.040.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-gates.txt
+file.040.verdict=skipped
+file.040.reason=generated
+file.041.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-r1.md
+file.041.verdict=skipped
+file.041.reason=generated
+file.042.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-selection.txt
+file.042.verdict=skipped
+file.042.reason=generated
+file.043.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-targeted.names.txt
+file.043.verdict=skipped
+file.043.reason=generated
+file.044.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-repair-targeted.txt
+file.044.verdict=skipped
+file.044.reason=generated
+file.045.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-selection.txt
+file.045.verdict=skipped
+file.045.reason=generated
+file.046.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-targeted.names.txt
+file.046.verdict=skipped
+file.046.reason=generated
+file.047.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review-targeted.txt
+file.047.verdict=skipped
+file.047.reason=generated
+file.048.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/review.jsonl
+file.048.verdict=skipped
+file.048.reason=generated
+file.049.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/scope-closure.txt
+file.049.verdict=skipped
+file.049.reason=generated
+file.050.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/smoke-2026-12-16.txt
+file.050.verdict=skipped
+file.050.reason=generated
+file.051.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/stage-evidence-index.md
+file.051.verdict=skipped
+file.051.reason=generated
+file.052.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/test-budget-audit-implement.txt
+file.052.verdict=skipped
+file.052.reason=generated
+file.053.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/u4-guard-run.txt
+file.053.verdict=skipped
+file.053.reason=generated
+file.054.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/u4-rerun.json
+file.054.verdict=skipped
+file.054.reason=generated
+file.055.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us1-guard-run.txt
+file.055.verdict=skipped
+file.055.reason=generated
+file.056.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us2-guard-run.txt
+file.056.verdict=skipped
+file.056.reason=generated
+file.057.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us3-guard-run.txt
+file.057.verdict=skipped
+file.057.reason=generated
+file.058.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us3-non-retroactive.txt
+file.058.verdict=skipped
+file.058.reason=generated
+file.059.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us4-osot-check.txt
+file.059.verdict=skipped
+file.059.reason=generated
+file.060.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us4-scope-readings.txt
+file.060.verdict=skipped
+file.060.reason=generated
+file.061.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us5-corpus-safety.txt
+file.061.verdict=skipped
+file.061.reason=generated
+file.062.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us5-repin-check.txt
+file.062.verdict=skipped
+file.062.reason=generated
+file.063.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-closed-set-claim.txt
+file.063.verdict=skipped
+file.063.reason=generated
+file.064.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-plan-boundary.txt
+file.064.verdict=skipped
+file.064.reason=generated
+file.065.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/us6-writing-compliance.txt
+file.065.verdict=skipped
+file.065.reason=generated
+file.066.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/verbatim-check-implement.txt
+file.066.verdict=skipped
+file.066.reason=generated
+file.067.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/workspace-implement.json
+file.067.verdict=skipped
+file.067.reason=generated
+file.068.path=.specify/specs/128-requirements-sc-acceptance/test-evidence/zero-new-mechanism.txt
+file.068.verdict=skipped
+file.068.reason=generated
+file.069.path=.specify/specs/128-requirements-sc-acceptance/verification.md
+file.069.verdict=reviewed
+file.070.path=.specify/templates/plan-template.md
+file.070.verdict=reviewed
+file.071.path=.specify/templates/requirements-template.md
+file.071.verdict=reviewed
+file.072.path=docs/reference/commands/requirements.md
+file.072.verdict=reviewed
+file.073.path=scripts/python/validate-requirements.py
+file.073.verdict=reviewed
+file.074.path=shared/declarations/facts/driver-gate-roster.yaml
+file.074.verdict=reviewed
+file.075.path=shared/guidelines/requirements-guidelines.md
+file.075.verdict=reviewed
+file.076.path=shared/workflow/acceptance-hardening.md
+file.076.verdict=reviewed
+file.077.path=shared/workflow/expression-gates.md
+file.077.verdict=reviewed
+file.078.path=skills/external/sdd-loop-driver/scripts/pre-analyze-check.py
+file.078.verdict=reviewed
+file.079.path=skills/internal/create-plan/SKILL.md
+file.079.verdict=reviewed
+file.080.path=skills/internal/create-requirements/SKILL.md
+file.080.verdict=reviewed
+file.081.path=templates/plan-template.md
+file.081.verdict=reviewed
+file.082.path=templates/requirements-template.md
+file.082.verdict=reviewed
+file.083.path=tests/contract/test_checker_form.py
+file.083.verdict=reviewed
+file.084.path=tests/contract/test_expected_artifact_set_contract.py
+file.084.verdict=reviewed
+file.085.path=tests/contract/test_expression_gate_wiring.py
+file.085.verdict=reviewed
+file.086.path=tests/contract/test_requirements_checker.py
+file.086.verdict=reviewed
+file.087.path=tests/contract/test_requirements_sc_scope_contract.py
+file.087.verdict=reviewed
+file.088.path=tests/contract/test_requirements_sections_contract.py
+file.088.verdict=reviewed
+file.089.path=tests/contract/test_sc_acceptance_gate_contract.py
+file.089.verdict=reviewed
+file.090.path=tests/contract/test_tech_agnostic_exception_contract.py
+file.090.verdict=reviewed
+file.091.path=tests/fixtures/acceptance-hardening/inherited-clean/plan.md
+file.091.verdict=reviewed
+file.092.path=tests/fixtures/acceptance-hardening/inherited-mutation/plan.md
+file.092.verdict=reviewed
+file.093.path=tests/fixtures/acceptance-hardening/positive/plan.md
+file.093.verdict=reviewed
+file.094.path=tests/fixtures/acceptance-hardening/premise-mutation/plan.md
+file.094.verdict=reviewed
+file.095.path=tests/fixtures/acceptance-hardening/runtime-gap-mutation/plan.md
+file.095.verdict=reviewed
+file.096.path=tests/fixtures/acceptance-hardening/runtime-zero-row/plan.md
+file.096.verdict=reviewed
+file.097.path=tests/fixtures/expression_line/requirements.md
+file.097.verdict=reviewed
+file.098.path=tests/fixtures/requirements-sc-acceptance/class/execution-sample/requirements.md
+file.098.verdict=reviewed
+file.099.path=tests/fixtures/requirements-sc-acceptance/class/expression-sample/requirements.md
+file.099.verdict=reviewed
+file.100.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-a/plan.md
+file.100.verdict=reviewed
+file.101.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-a/requirements.md
+file.101.verdict=reviewed
+file.102.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-b/plan.md
+file.102.verdict=reviewed
+file.103.path=tests/fixtures/requirements-sc-acceptance/gate/covered-source-b/requirements.md
+file.103.verdict=reviewed
+file.104.path=tests/fixtures/requirements-sc-acceptance/gate/duplicate-invalid/plan.md
+file.104.verdict=reviewed
+file.105.path=tests/fixtures/requirements-sc-acceptance/gate/duplicate-invalid/requirements.md
+file.105.verdict=reviewed
+file.106.path=tests/fixtures/requirements-sc-acceptance/gate/empty-evidence/plan.md
+file.106.verdict=reviewed
+file.107.path=tests/fixtures/requirements-sc-acceptance/gate/empty-evidence/requirements.md
+file.107.verdict=reviewed
+file.108.path=tests/fixtures/requirements-sc-acceptance/gate/empty-scenario/plan.md
+file.108.verdict=reviewed
+file.109.path=tests/fixtures/requirements-sc-acceptance/gate/empty-scenario/requirements.md
+file.109.verdict=reviewed
+file.110.path=tests/fixtures/requirements-sc-acceptance/gate/missing-sc/plan.md
+file.110.verdict=reviewed
+file.111.path=tests/fixtures/requirements-sc-acceptance/gate/missing-sc/requirements.md
+file.111.verdict=reviewed
+file.112.path=tests/fixtures/requirements-sc-acceptance/gate/no-sc/plan.md
+file.112.verdict=reviewed
+file.113.path=tests/fixtures/requirements-sc-acceptance/gate/no-sc/requirements.md
+file.113.verdict=reviewed
+file.114.path=tests/fixtures/requirements-sc-acceptance/gate/prose-only/plan.md
+file.114.verdict=reviewed
+file.115.path=tests/fixtures/requirements-sc-acceptance/gate/prose-only/requirements.md
+file.115.verdict=reviewed
+file.116.path=tests/fixtures/requirements-sc-acceptance/gate/unknown-sc/plan.md
+file.116.verdict=reviewed
+file.117.path=tests/fixtures/requirements-sc-acceptance/gate/unknown-sc/requirements.md
+file.117.verdict=reviewed
+file.118.path=tests/fixtures/requirements-sc-acceptance/sections/empty-assumptions.md
+file.118.verdict=reviewed
+file.119.path=tests/fixtures/requirements-sc-acceptance/sections/h3-assumptions.md
+file.119.verdict=reviewed
+file.120.path=tests/fixtures/requirements-sc-acceptance/sections/legacy-undeclared.md
+file.120.verdict=reviewed
+file.121.path=tests/fixtures/requirements-sc-acceptance/sections/missing-assumptions.md
+file.121.verdict=reviewed
+file.122.path=tests/fixtures/requirements-sc-acceptance/sections/none-assumptions.md
+file.122.verdict=reviewed
+file.123.path=tests/fixtures/requirements-sc-acceptance/sections/valid-declared.md
+file.123.verdict=reviewed
+file.124.path=tests/unit/test_pre_analyze_clause_form.py
+file.124.verdict=reviewed
 <!-- coverage-receipt:end -->
