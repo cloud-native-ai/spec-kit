@@ -1,0 +1,67 @@
+# Feature Detail: Requirements SC Acceptance (需求模板与 SC 验收门)
+
+**Feature ID**: 128
+**Name**: Requirements SC Acceptance (需求模板与 SC 验收门)
+**Description**: requirements 模板补齐 Assumptions / Open Questions / Architecture 三节并在 requirements 工作流与确定性校验中给出明确地位（必填/可选、校验规则、与既有章节的关系）；声明 technology-agnostic 指南与 execution-class 契约规范冲突的类作用域例外（expression 保持严格、execution 允许可判定验收面所需技术载体、边界三条件、单一 owner）；在 plan 阶段新增 SC→acceptance scenario 覆盖的确定性门禁（每条 SC 至少一条有效场景链接，缺失/悬空/空场景 blocking 点名，接入既有 plan 门禁入口）；四条相邻点（expression-class Phase-1 artifacts 无条件、post-remediation restatement sweep 仅一跳、derived-count revisit、constitution sync propagation 固定模板）明确划界不纳入；不新增机制、不重写既有 spec，框架源经既有镜像与分发到达下游。
+**Status**: Draft
+**Created**: 2026-12-16
+**Last Updated**: 2026-12-16（requirements 阶段落盘：requirements.md 22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；checklists/requirements.md；test-evidence 六件；Feature 128 行与详情登记 Draft；validator status ok（356 行 / 32 definition rows / 3 shared strings，0 error / 0 warning）；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements pass（0 error）；E3 not-run-docs-only stage_base=801a4837b）
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 128（Requirements SC Acceptance (需求模板与 SC 验收门)）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 128 的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `128-requirements-sc-acceptance` (2026-12-16, per the dispatch brief's fixed identity). Motivation: three feedback-backlog gaps converge on requirements/plan artifacts — the requirements template lacks Assumptions / Open Questions / Architecture sections with explicit workflow and validation status; the technology-agnostic guideline conflicts with execution-class contract requirements; and plan lacks a gate verifying every Success Criterion has acceptance scenario coverage. Four adjacent backlog points are explicitly bounded out of this feature: expression-class Phase-1 artifacts still unconditional, post-remediation restatement sweep only one hop, derived-count revisit, and the constitution sync propagation fixed template.
+
+The feature lands in framework sources (templates, rules owner pages, skills, deterministic checkers and contract tests), projects through existing mirrors and distribution, adds no new service/command/classification data/registry, and does not rewrite existing spec directories.
+
+## Latest Review
+
+Requirements 阶段（2026-12-16，无人值守自裁决）：
+
+- **委托原文逐字承载**：`**Input**` 逐字保留用户授权原文与 backlog 行 390 / 385 原文（含反引号、分号、路径与箭头），证据见 `test-evidence/verbatim-check.txt`（FR-001、SC-006）。
+- **模板三节**：Assumptions 必填（声明 Flow Class 的 spec 由确定性校验器检查存在与非空/显式 `None`，与 `path-marker` 同口径，legacy 未声明豁免）；Open Questions 可选且仅非阻塞（阻塞歧义仍走 `[NEEDS CLARIFICATION:` 标记，回答进 Clarifications）；Architecture 可选且承载需求级系统语境、详细设计归 plan（FR-002…FR-005 具体为 FR-002、FR-003、FR-004、FR-005、FR-006、FR-007）。
+- **technology-agnostic 例外**：单一 owner `shared/guidelines/requirements-guidelines.md` 声明类作用域例外与三边界条件；expression 保持严格，execution 允许可判定验收面所需技术载体；消费面消除绝对矛盾（FR-008、FR-009、FR-010）。
+- **SC→acceptance scenario 计划门**：plan 模板必填覆盖映射节（默认 `## Success Criteria Acceptance Coverage`）+ 既有 plan 门禁入口（`pre-analyze-check.py --stage plan` / `driver-gate-roster` 声明式扩展）确定性检查；每条 SC 至少一条有效 acceptance scenario 链接，缺失/悬空/空场景 blocking 点名，同输入同判决，类中立（FR-011、FR-012、FR-013、FR-014、FR-015）。
+- **相邻四点划界**：全部不纳入，仅记录现状/owner/理由，不改其规则段落（FR-016）。
+- **存量安全与零新机制**：48/48 声明类既有 spec 已含非空 Assumptions（实测），新规则不造成存量回退；不新增服务/命令/分类数据/登记系统（FR-020、FR-022）。
+
+门读数：`validate-requirements` status ok（0 error / 0 warning；356 行 / 32 definition rows / 3 shared strings，doc-order pass）；`flow-class-check --action lookup` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error）。
+
+## Key Changes
+
+1. `templates/requirements-template.md`（+ 镜像）：新增 `## Assumptions`、`## Open Questions`、`## Architecture` 三节骨架与作者指引；校验地位写入规则 owner 与清单。
+2. `shared/guidelines/requirements-guidelines.md`：声明三节契约与 technology-agnostic 类作用域例外（expression 严格 / execution 允许验收面技术载体 + 三边界条件）；同步 checklist 与 Quick Rules。
+3. `scripts/python/validate-requirements.py`：新增确定性 Assumptions 必填检查（声明类 spec 作用域）并同趟更新标签集 pin。
+4. `templates/plan-template.md`：新增 SC→acceptance scenario 覆盖映射必填节；`pre-analyze-check.py --stage plan` 与 `shared/declarations/facts/driver-gate-roster.yaml` 声明式扩展确定性覆盖门禁。
+5. 消费面与守卫：`skills/internal/create-requirements/SKILL.md`、`skills/internal/create-plan/SKILL.md`、`docs/reference/commands/requirements.md` 对齐；新增/更新契约测试与 pin 同趟维护。
+
+## Planned Delivery
+
+Pending — plan 阶段尚未运行；本阶段仅登记 requirements 制品与证据。
+
+## Implementation Notes
+
+- 本阶段（requirements）为文档型阶段：不运行测试；E3 stage-status 行记 `status=not-run-docs-only`（`test-evidence/requirements.jsonl`）。
+- 已知摩擦：派发简报要求固定身份 128、不得运行 `create-new-requirements.sh` 另推编号，spec 目录按固定身份手工 scaffold；记入 `test-evidence/` 与回传。
+- 相邻四点保持开放 backlog：expression-class Phase-1 artifacts 无条件、post-remediation restatement sweep 仅一跳、derived-count revisit、constitution sync propagation 固定模板。
+
+## Future Evolution Suggestions
+
+- 若后续 backlog 决定纳入四条相邻点，宜按各自阶段 owner 独立成线（plan 产物形状 / analyze 复检 / clarify 计数重访 / constitution 传播 checklist）。
+- 若 execution 类技术载体判定在实践中出现边界争议，可在 `shared/guidelines/requirements-guidelines.md` 补充示例，而不引入新机制。
+
+## Related Files
+
+- Feature Index: `.specify/features.md`
+- Feature Detail: `.specify/features/128-requirements-sc-acceptance.md`
+- Requirements: `.specify/specs/128-requirements-sc-acceptance/requirements.md`
+- Quality Checklist: `.specify/specs/128-requirements-sc-acceptance/checklists/requirements.md`
+- Evidence: `.specify/specs/128-requirements-sc-acceptance/test-evidence/`（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / measurements-2026-12-16.txt / verbatim-check.txt / requirements.jsonl）
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-16 | requirements | Draft | 22 FR / 10 SC / 3 STR / 14 Assumptions / 8 RS / 8 EP；validator `status ok` 0 error / 0 warning（356 行 / 32 definition rows / 3 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；pre-analyze `--stage requirements` pass（0 error）；E3 `not-run-docs-only`（stage_base=801a4837b）；Feature 128 行 + 本详情文件登记 Draft；绑定待 clarify 复扫 |

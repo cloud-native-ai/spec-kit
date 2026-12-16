@@ -1,0 +1,11 @@
+# Verbatim check — 2026-12-16 (requirements stage, line 128-requirements-sc-acceptance)
+# Method: python3 character-by-character comparison of brief §1 commission text vs requirements.md
+USER_AUTH present in **Input** line: PASS (60 chars)
+BACKLOG_390 verbatim: PASS (211 chars)
+BACKLOG_385 verbatim: PASS (306 chars)
+assert all present: True
+
+# Reproducible inputs:
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/128-requirements-sc-acceptance/brief-requirements.md
+requirements_path: .specify/specs/128-requirements-sc-acceptance/requirements.md
+auth_len: 60 | backlog_390_len: 211 | backlog_385_len: 306
