@@ -1,0 +1,56 @@
+# Checklist-stage gate readings — 127-deterministic-checklist-gate — 2026-12-16
+# Captured at: 2026-12-16T08:52:51Z (UTC); all commands run from the worktree root with python3
+
+## 1. validate-requirements (read-only deterministic checker; requirements.md unchanged)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/127-deterministic-checklist-gate/requirements.md
+file: .specify/specs/127-deterministic-checklist-gate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 402 lines, 37 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## 2. pre-analyze-check stage domain (tool-coverage reading; not an artifact failure)
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/127-deterministic-checklist-gate --stage checklist --repo .
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+exit=2 — the stage domain is {requirements,plan,tasks}; no checklist operator exists (same reading as the 124 / 125 precedent). Recorded as tool coverage, not a gate failure.
+
+## 3. flow-class lookup (once per stage; execution class → gate set unchanged)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:127-deterministic-checklist-gate"
+unit_id: spec:127-deterministic-checklist-gate
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+## 4. G-checklist-reader first-run (doc-consistency-check reader face on the NEW dated checklist)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/127-deterministic-checklist-gate/checklists/requirements-quality-2026-12-16.md
+doc-consistency-check: verify
+checked_at: 2026-12-16T08:52:51Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+exit=0
+# The new checklist carries non-empty **Readers**: (non-empty line 7) and **Reading scenario**: (non-empty line 8) within
+# the first 40 non-empty lines, using the existing READER_MARKERS syntax. The template gap itself is fixed in implement.
+
+## 5. G-checklist-reader + G-checklist-duplicate companion reading (expression-gates checklist rows)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader,duplicate --path .specify/specs/127-deterministic-checklist-gate/checklists/requirements-quality-2026-12-16.md
+doc-consistency-check: verify
+checked_at: 2026-12-16T08:52:51Z
+faces: reader=pass duplicate=pass
+files_scanned: 1
+findings: 0
+exit=0
