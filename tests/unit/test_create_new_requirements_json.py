@@ -9,9 +9,9 @@ Ported fix family (upstream github/spec-kit):
 The key names and their order (BRANCH_NAME, SPEC_FILE, FEATURE_NUM) are this fork's
 contract with its consumers and are deliberately unchanged; only value encoding moved.
 
-No escaper was reusable from here: common.sh publishes none, and common-todo.sh keeps
-json_escape_string inside its own main(), which sourcing does not publish. The escaper
-therefore lives in this script, following the upstream implementation.
+The escaper lives in this script so it works even when common.sh is absent;
+common-todo.sh keeps json_escape_string inside its own main(), which sourcing does
+not publish. The implementation follows the upstream one.
 """
 from __future__ import annotations
 

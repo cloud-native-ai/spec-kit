@@ -39,16 +39,6 @@ SHELL_MATRIX = [
     pytest.param(("C", True), id="c-locale-compat32"),
 ]
 
-#: common.sh publishes its helpers only after the host shell library loads; without
-#: it the library-link captures nothing at all (git_repo_root included), so these
-#: cases cannot measure anything. The reason is stated, never silently skipped.
-HOST_LIB = os.environ.get("CWS_LIB_BASH_HOME", "")
-needs_host_lib = pytest.mark.skipif(
-    not HOST_LIB or not (Path(HOST_LIB) / "bin" / "cws_bash_env").is_file(),
-    reason="CWS_LIB_BASH_HOME host shell library absent: common.sh publishes no helpers",
-)
-
-
 @pytest.fixture(params=SHELL_MATRIX)
 def shell(request, tmp_path):
     """The (locale, compat32) reading under test, as a runnable env overlay."""
@@ -106,7 +96,7 @@ def child_env(proj: Path, overlay: dict | None = None, **extra: str) -> dict:
     Keeping the inherited environment out is the point: a stray SPECIFY_FEATURE or
     LC_ALL in the parent would otherwise decide what the child resolves.
     """
-    keep = ("PATH", "HOME", "CWS_LIB_BASH_HOME")
+    keep = ("PATH", "HOME")
     env = {k: os.environ[k] for k in keep if k in os.environ}
     env["GIT_CONFIG_GLOBAL"] = os.devnull
     env["GIT_CONFIG_SYSTEM"] = os.devnull

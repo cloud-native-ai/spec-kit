@@ -10,9 +10,9 @@ Ported fix family (upstream github/spec-kit):
   * 6757c90db — a failed branch checkout names the real remedy (existing branch vs git
     misconfiguration) instead of leaving a bare git error.
 
-Adaptation note: this fork's common.sh publishes the host library's git-first
-``git_repo_root`` (cws-lib-bash), a different contract owned elsewhere. The resolution
-is therefore local to create-new-requirements.sh and that helper is left untouched.
+Adaptation note: this fork's common.sh publishes a git-first ``git_repo_root``, a
+different contract. The resolution is therefore local to create-new-requirements.sh
+and that helper is left untouched.
 """
 from __future__ import annotations
 

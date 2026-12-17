@@ -7,34 +7,21 @@
 # script in this directory obtains these helpers, so a sourcing that ran the body would be the
 # wrong act twice over — it would also end the caller, because the dependency check below exits.
 #
-# The guard sits ahead of the host-library load and of that dependency check, or `--help` would
-# be answered by a non-zero exit instead of by the usage and its labels.
+# The guard sits ahead of that dependency check, or `--help` would be answered by a
+# non-zero exit instead of by the usage and its labels.
 #
-# That this file HAS an entry point is measured, not assumed: run without a flag, it loads the
-# host shell library, checks the dependency and returns 0 — the same work it does for every
-# caller, in a subshell, so that a missing dependency is reported without ending the caller.
+# That this file HAS an entry point is measured, not assumed: run without a flag, it checks
+# the dependency and returns 0 — the same work it does for every caller, in a subshell, so
+# that a missing dependency is reported without ending the caller.
 #
 # Authority: shared/definitions/script-interface-definitions.md sections 3 and 4.
 # ---------------------------------------------------------------------------------------
 
 # The executable half: what this file does when it is run.
 _script_interface_library_body() {
-  # Source shared environment configurations
-  [ -f "${CWS_LIB_BASH_HOME}/bin/cws_bash_env" ] && source "${CWS_LIB_BASH_HOME}/bin/cws_bash_env"
-
   check_dependency() {
     if ! command -v git &> /dev/null; then
       echo "Error: git is not installed." >&2
-      return 1
-    fi
-
-    if [ -z "${CWS_LIB_BASH_HOME}" ]; then
-      echo "Error: CWS_LIB_BASH_HOME environment variable is not set." >&2
-      return 1
-    fi
-
-    if [ ! -f "${CWS_LIB_BASH_HOME}/bin/cws_bash_env" ]; then
-      echo "Error: cws-lib-bash is not correctly installed. File not found: ${CWS_LIB_BASH_HOME}/bin/cws_bash_env" >&2
       return 1
     fi
 
@@ -65,13 +52,125 @@ if [ -f "$SCRIPT_INTERFACE_LIB" ]; then
         script_interface_guard define name="$0" \
             usage="(no options; sourceable helper library)" \
             effects="defines helper functions only; sourcing it writes nothing" \
-            codes="0 the library was sourced; 1 a host dependency is missing; 2 an unrecognized option" \
+            codes="0 the library was sourced; 1 a required dependency (git) is missing; 2 an unrecognized option" \
             writes=--help \
             --
         script_interface_guard guard "$@"
     fi
 fi
 
+# --- Repository helpers ---
+# Owned by this file: no external shell library is required to source common.sh.
+
+git_repo_root() {
+  if git rev-parse --show-toplevel >/dev/null 2>&1; then
+    git rev-parse --show-toplevel
+  else
+    # Fall back to script location for non-git repos
+    # (.specify/scripts/bash -> project root).
+    local script_dir="$(CDPATH="" cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    (cd "$script_dir/../../.." && pwd)
+  fi
+}
+
+git_current_branch() {
+  # First check if SPECIFY_FEATURE environment variable is set
+  if [[ -n "${SPECIFY_FEATURE:-}" ]]; then
+    echo "$SPECIFY_FEATURE"
+    return
+  fi
+
+  # Then check git if available
+  if git rev-parse --abbrev-ref HEAD >/dev/null 2>&1; then
+    git rev-parse --abbrev-ref HEAD
+    return
+  fi
+
+  # For non-git repos, try to find the latest feature directory
+  local repo_root=$(git_repo_root)
+  local specs_dir="$repo_root/.specify/specs"
+
+  if [[ -d "$specs_dir" ]]; then
+    local latest_feature=""
+    local highest=0
+
+    for dir in "$specs_dir"/*; do
+      if [[ -d "$dir" ]]; then
+        local dirname=$(basename "$dir")
+        if [[ "$dirname" =~ ^([0-9]+)- ]]; then
+          local number=${BASH_REMATCH[1]}
+          number=$((10#$number))
+          if [[ "$number" -gt "$highest" ]]; then
+            highest=$number
+            latest_feature=$dirname
+          fi
+        fi
+      fi
+    done
+
+    if [[ -n "$latest_feature" ]]; then
+      echo "$latest_feature"
+      return
+    fi
+  fi
+
+  echo "main" # Final fallback
+}
+
+is_git_repo() {
+  git rev-parse --show-toplevel >/dev/null 2>&1
+}
+
+gitignore_has_pattern() {
+  local pattern="$1"
+  local gitignore_file="$2"
+
+  if [ -z "$pattern" ] || [ -z "$gitignore_file" ]; then
+    return 1
+  fi
+
+  if [ ! -f "$gitignore_file" ]; then
+    return 1
+  fi
+
+  grep -Fxq "$pattern" "$gitignore_file"
+}
+
+gitignore_ensure_exists() {
+  local gitignore_file="$1"
+
+  if [ -z "$gitignore_file" ]; then
+    return 1
+  fi
+
+  if [ ! -f "$gitignore_file" ]; then
+    mkdir -p "$(dirname "$gitignore_file")"
+    touch "$gitignore_file"
+  fi
+}
+
+gitignore_add_pattern() {
+  local pattern="$1"
+  local gitignore_file="${2:-$(git_repo_root)/.gitignore}"
+
+  if [ -z "$pattern" ]; then
+    return 1
+  fi
+
+  gitignore_ensure_exists "$gitignore_file"
+
+  if ! gitignore_has_pattern "$pattern" "$gitignore_file"; then
+    # Ensure a blank line before appending when file is not empty and doesn't end with newline
+    if [ -s "$gitignore_file" ] && [ -n "$(tail -c 1 "$gitignore_file")" ]; then
+      printf '\n' >>"$gitignore_file"
+    fi
+    printf '%s\n' "$pattern" >>"$gitignore_file"
+  fi
+}
+
+escape_sed() {
+  printf '%s\n' "$1" | sed 's/[\/&]/\\&/g'
+}
 
 check_feature_branch() {
   local branch="$1"
@@ -213,27 +312,38 @@ get_feature_paths() {
   printf 'CONTRACTS_DIR=%q\n' "$feature_dir/contracts"
 }
 
-# JSON string escaping — owner pointer, NOT a second implementation.
+# JSON string escaping (RFC 8259): backslash and double quote first, then the named
+# control escapes, then every remaining U+0001-U+001F as \uXXXX — encoded, never
+# stripped, so the value round-trips. Defined here so common.sh is self-contained;
+# report_error/report_success and callers building their own printf JSON payloads use
+# it once per interpolated value.
 #
-# The complete RFC 8259 escaper (backslash, double quote, \b \f \n \r \t, and every
-# remaining U+0001-U+001F as \uXXXX, never stripped) is owned by the host shell
-# library: ${CWS_LIB_BASH_HOME}/profile.d/04_format.sh, function json_escape.
-# This file PUBLISHES it through the library-link list at the bottom, which is what
-# makes it reachable from a caller that sources common.sh; report_error and
-# report_success below consume it, and any caller building its own printf JSON
-# payload calls it once per interpolated value.
-#
-# Why no definition here: the library-link captures each published name with
-# `declare -f` INSIDE a subshell that first sources the host library, so a
-# json_escape defined at this file's scope is shadowed by the host's before it is
-# ever captured — it would be dead code that only looks like a fix. Measured: the
-# published body is the host's, and it round-trips a 23-payload corpus (quotes,
-# backslashes, all named control escapes, residual U+0001-U+001F, multibyte UTF-8
-# and emoji) under both C.UTF-8 and C. Same boundary as git_repo_root / escape_sed.
-#
-# Fix shape adapted-from: 46bc65b1cefc487e507aa7b809ce4e48b96ba4ec
-# Fix shape adapted-from: 9c0c1446ecc7b8e92d866050b5cbc620d8a307e5
-# Fix shape adapted-from: 2e55bdd3f279849a4e499a4a7c1a0d63d39f117b
+# LC_ALL=C makes ${#s} count bytes and ${s:$i:1} yield single bytes, so multi-byte UTF-8
+# sequences pass through intact instead of being split into \u escapes. U+0000 cannot
+# appear in a bash string, hence the code >= 1 guard.
+# Adapted-from: 9c0c1446ecc7b8e92d866050b5cbc620d8a307e5
+# Adapted-from: 2e55bdd3f279849a4e499a4a7c1a0d63d39f117b
+json_escape() {
+  local s="${1:-}"
+  s="${s//\\/\\\\}"
+  s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"
+  s="${s//$'\t'/\\t}"
+  s="${s//$'\r'/\\r}"
+  s="${s//$'\b'/\\b}"
+  s="${s//$'\f'/\\f}"
+  local LC_ALL=C
+  local i char code
+  for (( i=0; i<${#s}; i++ )); do
+    char="${s:$i:1}"
+    printf -v code '%d' "'$char" 2>/dev/null || code=256
+    if (( code >= 1 && code <= 31 )); then
+      printf '\\u%04x' "$code"
+    else
+      printf '%s' "$char"
+    fi
+  done
+}
 
 check_file() { [[ -f $1 ]] && echo "  ✓ $2" || echo "  ✗ $2"; }
 check_dir() { [[ -d $1 && -n $(ls -A "$1" 2>/dev/null) ]] && echo "  ✓ $2" || echo "  ✗ $2"; }
@@ -340,9 +450,8 @@ create_skill_structure() {
 
 # Report error
 # Usage: report_error "message" [json_mode]
-# The message is escaped by json_escape (the host-owned escaper this file publishes
-# — see the owner pointer above): doubling quotes alone left a backslash, a newline
-# or a control character producing a payload no JSON parser accepts.
+# The message is escaped by json_escape (defined above): doubling quotes alone left a
+# backslash, a newline or a control character producing a payload no JSON parser accepts.
 # Adapted-from: 9c0c1446ecc7b8e92d866050b5cbc620d8a307e5
 report_error() {
   local message="$1"

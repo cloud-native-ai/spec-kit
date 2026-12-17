@@ -1,15 +1,15 @@
-"""Regression: check-prerequisites keeps its --json path without the host shell library.
+"""Regression: check-prerequisites keeps its --json path without any host shell library.
 
-Backlog F1 (2026-11-23): when ``CWS_LIB_BASH_HOME`` is unset, ``common.sh``'s
-library-link publishes no host helpers, and ``check-prerequisites.sh --json`` lost
-``json_escape`` / ``is_git_repo`` — 17 occurrences reported. The scaffold path already
-carries its own escaper; this test pins the same no-host guarantee for the
-prerequisite JSON surface. The fallback is consumer-local and only takes effect when
-the host did not publish the helper, so the host library stays the owner when present.
+Backlog F1 (2026-11-23): when ``CWS_LIB_BASH_HOME`` was unset, ``common.sh``'s
+library-link published no helpers and ``check-prerequisites.sh --json`` lost
+``json_escape`` / ``is_git_repo``. common.sh now owns these helpers natively, so the
+script works with no host shell library installed at all; this test pins that
+guarantee. ``CWS_LIB_BASH_HOME`` is deliberately cleared in the child environment so
+the absence of a host library is actually exercised.
 
 Red-first: the test copies the current ``scripts/bash`` tree into a sandbox project and
-runs with ``CWS_LIB_BASH_HOME`` empty; before the fallback it fails with a missing
-helper (or non-JSON output), not with a wrong assertion.
+runs with ``CWS_LIB_BASH_HOME`` empty; before common.sh owned its helpers this failed
+with a missing helper (or non-JSON output), not with a wrong assertion.
 """
 from __future__ import annotations
 

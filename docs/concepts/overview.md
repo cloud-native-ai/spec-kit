@@ -278,7 +278,7 @@ flowchart TD
 
 #### 风险
 
-`scripts/bash/common.sh` 顶部依赖 `CWS_LIB_BASH_HOME`，缺失会直接失败：[scripts/bash/common.sh](../../scripts/bash/common.sh#L4-L40)。这与公开安装文档中强调 `uvx` 和通用环境的叙述存在张力：[docs/installation.md](../tutorials/installation.md#L13-L26)。如果这是企业内扩展，需要在文档中明确；如果面向开源使用，应将 CWS 依赖降级为可选。
+`scripts/bash/common.sh` 现在自带 git 仓库定位、`.gitignore` 追加、sed 转义与 JSON 转义等辅助函数，不再依赖 `CWS_LIB_BASH_HOME` 或任何外部 shell 库：[scripts/bash/common.sh](../../scripts/bash/common.sh)。与公开安装文档中强调 `uvx` 和通用环境的叙述一致：[docs/installation.md](../tutorials/installation.md#L13-L26)。
 
 ---
 
@@ -404,7 +404,7 @@ flowchart TD
 ### 7.3 运维风险
 
 1. **symlink 在部分文件系统/平台上不稳定**：Skill 创建脚本已提供 placeholder fallback：[scripts/bash/create-new-skill.sh](../../scripts/bash/create-new-skill.sh#L193-L230)，但 instructions symlink 生成脚本主要使用 `ln -sf`：[scripts/bash/generate-instructions.sh](../../scripts/bash/generate-instructions.sh#L122-L160)。Windows 或受限环境可能需要同等 fallback。
-2. **Bash 与 CWS 依赖削弱公开可移植性**：如前文所述，`common.sh` 的强依赖需要被文档化或降级。
+2. **Bash 层已去除外部库依赖**：如前文所述，`common.sh` 已自带所需辅助函数，不再依赖 CWS 环境变量。
 3. **版本源不一致**：Git tags、package version、README 安装源之间应建立清晰映射。
 
 ---
@@ -471,7 +471,7 @@ Spec Kit 的核心价值不是某个函数实现，而是它做对了一个架�
 ### 9.2 主要短板
 
 - 文本协议漂移风险已经出现：脚本名、模板名、marker 名不一致。
-- Bash 层可移植性受 CWS 环境变量影响，需要明确定位。
+- Bash 层已去除 CWS 环境变量依赖，公开可移植性不再受其影响。
 - 单文件 CLI 逐渐变成变更热点，需要渐进式模块化。
 - Tool/Skill Markdown 数据库可读性强，但解析脆弱，需要更多 schema/contract 测试。
 

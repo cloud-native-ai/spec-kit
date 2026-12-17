@@ -31,14 +31,13 @@ import pytest
 
 from tests.unit.bash_hardening_sandbox import (
     make_repo,
-    needs_host_lib,
     plan_template,
     run_script,
     shell,  # noqa: F401  — pytest fixture, imported into this module's namespace
     spec_dir,
 )
 
-pytestmark = needs_host_lib
+pytestmark = pytest.mark.unit
 
 TEMPLATE_TEXT = "# Implementation Plan\n\n**Branch**: 001-demo\n\nreal content\n"
 SCAFFOLDERS = ["create-new-plan.sh", "implement-plan.sh"]
