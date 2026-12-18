@@ -328,3 +328,4 @@
 | REC-115-06 | 收口后包含性读数获得可执行的归属者：派发 review 前断言 `HARD_GATE_END_SHA == <收尾提交>` 且守卫绿 | `.specify/specs/115-closure-hard-gate/review.md` § 5.4（源 F1） | open |
 | REC-115-07 | 设计记录可吸收 tasks 之后的机制变更（plan 小修通道），或 plan 只读时 analyze 把设计漂移升为 HIGH | `.specify/specs/115-closure-hard-gate/review.md` § 5.4（源 F3） | open |
 | REC-115-08 | SC-002 的判据值与交付段落对齐：补放行条款，或改述为拒绝分支的补集 | `.specify/specs/115-closure-hard-gate/review.md` § 5.5（源 F7） | open |
+| REC-133-01 | `watch-target.sh` 同时给 `--deadline-epoch` 与服务端 `--deadline-grace>0` 时把 `window_end` 扩到 `deadline+grace`，`--window N` 不再按期返回 RUNNING（owner: `skills/external/sdd-loop-driver/scripts/watch-target.sh`；目标：让 `--window` 独立到期或明文声明该行为，使长轮询窗口可按期重入） | `.specify/specs/133-loop-state-recovery/checkpoints/02-clarify.md` § Observations（跨线引证 127 checkpoint 01） | open |
