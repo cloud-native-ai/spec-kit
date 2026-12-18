@@ -82,6 +82,8 @@ FORMS_065A = [
     "unwatched", "dead-no-exit-record", "deadline-overrun-live",
     "artifacts-without-completion", "stale-signal", "remote-unreachable",
 ]
+# Forms 065b detects, emitted with detector="065b" (C-49).
+FORMS_065B = ["heartbeat-stalled", "lifecycle-spine-violation"]
 
 # ---------------------------------------------------------------------------
 # Declaration layer (Feature 084, batch 2 rows of C-044)
@@ -675,6 +677,7 @@ def resolve_paths(args):
 
 FENCE_BEGIN = "<!-- loop-state:begin -->"
 FENCE_END = "<!-- loop-state:end -->"
+SPINE_KEY_PREFIX = "spine_"
 
 
 def empty_spine_fields():
@@ -715,6 +718,72 @@ def coerce_spine_value(key, value):
     return value
 
 
+def spine_violation(code, field, detail):
+    return {"code": code, "field": field, "detail": detail}
+
+
+def parse_machine_segment_strict(text):
+    """Independent strict parser for the fenced machine segment (C-03/C-04).
+
+    Returns {"fence": "ok"|"missing"|"malformed", "violations": [...],
+    "entries": [{"key": ..., "value": ...}]}. The lenient snapshot reader is
+    a separate path; this parser never guesses a missing fence."""
+    text = text or ""
+    violations = []
+    begins = text.count(FENCE_BEGIN)
+    ends = text.count(FENCE_END)
+    if begins != 1 or ends != 1:
+        violations.append(spine_violation(
+            "machine-segment-missing", "spine_schema",
+            "exactly one loop-state fence pair must be present"))
+        return {"fence": "missing", "violations": violations, "entries": []}
+    begin_at = text.find(FENCE_BEGIN)
+    end_at = text.find(FENCE_END)
+    if end_at < begin_at:
+        violations.append(spine_violation(
+            "malformed-fence", "spine_schema",
+            "the loop-state end marker precedes the begin marker"))
+        return {"fence": "malformed", "violations": violations, "entries": []}
+    body = text[begin_at + len(FENCE_BEGIN):end_at]
+    entries = []
+    seen = set()
+    duplicate_reported = set()
+    for raw in body.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$", stripped)
+        if not match:
+            violations.append(spine_violation(
+                "malformed-line", None, "expected `key: value`"))
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        if key in seen:
+            if key not in duplicate_reported:
+                duplicate_reported.add(key)
+                violations.append(spine_violation(
+                    "duplicate-key", key, "duplicate machine-segment key"))
+            continue
+        seen.add(key)
+        if key == "state":
+            violations.append(spine_violation(
+                "bare-state-key", key,
+                "use spine_state inside the machine segment"))
+            continue
+        if not key.startswith(SPINE_KEY_PREFIX):
+            violations.append(spine_violation(
+                "non-spine-key", key,
+                "machine-segment keys must start with spine_"))
+            continue
+        if value == "":
+            violations.append(spine_violation(
+                "empty-value", key,
+                "machine-segment value must not be empty"))
+            continue
+        entries.append({"key": key, "value": value})
+    return {"fence": "ok", "violations": violations, "entries": entries}
+
+
 def read_spine(paths):
     path = paths["spine"]
     text = read_text_if_present(path)
@@ -733,9 +802,20 @@ def read_spine(paths):
     body = fence_body(text)
     schema = "v1" if body is not None else "legacy"
     pairs = parse_spine_pairs(body if body is not None else text)
+    # C-16 read adapter: strip the `spine_` prefix into the snapshot field set;
+    # the unprefixed legacy spelling stays a fallback; the prefix wins on a
+    # same-name collision.
+    normalized = {}
     for key, value in pairs.items():
         if key in fields:
-            fields[key] = coerce_spine_value(key, value)
+            normalized[key] = value
+    for key, value in pairs.items():
+        if key.startswith(SPINE_KEY_PREFIX):
+            stripped = key[len(SPINE_KEY_PREFIX):]
+            if stripped in fields:
+                normalized[stripped] = value
+    for key, value in normalized.items():
+        fields[key] = coerce_spine_value(key, value)
     raw_state = pairs.get("spine_state") if schema == "v1" else pairs.get("state")
     state = raw_state.strip() if isinstance(raw_state, str) else None
     state = state or None
@@ -754,6 +834,88 @@ def read_spine(paths):
 
 def spine_field(spine, key):
     return spine.get("fields", {}).get(key)
+
+
+def _normalized_spine_updates(updates):
+    normalized = {}
+    for key, value in (updates or {}).items():
+        name = key if key.startswith(SPINE_KEY_PREFIX) else SPINE_KEY_PREFIX + key
+        normalized[name] = str(value)
+    return normalized
+
+
+def spine_update_text(text, updates, remove_keys=()):
+    """Apply `updates` inside the fenced machine segment, keeping all prose
+    outside the fence byte for byte (C-38/FR-013).
+
+    Missing fence: append a fenced segment carrying `spine_schema: v1`.
+    Existing fence: update keys in place, append new keys, preserve unknown
+    `spine_*` keys, insert `spine_schema: v1` when absent. Setting
+    `spine_state` to `retrying`/`stalled` drops a conflicting
+    `spine_last_verdict: DONE` line."""
+    text = text or ""
+    normalized = _normalized_spine_updates(updates)
+    removals = set()
+    for key in remove_keys or ():
+        removals.add(key if key.startswith(SPINE_KEY_PREFIX)
+                     else SPINE_KEY_PREFIX + key)
+    new_state = normalized.get("spine_state")
+    conflict_done = new_state in ("retrying", "stalled")
+    begins = text.count(FENCE_BEGIN)
+    ends = text.count(FENCE_END)
+    if begins == 1 and ends == 1:
+        begin_at = text.find(FENCE_BEGIN)
+        end_at = text.find(FENCE_END)
+        if begin_at < end_at:
+            body = text[begin_at + len(FENCE_BEGIN):end_at]
+            output = []
+            seen = set()
+            for line in body.strip("\n").splitlines():
+                match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$",
+                                 line.strip())
+                if match:
+                    key, value = match.group(1), match.group(2).strip()
+                    seen.add(key)
+                    if key in removals:
+                        continue
+                    if key in normalized:
+                        output.append("%s: %s" % (key, normalized[key]))
+                        continue
+                    if (conflict_done and key == "spine_last_verdict"
+                            and value == "DONE"
+                            and "spine_last_verdict" not in normalized):
+                        continue
+                output.append(line)
+            if "spine_schema" not in seen and "spine_schema" not in normalized:
+                output.insert(0, "spine_schema: v1")
+                seen.add("spine_schema")
+            for key, value in normalized.items():
+                if key not in seen:
+                    output.append("%s: %s" % (key, value))
+            return (text[:begin_at + len(FENCE_BEGIN)] + "\n"
+                    + "\n".join(output) + "\n" + FENCE_END
+                    + text[end_at + len(FENCE_END):])
+    block = [FENCE_BEGIN, "spine_schema: v1"]
+    for key, value in normalized.items():
+        if key == "spine_schema":
+            block[1] = "spine_schema: %s" % value
+            continue
+        block.append("%s: %s" % (key, value))
+    block.append(FENCE_END)
+    separator = ""
+    if text:
+        separator = "\n" if text.endswith("\n") else "\n\n"
+    return text + separator + "\n".join(block) + "\n"
+
+
+def write_spine_fields(spine_path, updates, remove_keys=()):
+    path = Path(spine_path)
+    text = read_text_if_present(path)
+    if text is None:
+        text = ""
+    new_text = spine_update_text(text, updates, remove_keys)
+    atomic_write(path, new_text)
+    return new_text
 
 
 # ---------------------------------------------------------------------------
@@ -810,6 +972,8 @@ def resolve_thresholds(args, watch_script, spine=None):
         "heartbeat_max_age": args.heartbeat_max_age
         if args.heartbeat_max_age is not None
         else defaults.get("heartbeat-max-age"),
+        # C-16/C-57 additive field: watcher --help Defaults is the single source.
+        "window": defaults.get("window"),
         "retry_limit": args.retry_limit if args.retry_limit is not None
         else (spine_retry if spine_retry is not None else RETRY_LIMIT_DEFAULT),
     }
@@ -1774,16 +1938,17 @@ def derive_loop_state(view, watch, artifacts, not_dispatched_flag,
 
 # ---------------------------------------------------------------------------
 # Read-only detectors (T014 / C-33/C-34/C-40/C-41/C-42/C-43/C-44)
-# heartbeat-stalled and lifecycle-spine-violation keep their vocabulary and
-# missing/unknown semantics but are 065b's to detect — never emitted here.
+# 065b detects heartbeat-stalled and lifecycle-spine-violation (detector
+# "065b"); the six 065a forms keep their vocabulary and detector "065a".
+# `interruptions[]` lists every matching form in the fixed I1-I8 order.
 # ---------------------------------------------------------------------------
 
-def finding(form, detail, evidence):
+def finding(form, detail, evidence, detector="065a"):
     return {
         "form": form,
         "detail": detail,
         "evidence": evidence,
-        "detector": "065a",
+        "detector": detector,
     }
 
 
@@ -1792,8 +1957,29 @@ def signal_pointer(name, signals):
     return {"signal": name, "path": path}
 
 
+def lifecycle_violation(view, spine):
+    """C-51 predicate for lifecycle-spine-violation (065b, I7).
+
+    spine_state=running AND no live evidence (pid alive / fresh heartbeat) AND
+    no fresh watchbeat (driver-presence condition only, never liveness
+    evidence) AND (no terminal evidence OR a recorded last_verdict that
+    contradicts running). pid_dead is NOT an exclusion (133 differs from ah 089)."""
+    if view.get("spine_state") != "running":
+        return False
+    if view.get("pid_alive") is True or view.get("heartbeat_fresh") is True:
+        return False
+    if view.get("watchbeat_fresh") is True:
+        return False
+    no_terminal = (not view.get("exit_record")
+                   and not view.get("sentinel_present"))
+    last_verdict = spine_field(spine, "last_verdict") if isinstance(spine, dict) else None
+    contradicts = (last_verdict is not None
+                   and str(last_verdict).strip().upper() != "RUNNING")
+    return bool(no_terminal or contradicts)
+
+
 def detect_interruptions(view, artifacts, stale, signals, dispatched,
-                         remote_unreachable, probe_path):
+                         remote_unreachable, probe_path, spine=None):
     findings = []
     if remote_unreachable:
         findings.append(finding(
@@ -1801,10 +1987,14 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             "probe reported the remote evidence host unreachable",
             [{"signal": "probe", "path": probe_path}],
         ))
-    if not dispatched and not remote_unreachable:
+        return findings
+    if not dispatched:
         return findings
 
+    stale_names = {entry["signal"] for entry in stale}
     running, terminal = running_and_unterminated(view)
+
+    # I1: unwatched
     if running and not terminal:
         if not view["watchbeat_present"]:
             findings.append(finding(
@@ -1820,6 +2010,7 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
                 [signal_pointer("watchbeat", signals)],
             ))
 
+    # I2: dead-no-exit-record
     if not view["exit_record"] and view["pid_present"] and view["pid_dead"]:
         findings.append(finding(
             "dead-no-exit-record",
@@ -1828,6 +2019,7 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             [signal_pointer("pid", signals), signal_pointer("status", signals)],
         ))
 
+    # I3: deadline-overrun-live
     if (view["deadline_overrun"] and view["pid_alive"] is True
             and not view["exit_record"] and not view["sentinel_present"]):
         findings.append(finding(
@@ -1838,6 +2030,23 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
              signal_pointer("heartbeat", signals)],
         ))
 
+    # I4: heartbeat-stalled (065b warning) — non-stale pid signal present,
+    # non-stale heartbeat fresh is False, no exit record. Threshold unknown
+    # (fresh=None) never fires; loop_state and the 065a ladder are untouched.
+    if (ev_present(signals, stale_names, "pid")
+            and ev_value(signals, stale_names, "heartbeat", "fresh") is False
+            and not view["exit_record"]):
+        findings.append(finding(
+            "heartbeat-stalled",
+            "pid signal is present and the heartbeat is older than the max "
+            "age while no exit record exists; the stage keeps its derived "
+            "state (warning only)",
+            [signal_pointer("pid", signals),
+             signal_pointer("heartbeat", signals)],
+            detector="065b",
+        ))
+
+    # I5: artifacts-without-completion
     if artifacts.get("complete") is True and not view["sentinel_present"]:
         findings.append(finding(
             "artifacts-without-completion",
@@ -1846,6 +2055,7 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             [{"signal": "artifacts", "path": artifacts.get("path")}],
         ))
 
+    # I6: stale-signal
     for reason in STALE_REASONS:
         group = [entry for entry in stale if entry["reason"] == reason]
         if not group:
@@ -1856,6 +2066,21 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             "are excluded from this evaluation" % (len(group), reason),
             [{"signal": entry["signal"], "path": entry["path"]}
              for entry in group],
+        ))
+
+    # I7: lifecycle-spine-violation (065b)
+    if lifecycle_violation(view, spine):
+        findings.append(finding(
+            "lifecycle-spine-violation",
+            "spine_state is running but no live process, fresh heartbeat or "
+            "fresh watchbeat exists and terminal evidence is missing or "
+            "contradicts running; write the spine stalled or reentry-required "
+            "instead of assuming completion",
+            [{"signal": "spine",
+              "path": spine.get("path") if isinstance(spine, dict) else None},
+             signal_pointer("watchbeat", signals),
+             signal_pointer("pid", signals)],
+            detector="065b",
         ))
     return findings
 
@@ -1931,6 +2156,14 @@ def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
             reason = "running"
         return ("watch", reason,
                 ["live or recently active stage", "no terminal evidence"], [])
+
+    # 065b row: lifecycle-spine-violation -> stop, inserted after the watch
+    # row and before the DONE/verify rows (C-52). heartbeat-stalled adds no
+    # ladder row.
+    if "lifecycle-spine-violation" in forms:
+        return ("stop", "lifecycle-spine-violation",
+                ["spine_state=running without live evidence or terminal "
+                 "evidence"], [])
 
     # Rows 5-7: DONE only. DONE is the single state allowed to reach `verify`
     # on an unknown commit baseline (row 6).
@@ -2297,7 +2530,7 @@ def do_probe_snapshot(args):
         view, watch, artifacts, False, False, remote_unreachable)
     interruptions = detect_interruptions(
         view, artifacts, [], signals, not remote_unreachable,
-        remote_unreachable, str(probe_path))
+        remote_unreachable, str(probe_path), spine=spine)
     action, action_reason, preconditions, blocked_by = suggest_action(
         loop_state, view, artifacts, commits, {}, spine, threshold_set, False,
         remote_unreachable, false_completion,
@@ -2409,7 +2642,7 @@ def do_snapshot(args, parser):
     loop_state, loop_state_reason, verdict_source = derive_loop_state(
         view, watch, artifacts, nd, evidence_gap, False)
     interruptions = detect_interruptions(
-        view, artifacts, stale, signals, dispatched, False, None)
+        view, artifacts, stale, signals, dispatched, False, None, spine=spine)
 
     action, action_reason, preconditions, blocked_by = suggest_action(
         loop_state, view, artifacts, commits, commit_ctx, spine,
