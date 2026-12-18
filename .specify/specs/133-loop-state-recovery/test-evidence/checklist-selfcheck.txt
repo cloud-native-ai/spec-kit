@@ -1,0 +1,21 @@
+checklist: .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+item count: 40
+first..last: CHK001..CHK040
+duplicates: 0
+contiguous: True
+unique: True
+traceability anchors: 40 / 40
+items missing anchor: none
+dimension brackets: 40 / 40
+items missing dimension: none
+prohibited starts: none
+FR covered: 20 / 20; missing: none
+SC covered: 10 / 10; missing: none
+clauses referenced directly: 0
+primary dimension histogram: {'Clarity': 10, 'Ambiguity': 7, 'Consistency': 8, 'Completeness': 5, 'Conflict': 2, 'Gap': 1, 'Measurability': 4, 'Coverage': 2, 'Traceability': 1}
+per-item primary dimension: CHK001:Clarity, CHK002:Ambiguity, CHK003:Clarity, CHK004:Consistency, CHK005:Completeness, CHK006:Ambiguity, CHK007:Ambiguity, CHK008:Clarity, CHK009:Completeness, CHK010:Completeness, CHK011:Completeness, CHK012:Consistency, CHK013:Ambiguity, CHK014:Clarity, CHK015:Conflict, CHK016:Gap, CHK017:Measurability, CHK018:Clarity, CHK019:Ambiguity, CHK020:Clarity, CHK021:Consistency, CHK022:Conflict, CHK023:Completeness, CHK024:Consistency, CHK025:Clarity, CHK026:Ambiguity, CHK027:Consistency, CHK028:Consistency, CHK029:Coverage, CHK030:Measurability, CHK031:Clarity, CHK032:Consistency, CHK033:Traceability, CHK034:Clarity, CHK035:Clarity, CHK036:Measurability, CHK037:Measurability, CHK038:Coverage, CHK039:Consistency, CHK040:Ambiguity
+has Notes section: True
+category sections: 12
+checklists dir files: ['requirements-quality-2026-12-18.md', 'requirements.md']
+FR coverage map: FR-001: CHK001,CHK002; FR-002: CHK003,CHK010,CHK012,CHK027; FR-010: CHK003,CHK020,CHK021; FR-013: CHK003,CHK021,CHK027; FR-003: CHK004,CHK009,CHK011,CHK012,CHK013; FR-007: CHK004,CHK014,CHK015,CHK016,CHK017,CHK024,CHK033,CHK034,CHK038; FR-004: CHK005,CHK006; FR-005: CHK007,CHK008; FR-016: CHK012,CHK028,CHK029,CHK030,CHK034,CHK035; FR-014: CHK014,CHK017,CHK021,CHK027; FR-015: CHK014,CHK016,CHK025,CHK026,CHK038,CHK039; FR-009: CHK015,CHK019,CHK026; FR-012: CHK017,CHK024; FR-008: CHK018; FR-011: CHK022,CHK023,CHK039; FR-017: CHK029,CHK031,CHK032; FR-018: CHK030,CHK036; FR-006: CHK032; FR-019: CHK032; FR-020: CHK039,CHK040
+SC coverage map: SC-010: CHK001,CHK002,CHK037,CHK039,CHK040; SC-002: CHK005,CHK006,CHK007,CHK008,CHK028,CHK030,CHK037; SC-001: CHK009,CHK010,CHK011,CHK013,CHK037; SC-003: CHK014,CHK015,CHK016,CHK017,CHK024,CHK033; SC-007: CHK014,CHK021,CHK025,CHK026,CHK027,CHK038; SC-004: CHK015,CHK018,CHK019; SC-005: CHK020,CHK021; SC-006: CHK022,CHK023; SC-009: CHK028,CHK029,CHK030,CHK035,CHK036,CHK037; SC-008: CHK031,CHK032,CHK034

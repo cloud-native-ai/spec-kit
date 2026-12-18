@@ -18,6 +18,8 @@
 
 ## Latest Review
 
+2026-12-18 `/speckit.checklist`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成 checklist 阶段：新增 dated 需求质量清单 `checklists/requirements-quality-2026-12-18.md`（40 条 CHK001…CHK040 / 12 类高风险面 / 40/40 追溯锚 / FR 20/20 + SC 10/10 覆盖）；既有 `checklists/requirements.md` 原样保留。确定性门：`validate-requirements.py` status ok（0 error / 0 warning；403 lines / 30 definition rows / 8 shared strings）；`validate-checklist.py` status ok（exit 0，五项结构检查全 pass，40 items，traceable 40/40）；`doc-consistency-check.py --faces reader` reader=pass（companion reader,duplicate pass）；`pre-analyze-check --stage checklist` 无该阶段算子（usage error exit 2，记为工具覆盖读数）。证据 `test-evidence/{checklist-gates.txt,checklist-spec-readings.txt,checklist-selfcheck.txt,checklist-validator-requirements-quality-2026-12-18.json,checklist.jsonl}`（E3 `status=not-run-docs-only`，stage_base=`2cf933464`）。plan-owned 制品零触碰；Feature 065 状态保持 `Planned`（不新建 Feature 133 行/详情）。
+
 2026-12-18 `/speckit.tasks`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成 tasks 阶段：`tasks.md` 落盘 52 条任务（Setup 3 / Foundational 2 / US1 4 / US2 8 / US3 9 / US4 6 / US5 6 / US6 11 / Polish 3；Tests Mode ON — 宪法 Principle IV，四个新增测试模块先红后绿；`[green:]` 70 条认领覆盖 4 份契约 C-01…C-70 各一次且升序）；`coverage-baseline.txt` 冻结 787 行（2 header + 785 names，base-sha `7959d7d996c5`）；确定性门：`validate-tasks.py` PASS 0 error / 0 warning（52 任务行，FR ≤ 120 / 任务行 ≤ 160）、`decomposition-check.py --mode tasks` decision=proceed（fr=20 task=52）、`pre-analyze-check.py --stage tasks` decision=pass（errors=0，120 预期 advisory：64 external-clause + 56 missing-path）、`account-clause-coverage.py` status ok（claimed clauses 70、FR 20/20、uncovered-beyond-baseline 0）；证据 `test-evidence/{tasks-gates.txt,coverage-accounting.txt,tasks.jsonl}`（E3 `status=not-run-docs-only`，stage_base=`7959d7d99`）。plan-owned `quickstart.md` 仅做一处 minor 措辞小修（计数读数顺序，避免 count-claim 误读，已按 PLAN-EDIT 声明）。Feature 065 状态保持 `Planned`（不新建 Feature 133 行/详情）；交付/验收记录仍由本详情承接。
 
 2026-12-18 `/speckit.plan`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成 plan 阶段：设计 bundle 落盘——`plan.md`、`research.md`（M-01…M-10 实测 + R-01…R-16 裁决）、`data-model.md`（12 实体 / 13 不变量 / 20 校验规则）、4 份契约共 70 条款（`check-spine` C-01…C-16、`recovery-program` C-17…C-48、`interruption-forms` C-49…C-57、`compatibility-and-tests` C-58…C-70）、`quickstart.md`（S-1 已执行基线 + S-2…S-10 计划）、`feature-ref.md`（FR 20/20、SC 10/10 映射）。确定性门：`pre-analyze-check --stage plan` pass（0 errors / 81 expected advisories；fr=20 sc=10 clauses=70 files=11）；`validate-decision-tensions.py` status ok（0/0，2 records）；`validate-requirements.py` 0/0；`clause_extract.py` 四文件均 `md-bold-closed` 且 C-01…C-70 连续；`sync-mirrors.py --check --only skills/external/sdd-loop-driver` ok（35 files byte-identical）。同作者审计 A/B（fresh-context 只读）发现已全部处置并复跑门（`test-evidence/plan-audit.md`）。Feature 065 状态保持 `Planned`（已为 Planned，本阶段无状态迁移；不新建 Feature 133 行/详情）；绑定与交付/验收记录仍由本详情承接。E3 测试预算 `test-evidence/plan.jsonl`（`status=not-run-docs-only`，stage_base=`6cb3dfad0`）。
@@ -72,6 +74,7 @@
 - Slice 065a Specification: .specify/specs/065a-state-awareness/requirements.md
 - Slice 065a Plan: .specify/specs/065a-state-awareness/plan.md
 - Quality Checklist: .specify/specs/065-loop-interruption-recovery/checklists/requirements.md
+- Dated Requirements-Quality Checklist (133): .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
 - Source Brief Snapshot: .specify/specs/065-loop-interruption-recovery/notes/source-requirement.md
 - Decomposition Gate Record: .specify/specs/065-loop-interruption-recovery/notes/decomposition-gate.md
 
@@ -99,10 +102,11 @@
   Bind: 2026-10-21 `/speckit.plan`（共享 Feature 065；切片目录独立）
 - Remainder-Slices Evolution Specification: .specify/specs/133-loop-state-recovery/requirements.md
   Quality Checklist: .specify/specs/133-loop-state-recovery/checklists/requirements.md
+  Checklist (dated): .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md（2026-12-18 `/speckit.checklist`；40 条 CHK / 12 类高风险面 / FR 20/20 + SC 10/10 追溯；门读数见 test-evidence/checklist-gates.txt）
   Bind: 2026-12-18 `/speckit.clarify` Mode A（无人值守；reuse-first 门复扫）——绑定本 Feature（`Planned`）作为其剩余切片（065b/065c）演化规格，不新建 Feature 133 行/详情；理由：本 Feature 的 umbrella 规格与 5 份契约已拥有该范围、本详情记录剩余能力 remain Planned；先例 121→013 与 065a→065。Feature 065 的终态由本 Feature 索引行 Status 列承接（clarify 保持 `Planned`），交付/验收记录由本详情承接。
   Plan: .specify/specs/133-loop-state-recovery/plan.md（2026-12-18 `/speckit.plan`；Phase 0/1 设计 bundle：research.md / data-model.md / contracts/×4 / quickstart.md / feature-ref.md）
   Tasks: .specify/specs/133-loop-state-recovery/tasks.md（2026-12-18 `/speckit.tasks`；52 任务、70 条款绿点认领、coverage-baseline.txt 冻结；门读数见 test-evidence/tasks-gates.txt）
-  Gates: test-evidence/plan-gates.txt（pre-analyze plan pass 0 errors / 81 expected advisories；decision-tensions ok 2 records；validate-requirements 0/0；mirror check ok）；test-evidence/plan-audit.md；test-evidence/tasks-gates.txt（validate-tasks 0/0；decomposition proceed fr=20 task=52；pre-analyze tasks pass 0 errors / 120 expected advisories；account-clause-coverage ok claimed 70 FR 20/20）
+  Gates: test-evidence/plan-gates.txt（pre-analyze plan pass 0 errors / 81 expected advisories；decision-tensions ok 2 records；validate-requirements 0/0；mirror check ok）；test-evidence/plan-audit.md；test-evidence/tasks-gates.txt（validate-tasks 0/0；decomposition proceed fr=20 task=52；pre-analyze tasks pass 0 errors / 120 expected advisories；account-clause-coverage ok claimed 70 FR 20/20）；test-evidence/checklist-gates.txt（validate-requirements 0/0；validate-checklist status ok 5 checks pass 40 items traceable 40/40；doc-consistency reader pass；pre-analyze checklist 无算子记为工具覆盖）
 - Historical Slice (archived 2026-10-22): .specify/archive/specs/066-loop-state-awareness-a/requirements.md
   Quality Checklist: .specify/archive/specs/066-loop-state-awareness-a/checklists/requirements.md
   Parent FR Mapping: .specify/archive/specs/066-loop-state-awareness-a/notes/parent-fr-mapping.md

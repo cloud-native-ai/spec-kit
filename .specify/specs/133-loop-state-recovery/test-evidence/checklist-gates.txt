@@ -1,0 +1,136 @@
+# Checklist-stage gate readings — 133-loop-state-recovery
+# Date: 2026-12-18 · stage checklist · stage_base: 2cf933464 · feature base: 3ee961a171565325fbab611b25f612746aa9c0ed
+# worktree root; all commands repo-root relative
+
+## Gate 0 — prerequisites (check-prerequisites.sh)
+$ bash .specify/scripts/bash/check-prerequisites.sh --json --include-plan --include-tasks
+{"REQUIREMENTS_DIR":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery/.specify/specs/133-loop-state-recovery","REQUIREMENT_ID":"133","FEATURE_ID":"065","FEATURE_NAME":"SDD 循环中断感知与状态恢复（Loop Interruption Awareness & Recovery）","AVAILABLE_DOCS":["plan.md","research.md","data-model.md","contracts/","quickstart.md","checklists/","feature-ref.md","tasks.md"],"MODE":"C","WRITABLE":true}
+# exit code: 0 — MODE=C; WRITABLE=true; REQUIREMENTS_DIR resolved
+
+## Gate 1 — flow-class lookup (once per stage)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:133-loop-state-recovery
+unit_id: spec:133-loop-state-recovery
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+# exit code: 0
+
+## Gate 2 — validate-requirements.py (read-only; requirements.md unchanged)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/133-loop-state-recovery/requirements.md
+file: .specify/specs/133-loop-state-recovery/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 403 lines, 30 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+# exit code: 0 — status ok; 403 lines / 30 definition rows / 8 shared strings; 0 error(s) / 0 warning(s)
+
+## Gate 3 — validate-checklist.py (structural gate; checklist U4 completion condition)
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md --requirements .specify/specs/133-loop-state-recovery/requirements.md --json
+{
+  "file": ".specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "chk-contiguous",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "traceability",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "forbidden-leading",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "file-line",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "soft-cap",
+      "status": "pass",
+      "count": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {
+    "lines": 101,
+    "items": 40,
+    "traceable": 40,
+    "traceability_ratio": 1.0
+  }
+}
+# exit code: 0 — status=ok; chk-contiguous / traceability / forbidden-leading / file-line / soft-cap all pass; 40 items; traceable 40/40; full payload also saved in test-evidence/checklist-validator-requirements-quality-2026-12-18.json
+
+## Gate 4 — doc-consistency-check reader face (G-checklist-reader; NEW dated checklist)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+doc-consistency-check: verify
+checked_at: 2026-12-18T03:35:07Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+# exit code: 0 — reader=pass; 0 findings; non-empty **Readers**: (non-empty line 7) and **Reading scenario**: (non-empty line 8) within the first 40 non-empty lines
+
+## Gate 5 — doc-consistency-check reader,duplicate companion reading
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader,duplicate --path .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+doc-consistency-check: verify
+checked_at: 2026-12-18T03:35:07Z
+faces: reader=pass duplicate=pass
+files_scanned: 1
+findings: 0
+# exit code: 0 — reader=pass duplicate=pass; 0 findings
+
+## Gate 6 — pre-analyze-check.py --stage checklist (tool-coverage reading; not an artifact failure)
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage checklist
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+# exit code: 2 — usage error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks'); no checklist-stage operator exists in the driver gate (same reading as the 124 / 125 / 127 / 128 / 129 precedent). Recorded as tool coverage, not a failed check of this artifact.
+
+## Gate 7 — checklist self-check (program reading; full output in checklist-selfcheck.txt)
+checklist: .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+item count: 40
+first..last: CHK001..CHK040
+duplicates: 0
+contiguous: True
+unique: True
+traceability anchors: 40 / 40
+items missing anchor: none
+dimension brackets: 40 / 40
+items missing dimension: none
+prohibited starts: none
+FR covered: 20 / 20; missing: none
+SC covered: 10 / 10; missing: none
+clauses referenced directly: 0
+primary dimension histogram: {'Clarity': 10, 'Ambiguity': 7, 'Consistency': 8, 'Completeness': 5, 'Conflict': 2, 'Gap': 1, 'Measurability': 4, 'Coverage': 2, 'Traceability': 1}
+per-item primary dimension: CHK001:Clarity, CHK002:Ambiguity, CHK003:Clarity, CHK004:Consistency, CHK005:Completeness, CHK006:Ambiguity, CHK007:Ambiguity, CHK008:Clarity, CHK009:Completeness, CHK010:Completeness, CHK011:Completeness, CHK012:Consistency, CHK013:Ambiguity, CHK014:Clarity, CHK015:Conflict, CHK016:Gap, CHK017:Measurability, CHK018:Clarity, CHK019:Ambiguity, CHK020:Clarity, CHK021:Consistency, CHK022:Conflict, CHK023:Completeness, CHK024:Consistency, CHK025:Clarity, CHK026:Ambiguity, CHK027:Consistency, CHK028:Consistency, CHK029:Coverage, CHK030:Measurability, CHK031:Clarity, CHK032:Consistency, CHK033:Traceability, CHK034:Clarity, CHK035:Clarity, CHK036:Measurability, CHK037:Measurability, CHK038:Coverage, CHK039:Consistency, CHK040:Ambiguity
+has Notes section: True
+category sections: 12
+checklists dir files: ['requirements-quality-2026-12-18.md', 'requirements.md']
+FR coverage map: FR-001: CHK001,CHK002; FR-002: CHK003,CHK010,CHK012,CHK027; FR-010: CHK003,CHK020,CHK021; FR-013: CHK003,CHK021,CHK027; FR-003: CHK004,CHK009,CHK011,CHK012,CHK013; FR-007: CHK004,CHK014,CHK015,CHK016,CHK017,CHK024,CHK033,CHK034,CHK038; FR-004: CHK005,CHK006; FR-005: CHK007,CHK008; FR-016: CHK012,CHK028,CHK029,CHK030,CHK034,CHK035; FR-014: CHK014,CHK017,CHK021,CHK027; FR-015: CHK014,CHK016,CHK025,CHK026,CHK038,CHK039; FR-009: CHK015,CHK019,CHK026; FR-012: CHK017,CHK024; FR-008: CHK018; FR-011: CHK022,CHK023,CHK039; FR-017: CHK029,CHK031,CHK032; FR-018: CHK030,CHK036; FR-006: CHK032; FR-019: CHK032; FR-020: CHK039,CHK040
+# 40 items CHK001..CHK040 contiguous/unique; 40/40 trace anchors; 40/40 dimension brackets; 0 prohibited starts; FR 20/20; SC 10/10; 12 category sections + Notes
+
+## Gate 8 — worktree state (post-authoring, pre-commit)
+$ git status --porcelain
+?? .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+?? .specify/specs/133-loop-state-recovery/test-evidence/checklist-gates.txt
+?? .specify/specs/133-loop-state-recovery/test-evidence/checklist-selfcheck.txt
+?? .specify/specs/133-loop-state-recovery/test-evidence/checklist-spec-readings.txt
+?? .specify/specs/133-loop-state-recovery/test-evidence/checklist-validator-requirements-quality-2026-12-18.json
