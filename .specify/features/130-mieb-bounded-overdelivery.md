@@ -3,9 +3,9 @@
 **Feature ID**: 130
 **Name**: MIEB Bounded Over-Delivery（Make It Even Better · 我可以做的更好）
 **Description**: 从 ai-harness 移植 MIEB（make it even better · 我可以做的更好）有界超量交付能力：单一含义 owner 定义（概念与目的、封闭五成员增量集、原子小步界与 per-run 上限、correction-only 自主裁定天花板、非目标、证据门与逐字回退、两上下文投影、读数 schema、三激活判决、显式降级状态、五边界）；单一声明事实条目拥有全部机器可读值域（判决/状态/类别允许量/度量与阈值/per-run 上限/投影字段/类与 disposition 域/三组理由集）；一个确定性只读 context-assessment 引擎（人类与机器两面同一封闭字段集、退出码 0 / 2、1 刻意不用、`--help` / `--version` 零副作用、未知选项拒绝、零写入、无网络）；五个既有 owner 按本仓实测路径的指针集成与 instructions 常驻节（预算钉值按记录规则更新）；五个种子验收场景 + 引擎守卫准入腿 + 契约守卫。不新增存储、决策类、确认门、上下文层或提示遵从度信号。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-18
-**Last Updated**: 2026-12-18（clarify 落盘：Mode A 8 条裁决（Q 9 → 17 append-only）+ FR-008/011/016/017/018/019/025 / SC-010 / A-05/09/12/15 回写；Q-01 closed；Feature 130 绑定复扫保留不改绑；引擎 `scripts/python/mieb-assessment.py`、夹具 `tests/fixtures/mieb/` 五场景 id 固定；门读数与 E3 `not-run-docs-only`）
+**Last Updated**: 2026-12-18（plan 落盘：`Draft → Planned`；plan.md / research.md / data-model.md（12 E + 12 I）/ 4 契约 35 条款 / quickstart.md（S-1…S-6）/ feature-ref.md（29 FR / 11 SC、5 声明交付根、overlap 44 关系裁定）落盘；标定 `bounded_max_at: 3` / `per_run_cap: 3`；Expected Artifact Set 122 成员；Fact Impact Sweep affected 3 个既有测试文件；门读数与同作者审计 A/B 落 `test-evidence/plan-gates.txt` / `plan-audit.md`；E3 `not-run-docs-only`）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 130（MIEB Bounded Over-Delivery（有界超量交付））的范围、当前状态、交付面与 dated history 的读者；读者基准沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 130（MIEB Bounded Over-Delivery（有界超量交付））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -17,6 +17,15 @@ Standalone Feature registered at the requirements stage of line `130-mieb-bounde
 The feature ports and adapts MIEB into spec-kit's namespace: one meaning owner document (`shared/definitions/mieb-definitions.md` + `.specify/` mirror), one declared facts entry (`shared/declarations/facts/mieb-activation.yaml` + mirror) as the single machine-read value-domain owner, one deterministic read-only context-assessment engine with a closed two-face report surface and CLI contract, pointer integration with this repository's five existing owners (`shared/definitions/decision-definitions.md`, `shared/guidelines/confirmation-gates.md`, `shared/guidelines/fast-fail.md`, `shared/definitions/context-management-definitions.md`, `shared/definitions/prompt-adherence-definitions.md` — none edited), one ambient instructions section with its budget pin updated per the generator's recorded rule, and five seeded acceptance scenarios with guard contract tests. It adds no store, registry, ledger, scheduler, decision class, confirmation gate, context layer, prompt-adherence signal, or second vocabulary; ai-harness evidence is an external read-only reference, not a runtime dependency.
 
 ## Latest Review
+
+Plan 阶段（2026-12-18，无人值守自裁决）：
+
+- plan.md + research.md + data-model.md（12 E / 12 I）+ 4 契约（35 条款 C-01…C-08 / C-10…C-17 / C-20…C-29 / C-40…C-48）+ quickstart.md（S-1…S-6，逐例免责声明 + premises + 钉住契约）+ feature-ref.md（29 FR / 11 SC 映射、5 声明交付根、overlap 44 关系裁定）落盘。
+- 标定在 plan 定稿：`bounded_max_at: 3` / `per_run_cap: 3`（条目 → 夹具方向）；五场景期望读数 typo small/1、omitted-flag bounded-max/3、semantic-error small/2、no-evidence off/0、over-reach small/1。
+- Expected Artifact Set 122 成员（standard；含 90 夹具文件、5 守卫模块、3 个 affected pinned-test 既有测试）；Fact Impact Sweep 命中完整记录；除三处 pinned-test 外均 coincidental/零命中。
+- 同作者门槛按 `objective-analysis-gate.md` 派发 fresh-context 只读子代理（Constitution Check 评分 + 设计与一致性审计）并回写（`test-evidence/plan-audit.md`）。
+- 门读数：`pre-analyze-check --stage plan` decision=pass（0 error，仅预期 missing-path advisory）；`validate-decision-tensions` ok（3 记录）；`overlap-check` 44 关系已裁定；`decomposition-check --mode plan` proceed；E3 `not-run-docs-only`（`test-evidence/plan.jsonl`，stage_base=`b4cdca54b`）。
+- 状态：`Draft → Planned`（本阶段上限，不落 `Implemented`）。
 
 Requirements 阶段（2026-12-18，无人值守自裁决）：
 
@@ -62,7 +71,7 @@ Requirements 阶段（2026-12-18，无人值守自裁决）：
 - Quality Checklist: `.specify/specs/130-mieb-bounded-overdelivery/checklists/requirements.md`
 - Evidence: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/`
 - Dispatch brief (dated input): `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/brief-requirements.md`
-- External read-only reference (not a runtime dependency): `/storage/project/cloud-native-ai/ai-harness/.ah/specs/098-mieb-bounded-overdelivery/` and `.ah/features/103-mieb-bounded-overdelivery.md`
+- External read-only reference (not a runtime dependency): ai-harness project's 098 MIEB spec directory and its 103 feature detail record（只读外部参照，不复制其路径字面量）
 
 ## Status Tracking
 
@@ -70,3 +79,4 @@ Requirements 阶段（2026-12-18，无人值守自裁决）：
 |------|-------|--------|------|
 | 2026-12-18 | requirements | Draft | 29 FR / 11 SC / 16 assumptions / 12 RS rows / 10 EPs / 7 STR；`validate-requirements.py` `status ok`（0 error / 0 warning；448 行 / 40 definition rows / 7 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 29 预期 missing-path advisory）；E3 `not-run-docs-only`（stage_base=`3102762b2`）；Feature 130 行 + 本详情文件已注册（Draft）；绑定待 clarify 复扫（A-09） |
 | 2026-12-18 | clarify | Draft | Mode A 无人值守自裁 8 条裁决（Q 9 → 17 append-only）；回写 FR-008/011/016/017/018/019/025、SC-010、A-05/A-09/A-12/A-15、Q-01 closed、Related Feature；Feature 130 绑定复扫**保留不改绑**；引擎 `scripts/python/mieb-assessment.py`（+镜像）、夹具 `tests/fixtures/mieb/` 五场景 id 固定；`validate-requirements.py` `status ok`（0 error / 0 warning；461 行 / 40 definition rows / 7 shared strings）；`pre-analyze-check --stage requirements` decision=pass（0 error / 37 预期 missing-path advisory）；`overlap-check` clear；E3 `not-run-docs-only`（stage_base=`4b06ba233`，`test-evidence/clarify.jsonl`） |
+| 2026-12-18 | plan | Planned | `Draft → Planned`；plan.md / research.md / data-model.md（12 E + 12 I）/ 4 契约 35 条款 / quickstart.md（S-1…S-6）/ feature-ref.md（29 FR / 11 SC、5 声明交付根）落盘；标定 `bounded_max_at: 3` / `per_run_cap: 3`；Expected Artifact Set 122 成员（90 夹具、5 守卫、3 pinned-test）；Fact Impact Sweep affected 3 文件；`pre-analyze-check --stage plan` decision=pass（0 error，预期 missing-path advisory）；`validate-decision-tensions` ok（3 记录）；`overlap-check` 44 关系已裁定；`decomposition-check --mode plan` proceed；同作者审计 A/B 执行并回写（`test-evidence/plan-audit.md`）；E3 `not-run-docs-only`（stage_base=`b4cdca54b`，`test-evidence/plan.jsonl`） |
