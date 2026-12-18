@@ -16,7 +16,7 @@
 
 - **C-24** (no pinning-equals-adherence assertion): owner 页与本次声明的交付面 MUST 说明钉住改善的是交付面、规则是否被遵守仍由运行时传感器读取，MUST NOT 包含「钉住导致遵守 / pinning equals adherence」一类断言；审计输出 MUST NOT 出现 adherence / violation 结论。静态读数可用观察式措辞（declared and resolvable — effect unobserved），不得据此声称有效性。(FR-014)
 
-- **C-25** (scope closure, verbatim commission and writing discipline): `requirements.md` 的 `**Input**` MUST 逐字承载派发简报 §1.1 委托原文（`和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.`，原语言 / 标点 / 空格不变；SC-008 判据为逐字符子串；证据 `test-evidence/verbatim-check.txt`），任何转述 MUST 遵守 Commission Fidelity（宪法 XXV）。变更集 MUST ⊆ `plan.md` § Expected Artifact Set 具名成员 ∪ 规格子树证据类；MUST NOT 引入第二套钉住机制 / 存储 / 注册表 / 评分器，MUST NOT 改写既有 spec 目录（129 及更早）或既有 120 闭集成员，MUST NOT 观测或推断运行时遵从度。新增 / 修改规范正文 MUST 满足写作纪律：`shared/` 定义处核心概念双语、面向人的消息遵守 User-Facing Comprehension、包含性 / 稳定性声明按 Closed-Set Claims 五要件书写（`requirements.md` SC-009）。(FR-001, FR-002, FR-018, FR-020)
+- **C-25** (scope closure, verbatim commission and writing discipline): `requirements.md` 的 `**Input**` MUST 逐字承载派发简报 §1.1 委托原文（`和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.`，原语言 / 标点 / 空格不变；SC-008 判据为逐字符子串；证据 `test-evidence/verbatim-check.txt`），任何转述 MUST 遵守 Commission Fidelity（宪法 XXV）。变更集 MUST ⊆ `requirements.md` SC-009 的允许差异集（`plan.md` § Expected Artifact Set 具名成员 ∪ 本特性规格子树 `.specify/specs/132-pinning-audit/` 路径前缀下全部文件 ∪ `.specify/features/120-pinning-methodology.md`）；MUST NOT 引入第二套钉住机制 / 存储 / 注册表 / 评分器，MUST NOT 改写既有 spec 目录（129 及更早）或既有 120 闭集成员，MUST NOT 观测或推断运行时遵从度。新增 / 修改规范正文 MUST 满足写作纪律：`shared/` 定义处核心概念双语、面向人的消息遵守 User-Facing Comprehension、包含性 / 稳定性声明按 Closed-Set Claims 五要件书写（`requirements.md` SC-009）。(FR-001, FR-002, FR-018, FR-020)
 
 - **C-26** (zero new dependencies): 引擎与守卫 MUST 仅依赖 CPython 标准库与既有仓内 helper（`scripts/python/script_interface_cli.py`、`scripts/python/declaration_reader.py`），MUST NOT 新增第三方依赖，MUST 保持 `pyproject.toml` 的 `requires-python = ">=3.8"` 兼容；不新增打包依赖或构建步骤。(FR-018)
 
@@ -24,7 +24,7 @@
 
 | 条款 | FR | 判定 |
 |------|-----|------|
-| C-21 / C-22 | FR-013, FR-014 | owner 页定位检索（语法 / keys / locator / 主题 / 标签 / 不可观测面 / 两轴句）；既有闭集与计量守卫绿；`FACES` 12 守卫绿 |
+| C-21 / C-22 | FR-013, FR-014 | owner 页定位检索（语法 / keys / locator / 主题 / 标签 / 不可观测面 / 两轴句）；既有闭集与计量守卫相对冻结基线零新增失败；`FACES` 12 守卫绿 |
 | C-23 / C-24 | FR-002, FR-014 | 109 owner / 引擎 / 5 事实基线字节差为零；输出与 owner 文本缺席陈述与边界断言 |
-| C-25 | FR-001, FR-002, FR-018, FR-020 | 变更集 ⊆ EAS ∪ 证据类；`**Input**` 逐字符比对；结构化搜索零新增机制；写作抽查 |
+| C-25 | FR-001, FR-002, FR-018, FR-020 | 变更集 ⊆ SC-009 允许差异集（EAS ∪ 规格子树 ∪ 120 绑定注记）；`**Input**` 逐字符比对；结构化搜索零新增机制；写作抽查 |
 | C-26 | FR-018 | 依赖审计：stdlib + helper only；`requires-python` 不变 |

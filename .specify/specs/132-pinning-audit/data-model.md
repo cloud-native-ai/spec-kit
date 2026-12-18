@@ -15,7 +15,7 @@
 | `kind` | yes | [[STR-005]] fact: `pin` \| `emphasis` |
 | `form` | yes | [[STR-006]] fact: `pointer` \| `inline` |
 | `site` | yes | locator `path#Heading`（E-2）；声明块所在位置紧邻的标题 |
-| `sites` | iff `kind=emphasis` | `\|` 分隔的 ≥2 个 locator，无空项，含主 `site`；`kind=pin` 禁止 |
+| `sites` | iff `kind=emphasis` | `\|` 分隔的 ≥2 个 locator，无空项；`kind=pin` 禁止（主 `site` 是否在 `sites` 内归 E-5a，越界记 `emphasis-incomplete`，不属字段矩阵违规） |
 | `owner` | iff `form=pointer`（`inline` 可选） | locator `path#Heading`，指向被钉内容的权威 |
 | `theme` | yes | 单行逐字摘录；无 `owner` 时为身份键；第二 owner 与漂移比较的逐字半边 |
 | `consumer` | yes | 非空 token，命名必须到达被钉内容的读者 |
@@ -61,7 +61,7 @@
 
 主题身份 = 存在 `owner` 时为 owner 目标，否则为逐字 `theme` 文本。审计按主题身份分组执行强调规则（E-5a）；另按逐字 `theme` 文本分组执行第二 owner 比较（E-5b）。两个分组回答不同问题，互不替代；单站点组无需强调声明。
 
-- **E-5a Emphasis group**：组内恰一个 `kind=emphasis` 声明（置于主 `site` 邻近，`site` ∈ `sites`），其 `sites` 列出全组站点。组内第二个及以后的 emphasis → `emphasis-incomplete`；主 `site` 不在 `sites` 内 → `emphasis-incomplete`；`sites` 列出的站点无 pin 声明 → `emphasis-incomplete`（identity = 该缺失站点条目）；列出站点的 pin 声明身份或逐字 `theme` 与强调声明不一致 → `emphasis-drift`（报在该站点声明）；组内未列入 `sites` 的 pin 成员 → `undeclared-duplicate`；组内无 emphasis 声明且 ≥2 个不同站点各持 pin → 每个成员一条 `undeclared-duplicate`。
+- **E-5a Emphasis group**：组内恰一个 `kind=emphasis` 声明（置于主 `site` 邻近，`site` ∈ `sites`），其 `sites` 列出全组站点。组内第二个及以后的 emphasis → `emphasis-incomplete`；主 `site` 不在 `sites` 内 → `emphasis-incomplete`（唯一标签；不记 `invalid-declaration`）；`sites` 列出的站点无 pin 声明 → `emphasis-incomplete`（identity = 该缺失站点条目）；列出站点的 pin 声明身份或逐字 `theme` 与强调声明不一致 → `emphasis-drift`（报在该站点声明）；组内未列入 `sites` 的 pin 成员 → `undeclared-duplicate`；组内无 emphasis 声明且 ≥2 个不同站点各持 pin → 每个成员一条 `undeclared-duplicate`。
 - **E-5b Second owner**：同一逐字 `theme` 文本组内，权威值集合（`owner` 目标或其缺失各计一值）≥2 个不同值 → `second-owner`（每组一条，报在首个成员，identity = 该成员 site）。
 
 ### E-6 — Finding（审计发现）
@@ -74,7 +74,7 @@
 | `message` | 一句陈述性句子，点名被违反的规则 |
 | `identity` | 声明类 finding 为声明 site locator；`unreadable-carrier` 为 `—` |
 
-10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规，一块一条、消息列全部违规；或邻接性不符；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形；锚在相关 emphasis 声明）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件不可读；每文件一条，identity `—`）。
+10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规（不含主 `site` 不在 `sites` 内，见 E-1 / V-03），一块一条、消息列全部违规；或邻接性不符；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形：第二条 emphasis、主 `site` 不在 `sites` 内、列出站点无 pin 声明；锚在相关 emphasis 声明）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件不可读；每文件一条，identity `—`）。
 
 ### E-7 — Budget Reading & Exception（预算读数与例外）
 
@@ -117,10 +117,10 @@
 
 ## Invariants
 
-- **I-01** — 一块一条声明；畸形约束合并为恰一条 `invalid-declaration`，消息列出全部违规。
-- **I-02** — `kind=pin` 禁止 `sites`；`kind=emphasis` 必带 `sites`（≥2，无空项，含 `site`）。
+- **I-01** — 一块一条声明；畸形约束（语法 / 字段矩阵，不含主 `site` 不在 `sites` 内）合并为恰一条 `invalid-declaration`，消息列出全部违规；主 `site` 不在 `sites` 内归 E-5a 记 `emphasis-incomplete`。
+- **I-02** — `kind=pin` 禁止 `sites`；`kind=emphasis` 必带 `sites`（≥2，无空项；主 `site` 在 `sites` 内归 E-5a 判定，越界记 `emphasis-incomplete`）。
 - **I-03** — `theme` 恒必填；`form=pointer` 必须带 `owner`，`form=inline` 可选；二者相互独立。
-- **I-04** — 主题组 ≥2 站点需恰一个完整 emphasis 声明且主 `site` 在 `sites` 内。
+- **I-04** — 主题组 ≥2 站点需恰一个完整 emphasis 声明且主 `site` 在 `sites` 内（越界记 `emphasis-incomplete`，见 E-5a）。
 - **I-05** — 每条声明的 `site` 标题在其载体解析；失败为 `stale-pin`；邻接不符为 `invalid-declaration`。
 - **I-06** — 每个在场的 `owner` 目标解析（路径 + 标题恰一次）；失败为 `dangling-pointer`。
 - **I-07** — 同文本单权威：逐字 theme 文本组内 ≥2 个不同权威值为 `second-owner`；同权威的重复走强调规则。
@@ -135,7 +135,7 @@
 
 - **V-01** — 声明块首行必须逐字为 [[STR-002]]、末行逐字 `-->`；块内每行必须匹配 `key: value` 且不得含空白行（空白行构成违规）；键必须在 11 键闭集内且不重复；必填 7 键非空；`priority` 为整数；未闭合块记 `invalid-declaration` 并在块终止处收敛扫描。
 - **V-02** — `kind` / `form` 必须属于 [[STR-005]] / [[STR-006]] 事实成员；超域归 `invalid-declaration`。
-- **V-03** — `form=pointer` 缺 `owner` → 违规；`kind=pin` 带 `sites` → 违规；`kind=emphasis` 缺 `sites` / `sites` 少于 2 项 / 含空项 / 主 `site` 不在 `sites` → 违规。
+- **V-03** — `form=pointer` 缺 `owner` → 违规（`invalid-declaration`）；`kind=pin` 带 `sites` → 违规（`invalid-declaration`）；`kind=emphasis` 缺 `sites` / `sites` 少于 2 项 / 含空项 → 违规（`invalid-declaration`）；主 `site` 不在 `sites` 内 → `emphasis-incomplete`（E-5a），不计入字段矩阵违规。
 - **V-04** — 声明块最近的非空非注释行必须是其 `site` 点名标题（标题文本相等）且载体路径等于 site 路径；否则 `invalid-declaration`。
 - **V-05** — locator 缺 `#` / 缺 path / 标题为空 / 文件不存在 / 标题出现次数 ≠ 1 → 不可解析（`stale-pin` 或 `dangling-pointer`）。
 - **V-06** — 写入 `unreadable` 的路径以解析后的绝对路径去重；不可读目标同时记入 `unreadable` 并跳过该声明后续判定。

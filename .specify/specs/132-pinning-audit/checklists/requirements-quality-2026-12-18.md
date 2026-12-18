@@ -60,7 +60,7 @@
 
 - [ ] CHK027 - 「相关守卫 MUST 在同一变更中更新且不削弱」的受影响钉值是否具名——需求未列 `FACES` 11→12、`len(keys) == 16` 计量、阈值字面量守卫与 dated 记录清单等钉点（仅 plan 与 tasks 点名）；需求层是否给出可复算清单或指认 plan 为其 owner？ [Completeness, Measurability, FR-013, SC-005]
 - [ ] CHK028 - 新增说明表如何避开既有计量单位与阈值字面量守卫是否上升为需求约束——「不改写既有闭集与计量单位」是否涵盖「新表 MUST 使用与三张既有表不同的表头」与「新增文本不引入阈值字面量」，该判据目前只在契约条款成文？ [Clarity, Consistency, FR-013, SC-005]
-- [ ] CHK029 - SC-005 的「既有 pinning 守卫绿」与 FR-019 / SC-007 的「失败名相对冻结基线 `comm -13` 为空」是否冲突——research 与 plan 记录 `test_pinning_distribution.py` 的两条测试在基线即红；SC-005 应读作「零新增失败」还是要求修复既有红项（后者与 FR-002 不改写 120 规格目录矛盾）？ [Conflict, Consistency, FR-019, SC-005, SC-007]
+- [ ] CHK029 - SC-005 的「既有 pinning 守卫相对冻结基线零新增失败（失败名 `comm -13` 为空）」与 FR-019 / SC-007 的「失败名相对冻结基线 `comm -13` 为空」是否一致——research 与 plan 记录 `test_pinning_distribution.py` 的两条测试在基线即红；SC-005 是否读作「零新增失败」而非要求修复既有红项（后者与 FR-002 不改写 120 规格目录矛盾）？（repair-r1：已一致，冲突消除） [Conflict, Consistency, FR-019, SC-005, SC-007]
 - [ ] CHK030 - prompt-adherence 互引的「至多一条指针行」是否可判定——该指针行可落在哪一份载体（109 owner 文档 / 引擎 / 5 份事实中的哪一个）、由谁裁定「确需互引」，默认零字节差与例外批准方式是否写明？ [Ambiguity, Consistency, FR-014, SC-005]
 - [ ] CHK031 - 「无第二注册表 / 持久存储 / 评分器 / pin 生命周期状态域」的判定面是否可复算——哪些文件、字段或持久状态会被判为违反（如 `exceptions` 输出类与「无例外注册表」的边界、finding 投影与生命周期状态的边界）？ [Ambiguity, Measurability, FR-002, FR-014, SC-005]
 
@@ -78,7 +78,7 @@
 
 ## 十、成功判据、范围闭合与阶段证据 (Requirement Measurability & Traceability)
 
-- [ ] CHK038 - SC-009 的允许差异集是否覆盖全部本线产物——`plan.md` 的 Expected Artifact Set 与「本特性规格子树证据类」未明确纳入 `checklists/` 下本阶段新增 dated checklist、`checkpoints/`、`journal.md` 与 `.specify/features/120-pinning-methodology.md` 的绑定注记；包含性声明能否放行这些路径？ [Gap, Completeness, FR-002, SC-009]
+- [ ] CHK038 - SC-009 的允许差异集是否覆盖全部本线产物——`plan.md` 的 Expected Artifact Set 与 `.specify/specs/132-pinning-audit/` 路径前缀下全部文件（含 `checklists/` 下本阶段新增 dated checklist、`checkpoints/`、`journal.md`、`test-evidence/`）及 `.specify/features/120-pinning-methodology.md` 的绑定注记是否均已明示；包含性声明能否放行这些路径？（repair-r1：SC-009 已显式命名上述路径） [Gap, Completeness, FR-002, SC-009]
 - [ ] CHK039 - SC-009 的「未定义聚合词清零」与「结构不变量」是否可判定——哪些词属于「未定义聚合词」的封闭清单、由什么扫描判定，「允许集之内的结构不变量」（无占位、既有闭集与表头不变、指针可解析）是否在需求层列举或指认 owner？ [Ambiguity, Measurability, FR-018, SC-009]
 - [ ] CHK040 - FR-020 与 SC-010 的 requirements 阶段钉值是否声明时效——`stage_base=3ee961a171565325fbab611b25f612746aa9c0ed` 与六项固定证据清单仅对 requirements 阶段成立（后续 clarify / plan / tasks / checklist 阶段各自以本阶段 `stage_base` 记 E3），需求是否明示该条范围与 A-14「本阶段」的时效？ [Consistency, Clarity, FR-020, SC-010]
 

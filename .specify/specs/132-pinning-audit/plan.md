@@ -34,7 +34,7 @@
 **Target Platform**: 框架仓（framework sources + `.specify/` 运行时镜像，两顶帽子）+ 下游项目经既有镜像 / init 分发；`tests/` 与规格子树为本仓守卫 / 设计面（不随框架分发）。
 **Project Type**: prompt/document framework + CLI 分发包（Markdown 规则正文 + 只读确定性 Python 引擎 + 声明事实 + pytest 契约守卫；无 UI、无网络、无常驻服务）。
 **Performance Goals**: 无运行时 SLA；本地只读扫描（本仓 `skills` 442 / `templates` 49 / `shared` 92 个 Markdown 载体，M-09），线性复杂度；预算委派至多每内联载体一次子进程调用。
-**Constraints**: 变更集 MUST ⊆ `plan.md` § Expected Artifact Set ∪ 规格子树证据类（`requirements.md` SC-009 五要件：基线参照物 = feature base `3ee961a171565325fbab611b25f612746aa9c0ed`；比较单元 = plan 声明的产物类；允许差异集 = Expected Artifact Set 具名成员 ∪ 本特性规格子树证据类；允许集之外与基线逐字节一致）；只读引擎零写盘 / 零网络 / 无索引；零新机制 / 服务 / 命令；既有 120 闭集与计量单位不回退；109 零字节差；镜像由生成器产出不手改；既有守卫不削弱；写作满足双语、面向读者与 closed-set-claims。
+**Constraints**: 变更集 MUST ⊆ `plan.md` § Expected Artifact Set 具名成员 ∪ 本特性规格子树 `.specify/specs/132-pinning-audit/` 路径前缀下全部文件 ∪ `.specify/features/120-pinning-methodology.md`（`requirements.md` SC-009 五要件：基线参照物 = feature base `3ee961a171565325fbab611b25f612746aa9c0ed`；比较单元 = plan 声明的产物类；允许差异集 = Expected Artifact Set 具名成员 ∪ 本特性规格子树 `.specify/specs/132-pinning-audit/` 路径前缀下全部文件（含 `requirements.md` / `checklists/` / `checkpoints/` / `journal.md` / `coverage-baseline.txt` / `test-evidence/`）∪ `.specify/features/120-pinning-methodology.md`；允许集之外与基线逐字节一致）；只读引擎零写盘 / 零网络 / 无索引；零新机制 / 服务 / 命令；既有 120 闭集与计量单位不回退；109 零字节差；镜像由生成器产出不手改；既有守卫不削弱；写作满足双语、面向读者与 closed-set-claims。
 **Scale/Scope**: 4 份新事实 + 1 个新引擎 + 1 个 owner 页扩展 + contract.yaml 追加登记 + 2 个命令模板接线（8 个 per-tool 副本）+ framework-map 6 行更新 + 5 个新守卫模块 + 2 个既有守卫同趟扩展；plan 设计 bundle：4 份契约（33 条款）+ data-model + quickstart + feature-ref + research；生命周期载体 `.specify/features.md` 132 行与 `.specify/features/132-pinning-audit.md`。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
@@ -85,11 +85,11 @@
 | XXIII | AI-Generated Code Review Policy | ✅ Pass | 本变更为 AI 撰写；合并历史评审按既有 git workflow 声明执行；不新增第二评审台账 |
 | XXIV | Surface Interface Classification (表面接口分类) | ✅ Pass | 无新 command / skill 面；引擎为只读内部脚本（非 human-facing command）；现有面朝向不变 |
 | XXV | Commission Fidelity (委托保真) | ✅ Pass | 委托原文在 requirements `**Input**` 逐字承载（SC-008）；本 Summary 携带 owner 形态 fidelity ledger（封闭字段 `source_span` / `kind` / `target_span`，按原文序） |
-| XXVI | Gitignore Discipline (忽略纪律) | ✅ Pass | 无未忽略 scratch 载入：探针在 `.specify/.tmp/`（已忽略）并清理；变更集只含 Expected Artifact Set 与规格子树证据类 |
+| XXVI | Gitignore Discipline (忽略纪律) | ✅ Pass | 无未忽略 scratch 载入：探针在 `.specify/.tmp/`（已忽略）并清理；变更集只含 Expected Artifact Set 与 SC-009 允许差异集（本特性规格子树 `.specify/specs/132-pinning-audit/` 与 `.specify/features/120-pinning-methodology.md`） |
 
 **Gates Status**: ✅ All gates pass — 26/26 rows Pass，无 Fail / Partial 行。
 
-**Re-check after Phase 1**: 2026-12-18 — 设计产物（`research.md`、`data-model.md`、4 份契约、`quickstart.md`、`feature-ref.md`）落盘后复核本表：26 行维持 Pass。复检要点：① 33 条契约条款与 FR-001…FR-020 全覆盖（`feature-ref.md` 映射表）；② 契约与 `data-model.md` E-1…E-11 / I-01…I-13 / V-01…V-16 一致（键集、locator、身份分组、标签锚点、预算三值、退出四态）；③ 接线锚点与真实模板行号一致（plan.md line 60 / implement.md line 52 的 `- **Outputs**:` 之后）；④ Fact Impact Sweep `affected: 2`（`test_pinning_owner_page.py` FACES、`test_declaration_facts.py` 允许键集合）且新守卫进入 Expected Artifact Set；⑤ 变更集 ⊆ Expected Artifact Set ∪ 规格子树证据类，无未定义聚合词。
+**Re-check after Phase 1**: 2026-12-18 — 设计产物（`research.md`、`data-model.md`、4 份契约、`quickstart.md`、`feature-ref.md`）落盘后复核本表：26 行维持 Pass。复检要点：① 33 条契约条款与 FR-001…FR-020 全覆盖（`feature-ref.md` 映射表）；② 契约与 `data-model.md` E-1…E-11 / I-01…I-13 / V-01…V-16 一致（键集、locator、身份分组、标签锚点、预算三值、退出四态）；③ 接线锚点与真实模板行号一致（plan.md line 60 / implement.md line 52 的 `- **Outputs**:` 之后）；④ Fact Impact Sweep `affected: 2`（`test_pinning_owner_page.py` FACES、`test_declaration_facts.py` 允许键集合）且新守卫进入 Expected Artifact Set；⑤ 变更集 ⊆ Expected Artifact Set ∪ SC-009 允许差异集（本特性规格子树 `.specify/specs/132-pinning-audit/` 与 `.specify/features/120-pinning-methodology.md`），无未定义聚合词。
 
 ## Decision Tensions
 
@@ -430,7 +430,7 @@ Backfilled after the artifacts landed (counts measured from the written files, 2
 | Quickstart | `quickstart.md` | 5 scenarios（S-1 作者流无命令；S-2 本阶段已执行只读基线；S-3 审计入口逐例声明；S-4 接线与分发逐例声明；S-5 阶段门复算） |
 | Feature reference | `feature-ref.md` | 17 delivery roots + 7 mirror mapping rows + FR→clause 20 rows + SC→evidence 10 rows + cross-feature 5 rows + registry/lifecycle |
 | Research | `research.md` | M-01…M-18 + R1…R10（`test-evidence/plan-measurements.txt`） |
-| Evidence (evidence-sink class，证据落点类) | `test-evidence/`（本特性规格子树证据类） | plan-gates.txt / plan-audit.md / plan.jsonl / plan-measurements.txt |
+| Evidence (evidence-sink class，证据落点类) | `test-evidence/`（规格子树 `.specify/specs/132-pinning-audit/` 内） | plan-gates.txt / plan-audit.md / plan.jsonl / plan-measurements.txt |
 
 契约形态读数（2026-12-18，`clause_extract.py` 复算）：四份契约的条款定义行（`- **C-NN** ...`）均可提取；`pre-analyze-check --stage plan` 的门读数见 `test-evidence/plan-gates.txt`（以该门实际输出为准，本节不预写计数）。
 
