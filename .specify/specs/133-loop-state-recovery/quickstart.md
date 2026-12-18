@@ -19,7 +19,7 @@
 | 命令 | 实测读数 |
 |------|----------|
 | `python3 .specify/scripts/python/validate-requirements.py .specify/specs/133-loop-state-recovery/requirements.md` | `status: ok`；7 项 check 全 pass；`scanned: 403 lines, 30 definition rows, 8 shared strings`；`0 error(s), 0 warning(s)`；exit 0 |
-| `python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/133-loop-state-recovery --stage plan --repo .` | `decision=pass errors=0 advisories=81`（64 external-clause + 17 missing-path）；`fr=20 sc=10 tasks=0 clauses=70 files=11`；exit 0 |
+| `python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/133-loop-state-recovery --stage plan --repo .` | `decision=pass errors=0 advisories=81`（64 external-clause + 17 missing-path）；`tasks=0 fr=20 sc=10 clauses=70 files=11`；exit 0 |
 | `python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/133-loop-state-recovery` | `status: ok`；6 项 check 全 pass；`scanned: 437 lines, 2 record(s)`；`0 error(s), 0 warning(s)`；exit 0 |
 | `python3 scripts/python/sync-mirrors.py --check --only skills/external/sdd-loop-driver` | `ok    skills/external/ == .specify/skills/ (35 files, byte-identical)`；exit 0 |
 | `python3 skills/external/sdd-loop-driver/scripts/loop-state.py --version` | `loop-state.py 0.0.22`（单行）；exit 0 |
