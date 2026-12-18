@@ -281,8 +281,17 @@ def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untou
     for key, value in baseline.items():
         assert key in contract, "pre-existing contract key vanished: %s (C-03)" % key
         assert contract[key] == value, "pre-existing contract key changed: %s (C-03)" % key
-    assert set(contract) - set(baseline) == {"pre-action-structure-review"}, (
-        "the only contract addition must be the single flat registration line (C-03)"
+    # Feature 132 (pinning-audit, contract C-27) adds four flat pinning-fact registration
+    # keys on top of the 131 baseline; the pre-existing keys stay untouched. The exact
+    # additive set is pinned so an unrelated addition still fails this guard.
+    allowed_post_baseline = {
+        "pre-action-structure-review",
+        "pinning-declaration-kinds", "pinning-forms",
+        "pinning-finding-labels", "pinning-scan-surface",
+    }
+    assert set(contract) - set(baseline) == allowed_post_baseline, (
+        "contract additions must be the registered post-baseline flat keys only (C-03); "
+        "found extra: %r" % (set(contract) - set(baseline) - allowed_post_baseline)
     )
     mirror = _require_file(CONTRACT_MIRROR)
     assert mirror.read_bytes() == _require_file(CONTRACT_YAML).read_bytes(), (
