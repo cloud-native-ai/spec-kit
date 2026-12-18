@@ -144,6 +144,6 @@ GATE-1 PASS · GATE-2 PASS · GATE-3 PASS · GATE-4 PASS · GATE-5 PASS — ever
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=3ee961a171565325fbab611b25f612746aa9c0ed
-HARD_GATE_END_SHA=1342e2ba3669e87c4c3f8e4f644d098e081edede
-（`end` 先由 implement 收尾记录写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`。`end^` = `CLOSURE_READING_COMMIT` = `1342e2ba3669e87c4c3f8e4f644d098e081edede`；`base` 取本线 feature base `3ee961a171565325fbab611b25f612746aa9c0ed`（worktree 分支基点，即 requirements 落盘前基线）。）
+HARD_GATE_END_SHA=0e708636dc189d5f52ee188577bfc2676c3af54d
+（`end` 已由驱动 U4 在收尾提交落账后重写为被校验收尾提交本身 `0e708636d`；其第一父 = `CLOSURE_READING_COMMIT` = `1342e2ba3`；`base` 取本线 feature base `3ee961a171565325fbab611b25f612746aa9c0ed`（worktree 分支基点，即 requirements 落盘前基线）。）
 
