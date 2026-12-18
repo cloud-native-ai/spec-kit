@@ -425,11 +425,13 @@ def test_c14_text_and_json_finding_sets_agree_and_no_score_surface(tmp_path):
 
 def test_c15_sorting_repo_relative_paths_and_two_runs_byte_identical(tmp_path):
     ws = tmp_path / "ws"
-    _declare(ws, "skills/z/Z.md", "Rule")
-    _declare(ws, "skills/a/A.md", "Rule")
-    _declare(ws, "skills/e/E2.md", "Rule", extra={"exception": "reviewed exception"},
+    _declare(ws, "skills/z/Z.md", "Rule", extra={"theme": "z theme"})
+    _declare(ws, "skills/a/A.md", "Rule", extra={"theme": "a theme"})
+    _declare(ws, "skills/e/E2.md", "Rule",
+             extra={"theme": "e2 theme", "exception": "reviewed exception"},
              body_after="\n## Examples\n\nA worked example of the pinned rule in use.\n")
-    _declare(ws, "skills/e/E1.md", "Rule", extra={"exception": "reviewed exception"},
+    _declare(ws, "skills/e/E1.md", "Rule",
+             extra={"theme": "e1 theme", "exception": "reviewed exception"},
              body_after="\n## Examples\n\nA worked example of the pinned rule in use.\n")
     _declare(ws, "skills/u/U1.md", "Rule", site="skills/u/U1.md#Missing Heading")
     _declare(ws, "skills/u/U0.md", "Rule", site="skills/u/U0.md#Missing Heading")
@@ -599,8 +601,8 @@ def test_c17_zero_network_socket_guard_active(tmp_path):
 def test_c17_sole_subprocess_is_one_delegation_per_inline_skills_carrier(tmp_path):
     repo = _engine_repo_copy(tmp_path, name="engine_repo", owner="stub")
     ws = tmp_path / "ws"
-    _declare(ws, "skills/a/A.md", "Rule")
-    _declare(ws, "skills/b/B.md", "Rule")
+    _declare(ws, "skills/a/A.md", "Rule", extra={"theme": "theme a"})
+    _declare(ws, "skills/b/B.md", "Rule", extra={"theme": "theme b"})
     owner = _target(ws, "skills/owner/O.md", "Owner Target")
     _declare(ws, "skills/c/C.md", "Rule", form="pointer", extra={"owner": owner})
     log = tmp_path / "stub-calls.log"
@@ -1223,8 +1225,8 @@ def test_c09_instruction_surface_budget_readings(tmp_path):
 
 def test_c09_templates_and_shared_carriers_read_not_evaluable(tmp_path):
     ws = tmp_path / "ws"
-    _declare(ws, "templates/doc.md", "Rule")
-    _declare(ws, "shared/doc.md", "Rule")
+    _declare(ws, "templates/doc.md", "Rule", extra={"theme": "templates doc theme"})
+    _declare(ws, "shared/doc.md", "Rule", extra={"theme": "shared doc theme"})
     payload = _json_of(_run("--workspace-root", str(ws), "--json"))
     assert payload["families"] == ["templates", "shared"]
     assert payload["budget"] == [
