@@ -390,13 +390,14 @@ def test_recover_envelope_fields_and_exit_ladder(tmp_path):
     bad_flag = ws.recover("--break-lock")
     assert bad_flag.returncode == 2
 
-    ws.write_spine(state="stalled", run_id="run-1")
-    ws.spine.write_text(
-        ws.spine.read_text(encoding="utf-8").replace(
+    ws2 = RecoveryWorkspace(tmp_path / "refused")
+    ws2.write_spine(state="stalled", run_id="run-1")
+    ws2.spine.write_text(
+        ws2.spine.read_text(encoding="utf-8").replace(
             "spine_run_id: run-1\n", ""),
         encoding="utf-8",
     )
-    refused = ws.recover("--apply")
+    refused = ws2.recover("--apply")
     assert refused.returncode == 1
     renv = _json(refused)
     assert renv["result"] == "refused"
@@ -505,6 +506,7 @@ def test_watch_verify_none_zero_write_matrix(tmp_path):
         assert env["action"] == "none"
         assert env["result"] == expected
         assert env["applied"] is False
+        assert env["requires_salvage"] is False
         assert env["steps"] == []
     assert _state_signature(none_ws) == none_before
 
@@ -525,6 +527,7 @@ def test_watch_verify_none_zero_write_matrix(tmp_path):
     assert env["action"] == "verify"
     assert env["result"] == "already-applied"
     assert env["applied"] is False
+    assert env["requires_salvage"] is False
     assert _state_signature(verify_ws) == v_before
     assert verify_ws.git("rev-parse", "HEAD").stdout.strip() == v_head
     assert not (verify_ws.state_dir / ("recover-%s.lock" % LINE)).exists()
@@ -532,6 +535,8 @@ def test_watch_verify_none_zero_write_matrix(tmp_path):
     # -- watch: refresh only the watchbeat marker ---------------------------
     watch_ws = RecoveryWorkspace(tmp_path / "watch")
     watch_ws.write_spine(state="running", run_id="run-1")
+    pid, start = _live_pid_and_start()
+    watch_ws.write_pid(pid=pid, start=start, run="run-1")
     watch_ws.write_heartbeat(run="run-1")
     fake_watch = watch_ws.write_fake_watch(window=200)
     w_before = _state_signature(watch_ws)
@@ -552,6 +557,7 @@ def test_watch_verify_none_zero_write_matrix(tmp_path):
     assert aenv["action"] == "watch"
     assert aenv["result"] == "applied"
     assert aenv["applied"] is True
+    assert aenv["requires_salvage"] is False
     marker = watch_ws.path("watchbeat").read_text(encoding="utf-8")
     assert re.match(
         r"^run=run-1 stage=tasks window=200 at=\d+ event=watch-return\n$",
@@ -575,6 +581,7 @@ def test_watch_verify_none_zero_write_matrix(tmp_path):
     # explicit --window wins over thresholds.window
     explicit_ws = RecoveryWorkspace(tmp_path / "watch-explicit")
     explicit_ws.write_spine(state="running", run_id="run-1")
+    explicit_ws.write_pid(pid=pid, start=start, run="run-1")
     explicit_ws.write_heartbeat(run="run-1")
     explicit_fake = explicit_ws.write_fake_watch(window=200)
     proc = explicit_ws.recover("--apply", "--window", "120",

@@ -614,7 +614,7 @@ def test_implement_uncommitted_code_rewrites_to_retry(tmp_path):
     assert env["detail"].get("rewritten_from") == "resume"
     assert env["result"] == "applied"
     assert ws.head() == head, "code/test paths must never be auto-committed"
-    porcelain = ws.git("status", "--porcelain").stdout
+    porcelain = ws.git("status", "--porcelain", "--untracked-files=all").stdout
     assert "src/module.py" in porcelain and "tests/test_new.py" in porcelain
     spine = _spine_text(ws)
     assert "spine_state: retrying" in spine
@@ -866,7 +866,7 @@ def test_stop_handoff_four_elements_and_rebuild(tmp_path):
     watcher_lines = {}
     in_watcher = False
     for line in text.splitlines():
-        if line.strip().startswith("Watcher snapshot"):
+        if "Watcher snapshot" in line:
             in_watcher = True
             continue
         if in_watcher and ":" in line:

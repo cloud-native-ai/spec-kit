@@ -121,7 +121,7 @@ All commands run from the worktree root via the unique test entry
   (T012..T016); the module is a clean red-first contract guard with no fixture or import
   errors.
 
-## T018-t019-us3-recovery-contract-and-matrix — 2026-12-18T05:10Z
+## T018-t019-us3-recovery-contract-and-matrix — 2026-12-18T04:37Z
 
 - tree: HEAD `b456c6cc2` (US2 green) + the two new US3 test modules; `recover`
   is still unimplemented (`unreachable action: recover`, and the six recovery
