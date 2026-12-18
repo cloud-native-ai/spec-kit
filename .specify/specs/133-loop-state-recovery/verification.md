@@ -212,3 +212,9 @@ report; the remaining DoD-8 clauses (both carriers synchronized, no Feature 133
 row/detail, no push, no automatic kill/merge/evidence deletion/worktree
 removal) remain satisfied. The inline annotation on the DoD-8 row in
 `tasks.md` carries the same ruling.
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=3ee961a171565325fbab611b25f612746aa9c0ed
+HARD_GATE_END_SHA=2940e3738785b623614aa8eda785eeb25d530df6
+`base` 取本线 feature base `3ee961a17`。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
