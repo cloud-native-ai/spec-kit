@@ -18,6 +18,8 @@
 
 ## Latest Review
 
+2026-12-18 `/speckit.clarify`（Mode A，无人值守；spec `133-loop-state-recovery`）完成绑定：`133-loop-state-recovery` 作为本 Feature 的剩余切片（065b/065c）演化规格绑定，不新建 Feature 133 行/详情（reuse-first：本 Feature 的 umbrella 规格与 5 份契约已拥有该范围，且本详情记录 `recover` / `check-spine` / `heartbeat-stalled` / `lifecycle-spine-violation` / `salvage` / `apply locks` remain Planned；先例 `121-stateful-skills`→013 与 `065a-state-awareness`→065）。绑定同步落账：本文件 Related Specifications 与 `.specify/features.md` 065 行 Last Updated；Feature 状态保持 `Planned`（clarify 不迁移；终态由索引行 Status 列承接，后续 plan / tasks / implement / review / seal 推进）。该规格追加 5 条裁决（绑定、check-spine 信封与违规码词表、两类中断形态与动作阶梯插入点、recover 旗标与零写语义、resume/retry/stop/锁/钉值测试/文档边界）；`validate-requirements.py` 0 error / 0 warning（403 lines / 30 definition rows / 8 shared strings）；`pre-analyze-check --stage requirements` pass（0 error / 0 advisory）；`overlap-check.py` clear。
+
 2026-11-22 implementation audit: only `snapshot`, `--probe`, and `--self-test` are delivered. The snapshot aggregates state evidence and returns recovery suggestions while detecting six of the eight declared interruption classes. `recover` and `check-spine` still return structured refusals; heartbeat-stalled and lifecycle-spine-violation are not clearly emitted, and recovery apply, salvage, and the apply lock remain unimplemented. `Planned` is therefore retained.
 
 2026-10-21 `/speckit.requirements` 创建规格：52 FR / 10 SC / 5 user stories / 10 key entities / 5 shared strings；`validate-requirements.py` 0 error / 0 warning；质量清单 16/16；源简报逐字归档为 dated record。
@@ -91,6 +93,9 @@
   Plan: .specify/specs/065a-state-awareness/plan.md
   Tasks: .specify/specs/065a-state-awareness/tasks.md（2026-10-21 tasks 阶段；当前活动执行基线）
   Bind: 2026-10-21 `/speckit.plan`（共享 Feature 065；切片目录独立）
+- Remainder-Slices Evolution Specification: .specify/specs/133-loop-state-recovery/requirements.md
+  Quality Checklist: .specify/specs/133-loop-state-recovery/checklists/requirements.md
+  Bind: 2026-12-18 `/speckit.clarify` Mode A（无人值守；reuse-first 门复扫）——绑定本 Feature（`Planned`）作为其剩余切片（065b/065c）演化规格，不新建 Feature 133 行/详情；理由：本 Feature 的 umbrella 规格与 5 份契约已拥有该范围、本详情记录剩余能力 remain Planned；先例 121→013 与 065a→065。Feature 065 的终态由本 Feature 索引行 Status 列承接（clarify 保持 `Planned`），交付/验收记录由本详情承接。
 - Historical Slice (archived 2026-10-22): .specify/archive/specs/066-loop-state-awareness-a/requirements.md
   Quality Checklist: .specify/archive/specs/066-loop-state-awareness-a/checklists/requirements.md
   Parent FR Mapping: .specify/archive/specs/066-loop-state-awareness-a/notes/parent-fr-mapping.md

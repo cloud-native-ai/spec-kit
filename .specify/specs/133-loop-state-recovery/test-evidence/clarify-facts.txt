@@ -1,0 +1,47 @@
+# Clarify facts — 2026-12-18 (line 133-loop-state-recovery, stage clarify, Mode A unattended)
+# Dated record; readings mechanically derived in worktree except where marked.
+
+## Same-author detection gate (shared/workflow/objective-analysis-gate.md)
+- fired: no — requirements.md was authored by the previous stage's independent subagent run (different context); this clarify run did not author it, so independent authorship supplies the fresh context (no delegation wave dispatched).
+- taxonomy scan performed directly by this run against shared/constants/clarify-taxonomy.md (Mode A).
+
+## Feature binding scan (shared/workflow/feature-integration.md § Feature Binding Rules)
+- candidates scanned: .specify/features.md + .specify/features/*.md (grep 065 / 058 / 133)
+- 065 (Planned): owns umbrella .specify/specs/065-loop-interruption-recovery (52 FR / 17 SC / 5 contracts LS-RC-SP-SN-NR) + slice 065a .specify/specs/065a-state-awareness (snapshot / --probe / --self-test only); detail records recover/check-spine/heartbeat-stalled/lifecycle-spine-violation/salvage/apply locks remain Planned -> direct scope match
+- 058 (Implemented): orthogonal owner (U0-U6, state spine, sentinels, watch-target.sh verdict/thresholds) -> not a bind candidate
+- binding precedents: 121-stateful-skills -> Feature 013 (evolution spec, no own Feature row; detail 013 Related Specifications line 130); 065a-state-awareness -> Feature 065 (slice spec, no own Feature row)
+- decision: bind Feature 065 as remainder-slices (065b/065c) evolution spec; do NOT create Feature 133 row/detail
+- integration discharged:
+  - .specify/specs/133-loop-state-recovery/requirements.md Related Feature -> Feature ID 065 / Feature Name SDD 循环中断感知与状态恢复（Loop Interruption Awareness & Recovery）
+  - .specify/features.md 065 row Last Updated + header Last Updated note; Total Features stays 123; no | 133 row (grep count 0)
+  - .specify/features/065-loop-interruption-recovery.md Latest Review dated entry + Related Specifications bullet with bind rationale
+  - status held at Planned (clarify owns no transition; terminal carrier = features.md Status column)
+
+## Taxonomy coverage scan (Mode A) — result
+- Feature Linkage: Missing at requirements (Need clarification) -> Resolved (Q-01)
+- Functional Scope & Behavior: Clear
+- Domain & Data Model: Partial -> resolved (recovery record result values pending|applied|failed; check-spine envelope; stop handoff naming)
+- Interaction & UX Flow: Partial -> resolved (recover flag applicability, window/lock-wait defaults, verify/none result)
+- Non-Functional Quality Attributes: Clear (atomic write, idempotence, no daemon/network; no latency targets demanded)
+- Integration & External Dependencies: Clear (git CLI only; watcher threshold source; no network)
+- Edge Cases & Failure Handling: Clear/Partial -> updated bullets (multi-form order, lock break path, no-run-id dry-run refusal, CLI flags)
+- Constraints & Tradeoffs: Clear
+- Terminology & Consistency: Clear
+- Completion Signals: Clear (SC-001..SC-010 measurable)
+- Misc / Placeholders: Clear (0 [NEEDS CLARIFICATION] markers; validate-requirements marker-count pass)
+- Deferred-by-assumption: Partial -> A-03/A-06/A-07/A-08/A-10/A-11/A-12 ratified and recorded; remaining assumptions are taken decisions or scope/process constraints
+
+## Measured counts (requirements.md, after clarify write-back)
+FR definitions: 20; SC definitions: 10; assumptions: 16; shared strings: 8; user stories: 6; acceptance scenarios: 27; edge case bullets: 22; Clarifications rows: 5 (0 prior -> 5, append-only)
+lines: 403 (validator scan)
+
+## Grounding facts used by the adjudications
+- ah 089 validator code vocabulary (read-only reference): machine-segment-missing, malformed-fence, malformed-line, duplicate-key, bare-state-key, non-spine-key, empty-value, schema-unsupported, state-missing, invalid-state, invalid-stage, invalid-integer, negative-attempt, invalid-epoch, invalid-verdict, invalid-evidence, missing-required-field, invalid-attempt, incomplete-salvage, unexpected-salvage-fields, verdict-state-conflict, branch-mismatch, base-commit-mismatch
+- check-spine envelope fields (ah 089 do_check_spine): schema_version, action, applied, result, steps, reason, violations, spine_path
+- recover envelope fields (ah 090 do_recover): schema_version, operation, action, applied, result, steps, reason, detail, requires_salvage, requires_explicit_decision, decision, line_id, stage, spine_path, state_dir
+- recover flags/defaults (ah 090 + sk run-discipline): --apply, --salvage, repeatable --evidence, --window (watchbeat window), --lock-wait default 2.0, --break-lock
+- sk watcher defaults owner (watch-target.sh --help): window=200s, interval=3s, start-grace=30s, deadline-grace=120s, heartbeat-max-age=120s -> no second constant; window resolved from watcher help when --window absent
+- recovery record fields (065 SP-22): spine_recovery_action/result/at/run_id/attempt/reason + optional spine_handoff_path
+- attempts dir pattern (ah 090): <attempt>-<run-id>-<epoch> with <attempt> = current pre-increment attempt (0 if absent); unique child on collision
+- lock path (065 LS-17): <state-dir>/recover-<line>.lock; O_CREAT|O_EXCL; holder pid/start/run_id/at/action/stage; stale never auto-cleared; --break-lock moves to attempts/
+- pinned refusal test: tests/contract/test_loop_state_contract.py::test_not_implemented_action_refusal_envelope (line 142) -> update to implemented-behavior assertion at implement and disclose (FR-016/A-12)
