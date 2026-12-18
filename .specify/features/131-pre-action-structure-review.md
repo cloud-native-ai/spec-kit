@@ -3,9 +3,9 @@
 **Feature ID**: 131
 **Name**: Pre-Action Structure Review（行动前结构审视）
 **Description**: 从 ai-harness 099/104 移植行动前结构审视（缺口 G2）到 spec-kit：新增 owner 定义（`shared/definitions/pre-action-structure-review-definitions.md`）、声明事实条目（`shared/declarations/facts/pre-action-structure-review.yaml`）与只读确定性判定引擎（`scripts/python/structure-review-check.py`）；把结构面就地接入既有 Concurrency Obligation 一次性前置评估与 concurrency reading record（同一触发、同一 run 身份、同一读数记录、`evidence.structure` 块、零第二存储）；交付可判定的四类结构分类、显式 superagent↔subagent 执行图、粒度界（粒度下限 / 协调成本测试 / 单元数上限）、不可分解路径（既有封闭 serial-reason 词表）、显式降级、只读判定面与四项 seeded 验收场景；MIEB 缺失与常驻指令层不新增小节具名划界。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-18
-**Last Updated**: 2026-12-18（requirements 落盘：FR-001…FR-025 / SC-001…SC-010 / A-01…A-17 / RS-001…RS-010 / EP-001…EP-006；门读数与 E3 not-run-docs-only；stage_base=3ee961a17；clarify Mode A：9 条 Q→A + § Clarified Declared Value Domains + FR/SC/Assumptions 同步修订）
+**Last Updated**: 2026-12-18（requirements 落盘：FR-001…FR-025 / SC-001…SC-010 / A-01…A-17 / RS-001…RS-010 / EP-001…EP-006；门读数与 E3 not-run-docs-only；stage_base=3ee961a17；clarify Mode A：9 条 Q→A + § Clarified Declared Value Domains + FR/SC/Assumptions 同步修订）；2026-12-18（plan 落盘：plan / research / data-model / contracts 4 份 24 条款 / quickstart / feature-ref；状态 Draft → Planned；Decision Tensions T-001…T-003；Fact Impact Sweep affected 1；pre-analyze --stage plan pass；validate-decision-tensions ok；overlap-check clear；E3 not-run-docs-only）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 131（Pre-Action Structure Review（行动前结构审视））的功能范围、当前状态、移植裁决与交付面的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 131（Pre-Action Structure Review（行动前结构审视））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -34,6 +34,14 @@ Requirements 阶段（2026-12-18，无人值守自裁决）：
 
 Clarify 阶段（2026-12-18，Mode A，无人值守自裁决）：9 条 Q→A 追写至 `requirements.md` § Clarifications（`### Session 2026-12-18`）并同步修订 FR/SC/Assumptions/Q-01，新增 § Clarified Declared Value Domains。裁决摘要：FR-006 读法 = 独立 owner 文档成文 + 纯指针挂接（`shared/definitions/subagent-definitions.md` 两树字节未变，FR-021 不缩窄）；声明 fact 值域固定（`structure_classes` 顺序 `must-not-decompose`→`trivial`→`decomposable`→`standard`；`coordination_cost` 轴域/margin 0.25/unit fraction/三条分离义务；`unit_count_ceiling` 4；五拒绝理由；四行 shape→code 映射；九字段结构块 + 条件字段；digest sha256 + canonical-json-sorted-compact-per-unit-newline-joined + 八字段；十项降级理由；`contract.yaml` 追加注册行）；引擎 CLI `--record PATH [--repo PATH] [--json]`、退出码 0/1/2、JSON/人读两面输出 schema 与协议常量固定；记录写者/顶层 units 接缝/既有 reading 零感知/不重算口径固定；粒度界（margin 比较式、ceiling 绑定、拒绝行、类-形态、图良构、条件字段）判据固定；五守卫模块 + `tests/fixtures/structure-review/` 落点与 seeded-red 翻转腿形式固定；FR-025 目标集补 `shared/declarations/contract.yaml` 追加注册行、`tests/contract/test_declaration_facts.py` 加性允许键扩展、131 注册载体与四份生成镜像；绑定复扫保留 131（候选 093/060/064/070/094/095/122 不改绑）；MIEB 0 命中与常驻指令层边界（42,942 B / 43,008 B，余 66 B；H2 live 44 / template 43）复核成立。门读数：validate-requirements `status: ok` 0 error / 0 warning（425 行 / 35 definition rows / 4 shared strings）；pre-analyze `decision=pass` 0 error（40 条预期 missing-path advisory）；overlap-check `decision=clear`；`**Input**` 逐字原文不变；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`）。
 
+Plan 阶段（2026-12-18，设计产物落盘）：
+
+- **Phase 0 实测（`research.md` Q1–Q8 / M-01…M-12）**：ai-harness 099 三载体 306 / 105 / 921 行（只读对照）；本仓 `subagent-definitions.md` 224 行（§ The Concurrency Obligation line 23、Pre-action assessment lines 33–40，无 `Partition declaration` / `Condition-(iv)` 节）；五并发 fact 58/62/35/33/71 行；`declaration_reader.py` 496 行、`script_interface_cli.py` 642 行、`concurrency-check.py` 1575 行、`sync-mirrors.py` 861 行；`--check` rc 0（140 shared / 141 scripts byte-identical）；声明子集探针 parse ok（八 statement 键）；附加 `evidence.structure` 块探针 `reading` decision=pass findings=0 rc 0；MIEB / structure-review 零命中；instructions 42,942 B vs 43,008 B（余 66 B）、H2 44/43；Inherited Blockers 抽取 6 行全部 `not-applicable`。
+- **设计 bundle**：`contracts/` 4 份 24 条款（C-01…C-24：owner-and-declarations / engine-and-cli / reading-and-degree / scenarios-and-guards）；`data-model.md` E-1…E-11 / I-01…I-13 / V-01…V-16；`quickstart.md` S-1…S-4（示例 E-1…E-9 逐例列前提 + 钉住测试）；`feature-ref.md`（交付根、FR→条款 25 行、SC→证据 10 行、镜像映射、跨特性边界、099 对照）。
+- **关键裁决**：独立 owner 文档 + 纯指针挂接（CL-01）；声明 fact 八键值域固定（CL-02）；引擎 `--record PATH [--repo PATH] [--json]`、退出 0/1/2、九 finding 码 + `input-error`、协议/位置常量由声明守卫钉住（CL-03）；结构读区块 `evidence.structure` 与既有 reading 零感知、三元组只渲染不重算（CL-04）；粒度界精确判据（CL-05）；五守卫 + 夹具 48 文件 + 翻转腿（CL-06）；Expected Artifact Set `standard` 77 成员（CL-07）；绑定 131（CL-08）；MIEB 与指令层边界（CL-09）。
+- **三条决策张力**：T-001 独立 owner + 纯指针挂接 vs 编辑集成 owner 加反向指针；T-002 `unit_count_ceiling` 独立声明（值 4）vs 从 slot-and-reserve 推导；T-003 digest 逐 unit 紧凑排序 JSON 换行拼接 sha256 vs 整体数组 JSON / Merkle。
+- **Fact Impact Sweep**：`affected: 1`（`tests/contract/test_declaration_facts.py::test_registration_is_additive_and_both_consumers_are_in_scope`，仅加性 `POST_131_FACT_KEYS` 扩展）；F-1…F-4 零命中；其余 `coincidental`。
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/131-pre-action-structure-review/requirements.md` — 25 FR / 10 SC / 17 assumptions / 10 RS rows / 6 EPs / 4 shared strings; Flow Class `execution`; the delegation originals preserved verbatim in `**Input**`.
@@ -47,8 +55,8 @@ Clarify 阶段（2026-12-18，Mode A，无人值守自裁决）：9 条 Q→A �
 
 ## Planned Delivery
 
-- **Expected artifact set**: 待 plan 阶段落盘（`plan.md` § `### Expected Artifact Set`）
-- **Fact impact sweep**: 待 plan 阶段落盘（`plan.md` § `## Fact Impact Sweep`）
+- **Expected artifact set**: `.specify/specs/131-pre-action-structure-review/plan.md` § `### Expected Artifact Set` — form `standard`
+- **Fact impact sweep**: `.specify/specs/131-pre-action-structure-review/plan.md` § `## Fact Impact Sweep` — `affected: 1`
 
 ## Implementation Notes
 
@@ -68,3 +76,4 @@ Clarify 阶段（2026-12-18，Mode A，无人值守自裁决）：9 条 Q→A �
 |------|-------|--------|------|
 | 2026-12-18 | requirements | Draft | 25 FR / 10 SC / 17 assumptions / 10 RS rows / 6 EPs；`validate-requirements.py` `status ok` 0 error / 0 warning（395 行 / 35 definition rows / 4 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 17 预期 missing-path advisory）；E3 `not-run-docs-only`（stage_base=3ee961a17）；Feature 131 注册为 Draft（Total Features 123 → 124） |
 | 2026-12-18 | clarify | Draft | Mode A：9 条 Q→A 追写（Session 2026-12-18）；新增 § Clarified Declared Value Domains 固定全部机器读值域；FR-003/005/006/013/014/016/017/019/020/021/025、SC-002、A-03/04/17、Q-01 同步修订；绑定复扫保留 131；`validate-requirements.py` `status ok` 0/0（425 行 / 35 definition rows / 4 shared strings）；`pre-analyze-check --stage requirements` decision=pass（0 error / 40 预期 missing-path advisory）；`overlap-check` decision=clear；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`） |
+| 2026-12-18 | plan | Planned | 设计产物落盘：`plan.md` / `research.md`（Q1–Q8 / M-01…M-12）/ `data-model.md`（E-1…E-11 / I-01…I-13 / V-01…V-16）/ `contracts/` 4 份 24 条款（C-01…C-24）/ `quickstart.md`（S-1…S-4）/ `feature-ref.md`；Expected Artifact Set `standard` 77 成员（含 FR-025 目标集、`test_declaration_facts.py` 仅加性 `POST_131_FACT_KEYS`、四镜像、五守卫 + 夹具 48 文件）；Fact Impact Sweep `affected: 1`；Decision Tensions T-001…T-003；`pre-analyze-check --stage plan` pass；`validate-decision-tensions` ok；`overlap-check` clear；E3 `not-run-docs-only`（`test-evidence/plan.jsonl`，stage_base=e72e0f56a）；同作者审计见 `test-evidence/plan-audit.md` |
