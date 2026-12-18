@@ -22,7 +22,7 @@
 
 - **C-16** (exit codes, closed over four states): 退出码封闭为四态：0 — 干净（exceptions 仍可呈现）；1 — 至少一条 finding；2 — 用法或输入错误（未声明选项含 `--` 之后、缺失 / 非法 `--workspace-root`、声明事实缺失 / 损坏 / 结构不合 / 失配）；3 — 至少一个 `unreadable-carrier` 触发（载体或目标不可读；findings 仍完整打印；存在 findings 绝不遮蔽该状态，3 优先于 1）。退出 2 时 MUST NOT 输出读数；退出 3 时 MUST NOT 报告为零 finding 或 clean。(FR-006, FR-009)
 
-- **C-17** (read-only, offline, no index): 审计 MUST 零写盘（含禁用字节码缓存；无缓存、索引、锁或临时文件）、零网络连接、无持久索引；唯一允许的子进程是预算委派对既有 `skill-shape.py` 的一次调用（C-09）。运行前后仓库树哈希 MUST 一致；审计只读扫描面文件、声明事实与预算 owner 输出。(FR-003)
+- **C-17** (read-only, offline, no index): 审计 MUST 零写盘（含禁用字节码缓存；无缓存、索引、锁或临时文件）、零网络连接、无持久索引；唯一允许的子进程是预算委派：每个携带 inline pin 的 `skills` 族载体恰调用一次既有 `skill-shape.py <carrier> --json`（C-09；总调用次数 = 该等载体数，无其他子进程）。运行前后仓库树哈希 MUST 一致；审计只读扫描面文件、声明事实与预算 owner 输出。(FR-003)
 
 - **C-18** (honesty and non-observable surfaces): 读数 MUST 恒携带 [[STR-004]] 事实声明的 5 条 `non_observable`；文本输出与 owner 页 MUST 出现陈述「声明缺席既非遵从也非缺陷；本审计只观测交付面」（英文等价句同步在场于文本输出）。不可读载体 MUST NOT 被报告为零 finding；审计 MUST NOT 断言或暗示规则被遵守或被违反；声明缺席既非遵从也非缺陷。文本形态的缺席陈述固定为：`absence: the absence of pin declarations is neither compliance nor a defect; this audit observes the delivery surface only.（声明缺席既非遵从也非缺陷；本审计只观测交付面）`。(FR-009, FR-014)
 

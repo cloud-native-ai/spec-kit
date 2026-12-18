@@ -61,7 +61,7 @@
 
 主题身份 = 存在 `owner` 时为 owner 目标，否则为逐字 `theme` 文本。审计按主题身份分组执行强调规则（E-5a）；另按逐字 `theme` 文本分组执行第二 owner 比较（E-5b）。两个分组回答不同问题，互不替代；单站点组无需强调声明。
 
-- **E-5a Emphasis group**：组内恰一个 `kind=emphasis` 声明（置于主 `site` 邻近，`site` ∈ `sites`），其 `sites` 列出全组站点。组内第二个及以后的 emphasis → `emphasis-incomplete`；主 `site` 不在 `sites` 内 → `emphasis-incomplete`（唯一标签；不记 `invalid-declaration`）；`sites` 列出的站点无 pin 声明 → `emphasis-incomplete`（identity = 该缺失站点条目）；列出站点的 pin 声明身份或逐字 `theme` 与强调声明不一致 → `emphasis-drift`（报在该站点声明）；组内未列入 `sites` 的 pin 成员 → `undeclared-duplicate`；组内无 emphasis 声明且 ≥2 个不同站点各持 pin → 每个成员一条 `undeclared-duplicate`。
+- **E-5a Emphasis group**：组内恰一个 `kind=emphasis` 声明（置于主 `site` 邻近，`site` ∈ `sites`），其 `sites` 列出全组站点。组内第二个及以后的 emphasis → `emphasis-incomplete`；主 `site` 不在 `sites` 内 → `emphasis-incomplete`（唯一标签；不记 `invalid-declaration`）；`sites` 列出的站点无 pin 声明 → `emphasis-incomplete`（锚在相关 emphasis 声明；identity = 该 emphasis 声明的 site locator，见 E-6）；列出站点的 pin 声明身份或逐字 `theme` 与强调声明不一致 → `emphasis-drift`（报在该站点声明）；组内未列入 `sites` 的 pin 成员 → `undeclared-duplicate`；组内无 emphasis 声明且 ≥2 个不同站点各持 pin → 每个成员一条 `undeclared-duplicate`。
 - **E-5b Second owner**：同一逐字 `theme` 文本组内，权威值集合（`owner` 目标或其缺失各计一值）≥2 个不同值 → `second-owner`（每组一条，报在首个成员，identity = 该成员 site）。
 
 ### E-6 — Finding（审计发现）
@@ -72,9 +72,9 @@
 | `path` | 仓库相对载体路径（声明所在文件，或不可读文件） |
 | `line` | 1 起的声明标记行（不可读文件为 1） |
 | `message` | 一句陈述性句子，点名被违反的规则 |
-| `identity` | 声明类 finding 为声明 site locator；`unreadable-carrier` 为 `—` |
+| `identity` | 声明类 finding 为锚点声明的 site locator；`unreadable-carrier` 为 `—` |
 
-10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规（不含主 `site` 不在 `sites` 内，见 E-1 / V-03），一块一条、消息列全部违规；或站点 locator 解析成功但邻接性不符，见 E-2 / V-04；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析，含目标文件不存在、标题 0 次或 >1 次；解析先行于邻接性判定，解析失败只记本标签、不再判邻接性；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形：第二条 emphasis、主 `site` 不在 `sites` 内、列出站点无 pin 声明；锚在相关 emphasis 声明）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件或 locator 目标文件不可读（OSError / UnicodeDecodeError），不得当作解析失败；每不可读路径一条，按解析后的绝对路径去重，line 1，identity `—`；不可读目标同时进入 `unreadable` 清单并跳过该声明后续判定）。
+10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规（不含主 `site` 不在 `sites` 内，见 E-1 / V-03），一块一条、消息列全部违规；或站点 locator 解析成功但邻接性不符，见 E-2 / V-04；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析，含目标文件不存在、标题 0 次或 >1 次；解析先行于邻接性判定，解析失败只记本标签、不再判邻接性；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形：第二条 emphasis、主 `site` 不在 `sites` 内、列出站点无 pin 声明；锚在相关 emphasis 声明，identity 为该 emphasis 声明的 site locator）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件或 locator 目标文件不可读（OSError / UnicodeDecodeError），不得当作解析失败；每不可读路径一条，按解析后的绝对路径去重，line 1，identity `—`；不可读目标同时进入 `unreadable` 清单并跳过该声明后续判定）。
 
 ### E-7 — Budget Reading & Exception（预算读数与例外）
 
@@ -148,4 +148,4 @@
 - **V-13** — finding / exception / declaration / budget / unreadable 排序键固定；`unreadable-carrier` finding 行号为 1、identity 为 `—`。
 - **V-14** — 事实加载与结构校验在审计前完成：缺键 / `rule` 非 [[STR-003]] / 家族为空 / 家族行缺 `name`/`source`/`runtime` / `exclusions` 少于 3 条 / `non_observable` ≠ 5 → 退出 2 且不输出读数。
 - **V-15** — CLI：`-h`/`--help` 零副作用；`--version` 单行身份；任何未声明选项（含裸 `--` 之后）在读取前退出 2；`--workspace-root` 显式值必须为已存在目录否则退出 2。
-- **V-16** — 零写盘：无文件/目录写入（含字节码缓存）、无网络、无索引/缓存/锁；唯一子进程为预算 owner 调用。
+- **V-16** — 零写盘：无文件/目录写入（含字节码缓存）、无网络、无索引/缓存/锁；唯一允许的子进程为预算 owner 委派调用，每个携带 inline pin 的 `skills` 族载体恰一次（总次数 = 载体数，见 C-09 / C-17）。

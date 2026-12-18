@@ -24,7 +24,7 @@
 
 - **C-08** (double-inline conflict): 同一站点 ≥2 条 `kind: pin` 且 `form: inline` 的声明 MUST 记 `double-inline-conflict`，除非它们的 `priority` 全部非空且两两不同；规则只覆盖 `kind=pin`（emphasis 声明与 inline pin 共用主站点不算冲突）。每冲突站点一条 finding，锚在 `(path, line)` 序首个 inline 声明，identity 为站点 locator。(FR-007)
 
-- **C-09** (budget delegation and exception presentation): 预算读数 MUST 仅对 `kind: pin` `form: inline` 的声明计入载体。`skills` 族载体 MUST 委派既有 owner `skills/external/improve-skills/scripts/skill-shape.py <carrier> --json`（rc 10 → `over-budget`、rc 0 → `within-budget`、其余或 owner 缺失 → `not-evaluable`）；`instruction` 面 MUST 取声明行之前最近一条 `## ` 节，在该节内解析既有节字节上限 [[STR-008]] 的 `N B` 上限并与节 UTF-8 字节数比较（缺上限 / 无节 / 不可读 → `not-evaluable`）；`templates` 与 `shared` 族载体读 `not-evaluable`，MUST NOT 读为 `within-budget`。超预算载体若含任一带 `exception` 的 inline 声明，则每条带例外声明 MUST 进入 `exceptions` 输出类（`identity` = 站点 locator，`reason` = exception 文本）且 MUST NOT 发 finding；否则 MUST 在首个 inline 声明行发一条 `budget-exceeded`（每载体一条）。MUST NOT 另建例外注册表或静默放行超预算。(FR-008)
+- **C-09** (budget delegation and exception presentation): 预算读数 MUST 仅对 `kind: pin` `form: inline` 的声明计入载体。每个携带 `kind: pin` `form: inline` 声明的 `skills` 族载体 MUST 各委派既有 owner `skills/external/improve-skills/scripts/skill-shape.py <carrier> --json` 一次（rc 10 → `over-budget`、rc 0 → `within-budget`、其余或 owner 缺失 → `not-evaluable`）；`instruction` 面 MUST 取声明行之前最近一条 `## ` 节，在该节内解析既有节字节上限 [[STR-008]] 的 `N B` 上限并与节 UTF-8 字节数比较（缺上限 / 无节 / 不可读 → `not-evaluable`）；`templates` 与 `shared` 族载体读 `not-evaluable`，MUST NOT 读为 `within-budget`。超预算载体若含任一带 `exception` 的 inline 声明，则每条带例外声明 MUST 进入 `exceptions` 输出类（`identity` = 站点 locator，`reason` = exception 文本）且 MUST NOT 发 finding；否则 MUST 在首个 inline 声明行发一条 `budget-exceeded`（每载体一条）。MUST NOT 另建例外注册表或静默放行超预算。(FR-008)
 
 ## 可追溯性
 
