@@ -1,0 +1,37 @@
+requested: 2
+effective: 2
+effective_reason: concurrent
+evidence:
+  structure:
+    class: trivial
+    class_evidence: trivial single edit contradicted by two declared units
+    units:
+      - unit_id: unit-c1
+        scope: first supposed trivial unit
+        inputs: []
+        output_paths:
+          - dist/c1.txt
+        write_domain:
+          - src/c1.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-c1
+      - unit_id: unit-c2
+        scope: second supposed trivial unit
+        inputs: []
+        output_paths:
+          - dist/c2.txt
+        write_domain:
+          - src/c2.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-c2
+    graph_digest: f27bc1b398439593a380d450f5b584a539c441c7b0898a80634d43e9b6168c44
+    degree_rationale:
+      - unit_id: unit-c1
+        obligation: write-isolation
+        evidence: separated file-level write paths src/c1.txt
+      - unit_id: unit-c2
+        obligation: write-isolation
+        evidence: separated file-level write paths src/c2.txt
+    refusals: []

@@ -68,6 +68,11 @@ POST_110_FACT_KEYS = {
     "context-categories", "context-layers", "context-forms", "context-classes",
 }
 
+# 2026-12-18 (131-pre-action-structure-review, contract C-03): the structure-review domain
+# fact registers by the same additive flat-key shape after the 093/105/110 precedent; the
+# pre-existing keys and the `registered_facts` tail stay untouched.
+POST_131_FACT_KEYS = {"pre-action-structure-review"}
+
 TASK_ROW = "- [ ] T{n:03d} deliver the fixture row"
 
 
@@ -461,7 +466,7 @@ def test_registration_is_additive_and_both_consumers_are_in_scope():
     vanished = PRE_EXISTING_CONTRACT_KEYS - set(contract)
     assert not vanished, f"pre-existing contract keys vanished: {sorted(vanished)}"
     assert set(contract) - PRE_EXISTING_CONTRACT_KEYS == (
-        {"registered_facts"} | POST_094_FACT_KEYS | POST_105_FACT_KEYS | POST_110_FACT_KEYS), (
+        {"registered_facts"} | POST_094_FACT_KEYS | POST_105_FACT_KEYS | POST_110_FACT_KEYS | POST_131_FACT_KEYS), (
         "the registration is the only change to contract.yaml (C-86); unexpected keys: "
         f"{sorted(set(contract) - PRE_EXISTING_CONTRACT_KEYS - {'registered_facts'})}")
     top_level = re.findall(r"^([a-z_]+):", contract_path.read_text(encoding="utf-8"),

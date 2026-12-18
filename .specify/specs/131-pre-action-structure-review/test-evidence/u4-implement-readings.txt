@@ -1,0 +1,15 @@
+# implement U4 readings — 131-pre-action-structure-review — 2026-12-18T04:44:28Z
+
+- four package verifier verdicts: verify-implement-pkg1=pass (14 checks) / pkg2=pass (11) / pkg3=pass (11) / pkg4=pass (19)
+- closure payload: .specify/specs/131-pre-action-structure-review/test-evidence/closure-verdict.json -> verdict=accept, claimed_status=Planned (candidate reading), final_path pass 7/7, reasons=[], waived=[]
+- reading identity: CLOSURE_READING_COMMIT=0d9a1284f15aa3696e85044d0d99e03e19288f62 == git rev-parse 0086de25b^ (close-out commit B 0086de25b79ec1320e3aa825f870cb1c93e7988d)
+- close-out commit B content: closure-verdict.json + stage-evidence-index.md + both carriers Implemented (.specify/features.md 131 row; .specify/features/131-pre-action-structure-review.md)
+- U4 independent rerun on exact tree B (clean detached worktree at 0086de25b): closure-acceptance-check -> verdict=accept, claimed_status=Implemented, final_path pass 7/7, reasons=[], waived=[] (u4-rerun.json)
+- HARD_GATE_END_SHA rewritten in verification.md: 0d9a1284f... -> 0086de25b79ec1320e3aa825f870cb1c93e7988d
+- closure hard gate guard: tests/contract/test_closure_hard_gate.py -> 14 passed / 2 failed; both failed names are within the frozen E2 baseline (comm -13 = 0 new); u4-guard-run.txt
+- tasks: 38/38 [X], 0 open; SC status rows: 10/10; smoke three keys present (smoke_exit_code=0, evidence path exists non-empty)
+- audit-plan-changes (base c2e22442c..HEAD): touched_paths=[], undeclared=false, classification=none
+- audit-test-budget --stage-check implement: slots=baseline:1 closure:0 reruns=0 exceptions=0 unknown=1 environment_failures=0; stages=6 complete=5 (review stage pending, expected)
+- sync-mirrors --check: rc 0 (shared 142 / scripts 142 byte-identical)
+- implement-integrate commit C: 385ea7a2a (closure-verdict-rerun.json + HARD_GATE two lines)
+- REVIEW_BASE=c2e22442c (checkpoint 06); REVIEW_HEAD=385ea7a2a (implement-integrate commit)

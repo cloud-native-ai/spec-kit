@@ -108,3 +108,4 @@ context-categories: shared/declarations/facts/context-categories.yaml
 context-layers: shared/declarations/facts/context-layers.yaml
 context-forms: shared/declarations/facts/context-forms.yaml
 context-classes: shared/declarations/facts/context-classes.yaml
+pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml

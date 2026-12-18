@@ -1,0 +1,25 @@
+requested: 1
+effective: 1
+effective_reason: host-no-parallel
+evidence:
+  structure:
+    class: must-not-decompose
+    class_evidence: deciding_shape no-legal-carrier because the capability probe reports no parallel carrier on this host
+    units:
+      - unit_id: unit-single
+        scope: single serial unit when no legal carrier is available
+        inputs: []
+        output_paths:
+          - src/carrier.txt
+        write_domain:
+          - src/carrier.txt
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-single
+    graph_digest: 82d52c7cddb4a1f9e71fd0f4ed853913ef37f9c8b720a3d8418e0de677199b9b
+    degree_rationale:
+      - unit_id: unit-single
+        obligation: verification-independence
+        evidence: independent verifier verifier-single holds the acceptance evidence
+    refusals: []
+    deciding_shape: no-legal-carrier

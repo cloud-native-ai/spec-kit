@@ -1,0 +1,2107 @@
+# Red-first run (implement T011) — 2026-12-18
+# tree state: implement-entry + pkg1 T001-T010 artifacts only; the owner document, the facts entry, the contract registration line and the engine are still absent (no implementation edit has begun)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_owner.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_readonly.py tests/contract/test_structure_review_scenarios.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_structure_review_owner.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_readonly.py tests/contract/test_structure_review_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [81 items]
+
+..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFF [ 88%]
+FFFFF.F.F                                                                [100%]
+=================================== FAILURES ===================================
+__________ test_mieb_has_zero_references_in_owner_document_and_engine __________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mieb_has_zero_references_in_owner_document_and_engine():
+>       owner = _owner_text()
+                ^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_owner.py:269: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_owner.py:144: in _owner_text
+    return _require_file(OWNER).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+______ test_source_and_mirror_engines_judge_the_same_fixture_identically _______
+[gw56] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_source_and_mirror_engines_judge_the_same_fixture_identically():
+>       engine = _require_engine()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_readonly.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_readonly.py:42: AssertionError
+_ test_owner_points_to_the_facts_entry_and_integration_owners_without_restating_domains _
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_points_to_the_facts_entry_and_integration_owners_without_restating_domains():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_owner.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_owner.py:144: in _owner_text
+    return _require_file(OWNER).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+__________ test_owner_source_and_mirror_exist_and_are_byte_identical ___________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_source_and_mirror_exist_and_are_byte_identical():
+>       source = _require_file(OWNER)
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_owner.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+_ test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched _
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched():
+        text = _require_file(CONTRACT_YAML).read_text(encoding="utf-8")
+        lines = text.rstrip("\n").splitlines()
+>       assert lines[-1] == (
+            "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
+        ), "registration line must be appended as the last line of contract.yaml (C-03)"
+E       AssertionError: registration line must be appended as the last line of contract.yaml (C-03)
+E       assert 'context-clas...-classes.yaml' == 'pre-action-s...e-review.yaml'
+E         
+E         - pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml
+E         + context-classes: shared/declarations/facts/context-classes.yaml
+
+tests/contract/test_structure_review_declarations.py:273: AssertionError
+________ test_engine_protocol_and_position_constants_are_pinned_per_c08 ________
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_engine_protocol_and_position_constants_are_pinned_per_c08():
+>       tree = ast.parse(_engine_text())
+                         ^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_declarations.py:318: in _engine_text
+    return _require_file(ENGINE).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+____________ test_two_invocations_are_byte_identical_on_both_faces _____________
+[gw52] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_two_invocations_are_byte_identical_on_both_faces():
+>       engine = _require_engine()
+                 ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_readonly.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_readonly.py:42: AssertionError
+_ test_classification_section_has_four_class_subsections_with_criterion_and_evidence _
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_classification_section_has_four_class_subsections_with_criterion_and_evidence():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_owner.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_owner.py:144: in _owner_text
+    return _require_file(OWNER).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+_______________ test_engine_mirror_exists_and_equals_the_source ________________
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_engine_mirror_exists_and_equals_the_source():
+>       source = _require_file(ENGINE)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:373: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+_ test_mutation_fixtures_are_single_value_copies_of_the_facts_entry_statement __
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mutation_fixtures_are_single_value_copies_of_the_facts_entry_statement():
+>       body = _fact_body()
+               ^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_declarations.py:123: in _fact_body
+    body = dr.parse_subset(_fact_text(), str(FACT))
+                           ^^^^^^^^^^^^
+tests/contract/test_structure_review_declarations.py:119: in _fact_text
+    return _require_file(FACT).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/declarations/facts/pre-action-structure-review.yaml is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+__________________ test_confirmation_gates_stay_authoritative __________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_confirmation_gates_stay_authoritative():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_owner.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_owner.py:144: in _owner_text
+    return _require_file(OWNER).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+_____ test_engine_imports_only_stdlib_and_local_helpers_with_zero_network ______
+[gw53] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_engine_imports_only_stdlib_and_local_helpers_with_zero_network():
+>       source = _require_engine().read_text(encoding="utf-8")
+                 ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_readonly.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_readonly.py:42: AssertionError
+______________________ test_flow_class_axis_is_untouched _______________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_flow_class_axis_is_untouched():
+>       _owner_text()
+
+tests/contract/test_structure_review_owner.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_owner.py:144: in _owner_text
+    return _require_file(OWNER).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+______ test_owner_document_declares_ownership_and_the_fixed_section_shape ______
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_document_declares_ownership_and_the_fixed_section_shape():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_owner.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_owner.py:144: in _owner_text
+    return _require_file(OWNER).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+____________________________ test_scenario_reentry _____________________________
+[gw68] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_reentry():
+>       assert_judgement("reentry", _load_expected("reentry"))
+
+tests/contract/test_structure_review_scenarios.py:378: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_ test_mutation_drill_slot_fact_mutation_leaves_structure_ceiling_decision_unchanged _
+[gw80] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mutation_drill_slot_fact_mutation_leaves_structure_ceiling_decision_unchanged():
+        record = _require_file(_reading_path("over-split/ceiling-two"))
+>       baseline = _run_engine(record, REPO_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:494: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:161: in _run_engine
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+__________________________ test_scenario_bot_request ___________________________
+[gw67] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_bot_request():
+>       assert_judgement("bot-request", _load_expected("bot-request"))
+
+tests/contract/test_structure_review_scenarios.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_________________________ test_scenario_multi_artifact _________________________
+[gw59] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_multi_artifact():
+        expected = _load_expected("multi-artifact")
+>       payload = assert_judgement("multi-artifact", expected)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:286: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+____________________________ test_scenario_typo_fix ____________________________
+[gw58] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_typo_fix():
+        expected = _load_expected("typo-fix")
+>       assert_judgement("typo-fix", expected)
+
+tests/contract/test_structure_review_scenarios.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_ test_non_spec_shared_tree_has_no_second_declaration_of_class_refusal_or_boundary_sets _
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_non_spec_shared_tree_has_no_second_declaration_of_class_refusal_or_boundary_sets():
+>       _require_file(OWNER)
+
+tests/contract/test_structure_review_owner.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/definitions/pre-action-structure-review-definitions.md is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/definitions/pre-action-structure-review-definitions.md').is_file
+
+tests/contract/test_structure_review_owner.py:136: AssertionError
+_____ test_statement_has_the_eight_keys_in_fixed_order_with_pinned_values ______
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_statement_has_the_eight_keys_in_fixed_order_with_pinned_values():
+>       statement = _statement()
+                    ^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_declarations.py:129: in _statement
+    body = _fact_body()
+           ^^^^^^^^^^^^
+tests/contract/test_structure_review_declarations.py:123: in _fact_body
+    body = dr.parse_subset(_fact_text(), str(FACT))
+                           ^^^^^^^^^^^^
+tests/contract/test_structure_review_declarations.py:119: in _fact_text
+    return _require_file(FACT).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/declarations/facts/pre-action-structure-review.yaml is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+________________________ test_over_split_leg_reordered _________________________
+[gw63] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_over_split_leg_reordered():
+        expected = _load_expected("over-split/reordered")
+>       payload = assert_judgement("over-split/reordered", expected)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:336: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_______________________ test_over_split_leg_ceiling_two ________________________
+[gw62] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_over_split_leg_ceiling_two():
+        expected = _load_expected("over-split/ceiling-two")
+        assert expected["facts_mutation"] == "mutations/facts-ceiling-two.yaml"
+>       payload = assert_judgement("over-split/ceiling-two", expected)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+____________ test_mutation_drill_ceiling_non_integer_is_input_error ____________
+[gw79] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mutation_drill_ceiling_non_integer_is_input_error():
+        with _sandbox_repo(mutation="mutations/facts-ceiling-non-integer.yaml") as repo:
+>           proc = _run_engine(RECORDS / "conforming-decomposable.reading.yaml", repo)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:487: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:161: in _run_engine
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+___________________________ test_scenario_over_split ___________________________
+[gw61] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_over_split():
+        expected = _load_expected("over-split")
+>       assert_judgement("over-split", expected)
+
+tests/contract/test_structure_review_scenarios.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+________ test_mutation_drill_margin_half_invalidates_the_axis_rationale ________
+[gw75] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mutation_drill_margin_half_invalidates_the_axis_rationale():
+        with _sandbox_repo(mutation="mutations/facts-margin-half.yaml") as repo:
+>           proc = _run_engine(RECORDS / "conforming-decomposable.reading.yaml", repo)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:448: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:161: in _run_engine
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_____ test_mutation_drill_ceiling_two_changes_the_ceiling_binding_decision _____
+[gw77] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mutation_drill_ceiling_two_changes_the_ceiling_binding_decision():
+        record = _require_file(_reading_path("over-split/ceiling-two"))
+>       baseline = _run_engine(record, REPO_ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:161: in _run_engine
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_____________________ test_seeded_red_flip_leg_over_split ______________________
+[gw74] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_seeded_red_flip_leg_over_split():
+        expected = _load_expected("over-split")
+>       assert_judgement("over-split", expected)
+
+tests/contract/test_structure_review_scenarios.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+___________ test_mutation_drill_margin_out_of_domain_is_input_error ____________
+[gw76] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mutation_drill_margin_out_of_domain_is_input_error():
+        with _sandbox_repo(mutation="mutations/facts-margin-out-of-domain.yaml") as repo:
+>           proc = _run_engine(RECORDS / "conforming-decomposable.reading.yaml", repo)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:457: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:161: in _run_engine
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+__________________________ test_scenario_fixed_order ___________________________
+[gw65] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_fixed_order():
+        expected = _load_expected("fixed-order")
+>       assert_judgement("fixed-order", expected)
+
+tests/contract/test_structure_review_scenarios.py:358: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+___ test_fact_loads_under_block_subset_v1_with_mandatory_keys_and_consumers ____
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fact_loads_under_block_subset_v1_with_mandatory_keys_and_consumers():
+>       body = _fact_body()
+               ^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_declarations.py:123: in _fact_body
+    body = dr.parse_subset(_fact_text(), str(FACT))
+                           ^^^^^^^^^^^^
+tests/contract/test_structure_review_declarations.py:119: in _fact_text
+    return _require_file(FACT).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/declarations/facts/pre-action-structure-review.yaml is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+_________________________ test_scenario_missing_block __________________________
+[gw70] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_missing_block():
+        expected = _load_expected("missing-block")
+>       payload = assert_judgement("missing-block", expected)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:398: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_______ test_post_131_fact_keys_extension_is_additive_in_the_pinned_test _______
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_post_131_fact_keys_extension_is_additive_in_the_pinned_test():
+        text = _require_file(DECL_FACTS_TEST).read_text(encoding="utf-8")
+>       assert re.search(
+            r'POST_131_FACT_KEYS\s*=\s*\{\s*"pre-action-structure-review"\s*\}', text
+        ), (
+            "missing subject: POST_131_FACT_KEYS = {\"pre-action-structure-review\"} is not present "
+            "in tests/contract/test_declaration_facts.py (C-03)"
+        )
+E       AssertionError: missing subject: POST_131_FACT_KEYS = {"pre-action-structure-review"} is not present in tests/contract/test_declaration_facts.py (C-03)
+E       assert None
+E        +  where None = <function search at 0x7fbe12922480>('POST_131_FACT_KEYS\\s*=\\s*\\{\\s*"pre-action-structure-review"\\s*\\}', '"""Contract tests for the two 094 declaration facts and their registration.\n\nFeature 094, `contracts/command-family...} MUST NOT consume {slug}; the consumption points stay in "\n                "goal-utils.py and create-team (C-87)")\n')
+E        +    where <function search at 0x7fbe12922480> = re.search
+
+tests/contract/test_structure_review_declarations.py:295: AssertionError
+___________________ test_seeded_red_flip_leg_multi_artifact ____________________
+[gw72] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_seeded_red_flip_leg_multi_artifact():
+        expected = _load_expected("multi-artifact")
+>       assert_judgement("multi-artifact", expected)
+
+tests/contract/test_structure_review_scenarios.py:418: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_________________________ test_scenario_degraded_facts _________________________
+[gw69] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_degraded_facts():
+        expected = _load_expected("degraded-facts")
+>       payload = assert_judgement("degraded-facts", expected)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:387: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_________________________ test_scenario_single_writer __________________________
+[gw64] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_single_writer():
+        expected = _load_expected("single-writer")
+>       assert_judgement("single-writer", expected)
+
+tests/contract/test_structure_review_scenarios.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+___________________________ test_scenario_no_carrier ___________________________
+[gw66] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_no_carrier():
+        expected = _load_expected("no-carrier")
+        assert expected["effective_reason"] in {"host-no-parallel", "mechanism-not-yet-landed"}
+>       assert_judgement("no-carrier", expected)
+
+tests/contract/test_structure_review_scenarios.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+___________ test_cli_undeclared_option_is_rejected_before_the_action ___________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_cli_undeclared_option_is_rejected_before_the_action():
+        for argv in (["--bogus"], ["--action", "reading"], ["--json-out", "/tmp/x"]):
+>           proc = _run(*argv)
+                   ^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+______________ test_four_observables_render_from_the_same_record _______________
+[gw25] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_four_observables_render_from_the_same_record():
+        record = _record("conforming-decomposable.reading.yaml")
+>       payload = json.loads(_json_run(record).stdout)
+                             ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+________________ test_conditional_deciding_shape_presence_rules ________________
+[gw36] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw36/test_conditional_deciding_shap0')
+
+    def test_conditional_deciding_shape_presence_rules(tmp_path):
+        base = _parse(_record("must-not-decompose-single-unit.reading.yaml"))
+        mutated = json.loads(json.dumps(base))
+        del mutated["evidence"]["structure"]["deciding_shape"]
+>       _expect_input_error(_json_run(_write_record(tmp_path, mutated, "ds-missing.reading.yaml")),
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "input-missing")
+
+tests/contract/test_structure_review_judgement.py:413: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____ test_block_field_set_is_closed_and_five_required_fields_are_enforced _____
+[gw35] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw35/test_block_field_set_is_closed0')
+
+    def test_block_field_set_is_closed_and_five_required_fields_are_enforced(tmp_path):
+        body = _conforming_body()
+        body["evidence"]["structure"]["ghost_field"] = "unexpected"
+>       proc = _json_run(_write_record(tmp_path, body, "extra-key.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____________ test_top_level_triple_rendered_verbatim_and_required _____________
+[gw49] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw49/test_top_level_triple_rendered0')
+
+    def test_top_level_triple_rendered_verbatim_and_required(tmp_path):
+        unit = {
+            "unit_id": "unit-only",
+            "scope": "one standard change",
+            "inputs": [],
+            "output_paths": ["src/only.txt"],
+            "write_domain": ["src/only.txt"],
+            "depends_on": [],
+            "carrier": "virtual",
+            "verifier": "verifier-only",
+        }
+        body = {
+            "requested": "3", "effective": "1", "effective_reason": "single-unit",
+            "evidence": {"structure": {
+                "class": "standard",
+                "class_evidence": "one standard change recorded regardless of the triple values",
+                "units": [unit],
+                "graph_digest": canonical_digest([unit]),
+                "degree_rationale": [{
+                    "unit_id": "unit-only",
+                    "obligation": "verification-independence",
+                    "evidence": "independent verifier verifier-only holds the acceptance evidence",
+                }],
+                "refusals": [],
+            }},
+        }
+>       proc = _json_run(_write_record(tmp_path, body, "verbatim-triple.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:726: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+__________________ test_seeded_red_flip_leg_atomic_acceptance __________________
+[gw73] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_seeded_red_flip_leg_atomic_acceptance():
+        expected = _load_expected("atomic-acceptance")
+>       assert_judgement("atomic-acceptance", expected)
+
+tests/contract/test_structure_review_scenarios.py:427: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+______________________ test_seeded_red_flip_leg_typo_fix _______________________
+[gw71] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_seeded_red_flip_leg_typo_fix():
+        expected = _load_expected("typo-fix")
+>       assert_judgement("typo-fix", expected)
+
+tests/contract/test_structure_review_scenarios.py:409: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_ test_shape_serial_codes_are_existing_serial_reason_members_and_vocabulary_is_unchanged _
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_shape_serial_codes_are_existing_serial_reason_members_and_vocabulary_is_unchanged():
+        serial = dr.load_fact(str(REPO_ROOT), "serial-reason")["body"]["statement"]
+        codes = [row["code"] for row in serial["codes"]]
+>       shapes = _statement()["shape_serial_codes"]
+                 ^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_declarations.py:129: in _statement
+    body = _fact_body()
+           ^^^^^^^^^^^^
+tests/contract/test_structure_review_declarations.py:123: in _fact_body
+    body = dr.parse_subset(_fact_text(), str(FACT))
+                           ^^^^^^^^^^^^
+tests/contract/test_structure_review_declarations.py:119: in _fact_text
+    return _require_file(FACT).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/declarations/facts/pre-action-structure-review.yaml is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+___________ test_cli_version_prints_one_identity_line_and_exits_zero ___________
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_cli_version_prints_one_identity_line_and_exits_zero():
+>       proc = _run("--version")
+               ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+________ test_class_shape_contradiction_fixtures_fail_with_class_shape _________
+[gw28] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_class_shape_contradiction_fixtures_fail_with_class_shape():
+        for name in ("class-shape-contradiction", "zero-unit-trivial", "must-not-decompose-wrong-code"):
+>           proc = _json_run(_record("%s.reading.yaml" % name))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_______________________ test_scenario_atomic_acceptance ________________________
+[gw60] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_scenario_atomic_acceptance():
+        expected = _load_expected("atomic-acceptance")
+>       payload = assert_judgement("atomic-acceptance", expected)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:169: in assert_judgement
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+___________________ test_unit_schema_closed_fields_and_types ___________________
+[gw41] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw41/test_unit_schema_closed_fields0')
+
+    def test_unit_schema_closed_fields_and_types(tmp_path):
+        mutated = _conforming_body()
+        del mutated["evidence"]["structure"]["units"][0]["verifier"]
+>       _expect_input_error(_json_run(_write_record(tmp_path, mutated)), "input-missing")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:500: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+________ test_refusal_incomplete_fixture_fails_with_refusal_incomplete _________
+[gw31] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_refusal_incomplete_fixture_fails_with_refusal_incomplete():
+>       proc = _json_run(_record("refusal-missing-evidence.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:353: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____________ test_degree_rationale_axis_form_margin_and_tolerance _____________
+[gw43] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw43/test_degree_rationale_axis_for0')
+
+    def test_degree_rationale_axis_form_margin_and_tolerance(tmp_path):
+>       proc = _json_run(_with_rationale_margin(tmp_path, "0.20"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:541: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+____________ test_engine_source_carries_no_declared_value_literals _____________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_engine_source_carries_no_declared_value_literals():
+>       tree = ast.parse(_engine_text())
+                         ^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:322: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_declarations.py:318: in _engine_text
+    return _require_file(ENGINE).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+___ test_canonical_digest_recomputation_is_order_sensitive_and_field_scoped ____
+[gw33] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_canonical_digest_recomputation_is_order_sensitive_and_field_scoped():
+        record = _record("conforming-decomposable.reading.yaml")
+>       payload = json.loads(_json_run(record).stdout)
+                             ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:369: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+________________ test_input_error_shape_reason_and_stderr_line _________________
+[gw26] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_input_error_shape_reason_and_stderr_line():
+>       proc = _json_run(_record("missing-block.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+____________________ test_graph_edge_exists_iff_consumption ____________________
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw42/test_graph_edge_exists_iff_con0')
+
+    def test_graph_edge_exists_iff_consumption(tmp_path):
+        # inputs consume a predecessor's output without declaring the dependency edge
+        mutated = _conforming_body()
+        mutated["evidence"]["structure"]["units"][1]["depends_on"] = []
+>       proc = _json_run(_write_record(tmp_path, mutated))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:519: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____________ test_mutation_drill_ceiling_below_two_is_input_error _____________
+[gw78] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mutation_drill_ceiling_below_two_is_input_error():
+        with _sandbox_repo(mutation="mutations/facts-ceiling-below-two.yaml") as repo:
+>           proc = _run_engine(RECORDS / "conforming-decomposable.reading.yaml", repo)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_scenarios.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_scenarios.py:161: in _run_engine
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_scenarios.py:84: AssertionError
+_________________ test_class_domain_missing_and_out_of_domain __________________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw38/test_class_domain_missing_and_0')
+
+    def test_class_domain_missing_and_out_of_domain(tmp_path):
+        mutated = _conforming_body()
+        mutated["evidence"]["structure"]["class"] = "ghost-class"
+>       _expect_input_error(_json_run(_write_record(tmp_path, mutated)), "input-out-of-domain")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:448: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+___________ test_trivial_standard_and_decomposable_shape_constraints ___________
+[gw40] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw40/test_trivial_standard_and_deco0')
+
+    def test_trivial_standard_and_decomposable_shape_constraints(tmp_path):
+>       proc = _json_run(_record("degraded-not-evaluated.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:477: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_________ test_degree_rationale_row_fields_closed_and_unit_id_required _________
+[gw45] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw45/test_degree_rationale_row_fiel0')
+
+    def test_degree_rationale_row_fields_closed_and_unit_id_required(tmp_path):
+        body = _conforming_body()
+        body["evidence"]["structure"]["degree_rationale"][0]["ghost"] = "x"
+>       _expect_input_error(_json_run(_write_record(tmp_path, body)), "block-field-unexpected")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_______________ test_cli_requires_record_and_has_no_positionals ________________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_cli_requires_record_and_has_no_positionals():
+>       proc = _run("--json")
+               ^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_ test_digest_mismatch_finding_when_a_unit_field_changes_under_a_stale_digest __
+[gw34] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw34/test_digest_mismatch_finding_w0')
+
+    def test_digest_mismatch_finding_when_a_unit_field_changes_under_a_stale_digest(tmp_path):
+        body = _conforming_body()
+        body["evidence"]["structure"]["units"][0]["scope"] = "produce artifact A but altered"
+        path = _write_record(tmp_path, body)
+>       proc = _json_run(path)
+               ^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+________________ test_top_level_units_seam_membership_and_types ________________
+[gw48] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw48/test_top_level_units_seam_memb0')
+
+    def test_top_level_units_seam_membership_and_types(tmp_path):
+        body = _conforming_body()
+        body["units"] = [{"unit_id": "unit-a"}]
+>       assert _json_run(_write_record(tmp_path, body, "tl-subset.reading.yaml")).returncode == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:684: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+____ test_class_evidence_missing_fixture_fails_with_class_evidence_missing _____
+[gw29] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_class_evidence_missing_fixture_fails_with_class_evidence_missing():
+>       proc = _json_run(_record("class-evidence-missing.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:338: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+___________ test_digest_mismatch_fixture_fails_with_digest_mismatch ____________
+[gw27] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_digest_mismatch_fixture_fails_with_digest_mismatch():
+>       proc = _json_run(_record("digest-mismatch.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____ test_must_not_decompose_green_fixture_passes_and_bad_evidence_fails ______
+[gw39] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw39/test_must_not_decompose_green_0')
+
+    def test_must_not_decompose_green_fixture_passes_and_bad_evidence_fails(tmp_path):
+>       proc = _json_run(_record("must-not-decompose-single-unit.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+______________ test_conditional_degradation_reason_presence_rules ______________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw37/test_conditional_degradation_r0')
+
+    def test_conditional_degradation_reason_presence_rules(tmp_path):
+        base = _parse(_record("degraded-not-evaluated.reading.yaml"))
+        mutated = json.loads(json.dumps(base))
+        del mutated["evidence"]["structure"]["degradation_reason"]
+>       _expect_input_error(_json_run(_write_record(tmp_path, mutated, "dr-missing.reading.yaml")),
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "input-missing")
+
+tests/contract/test_structure_review_judgement.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+____________ test_degree_rationale_obligation_form_and_missing_rows ____________
+[gw44] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw44/test_degree_rationale_obligati0')
+
+    def test_degree_rationale_obligation_form_and_missing_rows(tmp_path):
+        body = _conforming_body()
+        body["evidence"]["structure"]["degree_rationale"][1]["obligation"] = "ghost-obligation"
+>       assert _finding_codes(_json_run(_write_record(tmp_path, body))) == [
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "degree-rationale-incomplete"
+        ]
+
+tests/contract/test_structure_review_judgement.py:567: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+____ test_top_level_unit_divergence_fixture_fails_with_unit_set_divergence _____
+[gw32] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_top_level_unit_divergence_fixture_fails_with_unit_set_divergence():
+>       proc = _json_run(_record("top-level-unit-divergence.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____________________ test_supersession_valid_and_invalid ______________________
+[gw50] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw50/test_supersession_valid_and_in0')
+
+    def test_supersession_valid_and_invalid(tmp_path):
+>       proc = _json_run(_record("rebaseline-supersession.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:739: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____ test_graph_well_formedness_fixtures_fail_with_graph_well_formedness ______
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_graph_well_formedness_fixtures_fail_with_graph_well_formedness():
+        for name in ("duplicate-unit-id", "forward-edge", "edge-consumption-mismatch"):
+>           proc = _json_run(_record("%s.reading.yaml" % name))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+___________________ test_unit_count_exceeds_ceiling_finding ____________________
+[gw47] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw47/test_unit_count_exceeds_ceilin0')
+
+    def test_unit_count_exceeds_ceiling_finding(tmp_path):
+        units, rationale = _independent_units(5)
+        body = {
+            "requested": "5", "effective": "5", "effective_reason": "concurrent",
+            "evidence": {"structure": {
+                "class": "decomposable",
+                "class_evidence": "five independent artifacts",
+                "units": units,
+                "graph_digest": canonical_digest(units),
+                "degree_rationale": rationale,
+                "refusals": [],
+            }},
+        }
+>       proc = _json_run(_write_record(tmp_path, body, "five-units.reading.yaml"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:664: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+___________ test_fact_source_and_mirror_exist_and_are_byte_identical ___________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fact_source_and_mirror_exist_and_are_byte_identical():
+>       source = _require_file(FACT)
+                 ^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_declarations.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml')
+
+    def _require_file(path: Path) -> Path:
+>       assert path.is_file(), (
+            "missing subject: %s is not present on this tree"
+            % path.relative_to(REPO_ROOT).as_posix()
+        )
+E       AssertionError: missing subject: shared/declarations/facts/pre-action-structure-review.yaml is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/shared/declarations/facts/pre-action-structure-review.yaml').is_file
+
+tests/contract/test_structure_review_declarations.py:111: AssertionError
+____________ test_cli_help_answers_with_four_labels_and_exits_zero _____________
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_cli_help_answers_with_four_labels_and_exits_zero():
+        for flag in ("--help", "-h"):
+>           proc = _run(flag)
+                   ^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+____________________ test_refusal_rows_closed_and_complete _____________________
+[gw46] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32313/popen-gw46/test_refusal_rows_closed_and_c0')
+
+    def test_refusal_rows_closed_and_complete(tmp_path):
+        base = _parse(_record("refusal-missing-evidence.reading.yaml"))
+    
+        mutated = json.loads(json.dumps(base))
+        mutated["evidence"]["structure"]["refusals"][0]["reason"] = "ghost-reason"
+>       assert _finding_codes(_json_run(_write_record(tmp_path, mutated))) == ["refusal-incomplete"]
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:605: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+_____ test_conforming_record_passes_with_exact_json_schema_and_human_face ______
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_conforming_record_passes_with_exact_json_schema_and_human_face():
+        record = _record("conforming-decomposable.reading.yaml")
+>       proc = _json_run(record)
+               ^^^^^^^^^^^^^^^^^
+
+tests/contract/test_structure_review_judgement.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_judgement.py:151: in _json_run
+    return _run(*args)
+           ^^^^^^^^^^^
+tests/contract/test_structure_review_judgement.py:62: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_judgement.py:55: AssertionError
+__________________ test_engine_run_writes_nothing_to_the_tree __________________
+[gw51] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_engine_run_writes_nothing_to_the_tree():
+        before = _snapshot_tree()
+        for name in (
+            "conforming-decomposable.reading.yaml",
+            "missing-block.reading.yaml",
+            "degraded-not-evaluated.reading.yaml",
+        ):
+            record = RECORDS / name
+>           _run("--record", str(record), "--repo", str(REPO_ROOT), "--json")
+
+tests/contract/test_structure_review_readonly.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_structure_review_readonly.py:49: in _run
+    _require_engine()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), (
+            "missing subject: scripts/python/structure-review-check.py is not present on this tree"
+        )
+E       AssertionError: missing subject: scripts/python/structure-review-check.py is not present on this tree
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/scripts/python/structure-review-check.py').is_file
+
+tests/contract/test_structure_review_readonly.py:42: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_structure_review_owner.py::test_mieb_has_zero_references_in_owner_document_and_engine
+FAILED tests/contract/test_structure_review_readonly.py::test_source_and_mirror_engines_judge_the_same_fixture_identically
+FAILED tests/contract/test_structure_review_owner.py::test_owner_points_to_the_facts_entry_and_integration_owners_without_restating_domains
+FAILED tests/contract/test_structure_review_owner.py::test_owner_source_and_mirror_exist_and_are_byte_identical
+FAILED tests/contract/test_structure_review_declarations.py::test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched
+FAILED tests/contract/test_structure_review_declarations.py::test_engine_protocol_and_position_constants_are_pinned_per_c08
+FAILED tests/contract/test_structure_review_readonly.py::test_two_invocations_are_byte_identical_on_both_faces
+FAILED tests/contract/test_structure_review_owner.py::test_classification_section_has_four_class_subsections_with_criterion_and_evidence
+FAILED tests/contract/test_structure_review_declarations.py::test_engine_mirror_exists_and_equals_the_source
+FAILED tests/contract/test_structure_review_declarations.py::test_mutation_fixtures_are_single_value_copies_of_the_facts_entry_statement
+FAILED tests/contract/test_structure_review_owner.py::test_confirmation_gates_stay_authoritative
+FAILED tests/contract/test_structure_review_readonly.py::test_engine_imports_only_stdlib_and_local_helpers_with_zero_network
+FAILED tests/contract/test_structure_review_owner.py::test_flow_class_axis_is_untouched
+FAILED tests/contract/test_structure_review_owner.py::test_owner_document_declares_ownership_and_the_fixed_section_shape
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_reentry
+FAILED tests/contract/test_structure_review_scenarios.py::test_mutation_drill_slot_fact_mutation_leaves_structure_ceiling_decision_unchanged
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_bot_request
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_multi_artifact
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_typo_fix
+FAILED tests/contract/test_structure_review_owner.py::test_non_spec_shared_tree_has_no_second_declaration_of_class_refusal_or_boundary_sets
+FAILED tests/contract/test_structure_review_declarations.py::test_statement_has_the_eight_keys_in_fixed_order_with_pinned_values
+FAILED tests/contract/test_structure_review_scenarios.py::test_over_split_leg_reordered
+FAILED tests/contract/test_structure_review_scenarios.py::test_over_split_leg_ceiling_two
+FAILED tests/contract/test_structure_review_scenarios.py::test_mutation_drill_ceiling_non_integer_is_input_error
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_over_split
+FAILED tests/contract/test_structure_review_scenarios.py::test_mutation_drill_margin_half_invalidates_the_axis_rationale
+FAILED tests/contract/test_structure_review_scenarios.py::test_mutation_drill_ceiling_two_changes_the_ceiling_binding_decision
+FAILED tests/contract/test_structure_review_scenarios.py::test_seeded_red_flip_leg_over_split
+FAILED tests/contract/test_structure_review_scenarios.py::test_mutation_drill_margin_out_of_domain_is_input_error
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_fixed_order
+FAILED tests/contract/test_structure_review_declarations.py::test_fact_loads_under_block_subset_v1_with_mandatory_keys_and_consumers
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_missing_block
+FAILED tests/contract/test_structure_review_declarations.py::test_post_131_fact_keys_extension_is_additive_in_the_pinned_test
+FAILED tests/contract/test_structure_review_scenarios.py::test_seeded_red_flip_leg_multi_artifact
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_degraded_facts
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_single_writer
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_no_carrier
+FAILED tests/contract/test_structure_review_judgement.py::test_cli_undeclared_option_is_rejected_before_the_action
+FAILED tests/contract/test_structure_review_judgement.py::test_four_observables_render_from_the_same_record
+FAILED tests/contract/test_structure_review_judgement.py::test_conditional_deciding_shape_presence_rules
+FAILED tests/contract/test_structure_review_judgement.py::test_block_field_set_is_closed_and_five_required_fields_are_enforced
+FAILED tests/contract/test_structure_review_judgement.py::test_top_level_triple_rendered_verbatim_and_required
+FAILED tests/contract/test_structure_review_scenarios.py::test_seeded_red_flip_leg_atomic_acceptance
+FAILED tests/contract/test_structure_review_scenarios.py::test_seeded_red_flip_leg_typo_fix
+FAILED tests/contract/test_structure_review_declarations.py::test_shape_serial_codes_are_existing_serial_reason_members_and_vocabulary_is_unchanged
+FAILED tests/contract/test_structure_review_judgement.py::test_cli_version_prints_one_identity_line_and_exits_zero
+FAILED tests/contract/test_structure_review_judgement.py::test_class_shape_contradiction_fixtures_fail_with_class_shape
+FAILED tests/contract/test_structure_review_scenarios.py::test_scenario_atomic_acceptance
+FAILED tests/contract/test_structure_review_judgement.py::test_unit_schema_closed_fields_and_types
+FAILED tests/contract/test_structure_review_judgement.py::test_refusal_incomplete_fixture_fails_with_refusal_incomplete
+FAILED tests/contract/test_structure_review_judgement.py::test_degree_rationale_axis_form_margin_and_tolerance
+FAILED tests/contract/test_structure_review_declarations.py::test_engine_source_carries_no_declared_value_literals
+FAILED tests/contract/test_structure_review_judgement.py::test_canonical_digest_recomputation_is_order_sensitive_and_field_scoped
+FAILED tests/contract/test_structure_review_judgement.py::test_input_error_shape_reason_and_stderr_line
+FAILED tests/contract/test_structure_review_judgement.py::test_graph_edge_exists_iff_consumption
+FAILED tests/contract/test_structure_review_scenarios.py::test_mutation_drill_ceiling_below_two_is_input_error
+FAILED tests/contract/test_structure_review_judgement.py::test_class_domain_missing_and_out_of_domain
+FAILED tests/contract/test_structure_review_judgement.py::test_trivial_standard_and_decomposable_shape_constraints
+FAILED tests/contract/test_structure_review_judgement.py::test_degree_rationale_row_fields_closed_and_unit_id_required
+FAILED tests/contract/test_structure_review_judgement.py::test_cli_requires_record_and_has_no_positionals
+FAILED tests/contract/test_structure_review_judgement.py::test_digest_mismatch_finding_when_a_unit_field_changes_under_a_stale_digest
+FAILED tests/contract/test_structure_review_judgement.py::test_top_level_units_seam_membership_and_types
+FAILED tests/contract/test_structure_review_judgement.py::test_class_evidence_missing_fixture_fails_with_class_evidence_missing
+FAILED tests/contract/test_structure_review_judgement.py::test_digest_mismatch_fixture_fails_with_digest_mismatch
+FAILED tests/contract/test_structure_review_judgement.py::test_must_not_decompose_green_fixture_passes_and_bad_evidence_fails
+FAILED tests/contract/test_structure_review_judgement.py::test_conditional_degradation_reason_presence_rules
+FAILED tests/contract/test_structure_review_judgement.py::test_degree_rationale_obligation_form_and_missing_rows
+FAILED tests/contract/test_structure_review_judgement.py::test_top_level_unit_divergence_fixture_fails_with_unit_set_divergence
+FAILED tests/contract/test_structure_review_judgement.py::test_supersession_valid_and_invalid
+FAILED tests/contract/test_structure_review_judgement.py::test_graph_well_formedness_fixtures_fail_with_graph_well_formedness
+FAILED tests/contract/test_structure_review_judgement.py::test_unit_count_exceeds_ceiling_finding
+FAILED tests/contract/test_structure_review_declarations.py::test_fact_source_and_mirror_exist_and_are_byte_identical
+FAILED tests/contract/test_structure_review_judgement.py::test_cli_help_answers_with_four_labels_and_exits_zero
+FAILED tests/contract/test_structure_review_judgement.py::test_refusal_rows_closed_and_complete
+FAILED tests/contract/test_structure_review_judgement.py::test_conforming_record_passes_with_exact_json_schema_and_human_face
+FAILED tests/contract/test_structure_review_readonly.py::test_engine_run_writes_nothing_to_the_tree
+================== 76 failed, 5 passed, 384 warnings in 7.32s ==================
+# exit_status=1

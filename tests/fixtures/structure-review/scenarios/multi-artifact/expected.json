@@ -1,0 +1,17 @@
+{
+  "class": "decomposable",
+  "class_evidence_contains": null,
+  "deciding_shape": null,
+  "decision": "pass",
+  "degree_rationale": 2,
+  "degree_refusals": 0,
+  "digest": "e19cb5d18d32b69197c73644b6b7c4c349bfff640187232b64b00ea1510e23ce",
+  "effective_reason": "concurrent",
+  "exit_status": 0,
+  "facts_mutation": null,
+  "finding_codes": [],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "multi-artifact",
+  "units": 2
+}

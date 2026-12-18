@@ -1,0 +1,24 @@
+requested: 1
+effective: 1
+effective_reason: single-unit
+evidence:
+  structure:
+    class: trivial
+    class_evidence: one typo fix, a tiny well-scoped edit with crystal-clear requirements
+    units:
+      - unit_id: typo-fix
+        scope: fix the typo in README.md
+        inputs: []
+        output_paths:
+          - README.md
+        write_domain:
+          - README.md
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-review
+    graph_digest: 183f41dab935ba733dcf57ec8898140347cd9d716b7b682433b05d2fbced9d89
+    degree_rationale:
+      - unit_id: typo-fix
+        obligation: verification-independence
+        evidence: independent verifier verifier-review holds the acceptance evidence
+    refusals: []

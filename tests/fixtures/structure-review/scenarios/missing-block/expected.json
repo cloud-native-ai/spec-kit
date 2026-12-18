@@ -1,0 +1,19 @@
+{
+  "class": null,
+  "class_evidence_contains": null,
+  "deciding_shape": null,
+  "decision": "input-error",
+  "degree_rationale": 0,
+  "degree_refusals": 0,
+  "digest": null,
+  "effective_reason": null,
+  "exit_status": 2,
+  "facts_mutation": null,
+  "finding_codes": [
+    "input-error"
+  ],
+  "reason": "block-missing",
+  "refusal_reasons": [],
+  "scenario": "missing-block",
+  "units": 0
+}

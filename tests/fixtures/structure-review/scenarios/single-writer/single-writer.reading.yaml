@@ -1,0 +1,25 @@
+requested: 1
+effective: 1
+effective_reason: write-conflict
+evidence:
+  structure:
+    class: must-not-decompose
+    class_evidence: deciding_shape single-writer due to intersecting file-level write paths src/app.py
+    units:
+      - unit_id: unit-single
+        scope: single serial unit for intersecting writes
+        inputs: []
+        output_paths:
+          - src/app.py
+        write_domain:
+          - src/app.py
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-single
+    graph_digest: 0a15855031d608f06b79a04d28f3e0ba0bf6b4c559e3687b1fcca92f4eecf13c
+    degree_rationale:
+      - unit_id: unit-single
+        obligation: write-isolation
+        evidence: intersecting write paths force one serial unit
+    refusals: []
+    deciding_shape: single-writer

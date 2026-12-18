@@ -1,0 +1,23 @@
+requested: 1
+effective: 1
+effective_reason: single-unit
+evidence:
+  structure:
+    class: standard
+    units:
+      - unit_id: unit-only
+        scope: edit one file
+        inputs: []
+        output_paths:
+          - src/only.txt
+        write_domain:
+          - src/only.txt
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-only
+    graph_digest: 3a20e0e5b0a902bec005fb04f1e8227e481b9cd39f85428bf00be98b1fee02ce
+    degree_rationale:
+      - unit_id: unit-only
+        obligation: verification-independence
+        evidence: independent verifier verifier-only holds the acceptance evidence
+    refusals: []

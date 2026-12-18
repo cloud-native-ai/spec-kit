@@ -1,0 +1,52 @@
+# Checklist-stage structural readings — 131-pre-action-structure-review — 2026-12-18
+# Captured at: 2026-12-18T03:30:12Z (UTC); program-derived counts, commands shown with outputs
+
+## requirements.md
+FR:   25   (# grep -cE '^- \*\*FR-[0-9]{3}\*\*:' → 25; FR-001…FR-025)
+SC:   10   (Path final: 7 / supporting: 3; SC-001…SC-010)
+US:   6    (# grep -cE '^### User Story [0-9]+' → 6)
+Edge: 16   (bullets in ### Edge Cases section)
+A:    17   (A-01…A-17)
+RS:   10   (RS-001…RS-010 table rows)
+EP:   6    (EP-001…EP-006 table rows)
+Q:    1    (Q-01, disposition resolved by clarify 2026-12-18)
+STR:  4    (STR-001…STR-004 shared strings)
+Clarifications Q→A: 9  (### Session 2026-12-18; CL-01…CL-09 convention)
+lines: 425 scanned by validate-requirements.py (35 definition rows, 4 shared strings)
+
+## contracts/
+Files: 4
+Clause bodies (primary): 24   (C-01…C-24)
+  owner-and-declarations.contract.md: 7 clause bodies (C-01…C-07)
+  engine-and-cli.contract.md: 6 clause bodies (C-08…C-13)
+  reading-and-degree.contract.md: 7 clause bodies (C-14…C-20)
+  scenarios-and-guards.contract.md: 4 clause bodies (C-21…C-24)
+
+## plan.md
+Decision Tensions: 3   (T-001…T-003)
+Plan assumptions (PA): 10   (PA1…PA10)
+Expected Artifact Set members: 77   (standard-spec-stage 13 / feature-delivery 61 / pinned-test 1 / lifecycle-target 2)
+Fact Impact Sweep fact headings: 8   (F-1…F-8; affected 1 — tests/contract/test_declaration_facts.py)
+Execution Premises rows: 6   (verified 5 / unverified 1 — EP-005)
+Guard modules in EAS: 5   (tests/contract/test_structure_review_{owner,declarations,judgement,readonly,scenarios}.py)
+Fixture files in EAS: 48   (records 17 / mutations 5 / scenarios 26)
+
+## tasks.md
+Task rows: 38   (T001–T038)
+Phases: 9
+Tests Mode: ON   (Constitution Principle IV; red-first T011; GATE-5)
+DoD rows: 6   Gates: 5   Green-claim tags: clauses C-01…C-24 claimed (account-clause-coverage: 24/24, FR 25/25)
+
+## Registry carriers
+features.md 131 row status: Planned   (**Total Features** 124)
+Feature detail **Status**: Planned
+Checklist stage is pre-implement: per feature-integration.md § Status State Machine the checklist command initiates no transition before implement; registry carriers left unchanged (same as 123/124/125/127/128/129 precedent)
+
+## Gate readings (full output in test-evidence/checklist-gates.txt)
+validate-requirements: status ok (0 error / 0 warning; 425 lines / 35 definition rows / 4 shared strings)
+validate-checklist: status ok (0 error / 0 warning; 104 lines / 40 items / 40 traceable / ratio 1.0; five checks pass) — full JSON payload in test-evidence/checklist-validator-requirements-quality-2026-12-18.json
+pre-analyze-check: no checklist stage operator (usage error exit 2) — recorded as tool coverage
+flow-class-check: flow_class=execution, flow_type=-, source=declaration, marker=null
+doc-consistency-check --faces reader: reader=pass, 0 findings, rc 0 (G-checklist-reader first-run)
+requirements integrity: git diff --exit-code on requirements.md and checklists/requirements.md → rc 0 (untouched)
+E3 stage-status row: test-evidence/checklist.jsonl → status=not-run-docs-only (stage_base=d0bd55351)
