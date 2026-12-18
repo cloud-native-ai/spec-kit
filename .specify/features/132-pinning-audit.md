@@ -3,9 +3,9 @@
 **Feature ID**: 132
 **Name**: Pinning Audit（钉住审计）
 **Description**: 从 ai-harness 移植 pinning audit：新增只读确定性审计引擎 `scripts/python/pin-audit.py`（按扫描面事实解析内联 `<!-- pin` 声明、解析 locator、判定强调组、委派既有预算 owner、输出确定性读数与四态退出码）与 4 份 pinning 声明事实（`pinning-declaration-kinds` / `pinning-forms` / `pinning-finding-labels` / `pinning-scan-surface`），补全本仓 Feature 120 既有载体族（以本仓 120 的 definitions / guidelines / pattern 为准，不搬 ai-harness 文档切分）；120 owner 页成文声明语法与语义并显式区分声明形态轴与四成员钉形态闭集，与 prompt-adherence 两传感器分离；既有 `plan` 作者侧 / `implement` 消费侧接线与双身份镜像分发。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-18
-**Last Updated**: 2026-12-18（requirements 落盘：20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements pass；E3 not-run-docs-only（stage_base=3ee961a17）；绑定留 clarify 解析；clarify：绑定既有 Feature 120 Pinning Methodology 作为演化规格，4 项自裁裁决回写 FR-003/FR-015/FR-016 与 A-03/A-05/A-07/A-10；validator ok 0 error / 0 warning；pre-analyze requirements pass；E3 not-run-docs-only（stage_base=d74373755））
+**Last Updated**: 2026-12-18（requirements 落盘：20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements pass；E3 not-run-docs-only（stage_base=3ee961a17）；绑定留 clarify 解析；clarify：绑定既有 Feature 120 Pinning Methodology 作为演化规格，4 项自裁裁决回写 FR-003/FR-015/FR-016 与 A-03/A-05/A-07/A-10；validator ok 0 error / 0 warning；pre-analyze requirements pass；E3 not-run-docs-only（stage_base=d74373755）；plan：Draft → Planned — 设计 bundle（plan / research / data-model / 4 契约 33 条款 / quickstart / feature-ref）+ 同作者审计 + 阶段证据；pre-analyze --stage plan pass 0 error / 89 advisory；validate-decision-tensions ok 0/0（3 records）；clause_extract 33 clauses md-bold-closed；E3 not-run-docs-only（stage_base=2bdffee6a））
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 132（Pinning Audit（钉住审计））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 132（Pinning Audit（钉住审计））的当前状态与状态迁移依据、关键变更、实现注记、相关规格 / 文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -17,6 +17,13 @@ Feature registered at the requirements stage of line `132-pinning-audit` (2026-1
 The feature ports the audit-necessary mechanical surface into the existing 120 carrier family: one read-only deterministic audit entry (`scripts/python/pin-audit.py`) scanning the fact-declared carrier families, parsing inline `<!-- pin` declarations, resolving `path#Heading` locators, judging emphasis groups and theme identity, delegating budget readings to the existing `skill-shape.py` and instruction-section cap owners, and emitting a deterministic reading with four-state exit codes (0/1/2/3); four declaration facts (declaration kinds, forms, finding labels, scan surface) registered in the declaration layer; owner-page semantics (declaration grammar, label meanings, two-sensor boundary and honesty) without redefining the existing four-member Pin Forms closed set or the counting unit; non-blocking wiring in existing `templates/commands/plan.md` (author side) and `templates/commands/implement.md` (consumer side); and framework-source-first distribution via existing mirrors / command copies / init.
 
 ## Latest Review
+
+Plan 阶段（2026-12-18，无人值守）：
+
+- **设计 bundle**：`plan.md`（26 条 Constitution Check 全部 Pass；Decision Tensions T-001…T-003；standard Expected Artifact Set 46 成员 + Mirror Obligations；Fact Impact Sweep `affected: 2`；Execution Premises EP-001…EP-007；Inherited Blockers 依赖集 120/109 零抽取行）、`research.md`（M-01…M-18、R1…R10）、`data-model.md`（E-1…E-11 / I-01…I-13 / V-01…V-16）、`contracts/`（4 文件 33 条款 C-01…C-33：declaration-and-emphasis / audit-entry / owner-and-sensors / wiring-and-distribution）、`quickstart.md`（S-1…S-5）、`feature-ref.md`（17 交付根、镜像映射、FR/SC 映射）。
+- **同作者审计**：same-author 条件成立，检测委托两个 fresh-context 只读子代理（A 宪法 / 范围 / 张力；B 生成后质量 / 一致性 / 模板 / 示例），发现逐条修复并记录于 `test-evidence/plan-audit.md`（0 降级）。
+- **门读数**：`validate-requirements.py` status ok 0 error / 0 warning（369 lines / 30 definition rows / 8 shared strings）；`pre-analyze-check.py --stage plan` decision=pass 0 error / 89 advisory（79 missing-path + 10 external-clause）；`validate-decision-tensions.py` status ok 0/0（3 records）；`clause_extract.py` 4 文件 33 条款 `md-bold-closed`；`sync-mirrors.py --check` / `regen-command-copies.py --check` 编辑前基线 rc 0；E3 `not-run-docs-only`（`test-evidence/plan.jsonl`，stage_base=`2bdffee6a`）；证据 `test-evidence/plan-measurements.txt` / `plan-gates.txt` / `plan-audit.md`。
+- **状态**：Feature 132 行 `Draft → Planned`；Feature 120 保持 `Ready for Review`（不倒退）；`Total Features` 124 不变。
 
 Clarify 阶段（2026-12-18，Mode A 无人值守自裁决，4 项裁决）：
 
@@ -50,6 +57,7 @@ Planned（实现排在后续阶段；requirements 阶段仅登记范围）：
 ## Implementation Notes
 
 - requirements 阶段（2026-12-18）：只改规格 / 注册 / 详情 / 证据文档；未改框架源、未跑测试（测试预算 `status=not-run-docs-only`）。
+- plan 阶段（2026-12-18）：设计产物为文档面（`.specify/specs/132-pinning-audit/` 的 plan / research / data-model / contracts / quickstart / feature-ref + 证据）；未改框架源、未跑测试（E3 `not-run-docs-only`，stage_base=`2bdffee6a`）；实现排在 implement 阶段（Expected Artifact Set 列明 5 个新守卫、2 个既有守卫同趟扩展、引擎 / 四事实 / owner 页 / 接线与镜像）。
 - 审计为静态披露传感器，不观测运行时遵从；缺席既非遵从也非缺陷；不引入第二套钉住机制 / 存储 / 注册表 / 评分器 / pin 生命周期状态域。
 - 端口以本仓 120 既有载体族为准，不搬 ai-harness 的文档切分；`Related Feature` 已在 clarify（2026-12-18）绑定既有 Feature 120 Pinning Methodology 作为演化规格（Feature 132 行保留为已绑定规格行，120 状态保持 `Ready for Review`）。
 
@@ -58,8 +66,14 @@ Planned（实现排在后续阶段；requirements 阶段仅登记范围）：
 - Feature Index: .specify/features.md
 - Feature Detail: .specify/features/132-pinning-audit.md
 - Requirements: .specify/specs/132-pinning-audit/requirements.md
+- Plan: .specify/specs/132-pinning-audit/plan.md
+- Research: .specify/specs/132-pinning-audit/research.md
+- Data Model: .specify/specs/132-pinning-audit/data-model.md
+- Contracts: .specify/specs/132-pinning-audit/contracts/（declaration-and-emphasis / audit-entry / owner-and-sensors / wiring-and-distribution；C-01…C-33）
+- Quickstart: .specify/specs/132-pinning-audit/quickstart.md
+- Feature Reference: .specify/specs/132-pinning-audit/feature-ref.md
 - Quality Checklist: .specify/specs/132-pinning-audit/checklists/requirements.md
-- Evidence: .specify/specs/132-pinning-audit/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-18.txt / requirements.jsonl）
+- Evidence: .specify/specs/132-pinning-audit/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-18.txt / requirements.jsonl；plan-measurements.txt / plan-gates.txt / plan-audit.md / plan.jsonl）
 - Bound parent Feature: .specify/features/120-pinning-methodology.md（Related Specifications 记录本演化规格）
 - Sensor boundary Feature: .specify/features/109-prompt-adherence.md
 - Owner carriers: shared/definitions/pinning-definitions.md / shared/guidelines/pinning-guidelines.md / shared/patterns/pinning-pattern.md
@@ -70,3 +84,4 @@ Planned（实现排在后续阶段；requirements 阶段仅登记范围）：
 |------|-------|--------|------|
 | 2026-12-18 | requirements | Draft | 20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；`validate-requirements.py` `status: ok` 0 error / 0 warning（362 行 / 30 definition rows）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass；E3 `not-run-docs-only`（stage_base=3ee961a17）；Feature 132 行 + 本详情文件已注册；绑定留 clarify 解析（候选 Feature 120） |
 | 2026-12-18 | clarify | Draft | Mode A：绑定既有 Feature 120 Pinning Methodology 作为演化规格（reuse-first；先例 097→024 / 098→086 / 100→099 / 105→024）；Feature 132 行保留为已绑定规格行，120 状态保持 Ready for Review 不倒退；4 项自裁裁决（绑定 / 保留 pinning-forms slug + 两轴消歧 / 接线锚点 `## Skill Delegation` Outputs 之后 / 缺省根 find_repo + `.specify` parent）回写 FR-003、FR-015、FR-016、A-03、A-05、A-07、A-10；`Clarifications` 追加 4 行（总 10 行，append-only）；validator ok 0/0（doc-order pass）；pre-analyze requirements pass；E3 `not-run-docs-only`（stage_base=d74373755）；状态保持 Draft（clarify 无状态迁移） |
+| 2026-12-18 | plan | Planned | 设计 bundle 落盘（plan / research / data-model / 4 契约 33 条款 / quickstart / feature-ref）；Fact Impact Sweep affected 2；同作者审计两席（`test-evidence/plan-audit.md`）发现全部修复；`validate-requirements.py` ok 0/0；`pre-analyze-check --stage plan` decision=pass 0 error / 89 advisory；`validate-decision-tensions` ok 0/0（3 records）；`clause_extract` 33 clauses `md-bold-closed`；E3 `not-run-docs-only`（stage_base=2bdffee6a）；`Draft → Planned`；120 状态保持 Ready for Review |
