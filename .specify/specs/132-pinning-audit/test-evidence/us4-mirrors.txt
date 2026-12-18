@@ -1,0 +1,55 @@
+# T038 US4 mirror and per-tool copy generation — readings
+at: 2026-12-18T05:09:35Z
+note: plan bullet uses the runtime-prefixed owner/guidance paths so the per-tool copy line is verbatim-identical to the template (rewrite_paths leaves .specify/* untouched); regen re-run after the wording fix.
+
+## write commands
+$ python3 scripts/python/sync-mirrors.py --write
+Regenerated command copies for 4 tools.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (142 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (144 files, byte-identical)
+rc=0
+
+$ python3 scripts/python/regen-command-copies.py
+Regenerated command copies for 4 tools.
+rc=0
+
+## check commands
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (142 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (144 files, byte-identical)
+rc=0
+
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+rc=0
+
+## cmp source/mirror pairs
+cmp OK: scripts/python/pin-audit.py <-> .specify/scripts/python/pin-audit.py
+cmp OK: shared/declarations/facts/pinning-declaration-kinds.yaml <-> .specify/shared/declarations/facts/pinning-declaration-kinds.yaml
+cmp OK: shared/declarations/facts/pinning-forms.yaml <-> .specify/shared/declarations/facts/pinning-forms.yaml
+cmp OK: shared/declarations/facts/pinning-finding-labels.yaml <-> .specify/shared/declarations/facts/pinning-finding-labels.yaml
+cmp OK: shared/declarations/facts/pinning-scan-surface.yaml <-> .specify/shared/declarations/facts/pinning-scan-surface.yaml
+cmp OK: shared/declarations/contract.yaml <-> .specify/shared/declarations/contract.yaml
+cmp OK: shared/definitions/pinning-definitions.md <-> .specify/shared/definitions/pinning-definitions.md
+cmp OK: shared/definitions/framework-map.md <-> .specify/shared/definitions/framework-map.md

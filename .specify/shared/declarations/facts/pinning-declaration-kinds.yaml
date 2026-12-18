@@ -1,0 +1,13 @@
+# Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin / emphasis).
+# Meanings are owned by shared/definitions/pinning-definitions.md (Audit Declaration and Semantics);
+# the engine reads this fact through scripts/python/declaration_reader.py. No pin lifecycle state
+# domain exists: staleness and every other defect project as findings, never as a stored state.
+fact: pinning-declaration-kinds
+kind: closed-set
+statement:
+  - pin
+  - emphasis
+consumers:
+  - scripts/python/pin-audit.py
+former_carriers: []
+note: "New in Feature 132; no earlier artifact carried a declaration-kind vocabulary."
