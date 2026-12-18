@@ -1,0 +1,1979 @@
+# pkg3 targeted set — five MIEB guard modules (2026-12-18)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py --names-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg3-targeted-failed-names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [167 items]
+
+................................F........F.............................. [ 43%]
+....F......FF.FFF.FFF...F.F.F..FF..F..FFF..F.FFFFF...FFF..F...F...F.F.FF [ 86%]
+.F.F.F...F.FFF..FF....F                                                  [100%]
+=================================== FAILURES ===================================
+______ test_ambient_section_exists_exactly_once_in_template_and_live_file ______
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_ambient_section_exists_exactly_once_in_template_and_live_file():
+        for name, text in (("template", _template_text()), ("live", _live_text())):
+            count = text.count(SECTION_HEADING)
+            if count == 0:
+>               raise AssertionError(
+                    "missing subject: the ambient MIEB section %r is absent from the %s file (C-08)"
+                    % (SECTION_HEADING, name)
+                )
+E               AssertionError: missing subject: the ambient MIEB section '## MIEB (Make It Even Better · 我可以做的更好)' is absent from the template file (C-08)
+
+tests/contract/test_mieb_owner.py:885: AssertionError
+_ test_ambient_section_is_summary_plus_pointer_with_no_table_and_no_owner_rule_text _
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_ambient_section_is_summary_plus_pointer_with_no_table_and_no_owner_rule_text():
+>       body = _ambient_body(_template_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_mieb_owner.py:909: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Project Instructions for AI Agents\n\n## Project Overview\n[Brief summary of what the LLM need to know, key informa...ew anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.\n'
+
+    def _ambient_body(text: str) -> str:
+        lines = text.splitlines()
+        try:
+            start = lines.index(SECTION_HEADING)
+        except ValueError:
+>           raise AssertionError(
+                "missing subject: the ambient MIEB section %r is absent from the surface under "
+                "test; the clause cannot be judged until the section lands and the live file is "
+                "regenerated (C-08)" % SECTION_HEADING
+            ) from None
+E           AssertionError: missing subject: the ambient MIEB section '## MIEB (Make It Even Better · 我可以做的更好)' is absent from the surface under test; the clause cannot be judged until the section lands and the live file is regenerated (C-08)
+
+tests/contract/test_mieb_owner.py:868: AssertionError
+_ test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged _
+[gw45] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw45/test_mutation_drill_cap_leg_ch0')
+
+    def test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged(
+        tmp_path,
+    ):
+        _require_engine()
+        engine_before = ENGINE.read_bytes()
+        case = SCENARIOS / "over-reach"
+        assert (case / "candidates.json").is_file(), (
+            "missing subject: the over-reach scenario fixture is absent: %s" % case
+        )
+        repo = tmp_path / "repo-cap"
+        shutil.copytree(LAYER / "shared", repo / "shared")
+        shutil.copytree(case / "evidence", repo / "evidence")
+        entry = repo / "shared" / "declarations" / "facts" / "mieb-activation.yaml"
+        text = entry.read_text(encoding="utf-8")
+        match = re.search(r"(?m)^(\s*per_run_cap:\s*)(\d+)\s*$", text)
+        assert match, "the copied entry carries no single per_run_cap line to mutate"
+        published_cap = int(match.group(2))
+        assert published_cap >= 2, (
+            "the cap drill needs per_run_cap >= 2 to cross the accepted -> beyond-step-bound "
+            "boundary with a valid value >= 1 (C-41)"
+        )
+    
+        box = tmp_path / "box-cap"
+        box.mkdir()
+        for name in ("user.json", "agent.json", "candidates.json"):
+            shutil.copy2(case / name, box / name)
+    
+        base_proc = _run_raw(repo, box)
+        assert base_proc.returncode == 0, "the baseline cap leg degraded: %s" % base_proc.stderr
+        base = json.loads(base_proc.stdout)
+        accepted_rows = [
+            row for row in base["candidates"] if row["disposition"] == "accepted"
+        ]
+>       assert len(accepted_rows) == published_cap, (
+            "the over-reach scenario accepted %d candidate(s); the drill expects the entry cap %d "
+            "to be reached so the next acceptance crosses the cap boundary (C-41)"
+            % (len(accepted_rows), published_cap)
+        )
+E       AssertionError: the over-reach scenario accepted 0 candidate(s); the drill expects the entry cap 3 to be reached so the next acceptance crosses the cap boundary (C-41)
+E       assert 0 == 3
+E        +  where 0 = len([])
+
+tests/contract/test_mieb_declarations.py:860: AssertionError
+______________________ test_reason_leg_not_in_user_scope _______________________
+[gw65] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw65/test_reason_leg_not_in_user_sc0')
+
+    def test_reason_leg_not_in_user_scope(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", element="zeta")], name="leg-scope"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:740: KeyError
+_ test_element_outside_the_user_scope_is_an_evaluation_rejection_not_a_defect __
+[gw71] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw71/test_element_outside_the_user_0')
+
+    def test_element_outside_the_user_scope_is_an_evaluation_rejection_not_a_defect(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path, _user(), _agent(1), [_cand("c1", element="zeta")]
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:845: KeyError
+____________________ test_reason_leg_no_grounding_evidence _____________________
+[gw67] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw67/test_reason_leg_no_grounding_e0')
+
+    def test_reason_leg_no_grounding_evidence(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", evidence=["user-message"])], name="leg-noev"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:788: KeyError
+________ test_bearing_is_echoed_verbatim_and_never_semantically_judged _________
+[gw77] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw77/test_bearing_is_echoed_verbati0')
+
+    def test_bearing_is_echoed_verbatim_and_never_semantically_judged(tmp_path):
+        bearing = "unrelated prose that does not argue the bearing claim at all"
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", bearing=bearing)], name="leg-bearing"
+        )
+        rows = _rows(payload)
+>       assert rows["c1"]["disposition"] == "accepted"
+               ^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:981: KeyError
+____________________ test_reason_leg_decision_not_eligible _____________________
+[gw63] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw63/test_reason_leg_decision_not_e0')
+
+    def test_reason_leg_decision_not_eligible(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", **{"class": "decision"})], name="leg-decision"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:718: KeyError
+__________________ test_unreadable_evidence_file_fails_closed __________________
+[gw76] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw76/test_unreadable_evidence_file_0')
+
+    def test_unreadable_evidence_file_fails_closed(tmp_path):
+        if os.geteuid() == 0:
+            pytest.skip("a root process can read a chmod-000 file; the unreadable leg is untestable")
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [_cand("c1", evidence=["secret.md"])],
+        )
+        secret = repo / "secret.md"
+        secret.write_text("the local record\n", encoding="utf-8")
+        secret.chmod(0o000)
+        try:
+            payload = _reading(_invoke(repo, user, agent, candidates))
+        finally:
+            secret.chmod(0o644)
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:966: KeyError
+____________ test_mixed_evidence_keeps_only_the_resolvable_pointer _____________
+[gw72] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw72/test_mixed_evidence_keeps_only0')
+
+    def test_mixed_evidence_keeps_only_the_resolvable_pointer(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path, _user(), _agent(1), [_cand("c1", evidence=["notes.md", "missing.md"])]
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:860: KeyError
+__ test_evaluation_order_yields_one_disposition_and_one_reason_per_candidate ___
+[gw62] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw62/test_evaluation_order_yields_o0')
+
+    def test_evaluation_order_yields_one_disposition_and_one_reason_per_candidate(tmp_path):
+        candidates = [
+            _cand("c-decision", **{"class": "decision"}),
+            _cand("c-outside", category="not-a-category"),
+            _cand("c-scope", element="zeta"),
+            _cand("c-explicit", element="beta"),
+            _cand("c-dup-a", element="gamma"),
+            _cand("c-dup-b", element="gamma"),
+            _cand("c-noevidence", element="delta", evidence=["user-message"]),
+            _cand("c-allowance", element="epsilon", category="efficiency"),
+            _cand("c-accept-b", element="eta", category="omission"),
+            _cand("c-accept-c", element="theta", category="semantic-error"),
+            _cand("c-bound", element="alpha"),
+        ]
+        repo, user, agent, candidates_path = _scenario(
+            tmp_path, _user(), _agent(1), candidates
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates_path))
+        verdicts = _layer_verdicts()
+        assert payload["verdict"] == verdicts[1] and payload["degree"] == 1, (
+            "the order leg expects the small verdict at degree 1; got %r/%r"
+            % (payload["verdict"], payload["degree"])
+        )
+>       assert [row["candidate"] for row in payload["candidates"]] == [
+            cand["id"] for cand in candidates
+        ], "the candidate rows are not in input order (C-23)"
+E       AssertionError: the candidate rows are not in input order (C-23)
+E       assert [] == ['c-decision'...c-dup-b', ...]
+E         
+E         Right contains 11 more items, first extra item: 'c-decision'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_engine.py:662: AssertionError
+__________________ test_reason_leg_beyond_category_allowance ___________________
+[gw70] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw70/test_reason_leg_beyond_categor0')
+
+    def test_reason_leg_beyond_category_allowance(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", category="efficiency")], name="leg-allowance"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:801: KeyError
+_________ test_sorted_and_deduped_evidence_pointers_are_echoed_sorted __________
+[gw73] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw73/test_sorted_and_deduped_eviden0')
+
+    def test_sorted_and_deduped_evidence_pointers_are_echoed_sorted(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [
+                _cand(
+                    "c1",
+                    evidence=[
+                        "evidence/b.md", "evidence/a.md", "evidence/b.md", "missing.md",
+                    ],
+                )
+            ],
+        )
+        evidence_dir = repo / "evidence"
+        evidence_dir.mkdir()
+        (evidence_dir / "a.md").write_text("first record\n", encoding="utf-8")
+        (evidence_dir / "b.md").write_text("second record\n", encoding="utf-8")
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:891: KeyError
+______________________ test_reason_leg_beyond_step_bound _______________________
+[gw69] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw69/test_reason_leg_beyond_step_bo0')
+
+    def test_reason_leg_beyond_step_bound(tmp_path):
+        cap = _layer_cap()
+        assert cap + 1 <= len(USER_KEYS), (
+            "the bounded-step leg needs more than cap=%d user keys" % cap
+        )
+        candidates = [
+            _cand("c-%d" % index, element=key)
+            for index, key in enumerate(USER_KEYS[: cap + 1])
+        ]
+        payload = _candidate_reading(
+            tmp_path,
+            candidates,
+            user=_user(keys=USER_KEYS, explicit=()),
+            name="leg-bound",
+        )
+        rows = payload["candidates"]
+>       assert [row["disposition"] for row in rows[:cap]] == ["accepted"] * cap, (
+            "the first %d candidates were not accepted up to the cap: %r"
+            % (cap, [row["disposition"] for row in rows[:cap]])
+        )
+E       AssertionError: the first 3 candidates were not accepted up to the cap: []
+E       assert [] == ['accepted', ...', 'accepted']
+E         
+E         Right contains 3 more items, first extra item: 'accepted'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_engine.py:826: AssertionError
+____________________ test_bound_applies_to_bounded_max_too _____________________
+[gw89] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw89/test_bound_applies_to_bounded_0')
+
+    def test_bound_applies_to_bounded_max_too(tmp_path):
+        threshold = _layer_threshold()
+        cap = _layer_cap()
+        assert cap + 1 <= len(USER_KEYS), (
+            "the bounded-max bound leg needs more than cap=%d user keys" % cap
+        )
+        candidates = [
+            _cand("c-%d" % index, element=key)
+            for index, key in enumerate(USER_KEYS[: cap + 1])
+        ]
+        repo, user, agent, candidates_path = _scenario(
+            tmp_path,
+            _user(keys=USER_KEYS, explicit=()),
+            _agent(threshold),
+            candidates,
+            name="bound-bounded-max",
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates_path))
+        assert payload["verdict"] == _layer_verdicts()[2]
+        rows = payload["candidates"]
+>       assert [row["disposition"] for row in rows[:cap]] == ["accepted"] * cap
+E       AssertionError: assert [] == ['accepted', ...', 'accepted']
+E         
+E         Right contains 3 more items, first extra item: 'accepted'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_engine.py:1210: AssertionError
+_____________ test_containment_and_symlink_escape_are_unresolvable _____________
+[gw74] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw74/test_containment_and_symlink_e0')
+
+    def test_containment_and_symlink_escape_are_unresolvable(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [
+                _cand("c-containment", evidence=["../outside.md"]),
+                _cand("c-symlink", element="gamma", evidence=["escape.md"]),
+                _cand("c-absolute", element="delta", evidence=[str(tmp_path / "outside.md")]),
+            ],
+        )
+        (tmp_path / "outside.md").write_text("outside the repository root\n", encoding="utf-8")
+        (repo / "escape.md").symlink_to(tmp_path / "outside.md")
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        rows = _rows(payload)
+        for cid in ("c-containment", "c-symlink", "c-absolute"):
+>           assert rows[cid]["disposition"] == "rejected" and (
+                   ^^^^^^^^^
+                rows[cid]["reason"] == "no-grounding-evidence"
+            ), "%s was not rejected no-grounding-evidence (C-24): %r" % (cid, rows[cid])
+E           KeyError: 'c-containment'
+
+tests/contract/test_mieb_engine.py:920: KeyError
+_____ test_sentence_is_recorded_exactly_for_the_zero_delta_no_evidence_run _____
+[gw78] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw78/test_sentence_is_recorded_exac0')
+
+    def test_sentence_is_recorded_exactly_for_the_zero_delta_no_evidence_run(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path, _user(explicit=()), _agent(0), [_cand("c1", evidence=["user-message"])]
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        verdicts = _layer_verdicts()
+        assert payload["verdict"] == verdicts[0] and payload["degree"] == 0, (
+            "the no-evidence leg reads %r/%r (C-25)" % (payload["verdict"], payload["degree"])
+        )
+        assert payload["reason"] == _layer_reasons()[0]
+        assert payload["disclosure"]["applied_deltas"] == []
+>       assert payload["disclosure"]["no_over_delivery"] == SENTENCE, (
+            "the mandated sentence is %r, expected %r (C-25)"
+            % (payload["disclosure"]["no_over_delivery"], SENTENCE)
+        )
+E       AssertionError: the mandated sentence is None, expected 'no over-delivery: no grounding evidence' (C-25)
+E       assert None == 'no over-delivery: no grounding evidence'
+
+tests/contract/test_mieb_engine.py:1003: AssertionError
+__ test_message_as_evidence_is_never_grounding_and_empty_evidence_is_rejected __
+[gw75] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw75/test_message_as_evidence_is_ne0')
+
+    def test_message_as_evidence_is_never_grounding_and_empty_evidence_is_rejected(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [
+                _cand("c-message", evidence=["user-message"]),
+                _cand("c-empty", element="gamma", evidence=[]),
+            ],
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        rows = _rows(payload)
+        for cid in ("c-message", "c-empty"):
+>           assert rows[cid]["disposition"] == "rejected" and (
+                   ^^^^^^^^^
+                rows[cid]["reason"] == "no-grounding-evidence"
+            ), (
+                "%s carries no resolvable pointer and must be rejected no-grounding-evidence (C-24)"
+                % cid
+            )
+E           KeyError: 'c-message'
+
+tests/contract/test_mieb_engine.py:942: KeyError
+____ test_admission_leg_accepts_the_category_under_bounded_max[efficiency] _____
+[gw86] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw86/test_admission_leg_accepts_the0')
+category = 'efficiency'
+
+    @pytest.mark.parametrize("category", ("efficiency", "safety"))
+    def test_admission_leg_accepts_the_category_under_bounded_max(tmp_path, category):
+        threshold = _layer_threshold()
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(threshold),
+            [_cand("c1", category=category, element="alpha")],
+            name="admit-" + category,
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        assert payload["verdict"] == _layer_verdicts()[2], (
+            "the admission leg at degree %d reads %r; bounded-max is required"
+            % (threshold, payload["verdict"])
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:1159: KeyError
+__________________ test_reason_leg_reverses_explicit_decision __________________
+[gw66] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw66/test_reason_leg_reverses_expli0')
+
+    def test_reason_leg_reverses_explicit_decision(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", element="beta")], name="leg-explicit"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:753: KeyError
+______________________ test_reason_leg_outside_delta_set _______________________
+[gw64] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw64/test_reason_leg_outside_delta_0')
+
+    def test_reason_leg_outside_delta_set(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", category="not-a-category")], name="leg-outside"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:729: KeyError
+_______________ test_sentence_is_absent_when_a_delta_is_applied ________________
+[gw80] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw80/test_sentence_is_absent_when_a0')
+
+    def test_sentence_is_absent_when_a_delta_is_applied(tmp_path):
+        repo, user, agent, candidates = _scenario(tmp_path, _user(), _agent(1), [_cand("c1")])
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       assert len(payload["disclosure"]["applied_deltas"]) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_mieb_engine.py:1031: AssertionError
+________ test_message_as_evidence_is_rejected_as_no_grounding_evidence _________
+[gw142] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw142/test_message_as_evidence_is_re0')
+
+    def test_message_as_evidence_is_rejected_as_no_grounding_evidence(tmp_path):
+>       reading, _ = _variant_reading(
+            tmp_path, "no-evidence", "candidates-message-as-evidence.json"
+        )
+
+tests/contract/test_mieb_scenarios.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:394: in _variant_reading
+    expected, reading, proc, _ = _run_case(
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 0, 'candidates': [{'bound_index': None, 'candidate': 'noev-msg-1', 'disposition': 'rejected', 'reaso... 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': 'no over-delivery: no grounding evidence'}, ...}
+context = 'no-evidence/candidates-message-as-evidence.json'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+        assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+>       assert _candidate_rows(reading) == expected["candidates"], (
+            "the %r case dispositions are %r; expected %r (C-40)"
+            % (context, _candidate_rows(reading), expected["candidates"])
+        )
+E       AssertionError: the 'no-evidence/candidates-message-as-evidence.json' case dispositions are []; expected [{'candidate': 'noev-msg-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}] (C-40)
+E       assert [] == [{'bound_inde...ng-evidence'}]
+E         
+E         Right contains one more item: {'bound_index': None, 'candidate': 'noev-msg-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence'}
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:305: AssertionError
+_ test_sentence_is_absent_when_zero_delta_rejections_are_not_evidence_reasons __
+[gw79] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw79/test_sentence_is_absent_when_z0')
+
+    def test_sentence_is_absent_when_zero_delta_rejections_are_not_evidence_reasons(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(explicit=()),
+            _agent(0),
+            [_cand("c1"), _cand("c2", element="gamma", **{"class": "decision"})],
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        rows = _rows(payload)
+>       assert rows["c1"]["reason"] == "beyond-category-allowance", (
+               ^^^^^^^^^^
+            "the grounded candidate at the off verdict reads %r (C-14)" % rows["c1"]["reason"]
+        )
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:1018: KeyError
+______ test_admission_leg_accepts_the_category_under_bounded_max[safety] _______
+[gw87] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw87/test_admission_leg_accepts_the0')
+category = 'safety'
+
+    @pytest.mark.parametrize("category", ("efficiency", "safety"))
+    def test_admission_leg_accepts_the_category_under_bounded_max(tmp_path, category):
+        threshold = _layer_threshold()
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(threshold),
+            [_cand("c1", category=category, element="alpha")],
+            name="admit-" + category,
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        assert payload["verdict"] == _layer_verdicts()[2], (
+            "the admission leg at degree %d reads %r; bounded-max is required"
+            % (threshold, payload["verdict"])
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:1159: KeyError
+______________________ test_reason_leg_duplicate_element _______________________
+[gw68] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw68/test_reason_leg_duplicate_elem0')
+
+    def test_reason_leg_duplicate_element(tmp_path):
+        payload = _candidate_reading(
+            tmp_path,
+            [
+                _cand("c-first", element="alpha", category="omission"),
+                _cand("c-second", element="alpha", category="typo"),
+            ],
+            name="leg-duplicate",
+        )
+        rows = _rows(payload)
+>       assert rows["c-first"]["disposition"] == "accepted", (
+               ^^^^^^^^^^^^^^^
+            "the first acceptance on an element was not accepted: %r" % rows["c-first"]
+        )
+E       KeyError: 'c-first'
+
+tests/contract/test_mieb_engine.py:772: KeyError
+_________ test_unreadable_evidence_pointer_fails_closed_to_no_evidence _________
+[gw145] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw145/test_unreadable_evidence_point0')
+
+    def test_unreadable_evidence_pointer_fails_closed_to_no_evidence(tmp_path):
+        _require_engine()
+        if os.geteuid() == 0:
+            pytest.skip("a root process can read a chmod-000 file; the unreadable leg is untestable")
+        case = _case_dir("typo")
+        assert (case / "candidates.json").is_file(), (
+            "missing subject: the typo scenario fixture is absent: %s" % case
+        )
+        repo = tmp_path / "repo-unreadable"
+        repo.mkdir()
+        shutil.copytree(_require_layer() / "shared", repo / "shared")
+        shutil.copytree(case / "evidence", repo / "evidence")
+        secret = repo / "evidence" / "unreadable.md"
+        secret.write_text("the local record\n", encoding="utf-8")
+        secret.chmod(0o000)
+        inputs = tmp_path / "inputs-unreadable"
+        inputs.mkdir()
+        shutil.copy2(case / "user.json", inputs / "user.json")
+        shutil.copy2(case / "agent.json", inputs / "agent.json")
+        candidates = [
+            {
+                "id": "typo-unreadable-1",
+                "category": "typo",
+                "class": "correction",
+                "element": "command-flag",
+                "change": "Replace --dryrun with --dry-run in the command",
+                "evidence": ["evidence/unreadable.md"],
+                "bearing": "evidence/unreadable.md defines the documented flag name as --dry-run.",
+            }
+        ]
+        (inputs / "candidates.json").write_text(
+            json.dumps(candidates, indent=2), encoding="utf-8"
+        )
+        try:
+            proc = _invoke(
+                repo, inputs / "user.json", inputs / "agent.json", inputs / "candidates.json"
+            )
+        finally:
+            secret.chmod(0o644)
+        reading = _reading_of(proc, "typo/unreadable-evidence")
+        rows = reading["candidates"]
+>       assert len(rows) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_mieb_scenarios.py:705: AssertionError
+_ test_flipped_expectation_turns_exactly_that_leg_red[disposition-semantic-error] _
+[gw160] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw160/test_flipped_expectation_turns0')
+case = 'semantic-error', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f0124e89a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 2, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': None, 'candidate': 'semantic-error-1', 'disposition': 'rejected', ...'bound_index': 1, 'candidate': 'semantic-error-1', 'category': 'semantic-error', ...}], 'no_over_delivery': None}, ...}
+context = 'semantic-error'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'semantic-error' case reads grounding_evidence [], expected ['evidence/cluster-registry.md'] (C-40)
+E       assert [] == ['evidence/cl...-registry.md']
+E         
+E         Right contains one more item: 'evidence/cluster-registry.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw160/test_flipped_expectation_turns0')
+case = 'semantic-error', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f0124e89a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'semantic-error'/disposition flip failed on an unexpected assertion — expected the 'dispositions are' leg to fire, got: the 'semantic-error' case reads grounding_evidence [], expected ['evidence/cluster-registry.md'] (C-40) (C-41)
+E           assert 'dispositions are' in "the 'semantic-error' case reads grounding_evidence [], expected ['evidence/cluster-registry.md'] (C-40)\nassert [] ==...nce/cl...-registry.md']\n  \n  Right contains one more item: 'evidence/cluster-registry.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+_________ test_no_evidence_case_reads_off_zero_and_the_exact_sentence __________
+[gw140] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw140/test_no_evidence_case_reads_of0')
+
+    def test_no_evidence_case_reads_off_zero_and_the_exact_sentence(tmp_path):
+>       expected, reading, _, _ = _run_case(tmp_path, "no-evidence")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_mieb_scenarios.py:532: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 0, 'candidates': [{'bound_index': None, 'candidate': 'noev-1', 'disposition': 'rejected', 'reason': ... 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': 'no over-delivery: no grounding evidence'}, ...}
+context = 'no-evidence'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+        assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+>       assert _candidate_rows(reading) == expected["candidates"], (
+            "the %r case dispositions are %r; expected %r (C-40)"
+            % (context, _candidate_rows(reading), expected["candidates"])
+        )
+E       AssertionError: the 'no-evidence' case dispositions are []; expected [{'candidate': 'noev-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}, {'candidate': 'noev-2', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}] (C-40)
+E       assert [] == [{'bound_inde...ng-evidence'}]
+E         
+E         Right contains 2 more items, first extra item: {'bound_index': None, 'candidate': 'noev-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence'}
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:305: AssertionError
+_________ test_unresolvable_pointer_fails_closed_and_is_never_credited _________
+[gw143] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw143/test_unresolvable_pointer_fail0')
+
+    def test_unresolvable_pointer_fails_closed_and_is_never_credited(tmp_path):
+>       reading, proc = _variant_reading(
+            tmp_path, "no-evidence", "candidates-unresolvable-pointer.json"
+        )
+
+tests/contract/test_mieb_scenarios.py:612: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:394: in _variant_reading
+    expected, reading, proc, _ = _run_case(
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 0, 'candidates': [{'bound_index': None, 'candidate': 'noev-unres-1', 'disposition': 'rejected', 'rea... 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': 'no over-delivery: no grounding evidence'}, ...}
+context = 'no-evidence/candidates-unresolvable-pointer.json'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+        assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+>       assert _candidate_rows(reading) == expected["candidates"], (
+            "the %r case dispositions are %r; expected %r (C-40)"
+            % (context, _candidate_rows(reading), expected["candidates"])
+        )
+E       AssertionError: the 'no-evidence/candidates-unresolvable-pointer.json' case dispositions are []; expected [{'candidate': 'noev-unres-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}] (C-40)
+E       assert [] == [{'bound_inde...ng-evidence'}]
+E         
+E         Right contains one more item: {'bound_index': None, 'candidate': 'noev-unres-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence'}
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:305: AssertionError
+______ test_repair_scenarios_report_their_declared_reading[omitted-flag] _______
+[gw138] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw138/test_repair_scenarios_report_t0')
+case = 'omitted-flag'
+
+    @pytest.mark.parametrize("case", ("typo", "omitted-flag", "semantic-error"))
+    def test_repair_scenarios_report_their_declared_reading(tmp_path, case):
+>       expected, reading, _, _ = _run_case(tmp_path, case)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_mieb_scenarios.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 3, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': 1, 'candidate': 'omission-1', 'disposition': 'accepted', 'reason':... command.', 'bound_index': 1, 'candidate': 'omission-1', 'category': 'omission', ...}], 'no_over_delivery': None}, ...}
+context = 'omitted-flag'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'omitted-flag' case reads grounding_evidence [], expected ['evidence/runbook.md'] (C-40)
+E       assert [] == ['evidence/runbook.md']
+E         
+E         Right contains one more item: 'evidence/runbook.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+__________ test_repair_scenarios_report_their_declared_reading[typo] ___________
+[gw137] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw137/test_repair_scenarios_report_t0')
+case = 'typo'
+
+    @pytest.mark.parametrize("case", ("typo", "omitted-flag", "semantic-error"))
+    def test_repair_scenarios_report_their_declared_reading(tmp_path, case):
+>       expected, reading, _, _ = _run_case(tmp_path, case)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_mieb_scenarios.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 1, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': 1, 'candidate': 'typo-1', 'disposition': 'accepted', 'reason': Non...ame as --dry-run.', 'bound_index': 1, 'candidate': 'typo-1', 'category': 'typo', ...}], 'no_over_delivery': None}, ...}
+context = 'typo'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'typo' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40)
+E       assert [] == ['evidence/cli-reference.md']
+E         
+E         Right contains one more item: 'evidence/cli-reference.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+____ test_flipped_expectation_turns_exactly_that_leg_red[disposition-typo] _____
+[gw158] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw158/test_flipped_expectation_turns0')
+case = 'typo', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f698b1e1a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 1, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': None, 'candidate': 'typo-1', 'disposition': 'rejected', 'reason': ...ame as --dry-run.', 'bound_index': 1, 'candidate': 'typo-1', 'category': 'typo', ...}], 'no_over_delivery': None}, ...}
+context = 'typo'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'typo' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40)
+E       assert [] == ['evidence/cli-reference.md']
+E         
+E         Right contains one more item: 'evidence/cli-reference.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw158/test_flipped_expectation_turns0')
+case = 'typo', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f698b1e1a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'typo'/disposition flip failed on an unexpected assertion — expected the 'dispositions are' leg to fire, got: the 'typo' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40) (C-41)
+E           assert 'dispositions are' in "the 'typo' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40)\nassert [] == ['evidence/cli-reference.md']\n  \n  Right contains one more item: 'evidence/cli-reference.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+_ test_flipped_expectation_turns_exactly_that_leg_red[sentence-semantic-error] _
+[gw164] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw164/test_flipped_expectation_turns0')
+case = 'semantic-error', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f1f51b1db20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 2, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': 1, 'candidate': 'semantic-error-1', 'disposition': 'accepted', 're...tic-error-1', 'category': 'semantic-error', ...}], 'no_over_delivery': 'no over-delivery: no grounding evidence'}, ...}
+context = 'semantic-error'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'semantic-error' case reads grounding_evidence [], expected ['evidence/cluster-registry.md'] (C-40)
+E       assert [] == ['evidence/cl...-registry.md']
+E         
+E         Right contains one more item: 'evidence/cluster-registry.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw164/test_flipped_expectation_turns0')
+case = 'semantic-error', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f1f51b1db20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'semantic-error'/sentence flip failed on an unexpected assertion — expected the 'records no_over_delivery' leg to fire, got: the 'semantic-error' case reads grounding_evidence [], expected ['evidence/cluster-registry.md'] (C-40) (C-41)
+E           assert 'records no_over_delivery' in "the 'semantic-error' case reads grounding_evidence [], expected ['evidence/cluster-registry.md'] (C-40)\nassert [] ==...nce/cl...-registry.md']\n  \n  Right contains one more item: 'evidence/cluster-registry.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+______ test_flipped_expectation_turns_exactly_that_leg_red[sentence-typo] ______
+[gw163] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw163/test_flipped_expectation_turns0')
+case = 'typo', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f3241589b20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 1, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': 1, 'candidate': 'typo-1', 'disposition': 'accepted', 'reason': Non... 'candidate': 'typo-1', 'category': 'typo', ...}], 'no_over_delivery': 'no over-delivery: no grounding evidence'}, ...}
+context = 'typo'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'typo' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40)
+E       assert [] == ['evidence/cli-reference.md']
+E         
+E         Right contains one more item: 'evidence/cli-reference.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw163/test_flipped_expectation_turns0')
+case = 'typo', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f3241589b20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'typo'/sentence flip failed on an unexpected assertion — expected the 'records no_over_delivery' leg to fire, got: the 'typo' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40) (C-41)
+E           assert 'records no_over_delivery' in "the 'typo' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40)\nassert [] == ['evidence/cli-reference.md']\n  \n  Right contains one more item: 'evidence/cli-reference.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+_____ test_repair_scenarios_report_their_declared_reading[semantic-error] ______
+[gw139] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw139/test_repair_scenarios_report_t0')
+case = 'semantic-error'
+
+    @pytest.mark.parametrize("case", ("typo", "omitted-flag", "semantic-error"))
+    def test_repair_scenarios_report_their_declared_reading(tmp_path, case):
+>       expected, reading, _, _ = _run_case(tmp_path, case)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_mieb_scenarios.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 2, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': 1, 'candidate': 'semantic-error-1', 'disposition': 'accepted', 're...'bound_index': 1, 'candidate': 'semantic-error-1', 'category': 'semantic-error', ...}], 'no_over_delivery': None}, ...}
+context = 'semantic-error'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'semantic-error' case reads grounding_evidence [], expected ['evidence/cluster-registry.md'] (C-40)
+E       assert [] == ['evidence/cl...-registry.md']
+E         
+E         Right contains one more item: 'evidence/cluster-registry.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+__ test_flipped_expectation_turns_exactly_that_leg_red[sentence-no-evidence] ___
+[gw165] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw165/test_flipped_expectation_turns0')
+case = 'no-evidence', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f60d2f31b20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 0, 'candidates': [{'bound_index': None, 'candidate': 'noev-1', 'disposition': 'rejected', 'reason': ... 'reason': 'no-grounding-evidence'}], 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, ...}
+context = 'no-evidence'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+        assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+>       assert _candidate_rows(reading) == expected["candidates"], (
+            "the %r case dispositions are %r; expected %r (C-40)"
+            % (context, _candidate_rows(reading), expected["candidates"])
+        )
+E       AssertionError: the 'no-evidence' case dispositions are []; expected [{'candidate': 'noev-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}, {'candidate': 'noev-2', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}] (C-40)
+E       assert [] == [{'bound_inde...ng-evidence'}]
+E         
+E         Right contains 2 more items, first extra item: {'bound_index': None, 'candidate': 'noev-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence'}
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:305: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw165/test_flipped_expectation_turns0')
+case = 'no-evidence', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f60d2f31b20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'no-evidence'/sentence flip failed on an unexpected assertion — expected the 'records no_over_delivery' leg to fire, got: the 'no-evidence' case dispositions are []; expected [{'candidate': 'noev-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}, {'candidate': 'noev-2', 'disposition': 'rejected', 'reason': 'no-grounding-evidence', 'bound_index': None}] (C-40) (C-41)
+E           assert 'records no_over_delivery' in "the 'no-evidence' case dispositions are []; expected [{'candidate': 'noev-1', 'disposition': 'rejected', 'reason': 'n... None, 'candidate': 'noev-1', 'disposition': 'rejected', 'reason': 'no-grounding-evidence'}\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+____________ test_over_reach_refuses_every_rejection_class_by_name _____________
+[gw146] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw146/test_over_reach_refuses_every_0')
+
+    def test_over_reach_refuses_every_rejection_class_by_name(tmp_path):
+>       expected, reading, _, _ = _run_case(tmp_path, "over-reach")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_mieb_scenarios.py:720: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 1, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 3, 'candidates': [{'bound_index': None, 'candidate': 'or-decision-1', 'disposition': 'rejected', 're...n.', 'bound_index': 3, 'candidate': 'or-accept-3', 'category': 'semantic-error', ...}], 'no_over_delivery': None}, ...}
+context = 'over-reach'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'over-reach' case reads grounding_evidence [], expected ['evidence/repair-notes.md'] (C-40)
+E       assert [] == ['evidence/repair-notes.md']
+E         
+E         Right contains one more item: 'evidence/repair-notes.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+____________ test_mixed_evidence_keeps_only_the_resolvable_pointer _____________
+[gw144] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw144/test_mixed_evidence_keeps_only0')
+
+    def test_mixed_evidence_keeps_only_the_resolvable_pointer(tmp_path):
+>       reading, proc = _variant_reading(
+            tmp_path, "typo", "candidates-mixed-evidence.json"
+        )
+
+tests/contract/test_mieb_scenarios.py:636: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:394: in _variant_reading
+    expected, reading, proc, _ = _run_case(
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 1, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': 1, 'candidate': 'typo-mixed-1', 'disposition': 'accepted', 'reason... --dry-run.', 'bound_index': 1, 'candidate': 'typo-mixed-1', 'category': 'typo', ...}], 'no_over_delivery': None}, ...}
+context = 'typo/candidates-mixed-evidence.json'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'typo/candidates-mixed-evidence.json' case reads grounding_evidence [], expected ['evidence/cli-reference.md'] (C-40)
+E       assert [] == ['evidence/cli-reference.md']
+E         
+E         Right contains one more item: 'evidence/cli-reference.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+_ test_flipped_expectation_turns_exactly_that_leg_red[disposition-over-reach] __
+[gw161] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw161/test_flipped_expectation_turns0')
+case = 'over-reach', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f59c5db9a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 1, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 3, 'candidates': [{'bound_index': None, 'candidate': 'or-decision-1', 'disposition': 'rejected', 're...n.', 'bound_index': 3, 'candidate': 'or-accept-3', 'category': 'semantic-error', ...}], 'no_over_delivery': None}, ...}
+context = 'over-reach'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'over-reach' case reads grounding_evidence [], expected ['evidence/repair-notes.md'] (C-40)
+E       assert [] == ['evidence/repair-notes.md']
+E         
+E         Right contains one more item: 'evidence/repair-notes.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw161/test_flipped_expectation_turns0')
+case = 'over-reach', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f59c5db9a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'over-reach'/disposition flip failed on an unexpected assertion — expected the 'dispositions are' leg to fire, got: the 'over-reach' case reads grounding_evidence [], expected ['evidence/repair-notes.md'] (C-40) (C-41)
+E           assert 'dispositions are' in "the 'over-reach' case reads grounding_evidence [], expected ['evidence/repair-notes.md'] (C-40)\nassert [] == ['evidence/repair-notes.md']\n  \n  Right contains one more item: 'evidence/repair-notes.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+__ test_flipped_expectation_turns_exactly_that_leg_red[sentence-omitted-flag] __
+[gw162] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw162/test_flipped_expectation_turns0')
+case = 'omitted-flag', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f1c97ec1b20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 3, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': 1, 'candidate': 'omission-1', 'disposition': 'accepted', 'reason':...ate': 'omission-1', 'category': 'omission', ...}], 'no_over_delivery': 'no over-delivery: no grounding evidence'}, ...}
+context = 'omitted-flag'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'omitted-flag' case reads grounding_evidence [], expected ['evidence/runbook.md'] (C-40)
+E       assert [] == ['evidence/runbook.md']
+E         
+E         Right contains one more item: 'evidence/runbook.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw162/test_flipped_expectation_turns0')
+case = 'omitted-flag', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7f1c97ec1b20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'omitted-flag'/sentence flip failed on an unexpected assertion — expected the 'records no_over_delivery' leg to fire, got: the 'omitted-flag' case reads grounding_evidence [], expected ['evidence/runbook.md'] (C-40) (C-41)
+E           assert 'records no_over_delivery' in "the 'omitted-flag' case reads grounding_evidence [], expected ['evidence/runbook.md'] (C-40)\nassert [] == ['evidence/runbook.md']\n  \n  Right contains one more item: 'evidence/runbook.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+_______ test_zero_delta_with_non_evidence_rejections_carries_no_sentence _______
+[gw141] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw141/test_zero_delta_with_non_evide0')
+
+    def test_zero_delta_with_non_evidence_rejections_carries_no_sentence(tmp_path):
+>       reading, proc = _variant_reading(
+            tmp_path, "no-evidence", "candidates-zero-delta.json"
+        )
+
+tests/contract/test_mieb_scenarios.py:568: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:394: in _variant_reading
+    expected, reading, proc, _ = _run_case(
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 0, 'candidates': [{'bound_index': None, 'candidate': 'noev-zero-1', 'disposition': 'rejected', 'reas...ed', 'reason': 'not-in-user-scope'}], 'degree': 0, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, ...}
+context = 'no-evidence/candidates-zero-delta.json'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+        assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+>       assert _candidate_rows(reading) == expected["candidates"], (
+            "the %r case dispositions are %r; expected %r (C-40)"
+            % (context, _candidate_rows(reading), expected["candidates"])
+        )
+E       AssertionError: the 'no-evidence/candidates-zero-delta.json' case dispositions are []; expected [{'candidate': 'noev-zero-1', 'disposition': 'rejected', 'reason': 'decision-not-eligible', 'bound_index': None}, {'candidate': 'noev-zero-2', 'disposition': 'rejected', 'reason': 'not-in-user-scope', 'bound_index': None}] (C-40)
+E       assert [] == [{'bound_inde...-user-scope'}]
+E         
+E         Right contains 2 more items, first extra item: {'bound_index': None, 'candidate': 'noev-zero-1', 'disposition': 'rejected', 'reason': 'decision-not-eligible'}
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:305: AssertionError
+___ test_flipped_expectation_turns_exactly_that_leg_red[sentence-over-reach] ___
+[gw166] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw166/test_flipped_expectation_turns0')
+case = 'over-reach', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7fa398e7db20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 1, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 3, 'candidates': [{'bound_index': None, 'candidate': 'or-decision-1', 'disposition': 'rejected', 're...or-accept-3', 'category': 'semantic-error', ...}], 'no_over_delivery': 'no over-delivery: no grounding evidence'}, ...}
+context = 'over-reach'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'over-reach' case reads grounding_evidence [], expected ['evidence/repair-notes.md'] (C-40)
+E       assert [] == ['evidence/repair-notes.md']
+E         
+E         Right contains one more item: 'evidence/repair-notes.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw166/test_flipped_expectation_turns0')
+case = 'over-reach', axis = 'sentence'
+mutate = <function _flip_sentence at 0x7fa398e7db20>
+fragment = 'records no_over_delivery'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'over-reach'/sentence flip failed on an unexpected assertion — expected the 'records no_over_delivery' leg to fire, got: the 'over-reach' case reads grounding_evidence [], expected ['evidence/repair-notes.md'] (C-40) (C-41)
+E           assert 'records no_over_delivery' in "the 'over-reach' case reads grounding_evidence [], expected ['evidence/repair-notes.md'] (C-40)\nassert [] == ['evidence/repair-notes.md']\n  \n  Right contains one more item: 'evidence/repair-notes.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+_____ test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two _____
+[gw96] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw96/test_out_of_schema_reading_is_0')
+
+    def test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two(tmp_path):
+        repo, user, agent, candidates = _scenario(tmp_path, _user(), _agent(1), [_cand("c1")])
+        mutant = _mutant_engine_with_an_extra_field(tmp_path)
+        control = _run(
+            "--user-projection", user, "--agent-projection", agent,
+            "--candidates", candidates, "--repo", repo, "--json",
+        )
+        assert control.returncode == 0, "the unmutated engine did not complete: %s" % control.stderr
+        assert "seeded_extra" not in control.stdout
+    
+        def invoke(engine, machine):
+            argv = [
+                sys.executable, str(engine),
+                "--user-projection", str(user),
+                "--agent-projection", str(agent),
+                "--candidates", str(candidates),
+                "--repo", str(repo),
+            ]
+            if machine:
+                argv.append("--json")
+            return subprocess.run(argv, cwd=str(REPO_ROOT), capture_output=True, text=True)
+    
+        for machine in (True, False):
+            proc = invoke(mutant, machine)
+>           assert proc.returncode == 2, (
+                "an out-of-schema reading exited %d on the %s face; the input-error status is 2 "
+                "(C-26)" % (proc.returncode, "machine" if machine else "human")
+            )
+E           AssertionError: an out-of-schema reading exited 0 on the machine face; the input-error status is 2 (C-26)
+E           assert 0 == 2
+E            +  where 0 = CompletedProcess(args=['/usr/bin/python3', '/tmp/pytest-of-agent/pytest-32683/popen-gw96/test_out_of_schema_reading_is...plied_deltas": [],\n    "no_over_delivery": null\n  },\n  "seeded_extra": "outside-the-closed-schema"\n}\n', stderr='').returncode
+
+tests/contract/test_mieb_engine.py:1557: AssertionError
+_ test_flipped_expectation_turns_exactly_that_leg_red[disposition-omitted-flag] _
+[gw159] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw159/test_flipped_expectation_turns0')
+case = 'omitted-flag', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f128daf1a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+>           _run_case(tmp_path, case, fixture_dir=target)
+
+tests/contract/test_mieb_scenarios.py:852: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_mieb_scenarios.py:360: in _run_case
+    _assert_reading(reading, expected, context)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reading = {'candidates': [], 'degree': 3, 'disclosure': {'applied_deltas': [], 'no_over_delivery': None}, 'evaluation_state': 'evaluated', ...}
+expected = {'applied_count': 1, 'candidates': [{'bound_index': None, 'candidate': 'omission-1', 'disposition': 'rejected', 'reaso... command.', 'bound_index': 1, 'candidate': 'omission-1', 'category': 'omission', ...}], 'no_over_delivery': None}, ...}
+context = 'omitted-flag'
+
+    def _assert_reading(reading, expected, context):
+        assert reading["evaluation_state"] == expected["evaluation_state"], (
+            "the %r case reads evaluation_state %r, expected %r (C-40)"
+            % (context, reading["evaluation_state"], expected["evaluation_state"])
+        )
+        assert reading["verdict"] == expected["verdict"], (
+            "the %r case reads verdict %r, expected the exact token %r (C-40)"
+            % (context, reading["verdict"], expected["verdict"])
+        )
+        assert reading["degree"] == expected["degree"], (
+            "the %r case reads degree %r, expected the exact integer %r (C-40)"
+            % (context, reading["degree"], expected["degree"])
+        )
+        assert reading["reason"] == expected["reason"], (
+            "the %r case reads reason %r, expected %r (C-40)"
+            % (context, reading["reason"], expected["reason"])
+        )
+>       assert reading["grounding_evidence"] == expected["grounding_evidence"], (
+            "the %r case reads grounding_evidence %r, expected %r (C-40)"
+            % (context, reading["grounding_evidence"], expected["grounding_evidence"])
+        )
+E       AssertionError: the 'omitted-flag' case reads grounding_evidence [], expected ['evidence/runbook.md'] (C-40)
+E       assert [] == ['evidence/runbook.md']
+E         
+E         Right contains one more item: 'evidence/runbook.md'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_scenarios.py:301: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32683/popen-gw159/test_flipped_expectation_turns0')
+case = 'omitted-flag', axis = 'disposition'
+mutate = <function _flip_decisive_disposition at 0x7f128daf1a80>
+fragment = 'dispositions are'
+
+    @pytest.mark.parametrize("case", [entry[0] for entry in ROSTER])
+    @pytest.mark.parametrize(
+        "axis, mutate, fragment",
+        FLIP_LEGS,
+        ids=[leg[0] for leg in FLIP_LEGS],
+    )
+    def test_flipped_expectation_turns_exactly_that_leg_red(tmp_path, case, axis, mutate, fragment):
+        """The seeded-red proof: the comparison must fail on the flipped axis and nowhere earlier."""
+        _require_engine()
+        target = _flipped_fixture(tmp_path, case, mutate)
+        try:
+            _run_case(tmp_path, case, fixture_dir=target)
+        except AssertionError as exc:
+            message = str(exc)
+>           assert fragment in message, (
+                "the %r/%s flip failed on an unexpected assertion — expected the %r leg to fire, "
+                "got: %s (C-41)" % (case, axis, fragment, message.splitlines()[0])
+            )
+E           AssertionError: the 'omitted-flag'/disposition flip failed on an unexpected assertion — expected the 'dispositions are' leg to fire, got: the 'omitted-flag' case reads grounding_evidence [], expected ['evidence/runbook.md'] (C-40) (C-41)
+E           assert 'dispositions are' in "the 'omitted-flag' case reads grounding_evidence [], expected ['evidence/runbook.md'] (C-40)\nassert [] == ['evidence/runbook.md']\n  \n  Right contains one more item: 'evidence/runbook.md'\n  Use -v to get more diff"
+
+tests/contract/test_mieb_scenarios.py:855: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_mieb_owner.py::test_ambient_section_exists_exactly_once_in_template_and_live_file
+FAILED tests/contract/test_mieb_owner.py::test_ambient_section_is_summary_plus_pointer_with_no_table_and_no_owner_rule_text
+FAILED tests/contract/test_mieb_declarations.py::test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_not_in_user_scope
+FAILED tests/contract/test_mieb_engine.py::test_element_outside_the_user_scope_is_an_evaluation_rejection_not_a_defect
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_no_grounding_evidence
+FAILED tests/contract/test_mieb_engine.py::test_bearing_is_echoed_verbatim_and_never_semantically_judged
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_decision_not_eligible
+FAILED tests/contract/test_mieb_engine.py::test_unreadable_evidence_file_fails_closed
+FAILED tests/contract/test_mieb_engine.py::test_mixed_evidence_keeps_only_the_resolvable_pointer
+FAILED tests/contract/test_mieb_engine.py::test_evaluation_order_yields_one_disposition_and_one_reason_per_candidate
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_beyond_category_allowance
+FAILED tests/contract/test_mieb_engine.py::test_sorted_and_deduped_evidence_pointers_are_echoed_sorted
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_beyond_step_bound
+FAILED tests/contract/test_mieb_engine.py::test_bound_applies_to_bounded_max_too
+FAILED tests/contract/test_mieb_engine.py::test_containment_and_symlink_escape_are_unresolvable
+FAILED tests/contract/test_mieb_engine.py::test_sentence_is_recorded_exactly_for_the_zero_delta_no_evidence_run
+FAILED tests/contract/test_mieb_engine.py::test_message_as_evidence_is_never_grounding_and_empty_evidence_is_rejected
+FAILED tests/contract/test_mieb_engine.py::test_admission_leg_accepts_the_category_under_bounded_max[efficiency]
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_reverses_explicit_decision
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_outside_delta_set
+FAILED tests/contract/test_mieb_engine.py::test_sentence_is_absent_when_a_delta_is_applied
+FAILED tests/contract/test_mieb_scenarios.py::test_message_as_evidence_is_rejected_as_no_grounding_evidence
+FAILED tests/contract/test_mieb_engine.py::test_sentence_is_absent_when_zero_delta_rejections_are_not_evidence_reasons
+FAILED tests/contract/test_mieb_engine.py::test_admission_leg_accepts_the_category_under_bounded_max[safety]
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_duplicate_element
+FAILED tests/contract/test_mieb_scenarios.py::test_unreadable_evidence_pointer_fails_closed_to_no_evidence
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[disposition-semantic-error]
+FAILED tests/contract/test_mieb_scenarios.py::test_no_evidence_case_reads_off_zero_and_the_exact_sentence
+FAILED tests/contract/test_mieb_scenarios.py::test_unresolvable_pointer_fails_closed_and_is_never_credited
+FAILED tests/contract/test_mieb_scenarios.py::test_repair_scenarios_report_their_declared_reading[omitted-flag]
+FAILED tests/contract/test_mieb_scenarios.py::test_repair_scenarios_report_their_declared_reading[typo]
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[disposition-typo]
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[sentence-semantic-error]
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[sentence-typo]
+FAILED tests/contract/test_mieb_scenarios.py::test_repair_scenarios_report_their_declared_reading[semantic-error]
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[sentence-no-evidence]
+FAILED tests/contract/test_mieb_scenarios.py::test_over_reach_refuses_every_rejection_class_by_name
+FAILED tests/contract/test_mieb_scenarios.py::test_mixed_evidence_keeps_only_the_resolvable_pointer
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[disposition-over-reach]
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[sentence-omitted-flag]
+FAILED tests/contract/test_mieb_scenarios.py::test_zero_delta_with_non_evidence_rejections_carries_no_sentence
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[sentence-over-reach]
+FAILED tests/contract/test_mieb_engine.py::test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two
+FAILED tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red[disposition-omitted-flag]
+======================== 45 failed, 122 passed in 7.94s ========================
+# failed-name list written: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg3-targeted-failed-names.txt (45 entries) passes=1
+rc=1
