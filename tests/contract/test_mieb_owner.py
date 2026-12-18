@@ -981,7 +981,10 @@ _WALK_EXCLUDE_COMPONENTS = frozenset(
         "build", "dist", ".mypy_cache", ".ruff_cache",
     )
 )
-_WALK_EXCLUDE_ROOTS = (".specify/.tmp",)
+#: Driver runtime state (line state spines are named after the line id, which carries the
+#: feature slug) and dispatch scratch are not product surfaces; excluded so the walk agrees
+#: between a feature worktree and the integrated master tree.
+_WALK_EXCLUDE_ROOTS = (".specify/.tmp", ".specify/state")
 
 
 def _mieb_named_paths():
