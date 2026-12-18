@@ -191,8 +191,8 @@ def _section_count_literals(source_text: str) -> None:
     tpl = re.search(r"(?m)^\s*TPL_EXPECTED = (\d+)", source_text)
     live = re.search(r"(?m)^\s*LIVE_EXPECTED = (\d+)", source_text)
     assert tpl and live, "the section-count guard literals are not found"
-    assert tpl.group(1) == "43", f"TPL_EXPECTED is {tpl.group(1)}, expected 43"
-    assert live.group(1) == "44", f"LIVE_EXPECTED is {live.group(1)}, expected 44"
+    assert tpl.group(1) == "44", f"TPL_EXPECTED is {tpl.group(1)}, expected 44"
+    assert live.group(1) == "45", f"LIVE_EXPECTED is {live.group(1)}, expected 45"
 
 
 def _surface_pointer(text: str, label: str, root: Path) -> None:
@@ -531,8 +531,8 @@ def _inv_section_count(tmp_path: Path) -> None:
     target = _tmp_copy(tmp_path, "tests/contract/test_fast_fail_discipline.py")
     source = target.read_text(encoding="utf-8")
     _section_count_literals(source)
-    reverted = source.replace("TPL_EXPECTED = 43", "TPL_EXPECTED = 42").replace(
-        "LIVE_EXPECTED = 44", "LIVE_EXPECTED = 43")
+    reverted = source.replace("TPL_EXPECTED = 44", "TPL_EXPECTED = 43").replace(
+        "LIVE_EXPECTED = 45", "LIVE_EXPECTED = 44")
     target.write_text(reverted, encoding="utf-8")
     with pytest.raises(AssertionError):
         _section_count_literals(reverted)

@@ -1,0 +1,120 @@
+# T033–T037 US6 — boundary pointers, ambient section, budget raise, re-pins and mirrors (2026-12-18)
+
+## T033 — five boundary pointers and untouched owners
+
+- Owner boundary section names by measured path: `shared/definitions/decision-definitions.md`,
+  `shared/guidelines/confirmation-gates.md`, `shared/guidelines/fast-fail.md`,
+  `shared/definitions/context-management-definitions.md`,
+  `shared/definitions/prompt-adherence-definitions.md`; states each kept fact and the
+  no-second-mechanism clause (guard leg below passes).
+
+$ sha256sum shared/definitions/decision-definitions.md shared/guidelines/confirmation-gates.md shared/guidelines/fast-fail.md shared/definitions/context-management-definitions.md shared/definitions/prompt-adherence-definitions.md scripts/python/context-audit.py scripts/python/prompt-adherence.py
+977db095022af862ad41bcc9067df608577b88e8ebe08e71b8e11d033f09dbb7  shared/definitions/decision-definitions.md
+edf7ad9984baabc6ef1dd45379b9bcc066845820d97eaa941851e8151340ee5e  shared/guidelines/confirmation-gates.md
+fabf6e87c9af32241ad116089b81ec00e7ae56b068eae1a7bf1ba89cab75dba8  shared/guidelines/fast-fail.md
+473f5074d4f3c44e364d7176cb5e9049d63ea0ea1898a9a6b5ff17c80574768b  shared/definitions/context-management-definitions.md
+7709fc65db2d5840cd1af22c58ddb9b7632ad4d0f4e76785dcca36d763abe6b5  shared/definitions/prompt-adherence-definitions.md
+ac5df853d34cf27cf86aff3d43a2757a34f883cb70938154f856d31e2807192e  scripts/python/context-audit.py
+ce0921538fdc0f797e8972e39004c356eaf35ed421555f24291ad2734039623e  scripts/python/prompt-adherence.py
+# all seven digests equal the T001 implement-entry baseline pins in tests/contract/test_mieb_owner.py
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py::test_five_boundary_paths_are_named_verbatim_with_their_kept_facts tests/contract/test_mieb_owner.py::test_restatement_scan_finds_no_copied_boundary_owner_text tests/contract/test_mieb_owner.py::test_boundary_owner_and_read_only_engine_bytes_match_the_t001_baseline
+3 passed in 6.30s (rc 0)
+
+$ python3 scripts/python/scan-confirmation-gates.py --json   # baseline before template edit
+total 30; by_class governance_kept=7 destructive=22 reversible=1; by_verdict keep_gate=29 auto_execute=1; violations []
+
+## T034 — ambient section in templates/instructions-template.md
+
+Appended exactly one section at the template end, after `## Agent Anti-Patterns (agent 反模式)`:
+heading `## MIEB (Make It Even Better · 我可以做的更好)`; summary plus pointer to
+`.specify/shared/definitions/mieb-definitions.md` (and the facts entry) plus the engine
+entry line naming `.specify/scripts/python/mieb-assessment.py` with `--user-projection`,
+`--agent-projection`, `--candidates`; no table, no `###` subsection, no copied owner
+rule text, no cap value. Template: 339 lines / 39815 B / 44 top-level `## ` sections
+(appended 711 B against 44 top-level sections before: 43 -> 44).
+
+## T035 — regenerate live file and raise INSTRUCTIONS_BUDGET_BYTES
+
+$ bash scripts/bash/generate-instructions.sh   # first run, post-injection measure
+[info] Injected missing template section(s): MIEB (Make It Even Better · 我可以做的更好)
+[warning] Instructions size 43653 B has reached the 43008 B budget (over by 645 B). ...
+# measured post-injection live size: 43653 B
+
+Raise rule (Feature 113 smallest-N*1024 headroom rule): smallest N*1024 with
+(N*1024 - 1) - measured >= 1024 -> 43*1024 = 44032 fails (44031 - 43653 = 378 B);
+44*1024 = 45056 leaves 45055 - 43653 = 1402 B and is the first that passes. N=44.
+
+Raise record appended in scripts/bash/generate-instructions.sh and constant updated:
+old value 43008 -> new value 45056; measured 43653 B; N=44.
+$ grep -n '^INSTRUCTIONS_BUDGET_BYTES=' scripts/bash/generate-instructions.sh
+143:INSTRUCTIONS_BUDGET_BYTES=45056
+
+$ bash scripts/bash/generate-instructions.sh   # second run (idempotent, within budget)
+[info] Section reconcile: live instructions already carry all template sections.
+[info] Instructions size: 43653 B (budget 45056 B, 1403 B headroom). Section table, largest first:
+
+Live file: 353 -> 359 lines / 43653 B / 45 top-level `## ` sections; only the MIEB
+section appended (existing bytes unchanged, 711 B added). Compatibility files remain
+symlinks to `.specify/instructions.md`: AGENTS.md, CLAUDE.md, QODER.md,
+.github/copilot-instructions.md -> ../.specify/instructions.md,
+.qoder/rules/instructions.md -> ../../.specify/instructions.md. No existing section trimmed.
+
+## T036 — three same-trip re-pins and guard readings
+
+- tests/contract/test_fast_fail_discipline.py: `TPL_EXPECTED = 43` -> `44`;
+  `LIVE_EXPECTED = 44` -> `45` (comments updated per plan expected re-pin).
+- tests/contract/test_pinning_distribution.py: expected literals `43`/`44` -> `44`/`45`;
+  mutation-leg strings `TPL_EXPECTED = 44`/`LIVE_EXPECTED = 45` reverted to `43`/`44`.
+- tests/contract/test_decision_governance_contracts.py: `TOTAL_CAP_BYTES = 43008` ->
+  `45056` (derived from the raise rule; comment records 43008 -> 45056, Feature 130).
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_instructions_section_propagation.py tests/contract/test_instructions_size_budget.py tests/contract/test_fast_fail_discipline.py tests/contract/test_pinning_distribution.py tests/contract/test_decision_governance_contracts.py --names-out /tmp/pkg5-t036-failed.txt
+============================== 10 failed, 151 passed in 10.69s ==============================
+# failed-name list written: ... (10 entries)
+# name-level comparison vs .specify/specs/130-mieb-bounded-overdelivery/baseline-failed.txt: 0 new failures
+# (the 10 failed names are pre-existing baseline failures in fast_fail/pinning/decision-governance guards)
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py --names-out /tmp/pkg5-mieb-failed.txt
+============================== 167 passed in 6.60s ==============================
+# 0 failed, 0 new failures vs baseline
+
+## T037 — mirrors, verbatim heading, restatement scan and gate delta
+
+$ python3 scripts/python/sync-mirrors.py --write
+DIFF[projected] .specify/scripts/bash/generate-instructions.sh
+sync  scripts/ -> .specify/scripts/ (1 files)
+
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+rc=0; OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (142 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (142 files, byte-identical)
+
+$ cmp templates/instructions-template.md .specify/templates/instructions-template.md
+rc=0 (byte-identical); projected generator mirror carries INSTRUCTIONS_BUDGET_BYTES=45056
+(not claimed byte-equal; bash-version-guard projection regenerated)
+
+$ grep -c 'MIEB (Make It Even Better' templates/instructions-template.md .specify/instructions.md .specify/templates/instructions-template.md
+1 / 1 / 1; heading verbatim in template and live; last heading in both is the MIEB section
+$ wc -c templates/instructions-template.md .specify/instructions.md -> 39815 / 43653
+$ grep -c '^## ' templates/instructions-template.md .specify/instructions.md -> 44 / 45
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py::test_five_boundary_paths_are_named_verbatim_with_their_kept_facts tests/contract/test_mieb_owner.py::test_restatement_scan_finds_no_copied_boundary_owner_text tests/contract/test_mieb_owner.py::test_boundary_owner_and_read_only_engine_bytes_match_the_t001_baseline tests/contract/test_mieb_owner.py::test_ambient_section_exists_exactly_once_in_template_and_live_file tests/contract/test_mieb_owner.py::test_ambient_section_is_summary_plus_pointer_with_no_table_and_no_owner_rule_text
+5 passed in 6.34s (rc 0)
+
+$ python3 scripts/python/scan-confirmation-gates.py --json   # after template + live edit
+total 30; by_class governance_kept=7 destructive=22 reversible=1; by_verdict keep_gate=29 auto_execute=1; violations []
+# byte-equal to the pre-edit JSON: delta = zero new blocking violations
+
+$ sha256sum <five owners + two read-only engines>  # re-checked after all edits
+# all seven digests unchanged from the T001 implement-entry baseline pins
