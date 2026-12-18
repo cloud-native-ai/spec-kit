@@ -1,0 +1,7 @@
+--- GATE-5 red-run record checks (T048)
+at: 2026-12-18T05:22:27Z
+check_A_awk_rc=0
+check_B_total=1 check_B_positive=1
+check_C_total=1 check_C_positive=1
+check_D_path_ok=.specify/specs/132-pinning-audit/test-evidence/red-first-2026-12-18.txt nonempty=true
+check_E_total=1 check_E_nonempty=1

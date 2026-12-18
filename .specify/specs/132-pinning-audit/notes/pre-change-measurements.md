@@ -128,3 +128,8 @@ prompt-adherence engine and its five facts (contract C-23).
   `d7399d052c75b5a7a1a61f629f3978eb67b166025f0898b2068690cdf10cfbfc`);
   raw capture `.specify/specs/132-pinning-audit/test-evidence/e2-baseline-run.txt`;
   E2 row in `.specify/specs/132-pinning-audit/test-evidence/implement.jsonl` (seq=1).
+
+## 8. Implement-slice hard-gate entry identity (pkg5 addendum)
+
+HARD_GATE_IMPLEMENT_ENTRY_SHA=1756c919983e0b66a05e40d151a7451eac534258
+(implement entry = analyze close-out checkpoint 06; recorded for the record-based hard gate's implement-slice invariant at close-out.)
