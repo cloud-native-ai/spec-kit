@@ -636,6 +636,150 @@ def _assess(repo, user_path, agent_path, candidates_path):
     }
 
 
+def _field_order_problem(mapping, expected):
+    if not isinstance(mapping, dict):
+        return expected[0]
+    for field in expected:
+        if field not in mapping:
+            return field
+    for field in mapping:
+        if field not in expected:
+            return field
+    for index, field in enumerate(expected):
+        if list(mapping)[index] != field:
+            return field
+    return None
+
+
+def _validate_reading(reading, repo):
+    problem = _field_order_problem(reading, READING_FIELDS)
+    if problem is not None:
+        return problem
+    disclosure = reading["disclosure"]
+    problem = _field_order_problem(disclosure, DISCLOSURE_FIELDS)
+    if problem is not None:
+        return problem
+    candidates = reading["candidates"]
+    if not isinstance(candidates, list):
+        return "candidates"
+    for row in candidates:
+        problem = _field_order_problem(row, CANDIDATE_FIELDS)
+        if problem is not None:
+            return problem
+    applied = disclosure["applied_deltas"]
+    if not isinstance(applied, list):
+        return "applied_deltas"
+    for row in applied:
+        problem = _field_order_problem(row, APPLIED_FIELDS)
+        if problem is not None:
+            return problem
+    state = reading["evaluation_state"]
+    if not isinstance(state, str) or not state:
+        return "evaluation_state"
+    grounding = reading["grounding_evidence"]
+    if not isinstance(grounding, list) or not all(
+        isinstance(pointer, str) for pointer in grounding
+    ):
+        return "grounding_evidence"
+    sentence = disclosure["no_over_delivery"]
+    if sentence is not None and not isinstance(sentence, str):
+        return "no_over_delivery"
+    if state == FALLBACK_STATE:
+        if reading["verdict"] is not None:
+            return "verdict"
+        if reading["degree"] is not None:
+            return "degree"
+        if grounding:
+            return "grounding_evidence"
+        if candidates:
+            return "candidates"
+        if applied:
+            return "applied_deltas"
+        if sentence is not None:
+            return "no_over_delivery"
+        if not isinstance(reading["reason"], str) or not reading["reason"]:
+            return "reason"
+        return None
+    try:
+        ctx = _load_statement(repo)
+    except _Defect:
+        return "evaluation_state"
+    if state != ctx["evaluated_label"]:
+        return "evaluation_state"
+    verdicts = ctx["verdict_tokens"]
+    threshold = ctx["threshold_value"]
+    verdict = reading["verdict"]
+    degree = reading["degree"]
+    if not isinstance(verdict, str) or verdict not in verdicts:
+        return "verdict"
+    if isinstance(degree, bool) or not isinstance(degree, int) or degree < 0:
+        return "degree"
+    if degree == 0:
+        if verdict != verdicts[0]:
+            return "verdict"
+    elif degree < threshold:
+        if verdict != verdicts[1]:
+            return "verdict"
+    elif verdict != verdicts[2]:
+        return "verdict"
+    reason_tokens = ctx["reading_token_list"]
+    if reading["reason"] not in reason_tokens:
+        return "reason"
+    expected_reason = reason_tokens[0] if degree == 0 else reason_tokens[1]
+    if reading["reason"] != expected_reason:
+        return "reason"
+    accept_label = ctx["accept_label"]
+    reject_label = ctx["reject_label"]
+    rejection_tokens = set(ctx["rejection_token_list"])
+    bound_counter = 0
+    evidence_rejected = False
+    for row in candidates:
+        if row["disposition"] == accept_label:
+            bound_counter += 1
+            if row["reason"] is not None:
+                return "reason"
+            bound_index = row["bound_index"]
+            if (
+                isinstance(bound_index, bool)
+                or not isinstance(bound_index, int)
+                or bound_index != bound_counter
+            ):
+                return "bound_index"
+        elif row["disposition"] == reject_label:
+            if row["reason"] not in rejection_tokens:
+                return "reason"
+            if row["reason"] == ctx["evidence_rejection"]:
+                evidence_rejected = True
+            if row["bound_index"] is not None:
+                return "bound_index"
+        else:
+            return "disposition"
+        if not isinstance(row["evidence"], list) or not all(
+            isinstance(pointer, str) for pointer in row["evidence"]
+        ):
+            return "evidence"
+    if len(applied) != bound_counter:
+        return "applied_deltas"
+    for expected_index, row in enumerate(applied, start=1):
+        bound_index = row["bound_index"]
+        if (
+            isinstance(bound_index, bool)
+            or not isinstance(bound_index, int)
+            or bound_index != expected_index
+        ):
+            return "bound_index"
+        if not isinstance(row["evidence"], list) or not all(
+            isinstance(pointer, str) for pointer in row["evidence"]
+        ):
+            return "evidence"
+    if not applied and evidence_rejected:
+        if sentence != NO_OVER_DELIVERY_SENTENCE:
+            return "no_over_delivery"
+    elif sentence is not None:
+        return "no_over_delivery"
+    return None
+
+
 def _render_machine(reading):
     return json.dumps(reading, ensure_ascii=False, indent=2)
 
@@ -703,7 +847,7 @@ def _build_parser():
     script_interface_cli.configure_parser(
         parser,
         effects=SIDE_EFFECT_SENTENCE,
-        codes="0 completed evaluation; 1 unused; 2 degraded evaluation or usage error",
+        codes="0 completed evaluation; 1 unused; 2 degraded evaluation, out-of-schema reading refusal or usage error",
     )
     parser.add_argument(
         "--user-projection",
@@ -749,6 +893,10 @@ def main(argv=None):
     args = parser.parse_args(args_list)
     repo = Path(args.repo) if args.repo else declaration_reader.find_repo()
     reading = _assess(repo, args.user_projection, args.agent_projection, args.candidates)
+    problem = _validate_reading(reading, repo)
+    if problem is not None:
+        print("error: incomplete reading: %s" % problem, file=sys.stderr)
+        return 2
     if args.json:
         print(_render_machine(reading))
     else:

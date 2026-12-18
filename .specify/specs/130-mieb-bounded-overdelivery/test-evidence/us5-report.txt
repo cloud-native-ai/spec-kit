@@ -1,0 +1,62 @@
+# T030–T032 US5 — disclosure block, closed-schema two faces, read-only/offline and exit matrix (2026-12-18)
+
+## T030 — implementation point
+
+`scripts/python/mieb-assessment.py` derives `disclosure` from the same reading
+(`applied_deltas` sorted by `bound_index` with the seven closed keys; `no_over_delivery`
+per the binary run-level rule) and renders the same closed field set on both faces in
+declared key order. Added `_validate_reading(reading, repo)` called after `_assess(...)`
+and before either render face: missing/extra/out-of-order fields and verdict/degree/
+degradation contradictions refuse rendering, name the offending field on stderr, and
+exit 2 (never coerced). The help body declares the closed exit map including the
+out-of-schema refusal.
+
+$ python3 scripts/python/mieb-assessment.py --help | tail -2
+side-effects: none; reads the three input documents, the facts entry and evidence paths only; writes nothing
+exit-codes: 0 completed evaluation; 1 unused; 2 degraded evaluation, out-of-schema reading refusal or usage error
+
+## T031 — deterministic, read-only, offline verification
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_readonly.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_readonly.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+........................................................................ [ 100%]
+============================== 13 passed in 6.33s ==============================
+rc=0
+
+Coverage read from this run: before/after tree manifests identical over machine/human/
+degraded faces (no write); no socket event on every face; repeated-run stdout hash
+identical across both faces; working-directory independence; report-surface sequence
+and seeded typo scenario leave the tree untouched; comparator and socket guard have
+teeth; mutant write engine caught.
+
+## T032 — exit-code matrix and both report faces
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_engine.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_engine.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+........................................................................ [ 96%]
+...                                                                      [100%]
+============================== 75 passed in 6.45s ==============================
+rc=0
+
+Legs covered: -h/--help identical bodies + exit map + side-effect sentence; --version
+runtime-derived; undeclared option exit 2 before any action including after bare `--`;
+exit set {0,2} (bare invocation 2, degraded 2, completed 0); machine/human same closed
+field set; disclosure rows agree with dispositions; repeated invocations byte-identical
+on both faces; no timestamp/host value/absolute path; out-of-schema reading refused on
+both faces (stdout empty, stderr names seeded_extra, exit 2).
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_declarations.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_declarations.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+.....................                                                    [100%]
+============================== 21 passed in 6.29s ==============================
+rc=0
+
+Mutant probes on a temp-dir engine copy (machine face), verification only:
+- extra field: rc=2, stdout empty, stderr `error: incomplete reading: seeded_extra`
+- missing field (pop disclosure): rc=2, stdout empty, stderr `error: incomplete reading: disclosure`
+- out-of-order keys: rc=2, stdout empty, stderr `error: incomplete reading: verdict`
+- verdict/degree contradiction (evaluated): rc=2, stdout empty, stderr `error: incomplete reading: verdict`
+- verdict/degree contradiction (degraded): rc=2, stdout empty, stderr `error: incomplete reading: degree`
