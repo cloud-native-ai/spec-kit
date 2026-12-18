@@ -125,3 +125,9 @@ T051 final re-validation (2026-12-18; check commands from tasks.md § Completion
 - Command: `python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --json`
 - Reading: rc 0, verdict `accept`; `final_path` pass 7 / total 7 (blocked 0 / deferred 0 / fail 0 / partial 0 / unknown 0); completion conditions all true (`every_final_path_pass`, `no_open_rows`, `smoke_record_pass`, `status_row_per_criterion`); tasks closed 51 / open 0; reasons `[]`. Payload: `test-evidence/pkg7-closure-reading.json`.
 - Note: the pkg2-seeded verification.md omitted the template's joint-acceptance rows; T050 closure added the four in-scope rows (RS-001, RS-002, RS-004, RS-012) per `.specify/templates/verification-log-template.md` § Joint acceptance, lifting the read-only judgement from block (`runtime-dependency-not-owned`) to accept.
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=3ee961a171565325fbab611b25f612746aa9c0ed
+HARD_GATE_END_SHA=265796418290c12e8e2c8d53073021630ebf1bcb
+`base` 取本线 feature base `3ee961a17`（具名偏差：非 `HEAD^` 前的历史根式基线，同 125/129 先例披露）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
