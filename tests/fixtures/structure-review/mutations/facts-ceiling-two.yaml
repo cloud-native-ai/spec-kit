@@ -1,0 +1,87 @@
+fact: pre-action-structure-review
+kind: mapping
+statement:
+  structure_classes:
+    - must-not-decompose
+    - trivial
+    - decomposable
+    - standard
+  coordination_cost:
+    axis_domain:
+      - elapsed-time
+      - token-consumption
+      - named-metric
+    margin: 0.25
+    unit: fraction
+    obligations:
+      - token: write-isolation
+        evidence_form: the declared isolation form and the separated file-level write paths
+      - token: permission-boundary
+        evidence_form: the declared permission boundary and the operation that crosses it
+      - token: verification-independence
+        evidence_form: the independent verifier identity and its separate-context basis
+  unit_count_ceiling: 2
+  refusal_reasons:
+    - not-independently-verifiable
+    - coordination-cost-not-met
+    - beyond-unit-ceiling
+    - write-domain-intersects
+    - trivial-tier-anti-fragmentation
+  shape_serial_codes:
+    single-writer:
+      - write-conflict
+    fixed-order:
+      - dependency-edge
+    atomic-acceptance:
+      - single-unit
+    no-legal-carrier:
+      - host-no-parallel
+      - mechanism-not-yet-landed
+  structure_block:
+    location: evidence.structure
+    fields:
+      - class
+      - class_evidence
+      - units
+      - graph_digest
+      - degree_rationale
+      - refusals
+      - deciding_shape
+      - supersession
+      - degradation_reason
+    deciding_shape_present_when: must-not-decompose
+    supersession:
+      fields:
+        - superseded_graph_digest
+        - change_reason
+      change_reasons:
+        - scope-change
+        - admitted-units-change
+  digest:
+    algorithm: sha256
+    canonicalization: canonical-json-sorted-compact-per-unit-newline-joined
+    unit_fields:
+      - unit_id
+      - scope
+      - inputs
+      - output_paths
+      - write_domain
+      - depends_on
+      - carrier
+      - verifier
+  degradation_reasons:
+    - facts-missing
+    - facts-unreadable
+    - facts-out-of-domain
+    - input-missing
+    - input-out-of-domain
+    - record-missing
+    - record-unreadable
+    - block-missing
+    - block-unreadable
+    - block-field-unexpected
+consumers:
+  - scripts/python/structure-review-check.py
+  - tests/contract/test_structure_review_declarations.py
+former_carriers: []
+note: Mutation fixture: a copy of the pre-action-structure-review declaration facts entry with exactly one mutated declared value; used by the mutation drill (contract C-23).

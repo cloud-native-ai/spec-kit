@@ -1,0 +1,21 @@
+requested: 1
+effective: 1
+effective_reason: single-unit
+evidence:
+  structure:
+    class: not_evaluated
+    units:
+      - unit_id: unit-degraded
+        scope: degraded single serial unit
+        inputs: []
+        output_paths:
+          - src/degraded.txt
+        write_domain:
+          - src/degraded.txt
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-degraded
+    graph_digest: 3d538678929c637177742e1de75ee2de1f74856f5b942e969366b76c1b970fec
+    degree_rationale: []
+    refusals: []
+    degradation_reason: facts-missing

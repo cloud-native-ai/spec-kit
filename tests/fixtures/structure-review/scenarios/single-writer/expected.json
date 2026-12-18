@@ -1,0 +1,17 @@
+{
+  "class": "must-not-decompose",
+  "class_evidence_contains": "single-writer",
+  "deciding_shape": "single-writer",
+  "decision": "pass",
+  "degree_rationale": 1,
+  "degree_refusals": 0,
+  "digest": "0a15855031d608f06b79a04d28f3e0ba0bf6b4c559e3687b1fcca92f4eecf13c",
+  "effective_reason": "write-conflict",
+  "exit_status": 0,
+  "facts_mutation": null,
+  "finding_codes": [],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "single-writer",
+  "units": 1
+}

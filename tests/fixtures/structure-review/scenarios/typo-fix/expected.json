@@ -1,0 +1,17 @@
+{
+  "class": "trivial",
+  "class_evidence_contains": null,
+  "deciding_shape": null,
+  "decision": "pass",
+  "degree_rationale": 1,
+  "degree_refusals": 0,
+  "digest": "183f41dab935ba733dcf57ec8898140347cd9d716b7b682433b05d2fbced9d89",
+  "effective_reason": "single-unit",
+  "exit_status": 0,
+  "facts_mutation": null,
+  "finding_codes": [],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "typo-fix",
+  "units": 1
+}
