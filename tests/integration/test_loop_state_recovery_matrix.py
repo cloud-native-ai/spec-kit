@@ -13,12 +13,14 @@ user.email/user.name; deterministic, tmp_path fixtures only.
 
 from __future__ import annotations
 
+import concurrent.futures
 import importlib.util
 import json
 import os
 import re
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -1120,3 +1122,565 @@ def test_salvage_reclassification_rechecks_attempt_unknown(tmp_path):
     assert "spine_recovery_reason: attempt-unknown" in spine
     assert "spine_salvage" not in spine
     assert ws.check_spine().returncode == 0
+
+# ---------------------------------------------------------------------------
+# T027 — US4: lock contention/stale lock/--break-lock, action-changed,
+# multi-line concurrency, atomic write/prose diff, pending->applied/failed,
+# recover --out boundary, idempotent repeat, refusal re-assertions
+# ---------------------------------------------------------------------------
+
+def _recover_argv(ws, extra, repo=True, spec_dir=True, spine=True,
+                  thresholds=True):
+    argv = ["--action", "recover", "--line-id", ws.line,
+            "--stage", ws.stage]
+    if spine:
+        argv += ["--spine", str(ws.spine)]
+    argv += ["--state-dir", str(ws.state_dir)]
+    if spec_dir is True:
+        argv += ["--spec-dir", str(ws.spec_dir)]
+    elif spec_dir:
+        argv += ["--spec-dir", str(spec_dir)]
+    if repo is True:
+        argv += ["--repo", str(ws.repo)]
+    elif repo:
+        argv += ["--repo", str(repo)]
+    argv += ["--watch-script", str(ws.no_watch)]
+    if thresholds:
+        argv += ["--start-grace", "0", "--deadline-grace", "0",
+                 "--heartbeat-max-age", "3600"]
+    argv += [str(item) for item in extra]
+    return argv
+
+
+def test_lock_contention_stale_lock_and_break_lock(tmp_path):
+    """C-39/C-40: a held lock yields locked exit 1 with detail.holder and
+    stale locks are never auto-cleared; an unreadable holder reports
+    {path, unreadable}; dry-run never locks; --break-lock moves the old lock
+    into attempts/lock-<epoch>-<line>/ via os.replace without unlinking it,
+    then completes."""
+    ws = MatrixWorkspace(tmp_path / "lock")
+    _stop_fixture(ws)
+    lock = ws.state_dir / ("recover-%s.lock" % ws.line)
+    holder = {"pid": 424242, "start": "777", "run_id": "other-run",
+              "at": NOW, "action": "stop", "stage": "tasks"}
+    raw_holder = json.dumps(holder) + "\n"
+    lock.write_text(raw_holder, encoding="utf-8")
+    spine_before = ws.spine.read_bytes()
+
+    proc = ws.recover("--apply", "--lock-wait", "0.1")
+    assert proc.returncode == 1, proc.stdout
+    env = _json(proc)
+    assert env["result"] == "locked"
+    assert env["result"] != "already-applied"
+    assert env["applied"] is False
+    assert env["action"] == "stop"
+    assert env["detail"]["holder"] == holder
+    assert env["steps"], "locked still carries the deterministic plan"
+    assert lock.read_text(encoding="utf-8") == raw_holder, (
+        "a stale lock MUST NOT be auto-cleared")
+    assert ws.spine.read_bytes() == spine_before
+    assert not list(ws.state_dir.glob("handoff-*.md"))
+    assert not (ws.state_dir / "attempts").exists()
+
+    dry = ws.recover("--lock-wait", "0.1")
+    assert dry.returncode == 0, dry.stdout
+    assert _json(dry)["result"] == "dry-run"
+
+    lock.write_text("not json\n", encoding="utf-8")
+    proc_un = ws.recover("--apply", "--lock-wait", "0")
+    assert proc_un.returncode == 1, proc_un.stdout
+    env_un = _json(proc_un)
+    assert env_un["result"] == "locked"
+    assert env_un["detail"]["holder"] == {
+        "path": str(lock), "unreadable": True}
+
+    lock.write_text(raw_holder, encoding="utf-8")
+    proc_b = ws.recover("--apply", "--break-lock", "--lock-wait", "0.2")
+    assert proc_b.returncode == 0, proc_b.stdout + proc_b.stderr
+    env_b = _json(proc_b)
+    assert env_b["result"] == "applied"
+    assert env_b["applied"] is True
+    assert env_b["action"] == "stop"
+    assert not lock.exists(), "the own lock is released after apply"
+    attempts = ws.state_dir / "attempts"
+    lock_dirs = [p for p in attempts.iterdir()
+                 if p.is_dir() and p.name.startswith("lock-")]
+    assert len(lock_dirs) == 1, lock_dirs
+    assert re.match(r"^lock-\d+-%s$" % re.escape(ws.line),
+                    lock_dirs[0].name), lock_dirs[0].name
+    moved_lock = lock_dirs[0] / lock.name
+    assert moved_lock.is_file(), "the old lock is moved, never unlinked"
+    assert moved_lock.read_text(encoding="utf-8") == raw_holder
+    spine_text = _spine_text(ws)
+    assert "spine_state: stalled" in spine_text
+    assert "spine_recovery_result: applied" in spine_text
+    assert len(list(ws.state_dir.glob("handoff-*.md"))) == 1
+    assert ws.check_spine().returncode == 0
+
+
+def test_action_changed_refusal_no_side_effects(tmp_path, monkeypatch, capsys):
+    """C-40: after acquiring the lock the snapshot is re-evaluated; a changed
+    recovery_action yields refused(action-changed) exit 1 with
+    detail.current_action, zero side effects and the own lock released."""
+    ws = MatrixWorkspace(tmp_path / "action-changed")
+    _stop_fixture(ws)
+    engine = _load_engine()
+    real_eval = engine.evaluate_snapshot_for_recover
+    calls = {"n": 0}
+
+    def drifting_eval(args):
+        calls["n"] += 1
+        snap = real_eval(args)
+        if calls["n"] >= 2:
+            snap = dict(snap)
+            snap["recovery_action"] = "watch"
+            snap["recovery_reason"] = "running"
+            decision = dict(snap.get("recovery_decision") or {})
+            decision["action"] = "watch"
+            decision["reason"] = "running"
+            snap["recovery_decision"] = decision
+        return snap
+
+    monkeypatch.setattr(engine, "evaluate_snapshot_for_recover", drifting_eval)
+    spine_before = ws.spine.read_bytes()
+    argv = _recover_argv(ws, ["--apply", "--lock-wait", "0.2"])
+    with pytest.raises(SystemExit) as exc:
+        engine.main(argv)
+    assert exc.value.code == 1
+    env = json.loads(capsys.readouterr().out)
+    assert env["result"] == "refused"
+    assert env["reason"] == "action-changed"
+    assert env["applied"] is False
+    assert env["detail"]["current_action"] == "watch"
+    assert calls["n"] >= 2, "the snapshot is re-evaluated after the lock"
+    assert not (ws.state_dir / ("recover-%s.lock" % ws.line)).exists(), (
+        "the refused caller releases its own lock")
+    assert not list(ws.state_dir.glob("handoff-*.md"))
+    assert ws.spine.read_bytes() == spine_before
+    assert "spine_recovery_result" not in _spine_text(ws)
+    assert ws.check_spine().returncode == 0
+
+
+def test_two_line_concurrent_recover_apply_isolation(tmp_path):
+    """C-41: two lines sharing a state dir run recover --apply concurrently
+    with per-line locks and per-line paths only: no shared aggregate, no
+    cross-line writes, both succeed."""
+    shared_state = tmp_path / "shared-state"
+    shared_state.mkdir()
+    lines = []
+    for name in ("line-a", "line-b"):
+        ws = MatrixWorkspace(tmp_path / ("ws-%s" % name))
+        ws.line = name
+        ws.state_dir = shared_state
+        ws.spine = shared_state / ("spine-%s.md" % name)
+        ws.init_git()
+        run_id = "run-%s" % name[-1]
+        ws.write_status(exit_code=1, sentinel=0, run=run_id)
+        ws.write_log(["working"])
+        ws.write_spine(state="running", attempt=2, retry_limit=2,
+                       run_id=run_id)
+        lines.append((name, ws, run_id))
+
+    barrier = threading.Barrier(2)
+    env = lines[0][1].env
+
+    def run_one(argv):
+        barrier.wait(timeout=10)
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), *argv],
+            capture_output=True, text=True, env=env, timeout=120,
+        )
+
+    argvs = [_recover_argv(ws, ["--apply", "--lock-wait", "1.0"])
+             for _name, ws, _run in lines]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(run_one, argv) for argv in argvs]
+        procs = [f.result() for f in futures]
+
+    for (name, ws, run_id), proc in zip(lines, procs):
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        envelope = _json(proc)
+        assert envelope["action"] == "stop"
+        assert envelope["result"] == "applied"
+        assert envelope["line_id"] == name
+        handoff = Path(envelope["detail"]["handoff"])
+        assert handoff.parent == shared_state
+        assert handoff.name.startswith("handoff-%s-" % name)
+        assert handoff.is_file()
+        spine_text = ws.spine.read_text(encoding="utf-8")
+        assert "spine_recovery_run_id: %s" % run_id in spine_text
+        assert "spine_handoff_path: %s" % handoff in spine_text
+        assert "spine_state: stalled" in spine_text
+        assert ws.check_spine().returncode == 0
+
+    spine_a = lines[0][1].spine.read_text(encoding="utf-8")
+    spine_b = lines[1][1].spine.read_text(encoding="utf-8")
+    assert "run-a" not in spine_b and "run-b" not in spine_a
+    names = sorted(p.name for p in shared_state.iterdir())
+    assert not [n for n in names if n.startswith("recover-") and n.endswith(".lock")]
+    for entry in names:
+        assert re.match(
+            r"^(spine-line-[ab]\.md|status-line-[ab]-tasks|"
+            r"log-line-[ab]-tasks\.log|handoff-line-[ab]-\d+\.md)$",
+            entry), "unexpected shared aggregate/path: %s" % entry
+
+
+def test_atomic_spine_write_prose_diff_and_no_half_write(tmp_path, monkeypatch,
+                                                        capsys):
+    """C-38/FR-013: the recovery spine write goes through a same-dir temp
+    file + os.replace (target is never truncated in place) and prose outside
+    the fence stays byte-identical."""
+    ws = MatrixWorkspace(tmp_path / "atomic")
+    ws.init_git()
+    ws.write_status(exit_code=1, sentinel=0)
+    ws.write_log(["working"])
+    prose_prefix = (
+        "# Loop State Spine — demo-line\n\n"
+        "prose before fence — keep exactly  \n"
+    )
+    prose_suffix = "\nprose after fence — unchanged ✓\n"
+    fence = [
+        "<!-- loop-state:begin -->",
+        "spine_schema: v1",
+        "spine_state: running",
+        "spine_stage: tasks",
+        "spine_attempt: 2",
+        "spine_retry_limit: 2",
+        "spine_run_id: run-1",
+        "spine_stage_started_at: %d" % (NOW - 100),
+        "spine_stage_deadline_epoch: %d" % (NOW + 3600),
+        "spine_pid_path: %s" % ws.path("pid"),
+        "spine_status_path: %s" % ws.path("status"),
+        "spine_log_path: %s" % ws.path("log"),
+        "spine_heartbeat_path: %s" % ws.path("heartbeat"),
+        "<!-- loop-state:end -->",
+    ]
+    original = prose_prefix + "\n".join(fence) + prose_suffix
+    ws.spine.write_text(original, encoding="utf-8")
+
+    engine = _load_engine()
+    replace_records = []
+    real_replace = os.replace
+
+    def spy_replace(src, dst):
+        src_path = Path(src)
+        dst_path = Path(dst)
+        temp_content = None
+        if dst_path == ws.spine and src_path.exists():
+            temp_content = src_path.read_text(encoding="utf-8")
+        target_before = None
+        if dst_path == ws.spine and dst_path.exists():
+            target_before = dst_path.read_text(encoding="utf-8")
+        result = real_replace(src, dst)
+        if dst_path == ws.spine:
+            replace_records.append(
+                (src_path.parent, temp_content, target_before))
+        return result
+
+    monkeypatch.setattr(engine.os, "replace", spy_replace)
+    argv = _recover_argv(ws, ["--apply", "--lock-wait", "0.2"])
+    with pytest.raises(SystemExit) as exc:
+        engine.main(argv)
+    assert exc.value.code == 0
+    capsys.readouterr()
+
+    after = ws.spine.read_text(encoding="utf-8")
+    assert after.startswith(prose_prefix)
+    assert after.endswith(prose_suffix)
+    assert "spine_state: stalled" in after
+    assert "spine_recovery_result: applied" in after
+    assert ws.check_spine().returncode == 0
+    spine_writes = [r for r in replace_records
+                    if r[1] and "spine_state: stalled" in r[1]]
+    assert spine_writes, "spine write must use a same-dir temp + os.replace"
+    assert spine_writes[0][2] == original, (
+        "the target file is never truncated in place before the atomic swap")
+    for src_parent, temp_content, target_before in spine_writes:
+        assert src_parent == ws.spine.parent
+        assert "<!-- loop-state:begin -->" in temp_content
+        assert "<!-- loop-state:end -->" in temp_content
+        assert target_before is not None
+        assert "<!-- loop-state:end -->" in target_before, (
+            "every observed pre-replace target is a complete spine")
+    assert "spine_recovery_result: pending" in spine_writes[0][1]
+    assert "spine_recovery_result: applied" in spine_writes[-1][1]
+    leftovers = [p.name for p in ws.state_dir.iterdir()
+                 if p.name.startswith(".")]
+    assert leftovers == [], leftovers
+
+
+def test_recovery_record_pending_then_applied_and_failed_visible(
+        tmp_path, monkeypatch, capsys):
+    """C-37/C-42/FR-013/FR-014: pending is written before side effects and
+    backfilled to applied; a failure leaves a visible failed record and failed
+    step; a failed record does not short-circuit re-entry."""
+    ws = MatrixWorkspace(tmp_path / "pending-applied")
+    _stop_fixture(ws)
+    engine = _load_engine()
+    seen_at_handoff = {}
+    real_atomic = engine.atomic_write
+
+    def spy_atomic(path, content):
+        target = Path(path)
+        if target.name.startswith("handoff-"):
+            seen_at_handoff["spine"] = ws.spine.read_text(encoding="utf-8")
+        return real_atomic(path, content)
+
+    monkeypatch.setattr(engine, "atomic_write", spy_atomic)
+    argv = _recover_argv(ws, ["--apply", "--lock-wait", "0.2"])
+    with pytest.raises(SystemExit) as exc:
+        engine.main(argv)
+    assert exc.value.code == 0
+    capsys.readouterr()
+    at_handoff = seen_at_handoff.get("spine")
+    assert at_handoff, "the handoff write must have been observed"
+    assert "spine_state: stalled" in at_handoff
+    assert "spine_recovery_action: stop" in at_handoff
+    assert "spine_recovery_result: pending" in at_handoff
+    final = _spine_text(ws)
+    assert "spine_recovery_result: applied" in final
+    assert "spine_recovery_result: pending" not in final
+    assert ws.check_spine().returncode == 0
+
+    ws2 = MatrixWorkspace(tmp_path / "failed")
+    _resume_fixture(ws2)
+    hooks = ws2.repo / ".git" / "hooks"
+    hooks.mkdir(parents=True, exist_ok=True)
+    hook = hooks / "pre-commit"
+    hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    hook.chmod(0o755)
+    head_before = ws2.head()
+    proc = ws2.recover("--apply", "--lock-wait", "0.2")
+    assert proc.returncode == 1, proc.stdout
+    env = _json(proc)
+    assert env["action"] == "resume"
+    assert env["result"] == "failed"
+    assert env["applied"] is False
+    assert env["detail"].get("failed_step") == "commit"
+    spine2 = _spine_text(ws2)
+    assert "spine_recovery_result: failed" in spine2
+    assert "spine_recovery_failed_step: commit" in spine2
+    assert ws2.head() == head_before
+    assert not (ws2.state_dir / ("recover-%s.lock" % ws2.line)).exists()
+
+    hook.unlink()
+    retry_proc = ws2.recover("--apply", "--lock-wait", "0.2")
+    assert retry_proc.returncode == 0, retry_proc.stdout + retry_proc.stderr
+    renv = _json(retry_proc)
+    assert renv["result"] == "applied", (
+        "a failed record must not short-circuit re-entry")
+    assert renv["applied"] is True
+    assert "spine_recovery_result: applied" in _spine_text(ws2)
+    assert ws2.head() != head_before
+    assert ws2.check_spine().returncode == 0
+
+
+def test_recover_out_realpath_boundary_and_legal_target(tmp_path):
+    """C-45: recover --out reuses the realpath boundary (inside state dir /
+    repo -> exit 2, no file left); a legal target is atomic and identical to
+    the stdout envelope."""
+    ws = MatrixWorkspace(tmp_path / "out")
+    _resume_fixture(ws)
+    spine_before = ws.spine.read_bytes()
+    bad_state = ws.state_dir / "recover-out.json"
+    proc = ws.recover("--apply", "--out", str(bad_state))
+    assert proc.returncode == 2
+    assert not bad_state.exists()
+    assert ws.spine.read_bytes() == spine_before
+
+    bad_repo = ws.repo / "recover-out.json"
+    proc = ws.recover("--out", str(bad_repo))
+    assert proc.returncode == 2
+    assert not bad_repo.exists()
+
+    link = tmp_path / "link-out.json"
+    os.symlink(ws.state_dir / "evil.json", link)
+    proc = ws.recover("--out", str(link))
+    assert proc.returncode == 2
+    assert not (ws.state_dir / "evil.json").exists()
+
+    out_dir = tmp_path / "outside"
+    out_dir.mkdir()
+    out = out_dir / "recover.json"
+    proc = ws.recover("--out", str(out))
+    assert proc.returncode == 0, proc.stderr
+    assert out.read_text(encoding="utf-8") == proc.stdout
+    assert json.loads(out.read_text(encoding="utf-8")) == json.loads(proc.stdout)
+    assert [p.name for p in out_dir.iterdir()] == ["recover.json"]
+    assert not (ws.state_dir / ("recover-%s.lock" % ws.line)).exists()
+
+
+def test_repeat_idempotency_short_circuits_without_lock(tmp_path):
+    """C-31/C-44: an already-applied repeat returns already-applied with zero
+    writes and no lock acquisition (a foreign-held lock stays untouched),
+    while locked stays a distinct result."""
+    ws = MatrixWorkspace(tmp_path / "idempotent")
+    _stop_fixture(ws)
+    first = ws.recover("--apply", "--lock-wait", "0.2")
+    assert first.returncode == 0, first.stdout
+    first_env = _json(first)
+    assert first_env["result"] == "applied"
+    handoff = Path(first_env["detail"]["handoff"])
+    handoff_bytes = handoff.read_bytes()
+    spine_after = ws.spine.read_bytes()
+    lock = ws.state_dir / ("recover-%s.lock" % ws.line)
+    assert not lock.exists()
+
+    foreign = {"pid": 999, "start": "1", "run_id": "other", "at": NOW,
+               "action": "stop", "stage": "tasks"}
+    raw_foreign = json.dumps(foreign) + "\n"
+    lock.write_text(raw_foreign, encoding="utf-8")
+    repeat = ws.recover("--apply", "--lock-wait", "0.2")
+    assert repeat.returncode == 0, repeat.stdout
+    renv = _json(repeat)
+    assert renv["result"] == "already-applied"
+    assert renv["applied"] is False
+    assert renv["action"] == "stop"
+    assert renv["detail"].get("prior_execution", {}).get("run_id") == "run-1"
+    assert len(list(ws.state_dir.glob("handoff-*.md"))) == 1
+    assert handoff.read_bytes() == handoff_bytes
+    assert ws.spine.read_bytes() == spine_after
+    assert lock.read_text(encoding="utf-8") == raw_foreign, (
+        "the idempotent short-circuit does not acquire or touch the lock")
+    lock.unlink()
+
+
+def test_pending_or_failed_record_does_not_short_circuit_reentry(tmp_path):
+    """C-44: pending/failed recovery records do not short-circuit re-entry;
+    a stale applied-equivalent prefix in the spine is overwritten with the
+    new pending -> applied sequence."""
+    for prior in ("pending", "failed"):
+        ws = MatrixWorkspace(tmp_path / ("reentry-%s" % prior))
+        _stop_fixture(ws)
+        text = ws.spine.read_text(encoding="utf-8")
+        injected = text.replace(
+            "<!-- loop-state:end -->",
+            "spine_recovery_action: stop\n"
+            "spine_recovery_result: %s\n"
+            "spine_recovery_at: 2026-12-18T00:00:00Z\n"
+            "spine_recovery_run_id: run-1\n"
+            "spine_recovery_attempt: 2\n"
+            "spine_recovery_reason: attempts-exhausted\n"
+            "spine_recovery_failed_step: handoff\n"
+            "<!-- loop-state:end -->" % prior,
+        )
+        ws.spine.write_text(injected, encoding="utf-8")
+        assert ws.check_spine().returncode == 0
+        proc = ws.recover("--apply", "--lock-wait", "0.2")
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        env = _json(proc)
+        assert env["result"] == "applied", (
+            "a %s record must not short-circuit re-entry" % prior)
+        assert env["applied"] is True
+        assert env["detail"].get("handoff")
+        final = _spine_text(ws)
+        assert "spine_recovery_result: applied" in final
+        assert "spine_state: stalled" in final
+        assert not (ws.state_dir / ("recover-%s.lock" % ws.line)).exists()
+        assert ws.check_spine().returncode == 0
+
+
+def test_path_out_of_stage_refusal_no_lock_or_commit(tmp_path, monkeypatch,
+                                                     capsys):
+    """C-28: a resume candidate outside the Stage Artifact Map yields
+    refused(path-out-of-stage) exit 1 with no commit, no spine write and no
+    lock residue."""
+    ws = MatrixWorkspace(tmp_path / "path-out")
+    _resume_fixture(ws)
+    head = ws.head()
+    spine_before = ws.spine.read_bytes()
+    engine = _load_engine()
+    monkeypatch.setattr(engine, "expand_resume_paths",
+                        lambda *a, **k: (None, "path-out-of-stage"))
+    argv = _recover_argv(ws, ["--apply", "--lock-wait", "0.2"])
+    with pytest.raises(SystemExit) as exc:
+        engine.main(argv)
+    assert exc.value.code == 1
+    env = json.loads(capsys.readouterr().out)
+    assert env["result"] == "refused"
+    assert env["reason"] == "path-out-of-stage"
+    assert env["applied"] is False
+    assert ws.head() == head
+    assert ws.spine.read_bytes() == spine_before
+    assert not (ws.state_dir / ("recover-%s.lock" % ws.line)).exists()
+
+
+def test_resume_refusals_and_attempt_unknown_downgrade_no_lock_residue(tmp_path):
+    """C-28/C-48: unmerged-entries / missing-context refusals leave no lock
+    residue or commit; retry(attempt-unknown) re-asserted under the US4 lock
+    flow."""
+    # -- unmerged-entries refusal ------------------------------------------
+    ws = MatrixWorkspace(tmp_path / "unmerged")
+    base = ws.init_git()
+    (ws.repo / "conflict.txt").write_text("base\n", encoding="utf-8")
+    assert ws.git("add", "-A").returncode == 0
+    assert ws.git("commit", "-q", "-m", "conflict base").returncode == 0
+    branch = ws.git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    assert ws.git("checkout", "-q", "-b", "side").returncode == 0
+    (ws.repo / "conflict.txt").write_text("side\n", encoding="utf-8")
+    assert ws.git("add", "-A").returncode == 0
+    assert ws.git("commit", "-q", "-m", "side").returncode == 0
+    assert ws.git("checkout", "-q", branch).returncode == 0
+    (ws.repo / "conflict.txt").write_text("main\n", encoding="utf-8")
+    assert ws.git("add", "-A").returncode == 0
+    assert ws.git("commit", "-q", "-m", "main").returncode == 0
+    assert ws.git("merge", "side").returncode != 0
+    ws.write_artifact("tasks.md")
+    ws.write_status(exit_code=0, sentinel=1)
+    ws.write_log(["working", "TASKS-DONE"])
+    ws.write_spine(state="running", base_commit=base, attempt=1,
+                   run_id="run-1")
+    head = ws.head()
+    proc = ws.recover("--apply", "--lock-wait", "0.2")
+    assert proc.returncode == 1, proc.stdout
+    env = _json(proc)
+    assert env["result"] == "refused"
+    assert env["reason"] == "unmerged-entries"
+    assert ws.head() == head
+    assert "spine_recovery_result" not in _spine_text(ws)
+    assert not (ws.state_dir / ("recover-%s.lock" % ws.line)).exists()
+
+    # -- missing-context refusal -------------------------------------------
+    ws2 = MatrixWorkspace(tmp_path / "missing-context")
+    base2 = ws2.init_git()
+    ws2.write_artifact("tasks.md")
+    ws2.write_status(exit_code=0, sentinel=0)
+    ws2.write_log(["working"])
+    ws2.write_spine(state="running", base_commit=base2, attempt=1,
+                    run_id="run-1", salvage="accepted",
+                    salvage_evidence="notes/a.md",
+                    salvage_at="2026-12-18T00:00:00Z")
+    head2 = ws2.head()
+    proc = ws2.recover("--apply", "--lock-wait", "0.2", repo=False)
+    assert proc.returncode == 1, proc.stdout
+    env = _json(proc)
+    assert env["result"] == "refused"
+    assert env["reason"] == "missing-context"
+    assert ws2.head() == head2
+    assert "spine_recovery_result" not in _spine_text(ws2)
+    assert not (ws2.state_dir / ("recover-%s.lock" % ws2.line)).exists()
+
+    # -- retry(attempt-unknown) downgrade under the lock flow --------------
+    ws3 = MatrixWorkspace(tmp_path / "attempt-unknown")
+    base3 = ws3.init_git()
+    ws3.write_artifact("tasks.md")
+    ws3.write_status(exit_code=0, sentinel=1)
+    ws3.write_log(["working", "TASKS-DONE"])
+    ws3.write_spine(state="running", base_commit=base3, attempt=None,
+                    run_id="run-1")
+    head3 = ws3.head()
+    proc = ws3.recover("--apply", "--lock-wait", "0.2")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    env = _json(proc)
+    assert env["action"] == "retry"
+    assert env["reason"] == "attempt-unknown"
+    assert env["result"] == "applied"
+    assert ws3.head() == head3
+    spine3 = _spine_text(ws3)
+    assert "spine_state: retrying" in spine3
+    assert "spine_attempt: 1" in spine3
+    assert "spine_recovery_action: retry" in spine3
+    assert "spine_recovery_result: applied" in spine3
+    assert "spine_recovery_attempt: 0" in spine3
+    assert not (ws3.state_dir / ("recover-%s.lock" % ws3.line)).exists()
+    assert ws3.check_spine().returncode == 0

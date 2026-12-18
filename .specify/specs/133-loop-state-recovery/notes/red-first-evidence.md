@@ -155,3 +155,34 @@ All commands run from the worktree root via the unique test entry
   and actions (T020..T026); the red-first guards build their fixtures cleanly
   with no import or fixture errors. `notes/red-first-evidence.md` check-ignore
   verdict before this write: `not-ignored` (intended deliverable).
+
+## T027-us4-locks — 2026-12-18T05:01:36Z
+
+- tree: HEAD `b0b491050` + the T027 red-first guards only; US4 lock,
+  break-lock, action-changed re-evaluation and stale-unisolated ladder row are
+  not implemented yet (T028..T031 not started).
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py tests/integration/test_loop_state_recovery_matrix.py --names-out /tmp/red-us4-names.txt`
+- exit: 1
+- failing count: 4 (31 passed: US1/US2/US3 guards plus the already-satisfied
+  atomic-writer/recovery-record/idempotency/refusal re-assertion guards)
+- failing names (sorted):
+  ```text
+  tests/integration/test_loop_state_recovery_matrix.py::test_action_changed_refusal_no_side_effects
+  tests/integration/test_loop_state_recovery_matrix.py::test_lock_contention_stale_lock_and_break_lock
+  tests/unit/test_loop_state_spine_recovery.py::test_lock_holder_json_keys_and_release_own_lock
+  tests/unit/test_loop_state_spine_recovery.py::test_stale_unisolated_ladder_row_and_reason_vocabulary
+  ```
+- output (decisive excerpt):
+  ```text
+  E       AttributeError: module 'loop_state_spine_recovery_engine' has no attribute 'SNAPSHOT_REASON_VOCAB'
+  E       AttributeError: module 'loop_state_spine_recovery_engine' has no attribute 'recover_lock_path'
+  E       assert 0 == 1        # action-changed: apply succeeded with no lock/drift refusal
+  E       AssertionError: ... "result": "applied" ... assert 0 == 1   # lock contention ignored the held lock
+  =================== 4 failed, 31 passed, 192 warnings in 8.44s ===================
+  ```
+- reading: the four failures are exactly the missing US4 behaviors (lock helper
+  surface, closed reason vocab + stale-unisolated row, lock contention /
+  stale-lock / --break-lock, post-lock drift refusal); no fixture or import
+  errors. `notes/red-first-evidence.md` check-ignore verdict before this write:
+  `not-ignored` (intended deliverable; `gitignore-gate.py check-ignore` rc 1
+  with verdict `not-ignored`).

@@ -20,6 +20,7 @@ import importlib.util
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -995,3 +996,227 @@ def test_check_spine_matrix_violation_rule_order():
     ], codes
 
 
+
+# ---------------------------------------------------------------------------
+# T027 — US4 pure helpers: isolation naming, lock holder/release, recovery
+# record prose byte preservation, stale-unisolated + closed reason vocabulary
+# ---------------------------------------------------------------------------
+
+def test_isolation_dir_naming_next_free_suffix(tmp_path):
+    """C-32/E-08: isolation dir naming walks to the next free suffix and
+    never overwrites an existing attempt directory."""
+    engine = _load_engine()
+    state = tmp_path / "state"
+    attempts = state / "attempts"
+    attempts.mkdir(parents=True)
+    epoch = 1700000000
+    base = attempts / ("1-run-1-%d" % epoch)
+    assert engine.isolation_target(state, 1, "run-1", epoch) == base
+
+    first = engine.create_isolation_dir(state, 1, "run-1", epoch)
+    assert first == base and first.is_dir()
+    marker = first / "keep.txt"
+    marker.write_text("keep\n", encoding="utf-8")
+
+    second = engine.create_isolation_dir(state, 1, "run-1", epoch)
+    assert second == attempts / ("1-run-1-%d-1" % epoch)
+    assert engine.isolation_target(state, 1, "run-1", epoch) == (
+        attempts / ("1-run-1-%d-2" % epoch))
+    third = engine.create_isolation_dir(state, 1, "run-1", epoch)
+    assert third.name == "1-run-1-%d-2" % epoch
+    assert marker.read_text(encoding="utf-8") == "keep\n", (
+        "existing isolation dirs are never overwritten")
+
+
+def test_lock_holder_json_keys_and_release_own_lock(tmp_path):
+    """C-39/E-09: the lock path/holder shape, O_CREAT|O_EXCL 0644 create,
+    and release-only-own-lock (pid/start/run_id must all match; unreadable
+    locks stay untouched)."""
+    engine = _load_engine()
+    state = tmp_path / "state"
+    state.mkdir()
+    assert engine.recover_lock_path(state, "line-x") == (
+        state / "recover-line-x.lock")
+
+    holder = engine.build_lock_holder(
+        "run-1", "stop", "tasks", pid=4242, start="999", at=1700000000)
+    assert set(holder) == {"pid", "start", "run_id", "at", "action", "stage"}
+    assert holder == {
+        "pid": 4242, "start": "999", "run_id": "run-1", "at": 1700000000,
+        "action": "stop", "stage": "tasks",
+    }
+    live = engine.build_lock_holder("run-2", "retry", "tasks")
+    assert set(live) == {"pid", "start", "run_id", "at", "action", "stage"}
+    assert live["pid"] == os.getpid()
+    assert isinstance(live["at"], int)
+    assert live["run_id"] == "run-2" and live["action"] == "retry"
+    assert live["stage"] == "tasks"
+
+    lock = engine.recover_lock_path(state, "line-x")
+    assert engine.try_create_lock(lock, holder) is True
+    assert lock.is_file()
+    assert stat.S_IMODE(lock.stat().st_mode) == 0o644
+    assert json.loads(lock.read_text(encoding="utf-8")) == holder
+    assert engine.try_create_lock(lock, holder) is False, (
+        "O_CREAT|O_EXCL must fail when the lock already exists")
+
+    assert engine.release_own_lock(lock, dict(holder, pid=4243)) is False
+    assert lock.exists()
+    assert engine.release_own_lock(lock, dict(holder, start="other")) is False
+    assert lock.exists()
+    assert engine.release_own_lock(lock, dict(holder, run_id="run-9")) is False
+    assert lock.exists()
+
+    unreadable = state / "recover-bad.lock"
+    unreadable.write_text("not-json\n", encoding="utf-8")
+    assert engine.release_own_lock(unreadable, holder) is False
+    assert unreadable.exists(), "an unreadable lock is never removed"
+    assert engine.read_lock_holder(unreadable) == {
+        "path": str(unreadable), "unreadable": True}
+
+    assert engine.release_own_lock(lock, holder) is True
+    assert not lock.exists()
+    assert engine.release_own_lock(lock, holder) is False
+
+
+def test_recovery_record_prose_byte_preservation_pure(tmp_path, monkeypatch):
+    """C-37/C-38/FR-013: recovery record keys are written only inside the
+    fence; prose outside stays byte-identical; unknown spine_* keys and a
+    DONE-conflict rule hold; missing fence appends spine_schema: v1; the
+    disk write fsyncs before the atomic replace."""
+    engine = _load_engine()
+    ws = Workspace(tmp_path)
+    text = (
+        "# Loop State Spine — demo-line\n\n"
+        "prose before — keep exactly, trailing spaces   \n"
+        "<!-- loop-state:begin -->\n"
+        "spine_schema: v1\n"
+        "spine_state: running\n"
+        "spine_stage: tasks\n"
+        "spine_attempt: 1\n"
+        "spine_custom_unknown: keep-me\n"
+        "<!-- loop-state:end -->\n"
+        "prose after — untouched bytes stay ✓\n"
+    )
+    prefix = text[:text.index("<!-- loop-state:begin -->")]
+    suffix = text[text.index("<!-- loop-state:end -->"):]
+    updates = {
+        "spine_recovery_action": "resume",
+        "spine_recovery_result": "pending",
+        "spine_recovery_at": "2026-12-18T00:00:00Z",
+        "spine_recovery_run_id": "run-1",
+        "spine_recovery_attempt": "1",
+        "spine_recovery_reason": "artifacts-uncommitted",
+    }
+    updated = engine.spine_update_text(text, updates)
+    assert updated.startswith(prefix) and updated.endswith(suffix)
+    assert updated[:len(prefix)].encode("utf-8") == prefix.encode("utf-8")
+    assert updated[-len(suffix):].encode("utf-8") == suffix.encode("utf-8")
+    for key, value in updates.items():
+        assert "%s: %s" % (key, value) in updated
+    assert "spine_custom_unknown: keep-me" in updated
+    assert not re.search(r"^state:", updated, re.M), (
+        "recovery writes never emit a bare state: key")
+
+    conflict = text.replace(
+        "spine_custom_unknown: keep-me",
+        "spine_custom_unknown: keep-me\nspine_last_verdict: DONE")
+    retried = engine.spine_update_text(
+        conflict, {"spine_state": "retrying", "spine_attempt": "2"})
+    assert "spine_last_verdict: DONE" not in retried
+    assert retried.startswith(prefix) and retried.endswith(suffix)
+
+    legacy = "# Loop State Spine — demo-line\n\nplain prose only\n"
+    appended = engine.spine_update_text(
+        legacy, {"spine_recovery_action": "stop"})
+    assert appended.startswith(legacy)
+    assert "spine_schema: v1" in appended
+    assert "spine_recovery_action: stop" in appended
+
+    ws.write_raw_spine(text)
+    fsync_calls = []
+    real_fsync = os.fsync
+
+    def recording_fsync(fd):
+        fsync_calls.append(fd)
+        return real_fsync(fd)
+
+    monkeypatch.setattr(engine.os, "fsync", recording_fsync)
+    written = engine.write_spine_fields(ws.spine, updates)
+    on_disk = ws.spine.read_bytes()
+    assert on_disk.startswith(prefix.encode("utf-8"))
+    assert on_disk.endswith(suffix.encode("utf-8"))
+    assert on_disk.decode("utf-8") == written
+    assert fsync_calls, "the spine write path must fsync before os.replace"
+
+
+def test_stale_unisolated_ladder_row_and_reason_vocabulary(tmp_path):
+    """C-47/C-48: stale signals in an unisolatable state dir yield stop
+    (reason=stale-unisolated, preconditions state the reason,
+    requires_explicit_decision=true); a writable state dir keeps the 065a
+    ladder; the reason vocabularies stay closed."""
+    engine = _load_engine()
+    for reason in ("not-dispatched", "remote-unreachable", "evidence-gap",
+                   "unwatched", "deadline-overrun-live", "running",
+                   "done-complete", "commit-baseline-unknown",
+                   "stalled-handoff", "salvage-accepted",
+                   "artifacts-uncommitted", "salvage-not-recorded",
+                   "false-completion", "terminal-retry",
+                   "attempts-exhausted", "stale-unisolated",
+                   "lifecycle-spine-violation"):
+        assert reason in engine.SNAPSHOT_REASON_VOCAB, reason
+    for reason in ("no-run-identity", "window-unknown", "action-changed",
+                   "salvage-evidence-not-locatable",
+                   "implement-code-uncommitted", "attempt-unknown",
+                   "path-out-of-stage", "unmerged-entries",
+                   "missing-context"):
+        assert reason in engine.RECOVER_RESULT_REASON_VOCAB, reason
+
+    stale_sample = [{"signal": "heartbeat"}]
+    assert engine.stale_unisolated_reason([], tmp_path) is None
+    assert engine.stale_unisolated_reason(stale_sample, None)
+    assert engine.stale_unisolated_reason(stale_sample, tmp_path / "absent")
+    readonly = tmp_path / "readonly"
+    readonly.mkdir()
+    readonly.chmod(0o555)
+    try:
+        assert engine.stale_unisolated_reason(stale_sample, readonly)
+    finally:
+        readonly.chmod(0o755)
+    assert engine.stale_unisolated_reason(stale_sample, tmp_path) is None
+
+    # Writable state dir: stale signal present but the candidate action keeps
+    # the 065a ladder (watch for a live process), never stale-unisolated.
+    ws = Workspace(tmp_path / "writable")
+    pid, start = _live_pid()
+    ws.write_spine(state="running", started_at=NOW - 100,
+                   deadline=NOW + 3600, attempt=1, run_id="run-1")
+    ws.write_pid(pid=pid, start=start)
+    ws.write_heartbeat(run="run-other")
+    env = _snap_json(ws)
+    assert env["stale_signals"], "fixture must carry a stale signal"
+    assert env["recovery_reason"] != "stale-unisolated"
+    assert env["recovery_action"] == "watch"
+
+    # Read-only state dir: stale signal present and unisolatable -> stop.
+    ws2 = Workspace(tmp_path / "unisolated")
+    pid2, start2 = _live_pid()
+    ws2.write_spine(state="running", started_at=NOW - 100,
+                    deadline=NOW + 3600, attempt=1, run_id="run-1")
+    ws2.write_pid(pid=pid2, start=start2)
+    ws2.write_heartbeat(run="run-other")
+    ws2.state_dir.chmod(0o555)
+    try:
+        env2 = _snap_json(ws2)
+    finally:
+        ws2.state_dir.chmod(0o755)
+    assert env2["stale_signals"]
+    assert env2["recovery_action"] == "stop"
+    assert env2["recovery_reason"] == "stale-unisolated"
+    decision = env2["recovery_decision"]
+    assert decision["action"] == "stop"
+    assert decision["reason"] == "stale-unisolated"
+    assert decision["requires_explicit_decision"] is True
+    joined = " ".join(decision["preconditions"]).lower()
+    assert "state" in joined and ("writ" in joined or "isolat" in joined), (
+        decision["preconditions"])
