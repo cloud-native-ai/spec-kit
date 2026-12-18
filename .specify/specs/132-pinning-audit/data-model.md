@@ -74,7 +74,7 @@
 | `message` | 一句陈述性句子，点名被违反的规则 |
 | `identity` | 声明类 finding 为声明 site locator；`unreadable-carrier` 为 `—` |
 
-10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规（不含主 `site` 不在 `sites` 内，见 E-1 / V-03），一块一条、消息列全部违规；或邻接性不符；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形：第二条 emphasis、主 `site` 不在 `sites` 内、列出站点无 pin 声明；锚在相关 emphasis 声明）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件不可读；每文件一条，identity `—`）。
+10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规（不含主 `site` 不在 `sites` 内，见 E-1 / V-03），一块一条、消息列全部违规；或站点 locator 解析成功但邻接性不符，见 E-2 / V-04；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析，含目标文件不存在、标题 0 次或 >1 次；解析先行于邻接性判定，解析失败只记本标签、不再判邻接性；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形：第二条 emphasis、主 `site` 不在 `sites` 内、列出站点无 pin 声明；锚在相关 emphasis 声明）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件不可读；每文件一条，identity `—`）。
 
 ### E-7 — Budget Reading & Exception（预算读数与例外）
 
@@ -121,7 +121,7 @@
 - **I-02** — `kind=pin` 禁止 `sites`；`kind=emphasis` 必带 `sites`（≥2，无空项；主 `site` 在 `sites` 内归 E-5a 判定，越界记 `emphasis-incomplete`）。
 - **I-03** — `theme` 恒必填；`form=pointer` 必须带 `owner`，`form=inline` 可选；二者相互独立。
 - **I-04** — 主题组 ≥2 站点需恰一个完整 emphasis 声明且主 `site` 在 `sites` 内（越界记 `emphasis-incomplete`，见 E-5a）。
-- **I-05** — 每条声明的 `site` 标题在其载体解析；失败为 `stale-pin`；邻接不符为 `invalid-declaration`。
+- **I-05** — 每条声明的 `site` locator 先解析（解析先行于邻接性）；失败为 `stale-pin`（不再判邻接性）；解析成功后邻接不符为 `invalid-declaration`。
 - **I-06** — 每个在场的 `owner` 目标解析（路径 + 标题恰一次）；失败为 `dangling-pointer`。
 - **I-07** — 同文本单权威：逐字 theme 文本组内 ≥2 个不同权威值为 `second-owner`；同权威的重复走强调规则。
 - **I-08** — 发出标签只能来自 [[STR-007]] 事实；声明内的未知 token 是 `invalid-declaration`，事实内未知/缺失成员是退出 2。
@@ -136,8 +136,8 @@
 - **V-01** — 声明块首行必须逐字为 [[STR-002]]、末行逐字 `-->`；块内每行必须匹配 `key: value` 且不得含空白行（空白行构成违规）；键必须在 11 键闭集内且不重复；必填 7 键非空；`priority` 为整数；未闭合块记 `invalid-declaration` 并在块终止处收敛扫描。
 - **V-02** — `kind` / `form` 必须属于 [[STR-005]] / [[STR-006]] 事实成员；超域归 `invalid-declaration`。
 - **V-03** — `form=pointer` 缺 `owner` → 违规（`invalid-declaration`）；`kind=pin` 带 `sites` → 违规（`invalid-declaration`）；`kind=emphasis` 缺 `sites` / `sites` 少于 2 项 / 含空项 → 违规（`invalid-declaration`）；主 `site` 不在 `sites` 内 → `emphasis-incomplete`（E-5a），不计入字段矩阵违规。
-- **V-04** — 声明块最近的非空非注释行必须是其 `site` 点名标题（标题文本相等）且载体路径等于 site 路径；否则 `invalid-declaration`。
-- **V-05** — locator 缺 `#` / 缺 path / 标题为空 / 文件不存在 / 标题出现次数 ≠ 1 → 不可解析（`stale-pin` 或 `dangling-pointer`）。
+- **V-04** — 在 `site` locator 按 V-05 解析成功之后，声明块最近的非空非注释行必须是其 `site` 点名标题（标题文本相等）且载体路径等于 site 路径；否则 `invalid-declaration`（解析失败只记 `stale-pin`）。
+- **V-05** — locator 缺 `#` / 缺 path / 标题为空 / 文件不存在 / 标题出现次数 ≠ 1 → 不可解析（`stale-pin` 或 `dangling-pointer`）；站点 locator 不可解析时只记 `stale-pin`，不再适用 V-04 邻接性。
 - **V-06** — 写入 `unreadable` 的路径以解析后的绝对路径去重；不可读目标同时记入 `unreadable` 并跳过该声明后续判定。
 - **V-07** — 主题身份与分组只用 `owner` 目标或逐字 `theme`；不按路径邻近/相似度合并。
 - **V-08** — `sites` 以 `|` 分割并逐项 strip；空项违规；组内比较用逐字相等（不做大小写折叠或归一化）。
