@@ -1,0 +1,74 @@
+### git rev-parse HEAD
+9240aa129d3427ad859dd3ce028b6da91cff7584
+### sync-mirrors --check
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+rc=0
+### integration owner line counts
+   224 shared/definitions/subagent-definitions.md
+    58 shared/declarations/facts/concurrency-class.yaml
+    62 shared/declarations/facts/serial-reason.yaml
+    35 shared/declarations/facts/effective-concurrency.yaml
+    33 shared/declarations/facts/concurrency-slot-and-reserve.yaml
+    71 shared/declarations/facts/concurrency-contract.yaml
+    19 shared/guidelines/task-complexity-rubric.md
+   149 shared/guidelines/confirmation-gates.md
+   294 shared/definitions/flow-class-definitions.md
+   945 total
+### helper line counts
+   496 scripts/python/declaration_reader.py
+   642 scripts/python/script_interface_cli.py
+  1575 scripts/python/concurrency-check.py
+   861 scripts/python/sync-mirrors.py
+  3574 total
+### mieb hits
+0
+### structure-review hits
+0
+### instructions sizes
+42942 .specify/instructions.md
+39104 templates/instructions-template.md
+82046 total
+### instructions budget
+131:INSTRUCTIONS_BUDGET_BYTES=43008
+### H2 counts
+live=44 template=43
+### declaration_facts pins
+44:PRE_EXISTING_CONTRACT_KEYS = {
+54:POST_094_FACT_KEYS = {
+62:POST_105_FACT_KEYS = {"runtime-store-layout"}
+67:POST_110_FACT_KEYS = {
+285:    missing = PRE_EXISTING_CONTRACT_KEYS - set(contract)
+461:    vanished = PRE_EXISTING_CONTRACT_KEYS - set(contract)
+463:    assert set(contract) - PRE_EXISTING_CONTRACT_KEYS == (
+464:        {"registered_facts"} | POST_094_FACT_KEYS | POST_105_FACT_KEYS | POST_110_FACT_KEYS), (
+466:        f"{sorted(set(contract) - PRE_EXISTING_CONTRACT_KEYS - {'registered_facts'})}")
+### serial-reason codes
+6
+### concurrency-check actions
+69:ACTIONS = ("classify", "serial-reason", "reading", "coverage", "capability")
+72:RECORD_ACTIONS = ("serial-reason", "reading", "capability")
+1518:    parser.add_argument("action", choices=ACTIONS,
+1547:        if args.action in RECORD_ACTIONS and not args.record:
+1550:        if args.action not in RECORD_ACTIONS and args.record:
+### contract.yaml top-level hyphen keys
+67:serial-reason: shared/declarations/facts/serial-reason.yaml
+68:effective-concurrency: shared/declarations/facts/effective-concurrency.yaml
+69:concurrency-slot-and-reserve: shared/declarations/facts/concurrency-slot-and-reserve.yaml
+70:decomposition-coverage: shared/declarations/facts/decomposition-coverage.yaml
+71:executor-enumeration-roots: shared/declarations/facts/executor-enumeration-roots.yaml
+72:concurrency-contract: shared/declarations/facts/concurrency-contract.yaml
+73:coordinator-dispatch-verdict: shared/declarations/facts/coordinator-dispatch-verdict.yaml
+77:runtime-store-layout: shared/declarations/facts/runtime-store-layout.yaml
+107:context-categories: shared/declarations/facts/context-categories.yaml
+108:context-layers: shared/declarations/facts/context-layers.yaml
+109:context-forms: shared/declarations/facts/context-forms.yaml
+110:context-classes: shared/declarations/facts/context-classes.yaml
+### test_declaration_facts line count
+503 tests/contract/test_declaration_facts.py
+### plan EAS rows
+eas_rows=77
+categories= {'standard-spec-stage': 13, 'feature-delivery': 61, 'pinned-test': 1, 'lifecycle-target': 2}
+### tests contract modules count
+447

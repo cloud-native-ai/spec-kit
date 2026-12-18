@@ -1,0 +1,11 @@
+requested: 1
+effective: 1
+effective_reason: single-unit
+evidence:
+  structure:
+    class: trivial
+    class_evidence: trivial single edit carrying zero units
+    units: []
+    graph_digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    degree_rationale: []
+    refusals: []

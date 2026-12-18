@@ -1,0 +1,19 @@
+{
+  "class": "decomposable",
+  "class_evidence_contains": null,
+  "deciding_shape": null,
+  "decision": "fail",
+  "degree_rationale": 3,
+  "degree_refusals": 0,
+  "digest": "32f4bbba9c37edd8407e8b286f6a4090c661382784abf710a2086f8f24413980",
+  "effective_reason": "concurrent",
+  "exit_status": 1,
+  "facts_mutation": "mutations/facts-ceiling-two.yaml",
+  "finding_codes": [
+    "unit-count-exceeds-ceiling"
+  ],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "over-split/ceiling-two",
+  "units": 3
+}

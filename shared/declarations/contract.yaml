@@ -117,3 +117,4 @@ pinning-declaration-kinds: shared/declarations/facts/pinning-declaration-kinds.y
 pinning-forms: shared/declarations/facts/pinning-forms.yaml
 pinning-finding-labels: shared/declarations/facts/pinning-finding-labels.yaml
 pinning-scan-surface: shared/declarations/facts/pinning-scan-surface.yaml
+pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml

@@ -1,0 +1,17 @@
+{
+  "class": "not_evaluated",
+  "class_evidence_contains": null,
+  "deciding_shape": null,
+  "decision": "pass",
+  "degree_rationale": 0,
+  "degree_refusals": 0,
+  "digest": "d5e2e2d1c83147de8aa75a55b5e205899f714ca8009081c975173342f5807116",
+  "effective_reason": "single-unit",
+  "exit_status": 0,
+  "facts_mutation": null,
+  "finding_codes": [],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "degraded-facts",
+  "units": 1
+}

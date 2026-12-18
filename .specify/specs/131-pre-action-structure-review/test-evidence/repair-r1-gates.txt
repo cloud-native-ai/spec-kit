@@ -1,0 +1,71 @@
+# repair-r1 deterministic gates — 131-pre-action-structure-review
+# Date: 2026-12-18 · run r20261218T024027Z-131a · stage repair-r1 · base 1ff1964cb
+# commands repo-root relative (worktree root)
+
+## Gate 1 — validate-requirements.py
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/131-pre-action-structure-review/requirements.md
+file: .specify/specs/131-pre-action-structure-review/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 425 lines, 35 definition rows, 4 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## Gate 2 — pre-analyze-check.py --stage requirements
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/131-pre-action-structure-review --stage requirements --repo .
+decision=pass errors=0 advisories=317 waived=0
+summary={"advisories": 317, "clauses": 24, "errors": 0, "files": 13, "fr": 25, "sc": 10, "tasks": 38, "waived": 0}
+severity/check counts={('advisory', 'external-clause'): 52, ('advisory', 'missing-path'): 265}
+edited-line findings (requirements.md L317/331/351/364)=[]
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=317 waived=0
+rc=0
+
+## Gate 3 — pre-analyze-check.py --stage plan
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/131-pre-action-structure-review --stage plan --repo .
+decision=pass errors=0 advisories=317 waived=0
+summary={"advisories": 317, "clauses": 24, "errors": 0, "files": 13, "fr": 25, "sc": 10, "tasks": 38, "waived": 0}
+severity/check counts={('advisory', 'external-clause'): 52, ('advisory', 'missing-path'): 265}
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=317 waived=0
+rc=0
+
+## Gate 4 — pre-analyze-check.py --stage tasks
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/131-pre-action-structure-review --stage tasks --repo .
+decision=pass errors=0 advisories=317 waived=0
+summary={"advisories": 317, "clauses": 24, "errors": 0, "files": 13, "fr": 25, "sc": 10, "tasks": 38, "waived": 0}
+severity/check counts={('advisory', 'external-clause'): 52, ('advisory', 'missing-path'): 265}
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=317 waived=0
+rc=0
+
+## Gate 5 — audit-plan-changes.py (declarations file empty; no PLAN-EDIT)
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/audit-plan-changes.py --repo . --base 1ff1964cb --head HEAD --plan-owned plan.md --plan-owned data-model.md --plan-owned contracts --plan-owned quickstart.md --plan-owned research.md --plan-owned feature-ref.md --declarations .specify/.tmp/sdd-loop/tmp/131-pre-action-structure-review/repair-r1-plan-declarations.txt
+{
+  "base": "1ff1964cb5cfc7e200d7e274c232acf1f2de84a6",
+  "head": "1ff1964cb5cfc7e200d7e274c232acf1f2de84a6",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [],
+  "uncommitted_paths": [],
+  "declaration_lines": [],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "none",
+  "diff_stats": []
+}
+rc=0
+
+## Gate 6 — validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/131-pre-action-structure-review/tasks.md
+PASS: .specify/specs/131-pre-action-structure-review/tasks.md — 0 error(s), 0 warning(s)
+rc=0

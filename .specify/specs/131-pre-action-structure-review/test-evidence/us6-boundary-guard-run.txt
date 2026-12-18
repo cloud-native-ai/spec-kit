@@ -1,0 +1,42 @@
+# T026 US6 boundary and pointer-integration verification — 131-pre-action-structure-review
+date: 2026-12-18
+implement_entry_baseline=c2e22442c1e101251231015d59c2580d1536c52e
+head=488204b70e2e188715ca9c322e2f8428e4ff4c5c
+
+## 1. integration owners byte-identical at both trees vs implement-entry baseline (C-04)
+$ git diff --exit-code c2e22442c1e101251231015d59c2580d1536c52e -- <9 integration owners + .specify mirrors + concurrency-check.py at both trees>
+exit_code=0
+
+## 2. non-spec shared/ fixed-string scan: no second declaration of class/refusal/boundary sets (C-04)
+$ grep -rnF <20 declaration tokens> shared --exclude=pre-action-structure-review-definitions.md --exclude=pre-action-structure-review.yaml
+hit_lines=0
+
+## 3. flow-class axis untouched (C-04)
+$ git diff --exit-code c2e22442c1e101251231015d59c2580d1536c52e -- shared/definitions/flow-class-definitions.md .specify/shared/definitions/flow-class-definitions.md
+exit_code=0
+
+## 4. confirmation gates stay authoritative (C-04)
+$ python3 .specify/scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 31
+  destructive: 23
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+exit_code=0
+
+## 5. owner guard run through sole test entry
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_owner.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_structure_review_owner.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [10 items]
+
+..........                                                               [100%]
+============================== 10 passed in 6.73s ==============================
+exit_code=0

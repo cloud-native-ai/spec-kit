@@ -1,0 +1,17 @@
+{
+  "class": "must-not-decompose",
+  "class_evidence_contains": "no-legal-carrier",
+  "deciding_shape": "no-legal-carrier",
+  "decision": "pass",
+  "degree_rationale": 1,
+  "degree_refusals": 0,
+  "digest": "82d52c7cddb4a1f9e71fd0f4ed853913ef37f9c8b720a3d8418e0de677199b9b",
+  "effective_reason": "host-no-parallel",
+  "exit_status": 0,
+  "facts_mutation": null,
+  "finding_codes": [],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "no-carrier",
+  "units": 1
+}

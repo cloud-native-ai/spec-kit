@@ -1,0 +1,40 @@
+requested: 2
+effective: 2
+effective_reason: concurrent
+evidence:
+  structure:
+    class: decomposable
+    class_evidence: two independent artifacts with disjoint write domains and distinct verifiers
+    units:
+      - unit_id: unit-docs
+        scope: author the guide artifact
+        inputs: []
+        output_paths:
+          - dist/guide.md
+        write_domain:
+          - docs/guide.md
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-docs
+      - unit_id: unit-code
+        scope: implement the code artifact consuming the guide
+        inputs:
+          - dist/guide.md
+        output_paths:
+          - dist/feature.py
+        write_domain:
+          - src/feature.py
+        depends_on:
+          - unit-docs
+        carrier: external-process
+        verifier: verifier-code
+    graph_digest: e19cb5d18d32b69197c73644b6b7c4c349bfff640187232b64b00ea1510e23ce
+    degree_rationale:
+      - unit_id: unit-docs
+        axis: elapsed-time
+        comparison_basis: merged single-unit path 4.0s versus split 1.0s
+        margin: 0.25
+      - unit_id: unit-code
+        obligation: write-isolation
+        evidence: separated file-level write paths src/feature.py
+    refusals: []
