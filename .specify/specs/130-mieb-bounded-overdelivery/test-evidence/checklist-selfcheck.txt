@@ -1,0 +1,22 @@
+# Checklist self-check — 130-mieb-bounded-overdelivery — 2026-12-18
+# Captured at: 2026-12-18T03:37Z (UTC); target: .specify/specs/130-mieb-bounded-overdelivery/checklists/requirements-quality-2026-12-18.md
+# Counting basis: item lines only ($- [ ] CHKNNN - ...); header/Notes mentions excluded
+
+items: 40
+first..last: CHK001…CHK040
+duplicate item ids: 0
+contiguous: pass
+traceability anchors: 40/40
+dimension tags: 40/40
+prohibited 'Verify/Test/Confirm/Check' starts: 0
+FR directly referenced: 29/29 distinct — FR-001 FR-002 FR-003 FR-004 FR-005 FR-006 FR-007 FR-008 FR-009 FR-010 FR-011 FR-012 FR-013 FR-014 FR-015 FR-016 FR-017 FR-018 FR-019 FR-020 FR-021 FR-022 FR-023 FR-024 FR-025 FR-026 FR-027 FR-028 FR-029
+SC directly referenced: 11/11 distinct — SC-001 SC-002 SC-003 SC-004 SC-005 SC-006 SC-007 SC-008 SC-009 SC-010 SC-011
+US directly referenced: 8/8 distinct — US-1 US-2 US-3 US-4 US-5 US-6 US-7 US-8
+Edge Cases marker present: yes
+FR missing from references: none
+SC missing from references: none
+US missing from references: none
+contract-clause tokens (C-nnn) in items (would be dangling against requirements.md): 0
+category sections: 13 (12 categories + Notes)
+
+Validator run (structural, default mode): exit 0, status ok, errors 0, warnings 0, scanned lines 102 / items 40 / traceable 40 / ratio 1.0 — payload test-evidence/checklist-validator-requirements-quality-2026-12-18.json
