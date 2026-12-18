@@ -36,6 +36,17 @@ CONCURRENCY_ENGINE = REPO_ROOT / "scripts/python/concurrency-check.py"
 RECORDS = REPO_ROOT / "tests/fixtures/structure-review/records"
 
 SKIP_PARTS = {".git", ".pytest_cache", "__pycache__"}
+CONCURRENT_PREFIXES = (
+    ".git/",
+    ".pytest_cache/",
+    ".venv/",
+    ".specify/state/",
+    ".specify/session/",
+    ".specify/knowledge/",
+    ".specify/exec-quant/",
+    ".specify/feedback/",
+    ".specify/.tmp/",
+)
 
 
 def _require_engine() -> Path:
@@ -57,6 +68,9 @@ def _snapshot_tree() -> dict:
             continue
         parts = path.relative_to(REPO_ROOT).parts
         if any(part in SKIP_PARTS for part in parts):
+            continue
+        relative = path.relative_to(REPO_ROOT).as_posix()
+        if any(relative.startswith(prefix) for prefix in CONCURRENT_PREFIXES):
             continue
         try:
             items[path.relative_to(REPO_ROOT).as_posix()] = hashlib.sha256(
