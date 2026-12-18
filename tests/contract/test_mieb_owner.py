@@ -965,6 +965,9 @@ MIEB_ALLOWED_FILES = frozenset(
         ".specify/features/130-mieb-bounded-overdelivery.md",
         ".qoder/agents/sdd-observer-130-mieb-bounded-overdelivery.agent.md",
         ".specify/agents/instances/sdd-observer-130-mieb-bounded-overdelivery.agent.md",
+        # 131's US6 evidence file records the shared ambient-instructions check that names MIEB;
+        # it is another line's dated record, not a surface of this feature.
+        ".specify/specs/131-pre-action-structure-review/test-evidence/us6-mieb-instructions.txt",
     )
     + GUARD_FILES
 )
