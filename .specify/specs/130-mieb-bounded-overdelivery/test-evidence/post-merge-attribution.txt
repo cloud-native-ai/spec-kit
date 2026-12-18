@@ -1,0 +1,37 @@
+# Post-merge gate attribution — Feature 130-mieb-bounded-overdelivery (2026-12-18)
+
+Merged to master: b52a40658 ("merge: master (131, 132) into 130-mieb-bounded-overdelivery").
+Subsequently master advanced by concurrent line 133 (e1b18e527 merge: 133-loop-state-recovery → master).
+
+## Round 1 — full suite on integrated tree (b52a40658; post-merge-suite.txt)
+passed=11667 failed=283; vs baseline-failed.txt (285 names): new=5, fixed=7.
+
+1. tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured
+   ENV — main repo carries `.specify/teams/.work` hidden work directory; teams measured 25 vs enumerated 26.
+   Decisive experiment: clean detached worktree at b52a40658 → 1/1 passed.
+2. tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+   ENV — main repo `.specify/state/background-silent-failure.md` legacy spine (run r20261125T113505Z-106a) renders
+   "运行中" in the digest although the isolated tmp registry is empty. Clean detached worktree → 1/1 passed.
+3. tests/contract/test_structure_review_owner.py::test_mieb_has_zero_references_in_owner_document_and_engine
+   CROSS-LINE INTERACTION (real) — 131 guard used "mieb" as a zero-reference negative fixture; Feature 130 now declares
+   `shared/definitions/mieb-definitions.md` + `shared/declarations/facts/mieb-activation.yaml`. FIX: allowlist the two
+   declared MIEB owner artifacts. (Patch staged on master; absorbed into 133's merge commit e1b18e527 — disclosed.)
+4. tests/contract/test_structure_review_owner.py::test_ambient_instructions_surfaces_are_byte_identical_with_h2_and_budget_pins
+   CROSS-LINE INTERACTION (real) — 131 pins ambient surfaces to its pre-merge baseline blob, H2 counts 44/43 and
+   budget 43008; Feature 130 adds the MIEB ambient section (H2 45/44) and raises budget 43008 → 45056 (N=44).
+   FIX: compare ambient surfaces against post-merge baseline b52a40658 and re-pin 45/44/45056. (Same absorption disclosure.)
+   Verified: `tests/contract/test_structure_review_owner.py` → 10 passed.
+
+## Round 2 — full suite ran WHILE concurrent line 133 merged to master (post-merge-suite-r2.txt)
+Dirty/in-flux master tree during the run → 6 transient tree-state failures (working-tree-clean / writes-nothing /
+git-status-byte-identical / isomorphism / cli-profile owner / script-interface) caused by the concurrent merge writing
+master mid-run; not code regressions. One additional false positive:
+5. tests/contract/test_mieb_owner.py::test_no_mieb_named_artifact_outside_the_declared_surfaces
+   MAIN-TREE ENV — driver runtime state spine `.specify/state/130-mieb-bounded-overdelivery.md` (name carries the slug)
+   and 131's dated evidence `.specify/specs/131-pre-action-structure-review/test-evidence/us6-mieb-instructions.txt`
+   tripped the artifact-surface walk on the integrated tree (absent in the feature worktree).
+   FIX: exclude `.specify/state` from the walk (commit 260d91e18) and allowlist 131's evidence file (commit a18d8beb7).
+   Verified: `tests/contract/test_mieb_owner.py` → 25 passed.
+
+## Round 3 — settled tree re-run (post-merge-suite-r3.txt)
+TBD — filled after re-run.
