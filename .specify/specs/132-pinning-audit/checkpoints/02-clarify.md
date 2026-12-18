@@ -3,7 +3,7 @@
 ## 1. Artifact verification
 - sentinel: CLARIFY-DONE（exit=0 sentinel=1 progress=stream detached=yes）
 - U4: pass — 状态脊 § U4 — clarify；证据 `.specify/specs/132-pinning-audit/test-evidence/`（clarify-facts.txt / clarify-gates.txt / clarify.jsonl）
-- artifacts: `.specify/specs/132-pinning-audit/requirements.md`（369 行；Clarifications Q 6→10 append-only；FR-003 / FR-015 / FR-016 与 A-03 / A-05 / A-07 / A-10 回写；`**Input**` 逐字零改动；Related Feature 绑定 Feature 120 Pinning Methodology）、`.specify/features.md`（120/132 两行，Total 124 不变）、`.specify/features/132-pinning-audit.md`、`.specify/features/120-pinning-methodology.md`（Related Specifications + Latest Review + Status Tracking）、`test-evidence/{clarify-facts.txt,clarify-gates.txt,clarify.jsonl}`、`journal.md`（observer-w1；33 行含表头，settle seq 22）；提交 `95e6daf5c`（产物）+ `625c2e3a3`（close-out records）
+- artifacts: `.specify/specs/132-pinning-audit/requirements.md`（369 行；Clarifications Q 6→10 append-only；FR-003 / FR-015 / FR-016 与 A-03 / A-05 / A-07 / A-10 回写；`**Input**` 逐字零改动；Related Feature 绑定 Feature 120 Pinning Methodology）、`.specify/features.md`（120/132 两行，Total 124 不变）、`.specify/features/132-pinning-audit.md`、`.specify/features/120-pinning-methodology.md`（Related Specifications + Latest Review + Status Tracking）、`test-evidence/{clarify-facts.txt,clarify-gates.txt,clarify.jsonl}`、`journal.md`（observer-w1；32 行含表头，settle seq 22）；提交 `95e6daf5c`（产物）+ `625c2e3a3`（close-out records）
 - loop-state snapshot: `loop_state=DONE`, `verdict_source=derived`, `loop_state_reason=sentinel-and-artifacts`, `recovery_action=verify`（`commit-baseline-unknown` 同 requirements；非缺陷，阶段提交已核）
 - anomaly: 未发现异常（observer-w1 自检带 `--repo .` → 0 findings；clarify 披露 pre-analyze 路径替换后同结果，见 Observations）
 
