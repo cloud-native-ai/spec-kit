@@ -58,8 +58,24 @@ EXIT_USAGE = 2       # argument error or unreadable required CLI input
 
 WATCHER_EXIT_CODES = "10-16"  # data only; owner: watch-target.sh --help
 
-# Refusal ownership per action (C-2): check-spine -> 065b, recover -> 065c.
-REFUSAL_OWNER = {"recover": "065c", "check-spine": "065b"}
+# Refusal seam (065a compatibility): both actions are implemented, the mapping
+# stays as an empty seam so no action is routed to a structured refusal.
+REFUSAL_OWNER = {}
+
+# Closed 23-code violation table for check-spine (contract C-12, verbatim).
+VIOLATION_CODES = [
+    "machine-segment-missing", "malformed-fence", "malformed-line",
+    "duplicate-key", "bare-state-key", "non-spine-key", "empty-value",
+    "schema-unsupported", "state-missing", "invalid-state", "invalid-stage",
+    "invalid-integer", "negative-attempt", "invalid-epoch", "invalid-verdict",
+    "invalid-evidence", "missing-required-field", "invalid-attempt",
+    "incomplete-salvage", "unexpected-salvage-fields",
+    "verdict-state-conflict", "branch-mismatch", "base-commit-mismatch",
+]
+SPINE_STATE_VALUES = ["running", "retrying", "stalled", "reentry-required",
+                      "done"]
+WATCHER_VERDICT_SET = ["RUNNING", "DONE", "INCOMPLETE", "ANOMALY", "FAILED",
+                       "DEAD", "TIMEOUT", "NO_SIGNAL"]
 
 # retry_limit default — owner: references/stage-prompts.md § Stall Handling
 # ("同阶段重试上限缺省 3 次"). Contract test pins this constant to the owner
@@ -399,23 +415,33 @@ INT_SPINE_FIELDS = {
 SIGNAL_ORDER = ["pid", "status", "heartbeat", "watchbeat"]
 STALE_REASONS = ["run-mismatch", "before-stage-start", "legacy-stale"]
 
-HELP_EPILOG = """Exit codes:
+HELP_EPILOG = """Actions:
+  snapshot     read-only loop state snapshot (default)
+  check-spine  read-only state spine validator (0 pass, 1 violations)
+  recover      recovery program (dry-run by default; --apply writes)
+
+Exit codes:
   0  evaluation succeeded (any loop_state is data, never encoded as exit code)
-  1  rejected or validation failed (includes the 065a refusal envelopes for
-     recover / check-spine)
-  2  argument error, or a required CLI input (--line-id, or an explicitly
-     provided --probe file) missing / unreadable / unparsable. Evidence
-     sources are NOT required inputs: an unreadable evidence file is reported
-     as status=missing and the evaluation still completes with exit 0.
+     or recover succeeded (dry-run / applied / already-applied / stop)
+  1  rejected or validation failed: check-spine violations, recover refused /
+     locked / failed
+  2  argument error, or a required CLI input (--line-id, a readable spine for
+     check-spine, or an explicitly provided --probe file) missing / unreadable
+     / unparsable. Evidence sources are NOT required inputs: an unreadable
+     evidence file is reported as status=missing and the evaluation still
+     completes with exit 0.
 
 Watcher verdict codes (%s) are DATA: this CLI records them verbatim in
 watch_verdict.exit_code and never reuses or redefines them as its own exit
 codes. Threshold defaults are owned by watch-target.sh (--help Defaults line);
 this engine embeds no second set of numbers.
 
-Read-only guarantee: snapshot writes nothing — the only write path is an
-explicit --out file, which must resolve outside the state dir and the repo
-working tree (checked via realpath before any temp file is created).
+Write boundary: snapshot and check-spine write nothing (the only write path is
+an explicit --out file, which must resolve outside the state dir and the repo
+working tree via realpath before any temp file is created). recover does
+nothing without --apply (dry-run is the default); with --apply it writes only
+the documented state spine fields, attempts/ isolation, lock file, handoff
+file, watchbeat marker, explicit-path local commits and --out.
 """ % (WATCHER_EXIT_CODES,)
 
 
@@ -916,6 +942,184 @@ def write_spine_fields(spine_path, updates, remove_keys=()):
     new_text = spine_update_text(text, updates, remove_keys)
     atomic_write(path, new_text)
     return new_text
+
+
+# ---------------------------------------------------------------------------
+# check-spine validation core (contracts/check-spine.contract.md C-03..C-10)
+# ---------------------------------------------------------------------------
+
+def validate_spine_text(text):
+    """Strict semantic validation of a state spine (C-03..C-09).
+
+    Returns (fields, violations): `fields` maps prefix-stripped `spine_*` keys
+    to their values (unknown keys preserved), `violations` is ordered by the
+    C-03 -> C-09 rule sequence."""
+    parsed = parse_machine_segment_strict(text)
+    violations = list(parsed["violations"])
+    fields = {}
+    for entry in parsed["entries"]:
+        key = entry["key"]
+        if key.startswith(SPINE_KEY_PREFIX):
+            fields[key[len(SPINE_KEY_PREFIX):]] = entry["value"]
+    if parsed["fence"] != "ok":
+        return fields, violations
+
+    # C-05: schema / state / stage.
+    if fields.get("schema") != "v1":
+        violations.append(spine_violation(
+            "schema-unsupported", "spine_schema",
+            "spine_schema must be v1"))
+    if "state" not in fields:
+        violations.append(spine_violation(
+            "state-missing", "spine_state", "spine_state is required"))
+    elif fields["state"] not in SPINE_STATE_VALUES:
+        violations.append(spine_violation(
+            "invalid-state", "spine_state",
+            "spine_state must be one of %s" % ", ".join(SPINE_STATE_VALUES)))
+    if "stage" in fields and fields["stage"] not in STAGE_ARTIFACTS:
+        violations.append(spine_violation(
+            "invalid-stage", "spine_stage",
+            "spine_stage must be one of the eight known stages"))
+
+    # C-06: field types and value domains.
+    if "attempt" in fields:
+        raw_attempt = fields["attempt"]
+        if not re.match(r"^-?\d+$", raw_attempt):
+            violations.append(spine_violation(
+                "invalid-integer", "spine_attempt",
+                "spine_attempt must be an integer"))
+        elif int(raw_attempt) < 0:
+            violations.append(spine_violation(
+                "negative-attempt", "spine_attempt",
+                "spine_attempt must be non-negative"))
+    for epoch_key in ("stage_started_at", "stage_deadline_epoch"):
+        if epoch_key in fields:
+            raw_epoch = fields[epoch_key]
+            if not re.match(r"^\d+$", raw_epoch) or int(raw_epoch) <= 0:
+                violations.append(spine_violation(
+                    "invalid-epoch", "spine_" + epoch_key,
+                    "spine_%s must be a positive integer epoch" % epoch_key))
+    if "last_verdict" in fields \
+            and fields["last_verdict"] not in WATCHER_VERDICT_SET:
+        violations.append(spine_violation(
+            "invalid-verdict", "spine_last_verdict",
+            "spine_last_verdict must be one of the watcher verdicts"))
+    if "evidence" in fields:
+        items = [item.strip() for item in fields["evidence"].split(",")]
+        if not items or any(not item for item in items):
+            violations.append(spine_violation(
+                "invalid-evidence", "spine_evidence",
+                "spine_evidence must be a comma-separated list of at least "
+                "one non-empty pointer"))
+
+    # C-07: per-state required fields.
+    state = fields.get("state")
+
+    def require(field):
+        if field not in fields:
+            violations.append(spine_violation(
+                "missing-required-field", "spine_" + field,
+                "spine_%s is required for spine_state=%s" % (field, state)))
+
+    if state == "running":
+        for field in ("pid_path", "status_path", "log_path", "heartbeat_path",
+                      "stage_deadline_epoch"):
+            require(field)
+    elif state == "retrying":
+        require("retry_reason")
+        if "attempt" not in fields:
+            require("attempt")
+        elif re.match(r"^-?\d+$", fields["attempt"]) \
+                and int(fields["attempt"]) <= 0:
+            violations.append(spine_violation(
+                "invalid-attempt", "spine_attempt",
+                "spine_attempt must be positive when spine_state=retrying"))
+    elif state == "stalled":
+        require("stall_reason")
+        if "evidence" not in fields:
+            require("evidence")
+    elif state == "reentry-required":
+        for field in ("stage", "attempt", "last_verdict", "evidence"):
+            require(field)
+    elif state == "done":
+        for field in ("stage", "attempt", "last_verdict"):
+            require(field)
+
+    # C-08: salvage consistency.
+    salvage = fields.get("salvage")
+    has_salvage_evidence = "salvage_evidence" in fields
+    has_salvage_at = "salvage_at" in fields
+    if salvage == "accepted":
+        if not has_salvage_evidence or not has_salvage_at:
+            violations.append(spine_violation(
+                "incomplete-salvage", "spine_salvage",
+                "spine_salvage=accepted requires spine_salvage_evidence and "
+                "spine_salvage_at"))
+    elif has_salvage_evidence or has_salvage_at:
+        violations.append(spine_violation(
+            "unexpected-salvage-fields", "spine_salvage",
+            "salvage evidence/at must be absent unless spine_salvage=accepted"))
+
+    # C-09: verdict/state consistency.
+    verdict = fields.get("last_verdict")
+    conflict = False
+    if state == "done":
+        conflict = verdict is not None and verdict != "DONE"
+    elif state in ("retrying", "stalled"):
+        conflict = verdict == "DONE"
+    elif state == "running":
+        conflict = verdict is not None and verdict != "RUNNING"
+    if conflict:
+        violations.append(spine_violation(
+            "verdict-state-conflict", "spine_last_verdict",
+            "spine_last_verdict=%s conflicts with spine_state=%s"
+            % (verdict, state)))
+    return fields, violations
+
+
+def git_run(repo, args):
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo)] + list(args),
+            capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def identity_violations(fields, repo):
+    """C-10: branch / base-commit identity checks; only with a readable repo."""
+    violations = []
+    if repo is None:
+        return violations
+    repo_path = Path(repo)
+    if not repo_path.is_dir() or not os.access(str(repo_path), os.R_OK | os.X_OK):
+        return violations
+    if "branch" in fields:
+        proc = git_run(repo_path, ["rev-parse", "--abbrev-ref", "HEAD"])
+        actual = proc.stdout.strip() if proc is not None and proc.returncode == 0 else ""
+        if not actual or actual != fields["branch"]:
+            violations.append(spine_violation(
+                "branch-mismatch", "spine_branch",
+                "recorded branch %r does not match checked-out branch %r"
+                % (fields["branch"], actual)))
+    if "stage_base_commit" in fields:
+        ref = fields["stage_base_commit"]
+        resolved = git_run(repo_path, ["rev-parse", "--verify", "--quiet",
+                                       "%s^{commit}" % ref])
+        if resolved is None or resolved.returncode != 0 \
+                or not resolved.stdout.strip():
+            violations.append(spine_violation(
+                "base-commit-mismatch", "spine_stage_base_commit",
+                "spine_stage_base_commit %r is not a resolvable commit" % ref))
+        else:
+            ancestor = git_run(repo_path, ["merge-base", "--is-ancestor",
+                                           ref, "HEAD"])
+            if ancestor is None or ancestor.returncode != 0:
+                violations.append(spine_violation(
+                    "base-commit-mismatch", "spine_stage_base_commit",
+                    "spine_stage_base_commit %r is not an ancestor of HEAD"
+                    % ref))
+    return violations
 
 
 # ---------------------------------------------------------------------------
@@ -2345,22 +2549,6 @@ def spine_consistent(spine, loop_state):
 # Actions
 # ---------------------------------------------------------------------------
 
-def refusal_envelope(action):
-    return {
-        "schema_version": SCHEMA_VERSION,
-        "action": action,
-        "applied": False,
-        "result": "failed",
-        "steps": [],
-        "reason": "not-implemented-in-065a",
-        "owner": REFUSAL_OWNER[action],
-        "message": (
-            "%s is not implemented in slice 065a-state-awareness; behavior "
-            "lands in %s per notes/decomposition-gate.md."
-            % (action, REFUSAL_OWNER[action])
-        ),
-    }
-
 
 # ---------------------------------------------------------------------------
 # --probe (T016 / C-11..C-13)
@@ -2698,6 +2886,48 @@ def do_snapshot(args, parser):
     sys.exit(EXIT_OK)
 
 
+def do_check_spine(args):
+    """Read-only state spine validator (C-01..C-15)."""
+    paths, _registry, _raw = resolve_paths(args)
+    spine_path = paths["spine"]
+    if spine_path is None:
+        fail_usage("--action check-spine requires a readable spine "
+                   "(--spine or a Registry entry naming spine_path)")
+    text = read_text_if_present(spine_path)
+    if text is None:
+        fail_usage("--action check-spine: unreadable required input: %s"
+                   % spine_path)
+    fields, violations = validate_spine_text(text)
+    if paths["repo"] is not None:
+        violations = violations + identity_violations(fields, paths["repo"])
+    result = "pass" if not violations else "failed"
+    envelope = {
+        "schema_version": SCHEMA_VERSION,
+        "action": "check-spine",
+        "applied": False,
+        "result": result,
+        "steps": [],
+        "reason": "valid" if not violations else "spine-invalid",
+        "violations": violations,
+        "spine_path": str(Path(spine_path).resolve()),
+    }
+    content = json.dumps(envelope, ensure_ascii=False, indent=2) + "\n"
+    if args.out:
+        protected = []
+        for key in ("state_dir", "repo"):
+            p = paths[key]
+            if p is not None:
+                protected.append(Path(p).expanduser().resolve(strict=False))
+        violation = out_boundary_reject(args.out, protected)
+        if violation:
+            fail_usage("--out %s rejected (%s): target must stay outside the "
+                       "state dir and the repo working tree"
+                       % (args.out, violation))
+        atomic_write(Path(args.out).expanduser(), content)
+    sys.stdout.write(content)
+    sys.exit(EXIT_OK if result == "pass" else EXIT_REFUSED)
+
+
 class _SelfTestFixture:
     """Throwaway on-disk fixture for --self-test (C-17).
 
@@ -2930,25 +3160,110 @@ def do_self_test(args):
     check("help-watcher-codes-are-data",
           "DATA" in help_text and WATCHER_EXIT_CODES in help_text,
           "watcher codes as data note missing")
-    for action, owner in sorted(REFUSAL_OWNER.items()):
-        proc = subprocess.run(
-            [sys.executable, __file__, "--action", action, "--line-id",
-             "self-test"],
-            capture_output=True, text=True,
-        )
-        try:
-            env = json.loads(proc.stdout)
-            ok = (proc.returncode == EXIT_REFUSED
-                  and env.get("result") == "failed"
-                  and env.get("owner") == owner
-                  and env.get("reason") == "not-implemented-in-065a")
-        except ValueError:
-            ok = False
-        check("refusal-%s" % action, ok,
-              "expected refusal envelope with owner=%s, exit 1" % owner)
 
     with tempfile.TemporaryDirectory(prefix="loop-state-selftest-") as tmp:
         fx = _SelfTestFixture(tmp)
+
+        # -- check-spine: pass fixture + one fixture per closed violation code
+        legal_lines = [
+            "spine_schema: v1",
+            "spine_state: running",
+            "spine_stage: tasks",
+            "spine_attempt: 1",
+            "spine_pid_path: /state/pid",
+            "spine_status_path: /state/status",
+            "spine_log_path: /state/log",
+            "spine_heartbeat_path: /state/hb",
+            "spine_stage_deadline_epoch: 1790005400",
+            "spine_last_verdict: RUNNING",
+        ]
+
+        def cs_seg(lines):
+            return ("<!-- loop-state:begin -->\n" + "\n".join(lines)
+                    + "\n<!-- loop-state:end -->\n")
+
+        def cs_replace(lines, key, new_line):
+            return [new_line if line.split(":", 1)[0].strip() == key else line
+                    for line in lines]
+
+        def cs_drop(lines, key):
+            return [line for line in lines
+                    if line.split(":", 1)[0].strip() != key]
+
+        def cs_run(text):
+            fx.write(fx.spine_path, text)
+            proc = fx.run(["--action", "check-spine", "--line-id", fx.line,
+                           "--spine", str(fx.spine_path),
+                           "--state-dir", str(fx.state),
+                           "--spec-dir", str(fx.spec), "--repo", str(fx.repo)])
+            try:
+                return proc.returncode, json.loads(proc.stdout)
+            except ValueError:
+                return proc.returncode, {}
+
+        code, cenv = cs_run(cs_seg(legal_lines))
+        check("check-spine-pass",
+              code == EXIT_OK and cenv.get("result") == "pass"
+              and cenv.get("reason") == "valid"
+              and cenv.get("violations") == []
+              and cenv.get("applied") is False,
+              "a legal spine must pass with exit 0")
+
+        code_fixtures = {
+            "machine-segment-missing": "legacy text without a fence\n",
+            "malformed-fence": ("<!-- loop-state:end -->\n"
+                                "spine_schema: v1\n"
+                                "<!-- loop-state:begin -->\n"),
+            "malformed-line": cs_seg(legal_lines + ["oops"]),
+            "duplicate-key": cs_seg(legal_lines + ["spine_note: a",
+                                                   "spine_note: b"]),
+            "bare-state-key": cs_seg(legal_lines + ["state: running"]),
+            "non-spine-key": cs_seg(legal_lines + ["foo: bar"]),
+            "empty-value": cs_seg(legal_lines + ["spine_note:"]),
+            "schema-unsupported": cs_seg(cs_replace(
+                legal_lines, "spine_schema", "spine_schema: v2")),
+            "state-missing": cs_seg(cs_drop(legal_lines, "spine_state")),
+            "invalid-state": cs_seg(cs_replace(
+                legal_lines, "spine_state", "spine_state: bogus")),
+            "invalid-stage": cs_seg(cs_replace(
+                legal_lines, "spine_stage", "spine_stage: nope")),
+            "invalid-integer": cs_seg(cs_replace(
+                legal_lines, "spine_attempt", "spine_attempt: abc")),
+            "negative-attempt": cs_seg(cs_replace(
+                legal_lines, "spine_attempt", "spine_attempt: -2")),
+            "invalid-epoch": cs_seg(cs_replace(
+                legal_lines, "spine_stage_deadline_epoch",
+                "spine_stage_deadline_epoch: 0")),
+            "invalid-verdict": cs_seg(cs_replace(
+                legal_lines, "spine_last_verdict", "spine_last_verdict: MAYBE")),
+            "invalid-evidence": cs_seg(
+                legal_lines + ["spine_evidence: a, ,b"]),
+            "missing-required-field": cs_seg(
+                cs_drop(legal_lines, "spine_pid_path")),
+            "invalid-attempt": cs_seg([
+                "spine_schema: v1", "spine_state: retrying",
+                "spine_stage: tasks", "spine_attempt: 0",
+                "spine_retry_reason: timeout"]),
+            "incomplete-salvage": cs_seg(
+                legal_lines + ["spine_salvage: accepted"]),
+            "unexpected-salvage-fields": cs_seg(
+                legal_lines + ["spine_salvage_evidence: notes/x.md"]),
+            "verdict-state-conflict": cs_seg(cs_replace(
+                legal_lines, "spine_last_verdict", "spine_last_verdict: DONE")),
+            "branch-mismatch": cs_seg(
+                legal_lines + ["spine_branch: no-such-branch-self-test"]),
+            "base-commit-mismatch": cs_seg(
+                legal_lines + ["spine_stage_base_commit: " + "0" * 40]),
+        }
+        for expected_code, fixture_text in sorted(code_fixtures.items()):
+            rc, cenv = cs_run(fixture_text)
+            codes = {item.get("code")
+                     for item in (cenv.get("violations") or [])}
+            check("check-spine-%s" % expected_code,
+                  rc == EXIT_REFUSED and cenv.get("result") == "failed"
+                  and cenv.get("reason") == "spine-invalid"
+                  and expected_code in codes,
+                  "expected violation %s with exit 1" % expected_code)
 
         check("required-input-missing-line-id",
               fx.run(["--action", "snapshot"]).returncode == EXIT_USAGE,
@@ -3349,23 +3664,23 @@ def main(argv=None):
     if args.self_test:
         do_self_test(args)
 
-    if args.action in REFUSAL_OWNER:
-        emit_json(refusal_envelope(args.action))
-        sys.exit(EXIT_REFUSED)
-
     if not args.line_id:
         fail_usage("--line-id is required (exit 2: missing required input)")
 
-    if args.probe:
-        local_flags = [args.spine, args.state_dir, args.spec_dir, args.repo,
-                       args.watch_script]
-        if any(v is not None for v in local_flags):
-            fail_usage("--probe is mutually exclusive with --spine/--state-dir/"
-                       "--spec-dir/--repo/--watch-script (exit 2)")
-        do_probe_snapshot(args)
-
     if args.action == "snapshot":
+        if args.probe:
+            local_flags = [args.spine, args.state_dir, args.spec_dir, args.repo,
+                           args.watch_script]
+            if any(v is not None for v in local_flags):
+                fail_usage("--probe is mutually exclusive with --spine/"
+                           "--state-dir/--spec-dir/--repo/--watch-script "
+                           "(exit 2)")
+            do_probe_snapshot(args)
         do_snapshot(args, parser)
+    if args.action == "check-spine":
+        if args.probe:
+            fail_usage("--probe is not valid with --action check-spine (exit 2)")
+        do_check_spine(args)
     fail_usage("unreachable action: %s" % args.action)
 
 
