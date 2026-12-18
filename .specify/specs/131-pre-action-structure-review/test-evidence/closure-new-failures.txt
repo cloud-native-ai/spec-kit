@@ -1,0 +1,1 @@
+tests/contract/test_requirements_sc_scope_contract.py::test_c406_zero_new_mechanism_structural_checks
