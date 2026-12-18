@@ -1,0 +1,57 @@
+clarify-facts — 132-pinning-audit (Mode A, post-requirements)
+recorded_at: 2026-12-18T02:58:17Z
+
+## Stage detection & probes
+- mode: A (post-requirements) — plan.md absent in REQUIREMENTS_DIR; target = .specify/specs/132-pinning-audit/requirements.md
+- prerequisite: bash .specify/scripts/bash/check-prerequisites.sh --json --paths-only (rc 0)
+  before binding: FEATURE_ID="" FEATURE_NAME="Need clarification" MODE=A WRITABLE=true
+  after binding:  FEATURE_ID="120" FEATURE_NAME="Pinning Methodology（钉住方法论）" MODE=A WRITABLE=true
+- flow-class lookup (single read, reused): python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:132-pinning-audit"
+  flow_class=execution; flow_type=-; source=declaration; marker=null; neutral=false; rc=0
+- writability probe: requirements.md writable; spec dir writable (no root-owned path; read-only fallback not needed)
+- same-author detection gate (objective-analysis-gate.md § When the gate fires): NOT FIRED — requirements.md was authored by the prior requirements-stage agent instance (different session / different author), not by this clarify run's agent in this session; no subagent delegation dispatched.
+
+## Coverage scan (Mode A taxonomy, 12 categories)
+category                   | before  | resolution
+Feature Linkage            | Partial | Resolved — Q1 bind existing Feature 120 Pinning Methodology as evolution spec
+Functional Scope & Behavior| Clear   | —
+Domain & Data Model        | Clear   | —
+Interaction & UX Flow      | Clear   | —
+Non-Functional Quality Attr| Clear   | — (determinism / read-only / zero-write / no network are the binding NFRs; no numeric latency target, not material for a bounded local scan)
+Integration & Ext Deps     | Clear   | —
+Edge Cases & Failure Handle| Clear   | —
+Constraints & Tradeoffs    | Clear   | —
+Terminology & Consistency  | Partial | Resolved — Q2 keep pinning-forms slug (STR-006) + explicit two-axis disambiguation on the 120 owner page
+Completion Signals         | Clear   | —
+Misc / Placeholders        | Clear   | — (no [NEEDS CLARIFICATION]; literal "Need clarification" only in Related Feature, resolved by Q1)
+Deferred-by-assumption     | Partial | Resolved — Q1 (A-03), Q2 (A-05 conditional), Q3 (A-10 later-phase deferral), Q4 (A-07 clarification permission)
+
+## Questions asked & answered: 4 (self-adjudicated, unattended)
+- Q1 Feature binding: bind to Feature 120 Pinning Methodology（钉住方法论） as evolution spec; Feature 132 row retained as bound spec row (Draft); Feature 120 status held at Ready for Review (no regression).
+- Q2 Declaration-form axis naming: keep ai-harness slug pinning-forms (STR-006), no rename; owner page disambiguates Declaration Form（声明形态）{pointer, inline} vs Pin Forms（钉形态）four-member closed set; two `pointer` members read by their own axis.
+- Q3 Wiring anchor: templates/commands/plan.md and templates/commands/implement.md, inside existing `## Skill Delegation` section immediately after the `**Outputs**` bullet (ai-harness parity: ah plan.md line 65 / implement.md line 56); new `- **Pinning (author side)**:` / `- **Pinning (consumer side)**:` pointer bullets.
+- Q4 Default workspace root: reuse declaration_reader.find_repo(<engine file>); when the resolved root is named `.specify` (mirror form), take its parent as host repo root (isomorphic to ai-harness host_repo). Explicit --workspace-root overrides and must be an existing directory (else exit 2).
+
+## Sections touched (requirements.md)
+- Related Feature: Feature ID 120 / Feature Name Pinning Methodology（钉住方法论） + binding note
+- FR-003 (default root derivation), FR-015 (wiring anchor), FR-016 (wiring anchor)
+- Assumptions A-03 (binding resolved), A-05 (rename rejected, keep slug), A-07 (default root + plan-only refinement), A-10 (wiring anchor pinned)
+- Clarifications: appended `### Session 2026-12-18（无人值守 clarify，自行裁决并记录）` with 4 `- Q:` rows; Q-row count 6 → 10 (append-only; no legacy row rewritten)
+- **Input**: untouched (63-char commission string still exact substring of brief §1.1: quoted_equals_source=True)
+- FR / SC: no addition, removal or renumbering (20 FR / 10 SC / 8 STR / 30 definition rows unchanged; checklist counts still valid, not refreshed)
+
+## Binding scan evidence (feature-integration.md § Feature Binding Rules)
+- scan: .specify/features/*.md + .specify/features.md read; candidate Feature 120 (Pinning Methodology, status Ready for Review, owner of shared/definitions/pinning-definitions.md + pinning-guidelines.md + pinning-pattern.md — the exact carrier family this spec extends). No other candidate matches the pin-audit scope.
+- binding-precedent heuristic: existing precedent binds evolution/slice specs to their parent Feature — 097→024, 098→086, 100→099, 105→024 (slice rows retain their own ID, bound Feature holds status, detail carries Related Specifications). Feature 120 itself has no prior sibling spec (recorded honestly); binding rests on topical ownership of the pinning carrier family + reuse-first gate.
+- adjudication: bind to Feature 120; Feature 132 row retained as the bound spec row (Draft); Feature 120 status held at Ready for Review (no regression).
+- carriers updated in the same pass:
+  * .specify/specs/132-pinning-audit/requirements.md — Related Feature = 120 / Pinning Methodology（钉住方法论）
+  * .specify/features.md — row 132 (description + Last Updated) and row 120 (Last Updated follow-up note); Total Features header untouched (same row set)
+  * .specify/features/132-pinning-audit.md — binding recorded (Overview / Latest Review / Implementation Notes / Related Files / Status Tracking / Last Updated; Status stays Draft)
+  * .specify/features/120-pinning-methodology.md — `### Related Specifications` entry + Latest Review 2026-12-18 entry + Status Tracking row (status held Ready for Review) + Last Updated 2026-12-18
+- registry integrity read (deterministic python): rows=124, unique_ids=124, header Total Features=124; 7-column schema errors=[]; Feature 120 Status=Ready for Review; Feature 132 Status=Draft.
+
+## Test budget
+- docs-only stage: changed paths are spec / registry / feature-detail / dated evidence documents only; no executable or test path changed.
+- E3 stage-status row: test-evidence/clarify.jsonl (status=not-run-docs-only, stage_base=d74373755)
+- no test suite run; direct pytest not invoked.

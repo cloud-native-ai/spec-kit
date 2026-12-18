@@ -5,18 +5,27 @@
 **Description**: 从 ai-harness 移植 pinning audit：新增只读确定性审计引擎 `scripts/python/pin-audit.py`（按扫描面事实解析内联 `<!-- pin` 声明、解析 locator、判定强调组、委派既有预算 owner、输出确定性读数与四态退出码）与 4 份 pinning 声明事实（`pinning-declaration-kinds` / `pinning-forms` / `pinning-finding-labels` / `pinning-scan-surface`），补全本仓 Feature 120 既有载体族（以本仓 120 的 definitions / guidelines / pattern 为准，不搬 ai-harness 文档切分）；120 owner 页成文声明语法与语义并显式区分声明形态轴与四成员钉形态闭集，与 prompt-adherence 两传感器分离；既有 `plan` 作者侧 / `implement` 消费侧接线与双身份镜像分发。
 **Status**: Draft
 **Created**: 2026-12-18
-**Last Updated**: 2026-12-18（requirements 落盘：20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements pass；E3 not-run-docs-only（stage_base=3ee961a17）；绑定留 clarify 解析）
+**Last Updated**: 2026-12-18（requirements 落盘：20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements pass；E3 not-run-docs-only（stage_base=3ee961a17）；绑定留 clarify 解析；clarify：绑定既有 Feature 120 Pinning Methodology 作为演化规格，4 项自裁裁决回写 FR-003/FR-015/FR-016 与 A-03/A-05/A-07/A-10；validator ok 0 error / 0 warning；pre-analyze requirements pass；E3 not-run-docs-only（stage_base=d74373755））
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 132（Pinning Audit（钉住审计））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 132（Pinning Audit（钉住审计））的当前状态与状态迁移依据、关键变更、实现注记、相关规格 / 文件路径，或追溯其历史记录与残余事项时打开本文档。
 
 ## Overview
 
-Standalone Feature registered at the requirements stage of line `132-pinning-audit` (2026-12-18, fixed identity 132 / slug pinning-audit per the dispatch brief; `Related Feature` binding left to `/speckit.clarify`, candidate existing Feature 120 pinning-methodology). Motivation: the 2026-12-17 spec-kit ↔ ai-harness reconciliation (gap G3) records that Feature 120 (`120-pinning-methodology`) already delivered the methodology trio — `shared/definitions/pinning-definitions.md`, `shared/guidelines/pinning-guidelines.md`, `shared/patterns/pinning-pattern.md` — but spec-kit has no deterministic pin audit engine, no declaration facts, and a different document split than ai-harness (spec 104 / Feature 108).
+Feature registered at the requirements stage of line `132-pinning-audit` (2026-12-18, fixed identity 132 / slug pinning-audit per the dispatch brief) and bound at the clarify checkpoint (2026-12-18, Mode A) to the existing **Feature 120 Pinning Methodology（钉住方法论）** as its evolution spec — this spec extends Feature 120's existing pinning carrier family; Feature 132 stays a registered spec row (`Draft`) and Feature 120's status is held at `Ready for Review` (no regression). Motivation: the 2026-12-17 spec-kit ↔ ai-harness reconciliation (gap G3) records that Feature 120 (`120-pinning-methodology`) already delivered the methodology trio — `shared/definitions/pinning-definitions.md`, `shared/guidelines/pinning-guidelines.md`, `shared/patterns/pinning-pattern.md` — but spec-kit has no deterministic pin audit engine, no declaration facts, and a different document split than ai-harness (spec 104 / Feature 108).
 
 The feature ports the audit-necessary mechanical surface into the existing 120 carrier family: one read-only deterministic audit entry (`scripts/python/pin-audit.py`) scanning the fact-declared carrier families, parsing inline `<!-- pin` declarations, resolving `path#Heading` locators, judging emphasis groups and theme identity, delegating budget readings to the existing `skill-shape.py` and instruction-section cap owners, and emitting a deterministic reading with four-state exit codes (0/1/2/3); four declaration facts (declaration kinds, forms, finding labels, scan surface) registered in the declaration layer; owner-page semantics (declaration grammar, label meanings, two-sensor boundary and honesty) without redefining the existing four-member Pin Forms closed set or the counting unit; non-blocking wiring in existing `templates/commands/plan.md` (author side) and `templates/commands/implement.md` (consumer side); and framework-source-first distribution via existing mirrors / command copies / init.
 
 ## Latest Review
+
+Clarify 阶段（2026-12-18，Mode A 无人值守自裁决，4 项裁决）：
+
+- **Feature 绑定**：绑定既有 **Feature 120 Pinning Methodology（钉住方法论）** 作为演化规格（evolution spec）——120 拥有 pinning 载体族，本特性只补全其审计机械面（reuse-first；先例 097→024、098→086、100→099、105→024）；`Related Feature` 写为 Feature ID `120` / Name `Pinning Methodology（钉住方法论）`；Feature 132 行保留为已绑定规格行（`Draft`），Feature 120 状态保持 `Ready for Review` 不倒退；同趟更新 `.specify/features.md` 两行、本详情文件与 `.specify/features/120-pinning-methodology.md`（Related Specifications 条目 + Latest Review 注记）。
+- **声明形态轴命名**：保留 ai-harness 同款 slug `pinning-forms`（[[STR-006]]）不改名；owner 页以两轴称谓显式消歧（Declaration Form（声明形态）∈ {pointer, inline} vs Pin Forms（钉形态）四成员闭集），两处 `pointer` 各按所属轴读取。
+- **接线锚点**：两模板落点定在既有 `## Skill Delegation` 节内、`**Outputs**` 条目之后（与 ai-harness 同位：ah plan.md line 65 / implement.md line 56），新增 `- **Pinning (author side)**:` / `- **Pinning (consumer side)**:` 指针条目（FR-015、FR-016）。
+- **缺省 workspace root 解析**：`--workspace-root` 缺省经既有 `declaration_reader.find_repo(<引擎文件路径>)` 解析；返回值名为 `.specify` 时取 parent 为宿主仓库根（与 ai-harness `host_repo` 同构）（FR-003、A-07）。
+- **覆盖扫描**：Mode A 12 类目录逐项标记（Feature Linkage / Terminology / Deferred-by-assumption 的 Partial 经 4 问解决，其余 Clear）；same-author 门未触发（requirements.md 由上一阶段代理实例撰写，非本会话同作者）；4 项裁决回写 FR-003 / FR-015 / FR-016 与 A-03 / A-05 / A-07 / A-10，`Clarifications` 追加 `### Session 2026-12-18（无人值守 clarify）` 4 行（append-only）；无 FR / SC 增删或重编号，checklist 计数不变。
+- **门读数**：`validate-requirements.py` status ok 0 error / 0 warning（doc-order pass）；`pre-analyze-check.py --stage requirements` decision=pass；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`，stage_base=`d74373755`）；证据 `test-evidence/clarify-facts.txt` / `clarify-gates.txt`。
 
 Requirements 阶段（2026-12-18，无人值守自裁决）：
 
@@ -42,7 +51,7 @@ Planned（实现排在后续阶段；requirements 阶段仅登记范围）：
 
 - requirements 阶段（2026-12-18）：只改规格 / 注册 / 详情 / 证据文档；未改框架源、未跑测试（测试预算 `status=not-run-docs-only`）。
 - 审计为静态披露传感器，不观测运行时遵从；缺席既非遵从也非缺陷；不引入第二套钉住机制 / 存储 / 注册表 / 评分器 / pin 生命周期状态域。
-- 端口以本仓 120 既有载体族为准，不搬 ai-harness 的文档切分；`Related Feature` 保持 `Need clarification`，候选 Feature 120，绑定由 clarify 解析。
+- 端口以本仓 120 既有载体族为准，不搬 ai-harness 的文档切分；`Related Feature` 已在 clarify（2026-12-18）绑定既有 Feature 120 Pinning Methodology 作为演化规格（Feature 132 行保留为已绑定规格行，120 状态保持 `Ready for Review`）。
 
 ## Related Files
 
@@ -51,7 +60,7 @@ Planned（实现排在后续阶段；requirements 阶段仅登记范围）：
 - Requirements: .specify/specs/132-pinning-audit/requirements.md
 - Quality Checklist: .specify/specs/132-pinning-audit/checklists/requirements.md
 - Evidence: .specify/specs/132-pinning-audit/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-18.txt / requirements.jsonl）
-- Candidate related Feature: .specify/features/120-pinning-methodology.md
+- Bound parent Feature: .specify/features/120-pinning-methodology.md（Related Specifications 记录本演化规格）
 - Sensor boundary Feature: .specify/features/109-prompt-adherence.md
 - Owner carriers: shared/definitions/pinning-definitions.md / shared/guidelines/pinning-guidelines.md / shared/patterns/pinning-pattern.md
 
@@ -60,3 +69,4 @@ Planned（实现排在后续阶段；requirements 阶段仅登记范围）：
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-18 | requirements | Draft | 20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；`validate-requirements.py` `status: ok` 0 error / 0 warning（362 行 / 30 definition rows）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass；E3 `not-run-docs-only`（stage_base=3ee961a17）；Feature 132 行 + 本详情文件已注册；绑定留 clarify 解析（候选 Feature 120） |
+| 2026-12-18 | clarify | Draft | Mode A：绑定既有 Feature 120 Pinning Methodology 作为演化规格（reuse-first；先例 097→024 / 098→086 / 100→099 / 105→024）；Feature 132 行保留为已绑定规格行，120 状态保持 Ready for Review 不倒退；4 项自裁裁决（绑定 / 保留 pinning-forms slug + 两轴消歧 / 接线锚点 `## Skill Delegation` Outputs 之后 / 缺省根 find_repo + `.specify` parent）回写 FR-003、FR-015、FR-016、A-03、A-05、A-07、A-10；`Clarifications` 追加 4 行（总 10 行，append-only）；validator ok 0/0（doc-order pass）；pre-analyze requirements pass；E3 `not-run-docs-only`（stage_base=d74373755）；状态保持 Draft（clarify 无状态迁移） |
