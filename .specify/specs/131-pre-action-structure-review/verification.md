@@ -73,6 +73,12 @@ SC-010_value=validate-requirements.py status ok（0 error / 0 warning）；pre-a
 SC-010_note=supporting path: deterministic gates + verbatim + affected-suite baseline diff (full-suite closure-slot comparison owned by driver per test budget) + scope closure + clause accounting
 SC-010_evidence=test-evidence/scope-closure.txt; test-evidence/verbatim-check-implement.txt; test-evidence/affected-suite-run.txt; test-evidence/coverage-accounting-implement.txt
 
+# -- Joint acceptance (one row per `in-scope` runtime-stack row in requirements.md) --
+
+RS-001_joint_acceptance=pass
+RS-002_joint_acceptance=pass
+RS-003_joint_acceptance=pass
+
 ## Completion Gate readings (T036, 2026-12-18)
 
 Final re-validation on the candidate close-out tree (all 38 task rows `[X]`, both lifecycle carriers still `Planned`; the two-carrier flip lands in the single implement close-out commit). All five gate check commands from `tasks.md` § Completion Gate were run on this tree.
