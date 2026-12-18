@@ -1,0 +1,539 @@
+# Review targeted-set run — 133-loop-state-recovery — 2026-12-18T05:55:37Z
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_loop_state_recovery_contract.py tests/integration/test_loop_state_recovery_matrix.py tests/contract/test_loop_state_contract.py tests/contract/test_sdd_loop_driver_skill.py tests/unit/test_loop_state_engine.py tests/contract/test_closure_hard_gate.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_binding_model.py tests/contract/test_harness_triple_structure.py tests/contract/test_driver_stability_process.py --names-out .specify/specs/133-loop-state-recovery/test-evidence/review-targeted-failed-names.txt
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/unit/test_loop_state_spine_recovery.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_loop_state_recovery_contract.py tests/integration/test_loop_state_recovery_matrix.py tests/contract/test_loop_state_contract.py tests/contract/test_sdd_loop_driver_skill.py tests/unit/test_loop_state_engine.py tests/contract/test_closure_hard_gate.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_binding_model.py tests/contract/test_harness_triple_structure.py tests/contract/test_driver_stability_process.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [276 items]
+
+.............................................F..F....................... [ 26%]
+....F.............................................................F..... [ 52%]
+......FFF..F..FF.F...............................F......F............... [ 78%]
+............................F..F............................             [100%]
+=================================== FAILURES ===================================
+______________ test_the_goal_team_section_uses_the_binding_model _______________
+[gw106] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_goal_team_section_uses_the_binding_model():
+        text = _skill_text()
+    
+        assert GOAL_TEAM_HEADING in text, (
+            "the Goal/Team section is retitled to the binding model")
+        assert "Goal/Team（085）" not in text, "the retired section title is gone"
+    
+        section = text[text.index(GOAL_TEAM_HEADING):]
+        section = section[:section.index("\n\n")]
+        # Where the definitions land, under which binding, with both owners cited.
+        assert ".specify/anchoring/<slug>/goal.md" in section, (
+            "the goal archive layer is named")
+        assert ".specify/teams/<slug>/team.md" in section, (
+            "the team archive layer is named")
+>       assert BINDING_OWNER in section and TEAM_OWNER in section, (
+            "both concept owners are cited by path rather than restated")
+E       AssertionError: both concept owners are cited by path rather than restated
+E       assert ('shared/definitions/goal-definitions.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。' and 'skills/internal/create-team/references/conceptual-model.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。')
+
+tests/contract/test_sdd_loop_driver_skill.py:643: AssertionError
+_____________ test_c11_self_containment_no_runtime_framework_reads _____________
+[gw98] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c11_self_containment_no_runtime_framework_reads():
+        for rel in [
+            "SKILL.md",
+            "references/dispatch-recipes.md",
+            "references/stage-prompts.md",
+        ]:
+            text = (SKILL_DIR / rel).read_text(encoding="utf-8")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if ".specify/" in line:
+                    context = line + "|" + \
+                        text.splitlines()[lineno - 2] if lineno > 1 else line
+>                   assert not re.search(r"MUST[^.]*\.specify/|必须先读|运行时必读", context), (
+                        f"{rel}:{lineno} reads like a runtime obligation on a framework path"
+                    )
+E                   AssertionError: references/dispatch-recipes.md:55 reads like a runtime obligation on a framework path
+E                   assert not <re.Match object; span=(26, 43), match='MUST 经 `.specify/'>
+E                    +  where <re.Match object; span=(26, 43), match='MUST 经 `.specify/'> = <function search at 0x7f7579c5e3e0>('MUST[^.]*\\.specify/|必须先读|运行时必读', '- **测试入口（FR-036）**：任何测试执行 MUST 经 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。|')
+E                    +    where <function search at 0x7f7579c5e3e0> = re.search
+
+tests/contract/test_sdd_loop_driver_skill.py:429: AssertionError
+______________________ test_u4_additive_readings_present _______________________
+[gw171] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_u4_additive_readings_present():
+        text = _text(DRIVER)
+        index_114 = text.find(DRIVER_114_MARK)
+        index_115 = text.find(DRIVER_PARAGRAPH_MARK)
+        print("driver marks: 114 at %d, 115 at %d" % (index_114, index_115))
+        assert index_115 >= 0, (
+            "stage-prompts.md § Independent Verification must carry a `%s` paragraph (C-107)"
+            % DRIVER_PARAGRAPH_MARK
+        )
+        assert 0 <= index_114 < index_115, (
+            "the 115 paragraph must sit immediately after the 114 paragraph (T011); positions "
+            "114=%d 115=%d" % (index_114, index_115)
+        )
+        between = text[index_114:index_115]
+>       assert between.count("\n") <= 2, (
+            "nothing may sit between the 114 paragraph and the 115 paragraph; found %r" % (between,)
+        )
+E       AssertionError: nothing may sit between the 114 paragraph and the 115 paragraph; found '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成并点名载体与当前值。review 的 U4 MUST 读取 review 记录中的评审区间，并与 implement 记录携带的 `REVIEW_BASE`/`REVIEW_HEAD` 比对；不一致即判未完成。\n\n**验证器派发判死读数（119）**：每次验证器子派发 MUST 携带两项判死读数并首先核验，任一触发即判该次派发死亡——墙钟上限 **12 分钟** 与「自上一次 verdict 起连续 **20** 个验证器事件仍无 verdict」。四项事件模型一并声明一次：**验证器事件单位** = 该次子派发自身事件流中的一行事件；**verdict 事件定义** = 携带该次校验结论的事件；**事件流来源** = 该次验证器子派发自身的 stream（不是阶段 watcher 流）；**墙钟的起点** = 该次派发开始时记录的 `wall_clock_start`。两项读数只作用于验证器子派发层：watcher 判定/退出码与 § U5 的阶段 deadline 与重试上限逐字不变。判死后驱动 MUST 直接进入既有 U5 停环动作（状态脊 `stalled` + 四要素上送件；其余动作归 § U5 owner）：该停线 MUST NOT 消耗阶段重试计数，U5 步骤 1–2 对既有终止判定的重试路由逐字不变，MUST NOT 新增 Registry 转态；MUST NOT 向验证器进程发出任何 kill/terminate 信号。判死后验证 MUST 回退为直接重读（由 U4 执行者在该次判死处置内、停线上送之前完成），记录基础短语 `validated: direct re-read`（owner：`../../internal/analyze-artifacts/references/validation-and-report.md` § 5.5；评审侧同形引用 `../../internal/review-sdd-process/SKILL.md` § 5；驱动只引用基础短语，判死原因记录在驱动自有的派发行）。判死原因 `wall-clock` / `no-progress` 记入该派发行的 `cause` 字段。每次派发的读数在该阶段证据记录文件 `test-evidence/<stage>.jsonl` 中追加一行 `row_type: verifier-dispatch`，携带请求的墙钟上限、墙钟起点、实际经过时间、自上次 verdict 起的事件数、结果（`verdict` / `dead`）、原因（`wall-clock` / `no-progress` / `na`）、死亡时的回退行与证据指针。fallback 率 = 判死并回退的派发数 / 该阶段验证器派发总数，由这些行复算；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值。边界：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'
+E       assert 3 <= 2
+E        +  where 3 = <built-in method count of str object at 0x55d334e61980>('\n')
+E        +    where <built-in method count of str object at 0x55d334e61980> = '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成...：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'.count
+
+tests/contract/test_closure_hard_gate.py:619: AssertionError
+----------------------------- Captured stdout call -----------------------------
+driver marks: 114 at 7119, 115 at 8578
+_________________ test_sentinel_must_be_the_last_nonempty_line _________________
+[gw123] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw123/test_sentinel_must_be_the_last0')
+
+    def test_sentinel_must_be_the_last_nonempty_line(tmp_path):
+        ws = Workspace(tmp_path)
+        ws.write_spine()
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+        ws.write_log(["TASKS-DONE", "", "still working"])
+    
+        env = _snap_json(ws)
+    
+        assert env["evidence"]["log"]["sentinel_present"] is False
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:632: AssertionError
+_________ test_state_dir_falls_back_to_home_when_runtime_env_is_absent _________
+[gw111] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw111/test_state_dir_falls_back_to_h0')
+
+    def test_state_dir_falls_back_to_home_when_runtime_env_is_absent(tmp_path):
+        """R-02 level 4: with no --state-dir, no Registry and no
+        `SPECIFY_LINE_RUNTIME_DIR`, `$HOME` is the last resort. The fixture points
+        HOME at a temp dir, so the real home is neither read nor written."""
+        ws = Workspace(tmp_path)  # no registry entry
+        ws.write_spine(state="running")
+        home_pid = ws.home / ("pid-%s-%s" % (ws.line, ws.stage))
+        home_pid.write_text(
+            "pid=%d start=424242 at=%d line=%s stage=%s event=pid\n"
+            % (os.getpid(), NOW, ws.line, ws.stage), encoding="utf-8")
+        (ws.home / ("heartbeat-%s-%s.log" % (ws.line, ws.stage))).write_text(
+            "at=%d line=%s stage=%s event=heartbeat\n" % (NOW, ws.line, ws.stage),
+            encoding="utf-8")
+    
+        env = _snap_json(ws, state_dir=False, unset=["SPECIFY_LINE_RUNTIME_DIR"])
+    
+        assert env["paths"]["state_dir"] == str(ws.home)
+        assert env["paths"]["state_dir"] != str(Path.home()), "real home must stay out"
+        assert env["evidence"]["pid"]["status"] == "present"
+        assert env["evidence"]["pid"]["path"] == str(home_pid)
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:431: AssertionError
+__________________ test_missing_registry_continues_evaluation __________________
+[gw112] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw112/test_missing_registry_continue0')
+
+    def test_missing_registry_continues_evaluation(tmp_path):
+        ws = Workspace(tmp_path)
+        ws.write_spine(state="running")
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws)
+    
+        assert env["registry"]["status"] == "missing"
+        assert env["registry"]["stage"] is None
+        assert env["spine"]["status"] == "present"
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:445: AssertionError
+_______ test_derived_deadline_overrun_with_live_process_is_timeout_watch _______
+[gw145] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw145/test_derived_deadline_overrun_0')
+
+    def test_derived_deadline_overrun_with_live_process_is_timeout_watch(tmp_path):
+        """FR-004 rule (5) + IA-17: a live TIMEOUT is watched, never killed."""
+        ws = Workspace(tmp_path)
+        ws.write_spine(started_at=NOW - 900, deadline=NOW - 100)
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws)
+    
+>       assert env["loop_state"] == "TIMEOUT"
+E       AssertionError: assert 'DEAD' == 'TIMEOUT'
+E         
+E         - TIMEOUT
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:1086: AssertionError
+_________________ test_state_dir_falls_back_to_runtime_dir_env _________________
+[gw110] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw110/test_state_dir_falls_back_to_r0')
+
+    def test_state_dir_falls_back_to_runtime_dir_env(tmp_path):
+        """R-02 level 3: with no --state-dir and no Registry `status_path`, the
+        `SPECIFY_LINE_RUNTIME_DIR` convention the runner writes to is used, so the
+        four-piece evidence is still found instead of leaving `state_dir` null."""
+        ws = Workspace(tmp_path)  # no registry entry -> level 2 cannot fire
+        ws.write_spine(state="running")
+        pid = ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws, state_dir=False)  # --spine stays explicit
+    
+        assert env["registry"]["status"] == "missing"
+        assert env["paths"]["state_dir"] == str(ws.state_dir)
+        assert env["evidence"]["pid"]["status"] == "present"
+        assert env["evidence"]["pid"]["path"] == str(pid)
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:408: AssertionError
+________ test_trailing_anomaly_line_with_live_process_is_watch_not_done ________
+[gw159] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw159/test_trailing_anomaly_line_wit0')
+
+    def test_trailing_anomaly_line_with_live_process_is_watch_not_done(tmp_path):
+        """FR-004 sentinel rule: an earlier sentinel followed by ANOMALY: is not DONE."""
+        ws = Workspace(tmp_path)
+        ws.write_artifact("tasks.md")
+        ws.write_spine(started_at=NOW - 100)
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+        ws.write_log(["TASKS-DONE", "ANOMALY: subagent returned malformed tasks"])
+    
+        env = _snap_json(ws)
+    
+        assert env["evidence"]["log"]["sentinel_present"] is False
+        assert env["evidence"]["log"]["anomaly"] is True
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'ANOMALY' == 'RUNNING'
+E         
+E         - RUNNING
+E         + ANOMALY
+
+tests/unit/test_loop_state_engine.py:1447: AssertionError
+____________ test_unwatched_detector_positive_expired_and_negative _____________
+[gw146] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw146/test_unwatched_detector_positi0')
+
+    def test_unwatched_detector_positive_expired_and_negative(tmp_path):
+        """C-40: watchbeat missing/expired reports unwatched; fresh or sentinel does not."""
+        # Test-local isolation fix (T027 triage, 2026-10-22): the fresh/expired boundary
+        # cases anchor to call time instead of module-import NOW. NOW binds at
+        # collection; in a full suite the unit tier runs >300 s later, so an at=NOW
+        # marker already sits past its own 300 s window and the "fresh" branch becomes
+        # unreachable. Assertions and branch coverage are unchanged.
+        now = int(time.time())
+        ws = Workspace(tmp_path)
+        ws.write_spine(started_at=now - 100)
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+    
+        env = _snap_json(ws)
+>       assert env["loop_state"] == "RUNNING"
+E       AssertionError: assert 'DEAD' == 'RUNNING'
+E         
+E         - RUNNING
+E         + DEAD
+
+tests/unit/test_loop_state_engine.py:1114: AssertionError
+___________________ test_derived_dead_no_signal_and_running ____________________
+[gw144] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw144/test_derived_dead_no_signal_an0')
+
+    def test_derived_dead_no_signal_and_running(tmp_path):
+        """FR-004 rules (4), (6), (7)."""
+        ws = Workspace(tmp_path)
+        ws.write_spine(started_at=NOW - 100)
+        ws.write_pid(pid=_dead_pid())
+    
+        env = _snap_json(ws)
+        assert env["loop_state"] == "DEAD"
+        assert env["loop_state_reason"] == "dead-no-exit-record"
+>       assert env["recovery_action"] == "retry"
+E       AssertionError: assert 'stop' == 'retry'
+E         
+E         - retry
+E         + stop
+
+tests/unit/test_loop_state_engine.py:1063: AssertionError
+____________________ test_dead_no_exit_record_is_never_done ____________________
+[gw147] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33384/popen-gw147/test_dead_no_exit_record_is_ne0')
+
+    def test_dead_no_exit_record_is_never_done(tmp_path):
+        """C-41: dead pid without an exit record is never DONE; live adds no stop."""
+        ws = Workspace(tmp_path)
+        ws.write_artifact("tasks.md")
+        ws.write_spine(started_at=NOW - 100)
+        ws.write_pid(pid=_dead_pid())
+    
+        env = _snap_json(ws)
+        assert env["loop_state"] == "DEAD"
+        assert _find(env, "dead-no-exit-record")
+        assert env["recovery_action"] != "verify"
+    
+        ws.write_pid(pid=os.getpid())
+        ws.write_heartbeat()
+        env = _snap_json(ws)
+>       assert _find(env, "dead-no-exit-record") == [], (
+            "a live process must not be reported as dead-no-exit-record"
+        )
+E       AssertionError: a live process must not be reported as dead-no-exit-record
+E       assert [{'detail': '...exit-record'}] == []
+E         
+E         Left contains one more item: {'detail': 'pid record exists, the process is gone and no exit record was written', 'detector': '065a', 'evidence': [{...ead_no_exit_record_is_ne0/state/demo-line/status-demo-line-tasks', 'signal': 'status'}], 'form': 'dead-no-exit-record'}
+E         Use -v to get more diff
+
+tests/unit/test_loop_state_engine.py:1146: AssertionError
+___________ test_shipped_surface_has_no_framework_runtime_references ___________
+[gw182] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.contract
+    def test_shipped_surface_has_no_framework_runtime_references():
+        violations = []
+        for root_name in SHIPPED_ROOTS:
+            for path in (REPO_ROOT / root_name).rglob("*"):
+                if not path.is_file() or path.suffix not in {".md", ".py", ".sh", ".yaml", ".yml", ".json"}:
+                    continue
+                rel = path.relative_to(REPO_ROOT).as_posix()
+                text = path.read_text(encoding="utf-8", errors="replace")
+                for pattern in BANNED_PATTERNS:
+                    for m in pattern.finditer(text):
+                        line = text[: m.start()].count("\n") + 1
+                        snippet = text.splitlines()[line - 1].strip()[:90]
+                        violations.append(f"{rel}:{line}: {snippet}")
+        fresh = [v for v in violations
+                 if v.split(":")[0] not in KNOWN_DEBT]
+>       assert not fresh, (
+            "shipped (client-visible) files reference the framework project's own "
+            "runtime artifacts; rewrite from the client-project perspective:\n"
+            + "\n".join(fresh[:15])
+        )
+E       AssertionError: shipped (client-visible) files reference the framework project's own runtime artifacts; rewrite from the client-project perspective:
+E         shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contract.md` C-6: t
+E         shared/declarations/contract.yaml:79: # Feature 094, contract `contracts/command-family-and-declarations.md` C-83 / C-84 / C-85
+E         shared/declarations/contract.yaml:103: # Feature 110 (context management), contract `contracts/declarations-and-domains.contract.
+E         shared/declarations/facts/prompt-adherence-signals.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the six signal row ids (FR-018, FR-
+E         shared/declarations/facts/goal-team-command-family.yaml:1: # Feature 094, contract `contracts/command-family-and-declarations.md` C-76 / C-77 / C-78;
+E         shared/declarations/facts/prompt-adherence-reading-status.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the closed reading-status literals 
+E         shared/declarations/facts/prompt-adherence-strengths.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — attribution strength, closed set (F
+E         shared/declarations/facts/prompt-adherence-deviation-classes.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the three deviation classes (FR-018
+E         shared/declarations/facts/non-disposable-review-surface.yaml:1: # Feature 092 (non-disposable), plan row 2 of the seven-face landing; contract
+E         shared/declarations/facts/runtime-store-layout.yaml:1: # Feature 105 (runtime-store-layout) — contracts/store-layout.contract.md C-6; data-model.
+E         shared/declarations/facts/goal-team-handoff-threshold.yaml:1: # Feature 094, contract `contracts/command-family-and-declarations.md` C-79 / C-80 / C-81;
+E         shared/declarations/facts/prompt-adherence-layers.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the closed two-layer set (FR-018).
+E         shared/declarations/facts/driver-gate-roster.yaml:43: note: "`checks` is a set of names, not an ordered vocabulary: a call site selects which ch
+E         shared/declarations/facts/concurrency-contract.yaml:65: disposal_surface: .specify/specs/093-concurrency-by-default/contracts/existing-semantics-d
+E         shared/declarations/facts/journal-format.yaml:1: # Feature 096 (contracts/journal-format.contract.md C-01).
+E       assert not ['shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contrac...eading-status.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the closed reading-status literals ', ...]
+
+tests/contract/test_shipped_surface_client_neutrality.py:111: AssertionError
+____ test_the_three_management_skills_cite_owners_and_restate_no_arguments _____
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_three_management_skills_cite_owners_and_restate_no_arguments():
+        manage = _owner_text(MANAGE_GOAL)
+        run = _owner_text(RUN_TEAM)
+        improve = _owner_text(IMPROVE_TEAM)
+    
+        # Every procedure follows the new paths and model: the retired goal directory and
+        # the spec-local definition store survive in none of the three.
+        for label, text in (("manage-goal", manage), ("run-team", run),
+                            ("improve-team", improve)):
+            assert ".specify/goal/" not in text, (
+                f"{label} still names the retired `.specify/goal/` directory")
+            spec_local = re.findall(
+                r"(?:\.specify/specs/[^\s`'\"]+|<spec-dir>)/(?:goal|team)\b", text)
+            assert not spec_local, (
+                f"{label} names a spec-local goal/team store: {spec_local}")
+    
+        # The team landing point belongs to the two team-side skills. Feature 101 separated
+        # the layers: a Goal is never bound by a team (`goal-definitions.md`
+        # § Relationship to Its Neighbours), so manage-goal states the Goal archive instead
+        # and names the team surfaces as Anchor-side.
+        for label, text in (("run-team", run), ("improve-team", improve)):
+            assert ".specify/teams/<slug>" in text, (
+                f"{label} must state the team archive landing point")
+        assert ".specify/teams/<slug>" not in manage, (
+            "manage-goal must not claim a team landing point — teams bind Anchors")
+        assert ".specify/goals/<goal-slug>/goal.md" in manage, (
+            "manage-goal must state the Goal archive landing point")
+        assert ".specify/goals/" in manage
+    
+        # manage-goal owns the goal-side procedure: it cites the concept owner (the Goal
+        # schema owner) and the Anchor owner for the shared lifecycle, and cites the
+        # engine's help as the action-argument owner. The Anchor-only modes are named as
+        # refusals in the Anchor owner's hands, not implemented here.
+        assert "shared/definitions/goal-definitions.md" in manage
+        assert "shared/definitions/anchor-definitions.md" in manage
+        assert "goal-utils.py" in manage and "--help" in manage, (
+            "manage-goal must cite the engine's help as the action-argument owner")
+        assert "migrate-archive" in manage and "`/speckit.anchor`" in manage, (
+            "the goal skill names the Anchor-only modes it refuses and their owner")
+    
+        # run-team cites the action and concept owners and documents the additive
+        # `binding` key of the run-checks payload (T048's documentation half).
+        assert "goal-utils.py" in run
+>       assert "skills/internal/create-team/references/conceptual-model.md" in run
+E       assert 'skills/internal/create-team/references/conceptual-model.md' in '---\nname: run-team\ndescription: 执行一个已建代理团队(/speckit.team run 的承载技能)——五查预检经 goal-utils 引擎唯一判定,目标重述、双结构渲染、present & e...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/contract/test_binding_model.py:673: AssertionError
+______________________ test_in_set_structural_invariants _______________________
+[gw180] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_in_set_structural_invariants():
+        base, end = _sha_rows()
+        entry = _entry_sha()
+        rows = _name_status(base, end)
+        readings: list[str] = []
+    
+        # (1) generated copies — content parity, not mere presence.
+        for source in EDITED_SOURCES:
+            for candidate in DECLARED_COPIES:
+                if not candidate.startswith(".specify/"):
+                    continue
+                if not candidate.endswith(source.split("/")[-1]):
+                    continue
+                src_bytes = _bytes(ROOT / source)
+                copy_bytes = _bytes(ROOT / candidate)
+                readings.append("mirror %s == %s: %s"
+                                % (source, candidate, src_bytes == copy_bytes and bool(src_bytes)))
+                assert src_bytes and src_bytes == copy_bytes, (
+                    "the mirror %s must be byte-identical to its source %s (C-205)" % (candidate, source)
+                )
+        for argv, label in (
+            (["python3", "scripts/python/sync-mirrors.py", "--check"], "sync-mirrors --check"),
+            (["python3", "scripts/python/regen-command-copies.py", "--check"],
+             "regen-command-copies --check"),
+        ):
+            proc = subprocess.run(argv, cwd=str(ROOT), capture_output=True, text=True)
+            readings.append("%s rc=%d" % (label, proc.returncode))
+            assert proc.returncode == 0, (
+                "%s must stay clean — a copy that is present but not equal to its generator output is "
+                "not parity (C-205):\n%s" % (label, proc.stdout + proc.stderr)
+            )
+        for copy in DECLARED_COPIES:
+            if copy.startswith(".specify/"):
+                continue
+            assert OWNER_ANCHOR in _text(ROOT / copy), (
+                "the per-tool copy %s must carry the pointer line" % copy
+            )
+    
+        # (2) edited sources.
+        owner_text = _text(OWNER)
+        assert FOUR_CONDITIONS in owner_text and FOUR_TRANSITIONS in owner_text, (
+            "the owner page's four conditions and four transitions must still be present in the "
+            "judged tree (C-205)"
+        )
+        driver_text = _text(DRIVER)
+        assert "四条件同时成立" in driver_text, "the driver reference must keep its four-condition literal"
+        assert "三条件同时成立" not in driver_text, (
+            "the driver reference must not carry the old three-condition wording"
+        )
+        paragraph = _driver_paragraph()
+        assert paragraph, "the driver reference must carry the 115 paragraph"
+        added, removed = _changed_lines(base, end, DRIVER_REL)
+        stray = [line for line in added if line.strip() and line not in paragraph]
+        readings.append("driver added lines %d / removed %d / stray %d"
+                        % (len(added), len(removed), len(stray)))
+        assert not removed, "the driver reference edit must be additive; removed: %r" % (removed,)
+>       assert not stray, (
+            "the driver reference may add only the 115 paragraph (with its owner pointer); stray "
+            "added lines: %r" % (stray,)
+        )
+E       AssertionError: the driver reference may add only the 115 paragraph (with its owner pointer); stray added lines: ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶段证据索引中的 `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`）：载荷缺失、为空或不可解析，或身份行缺失、不可解析、`CLOSURE_READING_COMMIT` 不等于被校验收尾提交的第一父提交（`git rev-parse <收尾提交>^`），即判未完成并具名；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树（该提交之树，两载体已为 `Implemented`）上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集逐条 `--waive CODE:TARGET` 复现，`waived` 为空时复跑不带豁免；复跑 `verdict` 非 `accept` 即判未完成；复跑的读数捕获通道 MUST NOT 覆盖执行侧载荷——用独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出；豁免集无法复现时两读数不可比，判未完成并点名；(4) 读数身份匹配是可比性前置条件；身份匹配后两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有 `stage-status` 行约定留痕（owner：`skills/external/sdd-loop-driver/references/efficiency-model.md` § 2.4；行落 `EVIDENCE_DIR`）；(6) 收口后包含性读数（一次性、有界）：收尾提交落账之后，U4 MUST 先把 `verification.md` 的 `HARD_GATE_END_SHA` 行由实现阶段写入的收尾前值重写为被校验收尾提交本身并提交该记录行，再运行 `tests/contract/test_closure_hard_gate.py`，由守卫读取 `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` 判定 `base..end`，并把读数（判定条目数、派生集合规模、逐类结构不变量）落入 `EVIDENCE_DIR`；END 行缺失、不可重写或守卫非绿即判未完成；判定范围恰为 `base..end`，`end` 之后的任何提交不受本门约束。任一读数缺失、为空、不可解析、读数身份不匹配、非 `accept`、两读数 `verdict` 不一致、豁免集无法复现，或收口后包含性读数缺失 / 非绿，阶段 MUST 判未完成并点名缺失项或读数与载荷指针，下一阶段 MUST NOT 派发。义务定义见 `shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+E       assert not ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶...ow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+
+tests/contract/test_closure_hard_gate.py:933: AssertionError
+=============================== warnings summary ===============================
+tests/unit/test_loop_state_spine_recovery.py:31: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery/tests/unit/test_loop_state_spine_recovery.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+FAILED tests/unit/test_loop_state_engine.py::test_sentinel_must_be_the_last_nonempty_line
+FAILED tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_home_when_runtime_env_is_absent
+FAILED tests/unit/test_loop_state_engine.py::test_missing_registry_continues_evaluation
+FAILED tests/unit/test_loop_state_engine.py::test_derived_deadline_overrun_with_live_process_is_timeout_watch
+FAILED tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_runtime_dir_env
+FAILED tests/unit/test_loop_state_engine.py::test_trailing_anomaly_line_with_live_process_is_watch_not_done
+FAILED tests/unit/test_loop_state_engine.py::test_unwatched_detector_positive_expired_and_negative
+FAILED tests/unit/test_loop_state_engine.py::test_derived_dead_no_signal_and_running
+FAILED tests/unit/test_loop_state_engine.py::test_dead_no_exit_record_is_never_done
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+FAILED tests/contract/test_binding_model.py::test_the_three_management_skills_cite_owners_and_restate_no_arguments
+FAILED tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+================ 15 failed, 261 passed, 576 warnings in 14.27s =================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 277 items / 276 deselected / 1 selected
+
+tests/contract/test_sdd_loop_driver_skill.py .                           [100%]
+
+=============================== warnings summary ===============================
+tests/unit/test_loop_state_spine_recovery.py:31
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery/tests/unit/test_loop_state_spine_recovery.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 1 passed, 276 deselected, 3 warnings in 17.56s ================
+# failed-name list written: .specify/specs/133-loop-state-recovery/test-evidence/review-targeted-failed-names.txt (15 entries) passes=2
+rc=1
