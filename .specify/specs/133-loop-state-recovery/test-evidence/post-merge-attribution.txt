@@ -1,0 +1,37 @@
+# 114 post-merge gate — attribution record (133-loop-state-recovery)
+
+- Date: 2026-12-18T06:22Z (UTC)
+- Merge commit: `e1b18e527c4a97d5111007ced324d4bacc02e77f` (133-loop-state-recovery → master; conflicts resolved in `.specify/features.md` only: merged Last Updated + Total Features 126; 065 row Ready for Review preserved)
+- Command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/133-loop-state-recovery/final-failed-merged.txt`（run in the integrated master working tree）
+- Readings: parallel 282 failed / 11707 passed / 4 skipped + serial 2 failed / 16 passed → `final-failed-merged.txt` 284 entries（sha256 not pinned here; file committed）
+- Name-level compare（sorted-unique, `LC_ALL=C comm`）against frozen `baseline-failed.txt`（285）: **new 6 / fixed 7**（`merged-new-failures.txt`, `merged-fixed.txt`）
+
+## New 6 names
+
+1. `tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured`
+2. `tests/contract/test_isomorphism_map.py::test_no_second_document_claims_map_ownership`
+3. `tests/contract/test_mieb_owner.py::test_no_mieb_named_artifact_outside_the_declared_surfaces`
+4. `tests/contract/test_non_disposable_contract.py::test_t089_a_full_run_is_byte_identical_on_git_status`
+5. `tests/contract/test_structure_review_readonly.py::test_engine_run_writes_nothing_to_the_tree`
+6. `tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after`
+
+## Decisive experiment A — clean detached worktree at merge commit `e1b18e527`
+
+- `git worktree add --detach <tmp>/u6-merged-attribution e1b18e527`（clean tree, no dirty live state, no concurrent-line scratch）
+- Ran the 6 tests by node-id via the unique entry: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <6 modules> -q -k "<6 node-ids>"` → **5 passed / 1 failed**
+  - FAILED: `tests/contract/test_mieb_owner.py::test_no_mieb_named_artifact_outside_the_declared_surfaces`
+  - Offender named by its assertion: `['.specify/specs/131-pre-action-structure-review/test-evidence/us6-mieb-instructions.txt']`
+- Interpretation: the other 5 pass on a clean tree at the same commit → they are **environment-attributed** (non-hermetic repo-root live state: dirty `.specify/trigger/index.json`, untracked 130 spec evidence, live `.specify/state/` lines, concurrent worktrees under parallel full run — same class as 127's post-merge attribution).
+
+## Decisive experiment B — clean detached worktree at pre-133 master `b52a40658`
+
+- `git cat-file -e b52a40658:.specify/specs/131-pre-action-structure-review/test-evidence/us6-mieb-instructions.txt` → exists; added by line 131 commit `6cf783112`（`feat(131-pre-action-structure-review): pkg4 US6 mirrors, boundary, MIEB, parity and flip/mutation evidence (T025–T029)`）
+- Ran the single failing test on a clean detached worktree at `b52a40658`（master BEFORE 133 merged）: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py -q -k test_no_mieb_named_artifact_outside_the_declared_surfaces` → **FAILED**（1 failed）
+- Interpretation: this failure is a **pre-existing cross-line (130 × 131) regression already present on master before 133's merge** — not introduced, worsened, or touched by 133.
+
+## Verdict
+
+- 114 post-merge gate for 133: **pass-with-attribution**
+  - 5 new names: environment (clean-tree实验 5/5 pass) — non-hermetic live tree under parallel full run.
+  - 1 new name: pre-existing master regression from lines 130/131 (`131` evidence filename containing "mieb" trips `130`'s MIEB owner guard `_mieb_named_paths`); reproducible on clean pre-133 master `b52a40658`; **not attributable to 133**; named as leftover for the 130/131 owners.
+  - New failures attributable to 133's merge: **0**.
