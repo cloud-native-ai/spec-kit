@@ -326,6 +326,7 @@ def _validate_statement(statement):
         "decision_class": decision_class,
         "accept_label": accept_label,
         "reject_label": reject_label,
+        "evidence_rejection": r_evidence,
         "reading_token_list": (no_grounding_reason, grounding_reason),
         "rejection_token_list": (
             r_decision,
@@ -615,6 +616,15 @@ def _assess(repo, user_path, agent_path, candidates_path):
             }
         )
     applied.sort(key=lambda applied_row: applied_row["bound_index"])
+    evidence_rejected = any(
+        row["reason"] == ctx["evidence_rejection"] for row in rows
+    )
+    sentence = (
+        NO_OVER_DELIVERY_SENTENCE
+        if not applied and evidence_rejected
+        else None
+    )
+
     return {
         "evaluation_state": ctx["evaluated_label"],
         "verdict": verdict,
@@ -622,7 +632,7 @@ def _assess(repo, user_path, agent_path, candidates_path):
         "reason": reason,
         "grounding_evidence": sorted(grounding),
         "candidates": rows,
-        "disclosure": {"applied_deltas": applied, "no_over_delivery": None},
+        "disclosure": {"applied_deltas": applied, "no_over_delivery": sentence},
     }
 
 
