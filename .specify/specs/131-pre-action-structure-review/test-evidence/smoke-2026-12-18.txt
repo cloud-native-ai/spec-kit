@@ -1,0 +1,22 @@
+# Feature smoke run (T035) — 131-pre-action-structure-review
+date: 2026-12-18
+$ env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_owner.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_readonly.py tests/contract/test_structure_review_scenarios.py -q
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_structure_review_owner.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_readonly.py tests/contract/test_structure_review_scenarios.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 88%]
+.........                                                                [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+81 passed, 384 warnings in 8.22s
+exit_code=0
