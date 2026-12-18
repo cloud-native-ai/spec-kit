@@ -117,5 +117,5 @@ Note: `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` are left for the implement-inte
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=3ee961a171565325fbab611b25f612746aa9c0ed
-HARD_GATE_END_SHA=0d9a1284f15aa3696e85044d0d99e03e19288f62
+HARD_GATE_END_SHA=0086de25b79ec1320e3aa825f870cb1c93e7988d
 `base` 取本线 feature base `3ee961a17`（`requirements.md` 首次落盘提交 `ec82931d7` 的基线参照物）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
