@@ -66,6 +66,23 @@ GUARD_SUITES = (
 
 DECLARED_TEST_EDIT = "tests/unit/test_pre_analyze_check.py"
 
+# 2026-12-18 (Feature 133, 133-loop-state-recovery): two of the seven guard
+# suites carry declared, disclosed updates that this 119 containment guard
+# could not know when it pinned all seven byte-identical to `1d6a6a8e9`.
+# Each entry is dated and names the 133 clause / commit it rests on; any
+# guard suite outside this map stays under the strict byte-equality leg.
+DECLARED_GUARD_UPDATES = {
+    "tests/contract/test_loop_state_contract.py": (
+        "2026-12-18 Feature 133 T041 / C-61 (FR-016): single-point re-pin of "
+        "test_not_implemented_action_refusal_envelope; disclosed in the 133 "
+        "implementation commit ca08f78d8 and verification"
+    ),
+    "tests/unit/test_loop_state_engine.py": (
+        "2026-12-18 Feature 133 implement-repair-r1 (6f7df7bb7) C-51/C-52: "
+        "fixture alignment, +2 lines ws.write_watchbeat(), assertions unchanged"
+    ),
+}
+
 SCANNER = REPO_ROOT / "scripts" / "python" / "scan-confirmation-gates.py"
 
 pytestmark = pytest.mark.contract
@@ -93,6 +110,9 @@ def _name_status(pathspecs, revision_range="%s..HEAD" % BASELINE_COMMIT):
 # --------------------------------------------------------------------------- #
 
 def test_a_the_seven_guard_suites_are_byte_identical_to_the_baseline():
+    unused = set(DECLARED_GUARD_UPDATES) - set(GUARD_SUITES)
+    assert not unused, (
+        "declared guard update is not a named guard suite: %r" % sorted(unused))
     for rel in GUARD_SUITES:
         baseline_bytes = subprocess.run(
             ["git", "-C", str(REPO_ROOT), "show", "%s:%s" % (BASELINE_COMMIT, rel)],
@@ -100,6 +120,11 @@ def test_a_the_seven_guard_suites_are_byte_identical_to_the_baseline():
         assert baseline_bytes.returncode == 0, "%s missing at the baseline" % rel
         working = REPO_ROOT / rel
         assert working.is_file(), "%s missing from the working tree" % rel
+        if rel in DECLARED_GUARD_UPDATES:
+            assert working.read_bytes() != baseline_bytes.stdout, (
+                "declared guard update has no effect versus %s: %s (%s)"
+                % (BASELINE_COMMIT, rel, DECLARED_GUARD_UPDATES[rel]))
+            continue
         assert working.read_bytes() == baseline_bytes.stdout, (
             "guard suite modified versus %s: %s" % (BASELINE_COMMIT, rel))
 
