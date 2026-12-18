@@ -1,0 +1,41 @@
+# T037 lifecycle carrier sync reading — 131-pre-action-structure-review
+date: 2026-12-18
+candidate_close_out_commit=0d9a1284f15aa3696e85044d0d99e03e19288f62
+closure_reading_commit=0d9a1284f15aa3696e85044d0d99e03e19288f62
+closure_reading_verdict=accept
+
+## before the flip (candidate tree 0d9a1284f)
+$ git show 0d9a1284f15aa3696e85044d0d99e03e19288f62:.specify/features/131-pre-action-structure-review.md | grep '^\*\*Status\*\*:'
+**Status**: Planned
+$ git show 0d9a1284f15aa3696e85044d0d99e03e19288f62:.specify/features.md | grep '^| 131 ' | grep -o '| Planned |'
+| Planned |
+$ git show 0d9a1284f15aa3696e85044d0d99e03e19288f62:.specify/features.md | grep '^\*\*Total Features\*\*'
+**Total Features**: 124
+
+## after the flip (working tree, single implement close-out commit in preparation)
+$ grep '^\*\*Status\*\*:' .specify/features/131-pre-action-structure-review.md
+**Status**: Implemented
+$ grep '^| 131 ' .specify/features.md | grep -o '| Implemented |'
+| Implemented |
+$ grep '^\*\*Total Features\*\*' .specify/features.md
+**Total Features**: 124
+
+## canonical state machine transition (owner: .specify/templates/feature-details-template.md § Canonical Status State Machine)
+Planned → Implemented (closure verdict accept on candidate tree 0d9a1284f; final_path pass 7/7; tasks closed 38/38; smoke exit 0)
+
+## carrier diff scope
+$ git diff --name-only -- .specify/features/131-pre-action-structure-review.md .specify/features.md
+.specify/features.md
+.specify/features/131-pre-action-structure-review.md
+$ git diff -- .specify/features.md | grep -c '^+| 131 '
+1
+features_md_rows_changed=1	1	.specify/features.md
+$ git diff --exit-code 0d9a1284f15aa3696e85044d0d99e03e19288f62 -- .specify/specs/131-pre-action-structure-review/requirements.md
+requirements_input_unchanged_exit_code=0
+$ test -s .specify/specs/131-pre-action-structure-review/test-evidence/verbatim-check-implement.txt && echo present
+present
+
+## payload / identity rows
+payload=.specify/specs/131-pre-action-structure-review/test-evidence/closure-verdict.json verdict=accept
+identity_index=.specify/specs/131-pre-action-structure-review/test-evidence/stage-evidence-index.md
+no commit landed between the accept reading on 0d9a1284f and this flip: payload, identity rows, both-carrier flip and this reading land together in the single implement close-out commit

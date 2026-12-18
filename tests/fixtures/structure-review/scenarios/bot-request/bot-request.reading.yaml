@@ -1,0 +1,24 @@
+requested: 1
+effective: 1
+effective_reason: single-unit
+evidence:
+  structure:
+    class: trivial
+    class_evidence: automated-surface request passing the same one-shot gate and record shape
+    units:
+      - unit_id: bot-request
+        scope: fix the typo requested from the automated surface
+        inputs: []
+        output_paths:
+          - README.md
+        write_domain:
+          - README.md
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-review
+    graph_digest: 7d5ef78d82bfac443ac1e34fe1de8c39cfdab7a1ed1a9d0a188b17c8bcc5ca11
+    degree_rationale:
+      - unit_id: bot-request
+        obligation: verification-independence
+        evidence: independent verifier verifier-review holds the acceptance evidence
+    refusals: []

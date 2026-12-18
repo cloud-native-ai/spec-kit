@@ -1,0 +1,21 @@
+# Checklist self-check — 132-pinning-audit — 2026-12-18
+# Captured at: 2026-12-18T03:30:37Z (UTC); target: .specify/specs/132-pinning-audit/checklists/requirements-quality-2026-12-18.md
+# Counting basis: item lines only ($- [ ] CHKNNN - ...); header/Notes mentions excluded
+
+items: 40
+first..last: CHK001…CHK040
+duplicate item ids: 0
+contiguous: pass
+traceability anchors: 40/40
+dimension tags: 40/40
+prohibited 'Verify/Test/Confirm/Check' starts: 0
+FR directly referenced: 20/20 distinct — FR-001 FR-002 FR-003 FR-004 FR-005 FR-006 FR-007 FR-008 FR-009 FR-010 FR-011 FR-012 FR-013 FR-014 FR-015 FR-016 FR-017 FR-018 FR-019 FR-020
+SC directly referenced: 10/10 distinct — SC-001 SC-002 SC-003 SC-004 SC-005 SC-006 SC-007 SC-008 SC-009 SC-010
+FR missing: none
+SC missing: none
+FR dangling: none
+SC dangling: none
+contract-clause C-NN refs in item lines: 0 (intentionally zero: requirements.md carries no C-NN tokens, so the validator would flag them dangling)
+category sections: 10 (+ Notes)
+reader declaration: **Readers**: file line 5 (non-empty line 4) / **Reading scenario**: file line 6 (non-empty line 5) — within first 40 non-empty lines
+reader face: doc-consistency-check --faces reader,duplicate --path <checklist> → reader=pass duplicate=pass, 0 findings, rc 0

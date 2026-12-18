@@ -1,0 +1,39 @@
+requested: 2
+effective: 2
+effective_reason: concurrent
+evidence:
+  structure:
+    class: decomposable
+    class_evidence: dependency edge points to a later declaration position
+    units:
+      - unit_id: unit-a
+        scope: consume artifact B before B is declared
+        inputs:
+          - dist/b.txt
+        output_paths:
+          - dist/a.txt
+        write_domain:
+          - src/a.txt
+        depends_on:
+          - unit-b
+        carrier: external-process
+        verifier: verifier-a
+      - unit_id: unit-b
+        scope: produce artifact B
+        inputs: []
+        output_paths:
+          - dist/b.txt
+        write_domain:
+          - src/b.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-b
+    graph_digest: 173f6152688836101c97e6d7b93f8bd19603a704f56abaecf3d56cafc0ad4aa7
+    degree_rationale:
+      - unit_id: unit-a
+        obligation: write-isolation
+        evidence: separated file-level write paths src/a.txt
+      - unit_id: unit-b
+        obligation: write-isolation
+        evidence: separated file-level write paths src/b.txt
+    refusals: []

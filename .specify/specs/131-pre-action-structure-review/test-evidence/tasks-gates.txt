@@ -1,0 +1,47 @@
+# Tasks-stage deterministic gates — 131-pre-action-structure-review
+# Date: 2026-12-18 · stage_base: 9240aa129 · commands repo-root relative (worktree root)
+
+## Gate 1 — validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/131-pre-action-structure-review/tasks.md
+PASS: .specify/specs/131-pre-action-structure-review/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## Gate 2 — decomposition-check.py --mode tasks
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/131-pre-action-structure-review/requirements.md --tasks .specify/specs/131-pre-action-structure-review/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 25, "task_count": 38, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-18T03:23:03Z"}
+rc=0
+
+## Gate 3 — pre-analyze-check.py --stage tasks
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/131-pre-action-structure-review --stage tasks --repo . --json-out .specify/specs/131-pre-action-structure-review/test-evidence/tasks-pre-analyze.json
+decision=pass errors=0 advisories=304 waived=0
+summary={"advisories": 304, "clauses": 24, "errors": 0, "files": 12, "fr": 25, "sc": 10, "tasks": 38, "waived": 0}
+severity/check counts={('advisory', 'external-clause'): 41, ('advisory', 'missing-path'): 263}
+non-advisory findings=[]
+full report: .specify/specs/131-pre-action-structure-review/test-evidence/tasks-pre-analyze.json
+rc=0
+
+## Gate 4 — account-clause-coverage.py
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/131-pre-action-structure-review
+FR universe: 25
+FR claimed: 25
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 24, scanned files 434, clause universe 3391, FR universe 25
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 25 of 25 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+rc=0
+
+## Gate 5 — claim / coverage integrity probes
+claim_count=24 unique_clauses=24
+contracts_claimed=['engine-and-cli.contract.md', 'owner-and-declarations.contract.md', 'reading-and-degree.contract.md', 'scenarios-and-guards.contract.md']
+task_rows=38 unique_ids=38 phases=9
+FR ids referenced=25/25 SC ids referenced=10/10
+eas_members=77 coverage_entries=77 set_equal=True missing=0 extra=0
+rc=0
+
+## TEST BUDGET (E3) — targeted-set-v1 with stage_base=9240aa129
+status=not-run-docs-only (docs-only stage: tasks.md / coverage-baseline.txt / feature carriers / dated evidence changed; no executable or test path changed; see test-evidence/tasks.jsonl)

@@ -1,0 +1,347 @@
+"""Contract guard for the pre-action structure review owner document (feature 131).
+
+Contracts: ``contracts/owner-and-declarations.contract.md`` C-01 / C-04 / C-05 / C-07
+(and the FR-021 / FR-005 boundary slices those clauses cite). The guard is deliberately
+red-first on the implement-entry tree: the owner document, its mirror and the engine do
+not exist yet, so every missing-subject assertion below fails naming the absent file.
+
+Boundary assertions compare the cited integration owners against the implement-entry
+baseline commit (``git cat-file blob <baseline>:<path>``), never against a moving HEAD.
+"""
+from __future__ import annotations
+
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+pytestmark = pytest.mark.contract
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+OWNER_REL = "shared/definitions/pre-action-structure-review-definitions.md"
+OWNER = REPO_ROOT / OWNER_REL
+OWNER_MIRROR = REPO_ROOT / ".specify" / OWNER_REL
+FACT_REL = "shared/declarations/facts/pre-action-structure-review.yaml"
+FACT = REPO_ROOT / FACT_REL
+FACT_MIRROR = REPO_ROOT / ".specify" / FACT_REL
+ENGINE_REL = "scripts/python/structure-review-check.py"
+ENGINE = REPO_ROOT / ENGINE_REL
+
+#: Implement-entry baseline commit (captured before the first implement task; SC-010 referent).
+BASELINE_SHA = "c2e22442c1e101251231015d59c2580d1536c52e"
+
+FIXED_SECTIONS = (
+    "## Ownership",
+    "## Concept and purpose",
+    "## The gate and its one-shot rule",
+    "## Classification",
+    "## Execution graph",
+    "## Degree bound",
+    "## Non-decomposable mapping",
+    "## Recording obligations",
+    "## Degradation",
+    "## Boundaries",
+)
+
+CLASS_TOKENS = ("must-not-decompose", "trivial", "decomposable", "standard")
+
+INTEGRATION_OWNERS = (
+    "shared/definitions/subagent-definitions.md",
+    "shared/declarations/facts/concurrency-class.yaml",
+    "shared/declarations/facts/serial-reason.yaml",
+    "shared/declarations/facts/effective-concurrency.yaml",
+    "shared/declarations/facts/concurrency-slot-and-reserve.yaml",
+    "shared/declarations/facts/concurrency-contract.yaml",
+    "shared/guidelines/task-complexity-rubric.md",
+    "shared/guidelines/confirmation-gates.md",
+    "shared/definitions/flow-class-definitions.md",
+)
+
+INTEGRATION_PATHS = (
+    INTEGRATION_OWNERS
+    + tuple(".specify/" + path for path in INTEGRATION_OWNERS)
+    + (
+        "scripts/python/concurrency-check.py",
+        ".specify/scripts/python/concurrency-check.py",
+    )
+)
+
+AMBIENT_PATHS = (
+    ".specify/instructions.md",
+    "templates/instructions-template.md",
+    "scripts/bash/generate-instructions.sh",
+)
+
+#: Declared domain member literals the owner document MUST NOT copy (C-01: pointer, not restatement).
+#: Class tokens are exempt because the fixed Classification subsection headings spell them; the
+#: fact entry itself is the domain owner's only home for these literals.
+DOMAIN_LITERALS_NOT_TO_COPY = (
+    "not-independently-verifiable",
+    "coordination-cost-not-met",
+    "beyond-unit-ceiling",
+    "write-domain-intersects",
+    "trivial-tier-anti-fragmentation",
+    "single-writer",
+    "fixed-order",
+    "atomic-acceptance",
+    "no-legal-carrier",
+    "scope-change",
+    "admitted-units-change",
+    "facts-missing",
+    "facts-unreadable",
+    "facts-out-of-domain",
+    "input-missing",
+    "input-out-of-domain",
+    "record-missing",
+    "record-unreadable",
+    "block-missing",
+    "block-unreadable",
+    "block-field-unexpected",
+    "write-isolation",
+    "permission-boundary",
+    "verification-independence",
+    "elapsed-time",
+    "token-consumption",
+    "named-metric",
+    "0.25",
+)
+
+#: Distinctive tokens scanned across the non-spec ``shared/`` tree for a second declaration.
+SECOND_DECLARATION_TOKENS = (
+    "must-not-decompose",
+    "trivial-tier-anti-fragmentation",
+    "beyond-unit-ceiling",
+    "not-independently-verifiable",
+    "coordination-cost-not-met",
+    "write-domain-intersects",
+    "deciding_shape",
+    "deciding_shape_present_when",
+    "superseded_graph_digest",
+    "admitted-units-change",
+    "scope-change",
+    "write-isolation",
+    "permission-boundary",
+    "verification-independence",
+    "elapsed-time",
+    "named-metric",
+    "single-writer",
+    "fixed-order",
+    "atomic-acceptance",
+    "no-legal-carrier",
+)
+
+
+def _require_file(path: Path) -> Path:
+    assert path.is_file(), (
+        "missing subject: %s is not present on this tree"
+        % path.relative_to(REPO_ROOT).as_posix()
+    )
+    return path
+
+
+def _owner_text() -> str:
+    return _require_file(OWNER).read_text(encoding="utf-8")
+
+
+def _baseline_blob(rel: str) -> bytes:
+    proc = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "cat-file", "blob", "%s:%s" % (BASELINE_SHA, rel)],
+        capture_output=True,
+    )
+    assert proc.returncode == 0, (
+        "baseline blob unreadable: %s:%s (%s)"
+        % (BASELINE_SHA, rel, proc.stderr.decode("utf-8", "replace"))
+    )
+    return proc.stdout
+
+
+def _section(text: str, heading: str) -> str:
+    tail = text.split(heading, 1)[1]
+    return tail.split("\n## ", 1)[0]
+
+
+# ---------------------------------------------------------------------------
+# C-01 — owner document exists at both trees and declares ownership
+# ---------------------------------------------------------------------------
+def test_owner_source_and_mirror_exist_and_are_byte_identical():
+    source = _require_file(OWNER)
+    mirror = _require_file(OWNER_MIRROR)
+    assert source.read_bytes() == mirror.read_bytes(), (
+        "owner mirror differs from the framework source: %s != %s"
+        % (OWNER_REL, OWNER_MIRROR.relative_to(REPO_ROOT).as_posix())
+    )
+
+
+def test_owner_document_declares_ownership_and_the_fixed_section_shape():
+    text = _owner_text()
+    positions = []
+    for heading in FIXED_SECTIONS:
+        assert re.search(r"(?m)^%s\s*$" % re.escape(heading), text), (
+            "owner document lacks fixed section heading %r (C-01)" % heading
+        )
+        positions.append(text.index(heading))
+    assert positions == sorted(positions), (
+        "owner document fixed sections must appear in the contract order: %r" % (FIXED_SECTIONS,)
+    )
+    assert "No other document defines these meanings" in text, (
+        "owner document must carry the single-owner sentence (C-01)"
+    )
+    ownership = _section(text, "## Ownership").lower()
+    assert "owner" in ownership, "the Ownership section must state the ownership explicitly (C-01)"
+    for meaning in ("gate", "classification", "graph", "degree", "mapping",
+                    "recording", "degradation", "boundar"):
+        assert meaning in ownership, (
+            "the Ownership section must enumerate the owned meanings; %r missing (C-01)" % meaning
+        )
+
+
+def test_classification_section_has_four_class_subsections_with_criterion_and_evidence():
+    text = _owner_text()
+    classification = _section(text, "## Classification")
+    parts = re.split(r"(?m)^###\s+(\S+)\s*$", classification)
+    bodies = {parts[i].strip(): parts[i + 1] for i in range(1, len(parts) - 1, 2)}
+    found_order = [parts[i].strip() for i in range(1, len(parts) - 1, 2)]
+    assert found_order == list(CLASS_TOKENS), (
+        "Classification must carry exactly the four contract class subsections in order; got %r"
+        % (found_order,)
+    )
+    for token in CLASS_TOKENS:
+        body = bodies[token]
+        assert re.search(r"criterion", body, re.IGNORECASE), (
+            "### %s must state its Criterion line (C-01)" % token
+        )
+        assert re.search(r"required\s+evidence", body, re.IGNORECASE), (
+            "### %s must state its Required evidence line (C-01)" % token
+        )
+
+
+# ---------------------------------------------------------------------------
+# C-01 / C-04 — pointer-only references, zero restatement, no second declaration
+# ---------------------------------------------------------------------------
+def test_owner_points_to_the_facts_entry_and_integration_owners_without_restating_domains():
+    text = _owner_text()
+    assert FACT_REL in text, (
+        "owner document must reference the machine-read facts entry by pointer: %s (C-01)" % FACT_REL
+    )
+    for path in INTEGRATION_OWNERS:
+        assert path in text, (
+            "owner document must reference the integration owner by path: %s (C-04)" % path
+        )
+    assert "The Concurrency Obligation" in text, (
+        "owner document must point at the shared one-shot pre-action assessment section (C-04)"
+    )
+    assert "Pre-action assessment" in text, (
+        "owner document must point at the Pre-action assessment paragraph (C-04)"
+    )
+    copied = [literal for literal in DOMAIN_LITERALS_NOT_TO_COPY if literal in text]
+    assert not copied, (
+        "owner document copies declared domain literals instead of pointing at the facts entry: %r"
+        % (copied,)
+    )
+
+
+def test_non_spec_shared_tree_has_no_second_declaration_of_class_refusal_or_boundary_sets():
+    _require_file(OWNER)
+    _require_file(FACT)
+    owned = {OWNER.resolve(), FACT.resolve()}
+    hits = []
+    for path in sorted((REPO_ROOT / "shared").rglob("*")):
+        if not path.is_file() or path.resolve() in owned:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for token in SECOND_DECLARATION_TOKENS:
+            if token in text:
+                hits.append("%s: %s" % (path.relative_to(REPO_ROOT).as_posix(), token))
+    assert not hits, (
+        "second declaration of class/refusal/boundary sets found outside the owner and fact "
+        "entry: %r" % (hits,)
+    )
+
+
+# ---------------------------------------------------------------------------
+# C-05 — MIEB absence and ambient instructions boundary
+# ---------------------------------------------------------------------------
+def test_mieb_has_zero_references_in_owner_document_and_engine():
+    owner = _owner_text()
+    assert "mieb" not in owner.lower(), (
+        "owner document names MIEB, which has no owner in this repository (C-05)"
+    )
+    engine = _require_file(ENGINE).read_text(encoding="utf-8")
+    assert "mieb" not in engine.lower(), "engine names MIEB, which has no owner here (C-05)"
+    hits = []
+    for path in sorted((REPO_ROOT / "shared").rglob("*")):
+        if not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        if "mieb" in text.lower():
+            hits.append(path.relative_to(REPO_ROOT).as_posix())
+    assert not hits, "MIEB reference found under shared/: %r (C-05)" % (hits,)
+
+
+def test_ambient_instructions_surfaces_are_byte_identical_with_h2_and_budget_pins():
+    for rel in AMBIENT_PATHS:
+        current = REPO_ROOT / rel
+        assert current.is_file(), "ambient surface missing: %s" % rel
+        assert current.read_bytes() == _baseline_blob(rel), (
+            "ambient instructions surface changed relative to the implement-entry baseline: %s (C-05)"
+            % rel
+        )
+    live = (REPO_ROOT / ".specify/instructions.md").read_text(encoding="utf-8")
+    template = (REPO_ROOT / "templates/instructions-template.md").read_text(encoding="utf-8")
+    assert len(re.findall(r"(?m)^## ", live)) == 44, "live instructions H2 count moved from 44"
+    assert len(re.findall(r"(?m)^## ", template)) == 43, "template H2 count moved from 43"
+    generator = (REPO_ROOT / "scripts/bash/generate-instructions.sh").read_text(encoding="utf-8")
+    assert "INSTRUCTIONS_BUDGET_BYTES=43008" in generator, (
+        "INSTRUCTIONS_BUDGET_BYTES pin moved from 43008 (C-05)"
+    )
+
+
+# ---------------------------------------------------------------------------
+# C-04 / C-07 — byte-identical integration owners, flow-class axis, confirmation gates
+# ---------------------------------------------------------------------------
+def test_integration_owners_and_concurrency_engine_are_byte_identical_to_baseline_at_both_trees():
+    for rel in INTEGRATION_PATHS:
+        current = REPO_ROOT / rel
+        assert current.is_file(), "integration owner path missing: %s" % rel
+        assert current.read_bytes() == _baseline_blob(rel), (
+            "integration owner changed against the implement-entry baseline: %s (C-04)" % rel
+        )
+
+
+def test_flow_class_axis_is_untouched():
+    _owner_text()
+    for rel in (
+        "shared/definitions/flow-class-definitions.md",
+        ".specify/shared/definitions/flow-class-definitions.md",
+    ):
+        current = REPO_ROOT / rel
+        assert current.is_file(), "flow-class owner missing: %s" % rel
+        assert current.read_bytes() == _baseline_blob(rel), (
+            "flow-class axis owner changed against the implement-entry baseline: %s (C-04)" % rel
+        )
+    assert "flow-class-definitions.md" in _owner_text(), (
+        "owner document must reference the flow-class axis owner by path (C-04)"
+    )
+
+
+def test_confirmation_gates_stay_authoritative():
+    text = _owner_text()
+    assert "shared/guidelines/confirmation-gates.md" in text, (
+        "owner document must reference the confirmation gates owner by path (C-04/C-07)"
+    )
+    for rel in (
+        "shared/guidelines/confirmation-gates.md",
+        ".specify/shared/guidelines/confirmation-gates.md",
+    ):
+        current = REPO_ROOT / rel
+        assert current.is_file(), "confirmation gates owner missing: %s" % rel
+        assert current.read_bytes() == _baseline_blob(rel), (
+            "confirmation gates owner changed against the implement-entry baseline: %s (C-04)" % rel
+        )

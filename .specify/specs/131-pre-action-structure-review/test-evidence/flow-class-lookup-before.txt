@@ -1,0 +1,22 @@
+# flow-class lookup BEFORE requirements.md declaration (captured 2026-12-18T02:48:53Z)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:131-pre-action-structure-review" --format json
+# state: requirements.md is the scaffolded template placeholder (**Flow Class**: [FLOW CLASS])
+--- stdout+stderr ---
+declaration-malformed: .specify/specs/131-pre-action-structure-review/requirements.md:10 carries '**Flow Class**: [FLOW CLASS]', the field must read exactly `**Flow Class**: <class>` — half-width colon, one space, no trailing whitespace, no inline comment
+{
+  "action": "lookup",
+  "checked_at": "2026-12-18T02:48:53Z",
+  "unit_id": "spec:131-pre-action-structure-review",
+  "flow_class": null,
+  "flow_type": null,
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": {
+    "label": "declaration-malformed",
+    "detail": ".specify/specs/131-pre-action-structure-review/requirements.md:10 carries '**Flow Class**: [FLOW CLASS]', the field must read exactly `**Flow Class**: <class>` — half-width colon, one space, no trailing whitespace, no inline comment"
+  }
+}
+rc=1
+# classification: dispatch class quartet degraded form (state spine § Dispatch Class Quartet: flow_class=execution; source=default; error=owner-unavailable at U0; declaration-malformed observed on template placeholder); resolves to execution / - / source=declaration after the declaration lands — see flow-class-lookup.txt

@@ -1,0 +1,6 @@
+# Verbatim check — brief §1.1 originals vs requirements.md **Input** line (2026-12-18)
+# brief: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/131-pre-action-structure-review/brief-requirements.md
+original-1: in_brief=True in_input=True len=63: 和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.
+original-2: in_brief=True in_input=True len=119: 按仓内 SDD 流程为 ai-harness 领先的缺口建线；建议先取 G11 loop-state recovery、G2 Pre-Action Structure Review、G1 MIEB、G3 pin-audit 等优先级最高项
+input_line_len=223
+result: PASS

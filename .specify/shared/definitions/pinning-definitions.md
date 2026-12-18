@@ -1,10 +1,10 @@
 # Pinning Definitions(钉住方法论定义·真源)
 
-> **Single source of truth(单一真源)**: 本文件是钉住方法论(Pinning Methodology)的唯一 owner(所有者),框架源在 `shared/definitions/pinning-definitions.md`,安装为 `shared/definitions/pinning-definitions.md`(镜像投影,永不手改)。它拥有本方法论的全部事实面(见下节十一个面);任何其他表面 MUST 以「路径(+ 节锚)」引用本文件,MUST NOT 复述其闭集、表格或阈值。
+> **Single source of truth(单一真源)**: 本文件是钉住方法论(Pinning Methodology)的唯一 owner(所有者),框架源在 `shared/definitions/pinning-definitions.md`,安装为 `shared/definitions/pinning-definitions.md`(镜像投影,永不手改)。它拥有本方法论的全部事实面(见下节十二个面);任何其他表面 MUST 以「路径(+ 节锚)」引用本文件,MUST NOT 复述其闭集、表格或阈值。
 
 ## Owner Declaration(所有者声明)
 
-本文件自声明拥有以下十一个面,每个面的可判定规则只在本文件出现一次;任何面的增删 MUST 是一次本文件修订加同批守卫更新:
+本文件自声明拥有以下十二个面,每个面的可判定规则只在本文件出现一次;任何面的增删 MUST 是一次本文件修订加同批守卫更新:
 
 1. 被钉对象与定义 — 本页 Pinned Object and Definition(被钉对象与定义) 节;
 2. 层级模型 — 本页 Layer Model(层模型) 节;
@@ -16,7 +16,8 @@
 8. 可观测判据 — 本页 Observability(可观测判据) 节;
 9. 与相邻纪律的边界 — 本页 Boundaries(与相邻纪律的边界) 节;
 10. 术语消歧 — 本页 Terminology Disambiguation(术语消歧) 节;
-11. 定义 vs 提及的计量单位 — 本页 Counting Unit(计量单位) 节。
+11. 定义 vs 提及的计量单位 — 本页 Counting Unit(计量单位) 节;
+12. 审计声明与语义 — 本页 Audit Declaration and Semantics(审计声明与语义) 节。
 
 ## Pinned Object and Definition(被钉对象与定义)
 
@@ -153,3 +154,71 @@
 - `| ID | Anti-pattern | Symptom | Failure cause | Repair form |`
 
 只有位于表头行与上述声明的某一行**完全一致**的表内的键格才算锚定出现;任何其他表头行下的同名键格不计(例如其他 owner 页自有表中恰好用到同名词)。守卫 MUST 从本页解析键集与三条表头行,统计本页、其 `.specify` 镜像与 dated 记录之外的重复锚定出现;匹配精确且区分大小写(不做大小写折叠、不做归一化)。散文提及与路径指针不计数——包括常驻节标题 `## Pinning (钉住)`(ASCII 括号)与模式文件中的 AP-ID 散文引用。
+
+## Audit Declaration and Semantics(审计声明与语义)
+
+本节是 pin audit 的声明语法与语义的唯一定义点。机器值域与扫描面由四份声明事实拥有:`shared/declarations/facts/pinning-declaration-kinds.yaml`（声明种类）、`shared/declarations/facts/pinning-forms.yaml`（声明形态）、`shared/declarations/facts/pinning-finding-labels.yaml`（finding 标签）、`shared/declarations/facts/pinning-scan-surface.yaml`（扫描面）；只读确定性审计引擎为 `scripts/python/pin-audit.py`。写作指导只按指针引用 `shared/guidelines/pinning-guidelines.md`，放置模式只按指针引用 `shared/patterns/pinning-pattern.md`；本节不复制它们的定义。
+
+### 声明块语法与键约束(Declaration Grammar and Field Constraints)
+
+一条 pin / emphasis 声明由一个 HTML 注释块承载：首行逐字 `<!-- pin`，末行逐字 `-->`；块内每行一条 `key: value`；围栏代码块（```` ``` ```` / `~~~`）内的同形行 MUST NOT 被识别为声明。键集封闭为 11 键：`kind`、`form`、`site`、`sites`、`owner`、`theme`、`consumer`、`reason`、`review`、`exception`、`priority`；必填键为 7 键：`kind`、`form`、`site`、`theme`、`consumer`、`reason`、`review`。未知键、重复键、块内空白行、空值、缺必填键、未闭合块各构成违规；**一块恰一条** `invalid-declaration` finding，消息 MUST 列出该块的全部违规。
+
+键间约束：`kind` 与 `form` 取值 MUST 属于对应事实成员；`form: pointer` MUST 携带 `owner`；`kind: pin` MUST NOT 携带 `sites`；`kind: emphasis` MUST 携带 `sites`（以 `|` 分隔、至少 2 项、无空项）；`priority` MUST 为整数；`theme`、`consumer`、`reason`、`review` 为非空单行值；`exception` 可选，是唯一的预算例外载体（无例外注册表）。声明块与 `site` 点名标题之间 MUST 只能有空白行或其他注释；在站点 locator 解析成功之后，最近的非空非注释行 MUST 是该标题（标题文本相等）且声明所在载体路径 MUST 等于 site 路径，否则记 `invalid-declaration`。
+
+### 定位符(path#Heading)
+
+locator MUST 采用 `path#Heading` 形态：path 与标题文本都非空；目标文件 MUST 存在（文件而非目录），且标题文本（行首 `#` 运行与一个空格之后逐字相等）在目标文件中恰出现一次。站点 locator 解析先行于邻接性判定：目标文件不存在、标题出现 0 次或多次即不可解析，记 `stale-pin`，不再适用邻接性判定；在场的 `owner` locator 不可解析记 `dangling-pointer`；载体或目标不可读（OSError / UnicodeDecodeError）MUST NOT 记为解析失败，记 `unreadable-carrier`（每不可读路径一条，line 1，identity `—`）并强制退出 3。
+
+### 声明种类与声明形态(Declaration Kind and Declaration Form)
+
+- **声明种类（kind）**：`pin` 放置一条钉；`emphasis` 为同一主题组给出强调声明（携带 `sites`）。
+- **声明形态（form）**：`pointer` 携带 owner 目标；`inline` 在裁决点携带被钉文本。
+
+两轴显式区分：`form` 字段所属的「Declaration Form（声明形态）」轴 ∈ {`pointer`, `inline`}（来自 `pinning-forms` 事实，声明载荷形态）与既有「Pin Forms（钉形态）」四成员闭集（`pointer` / `contract-line` / `executable-pin` / `regenerated-copy`，放置形态、带 rank，见本页 Pin Forms(钉形态) 节）**不是同一轴**；两处 `pointer` 各按所属轴读取、不互为别名。既有三张闭集表（层令牌、钉形态、反模式）与计量单位不在本节重定义。
+
+| Axis | Members | What it describes |
+|------|---------|-------------------|
+| Declaration Form（声明形态） | `pointer`, `inline` (from `pinning-forms`) | 声明载荷形态：pointer 携带 owner 目标，inline 在裁决点携带被钉文本 |
+| Pin Forms（钉形态） | `pointer`, `contract-line`, `executable-pin`, `regenerated-copy` (see Pin Forms(钉形态)) | 放置形态，带 rank |
+
+### 主题身份与强调组(Theme Identity and Emphasis Group)
+
+主题身份 = 存在 `owner` 时的 owner 目标，否则为逐字 `theme` 文本。审计按主题身份分组执行强调规则，另按逐字 `theme` 文本分组执行第二 owner 比较；两个分组 MUST NOT 互相替代，组内合并 MUST NOT 依据路径邻近或文本相似度；单站点组无需强调声明。
+
+- **强调组**：主题组 ≥2 站点时 MUST 恰存在一个 `kind: emphasis` 声明，位于其主 `site` 邻近且主 `site` 属于 `sites`，其 `sites` 列出全组站点。`sites` 列出的站点无 pin 声明、同一组内第二条及以后的 emphasis 声明、或主 `site` 不在 `sites` 内记 `emphasis-incomplete`；列出站点的 pin 声明主题身份或逐字 `theme` 文本与强调声明不一致记 `emphasis-drift`；组内未列入 `sites` 的 pin 成员记 `undeclared-duplicate`；组内无 emphasis 声明且 ≥2 个不同站点各持 pin 时每个成员记 `undeclared-duplicate`。
+- **第二 owner**：同一逐字 `theme` 文本组内，权威值（在场 `owner` 目标或其缺失各计一值）出现 ≥2 个不同值记 `second-owner`（每组一条，锚在首个成员）。
+- **双内联冲突**：同一站点 ≥2 条 `kind: pin` 且 `form: inline` 的声明，除非 `priority` 全部非空且两两不同，记 `double-inline-conflict`（每站点一条，锚在首个 inline）。
+- **预算与例外**：只有 `kind: pin` 且 `form: inline` 的声明计入预算载体；超预算且有带 `exception` 的 inline 声明时，每条带例外声明进入 `exceptions` 输出类且不发 finding，否则发 `budget-exceeded`（每载体一条，锚在首个 inline）；预算读数委派既有预算 owner，不在本页复述其阈值。
+
+### Finding 标签(Finding Labels)
+
+| Label | Meaning and trigger |
+|-------|---------------------|
+| `invalid-declaration` | 语法或字段矩阵违规（一块一条、消息列全部违规），或站点 locator 解析成功但邻接性不符 |
+| `dangling-pointer` | 在场的 `owner` locator 不可解析 |
+| `stale-pin` | `site` locator 不可解析（目标文件不存在，或标题出现 0 次或多次） |
+| `emphasis-incomplete` | 强调组缺完整 emphasis 声明：列出站点无 pin、第二条及以后 emphasis，或主 `site` 不在 `sites` 内 |
+| `emphasis-drift` | 列出站点的 pin 声明主题身份或逐字 theme 与强调声明不一致 |
+| `undeclared-duplicate` | 组内未列入 `sites` 的 pin 成员，或无 emphasis 声明但 ≥2 站点各持 pin |
+| `second-owner` | 同一逐字 theme 文本组出现 ≥2 个不同权威值 |
+| `double-inline-conflict` | 同一站点 ≥2 条 `kind: pin` `form: inline` 声明且 `priority` 非全部非空两两不同 |
+| `budget-exceeded` | 超预算载体且无 `exception` 内联声明 |
+| `unreadable-carrier` | 载体或 locator 目标不可读（OSError / UnicodeDecodeError），强制退出 3 |
+
+### 扫描面与不可观测面(Scan Surface and Non-Observable Boundaries)
+
+扫描面由 `pinning-scan-surface` 事实拥有：族 `skills` / `templates` / `shared`，各带 source 根与 runtime 根；`source-shadows-runtime` 规则在 source 根存在时选 source 并遮蔽其 runtime 根，否则取存在的 runtime 根；仅当没有任何 source 族目录存在时把 `.specify/instructions.md` 纳入扫描；扫描对象为选中根下全部 `*.md`（递归、按路径排序）。排除项（由构造不落入扫描面）：扫描源的机器再生成镜像副本、测试载体与夹具、spec 目录下的 dated 记录。
+
+不可观测面（non_observable，恰五条，诚实边界 honest boundaries）：
+
+1. 某段文本是否本应被钉住（should have been pinned）；
+2. 某条钉住是否改善运行时遵守（runtime adherence）；
+3. 运行时遵守读数本身（归 prompt-adherence 引擎）；
+4. 某条钉住的理由是否成立（reason is valid）；
+5. 强调是否改善注意力（attention）。
+
+### 两传感器边界与诚实纪律(Two-Sensor Boundary and Honesty)
+
+pin audit 只是静态披露（交付面）传感器——观测声明存在性、可解析性、站点完整性与预算；它 MUST NOT 观测或表述运行时是否遵守规则。运行时遵从读数归 109 prompt-adherence（owner `shared/definitions/prompt-adherence-definitions.md`）；两传感器互不外推；声明缺席既非遵从也非缺陷。静态读数只可用观察式措辞（declared and resolvable — effect unobserved），不得据此声称有效性；钉住改善的是交付面，规则是否被遵守仍由运行时传感器读取，MUST NOT 声称「钉住导致遵守」或把钉住等同于遵守。审计只读、离线、零写盘；MUST NOT 存在第二注册表、持久存储、评分器、排名或 pin 生命周期状态域（缺陷一律投影为 finding）；MUST NOT 新增 `/speckit.*` 命令或守护进程。
+
+缺席陈述：声明缺席既非遵从也非缺陷；本审计只观测交付面（absence: the absence of pin declarations is neither compliance nor a defect; this audit observes the delivery surface only.）。

@@ -108,3 +108,13 @@ context-categories: shared/declarations/facts/context-categories.yaml
 context-layers: shared/declarations/facts/context-layers.yaml
 context-forms: shared/declarations/facts/context-forms.yaml
 context-classes: shared/declarations/facts/context-classes.yaml
+
+# Feature 132 (pinning-audit), contract `contracts/wiring-and-distribution.contract.md`
+# C-27: the four pinning declaration facts are registered before any consumer reads them.
+# Append-only flat block, same shape as the 093 / 105 / 110 blocks above; every existing key stays
+# untouched. The owner document owns the meanings; these facts own the machine domains.
+pinning-declaration-kinds: shared/declarations/facts/pinning-declaration-kinds.yaml
+pinning-forms: shared/declarations/facts/pinning-forms.yaml
+pinning-finding-labels: shared/declarations/facts/pinning-finding-labels.yaml
+pinning-scan-surface: shared/declarations/facts/pinning-scan-surface.yaml
+pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml

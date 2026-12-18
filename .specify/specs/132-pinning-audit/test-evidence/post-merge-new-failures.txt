@@ -1,0 +1,1 @@
+tests/contract/test_structure_review_declarations.py::test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched

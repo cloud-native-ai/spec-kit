@@ -1,0 +1,25 @@
+requested: 1
+effective: 1
+effective_reason: single-unit
+evidence:
+  structure:
+    class: must-not-decompose
+    class_evidence: deciding_shape atomic-acceptance because the change can only be accepted as one whole unit
+    units:
+      - unit_id: unit-atomic
+        scope: apply the atomic acceptance change
+        inputs: []
+        output_paths:
+          - src/atomic.txt
+        write_domain:
+          - src/atomic.txt
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-atomic
+    graph_digest: c09c61c0df8a17187a596b35a42e26da793067f41311b55c94e7df15710d8fb7
+    degree_rationale:
+      - unit_id: unit-atomic
+        obligation: verification-independence
+        evidence: single acceptance evidence set owned by verifier-atomic
+    refusals: []
+    deciding_shape: atomic-acceptance

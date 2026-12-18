@@ -1,0 +1,25 @@
+requested: 1
+effective: 1
+effective_reason: dependency-edge
+evidence:
+  structure:
+    class: must-not-decompose
+    class_evidence: deciding_shape fixed-order because step two needs step one completion verdict
+    units:
+      - unit_id: unit-single
+        scope: single serial unit for the fixed combination order
+        inputs: []
+        output_paths:
+          - src/order.txt
+        write_domain:
+          - src/order.txt
+        depends_on: []
+        carrier: virtual
+        verifier: verifier-single
+    graph_digest: fd921a4d9581f4d04b70146df47d12058abd9c84141191b3f202a81666367772
+    degree_rationale:
+      - unit_id: unit-single
+        obligation: verification-independence
+        evidence: independent verifier verifier-single holds the ordered acceptance evidence
+    refusals: []
+    deciding_shape: fixed-order

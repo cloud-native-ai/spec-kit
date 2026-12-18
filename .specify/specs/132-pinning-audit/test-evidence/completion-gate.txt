@@ -1,0 +1,52 @@
+# GATE-2 mirror obligations verification (T048)
+at: 2026-12-18T05:22:21Z
+--- sync-mirrors --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (142 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (144 files, byte-identical)
+rc=0
+--- regen-command-copies --check
+OK: all per-tool command copies match the source templates.
+rc=0
+--- cmp touched source/mirror pairs
+cmp rc=0 scripts/python/pin-audit.py <-> .specify/scripts/python/pin-audit.py
+cmp rc=0 shared/declarations/facts/pinning-declaration-kinds.yaml <-> .specify/shared/declarations/facts/pinning-declaration-kinds.yaml
+cmp rc=0 shared/declarations/facts/pinning-forms.yaml <-> .specify/shared/declarations/facts/pinning-forms.yaml
+cmp rc=0 shared/declarations/facts/pinning-finding-labels.yaml <-> .specify/shared/declarations/facts/pinning-finding-labels.yaml
+cmp rc=0 shared/declarations/facts/pinning-scan-surface.yaml <-> .specify/shared/declarations/facts/pinning-scan-surface.yaml
+cmp rc=0 shared/declarations/contract.yaml <-> .specify/shared/declarations/contract.yaml
+cmp rc=0 shared/definitions/pinning-definitions.md <-> .specify/shared/definitions/pinning-definitions.md
+cmp rc=0 shared/definitions/framework-map.md <-> .specify/shared/definitions/framework-map.md
+--- GATE-3 open row count
+open_rows=0
+--- GATE-4 final-path SC statuses
+SC-001_status=pass
+SC-002_status=pass
+SC-003_status=pass
+SC-004_status=pass
+SC-005_status=pass
+SC-006_status=pass
+smoke_command_count=1 smoke_exit_code_count=1 smoke_evidence_path_count=1
+smoke_evidence_exists_nonempty=True path=.specify/specs/132-pinning-audit/test-evidence/smoke-2026-12-18.txt
+
+--- GATE-1 comparison readings
+baseline_names=285 current_names=5
+comm13_new=0
+membership_outside_baseline=0 membership_in_baseline=5
+baseline_sha256=d7399d052c75b5a7a1a61f629f3978eb67b166025f0898b2068690cdf10cfbfc
+--- summary
+GATE-1=PASS (related guard suite: 219 passed / 5 failed; all 5 names in frozen baseline (285 names); comm -13 empty)
+GATE-2=PASS (sync-mirrors --check rc 0, regen-command-copies --check rc 0, 8/8 touched source/mirror cmp rc 0)
+GATE-3=PASS (grep -cE open rows = 0)
+GATE-4=PASS (final-path SC-001..SC-006 all status=pass; one three-key smoke record exit 0, evidence file exists non-empty)
+GATE-5=PASS (A awk rc 0; B 1=1; C 1=1; D evidence non-empty; E 1=1; names_total=124 unique=124 sorted=True matches failing_count=124)

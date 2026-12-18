@@ -1,0 +1,55 @@
+clarify-gates — 132-pinning-audit
+recorded_at: 2026-12-18T02:58:17Z
+
+## validate-requirements.py (rerun after clarify integration)
+command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/132-pinning-audit/requirements.md
+rc: 0
+file: .specify/specs/132-pinning-audit/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 369 lines, 30 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+
+## pre-analyze-check.py (stage requirements)
+command: python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --stage requirements --spec-dir .specify/specs/132-pinning-audit --repo .
+rc: 0
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 20, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-18T02:58:10Z"}
+
+## flow-class lookup (single read, reused this stage)
+command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:132-pinning-audit"
+rc: 0
+unit_id: spec:132-pinning-audit
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+
+## prerequisite (after binding)
+command: bash .specify/scripts/bash/check-prerequisites.sh --json --paths-only
+rc: 0
+REQUIREMENT_ID=132; FEATURE_ID=120; FEATURE_NAME=Pinning Methodology（钉住方法论）; MODE=A; WRITABLE=true; BRANCH=132-pinning-audit
+
+## Input verbatim check (unchanged by clarify)
+input_line_found: True
+quoted_is_source_substring: True
+quoted_equals_source: True
+source_len: 63 quoted_len: 63
+
+## Clarifications append-only check
+total `- Q:` rows: 10 (previous 6 + new 4)
+new clarify session rows: 4
+
+## features.md registry integrity read (deterministic python; guards c0/c3 semantics)
+rows=124 unique=124 header=124 schema_errors=[]; Feature 120 Status=Ready for Review; Feature 132 Status=Draft; Feature Details / Spec Path prefixes valid
+
+## Test budget
+status=not-run-docs-only (targeted-set-v1; stage_base=d74373755); no test suite executed; no bare pytest invoked.
