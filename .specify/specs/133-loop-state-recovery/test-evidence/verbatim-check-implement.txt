@@ -1,0 +1,16 @@
+# Verbatim check — implement stage (T003), 2026-12-18 (line 133-loop-state-recovery)
+# at: 2026-12-18T04:13:14Z
+# Method: python3 character-level substring comparison of brief §1.1 commission originals vs requirements.md **Input** payload
+# brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/133-loop-state-recovery/brief-requirements.md (§1.1 外层用户授权（逐字）)
+# requirements_path: .specify/specs/133-loop-state-recovery/requirements.md
+# input_payload_lines: 2 (lines matched)
+# input_payload_sha256: 9e13aac32cdb32607859aeb135f1caa4ecae4588c07ba9f4bb6aa063a0315692
+quote_1: PASS (chars=63)
+  text: 和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.
+quote_2: PASS (chars=119)
+  text: 按仓内 SDD 流程为 ai-harness 领先的缺口建线；建议先取 G11 loop-state recovery、G2 Pre-Action Structure Review、G1 MIEB、G3 pin-audit 等优先级最高项
+RESULT: PASS — both §1.1 originals are verbatim character-level substrings of the **Input** payload; requirements.md left read-only
+
+# Observed Input lines (verbatim from requirements.md):
+# **Input**: User description: "和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏."
+# **Input (follow-up, same commission, verbatim)**: User description: "按仓内 SDD 流程为 ai-harness 领先的缺口建线；建议先取 G11 loop-state recovery、G2 Pre-Action Structure Review、G1 MIEB、G3 pin-audit 等优先级最高项"

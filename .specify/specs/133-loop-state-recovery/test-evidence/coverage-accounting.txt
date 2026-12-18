@@ -1,11 +1,13 @@
-# Clause coverage accounting — 133-loop-state-recovery (tasks-stage claim-time reading)
-# Date: 2026-12-18 · stage: tasks · all commands repo-root relative (worktree root)
+# Clause coverage accounting — 133-loop-state-recovery (implement-stage reading)
+# Date: 2026-12-18 · stage: implement (pkg1, T002) · all commands repo-root relative (worktree root)
+# Prior tasks-stage reading of this path is preserved in git history (commit 39b1b71da).
 
 ## Freeze
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/133-loop-state-recovery --freeze > .specify/specs/133-loop-state-recovery/coverage-baseline.txt
 rc=0
 baseline lines: 787 (2 header + 785 sorted names)
-# frozen-from: .specify/specs/*/contracts/* excluding 133-loop-state-recovery | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 7959d7d996c5 | files: 430 (parsed 327 + named 103)
+# frozen-from: .specify/specs/*/contracts/* excluding 133-loop-state-recovery | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: b0e6ef62c67e | files: 430 (parsed 327 + named 103)
+note: frozen names are byte-identical to the tasks-stage freeze at 39b1b71da; only the recorded base-sha advanced to b0e6ef62c67e
 
 ## Accounting
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/133-loop-state-recovery
