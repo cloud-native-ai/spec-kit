@@ -1,0 +1,55 @@
+# T027 US6 MIEB absence and ambient-instructions boundary verification — 131-pre-action-structure-review
+date: 2026-12-18
+implement_entry_baseline=c2e22442c1e101251231015d59c2580d1536c52e
+
+## 1. MIEB zero references across the repository surfaces (C-05)
+$ git grep -i -l mieb -- shared scripts skills templates tests src .specify/shared .specify/scripts .specify/instructions.md .specify/constitution.md
+tests/contract/test_structure_review_owner.py
+exit_code=0 (1 = no matches, empty hit list)
+hit_count=1
+
+## 2. owner document and engine carry no MIEB name or nonexistent MIEB owner path (C-05)
+$ grep -in mieb shared/definitions/pre-action-structure-review-definitions.md scripts/python/structure-review-check.py
+exit_code=1 (1 = no matches)
+$ git grep -i -l mieb -- shared/definitions/pre-action-structure-review-definitions.md scripts/python/structure-review-check.py .specify/shared/definitions/pre-action-structure-review-definitions.md .specify/scripts/python/structure-review-check.py
+exit_code=1 (1 = no matches)
+
+## 3. ambient instructions surfaces byte-identical to implement-entry baseline (C-05)
+$ git diff --exit-code c2e22442c1e101251231015d59c2580d1536c52e -- templates/instructions-template.md
+exit_code=0
+$ git diff --exit-code c2e22442c1e101251231015d59c2580d1536c52e -- .specify/instructions.md
+exit_code=0
+$ git diff --exit-code c2e22442c1e101251231015d59c2580d1536c52e -- scripts/bash/generate-instructions.sh
+exit_code=0
+
+## 4. H2 counts and INSTRUCTIONS_BUDGET_BYTES pins intact
+live_h2=44 template_h2=43
+$ grep -n 'INSTRUCTIONS_BUDGET_BYTES=' scripts/bash/generate-instructions.sh
+131:INSTRUCTIONS_BUDGET_BYTES=43008
+live_bytes=42942 template_bytes=39104
+
+## 5. owner guard MIEB / instructions boundary assertions (same module as T026 run)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_owner.py -k "mieb or ambient"
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_structure_review_owner.py -k mieb or ambient
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.28s ===============================
+exit_code=0
+
+## 6. reconciliation of the raw scan hit
+The only raw hit above is tests/contract/test_structure_review_owner.py itself: the new
+negative-assertion guard module mandated by contract C-21/T003 (it must name the token to
+assert its absence from the owner document, the engine and shared/). It is a test carrier,
+not an owner/fact/read surface; its own assertions scan owner document + engine + shared/ and pass.
+$ git grep -i -l mieb -- shared scripts skills templates tests src .specify/shared .specify/scripts .specify/instructions.md .specify/constitution.md ':(exclude)tests/contract/test_structure_review_owner.py'
+exit_code=1 (1 = no matches, empty hit list)
+hit_count_excluding_negative_assertion_guard=0

@@ -1,0 +1,57 @@
+# T028 US6 mirror parity verification — 131-pre-action-structure-review
+date: 2026-12-18
+
+## 1. sync-mirrors --check (rc 0, no NEW drift vs T001 baseline)
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (142 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (142 files, byte-identical)
+exit_code=0
+
+## 2. four source/mirror pairs byte-identical (cmp)
+$ cmp shared/definitions/pre-action-structure-review-definitions.md .specify/shared/definitions/pre-action-structure-review-definitions.md
+exit_code=0
+$ cmp shared/declarations/facts/pre-action-structure-review.yaml .specify/shared/declarations/facts/pre-action-structure-review.yaml
+exit_code=0
+$ cmp shared/declarations/contract.yaml .specify/shared/declarations/contract.yaml
+exit_code=0
+$ cmp scripts/python/structure-review-check.py .specify/scripts/python/structure-review-check.py
+exit_code=0
+
+## 3. declaration guard run through sole test entry
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_declarations.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_structure_review_declarations.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [10 items]
+
+..........                                                               [100%]
+============================== 10 passed in 6.29s ==============================
+exit_code=0
+
+## 4. same fixture yields the same verdict in source and mirror engine forms
+$ python3 scripts/python/structure-review-check.py --record tests/fixtures/structure-review/records/conforming-decomposable.reading.yaml --repo . --json  (source) vs mirror
+source_exit=0 mirror_exit=0
+stdout/stderr: byte-identical
+verdict_line=pass None
+$ python3 scripts/python/structure-review-check.py --record tests/fixtures/structure-review/records/missing-block.reading.yaml --repo . --json  (source) vs mirror
+source_exit=2 mirror_exit=2
+stdout/stderr: byte-identical
+verdict_line=input-error block-missing
+teardown: removed .specify/.tmp/{src,mir}.{out,err}; listing left: 2 removed paths absent
