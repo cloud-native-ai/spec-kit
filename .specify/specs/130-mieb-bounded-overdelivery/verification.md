@@ -129,5 +129,5 @@ T051 final re-validation (2026-12-18; check commands from tasks.md § Completion
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=3ee961a171565325fbab611b25f612746aa9c0ed
-HARD_GATE_END_SHA=265796418290c12e8e2c8d53073021630ebf1bcb
+HARD_GATE_END_SHA=67f5e60fa27acde433ce0c9ddff42fff3c853062
 `base` 取本线 feature base `3ee961a17`（具名偏差：非 `HEAD^` 前的历史根式基线，同 125/129 先例披露）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
