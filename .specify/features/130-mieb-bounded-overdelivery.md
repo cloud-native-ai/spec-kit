@@ -1,0 +1,70 @@
+# Feature Detail: MIEB Bounded Over-Delivery（Make It Even Better · 我可以做的更好）
+
+**Feature ID**: 130
+**Name**: MIEB Bounded Over-Delivery（Make It Even Better · 我可以做的更好）
+**Description**: 从 ai-harness 移植 MIEB（make it even better · 我可以做的更好）有界超量交付能力：单一含义 owner 定义（概念与目的、封闭五成员增量集、原子小步界与 per-run 上限、correction-only 自主裁定天花板、非目标、证据门与逐字回退、两上下文投影、读数 schema、三激活判决、显式降级状态、五边界）；单一声明事实条目拥有全部机器可读值域（判决/状态/类别允许量/度量与阈值/per-run 上限/投影字段/类与 disposition 域/三组理由集）；一个确定性只读 context-assessment 引擎（人类与机器两面同一封闭字段集、退出码 0 / 2、1 刻意不用、`--help` / `--version` 零副作用、未知选项拒绝、零写入、无网络）；五个既有 owner 按本仓实测路径的指针集成与 instructions 常驻节（预算钉值按记录规则更新）；五个种子验收场景 + 引擎守卫准入腿 + 契约守卫。不新增存储、决策类、确认门、上下文层或提示遵从度信号。
+**Status**: Draft
+**Created**: 2026-12-18
+**Last Updated**: 2026-12-18（requirements 落盘：FR-001…FR-029 / SC-001…SC-011 / A-01…A-16 / RS-001…RS-012 / EP-001…EP-010 / 7 STR；门读数与 E3 `not-run-docs-only`；Feature 130 新注册（Draft）；绑定待 clarify 复扫（A-09））
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 130（MIEB Bounded Over-Delivery（有界超量交付））的范围、当前状态、交付面与 dated history 的读者；读者基准沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 130（MIEB Bounded Over-Delivery（有界超量交付））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `130-mieb-bounded-overdelivery` (2026-12-18, per the dispatch brief's fixed identity). Motivation: the 2026-12-17 spec-kit ↔ ai-harness reconciliation gap **G1** — ai-harness ships MIEB (bounded over-delivery: a closed five-member delta set, an evidence gate with verbatim fallback, a deterministic read-only context-assessment engine, pointer integration with five owners, and seeded scenarios) while this repository has zero `mieb` hits.
+
+The feature ports and adapts MIEB into spec-kit's namespace: one meaning owner document (`shared/definitions/mieb-definitions.md` + `.specify/` mirror), one declared facts entry (`shared/declarations/facts/mieb-activation.yaml` + mirror) as the single machine-read value-domain owner, one deterministic read-only context-assessment engine with a closed two-face report surface and CLI contract, pointer integration with this repository's five existing owners (`shared/definitions/decision-definitions.md`, `shared/guidelines/confirmation-gates.md`, `shared/guidelines/fast-fail.md`, `shared/definitions/context-management-definitions.md`, `shared/definitions/prompt-adherence-definitions.md` — none edited), one ambient instructions section with its budget pin updated per the generator's recorded rule, and five seeded acceptance scenarios with guard contract tests. It adds no store, registry, ledger, scheduler, decision class, confirmation gate, context layer, prompt-adherence signal, or second vocabulary; ai-harness evidence is an external read-only reference, not a runtime dependency.
+
+## Latest Review
+
+Requirements 阶段（2026-12-18，无人值守自裁决）：
+
+- **委托原文逐字承载**：`**Input**` 逐字承载派发简报 §1.1 用户授权原文（原文语言中文，逐字符一致；`test-evidence/verbatim-check.txt`），`**Input (Confirmed slice selection, verbatim)**` 逐字记录切片选择原文（Commission Fidelity XXV；FR-001、SC-010）。
+- **有界增量策略 owner**：`shared/definitions/mieb-definitions.md` 为单一含义 owner——概念、封闭五成员增量集（typo/omission/semantic-error/efficiency/safety 各具可判定谓词与必需证据类型）、原子小步界与 per-run 上限、correction-only 裁定上限、非目标、证据门、两投影、读数 schema、三判决、降级状态、五边界（FR-003…FR-007、SC-001）。
+- **证据门与逐字回退**：接地证据指针为可解析本地路径（相对所选 repo 根、常规文件、`..` 与符号链接解析后仍在根内）；用户消息永不是证据；不可解析 fail-closed；无证据即零增量 + 固定句 [[STR-001]] 的二进制运行级规则（FR-008、FR-009、SC-004）。
+- **确定性只读引擎**：单一声明事实条目 `mieb-activation` 拥有全部机器可读值域，经 `declaration_reader.py` 读取；引擎不含 token 字面量副本；判决 off / small / bounded-max；degree 由 `grounding-gap-keys` 计算且 off ↔ degree 0；显式降级 `not_evaluated` 退出 2、按 facts → user → agent → candidate 顺序首次缺陷胜出；零写入、无网络、同输入逐字节一致；CLI 契约（三必需输入、`--json`、`--repo`、`--help`、`--version`、未知选项拒绝、退出码 0 / 2 / 1 不用）（FR-010…FR-018、SC-002、SC-003、SC-008）。
+- **越权以具名理由拒绝**：封闭集外、decision-not-eligible、范围外元素、重复元素、超出判决允许量、超出小步界、reverses-explicit-decision 均具名拒绝且零改动落地（FR-004、FR-007、FR-018、SC-006）。
+- **指针集成与常驻节**：五个既有 owner 路径以本仓实测为准且文档字节不变；instructions 模板新增一条 summary+pointer 常驻节，预算常数 `INSTRUCTIONS_BUDGET_BYTES`（实测 43008 B，实况 42942 B、余量 65 B）按记录 rule 同趟更新为钉值，传播守卫保持绿；确认门控扫描零新增 blocking（FR-019…FR-024、SC-007）。
+- **种子验收与守卫**：五具名场景（typo / 省略 flag / semantic-error / 无证据逐字 / 越权拒绝）+ efficiency/safety 准入腿（bounded-max 各接受一个候选，不设第六场景）；每个可证种子红；守卫契约覆盖 owner 结构、facts 单点、确定性/只读、schema、证据门、指针集成与范围闭合（FR-025…FR-027、SC-005）。
+- **边界与范围闭合**：仅新增声明表面；无存储/新机制/第二套词汇；实现目标集按范围闭合判定；源与镜像由 `sync-mirrors.py` 投影（FR-028、FR-029、SC-010）。
+
+门读数：`validate-requirements.py` status ok（0 error / 0 warning；448 行 / 40 definition rows / 7 shared strings；七项检查全 pass）；`flow-class-check.py --action lookup --unit-id "spec:130-mieb-bounded-overdelivery"` → `flow_class=execution`、`flow_type=-`、`source=declaration`（rc 0；写声明前 scaffold 占位 `declaration-malformed` 已记录）；`pre-analyze-check.py --stage requirements` decision=pass（0 error / 29 预期 missing-path advisory）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`，stage_base=`3102762b2`）。
+
+## Key Changes
+
+1. Requirements artifact landed: `.specify/specs/130-mieb-bounded-overdelivery/requirements.md` — 29 FR / 11 SC / 16 assumptions / 12 RS rows / 10 EPs / 7 shared strings / 8 user stories / 16 edge cases; Flow Class `execution`; the delegation original preserved verbatim in `**Input**`.
+2. Feature registry registered (2026-12-18): `.specify/features.md` gains row `130` (`Total Features` 123 → 124) and `.specify/features/130-mieb-bounded-overdelivery.md` exists with Status `Draft`; reuse-first scan of 12 candidate features recorded in `## Related Feature` (none owns MIEB; clarify may rescan and keep or rebind per A-09).
+3. Quality checklist landed at `.specify/specs/130-mieb-bounded-overdelivery/checklists/requirements.md` (all items pass; notes cite the deterministic validator run verbatim).
+4. Dated measurements and gate evidence captured under `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/` (`measurements-2026-12-18.txt`, `flow-class-lookup-before.txt`, `flow-class-lookup.txt`, `requirements-validator.txt`, `pre-analyze.txt`, `verbatim-check.txt`, `sync-mirrors-check.txt`, `requirements.jsonl`).
+
+## Implementation Notes
+
+- Spec: `.specify/specs/130-mieb-bounded-overdelivery/requirements.md` (29 FR / 11 SC, Flow Class `execution`, Flow Type `-`).
+- Fixed identity: Feature ID `130`, slug `mieb-bounded-overdelivery`, branch `130-mieb-bounded-overdelivery`, base commit `3ee961a171565325fbab611b25f612746aa9c0ed`; spec scaffolded manually from the requirements template (no `create-new-requirements.sh`).
+- Key measured baseline (2026-12-18): `mieb` 0 hits in framework sources/docs; `INSTRUCTIONS_BUDGET_BYTES=43008` vs live `.specify/instructions.md` 42942 B (headroom 65 B); `scan-confirmation-gates.py --json` total 30 / violations 0; `sync-mirrors.py --check` rc 0; `.specify/features.md` 123 data rows at base.
+- Port discipline: `.specify/` / `/speckit.*` namespace, no `ah-` prefix, no ai-harness path literals; this repository's decision-governance owner path is `shared/definitions/decision-definitions.md` (not ai-harness's `decision-governance-definitions.md`).
+- Gates at requirements: `validate-requirements.py` → `status: ok`; `pre-analyze-check.py --stage requirements` → `decision=pass` (0 error / 29 expected missing-path advisories for not-yet-created deliverables); `flow-class-check.py --action lookup` → `execution` / `-` / `source=declaration`; E3 `not-run-docs-only`.
+- Evidence: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/`.
+
+## Future Evolution Suggestions
+
+- Calibrate the small-step cap and the degree-to-verdict threshold in the single facts entry from the seeded scenarios' measured readings at plan; changing a value changes the judgement with no engine edit by design (entry → fixture direction).
+- Re-run the reuse-first binding scan at `/speckit.clarify` and record the adjudication in `## Clarifications` (A-09).
+- The seeded case set grows only by revising the requirements specification; a later line may widen it once the five named cases are green.
+
+## Related Files
+
+- Feature Index: `.specify/features.md`
+- Feature Detail: `.specify/features/130-mieb-bounded-overdelivery.md`
+- Requirements: `.specify/specs/130-mieb-bounded-overdelivery/requirements.md`
+- Quality Checklist: `.specify/specs/130-mieb-bounded-overdelivery/checklists/requirements.md`
+- Evidence: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/`
+- Dispatch brief (dated input): `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/brief-requirements.md`
+- External read-only reference (not a runtime dependency): `/storage/project/cloud-native-ai/ai-harness/.ah/specs/098-mieb-bounded-overdelivery/` and `.ah/features/103-mieb-bounded-overdelivery.md`
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-18 | requirements | Draft | 29 FR / 11 SC / 16 assumptions / 12 RS rows / 10 EPs / 7 STR；`validate-requirements.py` `status ok`（0 error / 0 warning；448 行 / 40 definition rows / 7 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 29 预期 missing-path advisory）；E3 `not-run-docs-only`（stage_base=`3102762b2`）；Feature 130 行 + 本详情文件已注册（Draft）；绑定待 clarify 复扫（A-09） |

@@ -1,0 +1,9 @@
+declaration-malformed: .specify/specs/130-mieb-bounded-overdelivery/requirements.md:10 carries '**Flow Class**: [FLOW CLASS]', the field must read exactly `**Flow Class**: <class>` — half-width colon, one space, no trailing whitespace, no inline comment
+unit_id: spec:130-mieb-bounded-overdelivery
+flow_class: null
+flow_type: null
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=1
