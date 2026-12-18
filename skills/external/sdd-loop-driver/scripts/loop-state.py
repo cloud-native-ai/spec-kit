@@ -5,9 +5,9 @@
 One deterministic, read-only call aggregates: state spine, Line Registry entry,
 pid/status/log/heartbeat four-piece signals, watchbeat marker, stage artifacts,
 git commit evidence and the watcher verdict when obtainable. Emits a single
-JSON envelope (schema_version: 1). This slice implements `snapshot`,
-`--probe` and `--self-test`; `recover` and `check-spine` return structured
-refusals (recover -> 065c, check-spine -> 065b, per notes/decomposition-gate.md).
+JSON envelope (schema_version: 1). Supports `snapshot`, `--probe`,
+`--self-test`, the read-only `check-spine` validator and the `recover`
+program (dry-run by default; `--apply` writes).
 
 Read-only boundary: the only write path is an explicit --out file, which must
 resolve outside the state dir and the repo working tree (realpath before any
@@ -3064,8 +3064,11 @@ class _SelfTestFixture:
                    "# Loop State Spine — %s\n\nstate: %s\n"
                    % (self.line, state))
 
-    def write_pid(self, pid=None, start="424242", run=None):
-        tokens = ["pid=%d" % (os.getpid() if pid is None else pid),
+    def write_pid(self, pid=None, start=None, run=None):
+        target_pid = os.getpid() if pid is None else pid
+        if start is None:
+            start = process_start_token(target_pid) or "424242"
+        tokens = ["pid=%d" % target_pid,
                   "start=%s" % start, "at=%d" % self.now,
                   "line=%s" % self.line]
         if run is not None:
@@ -3182,8 +3185,9 @@ def _selftest_forms(envelope):
 def do_self_test(args):
     """Built-in fixture suite (C-17/C-18): six 065a forms, stale pollution,
     artifact/commit gates, the C-46 ladder, not-dispatched, degraded sources,
-    probe shapes and rejections, refusal envelopes, determinism and the help
-    ladder. No real process, network or caller-repository state is touched."""
+    probe shapes and rejections, check-spine pass/violation fixtures, recover
+    key paths, determinism and the help ladder. No real process is spawned,
+    no network is used and no caller-repository state is touched."""
     passed, failed = 0, 0
 
     def check(name, cond, detail=""):
@@ -3668,6 +3672,222 @@ def do_self_test(args):
                        "--spine", str(fx.spine_path)])
         check("probe-local-path-mutex", proc.returncode == EXIT_USAGE,
               "--probe together with --spine must exit 2 (C-13)")
+
+        # -- recover key paths (C-67): dry-run zero write, salvage gate,
+        #    retry isolation, stop handoff, watch refresh and lock
+        #    contention/--break-lock; each fixture is its own temp subtree so
+        #    no real process or network is used.
+        def recover_fixture(label):
+            fixture = _SelfTestFixture(Path(tmp) / ("recover-" + label))
+            fixture.now = now_epoch()
+            return fixture
+
+        def write_recover_spine(fixture, *, state="running", attempt=1,
+                                retry_limit=3, base_commit=None,
+                                run_id="run-1"):
+            lines = [
+                "# Loop State Spine — %s" % fixture.line, "",
+                "<!-- loop-state:begin -->",
+                "spine_schema: v1",
+                "spine_state: %s" % state,
+                "spine_stage: %s" % fixture.stage,
+                "spine_attempt: %d" % attempt,
+                "spine_retry_limit: %d" % retry_limit,
+                "spine_run_id: %s" % run_id,
+            ]
+            if state == "running":
+                lines += [
+                    "spine_stage_started_at: %d" % (fixture.now - 100),
+                    "spine_stage_deadline_epoch: %d" % (fixture.now + 3600),
+                    "spine_pid_path: %s" % fixture.signal_path("pid"),
+                    "spine_status_path: %s" % fixture.signal_path("status"),
+                    "spine_log_path: %s" % fixture.signal_path("log"),
+                    "spine_heartbeat_path: %s"
+                    % fixture.signal_path("heartbeat"),
+                ]
+            if base_commit:
+                lines.append("spine_stage_base_commit: %s" % base_commit)
+            lines += ["<!-- loop-state:end -->", ""]
+            fixture.write(fixture.spine_path, "\n".join(lines))
+
+        def recover_run(fixture, *extra):
+            argv = ["--action", "recover", "--line-id", fixture.line,
+                    "--stage", fixture.stage,
+                    "--state-dir", str(fixture.state),
+                    "--spec-dir", str(fixture.spec),
+                    "--repo", str(fixture.repo),
+                    "--spine", str(fixture.spine_path),
+                    "--watch-script", str(fixture.root / "no-such-watch.sh"),
+                    "--start-grace", "0", "--deadline-grace", "0",
+                    "--heartbeat-max-age", "3600"]
+            return fixture.run(argv + [str(item) for item in extra])
+
+        def recover_json(proc):
+            try:
+                return json.loads(proc.stdout)
+            except ValueError:
+                return {}
+
+        # dry-run zero write: resume plan is reported, nothing is written
+        f_dry = recover_fixture("dry")
+        base_dry = f_dry.git_base()
+        f_dry.write_artifact("tasks.md")
+        f_dry.write_status(exit_code=0, sentinel=1, run="run-1")
+        f_dry.write_log(["working", "TASKS-DONE"])
+        write_recover_spine(f_dry, attempt=1, base_commit=base_dry)
+        state_before = sorted(p.name for p in f_dry.state.iterdir())
+        spine_before = f_dry.spine_path.read_bytes()
+        proc = recover_run(f_dry)
+        env = recover_json(proc)
+        check("recover-dry-run-zero-write",
+              proc.returncode == EXIT_OK
+              and env.get("result") == "dry-run"
+              and env.get("applied") is False
+              and env.get("action") == "resume"
+              and isinstance(env.get("steps"), list) and env["steps"]
+              and sorted(p.name for p in f_dry.state.iterdir())
+              == state_before
+              and f_dry.spine_path.read_bytes() == spine_before,
+              "recover dry-run must report a plan and write nothing")
+
+        # salvage gate: complete artifacts without sentinel stay retry
+        f_sal = recover_fixture("salvage")
+        base_sal = f_sal.git_base()
+        f_sal.write_artifact("tasks.md")
+        f_sal.write_status(exit_code=0, sentinel=0, run="run-1")
+        f_sal.write_log(["working"])
+        write_recover_spine(f_sal, attempt=1, base_commit=base_sal)
+        proc = recover_run(f_sal)
+        env = recover_json(proc)
+        check("recover-salvage-gate",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "retry"
+              and env.get("reason") == "salvage-not-recorded"
+              and env.get("requires_salvage") is True
+              and env.get("result") == "dry-run",
+              "missing sentinel and no salvage record must retry, not resume")
+
+        # retry isolation: carriers move into attempts/<attempt>-<run>-<epoch>
+        f_retry = recover_fixture("retry")
+        base_retry = f_retry.git_base()
+        f_retry.write_status(exit_code=1, sentinel=0, run="run-1")
+        f_retry.write_pid(pid=2147483646, start="424242", run="run-1")
+        f_retry.write_heartbeat(run="run-1")
+        f_retry.write(f_retry.state / ("hook-event-%s.json" % f_retry.stage),
+                      "event=hook\n")
+        f_retry.write_watchbeat(run="run-1")
+        f_retry.write_log(["working"])
+        write_recover_spine(f_retry, attempt=1, base_commit=base_retry)
+        cargo = ["status", "pid", "heartbeat",
+                 "hook-event-%s.json" % f_retry.stage, "watchbeat"]
+        proc = recover_run(f_retry, "--apply")
+        env = recover_json(proc)
+        attempts = f_retry.state / "attempts"
+        iso_dirs = ([p for p in attempts.iterdir() if p.is_dir()]
+                    if attempts.is_dir() else [])
+        spine_text = f_retry.spine_path.read_text(encoding="utf-8")
+        check("recover-retry-isolation",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "retry"
+              and env.get("result") == "applied"
+              and set(env.get("moved") or []) == set(cargo)
+              and env.get("remaining") == []
+              and len(iso_dirs) == 1
+              and all((iso_dirs[0] / name).exists()
+                      for name in (
+                          "status-%s-%s" % (f_retry.line, f_retry.stage),
+                          "pid-%s-%s" % (f_retry.line, f_retry.stage),
+                          "heartbeat-%s-%s.log" % (f_retry.line, f_retry.stage),
+                          "hook-event-%s.json" % f_retry.stage,
+                          "watchbeat-%s-%s" % (f_retry.line, f_retry.stage)))
+              and "spine_state: retrying" in spine_text
+              and "spine_attempt: 2" in spine_text
+              and "spine_recovery_result: applied" in spine_text,
+              "retry must isolate old carriers and write retrying/attempt+1")
+
+        # stop handoff: stalled spine + unique handoff with process_action=none
+        f_stop = recover_fixture("stop")
+        f_stop.git_base()
+        f_stop.write_status(exit_code=1, sentinel=0, run="run-1")
+        f_stop.write_log(["working"])
+        write_recover_spine(f_stop, attempt=2, retry_limit=2)
+        proc = recover_run(f_stop, "--apply")
+        env = recover_json(proc)
+        handoff = env.get("detail", {}).get("handoff")
+        handoff_text = (Path(handoff).read_text(encoding="utf-8")
+                        if handoff and Path(handoff).is_file() else "")
+        spine_text = f_stop.spine_path.read_text(encoding="utf-8")
+        check("recover-stop-handoff",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "stop"
+              and env.get("result") == "applied"
+              and bool(handoff) and "process_action=none" in handoff_text
+              and "derived=true" in handoff_text
+              and "spine_state: stalled" in spine_text
+              and "spine_recovery_action: stop" in spine_text
+              and "spine_handoff_path:" in spine_text,
+              "stop must write stalled spine and a handoff with no process "
+              "action")
+
+        # watch refresh: only the watchbeat marker is refreshed
+        f_watch = recover_fixture("watch")
+        f_watch.write_pid(run="run-1")
+        f_watch.write_heartbeat(run="run-1")
+        write_recover_spine(f_watch, attempt=1)
+        proc = recover_run(f_watch, "--apply", "--window", "200")
+        env = recover_json(proc)
+        marker = f_watch.signal_path("watchbeat")
+        marker_text = (marker.read_text(encoding="utf-8")
+                       if marker.is_file() else "")
+        repeat = recover_run(f_watch, "--apply", "--window", "200")
+        renv = recover_json(repeat)
+        check("recover-watch-refresh",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "watch"
+              and env.get("result") == "applied"
+              and "event=watch-return" in marker_text
+              and "window=200" in marker_text
+              and repeat.returncode == EXIT_OK
+              and renv.get("result") == "already-applied",
+              "watch --apply refreshes only watchbeat (watch-return) and "
+              "repeats as already-applied")
+
+        # lock contention and --break-lock (stale lock is moved, not unlinked)
+        f_lock = recover_fixture("lock")
+        f_lock.git_base()
+        f_lock.write_status(exit_code=1, sentinel=0, run="run-1")
+        f_lock.write_log(["working"])
+        write_recover_spine(f_lock, attempt=2, retry_limit=2)
+        lock_path = f_lock.state / ("recover-%s.lock" % f_lock.line)
+        holder = build_lock_holder("other-run", "stop", f_lock.stage,
+                                   at=now_epoch())
+        f_lock.write(lock_path, json.dumps(holder))
+        lock_bytes = lock_path.read_bytes()
+        spine_before_lock = f_lock.spine_path.read_bytes()
+        proc = recover_run(f_lock, "--apply", "--lock-wait", "0.1")
+        env = recover_json(proc)
+        locked_ok = (proc.returncode == EXIT_REFUSED
+                     and env.get("result") == "locked"
+                     and env.get("applied") is False
+                     and bool(env.get("detail", {}).get("holder"))
+                     and lock_path.read_bytes() == lock_bytes
+                     and f_lock.spine_path.read_bytes() == spine_before_lock)
+        proc = recover_run(f_lock, "--apply", "--lock-wait", "0.1",
+                           "--break-lock")
+        env = recover_json(proc)
+        attempts = f_lock.state / "attempts"
+        lock_dirs = ([p for p in attempts.iterdir()
+                      if p.is_dir() and p.name.startswith("lock-")]
+                     if attempts.is_dir() else [])
+        check("recover-lock-contention-break-lock",
+              locked_ok
+              and proc.returncode == EXIT_OK
+              and env.get("action") == "stop"
+              and env.get("result") == "applied"
+              and not lock_path.exists()
+              and len(lock_dirs) == 1
+              and (lock_dirs[0] / lock_path.name).read_bytes() == lock_bytes,
+              "a held lock returns locked; --break-lock moves it and retries")
 
     print("SELF-TEST: %d passed, %d failed" % (passed, failed))
     sys.exit(EXIT_OK if failed == 0 else EXIT_REFUSED)

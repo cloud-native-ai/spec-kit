@@ -836,3 +836,196 @@ def test_mirror_and_docs_owner_pins():
         "mirror parity check failed:\n%s\n%s"
         % (proc.stdout, proc.stderr))
     assert "byte-identical" in proc.stdout
+
+
+# ---------------------------------------------------------------------------
+# T039 — US6: form/envelope compatibility boundary + Script Interface Contract
+# ---------------------------------------------------------------------------
+
+CLOSED_EIGHT_FORMS = [
+    "unwatched", "dead-no-exit-record", "deadline-overrun-live",
+    "heartbeat-stalled", "artifacts-without-completion", "stale-signal",
+    "lifecycle-spine-violation", "remote-unreachable",
+]
+NEW_RECOVERY_FLAGS = (
+    "--apply", "--break-lock", "--evidence", "--lock-wait", "--salvage",
+    "--window",
+)
+SNAPSHOT_065A_ENVELOPE_FIELDS = [
+    "schema_version", "line_id", "run_id", "stage", "loop_state",
+    "verdict_source", "loop_state_reason", "watch_verdict",
+    "recovery_action", "recovery_reason", "recovery_decision",
+    "false_completion", "spine", "registry", "paths", "thresholds",
+    "evidence", "interruptions", "missing_artifacts",
+    "uncommitted_artifacts", "stale_signals", "evaluated_at",
+]
+
+
+def test_form_and_envelope_compatibility_boundary(tmp_path):
+    """C-57: interruption entries keep the 065a shape with detector 065a|065b,
+    thresholds only adds window, the eight-form vocabulary stays closed and
+    the six 065a forms are unchanged."""
+    engine = _load_engine()
+    assert engine.FORMS_065A == [
+        "unwatched", "dead-no-exit-record", "deadline-overrun-live",
+        "artifacts-without-completion", "stale-signal", "remote-unreachable",
+    ]
+    assert engine.FORMS_065B == ["heartbeat-stalled",
+                                 "lifecycle-spine-violation"]
+    assert engine.INTERRUPTION_FORMS == CLOSED_EIGHT_FORMS
+    assert len(CLOSED_EIGHT_FORMS) == 8
+    assert set(engine.FORMS_065A) | set(engine.FORMS_065B) == set(
+        engine.INTERRUPTION_FORMS)
+
+    ws = RecoveryWorkspace(tmp_path)
+    ws.write_spine(state="running", run_id="run-1",
+                   started_at=NOW - 10000, deadline=NOW + 3600)
+    pid, start = _live_pid_and_start()
+    ws.write_pid(pid=pid, start=start, run="run-1")
+    ws.write_heartbeat(run="run-1")
+    old = time.time() - 7200
+    os.utime(ws.path("heartbeat"), (old, old))
+    proc = ws.snapshot()
+    assert proc.returncode == 0, proc.stderr
+    env = _json(proc)
+
+    for field in SNAPSHOT_065A_ENVELOPE_FIELDS:
+        assert field in env, "065a envelope field missing: %s" % field
+    assert env["schema_version"] == 1
+    assert set(env["thresholds"]) == {
+        "source", "value_state", "start_grace", "deadline_grace",
+        "heartbeat_max_age", "retry_limit", "window",
+    }, "thresholds may only add window over the 065a field set"
+
+    items = env["interruptions"]
+    assert items, "fixture must produce interruptions"
+    detectors = set()
+    for item in items:
+        assert set(item) == {"form", "detail", "evidence", "detector"}, item
+        assert item["form"] in CLOSED_EIGHT_FORMS
+        assert isinstance(item["detail"], str) and item["detail"]
+        assert isinstance(item["evidence"], list)
+        assert item["detector"] in ("065a", "065b")
+        expected = ("065b" if item["form"] in engine.FORMS_065B else "065a")
+        assert item["detector"] == expected
+        detectors.add(item["detector"])
+    assert {"065a", "065b"} <= detectors, (
+        "fixture must exercise both the 065a and 065b detectors")
+    forms = [item["form"] for item in items]
+    assert forms == [f for f in CLOSED_EIGHT_FORMS if f in forms], (
+        "interruptions[] must follow the fixed I1-I8 order")
+
+
+def test_script_interface_contract_us6_guards(tmp_path):
+    """C-62: --help lists three actions, the six new recovery flags, the exit
+    ladder, watcher codes as DATA, dry-run default and no refusal claims;
+    --version is single-line identity; undeclared options (including after --)
+    exit non-zero before touching actions; _SIG_DECLARED is sorted and covers
+    the six new flags."""
+    help_proc = subprocess.run(
+        [sys.executable, str(SCRIPT), "--help"],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert help_proc.returncode == 0
+    help_text = help_proc.stdout
+    for action in ("snapshot", "recover", "check-spine"):
+        assert action in help_text, "action missing from --help: %s" % action
+    for flag in NEW_RECOVERY_FLAGS:
+        assert flag in help_text, "new flag missing from --help: %s" % flag
+    assert "Exit codes:" in help_text
+    ladder = help_text.split("Exit codes:", 1)[1]
+    for code, keywords in (
+        ("0", ("success", "succeeded")),
+        ("1", ("rejected", "refused")),
+        ("2", ("argument", "usage")),
+    ):
+        assert any(line.strip().startswith(code)
+                   and any(k in line for k in keywords)
+                   for line in ladder.splitlines()), (
+            "exit ladder rung missing for %s" % code)
+    assert "DATA" in help_text and "10-16" in help_text, (
+        "watcher verdict codes 10-16 must be stated as data")
+    assert "dry-run" in help_text and "default" in help_text
+    assert "not-implemented-in-065a" not in help_text
+    assert "refusal" not in help_text.lower(), (
+        "--help must not claim a structured refusal envelope")
+    assert "065b" not in help_text and "065c" not in help_text
+
+    ver_proc = subprocess.run(
+        [sys.executable, str(SCRIPT), "--version"],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert ver_proc.returncode == 0, ver_proc.stderr
+    version_lines = [line for line in ver_proc.stdout.splitlines() if line.strip()]
+    assert len(version_lines) == 1, version_lines
+    parts = version_lines[0].split()
+    assert len(parts) == 2 and parts[0] == "loop-state.py", version_lines[0]
+    assert re.match(r"^[0-9A-Za-z._-]+$", parts[1]), version_lines[0]
+
+    ws = RecoveryWorkspace(tmp_path)
+    ws.write_spine(state="running", run_id="run-1")
+    before = _state_signature(ws)
+    base_argv = ["--action", "snapshot", "--line-id", LINE,
+                 "--stage", STAGE, "--state-dir", str(ws.state_dir),
+                 "--spec-dir", str(ws.spec_dir), "--repo", str(ws.repo),
+                 "--spine", str(ws.spine),
+                 "--watch-script", str(ws.no_watch)]
+    for extra in (["--bogus"], ["--", "--bogus"]):
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPT), *base_argv, *extra],
+            capture_output=True, text=True, env=ws.env, timeout=120,
+        )
+        assert proc.returncode != 0, (
+            "undeclared option %s must exit non-zero" % extra)
+        assert not proc.stdout.strip().startswith("{"), (
+            "a rejected option must not reach the action envelope: %s" % extra)
+        assert _state_signature(ws) == before
+
+    engine = _load_engine()
+    declared = engine._SIG_DECLARED
+    assert isinstance(declared, tuple)
+    assert list(declared) == sorted(declared), "_SIG_DECLARED must be sorted"
+    for flag in NEW_RECOVERY_FLAGS:
+        assert flag in declared, "flag missing from _SIG_DECLARED: %s" % flag
+    assert len(declared) == len(set(declared))
+    for flag in declared:
+        assert flag in help_text, "declared flag missing from --help: %s" % flag
+
+
+def test_self_test_output_contract_and_no_refusal_loop():
+    """C-65/C-67 output contract: --self-test keeps the ok/FAIL line shape,
+    a final `SELF-TEST: N passed, M failed` summary, exit-code parity, the
+    check-spine pass + 23 violation fixtures, and no REFUSAL_OWNER loop."""
+    engine = _load_engine()
+    assert engine.REFUSAL_OWNER == {}, (
+        "REFUSAL_OWNER must be an empty compatibility seam (no refusal loop)")
+    proc = subprocess.run(
+        [sys.executable, str(SCRIPT), "--self-test"],
+        capture_output=True, text=True, timeout=120,
+    )
+    lines = [line for line in proc.stdout.splitlines() if line.strip()]
+    assert lines, "--self-test produced no output"
+    summary = re.match(r"^SELF-TEST: (\d+) passed, (\d+) failed$", lines[-1])
+    assert summary, "last line must be the summary, got %r" % lines[-1]
+    passed, failed = int(summary.group(1)), int(summary.group(2))
+    assert passed + failed > 0
+    ok_names = set()
+    fail_names = []
+    for line in lines[:-1]:
+        if line.startswith("ok "):
+            ok_names.add(line[3:])
+        else:
+            assert re.match(r"^FAIL .+ — .+$", line), (
+                "per-case line must be 'ok <case>' or 'FAIL <case> — <detail>': %r"
+                % line)
+            fail_names.append(line.split(" — ", 1)[0][5:])
+    assert len(ok_names) == passed, (len(ok_names), passed)
+    assert len(fail_names) == failed, (len(fail_names), failed)
+    assert proc.returncode == (0 if failed == 0 else 1), (
+        "exit 0 when all cases pass, 1 when any fails")
+    assert "check-spine-pass" in ok_names
+    for code in engine.VIOLATION_CODES:
+        assert "check-spine-%s" % code in ok_names, (
+            "self-test lacks the %s check-spine fixture" % code)
+    assert "not-implemented-in-065a" not in proc.stdout
+    assert "refusal" not in proc.stdout.lower()

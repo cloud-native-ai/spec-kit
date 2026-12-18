@@ -211,3 +211,21 @@ All commands run from the worktree root via the unique test entry
   ```
 - reading: the three failures are exactly the missing US5 doc/owner-reference/
   mirror updates (T034..T037); the original US3 contract guards stay green.
+
+## T039-us6-structural-guards — 2026-12-18T05:22:20Z
+
+- tree: HEAD `eaf7b1358` (US5 delivered) + the T039 US6 structural guards
+  (`test_form_and_envelope_compatibility_boundary`,
+  `test_script_interface_contract_us6_guards`) in
+  `tests/contract/test_loop_state_recovery_contract.py`.
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py`
+- exit: 0
+- passed: 10 (0 failed)
+- note: this task's guards target behaviors already delivered by T005–T031
+  (C-57 compatibility boundary + Script Interface Contract C-62), so there is
+  no red-first state to observe at authoring time. Recorded as an
+  authoring-time green run (no red-run block is emitted in `verification.md`,
+  which requires a non-zero exit for red-run records). The named node-id run
+  (`-k 'test_form_and_envelope_compatibility_boundary or
+  test_script_interface_contract_us6_guards' -v`) exits 0 with 2 passed.
+  Evidence: `test-evidence/us6-compat-guards.txt`.

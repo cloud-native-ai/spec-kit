@@ -135,24 +135,80 @@ def re_ladder(ladder_text, code, keywords):
 
 
 # ---------------------------------------------------------------------------
-# C-2 (LS-02): recover / check-spine structured refusal, per-action owner
+# C-2 (LS-02) / C-61: check-spine and recover are implemented actions
+# (single-point re-pin of the former refusal envelope expectations; the
+# function name is kept for replacement traceability)
 # ---------------------------------------------------------------------------
 
-@pytest.mark.parametrize("action,owner", [("recover", "065c"), ("check-spine", "065b")])
-def test_not_implemented_action_refusal_envelope(action, owner, tmp_path):
+def test_not_implemented_action_refusal_envelope(tmp_path):
     state_dir, spec_dir, spine = _make_fixture(tmp_path)
-    proc = _run(["--action", action, "--line-id", "demo-line",
-                 "--state-dir", str(state_dir), "--spec-dir", str(spec_dir)])
-    assert proc.returncode == 1, f"{action} refusal must exit 1, got {proc.returncode}"
+    legal_spine = state_dir / "legal-spine.md"
+    legal_spine.write_text(
+        "# Loop State Spine — demo-line\n\n"
+        "<!-- loop-state:begin -->\n"
+        "spine_schema: v1\n"
+        "spine_state: running\n"
+        "spine_stage: tasks\n"
+        "spine_attempt: 1\n"
+        "spine_pid_path: /state/pid\n"
+        "spine_status_path: /state/status\n"
+        "spine_log_path: /state/log\n"
+        "spine_heartbeat_path: /state/hb\n"
+        "spine_stage_deadline_epoch: 1790005400\n"
+        "spine_last_verdict: RUNNING\n"
+        "<!-- loop-state:end -->\n",
+        encoding="utf-8",
+    )
+    proc = _run(["--action", "check-spine", "--line-id", "demo-line",
+                 "--state-dir", str(state_dir), "--spec-dir", str(spec_dir),
+                 "--spine", str(legal_spine)])
+    assert proc.returncode == 0, (
+        f"check-spine legal spine must exit 0, got {proc.returncode}"
+    )
     envelope = json.loads(proc.stdout)
     assert envelope["schema_version"] == 1
-    assert envelope["action"] == action
+    assert envelope["action"] == "check-spine"
+    assert envelope["applied"] is False
+    assert envelope["result"] == "pass"
+    assert envelope["reason"] == "valid"
+    assert envelope["violations"] == []
+
+    invalid_spine = state_dir / "invalid-spine.md"
+    invalid_spine.write_text(
+        "# Loop State Spine — demo-line\n\nstate: running\n", encoding="utf-8")
+    proc = _run(["--action", "check-spine", "--line-id", "demo-line",
+                 "--state-dir", str(state_dir), "--spec-dir", str(spec_dir),
+                 "--spine", str(invalid_spine)])
+    assert proc.returncode == 1, (
+        f"check-spine invalid spine must exit 1, got {proc.returncode}"
+    )
+    envelope = json.loads(proc.stdout)
+    assert envelope["schema_version"] == 1
+    assert envelope["action"] == "check-spine"
     assert envelope["applied"] is False
     assert envelope["result"] == "failed"
-    assert envelope["reason"] == "not-implemented-in-065a"
-    assert envelope["owner"] == owner, f"{action} must declare owner={owner}"
-    assert isinstance(envelope.get("steps"), list) and envelope["steps"] == []
-    assert envelope.get("message"), "refusal envelope needs a user-readable message"
+    assert envelope["reason"] == "spine-invalid"
+    assert "machine-segment-missing" in {
+        item["code"] for item in envelope["violations"]
+    }
+
+    proc = _run(["--action", "recover", "--line-id", "demo-line",
+                 "--stage", "plan", "--state-dir", str(state_dir),
+                 "--spec-dir", str(spec_dir), "--spine", str(spine),
+                 "--watch-script", str(REPO_ROOT / "no-such-watch.sh"),
+                 "--start-grace", "0", "--deadline-grace", "0",
+                 "--heartbeat-max-age", "3600"])
+    assert proc.returncode in (0, 1), (
+        f"recover dry-run must exit 0 or 1, got {proc.returncode}"
+    )
+    envelope = json.loads(proc.stdout)
+    assert envelope["schema_version"] == 1
+    assert envelope["operation"] == "recover"
+    assert envelope["result"] in (
+        "dry-run", "applied", "already-applied", "locked", "refused", "failed")
+    assert envelope["reason"] != "not-implemented-in-065a"
+    assert envelope["applied"] is False
+    assert isinstance(envelope.get("steps"), list)
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,62 @@
+# US6 structural guards — 133-loop-state-recovery (T039)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+## Commands and results
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py
+rc=0
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_loop_state_recovery_contract.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [10 items]
+
+..........                                                               [100%]
+============================== 10 passed in 8.22s ==============================
+```
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py -k 'test_form_and_envelope_compatibility_boundary or test_script_interface_contract_us6_guards' -v
+rc=0
+
+```text
+[gw0] [ 50%] PASSED tests/contract/test_loop_state_recovery_contract.py::test_form_and_envelope_compatibility_boundary
+[gw1] [100%] PASSED tests/contract/test_loop_state_recovery_contract.py::test_script_interface_contract_us6_guards
+============================== 2 passed in 6.89s ===============================
+```
+
+## Guards added (C-57 / FR-016, FR-018)
+
+- `test_form_and_envelope_compatibility_boundary`:
+  - interruption entries carry exactly `form`/`detail`/`evidence`/`detector`;
+    `detector` is `065a` for the six 065a forms and `065b` for the two new forms;
+  - a live-pid + stale-heartbeat fixture exercises both detectors (`unwatched`
+    065a and `heartbeat-stalled` 065b) in the fixed I1–I8 order;
+  - `thresholds` keys equal the 065a field set plus the single additive
+    `window` field (`source`, `value_state`, `start_grace`, `deadline_grace`,
+    `heartbeat_max_age`, `retry_limit`, `window`);
+  - `FORMS_065A` unchanged (six forms), `FORMS_065B` exact, `INTERRUPTION_FORMS`
+    is the closed eight-form vocabulary; `schema_version=1` and every 065a
+    envelope top-level field are still present.
+- `test_script_interface_contract_us6_guards`:
+  - `--help`: three actions (`snapshot`/`recover`/`check-spine`), the six new
+    flags (`--apply`/`--break-lock`/`--evidence`/`--lock-wait`/`--salvage`/
+    `--window`), exit ladder 0/1/2 semantics, watcher `10-16` as DATA, dry-run
+    default, and no refusal-envelope claims (`not-implemented-in-065a`/
+    `refusal`/`065b`/`065c` absent);
+  - `--version`: exit 0, single line `<script-name> <framework-version>` with
+    script name `loop-state.py`;
+  - undeclared options (both `--bogus` and `-- --bogus`) exit non-zero without
+    reaching the action envelope and leave the fixture state unchanged;
+  - `_SIG_DECLARED` is a sorted tuple with unique members, covers all six new
+    flags, and every declared flag appears in `--help`.
+
+Pre-write gitignore-gate check-ignore for this evidence file: verdict
+`not-ignored` (intended deliverable / dated record; rc 1).

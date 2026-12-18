@@ -55,3 +55,24 @@ red_run_exit_code=1
 red_run_failing_count=3
 red_run_failing_names=tests/contract/test_loop_state_recovery_contract.py::test_mirror_and_docs_owner_pins, tests/contract/test_loop_state_recovery_contract.py::test_skill_hard_requirements_lifecycle_and_recover_pins, tests/contract/test_loop_state_recovery_contract.py::test_state_awareness_owner_reference_pins
 red_run_evidence_path=.specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
+
+## Mutation drills
+
+T045 executed three one-at-a-time mutation drills against
+`skills/external/sdd-loop-driver/scripts/loop-state.py` (pre-drill sha256
+`19d2795099f9d09a8348f0e3d7948dbb6c6e6c81ebb09ecbaa71f9182c9813a5`); each
+mutation turned at least one named test red (mutated run rc=1), then
+`git restore -- skills/external/sdd-loop-driver/scripts/loop-state.py`
+restored the byte-identical file (sha256 verified) and the same named test was
+green again:
+
+| Drill | Mutation | Named test red | Reading |
+|-------|----------|----------------|---------|
+| (i) `unwatched` | disable I1 no-watcher detection (`if False and running and not terminal`) | `tests/unit/test_loop_state_spine_recovery.py::test_interruption_order_i1_i8_and_ladder_insertion` | rc=1, 1 failed; `AssertionError: assert 'unwatched' in ['heartbeat-stalled']` |
+| (ii) `retry` moves | replace `os.replace(...)` in `retry_move_carriers()` with `pass` | `tests/integration/test_loop_state_recovery_matrix.py::test_retry_isolation_dir_and_partial_failure` | rc=1, 1 failed; carrier missing from isolation dir (`AssertionError: status`) |
+| (iii) salvage gate | make `salvage_record_complete()` always return `True` | `tests/integration/test_loop_state_recovery_matrix.py::test_salvage_gate_writes_before_commit` | rc=1, 1 failed; `AssertionError: assert 'resume' == 'retry'` |
+
+Post-restore confirmations: source and mirror sha256 equal the pre-drill hash;
+`watch-target.sh --self-test` = `39 passed, 0 failed`; 065a snapshot/Registry
+compatibility control `test_065a_snapshot_regression_control` = 1 passed.
+Full record: `test-evidence/mutation-drills.txt`.

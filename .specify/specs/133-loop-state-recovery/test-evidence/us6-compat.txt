@@ -1,0 +1,50 @@
+# US6 compatibility fixtures & no-side-effect constraints — 133-loop-state-recovery (T047)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+## Command and result
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_contract.py tests/unit/test_loop_state_spine_recovery.py tests/integration/test_loop_state_recovery_matrix.py
+rc=0
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_loop_state_contract.py tests/unit/test_loop_state_spine_recovery.py tests/integration/test_loop_state_recovery_matrix.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+...
+192 workers [63 items]
+
+...............................................................          [100%]
+====================== 63 passed, 192 warnings in 13.42s =======================
+```
+
+## Fixture and no-side-effect audit
+
+- `tmp_path` isolation: 36 occurrences in `test_loop_state_contract.py`,
+  37 in `test_loop_state_spine_recovery.py`, 58 in
+  `test_loop_state_recovery_matrix.py`; temp git repos are created under
+  `tmp_path` with explicit `-c user.email`/`-c user.name` (per-test repo),
+  never the caller repository.
+- Spine forms covered: legacy unprefixed keys inside a fence and prefix-over-
+  fallback priority (`test_spine_prefix_strip_with_fallback_and_priority`),
+  fence-less legacy spine degrades to `schema=legacy`
+  (`test_legacy_spine_without_fence_still_evaluates`), and full `spine_`
+  prefixed spines across the matrix/contract fixtures.
+- `--out` boundary and probe mutex contract tests present and green:
+  `test_out_side_effects_and_boundary`,
+  `test_recover_out_realpath_boundary_and_legal_target`,
+  `test_check_spine_out_realpath_boundary`,
+  `test_probe_shapes_a_and_b_are_accepted`, `test_probe_rejections_exit_2`,
+  `test_probe_is_mutually_exclusive_with_local_paths`,
+  `test_probe_does_not_read_local_evidence`.
+- Deterministic / no network: no `socket`/`urllib`/`requests`/`http`/
+  `urlopen` usage in the three modules; all subprocess calls are local
+  `loop-state.py`/`git` invocations on temp fixtures.
+- No new env vars or global singletons: no `os.environ[...]`,
+  `os.environ.update` or `global` mutations in the three test modules;
+  per-workspace env dicts are constructed locally and passed to subprocesses.
+- No caller-repository state written by the tests: all state dirs, spec dirs
+  and git repositories live under `tmp_path`; the worktree diff before/after
+  contains only this package's intended deliverables.
+
+Pre-write gitignore-gate check-ignore for this evidence file: verdict
+`not-ignored` (intended deliverable / dated record; rc 1).

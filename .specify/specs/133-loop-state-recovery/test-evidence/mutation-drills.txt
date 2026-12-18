@@ -1,0 +1,97 @@
+# Mutation drills — 133-loop-state-recovery (T045, C-66)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+Target file (framework source): `skills/external/sdd-loop-driver/scripts/loop-state.py`
+Pre-drill sha256 (unchanged from pre-pkg4):
+`19d2795099f9d09a8348f0e3d7948dbb6c6e6c81ebb09ecbaa71f9182c9813a5`
+Restore method per drill: `git restore -- skills/external/sdd-loop-driver/scripts/loop-state.py`
+(no `.bak`/`.backup`/`.orig` files created inside the repo).
+
+All three drills: mutated run exits 1 with at least one named guard red
+(no green-only drill); after `git restore` the sha256 equals the pre-drill
+sha256 and the same named test is green again. The mirror copy
+`.specify/skills/sdd-loop-driver/scripts/loop-state.py` was never edited and
+still has the same sha256.
+
+## Drill (i) — remove no-watcher detection (`unwatched`)
+
+Mutation: disabled the I1 block in `detect_interruptions()`
+(`if False and running and not terminal:`), so `unwatched` is never emitted.
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py::test_interruption_order_i1_i8_and_ladder_insertion --names-out /tmp/t045-mut-i-names.txt
+rc=1 · mutated sha256 `6c33e68273d9ce4bc4791f65c6378f2c5077f200807ab1def16a71ca5630ed86`
+
+```text
+FAILED tests/unit/test_loop_state_spine_recovery.py::test_interruption_order_i1_i8_and_ladder_insertion
+E       AssertionError: assert 'unwatched' in ['heartbeat-stalled']
+=============================== 1 failed, 192 warnings in 6.48s ===============================
+# failed-name list written: /tmp/t045-mut-i-names.txt (1 entries) passes=1
+```
+
+Restore: `git restore -- ...` → sha256 back to
+`19d2795099f9d09a8348f0e3d7948dbb6c6e6c81ebb09ecbaa71f9182c9813a5`
+(`restore_sha_match=yes`); same named test re-run green (`1 passed`,
+rc=0).
+
+## Drill (ii) — remove old-signal isolation (`retry` moves)
+
+Mutation: replaced the `os.replace(...)` call in `retry_move_carriers()` with
+`pass`, so carriers are reported moved but never leave the state dir.
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/integration/test_loop_state_recovery_matrix.py::test_retry_isolation_dir_and_partial_failure --names-out /tmp/t045-mut-ii-names.txt
+rc=1 · mutated sha256 `a7ef759ceabb8833ca460db4276e61ead99e17474a7fd55e29a87bb9438d5a4b`
+
+```text
+FAILED tests/integration/test_loop_state_recovery_matrix.py::test_retry_isolation_dir_and_partial_failure
+E       AssertionError: status
+E       assert False
+=============================== 1 failed in 6.69s ===============================
+# failed-name list written: /tmp/t045-mut-ii-names.txt (1 entries) passes=1
+```
+
+Restore: `git restore -- ...` → sha256 back to pre-drill (`restore_sha_match=yes`);
+same named test re-run green (`1 passed`, rc=0).
+
+## Drill (iii) — remove the salvage gate (no recorded salvage must not `resume`)
+
+Mutation: made `salvage_record_complete()` always return `True`, so complete
+artifacts without a sentinel/recorded salvage adjudicate `resume` instead of
+`retry(salvage-not-recorded)`.
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/integration/test_loop_state_recovery_matrix.py::test_salvage_gate_writes_before_commit --names-out /tmp/t045-mut-iii-names.txt
+rc=1 · mutated sha256 `a277e97ba92c868dc662980a1240429f7fbd681f081ea1e6cfc88df1a2f9a54e`
+
+```text
+FAILED tests/integration/test_loop_state_recovery_matrix.py::test_salvage_gate_writes_before_commit
+E       AssertionError: assert 'resume' == 'retry'
+=============================== 1 failed in 6.82s ===============================
+# failed-name list written: /tmp/t045-mut-iii-names.txt (1 entries) passes=1
+```
+
+Restore: `git restore -- ...` → sha256 back to pre-drill (`restore_sha_match=yes`);
+same named test re-run green (`1 passed`, rc=0).
+
+## Inverse samples and compatibility after restore
+
+- Inverse samples are pinned in the guard modules (fresh heartbeat / no pid /
+  exit record do not fire `heartbeat-stalled`; live pid or fresh heartbeat
+  excludes `lifecycle-spine-violation`; writable state dir keeps stale signals
+  isolatable; non-`--apply` / `verify` / `none` never write; `watch` only
+  refreshes the marker; salvage-incomplete stays `retry`; fresh watchbeat
+  negative sample). The restored four-module guard suite is 54 passed / 0
+  failed (`test-evidence/guard-suite.txt`).
+- `bash skills/external/sdd-loop-driver/scripts/watch-target.sh --self-test`
+  rc=0 → `SELF-TEST: 39 passed, 0 failed`.
+- `tests/integration/test_loop_state_recovery_matrix.py::test_065a_snapshot_regression_control`
+  rc=0 → `1 passed` (065a snapshot/Registry compatibility control stays green).
+- Post-restore sha256 of both framework source and mirror:
+  `19d2795099f9d09a8348f0e3d7948dbb6c6e6c81ebb09ecbaa71f9182c9813a5`
+  (byte-identical; 0 diff on target after restore).
+
+Note: after the T045 drills and their restore verification, T046 updated the
+`--self-test` fixture/cases in `loop-state.py` (self-test only; behavior code
+unchanged), so the final engine sha256 is
+`599acce3b8ed01d2eaf4f4dcb28fb2915b8a655ac8d2054d7b04887dfece2d96` (mirror
+synced byte-identically). The drill restore readings above were taken against
+the pre-T046 file `19d279...` and are byte-verified.

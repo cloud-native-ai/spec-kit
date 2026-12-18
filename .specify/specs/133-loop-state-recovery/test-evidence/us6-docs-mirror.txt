@@ -1,0 +1,68 @@
+# US6 docs landing pins & dual-identity mirrors — 133-loop-state-recovery (T043)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+## 1. Mirror generator (no source changed since T037)
+
+$ git diff --name-only eaf7b1358 -- skills/external/sdd-loop-driver/
+(empty — framework sources untouched since the US5 mirror sync)
+
+$ python3 scripts/python/sync-mirrors.py --check --only skills/external/sdd-loop-driver
+rc=0
+
+```text
+scope --only: skills/external/sdd-loop-driver
+ok    skills/external/ == .specify/skills/ (35 files, byte-identical)
+```
+
+$ cmp (four touched source/mirror pairs)
+scripts/loop-state.py cmp rc=0
+references/state-awareness.md cmp rc=0
+SKILL.md cmp rc=0
+references/stage-prompts.md cmp rc=0
+
+## 2. Doc pin modules via the unique test entry
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --names-out /tmp/t043-names.txt tests/contract/test_loop_state_recovery_contract.py tests/contract/test_sdd_loop_driver_skill.py
+rc=1 (pytest failures; both failed names are in the frozen baseline)
+
+```text
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+========================= 2 failed, 33 passed in 8.25s =========================
+# failed-name list written: /tmp/t043-names.txt (2 entries) passes=2
+```
+
+Readings:
+- recovery contract module: 10 passed / 0 failed — includes
+  `test_mirror_and_docs_owner_pins`,
+  `test_skill_hard_requirements_lifecycle_and_recover_pins`,
+  `test_state_awareness_owner_reference_pins` and the T039 US6 interface/
+  compatibility guards (SKILL/state-awareness/docs page/stage-prompts minimal
+  pointer, watch-model unchanged, mirror parity all green).
+- driver skill contract module: 23 passed / 2 failed; both failures
+  (`test_c11_self_containment_no_runtime_framework_reads`,
+  `test_the_goal_team_section_uses_the_binding_model`) are pre-existing
+  entries in `.specify/specs/133-loop-state-recovery/baseline-failed.txt`
+  (not caused by this feature; zero new names).
+
+Pre-write gitignore-gate check-ignore for this evidence file: verdict
+`not-ignored` (intended deliverable / dated record; rc 1).
+
+## Post-T046 mirror re-sync
+
+After the T046 `--self-test` fixture/case update to
+`skills/external/sdd-loop-driver/scripts/loop-state.py`:
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/external/sdd-loop-driver
+scope --only: skills/external/sdd-loop-driver
+DIFF .specify/skills/sdd-loop-driver/scripts/loop-state.py
+sync  skills/external/ -> .specify/skills/ (1 files)
+rc=0
+
+$ python3 scripts/python/sync-mirrors.py --check --only skills/external/sdd-loop-driver
+ok    skills/external/ == .specify/skills/ (35 files, byte-identical)
+rc=0
+
+$ cmp skills/external/sdd-loop-driver/scripts/loop-state.py .specify/skills/sdd-loop-driver/scripts/loop-state.py
+rc=0 (byte-identical; sha256 599acce3b8ed01d2eaf4f4dcb28fb2915b8a655ac8d2054d7b04887dfece2d96 both)

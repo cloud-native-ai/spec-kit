@@ -1,0 +1,75 @@
+# --self-test coverage and output contract — 133-loop-state-recovery (T046, C-67)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+## Command and result
+
+$ python3 skills/external/sdd-loop-driver/scripts/loop-state.py --self-test
+rc=0
+
+```text
+ok help-ladder
+ok help-watcher-codes-are-data
+ok check-spine-pass
+ok check-spine-machine-segment-missing
+... (all 23 closed violation codes)
+ok unwatched-missing-marker
+ok unwatched-expired-marker
+ok unwatched-fresh-marker-negative
+ok salvage-incomplete-no-resume
+ok salvage-complete-resume
+ok probe-local-path-mutex
+ok recover-dry-run-zero-write
+ok recover-salvage-gate
+ok recover-retry-isolation
+ok recover-stop-handoff
+ok recover-watch-refresh
+ok recover-lock-contention-break-lock
+SELF-TEST: 64 passed, 0 failed
+```
+
+Reading: 64 `ok` lines, 0 `FAIL` lines, final line matches
+`SELF-TEST: N passed, M failed`, all-pass exit 0.
+
+## Coverage and contract confirmations
+
+- check-spine: pass fixture `check-spine-pass` plus one `ok check-spine-<code>`
+  fixture for every one of the 23 `VIOLATION_CODES` (all green).
+- recover key paths (all green, no real process spawned, no network):
+  - `recover-dry-run-zero-write` — dry-run reports a resume plan and writes
+    nothing (state listing + spine bytes unchanged);
+  - `recover-salvage-gate` — complete artifacts without sentinel/recorded
+    salvage stay `retry(salvage-not-recorded)`, `requires_salvage=true`;
+  - `recover-retry-isolation` — old carriers (`status`/`pid`/`heartbeat`/
+    `hook`/`watchbeat`) move into `attempts/<attempt>-<run>-<epoch>/`,
+    `spine_state: retrying`, `spine_attempt: 2`,
+    `spine_recovery_result: applied`;
+  - `recover-stop-handoff` — `spine_state: stalled`, unique handoff with
+    `derived=true` and `process_action=none`, `spine_handoff_path` recorded;
+  - `recover-watch-refresh` — watch `--apply --window 200` refreshes only the
+    watchbeat marker (`event=watch-return`), repeat returns `already-applied`;
+  - `recover-lock-contention-break-lock` — held lock returns `locked` exit 1
+    with `detail.holder` and no write; `--break-lock` moves the lock into
+    `attempts/lock-<epoch>-<line>/` (bytes preserved) and applies the stop.
+- output line shape: every per-case line is `ok <name>` or
+  `FAIL <name> — <detail>`; final `SELF-TEST: 64 passed, 0 failed`; exit 0.
+- `REFUSAL_OWNER` refusal loop is gone: `REFUSAL_OWNER = {}` (empty
+  compatibility seam) and the self-test has no refusal case or
+  `not-implemented-in-065a` output (pinned by
+  `tests/contract/test_loop_state_recovery_contract.py::test_self_test_output_contract_and_no_refusal_loop`).
+- Self-test fixture fix: `_SelfTestFixture.write_pid()` now records the
+  actual process start token for a live pid (instead of the stale literal
+  `424242`), so the five pre-existing Linux/`/proc` self-test checks
+  (`registry-missing-continues`, `unwatched-fresh-marker-negative`,
+  `timeout-live-process-watch`,
+  `stale-signal-excluded-without-action-change`, `legacy-spine-degrades`)
+  are green; no assertion was weakened.
+
+Mirror sync after the self-test update:
+`python3 scripts/python/sync-mirrors.py --write --only skills/external/sdd-loop-driver`
+synced 1 file; `--check --only skills/external/sdd-loop-driver` rc=0
+(`35 files, byte-identical`); source and mirror `loop-state.py` sha256 both
+`599acce3b8ed01d2eaf4f4dcb28fb2915b8a655ac8d2054d7b04887dfece2d96`.
+
+Pre-write gitignore-gate check-ignore for this evidence file: verdict
+`not-ignored` (intended deliverable / dated record; rc 1).

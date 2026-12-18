@@ -1,0 +1,50 @@
+# Script Interface Contract — 133-loop-state-recovery (T042)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+## 1. Contract modules via the unique test entry
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py tests/contract/test_loop_state_contract.py
+rc=0
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_loop_state_recovery_contract.py tests/contract/test_loop_state_contract.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+...
+192 workers [38 items]
+
+......................................                                   [100%]
+============================= 38 passed in 11.67s ==============================
+```
+
+## 2. CLI probes (run from an empty scratch cwd outside the repo)
+
+- `-h` rc=0; `--help` rc=0; directory listing before == after:
+  `help_side_effects=none`.
+- `--version` rc=0; output is a single line:
+  `loop-state.py 0.0.22` (`version_lines=1`).
+- undeclared option `--bogus`: rc=2, stderr starts
+  `error: unrecognized option: --bogus`.
+- undeclared option after the separator `-- --bogus`: rc=2, stderr
+  `loop-state.py: error: unrecognized arguments: -- --bogus`.
+- `--help` refusal-envelope scan (`grep -ciE 'refusal|not-implemented-in-065a'`):
+  `0` hits — no refusal claims. The six new flags appear in the help body
+  (`grep -cE -- '--apply|--salvage|--evidence|--window|--lock-wait|--break-lock'`
+  = 14 occurrences across usage/options/description).
+
+## 3. `_SIG_DECLARED` reading (imported from the emitted script-interface block)
+
+```text
+declared_len=21
+declared_sorted=True
+declared_unique=True
+six_flags_present=True
+```
+
+The declared vocabulary is a sorted, unique 21-option tuple and includes
+`--apply`, `--break-lock`, `--evidence`, `--lock-wait`, `--salvage`, `--window`
+alongside the pre-existing options; `test_script_interface_contract_us6_guards`
+pins each declared flag against the `--help` body.
+
+Pre-write gitignore-gate check-ignore for this evidence file: verdict
+`not-ignored` (intended deliverable / dated record; rc 1).
