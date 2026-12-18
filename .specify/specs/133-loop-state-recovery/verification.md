@@ -178,3 +178,22 @@ Completion Gate verdict: all GATE-1…GATE-6 PASS.
 RS-004_joint_acceptance=pass — check-spine read-only validator + heartbeat-stalled/lifecycle-spine-violation + recover program delivered; four new guard modules 54 passed/0 failed, existing test_loop_state_contract.py 28 passed, --self-test 64 passed/0 failed; evidence test-evidence/guard-suite.txt, test-evidence/self-test.txt, test-evidence/us2-check-spine.txt, test-evidence/us3-recover.txt
 RS-005_joint_acceptance=pass — atomic state-spine write / same-line lock / retry isolation / stop handoff verified; integration lock-contention/break-lock/action-changed/two-line/atomic/prose-diff/recovery-record tests green, self-test recover-lock-contention-break-lock / recover-retry-isolation / recover-stop-handoff green; evidence test-evidence/us4-locks.txt, test-evidence/guard-suite.txt, test-evidence/self-test.txt
 RS-007_joint_acceptance=pass — deterministic unit/contract/integration guard suite green, three mutation drills each turned a named test red and were sha256-restored, name-level baseline delta comm -13 empty; evidence test-evidence/mutation-drills.txt, test-evidence/baseline-diff.txt, test-evidence/guard-suite.txt
+
+## Status-flip ruling disclosure
+
+Driver ruling (fast-fail adjudication, 2026-12-18): the T049 task-row wording
+"status stays `Planned`" conflicts with plan Constitution Check
+("`Implemented` 归 `/speckit.implement`"), the feature-integration state
+machine (`/speckit.implement` = `Planned → Implemented` via the
+Pre-Status-Flip Gate), `acceptance-hardening.md` § Feature Status and driver
+U4 (which requires both carriers to read `Implemented`). The single adopted
+reading is to flip Feature 065 to `Implemented` at close-out under the
+Pre-Status-Flip Gate (Feature 065's remaining scope 065b/065c is delivered by
+spec 133). Both lifecycle carriers — `.specify/features.md` (065 row Status)
+and `.specify/features/065-loop-interruption-recovery.md` (`**Status**`) —
+flip `Planned → Implemented` together in the single implement close-out
+commit, with the closure-acceptance-check reading (`verdict=accept`,
+`claimed_status=Planned`, `final_path` pass=7/7) recorded in
+`test-evidence/closure-verdict.json` and its `CLOSURE_READING_COMMIT` identity
+in `test-evidence/stage-evidence-index.md`. The T049 task-row wording is
+annotated in place with the same ruling.
