@@ -1,0 +1,80 @@
+# Checklist-stage gate readings — 131-pre-action-structure-review — 2026-12-18
+# Captured at: 2026-12-18T03:30:12Z (UTC); all commands run from the worktree root
+# stage_base = d0bd55351 (tasks checkpoint); worktree = /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review
+
+## 0. prerequisite (check-prerequisites.sh --json --include-plan --include-tasks)
+$ bash .specify/scripts/bash/check-prerequisites.sh --json --include-plan --include-tasks
+{"REQUIREMENTS_DIR":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review/.specify/specs/131-pre-action-structure-review","REQUIREMENT_ID":"131","FEATURE_ID":"131","FEATURE_NAME":"Pre-Action Structure Review（行动前结构审视）","AVAILABLE_DOCS":["plan.md","research.md","data-model.md","contracts/","quickstart.md","checklists/","feature-ref.md","tasks.md"],"MODE":"C","WRITABLE":true}
+exit=0
+
+## 1. validate-requirements (read-only deterministic checker; requirements.md unchanged)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/131-pre-action-structure-review/requirements.md
+file: .specify/specs/131-pre-action-structure-review/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 425 lines, 35 definition rows, 4 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## 2. validate-checklist (deterministic structural gate on the NEW dated checklist)
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/131-pre-action-structure-review/checklists/requirements-quality-2026-12-18.md --requirements .specify/specs/131-pre-action-structure-review/requirements.md --json
+{
+  "file": ".specify/specs/131-pre-action-structure-review/checklists/requirements-quality-2026-12-18.md",
+  "status": "ok",
+  "checks": [
+    {"label": "chk-contiguous", "status": "pass", "count": 0},
+    {"label": "traceability", "status": "pass", "count": 0},
+    {"label": "forbidden-leading", "status": "pass", "count": 0},
+    {"label": "file-line", "status": "pass", "count": 0},
+    {"label": "soft-cap", "status": "pass", "count": 0}
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {"lines": 104, "items": 40, "traceable": 40, "traceability_ratio": 1.0}
+}
+exit=0 — status=ok, errors=0, warnings=0; all five checks pass; 40 items / 40 traceable / ratio 1.0
+full JSON payload: .specify/specs/131-pre-action-structure-review/test-evidence/checklist-validator-requirements-quality-2026-12-18.json
+
+## 3. pre-analyze-check stage domain (tool-coverage reading; not an artifact failure)
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/131-pre-action-structure-review --stage checklist --repo .
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+exit=2 — the stage domain is {requirements,plan,tasks}; no checklist operator exists (same reading as the 124 / 125 / 127 / 128 / 129 precedent). Recorded as tool coverage, not a gate failure.
+
+## 4. flow-class lookup (once per stage; execution class → gate set unchanged)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:131-pre-action-structure-review"
+unit_id: spec:131-pre-action-structure-review
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+## 5. G-checklist-reader first-run (doc-consistency-check reader face on the NEW dated checklist)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/131-pre-action-structure-review/checklists/requirements-quality-2026-12-18.md
+doc-consistency-check: verify
+checked_at: 2026-12-18T03:29:54Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+exit=0
+# The new checklist carries non-empty **Readers**: (file line 8; non-empty line 7) and **Reading scenario**: (file line 9; non-empty line 8) within the first 40 non-empty lines, using the existing READER_MARKERS syntax.
+
+## 6. Requirements integrity (unchanged)
+$ git diff --exit-code -- .specify/specs/131-pre-action-structure-review/requirements.md .specify/specs/131-pre-action-structure-review/checklists/requirements.md
+exit=0 (empty output — requirements.md and the prior checklists/requirements.md untouched)
+
+## 7. TEST BUDGET (E3) — targeted-set-v1 with stage_base=d0bd55351
+status=not-run-docs-only (docs-only stage: new dated checklist + stage evidence only; no executable or test path changed; see test-evidence/checklist.jsonl)
