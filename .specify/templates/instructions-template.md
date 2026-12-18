@@ -331,3 +331,9 @@ No registration tables — agents discover resources from the filesystem:
 ## Agent Anti-Patterns (agent 反模式)
 
 A shared registry of operations agents MUST avoid — unescaped regex metacharacters in grep/find (e.g. `grep [CN]` is a character class, never a literal), shell-expanded literals judged as missing, over-broad `find` roots, text search used as an existence oracle, and searches that ignore the live/dated boundary — is owned by `shared/guidelines/agent-anti-patterns.md`; read it before shell text-matching and follow its fixed practices. The list accumulates through the feedback mechanism (`/speckit.feedback`): a new anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.
+
+## MIEB (Make It Even Better · 我可以做的更好)
+
+MIEB is a bounded over-delivery policy: an agent may accept a small, evidence-grounded correction only inside the user's stated scope, and otherwise follows the user's wording verbatim. This section is a pointer; the single meaning owner is `.specify/shared/definitions/mieb-definitions.md` and machine-read value domains live in `.specify/shared/declarations/facts/mieb-activation.yaml`.
+
+Entry line: `python3 .specify/scripts/python/mieb-assessment.py --user-projection <user.json> --agent-projection <agent.json> --candidates <candidates.json> [--json] [--repo PATH]` renders the closed-schema reading and disclosure on both faces and writes nothing.

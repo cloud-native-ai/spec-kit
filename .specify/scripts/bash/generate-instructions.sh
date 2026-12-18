@@ -191,7 +191,19 @@ main() {
     #   rule: the historical smallest-N*1024 headroom rule - the smallest N*1024 with
     #     (N*1024 - 1) - 41319 >= 1024. 41984 fails (664 B); 43008 leaves 1688 B and
     #     is the first that passes. The run reports the measured headroom below.
-INSTRUCTIONS_BUDGET_BYTES=43008
+    #
+    # Raise record (Feature 130 - MIEB ambient section):
+    #   old value: 43008
+    #   new value: 45056
+    #   measured live size after injection: 43653 B (this repository, 2026-12-18)
+    #   reason: the new `## MIEB (Make It Even Better · 我可以做的更好)` pointer
+    #     section. The trunk had consumed the 113 raise's headroom since
+    #     2026-11-28, so the section crossed the old budget; no existing section was
+    #     trimmed. The owner page carries every rule; this section is a pointer.
+    #   rule: the historical smallest-N*1024 headroom rule - the smallest N*1024 (N=44)
+    #     with (N*1024 - 1) - 43653 >= 1024. 44032 fails (378 B); 45056 leaves 1402 B
+    #     and is the first that passes. The run reports the measured headroom below.
+INSTRUCTIONS_BUDGET_BYTES=45056
 
     mkdir -p "$TARGET_DIR"
 
