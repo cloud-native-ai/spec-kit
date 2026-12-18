@@ -180,14 +180,21 @@ BASELINE_COMMIT = "c1cd4600"
 #: the 077 wiring card, so the C-007 judgement keeps its shape — stripping the card
 #: restores the pinned bytes — and only the pinned values move. Freshly computed with
 #: the module's own strip_wiring; disclosed in the feature's verification record.
+#: Re-measured 2026-12-18 (Feature 132): `templates/commands/plan.md` and
+#: `implement.md` gain one authored Pinning pointer bullet inside `## Skill Delegation`
+#: (outside the 077 wiring card), per contracts/wiring-and-distribution C-28/C-29. The
+#: strip-away-the-card leg is unchanged in substance — stripping the card still
+#: restores the frozen body plus that authored bullet — and only the two pinned values
+#: move. Freshly computed with the module's own strip_wiring; disclosed in the
+#: feature's verification record.
 BASELINE_SHA256 = {
     "requirements": "290a8f6131cca61a6f98597a12be77be8c97a09c6f6e5de2c0e57ee84b3fa855",
     "clarify": "392e16db981c6a4feafc45e9ba188ead1b28006cdb1430ae9632f05242d3b3d3",
-    "plan": "744560506c3e58862833b67fd15bb73031ae6ac29c34d595671475b4c2848549",
+    "plan": "2e760ce96b195d4e85a1797f2a1cf8ec39c900ac90e4e7ef3679664e031ebc01",
     "tasks": "402d9331996e4b62886e9e97dc62cfa7bbc5d0e91e266e884bd69cbae1f292b0",
     "checklist": "6d9b9f5fe508793eaac5e112093e45c2c77ba430f193fc16be3e3ea1c9f5ea95",
     "analyze": "4f8fe2ee72018b77d63be25412d23df23a7a6a3af28a6d3d726ea6c8546d22a3",
-    "implement": "31d3f77de2edb667427e1a206c16ac412885259e630b1e241ea9e37aeefa96c9",
+    "implement": "279da3b6a3401bc55b1aa90fa9906b239b0ffd27a5ff5fa3fbecc2d360d6584e",
 }
 
 # The two pre-077 wiring entry points keep their bytes in this feature.
