@@ -172,3 +172,9 @@ candidate close-out tree (all 52 task rows `[X]`, `deferred_tasks=` empty).
 - **GATE-6** — Gitignore Discipline two checkpoints recorded: T001 `check-ignore` reading in `notes/pre-change-measurements.md` (`not-ignored` intended deliverable) and T049/final `scope-closure.txt` per-path `check-ignore` verdicts for all 131 changed/untracked paths (`131/131 not-ignored`, 0 ignored scratch) + `classify` readings for every staging/commit candidate set (rc 0, all `intended`, denied candidates never staged). Verdict: **PASS**.
 
 Completion Gate verdict: all GATE-1…GATE-6 PASS.
+
+## Joint acceptance (in-scope runtime rows RS-004, RS-005, RS-007)
+
+RS-004_joint_acceptance=pass — check-spine read-only validator + heartbeat-stalled/lifecycle-spine-violation + recover program delivered; four new guard modules 54 passed/0 failed, existing test_loop_state_contract.py 28 passed, --self-test 64 passed/0 failed; evidence test-evidence/guard-suite.txt, test-evidence/self-test.txt, test-evidence/us2-check-spine.txt, test-evidence/us3-recover.txt
+RS-005_joint_acceptance=pass — atomic state-spine write / same-line lock / retry isolation / stop handoff verified; integration lock-contention/break-lock/action-changed/two-line/atomic/prose-diff/recovery-record tests green, self-test recover-lock-contention-break-lock / recover-retry-isolation / recover-stop-handoff green; evidence test-evidence/us4-locks.txt, test-evidence/guard-suite.txt, test-evidence/self-test.txt
+RS-007_joint_acceptance=pass — deterministic unit/contract/integration guard suite green, three mutation drills each turned a named test red and were sha256-restored, name-level baseline delta comm -13 empty; evidence test-evidence/mutation-drills.txt, test-evidence/baseline-diff.txt, test-evidence/guard-suite.txt
