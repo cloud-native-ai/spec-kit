@@ -4117,6 +4117,13 @@ def emit_recover(args, envelope):
     sys.exit(recover_exit_code(envelope["result"]))
 
 
+def recovery_attempt_text(attempt):
+    """C-37: `spine_recovery_attempt` is always a decimal numeric string."""
+    if isinstance(attempt, int) and not isinstance(attempt, bool):
+        return str(attempt)
+    return "0"
+
+
 def spine_write_safe(spine_path, updates):
     if not spine_path:
         return False
@@ -4220,6 +4227,15 @@ def do_recover(args, parser):
         else:
             fail_usage("--salvage is only legal when the adjudicated action "
                        "is resume (exit 2)")
+
+    # C-28/C-48: re-run the resume known-attempt precondition after the
+    # --salvage reclassification (PKG2-F001): a resume reclassified from
+    # retry(salvage-not-recorded) with a missing spine_attempt must still
+    # downgrade to retry(attempt-unknown).
+    if action == "resume" and attempt is None:
+        action = "retry"
+        reason = "attempt-unknown"
+        detail["rewritten_from"] = "resume"
 
     # R-16b: --window only legal when the adjudicated action is watch.
     if args.window is not None and action != "watch":
@@ -4358,7 +4374,7 @@ def do_recover(args, parser):
             "spine_recovery_result": "pending",
             "spine_recovery_at": now_iso_utc(),
             "spine_recovery_run_id": run_id,
-            "spine_recovery_attempt": str(attempt),
+            "spine_recovery_attempt": recovery_attempt_text(attempt),
             "spine_recovery_reason": reason,
         }
         if args.salvage:
@@ -4458,7 +4474,7 @@ def do_recover(args, parser):
             "spine_recovery_result": "pending",
             "spine_recovery_at": now_iso_utc(),
             "spine_recovery_run_id": run_id,
-            "spine_recovery_attempt": str(attempt_current),
+            "spine_recovery_attempt": recovery_attempt_text(attempt_current),
             "spine_recovery_reason": reason,
         }
         if not spine_write_safe(spine_path, pending):
@@ -4556,7 +4572,7 @@ def do_recover(args, parser):
             "spine_recovery_result": "pending",
             "spine_recovery_at": now_iso_utc(),
             "spine_recovery_run_id": run_id,
-            "spine_recovery_attempt": str(attempt_current),
+            "spine_recovery_attempt": recovery_attempt_text(attempt_current),
             "spine_recovery_reason": reason,
         }
         if not spine_write_safe(spine_path, pending):

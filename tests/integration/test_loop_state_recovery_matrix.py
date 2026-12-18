@@ -1046,3 +1046,77 @@ def test_065a_snapshot_regression_control(tmp_path):
         assert item["detector"] in ("065a", "065b")
     assert sorted(p.name for p in ws.state_dir.iterdir()) == before
     assert ws.spine.read_bytes() == spine_before
+
+
+# ---------------------------------------------------------------------------
+# implement-repair-r2 — PKG2-F001 regression
+# ---------------------------------------------------------------------------
+
+def test_salvage_reclassification_rechecks_attempt_unknown(tmp_path):
+    """C-27/C-28/C-30/C-37/C-42 (PKG2-F001): a retry(salvage-not-recorded)
+    decision with a missing spine_attempt that --salvage --evidence
+    reclassifies to resume(salvage-accepted) MUST re-run the resume
+    known-attempt precondition and downgrade to retry(attempt-unknown) on
+    both dry-run and --apply: no resume commit, no resume pending or
+    spine_salvage write, no crash (valid schema_version=1 envelope), and a
+    numeric spine_recovery_attempt."""
+    ws = MatrixWorkspace(tmp_path / "salvage-attempt-unknown")
+    base = ws.init_git()
+    ws.write_artifact("tasks.md")
+    ws.write_artifact("notes/salvage.md")
+    ws.write_status(exit_code=0, sentinel=0)
+    ws.write_log(["working"])
+    ws.write_spine(state="running", base_commit=base, attempt=None,
+                   run_id="run-1")
+    assert "spine_attempt:" not in _spine_text(ws)
+
+    snap = ws.snapshot()
+    assert snap.returncode == 0, snap.stderr
+    senv = _json(snap)
+    assert senv["recovery_action"] == "retry"
+    assert senv["recovery_reason"] == "salvage-not-recorded"
+    assert senv["recovery_decision"]["blocked_by"] == []
+
+    head = ws.head()
+    spine_before = ws.spine.read_bytes()
+
+    # -- dry-run: downgrade to retry(attempt-unknown), zero write ----------
+    dry = ws.recover("--salvage", "--evidence", "notes/salvage.md")
+    assert dry.returncode == 0, dry.stderr
+    denv = _json(dry)
+    assert denv["schema_version"] == 1
+    assert denv["operation"] == "recover"
+    assert denv["action"] == "retry"
+    assert denv["reason"] == "attempt-unknown"
+    assert denv["result"] == "dry-run"
+    assert denv["applied"] is False
+    assert denv["requires_salvage"] is False
+    assert "commit" not in " ".join(denv["steps"]).lower()
+    assert ws.head() == head
+    assert ws.spine.read_bytes() == spine_before
+    assert not (ws.state_dir / "attempts").exists()
+
+    # -- --apply: existing retry semantics; never a resume commit/pending ---
+    proc = ws.recover("--apply", "--salvage", "--evidence",
+                      "notes/salvage.md")
+    assert proc.returncode == 0, proc.stderr
+    env = _json(proc)
+    assert env["schema_version"] == 1
+    assert env["operation"] == "recover"
+    assert env["action"] == "retry"
+    assert env["reason"] == "attempt-unknown"
+    assert env["result"] == "applied"
+    assert env["applied"] is True
+    assert ws.head() == head, "the downgraded retry must not create a commit"
+    spine = _spine_text(ws)
+    assert "spine_state: retrying" in spine
+    assert "spine_attempt: 1" in spine
+    assert "spine_retry_reason: attempt-unknown" in spine
+    assert "spine_recovery_action: retry" in spine
+    assert "spine_recovery_result: applied" in spine
+    assert "spine_recovery_result: pending" not in spine
+    assert re.search(r"^spine_recovery_attempt: \d+$", spine, re.M), spine
+    assert "spine_recovery_attempt: 0" in spine
+    assert "spine_recovery_reason: attempt-unknown" in spine
+    assert "spine_salvage" not in spine
+    assert ws.check_spine().returncode == 0
