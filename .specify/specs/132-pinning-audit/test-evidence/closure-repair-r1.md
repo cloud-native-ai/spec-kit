@@ -15,4 +15,4 @@ Fix (test pin re-measured with the module's own `strip_wiring` + `_sha256_text`,
 Readings:
 - targeted (2 modules): 169 passed / 3 failed (3 failures all baseline members: `test_c06_registry_rows_resolve`, `test_wc11_feature_row_name_description`, `test_wc10_feature_062_status_held`) — `test-evidence/closure-repair-targeted.txt`
 - closure in-slot-rerun: `final-failed-r2.txt` 282 entries; `comm -13 baseline(285) final-failed-r2(282)` → new 0 / fixed 3 — `test-evidence/closure-suite-r2.txt`, `closure-new-failures-r2.txt`, `closure-fixed-r2.txt`
-- repair commit: `PENDING`
+- repair commit: `5e7e36481`
