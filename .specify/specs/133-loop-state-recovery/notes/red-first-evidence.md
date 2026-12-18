@@ -62,3 +62,61 @@ All commands run from the worktree root via the unique test entry
   ```
   (exact sorted failing names above; the three failures are the missing 065b vocabulary
   and detectors — no fixture/import errors in the shared layer.)
+
+## T010-us2-unit-matrix — 2026-12-18T04:18Z
+
+- tree: HEAD `e080ced26` (shared layer + US1 forms/ladder) + the five new T010 matrix
+  tests; the strict validator (`validate_spine_text`, T013) is not implemented yet.
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py`
+- exit: 1
+- failing count: 5 (8 passed: T004 shared-layer + T006 US1 tests)
+- failing names (sorted):
+  ```text
+  tests/unit/test_loop_state_spine_recovery.py::test_check_spine_legal_segments_pass_with_zero_violations
+  tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_fence_and_line_violations
+  tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_required_state_salvage_conflict
+  tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_state_and_type_violations
+  tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_violation_rule_order
+  ```
+- output (decisive excerpt):
+  ```text
+  E       AttributeError: module 'loop_state_spine_recovery_engine' has no attribute 'validate_spine_text'
+  =================== 5 failed, 8 passed, 192 warnings in 6.85s ===================
+  FAILED tests/unit/test_loop_state_spine_recovery.py::test_check_spine_legal_segments_pass_with_zero_violations
+  FAILED tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_fence_and_line_violations
+  FAILED tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_required_state_salvage_conflict
+  FAILED tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_state_and_type_violations
+  FAILED tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_violation_rule_order
+  ```
+- reading: all five failures are the single missing US2 validator core (T013); the
+  shared-layer and US1 tests stay green. No fixture/import errors.
+
+## T011-us2-contract — 2026-12-18T04:19Z
+
+- tree: HEAD `e080ced26` + the new contract module; `check-spine` still returns the
+  065a structured refusal (T012..T016 not started).
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_check_spine_contract.py`
+- exit: 1
+- failing count: 8 (0 passed)
+- failing names (sorted):
+  ```text
+  tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_envelope_fields_and_violation_shape
+  tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_identity_checks_in_temp_git_repo
+  tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_identity_skipped_when_repo_absent_or_unreadable
+  tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_out_realpath_boundary
+  tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_pass_fail_and_exit_ladder
+  tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_readonly_mtime_and_content_audit
+  tests/contract/test_loop_state_check_spine_contract.py::test_closed_23_code_table_names_verbatim
+  tests/contract/test_loop_state_check_spine_contract.py::test_legacy_spine_split_check_spine_rejects_snapshot_degrades
+  ```
+- output (decisive excerpt):
+  ```text
+  E       AssertionError: VIOLATION_CODES must carry the closed 23-code table verbatim, in order
+  E       assert [] == ['machine-seg...ine-key', ...]
+  E       AssertionError: assert 'not-implemented-in-065a' == 'spine-invalid'
+  E       AssertionError: assert 1 == 0   # refusal envelope returned where pass was expected
+  ============================== 8 failed in 6.34s ===============================
+  ```
+- reading: all eight failures are the not-yet-implemented check-spine CLI/validator
+  (T012..T016); the module is a clean red-first contract guard with no fixture or import
+  errors.

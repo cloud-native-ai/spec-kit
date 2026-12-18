@@ -15,3 +15,19 @@ red_run_exit_code=1
 red_run_failing_count=3
 red_run_failing_names=tests/unit/test_loop_state_spine_recovery.py::test_heartbeat_stalled_warning_and_inverse_samples, tests/unit/test_loop_state_spine_recovery.py::test_interruption_order_i1_i8_and_ladder_insertion, tests/unit/test_loop_state_spine_recovery.py::test_lifecycle_spine_violation_and_exclusions
 red_run_evidence_path=.specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
+
+## Red-run record — T010-us2-unit-matrix
+
+red_run_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py
+red_run_exit_code=1
+red_run_failing_count=5
+red_run_failing_names=tests/unit/test_loop_state_spine_recovery.py::test_check_spine_legal_segments_pass_with_zero_violations, tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_fence_and_line_violations, tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_required_state_salvage_conflict, tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_state_and_type_violations, tests/unit/test_loop_state_spine_recovery.py::test_check_spine_matrix_violation_rule_order
+red_run_evidence_path=.specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
+
+## Red-run record — T011-us2-contract
+
+red_run_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_check_spine_contract.py
+red_run_exit_code=1
+red_run_failing_count=8
+red_run_failing_names=tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_envelope_fields_and_violation_shape, tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_identity_checks_in_temp_git_repo, tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_identity_skipped_when_repo_absent_or_unreadable, tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_out_realpath_boundary, tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_pass_fail_and_exit_ladder, tests/contract/test_loop_state_check_spine_contract.py::test_check_spine_readonly_mtime_and_content_audit, tests/contract/test_loop_state_check_spine_contract.py::test_closed_23_code_table_names_verbatim, tests/contract/test_loop_state_check_spine_contract.py::test_legacy_spine_split_check_spine_rejects_snapshot_degrades
+red_run_evidence_path=.specify/specs/133-loop-state-recovery/notes/red-first-evidence.md

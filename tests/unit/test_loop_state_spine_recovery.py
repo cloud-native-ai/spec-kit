@@ -773,3 +773,225 @@ def test_interruption_order_i1_i8_and_ladder_insertion(tmp_path):
     )
     assert env["recovery_reason"] == "lifecycle-spine-violation"
 
+
+# ---------------------------------------------------------------------------
+# T010 — US2: check-spine validation matrix (C-03..C-10, FR-002/FR-003)
+# ---------------------------------------------------------------------------
+
+RUNNING_LINES = [
+    "spine_schema: v1",
+    "spine_state: running",
+    "spine_stage: tasks",
+    "spine_attempt: 1",
+    "spine_pid_path: /state/pid",
+    "spine_status_path: /state/status",
+    "spine_log_path: /state/log",
+    "spine_heartbeat_path: /state/hb",
+    "spine_stage_deadline_epoch: 1790005400",
+    "spine_last_verdict: RUNNING",
+]
+RETRYING_LINES = [
+    "spine_schema: v1",
+    "spine_state: retrying",
+    "spine_stage: tasks",
+    "spine_attempt: 1",
+    "spine_retry_reason: timeout",
+]
+STALLED_LINES = [
+    "spine_schema: v1",
+    "spine_state: stalled",
+    "spine_stage: tasks",
+    "spine_attempt: 1",
+    "spine_stall_reason: manual-stop",
+    "spine_evidence: notes/a.md",
+]
+REENTRY_LINES = [
+    "spine_schema: v1",
+    "spine_state: reentry-required",
+    "spine_stage: tasks",
+    "spine_attempt: 1",
+    "spine_last_verdict: INCOMPLETE",
+    "spine_evidence: notes/a.md",
+]
+DONE_LINES = [
+    "spine_schema: v1",
+    "spine_state: done",
+    "spine_stage: tasks",
+    "spine_attempt: 1",
+    "spine_last_verdict: DONE",
+]
+
+
+def _seg(lines):
+    return "<!-- loop-state:begin -->\n" + "\n".join(lines) + "\n<!-- loop-state:end -->\n"
+
+
+def _replace_line(lines, key, new_line):
+    out = []
+    for line in lines:
+        name = line.split(":", 1)[0].strip()
+        out.append(new_line if name == key else line)
+    return out
+
+
+def _drop_line(lines, key):
+    return [line for line in lines if line.split(":", 1)[0].strip() != key]
+
+
+def _validate(text):
+    engine = _load_engine()
+    fields, violations = engine.validate_spine_text(text)
+    for violation in violations:
+        assert set(violation) == {"code", "field", "detail"}, violation
+        assert isinstance(violation["detail"], str) and violation["detail"]
+    return fields, [(v["code"], v["field"]) for v in violations]
+
+
+def test_check_spine_legal_segments_pass_with_zero_violations():
+    """C-05..C-09: legal segments for each of the five states pass with zero
+    violations; unknown spine_* keys are retained without violations."""
+    for label, lines in (
+        ("running", RUNNING_LINES),
+        ("retrying", RETRYING_LINES),
+        ("stalled", STALLED_LINES),
+        ("reentry-required", REENTRY_LINES),
+        ("done", DONE_LINES),
+    ):
+        _, codes = _validate(_seg(lines))
+        assert codes == [], f"legal {label} segment must pass: {codes}"
+
+    salvage_ok = RUNNING_LINES + [
+        "spine_salvage: accepted",
+        "spine_salvage_evidence: notes/salvage.md",
+        "spine_salvage_at: 2026-12-18T00:00:00Z",
+    ]
+    assert _validate(_seg(salvage_ok))[1] == []
+
+    fields, codes = _validate(_seg(RUNNING_LINES + ["spine_custom_unknown: keep-me"]))
+    assert codes == []
+    assert fields.get("custom_unknown") == "keep-me"
+
+
+def test_check_spine_matrix_fence_and_line_violations():
+    """C-03/C-04/C-05: missing fence, malformed fence order (no crash), schema
+    unsupported, malformed line, duplicate key, bare state, non-spine key and
+    empty value each produce a distinguishable violation."""
+    assert _validate("plain legacy text\n")[1] == [
+        ("machine-segment-missing", "spine_schema")]
+    malformed = (
+        "<!-- loop-state:end -->\n"
+        "spine_schema: v1\n"
+        "<!-- loop-state:begin -->\n"
+    )
+    assert _validate(malformed)[1] == [("malformed-fence", "spine_schema")]
+    assert _validate(_seg(_replace_line(
+        RUNNING_LINES, "spine_schema", "spine_schema: v2")))[1] == [
+        ("schema-unsupported", "spine_schema")]
+    assert _validate(_seg(RUNNING_LINES + ["oops"]))[1] == [
+        ("malformed-line", None)]
+    assert _validate(_seg(
+        RUNNING_LINES + ["spine_note: a", "spine_note: b"]))[1] == [
+        ("duplicate-key", "spine_note")]
+    assert _validate(_seg(RUNNING_LINES + ["state: running"]))[1] == [
+        ("bare-state-key", "state")]
+    assert _validate(_seg(RUNNING_LINES + ["foo: bar"]))[1] == [
+        ("non-spine-key", "foo")]
+    assert _validate(_seg(RUNNING_LINES + ["spine_note:"]))[1] == [
+        ("empty-value", "spine_note")]
+
+
+def test_check_spine_matrix_state_and_type_violations():
+    """C-05/C-06: state/stage enums and the type rules (attempt, epochs,
+    verdict, evidence) each produce a distinguishable violation."""
+    assert _validate(_seg(_drop_line(RUNNING_LINES, "spine_state")))[1] == [
+        ("state-missing", "spine_state")]
+    assert _validate(_seg(_replace_line(
+        RUNNING_LINES, "spine_state", "spine_state: bogus")))[1] == [
+        ("invalid-state", "spine_state")]
+    assert _validate(_seg(_replace_line(
+        RUNNING_LINES, "spine_stage", "spine_stage: nope")))[1] == [
+        ("invalid-stage", "spine_stage")]
+    assert _validate(_seg(_replace_line(
+        RUNNING_LINES, "spine_attempt", "spine_attempt: abc")))[1] == [
+        ("invalid-integer", "spine_attempt")]
+    assert _validate(_seg(_replace_line(
+        RUNNING_LINES, "spine_attempt", "spine_attempt: -2")))[1] == [
+        ("negative-attempt", "spine_attempt")]
+    assert _validate(_seg(_replace_line(
+        RUNNING_LINES, "spine_stage_deadline_epoch",
+        "spine_stage_deadline_epoch: abc")))[1] == [
+        ("invalid-epoch", "spine_stage_deadline_epoch")]
+    assert _validate(_seg(
+        RUNNING_LINES + ["spine_stage_started_at: 0"]))[1] == [
+        ("invalid-epoch", "spine_stage_started_at")]
+    assert _validate(_seg(_replace_line(
+        REENTRY_LINES, "spine_last_verdict",
+        "spine_last_verdict: MAYBE")))[1] == [
+        ("invalid-verdict", "spine_last_verdict")]
+    assert _validate(_seg(_replace_line(
+        REENTRY_LINES, "spine_evidence",
+        "spine_evidence: notes/a.md, ,notes/b.md")))[1] == [
+        ("invalid-evidence", "spine_evidence")]
+
+
+def test_check_spine_matrix_required_state_salvage_conflict():
+    """C-07/C-08/C-09: per-state required fields, retrying attempt rules,
+    salvage consistency and verdict/state conflicts."""
+    assert _validate(_seg(_drop_line(RUNNING_LINES, "spine_pid_path")))[1] == [
+        ("missing-required-field", "spine_pid_path")]
+    assert _validate(_seg(_drop_line(DONE_LINES, "spine_stage")))[1] == [
+        ("missing-required-field", "spine_stage")]
+    assert _validate(_seg(_replace_line(
+        RETRYING_LINES, "spine_attempt", "spine_attempt: 0")))[1] == [
+        ("invalid-attempt", "spine_attempt")]
+    assert _validate(_seg(_drop_line(RETRYING_LINES, "spine_retry_reason")))[1] == [
+        ("missing-required-field", "spine_retry_reason")]
+    assert _validate(_seg(_drop_line(RETRYING_LINES, "spine_attempt")))[1] == [
+        ("missing-required-field", "spine_attempt")]
+    assert _validate(_seg(RUNNING_LINES + ["spine_salvage: accepted"]))[1] == [
+        ("incomplete-salvage", "spine_salvage")]
+    assert _validate(_seg(
+        RUNNING_LINES + ["spine_salvage_evidence: notes/x.md"]))[1] == [
+        ("unexpected-salvage-fields", "spine_salvage")]
+    assert _validate(_seg(RUNNING_LINES + [
+        "spine_salvage: none",
+        "spine_salvage_at: 2026-12-18T00:00:00Z",
+    ]))[1] == [("unexpected-salvage-fields", "spine_salvage")]
+    assert _validate(_seg(_replace_line(
+        DONE_LINES, "spine_last_verdict",
+        "spine_last_verdict: FAILED")))[1] == [
+        ("verdict-state-conflict", "spine_last_verdict")]
+    assert _validate(_seg(
+        STALLED_LINES + ["spine_last_verdict: DONE"]))[1] == [
+        ("verdict-state-conflict", "spine_last_verdict")]
+
+
+def test_check_spine_matrix_violation_rule_order():
+    """C-11: violations follow the C-03 -> C-10 rule order."""
+    bad = _seg([
+        "spine_schema: v2",
+        "spine_state: running",
+        "spine_stage: tasks",
+        "spine_attempt: abc",
+        "spine_pid_path: /state/pid",
+        "spine_status_path: /state/status",
+        "spine_log_path: /state/log",
+        "spine_stage_deadline_epoch: abc",
+        "spine_last_verdict: DONE",
+        "foo: bar",
+        "spine_note:",
+        "spine_salvage_evidence: notes/x.md",
+    ])
+    _, codes = _validate(bad)
+    assert codes == [
+        ("non-spine-key", "foo"),
+        ("empty-value", "spine_note"),
+        ("schema-unsupported", "spine_schema"),
+        ("invalid-integer", "spine_attempt"),
+        ("invalid-epoch", "spine_stage_deadline_epoch"),
+        ("missing-required-field", "spine_heartbeat_path"),
+        ("unexpected-salvage-fields", "spine_salvage"),
+        ("verdict-state-conflict", "spine_last_verdict"),
+    ], codes
+
+
