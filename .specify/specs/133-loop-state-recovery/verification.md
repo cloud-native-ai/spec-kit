@@ -197,3 +197,18 @@ commit, with the closure-acceptance-check reading (`verdict=accept`,
 `test-evidence/closure-verdict.json` and its `CLOSURE_READING_COMMIT` identity
 in `test-evidence/stage-evidence-index.md`. The T049 task-row wording is
 annotated in place with the same ruling.
+
+DoD-8 void disposition (implement-repair-r3, PKG4-F001): the `tasks.md` DoD-8
+premise sentence "Feature 065 状态仍为 `Planned`" is **void** — measured false:
+close-out commit `b021a6919` flipped both lifecycle carriers
+(`.specify/features.md` 065 row Status and
+`.specify/features/065-loop-interruption-recovery.md` `**Status**`) from
+`Planned` to `Implemented` under the Pre-Status-Flip Gate, and the owner
+`.specify/shared/workflow/feature-integration.md` § Status State Machine assigns
+`Planned → Implemented` to `/speckit.implement`. Disposed per Pre-Status-Flip
+Gate item 7: cited measurement in this paragraph, inline annotation on the
+`**DoD Status**` line (`green-with-void`), and surfacing in the wrap-up
+report; the remaining DoD-8 clauses (both carriers synchronized, no Feature 133
+row/detail, no push, no automatic kill/merge/evidence deletion/worktree
+removal) remain satisfied. The inline annotation on the DoD-8 row in
+`tasks.md` carries the same ruling.

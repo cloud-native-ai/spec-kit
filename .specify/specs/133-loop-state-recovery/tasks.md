@@ -23,9 +23,9 @@
 - DoD-5: 框架源 `skills/external/sdd-loop-driver/` 四处编辑（`scripts/loop-state.py`、`references/state-awareness.md`、`SKILL.md`、`references/stage-prompts.md` 最小指针）经 `scripts/python/sync-mirrors.py --write --only skills/external/sdd-loop-driver` 投影，`--check --only skills/external/sdd-loop-driver` 零漂移且四对 `cmp` 字节一致；`docs/reference/skills/sdd-loop-driver.md` 同步更新；`references/watch-model.md`、`watch-target.sh`、`line-registry.py` 零改动
 - DoD-6: 文档取值与代码一致：`references/state-awareness.md` 成文两类形态、`check-spine` 规则与违规码指针、恢复动作/锁/隔离/上送件/恢复记录字段与生命周期/watchbeat，保留 §Derived Mapping 与 §Stage Artifact Map 原样，且客户端中性（shipped roots 不出现 `Feature NNN` 或框架 spec 路径形态）
 - DoD-7: `.specify/specs/133-loop-state-recovery/verification.md` 以 `SC-001`…`SC-010` 逐条记录状态/命令/输出/证据（final-path SC-001…SC-007 为 `pass`）并含三键 smoke 记录、五项红跑记录块与 mutation drill 记录；范围闭合审计 violation 0
-- DoD-8: Feature 065 状态仍为 `Planned`（终态推进归 implement/review/seal）；`.specify/features/065-loop-interruption-recovery.md` 与 `.specify/features.md` 065 行同步；无 Feature 133 行/详情；不 push、不自动 kill/merge/删除证据/worktree
+- DoD-8: Feature 065 状态仍为 `Planned`（终态推进归 implement/review/seal）；`.specify/features/065-loop-interruption-recovery.md` 与 `.specify/features.md` 065 行同步；无 Feature 133 行/详情；不 push、不自动 kill/merge/删除证据/worktree<!-- CORRECTED 2026-12-18 (implement-repair-r3, PKG4-F001): 前提句「Feature 065 状态仍为 `Planned`」判 void —— 实测为假：close-out 提交 `b021a6919` 已按 Pre-Status-Flip Gate 将 `.specify/features.md` 065 行与 `.specify/features/065-loop-interruption-recovery.md` 翻为 `Implemented`；owner `.specify/shared/workflow/feature-integration.md` § Status State Machine 把 `Planned → Implemented` 归 `/speckit.implement`。其余部分（两载体同步、无 Feature 133 行/详情、不 push、不自动 kill/merge/删除证据/worktree）照旧满足。 -->
 
-**DoD Status**: pending
+**DoD Status**: green-with-void <!-- DoD-1…DoD-8 逐条有实测面；唯一 void 项是 DoD-8 的前提句「Feature 065 状态仍为 `Planned`」——实测为假（close-out 提交 `b021a6919` 已按 Pre-Status-Flip Gate 将 `.specify/features.md` 065 行与 `.specify/features/065-loop-interruption-recovery.md` 翻为 `Implemented`；owner `.specify/shared/workflow/feature-integration.md` § Status State Machine 把 `Planned → Implemented` 归 `/speckit.implement`），按 Pre-Status-Flip Gate item 7 判 void 而非 unmet；读数与处置见 `verification.md` § Status-flip ruling disclosure；DoD-8 其余部分（两载体同步、无 Feature 133 行/详情、不 push、不自动 kill/merge/删除证据/worktree）及其余 DoD 条 satisfied。 -->
 
 ## Completion Gate
 
