@@ -3,7 +3,7 @@
 **Feature ID**: 065
 **Name**: SDD 循环中断感知与状态恢复
 **Description**: Deliver read-only loop snapshots, probes, and recovery recommendations; recover, check-spine, heartbeat-stalled, lifecycle validation, salvage, and apply locks delivered under feature 133 (065b/065c).
-**Status**: Implemented
+**Status**: Ready for Review
 **Created**: 2026-10-21
 **Last Updated**: 2026-12-18
 
@@ -17,6 +17,13 @@
 本 Feature 在 Feature 058 的 U0–U6、每线状态脊、阶段哨兵与 watcher 判定之上增加四层增量：A 只读状态聚合入口（`loop-state.py snapshot`）；B 八类中断形态检测与驱动者生命周期校验（`check-spine`）；C 按判定执行 `resume / retry / stop` 的恢复程序；D watchbeat 驱动者存在标记与同线恢复锁。它不改变 watcher 判定、不改各 `/speckit.*` 命令内部流程、不引入常驻服务或新运行时依赖。
 
 ## Latest Review
+
+Review 阶段（2026-12-18，四段评审 + ARC；spec `133-loop-state-recovery` 承接本 Feature 剩余切片 065b/065c）：
+
+- **评审区间**：`REVIEW_BASE=b0e6ef62c`；`REVIEW_HEAD=5e4794317`（与 implement 记录一致）。
+- **四段结论**：过程段 pass / 制品段 pass / 实现段 pass / 代码段 `not-evaluated`（gate allow：blocking 0 / important 0 / suggestion 2 / nitpick 1 / praise 4）；ARC `verdict=accept`，`agree`，final_path pass 7/7。
+- **发现**：P0 0 / P1 0 / P2 7（详见 `review.md` § Findings）。
+- **迁移判定**：`Implemented → Ready for Review` 四条件全真，由驱动在 review 记录后执行（两载体同趟更新）。
 
 2026-12-18 `/speckit.implement`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成实现阶段（候选树记录）：`tasks.md` 52/52 任务闭合（Setup 3 / Foundational 2 / US1 4 / US2 8 / US3 9 / US4 6 / US5 6 / US6 11 / Polish 3）；四个新守卫模块（unit 17 / check-spine contract 8 / recovery contract 11 / integration 18 = 54 tests）与既有 `test_loop_state_contract.py`（28 tests）经唯一入口 `scripts/bash/run-tests.sh` 全绿；`loop-state.py --self-test` 64 passed / 0 failed（含 check-spine 通过/23 违规夹具与 recover 六条关键路径）；三项变异演练（`unwatched` 检测、`retry` 隔离移动、salvage 门）各转红至少一条具名测试并 sha256 复原；失败名基线差 `comm -13` 为空（11 条剩余失败均为冻结基线既有条目）；`check-spine` 只读校验器、`heartbeat-stalled`/`lifecycle-spine-violation` 两类形态与动作阶梯、`recover` 六动作（dry-run 默认 / `--apply` / salvage 门 / 隔离 / 上送件 / 同线锁 / 幂等）交付；`SKILL.md` / `references/state-awareness.md` / `docs/reference/skills/sdd-loop-driver.md` / `references/stage-prompts.md` 最小指针与镜像零漂移；T041 单点更新 `test_not_implemented_action_refusal_envelope` 已披露；范围闭合 violation 0（literal delta：framework stage-accounting / driver slot / authorized-repair fixture 类另行披露）；证据 `test-evidence/{guard-suite.txt,us6-compat-guards.txt,us6-065a-regression.txt,script-interface.txt,us6-docs-mirror.txt,guard-suite.txt,mutation-drills.txt,self-test.txt,us6-compat.txt,baseline-diff.txt,scope-closure.txt}` 与 `verification.md`（SC-001…SC-010）。候选树保持 `Planned`；close-out 依驱动裁定（fast-fail adjudication 2026-12-18）由 Pre-Status-Flip Gate 翻至 `Implemented`（closure-acceptance-check verdict=accept、claimed_status=Planned、final_path pass=7/7；payload `test-evidence/closure-verdict.json`，读数身份 `test-evidence/stage-evidence-index.md`）。
 
