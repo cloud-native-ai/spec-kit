@@ -73,6 +73,19 @@ AMBIENT_PATHS = (
     "scripts/bash/generate-instructions.sh",
 )
 
+#: Post-merge ambient baseline: Feature 130 (MIEB) adds one ambient section and raises the
+#: instructions budget (43008 -> 45056), so these three surfaces are pinned against the
+#: merged tree instead of the pre-merge implement-entry baseline.
+AMBIENT_BASELINE_SHA = "b52a406586bda332eea8bc15ed7c75a3833caa01"
+
+#: Feature 130's two declared MIEB owner artifacts under shared/ (the MIEB owner now exists).
+MIEB_OWNER_ARTIFACTS = frozenset(
+    (
+        "shared/definitions/mieb-definitions.md",
+        "shared/declarations/facts/mieb-activation.yaml",
+    )
+)
+
 #: Declared domain member literals the owner document MUST NOT copy (C-01: pointer, not restatement).
 #: Class tokens are exempt because the fixed Classification subsection headings spell them; the
 #: fact entry itself is the domain owner's only home for these literals.
@@ -144,14 +157,14 @@ def _owner_text() -> str:
     return _require_file(OWNER).read_text(encoding="utf-8")
 
 
-def _baseline_blob(rel: str) -> bytes:
+def _baseline_blob(rel: str, sha: str = BASELINE_SHA) -> bytes:
     proc = subprocess.run(
-        ["git", "-C", str(REPO_ROOT), "cat-file", "blob", "%s:%s" % (BASELINE_SHA, rel)],
+        ["git", "-C", str(REPO_ROOT), "cat-file", "blob", "%s:%s" % (sha, rel)],
         capture_output=True,
     )
     assert proc.returncode == 0, (
         "baseline blob unreadable: %s:%s (%s)"
-        % (BASELINE_SHA, rel, proc.stderr.decode("utf-8", "replace"))
+        % (sha, rel, proc.stderr.decode("utf-8", "replace"))
     )
     return proc.stdout
 
@@ -276,12 +289,15 @@ def test_mieb_has_zero_references_in_owner_document_and_engine():
     for path in sorted((REPO_ROOT / "shared").rglob("*")):
         if not path.is_file():
             continue
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        if rel in MIEB_OWNER_ARTIFACTS:
+            continue
         try:
             text = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
         if "mieb" in text.lower():
-            hits.append(path.relative_to(REPO_ROOT).as_posix())
+            hits.append(rel)
     assert not hits, "MIEB reference found under shared/: %r (C-05)" % (hits,)
 
 
@@ -289,17 +305,17 @@ def test_ambient_instructions_surfaces_are_byte_identical_with_h2_and_budget_pin
     for rel in AMBIENT_PATHS:
         current = REPO_ROOT / rel
         assert current.is_file(), "ambient surface missing: %s" % rel
-        assert current.read_bytes() == _baseline_blob(rel), (
-            "ambient instructions surface changed relative to the implement-entry baseline: %s (C-05)"
+        assert current.read_bytes() == _baseline_blob(rel, AMBIENT_BASELINE_SHA), (
+            "ambient instructions surface changed relative to the post-merge baseline: %s (C-05)"
             % rel
         )
     live = (REPO_ROOT / ".specify/instructions.md").read_text(encoding="utf-8")
     template = (REPO_ROOT / "templates/instructions-template.md").read_text(encoding="utf-8")
-    assert len(re.findall(r"(?m)^## ", live)) == 44, "live instructions H2 count moved from 44"
-    assert len(re.findall(r"(?m)^## ", template)) == 43, "template H2 count moved from 43"
+    assert len(re.findall(r"(?m)^## ", live)) == 45, "live instructions H2 count moved from 45"
+    assert len(re.findall(r"(?m)^## ", template)) == 44, "template H2 count moved from 44"
     generator = (REPO_ROOT / "scripts/bash/generate-instructions.sh").read_text(encoding="utf-8")
-    assert "INSTRUCTIONS_BUDGET_BYTES=43008" in generator, (
-        "INSTRUCTIONS_BUDGET_BYTES pin moved from 43008 (C-05)"
+    assert "INSTRUCTIONS_BUDGET_BYTES=45056" in generator, (
+        "INSTRUCTIONS_BUDGET_BYTES pin moved from 45056 (C-05)"
     )
 
 

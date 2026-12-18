@@ -1195,6 +1195,7 @@ def test_terminal_states_with_unknown_commit_baseline_never_verify(tmp_path):
     ws.write_artifact("tasks.md")
     ws.write_spine(base_commit=None, started_at=NOW - 100)  # baseline unknown
     ws.write_pid(pid=_dead_pid())
+    ws.write_watchbeat()  # fresh driver presence: C-51 exclusion precondition
     ws.write_log(["working"])
 
     env = _snap_json(ws)
@@ -1384,6 +1385,7 @@ def test_salvage_gate_requires_a_complete_record(tmp_path):
     ws.write_artifact("tasks.md")
     ws.write_spine(base_commit=base, attempt=1, retry_limit=2,
                    salvage="accepted")  # no evidence, no at -> incomplete
+    ws.write_watchbeat()  # fresh driver presence: C-51 exclusion precondition
     ws.write_log(["working"])
 
     env = _snap_json(ws)

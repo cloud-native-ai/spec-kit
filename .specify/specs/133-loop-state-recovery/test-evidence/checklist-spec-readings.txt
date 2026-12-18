@@ -1,0 +1,55 @@
+# Checklist-stage structural readings — 133-loop-state-recovery — 2026-12-18
+# Captured at: 2026-12-18T03:35Z (UTC); program-derived counts, commands shown with outputs
+
+## requirements.md
+FR:   20   (FR-001…FR-020)
+SC:   10   (SC-001…SC-010; Path final: 7 / supporting: 3)
+User Stories: 6
+Acceptance scenario rows: 27   (numbered Given/When/Then items)
+Edge Cases: 22   (bullets in Edge Cases section)
+A:    16   (A-01…A-16)
+RS:   7    (RS-001…RS-007)
+EP:   6    (EP-001…EP-006)
+Q rows (Clarifications): 5
+Shared strings: 8   (STR-001…STR-008; validate-requirements reading: 8 shared strings)
+lines: 403 scanned by validate-requirements.py (30 definition rows); wc -l reports 402
+
+## contracts/
+Files: 4
+Clause bodies: 70   (C-01…C-70)
+  check-spine.contract.md: 16 clause bodies (C-01…C-16)
+  recovery-program.contract.md: 32 clause bodies (C-17…C-48)
+  interruption-forms.contract.md: 9 clause bodies (C-49…C-57)
+  compatibility-and-tests.contract.md: 13 clause bodies (C-58…C-70)
+
+## plan.md
+lines: 437
+Decision Tensions: 2   (T-001…T-002)
+Plan assumptions (PA): 10   (PA1…PA10)
+Expected Artifact Set members: 27   (table data rows)
+Fact Impact Sweep fact headings: 14   (F-1…F-14; affected 1 test function / 5 rows)
+Execution premises rows: 6   (verified 5 / unverified 1: EP-003)
+
+## tasks.md
+lines: 396
+Task rows: 52   (open: 52)
+Phases: 9   (Phase 1 Setup, Phase 2 Foundational, Phase 3–8 US1–US6, Phase 9 Polish)
+Tests Mode: ON
+DoD rows: 8   (DoD-1…DoD-8)
+Gates: 5   (GATE-1…GATE-5)
+Green-claim tags: 71 occurrences = 70 clause claims (C-01…C-70, one per clause) + 1 format mention
+distinct clauses claimed: 70
+
+## Feature registry
+features.md 065 row status: Planned
+Feature detail: **Status**: Planned
+No Feature 133 row / detail (clarify binding to Feature 065)
+Checklist stage is pre-implement: per feature-integration.md § Status State Machine the checklist command initiates no transition before implement; both carriers receive a dated checklist note only (line-stage precedent)
+
+## Gate readings
+- validate-requirements: status ok (0 error / 0 warning; 403 lines / 30 definition rows / 8 shared strings) — full output in test-evidence/checklist-gates.txt
+- validate-checklist: status ok (exit 0; five checks pass; 40 items; traceable 40/40; 0 error / 0 warning) — payload in test-evidence/checklist-validator-requirements-quality-2026-12-18.json
+- doc-consistency-check reader face: reader=pass (0 findings); companion reader,duplicate: reader=pass duplicate=pass — test-evidence/checklist-gates.txt
+- pre-analyze-check: no checklist stage operator (usage error exit 2) — recorded as tool coverage in test-evidence/checklist-gates.txt
+- flow-class-check: flow_class=execution, flow_type=-, source=declaration, marker=null — test-evidence/checklist-gates.txt
+- prerequisites: MODE=C, WRITABLE=true — test-evidence/checklist-gates.txt

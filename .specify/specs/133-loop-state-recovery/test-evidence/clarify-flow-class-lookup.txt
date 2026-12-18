@@ -1,0 +1,15 @@
+# flow-class lookup — clarify stage (2026-12-18)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:133-loop-state-recovery" --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-18T02:57:26Z",
+  "unit_id": "spec:133-loop-state-recovery",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+rc=0

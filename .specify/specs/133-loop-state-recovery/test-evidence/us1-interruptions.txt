@@ -1,0 +1,58 @@
+# US1 verification — 133-loop-state-recovery (T009)
+
+**Date**: 2026-12-18T04:17:36Z · implement pkg1 · worktree root relative
+
+## Command and result
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py
+rc=0
+
+```text
+tests/unit/test_loop_state_spine_recovery.py:30: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery/tests/unit/test_loop_state_spine_recovery.py:30: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 8 passed, 192 warnings in 6.80s ========================
+```
+
+The three named US1 tests are green together with the five T004 shared-layer tests:
+- `test_heartbeat_stalled_warning_and_inverse_samples`
+- `test_lifecycle_spine_violation_and_exclusions`
+- `test_interruption_order_i1_i8_and_ladder_insertion`
+- `test_spine_prefix_strip_with_fallback_and_priority`
+- `test_legacy_spine_without_fence_still_evaluates`
+- `test_thresholds_window_exposed_from_watcher_help`
+- `test_strict_parser_core_rejects_line_rule_violations`
+- `test_atomic_fence_preserving_writer_helper`
+
+## Targeted regression observation (disclosed as ANOMALY in the pkg1 return)
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_engine.py --names-out /tmp/engine-current-names.txt
+rc=1
+
+```text
+FAILED tests/unit/test_loop_state_engine.py::test_trailing_anomaly_line_with_live_process_is_watch_not_done
+FAILED tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_home_when_runtime_env_is_absent
+FAILED tests/unit/test_loop_state_engine.py::test_derived_dead_no_signal_and_running
+FAILED tests/unit/test_loop_state_engine.py::test_salvage_gate_requires_a_complete_record
+FAILED tests/unit/test_loop_state_engine.py::test_terminal_states_with_unknown_commit_baseline_never_verify
+FAILED tests/unit/test_loop_state_engine.py::test_dead_no_exit_record_is_never_done
+======================== 11 failed, 47 passed in 6.51s =========================
+# failed-name list written: /tmp/engine-current-names.txt (11 entries) passes=1
+```
+
+- baseline (E2 frozen): 9 pre-existing failures in this module, all unchanged (fixed-vs-baseline = 0).
+- NEW failures vs the frozen baseline (exact set difference):
+  - `tests/unit/test_loop_state_engine.py::test_salvage_gate_requires_a_complete_record`
+  - `tests/unit/test_loop_state_engine.py::test_terminal_states_with_unknown_commit_baseline_never_verify`
+- cause: C-51/C-52 normative behavior — the lifecycle-spine-violation detector fires on
+  `spine_state=running` with no live evidence and no terminal evidence (or a contradicting
+  last_verdict), and its `stop` row is inserted after the watch row and before the DONE/verify
+  rows (data-model E-05 ladder). Both 065a fixtures use `spine_state: running` with no live
+  evidence and assert the pre-133 `retry` / `resume` outcomes, so they now legally receive
+  `stop(lifecycle-spine-violation)`.
+- disposition: NOT modified here — C-61 allows updating only
+  `test_not_implemented_action_refusal_envelope`; this conflict between the new normative
+  ladder and two existing 065a assertions is escalated as an `ANOMALY:` line for adjudication
+  (downstream T040/T041/T048).

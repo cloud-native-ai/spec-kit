@@ -86,8 +86,13 @@ QUICKSTART = SPEC_DIR / "notes" / "quickstart-run.md"
 
 # Contract C-3 / T010: the four actions that MUST NOT become call sites.
 NEW_ACTIONS = ("check", "delegation", "faces", "isomorphism")
+# 2026-12-18 (Feature 133): 069b's trailing `\b` matched between `check` and
+# `-` in 133 T036's `loop-state.py --action check-spine` call site (the same
+# file mentions `flow-class-check.py`), misreading it as a 069b `check` call
+# site; the lookahead excludes hyphenated suffixes while keeping the four
+# actions as standalone tokens.
 NEW_ACTION_CALL_RE = re.compile(
-    r"--action\s+(?:check|delegation|faces|isomorphism)\b"
+    r"--action\s+(?:check|delegation|faces|isomorphism)(?![\w-])"
 )
 ENGINE_REF = "flow-class-check.py"
 

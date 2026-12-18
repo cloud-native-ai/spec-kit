@@ -1,0 +1,125 @@
+# plan gates — 2026-12-18 (line 133-loop-state-recovery, stage plan)
+# Readings taken in worktree 133-loop-state-recovery after plan artifacts landed.
+
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/133-loop-state-recovery/requirements.md
+file: .specify/specs/133-loop-state-recovery/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 403 lines, 30 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/133-loop-state-recovery --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=81 waived=0
+{"stage": "plan", "decision": "pass", "summary": {"errors": 0, "advisories": 81, "waived": 0, "fr": 20, "sc": 10, "tasks": 0, "clauses": 70, "files": 11}, "checked_at": "2026-12-18T03:18:16Z"}
+exit=0
+
+$ python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/133-loop-state-recovery
+spec: .specify/specs/133-loop-state-recovery
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 437 lines, 2 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 scripts/python/sync-mirrors.py --check --only skills/external/sdd-loop-driver
+scope --only: skills/external/sdd-loop-driver
+ok    skills/external/ == .specify/skills/ (35 files, byte-identical)
+exit=0
+
+$ python3 scripts/python/clause_extract.py .specify/specs/133-loop-state-recovery/contracts/*.md
+check-spine.contract.md	form=md-bold-closed	clauses=16
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+  C-07
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+  C-15
+  C-16
+compatibility-and-tests.contract.md	form=md-bold-closed	clauses=13
+  C-58
+  C-59
+  C-60
+  C-61
+  C-62
+  C-63
+  C-64
+  C-65
+  C-66
+  C-67
+  C-68
+  C-69
+  C-70
+interruption-forms.contract.md	form=md-bold-closed	clauses=9
+  C-49
+  C-50
+  C-51
+  C-52
+  C-53
+  C-54
+  C-55
+  C-56
+  C-57
+recovery-program.contract.md	form=md-bold-closed	clauses=32
+  C-17
+  C-18
+  C-19
+  C-20
+  C-21
+  C-22
+  C-23
+  C-24
+  C-25
+  C-26
+  C-27
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+  C-33
+  C-34
+  C-35
+  C-36
+  C-37
+  C-38
+  C-39
+  C-40
+  C-41
+  C-42
+  C-43
+  C-44
+  C-45
+  C-46
+  C-47
+  C-48
+exit=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/loop-state.py --version
+loop-state.py 0.0.22
+exit=0
+
+$ bash skills/external/sdd-loop-driver/scripts/watch-target.sh --help | grep -m1 "^Defaults:"
+Defaults: window=200s, interval=3s, start-grace=30s, deadline-grace=120s,
+exit=0

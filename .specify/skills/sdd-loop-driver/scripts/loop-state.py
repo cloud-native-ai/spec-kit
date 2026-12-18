@@ -5,9 +5,9 @@
 One deterministic, read-only call aggregates: state spine, Line Registry entry,
 pid/status/log/heartbeat four-piece signals, watchbeat marker, stage artifacts,
 git commit evidence and the watcher verdict when obtainable. Emits a single
-JSON envelope (schema_version: 1). This slice implements `snapshot`,
-`--probe` and `--self-test`; `recover` and `check-spine` return structured
-refusals (recover -> 065c, check-spine -> 065b, per notes/decomposition-gate.md).
+JSON envelope (schema_version: 1). Supports `snapshot`, `--probe`,
+`--self-test`, the read-only `check-spine` validator and the `recover`
+program (dry-run by default; `--apply` writes).
 
 Read-only boundary: the only write path is an explicit --out file, which must
 resolve outside the state dir and the repo working tree (realpath before any
@@ -47,6 +47,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -58,8 +59,24 @@ EXIT_USAGE = 2       # argument error or unreadable required CLI input
 
 WATCHER_EXIT_CODES = "10-16"  # data only; owner: watch-target.sh --help
 
-# Refusal ownership per action (C-2): check-spine -> 065b, recover -> 065c.
-REFUSAL_OWNER = {"recover": "065c", "check-spine": "065b"}
+# Refusal seam (065a compatibility): both actions are implemented, the mapping
+# stays as an empty seam so no action is routed to a structured refusal.
+REFUSAL_OWNER = {}
+
+# Closed 23-code violation table for check-spine (contract C-12, verbatim).
+VIOLATION_CODES = [
+    "machine-segment-missing", "malformed-fence", "malformed-line",
+    "duplicate-key", "bare-state-key", "non-spine-key", "empty-value",
+    "schema-unsupported", "state-missing", "invalid-state", "invalid-stage",
+    "invalid-integer", "negative-attempt", "invalid-epoch", "invalid-verdict",
+    "invalid-evidence", "missing-required-field", "invalid-attempt",
+    "incomplete-salvage", "unexpected-salvage-fields",
+    "verdict-state-conflict", "branch-mismatch", "base-commit-mismatch",
+]
+SPINE_STATE_VALUES = ["running", "retrying", "stalled", "reentry-required",
+                      "done"]
+WATCHER_VERDICT_SET = ["RUNNING", "DONE", "INCOMPLETE", "ANOMALY", "FAILED",
+                       "DEAD", "TIMEOUT", "NO_SIGNAL"]
 
 # retry_limit default — owner: references/stage-prompts.md § Stall Handling
 # ("同阶段重试上限缺省 3 次"). Contract test pins this constant to the owner
@@ -71,6 +88,22 @@ LOOP_STATES = [
     "NO_SIGNAL", "STALLED", "REENTRY_REQUIRED", "UNKNOWN",
 ]
 RECOVERY_ACTIONS = ["none", "watch", "verify", "resume", "retry", "stop"]
+RECOVERY_RESULTS = ["dry-run", "applied", "already-applied", "locked",
+                    "refused", "failed"]
+SNAPSHOT_REASON_VOCAB = [
+    "not-dispatched", "remote-unreachable", "evidence-gap", "unwatched",
+    "deadline-overrun-live", "running", "done-complete",
+    "commit-baseline-unknown", "stalled-handoff", "salvage-accepted",
+    "artifacts-uncommitted", "salvage-not-recorded", "false-completion",
+    "terminal-retry", "attempts-exhausted", "stale-unisolated",
+    "lifecycle-spine-violation",
+]
+RECOVER_RESULT_REASON_VOCAB = [
+    "no-run-identity", "window-unknown", "action-changed",
+    "salvage-evidence-not-locatable", "implement-code-uncommitted",
+    "attempt-unknown", "path-out-of-stage", "unmerged-entries",
+    "missing-context",
+]
 INTERRUPTION_FORMS = [
     "unwatched", "dead-no-exit-record", "deadline-overrun-live",
     "heartbeat-stalled", "artifacts-without-completion", "stale-signal",
@@ -82,6 +115,8 @@ FORMS_065A = [
     "unwatched", "dead-no-exit-record", "deadline-overrun-live",
     "artifacts-without-completion", "stale-signal", "remote-unreachable",
 ]
+# Forms 065b detects, emitted with detector="065b" (C-49).
+FORMS_065B = ["heartbeat-stalled", "lifecycle-spine-violation"]
 
 # ---------------------------------------------------------------------------
 # Declaration layer (Feature 084, batch 2 rows of C-044)
@@ -397,23 +432,33 @@ INT_SPINE_FIELDS = {
 SIGNAL_ORDER = ["pid", "status", "heartbeat", "watchbeat"]
 STALE_REASONS = ["run-mismatch", "before-stage-start", "legacy-stale"]
 
-HELP_EPILOG = """Exit codes:
+HELP_EPILOG = """Actions:
+  snapshot     read-only loop state snapshot (default)
+  check-spine  read-only state spine validator (0 pass, 1 violations)
+  recover      recovery program (dry-run by default; --apply writes)
+
+Exit codes:
   0  evaluation succeeded (any loop_state is data, never encoded as exit code)
-  1  rejected or validation failed (includes the 065a refusal envelopes for
-     recover / check-spine)
-  2  argument error, or a required CLI input (--line-id, or an explicitly
-     provided --probe file) missing / unreadable / unparsable. Evidence
-     sources are NOT required inputs: an unreadable evidence file is reported
-     as status=missing and the evaluation still completes with exit 0.
+     or recover succeeded (dry-run / applied / already-applied / stop)
+  1  rejected or validation failed: check-spine violations, recover refused /
+     locked / failed
+  2  argument error, or a required CLI input (--line-id, a readable spine for
+     check-spine, or an explicitly provided --probe file) missing / unreadable
+     / unparsable. Evidence sources are NOT required inputs: an unreadable
+     evidence file is reported as status=missing and the evaluation still
+     completes with exit 0.
 
 Watcher verdict codes (%s) are DATA: this CLI records them verbatim in
 watch_verdict.exit_code and never reuses or redefines them as its own exit
 codes. Threshold defaults are owned by watch-target.sh (--help Defaults line);
 this engine embeds no second set of numbers.
 
-Read-only guarantee: snapshot writes nothing — the only write path is an
-explicit --out file, which must resolve outside the state dir and the repo
-working tree (checked via realpath before any temp file is created).
+Write boundary: snapshot and check-spine write nothing (the only write path is
+an explicit --out file, which must resolve outside the state dir and the repo
+working tree via realpath before any temp file is created). recover does
+nothing without --apply (dry-run is the default); with --apply it writes only
+the documented state spine fields, attempts/ isolation, lock file, handoff
+file, watchbeat marker, explicit-path local commits and --out.
 """ % (WATCHER_EXIT_CODES,)
 
 
@@ -675,6 +720,7 @@ def resolve_paths(args):
 
 FENCE_BEGIN = "<!-- loop-state:begin -->"
 FENCE_END = "<!-- loop-state:end -->"
+SPINE_KEY_PREFIX = "spine_"
 
 
 def empty_spine_fields():
@@ -715,6 +761,72 @@ def coerce_spine_value(key, value):
     return value
 
 
+def spine_violation(code, field, detail):
+    return {"code": code, "field": field, "detail": detail}
+
+
+def parse_machine_segment_strict(text):
+    """Independent strict parser for the fenced machine segment (C-03/C-04).
+
+    Returns {"fence": "ok"|"missing"|"malformed", "violations": [...],
+    "entries": [{"key": ..., "value": ...}]}. The lenient snapshot reader is
+    a separate path; this parser never guesses a missing fence."""
+    text = text or ""
+    violations = []
+    begins = text.count(FENCE_BEGIN)
+    ends = text.count(FENCE_END)
+    if begins != 1 or ends != 1:
+        violations.append(spine_violation(
+            "machine-segment-missing", "spine_schema",
+            "exactly one loop-state fence pair must be present"))
+        return {"fence": "missing", "violations": violations, "entries": []}
+    begin_at = text.find(FENCE_BEGIN)
+    end_at = text.find(FENCE_END)
+    if end_at < begin_at:
+        violations.append(spine_violation(
+            "malformed-fence", "spine_schema",
+            "the loop-state end marker precedes the begin marker"))
+        return {"fence": "malformed", "violations": violations, "entries": []}
+    body = text[begin_at + len(FENCE_BEGIN):end_at]
+    entries = []
+    seen = set()
+    duplicate_reported = set()
+    for raw in body.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$", stripped)
+        if not match:
+            violations.append(spine_violation(
+                "malformed-line", None, "expected `key: value`"))
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        if key in seen:
+            if key not in duplicate_reported:
+                duplicate_reported.add(key)
+                violations.append(spine_violation(
+                    "duplicate-key", key, "duplicate machine-segment key"))
+            continue
+        seen.add(key)
+        if key == "state":
+            violations.append(spine_violation(
+                "bare-state-key", key,
+                "use spine_state inside the machine segment"))
+            continue
+        if not key.startswith(SPINE_KEY_PREFIX):
+            violations.append(spine_violation(
+                "non-spine-key", key,
+                "machine-segment keys must start with spine_"))
+            continue
+        if value == "":
+            violations.append(spine_violation(
+                "empty-value", key,
+                "machine-segment value must not be empty"))
+            continue
+        entries.append({"key": key, "value": value})
+    return {"fence": "ok", "violations": violations, "entries": entries}
+
+
 def read_spine(paths):
     path = paths["spine"]
     text = read_text_if_present(path)
@@ -733,9 +845,20 @@ def read_spine(paths):
     body = fence_body(text)
     schema = "v1" if body is not None else "legacy"
     pairs = parse_spine_pairs(body if body is not None else text)
+    # C-16 read adapter: strip the `spine_` prefix into the snapshot field set;
+    # the unprefixed legacy spelling stays a fallback; the prefix wins on a
+    # same-name collision.
+    normalized = {}
     for key, value in pairs.items():
         if key in fields:
-            fields[key] = coerce_spine_value(key, value)
+            normalized[key] = value
+    for key, value in pairs.items():
+        if key.startswith(SPINE_KEY_PREFIX):
+            stripped = key[len(SPINE_KEY_PREFIX):]
+            if stripped in fields:
+                normalized[stripped] = value
+    for key, value in normalized.items():
+        fields[key] = coerce_spine_value(key, value)
     raw_state = pairs.get("spine_state") if schema == "v1" else pairs.get("state")
     state = raw_state.strip() if isinstance(raw_state, str) else None
     state = state or None
@@ -754,6 +877,266 @@ def read_spine(paths):
 
 def spine_field(spine, key):
     return spine.get("fields", {}).get(key)
+
+
+def _normalized_spine_updates(updates):
+    normalized = {}
+    for key, value in (updates or {}).items():
+        name = key if key.startswith(SPINE_KEY_PREFIX) else SPINE_KEY_PREFIX + key
+        normalized[name] = str(value)
+    return normalized
+
+
+def spine_update_text(text, updates, remove_keys=()):
+    """Apply `updates` inside the fenced machine segment, keeping all prose
+    outside the fence byte for byte (C-38/FR-013).
+
+    Missing fence: append a fenced segment carrying `spine_schema: v1`.
+    Existing fence: update keys in place, append new keys, preserve unknown
+    `spine_*` keys, insert `spine_schema: v1` when absent. Setting
+    `spine_state` to `retrying`/`stalled` drops a conflicting
+    `spine_last_verdict: DONE` line."""
+    text = text or ""
+    normalized = _normalized_spine_updates(updates)
+    removals = set()
+    for key in remove_keys or ():
+        removals.add(key if key.startswith(SPINE_KEY_PREFIX)
+                     else SPINE_KEY_PREFIX + key)
+    new_state = normalized.get("spine_state")
+    conflict_done = new_state in ("retrying", "stalled")
+    begins = text.count(FENCE_BEGIN)
+    ends = text.count(FENCE_END)
+    if begins == 1 and ends == 1:
+        begin_at = text.find(FENCE_BEGIN)
+        end_at = text.find(FENCE_END)
+        if begin_at < end_at:
+            body = text[begin_at + len(FENCE_BEGIN):end_at]
+            output = []
+            seen = set()
+            for line in body.strip("\n").splitlines():
+                match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$",
+                                 line.strip())
+                if match:
+                    key, value = match.group(1), match.group(2).strip()
+                    seen.add(key)
+                    if key in removals:
+                        continue
+                    if key in normalized:
+                        output.append("%s: %s" % (key, normalized[key]))
+                        continue
+                    if (conflict_done and key == "spine_last_verdict"
+                            and value == "DONE"
+                            and "spine_last_verdict" not in normalized):
+                        continue
+                output.append(line)
+            if "spine_schema" not in seen and "spine_schema" not in normalized:
+                output.insert(0, "spine_schema: v1")
+                seen.add("spine_schema")
+            for key, value in normalized.items():
+                if key not in seen:
+                    output.append("%s: %s" % (key, value))
+            return (text[:begin_at + len(FENCE_BEGIN)] + "\n"
+                    + "\n".join(output) + "\n" + FENCE_END
+                    + text[end_at + len(FENCE_END):])
+    block = [FENCE_BEGIN, "spine_schema: v1"]
+    for key, value in normalized.items():
+        if key == "spine_schema":
+            block[1] = "spine_schema: %s" % value
+            continue
+        block.append("%s: %s" % (key, value))
+    block.append(FENCE_END)
+    separator = ""
+    if text:
+        separator = "\n" if text.endswith("\n") else "\n\n"
+    return text + separator + "\n".join(block) + "\n"
+
+
+def write_spine_fields(spine_path, updates, remove_keys=()):
+    path = Path(spine_path)
+    text = read_text_if_present(path)
+    if text is None:
+        text = ""
+    new_text = spine_update_text(text, updates, remove_keys)
+    atomic_write(path, new_text)
+    return new_text
+
+
+# ---------------------------------------------------------------------------
+# check-spine validation core (contracts/check-spine.contract.md C-03..C-10)
+# ---------------------------------------------------------------------------
+
+def validate_spine_text(text):
+    """Strict semantic validation of a state spine (C-03..C-09).
+
+    Returns (fields, violations): `fields` maps prefix-stripped `spine_*` keys
+    to their values (unknown keys preserved), `violations` is ordered by the
+    C-03 -> C-09 rule sequence."""
+    parsed = parse_machine_segment_strict(text)
+    violations = list(parsed["violations"])
+    fields = {}
+    for entry in parsed["entries"]:
+        key = entry["key"]
+        if key.startswith(SPINE_KEY_PREFIX):
+            fields[key[len(SPINE_KEY_PREFIX):]] = entry["value"]
+    if parsed["fence"] != "ok":
+        return fields, violations
+
+    # C-05: schema / state / stage.
+    if fields.get("schema") != "v1":
+        violations.append(spine_violation(
+            "schema-unsupported", "spine_schema",
+            "spine_schema must be v1"))
+    if "state" not in fields:
+        violations.append(spine_violation(
+            "state-missing", "spine_state", "spine_state is required"))
+    elif fields["state"] not in SPINE_STATE_VALUES:
+        violations.append(spine_violation(
+            "invalid-state", "spine_state",
+            "spine_state must be one of %s" % ", ".join(SPINE_STATE_VALUES)))
+    if "stage" in fields and fields["stage"] not in STAGE_ARTIFACTS:
+        violations.append(spine_violation(
+            "invalid-stage", "spine_stage",
+            "spine_stage must be one of the eight known stages"))
+
+    # C-06: field types and value domains.
+    if "attempt" in fields:
+        raw_attempt = fields["attempt"]
+        if not re.match(r"^-?\d+$", raw_attempt):
+            violations.append(spine_violation(
+                "invalid-integer", "spine_attempt",
+                "spine_attempt must be an integer"))
+        elif int(raw_attempt) < 0:
+            violations.append(spine_violation(
+                "negative-attempt", "spine_attempt",
+                "spine_attempt must be non-negative"))
+    for epoch_key in ("stage_started_at", "stage_deadline_epoch"):
+        if epoch_key in fields:
+            raw_epoch = fields[epoch_key]
+            if not re.match(r"^\d+$", raw_epoch) or int(raw_epoch) <= 0:
+                violations.append(spine_violation(
+                    "invalid-epoch", "spine_" + epoch_key,
+                    "spine_%s must be a positive integer epoch" % epoch_key))
+    if "last_verdict" in fields \
+            and fields["last_verdict"] not in WATCHER_VERDICT_SET:
+        violations.append(spine_violation(
+            "invalid-verdict", "spine_last_verdict",
+            "spine_last_verdict must be one of the watcher verdicts"))
+    if "evidence" in fields:
+        items = [item.strip() for item in fields["evidence"].split(",")]
+        if not items or any(not item for item in items):
+            violations.append(spine_violation(
+                "invalid-evidence", "spine_evidence",
+                "spine_evidence must be a comma-separated list of at least "
+                "one non-empty pointer"))
+
+    # C-07: per-state required fields.
+    state = fields.get("state")
+
+    def require(field):
+        if field not in fields:
+            violations.append(spine_violation(
+                "missing-required-field", "spine_" + field,
+                "spine_%s is required for spine_state=%s" % (field, state)))
+
+    if state == "running":
+        for field in ("pid_path", "status_path", "log_path", "heartbeat_path",
+                      "stage_deadline_epoch"):
+            require(field)
+    elif state == "retrying":
+        require("retry_reason")
+        if "attempt" not in fields:
+            require("attempt")
+        elif re.match(r"^-?\d+$", fields["attempt"]) \
+                and int(fields["attempt"]) <= 0:
+            violations.append(spine_violation(
+                "invalid-attempt", "spine_attempt",
+                "spine_attempt must be positive when spine_state=retrying"))
+    elif state == "stalled":
+        require("stall_reason")
+        if "evidence" not in fields:
+            require("evidence")
+    elif state == "reentry-required":
+        for field in ("stage", "attempt", "last_verdict", "evidence"):
+            require(field)
+    elif state == "done":
+        for field in ("stage", "attempt", "last_verdict"):
+            require(field)
+
+    # C-08: salvage consistency.
+    salvage = fields.get("salvage")
+    has_salvage_evidence = "salvage_evidence" in fields
+    has_salvage_at = "salvage_at" in fields
+    if salvage == "accepted":
+        if not has_salvage_evidence or not has_salvage_at:
+            violations.append(spine_violation(
+                "incomplete-salvage", "spine_salvage",
+                "spine_salvage=accepted requires spine_salvage_evidence and "
+                "spine_salvage_at"))
+    elif has_salvage_evidence or has_salvage_at:
+        violations.append(spine_violation(
+            "unexpected-salvage-fields", "spine_salvage",
+            "salvage evidence/at must be absent unless spine_salvage=accepted"))
+
+    # C-09: verdict/state consistency.
+    verdict = fields.get("last_verdict")
+    conflict = False
+    if state == "done":
+        conflict = verdict is not None and verdict != "DONE"
+    elif state in ("retrying", "stalled"):
+        conflict = verdict == "DONE"
+    elif state == "running":
+        conflict = verdict is not None and verdict != "RUNNING"
+    if conflict:
+        violations.append(spine_violation(
+            "verdict-state-conflict", "spine_last_verdict",
+            "spine_last_verdict=%s conflicts with spine_state=%s"
+            % (verdict, state)))
+    return fields, violations
+
+
+def git_run(repo, args):
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo)] + list(args),
+            capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def identity_violations(fields, repo):
+    """C-10: branch / base-commit identity checks; only with a readable repo."""
+    violations = []
+    if repo is None:
+        return violations
+    repo_path = Path(repo)
+    if not repo_path.is_dir() or not os.access(str(repo_path), os.R_OK | os.X_OK):
+        return violations
+    if "branch" in fields:
+        proc = git_run(repo_path, ["rev-parse", "--abbrev-ref", "HEAD"])
+        actual = proc.stdout.strip() if proc is not None and proc.returncode == 0 else ""
+        if not actual or actual != fields["branch"]:
+            violations.append(spine_violation(
+                "branch-mismatch", "spine_branch",
+                "recorded branch %r does not match checked-out branch %r"
+                % (fields["branch"], actual)))
+    if "stage_base_commit" in fields:
+        ref = fields["stage_base_commit"]
+        resolved = git_run(repo_path, ["rev-parse", "--verify", "--quiet",
+                                       "%s^{commit}" % ref])
+        if resolved is None or resolved.returncode != 0 \
+                or not resolved.stdout.strip():
+            violations.append(spine_violation(
+                "base-commit-mismatch", "spine_stage_base_commit",
+                "spine_stage_base_commit %r is not a resolvable commit" % ref))
+        else:
+            ancestor = git_run(repo_path, ["merge-base", "--is-ancestor",
+                                           ref, "HEAD"])
+            if ancestor is None or ancestor.returncode != 0:
+                violations.append(spine_violation(
+                    "base-commit-mismatch", "spine_stage_base_commit",
+                    "spine_stage_base_commit %r is not an ancestor of HEAD"
+                    % ref))
+    return violations
 
 
 # ---------------------------------------------------------------------------
@@ -810,6 +1193,8 @@ def resolve_thresholds(args, watch_script, spine=None):
         "heartbeat_max_age": args.heartbeat_max_age
         if args.heartbeat_max_age is not None
         else defaults.get("heartbeat-max-age"),
+        # C-16/C-57 additive field: watcher --help Defaults is the single source.
+        "window": defaults.get("window"),
         "retry_limit": args.retry_limit if args.retry_limit is not None
         else (spine_retry if spine_retry is not None else RETRY_LIMIT_DEFAULT),
     }
@@ -1774,16 +2159,17 @@ def derive_loop_state(view, watch, artifacts, not_dispatched_flag,
 
 # ---------------------------------------------------------------------------
 # Read-only detectors (T014 / C-33/C-34/C-40/C-41/C-42/C-43/C-44)
-# heartbeat-stalled and lifecycle-spine-violation keep their vocabulary and
-# missing/unknown semantics but are 065b's to detect — never emitted here.
+# 065b detects heartbeat-stalled and lifecycle-spine-violation (detector
+# "065b"); the six 065a forms keep their vocabulary and detector "065a".
+# `interruptions[]` lists every matching form in the fixed I1-I8 order.
 # ---------------------------------------------------------------------------
 
-def finding(form, detail, evidence):
+def finding(form, detail, evidence, detector="065a"):
     return {
         "form": form,
         "detail": detail,
         "evidence": evidence,
-        "detector": "065a",
+        "detector": detector,
     }
 
 
@@ -1792,8 +2178,29 @@ def signal_pointer(name, signals):
     return {"signal": name, "path": path}
 
 
+def lifecycle_violation(view, spine):
+    """C-51 predicate for lifecycle-spine-violation (065b, I7).
+
+    spine_state=running AND no live evidence (pid alive / fresh heartbeat) AND
+    no fresh watchbeat (driver-presence condition only, never liveness
+    evidence) AND (no terminal evidence OR a recorded last_verdict that
+    contradicts running). pid_dead is NOT an exclusion (133 differs from ah 089)."""
+    if view.get("spine_state") != "running":
+        return False
+    if view.get("pid_alive") is True or view.get("heartbeat_fresh") is True:
+        return False
+    if view.get("watchbeat_fresh") is True:
+        return False
+    no_terminal = (not view.get("exit_record")
+                   and not view.get("sentinel_present"))
+    last_verdict = spine_field(spine, "last_verdict") if isinstance(spine, dict) else None
+    contradicts = (last_verdict is not None
+                   and str(last_verdict).strip().upper() != "RUNNING")
+    return bool(no_terminal or contradicts)
+
+
 def detect_interruptions(view, artifacts, stale, signals, dispatched,
-                         remote_unreachable, probe_path):
+                         remote_unreachable, probe_path, spine=None):
     findings = []
     if remote_unreachable:
         findings.append(finding(
@@ -1801,10 +2208,14 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             "probe reported the remote evidence host unreachable",
             [{"signal": "probe", "path": probe_path}],
         ))
-    if not dispatched and not remote_unreachable:
+        return findings
+    if not dispatched:
         return findings
 
+    stale_names = {entry["signal"] for entry in stale}
     running, terminal = running_and_unterminated(view)
+
+    # I1: unwatched
     if running and not terminal:
         if not view["watchbeat_present"]:
             findings.append(finding(
@@ -1820,6 +2231,7 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
                 [signal_pointer("watchbeat", signals)],
             ))
 
+    # I2: dead-no-exit-record
     if not view["exit_record"] and view["pid_present"] and view["pid_dead"]:
         findings.append(finding(
             "dead-no-exit-record",
@@ -1828,6 +2240,7 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             [signal_pointer("pid", signals), signal_pointer("status", signals)],
         ))
 
+    # I3: deadline-overrun-live
     if (view["deadline_overrun"] and view["pid_alive"] is True
             and not view["exit_record"] and not view["sentinel_present"]):
         findings.append(finding(
@@ -1838,6 +2251,23 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
              signal_pointer("heartbeat", signals)],
         ))
 
+    # I4: heartbeat-stalled (065b warning) — non-stale pid signal present,
+    # non-stale heartbeat fresh is False, no exit record. Threshold unknown
+    # (fresh=None) never fires; loop_state and the 065a ladder are untouched.
+    if (ev_present(signals, stale_names, "pid")
+            and ev_value(signals, stale_names, "heartbeat", "fresh") is False
+            and not view["exit_record"]):
+        findings.append(finding(
+            "heartbeat-stalled",
+            "pid signal is present and the heartbeat is older than the max "
+            "age while no exit record exists; the stage keeps its derived "
+            "state (warning only)",
+            [signal_pointer("pid", signals),
+             signal_pointer("heartbeat", signals)],
+            detector="065b",
+        ))
+
+    # I5: artifacts-without-completion
     if artifacts.get("complete") is True and not view["sentinel_present"]:
         findings.append(finding(
             "artifacts-without-completion",
@@ -1846,6 +2276,7 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             [{"signal": "artifacts", "path": artifacts.get("path")}],
         ))
 
+    # I6: stale-signal
     for reason in STALE_REASONS:
         group = [entry for entry in stale if entry["reason"] == reason]
         if not group:
@@ -1856,6 +2287,21 @@ def detect_interruptions(view, artifacts, stale, signals, dispatched,
             "are excluded from this evaluation" % (len(group), reason),
             [{"signal": entry["signal"], "path": entry["path"]}
              for entry in group],
+        ))
+
+    # I7: lifecycle-spine-violation (065b)
+    if lifecycle_violation(view, spine):
+        findings.append(finding(
+            "lifecycle-spine-violation",
+            "spine_state is running but no live process, fresh heartbeat or "
+            "fresh watchbeat exists and terminal evidence is missing or "
+            "contradicts running; write the spine stalled or reentry-required "
+            "instead of assuming completion",
+            [{"signal": "spine",
+              "path": spine.get("path") if isinstance(spine, dict) else None},
+             signal_pointer("watchbeat", signals),
+             signal_pointer("pid", signals)],
+            detector="065b",
         ))
     return findings
 
@@ -1882,6 +2328,20 @@ def salvage_record_complete(spine):
         spine_field(spine, "salvage_at"))
 
 
+def stale_unisolated_reason(stale, state_dir):
+    """C-47: stale signals exist but the state dir cannot isolate them."""
+    if not stale:
+        return None
+    if state_dir is None:
+        return "state_dir unresolved"
+    path = Path(state_dir)
+    if not path.exists() or not path.is_dir():
+        return "state_dir does not exist"
+    if not os.access(str(path), os.W_OK | os.X_OK):
+        return "state_dir is not writable"
+    return None
+
+
 def commit_ready_of(artifacts, commits, commit_ctx):
     """C-46 `提交齐备` predicate (owner: interruption-and-action.md C-46)."""
     if artifacts.get("commit_required") is False:
@@ -1900,7 +2360,7 @@ def commit_ready_of(artifacts, commits, commit_ctx):
 
 def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
                   not_dispatched_flag, remote_unreachable, false_completion,
-                  forms):
+                  forms, stale=None, state_dir=None):
     """C-46 rows 1-13 in owner order (row 11 hoisted above rows 8-10)."""
     attempt = spine_field(spine, "attempt")
     artifacts_complete = artifacts.get("complete") is True
@@ -1919,6 +2379,14 @@ def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
                 ["no evaluable evidence set (or spine missing after dispatch)"],
                 [])
 
+    # C-47 stale-unisolated: after evidence-gap/remote-unreachable, before
+    # the watch row. Writable state dirs keep stale isolatable (065a intact).
+    isolation_block = stale_unisolated_reason(stale, state_dir)
+    if isolation_block is not None:
+        return ("stop", "stale-unisolated",
+                ["stale signals present and the state dir cannot be isolated: "
+                 "%s" % isolation_block], [])
+
     # Row 4: keep watching — a live TIMEOUT is watched, never killed (C-49).
     timeout_live = loop_state == "TIMEOUT" and view.get("pid_alive") is True
     if ("unwatched" in forms or "deadline-overrun-live" in forms
@@ -1931,6 +2399,14 @@ def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
             reason = "running"
         return ("watch", reason,
                 ["live or recently active stage", "no terminal evidence"], [])
+
+    # 065b row: lifecycle-spine-violation -> stop, inserted after the watch
+    # row and before the DONE/verify rows (C-52). heartbeat-stalled adds no
+    # ladder row.
+    if "lifecycle-spine-violation" in forms:
+        return ("stop", "lifecycle-spine-violation",
+                ["spine_state=running without live evidence or terminal "
+                 "evidence"], [])
 
     # Rows 5-7: DONE only. DONE is the single state allowed to reach `verify`
     # on an unknown commit baseline (row 6).
@@ -1992,11 +2468,12 @@ def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
 
 def suggest_action(loop_state, view, artifacts, commits, commit_ctx, spine,
                    thresholds, not_dispatched_flag, remote_unreachable,
-                   false_completion, forms):
+                   false_completion, forms, stale=None, state_dir=None):
     """C-46 ladder + C-47 attempt cap (C-48 is folded into row 8)."""
     action, reason, preconditions, blocked_by = action_ladder(
         loop_state, view, artifacts, commits, commit_ctx, spine,
-        not_dispatched_flag, remote_unreachable, false_completion, forms)
+        not_dispatched_flag, remote_unreachable, false_completion, forms,
+        stale=stale, state_dir=state_dir)
 
     # C-47: with a known attempt at the limit, every candidate the owner lists
     # (`resume` / `retry` / `stop`) resolves to `stop` + `attempts-exhausted`;
@@ -2079,6 +2556,8 @@ def build_envelope(args, paths, parts):
             "reason": parts["action_reason"],
             "preconditions": parts["preconditions"],
             "blocked_by": parts["blocked_by"],
+            "requires_explicit_decision": bool(
+                parts.get("requires_explicit_decision")),
         },
         "false_completion": parts["false_completion"],
         "spine": spine,
@@ -2111,22 +2590,6 @@ def spine_consistent(spine, loop_state):
 # ---------------------------------------------------------------------------
 # Actions
 # ---------------------------------------------------------------------------
-
-def refusal_envelope(action):
-    return {
-        "schema_version": SCHEMA_VERSION,
-        "action": action,
-        "applied": False,
-        "result": "failed",
-        "steps": [],
-        "reason": "not-implemented-in-065a",
-        "owner": REFUSAL_OWNER[action],
-        "message": (
-            "%s is not implemented in slice 065a-state-awareness; behavior "
-            "lands in %s per notes/decomposition-gate.md."
-            % (action, REFUSAL_OWNER[action])
-        ),
-    }
 
 
 # ---------------------------------------------------------------------------
@@ -2297,11 +2760,11 @@ def do_probe_snapshot(args):
         view, watch, artifacts, False, False, remote_unreachable)
     interruptions = detect_interruptions(
         view, artifacts, [], signals, not remote_unreachable,
-        remote_unreachable, str(probe_path))
+        remote_unreachable, str(probe_path), spine=spine)
     action, action_reason, preconditions, blocked_by = suggest_action(
         loop_state, view, artifacts, commits, {}, spine, threshold_set, False,
         remote_unreachable, false_completion,
-        {item["form"] for item in interruptions})
+        {item["form"] for item in interruptions}, stale=[], state_dir=None)
 
     spine["consistent"] = spine_consistent(spine, loop_state)
 
@@ -2326,6 +2789,8 @@ def do_probe_snapshot(args):
         "action_reason": action_reason,
         "preconditions": preconditions,
         "blocked_by": blocked_by,
+        "requires_explicit_decision": stop_requires_explicit_decision(
+            action, loop_state, view.get("pid_alive"), action_reason),
         "false_completion": false_completion,
         "thresholds": threshold_set,
         "evidence": evidence,
@@ -2409,12 +2874,13 @@ def do_snapshot(args, parser):
     loop_state, loop_state_reason, verdict_source = derive_loop_state(
         view, watch, artifacts, nd, evidence_gap, False)
     interruptions = detect_interruptions(
-        view, artifacts, stale, signals, dispatched, False, None)
+        view, artifacts, stale, signals, dispatched, False, None, spine=spine)
 
     action, action_reason, preconditions, blocked_by = suggest_action(
         loop_state, view, artifacts, commits, commit_ctx, spine,
         threshold_set, nd, False, false_completion,
-        {item["form"] for item in interruptions})
+        {item["form"] for item in interruptions},
+        stale=stale, state_dir=paths["state_dir"])
 
     spine["consistent"] = spine_consistent(spine, loop_state)
 
@@ -2439,6 +2905,8 @@ def do_snapshot(args, parser):
         "action_reason": action_reason,
         "preconditions": preconditions,
         "blocked_by": blocked_by,
+        "requires_explicit_decision": stop_requires_explicit_decision(
+            action, loop_state, view.get("pid_alive"), action_reason),
         "false_completion": false_completion,
         "thresholds": threshold_set,
         "evidence": evidence,
@@ -2463,6 +2931,48 @@ def do_snapshot(args, parser):
         atomic_write(Path(args.out).expanduser(), content)
     sys.stdout.write(content)
     sys.exit(EXIT_OK)
+
+
+def do_check_spine(args):
+    """Read-only state spine validator (C-01..C-15)."""
+    paths, _registry, _raw = resolve_paths(args)
+    spine_path = paths["spine"]
+    if spine_path is None:
+        fail_usage("--action check-spine requires a readable spine "
+                   "(--spine or a Registry entry naming spine_path)")
+    text = read_text_if_present(spine_path)
+    if text is None:
+        fail_usage("--action check-spine: unreadable required input: %s"
+                   % spine_path)
+    fields, violations = validate_spine_text(text)
+    if paths["repo"] is not None:
+        violations = violations + identity_violations(fields, paths["repo"])
+    result = "pass" if not violations else "failed"
+    envelope = {
+        "schema_version": SCHEMA_VERSION,
+        "action": "check-spine",
+        "applied": False,
+        "result": result,
+        "steps": [],
+        "reason": "valid" if not violations else "spine-invalid",
+        "violations": violations,
+        "spine_path": str(Path(spine_path).resolve()),
+    }
+    content = json.dumps(envelope, ensure_ascii=False, indent=2) + "\n"
+    if args.out:
+        protected = []
+        for key in ("state_dir", "repo"):
+            p = paths[key]
+            if p is not None:
+                protected.append(Path(p).expanduser().resolve(strict=False))
+        violation = out_boundary_reject(args.out, protected)
+        if violation:
+            fail_usage("--out %s rejected (%s): target must stay outside the "
+                       "state dir and the repo working tree"
+                       % (args.out, violation))
+        atomic_write(Path(args.out).expanduser(), content)
+    sys.stdout.write(content)
+    sys.exit(EXIT_OK if result == "pass" else EXIT_REFUSED)
 
 
 class _SelfTestFixture:
@@ -2554,8 +3064,11 @@ class _SelfTestFixture:
                    "# Loop State Spine — %s\n\nstate: %s\n"
                    % (self.line, state))
 
-    def write_pid(self, pid=None, start="424242", run=None):
-        tokens = ["pid=%d" % (os.getpid() if pid is None else pid),
+    def write_pid(self, pid=None, start=None, run=None):
+        target_pid = os.getpid() if pid is None else pid
+        if start is None:
+            start = process_start_token(target_pid) or "424242"
+        tokens = ["pid=%d" % target_pid,
                   "start=%s" % start, "at=%d" % self.now,
                   "line=%s" % self.line]
         if run is not None:
@@ -2672,8 +3185,9 @@ def _selftest_forms(envelope):
 def do_self_test(args):
     """Built-in fixture suite (C-17/C-18): six 065a forms, stale pollution,
     artifact/commit gates, the C-46 ladder, not-dispatched, degraded sources,
-    probe shapes and rejections, refusal envelopes, determinism and the help
-    ladder. No real process, network or caller-repository state is touched."""
+    probe shapes and rejections, check-spine pass/violation fixtures, recover
+    key paths, determinism and the help ladder. No real process is spawned,
+    no network is used and no caller-repository state is touched."""
     passed, failed = 0, 0
 
     def check(name, cond, detail=""):
@@ -2697,25 +3211,110 @@ def do_self_test(args):
     check("help-watcher-codes-are-data",
           "DATA" in help_text and WATCHER_EXIT_CODES in help_text,
           "watcher codes as data note missing")
-    for action, owner in sorted(REFUSAL_OWNER.items()):
-        proc = subprocess.run(
-            [sys.executable, __file__, "--action", action, "--line-id",
-             "self-test"],
-            capture_output=True, text=True,
-        )
-        try:
-            env = json.loads(proc.stdout)
-            ok = (proc.returncode == EXIT_REFUSED
-                  and env.get("result") == "failed"
-                  and env.get("owner") == owner
-                  and env.get("reason") == "not-implemented-in-065a")
-        except ValueError:
-            ok = False
-        check("refusal-%s" % action, ok,
-              "expected refusal envelope with owner=%s, exit 1" % owner)
 
     with tempfile.TemporaryDirectory(prefix="loop-state-selftest-") as tmp:
         fx = _SelfTestFixture(tmp)
+
+        # -- check-spine: pass fixture + one fixture per closed violation code
+        legal_lines = [
+            "spine_schema: v1",
+            "spine_state: running",
+            "spine_stage: tasks",
+            "spine_attempt: 1",
+            "spine_pid_path: /state/pid",
+            "spine_status_path: /state/status",
+            "spine_log_path: /state/log",
+            "spine_heartbeat_path: /state/hb",
+            "spine_stage_deadline_epoch: 1790005400",
+            "spine_last_verdict: RUNNING",
+        ]
+
+        def cs_seg(lines):
+            return ("<!-- loop-state:begin -->\n" + "\n".join(lines)
+                    + "\n<!-- loop-state:end -->\n")
+
+        def cs_replace(lines, key, new_line):
+            return [new_line if line.split(":", 1)[0].strip() == key else line
+                    for line in lines]
+
+        def cs_drop(lines, key):
+            return [line for line in lines
+                    if line.split(":", 1)[0].strip() != key]
+
+        def cs_run(text):
+            fx.write(fx.spine_path, text)
+            proc = fx.run(["--action", "check-spine", "--line-id", fx.line,
+                           "--spine", str(fx.spine_path),
+                           "--state-dir", str(fx.state),
+                           "--spec-dir", str(fx.spec), "--repo", str(fx.repo)])
+            try:
+                return proc.returncode, json.loads(proc.stdout)
+            except ValueError:
+                return proc.returncode, {}
+
+        code, cenv = cs_run(cs_seg(legal_lines))
+        check("check-spine-pass",
+              code == EXIT_OK and cenv.get("result") == "pass"
+              and cenv.get("reason") == "valid"
+              and cenv.get("violations") == []
+              and cenv.get("applied") is False,
+              "a legal spine must pass with exit 0")
+
+        code_fixtures = {
+            "machine-segment-missing": "legacy text without a fence\n",
+            "malformed-fence": ("<!-- loop-state:end -->\n"
+                                "spine_schema: v1\n"
+                                "<!-- loop-state:begin -->\n"),
+            "malformed-line": cs_seg(legal_lines + ["oops"]),
+            "duplicate-key": cs_seg(legal_lines + ["spine_note: a",
+                                                   "spine_note: b"]),
+            "bare-state-key": cs_seg(legal_lines + ["state: running"]),
+            "non-spine-key": cs_seg(legal_lines + ["foo: bar"]),
+            "empty-value": cs_seg(legal_lines + ["spine_note:"]),
+            "schema-unsupported": cs_seg(cs_replace(
+                legal_lines, "spine_schema", "spine_schema: v2")),
+            "state-missing": cs_seg(cs_drop(legal_lines, "spine_state")),
+            "invalid-state": cs_seg(cs_replace(
+                legal_lines, "spine_state", "spine_state: bogus")),
+            "invalid-stage": cs_seg(cs_replace(
+                legal_lines, "spine_stage", "spine_stage: nope")),
+            "invalid-integer": cs_seg(cs_replace(
+                legal_lines, "spine_attempt", "spine_attempt: abc")),
+            "negative-attempt": cs_seg(cs_replace(
+                legal_lines, "spine_attempt", "spine_attempt: -2")),
+            "invalid-epoch": cs_seg(cs_replace(
+                legal_lines, "spine_stage_deadline_epoch",
+                "spine_stage_deadline_epoch: 0")),
+            "invalid-verdict": cs_seg(cs_replace(
+                legal_lines, "spine_last_verdict", "spine_last_verdict: MAYBE")),
+            "invalid-evidence": cs_seg(
+                legal_lines + ["spine_evidence: a, ,b"]),
+            "missing-required-field": cs_seg(
+                cs_drop(legal_lines, "spine_pid_path")),
+            "invalid-attempt": cs_seg([
+                "spine_schema: v1", "spine_state: retrying",
+                "spine_stage: tasks", "spine_attempt: 0",
+                "spine_retry_reason: timeout"]),
+            "incomplete-salvage": cs_seg(
+                legal_lines + ["spine_salvage: accepted"]),
+            "unexpected-salvage-fields": cs_seg(
+                legal_lines + ["spine_salvage_evidence: notes/x.md"]),
+            "verdict-state-conflict": cs_seg(cs_replace(
+                legal_lines, "spine_last_verdict", "spine_last_verdict: DONE")),
+            "branch-mismatch": cs_seg(
+                legal_lines + ["spine_branch: no-such-branch-self-test"]),
+            "base-commit-mismatch": cs_seg(
+                legal_lines + ["spine_stage_base_commit: " + "0" * 40]),
+        }
+        for expected_code, fixture_text in sorted(code_fixtures.items()):
+            rc, cenv = cs_run(fixture_text)
+            codes = {item.get("code")
+                     for item in (cenv.get("violations") or [])}
+            check("check-spine-%s" % expected_code,
+                  rc == EXIT_REFUSED and cenv.get("result") == "failed"
+                  and cenv.get("reason") == "spine-invalid"
+                  and expected_code in codes,
+                  "expected violation %s with exit 1" % expected_code)
 
         check("required-input-missing-line-id",
               fx.run(["--action", "snapshot"]).returncode == EXIT_USAGE,
@@ -2800,8 +3399,10 @@ def do_self_test(args):
               "a fresh watchbeat must not report unwatched")
 
         fx.clear()
-        fx.write_spine(state="running", started_at=fx.now - 100)
+        fx.write_spine(state="running", started_at=fx.now - 100,
+                       run_id="run-1")
         fx.write_pid(pid=2147483646)  # no real process can own this pid
+        fx.write_watchbeat(at=fx.now, window=300, run="run-1")
         code, env = fx.snapshot_json()
         check("dead-no-exit-record",
               code == EXIT_OK and env and env["loop_state"] == "DEAD"
@@ -3072,17 +3673,1412 @@ def do_self_test(args):
         check("probe-local-path-mutex", proc.returncode == EXIT_USAGE,
               "--probe together with --spine must exit 2 (C-13)")
 
+        # -- recover key paths (C-67): dry-run zero write, salvage gate,
+        #    retry isolation, stop handoff, watch refresh and lock
+        #    contention/--break-lock; each fixture is its own temp subtree so
+        #    no real process or network is used.
+        def recover_fixture(label):
+            fixture = _SelfTestFixture(Path(tmp) / ("recover-" + label))
+            fixture.now = now_epoch()
+            return fixture
+
+        def write_recover_spine(fixture, *, state="running", attempt=1,
+                                retry_limit=3, base_commit=None,
+                                run_id="run-1"):
+            lines = [
+                "# Loop State Spine — %s" % fixture.line, "",
+                "<!-- loop-state:begin -->",
+                "spine_schema: v1",
+                "spine_state: %s" % state,
+                "spine_stage: %s" % fixture.stage,
+                "spine_attempt: %d" % attempt,
+                "spine_retry_limit: %d" % retry_limit,
+                "spine_run_id: %s" % run_id,
+            ]
+            if state == "running":
+                lines += [
+                    "spine_stage_started_at: %d" % (fixture.now - 100),
+                    "spine_stage_deadline_epoch: %d" % (fixture.now + 3600),
+                    "spine_pid_path: %s" % fixture.signal_path("pid"),
+                    "spine_status_path: %s" % fixture.signal_path("status"),
+                    "spine_log_path: %s" % fixture.signal_path("log"),
+                    "spine_heartbeat_path: %s"
+                    % fixture.signal_path("heartbeat"),
+                ]
+            if base_commit:
+                lines.append("spine_stage_base_commit: %s" % base_commit)
+            lines += ["<!-- loop-state:end -->", ""]
+            fixture.write(fixture.spine_path, "\n".join(lines))
+
+        def recover_run(fixture, *extra):
+            argv = ["--action", "recover", "--line-id", fixture.line,
+                    "--stage", fixture.stage,
+                    "--state-dir", str(fixture.state),
+                    "--spec-dir", str(fixture.spec),
+                    "--repo", str(fixture.repo),
+                    "--spine", str(fixture.spine_path),
+                    "--watch-script", str(fixture.root / "no-such-watch.sh"),
+                    "--start-grace", "0", "--deadline-grace", "0",
+                    "--heartbeat-max-age", "3600"]
+            return fixture.run(argv + [str(item) for item in extra])
+
+        def recover_json(proc):
+            try:
+                return json.loads(proc.stdout)
+            except ValueError:
+                return {}
+
+        # dry-run zero write: resume plan is reported, nothing is written
+        f_dry = recover_fixture("dry")
+        base_dry = f_dry.git_base()
+        f_dry.write_artifact("tasks.md")
+        f_dry.write_status(exit_code=0, sentinel=1, run="run-1")
+        f_dry.write_log(["working", "TASKS-DONE"])
+        write_recover_spine(f_dry, attempt=1, base_commit=base_dry)
+        state_before = sorted(p.name for p in f_dry.state.iterdir())
+        spine_before = f_dry.spine_path.read_bytes()
+        proc = recover_run(f_dry)
+        env = recover_json(proc)
+        check("recover-dry-run-zero-write",
+              proc.returncode == EXIT_OK
+              and env.get("result") == "dry-run"
+              and env.get("applied") is False
+              and env.get("action") == "resume"
+              and isinstance(env.get("steps"), list) and env["steps"]
+              and sorted(p.name for p in f_dry.state.iterdir())
+              == state_before
+              and f_dry.spine_path.read_bytes() == spine_before,
+              "recover dry-run must report a plan and write nothing")
+
+        # salvage gate: complete artifacts without sentinel stay retry
+        f_sal = recover_fixture("salvage")
+        base_sal = f_sal.git_base()
+        f_sal.write_artifact("tasks.md")
+        f_sal.write_status(exit_code=0, sentinel=0, run="run-1")
+        f_sal.write_log(["working"])
+        write_recover_spine(f_sal, attempt=1, base_commit=base_sal)
+        proc = recover_run(f_sal)
+        env = recover_json(proc)
+        check("recover-salvage-gate",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "retry"
+              and env.get("reason") == "salvage-not-recorded"
+              and env.get("requires_salvage") is True
+              and env.get("result") == "dry-run",
+              "missing sentinel and no salvage record must retry, not resume")
+
+        # retry isolation: carriers move into attempts/<attempt>-<run>-<epoch>
+        f_retry = recover_fixture("retry")
+        base_retry = f_retry.git_base()
+        f_retry.write_status(exit_code=1, sentinel=0, run="run-1")
+        f_retry.write_pid(pid=2147483646, start="424242", run="run-1")
+        f_retry.write_heartbeat(run="run-1")
+        f_retry.write(f_retry.state / ("hook-event-%s.json" % f_retry.stage),
+                      "event=hook\n")
+        f_retry.write_watchbeat(run="run-1")
+        f_retry.write_log(["working"])
+        write_recover_spine(f_retry, attempt=1, base_commit=base_retry)
+        cargo = ["status", "pid", "heartbeat",
+                 "hook-event-%s.json" % f_retry.stage, "watchbeat"]
+        proc = recover_run(f_retry, "--apply")
+        env = recover_json(proc)
+        attempts = f_retry.state / "attempts"
+        iso_dirs = ([p for p in attempts.iterdir() if p.is_dir()]
+                    if attempts.is_dir() else [])
+        spine_text = f_retry.spine_path.read_text(encoding="utf-8")
+        check("recover-retry-isolation",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "retry"
+              and env.get("result") == "applied"
+              and set(env.get("moved") or []) == set(cargo)
+              and env.get("remaining") == []
+              and len(iso_dirs) == 1
+              and all((iso_dirs[0] / name).exists()
+                      for name in (
+                          "status-%s-%s" % (f_retry.line, f_retry.stage),
+                          "pid-%s-%s" % (f_retry.line, f_retry.stage),
+                          "heartbeat-%s-%s.log" % (f_retry.line, f_retry.stage),
+                          "hook-event-%s.json" % f_retry.stage,
+                          "watchbeat-%s-%s" % (f_retry.line, f_retry.stage)))
+              and "spine_state: retrying" in spine_text
+              and "spine_attempt: 2" in spine_text
+              and "spine_recovery_result: applied" in spine_text,
+              "retry must isolate old carriers and write retrying/attempt+1")
+
+        # stop handoff: stalled spine + unique handoff with process_action=none
+        f_stop = recover_fixture("stop")
+        f_stop.git_base()
+        f_stop.write_status(exit_code=1, sentinel=0, run="run-1")
+        f_stop.write_log(["working"])
+        write_recover_spine(f_stop, attempt=2, retry_limit=2)
+        proc = recover_run(f_stop, "--apply")
+        env = recover_json(proc)
+        handoff = env.get("detail", {}).get("handoff")
+        handoff_text = (Path(handoff).read_text(encoding="utf-8")
+                        if handoff and Path(handoff).is_file() else "")
+        spine_text = f_stop.spine_path.read_text(encoding="utf-8")
+        check("recover-stop-handoff",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "stop"
+              and env.get("result") == "applied"
+              and bool(handoff) and "process_action=none" in handoff_text
+              and "derived=true" in handoff_text
+              and "spine_state: stalled" in spine_text
+              and "spine_recovery_action: stop" in spine_text
+              and "spine_handoff_path:" in spine_text,
+              "stop must write stalled spine and a handoff with no process "
+              "action")
+
+        # watch refresh: only the watchbeat marker is refreshed
+        f_watch = recover_fixture("watch")
+        f_watch.write_pid(run="run-1")
+        f_watch.write_heartbeat(run="run-1")
+        write_recover_spine(f_watch, attempt=1)
+        proc = recover_run(f_watch, "--apply", "--window", "200")
+        env = recover_json(proc)
+        marker = f_watch.signal_path("watchbeat")
+        marker_text = (marker.read_text(encoding="utf-8")
+                       if marker.is_file() else "")
+        repeat = recover_run(f_watch, "--apply", "--window", "200")
+        renv = recover_json(repeat)
+        check("recover-watch-refresh",
+              proc.returncode == EXIT_OK
+              and env.get("action") == "watch"
+              and env.get("result") == "applied"
+              and "event=watch-return" in marker_text
+              and "window=200" in marker_text
+              and repeat.returncode == EXIT_OK
+              and renv.get("result") == "already-applied",
+              "watch --apply refreshes only watchbeat (watch-return) and "
+              "repeats as already-applied")
+
+        # lock contention and --break-lock (stale lock is moved, not unlinked)
+        f_lock = recover_fixture("lock")
+        f_lock.git_base()
+        f_lock.write_status(exit_code=1, sentinel=0, run="run-1")
+        f_lock.write_log(["working"])
+        write_recover_spine(f_lock, attempt=2, retry_limit=2)
+        lock_path = f_lock.state / ("recover-%s.lock" % f_lock.line)
+        holder = build_lock_holder("other-run", "stop", f_lock.stage,
+                                   at=now_epoch())
+        f_lock.write(lock_path, json.dumps(holder))
+        lock_bytes = lock_path.read_bytes()
+        spine_before_lock = f_lock.spine_path.read_bytes()
+        proc = recover_run(f_lock, "--apply", "--lock-wait", "0.1")
+        env = recover_json(proc)
+        locked_ok = (proc.returncode == EXIT_REFUSED
+                     and env.get("result") == "locked"
+                     and env.get("applied") is False
+                     and bool(env.get("detail", {}).get("holder"))
+                     and lock_path.read_bytes() == lock_bytes
+                     and f_lock.spine_path.read_bytes() == spine_before_lock)
+        proc = recover_run(f_lock, "--apply", "--lock-wait", "0.1",
+                           "--break-lock")
+        env = recover_json(proc)
+        attempts = f_lock.state / "attempts"
+        lock_dirs = ([p for p in attempts.iterdir()
+                      if p.is_dir() and p.name.startswith("lock-")]
+                     if attempts.is_dir() else [])
+        check("recover-lock-contention-break-lock",
+              locked_ok
+              and proc.returncode == EXIT_OK
+              and env.get("action") == "stop"
+              and env.get("result") == "applied"
+              and not lock_path.exists()
+              and len(lock_dirs) == 1
+              and (lock_dirs[0] / lock_path.name).read_bytes() == lock_bytes,
+              "a held lock returns locked; --break-lock moves it and retries")
+
     print("SELF-TEST: %d passed, %d failed" % (passed, failed))
     sys.exit(EXIT_OK if failed == 0 else EXIT_REFUSED)
+
+
+# ---------------------------------------------------------------------------
+# recover — recovery program (contracts/recovery-program.contract.md C-17..C-48)
+# ---------------------------------------------------------------------------
+
+PLACEHOLDER_RUN = "run-unknown"
+DEFAULT_LOCK_WAIT = 2.0
+
+
+def recover_lock_path(state_dir, line_id):
+    return Path(state_dir) / ("recover-%s.lock" % line_id)
+
+
+def build_lock_holder(run_id, action, stage, pid=None, start=None, at=None):
+    pid = os.getpid() if pid is None else int(pid)
+    if start is None:
+        token = process_start_token(pid)
+        start = str(token) if token is not None else ""
+    return {
+        "pid": pid,
+        "start": start,
+        "run_id": run_id,
+        "at": now_epoch() if at is None else int(at),
+        "action": action,
+        "stage": stage,
+    }
+
+
+def read_lock_holder(lock_path):
+    try:
+        text = Path(lock_path).read_text(encoding="utf-8")
+    except OSError:
+        return {"path": str(lock_path), "unreadable": True}
+    try:
+        parsed = json.loads(text)
+    except ValueError:
+        return {"path": str(lock_path), "unreadable": True}
+    if not isinstance(parsed, dict):
+        return {"path": str(lock_path), "unreadable": True}
+    return parsed
+
+
+def try_create_lock(lock_path, holder):
+    try:
+        fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+                     0o644)
+    except FileExistsError:
+        return False
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(holder, ensure_ascii=False) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(str(lock_path), 0o644)
+    except OSError:
+        try:
+            os.unlink(str(lock_path))
+        except OSError:
+            pass
+        raise
+    return True
+
+
+def release_own_lock(lock_path, holder):
+    path = Path(lock_path)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    try:
+        current = json.loads(text)
+    except ValueError:
+        return False
+    if not isinstance(current, dict):
+        return False
+    for key in ("pid", "start", "run_id"):
+        if str(current.get(key)) != str((holder or {}).get(key)):
+            return False
+    try:
+        os.unlink(str(path))
+    except OSError:
+        return False
+    return True
+
+
+def unique_lock_break_dir(state_dir, line_id, epoch):
+    attempts = Path(state_dir) / "attempts"
+    attempts.mkdir(parents=True, exist_ok=True)
+    base = "lock-%d-%s" % (int(epoch), line_id)
+    suffix = 0
+    while True:
+        name = base if suffix == 0 else "%s-%d" % (base, suffix)
+        candidate = attempts / name
+        try:
+            candidate.mkdir()
+            return candidate
+        except FileExistsError:
+            suffix += 1
+
+
+def break_stale_lock(lock_path, state_dir, line_id):
+    target_dir = unique_lock_break_dir(state_dir, line_id, now_epoch())
+    target = target_dir / Path(lock_path).name
+    os.replace(str(lock_path), str(target))
+    return target
+
+
+def acquire_recover_lock(lock_path, holder, wait_seconds, break_lock=False,
+                         state_dir=None, line_id=None):
+    deadline = time.monotonic() + max(0.0, float(wait_seconds or 0.0))
+    broken = False
+    while True:
+        if try_create_lock(lock_path, holder):
+            return True, None
+        if break_lock and not broken:
+            try:
+                break_stale_lock(lock_path,
+                                 state_dir or Path(lock_path).parent,
+                                 line_id or "")
+            except OSError:
+                pass
+            broken = True
+            continue
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return False, read_lock_holder(lock_path)
+        time.sleep(min(0.05, remaining))
+
+
+def recovery_flag_used(args):
+    return bool(args.apply or args.salvage or args.evidence
+                or args.window is not None or args.lock_wait is not None
+                or args.break_lock)
+
+
+def validate_recover_flags(args):
+    if args.lock_wait is not None:
+        if not (args.lock_wait >= 0) or args.lock_wait == float("inf"):
+            fail_usage("--lock-wait must be a non-negative finite number (exit 2)")
+    if args.window is not None and args.window <= 0:
+        fail_usage("--window must be a positive integer (exit 2)")
+    evidence = list(args.evidence or [])
+    if args.salvage and not evidence:
+        fail_usage("--salvage requires at least one --evidence <ref> (exit 2)")
+    if evidence and not args.salvage:
+        fail_usage("--evidence is only valid together with --salvage (exit 2)")
+    if args.break_lock and not args.apply:
+        fail_usage("--break-lock requires --apply (exit 2)")
+
+
+def evaluate_snapshot_for_recover(args):
+    cmd = [sys.executable, os.path.abspath(__file__),
+           "--action", "snapshot", "--line-id", args.line_id]
+    for flag, value in (
+        ("--stage", args.stage),
+        ("--state-dir", args.state_dir),
+        ("--spec-dir", args.spec_dir),
+        ("--repo", args.repo),
+        ("--spine", args.spine),
+        ("--probe", args.probe),
+        ("--watch-script", args.watch_script),
+        ("--start-grace", args.start_grace),
+        ("--deadline-grace", args.deadline_grace),
+        ("--heartbeat-max-age", args.heartbeat_max_age),
+        ("--retry-limit", args.retry_limit),
+    ):
+        if value is not None:
+            cmd += [flag, str(value)]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except (OSError, subprocess.SubprocessError) as exc:
+        fail_usage("recover snapshot evaluation failed: %s (exit 2)" % exc)
+    if proc.returncode != 0:
+        fail_usage("recover snapshot evaluation failed with exit %d: %s"
+                   % (proc.returncode, (proc.stderr or "").strip()))
+    try:
+        snapshot = json.loads(proc.stdout)
+    except ValueError:
+        fail_usage("recover snapshot evaluation returned unparseable output (exit 2)")
+    if not isinstance(snapshot, dict) or "recovery_action" not in snapshot:
+        fail_usage("recover snapshot evaluation returned no envelope (exit 2)")
+    return snapshot
+
+
+def read_spine_fields_map(spine_path):
+    if not spine_path:
+        return {}
+    text = read_text_if_present(Path(spine_path))
+    if text is None:
+        return {}
+    body = fence_body(text)
+    return parse_spine_pairs(body if body is not None else text)
+
+
+def snapshot_log_anomaly(snapshot):
+    log = ((snapshot.get("evidence") or {}).get("log") or {})
+    if log.get("anomaly"):
+        return True
+    last_line = log.get("last_line")
+    return bool(isinstance(last_line, str)
+                and last_line.lstrip().startswith("ANOMALY:"))
+
+
+def salvage_evidence_locatable(refs, spec_dir, repo):
+    locatable = []
+    for ref in refs or []:
+        if not isinstance(ref, str) or not ref:
+            continue
+        path = Path(ref).expanduser()
+        if path.is_absolute():
+            if path.exists():
+                locatable.append(ref)
+            continue
+        candidates = []
+        if spec_dir:
+            candidates.append(Path(spec_dir) / ref)
+        if repo:
+            candidates.append(Path(repo) / ref)
+        if any(candidate.exists() for candidate in candidates):
+            locatable.append(ref)
+    return locatable
+
+
+def valid_run_id(run_id):
+    if not isinstance(run_id, str):
+        return False
+    value = run_id.strip()
+    return bool(value) and value != PLACEHOLDER_RUN
+
+
+def snapshot_pid_alive(snapshot):
+    stale = {entry.get("signal")
+             for entry in snapshot.get("stale_signals") or []}
+    if "pid" in stale:
+        return None
+    pid_signal = (snapshot.get("evidence") or {}).get("pid") or {}
+    return pid_signal.get("alive")
+
+
+def stop_requires_explicit_decision(action, loop_state, pid_alive, reason):
+    if action != "stop":
+        return False
+    if loop_state == "TIMEOUT" and pid_alive is True:
+        return True
+    return reason == "stale-unisolated"
+
+
+def resume_candidate_allowed(rel, stage):
+    """C-27: a resume candidate must be a stage-owned relative artifact path."""
+    if not isinstance(rel, str) or not rel:
+        return False
+    if rel.startswith("/") or Path(rel).is_absolute():
+        return False
+    parts = Path(rel).parts
+    if ".." in parts:
+        return False
+    normalized = posix_norm(rel)
+    if normalized.startswith("..") or normalized.startswith("/"):
+        return False
+    entry = STAGE_ARTIFACTS.get(stage) or {}
+    allowed = list(entry.get("artifacts") or []) + list(entry.get("owned_paths") or [])
+    for item in allowed:
+        if item.endswith("/"):
+            base = item.rstrip("/")
+            if normalized == base or normalized.startswith(base + "/"):
+                return True
+        elif normalized == item:
+            return True
+    return False
+
+
+def posix_norm(rel):
+    parts = []
+    for part in str(rel).replace("\\", "/").split("/"):
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if parts:
+                parts.pop()
+            else:
+                return "../" + part
+            continue
+        parts.append(part)
+    return "/".join(parts)
+
+
+def recover_context_ok(state_dir, stage, spine_path, repo=None, spec_dir=None,
+                       need_repo=False):
+    if not state_dir or not stage or not spine_path:
+        return False
+    if need_repo:
+        if not repo or not spec_dir:
+            return False
+        repo_path = Path(repo)
+        spec_path_obj = Path(spec_dir)
+        if not repo_path.is_dir() or not spec_path_obj.is_dir():
+            return False
+        try:
+            spec_path_obj.resolve().relative_to(repo_path.resolve())
+        except (ValueError, OSError):
+            return False
+    return True
+
+
+def expand_resume_paths(candidates, stage, spec_dir, repo):
+    """C-27: validate candidates against the stage map and resolve explicit
+    repo-relative paths (directory artifacts expand to git-reported
+    uncommitted existing files). Returns (paths, refusal_reason)."""
+    repo_path = Path(repo).resolve()
+    spec_resolved = Path(spec_dir).resolve()
+    try:
+        spec_rel = spec_resolved.relative_to(repo_path)
+    except (ValueError, OSError):
+        return None, "missing-context"
+    explicit = []
+    for rel in candidates or []:
+        if not resume_candidate_allowed(rel, stage):
+            return None, "path-out-of-stage"
+        target = spec_resolved / rel
+        if rel.endswith("/") or target.is_dir():
+            dir_repo_rel = (spec_rel / rel).as_posix()
+            proc = git_run(repo_path, ["status", "--porcelain",
+                                       "--untracked-files=all", "--",
+                                       dir_repo_rel])
+            if proc is None or proc.returncode != 0:
+                return None, "failed"
+            for line in proc.stdout.splitlines():
+                if not line.strip():
+                    continue
+                path_part = line[3:]
+                if " -> " in path_part:
+                    path_part = path_part.split(" -> ", 1)[1]
+                path_part = path_part.strip().strip('"')
+                full = repo_path / path_part
+                if full.is_file():
+                    explicit.append(path_part)
+        else:
+            full = repo_path / (spec_rel / rel)
+            if full.exists():
+                explicit.append((spec_rel / rel).as_posix())
+    seen = set()
+    deduped = []
+    for path in explicit:
+        if path not in seen:
+            seen.add(path)
+            deduped.append(path)
+    return deduped, None
+
+
+def repo_unmerged_entries(repo):
+    proc = git_run(repo, ["ls-files", "-u"])
+    if proc is None or proc.returncode != 0:
+        return None
+    return bool((proc.stdout or "").strip())
+
+
+def implement_uncommitted_code(repo):
+    proc = git_run(repo, ["status", "--porcelain", "--"] + list(IMPLEMENT_CODE_PATHSPEC))
+    if proc is None or proc.returncode != 0:
+        return None
+    return bool((proc.stdout or "").strip())
+
+
+def find_gitignore_gate(repo):
+    candidates = []
+    if repo:
+        candidates.append(Path(repo) / ".specify" / "scripts" / "python"
+                          / "gitignore-gate.py")
+    for parent in Path(__file__).resolve().parents:
+        candidates.append(parent / ".specify" / "scripts" / "python"
+                          / "gitignore-gate.py")
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def gitignore_gate_classify(repo, paths):
+    gate = find_gitignore_gate(repo)
+    if gate is None:
+        return True
+    cmd = [sys.executable, str(gate), "classify"]
+    for path in paths:
+        cmd += ["--intended", path]
+    cmd += ["--"] + list(paths)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True,
+                              cwd=str(repo), timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0
+
+
+def isolation_target(state_dir, attempt, run_id, epoch):
+    attempts = Path(state_dir) / "attempts"
+    base = attempts / ("%d-%s-%d" % (int(attempt), run_id, int(epoch)))
+    if not base.exists():
+        return base
+    suffix = 1
+    while True:
+        candidate = attempts / ("%d-%s-%d-%d" % (int(attempt), run_id,
+                                                 int(epoch), suffix))
+        if not candidate.exists():
+            return candidate
+        suffix += 1
+
+
+def create_isolation_dir(state_dir, attempt, run_id, epoch):
+    attempts = Path(state_dir) / "attempts"
+    attempts.mkdir(parents=True, exist_ok=True)
+    suffix = 0
+    while True:
+        name = ("%d-%s-%d" % (int(attempt), run_id, int(epoch))
+                + ("" if suffix == 0 else "-%d" % suffix))
+        candidate = attempts / name
+        try:
+            candidate.mkdir()
+            return candidate
+        except FileExistsError:
+            suffix += 1
+
+
+def retry_carrier_specs(state_dir, line_id, stage):
+    fp = four_piece_paths(Path(state_dir), line_id, stage)
+    specs = [
+        ("status", fp.get("status")),
+        ("pid", fp.get("pid")),
+        ("heartbeat", fp.get("heartbeat")),
+        ("hook-event-%s.json" % stage,
+         Path(state_dir) / ("hook-event-%s.json" % stage)),
+        ("watchbeat", fp.get("watchbeat")),
+    ]
+    return [(name, path) for name, path in specs if path is not None]
+
+
+def carrier_attribution(path, run_id):
+    tokens = parse_space_envelope(read_text_if_present(Path(path)) or "")
+    if tokens.get("run") == run_id:
+        return "own"
+    if "run" not in tokens:
+        return "legacy-stale"
+    return "foreign"
+
+
+def retry_move_carriers(carriers, iso_dir):
+    """Move each existing carrier into iso_dir with os.replace; stop issuing
+    moves after the first failure and report moved / remaining / error."""
+    moved = []
+    remaining = []
+    error = None
+    for name, src in carriers:
+        src_path = Path(src)
+        if not src_path.exists():
+            continue
+        if error is not None:
+            remaining.append(name)
+            continue
+        try:
+            os.replace(str(src_path), str(Path(iso_dir) / src_path.name))
+            moved.append(name)
+        except OSError as exc:
+            error = str(exc)
+            remaining.append(name)
+    return moved, remaining, error
+
+
+def unique_handoff_path(state_dir, line_id, epoch, avoid=None):
+    state_path = Path(state_dir)
+    base = state_path / ("handoff-%s-%d.md" % (line_id, int(epoch)))
+    candidates = [base]
+    suffix = 1
+    while True:
+        if not base.exists() and (not avoid or str(base) != str(avoid)):
+            return base
+        candidate = state_path / ("handoff-%s-%d-%d.md"
+                                  % (line_id, int(epoch), suffix))
+        if not candidate.exists() and (not avoid or str(candidate) != str(avoid)):
+            return candidate
+        suffix += 1
+        candidates.append(candidate)
+
+
+def _handoff_fmt(value):
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
+def build_handoff_text(snapshot, args, reason):
+    paths = snapshot.get("paths") or {}
+    evidence = snapshot.get("evidence") or {}
+    spine = snapshot.get("spine") or {}
+    stage = snapshot.get("stage")
+    forms = [item.get("form") for item in snapshot.get("interruptions") or []]
+
+    def four(name):
+        return (evidence.get(name) or {}).get("path")
+
+    watcher = snapshot.get("watch_verdict") or {}
+    if watcher.get("present") is True:
+        verdict = watcher.get("verdict")
+        rc = watcher.get("exit_code")
+        watch_reason = watcher.get("reason")
+    else:
+        verdict = rc = watch_reason = None
+    pid_signal = evidence.get("pid") or {}
+    pid_val = pid_signal.get("pid") if pid_signal.get("status") == "present" else None
+    heartbeat = evidence.get("heartbeat") or {}
+    hb_val = heartbeat.get("at") if heartbeat.get("status") == "present" else None
+    deadline = spine_field(spine, "stage_deadline_epoch")
+    grace = (snapshot.get("thresholds") or {}).get("deadline_grace")
+    grace_expired = None
+    if isinstance(deadline, int) and isinstance(grace, int):
+        grace_expired = bool(now_epoch() >= deadline + grace)
+    artifacts = evidence.get("artifacts") or {}
+    artifact_desc = ", ".join(
+        "%s (%s)" % (item.get("path"), item.get("status"))
+        for item in artifacts.get("items") or []) or "none"
+    commits = (evidence.get("commits") or {}).get("commits") or []
+    commit_desc = ", ".join(
+        "%s %s" % (item.get("sha"), item.get("subject"))
+        for item in commits) or "none"
+    lines = [
+        "# Stop Handoff — %s — %s" % (args.line_id, reason),
+        "",
+        "## What was found",
+        "- loop_state: %s" % _handoff_fmt(snapshot.get("loop_state")),
+        "- recovery_reason: %s" % _handoff_fmt(reason),
+        "- line_id: %s" % args.line_id,
+        "- stage: %s" % _handoff_fmt(stage),
+        "- run_id: %s" % _handoff_fmt(snapshot.get("run_id")),
+        "- interruptions: %s" % (", ".join(f for f in forms if f) or "none"),
+        "",
+        "## Why it is heavy",
+        "- root cause class: %s" % reason,
+        "- derived=true",
+        "",
+        "## Intermediates (all locatable)",
+        "- spine: %s" % _handoff_fmt(paths.get("spine")),
+        "- pid: %s" % _handoff_fmt(four("pid")),
+        "- status: %s" % _handoff_fmt(four("status")),
+        "- log: %s" % _handoff_fmt(four("log")),
+        "- heartbeat: %s" % _handoff_fmt(four("heartbeat")),
+        "- watchbeat: %s" % _handoff_fmt(four("watchbeat")),
+        "- artifacts: %s" % artifact_desc,
+        "- commits: %s" % commit_desc,
+        "",
+        "## Dispositions (choose at most one)",
+        "1. inspect the intermediates and resume the stage manually",
+        "2. write the state spine reentry-required and re-dispatch",
+        "3. leave the line stopped and archive the evidence",
+        "",
+        "## Watcher snapshot",
+        "- verdict: %s" % _handoff_fmt(verdict),
+        "- pid: %s" % _handoff_fmt(pid_val),
+        "- heartbeat: %s" % _handoff_fmt(hb_val),
+        "- rc: %s" % _handoff_fmt(rc),
+        "- reason: %s" % _handoff_fmt(watch_reason),
+        "- grace_expired: %s" % _handoff_fmt(grace_expired),
+        "process_action=none",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def build_recover_envelope(snapshot, args, action, reason, result, steps,
+                           detail, requires_salvage, requires_explicit_decision,
+                           moved=None, remaining=None):
+    paths = snapshot.get("paths") or {}
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "operation": "recover",
+        "action": action,
+        "applied": result == "applied",
+        "result": result,
+        "steps": list(steps or []),
+        "reason": reason,
+        "detail": detail or {},
+        "requires_salvage": bool(requires_salvage),
+        "requires_explicit_decision": bool(requires_explicit_decision),
+        "decision": snapshot.get("recovery_decision") or {
+            "action": snapshot.get("recovery_action"),
+            "reason": snapshot.get("recovery_reason"),
+            "preconditions": [],
+            "blocked_by": [],
+        },
+        "line_id": args.line_id,
+        "run_id": snapshot.get("run_id"),
+        "stage": snapshot.get("stage"),
+        "spine_path": paths.get("spine"),
+        "state_dir": paths.get("state_dir"),
+        "moved": list(moved or []),
+        "remaining": list(remaining or []),
+    }
+
+
+def recover_exit_code(result):
+    if result in ("dry-run", "applied", "already-applied"):
+        return EXIT_OK
+    return EXIT_REFUSED
+
+
+def emit_recover(args, envelope):
+    content = json.dumps(envelope, ensure_ascii=False, indent=2) + "\n"
+    if args.out:
+        atomic_write(Path(args.out).expanduser(), content)
+    sys.stdout.write(content)
+    sys.exit(recover_exit_code(envelope["result"]))
+
+
+def recovery_attempt_text(attempt):
+    """C-37: `spine_recovery_attempt` is always a decimal numeric string."""
+    if isinstance(attempt, int) and not isinstance(attempt, bool):
+        return str(attempt)
+    return "0"
+
+
+def spine_write_safe(spine_path, updates):
+    if not spine_path:
+        return False
+    try:
+        write_spine_fields(spine_path, updates)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def do_recover(args, parser):
+    validate_recover_flags(args)
+
+    def derive_plan(snapshot):
+        paths = snapshot.get("paths") or {}
+        decision = snapshot.get("recovery_decision") or {}
+        pre_action = snapshot.get("recovery_action")
+        pre_reason = snapshot.get("recovery_reason")
+        action = pre_action
+        reason = pre_reason
+        detail = {}
+        stage = snapshot.get("stage")
+        run_id = snapshot.get("run_id")
+        spine_path = paths.get("spine")
+        state_dir = paths.get("state_dir")
+        spec_dir = paths.get("spec_dir")
+        repo = paths.get("repo")
+        spine_obj = snapshot.get("spine") or {}
+        attempt_raw = spine_field(spine_obj, "attempt")
+        attempt = attempt_raw if isinstance(attempt_raw, int) else None
+        log_anomaly = snapshot_log_anomaly(snapshot)
+        salvage_refs = list(args.evidence or [])
+
+        requires_salvage = bool(
+            pre_action == "retry" and pre_reason == "salvage-not-recorded"
+            and not salvage_record_complete(spine_obj))
+
+        # C-29: implement special case (uncommitted code/test paths never commit).
+        if action == "resume" and stage == "implement" and repo:
+            code_dirty = implement_uncommitted_code(repo)
+            if code_dirty:
+                action = "retry"
+                reason = "implement-code-uncommitted"
+                detail["rewritten_from"] = "resume"
+                detail["original_reason"] = pre_reason
+                requires_salvage = False
+
+        # C-28/C-48: resume preconditions with unknown attempt downgrade reason.
+        if action == "retry" and "attempt-unknown" in (decision.get("blocked_by") or []):
+            reason = "attempt-unknown"
+        if action == "resume" and attempt is None:
+            action = "retry"
+            reason = "attempt-unknown"
+            detail.setdefault("rewritten_from", "resume")
+
+        # C-30: --salvage legality and reclassification.
+        if args.salvage:
+            if action == "resume":
+                pass
+            elif action == "retry" and reason == "salvage-not-recorded" \
+                    and not log_anomaly:
+                action = "resume"
+                reason = "salvage-accepted"
+                detail["rewritten_from"] = "retry"
+                detail["original_reason"] = "salvage-not-recorded"
+                requires_salvage = False
+                if stage == "implement" and repo and implement_uncommitted_code(repo):
+                    action = "retry"
+                    reason = "implement-code-uncommitted"
+                    detail["rewritten_from"] = "resume"
+            else:
+                fail_usage("--salvage is only legal when the adjudicated action "
+                           "is resume (exit 2)")
+
+        # C-28/C-48: re-run the resume known-attempt precondition after the
+        # --salvage reclassification (PKG2-F001): a resume reclassified from
+        # retry(salvage-not-recorded) with a missing spine_attempt must still
+        # downgrade to retry(attempt-unknown).
+        if action == "resume" and attempt is None:
+            action = "retry"
+            reason = "attempt-unknown"
+            detail["rewritten_from"] = "resume"
+
+        # R-16b: --window only legal when the adjudicated action is watch.
+        if args.window is not None and action != "watch":
+            fail_usage("--window is only legal for the watch action (exit 2)")
+
+        return {
+            "action": action,
+            "reason": reason,
+            "detail": detail,
+            "stage": stage,
+            "run_id": run_id,
+            "spine_path": spine_path,
+            "state_dir": state_dir,
+            "spec_dir": spec_dir,
+            "repo": repo,
+            "attempt": attempt,
+            "requires_salvage": requires_salvage,
+            "salvage_refs": salvage_refs,
+        }
+
+    def out_boundary_check(snapshot):
+        if not args.out:
+            return
+        spaths = snapshot.get("paths") or {}
+        protected = []
+        for key in ("state_dir", "repo"):
+            value = spaths.get(key)
+            if value:
+                protected.append(Path(value).expanduser().resolve(strict=False))
+        violation = out_boundary_reject(args.out, protected)
+        if violation:
+            fail_usage("--out %s rejected (%s): target must stay outside the "
+                       "state dir and the repo working tree"
+                       % (args.out, violation))
+
+    def run_recover(snapshot, lock=None):
+        out_boundary_check(snapshot)
+        plan = derive_plan(snapshot)
+        action = plan["action"]
+        reason = plan["reason"]
+        detail = plan["detail"]
+        stage = plan["stage"]
+        run_id = plan["run_id"]
+        spine_path = plan["spine_path"]
+        state_dir = plan["state_dir"]
+        spec_dir = plan["spec_dir"]
+        repo = plan["repo"]
+        attempt = plan["attempt"]
+        requires_salvage = plan["requires_salvage"]
+        salvage_refs = plan["salvage_refs"]
+        pre_action = snapshot.get("recovery_action")
+        is_apply = bool(args.apply)
+
+        def refuse(reason_code, steps_list=None, extra_detail=None):
+            merged = dict(detail)
+            merged.update(extra_detail or {})
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason_code, "refused",
+                steps_list or [], merged, requires_salvage, False, [], [])
+            emit_recover(args, envelope)
+
+        def fail(failed_step, steps_list, extra_detail=None, moved=None,
+                 remaining=None):
+            merged = dict(detail)
+            merged.update(extra_detail or {})
+            merged["failed_step"] = failed_step
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "failed", steps_list, merged,
+                requires_salvage, False, moved, remaining)
+            emit_recover(args, envelope)
+
+        def locked_branch(steps_list, extra_detail=None, explicit=False):
+            lock_path = recover_lock_path(state_dir, args.line_id)
+            holder = build_lock_holder(run_id, action, stage)
+            wait = (args.lock_wait if args.lock_wait is not None
+                    else DEFAULT_LOCK_WAIT)
+            try:
+                acquired, holder_info = acquire_recover_lock(
+                    lock_path, holder, wait, break_lock=bool(args.break_lock),
+                    state_dir=state_dir, line_id=args.line_id)
+            except OSError:
+                fail("lock", steps_list, extra_detail)
+            if not acquired:
+                merged = dict(detail)
+                merged.update(extra_detail or {})
+                merged["holder"] = holder_info
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "locked", steps_list,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            try:
+                snapshot2 = evaluate_snapshot_for_recover(args)
+                if snapshot2.get("recovery_action") != pre_action:
+                    merged = dict(detail)
+                    merged.update(extra_detail or {})
+                    merged["current_action"] = snapshot2.get("recovery_action")
+                    envelope = build_recover_envelope(
+                        snapshot, args, action, "action-changed", "refused",
+                        steps_list, merged, requires_salvage, explicit, [], [])
+                    emit_recover(args, envelope)
+                run_recover(snapshot2, lock=(lock_path, holder))
+            finally:
+                release_own_lock(lock_path, holder)
+
+        # C-22: run identity (input refusal; never locks).
+        if not valid_run_id(run_id):
+            refuse("no-run-identity", ["refused: no-run-identity"])
+
+        # C-30: salvage evidence locatability (input refusal; never locks).
+        if args.salvage:
+            locatable = salvage_evidence_locatable(salvage_refs, spec_dir, repo)
+            if not locatable:
+                refuse("salvage-evidence-not-locatable",
+                       ["refused: salvage-evidence-not-locatable"])
+            detail["salvage_evidence"] = ",".join(salvage_refs)
+
+        record = read_spine_fields_map(spine_path) if spine_path else {}
+
+        # -- zero-write actions: none / verify ---------------------------------
+        if action == "none":
+            if reason != "not-dispatched":
+                refuse("evidence-gap", [])
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason,
+                "already-applied" if is_apply else "dry-run",
+                [], {}, requires_salvage, False, [], [])
+            emit_recover(args, envelope)
+
+        if action == "verify":
+            steps = [
+                "loop_state=DONE is a completion candidate, not yet independently verified",
+                "hand control back to U4 (no writes)",
+            ]
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason,
+                "already-applied" if is_apply else "dry-run",
+                steps, {}, requires_salvage, False, [], [])
+            emit_recover(args, envelope)
+
+        # -- watch: refresh only the watchbeat marker --------------------------
+        if action == "watch":
+            window = args.window if args.window is not None \
+                else (snapshot.get("thresholds") or {}).get("window")
+            if window is None or not isinstance(window, int) or window <= 0:
+                refuse("window-unknown",
+                       ["refused: window-unknown (set --window or provide watcher "
+                        "thresholds)"])
+            if not state_dir or not stage:
+                refuse("missing-context", ["refused: missing-context"])
+            marker_path = Path(state_dir) / ("watchbeat-%s-%s" % (args.line_id, stage))
+            steps = ["refresh watchbeat %s (run=%s stage=%s window=%d event=watch-return)"
+                     % (marker_path, run_id, stage, window)]
+            explicit = False
+            if not is_apply:
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps,
+                    {"marker": str(marker_path)}, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            watchbeat = (snapshot.get("evidence") or {}).get("watchbeat") or {}
+            if (watchbeat.get("fresh") is True
+                    and watchbeat.get("run_id") == run_id
+                    and str(watchbeat.get("stage")) == str(stage)):
+                prior = {"marker": str(marker_path)}
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    {"prior_execution": prior, "marker": str(marker_path)},
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps)
+                return
+            line = ("run=%s stage=%s window=%d at=%d event=watch-return\n"
+                    % (run_id, stage, window, now_epoch()))
+            try:
+                atomic_write(marker_path, line)
+            except OSError:
+                fail("watchbeat", steps, {"marker": str(marker_path)})
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps,
+                {"marker": str(marker_path)}, requires_salvage, explicit, [], [])
+            emit_recover(args, envelope)
+
+        # -- resume ------------------------------------------------------------
+        if action == "resume":
+            if not recover_context_ok(state_dir, stage, spine_path, repo, spec_dir,
+                                      need_repo=True):
+                refuse("missing-context", ["refused: missing-context"])
+            candidates = snapshot.get("uncommitted_artifacts") or []
+            commit_paths, refusal = expand_resume_paths(
+                candidates, stage, spec_dir, repo)
+            if refusal == "path-out-of-stage":
+                refuse("path-out-of-stage", ["refused: path-out-of-stage"])
+            if refusal == "missing-context":
+                refuse("missing-context", ["refused: missing-context"])
+            if refusal == "failed":
+                fail("expand-paths", [])
+            unmerged = repo_unmerged_entries(repo)
+            if unmerged is None:
+                fail("unmerged-check", [])
+            if unmerged:
+                refuse("unmerged-entries", ["refused: unmerged-entries"])
+            steps = []
+            if args.salvage:
+                steps.append("record salvage acceptance in state spine (spine_salvage=accepted)")
+            if commit_paths:
+                steps.append("commit explicit stage artifacts: %s"
+                             % ", ".join(commit_paths))
+            steps.append("record recovery decision in state spine (spine_recovery_action=resume)")
+            plan_detail = {"commit_paths": commit_paths}
+            explicit = False
+            if not is_apply:
+                merged = dict(detail)
+                merged.update(plan_detail)
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps, merged,
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if (record.get("spine_recovery_result") == "applied"
+                    and record.get("spine_recovery_action") == "resume"
+                    and record.get("spine_recovery_run_id") == run_id):
+                merged = dict(detail)
+                merged.update(plan_detail)
+                merged["prior_execution"] = {
+                    "action": record.get("spine_recovery_action"),
+                    "result": record.get("spine_recovery_result"),
+                    "run_id": record.get("spine_recovery_run_id"),
+                    "attempt": record.get("spine_recovery_attempt"),
+                    "at": record.get("spine_recovery_at"),
+                }
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps, plan_detail, explicit)
+                return
+            pending = {
+                "spine_recovery_action": "resume",
+                "spine_recovery_result": "pending",
+                "spine_recovery_at": now_iso_utc(),
+                "spine_recovery_run_id": run_id,
+                "spine_recovery_attempt": recovery_attempt_text(attempt),
+                "spine_recovery_reason": reason,
+            }
+            if args.salvage:
+                pending.update({
+                    "spine_salvage": "accepted",
+                    "spine_salvage_evidence": ",".join(salvage_refs),
+                    "spine_salvage_at": now_iso_utc(),
+                })
+            if not spine_write_safe(spine_path, pending):
+                fail("spine-pending", steps, plan_detail)
+            if commit_paths:
+                if not gitignore_gate_classify(repo, commit_paths):
+                    spine_write_safe(spine_path, {
+                        "spine_recovery_result": "failed",
+                        "spine_recovery_failed_step": "candidate-gate",
+                    })
+                    fail("candidate-gate", steps, plan_detail)
+                added = git_run(repo, ["add", "--"] + commit_paths)
+                if added is None or added.returncode != 0:
+                    spine_write_safe(spine_path, {
+                        "spine_recovery_result": "failed",
+                        "spine_recovery_failed_step": "stage",
+                    })
+                    fail("stage", steps, plan_detail)
+                spec_key = Path(spec_dir).name
+                message = ("docs(%s): resume %s after interruption "
+                           "(run=%s attempt=%d)"
+                           % (spec_key, stage, run_id, attempt))
+                committed = git_run(repo, ["commit", "-q", "-m", message, "--"]
+                                    + commit_paths)
+                if committed is None or committed.returncode != 0:
+                    spine_write_safe(spine_path, {
+                        "spine_recovery_result": "failed",
+                        "spine_recovery_failed_step": "commit",
+                    })
+                    fail("commit", steps, plan_detail)
+            if not spine_write_safe(spine_path, {
+                    "spine_recovery_result": "applied",
+                    "spine_recovery_at": now_iso_utc()}):
+                fail("spine-backfill", steps, plan_detail)
+            merged = dict(detail)
+            merged.update(plan_detail)
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps, merged,
+                requires_salvage, explicit, [], [])
+            emit_recover(args, envelope)
+
+        # -- retry -------------------------------------------------------------
+        if action == "retry":
+            if not recover_context_ok(state_dir, stage, spine_path):
+                refuse("missing-context", ["refused: missing-context"])
+            attempt_current = attempt if isinstance(attempt, int) else 0
+            epoch = now_epoch()
+            planned_iso = isolation_target(state_dir, attempt_current, run_id, epoch)
+            specs = retry_carrier_specs(state_dir, args.line_id, stage)
+            existing = [(name, path) for name, path in specs if path.exists()]
+            steps = [
+                "write recovery record pending in state spine (spine_recovery_action=retry)",
+                "isolate old carriers into <state-dir>/attempts/<attempt>-<run-id>-<epoch>/",
+                "write spine_state=retrying, attempt=%d, spine_retry_reason=%s and "
+                "backfill recovery record applied" % (attempt_current + 1, reason),
+            ]
+            planned_carriers = [
+                {"name": name, "path": str(path),
+                 "attribution": carrier_attribution(path, run_id), "moved": False}
+                for name, path in existing]
+            attributions = {item["name"]: item["attribution"]
+                            for item in planned_carriers}
+            plan_detail = {"isolation": {"dir": str(planned_iso),
+                                         "carriers": planned_carriers}}
+            explicit = False
+            if not is_apply:
+                merged = dict(detail)
+                merged.update(plan_detail)
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps, merged,
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if (record.get("spine_recovery_result") == "applied"
+                    and record.get("spine_recovery_action") == "retry"
+                    and record.get("spine_recovery_run_id") == run_id):
+                merged = dict(detail)
+                merged.update(plan_detail)
+                merged["prior_execution"] = {
+                    "action": record.get("spine_recovery_action"),
+                    "result": record.get("spine_recovery_result"),
+                    "run_id": record.get("spine_recovery_run_id"),
+                    "attempt": record.get("spine_recovery_attempt"),
+                    "at": record.get("spine_recovery_at"),
+                }
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps, plan_detail, explicit)
+                return
+            pending = {
+                "spine_recovery_action": "retry",
+                "spine_recovery_result": "pending",
+                "spine_recovery_at": now_iso_utc(),
+                "spine_recovery_run_id": run_id,
+                "spine_recovery_attempt": recovery_attempt_text(attempt_current),
+                "spine_recovery_reason": reason,
+            }
+            if not spine_write_safe(spine_path, pending):
+                fail("spine-pending", steps, plan_detail, [], [n for n, _ in existing])
+            try:
+                iso_dir = create_isolation_dir(state_dir, attempt_current,
+                                               run_id, epoch)
+            except OSError:
+                spine_write_safe(spine_path, {
+                    "spine_recovery_result": "failed",
+                    "spine_recovery_failed_step": "isolation",
+                })
+                fail("isolation", steps,
+                     {"isolation": {"dir": str(planned_iso),
+                                    "carriers": planned_carriers}},
+                     [], [name for name, _ in existing])
+            moved, remaining, error = retry_move_carriers(existing, iso_dir)
+            iso_detail = {
+                "dir": str(iso_dir),
+                "carriers": [
+                    {"name": name, "path": str(path),
+                     "attribution": attributions.get(name,
+                                                    carrier_attribution(path, run_id)),
+                     "moved": name in moved}
+                    for name, path in existing]}
+            merged = dict(detail)
+            merged["isolation"] = iso_detail
+            if error is not None:
+                spine_write_safe(spine_path, {
+                    "spine_recovery_result": "failed",
+                    "spine_recovery_failed_step": "isolation",
+                })
+                fail("isolation", steps, {"isolation": iso_detail}, moved, remaining)
+            if not spine_write_safe(spine_path, {
+                    "spine_state": "retrying",
+                    "spine_attempt": str(attempt_current + 1),
+                    "spine_retry_reason": reason,
+                    "spine_evidence": str(iso_dir),
+                    "spine_recovery_result": "applied",
+                    "spine_recovery_at": now_iso_utc()}):
+                fail("spine-backfill", steps, {"isolation": iso_detail}, moved, remaining)
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps, merged,
+                requires_salvage, explicit, moved, remaining)
+            emit_recover(args, envelope)
+
+        # -- stop --------------------------------------------------------------
+        if action == "stop":
+            if not recover_context_ok(state_dir, stage, spine_path):
+                refuse("missing-context", ["refused: missing-context"])
+            attempt_current = attempt if isinstance(attempt, int) else 0
+            explicit = stop_requires_explicit_decision(
+                action, snapshot.get("loop_state"), snapshot_pid_alive(snapshot),
+                reason)
+            steps = [
+                "write spine_state=stalled and recovery record pending",
+                "write handoff <state-dir>/handoff-<line>-<epoch>.md",
+                "backfill recovery record applied and spine_handoff_path",
+            ]
+            if not is_apply:
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps, dict(detail),
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            old_handoff = record.get("spine_handoff_path")
+            if (record.get("spine_recovery_result") == "applied"
+                    and record.get("spine_recovery_action") == "stop"
+                    and record.get("spine_recovery_run_id") == run_id
+                    and old_handoff and Path(old_handoff).is_file()):
+                merged = dict(detail)
+                merged["prior_execution"] = {
+                    "action": record.get("spine_recovery_action"),
+                    "result": record.get("spine_recovery_result"),
+                    "run_id": record.get("spine_recovery_run_id"),
+                    "attempt": record.get("spine_recovery_attempt"),
+                    "at": record.get("spine_recovery_at"),
+                }
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps, None, explicit)
+                return
+            pointers = []
+            if spine_path:
+                pointers.append(str(spine_path))
+            if state_dir:
+                pointers.append(str(Path(state_dir)
+                                    / ("log-%s-%s.log" % (args.line_id, stage))))
+            evidence_csv = ",".join(pointers) or "spine"
+            pending = {
+                "spine_state": "stalled",
+                "spine_stall_reason": reason,
+                "spine_evidence": evidence_csv,
+                "spine_stage": stage,
+                "spine_recovery_action": "stop",
+                "spine_recovery_result": "pending",
+                "spine_recovery_at": now_iso_utc(),
+                "spine_recovery_run_id": run_id,
+                "spine_recovery_attempt": recovery_attempt_text(attempt_current),
+                "spine_recovery_reason": reason,
+            }
+            if not spine_write_safe(spine_path, pending):
+                fail("spine-pending", steps)
+            epoch = now_epoch()
+            handoff = unique_handoff_path(state_dir, args.line_id, epoch,
+                                          avoid=old_handoff)
+            content = build_handoff_text(snapshot, args, reason)
+            try:
+                atomic_write(handoff, content)
+            except OSError:
+                spine_write_safe(spine_path, {
+                    "spine_recovery_result": "failed",
+                    "spine_recovery_failed_step": "handoff",
+                })
+                fail("handoff", steps)
+            if not spine_write_safe(spine_path, {
+                    "spine_recovery_result": "applied",
+                    "spine_recovery_at": now_iso_utc(),
+                    "spine_handoff_path": str(handoff)}):
+                fail("spine-backfill", steps, {"handoff": str(handoff)})
+            merged = dict(detail)
+            merged["handoff"] = str(handoff)
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps, merged,
+                requires_salvage, explicit, [], [])
+            emit_recover(args, envelope)
+
+        fail_usage("unknown recovery action: %s (exit 2)" % action)
+
+    snapshot = evaluate_snapshot_for_recover(args)
+    run_recover(snapshot)
 
 
 def build_parser():
     parser = _sig_configure(argparse.ArgumentParser(
         prog="loop-state.py",
-        description="Read-only loop state snapshot engine (Feature 065 / slice "
-                    "065a): one call aggregates spine, Registry, four-piece "
-                    "signals, watchbeat, artifacts, git commits and the watcher "
-                    "verdict into a single JSON envelope.",
+        description="Loop state engine (Feature 065): read-only snapshot and "
+                    "check-spine validation plus the recover program (dry-run "
+                    "by default; --apply writes).",
         epilog=HELP_EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     ))
@@ -3106,6 +5102,18 @@ def build_parser():
     parser.add_argument("--deadline-grace", type=int)
     parser.add_argument("--heartbeat-max-age", type=int)
     parser.add_argument("--retry-limit", type=int)
+    parser.add_argument("--apply", action="store_true",
+                        help="execute the recovery plan (default is dry-run)")
+    parser.add_argument("--salvage", action="store_true",
+                        help="explicitly record salvage acceptance (with --evidence)")
+    parser.add_argument("--evidence", action="append", dest="evidence",
+                        help="salvage evidence reference (repeatable; with --salvage)")
+    parser.add_argument("--window", type=int,
+                        help="watchbeat window seconds (watch action only)")
+    parser.add_argument("--lock-wait", type=float, dest="lock_wait",
+                        help="bounded recovery lock wait seconds (default 2.0)")
+    parser.add_argument("--break-lock", action="store_true", dest="break_lock",
+                        help="move a stale lock into attempts/ and retry (with --apply)")
     return parser
 
 
@@ -3116,23 +5124,29 @@ def main(argv=None):
     if args.self_test:
         do_self_test(args)
 
-    if args.action in REFUSAL_OWNER:
-        emit_json(refusal_envelope(args.action))
-        sys.exit(EXIT_REFUSED)
+    if args.action != "recover" and recovery_flag_used(args):
+        fail_usage("recovery-only flags are valid only with --action recover "
+                   "(exit 2)")
 
     if not args.line_id:
         fail_usage("--line-id is required (exit 2: missing required input)")
 
-    if args.probe:
-        local_flags = [args.spine, args.state_dir, args.spec_dir, args.repo,
-                       args.watch_script]
-        if any(v is not None for v in local_flags):
-            fail_usage("--probe is mutually exclusive with --spine/--state-dir/"
-                       "--spec-dir/--repo/--watch-script (exit 2)")
-        do_probe_snapshot(args)
-
     if args.action == "snapshot":
+        if args.probe:
+            local_flags = [args.spine, args.state_dir, args.spec_dir, args.repo,
+                           args.watch_script]
+            if any(v is not None for v in local_flags):
+                fail_usage("--probe is mutually exclusive with --spine/"
+                           "--state-dir/--spec-dir/--repo/--watch-script "
+                           "(exit 2)")
+            do_probe_snapshot(args)
         do_snapshot(args, parser)
+    if args.action == "check-spine":
+        if args.probe:
+            fail_usage("--probe is not valid with --action check-spine (exit 2)")
+        do_check_spine(args)
+    if args.action == "recover":
+        do_recover(args, parser)
     fail_usage("unreachable action: %s" % args.action)
 
 
@@ -3207,11 +5221,11 @@ if _SIG_OWNER not in _sig_sys.path:
     _sig_sys.path.insert(0, _SIG_OWNER)
 
 _SIG_SCRIPT = 'skills/external/sdd-loop-driver/scripts/loop-state.py'
-_SIG_DECLARED = ('--action', '--deadline-grace', '--heartbeat-max-age', '--line-id', '--out', '--probe', '--repo', '--retry-limit', '--self-test', '--spec-dir', '--spine', '--stage', '--start-grace', '--state-dir', '--watch-script')
+_SIG_DECLARED = ('--action', '--apply', '--break-lock', '--deadline-grace', '--evidence', '--heartbeat-max-age', '--line-id', '--lock-wait', '--out', '--probe', '--repo', '--retry-limit', '--salvage', '--self-test', '--spec-dir', '--spine', '--stage', '--start-grace', '--state-dir', '--watch-script', '--window')
 _SIG_HELP = (
     'usage: loop-state.py [options]\n'
     'options:\n'
-    '  --action\n  --deadline-grace\n  --heartbeat-max-age\n  --line-id\n  --out\n  --probe\n  --repo\n  --retry-limit\n  --self-test\n  --spec-dir\n  --spine\n  --stage\n  --start-grace\n  --state-dir\n  --watch-script\n'
+    '  --action\n  --apply\n  --break-lock\n  --deadline-grace\n  --evidence\n  --heartbeat-max-age\n  --line-id\n  --lock-wait\n  --out\n  --probe\n  --repo\n  --retry-limit\n  --salvage\n  --self-test\n  --spec-dir\n  --spine\n  --stage\n  --start-grace\n  --state-dir\n  --watch-script\n  --window\n'
     '  -h, --help    print this help and exit\n'
     '  --version     print the script name and the framework version, then exit\n'
     +

@@ -114,7 +114,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 2. **独立校验**：阶段完成判定不由执行者自报——校验者不是该阶段执行子代理；哨兵在而产物缺 = 伪完成，判未完成；阶段 Wrap-up 记账缺失（且未返回 `WRAPUP-DEFERRED`）同样按伪完成判未完成（记账核验归 `references/stage-prompts.md` § Independent Verification）。
 3. **卡死处置**：达重试上限（缺省 3 次）或阶段超时（缺省 180 分钟）→ 停环、落状态脊、出上送件四要素（发现了什么 / 为何吃重 / 已产生的中间产物逐项可定位 / 可选处置）。
 4. **状态脊**：每线状态文件在 U2 派发前、U3 终止判定时、U4 校验后、U5 停线时先写后动；续环与重入只认状态脊，不依赖会话记忆。
-5. **驱动者生命周期**：U3 是当前运行内的有界等待（进程承载用窗口——fork 子进程与远端 runner 同规；见 `references/watch-model.md`），驱动者必须存活到全线收束或显式停线上送；独立 `sleep` 回合与「挂监视器后等通知/恢复」均不合法——除非宿主已被探针证明能自动恢复同一运行。确须结束时，唯一合法路径是把状态脊写为 stalled/reentry-required 并显式上报。
+5. **驱动者生命周期**：U2 派发与首个 U3 监听窗口 MUST 在同一驱动回合内启动，只派发不监听属生命周期违规；U3 是当前运行内的有界等待（进程承载用窗口——fork 子进程与远端 runner 同规；见 `references/watch-model.md`），驱动者必须存活到全线收束或显式停线上送；独立 `sleep` 回合与「挂监视器后等通知/恢复」均不合法——除非宿主已被探针证明能自动恢复同一运行。驱动者确须结束会话前 MUST 把状态脊写为 `stalled` 或 `reentry-required`（含当前阶段、已试次数、最近判定与证据指针）并显式上报——静默退出不是合法输出。驱动者在每个 U3 窗口开始写 watchbeat 标记（`event=watch-window`）、窗口返回刷新（`event=watch-return`），该标记只证驱动者存在、不是存活证据、不参与完成/存活判定。`check-spine` 在每次 U2 派发前与写 `stalled` 前运行，非零结果阻断该动作并把校验结果记录到状态脊。规则与违规码指针见 `references/state-awareness.md`。
 6. **驱动拓扑**：加载者即驱动者，亲自执行 U0–U6；阶段子代理只收三段骨架提示词；本地拓扑的阶段派发用 **fork 承载**（同族 `qodercli` 子进程经 `scripts/stage-runner.sh`）或 **subprocess 承载**（异构 agent 自身 CLI 的独立子进程），宿主内建 in-process subagent 路径 **BANNED**、不作为并发承载；远端用外部 CLI；反嵌套义务真源在 run-agent 派发治理，本手册于 U2 派发前自检。
 7. **流程不可替换**：U0/U1 与阶段计划写出前禁止直接编辑目标仓库；禁止用 improve-skills/create-skills 等维护路径替代 SDD 阶段链（目标为本仓库时同样适用）。唯一例外：入口显式声明「只做技能维护、不走 SDD」。
 8. **快照只读**：`scripts/loop-state.py` 的 snapshot 只读——MUST NOT 写状态脊、四件套、Registry 或工作树（唯一写路径是显式 `--out`，且落在 state dir / repo 内一律拒绝），MUST NOT 杀进程、删证据或移除 worktree；`stop` 在 065a 只是建议。字段面与检测读法 owner 是 `references/state-awareness.md`。
@@ -126,6 +126,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 
 14. **方向审计（Direction audit）**：每个检查点 MUST 包含五问方向审计（owner：`references/checkpoint-protocol.md` § Direction audit）；驱动 MUST 按 T0/T1/T2 分层重载方向契约与 Hard Requirements（T0 每检查点、T1 每阶段边界/轮次上限/压缩后、T2 仅在派发形态不清或处置卡死时），审计判定只有 `on-track` / `correction-applied` / `decision-needed` 三值，结论是陈述、MUST NOT 以征求用户「继续」收尾（HR1）。
 15. **结算指针（派发职责，owner 按指针）**: 本驱动派发的每个阶段尝试按 `.specify/shared/definitions/superagent-definitions.md` § Termination 结算（C1 四件套 + stage sidecar/spine；判定面 `.specify/scripts/python/role-edge-check.py --action settle`）；本节只给指针，不复制值表、证据矩阵或载体私有判定副本。
+16. **校验与恢复纪律**：`scripts/loop-state.py --action check-spine` 是只读校验动作（退出码 0/1/2）；`scripts/loop-state.py --action recover` 默认 dry-run（零写、零提交、零移动、零加锁），只有显式 `--apply` 才按裁决动作落盘；两者规则、恢复动作/结果封闭集与锁/隔离/上送件/恢复记录字段的 owner 是 `references/state-awareness.md`，本手册只给调用纪律指针，不复述表。
 ## Discipline Defaults
 
 阶段提示词骨架第二段把五条默认纪律写进每次派发；纪律全文与 owner 是 `references/stage-prompts.md` § Stage Prompt Skeleton，本手册不复述。
@@ -171,10 +172,10 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - **框架声明层（本手册引用的两条取值）**——阶段序列 `.specify/shared/declarations/facts/driver-stage-sequence.yaml#/statement`、完成哨兵 `.specify/shared/declarations/facts/driver-completion-sentinels.yaml#/statement`：两条取值由声明单一拥有，引擎经 `scripts/loop-state.py` 的共享读取入口读取，本手册与 `references/` 各文件只引用路径，不复述取值。
 - `references/dispatch-recipes.md` — 五大执行机制、阶段链与哨兵、hook/SSH 窗口、线路登记。
 - `references/watch-model.md` — 统一监听模型：信号源、判定状态机、窗口/期限、多线 manifest、hook/SSH 与故障矩阵。
-- `references/state-awareness.md` — 状态感知快照 owner：入口与调用形态、六类检测与两类保留形态、§Derived Mapping（镜像 FR-004）、§Stage Artifact Map、probe 契约、动作建议与 watchbeat 读法；本手册与其它 references 只引用其章节，不复述整表。
+- `references/state-awareness.md` — 状态感知与恢复 owner：入口与调用形态、八类中断形态检测（含 065b 两类）、`check-spine` 规则与违规码指针、恢复程序（动作/结果封闭集、锁、隔离、上送件、恢复记录字段）、生命周期与 watchbeat 写读契约、§Derived Mapping（镜像 FR-004）、§Stage Artifact Map、probe 契约；本手册与其它 references 只引用其章节，不复述整表。
 - `references/stage-prompts.md` — 三段骨架、独立校验、Line/Envelope/Ingress、重接线、变体、并发隔离、卡死处置。
 - `references/nested-invocation.md` — 团队内调用入口的完整契约：入口校验表、handoff schema（字段集封闭、三值 outcome、集成身份四事实）、写线登记、失败与卡死交回、消费方义务。
-- `scripts/loop-state.py` — 只读快照引擎（`snapshot` / `--probe` / `--self-test`；`recover`、`check-spine` 返回结构化拒绝），字段面与退出码契约见 `references/state-awareness.md`。
+- `scripts/loop-state.py` — 状态感知与恢复引擎（只读 `snapshot` / `--probe` / `--self-test` / `--action check-spine`；默认 dry-run 的 `--action recover`，`--apply` 才落盘），字段面、规则与退出码契约见 `references/state-awareness.md`。
 - `scripts/watch-target.sh` — 长轮询 watcher 参考实现（快照、归属过滤、hook、lease、逐窗口 `--iter` 迭代标识）。
 - `scripts/hook-stop.sh` / `watch-hook.sh` — Stop hook 模板与远端同身份长读。
 - `scripts/line-registry.py` — 环境级 Registry、原子写/同线锁、信封分类、消息入口、集成队列。

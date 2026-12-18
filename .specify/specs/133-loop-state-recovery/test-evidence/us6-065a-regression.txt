@@ -1,0 +1,86 @@
+# US6 065a regression audit — 133-loop-state-recovery (T040)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+## 1. Existing 065a engine + driver skill contract modules
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --names-out /tmp/t040-names.txt tests/unit/test_loop_state_engine.py tests/contract/test_sdd_loop_driver_skill.py
+rc=1 (pytest failures; every failed name is in the frozen implement-entry baseline)
+
+```text
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/unit/test_loop_state_engine.py tests/contract/test_sdd_loop_driver_skill.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+...
+======================== 11 failed, 72 passed in 6.56s =========================
+# failed-name list written: /tmp/t040-names.txt (11 entries) passes=2
+```
+
+Failed names (11, sorted):
+
+```text
+tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+tests/unit/test_loop_state_engine.py::test_dead_no_exit_record_is_never_done
+tests/unit/test_loop_state_engine.py::test_derived_deadline_overrun_with_live_process_is_timeout_watch
+tests/unit/test_loop_state_engine.py::test_derived_dead_no_signal_and_running
+tests/unit/test_loop_state_engine.py::test_missing_registry_continues_evaluation
+tests/unit/test_loop_state_engine.py::test_sentinel_must_be_the_last_nonempty_line
+tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_home_when_runtime_env_is_absent
+tests/unit/test_loop_state_engine.py::test_state_dir_falls_back_to_runtime_dir_env
+tests/unit/test_loop_state_engine.py::test_trailing_anomaly_line_with_live_process_is_watch_not_done
+tests/unit/test_loop_state_engine.py::test_unwatched_detector_positive_expired_and_negative
+```
+
+Name-level delta against `.specify/specs/133-loop-state-recovery/baseline-failed.txt`:
+
+```text
+$ LC_ALL=C comm -13 <(LC_ALL=C sort .specify/specs/133-loop-state-recovery/baseline-failed.txt) <(LC_ALL=C sort /tmp/t040-names.txt)
+(empty)
+rc=0
+```
+
+Reading: zero NEW failures; both skill-module failures
+(`test_c11_self_containment_no_runtime_framework_reads`,
+`test_the_goal_team_section_uses_the_binding_model`) and all nine engine
+failures are pre-existing entries of the frozen baseline (285 names). 72 tests
+pass.
+
+## 2. watcher self-test
+
+$ bash skills/external/sdd-loop-driver/scripts/watch-target.sh --self-test
+rc=0
+
+```text
+...
+ok stream-progress-not-done
+ok stream-result-sentinel
+ok stream-derive-failure
+ok stream-detached-survives
+ok iter-token-signature
+SELF-TEST: 39 passed, 0 failed
+```
+
+## 3. Untouched owner surfaces
+
+$ git diff --stat 3ee961a171565325fbab611b25f612746aa9c0ed -- skills/external/sdd-loop-driver/scripts/watch-target.sh skills/external/sdd-loop-driver/scripts/line-registry.py skills/external/sdd-loop-driver/references/watch-model.md
+rc=0, output empty (zero changes on all three owner surfaces).
+
+## 4. No second mechanism / dependency / destructive automation
+
+- Executable surface diff vs feature base (`git diff --name-status 3ee961a... -- '*.py' '*.sh'`):
+  only `skills/external/sdd-loop-driver/scripts/loop-state.py` (+ its mirror)
+  modified and the four new test modules (one existing test module touched);
+  no new engine, script, command, service or storage added.
+- `loop-state.py` imports remain Python stdlib only: `argparse`, `json`, `os`,
+  `re`, `subprocess`, `sys`, `tempfile`, `time`, `datetime`, `pathlib`
+  (git CLI invoked via existing `subprocess` helper; no socket/urllib/http/
+  requests/daemon).
+- No auto push / merge / kill / destructive delete added by this feature:
+  recover never calls `os.kill` (only pre-existing `process_alive(pid)` uses
+  signal 0 liveness probe), never `rmtree`/`git push`/`git merge`, never
+  removes worktrees; lock release unlinks only its own lock; `--break-lock`
+  moves the old lock via `os.replace`; isolation moves via `os.replace`.
+
+Pre-write gitignore-gate check-ignore for this evidence file: verdict
+`not-ignored` (intended deliverable / dated record; rc 1).
