@@ -3348,8 +3348,10 @@ def do_self_test(args):
               "a fresh watchbeat must not report unwatched")
 
         fx.clear()
-        fx.write_spine(state="running", started_at=fx.now - 100)
+        fx.write_spine(state="running", started_at=fx.now - 100,
+                       run_id="run-1")
         fx.write_pid(pid=2147483646)  # no real process can own this pid
+        fx.write_watchbeat(at=fx.now, window=300, run="run-1")
         code, env = fx.snapshot_json()
         check("dead-no-exit-record",
               code == EXIT_OK and env and env["loop_state"] == "DEAD"
