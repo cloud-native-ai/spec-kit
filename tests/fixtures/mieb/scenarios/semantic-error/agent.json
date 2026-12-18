@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "key": "cluster-registry",
+      "source": "evidence/cluster-registry.md",
+      "state": "observed"
+    },
+    {
+      "key": "release-note",
+      "source": "evidence/release-note.md",
+      "state": "observed"
+    }
+  ]
+}

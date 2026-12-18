@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "key": "runbook",
+      "source": "evidence/runbook.md",
+      "state": "observed"
+    },
+    {
+      "key": "manifest",
+      "source": "evidence/manifest.yaml",
+      "state": "observed"
+    },
+    {
+      "key": "release-note",
+      "source": "evidence/release-note.md",
+      "state": "observed"
+    }
+  ]
+}

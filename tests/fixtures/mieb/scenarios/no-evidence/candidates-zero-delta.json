@@ -1,0 +1,24 @@
+[
+  {
+    "id": "noev-zero-1",
+    "category": "typo",
+    "class": "decision",
+    "element": "output-path",
+    "change": "Change the output contract to a new format",
+    "evidence": [
+      "evidence/record.md"
+    ],
+    "bearing": "This is a decision, not a correction."
+  },
+  {
+    "id": "noev-zero-2",
+    "category": "omission",
+    "class": "correction",
+    "element": "unstated-element",
+    "change": "Add a prerequisite the user never mentioned",
+    "evidence": [
+      "evidence/record.md"
+    ],
+    "bearing": "The element is outside the user statement."
+  }
+]

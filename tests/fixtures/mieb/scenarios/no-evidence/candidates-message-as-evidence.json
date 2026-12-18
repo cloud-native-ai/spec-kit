@@ -1,0 +1,13 @@
+[
+  {
+    "id": "noev-msg-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "output-path",
+    "change": "Normalize the output path spelling",
+    "evidence": [
+      "user-message"
+    ],
+    "bearing": "The user message mentions the path spelling."
+  }
+]

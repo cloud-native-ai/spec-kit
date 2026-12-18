@@ -1,0 +1,42 @@
+# Verbatim check — 130-mieb-bounded-overdelivery (implement pkg1, T003)
+# Date: 2026-12-18 · method: character-level comparison in Python (codepoint equality; payload text not echoed)
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/brief-requirements.md
+requirements_path: .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+
+## Commission Input (brief §1.1 outer authorization quote vs requirements.md **Input** payload)
+brief_quote_len: 63
+input_payload_len: 63
+brief_quote_sha256: 9f3e4fe335d0e72d9027b7865b0a857c70163a837c739080af8375b11890abac
+input_payload_sha256: 9f3e4fe335d0e72d9027b7865b0a857c70163a837c739080af8375b11890abac
+charwise_diff: EMPTY
+equal_codepoint_by_codepoint: True
+RESULT: PASS — exact character-level match
+
+## Confirmed slice selection (brief §1.1 second quote vs requirements.md **Input (Confirmed slice selection, verbatim)** block)
+brief_confirmed_selection_len: 119
+requirements_confirmed_selection_len: 119
+brief_confirmed_selection_sha256: 5baaace08632396eb09943f14af5bc0b092d3f6e698215ea1d3f8fdf83e7566c
+requirements_confirmed_selection_sha256: 5baaace08632396eb09943f14af5bc0b092d3f6e698215ea1d3f8fdf83e7566c
+equal_codepoint_by_codepoint: True
+RESULT: PASS — exact character-level match
+
+## requirements.md disposition
+requirements.md was read-only for this check; no repair applied (comparison PASS).
+requirements_sha256: 7f44240f3d6abe240dfe549677e8687d5fb1a0b9461a2bcdb60ec1bc0ecdbc1e
+
+## Delivered-surface scan (zero hits expected)
+scanned_files: 93 (tests/fixtures/mieb/** 90 files + notes/** + new test-evidence files)
+scanned_surface: tests/fixtures/mieb/**, .specify/specs/130-mieb-bounded-overdelivery/notes/**, .specify/specs/130-mieb-bounded-overdelivery/test-evidence/coverage-accounting.txt, .specify/specs/130-mieb-bounded-overdelivery/test-evidence/implement-e2-baseline.txt
+[ah_prefix_usage_token] hits=0
+[dot_ah_path_literal] hits=0
+[foreign_project_path_literal] hits=0
+delivered_surface_total_hits: 0
+RESULT: PASS — zero hits
+
+## requirements.md scan (context classification, not a delivered artifact)
+[ah_prefix_usage_token] lines=[]
+[dot_ah_path_literal] lines=[74, 244, 371, 403]
+[foreign_project_path_literal] lines=[10, 44, 74, 214, 244, 371, 397]
+classification: requirements.md line 10 is the authorized verbatim commission payload; lines 44/67/74/403 are dated external-reference or prohibition context; lines 214/244/371/397/442 name the forbidden literals as rules — no delivered artifact carries them.
+
+RESULT: VERBATIM PASS; DELIVERED SURFACE ZERO HITS

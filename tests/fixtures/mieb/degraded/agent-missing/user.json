@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "key": "element-a",
+      "source": "user-message",
+      "state": "observed"
+    }
+  ],
+  "explicit_decisions": []
+}

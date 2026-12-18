@@ -1,0 +1,9 @@
+{
+  "items": [
+    {
+      "key": "element-a",
+      "source": "evidence/notes.md",
+      "state": "observed"
+    }
+  ]
+}

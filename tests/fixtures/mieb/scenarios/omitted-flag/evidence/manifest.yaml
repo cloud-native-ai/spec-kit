@@ -1,0 +1,6 @@
+service: release-runner
+namespace: payments-prod
+replicas: 3
+steps:
+  - build
+  - deploy

@@ -1,0 +1,76 @@
+# Degraded fixture: degree.metric holds an unknown identifier (unknown-metric) -> facts-invalid.
+fact: mieb-activation
+kind: mapping
+statement:
+  verdicts:
+    - off
+    - small
+    - bounded-max
+  evaluation_states:
+    - evaluated
+    - not_evaluated
+  category_allowance:
+    off: []
+    small:
+      - typo
+      - omission
+      - semantic-error
+    bounded-max:
+      - typo
+      - omission
+      - semantic-error
+      - efficiency
+      - safety
+  degree:
+    metric: unknown-metric
+    bounded_max_at: 3
+  small_step:
+    per_run_cap: 3
+  projection:
+    fields:
+      - items
+      - explicit_decisions
+    item_fields:
+      - key
+      - source
+      - state
+    item_states:
+      - observed
+      - missing
+      - unreadable
+  candidate_classes:
+    - correction
+    - decision
+  dispositions:
+    - accepted
+    - rejected
+  reading_reasons:
+    - no-grounding
+    - grounding-available
+  rejection_reasons:
+    - decision-not-eligible
+    - outside-delta-set
+    - not-in-user-scope
+    - reverses-explicit-decision
+    - duplicate-element
+    - no-grounding-evidence
+    - beyond-category-allowance
+    - beyond-step-bound
+  not_evaluated_reasons:
+    - facts-missing
+    - facts-unreadable
+    - facts-incomplete
+    - facts-invalid
+    - user-projection-missing
+    - user-projection-unreadable
+    - user-projection-incomplete
+    - agent-projection-missing
+    - agent-projection-unreadable
+    - agent-projection-incomplete
+    - candidate-input-missing
+    - candidate-input-unreadable
+    - candidate-input-incomplete
+consumers:
+  - scripts/python/mieb-assessment.py
+  - tests/contract/test_mieb_declarations.py
+former_carriers: []

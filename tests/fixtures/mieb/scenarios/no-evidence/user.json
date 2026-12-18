@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "key": "release-decision",
+      "source": "evidence/record.md",
+      "state": "observed"
+    },
+    {
+      "key": "output-path",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "log-level",
+      "source": "user-message",
+      "state": "observed"
+    }
+  ],
+  "explicit_decisions": [
+    "log-level"
+  ]
+}

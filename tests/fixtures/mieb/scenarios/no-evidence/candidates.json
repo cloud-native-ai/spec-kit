@@ -1,0 +1,22 @@
+[
+  {
+    "id": "noev-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "output-path",
+    "change": "Normalize the output path spelling",
+    "evidence": [],
+    "bearing": "No local evidence is attached to this candidate."
+  },
+  {
+    "id": "noev-2",
+    "category": "omission",
+    "class": "correction",
+    "element": "release-decision",
+    "change": "Add the omitted release precondition",
+    "evidence": [
+      "evidence/missing-record.md"
+    ],
+    "bearing": "The precondition would come from a local record that is not present."
+  }
+]

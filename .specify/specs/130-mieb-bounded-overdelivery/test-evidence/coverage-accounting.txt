@@ -1,11 +1,10 @@
-# Clause coverage accounting — 130-mieb-bounded-overdelivery (T002 claim-time reading)
-# Date: 2026-12-18 · stage: tasks · all commands repo-root relative (worktree root)
+# Clause coverage accounting — 130-mieb-bounded-overdelivery (T002 implement pre-flight reading)
+# Date: 2026-12-18 · stage: implement · all commands repo-root relative (worktree root)
 
 ## Freeze
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --freeze > .specify/specs/130-mieb-bounded-overdelivery/coverage-baseline.txt
 rc=0
-baseline lines: 787 (2 header + 785 sorted names)
-# frozen-from: .specify/specs/*/contracts/* excluding 130-mieb-bounded-overdelivery | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 3b5c89d9f8e2 | files: 430 (parsed 327 + named 103)
+baseline lines: 787 (2 header + 785 sorted names; only the header base-sha line was refreshed at implement pre-flight)
 
 ## Accounting
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery
@@ -823,7 +822,8 @@ companion (must be non-empty on a green run): claimed clauses 35, scanned files 
   [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
 0 error(s), 1 warning(s)
 status: ok
+
 rc=0
 
 # Note: the single [clause-unparsable] warning (103 named-unparseable files) is pre-existing corpus-wide (corpus excludes this spec) and not produced by this feature.
-# Note: FR lane was 28/29 (UNCOVERED-FR: FR-002) in the pre-repair trial reading; the reference-only citation repair to C-46 brings claim-time FR to 29/29 with clause text unchanged.
+# Note: claimed clauses 35, FR 29/29, uncovered beyond baseline 0 at implement pre-flight (re-captured from the frozen baseline).

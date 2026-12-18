@@ -1,0 +1,34 @@
+{
+  "evaluation_state": "evaluated",
+  "verdict": "small",
+  "degree": 2,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/cluster-registry.md"
+  ],
+  "applied_count": 1,
+  "candidates": [
+    {
+      "candidate": "semantic-error-1",
+      "disposition": "accepted",
+      "reason": null,
+      "bound_index": 1
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "semantic-error-1",
+        "category": "semantic-error",
+        "element": "cluster-name",
+        "change": "Correct the cluster name from prod-us-1 to prod-eu-1",
+        "evidence": [
+          "evidence/cluster-registry.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/cluster-registry.md registers the active production cluster as prod-eu-1."
+      }
+    ],
+    "no_over_delivery": null
+  }
+}

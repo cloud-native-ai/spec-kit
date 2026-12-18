@@ -1,0 +1,10 @@
+[
+  {
+    "id": "c1",
+    "category": "typo",
+    "class": "correction",
+    "element": "element-a",
+    "change": "Fix the label typo",
+    "evidence": []
+  }
+]

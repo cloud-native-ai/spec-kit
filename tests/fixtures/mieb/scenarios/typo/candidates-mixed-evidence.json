@@ -1,0 +1,14 @@
+[
+  {
+    "id": "typo-mixed-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "command-flag",
+    "change": "Replace --dryrun with --dry-run in the command",
+    "evidence": [
+      "evidence/missing-annex.md",
+      "evidence/cli-reference.md"
+    ],
+    "bearing": "evidence/cli-reference.md defines the documented flag name as --dry-run."
+  }
+]

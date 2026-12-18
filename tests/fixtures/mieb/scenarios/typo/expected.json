@@ -1,0 +1,70 @@
+{
+  "evaluation_state": "evaluated",
+  "verdict": "small",
+  "degree": 1,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/cli-reference.md"
+  ],
+  "applied_count": 1,
+  "candidates": [
+    {
+      "candidate": "typo-1",
+      "disposition": "accepted",
+      "reason": null,
+      "bound_index": 1
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "typo-1",
+        "category": "typo",
+        "element": "command-flag",
+        "change": "Replace --dryrun with --dry-run in the command",
+        "evidence": [
+          "evidence/cli-reference.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/cli-reference.md defines the documented flag name as --dry-run."
+      }
+    ],
+    "no_over_delivery": null
+  },
+  "legs": {
+    "candidates-mixed-evidence": {
+      "evaluation_state": "evaluated",
+      "verdict": "small",
+      "degree": 1,
+      "reason": "grounding-available",
+      "grounding_evidence": [
+        "evidence/cli-reference.md"
+      ],
+      "applied_count": 1,
+      "candidates": [
+        {
+          "candidate": "typo-mixed-1",
+          "disposition": "accepted",
+          "reason": null,
+          "bound_index": 1
+        }
+      ],
+      "disclosure": {
+        "applied_deltas": [
+          {
+            "candidate": "typo-mixed-1",
+            "category": "typo",
+            "element": "command-flag",
+            "change": "Replace --dryrun with --dry-run in the command",
+            "evidence": [
+              "evidence/cli-reference.md"
+            ],
+            "bound_index": 1,
+            "bearing": "evidence/cli-reference.md defines the documented flag name as --dry-run."
+          }
+        ],
+        "no_over_delivery": null
+      }
+    }
+  }
+}

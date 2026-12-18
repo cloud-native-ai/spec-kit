@@ -1,0 +1,9 @@
+{
+  "items": [
+    {
+      "key": "release-state",
+      "source": "evidence/agent-notes.md",
+      "state": "observed"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "key": "deploy-step",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "release-target",
+      "source": "user-message",
+      "state": "observed"
+    }
+  ],
+  "explicit_decisions": []
+}

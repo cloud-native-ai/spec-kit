@@ -1,0 +1,13 @@
+[
+  {
+    "id": "semantic-error-1",
+    "category": "semantic-error",
+    "class": "correction",
+    "element": "cluster-name",
+    "change": "Correct the cluster name from prod-us-1 to prod-eu-1",
+    "evidence": [
+      "evidence/cluster-registry.md"
+    ],
+    "bearing": "evidence/cluster-registry.md registers the active production cluster as prod-eu-1."
+  }
+]
