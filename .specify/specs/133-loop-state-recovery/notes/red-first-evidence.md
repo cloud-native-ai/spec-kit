@@ -186,3 +186,28 @@ All commands run from the worktree root via the unique test entry
   errors. `notes/red-first-evidence.md` check-ignore verdict before this write:
   `not-ignored` (intended deliverable; `gitignore-gate.py check-ignore` rc 1
   with verdict `not-ignored`).
+
+## T033-us5-docs — 2026-12-18T05:04:32Z
+
+- tree: HEAD `8c40f02bc` (US4 green) + the T033 doc/mirror contract pins only;
+  SKILL.md / state-awareness.md / docs page / stage-prompts.md are still in
+  their pre-US5 wording and the runtime mirror is unsynced (loop-state.py
+  drift from pkg1-pkg3).
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py --names-out /tmp/red-us5-names.txt`
+- exit: 1
+- failing count: 3 (5 passed: the original US3 recover contract tests)
+- failing names (sorted):
+  ```text
+  tests/contract/test_loop_state_recovery_contract.py::test_mirror_and_docs_owner_pins
+  tests/contract/test_loop_state_recovery_contract.py::test_skill_hard_requirements_lifecycle_and_recover_pins
+  tests/contract/test_loop_state_recovery_contract.py::test_state_awareness_owner_reference_pins
+  ```
+- output (decisive excerpt):
+  ```text
+  E       AssertionError: rule (a): same driver turn        # SKILL.md Hard Requirements not updated
+  E         '拒绝态' is contained here: ...                 # state-awareness entry table still has refusal row
+  E       AssertionError: assert ('dry-run' in ... )         # docs page still says structured refusal
+  =================== 3 failed, 5 passed, 192 warnings in 8.24s ===================
+  ```
+- reading: the three failures are exactly the missing US5 doc/owner-reference/
+  mirror updates (T034..T037); the original US3 contract guards stay green.

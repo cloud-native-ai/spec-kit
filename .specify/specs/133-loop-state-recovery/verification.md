@@ -47,3 +47,11 @@ red_run_exit_code=1
 red_run_failing_count=4
 red_run_failing_names=tests/integration/test_loop_state_recovery_matrix.py::test_action_changed_refusal_no_side_effects, tests/integration/test_loop_state_recovery_matrix.py::test_lock_contention_stale_lock_and_break_lock, tests/unit/test_loop_state_spine_recovery.py::test_lock_holder_json_keys_and_release_own_lock, tests/unit/test_loop_state_spine_recovery.py::test_stale_unisolated_ladder_row_and_reason_vocabulary
 red_run_evidence_path=.specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
+
+## Red-run record — T033-us5-docs
+
+red_run_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py --names-out /tmp/red-us5-names.txt
+red_run_exit_code=1
+red_run_failing_count=3
+red_run_failing_names=tests/contract/test_loop_state_recovery_contract.py::test_mirror_and_docs_owner_pins, tests/contract/test_loop_state_recovery_contract.py::test_skill_hard_requirements_lifecycle_and_recover_pins, tests/contract/test_loop_state_recovery_contract.py::test_state_awareness_owner_reference_pins
+red_run_evidence_path=.specify/specs/133-loop-state-recovery/notes/red-first-evidence.md

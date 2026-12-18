@@ -609,3 +609,230 @@ def test_watch_verify_none_zero_write_matrix(tmp_path):
         assert "window-unknown" in " ".join(env["steps"])
         assert not unknown_ws.path("watchbeat").exists()
         assert _state_signature(unknown_ws) == u_before
+
+# ---------------------------------------------------------------------------
+# T033 — US5: doc / owner-reference / mirror pins
+# ---------------------------------------------------------------------------
+
+SKILL_MD = REPO_ROOT / "skills" / "external" / "sdd-loop-driver" / "SKILL.md"
+STATE_AWARENESS = (REPO_ROOT / "skills" / "external" / "sdd-loop-driver"
+                   / "references" / "state-awareness.md")
+DOCS_PAGE = REPO_ROOT / "docs" / "reference" / "skills" / "sdd-loop-driver.md"
+STAGE_PROMPTS = (REPO_ROOT / "skills" / "external" / "sdd-loop-driver"
+                 / "references" / "stage-prompts.md")
+WATCH_MODEL = (REPO_ROOT / "skills" / "external" / "sdd-loop-driver"
+               / "references" / "watch-model.md")
+
+DERIVED_MAPPING_ROWS = [
+    ["子句", "`loop_state`（子句内判定次序）"],
+    ["`1`", "`STALLED`, `REENTRY_REQUIRED`"],
+    ["`2`", "`ANOMALY`, `FAILED`, `DONE`, `INCOMPLETE`"],
+    ["`3`", "`DONE`, `INCOMPLETE`"],
+    ["`4`", "`DEAD`"],
+    ["`5`", "`TIMEOUT`"],
+    ["`6`", "`NO_SIGNAL`"],
+    ["`7`", "`RUNNING`"],
+    ["`8`", "`UNKNOWN`"],
+]
+
+STAGE_ARTIFACT_ROWS = [
+    ["阶段", "`artifacts[]`", "`owned_paths[]`", "`commit_required`",
+     "`no_change_allowed`"],
+    ["`requirements`", "`requirements.md`", "—", "true", "false"],
+    ["`clarify`", "`requirements.md`", "—", "true", "true"],
+    ["`plan`",
+     "`plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `feature-ref.md`",
+     "`research.md`", "true", "false"],
+    ["`tasks`", "`tasks.md`", "—", "true", "false"],
+    ["`checklist`", "`checklists/`", "—", "true", "false"],
+    ["`analyze`", "—", "—", "false", "true"],
+    ["`implement`", "—", "—", "true", "false"],
+    ["`review`", "`review.md`", "—", "true", "false"],
+]
+
+
+def _doc_section(text, heading):
+    lines = text.splitlines()
+    start = None
+    for index, line in enumerate(lines):
+        if line.startswith("#") and heading in line:
+            start = index + 1
+            break
+    assert start is not None, "section %r missing" % heading
+    body = []
+    for line in lines[start:]:
+        if line.startswith("## "):
+            break
+        body.append(line)
+    return "\n".join(body)
+
+
+def _doc_table_rows(text, heading):
+    rows = []
+    for line in _doc_section(text, heading).splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if all(set(cell) <= set("-: ") for cell in cells):
+            continue
+        rows.append(cells)
+    return rows
+
+
+def test_skill_hard_requirements_lifecycle_and_recover_pins():
+    """C-53/C-63: SKILL.md Hard Requirements carry the four lifecycle rules
+    (same-turn dispatch+listen, pre-end stalled/reentry-required write,
+    watchbeat write obligation proving presence only, check-spine before each
+    U2 dispatch and before writing stalled) plus the recover dry-run/--apply
+    discipline and the state-awareness owner pointer."""
+    text = SKILL_MD.read_text(encoding="utf-8")
+    hard = _doc_section(text, "Hard Requirements")
+    assert "references/state-awareness.md" in hard, (
+        "Hard Requirements must point at references/state-awareness.md")
+    # (a) same-turn U2 dispatch + first U3 listen is a lifecycle obligation
+    assert "U2" in hard and "U3" in hard
+    assert "同一驱动回合" in hard, "rule (a): same driver turn"
+    assert "只派发不监听" in hard and "生命周期违规" in hard, "rule (a) wording"
+    # (b) pre-session-end stalled/reentry-required write + explicit report
+    assert "stalled" in hard and "reentry-required" in hard
+    for needle in ("当前阶段", "已试次数", "最近判定", "证据指针", "显式上报"):
+        assert needle in hard, "rule (b) missing %s" % needle
+    assert "静默退出不是合法输出" in hard, "rule (b) silent exit prohibition"
+    # (c) watchbeat write obligation and presence-only semantics
+    assert "watchbeat" in hard
+    assert "event=watch-window" in hard and "event=watch-return" in hard
+    assert "只证驱动者存在" in hard
+    assert "不是存活证据" in hard and "不参与完成/存活判定" in hard
+    # (d) check-spine invocation points: before each U2 dispatch and stalled
+    assert "check-spine" in hard
+    assert "每次 U2 派发前" in hard and "写 `stalled` 前" in hard
+    assert "非零" in hard and "阻断" in hard and "记录到状态脊" in hard
+    # recover default dry-run / explicit --apply discipline
+    assert "recover" in hard and "dry-run" in hard and "--apply" in hard
+    # References row updated to eight-form detection + recovery owner
+    refs = _doc_section(text, "References")
+    ref_line = next((line for line in refs.splitlines()
+                     if "references/state-awareness.md" in line), "")
+    assert ref_line, "References row for state-awareness.md missing"
+    assert "八类" in ref_line, "References row must name eight-form detection"
+    assert "恢复" in ref_line and "owner" in ref_line
+    assert "六类检测与两类保留形态" not in text, (
+        "the stale six-forms / two-reserved wording must be gone")
+
+
+def test_state_awareness_owner_reference_pins():
+    """C-54/C-55/C-56: the owner reference documents the two new forms, the
+    check-spine rule summary + 23-code pointer, recovery actions/closed sets,
+    lock/isolation/handoff/recovery record fields, lifecycle + watchbeat;
+    drops the refusal row and deferral notes; stays client-neutral; keeps the
+    Derived Mapping and Stage Artifact Map tables verbatim."""
+    text = STATE_AWARENESS.read_text(encoding="utf-8")
+
+    # entry table: check-spine / recover forms present; refusal row gone
+    assert "--action check-spine" in text
+    assert "--action recover" in text
+    assert "拒绝态" not in text, "the structured-refusal entry row must be gone"
+    assert "结构化拒绝" not in text
+
+    # the two new forms with detection predicates
+    assert "heartbeat-stalled" in text
+    assert "lifecycle-spine-violation" in text
+    for needle in ("非 stale", "fresh is False", "无退出记录"):
+        assert needle in text, "heartbeat-stalled predicate missing %s" % needle
+    for needle in ("spine_state", "pid_alive is not True",
+                   "heartbeat_fresh is not True", "watchbeat_fresh is not True",
+                   "reentry-required"):
+        assert needle in text, "lifecycle predicate missing %s" % needle
+
+    # deferral notes removed
+    for stale_note in ("保留不检测", "065b 保留", "065c 承接", "归 065c",
+                       "只保留词表"):
+        assert stale_note not in text, "deferral note still present: %s" % stale_note
+
+    # check-spine rules summary + pointer to the closed 23-code table
+    assert "check-spine" in text
+    assert "fence" in text and "spine_schema" in text and "v1" in text
+    assert "23" in text and "VIOLATION_CODES" in text, (
+        "check-spine section must point at the 23-code violation table")
+    assert "machine-segment-missing" in text
+
+    # recovery closed sets, lock, isolation, handoff, recovery record fields
+    for token in ("`none`", "`watch`", "`verify`", "`resume`", "`retry`",
+                  "`stop`", "`dry-run`", "`applied`", "`already-applied`",
+                  "`locked`", "`refused`", "`failed`"):
+        assert token in text, "closed-set token missing: %s" % token
+    assert "recover-<line>.lock" in text
+    for field_name in ("pid", "start", "run_id", "at", "action", "stage"):
+        assert "`%s`" % field_name in text
+    assert "--lock-wait" in text and "--break-lock" in text
+    assert "attempts/lock-<epoch>-<line>/" in text
+    assert "attempts/<attempt>-<run-id>-<epoch>/" in text
+    assert "handoff-<line>-<epoch>.md" in text
+    assert "process_action=none" in text and "derived=true" in text
+    for field_name in ("spine_recovery_action", "spine_recovery_result",
+                       "spine_recovery_at", "spine_recovery_run_id",
+                       "spine_recovery_attempt", "spine_recovery_reason",
+                       "spine_recovery_failed_step", "spine_handoff_path",
+                       "spine_salvage", "spine_salvage_evidence",
+                       "spine_salvage_at"):
+        assert field_name in text, "recovery record field missing: %s" % field_name
+
+    # lifecycle + watchbeat write/read contract
+    for needle in ("event=watch-window", "event=watch-return",
+                   "只证驱动者存在", "不参与完成/存活判定",
+                   "watchbeat-<line>-<stage>"):
+        assert needle in text, "lifecycle/watchbeat contract missing %s" % needle
+    assert "check-spine" in text and "U2" in text and "stalled" in text
+
+    # client-neutral shipped reference (no framework feature ids / spec paths)
+    assert not re.search(r"Feature \d{3}", text), (
+        "state-awareness.md must stay client-neutral (no Feature NNN)")
+    assert ".specify/specs/" not in text, (
+        "state-awareness.md must stay client-neutral (no framework spec paths)")
+
+    # the two pinned tables are preserved verbatim
+    assert _doc_table_rows(text, "Derived Mapping") == DERIVED_MAPPING_ROWS
+    assert _doc_table_rows(text, "Stage Artifact Map") == STAGE_ARTIFACT_ROWS
+
+
+def test_mirror_and_docs_owner_pins():
+    """C-56/C-63/C-64: docs page real-capability wording + owner pointer;
+    stage-prompts minimal pointer (defaults owner untouched); watch-model
+    carries no recovery rules; mirror parity via sync-mirrors --check."""
+    docs = DOCS_PAGE.read_text(encoding="utf-8")
+    assert "--action check-spine" in docs
+    assert "--action recover" in docs
+    assert "dry-run" in docs and "--apply" in docs
+    assert "结构化拒绝" not in docs, (
+        "the docs page must not call check-spine/recover structured refusals")
+    assert "references/state-awareness.md" in docs
+    assert "watch-target.sh" in docs and "references/watch-model.md" in docs
+    assert "line-registry.py" in docs
+
+    prompts = STAGE_PROMPTS.read_text(encoding="utf-8")
+    gates = _doc_section(prompts, "Deterministic Gates")
+    assert "check-spine" in gates and "references/state-awareness.md" in gates, (
+        "U2 pre-dispatch pointer must name check-spine + owner reference")
+    stall = _doc_section(prompts, "Stall Handling")
+    assert "check-spine" in stall and "references/state-awareness.md" in stall
+    assert "event=watch-window" in stall and "event=watch-return" in stall
+    assert "180 分钟" in stall and "重试上限缺省 **3 次**" in stall, (
+        "retry_limit / stage timeout defaults ownership must stay untouched")
+
+    watch = WATCH_MODEL.read_text(encoding="utf-8")
+    for token in ("spine_recovery_", "recover-<line>.lock", "stale-unisolated",
+                  "handoff-<line>", "--action recover", "recover --apply"):
+        assert token not in watch, (
+            "watch-model.md must contain no recovery rules: %s" % token)
+
+    proc = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts" / "python"
+                             / "sync-mirrors.py"),
+         "--check", "--only", "skills/external/sdd-loop-driver"],
+        capture_output=True, text=True, cwd=str(REPO_ROOT), timeout=120,
+    )
+    assert proc.returncode == 0, (
+        "mirror parity check failed:\n%s\n%s"
+        % (proc.stdout, proc.stderr))
+    assert "byte-identical" in proc.stdout
