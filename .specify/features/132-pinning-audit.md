@@ -1,0 +1,62 @@
+# Feature Detail: Pinning Audit（钉住审计）
+
+**Feature ID**: 132
+**Name**: Pinning Audit（钉住审计）
+**Description**: 从 ai-harness 移植 pinning audit：新增只读确定性审计引擎 `scripts/python/pin-audit.py`（按扫描面事实解析内联 `<!-- pin` 声明、解析 locator、判定强调组、委派既有预算 owner、输出确定性读数与四态退出码）与 4 份 pinning 声明事实（`pinning-declaration-kinds` / `pinning-forms` / `pinning-finding-labels` / `pinning-scan-surface`），补全本仓 Feature 120 既有载体族（以本仓 120 的 definitions / guidelines / pattern 为准，不搬 ai-harness 文档切分）；120 owner 页成文声明语法与语义并显式区分声明形态轴与四成员钉形态闭集，与 prompt-adherence 两传感器分离；既有 `plan` 作者侧 / `implement` 消费侧接线与双身份镜像分发。
+**Status**: Draft
+**Created**: 2026-12-18
+**Last Updated**: 2026-12-18（requirements 落盘：20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements pass；E3 not-run-docs-only（stage_base=3ee961a17）；绑定留 clarify 解析）
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 132（Pinning Audit（钉住审计））的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 132（Pinning Audit（钉住审计））的当前状态与状态迁移依据、关键变更、实现注记、相关规格 / 文件路径，或追溯其历史记录与残余事项时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `132-pinning-audit` (2026-12-18, fixed identity 132 / slug pinning-audit per the dispatch brief; `Related Feature` binding left to `/speckit.clarify`, candidate existing Feature 120 pinning-methodology). Motivation: the 2026-12-17 spec-kit ↔ ai-harness reconciliation (gap G3) records that Feature 120 (`120-pinning-methodology`) already delivered the methodology trio — `shared/definitions/pinning-definitions.md`, `shared/guidelines/pinning-guidelines.md`, `shared/patterns/pinning-pattern.md` — but spec-kit has no deterministic pin audit engine, no declaration facts, and a different document split than ai-harness (spec 104 / Feature 108).
+
+The feature ports the audit-necessary mechanical surface into the existing 120 carrier family: one read-only deterministic audit entry (`scripts/python/pin-audit.py`) scanning the fact-declared carrier families, parsing inline `<!-- pin` declarations, resolving `path#Heading` locators, judging emphasis groups and theme identity, delegating budget readings to the existing `skill-shape.py` and instruction-section cap owners, and emitting a deterministic reading with four-state exit codes (0/1/2/3); four declaration facts (declaration kinds, forms, finding labels, scan surface) registered in the declaration layer; owner-page semantics (declaration grammar, label meanings, two-sensor boundary and honesty) without redefining the existing four-member Pin Forms closed set or the counting unit; non-blocking wiring in existing `templates/commands/plan.md` (author side) and `templates/commands/implement.md` (consumer side); and framework-source-first distribution via existing mirrors / command copies / init.
+
+## Latest Review
+
+Requirements 阶段（2026-12-18，无人值守自裁决）：
+
+- **委托原文逐字承载**：`**Input**` 逐字承载派发简报 §1.1 原文（Commission Fidelity XXV；SC-008），回译核对记录 `test-evidence/verbatim-check.txt`。
+- **只读确定性审计引擎（US1）**：单一入口 `scripts/python/pin-audit.py`；扫描面只来自事实（`source-shadows-runtime`）；内联 `<!-- pin` 声明语法、`path#Heading` locator、10 类 finding、主题身份与强调组、预算委派与 exceptions 输出类；确定性文本 / JSON 读数与退出码 0/1/2/3；零写盘 / 零网络 / 无索引（FR-003…FR-010、SC-001、SC-003、SC-004）。
+- **四份声明事实（US2）**：`pinning-declaration-kinds` / `pinning-forms` / `pinning-finding-labels` / `pinning-scan-surface` 落 `shared/declarations/facts/` 并在 `contract.yaml` append-only 登记；事实是唯一机器值域 owner；缺 / 坏 / 失配即退出 2（FR-011、FR-012、SC-002）。
+- **120 owner 语义与边界（US3）**：声明语法 / 语义 / 标签含义 / 两轴区分 / 两传感器边界成文；既有闭集与计量单位不改写；prompt-adherence 的 owner / 引擎 / 5 份事实不改（FR-002、FR-013、FR-014、SC-005）。
+- **接线与分发（US4）**：`plan` 作者侧与 `implement` 消费侧非阻断接线；`framework-map.md` 登记；镜像 / 命令副本 / fresh-init 分发（FR-015…FR-017、SC-006）。
+- **守卫与阶段证据（US5 / US6）**：红 / 绿守卫与反例样本、唯一测试入口、基线零新增失败、写作合规；requirements 阶段证据六项与 E3 行（FR-018…FR-020、SC-007、SC-009、SC-010）。
+- **门读数**：`validate-requirements.py` status ok（0 error / 0 warning；362 行 / 30 definition rows / 8 shared strings）；`flow-class-check.py --action lookup --unit-id "spec:132-pinning-audit"` → `flow_class=execution`、`flow_type=-`、`source=declaration`；`pre-analyze-check.py --stage requirements` decision=pass；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`，stage_base=`3ee961a17`）；已知摩擦：`create-new-requirements.sh` 未运行（固定身份纪律，就地填写 scaffold）。
+
+## Key Changes
+
+Planned（实现排在后续阶段；requirements 阶段仅登记范围）：
+
+1. **只读确定性审计引擎** `scripts/python/pin-audit.py`（+ `.specify/` strict 镜像）：扫描面事实解析、内联 `<!-- pin` 声明语法、locator 解析、强调组 / 第二 owner / 双内联冲突判定、预算委派与 exceptions 输出类、确定性读数与退出码 0/1/2/3。
+2. **四份声明事实** `shared/declarations/facts/pinning-{declaration-kinds,forms,finding-labels,scan-surface}.yaml` 与 `shared/declarations/contract.yaml` 登记。
+3. **120 owner 页语义补全**（`shared/definitions/pinning-definitions.md` 为主；guidelines / pattern 只按指针引用）：声明语法 / 键集 / locator / 主题身份 / 10 个标签含义 / 两传感器边界 / 声明形态轴与钉形态闭集区分。
+4. **必要接线**：`templates/commands/plan.md`（作者侧）+ `templates/commands/implement.md`（消费侧）+ `framework-map.md` 行；per-tool 命令副本再生。
+5. **分发与守卫**：镜像由 `sync-mirrors.py` 生成、fresh-init 分发、新增确定性守卫与既有守卫协同（不削弱）。
+
+## Implementation Notes
+
+- requirements 阶段（2026-12-18）：只改规格 / 注册 / 详情 / 证据文档；未改框架源、未跑测试（测试预算 `status=not-run-docs-only`）。
+- 审计为静态披露传感器，不观测运行时遵从；缺席既非遵从也非缺陷；不引入第二套钉住机制 / 存储 / 注册表 / 评分器 / pin 生命周期状态域。
+- 端口以本仓 120 既有载体族为准，不搬 ai-harness 的文档切分；`Related Feature` 保持 `Need clarification`，候选 Feature 120，绑定由 clarify 解析。
+
+## Related Files
+
+- Feature Index: .specify/features.md
+- Feature Detail: .specify/features/132-pinning-audit.md
+- Requirements: .specify/specs/132-pinning-audit/requirements.md
+- Quality Checklist: .specify/specs/132-pinning-audit/checklists/requirements.md
+- Evidence: .specify/specs/132-pinning-audit/test-evidence/（flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-18.txt / requirements.jsonl）
+- Candidate related Feature: .specify/features/120-pinning-methodology.md
+- Sensor boundary Feature: .specify/features/109-prompt-adherence.md
+- Owner carriers: shared/definitions/pinning-definitions.md / shared/guidelines/pinning-guidelines.md / shared/patterns/pinning-pattern.md
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-18 | requirements | Draft | 20 FR / 10 SC / 16 assumptions / 8 shared strings / 12 RS rows / 7 EPs；`validate-requirements.py` `status: ok` 0 error / 0 warning（362 行 / 30 definition rows）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass；E3 `not-run-docs-only`（stage_base=3ee961a17）；Feature 132 行 + 本详情文件已注册；绑定留 clarify 解析（候选 Feature 120） |

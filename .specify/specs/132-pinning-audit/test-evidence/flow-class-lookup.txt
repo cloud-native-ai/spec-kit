@@ -1,0 +1,13 @@
+unit_id: spec:132-pinning-audit
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+
+# Note (2026-12-18, requirements stage): `scripts/bash/create-new-requirements.sh` was NOT run —
+# the line branch `132-pinning-audit`, worktree and spec dir were pre-created by the driver
+# (fixed identity 132 / slug pinning-audit), and the script would derive a new number / switch
+# branches. `requirements.md` was filled in place on the driver-scaffolded template (same known
+# friction class as lines 123/124/125/127/129).

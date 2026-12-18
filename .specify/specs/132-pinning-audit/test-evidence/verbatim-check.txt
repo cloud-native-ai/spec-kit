@@ -1,0 +1,13 @@
+# Verbatim check — 2026-12-18 (requirements stage, line 132-pinning-audit)
+# Method: python compare of brief §1.1 commission original vs requirements.md **Input** quoted payload
+INPUT verbatim: PASS (1 block compared character-for-character)
+
+# Blocks:
+1.1 授权行: brief_verbatim=PASS requirements_verbatim=PASS quoted_input_line=PASS chars=63
+
+# Commands (reproducible):
+# 1) extract the 「…」 payload from brief-requirements.md §1.1 -> 63 chars
+# 2) extract the quoted payload from the **Input** line in requirements.md -> 63 chars
+# 3) assert char-for-char equality: exact_equal=True; substring=True; char_match=True
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/132-pinning-audit/brief-requirements.md
+requirements_path: .specify/specs/132-pinning-audit/requirements.md
