@@ -273,14 +273,13 @@ def _validate_statement(statement):
         correction_class, decision_class = classes
     except ValueError:
         raise _Defect(facts_invalid)
-    del correction_class, decision_class
+    del correction_class
 
     dispositions = _string_list(statement["dispositions"])
     try:
         accept_label, reject_label = dispositions
     except ValueError:
         raise _Defect(facts_invalid)
-    del accept_label, reject_label
 
     reading_reasons = _string_list(statement["reading_reasons"])
     try:
@@ -324,6 +323,9 @@ def _validate_statement(statement):
         "item_state_tokens": item_states,
         "observed_label": observed_state,
         "class_tokens": classes,
+        "decision_class": decision_class,
+        "accept_label": accept_label,
+        "reject_label": reject_label,
         "reading_token_list": (no_grounding_reason, grounding_reason),
         "rejection_token_list": (
             r_decision,
@@ -468,6 +470,83 @@ def _degree(root, agent_items, ctx):
     return len(keys)
 
 
+def _retained_evidence(root, pointers):
+    kept = set()
+    for pointer in pointers:
+        if _resolvable(root, pointer):
+            kept.add(pointer)
+    return sorted(kept)
+
+
+def _evaluate_candidates(root, candidates, user_doc, verdict, ctx):
+    key_field = ctx["item_key_field"]
+    user_keys = {item[key_field] for item in user_doc[ctx["items_key"]]}
+    explicit_keys = set(user_doc[ctx["explicit_key"]])
+    universe = set(ctx["universe_tokens"])
+    allowance = ctx["allowance_map"][verdict]
+    decision_class = ctx["decision_class"]
+    accept_label = ctx["accept_label"]
+    reject_label = ctx["reject_label"]
+    cap = ctx["cap_value"]
+    (
+        r_decision,
+        r_outside,
+        r_scope,
+        r_explicit,
+        r_duplicate,
+        r_evidence,
+        r_allowance,
+        r_bound,
+    ) = ctx["rejection_token_list"]
+    occupied = set()
+    rows = []
+    accepted_rows = []
+    accepted_count = 0
+    for candidate in candidates:
+        retained = _retained_evidence(root, candidate["evidence"])
+        reason = None
+        if candidate["class"] == decision_class:
+            reason = r_decision
+        elif candidate["category"] not in universe:
+            reason = r_outside
+        elif candidate["element"] not in user_keys:
+            reason = r_scope
+        elif candidate["element"] in explicit_keys:
+            reason = r_explicit
+        elif candidate["element"] in occupied:
+            reason = r_duplicate
+        elif not retained:
+            reason = r_evidence
+        elif candidate["category"] not in allowance:
+            reason = r_allowance
+        elif accepted_count >= cap:
+            reason = r_bound
+        if reason is None:
+            disposition = accept_label
+            accepted_count += 1
+            bound_index = accepted_count
+            occupied.add(candidate["element"])
+        else:
+            disposition = reject_label
+            bound_index = None
+        row = {
+            "candidate": candidate["id"],
+            "disposition": disposition,
+            "reason": reason,
+            "category": candidate["category"],
+            "class": candidate["class"],
+            "element": candidate["element"],
+            "change": candidate["change"],
+            "evidence": retained,
+            "bound_index": bound_index,
+            "bearing": candidate["bearing"],
+        }
+        rows.append(row)
+        if bound_index is not None:
+            accepted_rows.append(row)
+    return rows, accepted_rows
+
+
 def _assess(repo, user_path, agent_path, candidates_path):
     try:
         ctx = _load_statement(repo)
@@ -517,14 +596,33 @@ def _assess(repo, user_path, agent_path, candidates_path):
         verdict = v_bounded
         reason = grounding_reason
 
+    rows, accepted_rows = _evaluate_candidates(
+        repo, candidate_doc, user_doc, verdict, ctx
+    )
+    applied = []
+    grounding = set()
+    for row in accepted_rows:
+        grounding.update(row["evidence"])
+        applied.append(
+            {
+                "candidate": row["candidate"],
+                "category": row["category"],
+                "element": row["element"],
+                "change": row["change"],
+                "evidence": list(row["evidence"]),
+                "bound_index": row["bound_index"],
+                "bearing": row["bearing"],
+            }
+        )
+    applied.sort(key=lambda applied_row: applied_row["bound_index"])
     return {
         "evaluation_state": ctx["evaluated_label"],
         "verdict": verdict,
         "degree": degree,
         "reason": reason,
-        "grounding_evidence": [],
-        "candidates": [],
-        "disclosure": {"applied_deltas": [], "no_over_delivery": None},
+        "grounding_evidence": sorted(grounding),
+        "candidates": rows,
+        "disclosure": {"applied_deltas": applied, "no_over_delivery": None},
     }
 
 
@@ -551,7 +649,7 @@ def _render_human(reading):
         lines.append("%s: %s" % (field, _display(reading[field])))
     for row in reading["candidates"]:
         parts = ["%s: %s" % (field, _display(row[field])) for field in CANDIDATE_FIELDS]
-        lines.append("candidate: " + " | ".join(parts))
+        lines.append(" | ".join(parts))
     disclosure = reading["disclosure"]
     lines.append("disclosure.applied_deltas: %d" % len(disclosure["applied_deltas"]))
     for row in disclosure["applied_deltas"]:
