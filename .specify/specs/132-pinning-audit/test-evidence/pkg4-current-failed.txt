@@ -1,0 +1,5 @@
+tests/contract/test_pinning_distribution.py::test_container_audit_empty_delta
+tests/contract/test_pinning_distribution.py::test_framework_map_rows
+tests/contract/test_pinning_distribution.py::test_inverse_samples[framework-map-rows]
+tests/contract/test_pinning_distribution.py::test_prompt_adherence_containment
+tests/contract/test_pinning_owner_page.py::test_dated_records_untouched

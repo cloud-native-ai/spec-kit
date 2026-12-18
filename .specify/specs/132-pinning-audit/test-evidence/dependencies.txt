@@ -1,0 +1,38 @@
+# T043 zero-new-dependency verification (C-26)
+
+- Date: 2026-12-18 (UTC)
+- Task: T043 (blockedBy T042)
+- Scope: imports of `scripts/python/pin-audit.py` and the five guard modules; `pyproject.toml` dependency set and `requires-python` unchanged; no new packaging dependency or build step.
+
+## Import audit (Python 3.11 AST; module roots)
+
+$ python3 (ast.parse over the six files; classification via sys.stdlib_module_names)
+
+| File | Module roots | Non-stdlib roots | Classification |
+|------|--------------|------------------|----------------|
+| `scripts/python/pin-audit.py` | `__future__`, `argparse`, `declaration_reader`, `json`, `os`, `pathlib`, `re`, `script_interface_cli`, `subprocess`, `sys` | `declaration_reader`, `script_interface_cli` | CPython stdlib + existing in-repo helpers (`scripts/python/declaration_reader.py`, `scripts/python/script_interface_cli.py`) |
+| `tests/contract/test_pin_audit_engine.py` | `__future__`, `importlib`, `json`, `os`, `pathlib`, `pytest`, `re`, `shutil`, `subprocess`, `sys` | `pytest` | stdlib + existing test framework (`pytest`, declared in `pyproject.toml` `[project.optional-dependencies].test`) |
+| `tests/contract/test_pin_audit_declarations.py` | `__future__`, `importlib`, `json`, `pathlib`, `pytest`, `shutil`, `subprocess`, `sys` | `pytest` | stdlib + existing test framework |
+| `tests/contract/test_pin_audit_owner.py` | `__future__`, `hashlib`, `pathlib`, `pytest`, `re` | `pytest` | stdlib + existing test framework |
+| `tests/contract/test_pin_audit_wiring.py` | `__future__`, `pathlib`, `pytest`, `re`, `subprocess`, `sys` | `pytest` | stdlib + existing test framework |
+| `tests/integration/test_pinning_audit_init.py` | `__future__`, `json`, `pathlib`, `pytest`, `specify_cli`, `subprocess`, `sys` | `pytest`, `specify_cli` | stdlib + existing test framework + existing in-repo package (`src/specify_cli/__init__.py`) |
+
+Result: the engine imports only CPython stdlib plus the two existing in-repo helpers (`declaration_reader`, `script_interface_cli`); the five guards import only CPython stdlib, the existing test framework `pytest`, and the existing in-repo `specify_cli` package. Zero new third-party packages.
+
+## pyproject.toml and packaging invariants
+
+- `git diff --stat 3ee961a171565325fbab611b25f612746aa9c0ed -- pyproject.toml` -> empty (no change vs feature base; rc 0).
+- `requires-python = ">=3.8"` present at `pyproject.toml:7` (unchanged).
+- `[build-system]` unchanged: `requires = ["hatchling"]`, `build-backend = "hatchling.build"` (lines 32-34).
+- `dependencies` block unchanged; `pytest` / `pytest-xdist` remain in the pre-existing `[project.optional-dependencies]` test extra (lines 22-25).
+- No packaging lock file, build step or new packaging manifest is in the change set (see `scope-closure.txt`: zero paths outside the declared allowed set / framework stage accounting).
+- `ruff` `target-version = "py38"` remains compatible with the `>=3.8` floor; the engine uses `from __future__ import annotations` plus syntax available on Python >= 3.8 (verified by the contract guard in T040).
+
+## Reading
+
+zero_new_dependencies=PASS
+stdlib_plus_existing_in_repo_helpers_only=yes
+pyproject_changed=no
+requires_python=">=3.8"
+new_packaging_dependency=0
+new_build_step=0

@@ -1,0 +1,246 @@
+# T042 scope closure audit and writing-discipline verification
+at: 2026-12-18 (worktree)
+feature_base=3ee961a171565325fbab611b25f612746aa9c0ed
+pkg4_start=ccff98664
+command: git diff --name-only 3ee961a171565325fbab611b25f612746aa9c0ed union git status --porcelain untracked
+
+## Allowed delta set definition (SC-009 / C-25 / DoD-6)
+allowed = Expected Artifact Set named members (46) ∪ paths under .specify/specs/132-pinning-audit/ ∪ .specify/features/120-pinning-methodology.md
+framework-stage-accounting = declared framework record roots committed by earlier-stage driver close-outs (not feature-authored):
+  .specify/exec-quant/records/*
+  .specify/feedback/*
+  .specify/retention/closeout/*
+  .specify/session/*
+  .qoder/agents/sdd-observer-132-pinning-audit.agent.md
+  .specify/agents/instances/sdd-observer-132-pinning-audit.agent.md
+
+## Change set classification (per path)
+### expected-artifact-set (46)
+expected-artifact-set	.claude/commands/speckit.implement.md
+expected-artifact-set	.claude/commands/speckit.plan.md
+expected-artifact-set	.github/prompts/speckit.implement.prompt.md
+expected-artifact-set	.github/prompts/speckit.plan.prompt.md
+expected-artifact-set	.opencode/command/speckit.implement.md
+expected-artifact-set	.opencode/command/speckit.plan.md
+expected-artifact-set	.qoder/commands/speckit.implement.md
+expected-artifact-set	.qoder/commands/speckit.plan.md
+expected-artifact-set	.specify/features.md
+expected-artifact-set	.specify/features/132-pinning-audit.md
+expected-artifact-set	.specify/scripts/python/pin-audit.py
+expected-artifact-set	.specify/shared/declarations/contract.yaml
+expected-artifact-set	.specify/shared/declarations/facts/pinning-declaration-kinds.yaml
+expected-artifact-set	.specify/shared/declarations/facts/pinning-finding-labels.yaml
+expected-artifact-set	.specify/shared/declarations/facts/pinning-forms.yaml
+expected-artifact-set	.specify/shared/declarations/facts/pinning-scan-surface.yaml
+expected-artifact-set	.specify/shared/definitions/framework-map.md
+expected-artifact-set	.specify/shared/definitions/pinning-definitions.md
+expected-artifact-set	.specify/specs/132-pinning-audit/contracts/audit-entry.contract.md
+expected-artifact-set	.specify/specs/132-pinning-audit/contracts/declaration-and-emphasis.contract.md
+expected-artifact-set	.specify/specs/132-pinning-audit/contracts/owner-and-sensors.contract.md
+expected-artifact-set	.specify/specs/132-pinning-audit/contracts/wiring-and-distribution.contract.md
+expected-artifact-set	.specify/specs/132-pinning-audit/data-model.md
+expected-artifact-set	.specify/specs/132-pinning-audit/feature-ref.md
+expected-artifact-set	.specify/specs/132-pinning-audit/plan.md
+expected-artifact-set	.specify/specs/132-pinning-audit/quickstart.md
+expected-artifact-set	.specify/specs/132-pinning-audit/research.md
+expected-artifact-set	.specify/specs/132-pinning-audit/tasks.md
+expected-artifact-set	.specify/specs/132-pinning-audit/verification.md
+expected-artifact-set	scripts/python/pin-audit.py
+expected-artifact-set	shared/declarations/contract.yaml
+expected-artifact-set	shared/declarations/facts/pinning-declaration-kinds.yaml
+expected-artifact-set	shared/declarations/facts/pinning-finding-labels.yaml
+expected-artifact-set	shared/declarations/facts/pinning-forms.yaml
+expected-artifact-set	shared/declarations/facts/pinning-scan-surface.yaml
+expected-artifact-set	shared/definitions/framework-map.md
+expected-artifact-set	shared/definitions/pinning-definitions.md
+expected-artifact-set	templates/commands/implement.md
+expected-artifact-set	templates/commands/plan.md
+expected-artifact-set	tests/contract/test_declaration_facts.py
+expected-artifact-set	tests/contract/test_pin_audit_declarations.py
+expected-artifact-set	tests/contract/test_pin_audit_engine.py
+expected-artifact-set	tests/contract/test_pin_audit_owner.py
+expected-artifact-set	tests/contract/test_pin_audit_wiring.py
+expected-artifact-set	tests/contract/test_pinning_owner_page.py
+expected-artifact-set	tests/integration/test_pinning_audit_init.py
+### spec-subtree (97)
+spec-subtree	.specify/specs/132-pinning-audit/baseline-failed.txt
+spec-subtree	.specify/specs/132-pinning-audit/checklists/requirements-quality-2026-12-18.md
+spec-subtree	.specify/specs/132-pinning-audit/checklists/requirements.md
+spec-subtree	.specify/specs/132-pinning-audit/checkpoints/01-requirements.md
+spec-subtree	.specify/specs/132-pinning-audit/checkpoints/02-clarify.md
+spec-subtree	.specify/specs/132-pinning-audit/checkpoints/03-plan.md
+spec-subtree	.specify/specs/132-pinning-audit/checkpoints/04-tasks.md
+spec-subtree	.specify/specs/132-pinning-audit/checkpoints/05-checklist.md
+spec-subtree	.specify/specs/132-pinning-audit/checkpoints/06-analyze.md
+spec-subtree	.specify/specs/132-pinning-audit/coverage-baseline.txt
+spec-subtree	.specify/specs/132-pinning-audit/journal.md
+spec-subtree	.specify/specs/132-pinning-audit/notes/pre-change-measurements.md
+spec-subtree	.specify/specs/132-pinning-audit/notes/red-first-evidence.md
+spec-subtree	.specify/specs/132-pinning-audit/requirements.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze.jsonl
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/a1-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/a2-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/a3-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/merged-report.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r2-a1-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r2-a2-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r2-a3-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r3-a1-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r3-a2-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r3-a3-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r4-a1-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r4-a2-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r4-a3-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r5-a1-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r5-a2-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r5-a3-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/analyze/r6-a3-findings.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/checklist-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/checklist-selfcheck.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/checklist-spec-readings.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/checklist-validator-requirements-quality-2026-12-18.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/checklist.jsonl
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/clarify-facts.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/clarify-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/clarify.jsonl
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/coverage-accounting.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/dependencies.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/e2-baseline-run.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/existing-guards.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/flow-class-lookup.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/guard-suite.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/implement.jsonl
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/measurements-2026-12-18.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/pkg3-r2-correction.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/pkg4-current-failed.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/plan-audit.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/plan-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/plan-measurements.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/plan.jsonl
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/pre-analyze.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/red-first-2026-12-18.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r1-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r1.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r2-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r2.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r3-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r3.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r4-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r4.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r5-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/repair-r5.md
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/requirements-validator.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/requirements.jsonl
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/scope-closure.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/tasks-gates.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/tasks.jsonl
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/us1-engine-verify.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/us2-facts.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/us3-owner.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/us4-mirrors.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/us4-wiring.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/us6-evidence-closure.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/verbatim-check-implement.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/verbatim-check.txt
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-analyze-integrate.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-analyze-r2.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-analyze-r3.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-analyze-r4.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-analyze-r5.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-analyze-r6.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-analyze.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-checklist.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-clarify.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-implement.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-plan.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-repair-r1.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-repair-r2.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-repair-r3.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-repair-r4.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-repair-r5.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-requirements.json
+spec-subtree	.specify/specs/132-pinning-audit/test-evidence/workspace-tasks.json
+### bound-120-feature-note (1)
+bound-120-feature-note	.specify/features/120-pinning-methodology.md
+### framework-stage-accounting (26)
+framework-stage-accounting	.qoder/agents/sdd-observer-132-pinning-audit.agent.md
+framework-stage-accounting	.specify/agents/instances/sdd-observer-132-pinning-audit.agent.md
+framework-stage-accounting	.specify/exec-quant/records/20261218T025311877971Z-b2b5b78a.json
+framework-stage-accounting	.specify/exec-quant/records/20261218T025901055451Z-3f80e909.json
+framework-stage-accounting	.specify/exec-quant/records/20261218T031714884570Z-f409cf3e.json
+framework-stage-accounting	.specify/exec-quant/records/20261218T032535529274Z-6ab2c594.json
+framework-stage-accounting	.specify/exec-quant/records/20261218T033204346057Z-110dda57.json
+framework-stage-accounting	.specify/exec-quant/records/20261218T043425278213Z-1dcce8f9.json
+framework-stage-accounting	.specify/feedback/20261218T025317Z-speckit-requirements.md
+framework-stage-accounting	.specify/feedback/20261218T025908Z-speckit-clarify.md
+framework-stage-accounting	.specify/feedback/20261218T031721Z-speckit-plan.md
+framework-stage-accounting	.specify/feedback/20261218T032542Z-speckit-tasks.md
+framework-stage-accounting	.specify/feedback/20261218T033211Z-speckit-checklist.md
+framework-stage-accounting	.specify/feedback/20261218T043430Z-speckit-analyze.md
+framework-stage-accounting	.specify/retention/closeout/20261218T025324Z-r20261218T024023Z-132a-132-pinning-audit-requirements.md
+framework-stage-accounting	.specify/retention/closeout/20261218T025910Z-r20261218T024023Z-132a-132-pinning-audit-clarify.md
+framework-stage-accounting	.specify/retention/closeout/20261218T031726Z-r20261218T024023Z-132a-132-pinning-audit-plan.md
+framework-stage-accounting	.specify/retention/closeout/20261218T032546Z-r20261218T024023Z-132a-132-pinning-audit-tasks.md
+framework-stage-accounting	.specify/retention/closeout/20261218T033214Z-r20261218T024023Z-132a-132-pinning-audit-checklist.md
+framework-stage-accounting	.specify/retention/closeout/20261218T043438Z-r20261218T024023Z-132a-132-pinning-audit-analyze.md
+framework-stage-accounting	.specify/session/20261218T025309Z-run-determination-speckit-requirements-r20261218t024023z-132.md
+framework-stage-accounting	.specify/session/20261218T025858Z-run-determination-speckit-clarify-r20261218t024023z-132a.md
+framework-stage-accounting	.specify/session/20261218T031712Z-run-determination-speckit-plan-r20261218t024023z-132a.md
+framework-stage-accounting	.specify/session/20261218T032535Z-run-determination-speckit-tasks-r20261218t024023z-132a.md
+framework-stage-accounting	.specify/session/20261218T033204Z-run-determination-speckit-checklist-r20261218t024023z-132a.md
+framework-stage-accounting	.specify/session/20261218T043423Z-run-determination-speckit-analyze-r20261218t024023z-132a.md
+### VIOLATION (0)
+
+## Totals
+eas_members=46
+changed_total=170
+expected_artifact_set=46
+spec_subtree=97
+bound_120_feature_note=1
+framework_stage_accounting=26
+violation_count=0
+literal_allowed_delta_non_allowed=26
+literal delta disclosure: the 26 framework-stage-accounting paths are driver close-out/observer runtime records committed by earlier-stage close-out commits (each last touched before pkg4 start ccff98664); none is feature-authored; no path outside the allowed set was touched by pkg4 commits (see structural checks).
+assert feature_authored_violation_count == 0: PASS
+
+## Structural checks
+existing_spec_dirs_129_and_earlier_changed=[] (must be empty)
+templates/commands diff:
+  M	templates/commands/implement.md
+  M	templates/commands/plan.md
+new_command_files=0
+pkg4_commit_files=25 pkg4_files_outside_allowed=[]
+stage_accounting_touched_by_pkg4=[] (must be empty)
+pyproject_changed=no
+requirements_input_chars=63 brief_section_1_1_chars=63
+requirements_input_exact_equal=True substring=True
+requirements_input_payload=和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.
+deleted_lines_in_same_trip_guard_extensions:
+  -        {"registered_facts"} | POST_094_FACT_KEYS | POST_105_FACT_KEYS | POST_110_FACT_KEYS), (
+  -    assert len(FACES) == 11
+deleted_line_count=2 (each is the replaced assertion extended additively)
+
+## Writing discipline
+owner_section_bilingual_heading=True
+audit_subheadings=7 bilingual_subheadings=7
+  ### 声明块语法与键约束(Declaration Grammar and Field Constraints)
+  ### 定位符(path#Heading)
+  ### 声明种类与声明形态(Declaration Kind and Declaration Form)
+  ### 主题身份与强调组(Theme Identity and Emphasis Group)
+  ### Finding 标签(Finding Labels)
+  ### 扫描面与不可观测面(Scan Surface and Non-Observable Boundaries)
+  ### 两传感器边界与诚实纪律(Two-Sensor Boundary and Honesty)
+two_axes_named=True
+absence_statement_present=True
+absence_statement_english=True
+engine_carries_absence_statement=True
+sc009_closed_set_claims_five_elements=True
+  基线参照物: True
+  比较单元: True
+  允许差异集: True
+  允许集之外与基线逐字节一致: True
+  结构不变量: True
+writing_discipline: PASS (bilingual definitions headings/concepts, dual-language absence statement, closed-set-claims five elements in SC-009)
+
+## Scope closure result
+scope_closure_violation_count=0
