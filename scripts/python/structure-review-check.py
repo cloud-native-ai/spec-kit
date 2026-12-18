@@ -98,11 +98,22 @@ BLOCK_CONDITIONAL_FIELDS = (
 UNIT_SCALAR_ROLES = ("unit_id", "scope", "carrier", "verifier")
 UNIT_LIST_ROLES = ("inputs", "output_paths", "write_domain", "depends_on")
 RECORD_TRIPLE_KEYS = ("requested", "effective", "effective_reason")
+DEGREE_ROW_FIELDS = ("unit_id", "axis", "comparison_basis", "margin", "obligation", "evidence")
+DEGREE_AXIS_KEYS = ("axis", "comparison_basis", "margin")
+REFUSAL_ROW_FIELDS = ("candidate_id", "reason", "evidence")
+MARGIN_TOLERANCE = 1e-9
+SUPERSESSION_DIGEST_POSITION = 0
+SUPERSESSION_CHANGE_REASON_POSITION = 1
 
 FINDING_DIGEST_MISMATCH = "digest-mismatch"
 FINDING_CLASS_SHAPE = "class-shape"
 FINDING_CLASS_EVIDENCE = "class-evidence-missing"
 FINDING_GRAPH = "graph-well-formedness"
+FINDING_DEGREE = "degree-rationale-incomplete"
+FINDING_REFUSAL = "refusal-incomplete"
+FINDING_UNIT_SET = "unit-set-divergence"
+FINDING_CEILING = "unit-count-exceeds-ceiling"
+FINDING_SUPERSESSION = "supersession-invalid"
 FINDING_INPUT_ERROR = "input-error"
 
 
@@ -121,6 +132,10 @@ def _is_text(value):
 
 def _is_text_list(value):
     return isinstance(value, list) and all(_is_text(item) for item in value)
+
+
+def _is_nonempty_text_list(value):
+    return isinstance(value, list) and bool(value) and all(_is_text(item) for item in value)
 
 
 def _parse_number(value):
@@ -358,11 +373,17 @@ def judge(record_label, repo):
     block_decl = statement["structure_block"]
     unit_fields = statement["digest"]["unit_fields"]
     degradation_reasons = statement["degradation_reasons"]
+    axis_domain = statement["coordination_cost"]["axis_domain"]
+    declared_margin = _parse_number(statement["coordination_cost"]["margin"])
+    obligation_tokens = [row["token"] for row in statement["coordination_cost"]["obligations"]]
+    refusal_reasons = statement["refusal_reasons"]
+    ceiling = _parse_integer(statement["unit_count_ceiling"])
     location = block_decl["location"]
     location_parts = location.split(".")
     block_fields = block_decl["fields"]
     deciding_shape_class = block_decl["deciding_shape_present_when"]
     supersession_fields = block_decl["supersession"]["fields"]
+    supersession_change_reasons = block_decl["supersession"]["change_reasons"]
 
     try:
         record_text = Path(record_label).read_text(encoding="utf-8")
@@ -499,9 +520,58 @@ def judge(record_label, repo):
                              "supersession is missing field(s): %s" % ", ".join(sup_missing))
 
     rationale_raw = block.get("degree_rationale")
+    if not isinstance(rationale_raw, list):
+        raise InputError(degradation_reasons[POS_INPUT_OUT_OF_DOMAIN],
+                         "degree_rationale must be a list")
+    rationale = []
+    rationale_field_set = set(DEGREE_ROW_FIELDS)
+    for index, row in enumerate(rationale_raw):
+        if not isinstance(row, dict):
+            raise InputError(degradation_reasons[POS_INPUT_OUT_OF_DOMAIN],
+                             "degree_rationale row %d is not a mapping" % index)
+        unexpected = sorted(key for key in row if key not in rationale_field_set)
+        if unexpected:
+            raise InputError(degradation_reasons[POS_BLOCK_FIELD_UNEXPECTED],
+                             "degree_rationale row %d carries unexpected field(s): %s"
+                             % (index, ", ".join(unexpected)))
+        if not _is_text(row.get("unit_id")):
+            raise InputError(degradation_reasons[POS_INPUT_MISSING],
+                             "degree_rationale row %d is missing a non-empty unit_id" % index)
+        rationale.append(row)
+
     refusals_raw = block.get("refusals")
-    rationale_count = len(rationale_raw) if isinstance(rationale_raw, list) else 0
-    refusals_count = len(refusals_raw) if isinstance(refusals_raw, list) else 0
+    if not isinstance(refusals_raw, list):
+        raise InputError(degradation_reasons[POS_INPUT_OUT_OF_DOMAIN],
+                         "refusals must be a list")
+    refusals = []
+    refusal_field_set = set(REFUSAL_ROW_FIELDS)
+    for index, row in enumerate(refusals_raw):
+        if not isinstance(row, dict):
+            raise InputError(degradation_reasons[POS_INPUT_OUT_OF_DOMAIN],
+                             "refusals row %d is not a mapping" % index)
+        unexpected = sorted(key for key in row if key not in refusal_field_set)
+        if unexpected:
+            raise InputError(degradation_reasons[POS_BLOCK_FIELD_UNEXPECTED],
+                             "refusals row %d carries unexpected field(s): %s"
+                             % (index, ", ".join(unexpected)))
+        refusals.append(row)
+
+    top_level_unit_ids = None
+    if "units" in record:
+        raw_top_units = record.get("units")
+        if not isinstance(raw_top_units, list):
+            raise InputError(degradation_reasons[POS_INPUT_OUT_OF_DOMAIN],
+                             "record top-level units must be a list")
+        top_level_unit_ids = []
+        for index, entry in enumerate(raw_top_units):
+            if not isinstance(entry, dict) or not _is_text(entry.get("unit_id")):
+                raise InputError(degradation_reasons[POS_INPUT_MISSING],
+                                 "record top-level units entry %d lacks a non-empty unit_id"
+                                 % index)
+            top_level_unit_ids.append(entry["unit_id"])
+
+    rationale_count = len(rationale)
+    refusals_count = len(refusals)
 
     issues = {}
 
@@ -516,6 +586,77 @@ def judge(record_label, repo):
         note(FINDING_CLASS_EVIDENCE,
              "non-degraded reading lacks a non-blank class_evidence line")
 
+    unit_count = len(units)
+
+    valid_rationale_units = set()
+    for index, row in enumerate(rationale):
+        if any(key in row for key in DEGREE_AXIS_KEYS):
+            axis_value = row.get("axis")
+            margin_value = _parse_number(row.get("margin"))
+            valid = (
+                isinstance(axis_value, str) and axis_value in axis_domain
+                and _is_text(row.get("comparison_basis"))
+                and margin_value is not None
+                and abs(margin_value - declared_margin) < MARGIN_TOLERANCE
+            )
+        else:
+            obligation_value = row.get("obligation")
+            valid = (
+                isinstance(obligation_value, str) and obligation_value in obligation_tokens
+                and _is_text(row.get("evidence"))
+            )
+        if valid:
+            valid_rationale_units.add(row["unit_id"])
+        else:
+            note(FINDING_DEGREE,
+                 "degree_rationale row %d does not satisfy the declared axis or obligation form"
+                 % index)
+    if not is_degraded:
+        for unit in units:
+            if unit["unit_id"] not in valid_rationale_units:
+                note(FINDING_DEGREE,
+                     "admitted unit %s has no valid degree_rationale row" % unit["unit_id"])
+
+    declared_refusals = set(refusal_reasons)
+    for index, row in enumerate(refusals):
+        candidate_id = row.get("candidate_id")
+        reason = row.get("reason")
+        evidence = row.get("evidence")
+        evidence_ok = _is_text(evidence) or _is_nonempty_text_list(evidence)
+        if not (_is_text(candidate_id)
+                and isinstance(reason, str) and reason in declared_refusals
+                and evidence_ok):
+            note(FINDING_REFUSAL,
+                 "refusals row %d must carry a non-empty candidate_id, a declared reason "
+                 "and non-empty evidence" % index)
+
+    if unit_count > ceiling:
+        note(FINDING_CEILING,
+             "%d admitted units exceed the declared unit_count_ceiling %d"
+             % (unit_count, ceiling))
+
+    if top_level_unit_ids is not None:
+        block_unit_ids = {unit["unit_id"] for unit in units}
+        for uid in top_level_unit_ids:
+            if uid not in block_unit_ids:
+                note(FINDING_UNIT_SET,
+                     "record top-level unit id %s is outside the structure block unit set" % uid)
+
+    if "supersession" in block:
+        raw_supersession = block.get("supersession")
+        digest_field = supersession_fields[SUPERSESSION_DIGEST_POSITION]
+        change_field = supersession_fields[SUPERSESSION_CHANGE_REASON_POSITION]
+        digest_value = raw_supersession.get(digest_field)
+        change_value = raw_supersession.get(change_field)
+        if not (isinstance(digest_value, str)
+                and re.fullmatch(r"[0-9a-f]{64}", digest_value)):
+            note(FINDING_SUPERSESSION,
+                 "supersession %s must be a lowercase 64-hex sha256 digest" % digest_field)
+        if not (isinstance(change_value, str)
+                and change_value in supersession_change_reasons):
+            note(FINDING_SUPERSESSION,
+                 "supersession %s is outside the declared change_reasons" % change_field)
+
     graph_problems = _graph_problems(units)
     for problem in graph_problems:
         note(FINDING_GRAPH, problem)
@@ -527,7 +668,6 @@ def judge(record_label, repo):
              "recorded graph_digest %s does not match the canonical recomputation %s"
              % (recorded_digest, recomputed_digest))
 
-    unit_count = len(units)
     shape_problems = []
     if is_degraded:
         if unit_count != 1:
