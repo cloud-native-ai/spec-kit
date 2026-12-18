@@ -69,7 +69,7 @@
 | `preconditions` | array of string | 裁决前提 |
 | `blocked_by` | array of string | 未采用更高优先级的阻塞原因 |
 
-阶梯顺序（实现落读，规则 owner 为 065 RC 契约 + 本特性插入行）：① `not-dispatched`⇒`none`；② `remote-unreachable`⇒`stop`；③ `UNKNOWN`(非未派发)⇒`stop(evidence-gap)`；④ `stale-unisolated`（`stale_signals` 非空且 state dir 不可隔离）⇒`stop`；⑤ `unwatched`/`deadline-overrun-live`/`RUNNING`/活进程 `TIMEOUT`⇒`watch`；⑥ `lifecycle-spine-violation`⇒`stop(lifecycle-spine-violation)`；⑦ `DONE` 的 `verify` 分支；⑧ `STALLED`/`REENTRY_REQUIRED`⇒`stop(stalled-handoff)`；⑨ `resume`（产物齐备 ∧ 末行非 `ANOMALY:` ∧（末行哨兵 ∨ 完整 salvage 记录）∧ attempt 已知）；⑩ 产物齐备无哨兵无完整 salvage⇒`retry(salvage-not-recorded)`；⑪ 伪完成⇒`retry(false-completion)`；⑫ 其余终态⇒`retry(terminal-retry)`；⑬ 兜底⇒`stop(evidence-gap)`；最后统一应用 attempts 上限（`resume`/`retry`/`stop`⇒`stop(attempts-exhausted)`）与 `resume` 无 attempt 降级 `retry`。
+阶梯顺序（实现落读，规则 owner 为 065 RC 契约 + 本特性插入行）：① `not-dispatched`⇒`none`；② `remote-unreachable`⇒`stop`；③ `UNKNOWN`(非未派发)⇒`stop(evidence-gap)`；④ `stale-unisolated`（`stale_signals` 非空且 state dir 不可隔离）⇒`stop`；⑤ `unwatched`/`deadline-overrun-live`/`RUNNING`/活进程 `TIMEOUT`⇒`watch`；⑥ `lifecycle-spine-violation`⇒`stop(lifecycle-spine-violation)`；⑦ `DONE` 的 `verify` 分支；⑧ `STALLED`/`REENTRY_REQUIRED`⇒`stop(stalled-handoff)`；⑨ `resume`（产物齐备 ∧ 末行非 `ANOMALY:` ∧（末行哨兵 ∨ 完整 salvage 记录））；`resume` 仅当 attempt 已知才成立——attempt 未知且其余上述前提成立时动作降级为 `retry(attempt-unknown)`（C-48）；⑩ 产物齐备无哨兵无完整 salvage⇒`retry(salvage-not-recorded)`；⑪ 伪完成⇒`retry(false-completion)`；⑫ 其余终态⇒`retry(terminal-retry)`；⑬ 兜底⇒`stop(evidence-gap)`；最后统一应用 attempts 上限（`resume`/`retry`/`stop`⇒`stop(attempts-exhausted)`）。
 
 ### E-06 Recovery Record（恢复记录，状态脊字段）
 
@@ -79,7 +79,7 @@
 | `spine_recovery_result` | enum | `pending` \| `applied` \| `failed` |
 | `spine_recovery_at` | string | ISO-8601 UTC |
 | `spine_recovery_run_id` | string | 真实 `run_id`（非占位） |
-| `spine_recovery_attempt` | int/string | 当前 attempt（缺失可写空串，按实现约定一致） |
+| `spine_recovery_attempt` | numeric string | 当前 attempt 的十进制数值字符串（`resume` 仅在 attempt 已知时成立并产生提交，attempt 未知时不产生 `resume` 提交；写入 MUST 为数值字符串，缺失 attempt 的 `retry` 按 `0`；不写空串或字面量 `unknown`） |
 | `spine_recovery_reason` | string | C-48 词表 |
 | `spine_recovery_failed_step` | string? | 仅失败时；写作 C-42 的失败步骤标识 |
 | `spine_handoff_path` | string? | 仅 stop；上送件路径 |
@@ -142,8 +142,8 @@
 |----|------|
 | 候选来源 | 快照 `uncommitted_artifacts`（相对 `spec_dir`） |
 | 归属验证 | 必须属于该阶段 Stage Artifact Map（`artifacts[]` ∪ `owned_paths[]`）；目录 artifact 展开为其下 git 报告的未提交现有文件 |
-| 拒绝面 | 非阶段路径、绝对路径、`..`、越出 spec、未合并条目（`git ls-files -u` 非空）或冲突 → 整次 `refused`，无部分提交 |
-| 提交 | `git add -- <explicit repo-relative paths>` + `git commit -m "docs(<spec-key>): resume <stage> after interruption (run=<run_id> attempt=<n>)" -- <same paths>` |
+| 拒绝面 | 非阶段路径/绝对路径/`..`/越出 spec → `refused(path-out-of-stage)`；未合并条目（`git ls-files -u` 非空）或冲突 → `refused(unmerged-entries)`；repo/spec_dir 未解析 → `refused(missing-context)`；整次无部分提交；`resume` 前提成立但 attempt 未知 → 降级 `retry(attempt-unknown)`（不产生提交） |
+| 提交 | `git add -- <explicit repo-relative paths>` + `git commit -m "docs(<spec-key>): resume <stage> after interruption (run=<run_id> attempt=<n>)" -- <same paths>`（`<n>` 为数值 attempt；`resume` 仅以已知 attempt 产生提交，缺失 attempt 时降级 `retry(attempt-unknown)` 不提交） |
 | 空变更 | 无未提交阶段产物且无冲突 → 不建空提交，仅写恢复记录 |
 | implement | 代码/测试路径永不自动提交；`git status --porcelain -- <IMPLEMENT_CODE_PATHSPEC>` 非空 → 动作改写 `retry(implement-code-uncommitted)` |
 
@@ -166,12 +166,12 @@
 |--------|--------------------------|-----------|
 | `none` | `dry-run`, applied=false, exit 0 | `already-applied`, applied=false, exit 0（零写零锁） |
 | `verify` | `dry-run`, applied=false, exit 0 | `already-applied`, applied=false, exit 0（零写零锁） |
-| `watch` | `dry-run`, applied=false, exit 0（计划刷新） | 写入→`applied` applied=true exit 0；同 run/stage 新鲜→`already-applied` applied=false exit 0；窗口未知→`refused(window-unknown)` exit 1 |
+| `watch` | `dry-run`, applied=false, exit 0（计划刷新；窗口未知→`refused(window-unknown)` exit 1 零写） | 写入→`applied` applied=true exit 0；同 run/stage 新鲜→`already-applied` applied=false exit 0；窗口未知→`refused(window-unknown)` exit 1 零写 |
 | `resume` | `dry-run`, applied=false, exit 0 | 提交/写脊→`applied` applied=true exit 0；同 run 已应用→`already-applied` exit 0；拒绝→`refused` exit 1；失败→`failed` exit 1 |
 | `retry` | `dry-run`, applied=false, exit 0 | 隔离+写→`applied` applied=true exit 0；同 run 已应用→`already-applied` exit 0；部分失败→`failed` exit 1（moved/remaining） |
 | `stop` | `dry-run`, applied=false, exit 0 | 写脊+上送件→`applied` applied=true exit 0；已 stalled+上送件在→`already-applied` exit 0；上送件缺失→重建 `applied`；失败→`failed` exit 1 |
 
-公共拒绝（dry-run 与 `--apply` 同）：无真实 run 身份 → `refused(no-run-identity)` exit 1；salvage 证据全不可定位 → `refused(salvage-evidence-not-locatable)` exit 1；`--apply` 阶段 `state_dir`/`stage` 未解析（变更动作需要）→ `refused(missing-context)` exit 1；锁竞争超时 → `locked` exit 1；持锁重估动作变化 → `refused(action-changed)` exit 1。
+公共拒绝（dry-run 与 `--apply` 同）：无真实 run 身份 → `refused(no-run-identity)` exit 1；salvage 证据全不可定位 → `refused(salvage-evidence-not-locatable)` exit 1；窗口未知（`--window` 与快照 `thresholds.window` 两者皆缺）→ `refused(window-unknown)` exit 1；`--apply` 阶段 `state_dir`/`stage`/`repo`/`spec_dir` 未解析（变更动作需要）→ `refused(missing-context)` exit 1；锁竞争超时 → `locked` exit 1；持锁重估动作变化 → `refused(action-changed)` exit 1。
 
 ## 3. 状态转移
 
@@ -218,10 +218,10 @@ lock:          absent ──O_CREAT|O_EXCL──▶ held ──own release──
 - **V-11**: recover 无 `--apply` → 零写零锁 + 同 `steps[]` (C-21)。
 - **V-12**: recover 无真实 run 身份（缺失/空/`run-unknown`）→ dry-run 与 apply 均 `refused(no-run-identity)` exit 1 零写 (C-22)。
 - **V-13**: `--salvage` 非法动作或 `ANOMALY:` 末行 → exit 2；证据全不可定位 → `refused` exit 1；合法重分类 → `resume(salvage-accepted)` 且先写 `spine_salvage*` 再提交 (C-30)。
-- **V-14**: `resume` 越界/未合并/冲突 → 整次 `refused` 无部分提交；无未提交产物 → 无空提交；重复同 run → `already-applied` (C-27, C-28, C-31)。
+- **V-14**: `resume` 越界/绝对/`..` → `refused(path-out-of-stage)`；未合并/冲突 → `refused(unmerged-entries)`；repo/spec_dir 未解析 → `refused(missing-context)`；整次无部分提交；attempt 未知（其余前提成立）→ 降级 `retry(attempt-unknown)`；无未提交产物 → 无空提交；重复同 run → `already-applied` (C-27, C-28, C-31)。
 - **V-15**: implement 未提交代码/测试路径 → 改写 `retry(implement-code-uncommitted)`；不自动提交代码 (C-29)。
 - **V-16**: `retry` 隔离只移动、唯一目录、删除数 0；部分失败 `failed` + `moved[]`/`remaining[]` 不递增；重复 → `already-applied` (C-32, C-33)。
 - **V-17**: `stop` 上送件四要素 + watcher 字段 + `process_action=none`；不杀进程不删证据；重复已应用/重建缺失上送件 (C-34, C-35)。
-- **V-18**: `watch --apply` 只写 watchbeat（`event=watch-return`）；新鲜同 run/stage → `already-applied`；窗口未知 → `refused(window-unknown)`；`verify`/`none` 零写 (C-24, C-25, C-26)。
+- **V-18**: `watch --apply` 只写 watchbeat（`event=watch-return`）；新鲜同 run/stage → `already-applied`；窗口未知 → dry-run 与 `--apply` 均 `refused(window-unknown)` 零写；`verify`/`none` 零写 (C-24, C-25, C-26)。
 - **V-19**: 锁竞争超时 → `locked` exit 1 + holder；stale 锁不自动清理；`--break-lock` 移入 attempts 后重取不 unlink；持锁重估漂移 → `refused(action-changed)` (C-39, C-40)。
 - **V-20**: 心跳停跳阈值未知不触发；`lifecycle-spine-violation` 在任一存活证据存在时不报；合法脊通过、两类形态与阶梯插入断言成立 (C-50, C-51, C-52)。

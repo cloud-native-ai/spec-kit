@@ -111,7 +111,7 @@
 
 ### R-07 `lifecycle-spine-violation` 检测判定（含与 ah 的差异）
 
-- **Decision**: `spine_state == "running"` 且无任何存活证据（`pid_alive is not True` 且 `heartbeat_fresh is not True` 且 `watchbeat_fresh is not True`）且（无终态证据（无退出记录且无末行哨兵）**或** `spine_last_verdict` 存在且 ≠ `RUNNING`（与 running 矛盾））→ 产出 `lifecycle-spine-violation`（`detector="065b"`；证据指针 spine/watchbeat/pid；detail 建议写 `stalled` 或 `reentry-required`）。任一存活证据存在即不报（Edge Cases 排除条件）。与 ah 089 的差异：不额外排除 `pid_dead`（133 FR-005/Edge Cases 判据覆盖该死进程无证据场景）；已按 A-02 记录。
+- **Decision**: `spine_state == "running"` 且无任何存活证据（`pid_alive is not True` 且 `heartbeat_fresh is not True`）且无新鲜 watchbeat（`watchbeat_fresh is not True`，仅作 SN-34 的驱动者存在条件、不列入存活证据）且（无终态证据（无退出记录且无末行哨兵）**或** `spine_last_verdict` 存在且 ≠ `RUNNING`（与 running 矛盾））→ 产出 `lifecycle-spine-violation`（`detector="065b"`；证据指针 spine/watchbeat/pid；detail 建议写 `stalled` 或 `reentry-required`）。任一存活证据（pid 存活/心跳新鲜）存在即不报（Edge Cases 排除条件）；watchbeat 只证驱动者存在，不属存活证据、不参与存活判定（C-53(c)/C-54）。与 ah 089 的差异：不额外排除 `pid_dead`（133 FR-005/Edge Cases 判据覆盖该死进程无证据场景）；已按 A-02 记录。
 - **Rejected**: 照搬 ah 的 `not pid_dead` 附加排除（与 FR-005 不符）；把终态 `last_verdict` 矛盾判为伪造完成（要求不伪造完成而指向 stop/落脊建议）。
 
 ### R-08 多形态固定序（I1–I8）
@@ -130,7 +130,7 @@
   - 恢复专用旗标仅 `--action recover` 合法（出现于其它 action 一律 exit 2）；`--lock-wait` 非负 float，缺省 2.0；`--break-lock` 仅随 `--apply`（否则 exit 2）；`--evidence` 可重复且仅随 `--salvage`（否则 exit 2）；`--salvage` 必带 ≥1 `--evidence`（否则 exit 2）。
   - `--salvage` 合法性裁决（R-10a）：决议动作为 `resume` 时合法（已记录 salvage 的再确认）；决议动作为 `retry` 且 reason=`salvage-not-recorded` 且日志末行非 `ANOMALY:` 时，重分类为 `resume` / reason=`salvage-accepted`；其它动作（含 `retry` 的其它 reason、`stop`/`watch`/`verify`/`none`、以及 `ANOMALY:` 末行）带 `--salvage` → exit 2。
   - 证据可定位性：每个 `--evidence` 先按（绝对路径）与（相对 `spec_dir` / `repo`）尝试定位；**至少一个**引用存在即可记录（全部写入 `spine_salvage_evidence`，逗号分隔）；一个都定位不到 → `result=refused`（exit 1，reason=`salvage-evidence-not-locatable`），dry-run 与 `--apply` 同样拒绝；不写脊。
-  - `--window`：正整数，仅当裁决动作（含 salvage/implement 重分类后）为 `watch` 时合法，否则 exit 2；`watch` 的窗口值 = 显式 `--window` → 快照 `thresholds.window`（watcher `--help` 解析）；两者皆缺 → `watch --apply` 以 `result=refused` / `reason=window-unknown`（exit 1）拒绝写入；dry-run 照常报告计划。
+  - `--window`：正整数，仅当裁决动作（含 salvage/implement 重分类后）为 `watch` 时合法，否则 exit 2；`watch` 的窗口值 = 显式 `--window` → 快照 `thresholds.window`（watcher `--help` 解析）；两者皆缺（窗口未知）→ dry-run 与 `watch --apply` 均以 `result=refused` / `reason=window-unknown`（exit 1）拒绝且零写（dry-run 的 `steps` 说明拒绝原因）；其余 dry-run 报告计划。
   - 运行身份：`run_id` = 快照信封 `run_id`（来源为 Registry 条目或状态脊记录）；缺失/空/字面量 `run-unknown`（占位）→ `result=refused` / reason=`no-run-identity`（exit 1），dry-run 与 `--apply` 同拒，绝不把占位身份写进脊。
 - **Rejected**: 沿用 ah 的「允许 `--salvage` 同时撤销 `resume` 校验并静默放行任何 retry」（非 resume 动作带旗标须 exit 2）；逐条要求所有 evidence 全部存在（requirements 明写「至少一个可定位」）；`--window` 内置常量 300（违背 Q-04 不内置第二常量）。
 
@@ -143,9 +143,9 @@
 
 - **Decision**:
   - `retry` 载体集合 = `status`/`pid`/`heartbeat`/`hook`/`watchbeat`（`four_piece_paths` 对应文件 + `hook-event-<stage>.json`），**不含** log；隔离目录 `<state-dir>/attempts/<attempt>-<run-id>-<epoch>/`（`attempt` 为递增前当前值，缺失按 0；`epoch` 为 UTC 秒；同名冲突追加 `-1`、`-2`… 唯一后缀；既有目录绝不覆盖）；逐文件 `os.replace` 原子移入；缺失载体不是错误；无 `run=` 信封且无法证明归属的载体按可疑隔离；删除数恒 0；全部计划移动成功后才写 `spine_state: retrying`、`spine_attempt: attempt+1`、`spine_retry_reason`、`spine_evidence`（隔离目录/移动指针）。
-  - `resume` 提交路径集合：取快照 `uncommitted_artifacts`（相对 `spec_dir`），逐条校验属于该阶段 Stage Artifact Map（`artifacts[]` ∪ `owned_paths[]`，目录 artifact 展开为其下由 git 报告的未提交现有文件）；任一越界/绝对/`..` → 整次 `refused`；`git ls-files -u` 非空（存在未合并条目/冲突）→ 整次 `refused`；先 `git add -- <explicit repo-relative paths>` 再 `git commit -m "<RC-13 message>" -- <same paths>`；无未提交阶段产物且无冲突 → 不建空提交，仅写恢复记录并交回 U4。
+  - `resume` 提交路径集合：取快照 `uncommitted_artifacts`（相对 `spec_dir`），逐条校验属于该阶段 Stage Artifact Map（`artifacts[]` ∪ `owned_paths[]`，目录 artifact 展开为其下由 git 报告的未提交现有文件）；任一越界/绝对/`..` → 整次 `refused`（reason=`path-out-of-stage`）；`git ls-files -u` 非空（存在未合并条目/冲突）→ 整次 `refused`（reason=`unmerged-entries`）；repo/spec_dir 未解析 → `refused`（reason=`missing-context`）；`resume` 前提成立但 `spine_attempt` 缺失（attempt 未知）→ 不属拒绝，动作降级 `retry`（reason=`attempt-unknown`）且不产生提交；先 `git add -- <explicit repo-relative paths>` 再 `git commit -m "<RC-13 message>" -- <same paths>`；无未提交阶段产物且无冲突 → 不建空提交，仅写恢复记录并交回 U4。
   - implement 特例：`resume` 候选命中 implement 阶段时，另行只读执行 `git status --porcelain -- <IMPLEMENT_CODE_PATHSPEC>`；存在任何未提交/未跟踪代码或测试路径 → 动作改写为 `retry`（reason=`implement-code-uncommitted`）；已全部提交（只缺状态推进）→ 允许 `resume` 且不产生提交。
-  - 提交消息：`docs(<spec-key>): resume <stage> after interruption (run=<run_id> attempt=<n>)`（`<spec-key>` 为 spec 目录名；attempt 未知写字面量 `unknown`）。
+  - 提交消息：`docs(<spec-key>): resume <stage> after interruption (run=<run_id> attempt=<n>)`（`<spec-key>` 为 spec 目录名；`<n>` 为数值 attempt——`resume` 仅当 attempt 已知时成立并产生提交；attempt 未知时动作降级 `retry(attempt-unknown)`，不产生提交）。
 - **Rejected**: 依赖 `uncommitted_artifacts` 检测 implement 代码未提交（065a 对 implement 恒为空集，检测不到）；`git add -A` 或整树提交（FR-008 明确禁止）；移动 log（RC-19 明确 logs 不移动）。
 
 ### R-13 `stop` 上送件与显式决定位
@@ -165,8 +165,8 @@
 
 ### R-16 需求措辞裁决（plan 记录，requirements 保持 clarify 已裁决原文不改写）
 
-- **R-16a `--salvage` 合法性 vs 重分类**：requirements FR-007 / Edge Cases / Q-04 写「非 `resume` 动作带 `--salvage` exit 2」，而 FR-009 / US3 场景 3 / A-09 / Q-05 要求产物齐备无哨兵时以 `--salvage --evidence` 显式记录后可提交（该状态下快照裁决为 `retry(salvage-not-recorded)`）。plan 以更具体的 FR-009 + US3 场景 3 + Q-05 落读：仅当决议动作为 `resume`，或动作为 `retry(salvage-not-recorded)` 且日志末行非 `ANOMALY:` 时，`--salvage --evidence` 合法（后一情形重分类为 `resume(salvage-accepted)`）；其余一切非 `resume` 情形带 `--salvage` 一律 exit 2（C-30 / R-10a / V-13）。requirements 不改写（已由 clarify 固定），由本记录与 plan § Phase 0 裁决条目承接。
-- **R-16b `--window` 与 dry-run**：Q-04「`--window` 仅用于 `watch --apply`」与 dry-run 须给出同一 `steps[]` 计划并不冲突：plan 定义为「裁决动作（含重分类后）为 `watch` 时 `--window` 合法（dry-run 只报告计划不写入）；其它动作 exit 2；`watch --apply` 缺省取解析后的 watcher `window`，未知则 `refused(window-unknown)`」。
+- **R-16a `--salvage` 合法性 vs 重分类**：requirements FR-007 / Edge Cases / Q-04 写「非 `resume` 动作带 `--salvage` exit 2」，而 FR-009 / US3 场景 3 / A-09 / Q-05 要求产物齐备无哨兵时以 `--salvage --evidence` 显式记录后可提交（该状态下快照裁决为 `retry(salvage-not-recorded)`）。统一读法（C-30 / R-10a / V-13）：「裁决动作」指含 `--salvage --evidence` 旗标重分类后的动作——仅当决议动作为 `resume`，或动作为 `retry(salvage-not-recorded)` 且日志末行非 `ANOMALY:` 时，`--salvage --evidence` 合法（后一情形重分类为 `resume(salvage-accepted)`）；其余未升级为 `resume` 的动作带 `--salvage` 一律 exit 2。requirements 已在 analyze repair-r1（2026-12-18）按该唯一读法对齐 FR-007/FR-008/FR-009/US3 场景 3/Edge Cases/A-09/SC-004，Clarifications 既有 Q 行原文保留并附 dated addendum。
+- **R-16b `--window` 与 dry-run**：Q-04「`--window` 仅用于 `watch --apply`」与 dry-run 须给出同一 `steps[]` 计划并不冲突：plan 定义为「裁决动作（含重分类后）为 `watch` 时 `--window` 合法（dry-run 只报告计划不写入）；其它动作 exit 2；窗口取显式 `--window` 或快照 `thresholds.window`，两者皆缺时 dry-run 与 `watch --apply` 均 `refused(window-unknown)`（exit 1，零写）」。
 - **R-16c `--break-lock` 句式**：Q-04「只随 `--apply` 有义」落读为带 `--break-lock` 而未带 `--apply` 是参数错误 exit 2（FR-007「不适用于所选动作的旗标为参数错误」），不静默忽略。
 - **R-16d `lifecycle-spine-violation` 的判定矛盾范围**：FR-005/Edge Cases 措辞「记录的终态 `last_verdict` 与 running 矛盾」与 check-spine C-09「`running` 只接受缺席或 `RUNNING`」对齐，取更强且一致的口径：任何已记录且 ≠ `RUNNING` 的 `spine_last_verdict` 都构成矛盾（含 `DONE`/`FAILED`/`DEAD`/`TIMEOUT`/`INCOMPLETE`/`ANOMALY`/`NO_SIGNAL`）。
 - **R-16e 父规格事实更正（不改写上游）**：requirements § 现状锚点记父 Feature 065 为 "17 条 SC 定义"；2026-12-18 实测 `.specify/specs/065-loop-interruption-recovery/requirements.md` 定义 `SC-001`…`SC-010` 共 10 条（52 条 FR 与 159 条款吻合）。plan 引用以实测 10 条为准；requirements.md 保留为 clarify 已固定原文，不在此阶段改写。
