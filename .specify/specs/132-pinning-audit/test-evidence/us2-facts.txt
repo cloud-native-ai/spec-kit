@@ -1,0 +1,127 @@
+# US2 facts verification — 132-pinning-audit (T016)
+
+- Date: 2026-12-18 (UTC)
+- Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit
+- Branch: 132-pinning-audit
+- stage_base (pkg1 closure commit): a2b8f2b71
+- Scope: T010–T016 (four pinning declaration facts + contract.yaml flat-key registration + same-trip guard extension + reader/test verification)
+
+## 1. declaration_reader.py --action get (four facts)
+
+$ python3 scripts/python/declaration_reader.py --action get --fact pinning-declaration-kinds --repo .
+rc=0
+{
+  "body": {
+    "consumers": ["scripts/python/pin-audit.py"],
+    "fact": "pinning-declaration-kinds",
+    "former_carriers": [],
+    "kind": "closed-set",
+    "note": "New in Feature 132; no earlier artifact carried a declaration-kind vocabulary.",
+    "statement": ["pin", "emphasis"]
+  },
+  "path": "shared/declarations/facts/pinning-declaration-kinds.yaml",
+  "stem": "pinning-declaration-kinds"
+}
+
+$ python3 scripts/python/declaration_reader.py --action get --fact pinning-forms --repo .
+rc=0
+{
+  "body": {
+    "consumers": ["scripts/python/pin-audit.py"],
+    "fact": "pinning-forms",
+    "former_carriers": [],
+    "kind": "closed-set",
+    "note": "New in Feature 132; pointer carries an owner target, inline carries the pinned text at the decision point.",
+    "statement": ["pointer", "inline"]
+  },
+  "path": "shared/declarations/facts/pinning-forms.yaml",
+  "stem": "pinning-forms"
+}
+
+$ python3 scripts/python/declaration_reader.py --action get --fact pinning-finding-labels --repo .
+rc=0
+{
+  "body": {
+    "consumers": ["scripts/python/pin-audit.py"],
+    "fact": "pinning-finding-labels",
+    "former_carriers": [],
+    "kind": "closed-set",
+    "note": "New in Feature 132; the membership is the ten-label closed set ratified in the 132 design contracts.",
+    "statement": ["invalid-declaration", "dangling-pointer", "emphasis-incomplete", "emphasis-drift",
+                  "undeclared-duplicate", "second-owner", "stale-pin", "double-inline-conflict",
+                  "budget-exceeded", "unreadable-carrier"]
+  },
+  "path": "shared/declarations/facts/pinning-finding-labels.yaml",
+  "stem": "pinning-finding-labels"
+}
+
+$ python3 scripts/python/declaration_reader.py --action get --fact pinning-scan-surface --repo .
+rc=0
+{
+  "body": {
+    "consumers": ["scripts/python/pin-audit.py"],
+    "fact": "pinning-scan-surface",
+    "former_carriers": [],
+    "kind": "mapping",
+    "note": "New in Feature 132; tests, dated records and generated mirrors are outside the surface by construction.",
+    "statement": {
+      "rule": "source-shadows-runtime",
+      "families": [
+        {"name": "skills", "source": "skills", "runtime": ".specify/skills"},
+        {"name": "templates", "source": "templates", "runtime": ".specify/templates"},
+        {"name": "shared", "source": "shared", "runtime": ".specify/shared"}
+      ],
+      "instruction_surface": ".specify/instructions.md",
+      "exclusions": ["machine-regenerated mirror copies of a scanned source",
+                     "test carriers and fixtures",
+                     "dated records under the spec directories"],
+      "non_observable": ["whether a text should have been pinned",
+                         "whether a pin improved runtime adherence",
+                         "the runtime adherence reading itself (owned by the prompt-adherence engine)",
+                         "whether a pin's reason is valid",
+                         "whether emphasis improved attention"]
+    }
+  },
+  "path": "shared/declarations/facts/pinning-scan-surface.yaml",
+  "stem": "pinning-scan-surface"
+}
+
+## 2. T016 command — existing declaration guard
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_declaration_facts.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_declaration_facts.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+10 passed, 384 warnings in 7.42s
+rc=0
+failed-name list: 0 entries
+
+## 3. T005 guard + existing guard (targeted set)
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pin_audit_declarations.py tests/contract/test_declaration_facts.py --names-out .specify/.tmp/s132-pkg2-failed.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pin_audit_declarations.py tests/contract/test_declaration_facts.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+3 failed, 17 passed, 384 warnings in 7.45s
+rc=1
+
+Fact-side status: the seven fact/registration checks in tests/contract/test_pin_audit_declarations.py are green
+(test_c27_four_facts_declare_required_keys_and_domains, test_c27_scan_surface_mapping_structure,
+test_c27_declaration_reader_loads_each_fact, test_c27_declaration_reader_cli_get_each_fact,
+test_c27_contract_yaml_append_only_registration, test_c27_mutated_fact_turns_the_guard_red,
+test_c27_missing_fact_turns_the_guard_red), and all 10 tests in tests/contract/test_declaration_facts.py are green.
+
+Remaining three failures are the engine-side legs of the T005 guard, failing only on the not-yet-existing
+engine (pkg3 / T017+); tasks.md US2 § Independent Test records them as verified after US1 ("引擎侧腿在 US1 后验证"):
+
+tests/contract/test_pin_audit_declarations.py::test_c04_c20_corrupt_fact_makes_the_engine_exit_two
+  AssertionError: missing subject: scripts/python/pin-audit.py
+tests/contract/test_pin_audit_declarations.py::test_c04_c20_missing_fact_makes_the_engine_exit_two
+  AssertionError: missing subject: scripts/python/pin-audit.py
+tests/contract/test_pin_audit_declarations.py::test_c04_c20_mutated_fact_member_makes_the_engine_exit_two
+  AssertionError: missing subject: scripts/python/pin-audit.py
+
+$ comm -13 .specify/specs/132-pinning-audit/baseline-failed.txt .specify/.tmp/s132-pkg2-failed.txt
+tests/contract/test_pin_audit_declarations.py::test_c04_c20_corrupt_fact_makes_the_engine_exit_two
+tests/contract/test_pin_audit_declarations.py::test_c04_c20_missing_fact_makes_the_engine_exit_two
+tests/contract/test_pin_audit_declarations.py::test_c04_c20_mutated_fact_member_makes_the_engine_exit_two
+
+Existing guard (tests/contract/test_declaration_facts.py): 0 new failures (10/10 passed).
