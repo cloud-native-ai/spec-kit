@@ -1,0 +1,100 @@
+# Clarify fact readings — 2026-12-18 (line 130-mieb-bounded-overdelivery, stage clarify)
+# Dated record: inputs to the eight clarify adjudications; not runtime guarantees.
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+# stage_base = 4b06ba233 (requirements checkpoint); HEAD = 4b06ba233472ecf64b642ee611263dc346ab8c9e
+# git status --porcelain at clarify start: `?? .specify/specs/130-mieb-bounded-overdelivery/journal.md` (observer journal, pre-existing, not staged)
+
+# F0 — clarify mode detection, writability probe, append-only baseline
+# check-prerequisites.sh --json --paths-only:
+#   MODE=A, WRITABLE=true, REQUIREMENTS_DIR=.specify/specs/130-mieb-bounded-overdelivery, BRANCH=130-mieb-bounded-overdelivery
+# plan.md: absent -> Mode A (target = requirements.md); tasks.md absent
+# writability probe: `test -w requirements.md` -> writable; `test -w` spec dir -> writable
+# pre-clarify Clarifications rows: `grep -c '^- Q:' requirements.md` -> 9 (requirements session, 2026-12-18)
+# pre-clarify `validate-requirements.py` -> status ok, 448 lines / 40 definition rows / 7 shared strings, rc 0
+# flow-class lookup (stage-start one-shot read): `python3 .specify/scripts/python/flow-class-check.py --action lookup
+#   --unit-id "spec:130-mieb-bounded-overdelivery"` -> flow_class=execution, flow_type=-, source=declaration,
+#   marker=null, basis=null, neutral=false, rc 0 (execution class -> standard gate set, no expression-class branch)
+# boundary check before edits: `**Input**` payload vs brief §1.1 quote equal (63 chars), `**Flow Class**: execution` untouched
+
+# F1 — feature binding reuse-first re-scan (Q1; A-09)
+# `grep -nEi 'mieb|over-delivery|make it even better' .specify/features.md` -> only header Last Updated (line 6) and row 130
+# `grep -rlnEi 'mieb|over-delivery|make it even better' .specify/features/` -> only 130-mieb-bounded-overdelivery.md
+# candidate rows status (read 2026-12-18 from .specify/features.md):
+#   046 Implemented | 052 Implemented | 077 Ready for Review | 084 Completed | 089 Implemented | 107 Ready for Review
+#   109 Ready for Review | 110 Ready for Review | 113 Ready for Review | 123 Implemented | 128 Ready for Review | 129 Ready for Review
+# registry integrity: `grep -c '^| [0-9]{3} ' .specify/features.md` -> 124; `**Total Features**` -> 124; row 130 Status = Draft
+# detail file in place: .specify/features/130-mieb-bounded-overdelivery.md (70 lines)
+# conclusion: keep binding Feature 130 (new, Draft), no rebind
+
+# F2 — numeric calibration inputs (Q2; A-05 / Q-01)
+# FR-011: per-run cap value / degree threshold are owned by the single facts entry; FR-028: this spec is not a declaration
+#   point for any value domain; FR-005 requires integer cap >= 1; FR-013 requires integer threshold >= 2; metric STR-007
+# external read-only reference (not a preset): ai-harness shared/declarations/facts/mieb-activation.yaml L10, L36-40
+#   (`bounded_max_at 3`, `per_run_cap 3`, calibrated at authoring to plan defaults; direction entry -> fixture)
+# spec-kit facts regime precedent: shared/declarations/facts/prompt-adherence-signals.yaml (kebab-case tokens, consumers)
+
+# F3 — closed vocabulary landing and naming inputs (Q3)
+# FR-011: facts entry owns verdict tokens / category allowance / class domain / disposition domain / reading, rejection,
+#   not-evaluated reason sets; FR-003/FR-004: owner doc owns meanings and predicates
+# FR-018 before clarify said `至少含` + mixed prose/tokens; corrected to closed exactly-eight classes in this run
+# token naming precedent (closest same-kind sibling, external read-only): ai-harness mieb-activation.yaml:
+#   category_allowance {off: [], small: [typo, omission, semantic-error], bounded-max: [... + efficiency, safety]};
+#   candidate_classes [correction, decision]; dispositions [accepted, rejected];
+#   rejection_reasons [decision-not-eligible, outside-delta-set, not-in-user-scope, reverses-explicit-decision,
+#   duplicate-element, no-grounding-evidence, beyond-category-allowance, beyond-step-bound];
+#   reading_reasons [no-grounding, grounding-available]; not_evaluated_reasons (13 facts-*/user-projection-*/agent-projection-*/candidate-input-* tokens)
+# repo precedent: shared/declarations/contract.yaml fact_kinds contains `mapping`; shared/declarations/facts/*.yaml use kebab-case
+
+# F4 — engine name/location, input format, report keys inputs (Q4; A-15)
+# sibling read-only engines in this repo: scripts/python/context-audit.py (724), scripts/python/prompt-adherence.py (1586),
+#   scripts/python/validate-checklist.py (feature 127); shared helper scripts/python/script_interface_cli.py (642)
+# external read-only reference engine: ai-harness scripts/python/mieb-assessment.py (746 lines) — same-name sibling
+# CLI surface precedent (external): --user-projection PATH --agent-projection PATH --candidates PATH [--json] [--repo PATH];
+#   JSON documents: user {items:[{key,source,state}], explicit_decisions:[...]}; agent {items:[...]};
+#   candidates array with fields id, category, class, element, change, evidence, bearing
+# report face keys (external data-model E-10/E-11; mirrored into FR-017):
+#   evaluation_state, verdict, degree, reason, grounding_evidence, candidates[], disclosure{applied_deltas[], no_over_delivery}
+#   candidate row keys: candidate, disposition, reason, category, class, element, change, evidence, bound_index, bearing
+#   applied_delta keys: candidate, category, element, change, evidence, bound_index, bearing
+
+# F5 — instructions budget raise rule inputs (Q5; A-12 / FR-019)
+# scripts/bash/generate-instructions.sh:
+#   L131 `INSTRUCTIONS_BUDGET_BYTES=43008`; raise records 082/089/090/113 all use the smallest-N*1024 headroom rule:
+#   smallest N*1024 with (N*1024 - 1) - live_size >= 1024; record 107 was a one-off T-001 ruling (+2,048 B) for the
+#   `## Decision Items（决策项）` section only (`it does not re-derive the earlier N*1024 headroom form`)
+# measured 2026-12-18: live .specify/instructions.md 42942 B; template 39104 B; headroom(budget-1-size)=65 B
+# guard tests in place: tests/contract/test_instructions_section_propagation.py, tests/contract/test_instructions_size_budget.py
+
+# F6 — seed scenario / fixture / guard landing inputs (Q6)
+# tests layout in place: tests/contract/, tests/unit/, tests/integration/, tests/fixtures/ (tests/fixtures/mieb absent)
+# external read-only reference fixture layout: tests/fixtures/mieb/{layer,scenarios/<case>{user.json,agent.json,candidates.json,expected.json,evidence/},degraded/<reason>/,mutations/}
+# scenario ids (external): typo, omitted-flag, semantic-error, no-evidence, over-reach
+# guard module family (external tests/contract): test_mieb_owner.py, test_mieb_declarations.py, test_mieb_engine.py,
+#   test_mieb_readonly.py, test_mieb_scenarios.py
+# spec-kit contract naming precedent: tests/contract/test_gitignore_discipline.py, test_docs_evidence_gate.py, test_checklist_gate.py
+
+# F7 — `declared measurement record` semantics inputs (Q7)
+# FR-004(d): efficiency evidence = measurement record; FR-008: one resolvability predicate shared by agent item source and
+#   candidate evidence pointers (repo-relative existing regular file, contained after `..`/symlink resolution), engine
+#   judges resolvability, not meaning; no new format/registry/dir introduced (FR-028)
+
+# F8 — Closed-Set Claims baseline inputs (Q8)
+# SC-010 baseline referent = feature base 3ee961a171565325fbab611b25f612746aa9c0ed (before observer/requirements commits);
+#   FR-029 scope containment + SC-007/FR-021 owner byte-identity judged against the implement-entry baseline
+# `git show --stat 3102762b2` -> two observer .agent.md files (`.qoder/agents/...`, `.specify/agents/...`), driver-produced
+# `git diff --stat 3ee961a17..HEAD` -> 24 files (observer instance, requirements artifact, checklist, checkpoints,
+#   test-evidence, close-out records, feature registry row + detail)
+# closed-set-claims owner: .specify/shared/guidelines/closed-set-claims.md — five elements (baseline referent, comparison
+#   unit by product class, mechanically derived / guard-pinned allowed delta set, complement + structural invariants, zero undefined aggregate terms)
+
+# F9 — objective-analysis-gate (same-author detection delegation) record
+# condition: requirements.md was authored in the prior unattended stage by the same agent lineage -> gate FIRES
+# split: two disjoint artifact scopes (slice A = lines 1-235 header/Related Feature/Stories/Edge Cases; slice B = FR/SC/RS/EP/Assumptions)
+# dispatch attempts: two read-only SDD Clarify Analyzer subagents failed upstream — "Model 'auto' is unavailable" (two failures in a row)
+# fallback per objective-analysis-gate rule 7: one retry with a fresh-context general-purpose read-only subagent SUCCEEDED
+#   and returned Mode A scan findings; own direct bounded read also performed. Rows informed only by the direct read are
+#   marked `(detected: direct read, subagent unavailable)` in the clarify report.
+# subagent findings (fresh-context, read-only): Deferred-by-assumption hits A-05/Q-01, A-15, A-09, A-12 vs FR-019;
+#   Domain/Data Model partial (projection input format, candidate-array schema); Terminology partial (FR-018 closed vs
+#   `at least` wording; glossary); evidence: `declared measurement record` undefined. Each governed the Q1-Q8 adjudications above.
+# no separate validation agent set and no severity tiers (skill-local materiality filter only): downgrade rate n/a

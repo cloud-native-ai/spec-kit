@@ -5,7 +5,7 @@
 **Description**: 从 ai-harness 移植 MIEB（make it even better · 我可以做的更好）有界超量交付能力：单一含义 owner 定义（概念与目的、封闭五成员增量集、原子小步界与 per-run 上限、correction-only 自主裁定天花板、非目标、证据门与逐字回退、两上下文投影、读数 schema、三激活判决、显式降级状态、五边界）；单一声明事实条目拥有全部机器可读值域（判决/状态/类别允许量/度量与阈值/per-run 上限/投影字段/类与 disposition 域/三组理由集）；一个确定性只读 context-assessment 引擎（人类与机器两面同一封闭字段集、退出码 0 / 2、1 刻意不用、`--help` / `--version` 零副作用、未知选项拒绝、零写入、无网络）；五个既有 owner 按本仓实测路径的指针集成与 instructions 常驻节（预算钉值按记录规则更新）；五个种子验收场景 + 引擎守卫准入腿 + 契约守卫。不新增存储、决策类、确认门、上下文层或提示遵从度信号。
 **Status**: Draft
 **Created**: 2026-12-18
-**Last Updated**: 2026-12-18（requirements 落盘：FR-001…FR-029 / SC-001…SC-011 / A-01…A-16 / RS-001…RS-012 / EP-001…EP-010 / 7 STR；门读数与 E3 `not-run-docs-only`；Feature 130 新注册（Draft）；绑定待 clarify 复扫（A-09））
+**Last Updated**: 2026-12-18（clarify 落盘：Mode A 8 条裁决（Q 9 → 17 append-only）+ FR-008/011/016/017/018/019/025 / SC-010 / A-05/09/12/15 回写；Q-01 closed；Feature 130 绑定复扫保留不改绑；引擎 `scripts/python/mieb-assessment.py`、夹具 `tests/fixtures/mieb/` 五场景 id 固定；门读数与 E3 `not-run-docs-only`）
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 130（MIEB Bounded Over-Delivery（有界超量交付））的范围、当前状态、交付面与 dated history 的读者；读者基准沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 130（MIEB Bounded Over-Delivery（有界超量交付））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -45,6 +45,7 @@ Requirements 阶段（2026-12-18，无人值守自裁决）：
 - Key measured baseline (2026-12-18): `mieb` 0 hits in framework sources/docs; `INSTRUCTIONS_BUDGET_BYTES=43008` vs live `.specify/instructions.md` 42942 B (headroom 65 B); `scan-confirmation-gates.py --json` total 30 / violations 0; `sync-mirrors.py --check` rc 0; `.specify/features.md` 123 data rows at base.
 - Port discipline: `.specify/` / `/speckit.*` namespace, no `ah-` prefix, no ai-harness path literals; this repository's decision-governance owner path is `shared/definitions/decision-definitions.md` (not ai-harness's `decision-governance-definitions.md`).
 - Gates at requirements: `validate-requirements.py` → `status: ok`; `pre-analyze-check.py --stage requirements` → `decision=pass` (0 error / 29 expected missing-path advisories for not-yet-created deliverables); `flow-class-check.py --action lookup` → `execution` / `-` / `source=declaration`; E3 `not-run-docs-only`.
+- Clarify-fixed surfaces (2026-12-18): engine `scripts/python/mieb-assessment.py` (framework source + `.specify/` mirror; single script + read-only report face); input documents are UTF-8 JSON with closed field sets; fixture root `tests/fixtures/mieb/` with scenario ids `typo` / `omitted-flag` / `semantic-error` / `no-evidence` / `over-reach`; rejection reason set closed at exactly eight classes; instructions budget raise follows the script's most recent recorded rule (Feature 113 smallest-N*1024 headroom); numeric calibration stays owned by the single facts entry (Q-01 closed); Feature 130 binding kept after reuse-first rescan.
 - Evidence: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/`.
 
 ## Future Evolution Suggestions
@@ -68,3 +69,4 @@ Requirements 阶段（2026-12-18，无人值守自裁决）：
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-18 | requirements | Draft | 29 FR / 11 SC / 16 assumptions / 12 RS rows / 10 EPs / 7 STR；`validate-requirements.py` `status ok`（0 error / 0 warning；448 行 / 40 definition rows / 7 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 29 预期 missing-path advisory）；E3 `not-run-docs-only`（stage_base=`3102762b2`）；Feature 130 行 + 本详情文件已注册（Draft）；绑定待 clarify 复扫（A-09） |
+| 2026-12-18 | clarify | Draft | Mode A 无人值守自裁 8 条裁决（Q 9 → 17 append-only）；回写 FR-008/011/016/017/018/019/025、SC-010、A-05/A-09/A-12/A-15、Q-01 closed、Related Feature；Feature 130 绑定复扫**保留不改绑**；引擎 `scripts/python/mieb-assessment.py`（+镜像）、夹具 `tests/fixtures/mieb/` 五场景 id 固定；`validate-requirements.py` `status ok`（0 error / 0 warning；461 行 / 40 definition rows / 7 shared strings）；`pre-analyze-check --stage requirements` decision=pass（0 error / 37 预期 missing-path advisory）；`overlap-check` clear；E3 `not-run-docs-only`（stage_base=`4b06ba233`，`test-evidence/clarify.jsonl`） |

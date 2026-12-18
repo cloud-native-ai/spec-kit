@@ -1,0 +1,62 @@
+# Clarify gates — 2026-12-18 (line 130-mieb-bounded-overdelivery, stage clarify)
+# stage_base = 4b06ba233 (requirements checkpoint). Readings taken in worktree 130-mieb-bounded-overdelivery.
+
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:130-mieb-bounded-overdelivery"
+unit_id: spec:130-mieb-bounded-overdelivery
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+file: .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 461 lines, 40 definition rows, 7 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --stage requirements --repo .
+{"stage": "requirements", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 73, "message": "path does not exist under the repo: tests/fixtures/mieb"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 74, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 74, "message": "path does not exist under the repo: shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 99, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 244, "message": "path does not exist under the repo: shared/definitions/decision-governance-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 249, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 249, "message": "path does not exist under the repo: .specify/shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 263, "message": "path does not exist under the repo: shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 263, "message": "path does not exist under the repo: .specify/shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 263, "message": "path does not exist under the repo: .specify/scripts/python/mieb-assessment.py"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 283, "message": "path does not exist under the repo: tests/fixtures/mieb/"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 290, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 290, "message": "path does not exist under the repo: shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 322, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 322, "message": "path does not exist under the repo: shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 323, "message": "path does not exist under the repo: .specify/scripts/python/mieb-assessment.py"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 333, "message": "path does not exist under the repo: tests/fixtures/mieb"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 351, "message": "path does not exist under the repo: tests/fixtures/mieb"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 351, "message": "path does not exist under the repo: tests/fixtures/mieb"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 362, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 362, "message": "path does not exist under the repo: .specify/shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 363, "message": "path does not exist under the repo: shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 371, "message": "path does not exist under the repo: shared/definitions/decision-governance-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 392, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 397, "message": "path does not exist under the repo: shared/definitions/decision-governance-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 404, "message": "path does not exist under the repo: .specify/scripts/python/mieb-assessment.py"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 415, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 415, "message": "path does not exist under the repo: .specify/shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 416, "message": "path does not exist under the repo: shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 416, "message": "path does not exist under the repo: .specify/shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 417, "message": "path does not exist under the repo: .specify/scripts/python/mieb-assessment.py"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 456, "message": "path does not exist under the repo: .specify/scripts/python/mieb-assessment.py"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 458, "message": "path does not exist under the repo: tests/fixtures/mieb/"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 39, "message": "path does not exist under the repo: shared/definitions/mieb-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 39, "message": "path does not exist under the repo: shared/declarations/facts/mieb-activation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 39, "message": "path does not exist under the repo: tests/fixtures/mieb"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 44, "message": "path does not exist under the repo: tests/fixtures/mieb/"}], "summary": {"errors": 0, "advisories": 37, "waived": 0, "fr": 29, "sc": 11, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-18T02:56:48Z"}
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=37 waived=0
+exit=0
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --repo .
+{"decision": "clear", "current_spec": "130-mieb-bounded-overdelivery", "checked_specs": ["130-mieb-bounded-overdelivery"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-18T02:56:48Z"}
+overlap-check: current=130-mieb-bounded-overdelivery checked=1 overlaps=0 decision=clear
+exit=0
+
+# Append-only invariant: Clarifications rows strictly increased
+$ grep -c '^- Q:' .specify/specs/130-mieb-bounded-overdelivery/requirements.md   -> 17 (9 prior + 8 new)
+# Clarifications session headings: ['### Session 2026-12-18（无人值守 requirements 阶段，自行裁决并记录）', '### Session 2026-12-18（无人值守 clarify 阶段，Mode A，自行裁决并记录）']
+# Counts unchanged by clarify integration: 29 FR / 11 SC / 7 shared strings / 40 definition rows
+
+# Input verbatim preserved (FR-001 / SC-010 re-check after edits)
+#   brief §1.1 authorization quote vs **Input** payload: equal=True (len 63 / 63)
+#   **Flow Class** line: **Flow Class**: execution
+
+# Write-back targets (Mode A integration):
+#   Related Feature (clarify re-scan note keeping binding 130),
+#   FR-008 (declared measurement record predicate),
+#   FR-011 (engine name fixed, facts authored at plan, category token naming),
+#   FR-016 (JSON input documents + candidate input fields),
+#   FR-017 (report face = engine output path; exact closed key names),
+#   FR-018 (closed rejection reason set exactly eight classes with tokens),
+#   FR-019 (instructions budget raise rule = Feature 113 smallest-N*1024; guard tests named),
+#   FR-025 (fixture root tests/fixtures/mieb/ + five scenario ids fixed; test modules by plan),
+#   RS-002 / EP-002 / Architecture (engine path fixed),
+#   SC-010 (feature-base vs implement-entry baseline alignment; driver-side artifacts outside comparison classes),
+#   Assumptions A-05 / A-09 / A-12 / A-15 (ratified), Q-01 disposition closed,
+#   Clarifications session appended (8 rows, append-only 9 -> 17),
+#   checklist Notes + features.md header/130 row + features/130-mieb-bounded-overdelivery.md.
+
+# TEST BUDGET: targeted-set-v1, stage_base=4b06ba233; docs-only -> not-run-docs-only (E3 row in clarify.jsonl)
