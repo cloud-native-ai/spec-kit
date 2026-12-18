@@ -120,3 +120,38 @@ All commands run from the worktree root via the unique test entry
 - reading: all eight failures are the not-yet-implemented check-spine CLI/validator
   (T012..T016); the module is a clean red-first contract guard with no fixture or import
   errors.
+
+## T018-t019-us3-recovery-contract-and-matrix — 2026-12-18T05:10Z
+
+- tree: HEAD `b456c6cc2` (US2 green) + the two new US3 test modules; `recover`
+  is still unimplemented (`unreachable action: recover`, and the six recovery
+  flags are not yet declared), so the recover paths exit 2/are not routed.
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py tests/integration/test_loop_state_recovery_matrix.py --names-out /tmp/red-us3-names.txt`
+- exit: 1
+- failing count: 10 (2 passed: `test_recover_flags_legality_matrix` passed
+  vacuously because the undeclared flags already exit 2, and
+  `test_065a_snapshot_regression_control` pins existing 065a behavior)
+- failing names (sorted):
+  ```text
+  tests/contract/test_loop_state_recovery_contract.py::test_recover_dry_run_zero_write_and_envelope
+  tests/contract/test_loop_state_recovery_contract.py::test_recover_envelope_fields_and_exit_ladder
+  tests/contract/test_loop_state_recovery_contract.py::test_recover_no_run_identity_refused
+  tests/contract/test_loop_state_recovery_contract.py::test_watch_verify_none_zero_write_matrix
+  tests/integration/test_loop_state_recovery_matrix.py::test_implement_uncommitted_code_rewrites_to_retry
+  tests/integration/test_loop_state_recovery_matrix.py::test_missing_and_unknown_evidence_stays_missing_or_unknown
+  tests/integration/test_loop_state_recovery_matrix.py::test_resume_explicit_path_commit_and_refusals
+  tests/integration/test_loop_state_recovery_matrix.py::test_retry_isolation_dir_and_partial_failure
+  tests/integration/test_loop_state_recovery_matrix.py::test_salvage_gate_writes_before_commit
+  tests/integration/test_loop_state_recovery_matrix.py::test_stop_handoff_four_elements_and_rebuild
+  ```
+- output (decisive excerpt):
+  ```text
+  E       AssertionError: error: unrecognized option: --apply
+  E       assert 2 == 0
+  E       AssertionError: error: unreachable action: recover
+  ======================= 10 failed, 2 passed in 7.75s ========================
+  ```
+- reading: all ten failures are the not-yet-implemented `recover` CLI surface
+  and actions (T020..T026); the red-first guards build their fixtures cleanly
+  with no import or fixture errors. `notes/red-first-evidence.md` check-ignore
+  verdict before this write: `not-ignored` (intended deliverable).
