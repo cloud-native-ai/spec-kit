@@ -1,0 +1,1 @@
+exec-quant: recorded /speckit.clarify run=r20261218T024002Z-130a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery/.specify/exec-quant/records/20261218T025728347929Z-02a24c30.json
