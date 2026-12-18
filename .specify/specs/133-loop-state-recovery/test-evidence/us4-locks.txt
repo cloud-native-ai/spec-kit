@@ -1,0 +1,66 @@
+# US4 verification — 133-loop-state-recovery (T032)
+
+**Date**: 2026-12-18T05:03:45Z · implement pkg3 · worktree root relative
+
+## Command and result
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py tests/integration/test_loop_state_recovery_matrix.py
+rc=0
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_loop_state_spine_recovery.py tests/integration/test_loop_state_recovery_matrix.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [35 items]
+
+...................................                                      [100%]
+=============================== warnings summary ===============================
+tests/unit/test_loop_state_spine_recovery.py:31: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery/tests/unit/test_loop_state_spine_recovery.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 35 passed, 192 warnings in 9.39s =======================
+```
+
+## US4 readings confirmed by the guards
+
+- lock contention: `recover --apply` with a held `recover-<line>.lock` waits bounded by
+  `--lock-wait` (0.1s) and returns `result=locked`, exit 1, `applied=false`, `detail.holder`
+  equal to the raw holder JSON; an unreadable holder returns
+  `{"path": <lock>, "unreadable": true}`; dry-run never locks.
+- stale lock is never auto-cleared (bytes unchanged, no handoff, no spine write, no
+  attempts/ dir); `--break-lock` moves the old lock via `os.replace` into
+  `<state-dir>/attempts/lock-<epoch>-<line>/recover-<line>.lock` (bytes preserved,
+  never unlinked) then completes stop and releases its own lock.
+- `action-changed`: after lock acquisition the snapshot is re-evaluated; a changed
+  `recovery_action` yields `result=refused`, `reason=action-changed`, exit 1,
+  `detail.current_action`, zero side effects, own lock released.
+- two-line concurrency: two lines sharing a state dir run `recover --apply` concurrently
+  with per-line locks/paths; both succeed, each spine/handoff carries only its own line
+  and run, no shared aggregate/manifest, no lock residue.
+- atomic write / prose diff: spine writes use a same-dir temp + fsync + `os.replace`;
+  the pre-replace target is always a complete spine (never truncated in place); prose
+  outside the fence stays byte-identical; `check-spine` passes on written spines.
+- recovery record: `spine_recovery_result=pending` is visible at handoff-write time,
+  backfilled to `applied`; a failing commit leaves `failed` + `spine_recovery_failed_step:
+  commit` visible (exit 1, applied=false, detail.failed_step=commit) and a failed record
+  does not short-circuit re-entry; pending/failed records re-enter.
+- `recover --out`: inside state dir / repo (and symlink into state dir) -> exit 2, no
+  file; legal target atomic and byte-identical to stdout.
+- repeat idempotency: an already-applied stop repeat returns `already-applied`
+  (`prior_execution.run_id=run-1`) without acquiring/touching a foreign-held lock;
+  `locked` stays distinct from `already-applied`.
+- refusal re-assertions: resume `path-out-of-stage` / `unmerged-entries` /
+  `missing-context` refusals leave no commit, no spine write, no lock residue;
+  `retry(attempt-unknown)` downgrade applies under the lock flow.
+- pure helpers: isolation dir next-free-suffix naming, lock holder JSON keys
+  (`pid`/`start`/`run_id`/`at`/`action`/`stage`) with 0644 `O_CREAT|O_EXCL`,
+  release-only-own-lock, recovery-record prose byte preservation, stale-unisolated
+  ladder row + closed reason vocabularies.

@@ -47,6 +47,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -87,6 +88,22 @@ LOOP_STATES = [
     "NO_SIGNAL", "STALLED", "REENTRY_REQUIRED", "UNKNOWN",
 ]
 RECOVERY_ACTIONS = ["none", "watch", "verify", "resume", "retry", "stop"]
+RECOVERY_RESULTS = ["dry-run", "applied", "already-applied", "locked",
+                    "refused", "failed"]
+SNAPSHOT_REASON_VOCAB = [
+    "not-dispatched", "remote-unreachable", "evidence-gap", "unwatched",
+    "deadline-overrun-live", "running", "done-complete",
+    "commit-baseline-unknown", "stalled-handoff", "salvage-accepted",
+    "artifacts-uncommitted", "salvage-not-recorded", "false-completion",
+    "terminal-retry", "attempts-exhausted", "stale-unisolated",
+    "lifecycle-spine-violation",
+]
+RECOVER_RESULT_REASON_VOCAB = [
+    "no-run-identity", "window-unknown", "action-changed",
+    "salvage-evidence-not-locatable", "implement-code-uncommitted",
+    "attempt-unknown", "path-out-of-stage", "unmerged-entries",
+    "missing-context",
+]
 INTERRUPTION_FORMS = [
     "unwatched", "dead-no-exit-record", "deadline-overrun-live",
     "heartbeat-stalled", "artifacts-without-completion", "stale-signal",
@@ -2311,6 +2328,20 @@ def salvage_record_complete(spine):
         spine_field(spine, "salvage_at"))
 
 
+def stale_unisolated_reason(stale, state_dir):
+    """C-47: stale signals exist but the state dir cannot isolate them."""
+    if not stale:
+        return None
+    if state_dir is None:
+        return "state_dir unresolved"
+    path = Path(state_dir)
+    if not path.exists() or not path.is_dir():
+        return "state_dir does not exist"
+    if not os.access(str(path), os.W_OK | os.X_OK):
+        return "state_dir is not writable"
+    return None
+
+
 def commit_ready_of(artifacts, commits, commit_ctx):
     """C-46 `提交齐备` predicate (owner: interruption-and-action.md C-46)."""
     if artifacts.get("commit_required") is False:
@@ -2329,7 +2360,7 @@ def commit_ready_of(artifacts, commits, commit_ctx):
 
 def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
                   not_dispatched_flag, remote_unreachable, false_completion,
-                  forms):
+                  forms, stale=None, state_dir=None):
     """C-46 rows 1-13 in owner order (row 11 hoisted above rows 8-10)."""
     attempt = spine_field(spine, "attempt")
     artifacts_complete = artifacts.get("complete") is True
@@ -2347,6 +2378,14 @@ def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
         return ("stop", "evidence-gap",
                 ["no evaluable evidence set (or spine missing after dispatch)"],
                 [])
+
+    # C-47 stale-unisolated: after evidence-gap/remote-unreachable, before
+    # the watch row. Writable state dirs keep stale isolatable (065a intact).
+    isolation_block = stale_unisolated_reason(stale, state_dir)
+    if isolation_block is not None:
+        return ("stop", "stale-unisolated",
+                ["stale signals present and the state dir cannot be isolated: "
+                 "%s" % isolation_block], [])
 
     # Row 4: keep watching — a live TIMEOUT is watched, never killed (C-49).
     timeout_live = loop_state == "TIMEOUT" and view.get("pid_alive") is True
@@ -2429,11 +2468,12 @@ def action_ladder(loop_state, view, artifacts, commits, commit_ctx, spine,
 
 def suggest_action(loop_state, view, artifacts, commits, commit_ctx, spine,
                    thresholds, not_dispatched_flag, remote_unreachable,
-                   false_completion, forms):
+                   false_completion, forms, stale=None, state_dir=None):
     """C-46 ladder + C-47 attempt cap (C-48 is folded into row 8)."""
     action, reason, preconditions, blocked_by = action_ladder(
         loop_state, view, artifacts, commits, commit_ctx, spine,
-        not_dispatched_flag, remote_unreachable, false_completion, forms)
+        not_dispatched_flag, remote_unreachable, false_completion, forms,
+        stale=stale, state_dir=state_dir)
 
     # C-47: with a known attempt at the limit, every candidate the owner lists
     # (`resume` / `retry` / `stop`) resolves to `stop` + `attempts-exhausted`;
@@ -2516,6 +2556,8 @@ def build_envelope(args, paths, parts):
             "reason": parts["action_reason"],
             "preconditions": parts["preconditions"],
             "blocked_by": parts["blocked_by"],
+            "requires_explicit_decision": bool(
+                parts.get("requires_explicit_decision")),
         },
         "false_completion": parts["false_completion"],
         "spine": spine,
@@ -2722,7 +2764,7 @@ def do_probe_snapshot(args):
     action, action_reason, preconditions, blocked_by = suggest_action(
         loop_state, view, artifacts, commits, {}, spine, threshold_set, False,
         remote_unreachable, false_completion,
-        {item["form"] for item in interruptions})
+        {item["form"] for item in interruptions}, stale=[], state_dir=None)
 
     spine["consistent"] = spine_consistent(spine, loop_state)
 
@@ -2747,6 +2789,8 @@ def do_probe_snapshot(args):
         "action_reason": action_reason,
         "preconditions": preconditions,
         "blocked_by": blocked_by,
+        "requires_explicit_decision": stop_requires_explicit_decision(
+            action, loop_state, view.get("pid_alive"), action_reason),
         "false_completion": false_completion,
         "thresholds": threshold_set,
         "evidence": evidence,
@@ -2835,7 +2879,8 @@ def do_snapshot(args, parser):
     action, action_reason, preconditions, blocked_by = suggest_action(
         loop_state, view, artifacts, commits, commit_ctx, spine,
         threshold_set, nd, False, false_completion,
-        {item["form"] for item in interruptions})
+        {item["form"] for item in interruptions},
+        stale=stale, state_dir=paths["state_dir"])
 
     spine["consistent"] = spine_consistent(spine, loop_state)
 
@@ -2860,6 +2905,8 @@ def do_snapshot(args, parser):
         "action_reason": action_reason,
         "preconditions": preconditions,
         "blocked_by": blocked_by,
+        "requires_explicit_decision": stop_requires_explicit_decision(
+            action, loop_state, view.get("pid_alive"), action_reason),
         "false_completion": false_completion,
         "thresholds": threshold_set,
         "evidence": evidence,
@@ -3634,6 +3681,126 @@ PLACEHOLDER_RUN = "run-unknown"
 DEFAULT_LOCK_WAIT = 2.0
 
 
+def recover_lock_path(state_dir, line_id):
+    return Path(state_dir) / ("recover-%s.lock" % line_id)
+
+
+def build_lock_holder(run_id, action, stage, pid=None, start=None, at=None):
+    pid = os.getpid() if pid is None else int(pid)
+    if start is None:
+        token = process_start_token(pid)
+        start = str(token) if token is not None else ""
+    return {
+        "pid": pid,
+        "start": start,
+        "run_id": run_id,
+        "at": now_epoch() if at is None else int(at),
+        "action": action,
+        "stage": stage,
+    }
+
+
+def read_lock_holder(lock_path):
+    try:
+        text = Path(lock_path).read_text(encoding="utf-8")
+    except OSError:
+        return {"path": str(lock_path), "unreadable": True}
+    try:
+        parsed = json.loads(text)
+    except ValueError:
+        return {"path": str(lock_path), "unreadable": True}
+    if not isinstance(parsed, dict):
+        return {"path": str(lock_path), "unreadable": True}
+    return parsed
+
+
+def try_create_lock(lock_path, holder):
+    try:
+        fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+                     0o644)
+    except FileExistsError:
+        return False
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(holder, ensure_ascii=False) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(str(lock_path), 0o644)
+    except OSError:
+        try:
+            os.unlink(str(lock_path))
+        except OSError:
+            pass
+        raise
+    return True
+
+
+def release_own_lock(lock_path, holder):
+    path = Path(lock_path)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    try:
+        current = json.loads(text)
+    except ValueError:
+        return False
+    if not isinstance(current, dict):
+        return False
+    for key in ("pid", "start", "run_id"):
+        if str(current.get(key)) != str((holder or {}).get(key)):
+            return False
+    try:
+        os.unlink(str(path))
+    except OSError:
+        return False
+    return True
+
+
+def unique_lock_break_dir(state_dir, line_id, epoch):
+    attempts = Path(state_dir) / "attempts"
+    attempts.mkdir(parents=True, exist_ok=True)
+    base = "lock-%d-%s" % (int(epoch), line_id)
+    suffix = 0
+    while True:
+        name = base if suffix == 0 else "%s-%d" % (base, suffix)
+        candidate = attempts / name
+        try:
+            candidate.mkdir()
+            return candidate
+        except FileExistsError:
+            suffix += 1
+
+
+def break_stale_lock(lock_path, state_dir, line_id):
+    target_dir = unique_lock_break_dir(state_dir, line_id, now_epoch())
+    target = target_dir / Path(lock_path).name
+    os.replace(str(lock_path), str(target))
+    return target
+
+
+def acquire_recover_lock(lock_path, holder, wait_seconds, break_lock=False,
+                         state_dir=None, line_id=None):
+    deadline = time.monotonic() + max(0.0, float(wait_seconds or 0.0))
+    broken = False
+    while True:
+        if try_create_lock(lock_path, holder):
+            return True, None
+        if break_lock and not broken:
+            try:
+                break_stale_lock(lock_path,
+                                 state_dir or Path(lock_path).parent,
+                                 line_id or "")
+            except OSError:
+                pass
+            broken = True
+            continue
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return False, read_lock_holder(lock_path)
+        time.sleep(min(0.05, remaining))
+
+
 def recovery_flag_used(args):
     return bool(args.apply or args.salvage or args.evidence
                 or args.window is not None or args.lock_wait is not None
@@ -4136,12 +4303,103 @@ def spine_write_safe(spine_path, updates):
 
 def do_recover(args, parser):
     validate_recover_flags(args)
-    snapshot = evaluate_snapshot_for_recover(args)
-    paths = snapshot.get("paths") or {}
-    if args.out:
+
+    def derive_plan(snapshot):
+        paths = snapshot.get("paths") or {}
+        decision = snapshot.get("recovery_decision") or {}
+        pre_action = snapshot.get("recovery_action")
+        pre_reason = snapshot.get("recovery_reason")
+        action = pre_action
+        reason = pre_reason
+        detail = {}
+        stage = snapshot.get("stage")
+        run_id = snapshot.get("run_id")
+        spine_path = paths.get("spine")
+        state_dir = paths.get("state_dir")
+        spec_dir = paths.get("spec_dir")
+        repo = paths.get("repo")
+        spine_obj = snapshot.get("spine") or {}
+        attempt_raw = spine_field(spine_obj, "attempt")
+        attempt = attempt_raw if isinstance(attempt_raw, int) else None
+        log_anomaly = snapshot_log_anomaly(snapshot)
+        salvage_refs = list(args.evidence or [])
+
+        requires_salvage = bool(
+            pre_action == "retry" and pre_reason == "salvage-not-recorded"
+            and not salvage_record_complete(spine_obj))
+
+        # C-29: implement special case (uncommitted code/test paths never commit).
+        if action == "resume" and stage == "implement" and repo:
+            code_dirty = implement_uncommitted_code(repo)
+            if code_dirty:
+                action = "retry"
+                reason = "implement-code-uncommitted"
+                detail["rewritten_from"] = "resume"
+                detail["original_reason"] = pre_reason
+                requires_salvage = False
+
+        # C-28/C-48: resume preconditions with unknown attempt downgrade reason.
+        if action == "retry" and "attempt-unknown" in (decision.get("blocked_by") or []):
+            reason = "attempt-unknown"
+        if action == "resume" and attempt is None:
+            action = "retry"
+            reason = "attempt-unknown"
+            detail.setdefault("rewritten_from", "resume")
+
+        # C-30: --salvage legality and reclassification.
+        if args.salvage:
+            if action == "resume":
+                pass
+            elif action == "retry" and reason == "salvage-not-recorded" \
+                    and not log_anomaly:
+                action = "resume"
+                reason = "salvage-accepted"
+                detail["rewritten_from"] = "retry"
+                detail["original_reason"] = "salvage-not-recorded"
+                requires_salvage = False
+                if stage == "implement" and repo and implement_uncommitted_code(repo):
+                    action = "retry"
+                    reason = "implement-code-uncommitted"
+                    detail["rewritten_from"] = "resume"
+            else:
+                fail_usage("--salvage is only legal when the adjudicated action "
+                           "is resume (exit 2)")
+
+        # C-28/C-48: re-run the resume known-attempt precondition after the
+        # --salvage reclassification (PKG2-F001): a resume reclassified from
+        # retry(salvage-not-recorded) with a missing spine_attempt must still
+        # downgrade to retry(attempt-unknown).
+        if action == "resume" and attempt is None:
+            action = "retry"
+            reason = "attempt-unknown"
+            detail["rewritten_from"] = "resume"
+
+        # R-16b: --window only legal when the adjudicated action is watch.
+        if args.window is not None and action != "watch":
+            fail_usage("--window is only legal for the watch action (exit 2)")
+
+        return {
+            "action": action,
+            "reason": reason,
+            "detail": detail,
+            "stage": stage,
+            "run_id": run_id,
+            "spine_path": spine_path,
+            "state_dir": state_dir,
+            "spec_dir": spec_dir,
+            "repo": repo,
+            "attempt": attempt,
+            "requires_salvage": requires_salvage,
+            "salvage_refs": salvage_refs,
+        }
+
+    def out_boundary_check(snapshot):
+        if not args.out:
+            return
+        spaths = snapshot.get("paths") or {}
         protected = []
         for key in ("state_dir", "repo"):
-            value = paths.get(key)
+            value = spaths.get(key)
             if value:
                 protected.append(Path(value).expanduser().resolve(strict=False))
         violation = out_boundary_reject(args.out, protected)
@@ -4150,458 +4408,449 @@ def do_recover(args, parser):
                        "state dir and the repo working tree"
                        % (args.out, violation))
 
-    decision = snapshot.get("recovery_decision") or {}
-    pre_action = snapshot.get("recovery_action")
-    pre_reason = snapshot.get("recovery_reason")
-    action = pre_action
-    reason = pre_reason
-    detail = {}
-    stage = snapshot.get("stage")
-    run_id = snapshot.get("run_id")
-    spine_path = paths.get("spine")
-    state_dir = paths.get("state_dir")
-    spec_dir = paths.get("spec_dir")
-    repo = paths.get("repo")
-    spine_obj = snapshot.get("spine") or {}
-    attempt_raw = spine_field(spine_obj, "attempt")
-    attempt = attempt_raw if isinstance(attempt_raw, int) else None
-    log_anomaly = snapshot_log_anomaly(snapshot)
-    is_apply = bool(args.apply)
-    salvage_refs = list(args.evidence or [])
+    def run_recover(snapshot, lock=None):
+        out_boundary_check(snapshot)
+        plan = derive_plan(snapshot)
+        action = plan["action"]
+        reason = plan["reason"]
+        detail = plan["detail"]
+        stage = plan["stage"]
+        run_id = plan["run_id"]
+        spine_path = plan["spine_path"]
+        state_dir = plan["state_dir"]
+        spec_dir = plan["spec_dir"]
+        repo = plan["repo"]
+        attempt = plan["attempt"]
+        requires_salvage = plan["requires_salvage"]
+        salvage_refs = plan["salvage_refs"]
+        pre_action = snapshot.get("recovery_action")
+        is_apply = bool(args.apply)
 
-    requires_salvage = bool(
-        pre_action == "retry" and pre_reason == "salvage-not-recorded"
-        and not salvage_record_complete(spine_obj))
-
-    def refuse(reason_code, steps_list=None, extra_detail=None):
-        merged = dict(detail)
-        merged.update(extra_detail or {})
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason_code, "refused",
-            steps_list or [], merged, requires_salvage, False, [], [])
-        emit_recover(args, envelope)
-
-    def fail(failed_step, steps_list, extra_detail=None, moved=None,
-             remaining=None):
-        merged = dict(detail)
-        merged.update(extra_detail or {})
-        merged["failed_step"] = failed_step
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason, "failed", steps_list, merged,
-            requires_salvage, False, moved, remaining)
-        emit_recover(args, envelope)
-
-    # C-29: implement special case (uncommitted code/test paths never commit).
-    if action == "resume" and stage == "implement" and repo:
-        code_dirty = implement_uncommitted_code(repo)
-        if code_dirty:
-            action = "retry"
-            reason = "implement-code-uncommitted"
-            detail["rewritten_from"] = "resume"
-            detail["original_reason"] = pre_reason
-            requires_salvage = False
-
-    # C-28/C-48: resume preconditions with unknown attempt downgrade reason.
-    if action == "retry" and "attempt-unknown" in (decision.get("blocked_by") or []):
-        reason = "attempt-unknown"
-    if action == "resume" and attempt is None:
-        action = "retry"
-        reason = "attempt-unknown"
-        detail.setdefault("rewritten_from", "resume")
-
-    # C-30: --salvage legality and reclassification.
-    if args.salvage:
-        if action == "resume":
-            pass
-        elif action == "retry" and reason == "salvage-not-recorded" \
-                and not log_anomaly:
-            action = "resume"
-            reason = "salvage-accepted"
-            detail["rewritten_from"] = "retry"
-            detail["original_reason"] = "salvage-not-recorded"
-            requires_salvage = False
-            if stage == "implement" and repo and implement_uncommitted_code(repo):
-                action = "retry"
-                reason = "implement-code-uncommitted"
-                detail["rewritten_from"] = "resume"
-        else:
-            fail_usage("--salvage is only legal when the adjudicated action "
-                       "is resume (exit 2)")
-
-    # C-28/C-48: re-run the resume known-attempt precondition after the
-    # --salvage reclassification (PKG2-F001): a resume reclassified from
-    # retry(salvage-not-recorded) with a missing spine_attempt must still
-    # downgrade to retry(attempt-unknown).
-    if action == "resume" and attempt is None:
-        action = "retry"
-        reason = "attempt-unknown"
-        detail["rewritten_from"] = "resume"
-
-    # R-16b: --window only legal when the adjudicated action is watch.
-    if args.window is not None and action != "watch":
-        fail_usage("--window is only legal for the watch action (exit 2)")
-
-    # C-22: run identity.
-    if not valid_run_id(run_id):
-        refuse("no-run-identity", ["refused: no-run-identity"])
-
-    # C-30: salvage evidence locatability.
-    if args.salvage:
-        locatable = salvage_evidence_locatable(salvage_refs, spec_dir, repo)
-        if not locatable:
-            refuse("salvage-evidence-not-locatable",
-                   ["refused: salvage-evidence-not-locatable"])
-        detail["salvage_evidence"] = ",".join(salvage_refs)
-
-    record = read_spine_fields_map(spine_path) if spine_path else {}
-
-    # -- zero-write actions: none / verify ---------------------------------
-    if action == "none":
-        if reason != "not-dispatched":
-            refuse("evidence-gap", [])
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason,
-            "already-applied" if is_apply else "dry-run",
-            [], {}, requires_salvage, False, [], [])
-        emit_recover(args, envelope)
-
-    if action == "verify":
-        steps = [
-            "loop_state=DONE is a completion candidate, not yet independently verified",
-            "hand control back to U4 (no writes)",
-        ]
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason,
-            "already-applied" if is_apply else "dry-run",
-            steps, {}, requires_salvage, False, [], [])
-        emit_recover(args, envelope)
-
-    # -- watch: refresh only the watchbeat marker --------------------------
-    if action == "watch":
-        window = args.window if args.window is not None \
-            else (snapshot.get("thresholds") or {}).get("window")
-        if window is None or not isinstance(window, int) or window <= 0:
-            refuse("window-unknown",
-                   ["refused: window-unknown (set --window or provide watcher "
-                    "thresholds)"])
-        if not state_dir or not stage:
-            refuse("missing-context", ["refused: missing-context"])
-        marker_path = Path(state_dir) / ("watchbeat-%s-%s" % (args.line_id, stage))
-        steps = ["refresh watchbeat %s (run=%s stage=%s window=%d event=watch-return)"
-                 % (marker_path, run_id, stage, window)]
-        explicit = False
-        if not is_apply:
+        def refuse(reason_code, steps_list=None, extra_detail=None):
+            merged = dict(detail)
+            merged.update(extra_detail or {})
             envelope = build_recover_envelope(
-                snapshot, args, action, reason, "dry-run", steps,
+                snapshot, args, action, reason_code, "refused",
+                steps_list or [], merged, requires_salvage, False, [], [])
+            emit_recover(args, envelope)
+
+        def fail(failed_step, steps_list, extra_detail=None, moved=None,
+                 remaining=None):
+            merged = dict(detail)
+            merged.update(extra_detail or {})
+            merged["failed_step"] = failed_step
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "failed", steps_list, merged,
+                requires_salvage, False, moved, remaining)
+            emit_recover(args, envelope)
+
+        def locked_branch(steps_list, extra_detail=None, explicit=False):
+            lock_path = recover_lock_path(state_dir, args.line_id)
+            holder = build_lock_holder(run_id, action, stage)
+            wait = (args.lock_wait if args.lock_wait is not None
+                    else DEFAULT_LOCK_WAIT)
+            try:
+                acquired, holder_info = acquire_recover_lock(
+                    lock_path, holder, wait, break_lock=bool(args.break_lock),
+                    state_dir=state_dir, line_id=args.line_id)
+            except OSError:
+                fail("lock", steps_list, extra_detail)
+            if not acquired:
+                merged = dict(detail)
+                merged.update(extra_detail or {})
+                merged["holder"] = holder_info
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "locked", steps_list,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            try:
+                snapshot2 = evaluate_snapshot_for_recover(args)
+                if snapshot2.get("recovery_action") != pre_action:
+                    merged = dict(detail)
+                    merged.update(extra_detail or {})
+                    merged["current_action"] = snapshot2.get("recovery_action")
+                    envelope = build_recover_envelope(
+                        snapshot, args, action, "action-changed", "refused",
+                        steps_list, merged, requires_salvage, explicit, [], [])
+                    emit_recover(args, envelope)
+                run_recover(snapshot2, lock=(lock_path, holder))
+            finally:
+                release_own_lock(lock_path, holder)
+
+        # C-22: run identity (input refusal; never locks).
+        if not valid_run_id(run_id):
+            refuse("no-run-identity", ["refused: no-run-identity"])
+
+        # C-30: salvage evidence locatability (input refusal; never locks).
+        if args.salvage:
+            locatable = salvage_evidence_locatable(salvage_refs, spec_dir, repo)
+            if not locatable:
+                refuse("salvage-evidence-not-locatable",
+                       ["refused: salvage-evidence-not-locatable"])
+            detail["salvage_evidence"] = ",".join(salvage_refs)
+
+        record = read_spine_fields_map(spine_path) if spine_path else {}
+
+        # -- zero-write actions: none / verify ---------------------------------
+        if action == "none":
+            if reason != "not-dispatched":
+                refuse("evidence-gap", [])
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason,
+                "already-applied" if is_apply else "dry-run",
+                [], {}, requires_salvage, False, [], [])
+            emit_recover(args, envelope)
+
+        if action == "verify":
+            steps = [
+                "loop_state=DONE is a completion candidate, not yet independently verified",
+                "hand control back to U4 (no writes)",
+            ]
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason,
+                "already-applied" if is_apply else "dry-run",
+                steps, {}, requires_salvage, False, [], [])
+            emit_recover(args, envelope)
+
+        # -- watch: refresh only the watchbeat marker --------------------------
+        if action == "watch":
+            window = args.window if args.window is not None \
+                else (snapshot.get("thresholds") or {}).get("window")
+            if window is None or not isinstance(window, int) or window <= 0:
+                refuse("window-unknown",
+                       ["refused: window-unknown (set --window or provide watcher "
+                        "thresholds)"])
+            if not state_dir or not stage:
+                refuse("missing-context", ["refused: missing-context"])
+            marker_path = Path(state_dir) / ("watchbeat-%s-%s" % (args.line_id, stage))
+            steps = ["refresh watchbeat %s (run=%s stage=%s window=%d event=watch-return)"
+                     % (marker_path, run_id, stage, window)]
+            explicit = False
+            if not is_apply:
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps,
+                    {"marker": str(marker_path)}, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            watchbeat = (snapshot.get("evidence") or {}).get("watchbeat") or {}
+            if (watchbeat.get("fresh") is True
+                    and watchbeat.get("run_id") == run_id
+                    and str(watchbeat.get("stage")) == str(stage)):
+                prior = {"marker": str(marker_path)}
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    {"prior_execution": prior, "marker": str(marker_path)},
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps)
+                return
+            line = ("run=%s stage=%s window=%d at=%d event=watch-return\n"
+                    % (run_id, stage, window, now_epoch()))
+            try:
+                atomic_write(marker_path, line)
+            except OSError:
+                fail("watchbeat", steps, {"marker": str(marker_path)})
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps,
                 {"marker": str(marker_path)}, requires_salvage, explicit, [], [])
             emit_recover(args, envelope)
-        watchbeat = (snapshot.get("evidence") or {}).get("watchbeat") or {}
-        if (watchbeat.get("fresh") is True
-                and watchbeat.get("run_id") == run_id
-                and str(watchbeat.get("stage")) == str(stage)):
-            prior = {"marker": str(marker_path)}
-            envelope = build_recover_envelope(
-                snapshot, args, action, reason, "already-applied", steps,
-                {"prior_execution": prior, "marker": str(marker_path)},
-                requires_salvage, explicit, [], [])
-            emit_recover(args, envelope)
-        line = ("run=%s stage=%s window=%d at=%d event=watch-return\n"
-                % (run_id, stage, window, now_epoch()))
-        try:
-            atomic_write(marker_path, line)
-        except OSError:
-            fail("watchbeat", steps, {"marker": str(marker_path)})
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason, "applied", steps,
-            {"marker": str(marker_path)}, requires_salvage, explicit, [], [])
-        emit_recover(args, envelope)
 
-    # -- resume ------------------------------------------------------------
-    if action == "resume":
-        if not recover_context_ok(state_dir, stage, spine_path, repo, spec_dir,
-                                  need_repo=True):
-            refuse("missing-context", ["refused: missing-context"])
-        candidates = snapshot.get("uncommitted_artifacts") or []
-        commit_paths, refusal = expand_resume_paths(
-            candidates, stage, spec_dir, repo)
-        if refusal == "path-out-of-stage":
-            refuse("path-out-of-stage", ["refused: path-out-of-stage"])
-        if refusal == "missing-context":
-            refuse("missing-context", ["refused: missing-context"])
-        if refusal == "failed":
-            fail("expand-paths", [])
-        unmerged = repo_unmerged_entries(repo)
-        if unmerged is None:
-            fail("unmerged-check", [])
-        if unmerged:
-            refuse("unmerged-entries", ["refused: unmerged-entries"])
-        steps = []
-        if args.salvage:
-            steps.append("record salvage acceptance in state spine (spine_salvage=accepted)")
-        if commit_paths:
-            steps.append("commit explicit stage artifacts: %s"
-                         % ", ".join(commit_paths))
-        steps.append("record recovery decision in state spine (spine_recovery_action=resume)")
-        plan_detail = {"commit_paths": commit_paths}
-        explicit = False
-        if not is_apply:
-            merged = dict(detail)
-            merged.update(plan_detail)
-            envelope = build_recover_envelope(
-                snapshot, args, action, reason, "dry-run", steps, merged,
-                requires_salvage, explicit, [], [])
-            emit_recover(args, envelope)
-        if (record.get("spine_recovery_result") == "applied"
-                and record.get("spine_recovery_action") == "resume"
-                and record.get("spine_recovery_run_id") == run_id):
-            prior = {key: record.get("spine_" + key)
-                     for key in ("action", "result", "run_id", "attempt", "at")}
-            merged = dict(detail)
-            merged.update(plan_detail)
-            merged["prior_execution"] = {
-                "action": record.get("spine_recovery_action"),
-                "result": record.get("spine_recovery_result"),
-                "run_id": record.get("spine_recovery_run_id"),
-                "attempt": record.get("spine_recovery_attempt"),
-                "at": record.get("spine_recovery_at"),
-            }
-            envelope = build_recover_envelope(
-                snapshot, args, action, reason, "already-applied", steps,
-                merged, requires_salvage, explicit, [], [])
-            emit_recover(args, envelope)
-        pending = {
-            "spine_recovery_action": "resume",
-            "spine_recovery_result": "pending",
-            "spine_recovery_at": now_iso_utc(),
-            "spine_recovery_run_id": run_id,
-            "spine_recovery_attempt": recovery_attempt_text(attempt),
-            "spine_recovery_reason": reason,
-        }
-        if args.salvage:
-            pending.update({
-                "spine_salvage": "accepted",
-                "spine_salvage_evidence": ",".join(salvage_refs),
-                "spine_salvage_at": now_iso_utc(),
-            })
-        if not spine_write_safe(spine_path, pending):
-            fail("spine-pending", steps, plan_detail)
-        if commit_paths:
-            if not gitignore_gate_classify(repo, commit_paths):
-                spine_write_safe(spine_path, {
-                    "spine_recovery_result": "failed",
-                    "spine_recovery_failed_step": "candidate-gate",
-                })
-                fail("candidate-gate", steps, plan_detail)
-            added = git_run(repo, ["add", "--"] + commit_paths)
-            if added is None or added.returncode != 0:
-                spine_write_safe(spine_path, {
-                    "spine_recovery_result": "failed",
-                    "spine_recovery_failed_step": "stage",
-                })
-                fail("stage", steps, plan_detail)
-            spec_key = Path(spec_dir).name
-            message = ("docs(%s): resume %s after interruption "
-                       "(run=%s attempt=%d)"
-                       % (spec_key, stage, run_id, attempt))
-            committed = git_run(repo, ["commit", "-q", "-m", message, "--"]
-                                + commit_paths)
-            if committed is None or committed.returncode != 0:
-                spine_write_safe(spine_path, {
-                    "spine_recovery_result": "failed",
-                    "spine_recovery_failed_step": "commit",
-                })
-                fail("commit", steps, plan_detail)
-        if not spine_write_safe(spine_path, {
-                "spine_recovery_result": "applied",
-                "spine_recovery_at": now_iso_utc()}):
-            fail("spine-backfill", steps, plan_detail)
-        merged = dict(detail)
-        merged.update(plan_detail)
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason, "applied", steps, merged,
-            requires_salvage, explicit, [], [])
-        emit_recover(args, envelope)
-
-    # -- retry -------------------------------------------------------------
-    if action == "retry":
-        if not recover_context_ok(state_dir, stage, spine_path):
-            refuse("missing-context", ["refused: missing-context"])
-        attempt_current = attempt if isinstance(attempt, int) else 0
-        epoch = now_epoch()
-        planned_iso = isolation_target(state_dir, attempt_current, run_id, epoch)
-        specs = retry_carrier_specs(state_dir, args.line_id, stage)
-        existing = [(name, path) for name, path in specs if path.exists()]
-        steps = [
-            "write recovery record pending in state spine (spine_recovery_action=retry)",
-            "isolate old carriers into <state-dir>/attempts/<attempt>-<run-id>-<epoch>/",
-            "write spine_state=retrying, attempt=%d, spine_retry_reason=%s and "
-            "backfill recovery record applied" % (attempt_current + 1, reason),
-        ]
-        planned_carriers = [
-            {"name": name, "path": str(path),
-             "attribution": carrier_attribution(path, run_id), "moved": False}
-            for name, path in existing]
-        attributions = {item["name"]: item["attribution"]
-                        for item in planned_carriers}
-        plan_detail = {"isolation": {"dir": str(planned_iso),
-                                     "carriers": planned_carriers}}
-        explicit = False
-        if not is_apply:
-            merged = dict(detail)
-            merged.update(plan_detail)
-            envelope = build_recover_envelope(
-                snapshot, args, action, reason, "dry-run", steps, merged,
-                requires_salvage, explicit, [], [])
-            emit_recover(args, envelope)
-        if (record.get("spine_recovery_result") == "applied"
-                and record.get("spine_recovery_action") == "retry"
-                and record.get("spine_recovery_run_id") == run_id):
-            merged = dict(detail)
-            merged.update(plan_detail)
-            merged["prior_execution"] = {
-                "action": record.get("spine_recovery_action"),
-                "result": record.get("spine_recovery_result"),
-                "run_id": record.get("spine_recovery_run_id"),
-                "attempt": record.get("spine_recovery_attempt"),
-                "at": record.get("spine_recovery_at"),
-            }
-            envelope = build_recover_envelope(
-                snapshot, args, action, reason, "already-applied", steps,
-                merged, requires_salvage, explicit, [], [])
-            emit_recover(args, envelope)
-        pending = {
-            "spine_recovery_action": "retry",
-            "spine_recovery_result": "pending",
-            "spine_recovery_at": now_iso_utc(),
-            "spine_recovery_run_id": run_id,
-            "spine_recovery_attempt": recovery_attempt_text(attempt_current),
-            "spine_recovery_reason": reason,
-        }
-        if not spine_write_safe(spine_path, pending):
-            fail("spine-pending", steps, plan_detail, [], [n for n, _ in existing])
-        try:
-            iso_dir = create_isolation_dir(state_dir, attempt_current,
-                                           run_id, epoch)
-        except OSError:
-            spine_write_safe(spine_path, {
-                "spine_recovery_result": "failed",
-                "spine_recovery_failed_step": "isolation",
-            })
-            fail("isolation", steps,
-                 {"isolation": {"dir": str(planned_iso),
-                                "carriers": planned_carriers}},
-                 [], [name for name, _ in existing])
-        moved, remaining, error = retry_move_carriers(existing, iso_dir)
-        iso_detail = {
-            "dir": str(iso_dir),
-            "carriers": [
-                {"name": name, "path": str(path),
-                 "attribution": attributions.get(name,
-                                                carrier_attribution(path, run_id)),
-                 "moved": name in moved}
-                for name, path in existing]}
-        merged = dict(detail)
-        merged["isolation"] = iso_detail
-        if error is not None:
-            spine_write_safe(spine_path, {
-                "spine_recovery_result": "failed",
-                "spine_recovery_failed_step": "isolation",
-            })
-            fail("isolation", steps, {"isolation": iso_detail}, moved, remaining)
-        if not spine_write_safe(spine_path, {
-                "spine_state": "retrying",
-                "spine_attempt": str(attempt_current + 1),
-                "spine_retry_reason": reason,
-                "spine_evidence": str(iso_dir),
-                "spine_recovery_result": "applied",
-                "spine_recovery_at": now_iso_utc()}):
-            fail("spine-backfill", steps, {"isolation": iso_detail}, moved, remaining)
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason, "applied", steps, merged,
-            requires_salvage, explicit, moved, remaining)
-        emit_recover(args, envelope)
-
-    # -- stop --------------------------------------------------------------
-    if action == "stop":
-        if not recover_context_ok(state_dir, stage, spine_path):
-            refuse("missing-context", ["refused: missing-context"])
-        attempt_current = attempt if isinstance(attempt, int) else 0
-        explicit = stop_requires_explicit_decision(
-            action, snapshot.get("loop_state"), snapshot_pid_alive(snapshot),
-            reason)
-        steps = [
-            "write spine_state=stalled and recovery record pending",
-            "write handoff <state-dir>/handoff-<line>-<epoch>.md",
-            "backfill recovery record applied and spine_handoff_path",
-        ]
-        if not is_apply:
-            envelope = build_recover_envelope(
-                snapshot, args, action, reason, "dry-run", steps, dict(detail),
-                requires_salvage, explicit, [], [])
-            emit_recover(args, envelope)
-        old_handoff = record.get("spine_handoff_path")
-        if (record.get("spine_recovery_result") == "applied"
-                and record.get("spine_recovery_action") == "stop"
-                and record.get("spine_recovery_run_id") == run_id
-                and old_handoff and Path(old_handoff).is_file()):
-            merged = dict(detail)
-            merged["prior_execution"] = {
-                "action": record.get("spine_recovery_action"),
-                "result": record.get("spine_recovery_result"),
-                "run_id": record.get("spine_recovery_run_id"),
-                "attempt": record.get("spine_recovery_attempt"),
-                "at": record.get("spine_recovery_at"),
-            }
-            envelope = build_recover_envelope(
-                snapshot, args, action, reason, "already-applied", steps,
-                merged, requires_salvage, explicit, [], [])
-            emit_recover(args, envelope)
-        pointers = []
-        if spine_path:
-            pointers.append(str(spine_path))
-        if state_dir:
-            pointers.append(str(Path(state_dir)
-                                / ("log-%s-%s.log" % (args.line_id, stage))))
-        evidence_csv = ",".join(pointers) or "spine"
-        pending = {
-            "spine_state": "stalled",
-            "spine_stall_reason": reason,
-            "spine_evidence": evidence_csv,
-            "spine_stage": stage,
-            "spine_recovery_action": "stop",
-            "spine_recovery_result": "pending",
-            "spine_recovery_at": now_iso_utc(),
-            "spine_recovery_run_id": run_id,
-            "spine_recovery_attempt": recovery_attempt_text(attempt_current),
-            "spine_recovery_reason": reason,
-        }
-        if not spine_write_safe(spine_path, pending):
-            fail("spine-pending", steps)
-        epoch = now_epoch()
-        handoff = unique_handoff_path(state_dir, args.line_id, epoch,
-                                      avoid=old_handoff)
-        content = build_handoff_text(snapshot, args, reason)
-        try:
-            atomic_write(handoff, content)
-        except OSError:
-            spine_write_safe(spine_path, {
-                "spine_recovery_result": "failed",
-                "spine_recovery_failed_step": "handoff",
-            })
-            fail("handoff", steps)
-        if not spine_write_safe(spine_path, {
-                "spine_recovery_result": "applied",
+        # -- resume ------------------------------------------------------------
+        if action == "resume":
+            if not recover_context_ok(state_dir, stage, spine_path, repo, spec_dir,
+                                      need_repo=True):
+                refuse("missing-context", ["refused: missing-context"])
+            candidates = snapshot.get("uncommitted_artifacts") or []
+            commit_paths, refusal = expand_resume_paths(
+                candidates, stage, spec_dir, repo)
+            if refusal == "path-out-of-stage":
+                refuse("path-out-of-stage", ["refused: path-out-of-stage"])
+            if refusal == "missing-context":
+                refuse("missing-context", ["refused: missing-context"])
+            if refusal == "failed":
+                fail("expand-paths", [])
+            unmerged = repo_unmerged_entries(repo)
+            if unmerged is None:
+                fail("unmerged-check", [])
+            if unmerged:
+                refuse("unmerged-entries", ["refused: unmerged-entries"])
+            steps = []
+            if args.salvage:
+                steps.append("record salvage acceptance in state spine (spine_salvage=accepted)")
+            if commit_paths:
+                steps.append("commit explicit stage artifacts: %s"
+                             % ", ".join(commit_paths))
+            steps.append("record recovery decision in state spine (spine_recovery_action=resume)")
+            plan_detail = {"commit_paths": commit_paths}
+            explicit = False
+            if not is_apply:
+                merged = dict(detail)
+                merged.update(plan_detail)
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps, merged,
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if (record.get("spine_recovery_result") == "applied"
+                    and record.get("spine_recovery_action") == "resume"
+                    and record.get("spine_recovery_run_id") == run_id):
+                merged = dict(detail)
+                merged.update(plan_detail)
+                merged["prior_execution"] = {
+                    "action": record.get("spine_recovery_action"),
+                    "result": record.get("spine_recovery_result"),
+                    "run_id": record.get("spine_recovery_run_id"),
+                    "attempt": record.get("spine_recovery_attempt"),
+                    "at": record.get("spine_recovery_at"),
+                }
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps, plan_detail, explicit)
+                return
+            pending = {
+                "spine_recovery_action": "resume",
+                "spine_recovery_result": "pending",
                 "spine_recovery_at": now_iso_utc(),
-                "spine_handoff_path": str(handoff)}):
-            fail("spine-backfill", steps, {"handoff": str(handoff)})
-        merged = dict(detail)
-        merged["handoff"] = str(handoff)
-        envelope = build_recover_envelope(
-            snapshot, args, action, reason, "applied", steps, merged,
-            requires_salvage, explicit, [], [])
-        emit_recover(args, envelope)
+                "spine_recovery_run_id": run_id,
+                "spine_recovery_attempt": recovery_attempt_text(attempt),
+                "spine_recovery_reason": reason,
+            }
+            if args.salvage:
+                pending.update({
+                    "spine_salvage": "accepted",
+                    "spine_salvage_evidence": ",".join(salvage_refs),
+                    "spine_salvage_at": now_iso_utc(),
+                })
+            if not spine_write_safe(spine_path, pending):
+                fail("spine-pending", steps, plan_detail)
+            if commit_paths:
+                if not gitignore_gate_classify(repo, commit_paths):
+                    spine_write_safe(spine_path, {
+                        "spine_recovery_result": "failed",
+                        "spine_recovery_failed_step": "candidate-gate",
+                    })
+                    fail("candidate-gate", steps, plan_detail)
+                added = git_run(repo, ["add", "--"] + commit_paths)
+                if added is None or added.returncode != 0:
+                    spine_write_safe(spine_path, {
+                        "spine_recovery_result": "failed",
+                        "spine_recovery_failed_step": "stage",
+                    })
+                    fail("stage", steps, plan_detail)
+                spec_key = Path(spec_dir).name
+                message = ("docs(%s): resume %s after interruption "
+                           "(run=%s attempt=%d)"
+                           % (spec_key, stage, run_id, attempt))
+                committed = git_run(repo, ["commit", "-q", "-m", message, "--"]
+                                    + commit_paths)
+                if committed is None or committed.returncode != 0:
+                    spine_write_safe(spine_path, {
+                        "spine_recovery_result": "failed",
+                        "spine_recovery_failed_step": "commit",
+                    })
+                    fail("commit", steps, plan_detail)
+            if not spine_write_safe(spine_path, {
+                    "spine_recovery_result": "applied",
+                    "spine_recovery_at": now_iso_utc()}):
+                fail("spine-backfill", steps, plan_detail)
+            merged = dict(detail)
+            merged.update(plan_detail)
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps, merged,
+                requires_salvage, explicit, [], [])
+            emit_recover(args, envelope)
 
-    fail_usage("unknown recovery action: %s (exit 2)" % action)
+        # -- retry -------------------------------------------------------------
+        if action == "retry":
+            if not recover_context_ok(state_dir, stage, spine_path):
+                refuse("missing-context", ["refused: missing-context"])
+            attempt_current = attempt if isinstance(attempt, int) else 0
+            epoch = now_epoch()
+            planned_iso = isolation_target(state_dir, attempt_current, run_id, epoch)
+            specs = retry_carrier_specs(state_dir, args.line_id, stage)
+            existing = [(name, path) for name, path in specs if path.exists()]
+            steps = [
+                "write recovery record pending in state spine (spine_recovery_action=retry)",
+                "isolate old carriers into <state-dir>/attempts/<attempt>-<run-id>-<epoch>/",
+                "write spine_state=retrying, attempt=%d, spine_retry_reason=%s and "
+                "backfill recovery record applied" % (attempt_current + 1, reason),
+            ]
+            planned_carriers = [
+                {"name": name, "path": str(path),
+                 "attribution": carrier_attribution(path, run_id), "moved": False}
+                for name, path in existing]
+            attributions = {item["name"]: item["attribution"]
+                            for item in planned_carriers}
+            plan_detail = {"isolation": {"dir": str(planned_iso),
+                                         "carriers": planned_carriers}}
+            explicit = False
+            if not is_apply:
+                merged = dict(detail)
+                merged.update(plan_detail)
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps, merged,
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if (record.get("spine_recovery_result") == "applied"
+                    and record.get("spine_recovery_action") == "retry"
+                    and record.get("spine_recovery_run_id") == run_id):
+                merged = dict(detail)
+                merged.update(plan_detail)
+                merged["prior_execution"] = {
+                    "action": record.get("spine_recovery_action"),
+                    "result": record.get("spine_recovery_result"),
+                    "run_id": record.get("spine_recovery_run_id"),
+                    "attempt": record.get("spine_recovery_attempt"),
+                    "at": record.get("spine_recovery_at"),
+                }
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps, plan_detail, explicit)
+                return
+            pending = {
+                "spine_recovery_action": "retry",
+                "spine_recovery_result": "pending",
+                "spine_recovery_at": now_iso_utc(),
+                "spine_recovery_run_id": run_id,
+                "spine_recovery_attempt": recovery_attempt_text(attempt_current),
+                "spine_recovery_reason": reason,
+            }
+            if not spine_write_safe(spine_path, pending):
+                fail("spine-pending", steps, plan_detail, [], [n for n, _ in existing])
+            try:
+                iso_dir = create_isolation_dir(state_dir, attempt_current,
+                                               run_id, epoch)
+            except OSError:
+                spine_write_safe(spine_path, {
+                    "spine_recovery_result": "failed",
+                    "spine_recovery_failed_step": "isolation",
+                })
+                fail("isolation", steps,
+                     {"isolation": {"dir": str(planned_iso),
+                                    "carriers": planned_carriers}},
+                     [], [name for name, _ in existing])
+            moved, remaining, error = retry_move_carriers(existing, iso_dir)
+            iso_detail = {
+                "dir": str(iso_dir),
+                "carriers": [
+                    {"name": name, "path": str(path),
+                     "attribution": attributions.get(name,
+                                                    carrier_attribution(path, run_id)),
+                     "moved": name in moved}
+                    for name, path in existing]}
+            merged = dict(detail)
+            merged["isolation"] = iso_detail
+            if error is not None:
+                spine_write_safe(spine_path, {
+                    "spine_recovery_result": "failed",
+                    "spine_recovery_failed_step": "isolation",
+                })
+                fail("isolation", steps, {"isolation": iso_detail}, moved, remaining)
+            if not spine_write_safe(spine_path, {
+                    "spine_state": "retrying",
+                    "spine_attempt": str(attempt_current + 1),
+                    "spine_retry_reason": reason,
+                    "spine_evidence": str(iso_dir),
+                    "spine_recovery_result": "applied",
+                    "spine_recovery_at": now_iso_utc()}):
+                fail("spine-backfill", steps, {"isolation": iso_detail}, moved, remaining)
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps, merged,
+                requires_salvage, explicit, moved, remaining)
+            emit_recover(args, envelope)
+
+        # -- stop --------------------------------------------------------------
+        if action == "stop":
+            if not recover_context_ok(state_dir, stage, spine_path):
+                refuse("missing-context", ["refused: missing-context"])
+            attempt_current = attempt if isinstance(attempt, int) else 0
+            explicit = stop_requires_explicit_decision(
+                action, snapshot.get("loop_state"), snapshot_pid_alive(snapshot),
+                reason)
+            steps = [
+                "write spine_state=stalled and recovery record pending",
+                "write handoff <state-dir>/handoff-<line>-<epoch>.md",
+                "backfill recovery record applied and spine_handoff_path",
+            ]
+            if not is_apply:
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "dry-run", steps, dict(detail),
+                    requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            old_handoff = record.get("spine_handoff_path")
+            if (record.get("spine_recovery_result") == "applied"
+                    and record.get("spine_recovery_action") == "stop"
+                    and record.get("spine_recovery_run_id") == run_id
+                    and old_handoff and Path(old_handoff).is_file()):
+                merged = dict(detail)
+                merged["prior_execution"] = {
+                    "action": record.get("spine_recovery_action"),
+                    "result": record.get("spine_recovery_result"),
+                    "run_id": record.get("spine_recovery_run_id"),
+                    "attempt": record.get("spine_recovery_attempt"),
+                    "at": record.get("spine_recovery_at"),
+                }
+                envelope = build_recover_envelope(
+                    snapshot, args, action, reason, "already-applied", steps,
+                    merged, requires_salvage, explicit, [], [])
+                emit_recover(args, envelope)
+            if lock is None:
+                locked_branch(steps, None, explicit)
+                return
+            pointers = []
+            if spine_path:
+                pointers.append(str(spine_path))
+            if state_dir:
+                pointers.append(str(Path(state_dir)
+                                    / ("log-%s-%s.log" % (args.line_id, stage))))
+            evidence_csv = ",".join(pointers) or "spine"
+            pending = {
+                "spine_state": "stalled",
+                "spine_stall_reason": reason,
+                "spine_evidence": evidence_csv,
+                "spine_stage": stage,
+                "spine_recovery_action": "stop",
+                "spine_recovery_result": "pending",
+                "spine_recovery_at": now_iso_utc(),
+                "spine_recovery_run_id": run_id,
+                "spine_recovery_attempt": recovery_attempt_text(attempt_current),
+                "spine_recovery_reason": reason,
+            }
+            if not spine_write_safe(spine_path, pending):
+                fail("spine-pending", steps)
+            epoch = now_epoch()
+            handoff = unique_handoff_path(state_dir, args.line_id, epoch,
+                                          avoid=old_handoff)
+            content = build_handoff_text(snapshot, args, reason)
+            try:
+                atomic_write(handoff, content)
+            except OSError:
+                spine_write_safe(spine_path, {
+                    "spine_recovery_result": "failed",
+                    "spine_recovery_failed_step": "handoff",
+                })
+                fail("handoff", steps)
+            if not spine_write_safe(spine_path, {
+                    "spine_recovery_result": "applied",
+                    "spine_recovery_at": now_iso_utc(),
+                    "spine_handoff_path": str(handoff)}):
+                fail("spine-backfill", steps, {"handoff": str(handoff)})
+            merged = dict(detail)
+            merged["handoff"] = str(handoff)
+            envelope = build_recover_envelope(
+                snapshot, args, action, reason, "applied", steps, merged,
+                requires_salvage, explicit, [], [])
+            emit_recover(args, envelope)
+
+        fail_usage("unknown recovery action: %s (exit 2)" % action)
+
+    snapshot = evaluate_snapshot_for_recover(args)
+    run_recover(snapshot)
 
 
 def build_parser():
