@@ -5,7 +5,7 @@
 **Description**: Deliver read-only loop snapshots, probes, and recovery recommendations; recover, check-spine, heartbeat-stalled, lifecycle validation, salvage, and apply locks remain Planned.
 **Status**: Planned
 **Created**: 2026-10-21
-**Last Updated**: 2026-11-22
+**Last Updated**: 2026-12-18
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 065（SDD 循环中断感知与状态恢复）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 065（SDD 循环中断感知与状态恢复）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -17,6 +17,8 @@
 本 Feature 在 Feature 058 的 U0–U6、每线状态脊、阶段哨兵与 watcher 判定之上增加四层增量：A 只读状态聚合入口（`loop-state.py snapshot`）；B 八类中断形态检测与驱动者生命周期校验（`check-spine`）；C 按判定执行 `resume / retry / stop` 的恢复程序；D watchbeat 驱动者存在标记与同线恢复锁。它不改变 watcher 判定、不改各 `/speckit.*` 命令内部流程、不引入常驻服务或新运行时依赖。
 
 ## Latest Review
+
+2026-12-18 `/speckit.plan`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成 plan 阶段：设计 bundle 落盘——`plan.md`、`research.md`（M-01…M-10 实测 + R-01…R-16 裁决）、`data-model.md`（12 实体 / 13 不变量 / 20 校验规则）、4 份契约共 70 条款（`check-spine` C-01…C-16、`recovery-program` C-17…C-48、`interruption-forms` C-49…C-57、`compatibility-and-tests` C-58…C-70）、`quickstart.md`（S-1 已执行基线 + S-2…S-10 计划）、`feature-ref.md`（FR 20/20、SC 10/10 映射）。确定性门：`pre-analyze-check --stage plan` pass（0 errors / 81 expected advisories；fr=20 sc=10 clauses=70 files=11）；`validate-decision-tensions.py` status ok（0/0，2 records）；`validate-requirements.py` 0/0；`clause_extract.py` 四文件均 `md-bold-closed` 且 C-01…C-70 连续；`sync-mirrors.py --check --only skills/external/sdd-loop-driver` ok（35 files byte-identical）。同作者审计 A/B（fresh-context 只读）发现已全部处置并复跑门（`test-evidence/plan-audit.md`）。Feature 065 状态保持 `Planned`（已为 Planned，本阶段无状态迁移；不新建 Feature 133 行/详情）；绑定与交付/验收记录仍由本详情承接。E3 测试预算 `test-evidence/plan.jsonl`（`status=not-run-docs-only`，stage_base=`6cb3dfad0`）。
 
 2026-12-18 `/speckit.clarify`（Mode A，无人值守；spec `133-loop-state-recovery`）完成绑定：`133-loop-state-recovery` 作为本 Feature 的剩余切片（065b/065c）演化规格绑定，不新建 Feature 133 行/详情（reuse-first：本 Feature 的 umbrella 规格与 5 份契约已拥有该范围，且本详情记录 `recover` / `check-spine` / `heartbeat-stalled` / `lifecycle-spine-violation` / `salvage` / `apply locks` remain Planned；先例 `121-stateful-skills`→013 与 `065a-state-awareness`→065）。绑定同步落账：本文件 Related Specifications 与 `.specify/features.md` 065 行 Last Updated；Feature 状态保持 `Planned`（clarify 不迁移；终态由索引行 Status 列承接，后续 plan / tasks / implement / review / seal 推进）。该规格追加 5 条裁决（绑定、check-spine 信封与违规码词表、两类中断形态与动作阶梯插入点、recover 旗标与零写语义、resume/retry/stop/锁/钉值测试/文档边界）；`validate-requirements.py` 0 error / 0 warning（403 lines / 30 definition rows / 8 shared strings）；`pre-analyze-check --stage requirements` pass（0 error / 0 advisory）；`overlap-check.py` clear。
 
@@ -96,6 +98,8 @@
 - Remainder-Slices Evolution Specification: .specify/specs/133-loop-state-recovery/requirements.md
   Quality Checklist: .specify/specs/133-loop-state-recovery/checklists/requirements.md
   Bind: 2026-12-18 `/speckit.clarify` Mode A（无人值守；reuse-first 门复扫）——绑定本 Feature（`Planned`）作为其剩余切片（065b/065c）演化规格，不新建 Feature 133 行/详情；理由：本 Feature 的 umbrella 规格与 5 份契约已拥有该范围、本详情记录剩余能力 remain Planned；先例 121→013 与 065a→065。Feature 065 的终态由本 Feature 索引行 Status 列承接（clarify 保持 `Planned`），交付/验收记录由本详情承接。
+  Plan: .specify/specs/133-loop-state-recovery/plan.md（2026-12-18 `/speckit.plan`；Phase 0/1 设计 bundle：research.md / data-model.md / contracts/×4 / quickstart.md / feature-ref.md）
+  Gates: test-evidence/plan-gates.txt（pre-analyze plan pass 0 errors / 81 expected advisories；decision-tensions ok 2 records；validate-requirements 0/0；mirror check ok）；test-evidence/plan-audit.md
 - Historical Slice (archived 2026-10-22): .specify/archive/specs/066-loop-state-awareness-a/requirements.md
   Quality Checklist: .specify/archive/specs/066-loop-state-awareness-a/checklists/requirements.md
   Parent FR Mapping: .specify/archive/specs/066-loop-state-awareness-a/notes/parent-fr-mapping.md

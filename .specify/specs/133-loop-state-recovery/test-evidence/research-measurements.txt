@@ -1,0 +1,67 @@
+# Research measurements — plan stage, line 133-loop-state-recovery — 2026-12-18
+# Dated record (feasibility input only; non-runtime guarantee). Every value measured in worktree 133-loop-state-recovery.
+
+## Environment
+branch: 133-loop-state-recovery
+feature_base: 3ee961a171565325fbab611b25f612746aa9c0ed
+head_at_plan_start: 6cb3dfad0 (checkpoint 02 — clarify + journal + workspace signature + REC-133-01)
+python: 3.11.11 (pyproject.toml requires-python = ">=3.8")
+git: 2.43.5
+
+## Files (wc -l)
+skills/external/sdd-loop-driver/scripts/loop-state.py: 3262
+skills/external/sdd-loop-driver/references/state-awareness.md: 171
+skills/external/sdd-loop-driver/SKILL.md: 291
+docs/reference/skills/sdd-loop-driver.md: 145
+skills/external/sdd-loop-driver/references/watch-model.md: 296
+skills/external/sdd-loop-driver/references/stage-prompts.md: 491
+tests/unit/test_loop_state_engine.py: 1619 (58 def test_)
+tests/contract/test_loop_state_contract.py: 751 (21 def test_)
+tests/contract/test_sdd_loop_driver_skill.py: 660 (26 def test_)
+skills/external/sdd-loop-driver/scripts/watch-target.sh: 1404
+scripts/bash/run-tests.sh: 19001 bytes
+scripts/bash/common.sh: 17709 bytes
+scripts/python/sync-mirrors.py: 42287 bytes
+ai-harness/skills/external/ah-sdd-loop-driver/scripts/loop-state.py: 4836 (read-only external)
+
+## Engine anchors (grep -n skills/external/sdd-loop-driver/scripts/loop-state.py)
+REFUSAL_OWNER: line 62
+FORMS_065A: line 81
+refusal_envelope(): line 2115; reason literal "not-implemented-in-065a": line 2122
+main() refusal branch: line 3119
+_SIG_DECLARED (15 options, no recovery flags): line 3210
+--action choices default snapshot: line 3089 (parser block 3079)
+read_spine: lines 718-753 (no spine_ prefix stripping for non-state fields)
+parse_spine_pairs: lines 694-707 (first-wins)
+resolve_thresholds: lines 783-822 (no window key)
+watcher_defaults_from_help: lines 763-781 (parses window)
+read_heartbeat_signal: lines 978-1004 (fresh via mtime_ns + heartbeat_max_age)
+read_watchbeat_signal: lines 1006-1034
+
+## Tool surfaces (read-only probes)
+python3 skills/external/sdd-loop-driver/scripts/loop-state.py --version
+  -> loop-state.py 0.0.22 (exit 0, single line)
+python3 scripts/python/sync-mirrors.py --check --only skills/external/sdd-loop-driver
+  -> ok    skills/external/ == .specify/skills/ (35 files, byte-identical) (exit 0)
+bash skills/external/sdd-loop-driver/scripts/watch-target.sh --help | grep -m1 '^Defaults:'
+  -> Defaults: window=200s, interval=3s, start-grace=30s, deadline-grace=120s,
+  (line 97/232; heartbeat-max-age=120s on the following line)
+
+## Fact impact searches (see plan.md § Fact Impact Sweep for full hit lists)
+not-implemented-in-065a: 1 hit (tests/contract/test_loop_state_contract.py:152, affected)
+065b: 1 hit (test_loop_state_contract.py:141, affected)
+065c: 2 hits (test_loop_state_contract.py:141 affected; unit/test_loop_state_engine.py:1464 coincidental)
+check-spine: 4 hits (test_loop_state_contract.py:105,138,141,728; 138/141 affected)
+refusal (single file scope): 5 hits (test_loop_state_contract.py:138,142,146,155,308)
+heartbeat-stalled / lifecycle-spine-violation / FORMS_065A / spine_recovery: 0 hits each
+new recovery flags in loop-state pinned test modules: 0 hits
+six detectors|六类|six (forms|detectors|declared): 6 hits (all coincidental)
+state-awareness.md: 13 hits (all coincidental; pinned tables kept)
+_SIG_DECLARED: 1 hit (pdf interface test, unrelated)
+结构化拒绝: 0 hits
+
+## Dependency extraction (Feature 065 / 058)
+features/065-loop-interruption-recovery.md: Feature ID 065, Status Planned, no ## Deferred; no 065 verification.md
+features/058-sdd-loop-driver.md: Feature ID 058, Status Implemented, no ## Deferred
+specs/058-sdd-loop-driver/verification.md: SC-001..SC-008_status=partial (lines 15,19,23,27,31,35,39,43), SC-009_status=pass (47), deferred_tasks=T031 (53)
+=> extracted locators: 058:SC-001_status..058:SC-008_status (8) + 058:deferred_tasks (1) = 9, all disposed not-applicable
