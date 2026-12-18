@@ -30,7 +30,7 @@
 
 ### E-2 — Locator & Site Resolution（定位符与站点解析）
 
-`<repo-relative path>#<heading text>`：path 与标题文本都非空；目标文件存在且恰有一个标题文本（行首 `#` 运行与一个空格之后逐字相等）等于该标题。`site` 不可解析 → `stale-pin`；`owner` 不可解析 → `dangling-pointer`；目标文件不可读（OSError / UnicodeDecodeError）→ `unreadable-carrier`（path + reason）且退出码 3，不得当作解析失败。站点 locator 解析成功但声明块最近的非空非注释行标题不等于 `site` 标题、或声明所在载体路径不等于 site 路径 → `invalid-declaration`（不误报 `stale-pin`）。
+`<repo-relative path>#<heading text>`：path 与标题文本都非空；目标文件存在且恰有一个标题文本（行首 `#` 运行与一个空格之后逐字相等）等于该标题。`site` 不可解析 → `stale-pin`；`owner` 不可解析 → `dangling-pointer`；载体或目标文件不可读（OSError / UnicodeDecodeError）→ `unreadable-carrier`（path + reason；每不可读路径一条，见 E-6）且退出码 3，不得当作解析失败。站点 locator 解析成功但声明块最近的非空非注释行标题不等于 `site` 标题、或声明所在载体路径不等于 site 路径 → `invalid-declaration`（不误报 `stale-pin`）。
 
 ### E-3 — Declaration Facts（声明事实）
 
@@ -70,11 +70,11 @@
 |-------|---------|
 | `label` | [[STR-007]] 事实成员（每个发出的标签都按事实校验） |
 | `path` | 仓库相对载体路径（声明所在文件，或不可读文件） |
-| `line` | 1 起的声明标记行（不可读载体为 1） |
+| `line` | 1 起的声明标记行（不可读文件为 1） |
 | `message` | 一句陈述性句子，点名被违反的规则 |
 | `identity` | 声明类 finding 为声明 site locator；`unreadable-carrier` 为 `—` |
 
-10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规（不含主 `site` 不在 `sites` 内，见 E-1 / V-03），一块一条、消息列全部违规；或站点 locator 解析成功但邻接性不符，见 E-2 / V-04；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析，含目标文件不存在、标题 0 次或 >1 次；解析先行于邻接性判定，解析失败只记本标签、不再判邻接性；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形：第二条 emphasis、主 `site` 不在 `sites` 内、列出站点无 pin 声明；锚在相关 emphasis 声明）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件不可读；每文件一条，identity `—`）。
+10 个标签的触发条件与锚点：`invalid-declaration`（语法/字段矩阵违规（不含主 `site` 不在 `sites` 内，见 E-1 / V-03），一块一条、消息列全部违规；或站点 locator 解析成功但邻接性不符，见 E-2 / V-04；锚在该声明）；`dangling-pointer`（`owner` 不可解析；锚在该声明）；`stale-pin`（`site` 不可解析，含目标文件不存在、标题 0 次或 >1 次；解析先行于邻接性判定，解析失败只记本标签、不再判邻接性；锚在该声明）；`emphasis-incomplete`（E-5a 三种情形：第二条 emphasis、主 `site` 不在 `sites` 内、列出站点无 pin 声明；锚在相关 emphasis 声明）；`emphasis-drift`（锚在列出站点声明）；`undeclared-duplicate`（锚在未列入成员声明）；`second-owner`（每组一条，锚在首个成员）；`double-inline-conflict`（同一站点 ≥2 条 `kind=pin` `form=inline` 且非全部 priority 非空且两两不同；每站点一条，锚在首个 inline）；`budget-exceeded`（超预算载体无 exception；每载体一条，锚在首个 inline 声明）；`unreadable-carrier`（扫描面文件或 locator 目标文件不可读（OSError / UnicodeDecodeError），不得当作解析失败；每不可读路径一条，按解析后的绝对路径去重，line 1，identity `—`；不可读目标同时进入 `unreadable` 清单并跳过该声明后续判定）。
 
 ### E-7 — Budget Reading & Exception（预算读数与例外）
 
@@ -90,7 +90,7 @@
 
 读时派生、零持久化。`--json` 顶层键固定：`workspace_root`（仓库相对；与宿主仓库根重合时为 `.`）、`families`（已扫描族名，按事实声明序）、`scanned`（实际扫描根，仓库相对，同序，按路径排序写在根内载体）、`declarations`（每项 `path`/`line`/`site`/`kind`/`form`，按 `(path,line)` 排序）、`findings`（E-6，按 `(path,line,label)` 排序）、`budget`（E-7，按 `path` 排序）、`exceptions`（每项 `identity`/`reason`，按内部 `(path,line)` 排序）、`unreadable`（每项 `path`/`reason`，按路径排序）、`not_observable`（[[STR-004]] 的 5 条）、`exit_scope`（`clean` / `findings` / `unreadable-carrier`，与进程退出码匹配）。文本形态含 `scope:`、`declarations:`、`findings:`、`budget:`、`exceptions:`、`unreadable:`、`not observable:` 清单与固定缺席陈述（同时含英文句与中文句 `声明缺席既非遵从也非缺陷；本审计只观测交付面`）。两形态同 finding 集；无 score / ranking / coverage% / adherence 结论。同树两跑逐字节一致。
 
-退出码封闭四态：0 干净（exceptions 可呈现）；1 至少一条 finding；2 用法或输入错误（未声明选项含 `--` 之后、缺失/非法 workspace root、声明事实缺失/损坏/结构不合/失配）；3 至少一个不可读载体（findings 仍打印，3 优先于 1）。`--workspace-root` 缺省经 `declaration_reader.find_repo(<引擎路径>)`，返回 `.specify` 时取其 parent；显式值必须是已存在目录。
+退出码封闭四态：0 干净（exceptions 可呈现）；1 至少一条 finding；2 用法或输入错误（未声明选项含 `--` 之后、缺失/非法 workspace root、声明事实缺失/损坏/结构不合/失配）；3 至少一个 `unreadable-carrier` 触发（载体或目标不可读；findings 仍打印，3 优先于 1）。`--workspace-root` 缺省经 `declaration_reader.find_repo(<引擎路径>)`，返回 `.specify` 时取其 parent；显式值必须是已存在目录。
 
 ### E-9 — Owner Semantics & Two Axes（owner 语义与两轴）
 
@@ -127,9 +127,9 @@
 - **I-08** — 发出标签只能来自 [[STR-007]] 事实；声明内的未知 token 是 `invalid-declaration`，事实内未知/缺失成员是退出 2。
 - **I-09** — 内联 pin 计入既有预算 owner；每个带 inline pin 的载体恰一条 `budget` 读数；超预算无例外 → `budget-exceeded`，带例外 → `exceptions`；不可读预算源 / 缺指令上限 / `templates` 与 `shared` 载体 → `not-evaluable`。
 - **I-10** — 输出确定性：固定排序、仓库相对路径、无时间戳/绝对路径；同树两跑逐字节一致。
-- **I-11** — 审计零写盘、零网络、无索引；不可读载体报 `unreadable-carrier` 并强制退出 3，不折叠为 clean。
+- **I-11** — 审计零写盘、零网络、无索引；不可读载体或 locator 目标报 `unreadable-carrier`（每不可读路径一条，见 E-6）并强制退出 3，不折叠为 clean。
 - **I-12** — 扫描根只来自 [[STR-004]]；镜像、测试与 dated 记录由构造在扫描面之外（三类合法重复不会产生 finding）。
-- **I-13** — 存在不可读载体时退出 3 优先于 1；findings 仍完整打印；绝不报告为零 finding 或 clean。
+- **I-13** — 存在 `unreadable-carrier`（载体或目标不可读）时退出 3 优先于 1；findings 仍完整打印；绝不报告为零 finding 或 clean。
 
 ## Validation Rules
 
@@ -138,14 +138,14 @@
 - **V-03** — `form=pointer` 缺 `owner` → 违规（`invalid-declaration`）；`kind=pin` 带 `sites` → 违规（`invalid-declaration`）；`kind=emphasis` 缺 `sites` / `sites` 少于 2 项 / 含空项 → 违规（`invalid-declaration`）；主 `site` 不在 `sites` 内 → `emphasis-incomplete`（E-5a），不计入字段矩阵违规。
 - **V-04** — 在 `site` locator 按 V-05 解析成功之后，声明块最近的非空非注释行必须是其 `site` 点名标题（标题文本相等）且载体路径等于 site 路径；否则 `invalid-declaration`（解析失败只记 `stale-pin`）。
 - **V-05** — locator 缺 `#` / 缺 path / 标题为空 / 文件不存在 / 标题出现次数 ≠ 1 → 不可解析（`stale-pin` 或 `dangling-pointer`）；站点 locator 不可解析时只记 `stale-pin`，不再适用 V-04 邻接性。
-- **V-06** — 写入 `unreadable` 的路径以解析后的绝对路径去重；不可读目标同时记入 `unreadable` 并跳过该声明后续判定。
+- **V-06** — 写入 `unreadable` 的路径以解析后的绝对路径去重，每条不可读路径（扫描面载体或 locator 目标）恰一条 `unreadable-carrier`（见 E-6）；不可读目标同时记入 `unreadable` 并跳过该声明后续判定。
 - **V-07** — 主题身份与分组只用 `owner` 目标或逐字 `theme`；不按路径邻近/相似度合并。
 - **V-08** — `sites` 以 `|` 分割并逐项 strip；空项违规；组内比较用逐字相等（不做大小写折叠或归一化）。
 - **V-09** — 第二 owner 仅在逐字 `theme` 文本组上计算；权威值含 `owner` 目标或缺席两态。
 - **V-10** — 双内联冲突仅计 `kind=pin` 的 `form=inline`；全部 priority 非空且互不相同则不冲突；每站点一条 finding，锚首个 inline。
 - **V-11** — 预算委派仅对 `kind=pin` 且 `form=inline`；`skills` 族 rc 10/0/其余映射；指令节按声明行之前最近 `## ` 节取字节数与 `N B` 上限比较；其余 `not-evaluable`。
 - **V-12** — 超预算载体的例外：仅该载体带 `exception` 的 inline 声明进入 `exceptions`（identity=site，reason=exception 文本）；否则发一条 `budget-exceeded`。
-- **V-13** — finding / exception / declaration / budget / unreadable 排序键固定；`unreadable` 的 finding 行号为 1、identity 为 `—`。
+- **V-13** — finding / exception / declaration / budget / unreadable 排序键固定；`unreadable-carrier` finding 行号为 1、identity 为 `—`。
 - **V-14** — 事实加载与结构校验在审计前完成：缺键 / `rule` 非 [[STR-003]] / 家族为空 / 家族行缺 `name`/`source`/`runtime` / `exclusions` 少于 3 条 / `non_observable` ≠ 5 → 退出 2 且不输出读数。
 - **V-15** — CLI：`-h`/`--help` 零副作用；`--version` 单行身份；任何未声明选项（含裸 `--` 之后）在读取前退出 2；`--workspace-root` 显式值必须为已存在目录否则退出 2。
 - **V-16** — 零写盘：无文件/目录写入（含字节码缓存）、无网络、无索引/缓存/锁；唯一子进程为预算 owner 调用。
