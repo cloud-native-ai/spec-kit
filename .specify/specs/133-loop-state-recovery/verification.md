@@ -76,3 +76,26 @@ Post-restore confirmations: source and mirror sha256 equal the pre-drill hash;
 `watch-target.sh --self-test` = `39 passed, 0 failed`; 065a snapshot/Registry
 compatibility control `test_065a_snapshot_regression_control` = 1 passed.
 Full record: `test-evidence/mutation-drills.txt`.
+
+## Scope readings
+
+T049 scope closure audit (see `test-evidence/scope-closure.txt`):
+
+- baseline referent: feature base `3ee961a171565325fbab611b25f612746aa9c0ed`;
+  change set = `git diff --name-only <base>..HEAD` ∪ untracked ∪ this evidence
+  file = 129 paths (tracked 128 + untracked 0 + scope-closure.txt).
+- classification: EAS-named 27/27 present; spec-subtree evidence class 73;
+  driver slot `baseline-failed.txt` 1; driver-authorized repair fixture
+  `tests/unit/test_loop_state_engine.py` 1 (implement-repair-r1, fixture-only);
+  framework stage-accounting 27; **VIOLATION 0**.
+- literal containment reading: literal allowed set (27 EAS ∪ named spec-subtree
+  evidence class) = 100; delta = 29 on the disclosed driver/framework classes;
+  no unauthorized feature-authored path; no product/docs/existing-spec surface
+  touched.
+- invariants: no other spec dirs or feature details changed; no Feature 133
+  row; only `loop-state.py` (and mirror) modified on the executable surface;
+  stdlib + git CLI only; no daemon/service/new command; no auto push/merge/kill/
+  delete/worktree-removal; `schema_version=1` additive-only; no history rewrite.
+- gitignore-gate: `check-ignore --stdin` over all 129 paths → 129/129
+  `not-ignored` (intended deliverables / dated records; no scratch); classify
+  readings recorded at commit time in the evidence below.

@@ -1,0 +1,313 @@
+# Scope closure audit — 133-loop-state-recovery — T049 (PKG-4, US6)
+# date: 2026-12-18
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+# HEAD at capture: ca08f78d8 + T049 working-tree edits (carriers 065 detail / features.md, this file)
+# BASELINE (baseline referent): feature base 3ee961a171565325fbab611b25f612746aa9c0ed
+# source commands: git diff --name-only 3ee961a171565325fbab611b25f612746aa9c0ed..HEAD U git ls-files --others --exclude-standard
+change_set_total=129 (tracked diff 128 + untracked 0 + this file)
+
+## Classification counts (three-way feature classification + separately disclosed orchestration classes)
+EAS-named (plan.md Expected Artifact Set named members): 27 (of 27 declared; all 27 present: True)
+spec-subtree evidence class (test-evidence/ + notes/ + checklists/ + checkpoints/ + journal.md + coverage-baseline.txt + requirements.md): 73
+driver slot baseline-failed.txt (spec-subtree, non-EAS capture artifact): 1
+driver-authorized repair fixture (tests/unit/test_loop_state_engine.py, implement-repair-r1 fixture-only 2 lines): 1
+framework stage-accounting (driver exec-quant/feedback/retention/session/observer records + register.md): 27
+VIOLATION (feature-authored paths outside declared/authorized classes): 0
+
+## Literal containment reading (SC-010 allowed-delta set)
+literal_allowed_set (27 EAS named U named spec-subtree evidence class) = 100
+change_set_minus_literal_allowed_set = 29
+  classes among the delta: driver slot 1 + authorized repair fixture 1 + framework stage-accounting 27
+  reading: all 29 delta paths are driver/framework-produced records or the driver-authorized implement-repair-r1 fixture edit; none is an unauthorized feature-authored change outside declared classes (violations = 0). Literal change_set - (EAS U evidence class) is non-empty on these named classes (same disclosed form as 127 SC-009 / 129 SC-010); no path in the delta touches product/docs/existing-spec surfaces.
+
+== EAS-named — plan.md Expected Artifact Set named members (27) ==
+  .specify/features.md
+  .specify/features/065-loop-interruption-recovery.md
+  .specify/skills/sdd-loop-driver/SKILL.md
+  .specify/skills/sdd-loop-driver/references/stage-prompts.md
+  .specify/skills/sdd-loop-driver/references/state-awareness.md
+  .specify/skills/sdd-loop-driver/scripts/loop-state.py
+  .specify/specs/133-loop-state-recovery/contracts/check-spine.contract.md
+  .specify/specs/133-loop-state-recovery/contracts/compatibility-and-tests.contract.md
+  .specify/specs/133-loop-state-recovery/contracts/interruption-forms.contract.md
+  .specify/specs/133-loop-state-recovery/contracts/recovery-program.contract.md
+  .specify/specs/133-loop-state-recovery/data-model.md
+  .specify/specs/133-loop-state-recovery/feature-ref.md
+  .specify/specs/133-loop-state-recovery/plan.md
+  .specify/specs/133-loop-state-recovery/quickstart.md
+  .specify/specs/133-loop-state-recovery/research.md
+  .specify/specs/133-loop-state-recovery/tasks.md
+  .specify/specs/133-loop-state-recovery/verification.md
+  docs/reference/skills/sdd-loop-driver.md
+  skills/external/sdd-loop-driver/SKILL.md
+  skills/external/sdd-loop-driver/references/stage-prompts.md
+  skills/external/sdd-loop-driver/references/state-awareness.md
+  skills/external/sdd-loop-driver/scripts/loop-state.py
+  tests/contract/test_loop_state_check_spine_contract.py
+  tests/contract/test_loop_state_contract.py
+  tests/contract/test_loop_state_recovery_contract.py
+  tests/integration/test_loop_state_recovery_matrix.py
+  tests/unit/test_loop_state_spine_recovery.py
+
+== spec-subtree evidence class (73) ==
+  .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+  .specify/specs/133-loop-state-recovery/checklists/requirements.md
+  .specify/specs/133-loop-state-recovery/checkpoints/01-requirements.md
+  .specify/specs/133-loop-state-recovery/checkpoints/02-clarify.md
+  .specify/specs/133-loop-state-recovery/checkpoints/03-plan.md
+  .specify/specs/133-loop-state-recovery/checkpoints/04-tasks.md
+  .specify/specs/133-loop-state-recovery/checkpoints/05-checklist.md
+  .specify/specs/133-loop-state-recovery/checkpoints/06-analyze.md
+  .specify/specs/133-loop-state-recovery/coverage-baseline.txt
+  .specify/specs/133-loop-state-recovery/journal.md
+  .specify/specs/133-loop-state-recovery/notes/pre-change-measurements.md
+  .specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
+  .specify/specs/133-loop-state-recovery/requirements.md
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze.jsonl
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze/a1-findings.md
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze/a2-findings.md
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze/a3-findings.md
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze/merged-report.md
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze/r2-a1-findings.md
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze/r2-a2-findings.md
+  .specify/specs/133-loop-state-recovery/test-evidence/analyze/r2-a3-findings.md
+  .specify/specs/133-loop-state-recovery/test-evidence/baseline-diff.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/candidate-binding.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/checklist-gates.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/checklist-selfcheck.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/checklist-spec-readings.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/checklist-validator-requirements-quality-2026-12-18.json
+  .specify/specs/133-loop-state-recovery/test-evidence/checklist.jsonl
+  .specify/specs/133-loop-state-recovery/test-evidence/clarify-facts.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/clarify-flow-class-lookup.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/clarify-gates.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/clarify.jsonl
+  .specify/specs/133-loop-state-recovery/test-evidence/coverage-accounting.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/e2-baseline-run.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/flow-class-lookup-before.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/flow-class-lookup.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/guard-suite.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r1.md
+  .specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r2.md
+  .specify/specs/133-loop-state-recovery/test-evidence/implement.jsonl
+  .specify/specs/133-loop-state-recovery/test-evidence/measurements-2026-12-18.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/mutation-drills.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/plan-audit.md
+  .specify/specs/133-loop-state-recovery/test-evidence/plan-gates.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/plan.jsonl
+  .specify/specs/133-loop-state-recovery/test-evidence/pre-analyze.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/repair-r1-gates.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/repair-r1.md
+  .specify/specs/133-loop-state-recovery/test-evidence/requirements-validator.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/requirements.jsonl
+  .specify/specs/133-loop-state-recovery/test-evidence/research-measurements.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/scope-closure.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/script-interface.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/self-test.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/tasks-gates.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/tasks.jsonl
+  .specify/specs/133-loop-state-recovery/test-evidence/us1-interruptions.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us2-check-spine.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us3-recover.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us4-locks.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us5-docs.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us6-065a-regression.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us6-compat-guards.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us6-compat.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/us6-docs-mirror.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/verbatim-check-implement.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/verbatim-check.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/workspace-analyze.json
+  .specify/specs/133-loop-state-recovery/test-evidence/workspace-checklist.json
+  .specify/specs/133-loop-state-recovery/test-evidence/workspace-clarify.json
+  .specify/specs/133-loop-state-recovery/test-evidence/workspace-plan.json
+  .specify/specs/133-loop-state-recovery/test-evidence/workspace-requirements.json
+  .specify/specs/133-loop-state-recovery/test-evidence/workspace-tasks.json
+
+== driver slot — baseline-failed.txt (1) ==
+  .specify/specs/133-loop-state-recovery/baseline-failed.txt
+
+== driver-authorized repair fixture (1) ==
+  tests/unit/test_loop_state_engine.py
+  authorization: .specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r1.md (driver fast-fail corrective dispatch; fixture-only, assertions unchanged)
+
+== framework stage-accounting — declared framework record roots (27) ==
+  .qoder/agents/sdd-observer-133-loop-state-recovery.agent.md
+  .specify/agents/instances/sdd-observer-133-loop-state-recovery.agent.md
+  .specify/exec-quant/records/20261218T025107599719Z-916b775d.json
+  .specify/exec-quant/records/20261218T025834719374Z-f4b2f4c4.json
+  .specify/exec-quant/records/20261218T031844292872Z-5fa28aca.json
+  .specify/exec-quant/records/20261218T032923467099Z-769fccaf.json
+  .specify/exec-quant/records/20261218T033547943592Z-14744de5.json
+  .specify/exec-quant/records/20261218T040702268442Z-de7d81a2.json
+  .specify/feedback/20261218T025111Z-speckit-requirements.md
+  .specify/feedback/20261218T025834Z-speckit-clarify.md
+  .specify/feedback/20261218T031844Z-speckit-plan.md
+  .specify/feedback/20261218T032929Z-speckit-tasks.md
+  .specify/feedback/20261218T033600Z-skill-create-checklist.md
+  .specify/feedback/20261218T040712Z-speckit-analyze.md
+  .specify/register.md
+  .specify/retention/closeout/20261218T025118Z-r20261218T024000Z-133a-133-loop-state-recovery-requirements.md
+  .specify/retention/closeout/20261218T025839Z-r20261218T024000Z-133a-133-loop-state-recovery-clarify.md
+  .specify/retention/closeout/20261218T031845Z-r20261218T024000Z-133a-133-loop-state-recovery-plan.md
+  .specify/retention/closeout/20261218T032931Z-r20261218T024000Z-133a-133-loop-state-recovery-tasks.md
+  .specify/retention/closeout/20261218T033627Z-r20261218T024000Z-133a-133-loop-state-recovery-checklist.md
+  .specify/retention/closeout/20261218T040720Z-r20261218T024000Z-133a-133-loop-state-recovery-analyze.md
+  .specify/session/20261218T025107Z-run-determination-speckit-requirements-r20261218t024000z-133.md
+  .specify/session/20261218T025829Z-run-determination-speckit-clarify-r20261218t024000z-133a.md
+  .specify/session/20261218T031836Z-run-determination-speckit-plan-r20261218t024000z-133a.md
+  .specify/session/20261218T032920Z-run-determination-speckit-tasks-r20261218t024000z-133a.md
+  .specify/session/20261218T033547Z-run-determination-skill-create-checklist-r20261218t024000z-1.md
+  .specify/session/20261218T040656Z-run-determination-speckit-analyze-r20261218t024000z-133a.md
+
+== VIOLATION (0) ==
+  (none — violation_count=0)
+
+## Structural invariants (inside allowed set)
+- other existing spec dirs changed vs base: 0 (git diff --name-only base..HEAD -- .specify/specs/ excluding 133 is empty)
+- other feature detail files changed vs base: 0 (only .specify/features/065-loop-interruption-recovery.md)
+- Feature 133 row in .specify/features.md: absent (bound to Feature 065; no new row)
+- executable surface: only skills/external/sdd-loop-driver/scripts/loop-state.py (and its generated mirror) modified; no second state-awareness/recovery engine, no second storage, no daemon/service/new command
+- dependency surface: Python 3.8+ stdlib + existing git CLI only (no socket/urllib/http/requests/daemon tokens in engine; no new runtime dependency)
+- destructive automation scan: no os.kill / git push / git merge / rmtree / worktree removal added; os.unlink only on atomic-write temp cleanup, own lock rollback and own-lock release; isolation and --break-lock move via os.replace (no deletion of evidence)
+- schema_version=1 additive-only: verified by test_form_and_envelope_compatibility_boundary (thresholds only adds window; existing fields preserved)
+- existing spec/Feature history rewrite: none (existing spec dirs & other feature details byte-identical to base)
+- python syntax: 7 changed .py files compile clean (ast/compile errors [])
+- json validity: 7 changed spec-tree .json files parse clean (errors [])
+- reference file check: skills/external/sdd-loop-driver/references/watch-model.md / scripts/watch-target.sh / scripts/line-registry.py unchanged vs base (git diff --stat empty)
+
+## gitignore-gate readings (every changed/untracked path)
+$ python3 .specify/scripts/python/gitignore-gate.py check-ignore --stdin  # NUL-separated 129 paths
+rc=1 (not-ignored) — verdict counts: not-ignored=129
+note: every path is an intended deliverable / dated record or already tracked feature/driver record; no ignored scratch exists in the change set (intended deliverables are not ignored; per .specify/shared/guidelines/gitignore-discipline.md §6 dated-record).
+
+== per-path check-ignore verdicts ==
+not-ignored  .qoder/agents/sdd-observer-133-loop-state-recovery.agent.md
+not-ignored  .specify/agents/instances/sdd-observer-133-loop-state-recovery.agent.md
+not-ignored  .specify/exec-quant/records/20261218T025107599719Z-916b775d.json
+not-ignored  .specify/exec-quant/records/20261218T025834719374Z-f4b2f4c4.json
+not-ignored  .specify/exec-quant/records/20261218T031844292872Z-5fa28aca.json
+not-ignored  .specify/exec-quant/records/20261218T032923467099Z-769fccaf.json
+not-ignored  .specify/exec-quant/records/20261218T033547943592Z-14744de5.json
+not-ignored  .specify/exec-quant/records/20261218T040702268442Z-de7d81a2.json
+not-ignored  .specify/features.md
+not-ignored  .specify/features/065-loop-interruption-recovery.md
+not-ignored  .specify/feedback/20261218T025111Z-speckit-requirements.md
+not-ignored  .specify/feedback/20261218T025834Z-speckit-clarify.md
+not-ignored  .specify/feedback/20261218T031844Z-speckit-plan.md
+not-ignored  .specify/feedback/20261218T032929Z-speckit-tasks.md
+not-ignored  .specify/feedback/20261218T033600Z-skill-create-checklist.md
+not-ignored  .specify/feedback/20261218T040712Z-speckit-analyze.md
+not-ignored  .specify/register.md
+not-ignored  .specify/retention/closeout/20261218T025118Z-r20261218T024000Z-133a-133-loop-state-recovery-requirements.md
+not-ignored  .specify/retention/closeout/20261218T025839Z-r20261218T024000Z-133a-133-loop-state-recovery-clarify.md
+not-ignored  .specify/retention/closeout/20261218T031845Z-r20261218T024000Z-133a-133-loop-state-recovery-plan.md
+not-ignored  .specify/retention/closeout/20261218T032931Z-r20261218T024000Z-133a-133-loop-state-recovery-tasks.md
+not-ignored  .specify/retention/closeout/20261218T033627Z-r20261218T024000Z-133a-133-loop-state-recovery-checklist.md
+not-ignored  .specify/retention/closeout/20261218T040720Z-r20261218T024000Z-133a-133-loop-state-recovery-analyze.md
+not-ignored  .specify/session/20261218T025107Z-run-determination-speckit-requirements-r20261218t024000z-133.md
+not-ignored  .specify/session/20261218T025829Z-run-determination-speckit-clarify-r20261218t024000z-133a.md
+not-ignored  .specify/session/20261218T031836Z-run-determination-speckit-plan-r20261218t024000z-133a.md
+not-ignored  .specify/session/20261218T032920Z-run-determination-speckit-tasks-r20261218t024000z-133a.md
+not-ignored  .specify/session/20261218T033547Z-run-determination-skill-create-checklist-r20261218t024000z-1.md
+not-ignored  .specify/session/20261218T040656Z-run-determination-speckit-analyze-r20261218t024000z-133a.md
+not-ignored  .specify/skills/sdd-loop-driver/SKILL.md
+not-ignored  .specify/skills/sdd-loop-driver/references/stage-prompts.md
+not-ignored  .specify/skills/sdd-loop-driver/references/state-awareness.md
+not-ignored  .specify/skills/sdd-loop-driver/scripts/loop-state.py
+not-ignored  .specify/specs/133-loop-state-recovery/baseline-failed.txt
+not-ignored  .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+not-ignored  .specify/specs/133-loop-state-recovery/checklists/requirements.md
+not-ignored  .specify/specs/133-loop-state-recovery/checkpoints/01-requirements.md
+not-ignored  .specify/specs/133-loop-state-recovery/checkpoints/02-clarify.md
+not-ignored  .specify/specs/133-loop-state-recovery/checkpoints/03-plan.md
+not-ignored  .specify/specs/133-loop-state-recovery/checkpoints/04-tasks.md
+not-ignored  .specify/specs/133-loop-state-recovery/checkpoints/05-checklist.md
+not-ignored  .specify/specs/133-loop-state-recovery/checkpoints/06-analyze.md
+not-ignored  .specify/specs/133-loop-state-recovery/contracts/check-spine.contract.md
+not-ignored  .specify/specs/133-loop-state-recovery/contracts/compatibility-and-tests.contract.md
+not-ignored  .specify/specs/133-loop-state-recovery/contracts/interruption-forms.contract.md
+not-ignored  .specify/specs/133-loop-state-recovery/contracts/recovery-program.contract.md
+not-ignored  .specify/specs/133-loop-state-recovery/coverage-baseline.txt
+not-ignored  .specify/specs/133-loop-state-recovery/data-model.md
+not-ignored  .specify/specs/133-loop-state-recovery/feature-ref.md
+not-ignored  .specify/specs/133-loop-state-recovery/journal.md
+not-ignored  .specify/specs/133-loop-state-recovery/notes/pre-change-measurements.md
+not-ignored  .specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
+not-ignored  .specify/specs/133-loop-state-recovery/plan.md
+not-ignored  .specify/specs/133-loop-state-recovery/quickstart.md
+not-ignored  .specify/specs/133-loop-state-recovery/requirements.md
+not-ignored  .specify/specs/133-loop-state-recovery/research.md
+not-ignored  .specify/specs/133-loop-state-recovery/tasks.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze.jsonl
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze/a1-findings.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze/a2-findings.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze/a3-findings.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze/merged-report.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze/r2-a1-findings.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze/r2-a2-findings.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/analyze/r2-a3-findings.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/baseline-diff.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/candidate-binding.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/checklist-gates.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/checklist-selfcheck.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/checklist-spec-readings.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/checklist-validator-requirements-quality-2026-12-18.json
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/checklist.jsonl
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/clarify-facts.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/clarify-flow-class-lookup.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/clarify-gates.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/clarify.jsonl
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/coverage-accounting.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/e2-baseline-run.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/flow-class-lookup-before.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/flow-class-lookup.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/guard-suite.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r1.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r2.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/implement.jsonl
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/measurements-2026-12-18.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/mutation-drills.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/plan-audit.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/plan-gates.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/plan.jsonl
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/pre-analyze.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/repair-r1-gates.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/repair-r1.md
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/requirements-validator.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/requirements.jsonl
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/research-measurements.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/scope-closure.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/script-interface.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/self-test.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/tasks-gates.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/tasks.jsonl
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us1-interruptions.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us2-check-spine.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us3-recover.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us4-locks.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us5-docs.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us6-065a-regression.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us6-compat-guards.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us6-compat.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us6-docs-mirror.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/verbatim-check-implement.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/verbatim-check.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/workspace-analyze.json
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/workspace-checklist.json
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/workspace-clarify.json
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/workspace-plan.json
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/workspace-requirements.json
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/workspace-tasks.json
+not-ignored  .specify/specs/133-loop-state-recovery/verification.md
+not-ignored  docs/reference/skills/sdd-loop-driver.md
+not-ignored  skills/external/sdd-loop-driver/SKILL.md
+not-ignored  skills/external/sdd-loop-driver/references/stage-prompts.md
+not-ignored  skills/external/sdd-loop-driver/references/state-awareness.md
+not-ignored  skills/external/sdd-loop-driver/scripts/loop-state.py
+not-ignored  tests/contract/test_loop_state_check_spine_contract.py
+not-ignored  tests/contract/test_loop_state_contract.py
+not-ignored  tests/contract/test_loop_state_recovery_contract.py
+not-ignored  tests/integration/test_loop_state_recovery_matrix.py
+not-ignored  tests/unit/test_loop_state_engine.py
+not-ignored  tests/unit/test_loop_state_spine_recovery.py
