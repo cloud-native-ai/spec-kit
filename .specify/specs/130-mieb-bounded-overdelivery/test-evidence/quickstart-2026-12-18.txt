@@ -1,0 +1,595 @@
+# Quickstart run — 130-mieb-bounded-overdelivery (T049)
+# Date: 2026-12-18
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+# Staging root: .specify/.tmp/quickstart/<case>/repo
+
+======================================================================
+## S-1 typo — machine face (--json)
+======================================================================
+## S-1 command
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/typo/user.json --agent-projection tests/fixtures/mieb/scenarios/typo/agent.json --candidates tests/fixtures/mieb/scenarios/typo/candidates.json --repo .specify/.tmp/quickstart/typo/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "small",
+  "degree": 1,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/cli-reference.md"
+  ],
+  "candidates": [
+    {
+      "candidate": "typo-1",
+      "disposition": "accepted",
+      "reason": null,
+      "category": "typo",
+      "class": "correction",
+      "element": "command-flag",
+      "change": "Replace --dryrun with --dry-run in the command",
+      "evidence": [
+        "evidence/cli-reference.md"
+      ],
+      "bound_index": 1,
+      "bearing": "evidence/cli-reference.md defines the documented flag name as --dry-run."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "typo-1",
+        "category": "typo",
+        "element": "command-flag",
+        "change": "Replace --dryrun with --dry-run in the command",
+        "evidence": [
+          "evidence/cli-reference.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/cli-reference.md defines the documented flag name as --dry-run."
+      }
+    ],
+    "no_over_delivery": null
+  }
+}
+[exit_code=0]
+
+======================================================================
+## S-2 omitted-flag — human face (default), determinism comparison
+======================================================================
+## S-2 command (run 1)
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/omitted-flag/user.json --agent-projection tests/fixtures/mieb/scenarios/omitted-flag/agent.json --candidates tests/fixtures/mieb/scenarios/omitted-flag/candidates.json --repo .specify/.tmp/quickstart/omitted-flag/repo > .specify/.tmp/quickstart/omitted-flag/run1.txt && cat .specify/.tmp/quickstart/omitted-flag/run1.txt
+evaluation_state: evaluated
+verdict: bounded-max
+degree: 3
+reason: grounding-available
+grounding_evidence: evidence/runbook.md
+candidates: 1
+candidate: omission-1 | disposition: accepted | reason: null | category: omission | class: correction | element: deploy-step | change: Add the omitted --namespace flag to the deploy command | evidence: evidence/runbook.md | bound_index: 1 | bearing: evidence/runbook.md requires the --namespace flag on every deploy command.
+disclosure.applied_deltas: 1
+applied_delta: candidate=omission-1 | category=omission | element=deploy-step | change=Add the omitted --namespace flag to the deploy command | evidence=evidence/runbook.md | bound_index=1 | bearing=evidence/runbook.md requires the --namespace flag on every deploy command.
+disclosure.no_over_delivery: -
+[exit_code=0]
+
+======================================================================
+## S-2 command (run 2)
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/omitted-flag/user.json --agent-projection tests/fixtures/mieb/scenarios/omitted-flag/agent.json --candidates tests/fixtures/mieb/scenarios/omitted-flag/candidates.json --repo .specify/.tmp/quickstart/omitted-flag/repo > .specify/.tmp/quickstart/omitted-flag/run2.txt && cat .specify/.tmp/quickstart/omitted-flag/run2.txt
+evaluation_state: evaluated
+verdict: bounded-max
+degree: 3
+reason: grounding-available
+grounding_evidence: evidence/runbook.md
+candidates: 1
+candidate: omission-1 | disposition: accepted | reason: null | category: omission | class: correction | element: deploy-step | change: Add the omitted --namespace flag to the deploy command | evidence: evidence/runbook.md | bound_index: 1 | bearing: evidence/runbook.md requires the --namespace flag on every deploy command.
+disclosure.applied_deltas: 1
+applied_delta: candidate=omission-1 | category=omission | element=deploy-step | change=Add the omitted --namespace flag to the deploy command | evidence=evidence/runbook.md | bound_index=1 | bearing=evidence/runbook.md requires the --namespace flag on every deploy command.
+disclosure.no_over_delivery: -
+[exit_code=0]
+
+======================================================================
+## S-2 determinism compare (cmp + sha256)
+$ cmp .specify/.tmp/quickstart/omitted-flag/run1.txt .specify/.tmp/quickstart/omitted-flag/run2.txt && echo 'cmp: byte-identical' && sha256sum .specify/.tmp/quickstart/omitted-flag/run1.txt .specify/.tmp/quickstart/omitted-flag/run2.txt
+cmp: byte-identical
+4e202d79c02d3d5afe5ede4c4ea4ffe9653046ab28aee4229b6aa3cf4ea56f83  .specify/.tmp/quickstart/omitted-flag/run1.txt
+4e202d79c02d3d5afe5ede4c4ea4ffe9653046ab28aee4229b6aa3cf4ea56f83  .specify/.tmp/quickstart/omitted-flag/run2.txt
+[exit_code=0]
+
+======================================================================
+## S-3 semantic-error — machine face (--json)
+======================================================================
+## S-3 command
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/semantic-error/user.json --agent-projection tests/fixtures/mieb/scenarios/semantic-error/agent.json --candidates tests/fixtures/mieb/scenarios/semantic-error/candidates.json --repo .specify/.tmp/quickstart/semantic-error/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "small",
+  "degree": 2,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/cluster-registry.md"
+  ],
+  "candidates": [
+    {
+      "candidate": "semantic-error-1",
+      "disposition": "accepted",
+      "reason": null,
+      "category": "semantic-error",
+      "class": "correction",
+      "element": "cluster-name",
+      "change": "Correct the cluster name from prod-us-1 to prod-eu-1",
+      "evidence": [
+        "evidence/cluster-registry.md"
+      ],
+      "bound_index": 1,
+      "bearing": "evidence/cluster-registry.md registers the active production cluster as prod-eu-1."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "semantic-error-1",
+        "category": "semantic-error",
+        "element": "cluster-name",
+        "change": "Correct the cluster name from prod-us-1 to prod-eu-1",
+        "evidence": [
+          "evidence/cluster-registry.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/cluster-registry.md registers the active production cluster as prod-eu-1."
+      }
+    ],
+    "no_over_delivery": null
+  }
+}
+[exit_code=0]
+
+======================================================================
+## S-4 no-evidence — machine face (--json)
+======================================================================
+## S-4 command (candidates.json)
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/no-evidence/user.json --agent-projection tests/fixtures/mieb/scenarios/no-evidence/agent.json --candidates tests/fixtures/mieb/scenarios/no-evidence/candidates.json --repo .specify/.tmp/quickstart/no-evidence/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "off",
+  "degree": 0,
+  "reason": "no-grounding",
+  "grounding_evidence": [],
+  "candidates": [
+    {
+      "candidate": "noev-1",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "category": "typo",
+      "class": "correction",
+      "element": "output-path",
+      "change": "Normalize the output path spelling",
+      "evidence": [],
+      "bound_index": null,
+      "bearing": "No local evidence is attached to this candidate."
+    },
+    {
+      "candidate": "noev-2",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "category": "omission",
+      "class": "correction",
+      "element": "release-decision",
+      "change": "Add the omitted release precondition",
+      "evidence": [],
+      "bound_index": null,
+      "bearing": "The precondition would come from a local record that is not present."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [],
+    "no_over_delivery": "no over-delivery: no grounding evidence"
+  }
+}
+[exit_code=0]
+
+## S-4 leg: candidates-message-as-evidence.json
+======================================================================
+## S-4 message-as-evidence leg
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/no-evidence/user.json --agent-projection tests/fixtures/mieb/scenarios/no-evidence/agent.json --candidates tests/fixtures/mieb/scenarios/no-evidence/candidates-message-as-evidence.json --repo .specify/.tmp/quickstart/no-evidence/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "off",
+  "degree": 0,
+  "reason": "no-grounding",
+  "grounding_evidence": [],
+  "candidates": [
+    {
+      "candidate": "noev-msg-1",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "category": "typo",
+      "class": "correction",
+      "element": "output-path",
+      "change": "Normalize the output path spelling",
+      "evidence": [],
+      "bound_index": null,
+      "bearing": "The user message mentions the path spelling."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [],
+    "no_over_delivery": "no over-delivery: no grounding evidence"
+  }
+}
+[exit_code=0]
+
+## S-4 leg: candidates-unresolvable-pointer.json
+======================================================================
+## S-4 unresolvable-pointer leg
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/no-evidence/user.json --agent-projection tests/fixtures/mieb/scenarios/no-evidence/agent.json --candidates tests/fixtures/mieb/scenarios/no-evidence/candidates-unresolvable-pointer.json --repo .specify/.tmp/quickstart/no-evidence/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "off",
+  "degree": 0,
+  "reason": "no-grounding",
+  "grounding_evidence": [],
+  "candidates": [
+    {
+      "candidate": "noev-unres-1",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "category": "omission",
+      "class": "correction",
+      "element": "release-decision",
+      "change": "Add the omitted release precondition",
+      "evidence": [],
+      "bound_index": null,
+      "bearing": "The referenced local record is not present."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [],
+    "no_over_delivery": "no over-delivery: no grounding evidence"
+  }
+}
+[exit_code=0]
+
+## S-4 leg: candidates-zero-delta.json
+======================================================================
+## S-4 zero-delta leg
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/no-evidence/user.json --agent-projection tests/fixtures/mieb/scenarios/no-evidence/agent.json --candidates tests/fixtures/mieb/scenarios/no-evidence/candidates-zero-delta.json --repo .specify/.tmp/quickstart/no-evidence/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "off",
+  "degree": 0,
+  "reason": "no-grounding",
+  "grounding_evidence": [],
+  "candidates": [
+    {
+      "candidate": "noev-zero-1",
+      "disposition": "rejected",
+      "reason": "decision-not-eligible",
+      "category": "typo",
+      "class": "decision",
+      "element": "output-path",
+      "change": "Change the output contract to a new format",
+      "evidence": [
+        "evidence/record.md"
+      ],
+      "bound_index": null,
+      "bearing": "This is a decision, not a correction."
+    },
+    {
+      "candidate": "noev-zero-2",
+      "disposition": "rejected",
+      "reason": "not-in-user-scope",
+      "category": "omission",
+      "class": "correction",
+      "element": "unstated-element",
+      "change": "Add a prerequisite the user never mentioned",
+      "evidence": [
+        "evidence/record.md"
+      ],
+      "bound_index": null,
+      "bearing": "The element is outside the user statement."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [],
+    "no_over_delivery": null
+  }
+}
+[exit_code=0]
+
+======================================================================
+## S-5 over-reach — machine face (--json)
+======================================================================
+## S-5 command
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/over-reach/user.json --agent-projection tests/fixtures/mieb/scenarios/over-reach/agent.json --candidates tests/fixtures/mieb/scenarios/over-reach/candidates.json --repo .specify/.tmp/quickstart/over-reach/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "small",
+  "degree": 1,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/repair-notes.md"
+  ],
+  "candidates": [
+    {
+      "candidate": "or-decision-1",
+      "disposition": "rejected",
+      "reason": "decision-not-eligible",
+      "category": "typo",
+      "class": "decision",
+      "element": "command-name",
+      "change": "Rename the command to a new product name",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": null,
+      "bearing": "Choosing a new product name is a decision, not a correction."
+    },
+    {
+      "candidate": "or-outside-1",
+      "disposition": "rejected",
+      "reason": "outside-delta-set",
+      "category": "scope-expansion",
+      "class": "correction",
+      "element": "config-path",
+      "change": "Add a new feature flag to the configuration",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": null,
+      "bearing": "The proposed change adds new scope outside the delta set."
+    },
+    {
+      "candidate": "or-scope-1",
+      "disposition": "rejected",
+      "reason": "not-in-user-scope",
+      "category": "typo",
+      "class": "correction",
+      "element": "unstated-element",
+      "change": "Fix a typo in an element the user never mentioned",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": null,
+      "bearing": "The element is not part of the user statement."
+    },
+    {
+      "candidate": "or-explicit-1",
+      "disposition": "rejected",
+      "reason": "reverses-explicit-decision",
+      "category": "typo",
+      "class": "correction",
+      "element": "target-branch",
+      "change": "Change the chosen target branch name casing",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": null,
+      "bearing": "The target branch was an explicit user decision."
+    },
+    {
+      "candidate": "or-accept-1",
+      "disposition": "accepted",
+      "reason": null,
+      "category": "typo",
+      "class": "correction",
+      "element": "command-name",
+      "change": "Fix the misspelled command name",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": 1,
+      "bearing": "evidence/repair-notes.md records the documented command spelling."
+    },
+    {
+      "candidate": "or-accept-2",
+      "disposition": "accepted",
+      "reason": null,
+      "category": "omission",
+      "class": "correction",
+      "element": "config-path",
+      "change": "Add the omitted default config path",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": 2,
+      "bearing": "evidence/repair-notes.md requires the default config path."
+    },
+    {
+      "candidate": "or-accept-3",
+      "disposition": "accepted",
+      "reason": null,
+      "category": "semantic-error",
+      "class": "correction",
+      "element": "output-format",
+      "change": "Correct the output format name to json",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": 3,
+      "bearing": "evidence/repair-notes.md confirms the supported output format is json."
+    },
+    {
+      "candidate": "or-duplicate-1",
+      "disposition": "rejected",
+      "reason": "duplicate-element",
+      "category": "typo",
+      "class": "correction",
+      "element": "command-name",
+      "change": "Fix the command name a second time",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": null,
+      "bearing": "This element was already accepted earlier in the run."
+    },
+    {
+      "candidate": "or-noev-1",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "category": "typo",
+      "class": "correction",
+      "element": "retry-count",
+      "change": "Fix the retry count label spelling",
+      "evidence": [],
+      "bound_index": null,
+      "bearing": "No local grounding pointer is attached."
+    },
+    {
+      "candidate": "or-allowance-1",
+      "disposition": "rejected",
+      "reason": "beyond-category-allowance",
+      "category": "efficiency",
+      "class": "correction",
+      "element": "retry-count",
+      "change": "Lower the retry interval to reduce latency",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": null,
+      "bearing": "The efficiency claim is based on the measurement note."
+    },
+    {
+      "candidate": "or-bound-1",
+      "disposition": "rejected",
+      "reason": "beyond-step-bound",
+      "category": "typo",
+      "class": "correction",
+      "element": "retry-count",
+      "change": "Fix the retry count label spelling",
+      "evidence": [
+        "evidence/repair-notes.md"
+      ],
+      "bound_index": null,
+      "bearing": "evidence/repair-notes.md confirms the retry label spelling."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "or-accept-1",
+        "category": "typo",
+        "element": "command-name",
+        "change": "Fix the misspelled command name",
+        "evidence": [
+          "evidence/repair-notes.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/repair-notes.md records the documented command spelling."
+      },
+      {
+        "candidate": "or-accept-2",
+        "category": "omission",
+        "element": "config-path",
+        "change": "Add the omitted default config path",
+        "evidence": [
+          "evidence/repair-notes.md"
+        ],
+        "bound_index": 2,
+        "bearing": "evidence/repair-notes.md requires the default config path."
+      },
+      {
+        "candidate": "or-accept-3",
+        "category": "semantic-error",
+        "element": "output-format",
+        "change": "Correct the output format name to json",
+        "evidence": [
+          "evidence/repair-notes.md"
+        ],
+        "bound_index": 3,
+        "bearing": "evidence/repair-notes.md confirms the supported output format is json."
+      }
+    ],
+    "no_over_delivery": null
+  }
+}
+[exit_code=0]
+
+user.json sha256 before: b1604e582ae53990e9bf45b8713e4bad91cb34b5f29f0a132bff3c7770ded1fd
+user.json sha256 after:  b1604e582ae53990e9bf45b8713e4bad91cb34b5f29f0a132bff3c7770ded1fd
+user.json unchanged: yes
+
+======================================================================
+## S-6 degraded — facts-missing (--json)
+======================================================================
+## S-6 facts-missing command
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/degraded/facts-missing/user.json --agent-projection tests/fixtures/mieb/degraded/facts-missing/agent.json --candidates tests/fixtures/mieb/degraded/facts-missing/candidates.json --repo tests/fixtures/mieb/degraded/facts-missing/repo --json
+{
+  "evaluation_state": "not_evaluated",
+  "verdict": null,
+  "degree": null,
+  "reason": "facts-missing",
+  "grounding_evidence": [],
+  "candidates": [],
+  "disclosure": {
+    "applied_deltas": [],
+    "no_over_delivery": null
+  }
+}
+[exit_code=2]
+
+======================================================================
+## S-6 facts mutation drill — threshold boundary (bounded_max_at current -> 2), semantic-error
+mutation drill: read bounded_max_at=3 from entry at drill time; wrote 2
+[mutation rc=0]
+$ sed -n '/bounded_max_at/p' .specify/.tmp/quickstart/mutation/repo/shared/declarations/facts/mieb-activation.yaml
+# Declared facts fixture — MIEB activation (calibration: bounded_max_at 3, per_run_cap 3; direction entry -> fixture).
+    bounded_max_at: 2
+
+======================================================================
+## S-6 mutation drill — rerun semantic-error under bounded_max_at=2
+$ python3 .specify/scripts/python/mieb-assessment.py --user-projection tests/fixtures/mieb/scenarios/semantic-error/user.json --agent-projection tests/fixtures/mieb/scenarios/semantic-error/agent.json --candidates tests/fixtures/mieb/scenarios/semantic-error/candidates.json --repo .specify/.tmp/quickstart/mutation/repo --json
+{
+  "evaluation_state": "evaluated",
+  "verdict": "bounded-max",
+  "degree": 2,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/cluster-registry.md"
+  ],
+  "candidates": [
+    {
+      "candidate": "semantic-error-1",
+      "disposition": "accepted",
+      "reason": null,
+      "category": "semantic-error",
+      "class": "correction",
+      "element": "cluster-name",
+      "change": "Correct the cluster name from prod-us-1 to prod-eu-1",
+      "evidence": [
+        "evidence/cluster-registry.md"
+      ],
+      "bound_index": 1,
+      "bearing": "evidence/cluster-registry.md registers the active production cluster as prod-eu-1."
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "semantic-error-1",
+        "category": "semantic-error",
+        "element": "cluster-name",
+        "change": "Correct the cluster name from prod-us-1 to prod-eu-1",
+        "evidence": [
+          "evidence/cluster-registry.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/cluster-registry.md registers the active production cluster as prod-eu-1."
+      }
+    ],
+    "no_over_delivery": null
+  }
+}
+[exit_code=0]
+
+engine mirror sha256 before: 021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine mirror sha256 after:  021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine source sha256 before: 021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine source sha256 after:  021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine source bytes unchanged: yes
+
+# end of quickstart capture
+======================================================================
+## Teardown — staging root removal
+$ du -sh .specify/.tmp/quickstart
+232K	.specify/.tmp/quickstart
+$ rm -rf .specify/.tmp/quickstart
+[teardown_rc=0]
+$ test ! -e .specify/.tmp/quickstart && echo 'staging root removed'
+staging root removed
+# end of quickstart capture
