@@ -59,7 +59,7 @@ SC-007_note=final path: readonly + judgement guards + quickstart E-2…E-6 + smo
 SC-007_evidence=test-evidence/us5-guard-run.txt; test-evidence/quickstart-run.md; test-evidence/smoke-2026-12-18.txt
 
 SC-008_status=pass
-SC-008_value=FR-021 集成 owner 源与镜像两树对实现入口基线 c2e22442c 逐字节一致（git diff --exit-code 0，含 concurrency-check.py）；非 spec shared/ 零复述扫描 0 命中；常驻指令层三文件字节一致（H2 live 44 / template 43；INSTRUCTIONS_BUDGET_BYTES=43008）；flow-class 轴不动；confirmation gates 31 blocking / 0 violations；MIEB 零引用（除负向断言守卫自身 token）。
+SC-008_value=FR-021 集成 owner 源与镜像两树对实现入口基线 c2e22442c 逐字节一致（git diff --exit-code 0，含 concurrency-check.py）；非 spec shared/ 零复述扫描 0 命中；常驻指令层三文件字节一致（H2 live 44 / template 43；INSTRUCTIONS_BUDGET_BYTES=43008）；flow-class 轴不动；confirmation gates 30 blocking / 0 violations (closure-repair: owner-doc wording neutralized; scan-confirmation-gates count restored to the pinned 30)；MIEB 零引用（除负向断言守卫自身 token）。
 SC-008_note=supporting path: integration owners byte diff + scan + ambient instructions pins + MIEB scan
 SC-008_evidence=test-evidence/us6-boundary-guard-run.txt; test-evidence/us6-mieb-instructions.txt; test-evidence/quickstart-run.md
 
