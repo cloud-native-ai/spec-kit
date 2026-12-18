@@ -40,3 +40,28 @@ RESULT: PASS — zero hits
 classification: requirements.md line 10 is the authorized verbatim commission payload; lines 44/67/74/403 are dated external-reference or prohibition context; lines 214/244/371/397/442 name the forbidden literals as rules — no delivered artifact carries them.
 
 RESULT: VERBATIM PASS; DELIVERED SURFACE ZERO HITS
+
+## T047 re-verification at implement closure — requirements.md **Input** vs dispatch brief §1.1
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/brief-requirements.md
+requirements_path: .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+method: character-level comparison in Python (codepoint equality; payload text not echoed)
+
+outer_input_brief_len=63 outer_input_requirements_len=63
+outer_input_brief_sha256=9f3e4fe335d0e72d9027b7865b0a857c70163a837c739080af8375b11890abac
+outer_input_requirements_sha256=9f3e4fe335d0e72d9027b7865b0a857c70163a837c739080af8375b11890abac
+outer_input_charwise_diff=EMPTY
+outer_input_equal_codepoint_by_codepoint=True
+RESULT: PASS — exact character-level match
+
+confirmed_selection_brief_len=119 confirmed_selection_requirements_len=119
+confirmed_selection_brief_sha256=5baaace08632396eb09943f14af5bc0b092d3f6e698215ea1d3f8fdf83e7566c
+confirmed_selection_requirements_sha256=5baaace08632396eb09943f14af5bc0b092d3f6e698215ea1d3f8fdf83e7566c
+confirmed_selection_charwise_diff=EMPTY
+confirmed_selection_equal_codepoint_by_codepoint=True
+RESULT: PASS — exact character-level match
+
+requirements_sha256=7f44240f3d6abe240dfe549677e8687d5fb1a0b9461a2bcdb60ec1bc0ecdbc1e
+requirements_read_only_for_this_check=True
+requirements_sha256_matches_pkg1_recorded=True
+delivered_surface_rescan: see .specify/specs/130-mieb-bounded-overdelivery/test-evidence/single-surface.txt (port-prefix and foreign-path-literal hits 0 across 106 delivered files)
+RESULT: VERBATIM PASS (implement closure re-verification)

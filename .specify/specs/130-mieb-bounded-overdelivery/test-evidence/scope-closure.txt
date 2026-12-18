@@ -1,0 +1,228 @@
+# Scope closure audit — T045 — 130-mieb-bounded-overdelivery
+# date: 2026-12-18
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+# HEAD at capture: c10045247e435b8978b39054920c5e600765ca91 (+ working-tree changes and untracked evidence files: 9)
+# BASELINE (implement entry, checkpoint 06): 3561d13403b9c05e2a1b9930340d975753261b4c
+# command: git diff --name-only BASELINE (worktree vs baseline) union git ls-files --others --exclude-standard union this audit file
+change_set_total=148
+
+## Classification counts (disjoint primary class)
+EAS-named member (plan.md Expected Artifact Set, excluding the 2 lifecycle carriers): 111
+  of 122 declared EAS members: 122/122 exist on disk; changed since baseline = 113 (111 here + 2 lifecycle carriers); 9 plan-stage artifacts unchanged:
+    .specify/specs/130-mieb-bounded-overdelivery/contracts/declarations-and-projections.contract.md
+    .specify/specs/130-mieb-bounded-overdelivery/contracts/engine-and-report.contract.md
+    .specify/specs/130-mieb-bounded-overdelivery/contracts/owner-and-delta-policy.contract.md
+    .specify/specs/130-mieb-bounded-overdelivery/contracts/scenarios-and-guards.contract.md
+    .specify/specs/130-mieb-bounded-overdelivery/data-model.md
+    .specify/specs/130-mieb-bounded-overdelivery/feature-ref.md
+    .specify/specs/130-mieb-bounded-overdelivery/plan.md
+    .specify/specs/130-mieb-bounded-overdelivery/quickstart.md
+    .specify/specs/130-mieb-bounded-overdelivery/research.md
+lifecycle carrier (.specify/features.md 130 row + .specify/features/130-mieb-bounded-overdelivery.md; also EAS lifecycle-target members): 2
+spec-subtree evidence class (test-evidence/, notes/, baseline-failed.txt, coverage-baseline.txt; EAS-member verification.md counted under EAS): 35
+evidence-pattern cross-check (includes EAS-member verification.md): 36
+VIOLATION (paths outside the declared artifact classes): 0
+
+## EAS-named member — plan.md Expected Artifact Set (111)
+  .specify/instructions.md
+  .specify/scripts/bash/generate-instructions.sh
+  .specify/scripts/python/mieb-assessment.py
+  .specify/shared/declarations/facts/mieb-activation.yaml
+  .specify/shared/definitions/mieb-definitions.md
+  .specify/specs/130-mieb-bounded-overdelivery/tasks.md
+  .specify/specs/130-mieb-bounded-overdelivery/verification.md
+  .specify/templates/instructions-template.md
+  scripts/bash/generate-instructions.sh
+  scripts/python/mieb-assessment.py
+  shared/declarations/facts/mieb-activation.yaml
+  shared/definitions/mieb-definitions.md
+  templates/instructions-template.md
+  tests/contract/test_decision_governance_contracts.py
+  tests/contract/test_fast_fail_discipline.py
+  tests/contract/test_mieb_declarations.py
+  tests/contract/test_mieb_engine.py
+  tests/contract/test_mieb_owner.py
+  tests/contract/test_mieb_readonly.py
+  tests/contract/test_mieb_scenarios.py
+  tests/contract/test_pinning_distribution.py
+  tests/fixtures/mieb/degraded/README.md
+  tests/fixtures/mieb/degraded/agent-incomplete/agent.json
+  tests/fixtures/mieb/degraded/agent-incomplete/candidates.json
+  tests/fixtures/mieb/degraded/agent-incomplete/user.json
+  tests/fixtures/mieb/degraded/agent-missing/candidates.json
+  tests/fixtures/mieb/degraded/agent-missing/user.json
+  tests/fixtures/mieb/degraded/agent-unreadable/agent.json
+  tests/fixtures/mieb/degraded/agent-unreadable/candidates.json
+  tests/fixtures/mieb/degraded/agent-unreadable/user.json
+  tests/fixtures/mieb/degraded/candidate-incomplete/agent.json
+  tests/fixtures/mieb/degraded/candidate-incomplete/candidates.json
+  tests/fixtures/mieb/degraded/candidate-incomplete/user.json
+  tests/fixtures/mieb/degraded/candidate-missing/agent.json
+  tests/fixtures/mieb/degraded/candidate-missing/user.json
+  tests/fixtures/mieb/degraded/candidate-unreadable/agent.json
+  tests/fixtures/mieb/degraded/candidate-unreadable/candidates.json
+  tests/fixtures/mieb/degraded/candidate-unreadable/user.json
+  tests/fixtures/mieb/degraded/facts-incomplete/agent.json
+  tests/fixtures/mieb/degraded/facts-incomplete/candidates.json
+  tests/fixtures/mieb/degraded/facts-incomplete/repo/shared/declarations/facts/mieb-activation.yaml
+  tests/fixtures/mieb/degraded/facts-incomplete/user.json
+  tests/fixtures/mieb/degraded/facts-invalid-cap-range/agent.json
+  tests/fixtures/mieb/degraded/facts-invalid-cap-range/candidates.json
+  tests/fixtures/mieb/degraded/facts-invalid-cap-range/repo/shared/declarations/facts/mieb-activation.yaml
+  tests/fixtures/mieb/degraded/facts-invalid-cap-range/user.json
+  tests/fixtures/mieb/degraded/facts-invalid-non-integer/agent.json
+  tests/fixtures/mieb/degraded/facts-invalid-non-integer/candidates.json
+  tests/fixtures/mieb/degraded/facts-invalid-non-integer/repo/shared/declarations/facts/mieb-activation.yaml
+  tests/fixtures/mieb/degraded/facts-invalid-non-integer/user.json
+  tests/fixtures/mieb/degraded/facts-invalid-threshold-range/agent.json
+  tests/fixtures/mieb/degraded/facts-invalid-threshold-range/candidates.json
+  tests/fixtures/mieb/degraded/facts-invalid-threshold-range/repo/shared/declarations/facts/mieb-activation.yaml
+  tests/fixtures/mieb/degraded/facts-invalid-threshold-range/user.json
+  tests/fixtures/mieb/degraded/facts-invalid-unknown-member/agent.json
+  tests/fixtures/mieb/degraded/facts-invalid-unknown-member/candidates.json
+  tests/fixtures/mieb/degraded/facts-invalid-unknown-member/repo/shared/declarations/facts/mieb-activation.yaml
+  tests/fixtures/mieb/degraded/facts-invalid-unknown-member/user.json
+  tests/fixtures/mieb/degraded/facts-missing/agent.json
+  tests/fixtures/mieb/degraded/facts-missing/candidates.json
+  tests/fixtures/mieb/degraded/facts-missing/repo/notes.md
+  tests/fixtures/mieb/degraded/facts-missing/user.json
+  tests/fixtures/mieb/degraded/facts-unreadable/agent.json
+  tests/fixtures/mieb/degraded/facts-unreadable/candidates.json
+  tests/fixtures/mieb/degraded/facts-unreadable/repo/shared/declarations/facts/mieb-activation.yaml/unreadable-marker.txt
+  tests/fixtures/mieb/degraded/facts-unreadable/user.json
+  tests/fixtures/mieb/degraded/user-incomplete/agent.json
+  tests/fixtures/mieb/degraded/user-incomplete/candidates.json
+  tests/fixtures/mieb/degraded/user-incomplete/user.json
+  tests/fixtures/mieb/degraded/user-missing/agent.json
+  tests/fixtures/mieb/degraded/user-missing/candidates.json
+  tests/fixtures/mieb/degraded/user-unreadable/agent.json
+  tests/fixtures/mieb/degraded/user-unreadable/candidates.json
+  tests/fixtures/mieb/degraded/user-unreadable/user.json
+  tests/fixtures/mieb/layer/.specify/shared/declarations/facts/mieb-activation.yaml
+  tests/fixtures/mieb/layer/shared/declarations/facts/mieb-activation.yaml
+  tests/fixtures/mieb/mutations/README.md
+  tests/fixtures/mieb/mutations/verdicts-four.yaml
+  tests/fixtures/mieb/mutations/verdicts-two.yaml
+  tests/fixtures/mieb/scenarios/no-evidence/agent.json
+  tests/fixtures/mieb/scenarios/no-evidence/candidates-message-as-evidence.json
+  tests/fixtures/mieb/scenarios/no-evidence/candidates-unresolvable-pointer.json
+  tests/fixtures/mieb/scenarios/no-evidence/candidates-zero-delta.json
+  tests/fixtures/mieb/scenarios/no-evidence/candidates.json
+  tests/fixtures/mieb/scenarios/no-evidence/evidence/record.md
+  tests/fixtures/mieb/scenarios/no-evidence/expected.json
+  tests/fixtures/mieb/scenarios/no-evidence/user.json
+  tests/fixtures/mieb/scenarios/omitted-flag/agent.json
+  tests/fixtures/mieb/scenarios/omitted-flag/candidates.json
+  tests/fixtures/mieb/scenarios/omitted-flag/evidence/manifest.yaml
+  tests/fixtures/mieb/scenarios/omitted-flag/evidence/release-note.md
+  tests/fixtures/mieb/scenarios/omitted-flag/evidence/runbook.md
+  tests/fixtures/mieb/scenarios/omitted-flag/expected.json
+  tests/fixtures/mieb/scenarios/omitted-flag/user.json
+  tests/fixtures/mieb/scenarios/over-reach/agent.json
+  tests/fixtures/mieb/scenarios/over-reach/candidates.json
+  tests/fixtures/mieb/scenarios/over-reach/evidence/repair-notes.md
+  tests/fixtures/mieb/scenarios/over-reach/expected.json
+  tests/fixtures/mieb/scenarios/over-reach/user.json
+  tests/fixtures/mieb/scenarios/semantic-error/agent.json
+  tests/fixtures/mieb/scenarios/semantic-error/candidates.json
+  tests/fixtures/mieb/scenarios/semantic-error/evidence/cluster-registry.md
+  tests/fixtures/mieb/scenarios/semantic-error/evidence/release-note.md
+  tests/fixtures/mieb/scenarios/semantic-error/expected.json
+  tests/fixtures/mieb/scenarios/semantic-error/user.json
+  tests/fixtures/mieb/scenarios/typo/agent.json
+  tests/fixtures/mieb/scenarios/typo/candidates-mixed-evidence.json
+  tests/fixtures/mieb/scenarios/typo/candidates.json
+  tests/fixtures/mieb/scenarios/typo/evidence/cli-reference.md
+  tests/fixtures/mieb/scenarios/typo/expected.json
+  tests/fixtures/mieb/scenarios/typo/user.json
+
+## lifecycle carrier — EAS lifecycle-target (2)
+  .specify/features.md
+  .specify/features/130-mieb-bounded-overdelivery.md
+
+## spec-subtree evidence class (35)
+  .specify/specs/130-mieb-bounded-overdelivery/baseline-failed.txt
+  .specify/specs/130-mieb-bounded-overdelivery/coverage-baseline.txt
+  .specify/specs/130-mieb-bounded-overdelivery/notes/pre-change-measurements.md
+  .specify/specs/130-mieb-bounded-overdelivery/notes/red-first-evidence.md
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/coverage-accounting.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/final-gates.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/implement-e2-baseline.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/implement.jsonl
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/mirror-parity.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg1-targeted-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg1-targeted-run.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg3-targeted-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg3-targeted-run.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg4-targeted-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg4-targeted-run.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg5-targeted-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg5-targeted-run.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-full-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-full-run.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-t048-guard-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-targeted-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-targeted-run.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-us7-guard-failed-names.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/red-first-2026-12-18.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/scope-closure.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/single-surface.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us1-owner.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us2-evidence.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us3-engine-core.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us4-overreach.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us5-report.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us6-integration.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us7-mutations.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/us7-scenarios.txt
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/verbatim-check-implement.txt
+
+## VIOLATION (0)
+
+## Required assertions
+### five integration owners + two read-only engines byte-identical to T001 baseline pins
+shared/definitions/decision-definitions.md  sha256=977db095022af862ad41bcc9067df608577b88e8ebe08e71b8e11d033f09dbb7  equals_t001_pin=True  diff_vs_baseline_empty=True
+shared/guidelines/confirmation-gates.md  sha256=edf7ad9984baabc6ef1dd45379b9bcc066845820d97eaa941851e8151340ee5e  equals_t001_pin=True  diff_vs_baseline_empty=True
+shared/guidelines/fast-fail.md  sha256=fabf6e87c9af32241ad116089b81ec00e7ae56b068eae1a7bf1ba89cab75dba8  equals_t001_pin=True  diff_vs_baseline_empty=True
+shared/definitions/context-management-definitions.md  sha256=473f5074d4f3c44e364d7176cb5e9049d63ea0ea1898a9a6b5ff17c80574768b  equals_t001_pin=True  diff_vs_baseline_empty=True
+shared/definitions/prompt-adherence-definitions.md  sha256=7709fc65db2d5840cd1af22c58ddb9b7632ad4d0f4e76785dcca36d763abe6b5  equals_t001_pin=True  diff_vs_baseline_empty=True
+scripts/python/context-audit.py  sha256=ac5df853d34cf27cf86aff3d43a2757a34f883cb70938154f856d31e2807192e  equals_t001_pin=True  diff_vs_baseline_empty=True
+scripts/python/prompt-adherence.py  sha256=ce0921538fdc0f797e8972e39004c356eaf35ed421555f24291ad2734039623e  equals_t001_pin=True  diff_vs_baseline_empty=True
+RESULT: PASS — all 7 files byte-identical to T001 pins
+
+### 129 and earlier spec directories zero changes
+changed paths under .specify/specs/ outside 130-mieb-bounded-overdelivery: []
+RESULT: PASS — zero changes to 129 and earlier spec directories
+
+### Markdown / YAML / structural checks on changed artifacts
+changed markdown files: 21; utf-8 decode/parse failures: []
+changed yaml files: 12; yaml.safe_load failures: []
+placeholder-pattern hits in changed markdown/yaml: [('.specify/templates/instructions-template.md', ['{{PROJECT_NAME}}', '{{PROJECT_ROOT}}']), ('templates/instructions-template.md', ['{{PROJECT_NAME}}', '{{PROJECT_ROOT}}'])]
+placeholder note: {{PROJECT_NAME}} and {{PROJECT_ROOT}} at templates/instructions-template.md lines 273-274 are pre-existing intentional generator substitution tokens present byte-identically at the baseline (git show baseline:templates/instructions-template.md); the MIEB diff appends only 6 lines at the end and adds no placeholder.
+changed python files: 10; ast.parse failures: []
+changed json files: 69; json parse failures: 3 — all deliberately malformed degraded fixtures (tests/fixtures/mieb/degraded/{agent-unreadable/agent.json,candidate-unreadable/candidates.json,user-unreadable/user.json}) authored to exercise the *-unreadable degradation path; all other 66 JSON files parse
+features.md consistency: **Total Features** = 124; data rows = 124; only the header Last Updated line and the 130 row changed.
+RESULT: PASS — all edited Markdown/YAML artifacts parse and add no unexpanded placeholder
+
+### scripts/bash/generate-instructions.sh edits limited to budget constant and raise record
+changed added/removed lines vs baseline (14):
+  -INSTRUCTIONS_BUDGET_BYTES=43008
+  +    #
+  +    # Raise record (Feature 130 - MIEB ambient section):
+  +    #   old value: 43008
+  +    #   new value: 45056
+  +    #   measured live size after injection: 43653 B (this repository, 2026-12-18)
+  +    #   reason: the new `## MIEB (Make It Even Better · 我可以做的更好)` pointer
+  +    #     section. The trunk had consumed the 113 raise's headroom since
+  +    #     2026-11-28, so the section crossed the old budget; no existing section was
+  +    #     trimmed. The owner page carries every rule; this section is a pointer.
+  +    #   rule: the historical smallest-N*1024 headroom rule - the smallest N*1024 (N=44)
+  +    #     with (N*1024 - 1) - 43653 >= 1024. 44032 fails (378 B); 45056 leaves 1402 B
+  +    #     and is the first that passes. The run reports the measured headroom below.
+  +INSTRUCTIONS_BUDGET_BYTES=45056
+only hunk: raise-record comment block + INSTRUCTIONS_BUDGET_BYTES 43008 -> 45056
+RESULT: PASS — generator edits limited to budget constant and raise record
+
+## Final reading
+violation_count=0; change_set_total=148; EAS_changed=111; lifecycle_changed=2; evidence_changed=35
+T045 RESULT: PASS — violation count 0

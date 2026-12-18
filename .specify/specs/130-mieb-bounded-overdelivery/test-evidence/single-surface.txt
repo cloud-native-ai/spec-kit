@@ -1,0 +1,71 @@
+# T046 US8 — single-surface and port-discipline verification (2026-12-18)
+
+Declared surfaces only:
+- one owner document: `shared/definitions/mieb-definitions.md` (+ `.specify/` mirror)
+- one declared facts entry: `shared/declarations/facts/mieb-activation.yaml` (+ `.specify/` mirror)
+- one read-only engine with two report faces: `scripts/python/mieb-assessment.py` (+ `.specify/` mirror)
+- one ambient instructions section: `## MIEB (Make It Even Better · 我可以做的更好)` in `templates/instructions-template.md` and `.specify/instructions.md` (count 1 each)
+- five seeded scenario fixture sets: `tests/fixtures/mieb/scenarios/{typo,omitted-flag,semantic-error,no-evidence,over-reach}`
+- five guard modules: `tests/contract/test_mieb_{owner,declarations,engine,readonly,scenarios}.py`
+
+```
+### single-surface and port-discipline scan (delivered MIEB surfaces)
+scanned_files=106
+[ah_prefix_usage_token] hits=0 files=[]
+[dot_ah_path_literal] hits=0 files=[]
+[foreign_project_path_literal] hits=0 files=[]
+[absolute_storage_path_literal] hits=1 files=['.specify/instructions.md']
+owner_docs=['mieb-definitions.md']
+facts_entries=['mieb-activation.yaml']
+engines=['mieb-assessment.py']
+guard_modules=['test_mieb_declarations.py', 'test_mieb_engine.py', 'test_mieb_owner.py', 'test_mieb_readonly.py', 'test_mieb_scenarios.py'] (count=5)
+seeded_scenario_sets=['no-evidence', 'omitted-flag', 'over-reach', 'semantic-error', 'typo'] (count=5)
+ambient_heading_template_count=1 live_count=1
+
+### declared single-surface guard legs
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py::test_the_artifact_classes_are_single_instances tests/contract/test_mieb_owner.py::test_no_mieb_named_artifact_outside_the_declared_surfaces tests/contract/test_mieb_owner.py::test_engine_is_stdlib_only_and_adds_no_network_or_dependency tests/contract/test_mieb_owner.py::test_the_value_domains_are_declared_once
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py::test_the_artifact_classes_are_single_instances tests/contract/test_mieb_owner.py::test_no_mieb_named_artifact_outside_the_declared_surfaces tests/contract/test_mieb_owner.py::test_engine_is_stdlib_only_and_adds_no_network_or_dependency tests/contract/test_mieb_owner.py::test_the_value_domains_are_declared_once
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [4 items]
+
+....                                                                     [100%]
+============================== 4 passed in 6.52s ===============================
+rc=0
+
+### changed/new surface inventory since implement-entry baseline
+new/changed command templates: []
+new/changed skills: []
+new/changed agents: []
+new/changed docs: []
+new/changed .py files under scripts/: ['scripts/python/mieb-assessment.py']
+new/changed .py files under tests/: ['tests/contract/test_decision_governance_contracts.py', 'tests/contract/test_fast_fail_discipline.py', 'tests/contract/test_mieb_declarations.py', 'tests/contract/test_mieb_engine.py', 'tests/contract/test_mieb_owner.py', 'tests/contract/test_mieb_readonly.py', 'tests/contract/test_mieb_scenarios.py', 'tests/contract/test_pinning_distribution.py']
+pyproject.toml touched: False
+network/scheduler/store/registry named paths touched: ['tests/fixtures/mieb/scenarios/semantic-error/evidence/cluster-registry.md']
+
+### confirmation gate scanner baseline delta
+$ python3 scripts/python/scan-confirmation-gates.py --json | python3 -c ...
+total=30 violations=0
+T001 baseline: total=30 violations=0; delta: 0 new blocking violations
+
+### five owner files + two read-only engines byte-identical to T001 pins
+977db095022af862ad41bcc9067df608577b88e8ebe08e71b8e11d033f09dbb7  shared/definitions/decision-definitions.md
+edf7ad9984baabc6ef1dd45379b9bcc066845820d97eaa941851e8151340ee5e  shared/guidelines/confirmation-gates.md
+fabf6e87c9af32241ad116089b81ec00e7ae56b068eae1a7bf1ba89cab75dba8  shared/guidelines/fast-fail.md
+473f5074d4f3c44e364d7176cb5e9049d63ea0ea1898a9a6b5ff17c80574768b  shared/definitions/context-management-definitions.md
+7709fc65db2d5840cd1af22c58ddb9b7632ad4d0f4e76785dcca36d763abe6b5  shared/definitions/prompt-adherence-definitions.md
+ac5df853d34cf27cf86aff3d43a2757a34f883cb70938154f856d31e2807192e  scripts/python/context-audit.py
+ce0921538fdc0f797e8972e39004c356eaf35ed421555f24291ad2734039623e  scripts/python/prompt-adherence.py
+```
+
+Note on the extra absolute-path probe: the one `/storage/` hit in `.specify/instructions.md` is pre-existing line 286 (`- **Root Path**: /storage/project/cloud-native-ai/spec-kit`), present byte-identically at the implement-entry baseline; it is not introduced by MIEB (the template has zero such hits; the MIEB ambient section adds none).
+
+Fact single-declaration check: the value domains live once in the facts entry (`test_the_value_domains_are_declared_once` passed), the owner document is the single meaning point, and `test_the_artifact_classes_are_single_instances` / `test_no_mieb_named_artifact_outside_the_declared_surfaces` / `test_engine_is_stdlib_only_and_adds_no_network_or_dependency` all passed (4/4).
+
+No new command, skill, store, registry, ledger, scheduler, dependency, network call, decision class, confirmation gate, context layer, prompt-adherence signal or second vocabulary: command templates / skills / agents / docs touched = 0; `pyproject.toml` untouched; the only new/changed .py under `scripts/` is the single engine; eight `.py` files under `tests/` are the five guards plus the three Fact Impact Sweep re-pinned tests; five owner files + two read-only engines byte-identical to T001 pins; confirmation-gate scanner total 30 / violations 0 (baseline delta zero).
