@@ -33,5 +33,16 @@ master mid-run; not code regressions. One additional false positive:
    FIX: exclude `.specify/state` from the walk (commit 260d91e18) and allowlist 131's evidence file (commit a18d8beb7).
    Verified: `tests/contract/test_mieb_owner.py` → 25 passed.
 
-## Round 3 — settled tree re-run (post-merge-suite-r3.txt)
-TBD — filled after re-run.
+## Round 3 — main-repo re-run still overlapped concurrent 133 line activity (post-merge-suite-r3.txt)
+HEAD had moved to e1b18e527 and then 0dae5dc30 (133's U6 records) while 133's driver kept writing main-repo
+files during the run (`git status` showed new 133 untracked files mid-run) -> 7 tree-state/churn names
+(concurrency teams, isomorphism, non-disposable git-status, watch-target hook selftest, seal live-spec-tree,
+structure-review readonly, line-run digest). Not code regressions; same interference class as Round 2.
+
+## Decisive clean-worktree full suite (post-merge-suite-clean-worktree.txt)
+Detached clean worktree at HEAD 0dae5dc30 (`git worktree add --detach /tmp/cw-130-final HEAD`):
+full suite -> 278 failed / 11711 passed (+2 serial failed / 16 passed), failed names 280;
+`comm -13 baseline-failed.txt` -> **0 new failures**.
+
+Verdict: post-merge gate **pass-with-attribution** (no code regression; main-tree residual names are
+environment residue and concurrent-line interference; clean integrated tree has zero new failures).
