@@ -1,0 +1,13 @@
+{
+  "id": "20261218T033608Z-speckit-checklist",
+  "path": ".specify/feedback/20261218T033608Z-speckit-checklist.md",
+  "duplicate": false,
+  "count_since_submission": 894,
+  "open_count": 35,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 35,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
