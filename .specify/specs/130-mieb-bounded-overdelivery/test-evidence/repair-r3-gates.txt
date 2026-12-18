@@ -1,0 +1,172 @@
+# repair-r3 deterministic gates — 130-mieb-bounded-overdelivery
+# date: 2026-12-18  (worktree root as repo; rerun after analyze 回环3 r3-a1-F001 SC-002 fix)
+
+## 1. validate-requirements.py
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+file: .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 461 lines, 40 definition rows, 7 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## 2. validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/130-mieb-bounded-overdelivery/tasks.md
+PASS: .specify/specs/130-mieb-bounded-overdelivery/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## 3. pre-analyze-check.py --stage requirements
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --stage requirements --repo .
+decision=pass stage=requirements
+summary: {"errors": 0, "advisories": 426, "waived": 0, "fr": 29, "sc": 11, "tasks": 51, "clauses": 35, "files": 13}
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=426 waived=0
+rc=0
+
+## 4. pre-analyze-check.py --stage plan
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --stage plan --repo .
+decision=pass stage=plan
+summary: {"errors": 0, "advisories": 426, "waived": 0, "fr": 29, "sc": 11, "tasks": 51, "clauses": 35, "files": 13}
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=426 waived=0
+rc=0
+
+## 5. pre-analyze-check.py --stage tasks
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --stage tasks --repo .
+decision=pass stage=tasks
+summary: {"errors": 0, "advisories": 426, "waived": 0, "fr": 29, "sc": 11, "tasks": 51, "clauses": 35, "files": 13}
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=426 waived=0
+rc=0
+
+## 6. decomposition-check.py --mode plan
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode plan --requirements .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 29, "task_count": null, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-18T04:09:04Z"}
+rc=0
+
+## 7. decomposition-check.py --mode tasks
+$ python3 /storage/project/cloud-native-ai/spec-kit/skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/130-mieb-bounded-overdelivery/requirements.md --tasks .specify/specs/130-mieb-bounded-overdelivery/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 29, "task_count": 51, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-18T04:09:04Z"}
+rc=0
+
+## 8. validate-checklist.py
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/130-mieb-bounded-overdelivery/checklists/requirements-quality-2026-12-18.md --requirements .specify/specs/130-mieb-bounded-overdelivery/requirements.md --json
+{
+  "file": ".specify/specs/130-mieb-bounded-overdelivery/checklists/requirements-quality-2026-12-18.md",
+  "status": "ok",
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {
+    "lines": 102,
+    "items": 40,
+    "traceable": 40,
+    "traceability_ratio": 1.0
+  },
+  "checks": [
+    [
+      "chk-contiguous",
+      "pass",
+      0
+    ],
+    [
+      "traceability",
+      "pass",
+      0
+    ],
+    [
+      "forbidden-leading",
+      "pass",
+      0
+    ],
+    [
+      "file-line",
+      "pass",
+      0
+    ],
+    [
+      "soft-cap",
+      "pass",
+      0
+    ]
+  ]
+}
+rc=0
+
+## 9. validate-decision-tensions.py
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/130-mieb-bounded-overdelivery
+spec: .specify/specs/130-mieb-bounded-overdelivery
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 507 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+rc=0
+
+## 10. account-clause-coverage.py
+$ python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/130-mieb-bounded-overdelivery
+spec-dir: .specify/specs/130-mieb-bounded-overdelivery
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 434 files: parsed 331 + named-unparseable 103 == 434  [relational sentinel OK]
+  per form (counts owned by notes/clause-form-census.md, re-derive, never restate): md-bold-closed 232 files/2616 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 102 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+  .yaml: parsed 7 / total 7 / named 0
+named-unparseable: 103
+clause universe: 3402 distinct names over 331 parsed files (3421 ids extracted)
+  collapsed: 19 extracted ids share a name with another in the same file, so the distinct-name denominator is smaller than the id count — the owner's yaml-openapi form names a clause by its HTTP method key, which one file may declare under several paths. Reported, never absorbed; qualifying those ids is research.md A-8, not this run's call.
+
+== clause coverage (universe: contract files per the owner's forms; claimed: tasks.md [green:] declarations) ==
+claimed clauses (this feature): 35
+baseline: .specify/specs/130-mieb-bounded-overdelivery/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+  [785 baseline-internal UNCOVERED lines omitted]
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 29
+FR claimed: 29
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 35, scanned files 434, clause universe 3402, FR universe 29
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 29 of 29 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+rc=0
+
+## 11. sync-mirrors.py --check
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (141 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+rc=0
+
+## 12. residual wording check
+$ grep -n '改动条目中一个值\|改动条目一个值' .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+rc=1 (no match = old unconditional phrase gone)
+
+$ grep -n '改变判决\|判决不变\|观察判决' .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+363:- **SC-002**: 单一声明事实条目 `shared/declarations/facts/mieb-activation.yaml`（含镜像）存在并拥有 FR-011 点名的每个机器可读值域；引擎经 `scripts/python/declaration_reader.py` 读取它，且源码不含判决/状态/类/disposition/理由 token 集或上限值的字面量副本（唯一豁免：命名唯一 degree 算法的度量标识 [[STR-007]]、FR-009 固定句，以及 facts 条目自身缺失/不可读/不完整/越域时的两行 fail-closed 降级词汇块 `FALLBACK_STATE` / `FALLBACK_FACTS_REASONS`——仅命名 `not_evaluated` 与 `facts-*` 降级理由，绝不咨询于已评估路径）；改动条目声明值即改变声明的期望结局且无需改引擎源码——阈值腿跨过 `bounded_max_at-1` → `bounded_max_at` 边界改变判决（`small` → `bounded-max`），cap 腿跨过已接受 → `beyond-step-bound` 边界改变对应候选 disposition（`accepted` → `beyond-step-bound`）而判决不变（变异演练；判据：条目结构断言 + 引擎源码扫描 + 变异前后读数；证据指针：守卫输出与 `test-evidence/`） **Path**: final
+377:- **SC-002 Source**: facts 条目读取；引擎源码 token 字面量扫描；改动条目声明值并观察声明的期望结局改变的变异演练——阈值腿改变判决（`small` → `bounded-max`），cap 腿改变对应候选 disposition（`accepted` → `beyond-step-bound`）而判决不变（命令行与输出捕获）。
+rc=0

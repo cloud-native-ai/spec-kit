@@ -360,7 +360,7 @@ requirements 阶段产物满足确定性门禁与固定身份纪律：`validate-
 ### Measurable Outcomes
 
 - **SC-001**: MIEB owner 文档存在于框架源 `shared/definitions/mieb-definitions.md` 与运行时镜像 `.specify/shared/definitions/mieb-definitions.md` 且声明每个具名事实类恰一次——概念、五成员增量集、小步界、裁定上限、非目标、证据门、两投影、三判决、降级状态与五个边界；固定串扫描找不到增量集或判决集作为机器可读值域或 owner 含义的第二处声明（本规格的需求正文陈述义务，不是此类声明——FR-028）；源与镜像经 `sync-mirrors.py --check` 报告逐字节一致（判据：owner 结构断言 + 固定串扫描 + 镜像检查；证据指针：守卫输出与 `test-evidence/`） **Path**: final
-- **SC-002**: 单一声明事实条目 `shared/declarations/facts/mieb-activation.yaml`（含镜像）存在并拥有 FR-011 点名的每个机器可读值域；引擎经 `scripts/python/declaration_reader.py` 读取它，且源码不含判决/状态/类/disposition/理由 token 集或上限值的字面量副本（唯一豁免：命名唯一 degree 算法的度量标识 [[STR-007]]、FR-009 固定句，以及 facts 条目自身缺失/不可读/不完整/越域时的两行 fail-closed 降级词汇块 `FALLBACK_STATE` / `FALLBACK_FACTS_REASONS`——仅命名 `not_evaluated` 与 `facts-*` 降级理由，绝不咨询于已评估路径）；改动条目中一个值即改变判决且无需改引擎源码（变异演练；判据：条目结构断言 + 引擎源码扫描 + 变异前后读数；证据指针：守卫输出与 `test-evidence/`） **Path**: final
+- **SC-002**: 单一声明事实条目 `shared/declarations/facts/mieb-activation.yaml`（含镜像）存在并拥有 FR-011 点名的每个机器可读值域；引擎经 `scripts/python/declaration_reader.py` 读取它，且源码不含判决/状态/类/disposition/理由 token 集或上限值的字面量副本（唯一豁免：命名唯一 degree 算法的度量标识 [[STR-007]]、FR-009 固定句，以及 facts 条目自身缺失/不可读/不完整/越域时的两行 fail-closed 降级词汇块 `FALLBACK_STATE` / `FALLBACK_FACTS_REASONS`——仅命名 `not_evaluated` 与 `facts-*` 降级理由，绝不咨询于已评估路径）；改动条目声明值即改变声明的期望结局且无需改引擎源码——阈值腿跨过 `bounded_max_at-1` → `bounded_max_at` 边界改变判决（`small` → `bounded-max`），cap 腿跨过已接受 → `beyond-step-bound` 边界改变对应候选 disposition（`accepted` → `beyond-step-bound`）而判决不变（变异演练；判据：条目结构断言 + 引擎源码扫描 + 变异前后读数；证据指针：守卫输出与 `test-evidence/`） **Path**: final
 - **SC-003**: 引擎确定且只读：同输入两次运行逐字节一致；调用前后沙箱快照显示零文件写入；无网络调用、存储或缓存创建；`-h`/`--help`/`--version` 零副作用作答、未声明选项（含裸 `--` 之后）被非零拒绝且不进入主动作；完成评估退出 0、降级/出格读数拒绝/用法错误退出 2、1 刻意不用（判据：两次运行哈希比较 + 前后快照 + CLI 退出码读数；证据指针：守卫输出与 `test-evidence/`） **Path**: final
 - **SC-004**: 证据门成立：无证据场景产出 off 判决、degree 0、零增量与逐字固定句 [[STR-001]]；固定句恰在运行应用零增量且至少一个候选因无接地证据被拒时记录、否则缺席；每个场景中的每个已接受增量都点名可解析接地指针；播种的不可解析指针腿令场景转红（判据：无证据场景读数与披露 + 零增量非证据腿 + 指针解析运行；证据指针：场景输出与 `test-evidence/`） **Path**: final
 - **SC-005**: 五个种子验收场景经唯一入口 `scripts/bash/run-tests.sh` 运行并报告其声明的可观测结局；整个种子集通过，且翻转任一期望结局即令其检查转红；efficiency 与 safety 由守卫准入腿各在 bounded-max 允许下接受一个候选（判据：runner 完整输出逐名比对基线 + 每场景翻转腿的运行；证据指针：runner 输出与测试记录） **Path**: final
@@ -374,7 +374,7 @@ requirements 阶段产物满足确定性门禁与固定身份纪律：`validate-
 ### Measurement Sources & Collection Methods
 
 - **SC-001 Source**: owner 文件单次读取 + 增量集/判决集声明的固定串扫描；运行时镜像与框架源的 `cmp` 与 `sync-mirrors.py --check` 输出。
-- **SC-002 Source**: facts 条目读取；引擎源码 token 字面量扫描；改动条目一个值并观察判决变化的变异演练（命令行与输出捕获）。
+- **SC-002 Source**: facts 条目读取；引擎源码 token 字面量扫描；改动条目声明值并观察声明的期望结局改变的变异演练——阈值腿改变判决（`small` → `bounded-max`），cap 腿改变对应候选 disposition（`accepted` → `beyond-step-bound`）而判决不变（命令行与输出捕获）。
 - **SC-003 Source**: 两次引擎调用 stdout 捕获与哈希；沙箱前后树快照；CLI 退出码与选项调用读数。
 - **SC-004 Source**: 无证据场景读数与披露；零增量非证据腿断言固定句缺席；指针解析运行含不可解析指针种子腿。
 - **SC-005 Source**: 一次唯一 runner 调用完整输出捕获并与基线逐名比对；每个种子红翻转腿的运行。
