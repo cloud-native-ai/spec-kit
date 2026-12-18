@@ -1,0 +1,42 @@
+# Specification Quality Checklist: Pre-Action Structure Review（行动前结构审视）
+
+**Purpose**: Validate specification completeness and quality before proceeding to planning
+**Created**: 2026-12-18
+**Feature**: [requirements.md](../requirements.md)
+
+## Content Quality
+
+- [x] Implementation details follow the class-scoped rule: `execution`-class criteria name technical carriers only on the machine-observable acceptance surface with a measurable result (spec paths, declared facts entry, engine and reading record named as acceptance-surface carriers; internal design stays in plan)
+- [x] Focused on user value and business needs — the gate answers "how much structure does this request deserve" before the first real action; class verdict, explicit graph, degree bound, named serial reason and one read-only reading
+- [x] Written for non-technical stakeholders — 按全局基准读者写作；术语首次出现带中文解释或路径指针（读者基准 owner：`.specify/shared/guidelines/user-facing-comprehension.md`）
+- [x] All mandatory sections completed — Related Feature / User Scenarios & Testing / Requirements / Success Criteria 齐备；另有 Overview、现状锚点、既有约束、显式排除项、Key Entities、Runtime Stack & Dependency Ownership、Execution Premises、Inherited Blockers、Measurement Sources、Assumptions、Open Questions、Architecture、Shared Strings、Clarifications
+
+## Requirement Completeness
+
+- [x] No NEEDS CLARIFICATION markers remain — 校验器 `marker-count` pass (0)
+- [x] Requirements are testable and unambiguous — FR-001…FR-025 每条带「可复算判据」；SC-001…SC-010 均为可判定表述
+- [x] Stability / containment claims name a baseline referent and a derivable allowed-delta set (owner: `.specify/shared/guidelines/closed-set-claims.md`) — FR-025 的变更集界以「声明目标集」为基线参照物并列出成员；SC-008 / SC-010 以 implement-entry baseline 与基线失败名集为参照物；未定义聚合词不使用
+- [x] Success criteria are measurable — 每条 SC 有判据与证据来源（`### Measurement Sources & Collection Methods` 逐条对应）
+- [x] Success criteria follow the class-scoped technology-agnostic rule — `execution` 类验收面技术载体（路径、声明条目、引擎、退出码、镜像比较）均带可测结果
+- [x] All acceptance scenarios are defined — 6 个用户故事共 28 条 Given/When/Then，逐条显式引用 SC
+- [x] Edge cases are identified — 15 条边界情形（不可判定回落、trivial 反碎片化、上限绑定、验证者即执行者、carrier 消失、事实缺失/越域、运行中变化回基线、自动面无人值守、flow-class 正交、未声明字段、顶层 units 集合检查、既有 reading judge 容忍附加块、MIEB 缺失、常驻指令层、条件字段）
+- [x] Scope is clearly bounded — 显式排除项 9 条 + FR-004 / FR-005 + FR-025 有界编辑集
+- [x] Dependencies and assumptions identified — A-01…A-17；RS-001…RS-010；EP-001…EP-006；Inherited Blockers 指向 plan 侧
+- [x] Open Questions carries no blocking item and every entry has a disposition — Q-01 为非阻塞标定问题，disposition: `deferred`（owner: plan 设计记录与 implement 事实条目落盘；timing: plan / implement）
+- [x] Architecture assertions each trace to an FR, SC or explicit constraint; plan references rather than repeats — § Architecture 四组断言逐条括注 FR 编号；详细设计归 plan
+
+## Feature Readiness
+
+- [x] All functional requirements have clear acceptance criteria — 每条 FR 带可复算判据并挂到 SC 或 Acceptance Scenario
+- [x] User scenarios cover primary flows — 统一前置门（US1）、显式执行图（US2）、粒度界（US3）、不可分解路径（US4）、只读读数（US5）、边界/双身份/seeded 验收（US6）
+- [x] Feature meets measurable outcomes defined in Success Criteria — SC-001…SC-007 为 `final` 路径，SC-008…SC-010 为 `supporting` 路径，全部被至少一条 Acceptance Scenario 引用
+- [x] Implementation details stay within the class-scoped exception — 无 expression 泄漏；判定面精确旗标与标定数值推迟到 plan（Q-01）
+
+## Notes
+
+- Deterministic checker run（verbatim 记录于 `../test-evidence/requirements-validator.txt`）：`status: ok`；`id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` / `path-marker` / `assumptions-required` 全部 pass；`scanned: 395 lines, 35 definition rows, 4 shared strings`；0 error(s), 0 warning(s)，rc=0。
+- Flow-class lookup（`../test-evidence/flow-class-lookup.txt`）：`flow_class: execution`、`flow_type: -`、`source: declaration`，rc 0（落盘前 `declaration-malformed` 降级读数见 `../test-evidence/flow-class-lookup-before.txt`）。
+- Pre-analyze gate（`../test-evidence/pre-analyze.txt`）：`decision=pass`，0 error；预期 missing-path advisory 均为尚未落盘的 owner 定义、声明 fact、其镜像路径（plan/implement 交付物）；`fr=25, sc=10`。
+- 本阶段为文档型阶段：测试预算 `status=not-run-docs-only`（E3 行见 `../test-evidence/requirements.jsonl`，stage_base=`3ee961a17`）。
+- 委托原文逐字校验见 `../test-evidence/verbatim-check.txt`（brief §1.1 的两段原文逐字符命中 `**Input**` 载荷）。
+- 特性绑定：requirements 阶段按固定身份注册 Feature 131（`Draft`），候选 093/060/064/070/094/095/122 复核不改绑；绑定待 clarify 按 reuse-first 门复扫（A-09）。

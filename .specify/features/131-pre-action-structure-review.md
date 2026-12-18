@@ -1,0 +1,67 @@
+# Feature Detail: Pre-Action Structure Review（行动前结构审视）
+
+**Feature ID**: 131
+**Name**: Pre-Action Structure Review（行动前结构审视）
+**Description**: 从 ai-harness 099/104 移植行动前结构审视（缺口 G2）到 spec-kit：新增 owner 定义（`shared/definitions/pre-action-structure-review-definitions.md`）、声明事实条目（`shared/declarations/facts/pre-action-structure-review.yaml`）与只读确定性判定引擎（`scripts/python/structure-review-check.py`）；把结构面就地接入既有 Concurrency Obligation 一次性前置评估与 concurrency reading record（同一触发、同一 run 身份、同一读数记录、`evidence.structure` 块、零第二存储）；交付可判定的四类结构分类、显式 superagent↔subagent 执行图、粒度界（粒度下限 / 协调成本测试 / 单元数上限）、不可分解路径（既有封闭 serial-reason 词表）、显式降级、只读判定面与四项 seeded 验收场景；MIEB 缺失与常驻指令层不新增小节具名划界。
+**Status**: Draft
+**Created**: 2026-12-18
+**Last Updated**: 2026-12-18（requirements 落盘：FR-001…FR-025 / SC-001…SC-010 / A-01…A-17 / RS-001…RS-010 / EP-001…EP-006；门读数与 E3 not-run-docs-only；stage_base=3ee961a17）
+
+**Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 131（Pre-Action Structure Review（行动前结构审视））的功能范围、当前状态、移植裁决与交付面的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
+**Reading scenario**: 当需要核对 Feature 131（Pre-Action Structure Review（行动前结构审视））的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `131-pre-action-structure-review` (2026-12-18, per the dispatch brief's fixed identity). Motivation: the 2026-12-17 spec-kit ↔ ai-harness reconciliation gap G2 — ai-harness already delivers Pre-Action Structure Review (spec 099 / Feature 104) with a definitions owner, a declared facts entry and a read-only `structure-review-check.py`, while this repository has zero textual hits for `pre-action-structure` / `structure-review`.
+
+The feature ports the capability into the spec-kit namespace (`.specify/`, no `ah-` prefix) under explicit per-item adjudication: full port for the owner definition, declared facts entry, read-only deterministic engine, classification, execution graph, degree bound, non-decomposable mapping, reading block, degradation and seeded scenarios; partial port (local adaptation) for the anchor into the existing `shared/definitions/subagent-definitions.md` § The Concurrency Obligation (its Pre-action assessment paragraph), the unit-field vocabulary and shape→serial-code mapping owned here because this repo has no `Partition declaration` / `Condition-(iv)` sections, and pointer-only integration to the five concurrency facts and the existing concurrency reading record (`evidence.structure` additive block; the existing `concurrency-check.py reading` judge stays unchanged); scope boundaries for MIEB (absent in this repository — no dependency, no invented owner) and the ambient instructions layer (no new section — measured 42,942 B against a 43,008 B budget and pinned section counts). No second mechanism, store, registry or metric is added.
+
+## Latest Review
+
+Requirements 阶段（2026-12-18，无人值守自裁决）：
+
+- **委托原文逐字承载**：`**Input**` 逐字承载派发简报 §1.1 的用户授权原文与确认选择行（Commission Fidelity XXV；FR-001、SC-010）；逐字符比对记录见 `test-evidence/verbatim-check.txt`。
+- **移植裁决（全部移植 / 部分移植 / 划界）**：§ Overview 裁决表逐项具名——核心全部移植并按本仓命名空间适配；集成按本仓 owner 现状部分移植（`§ The Concurrency Obligation` 的 Pre-action assessment 段为挂接点；本仓无 `Partition declaration` 节与 `Condition-(iv)` 表 → 八字段与 shape→code 映射归本特性事实条目 / owner 文档，既有 serial-reason 词表不扩展）；MIEB 缺失与常驻指令层不新增小节划界记录（FR-002…FR-005、A-02、A-06…A-08）。
+- **统一前置门与一次性规则（US1）**：结构面即既有一次性前置评估的结构面（同触发、同 run 身份、同读数记录）；载体能力探针先读、结构面分类准入、既有并发条件判定；无第二评估/触发/记录/存储/度量/门；重入无实质变化不写第二记录，实质变化同记录回基线并具名 superseded digest 与 change-reason token（FR-006、FR-007、FR-009、SC-003）。
+- **可判定分类与形态约束（US1）**：封闭四类 [[STR-001]]–[[STR-004]]、每类可判定判据与证据、总优先级（must-not-decompose → trivial → decomposable → standard）、trivial 反碎片化优先、不可判定回落 standard、越域降级；任务复杂度 rubric 按指针引用（FR-008、SC-002）。
+- **显式执行图（US2）**：八字段 unit 词表（归 `digest.unit_fields`）、carrier 取既有三执行模式、verifier 独立于 executor、声明顺序即合并顺序、join 点、确定性合并、三条图良构不变量；执行规则按指针引用既有并发义务（FR-010、FR-011、SC-004）。
+- **粒度界（US3）**：粒度下限、可判定协调成本测试（具名轴 + margin 或封闭分离义务 token + 证据形态）、单元数上限（≥2 整数、评估时读取、独立于运行期 slot 上限、超上限按提议顺序截取前 ceiling 并拒绝其余）、封闭拒绝理由集（FR-012…FR-015、SC-005）。
+- **不可分解路径（US4）**：四形态映射既有词表六码（single-writer → `write-conflict`；fixed-order → `dependency-edge`；atomic-acceptance → `single-unit`；no-legal-carrier → `host-no-parallel` / `mechanism-not-yet-landed` 由探针条件决定）；总形态优先级与 `deciding_shape`；词表不扩展（FR-016、SC-006）。
+- **只读读数与降级（US5）**：结构读区块骑既有 reading record 的 `evidence.structure`（封闭字段集 + 条件字段），四可观察量（class+证据 / graph digest / 既有并发三元组 / 粒度理由与拒绝）；`not_evaluated` 降级与封闭降级理由；只读确定性判定面、退出码 0/1/2、脚本接口契约；引擎经 `declaration_reader.py` 读单一事实条目（FR-017…FR-020、SC-007）。
+- **边界、集成与验收（US6）**：集成 owner 两树字节一致且零复述；flow-class 轴不动；确认门控权威；双身份镜像由 `sync-mirrors.py` 生成；四项 seeded 场景经唯一入口可跑且可证 seeded-red；implement 变更集有界（FR-021…FR-025、SC-008…SC-010）。
+
+门读数：`validate-requirements.py` status ok（0 error / 0 warning；395 行 / 35 definition rows / 4 shared strings；七项检查全 pass）；`flow-class-check.py --action lookup --unit-id "spec:131-pre-action-structure-review"` → `flow_class=execution`、`flow_type=-`、`source=declaration`（rc 0）；`pre-analyze-check.py --stage requirements --repo . --spec-dir .specify/specs/131-pre-action-structure-review` decision=pass（0 error / 17 预期 missing-path advisory——均为尚未落盘的 owner 定义、声明 fact、其镜像与特性详情路径；特性详情落盘后复跑下降）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`，stage_base=`3ee961a17`）。
+
+## Key Changes
+
+1. Requirements artifact landed: `.specify/specs/131-pre-action-structure-review/requirements.md` — 25 FR / 10 SC / 17 assumptions / 10 RS rows / 6 EPs / 4 shared strings; Flow Class `execution`; the delegation originals preserved verbatim in `**Input**`.
+2. Port adjudication (FR-002…FR-005, A-02, A-06…A-08): full port of the owner definition, facts entry, read-only engine, classification, graph, degree bound, non-decomposable mapping, reading block, degradation and seeded scenarios; local adaptation (no `ah-` prefix; local `§ The Concurrency Obligation` anchor; unit-field vocabulary and shape→code map owned here; existing serial-reason vocabulary untouched); boundaries for absent MIEB and no new ambient instructions section.
+3. Unified gate and one-shot rule (FR-006, FR-007): structure face of the existing pre-action assessment — same trigger, run identity, reading record; no second assessment, trigger, record, store, metric or gate; re-baseline inside the one record.
+4. Decidable classification and class→shape constraint (FR-008, FR-009): closed four-member class domain with named criteria, evidence lines, total precedence, anti-fragmentation trivial precedence, conservative standard fallback, out-of-domain degradation, rubric cited by pointer.
+5. Explicit execution graph (FR-010, FR-011): eight declared unit fields, legal carrier from the existing three modes, independent verifier, declared order as merge order, join points, deterministic merge, three well-formedness invariants; execution rules by pointer.
+6. Degree bound (FR-012…FR-015): granularity floor, decidable coordination-cost test (named axis + margin or closed separation-obligation token with evidence form), unit-count ceiling independent of the runtime slot bound, closed refusal-reason set.
+7. Non-decomposable path and reading surface (FR-016…FR-020): existing closed serial-reason codes with declared evidence forms, total shape precedence, `deciding_shape`; structure block at `evidence.structure` with four observables and closed field set; explicit degradation; read-only deterministic judgement with exit taxonomy; stdlib-only engine reading the single facts entry through `declaration_reader.py`.
+8. Boundaries, dual identity and seeded acceptance (FR-021…FR-025): integration owners byte-identical at both trees, flow-class axis untouched, confirmation gates authoritative, mirrors via `sync-mirrors.py`, four seeded scenarios through `scripts/bash/run-tests.sh` with seeded-red provability, bounded implement edit set.
+
+## Planned Delivery
+
+- **Expected artifact set**: 待 plan 阶段落盘（`plan.md` § `### Expected Artifact Set`）
+- **Fact impact sweep**: 待 plan 阶段落盘（`plan.md` § `## Fact Impact Sweep`）
+
+## Implementation Notes
+
+待 implement 阶段补充。
+
+## Related Files
+
+- Feature Index: .specify/features.md
+- Feature Detail: .specify/features/131-pre-action-structure-review.md
+- Requirements: .specify/specs/131-pre-action-structure-review/requirements.md
+- Quality Checklist: .specify/specs/131-pre-action-structure-review/checklists/requirements.md
+- Evidence: .specify/specs/131-pre-action-structure-review/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / requirements.jsonl）
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-18 | requirements | Draft | 25 FR / 10 SC / 17 assumptions / 10 RS rows / 6 EPs；`validate-requirements.py` `status ok` 0 error / 0 warning（395 行 / 35 definition rows / 4 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 17 预期 missing-path advisory）；E3 `not-run-docs-only`（stage_base=3ee961a17）；Feature 131 注册为 Draft（Total Features 123 → 124） |
