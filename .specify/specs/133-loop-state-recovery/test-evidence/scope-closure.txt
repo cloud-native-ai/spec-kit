@@ -1,21 +1,23 @@
-# Scope closure audit — 133-loop-state-recovery — T049 (PKG-4, US6)
+# Scope closure audit — 133-loop-state-recovery — T049 (PKG-4, US6; final refresh at T051/T052)
 # date: 2026-12-18
 # worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
-# HEAD at capture: ca08f78d8 + T049 working-tree edits (carriers 065 detail / features.md, this file)
+# HEAD at capture: ca08f78d8 + 9496ba619 + T049–T051 working-tree edits (carriers 065 detail / features.md, verification.md, tasks.md, this file, notes/quickstart-run.md, test-evidence/smoke-2026-12-18.txt)
 # BASELINE (baseline referent): feature base 3ee961a171565325fbab611b25f612746aa9c0ed
 # source commands: git diff --name-only 3ee961a171565325fbab611b25f612746aa9c0ed..HEAD U git ls-files --others --exclude-standard
-change_set_total=129 (tracked diff 128 + untracked 0 + this file)
+change_set_total=131 (tracked diff 129 + untracked 2 + this file)
+# closeout note: the single implement close-out commit additionally adds the two Pre-Status-Flip Gate evidence files
+#   .specify/specs/133-loop-state-recovery/test-evidence/closure-verdict.json and stage-evidence-index.md (spec-subtree evidence class).
 
 ## Classification counts (three-way feature classification + separately disclosed orchestration classes)
 EAS-named (plan.md Expected Artifact Set named members): 27 (of 27 declared; all 27 present: True)
-spec-subtree evidence class (test-evidence/ + notes/ + checklists/ + checkpoints/ + journal.md + coverage-baseline.txt + requirements.md): 73
+spec-subtree evidence class (test-evidence/ + notes/ + checklists/ + checkpoints/ + journal.md + coverage-baseline.txt + requirements.md): 75
 driver slot baseline-failed.txt (spec-subtree, non-EAS capture artifact): 1
 driver-authorized repair fixture (tests/unit/test_loop_state_engine.py, implement-repair-r1 fixture-only 2 lines): 1
 framework stage-accounting (driver exec-quant/feedback/retention/session/observer records + register.md): 27
 VIOLATION (feature-authored paths outside declared/authorized classes): 0
 
 ## Literal containment reading (SC-010 allowed-delta set)
-literal_allowed_set (27 EAS named U named spec-subtree evidence class) = 100
+literal_allowed_set (27 EAS named U named spec-subtree evidence class) = 102
 change_set_minus_literal_allowed_set = 29
   classes among the delta: driver slot 1 + authorized repair fixture 1 + framework stage-accounting 27
   reading: all 29 delta paths are driver/framework-produced records or the driver-authorized implement-repair-r1 fixture edit; none is an unauthorized feature-authored change outside declared classes (violations = 0). Literal change_set - (EAS U evidence class) is non-empty on these named classes (same disclosed form as 127 SC-009 / 129 SC-010); no path in the delta touches product/docs/existing-spec surfaces.
@@ -49,7 +51,7 @@ change_set_minus_literal_allowed_set = 29
   tests/integration/test_loop_state_recovery_matrix.py
   tests/unit/test_loop_state_spine_recovery.py
 
-== spec-subtree evidence class (73) ==
+== spec-subtree evidence class (75) ==
   .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
   .specify/specs/133-loop-state-recovery/checklists/requirements.md
   .specify/specs/133-loop-state-recovery/checkpoints/01-requirements.md
@@ -61,6 +63,7 @@ change_set_minus_literal_allowed_set = 29
   .specify/specs/133-loop-state-recovery/coverage-baseline.txt
   .specify/specs/133-loop-state-recovery/journal.md
   .specify/specs/133-loop-state-recovery/notes/pre-change-measurements.md
+  .specify/specs/133-loop-state-recovery/notes/quickstart-run.md
   .specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
   .specify/specs/133-loop-state-recovery/requirements.md
   .specify/specs/133-loop-state-recovery/test-evidence/analyze.jsonl
@@ -104,6 +107,7 @@ change_set_minus_literal_allowed_set = 29
   .specify/specs/133-loop-state-recovery/test-evidence/scope-closure.txt
   .specify/specs/133-loop-state-recovery/test-evidence/script-interface.txt
   .specify/specs/133-loop-state-recovery/test-evidence/self-test.txt
+  .specify/specs/133-loop-state-recovery/test-evidence/smoke-2026-12-18.txt
   .specify/specs/133-loop-state-recovery/test-evidence/tasks-gates.txt
   .specify/specs/133-loop-state-recovery/test-evidence/tasks.jsonl
   .specify/specs/133-loop-state-recovery/test-evidence/us1-interruptions.txt
@@ -177,8 +181,8 @@ change_set_minus_literal_allowed_set = 29
 - reference file check: skills/external/sdd-loop-driver/references/watch-model.md / scripts/watch-target.sh / scripts/line-registry.py unchanged vs base (git diff --stat empty)
 
 ## gitignore-gate readings (every changed/untracked path)
-$ python3 .specify/scripts/python/gitignore-gate.py check-ignore --stdin  # NUL-separated 129 paths
-rc=1 (not-ignored) — verdict counts: not-ignored=129
+$ python3 .specify/scripts/python/gitignore-gate.py check-ignore --stdin  # NUL-separated 131 paths
+rc=1 (not-ignored) — verdict counts: not-ignored=131
 note: every path is an intended deliverable / dated record or already tracked feature/driver record; no ignored scratch exists in the change set (intended deliverables are not ignored; per .specify/shared/guidelines/gitignore-discipline.md §6 dated-record).
 
 == per-path check-ignore verdicts ==
@@ -233,6 +237,7 @@ not-ignored  .specify/specs/133-loop-state-recovery/data-model.md
 not-ignored  .specify/specs/133-loop-state-recovery/feature-ref.md
 not-ignored  .specify/specs/133-loop-state-recovery/journal.md
 not-ignored  .specify/specs/133-loop-state-recovery/notes/pre-change-measurements.md
+not-ignored  .specify/specs/133-loop-state-recovery/notes/quickstart-run.md
 not-ignored  .specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
 not-ignored  .specify/specs/133-loop-state-recovery/plan.md
 not-ignored  .specify/specs/133-loop-state-recovery/quickstart.md
@@ -280,6 +285,7 @@ not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/research-measu
 not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/scope-closure.txt
 not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/script-interface.txt
 not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/self-test.txt
+not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/smoke-2026-12-18.txt
 not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/tasks-gates.txt
 not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/tasks.jsonl
 not-ignored  .specify/specs/133-loop-state-recovery/test-evidence/us1-interruptions.txt
@@ -311,3 +317,22 @@ not-ignored  tests/contract/test_loop_state_recovery_contract.py
 not-ignored  tests/integration/test_loop_state_recovery_matrix.py
 not-ignored  tests/unit/test_loop_state_engine.py
 not-ignored  tests/unit/test_loop_state_spine_recovery.py
+
+## Pre-staging ignore gate readings (gitignore-gate.py classify)
+
+Final candidate-tree staging set (T051/T052 evidence):
+$ python3 .specify/scripts/python/gitignore-gate.py classify --intended <each candidate> -- <5 candidates>
+classify_rc=0
+
+  intended  .specify/specs/133-loop-state-recovery/verification.md
+  intended  .specify/specs/133-loop-state-recovery/tasks.md
+  intended  .specify/specs/133-loop-state-recovery/notes/quickstart-run.md
+  intended  .specify/specs/133-loop-state-recovery/test-evidence/smoke-2026-12-18.txt
+  intended  .specify/specs/133-loop-state-recovery/test-evidence/scope-closure.txt
+
+Earlier staging/commit candidate sets:
+- T039–T048 commit candidates (16 explicit paths: framework source, mirror, two test modules,
+  tasks/verification/red-first notes, 9 evidence files): classify_rc=0 — all 16 verdict `intended`.
+- T049 commit candidates (5 explicit paths: 065 detail, features.md, verification.md, tasks.md,
+  scope-closure.txt): classify_rc=0 — all 5 verdict `intended`.
+- No candidate was denied; denied candidates were never staged or committed.
