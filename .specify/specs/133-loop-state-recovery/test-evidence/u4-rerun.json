@@ -1,0 +1,38 @@
+{
+  "claimed_status": "Implemented",
+  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/133-loop-state-recovery/u4-closeout-tree/.specify/features/065-loop-interruption-recovery.md",
+  "completion_conditions": {
+    "every_final_path_pass": true,
+    "no_open_rows": true,
+    "smoke_record_pass": true,
+    "status_row_per_criterion": true
+  },
+  "final_path": {
+    "blocked": 0,
+    "deferred": 0,
+    "fail": 0,
+    "partial": 0,
+    "pass": 7,
+    "total": 7,
+    "unknown": 0
+  },
+  "flow_class": "execution",
+  "reasons": [],
+  "smoke": {
+    "command": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_loop_state_recovery_contract.py tests/integration/test_loop_state_recovery_matrix.py tests/contract/test_loop_state_contract.py tests/contract/test_sdd_loop_driver_skill.py --deselect tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads --deselect tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model",
+    "evidence_exists": true,
+    "evidence_path": ".specify/specs/133-loop-state-recovery/test-evidence/smoke-2026-12-18.txt",
+    "exit_code": "0",
+    "present": true,
+    "records": 1
+  },
+  "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/133-loop-state-recovery/u4-closeout-tree/.specify/specs/133-loop-state-recovery",
+  "tasks": {
+    "closed": 52,
+    "deferred": 0,
+    "in_progress": 0,
+    "open": 0
+  },
+  "verdict": "accept",
+  "waived": []
+}
