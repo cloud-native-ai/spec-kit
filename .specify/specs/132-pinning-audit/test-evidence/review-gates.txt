@@ -1,0 +1,64 @@
+# review gates — 132-pinning-audit — 2026-12-18T05:33:57Z
+REVIEW_BASE=1756c919983e0b66a05e40d151a7451eac534258
+REVIEW_HEAD=69d1b255e8ce7214640ead3920788611653c190a
+
+## code-review base/triage
+base=1756c919983e0b66a05e40d151a7451eac534258
+head=69d1b255e8ce7214640ead3920788611653c190a
+base_source=explicit
+base=1756c919983e0b66a05e40d151a7451eac534258
+head=69d1b255e8ce7214640ead3920788611653c190a
+base_source=explicit
+changed_files=67
+triage=run
+basis=code path in the committed delta: .specify/scripts/python/pin-audit.py scripts/python/pin-audit.py tests/contract/test_declaration_facts.py tests/contract/test_pin_audit_declarations.py tests/contract/test_pin_audit_engine.py tests/contract/test_pin_audit_owner.py tests/contract/test_pin_audit_wiring.py tests/contract/test_pinning_owner_page.py tests/integration/test_pinning_audit_init.py
+
+## ARC (closure-acceptance-check --json)
+{"claimed_status": "Implemented", "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/features.md", "completion_conditions": {"every_final_path_pass": true, "no_open_rows": true, "smoke_record_pass": true, "status_row_per_criterion": true}, "final_path": {"blocked": 0, "deferred": 0, "fail": 0, "partial": 0, "pass": 6, "total": 6, "unknown": 0}, "flow_class": "execution", "reasons": [], "smoke": {"command": "env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pin_audit_engine.py", "evidence_exists": true, "evidence_path": ".specify/specs/132-pinning-audit/test-evidence/smoke-2026-12-18.txt", "exit_code": "0", "present": true, "records": 1}, "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/specs/132-pinning-audit", "tasks": {"closed": 48, "deferred": 0, "in_progress": 0, "open": 0}, "verdict": "accept", "waived": []}
+
+## smoke re-run (tail)
+.....................                                                    [100%]
+============================== 93 passed in 7.05s ==============================
+---
+exit_code: 0
+
+## targeted 9-module set (tail)
+FAILED tests/contract/test_pinning_owner_page.py::test_dated_records_untouched
+FAILED tests/contract/test_pinning_distribution.py::test_prompt_adherence_containment
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[framework-map-rows]
+FAILED tests/contract/test_pinning_distribution.py::test_container_audit_empty_delta
+================= 5 failed, 219 passed, 384 warnings in 13.65s =================
+# failed-name list written: .specify/specs/132-pinning-audit/test-evidence/review-targeted-failed-names.txt (5 entries) passes=1
+---
+exit_code: 1
+new_failures_lines=0
+
+## mirrors check
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (144 files, byte-identical)
+sync-mirrors rc=0
+OK: all per-tool command copies match the source templates.
+regen-command-copies rc=0
+
+## touched source/mirror cmp
+cmp rc=0 scripts/python/pin-audit.py <-> .specify/scripts/python/pin-audit.py
+cmp rc=0 shared/declarations/facts/pinning-declaration-kinds.yaml <-> .specify/shared/declarations/facts/pinning-declaration-kinds.yaml
+cmp rc=0 shared/declarations/facts/pinning-forms.yaml <-> .specify/shared/declarations/facts/pinning-forms.yaml
+cmp rc=0 shared/declarations/facts/pinning-finding-labels.yaml <-> .specify/shared/declarations/facts/pinning-finding-labels.yaml
+cmp rc=0 shared/declarations/facts/pinning-scan-surface.yaml <-> .specify/shared/declarations/facts/pinning-scan-surface.yaml
+cmp rc=0 shared/declarations/contract.yaml <-> .specify/shared/declarations/contract.yaml
+cmp rc=0 shared/definitions/pinning-definitions.md <-> .specify/shared/definitions/pinning-definitions.md
+cmp rc=0 shared/definitions/framework-map.md <-> .specify/shared/definitions/framework-map.md
+
+## code-review receipt summary
+base=1756c919983e0b66a05e40d151a7451eac534258
+head=69d1b255e8ce7214640ead3920788611653c190a
+base_source=explicit
+renderer=text
+changed_files=67
+judged_files=59
+skipped_files=8
+gap_files=0
+lines_added=6272
+lines_deleted=65
