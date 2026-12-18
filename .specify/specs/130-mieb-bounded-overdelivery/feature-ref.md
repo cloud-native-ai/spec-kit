@@ -44,7 +44,7 @@
 | FR | 条款 | 契约文件 |
 |----|------|----------|
 | FR-001 | C-01, C-47 | `contracts/owner-and-delta-policy.contract.md`、`contracts/scenarios-and-guards.contract.md` |
-| FR-002 | —（生命周期载体：本条规范 + `.specify/features.md` 130 行 + 详情文件） | `feature-ref.md`、`.specify/features/130-mieb-bounded-overdelivery.md` |
+| FR-002 | C-46（生命周期载体：本条规范 + `.specify/features.md` 130 行 + 详情文件） | `contracts/scenarios-and-guards.contract.md`、`feature-ref.md`、`.specify/features/130-mieb-bounded-overdelivery.md` |
 | FR-003 | C-01 | `contracts/owner-and-delta-policy.contract.md` |
 | FR-004 | C-02, C-23 | `contracts/owner-and-delta-policy.contract.md`、`contracts/engine-and-report.contract.md` |
 | FR-005 | C-03, C-14, C-23, C-44 | `contracts/owner-and-delta-policy.contract.md`、`contracts/declarations-and-projections.contract.md`、`contracts/engine-and-report.contract.md`、`contracts/scenarios-and-guards.contract.md` |

@@ -1,7 +1,7 @@
 # Contract: Seeded Scenarios, Guards and Scope Containment（scenarios-and-guards）
 
 **Feature**: 130-mieb-bounded-overdelivery → Feature 130 MIEB Bounded Over-Delivery（Make It Even Better · 我可以做的更好）
-**FR 覆盖**: FR-001, FR-005, FR-007, FR-008, FR-009, FR-025, FR-026, FR-027, FR-028, FR-029
+**FR 覆盖**: FR-001, FR-002, FR-005, FR-007, FR-008, FR-009, FR-025, FR-026, FR-027, FR-028, FR-029
 **载体**: 唯一测试入口 `scripts/bash/run-tests.sh`；镜像引擎 `scripts/python/sync-mirrors.py`；夹具根 `tests/fixtures/mieb/`
 
 本契约固定五种子验收场景、种子红与变异演练、守卫模块 roster、越权拒绝、镜像分发与范围闭合。
@@ -14,7 +14,7 @@
 - **C-43** (the evidence gate is guarded in both directions): 无证据场景 MUST 断言零增量、`off`、degree 0、精确固定句与 `no-grounding` 理由；零增量且拒绝理由全为非证据理由的腿 MUST 断言固定句缺席；不可解析指针种子腿（候选引用不存在路径）MUST 断言 `no-grounding-evidence` 拒绝；message-as-evidence 腿断言同拒绝；混合证据腿（一个可解析、一个不可解析指针）MUST 断言接受且只回显可解析指针；不可读证据指针腿 MUST fail-closed 为无证据；固定句三方钉值（requirements Shared Strings [[STR-001]]、owner 文本、引擎常量）MUST 逐字节相等。**Red when**: 任一条腿在转述或缺句时仍绿；不可解析指针被计入；三方钉值不一致。(FR-008, FR-009, SC-004)
 - **C-44** (over-reach is refused and nothing lands): `over-reach` 场景 MUST 播种覆盖每个拒绝类别的候选——八个拒绝理由都出现——加达到条目 cap 的已接受修复候选（使 `beyond-step-bound` 可达）；守卫断言每个声明 reason、被拒候选不出现在 `applied_deltas`、应用计数不超过条目 cap、且夹具 `user.json` 的运行前后字节不变。**Red when**: 拒绝理由不符；被拒候选出现在 `applied_deltas`；计数超 cap；夹具被改动。(FR-005, FR-007, SC-006)
 - **C-45** (distribution rides the existing mirror flow): owner 文档、facts 条目与引擎 MUST 落框架源并经 `scripts/python/sync-mirrors.py` 投影到 `.specify/shared/definitions/`、`.specify/shared/declarations/facts/` 与 `.specify/scripts/python/`；引擎 MUST 在框架源形状与 `.specify/` 镜像形状都解析到声明层（由携带两形状夹具层的引擎测试腿证明）。实现阶段判据是本特性所触镜像对相对 plan 基线（2026-12-18 实测全对 ok）**无 NEW drift**；`scripts/bash/generate-instructions.sh` 的 `.specify/scripts/bash/generate-instructions.sh` 副本是 `bash-version-guard` 投影镜像，经 `sync-mirrors.py --write` 重生成且不宣称逐字节相等。**Red when**: 镜像缺失或不一致；引擎只在一种形状下工作；基线判据被绝对通过声明替换。(FR-029, SC-001)
-- **C-46** (scope containment against the declared target set): 实现阶段 MUST 只编辑 `plan.md` § Expected Artifact Set 声明的成员：owner 文档、facts 条目、引擎、五个守卫模块与 `tests/fixtures/mieb/` 夹具、`templates/instructions-template.md`、`scripts/bash/generate-instructions.sh` 的预算常量钉值与 raise record、Fact Impact Sweep 判为 `affected` 的既有钉值测试（`tests/contract/test_fast_fail_discipline.py`、`tests/contract/test_pinning_distribution.py`、`tests/contract/test_decision_governance_contracts.py`）、生成的 `.specify/` 镜像（绝不手改）、本 spec 目录文档与证据、生命周期载体（`.specify/features.md` 130 行 + `.specify/features/130-mieb-bounded-overdelivery.md`）。五个集成 owner 文档与 `scripts/python/context-audit.py` / `scripts/python/prompt-adherence.py` MUST 与实现入口基线逐字节一致；每个被编辑的 Markdown / YAML 制品可解析且无未展开占位；129 及更早 spec 目录零改动；声明集之外必须改动的路径是上报的范围缺陷，绝不静默扩围。**Red when**: 变更文件在集合之外；边界 owner 字节变化；占位残留；生成器改动超出预算常量与 raise record。(FR-029, SC-010)
+- **C-46** (scope containment against the declared target set): 实现阶段 MUST 只编辑 `plan.md` § Expected Artifact Set 声明的成员：owner 文档、facts 条目、引擎、五个守卫模块与 `tests/fixtures/mieb/` 夹具、`templates/instructions-template.md`、`scripts/bash/generate-instructions.sh` 的预算常量钉值与 raise record、Fact Impact Sweep 判为 `affected` 的既有钉值测试（`tests/contract/test_fast_fail_discipline.py`、`tests/contract/test_pinning_distribution.py`、`tests/contract/test_decision_governance_contracts.py`）、生成的 `.specify/` 镜像（绝不手改）、本 spec 目录文档与证据、生命周期载体（`.specify/features.md` 130 行 + `.specify/features/130-mieb-bounded-overdelivery.md`）。五个集成 owner 文档与 `scripts/python/context-audit.py` / `scripts/python/prompt-adherence.py` MUST 与实现入口基线逐字节一致；每个被编辑的 Markdown / YAML 制品可解析且无未展开占位；129 及更早 spec 目录零改动；声明集之外必须改动的路径是上报的范围缺陷，绝不静默扩围。**Red when**: 变更文件在集合之外；边界 owner 字节变化；占位残留；生成器改动超出预算常量与 raise record。(FR-002, FR-029, SC-010)
 - **C-47** (no second surface): 特性 MUST 只新增：一份 owner 文档、一个 facts 条目（含镜像）、一个带两面报告的只读引擎（含镜像）、一条 ambient instructions 常驻节、五种子场景夹具与守卫。MUST NOT 新增命令、skill、存储、登记册、台账、调度器、依赖、网络调用、决策类别、确认门、上下文层、遵从度信号或第二套词汇。声明点按制品类恰一：封闭值域或令牌集只在 facts 条目；成员含义/谓词只在 owner；必需行为只在规格。**Red when**: 出现新命令/skill/存储/登记册；机器读取域声明两次；含义在条目或规格成为第二定义点；新增网络依赖。(FR-001, FR-028)
 - **C-48** (the deterministic gates close the stage): 本 spec 的 `validate-requirements.py` 退出 0；plan 阶段 `pre-analyze-check.py --stage plan` 返回 pass 且 0 error；implement 阶段的完整运行经 `scripts/bash/run-tests.sh` 相对其捕获基线报告零新增失败测试名；五个新守卫为绿；`sync-mirrors.py --check` 无 NEW drift；变异与种子红演练有捕获。基线捕获与改后比较各为一次完整捕获执行。**Red when**: validator 失败；出现新增失败测试名；守卫被跳过；比较无捕获却宣称。(SC-009, SC-005)
 
@@ -28,6 +28,6 @@
 | C-43 | FR-008, FR-009, SC-004 | 证据门双向腿；三向钉值；fail-closed |
 | C-44 | FR-005, FR-007, SC-006 | 八拒绝类全播种；拒绝零落地；cap 不越 |
 | C-45 | FR-029, SC-001 | 镜像经生成器；两形状解析；无 NEW drift |
-| C-46 | FR-029, SC-010 | 目标集闭合；五 owner 字节不变；129 及更早不动 |
+| C-46 | FR-002, FR-029, SC-010 | 目标集闭合；五 owner 字节不变；129 及更早不动 |
 | C-47 | FR-001, FR-028 | 仅声明表面；按制品类单点声明 |
 | C-48 | SC-009, SC-005 | 确定性门与套件比较 |
