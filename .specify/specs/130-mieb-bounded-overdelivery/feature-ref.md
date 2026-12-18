@@ -89,6 +89,8 @@
 | SC-010 | supporting | `test-evidence/verbatim-check.txt`、移植源前缀/外部路径字面量扫描（零命中）、变更集与 Expected Artifact Set 差 |
 | SC-011 | supporting | `.specify/features.md` 130 行与计数、`.specify/features/130-mieb-bounded-overdelivery.md`、变更集 diff |
 
+**条款覆盖说明**：C-48 仅绑 SC-009 与 SC-005（无 FR 绑定，见 `contracts/scenarios-and-guards.contract.md` 可追溯性行），故本 FR→条款表出现 34 个不同条款，与 C-48 合计 35 条全部有 FR/SC 承载。
+
 ## Overlap adjudication
 
 `overlap-check.py` 读数（2026-12-18 实测，捕获于 `test-evidence/plan-gates.txt`）：`decision=overlap`、

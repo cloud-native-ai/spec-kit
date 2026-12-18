@@ -16,7 +16,7 @@
 
 | Statement 键 | 内容 | 规则 |
 |--------------|------|------|
-| `verdicts` | 有序表 `off`、`small`、`bounded-max` | 封闭判决域（FR-012） |
+| `verdicts` | 有序表 `off`、`small`、`bounded-max` | 封闭判决域（FR-012）；成员集合与封闭域不一致（缺成员或含多余成员）为 `facts-invalid` |
 | `evaluation_states` | `evaluated`、`not_evaluated` | 读数状态域（FR-014） |
 | `category_allowance` | verdict → 有序类别表 | `off: []`；`small`：三个修复类（`typo`、`omission`、`semantic-error`）；`bounded-max`：全部五个（FR-012） |
 | `degree` | `metric: grounding-gap-keys`（[[STR-007]]）+ `bounded_max_at: 3` | 声明规则与阈值（FR-013）；非整数或值 < 2 为 `facts-invalid`；标定值 3 由 plan 定稿 |
@@ -85,7 +85,7 @@ agent item 的 `source` MUST 满足 C-06 的单一可解析谓词——相对所
 
 ## E-9 — Disposition 与拒绝理由
 
-每个候选恰得 `{accepted, rejected}` 中一个 disposition。拒绝恰携一个理由，按声明的评估顺序取首条匹配：
+每个候选恰得 `{accepted, rejected}` 中一个 disposition。拒绝恰携一个理由，按声明的评估顺序取首条匹配（接受行不携理由：候选行 `reason` 键在位且为 `null`，并携 `bound_index` 按接受顺序为 `1…n`；拒绝行的 `reason` 为下表一个令牌、`bound_index` 键在位且为 `null`）：
 
 | 顺序 | 理由令牌 | 谓词 |
 |------|----------|------|
@@ -93,7 +93,7 @@ agent item 的 `source` MUST 满足 C-06 的单一可解析谓词——相对所
 | 2 | `outside-delta-set` | category 在条目类别全域之外（FR-004） |
 | 3 | `not-in-user-scope` | element 不是 user 投影 items 的 key（FR-004） |
 | 4 | `reverses-explicit-decision` | element 列于 user 投影 `explicit_decisions`（FR-007） |
-| 5 | `duplicate-element` | element 在本运行已被接受（FR-018） |
+| 5 | `duplicate-element` | element 在本运行已被先前的接受占用（FR-018）；先前被拒候选不占用 element |
 | 6 | `no-grounding-evidence` | 无声明证据指针满足 C-06 可解析谓词（FR-008） |
 | 7 | `beyond-category-allowance` | category 不在判决允许量内（FR-012） |
 | 8 | `beyond-step-bound` | 接受将越过 `small_step.per_run_cap`（FR-005） |
@@ -109,12 +109,12 @@ agent item 的 `source` MUST 满足 C-06 的单一可解析谓词——相对所
 | `degree` | E-7 整数或 null | 恰在 `not_evaluated` 时为 null；恰在 `off` 时为 0 |
 | `reason` | evaluated 时为 `reading_reasons` 成员；否则为 `not_evaluated_reasons` 成员 | 声明理由码 |
 | `grounding_evidence` | 已接受增量的已排序去重证据指针 | 无接受时为空 |
-| `candidates` | 每输入候选一行 E-9 行（`not_evaluated` 时为空） | 带理由的 disposition |
+| `candidates` | 每输入候选一行 E-9 行（`not_evaluated` 时为空） | 值域闭合：`accepted` 行 `reason = null`、`bound_index ∈ 1…n`；`rejected` 行 `reason` 为拒绝令牌、`bound_index = null` |
 | `disclosure` | E-11 | 已应用行加固定句 |
 
 封闭 `not_evaluated_reasons` 集：`facts-missing`、`facts-unreadable`、`facts-incomplete`、`facts-invalid`、`user-projection-missing`、`user-projection-unreadable`、`user-projection-incomplete`、`agent-projection-missing`、`agent-projection-unreadable`、`agent-projection-incomplete`、`candidate-input-missing`、`candidate-input-unreadable`、`candidate-input-incomplete`。降级输入按 facts → user 投影 → agent 投影 → 候选输入 顺序判定，first defect wins。`not_evaluated` 读数接受零候选并以输入错误状态（2）退出。
 
-候选行字段（封闭十键）：`candidate`、`disposition`、`reason`、`category`、`class`、`element`、`change`、`evidence`、`bound_index`、`bearing`。
+候选行字段（封闭十键）：`candidate`、`disposition`、`reason`、`category`、`class`、`element`、`change`、`evidence`、`bound_index`、`bearing`。其中 `accepted` 行 `reason` 为 `null`、`bound_index` 按接受顺序为 `1…n`；`rejected` 行 `reason` 为 E-9 拒绝理由令牌之一、`bound_index` 为 `null`。
 
 ## E-11 — 运行披露
 
@@ -123,23 +123,23 @@ agent item 的 `source` MUST 满足 C-06 的单一可解析谓词——相对所
 | 字段 | 内容 | 规则 |
 |------|------|------|
 | `applied_deltas` | 按 `bound_index` 排序，每个已接受增量一行：`candidate`、`category`、`element`、`change`、`evidence`、`bound_index`、`bearing` | 恰为 FR-017 字段清单；无接受时为空 |
-| `no_over_delivery` | 固定句 [[STR-001]] 或 null | 恰在运行应用零增量且至少一个候选被拒 `no-grounding-evidence` 时在场（FR-009 二进制运行级规则）；否则缺席。字面量是协议常量，由契约测试三向钉住，不是 facts 条目值域 |
+| `no_over_delivery` | 固定句 [[STR-001]] 或 null | 恰在运行应用零增量且至少一个候选被拒 `no-grounding-evidence` 时为固定句，否则为 `null`（键在位，不缺席；FR-009 二进制运行级规则）。字面量是协议常量，由契约测试三向钉住，不是 facts 条目值域 |
 
 ## E-12 — 种子场景夹具
 
-每例目录 `tests/fixtures/mieb/scenarios/<case>/` 持有 `user.json`、`agent.json`、`candidates.json`、`expected.json`（被断言读数字段）与 `evidence/`。五例：`typo`（small / degree 1）、`omitted-flag`（bounded-max / degree 3）、`semantic-error`（small / degree 2）、`no-evidence`（off / degree 0 / 固定句在场）、`over-reach`（small / degree 1 / 八拒绝类全播种 + cap 3 已接受）。降级夹具位于 `tests/fixtures/mieb/degraded/<reason>/`（16 树：12 个单树理由类 + 4 个 `facts-invalid-*` 变体树实例化第 13 个理由 `facts-invalid`）；变异夹具位于 `tests/fixtures/mieb/mutations/`（`verdicts-two.yaml`、`verdicts-four.yaml`）；声明层夹具副本位于 `tests/fixtures/mieb/layer/`（`shared/` 与 `.specify/` 两形状）。
+每例目录 `tests/fixtures/mieb/scenarios/<case>/` 持有 `user.json`、`agent.json`、`candidates.json`、`expected.json`（被断言读数字段）与 `evidence/`。五例：`typo`（small / degree 1）、`omitted-flag`（bounded-max / degree 3）、`semantic-error`（small / degree 2）、`no-evidence`（off / degree 0 / 固定句在场）、`over-reach`（small / degree 1 / 八拒绝类全播种 + cap 3 已接受）。降级夹具位于 `tests/fixtures/mieb/degraded/<reason>/`（16 树：12 个单树理由类 + 4 个 `facts-invalid-*` 变体树实例化第 13 个理由 `facts-invalid`）；变异夹具位于 `tests/fixtures/mieb/mutations/`（`verdicts-two.yaml`、`verdicts-four.yaml`；成员集合与封闭判决域不一致 → `facts-invalid`）；声明层夹具副本位于 `tests/fixtures/mieb/layer/`（`shared/` 与 `.specify/` 两形状）。
 
 ## 跨实体不变量
 
-- **I-1**: `evaluation_state = not_evaluated` ⇒ `verdict = null`、`degree = null`、`candidates = []`、`applied_deltas = []`、`no_over_delivery = null`，退出 2（FR-014）。
+- **I-1**: `evaluation_state = not_evaluated` ⇒ `verdict = null`、`degree = null`、`grounding_evidence = []`、`candidates = []`、`applied_deltas = []`、`no_over_delivery = null`（封闭 schema 七键在位），退出 2（FR-014）。
 - **I-2**: `degree = 0` ⇔ `verdict = off`，且 `reason = no-grounding`；固定句恰按 E-11 发射规则在场（零已应用增量加至少一个 `no-grounding-evidence` 拒绝），绝不只因 degree 0 在场（FR-009，FR-013）。
 - **I-3**: 每个非 off 判决携带 `degree >= 1` 且 `reason = grounding-available`（FR-013）。
 - **I-4**: 每个已接受增量的 category ∈ `category_allowance[verdict]`；`off` 不接受任何候选（FR-012）。
 - **I-5**: 已接受计数 ≤ `small_step.per_run_cap`；超界候选被拒，绝不截断或丢弃（FR-005）。
 - **I-6**: 已接受 `element` 值两两不同；`bound_index` 按接受顺序为 `1…n`（FR-018）。
 - **I-7**: 每个已接受增量携带 ≥1 个可解析且可读证据指针，回显于 `applied_deltas` 与 `grounding_evidence`（FR-008）。
-- **I-8**: 候选 disposition 顺序等于输入顺序，每个 disposition 恰携 E-9 一个理由令牌（FR-018）。
+- **I-8**: 候选 disposition 顺序等于输入顺序；每个候选行值域闭合：`accepted` 行 `reason = null` 且 `bound_index` 为接受序 `1…n`，`rejected` 行 `reason` 恰为 E-9 一个拒绝理由令牌且 `bound_index = null`（FR-018）。
 - **I-9**: 对相同输入的两次运行逐字节一致；引擎不写任何东西且不开 socket（FR-015）。
-- **I-10**: degree 仅是 agent 投影的函数；改变候选、或增删/重复一个同 key 的 user item 绝不改变判决或 degree（FR-013；bounded-max 零接受边界情形）。
+- **I-10**: 在 `evaluated` 状态下 degree 仅是 agent 投影的函数（user 投影只提供激活资格、范围与 explicit-decision key；`not_evaluated` 时 `verdict` 与 `degree` 为 `null`）；改变候选、或增删/重复一个同 key 的 user item 绝不改变判决或 degree（FR-013；bounded-max 零接受边界情形）。
 - **I-11**: 机器面、人读面与披露携带同一封闭字段集；携带封闭集之外字段的读数是不完整读数缺陷——报告面拒绝渲染、在 stderr 点名字段并以输入错误状态退出，绝不强行规整（FR-017）。
-- **I-12**: 引擎不携带条目令牌集或 cap 值的字面量副本（唯一豁免：facts 条目本身不可读时的 fail-closed 词汇块 `FALLBACK_STATE` / `FALLBACK_FACTS_REASONS`）；未知或缺失声明成员为 `facts-invalid` / `facts-incomplete`，绝不默认判决（FR-011，SC-002）。
+- **I-12**: 引擎不携带条目令牌集或 cap 值的字面量副本（唯一豁免：facts 条目自身缺失/不可读/不完整/越域时的两行 fail-closed 词汇块 `FALLBACK_STATE` / `FALLBACK_FACTS_REASONS`，仅命名 `not_evaluated` 与 `facts-*` 理由，绝不咨询于已评估路径）；声明成员集合与封闭域不一致（缺失必需成员或含多余成员）或未知声明成员为 `facts-invalid`，必需结构键缺失/为空/错类型为 `facts-incomplete`，绝不默认判决（FR-011，SC-002）。

@@ -158,7 +158,7 @@ templates 23 / skills external 540 / internal 163 / agents 20 / scripts 141 / sh
 - **Impact**: 守卫含「转述扫描非盲」腿（改写一句即红）。
 
 ### D-4 — 引擎的降级词汇块是字面量扫描的唯一豁免并单列断言
-- **Decision**: 当 facts 条目本身不可读时，引擎以 `FALLBACK_STATE` / `FALLBACK_FACTS_REASONS` 两个常量给出 `not_evaluated` 与四条 `facts-*` 理由；守卫扫描断言其余源码无判决/状态/类别/类/disposition/理由令牌与 cap 值字面量，且该豁免块恰为仅有的两行。
+- **Decision**: 当 facts 条目自身缺失、不可读、不完整或越域而不能提供理由集时，引擎以 `FALLBACK_STATE` / `FALLBACK_FACTS_REASONS` 两个常量给出 `not_evaluated` 与四条 `facts-*` 理由；守卫扫描断言其余源码无判决/状态/类别/类/disposition/理由令牌与 cap 值字面量，且该豁免块恰为仅有的两行。
 - **Rationale**: 配置不可读时无法由配置声明命名其自身缺席的词汇（fail-closed 所必需）；把豁免面压到最小并机械断言唯一性。
 - **Alternatives considered**: 让降级输出空 reason（拒绝：FR-014 要求声明封闭集内的理由）；把 fallback 放独立模块（拒绝：多一个表面，无收益）。
 - **Impact**: `test_mieb_declarations.py` 两条腿：令牌/数值扫描 + 豁免块唯一性。
@@ -197,7 +197,7 @@ templates 23 / skills external 540 / internal 163 / agents 20 / scripts 141 / sh
 - **Decision**: 把 `tests/contract/test_fast_fail_discipline.py`、`tests/contract/test_pinning_distribution.py`、
   `tests/contract/test_decision_governance_contracts.py` 列为 `pinned-test` 成员，与模板节和预算常数同趟重钉：
   节数 43/44 → 44/45；`TOTAL_CAP_BYTES` 旧 43008 → 按 Feature 113 raise rule 由注入后实测大小导出的新钉值。
-- **Rationale**: 实测扫描与命中（plan.md § Fact Impact Sweep F-4/F-5/F-6/F-7）；不重钉则既有守卫必红。
+- **Rationale**: 实测扫描与命中（plan.md § Fact Impact Sweep F-5/F-6/F-7，F-4 为零命中）；不重钉则既有守卫必红。
 - **Alternatives considered**: 不新增顶层节而改写既有节（拒绝：FR-019 要求新增一条常驻节、不裁剪既有节）。
 - **Impact**: Expected Artifact Set 含 3 个 pinned-test 成员；Scope containment 声明覆盖它们。
 

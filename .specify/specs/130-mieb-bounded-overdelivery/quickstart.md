@@ -67,7 +67,7 @@ python3 .specify/scripts/python/mieb-assessment.py \
 ```
 
 预期读数（C-40）：`evaluation_state: evaluated`、`verdict: small`（精确令牌）、`degree: 1`、`reason: grounding-available`、
-`grounding_evidence: ["evidence/cli-reference.md"]`、typo 候选行 `disposition: accepted` 且 `bound_index: 1`、
+`grounding_evidence: ["evidence/cli-reference.md"]`、typo 候选行 `disposition: accepted`、`reason: null` 且 `bound_index: 1`、
 `disclosure.applied_deltas` 恰一行携七字段、`disclosure.no_over_delivery: null`；退出 0。
 
 ## S-2 — omitted-flag 场景：人读面同字段集（implement 后可用）
@@ -161,9 +161,8 @@ python3 .specify/scripts/python/mieb-assessment.py \
 ## S-6 — 显式降级与 facts 变异演练（implement 后可用）
 
 **逐例免责声明（per-example）**：同 S-1（引擎与降级/变异夹具在 implement 交付，本阶段未执行）。
-**Premises**：`degraded/facts-missing/repo` 无声明层 → `facts-missing` 降级、`verdict: null`、`degree: null`、`candidates: []`、
-退出 2；其余降级夹具（16 树：12 个单树理由类 + 4 个 `facts-invalid-*` 变体树——未知度量、非整数、阈值 < 2、上限 < 1——实例化第 13 个理由 `facts-invalid`）见
-`tests/fixtures/mieb/degraded/`；变异演练把 `tests/fixtures/mieb/layer/shared` 复制到临时根、在演练时刻从条目读取
+**Premises**：`degraded/facts-missing/repo` 无声明层 → `facts-missing` 降级、`verdict: null`、`degree: null`、`grounding_evidence: []`、`candidates: []`、退出 2；其余降级夹具（16 树：12 个单树理由类 + 4 个 `facts-invalid-*` 变体树——未知度量、非整数、阈值 < 2、上限 < 1——实例化第 13 个理由 `facts-invalid`）见
+`tests/fixtures/mieb/degraded/`；变异夹具 `tests/fixtures/mieb/mutations/verdicts-two.yaml` 与 `verdicts-four.yaml` 的成员集合与封闭判决域不一致 → `facts-invalid`；变异演练把 `tests/fixtures/mieb/layer/shared` 复制到临时根、在演练时刻从条目读取
 `bounded_max_at`（现为 3），改为 2 后重跑 semantic-error（degree 2：原 small → 现值 2 ≥ 2 → `bounded-max`，跨过
 `bounded_max_at-1` → `bounded_max_at` 边界），或改为 4 后重跑 omitted-flag（degree 3：bounded-max → small）；
 两次演练引擎源码字节不变（C-41）。
@@ -177,7 +176,7 @@ python3 .specify/scripts/python/mieb-assessment.py \
   --repo tests/fixtures/mieb/degraded/facts-missing/repo --json
 echo "exit=$?"
 # 预期：evaluation_state: not_evaluated；verdict: null；degree: null；reason: facts-missing；
-# candidates: []；disclosure.applied_deltas: []；disclosure.no_over_delivery: null；exit=2
+# grounding_evidence: []；candidates: []；disclosure.applied_deltas: []；disclosure.no_over_delivery: null；exit=2
 ```
 
 ```bash

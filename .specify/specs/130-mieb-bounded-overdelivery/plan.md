@@ -14,7 +14,7 @@
 
 - **含义 owner（+镜像）**：`shared/definitions/mieb-definitions.md` —— 概念与目的、封闭五成员增量集（`typo` / `omission` / `semantic-error` / `efficiency` / `safety`，每成员一条可判定谓词与一条必需证据类型）、原子小步界、仅校正的自主裁定上限、非目标、证据门与逐字回退、两个瞬态上下文投影、读数 schema、三个激活判决（`off` / `small` / `bounded-max`）、降级状态 `not_evaluated`、五个边界。
 - **声明事实条目（+镜像）**：`shared/declarations/facts/mieb-activation.yaml`（`fact: mieb-activation`，`kind: mapping`）拥有全部机器可读值域——判决令牌、逐判决类别允许量、degree 度量 `grounding-gap-keys` 与阈值 `bounded_max_at: 3`、per-run 上限 `per_run_cap: 3`、投影字段集、class/disposition 域与三组封闭理由集（reading 2 / rejection 恰八 / not-evaluated 13）；经 `scripts/python/declaration_reader.py` 的 `load_fact` 读取，不改 `contract.yaml`。
-- **确定性只读引擎（+镜像）**：`scripts/python/mieb-assessment.py` —— 单文件 Python 标准库脚本，兼只读报告面；三必需输入 `--user-projection` / `--agent-projection` / `--candidates` 加 `--json` / `--repo` / `-h` / `--help` / `--version`；比较两投影、计算已测 degree（distinct agent-held 有效观察 key 数，user 投影只作激活资格与范围/明确决定 key）、按条目阈值映射判决、逐候选机械处置（评估顺序 class → category → scope → explicit → repeat → evidence → allowance → bound）、输出含 `disclosure` 块的封闭读数；同输入逐字节一致、零写入、无网络；完成评估退出 0、降级或用法错误退出 2、`1` 刻意不用；`--help`/`--version` 经共享 helper 零副作用作答、未声明选项以非零退出被拒（`--` 之后的 token 不是未知选项，依 owner 定义）。
+- **确定性只读引擎（+镜像）**：`scripts/python/mieb-assessment.py` —— 单文件 Python 标准库脚本，兼只读报告面；三必需输入 `--user-projection` / `--agent-projection` / `--candidates` 加 `--json` / `--repo` / `-h` / `--help` / `--version`；比较两投影、计算已测 degree（distinct agent-held 有效观察 key 数，user 投影只作激活资格与范围/明确决定 key）、按条目阈值映射判决、逐候选机械处置（评估顺序 class → category → scope → explicit → repeat → evidence → allowance → bound）、输出含 `disclosure` 块的封闭读数；同输入逐字节一致、零写入、无网络；完成评估退出 0、降级或用法错误退出 2、`1` 刻意不用；`--help`/`--version` 经共享 helper 零副作用作答、未声明选项（含裸 `--` 之后）以非零退出被拒且绝不进入主动作（C-21；宪法 Principle XXI）。
 - **指针集成与常驻节**：五个既有 owner 保持权威且字节不变——`shared/definitions/decision-definitions.md`、`shared/guidelines/confirmation-gates.md`、`shared/guidelines/fast-fail.md`、`shared/definitions/context-management-definitions.md`、`shared/definitions/prompt-adherence-definitions.md`（均按本仓实测路径引用）；`templates/instructions-template.md` 末尾新增一条 `## MIEB (Make It Even Better · 我可以做的更好)` summary+pointer 常驻节并经 `scripts/bash/generate-instructions.sh` 重生成 `.specify/instructions.md`，预算常数 `INSTRUCTIONS_BUDGET_BYTES` 按 Feature 113 smallest-N*1024 raise rule 同趟抬升为钉值（现状 43008 B、live 42942 B、余量 65 B），三处 `affected` 既有钉值测试同趟重钉。
 - **种子验收与守卫**：五个具名种子场景（`typo` / `omitted-flag` / `semantic-error` / `no-evidence` / `over-reach`，夹具根 `tests/fixtures/mieb/`）+ 引擎守卫的 efficiency/safety 准入腿（bounded-max 下各接受一个候选，不设第六场景）+ 五个契约守卫模块（`test_mieb_owner.py` / `test_mieb_declarations.py` / `test_mieb_engine.py` / `test_mieb_readonly.py` / `test_mieb_scenarios.py`），全部经唯一测试入口 `scripts/bash/run-tests.sh` 执行；每个守卫可证种子红。
 
@@ -42,9 +42,9 @@
 - **PA1 — 两表面分工（含义 / 值域 / 行为）**：owner 文档拥有含义与五成员谓词；facts 条目拥有全部机器可读值域；引擎只拥有输入 schema 与具名度量算法；契约测试交叉断言两面一致（owner 五个成员 heading = 条目 `category_allowance` 并集；三个判决 heading = 条目 `verdicts`）。
 - **PA2 — 标定在 plan 定稿**：`bounded_max_at: 3`、`per_run_cap: 3`（满足不变量：整数、阈值 ≥2、上限 ≥1），覆盖三档判决（degree 1/2→`small`、degree 3→`bounded-max`、degree 0→`off`）且 cap 3 让 over-reach 能先接受 3 个修复候选再触发 `beyond-step-bound`。夹具层按同值作者化，方向为条目 → 夹具，绝不夹具 → 条目；改值只换条目 + 重导期望，不改引擎。
 - **PA3 — 无证据句是协议常量**：`no over-delivery: no grounding evidence`（[[STR-001]]）由 owner 证据门节声明、引擎作唯一散文常量承载、契约测试三向钉住（requirements Shared Strings / owner 文本 / 引擎常量）；不进 facts 条目。
-- **PA4 — 引擎 fail-closed 词汇块是字面量扫描的唯一豁免**：facts 条目自身不可读时，`FALLBACK_STATE` / `FALLBACK_FACTS_REASONS` 两个模块常量命名 `not_evaluated` 与 `facts-*` 理由；守卫扫描断言其余源码无令牌/cap 字面量且该豁免块恰为两行、绝不咨询于已评估路径。
+- **PA4 — 引擎 fail-closed 词汇块是字面量扫描的唯一豁免**：facts 条目自身缺失、不可读、不完整或越域而不能提供理由集时，`FALLBACK_STATE` / `FALLBACK_FACTS_REASONS` 两个模块常量命名 `not_evaluated` 与四条 `facts-*` 理由；守卫扫描断言其余源码无令牌/cap 字面量且该豁免块恰为两行、绝不咨询于已评估路径。
 - **PA5 — 不编辑 `shared/declarations/contract.yaml`**：`declaration_reader.load_fact` 按 `facts/*.yaml` 遍历 + slug 匹配发现新条目；既有顶层键集合被 `tests/contract/test_declaration_facts.py` 精确钉住，且 FR-029 声明目标集不含 `contract.yaml`。
-- **PA6 — 令牌命名沿 clarify 裁定**：类别 `typo`/`omission`/`semantic-error`/`efficiency`/`safety`；class `correction`/`decision`；disposition `accepted`/`rejected`；reading reasons `no-grounding`/`grounding-available`；八类拒绝与十三类 not-evaluated 理由为 FR-018 与 `data-model.md` E-10 所列表。
+- **PA6 — 令牌命名沿 clarify 裁定**：类别 `typo`/`omission`/`semantic-error`/`efficiency`/`safety`；class `correction`/`decision`；disposition `accepted`/`rejected`；reading reasons `no-grounding`/`grounding-available`；八类拒绝与十三类 not-evaluated 理由为 FR-018 与 `data-model.md` E-9 / E-10 所列表。
 - **PA7 — 单脚本兼报告面，出格读数由变异副本验证**：引擎先经闭环 schema 校验（键集、键序、verdict/degree/degradation 配对）再渲染；出格读数拒绝渲染、stderr 点名违规字段、退出 2；守卫在临时目录以变异引擎副本（注入额外键）观测该路径，绝不 import 引擎。
 - **PA8 — 只读验证三法**：调用前后逐字节树快照（排除 `__pycache__` 等）、重复调用 stdout 哈希一致、以禁用 socket 的启动钩子运行全部面；附变异引擎写入被抓、socket 守卫有牙的对照腿。
 - **PA9 — 场景数据 + 准入腿**：五场景期望读数见 C-40（typo small/1、omitted-flag bounded-max/3、semantic-error small/2、no-evidence off/0、over-reach small/1）；efficiency/safety 只由 `test_mieb_engine.py` 的 bounded-max admission legs 覆盖，不设第六场景。
@@ -65,7 +65,7 @@
 |---|-----------|------------|----------|
 | I | Specification-Driven Development (SDD) as Foundation | ✅ Pass | 本 plan 由已验证 `requirements.md`（29 FR / 11 SC）派生；4 份契约 35 条款全部有 FR/SC 承载（`feature-ref.md` 映射表；C-48 仅绑 SC） |
 | II | Feature-Centric Development | ✅ Pass | Feature 130 在本阶段 `Draft → Planned`（`.specify/features.md` 130 行 + 详情文件）；无其他 Feature 状态变更 |
-| III | Intent-Driven Development | ✅ Pass | 委托原文（requirements `**Input**`）→ Slice 选择 → 29 FR → 契约条款；clarify 8 条裁决与 PA1…PA12 显式披露全部裁决 |
+| III | Intent-Driven Development | ✅ Pass | 委托原文（requirements `**Input**`）→ Slice 选择 → 29 FR → 契约条款；clarify 8 条裁决与 PA1…PA13 显式披露全部裁决 |
 | IV | Test-First & Contract-Driven Implementation | ✅ Pass | 守卫模块先于主体撰写（Tests Mode ON，red-first，C-42）；五场景种子红翻转腿与变异演练（C-40 / C-41）；测试经唯一 runner 执行 |
 | V | AI Agent Integration Standards | ✅ Pass | 零 agent 名册/配置/tier/指令符号链接变更；无新命令或技能 |
 | VI | Continuous Quality & Observability | ✅ Pass | 确定性引擎 + 确定性门禁读数（pre-analyze / validate-decision-tensions / decomposition / overlap）；机制侧修复；无 `.bak` 副本 |
@@ -83,7 +83,7 @@
 | XVIII | Grounded Naming | ✅ Pass | 名称取 `requirements.md` 标题与 brief §1.2 切片主题行的 MIEB / Make It Even Better / 我可以做的更好；机器令牌沿 clarify 裁定与 kebab-case 先例；`mieb-` 前缀三制品 |
 | XIX | Self-Explanatory Structure (不言自明) | ✅ Pass | 路径/旗标/令牌名即语义（`--user-projection`、`--json`、理由令牌）；加一个信息维度（disclosure 块）；owner 保持原始真源 |
 | XX | Efficient Test Execution (Concurrent by Default) | ✅ Pass | 守卫为小 fixture 测试，经唯一 runner 默认并行档；不改 runner 参数；不新增慢测或时长注册表 |
-| XXI | Script Interface Contract (Declared, Zero-Side-Effect) | ✅ Pass | 引擎 `-h`/`--help`/`--version` 经共享 helper 零副作用作答，未声明选项在任何动作前非零拒绝（`--` 之后的 token 不是未知选项，依 owner 定义）（C-21）；只读脚本建议面已满足 |
+| XXI | Script Interface Contract (Declared, Zero-Side-Effect) | ✅ Pass | 引擎 `-h`/`--help`/`--version` 经共享 helper 零副作用作答，未声明选项（含裸 `--` 之后）在任何动作前以非零拒绝且不进入主动作（C-21；宪法 Principle XXI 第 2 条）；只读脚本建议面已满足 |
 | XXII | Re-Anchoring (不忘初心 · 温故而知新) | ✅ Pass | 本阶段在进入与收尾重读规则与目标；方向判定与审计记录在 `test-evidence/plan-audit.md` 与后续驱动 checkpoint |
 | XXIII | AI-Generated Code Review Policy | ✅ Pass | 本变更为 AI 撰写；合并历史评审按既有 git workflow 声明执行；不新增第二评审台账 |
 | XXIV | Surface Interface Classification (表面接口分类) | ✅ Pass | 无新 command / skill 面；引擎为只读脚本内部机械面（非 human-facing 命令）；现有面朝向不变 |
@@ -92,7 +92,7 @@
 
 **Gates Status**: ✅ All gates pass — 26/26 rows Pass，无 Fail / Partial 行。
 
-**Re-check after Phase 1**: 2026-12-18 — 设计产物（`research.md`、`data-model.md`、4 份契约、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 35 条契约条款全部落到 FR/SC 承载（`feature-ref.md` 映射表；C-48 仅绑 SC）；② 4 份契约与 data-model E-1…E-12 / I-1…I-12 一致（三组理由集、读数十键、disclosure 七键、降级顺序、degree 关系）；③ 引擎 CLI/退出码与 quickstart 示例一致（每例附 premises 与钉住契约）；④ Fact Impact Sweep affected = 3 个既有测试文件并已入 Expected Artifact Set；⑤ 范围闭合按 Expected Artifact Set 声明，无未定义聚合词。评分由 fresh-context 只读子代理独立执行（PA12；`test-evidence/plan-audit.md`）。
+**Re-check after Phase 1**: 2026-12-18 — 设计产物（`research.md`、`data-model.md`、4 份契约、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 35 条契约条款全部落到 FR/SC 承载（`feature-ref.md` 映射表；C-48 仅绑 SC）；② 4 份契约与 data-model E-1…E-12 / I-1…I-12 一致（三组理由集、候选行十键、已应用增量行七键、降级顺序与降级读数七键形态、degree 关系）；③ 引擎 CLI/退出码与 quickstart 示例一致（每例附 premises 与钉住契约）；④ Fact Impact Sweep affected = 3 个既有测试文件并已入 Expected Artifact Set；⑤ 范围闭合按 Expected Artifact Set 声明，无未定义聚合词。评分由 fresh-context 只读子代理独立执行（PA12；`test-evidence/plan-audit.md`）。
 
 ## Decision Tensions
 
@@ -105,8 +105,8 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **decision**: 评估与报告是同一个引擎的一次求值：机器面（`--json`）、人读面与披露块全部从同一份内存读数派生，引擎不持久化任何读数。
 - **antithesis**: 引擎把读数写成一份文档，再由独立报告程序读取并渲染；当维护者希望事后离线检查历史读数、或让渲染独立演进时它更优。
 - **binding_constraints**:
-  - pole_a: FR-015 规定恰一个确定性只读引擎完成评估且不写任何存储、缓存、历史、日志、索引或渲染产物，也不联网。
-  - pole_b: FR-017 要求报告面的人读与机器两个形态携带同一封闭字段集且重复调用字节相同；FR-026 又要求场景能观察到「读数 + 披露」的组合。
+  - pole_a: FR-015 规定恰一个确定性只读引擎完成评估且不写任何存储、缓存、历史、日志、索引或渲染产物，也不联网——任何读数的持久化都被禁止。
+  - pole_b: 历史读数可被独立打开与复核、渲染可独立演进的约束：要求把每次读数落成可读文档以供事后离线检查，因此与 FR-015 的零落盘互斥（反题所服务的约束）。
 - **discriminating_evidence**: 一位复核者对同一输入各调用机器面与人读面一次，提取两条输出的字段名集合与值并比较，同时统计引擎运行前后沙箱的文件清单差异；结果二值：字段集与值一致且零新增写入 / 任一不一致或出现写入。
 - **expected_sacrifice**: SC-008 Source ↓ 读数不落盘意味着事后复查必须用同一输入重跑引擎，历史读数无法被独立打开。
 - **revision_trigger**: 出现一个必须读取「过去某次读数」的消费者（审计、对比或导出）→ 重开，把读数改为运行自行处置的输出文档，而非引擎写出的存储。
@@ -116,22 +116,22 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
 - **decision**: 用户指定的原句 `no over-delivery: no grounding evidence` 是协议常量：owner 文档证据门章节声明它，引擎以唯一散文常量承载，契约测试把 requirements Shared Strings、owner 文本与引擎常量三方逐字钉住；它不作为事实条目的值域。
 - **antithesis**: 把原句放进事实条目，与其它机器读值走同一条读取路径；当原句被视为可轮换的协议配置、并希望改值不碰引擎源码时它更优。
 - **binding_constraints**:
-  - pole_a: FR-009 规定原句是强制记录、MUST NOT 被改写；把不可变原句放进可改声明会让「改写」变成一次普通配置编辑，违背其不可改写意图。
-  - pole_b: FR-011 枚举了事实条目拥有的机器读值域，SC-002 的引擎字面量扫描只覆盖判决/状态/类别/类/disposition/理由与 cap 值——原句不在这些域里，条目不是它的声明处。
+  - pole_a: FR-009 规定原句是强制记录、MUST NOT 被改写；任何把「改写原句」变成一次普通配置编辑的形态都违背其不可改写意图。
+  - pole_b: 配置轮换约束：该句若作为可轮换协议配置，其修订 MUST 只需编辑单一声明事实条目（改值不碰引擎源码），即句子 MUST 归 facts 条目拥有并由引擎读取——与 FR-009 的不可改写意图互斥（反题所服务的约束）。
 - **discriminating_evidence**: 一位复核者按 SC-002 的变异演练改事实条目中的一处判定值（如阈值）并重跑场景，观察判决随之改变；再在原句所在的三处（规格 Shared Strings、owner、引擎）任改一处并运行守卫；结果二值：判定值改动生效且原句守卫转红 / 任一不成立。
 - **expected_sacrifice**: SC-004 Source ↓ 原句不能通过改声明轮换，任何措辞修订都必须同时改 owner 文档与引擎常量并过守卫。
 - **revision_trigger**: 用户或治理方日后真的轮换该原句（例如本地化或措辞修订成为常规操作）→ 重开，把它迁入事实条目并让引擎只读。
 
 ### T-003 — 指令生成器的预算常量作为条件目标，按 Feature 113 smallest-N*1024 rule 以钉的形式抬升
 
-- **decision**: `scripts/bash/generate-instructions.sh` 的 `INSTRUCTIONS_BUDGET_BYTES` 是本特性声明的编辑目标：新增常驻节后按生成器最近记录的 raise rule（Feature 113 的 smallest-N*1024 headroom rule：最小 `N*1024` 使 `(N*1024 - 1) - 注入后实测大小 >= 1024`）在同一改动中抬高该常量并追加 raise record；不裁剪既有节；Feature 107 的 +2,048 是一次性裁定、不适用。
-- **antithesis**: 把生成器脚本视为 FR-029 封闭集之外的路径，先在 requirements 走一次修订把该路径写入目标集，再实施章节；当封闭集必须逐字穷尽、任何扩展都需规范修订时它更优。
+- **decision**: `scripts/bash/generate-instructions.sh` 的 `INSTRUCTIONS_BUDGET_BYTES` 是本特性声明的编辑目标：新增常驻节后按生成器记录的 Feature 113 raise rule（smallest-N*1024 headroom rule：最小 `N*1024` 使 `(N*1024 - 1) - 注入后实测大小 >= 1024`）在同一改动中抬高该常量并追加 raise record；不裁剪既有节；Feature 107 的 +2,048 是一次性裁定、不适用。
+- **antithesis**: 把预算常量抬升拆出本特性：先以一次独立的共享常量修订（单独裁定与 raise record）抬升 `INSTRUCTIONS_BUDGET_BYTES`，本特性只落常驻节；当共享生成器脚本的变更面越窄越重要、或每次共享常量抬升都应有独立裁定与审计时它更优。
 - **binding_constraints**:
   - pole_a: FR-019 规定新节落地时 MUST 同趟更新既有指令守卫钉——生成器的尺寸预算常量与模板到 live 的传播与尺寸守卫——以钉的形式、绝不作为第二来源；A-12 明确同趟抬升。
-  - pole_b: FR-029 明言实现阶段只编辑声明的目标集，且「集外必须变化的路径是上报的范围缺陷，绝非静默扩大」。
-- **discriminating_evidence**: 一位复核者在实施入口测量新增章节落地后的 live 字节数与生成器常量，计算余量是否满足生成器自述规则；结果二值：满足（生成器不动）或 不满足（同一改动抬高常量并记录测量）。
-- **expected_sacrifice**: SC-007 Source ↓ 变更文件集的精确组成依赖一次实测（含三个共享钉值的既有测试重钉），不能预先固定为绝对清单。
-- **revision_trigger**: 实测落在规则边界附近，或一次抬升不足以容纳章节且有第二个共享常量需要改动 → 重开，改为在 requirements 中显式修订目标集。
+  - pole_b: 共享编辑面约束：`scripts/bash/generate-instructions.sh` 是与 7 条既有特性共享的 same-path 编辑面（`feature-ref.md` § Overlap adjudication），共享常量应经独立裁定修改而不随内容特性同趟改动——与 pole_a 的同趟抬升要求互斥（反题所服务的约束）。
+- **discriminating_evidence**: 一位复核者在实施入口测量新增章节落地后的 live 字节数与生成器常量，判断是否触发 raise rule，并核对变更集：预算常量抬升与常驻节是否落在同一改动；结果二值：满足规则且同趟抬升成立 / 需拆出独立修订或无法在现有余量内落地。
+- **expected_sacrifice**: SC-007 Source ↓ 本特性因此编辑共享生成器脚本并与既有特性共享同一编辑面，且须同趟重钉三处既有钉值；变更文件集的精确组成依赖实测、不能预先固定为绝对清单。
+- **revision_trigger**: 实测落在规则边界附近，或一次抬升不足以容纳章节且有第二个共享常量需要改动 → 重开，改为在 requirements 中显式修订目标集或把抬升拆为独立修订。
 
 ## Project Structure
 
