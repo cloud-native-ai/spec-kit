@@ -1,8 +1,11 @@
 # Verification — 134-skill-delegation
 
-<!-- Seeded from .specify/templates/verification-log-template.md at implement pkg1 (T008).
-     Smoke record, declared-branch traceability and final SC evaluation are populated by
-     later implement tasks (T089). -->
+<!-- Seeded from .specify/templates/verification-log-template.md at implement pkg1 (T008);
+     red-run record preserved verbatim; SC status rows, smoke record and Completion Gate
+     readings populated at implement close-out (T089 / T091).
+     The record-based hard-gate identity lines HARD_GATE_BASE_SHA / HARD_GATE_END_SHA are
+     NOT written here by implement: implement-integrate / driver U4 writes them after the
+     close-out commit (owner: shared/workflow/acceptance-hardening.md § Feature Status). -->
 
 # -- Baseline (recorded once, BEFORE any /speckit.implement work changes the tree) --
 
@@ -21,45 +24,90 @@ red_run_failing_count=31
 red_run_failing_names=tests/contract/test_skill_delegation_owner_contract.py::test_anti_nesting_additive_boundary_and_sync, tests/contract/test_skill_delegation_owner_contract.py::test_boundary_table_rows_and_owner_pointers, tests/contract/test_skill_delegation_owner_contract.py::test_chain_rules_and_depth_cap, tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition, tests/contract/test_skill_delegation_owner_contract.py::test_failure_propagation_and_inline_preservation, tests/contract/test_skill_delegation_owner_contract.py::test_form_selection_matrix_rows_pinned, tests/contract/test_skill_delegation_owner_contract.py::test_inline_reason_closed_set_and_illegal_rejection, tests/contract/test_skill_delegation_owner_contract.py::test_input_payload_fields_map_to_existing_envelopes, tests/contract/test_skill_delegation_owner_contract.py::test_nested_sdd_orthogonality_and_untouched_superagent, tests/contract/test_skill_delegation_owner_contract.py::test_owner_doc_exists_sections_and_single_definition_point, tests/contract/test_skill_delegation_owner_contract.py::test_return_required_fields_and_incomplete_refusal, tests/contract/test_skill_delegation_surfaces_contract.py::test_authoring_and_runtime_integration_pointers, tests/contract/test_skill_delegation_surfaces_contract.py::test_eight_skill_declaration_sections_exact, tests/contract/test_skill_delegation_surfaces_contract.py::test_mirrors_and_contract_registration, tests/contract/test_skill_delegation_surfaces_contract.py::test_template_and_scaffold_default_no_declaration, tests/contract/test_skill_delegation_validator_contract.py::test_audit_exclusions_a_to_g_never_flag, tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings, tests/contract/test_skill_delegation_validator_contract.py::test_checker_help_version_and_unknown_option, tests/contract/test_skill_delegation_validator_contract.py::test_checker_missing_and_malformed_fact_exit_two, tests/contract/test_skill_delegation_validator_contract.py::test_checker_repo_tree_pass_and_exit_zero, tests/contract/test_skill_delegation_validator_contract.py::test_checker_zero_write_and_deterministic_output, tests/contract/test_skill_delegation_validator_contract.py::test_declaration_grammar_valid_and_malformed_fixtures, tests/contract/test_skill_delegation_validator_contract.py::test_duplicate_and_driver_target_findings, tests/contract/test_skill_delegation_validator_contract.py::test_each_finding_label_has_a_red_fixture, tests/contract/test_skill_delegation_validator_contract.py::test_references_files_are_out_of_audit_scope, tests/contract/test_skill_delegation_validator_contract.py::test_self_and_static_cycle_findings, tests/contract/test_skill_delegation_validator_contract.py::test_undeclared_execution_reference_is_flagged, tests/integration/test_skill_delegation_postprocessing.py::test_duplicate_and_simple_unit_semantics, tests/integration/test_skill_delegation_postprocessing.py::test_feature_flags_and_readonly_deferred_pointer, tests/integration/test_skill_delegation_postprocessing.py::test_per_unit_records_share_run_id_and_distinct_unit_ids, tests/integration/test_skill_delegation_postprocessing.py::test_state_sync_and_single_owner_pointers
 red_run_evidence_path=.specify/specs/134-skill-delegation/test-evidence/red-first-2026-12-21.txt
 
-# -- Success Criteria evaluation (seed: statuses pending T089) --
+# -- Success Criteria evaluation (T089 closure) --
 
-SC-001_status=unknown
-SC-001_value=pending (implement pkg1 seed; not yet measured)
-SC-001_note=pending T089 evaluation
+SC-001_status=pass
+SC-001_value=single owner definition and adjacent-concept boundaries decidable: shared/definitions/skill-delegation-definitions.md (+ .specify mirror) carries definition and responsibility split, 12-row adjacent-concept boundary table, superagent-subagent relation, and no second definition point; deterministic owner-contract guard 11 passed (incl. test_owner_doc_exists_sections_and_single_definition_point, test_boundary_table_rows_and_owner_pointers, test_existing_owner_docs_untouched_and_no_second_definition); quickstart S-2 3 passed
+SC-001_note=final path: owner-contract guard output test-evidence/guard-suite.txt (31 passed) / us1-guards.txt; quickstart notes/quickstart-run.md S-2
 
-SC-002_status=unknown
-SC-002_value=pending (implement pkg1 seed; not yet measured)
-SC-002_note=pending T089 evaluation
+SC-002_status=pass
+SC-002_value=two closed forms and selection criteria decidable: closed set exactly isolated-subagent / inline-session; default isolated when bounded payload + legal isolated carrier; inline only with one of session-bound-context / no-isolated-carrier / interactive-continuity recorded; illegal/absent/easy-cheaper reasons rejected; equivalence and difference matrix present; fixtures green (test_form_selection_matrix_rows_pinned, test_inline_reason_closed_set_and_illegal_rejection; quickstart S-3 2 passed)
+SC-002_note=final path: owner-contract guard output test-evidence/guard-suite.txt / us2-guards.txt; quickstart notes/quickstart-run.md S-3
 
-SC-003_status=unknown
-SC-003_value=pending (implement pkg1 seed; not yet measured)
-SC-003_note=pending T089 evaluation
+SC-003_status=pass
+SC-003_value=input/output contract and failure propagation decidable: input payload fields all map to existing envelopes (no second payload schema); missing required fields block dispatch; return required fields (paths, evidence, anomaly line, concurrency triple, returner identity; isolated adds harness receipt + settlement evidence) enforced with incomplete-refusal; failure/anomaly propagation reuses fast-fail + existing seven-value Termination set; inline preserves anomaly line and STATE-SYNC line without fabricating settlement; fixtures green (test_input_payload_fields_map_to_existing_envelopes, test_return_required_fields_and_incomplete_refusal, test_failure_propagation_and_inline_preservation; quickstart S-4 3 passed)
+SC-003_note=final path: owner-contract guard output test-evidence/guard-suite.txt / us3-guards.txt; no-second-payload-schema.txt; quickstart notes/quickstart-run.md S-4
 
-SC-004_status=unknown
-SC-004_value=pending (implement pkg1 seed; not yet measured)
-SC-004_note=pending T089 evaluation
+SC-004_status=pass
+SC-004_value=declaration and dynamic-trigger validation decidable: at most one ## Delegation Declaration section; entries parse as single-backticked normalized target + U+2014 + non-empty condition; absent/empty means no delegation; malformed/delegation-cycle/undeclared/unresolvable/duplicate/forbidden/empty-condition findings pinned; deterministic read-only checker exit codes 0/1/2, zero writes, deterministic output; real backfilled tree verdict=pass skills_checked=61 findings=[]; --help/--version rc 0, --unknown-flag rc 2, missing-fact tree rc 2 with owner-unavailable label on stderr and no pass envelope; template/scaffold/authoring/runtime surfaces and external/internal layers + mirrors guarded; backfill of 8 skills zero undeclared findings; quickstart S-6 4 passed, S-7 4 passed, S-8 3 passed, S-9 5 passed
+SC-004_note=final path: quickstart notes/quickstart-run.md S-6..S-9; guard output test-evidence/guard-suite.txt (owner 11 + validator 12 + surfaces 4 + postprocessing 4) / us4-guards.txt; backfill-zero-findings.txt; eight-skill-backfill.txt
 
-SC-005_status=unknown
-SC-005_value=pending (implement pkg1 seed; not yet measured)
-SC-005_note=pending T089 evaluation
+SC-005_status=pass
+SC-005_value=recursion and nesting constraints decidable: acyclic depth <=2 delegation-edge chains pass with parent/child identity, depth, shared run id and feature context, aggregation preserves per-child attribution; self/ancestor cycles rejected with delegation-cycle; >2 edges rejected with delegation-depth-exceeded and no raise path; delegation does not amplify slots/reserve/budget; N>=2 uses legal process carriers only and inline never counts as concurrency; write-domain conflicts serialized/refused by existing mechanisms; existing anti-nesting prohibitions preserved verbatim with additive allowance sentence in subagent-definitions.md and synced into run-agent/SKILL.md; superagent-definitions.md untouched; fixtures green (test_chain_rules_and_depth_cap, test_anti_nesting_additive_boundary_and_sync, test_nested_sdd_orthogonality_and_untouched_superagent; quickstart S-5 3 passed)
+SC-005_note=final path: owner-contract guard output test-evidence/guard-suite.txt / us5-guards.txt; anti-nesting-diff.txt; quickstart notes/quickstart-run.md S-5
 
-SC-006_status=unknown
-SC-006_value=pending (implement pkg1 seed; not yet measured)
-SC-006_note=pending T089 evaluation
+SC-006_status=pass
+SC-006_value=delegation-chain post-processing correct: per runtime-reachable qualifying unit records its own Run Determination / Exec Quant / Feedback Record keyed by its own (unit_id, run_id) sharing run id with distinct unit_ids; duplicate returns duplicate: true without a second record; simple-unit semantics; feature flags passed; WRAPUP-DEFERRED pointer and STATE-SYNC notice preserved; single-owner probe/closeout/observer/evidence/mirror pointers; three engines schema/values/storage/threshold/dedupe keys unchanged (git diff --exit-code rc 0); integration guard 4 passed (quickstart S-10 4 passed)
+SC-006_note=final path: integration guard output test-evidence/us6-guards.txt / guard-suite.txt; postprocessing-guards.txt; quickstart notes/quickstart-run.md S-10
 
-SC-007_status=unknown
-SC-007_value=pending (implement pkg1 seed; not yet measured)
-SC-007_note=pending T089 evaluation
+SC-007_status=pass
+SC-007_value=reuse-first and zero second mechanism: exactly one new concept owner (shared/definitions/skill-delegation-definitions.md + mirror) and minimal pointer edits to existing owners; structured scan confirms no new skill (61/61; 13 M only), no new command (33/33), no daemon/scheduler/queue/second store/second registry/second runtime/second payload schema/new dependency (dependency manifests unchanged; new shared-root additions exactly the three C-54 deliverables); no unregistered directory (all parents pre-exist at feature base); mirrors not hand-edited (sync-mirrors --check rc 0, all pairs cmp rc 0); 131 owner byte-identical; un-landed delegation-reuse carrier not treated as fact; machine-read closed values land in exactly one minimal declaration fact shared/declarations/facts/skill-delegation.yaml (52 facts = 51 + 1) registered append-only in contract.yaml
+SC-007_note=supporting path: landing-closure.txt; scope-closure.txt; mirror-proof.txt; client-neutrality.txt; non-goals-audit.txt
 
-SC-008_status=unknown
-SC-008_value=pending (implement pkg1 seed; not yet measured)
-SC-008_note=pending T089 evaluation
+SC-008_status=pass
+SC-008_value=guards and no regression: 4 new guard modules 31/31 passed via unique entry scripts/bash/run-tests.sh (guard-suite.txt); two mutation drills each turned a named guard red then byte-identically restored (mutation-drills.txt); 6 re-pinned guard tests green with assertion strength unchanged (pinned-tests.txt); existing shipped guards (skill/feedback/surface/stateful/skill-reference + wrap-up) assertion files untouched vs feature base (git diff --exit-code rc 0) and all failures on this tree are frozen-baseline names (related 10-file suite failed-name list = 2 baseline names, LC_ALL=C comm -13 baseline-failed-implement.txt empty; shipped guard set failures all in E2 baseline-failed.txt, comm -13 empty); mirrors and docs consistency checks pass (docs-consistency.txt; mirror-proof.txt)
+SC-008_note=supporting path: full suite not re-run beyond frozen E2 baseline (targeted-set test budget); baseline comparison is name-level via comm -13 on the related guard suite and the shipped guard set; evidence test-evidence/guard-suite.txt, mutation-drills.txt, pinned-tests.txt, client-neutrality.txt, quickstart-run.md S-11
 
-SC-009_status=unknown
-SC-009_value=pending (implement pkg1 seed; not yet measured)
-SC-009_note=pending T089 evaluation
+SC-009_status=pass
+SC-009_value=docs and dual identity consistent: owner doc source/mirror byte-identical (cmp rc 0, sync-mirrors --check rc 0); framework-map.md new 3 rows parse and resolve with source/mirror identical; templates/skills.md / .specify/skills.md / .specify/templates/skills.md byte-identical and all carry the install-state pointer .specify/shared/definitions/skill-delegation-definitions.md; docs/reference/skills/specification.md pointer locatable (lines 48-49); subagent-definitions.md source/mirror identical; template and scaffold register the optional declaration with the same install-state pointer and no active ## Delegation Declaration section; no new resident instructions section (resident instruction files unchanged); doc-consistency reader face passes on docs/reference/skills/specification.md, .specify/features/134-skill-delegation.md and requirements.md
+SC-009_note=supporting path: docs-consistency.txt; mirror-proof.txt; quickstart notes/quickstart-run.md S-9
 
-SC-010_status=unknown
-SC-010_value=pending (implement pkg1 seed; not yet measured)
-SC-010_note=pending T089 evaluation
+SC-010_status=partial
+SC-010_value=commission fidelity PASS: **Input** payload 278 chars / UTF-8 704 bytes / SHA-256 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad byte-identical to persistent canonical reference and dispatch brief §1.1 (verbatim-check.txt implement-final section appended). Scope closure literal formula: change set 189 = EAS snapshot 69 + spec-subtree evidence 93 + stage wrap-up records 24 + disclosed driver/framework artifacts 3; feature-authored violations 0; prohibited-item scan 0; 131 owner byte-identical; mirrors zero drift; no push; existing dirty file not committed/not restored (working_sha256 drift f919e256 vs baseline bb7ed0e3 disclosed, external update at 2026-12-21T08:54:18Z). Literal allowed-delta-outside = 3 driver/framework paths outside the closed SC-010 enumeration (observer instance x2 + driver E2 baseline slot baseline-failed.txt).
+SC-010_note=supporting path honest reading (same disclosed form as 132 SC-009 / 133 SC-010): feature-authored face fully classified and violation-free; literal allowed-delta-outside = 3 driver/framework-produced paths; evidence test-evidence/scope-closure.txt; test-evidence/verbatim-check.txt; test-evidence/dirty-file-baseline.txt; verification.md § Scope readings
+SC-010_blocked_at=2026-12-21 (non-environment; literal SC-010 ② allowed difference set is a closed enumeration and leaves 3 driver/framework-produced paths outside: .qoder/agents/sdd-observer-134-skill-delegation.agent.md, .specify/agents/instances/sdd-observer-134-skill-delegation.agent.md, .specify/specs/134-skill-delegation/baseline-failed.txt; plus the disposed external working-sha drift of the main-repo dirty file)
+SC-010_reduced_measurement=feature-authored face classified per SC-010 formula: EAS snapshot 69/69 present (list_sha256 269f456ec8fcc188b615e6a347cdb34673d8984649502a8fef2bed62dfa6dcb0), spec-subtree evidence 93, stage wrap-up records 24, feature-authored violations 0, prohibited-item scan 0, 131 owner byte-identical, mirrors zero drift, no push, dirty file not committed/not restored
+SC-010_reduced_measurement_run=yes
+SC-010_why_reduced_insufficient=the literal containment leg requires allowed-delta-outside MUST be 0, but 3 driver/framework-produced paths (line-setup observer instance files from commit 589c6fe91 and the driver E2 baseline slot baseline-failed.txt from commit 6168a02d9) sit outside the closed enumeration; the reduced feature-authored reading cannot substitute for literal emptiness
+SC-010_unblock=requirements owner widens the SC-010 ② allowed difference set to cover the spec-root driver baseline slot and line-setup observer instances, or a user ruling waives the 3 disclosed paths; then recompute the literal reading
 
+deferred_tasks=
+
+# -- Smoke test record (exactly one per feature; T089) --
+
+smoke_command=SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_validator_contract.py
+smoke_exit_code=0
+smoke_evidence_path=.specify/specs/134-skill-delegation/test-evidence/smoke-2026-12-21.txt
+
+# -- Joint acceptance (in-scope runtime-stack rows RS-001, RS-002, RS-003) --
+
+RS-001_joint_acceptance=pass — owner doc and minimal pointer wiring delivered; SC-001 / SC-007 / SC-009 evidence: guard-suite.txt, us1-guards.txt, docs-consistency.txt, landing-closure.txt, non-goals-audit.txt
+RS-002_joint_acceptance=pass — declaration surface + deterministic read-only checker/audit delivered; SC-004 evidence: guard-suite.txt, us4-guards.txt, backfill-zero-findings.txt, quickstart-run.md S-6..S-9
+RS-003_joint_acceptance=pass — authoring/runtime integration surfaces and mirror projection delivered; SC-004 / SC-007 / SC-009 evidence: guard-suite.txt, us4-guards.txt, us4-mirrors.txt, mirror-proof.txt, docs-consistency.txt
+
+# -- Notes --
+
+notes=Scope closure literal delta and external dirty-file working-sha drift are disclosed in SC-010 ladder fields and in test-evidence/scope-closure.txt §5; the close-out hard-gate reading identity lines HARD_GATE_BASE_SHA / HARD_GATE_END_SHA are left for implement-integrate / driver U4 (not written by this package).
+
+## Scope readings (T085 final-refresh, see test-evidence/scope-closure.txt)
+
+- Baseline referent: feature base `8dd79206e5d987b89496f2b2e22330daf2b7f5a6`; comparison unit = `git diff --name-only <base>` ∪ `git ls-files --others --exclude-standard` → 189 paths (tracked diff 180 + untracked 9).
+- Classification: EAS snapshot members 69 (69/69 present; `list_sha256` recomputed `269f456ec8fcc188b615e6a347cdb34673d8984649502a8fef2bed62dfa6dcb0`); spec-subtree evidence class 93; stage wrap-up record class 24 (this line, run r20261221T070615Z-134a); disclosed driver/framework artifacts 3; feature-authored VIOLATION 0.
+- Literal containment reading (SC-010 ②): allowed set = EAS ∪ spec-subtree evidence ∪ stage wrap-up records = 186; change set 189; **allowed-delta-outside = 3** — `.qoder/agents/sdd-observer-134-skill-delegation.agent.md` and `.specify/agents/instances/sdd-observer-134-skill-delegation.agent.md` (line-setup observer instance, commit `589c6fe91`) + `.specify/specs/134-skill-delegation/baseline-failed.txt` (driver E2 baseline slot, commit `6168a02d9`). Same disclosed form as `132` SC-009 / `133` SC-010; SC-010 supporting status = `partial` with the five-field measurement ladder above.
+- Prohibited-item scan: 0 hits (no new skill 61/61, no new command 33/33, dependency manifests unchanged, engines unchanged, 131 owner byte-identical, no new parent dirs, mirrors not hand-edited, no second mechanism/store/registry/scheduler/queue/payload schema).
+- Dirty-file baseline: main-repo `.specify/trigger/index.json` still ` M` (not committed by any line commit; main-repo HEAD unchanged `8dd79206…`; HEAD blob sha256 `2839f334…` matches baseline); working sha256 `f919e256…` differs from frozen baseline `bb7ed0e3…` — external one-line `updated` timestamp change at 2026-12-21T08:54:18Z (13 min after baseline capture, before this package); worktree copy equals HEAD blob. Invariant (not committed / not restored) holds; working-sha drift disclosed.
+- No push: `git config --get branch.134-skill-delegation.remote` rc 1 (unset); `git for-each-ref 'refs/remotes/*/134-skill-delegation'` empty.
+- Gitignore Discipline: `check-ignore` over all 189 change-set paths → 189/189 `not-ignored` (intended deliverables / dated records; no ignored scratch); `classify` for the 12-path staging candidate set → rc 0, all `intended`, zero `untracked-unignored-outside-candidates` findings. T001 pre-write `check-ignore` reading recorded in `notes/pre-change-measurements.md` §8 (`notes/` and `test-evidence/` not-ignored intended deliverables).
+
+## Completion Gate readings (T091 final re-validation)
+
+All six gate commands from `tasks.md` § Completion Gate were run on the candidate close-out tree (all 91 task rows `[x]`; 0 open; `deferred_tasks=` empty; both lifecycle carriers still `Planned`).
+
+- **GATE-1** — related guard suite zero NEW failures vs recorded baseline: command `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_non_regression_070.py tests/contract/test_sdd_project_setup_skill.py tests/contract/test_sdd_house_keeping_skill.py tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py --names-out /tmp/gate1-current.txt` → rc 1 (pytest failures are the two baseline-known names); parallel pass `2 failed, 115 passed`, serial pass `1 passed`; failed-name list = 2 entries (`test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads`, `::test_the_goal_team_section_uses_the_binding_model`), both present in `test-evidence/baseline-failed-implement.txt` (33 entries); `LC_ALL=C comm -13 <sorted baseline> <sorted current>` → empty, rc 0. Verdict: **PASS**.
+- **GATE-2** — every mirror obligation from `plan.md` verified byte-identical: `python3 scripts/python/sync-mirrors.py --check` → rc 0 (templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 145 / shared 150 files byte-identical; 6 projections ok; no NEW drift vs T001 baseline); `cmp` exits 0 for all 10 Mirror Obligations rows (22 pairs incl. skills.md triple and 13 touched skill files; see `test-evidence/mirror-proof.txt`). Verdict: **PASS**.
+- **GATE-3** — no open rows: `grep -cE '^- \[[ >]\]' tasks.md` = 0; `grep -cE '^- \[~\]' tasks.md` = 0 equals `grep -cE '^- \[~\] T[0-9]{3}.*<!-- deferred: .+ -->' tasks.md` = 0; 91 `[x]` rows. Verdict: **PASS**.
+- **GATE-4** — every `final`-path criterion is `pass` and the smoke record is present: SC-001 / SC-002 / SC-003 / SC-004 / SC-005 / SC-006 all `status=pass`; the smoke record (three keys) appears exactly once each, exit code 0, and its evidence path `.specify/specs/134-skill-delegation/test-evidence/smoke-2026-12-21.txt` exists and is non-empty (1423 bytes; 12 passed, exit 0). Verdict: **PASS**.
+- **GATE-5** — red-run record complete and valid: awk block scan (A) exits 0 (1 labeled block `## Red-run record — ...`, each of five keys exactly once, no key outside a labeled block); (B) exit-code key count 1 equals numeric-nonzero 1; (C) failing-count key count 1 equals positive 1; (D) `red_run_evidence_path` resolves to existing non-empty `test-evidence/red-first-2026-12-21.txt`; (E) command key count 1 equals non-empty 1; RUN→READ: `red_run_failing_names` has 31 entries (sorted, de-duplicated) equal to `red_run_failing_count=31`; the label names the four guard modules matching the red-first claim in `implement.jsonl` / `notes/red-first-evidence.md`. Verdict: **PASS**.
+- **GATE-6** — Gitignore Discipline two checkpoints recorded: T001 pre-write reading in `notes/pre-change-measurements.md` §8 (`check-ignore` for `notes/` and `test-evidence/` paths: `not-ignored`, intended deliverable classification); T085 `test-evidence/scope-closure.txt` §7a/§7b records `check-ignore` over all 189 change-set paths (`189/189 not-ignored`) and `classify` for the 12-path staging candidate set (rc 0, all `intended`, zero `untracked-unignored-outside-candidates`; denied candidates never staged). Verdict: **PASS**.
+
+Completion Gate verdict: all GATE-1…GATE-6 PASS.

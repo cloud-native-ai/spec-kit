@@ -39,3 +39,22 @@ implement_brief_section_1_1_utf8_bytes: 704
 implement_brief_section_1_1_sha256: 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
 implement_brief_matches_persistent_reference: True
 implement_result: PASS — the **Input** payload and dispatch brief §1.1 are byte-identical to the persistent canonical reference (278 chars; UTF-8 704 bytes; SHA-256 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad); requirements.md left unmodified.
+
+# -- Implement final re-verification (T087) — 2026-12-21 --
+# Recompute command (repo root, read-only):
+#   python3 -c 'import hashlib;t=open(".specify/specs/134-skill-delegation/requirements.md",encoding="utf-8").read().split("**Input**: User description: \"",1)[1].split("\n",1)[0];p=t[:t.rfind("\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+# Observed output:
+#   278 704 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+implement_final_verification_date: 2026-12-21
+implement_final_quote_count: 278 chars
+implement_final_quote_utf8_bytes: 704
+implement_final_quote_sha256: 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+implement_final_matches_persistent_reference: True
+implement_final_input_line_sha256: 2db96c5b586ff0cb2d5192b27b9562080399e792b4ee922dcca326c6042595fc
+implement_final_requirements_last_commit: 9be09ff18 2026-12-21
+implement_final_requirements_unchanged_since_last_commit: True
+implement_final_brief_section_1_1_count: 278 chars
+implement_final_brief_section_1_1_utf8_bytes: 704
+implement_final_brief_section_1_1_sha256: 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+implement_final_brief_matches_persistent_reference: True
+implement_final_result: PASS — the **Input** payload (278 chars; UTF-8 704 bytes; SHA-256 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad) is byte-identical to the persistent canonical reference and to dispatch brief §1.1; requirements.md unchanged since its last commit.
