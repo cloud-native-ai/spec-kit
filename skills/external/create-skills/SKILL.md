@@ -93,6 +93,7 @@ Resource directory layout, the progressive-disclosure ladder, the content NOT to
 - A `## Self-Improvement Contract` immediately before Feedback. In a Spec Kit project the form is owned by `.specify/shared/workflow/self-improvement-workflow.md` Create-Flow Integration (reference it, never copy its steps); standalone deployments carry an equivalent embedded contract.
 - A `## Feedback` section as the final workflow section (mandatory) — the runtime-mode gate, the skill reference form for Spec Kit project mode and the self-contained standalone variant are specified in [`./references/skill-anatomy.md`](./references/skill-anatomy.md) `## Feedback Section`; a Skill lacking the section is **non-conformant** and MUST fail validation.
 - Stateful per Step 2: one `## State Declaration` + the owner page's standalone state-sync block (owner: `.specify/shared/definitions/stateful-skill-definitions.md`); stateless carries neither.
+- Delegation (optional): judge whether the new Skill delegates a bounded task to another skill; when it does, register the optional `## Delegation Declaration` section in the same `SKILL.md` body per `.specify/shared/definitions/skill-delegation-definitions.md` (absent = no delegation; the owner page owns the declaration grammar, forms and dynamic-trigger rules).
 
 **Size control**: Keep `SKILL.md` under 500 lines. Move large details into `./references/`.
 

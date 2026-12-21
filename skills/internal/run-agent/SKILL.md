@@ -303,6 +303,8 @@ subagent that receives the manual becomes a second driver, so the hierarchy esca
 
 Bounded allowance (A-08): only when the caller is a skill and initiates one `isolated-subagent` delegation under the skill-delegation contract, the dispatch prompt MAY name exactly one target skill that the caller's `## Delegation Declaration` has declared and that is not a driver/loop target, using that target's `SKILL.md` as the bounded task authority of the leaf — this is not loading any other skill and involves no search and no menu, it grants no `dispatch_duty`, the child stays a leaf, and the delegation remains bounded by the depth and cycle limits.
 
+**Delegation payload boundary (owner by pointer)**: the dispatch governance also accepts the `isolated-subagent` skill-to-skill delegation payload under `.specify/shared/definitions/skill-delegation-definitions.md`, which solely owns its forms, input/output contract, recursion limits and declaration semantics. In that boundary a caller's `## Delegation Declaration` names exactly one non-driver/loop target skill, and the dispatch prompt uses the target's `SKILL.md` as that leaf's bounded task authority — the bounded allowance stated above keeps every existing anti-nesting ban, probe and dispatch obligation unchanged.
+
 **The narrowed hierarchy is depth 2, not an exemption**: 循环层级深度 2，其三个条件的完整谓词、
 链上三个禁令、virtual 模态排除与「每成员一运行」的硬上限的唯一声明位点是
 `.specify/shared/definitions/subagent-definitions.md` § Dispatch-Time Governance Obligation —
