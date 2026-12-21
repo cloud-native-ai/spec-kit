@@ -287,3 +287,56 @@ A skill's delegation declaration is one optional section in that skill's own `SK
 - A trigger condition is free text judged by the caller at runtime (自由文本，由调用者运行时判定). The checker and any other program MUST NOT evaluate the truth of a condition statically (不做静态真值判定).
 - Every triggered delegation records its target, its selected form and its reason code or condition basis in the caller's existing result, report or return carrier (记录在调用者既有结果/报告/回传载体中); no new storage is created for this record.
 - A declared target whose condition does not hold in the current context is not a defect (未触发的声明不构成缺陷).
+
+## Post-processing ownership (后处理归属)
+
+This section owns the post-processing attribution map for a delegation chain. Every rule below works by pointer to an existing owner; this page adds no new mechanism, no new store and no new record type (不新增机制、存储或记录类型).
+
+### Per-unit accounting ownership (逐单元记账归属)
+
+Each runtime-reachable qualifying unit in a delegation chain — command identities and skill identities alike — MUST execute its own Run Determination, Exec Quant and Feedback Record through its own compiled `## Wrap-up`, keyed by its own `(unit_id, run_id)`. Identity forms follow the existing convention: a command uses `/speckit.<cmd>`, a skill uses `skill:<name>` (identical for `inline-session` and `isolated-subagent`), and a custom unit uses `custom:<owner>/<name>`.
+
+- The caller MUST NOT suppress a delegated skill's wrap-up, MUST NOT write a delegated unit's record on its behalf, and MUST NOT back-fill a record after the fact (不得抑制、代写或事后回填).
+- A delegated unit MUST NOT write a record belonging to a parent unit (被委派单元 MUST NOT 写父单元记录).
+- Every carrier that actually executes at runtime and reaches wrap-up is one unit; command→skill and skill→skill chains mixed together follow the same rule, each carrier being its own unit.
+- `run-skills` executing a target skill or the command-face fallback is not a delegation edge, but when that target skill reaches wrap-up according to its own `SKILL.md` it still records under its own identity.
+- This attribution reuses the `shared/workflow/feedback-step.md` § Nesting rule and the four-unit precedent in `templates/commands/review.md`; no new mechanism, store or record type is introduced.
+
+### Shared run identity and dedupe (共享 run 身份与去重)
+
+A delegation chain shares one run identity while its units have distinct `unit_id` values; the chain identity fields are owned by § Delegation chain identity and aggregation. When a feature context exists, every accounting unit MUST pass `--feature <requirement-key>` and, when registered, `--feature-id <ID>`.
+
+- Dedupe follows the existing engines' `(unit_id, run_id)` key: `feedback-utils.py` and `run-determination.py` return `duplicate: true` for a repeated key without writing a second record, and `exec-quant.py` prints a duplicate notice for the same key without writing a duplicate record.
+- When the same skill is delegated more than once in one run, the key yields at most one record; a duplicate MUST NOT be forced (不得强行制造重复).
+- The `simple-unit` skip and a `duplicate` result both count as satisfying accounting verification (计入满足).
+- Missing source parameters are recorded honestly according to the engine readings; values MUST NOT be fabricated.
+
+### Run Determination and Exec Quant per unit (逐单元运行判定与量化)
+
+Run Determination and Exec Quant execute with each unit's own identity:
+
+- Run Determination with `--complexity simple` returns `{"skipped": "simple-unit"}` and writes no determination record.
+- A non-simple determination record lands in the existing session store tagged `run-determination`; when the record is absent, accounting degrades per the existing owner (`shared/workflow/feedback-step.md` § Run Determination) and the determination is never fabricated.
+- Exec Quant keeps the existing `command` / `skill` / `custom-unit` / `agent` value domain and the existing store; no new measurement or record type is added.
+- The step 6 threshold prompt is still decided jointly by `should_prompt` and the determination routing bit, with the composition rule unchanged.
+- A parent unit MUST NOT sum or copy child-unit records to pose as its own record (父单元 MUST NOT 求和或复制子单元记录冒充自身记录).
+- The schema, value domains and dedupe keys of `feedback-utils.py`, `run-determination.py` and `exec-quant.py` MUST NOT change; guards verify per-unit behavior using the existing engines in isolated temporary stores.
+
+### Read-only-stage accounting exception (只读阶段记账例外)
+
+Read-only stages (such as analyze) keep their Wrap-up accounting exception inside a delegation chain, inherited by pointer from `skills/external/sdd-loop-driver/references/stage-prompts.md` § 只读阶段变体; this page does not copy that text.
+
+- Run Determination, Exec Quant and Feedback Record are the only write surface (唯一写面) in a read-only stage; each delegated unit MUST still run its own three steps.
+- When a unit truly cannot write accounting, it MUST output `WRAPUP-DEFERRED: <reason>` on its last line (replacing a silent skip), and that line is not a completion signal.
+- The existing owner (the driver's U4, or a caller authorized under the same rule) MUST rerun the three steps and write the backfill pointer before release or consumption of the result; release without backfill is incomplete and MUST NOT proceed on a completion claim.
+
+### Single-owner boundaries for other post-processing (其他后处理的单 owner 边界)
+
+Other framework post-processing keeps a single owner and is never duplicated:
+
+- **STATE-SYNC notice.** When a delegated skill with `stateful: true` executes a write point, its returned notice line is governed by `shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End; the caller MUST preserve the `STATE-SYNC` notice line verbatim (原样保留) and MUST NOT swallow (不吞掉) or fabricate (不伪造) it.
+- **Probe attribution.** Probe attribution still resolves through the existing `unit_id → probe object` mapping owned by `shared/definitions/probe-definitions.md`; no new probe class is added.
+- **Closeout and artifact commit.** Closeout and artifact commit remain the producing unit's duty per `shared/workflow/artifact-commit-step.md`; no second receipt and no second commit path is added.
+- **Observer and journal.** Delegation adds no second observer and no second journal (不新增第二 observer 或 journal).
+- **Evidence and mirrors.** Evidence lands in existing paths within the caller's stage test budget; mirrors are only generated by `scripts/python/sync-mirrors.py`.
+- **Record-class separation.** The read-only pre-action structure-review reading records owned by `shared/definitions/pre-action-structure-review-definitions.md` and per-unit Wrap-up accounting are distinct record classes (不同记录类): delegation MUST NOT write a second structure-assessment reading record (不写第二份结构评估记录) and MUST NOT depend on the unlanded `delegation-reuse carrier`.
