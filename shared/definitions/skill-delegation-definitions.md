@@ -38,7 +38,7 @@ This page does not own the following facts. Each is owned by the cited document 
 | Decision items, decision-block transfer and implementation | `shared/definitions/decision-definitions.md` |
 | Mechanism policy and policy boundaries | `shared/definitions/mechanism-policy-definitions.md` |
 | Fast-fail binary triage, anomaly line and escalation form | `shared/guidelines/fast-fail.md` |
-| Confirmation gates | `shared/guidelines/confirmation-gates.md` |
+| Confirmation-gate policy | `shared/guidelines/confirmation-gates.md` |
 | Probe classes, probe object, handler and binding | `shared/definitions/probe-definitions.md` |
 
 ## Definition and responsibility (定义与责任)
@@ -192,7 +192,7 @@ A return missing any required item is **incomplete** (不完整回传), and the 
 Failure and anomaly classification and propagation follow the existing owners by pointer; this page adds no new classification, gate or settlement value.
 
 - **Fast-fail binary triage.** The fast-fail binary triage (repair vs adjudication, 修正 vs 决策) and the explicit anomaly line `ANOMALY: <one-line fact>` follow `shared/guidelines/fast-fail.md`. An explicit `ANOMALY: <one-line fact>` line MUST be propagated verbatim (逐层原样上送), never swallowed, rewritten or fabricated.
-- **Confirmation gates unchanged.** Confirmation gate control follows `shared/guidelines/confirmation-gates.md`; no new confirmation gate is introduced by delegation (不新增门).
+- **Confirmation-gate discipline unchanged.** Gate control follows `shared/guidelines/confirmation-gates.md`; no new gate is introduced by delegation (不新增门).
 - **Termination settlement values unchanged.** For `isolated-subagent`, the settlement values follow the closed set owned by `shared/definitions/superagent-definitions.md` § Termination; no surface adds a new settlement value or invents a value outside that closed set, and such a value MUST NOT be invented (不得新增或自创取值). `inline-session` produces no settlement value.
 - **Verbatim layer-by-layer propagation.** Failures, anomalies and incomplete returns MUST be propagated verbatim layer by layer to the parent (逐层原样上送); the parent MUST NOT fake success (禁止伪装成功), MUST NOT perform a silent retry (禁止静默重试), and MUST NOT perform a silent repair (禁止静默修复). Reactions remain the existing report / retry / stop rules owned by `shared/definitions/superagent-definitions.md` § Reactions; reporting an abnormal or incomplete return is mandatory and no layer may downgrade it.
 
