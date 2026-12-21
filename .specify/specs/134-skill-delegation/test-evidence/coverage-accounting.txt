@@ -1,11 +1,12 @@
-# Clause coverage accounting — 134-skill-delegation (tasks-stage reading)
-# Date: 2026-12-21 · stage: tasks · all commands repo-root relative (worktree root)
+# Clause coverage accounting — 134-skill-delegation (implement pkg1 reading — T002)
+# Date: 2026-12-21 · stage: implement (pkg1) · all commands repo-root relative (worktree root)
 
 ## Freeze
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/134-skill-delegation --freeze > .specify/specs/134-skill-delegation/coverage-baseline.txt
 rc=0
 baseline lines: 787 (2 header + 785 sorted names)
-# frozen-from: .specify/specs/*/contracts/* excluding 134-skill-delegation | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 5e2d87eb3bfa | files: 446 (parsed 343 + named 103)
+# coverage-baseline: frozen UNCOVERED clause names, codepoint-sorted, one per line; compare with `LC_ALL=C comm -13 <this file> <live uncovered>` — the LC_ALL=C is load-bearing: glibc collation ignores # / and . at the first level, so under a UTF-8 locale these header lines sort AFTER the names, comm reports 'file 1 is not in sorted order' and then echoes all of file 2 as the delta
+# frozen-from: .specify/specs/*/contracts/* excluding 134-skill-delegation | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 484e046de258 | files: 446 (parsed 343 + named 103)
 
 ## Accounting
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/134-skill-delegation

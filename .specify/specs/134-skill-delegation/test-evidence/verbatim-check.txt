@@ -22,3 +22,20 @@ RESULT: PASS — the extracted payload is byte-identical to the persistent canon
 
 # Observed Input line (verbatim from requirements.md):
 **Input**: User description: "需要在整个框架中明确定义和规范技能之间的委派行为, 补全这种委派应该如何实现,以及定义委派的输入和输出处理方式.  通常情况下委派应该使用一个独立子代理调用对应的技能(遵循superagent-subagent结构), 但某些特殊的场景也可能之间在当前agent和session中之间调用委派的技能.  另外这种委派可能会存在递归和嵌套的情况, 需要在技能内部明确记录当前技能会委派给哪些技能, 在执行时动态按情况触发委派.  最后"委派"本身这个语义也需要进行明确定义,以及和框架相关的后处理(如feedback机制等)也需要在委派的过程中能够正确处理."
+
+# -- Implement re-verification (T003) — 2026-12-21 --
+# Recomputed from the read-only requirements.md **Input** line (window: payload between
+# '**Input**: User description: "' prefix and the final closing quote on the line):
+#   python3 -c 'import hashlib;t=open(".specify/specs/134-skill-delegation/requirements.md",encoding="utf-8").read().split("**Input**: User description: \"",1)[1].split("\n",1)[0];p=t[:t.rfind("\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+# Observed output:
+#   278 704 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+implement_verification_date: 2026-12-21
+implement_quote_count: 278 chars
+implement_quote_utf8_bytes: 704
+implement_quote_sha256: 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+implement_window_matches_persistent_reference: True
+implement_brief_section_1_1_count: 278 chars
+implement_brief_section_1_1_utf8_bytes: 704
+implement_brief_section_1_1_sha256: 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+implement_brief_matches_persistent_reference: True
+implement_result: PASS — the **Input** payload and dispatch brief §1.1 are byte-identical to the persistent canonical reference (278 chars; UTF-8 704 bytes; SHA-256 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad); requirements.md left unmodified.
