@@ -1,0 +1,93 @@
+# Clarify cross-skill reference & delegation-depth audit — 134-skill-delegation (2026-12-21)
+
+Method (read-only; stdlib python + grep over `skills/external/` and `skills/internal/`, 61 skill
+directories — 18 external + 43 internal):
+- Anchored scan: backticked cross-skill `SKILL.md` path references in each `SKILL.md`
+  (`../<skill>/SKILL.md`, `../../<layer>/<skill>/SKILL.md`, `.specify/skills/[layer/]<skill>/SKILL.md`),
+  excluding the skill's own `skill_id` line and its own `## Programmatic Contract` `invocation` line.
+- Supplement: backticked bare skill-name mentions scanned against the 61-skill name set; skill
+  `references/` files scanned with the same patterns; execution cue lines inspected by hand.
+- Reference: measurements-2026-12-21.txt (requirements stage) reported 9 SKILL.md files; the anchored
+  full scan below finds 14 files. The delta (create-docs, improve-docs, research-feature, run-skills) is a
+  path-form coverage gap, not a new fact. The earlier 9 are a subset of the 14.
+
+## A. Anchored SKILL.md cross-skill path references — 14 files
+
+| # | Skill | Target(s) | Class (per FR-004) | Evidence lines | Declaration action |
+|---|-------|-----------|--------------------|----------------|--------------------|
+| 1 | external/create-docs | improve-docs, create-pages | soft handoff (Resources table "hand off ... there") | 160, 161 | none |
+| 2 | external/improve-docs | create-docs | reading pointer (desired-state authority) | 143 | none |
+| 3 | external/merge-skills | create-skills | reading pointer (criteria owner § 6); L31 redirect is soft redirect | 108 (31) | none |
+| 4 | external/sdd-loop-driver | create-agent, run-agent | execution delegation (2026-10-16 delegation ruling) | 198, 199 | declare create-agent, run-agent |
+| 5 | internal/create-tasks | implement-feature | reading pointer (rules owner) | 379, 409 | none |
+| 6 | internal/manage-instructions | memory-recall, memory-record | execution delegation (recall face / record face, "existing delegation") | 30, 245 / 31, 404 | declare both |
+| 7 | internal/manage-todo | memory-recall, memory-record | execution delegation ("Recall prior memory first" / "invoke ... memory-record") | 137 / 306 | declare both |
+| 8 | internal/research-feature | study-code | execution delegation (`study-code` invocation; study-kb/study-online are negative boundary mentions) | 66, 133 | declare study-code |
+| 9 | internal/review-feature-quality | review-sdd-process, code-review | reading pointers (severity families; "stranger to the second") | 55, 140, 183 / 184 | none |
+| 10 | internal/review-sdd-process | code-review | reading pointer (severity family owner) | 66 | none |
+| 11 | internal/run-skills | create-skills | reading pointer (path conventions); run-skills target execution is runner execution, self-call is runner recursion (FR-004) | 49 | none |
+| 12 | internal/run-team | create-team | reading pointers (concept / report contract / run workspace assets) | 59, 73, 86 | none |
+| 13 | internal/sanitize-materials | create-requirements | reading pointer (number-family owner); L310 memory-record is promotion recommendation | 483 (310) | none |
+| 14 | internal/view-team | create-team | reading pointer (concept / report contract owner) | 15 | none |
+
+## B. Execution-delegation references outside the anchored SKILL.md path-form set
+
+| Skill | Target | Class | Evidence | Declaration action |
+|-------|--------|-------|----------|--------------------|
+| external/sdd-project-setup | run-agent | execution delegation (remote topology dispatch via run-agent) | SKILL.md:112; references/setup-recipes.md:38 (`../../internal/run-agent/SKILL.md`) | declare run-agent |
+| external/sdd-house-keeping | run-agent | execution delegation (remote topology dispatch) | SKILL.md:92, 124; references/maintenance-recipes.md:35 | declare run-agent |
+| external/humanize-conclusion | run-agent | execution delegation (run mode dispatches via run-agent's Run Mode) | references/run-mode.md:5, 68-70 | declare run-agent |
+| external/coaching-skills | improve-skills | execution delegation ("Apply the plan through the existing improve-skills entry") | SKILL.md:247, 252, 258 | declare improve-skills |
+
+Soft handoffs (not delegation edges):
+- sdd-loop-driver -> sdd-project-setup / sdd-house-keeping (SKILL.md:41, 122, 159, 192);
+- sdd-project-setup -> sdd-house-keeping (SKILL.md:25, 63, 87; setup-recipes.md:157, 162);
+- sdd-house-keeping -> sdd-project-setup (SKILL.md:47, 50, 64, 70, 130; maintenance-recipes.md:36, 69, 136);
+- run-agent preflight -> sdd-project-setup / sdd-house-keeping (references/dispatch-preflight.md:15, 21-23).
+These are documented handoffs of the three-skill soft-cooperation contract (each skill independently
+runnable, "非强绑定"); they are classified as handoff (adjacent concept, not skill delegation).
+
+Runner / command-face fallback items (not named skill delegation):
+- run-skills executes an arbitrary resolved target skill's SKILL.md and relays output (FR-004 runner row);
+- sdd-house-keeping command-face fallback: when `/speckit.*` copies are missing it loads
+  `.specify/skills/internal/<name>/SKILL.md` directly (SKILL.md:49; references/maintenance-recipes.md:42) —
+  placeholder path, command-face execution fallback, no named static skill target;
+- command templates (`templates/commands/*.md`, 33) delegate to skills via `## Skill Delegation` — command->
+  skill delegation, out of scope per FR-004.
+
+## C. Backfill list (8 skills / 11 delegation edges) — for implement (A-11)
+
+1. manage-instructions -> memory-recall, memory-record (2)
+2. manage-todo -> memory-recall, memory-record (2)
+3. research-feature -> study-code (1)
+4. sdd-loop-driver -> create-agent, run-agent (2)
+5. sdd-project-setup -> run-agent (1)
+6. sdd-house-keeping -> run-agent (1)
+7. humanize-conclusion -> run-agent (1)
+8. coaching-skills -> improve-skills (1)
+
+## D. Depth check
+
+Directed edge graph from C: none of the targets (memory-recall, memory-record, study-code, create-agent,
+run-agent, improve-skills) carries an outgoing skill-to-skill execution-delegation edge of its own; the
+longest existing delegation chain is therefore 1 edge (<= 2). A-05 stays 2 edges; no revision needed.
+Explicit non-silent note: if the documented soft handoffs above were mechanically counted as delegation
+edges, the path sdd-loop-driver -> sdd-project-setup -> sdd-house-keeping -> run-agent would be 3 edges;
+that path is excluded because each of its first two hops is a handoff (the forward flow is a transfer of
+the next phase, not a bounded sub-task returned into the hander's own aggregation). This classification is
+recorded in the FR-004 boundary table; if a future ruling reclassifies handoff as delegation, A-05 must be
+revisited explicitly.
+
+## E. Ambiguities recorded (measured)
+
+1. sdd-loop-driver SKILL.md:192 uses "委托" for the handoff targets while dispatch-preflight.md and the
+   three-skill contract (tests/contract/test_sdd_three_skill_contract.py) call the same flow "handoff";
+   ruled handoff (not delegation); the wording is not rewritten in this feature.
+2. humanize-conclusion delegates dispatch to run-agent only in its references/run-mode.md (not in
+   SKILL.md); it still owns the run-mode delegation, so run-agent is backfilled in its declaration.
+3. sdd-house-keeping's placeholder fallback `<name>` cannot be enumerated as a declaration target; ruled
+   command-face fallback / runner-style execution (not named skill delegation).
+4. The FR-004 boundary row for "team/agent seat dispatch (team seat / run-agent)" is refined: the dispatch
+   act (role edge to an agent execution/seat) is not skill delegation; when a running skill invokes the
+   run-agent skill's workflow for a bounded duty, that invocation IS skill-to-skill delegation to run-agent
+   and is declared (rows 4, B).

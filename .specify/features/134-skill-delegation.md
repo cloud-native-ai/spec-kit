@@ -5,7 +5,7 @@
 **Description**: 在整个框架中明确定义和规范技能之间的委派行为：建立单一概念 owner（`shared/definitions/skill-delegation-definitions.md`）承载术语定义、相邻概念边界、两种封闭实现形态（`isolated-subagent` 通常形态 / `inline-session` 特殊场景封闭理由）与选择判据、复用既有信封的输入/输出契约与失败传播、递归嵌套的循环/深度/预算不放大/写域/反嵌套边界、技能内 `## Delegation Declaration` 声明与动态触发及确定性只读校验、以及委派链中各单元以自身 `(unit_id, run_id)` 完成 feedback / run-determination / exec-quant 等框架后处理的正确归属；复用-first，不新增第二套机制/存储/注册表/运行时。
 **Status**: Draft
 **Created**: 2026-12-21
-**Last Updated**: 2026-12-21（requirements 落盘：FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 条 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory）；E3 not-run-docs-only（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6））
+**Last Updated**: 2026-12-21（requirements 落盘：FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 条 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory）；E3 not-run-docs-only（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6）；clarify 落账：Mode A 11 条裁决、Shared Strings 15（新增 STR-011…STR-015）、声明行文法/finding 集/软交接与 runner 边界/最小声明事实/131 owner 不改写、Q-01/Q-03/Q-04 resolved、Q-02 留 plan、verify 0 error / pre-analyze pass / overlap clear；E3 not-run-docs-only（stage_base=32724fe5f））
 
 **Readers**: spec-kit 维护者、技能作者与框架代理——需要核对 Feature 134（Skill Delegation（技能委派））的问题范围、需求契约、阶段状态与交付面的读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者判定。
 **Reading scenario**: 当需要核对 Feature 134（Skill Delegation（技能委派））的当前状态与状态迁移依据、关键变更、需求摘要、相关文件路径或追溯其阶段证据时打开本文档。
@@ -14,7 +14,7 @@
 
 Standalone Feature registered at the requirements stage of line `134-skill-delegation` (2026-12-21, per the dispatch brief's fixed identity 134 / slug `skill-delegation`).
 
-Motivation: the framework already invokes skills from commands (`templates/commands/*.md`), and skills reference other skills' `SKILL.md` paths (measured: 9 skills with explicit cross-skill path references; `sdd-loop-driver` delegates to `create-agent` / `run-agent` and soft-handoffs `sdd-project-setup` / `sdd-house-keeping`), but **skill-to-skill delegation** has no unified semantics, no canonical implementation forms, no input/output contract, no recursion/nesting rules, no skill-internal declaration surface, and no explicit per-unit attribution of framework post-processing (feedback, run-determination, exec-quant, state-sync, closeout, etc.) across a delegation chain. The single textual mention of an "existing delegation-reuse carrier" (`shared/definitions/pre-action-structure-review-definitions.md:37`) has no implementation or declaration in the repository and is recorded as an un-landed gap without inventing it.
+Motivation: the framework already invokes skills from commands (`templates/commands/*.md`), and skills reference other skills' `SKILL.md` paths (measured at clarify: 14 skills with explicit cross-skill path references, 9 at the earlier requirements scan; `sdd-loop-driver` delegates to `create-agent` / `run-agent` and soft-handoffs `sdd-project-setup` / `sdd-house-keeping`), but **skill-to-skill delegation** has no unified semantics, no canonical implementation forms, no input/output contract, no recursion/nesting rules, no skill-internal declaration surface, and no explicit per-unit attribution of framework post-processing (feedback, run-determination, exec-quant, state-sync, closeout, etc.) across a delegation chain. The single textual mention of an "existing delegation-reuse carrier" (`shared/definitions/pre-action-structure-review-definitions.md:37`) has no implementation or declaration in the repository and is recorded as an un-landed gap without inventing it.
 
 The feature lands one concept owner document (`shared/definitions/skill-delegation-definitions.md` + runtime mirror) with minimal pointer-level integration into existing owners and skill authoring/runtime surfaces; introduces no second mechanism, store, registry, runtime, dispatcher, queue, skill or command.
 
@@ -33,6 +33,12 @@ Requirements 阶段（2026-12-21，无人值守自裁决）：
 
 门读数：`validate-requirements.py` status ok（0 error / 0 warning；442 行 / 44 definition rows / 10 shared strings；七项检查全 pass）；`flow-class-check.py --action lookup --unit-id "spec:134-skill-delegation"` → `flow_class=execution`、`flow_type=-`、`source=declaration`（rc 0）；`pre-analyze-check.py --stage requirements --repo .` decision=pass（0 error / 0 advisory；fr 34 / sc 10）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`，stage_base=`8dd79206e5d987b89496f2b2e22330daf2b7f5a6`）。
 
+Clarify 阶段（2026-12-21，Mode A，无人值守自裁决）：
+
+- **11 条追加裁决（§ Clarifications Session 2026-12-21）**：Q-01 Feature 绑定复扫保留独立 Feature 134（`Draft`）；Q-04 未落地 `delegation-reuse carrier` 保持缺口、不改 131 owner、不引用不依赖；Q-03/A-05 跨技能实测 14 文件 / 8 技能 / 11 委派边（回填清单）、软交接与 runner/命令面回退按 FR-004 边界表排除、最长既有委派链 1 条边（≤2，上限维持 2）；A-06 声明面文法与 finding 码 [[STR-011]]…[[STR-015]] 钉死；A-04 两闭集确认为最终封闭集；A-07 后处理按 `(unit_id, run_id)` 逐单元记账、三引擎同键去重、内联与隔离同一 `skill:<name>` 身份、混用每载体一单元、只读阶段与 `WRAPUP-DEFERRED`/STATE-SYNC 保留；A-08 反嵌套 additive 最小修订（原三禁逐字保留 + 有界 allowance，`run-agent/SKILL.md` 同步同句，`superagent-definitions.md` 不改写）；FR-032 落点与排除项（不改 131 owner、不改引擎 schema、不新增机制/技能/命令）；FR-025 校验器 finding 集与无自动误报边界；最小声明事实 `shared/declarations/facts/skill-delegation.yaml`（finding 标签 / 声明行文法 token / driver-loop roster）与 Shared Strings 15；术语/glossary 与范围残留。
+- **门读数（`test-evidence/clarify-gates.txt`）**：`validate-requirements.py` status ok（0 error / 0 warning；464 行 / 44 definition rows / 15 shared strings；七项全 pass）；`pre-analyze-check.py --stage requirements --repo .` decision=pass（0 error / 9 advisory，均为计划交付未落地路径提示）；`overlap-check.py` decision=clear（checked=1 / overlaps=0）；flow-class lookup `execution / - / source=declaration`；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`，stage_base=`32724fe5f`）。
+- **证据**：`test-evidence/clarify-binding-rescan.txt`、`test-evidence/clarify-cross-skill-audit.txt`、`test-evidence/clarify-gates.txt`、`test-evidence/clarify.jsonl`。
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/134-skill-delegation/requirements.md` — FR-001…FR-034 / SC-001…SC-010 / Shared Strings / Assumptions / Runtime Stack / Execution Premises; Flow Class `execution`; the commission original preserved verbatim in `**Input**`.
@@ -50,10 +56,11 @@ Requirements 阶段（2026-12-21，无人值守自裁决）：
 - Feature Detail: .specify/features/134-skill-delegation.md
 - Requirements: .specify/specs/134-skill-delegation/requirements.md
 - Quality Checklist: .specify/specs/134-skill-delegation/checklists/requirements.md
-- Evidence: .specify/specs/134-skill-delegation/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-21.txt / candidate-binding.txt / requirements.jsonl）
+- Evidence: .specify/specs/134-skill-delegation/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-21.txt / candidate-binding.txt / requirements.jsonl / clarify-binding-rescan.txt / clarify-cross-skill-audit.txt / clarify-gates.txt / clarify.jsonl）
 
 ## Status Tracking
 
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-21 | requirements | Draft | FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；`validate-requirements.py` status ok（0 error / 0 warning；442 行 / 44 definition rows / 10 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；E3 `not-run-docs-only`（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6）；Feature 134 注册为 Draft（Total Features 126 → 127）；候选绑定留 clarify 复扫（A-03） |
+| 2026-12-21 | clarify | Draft | Mode A；Q-01/Q-03/Q-04 resolved，Q-02 仍 deferred（owner plan）；11 条追加裁决；Shared Strings 15（新增 STR-011…STR-015）；声明行文法 / finding 集 / 软交接与 runner 回退边界 / 最小声明事实 / additive 反嵌套边界 / 131 owner 不改写；回填清单 8 技能 11 边；`validate-requirements.py` 0 error / 0 warning（464 行 / 44 definition rows / 15 shared strings）；`pre-analyze-check --stage requirements` decision=pass（0 error / 9 advisory）；`overlap-check` clear；E3 `not-run-docs-only`（stage_base=32724fe5f）；状态保持 Draft（clarify 无状态迁移） |
