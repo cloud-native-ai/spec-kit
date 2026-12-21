@@ -65,6 +65,7 @@ Batch procedure, ownership resolution, and routing rationale: [`./references/loo
    - **Both layers before the first edit**: read the policy items this edit depends on (which input it assumes, where the change lands), judge each one, and stop on any that is unstaked — the owner's read-judge-stop check, § Consumption Contract of `.specify/shared/definitions/mechanism-policy-definitions.md`. This runs **before** the first edit below: a stop leaves the target untouched, with no half-edited file. **Policy missing** (the user never said which input or landing point the change assumes) and **environment error** (named but unreadable) are different wordings with different follow-ups — never report one as the other.
    - Edit `SKILL.md` to make the improved behavior executable and checkable. Update frontmatter `description` only when execution feedback shows trigger/discovery mismatch; update `./references/`, `./scripts/`, or `./assets/` only when the evidence shows they will reduce future mistakes. Scripts extracted in step 5 are listed in the Resources table.
    - **Statefulness re-judgment**: every optimization re-judges the target per `.specify/shared/definitions/stateful-skill-definitions.md`; update key + declaration + block in the same change when the verdict changes.
+   - **Delegation declaration update**: when delegation relations change, update the target's `## Delegation Declaration` in the same batch per `.specify/shared/definitions/skill-delegation-definitions.md`; do not migrate the target's skill status.
    - **Grant or repair the self-optimization flywheel** when the standing candidate is `grant` / `repair` — capability control only, never restructuring the target's workflow or hand-editing its runtime state. Checklist: [`./references/self-optimization-grant.md`](./references/self-optimization-grant.md).
    - Distill only reusable lessons — no process logs, changelogs, or retrospectives; **Never narrate the document's own history** — exceptions and rewrite examples: [`./references/skill-slimming-principles.md`](./references/skill-slimming-principles.md) `## No History Narration`.
    - **Downstream wiring** — a rename/consolidation/removal, or a newly added failure/lesson row, is not done until every downstream pointer moves with it and the target's main flow routes a problem-time reader to it (one pointer line — never a restatement). Five-step checklists: [`./references/loop-playbook.md`](./references/loop-playbook.md) `## Step 7`.
@@ -83,6 +84,8 @@ Batch procedure, ownership resolution, and routing rationale: [`./references/loo
 ## Quality Checklist
 
 Use [the Skill quality checklist](./references/skill-quality-checklist.md) to structure execution feedback, root-cause analysis, and validation when the improvement involves more than one observed issue.
+
+When delegation relations change, update the target's `## Delegation Declaration` in the same batch per `.specify/shared/definitions/skill-delegation-definitions.md`; do not migrate the target's skill status.
 
 ## Resource ID
 
