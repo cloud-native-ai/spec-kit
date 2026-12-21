@@ -170,3 +170,42 @@ No second payload schema (无第二载荷 schema): every semantic field above po
 Persisted inputs and outputs, and temporary files, MUST land only in existing sanctioned locations: the target project workdir (`<workdir>`), the spec directory (`.specify/specs/<feature>/`), the evidence directory (`.specify/specs/<feature>/test-evidence/`), or an existing sanctioned temporary root (受制裁临时根). A delegation MUST NOT create a new storage root, a second state surface, or place state data inside a skill package (不新建存储根、第二状态面或把状态数据放进技能包).
 
 Temporary material follows the temporary-directory discipline (only an already-ignored sanctioned root, such as `<project>/.specify/.tmp/<purpose>/` or `~/tmp/<project>/<purpose>/`) and the gitignore discipline (ignore status is verified before the first write); the temporary root, cleanup and ignore rules are owned by `shared/guidelines/temp-directory-discipline.md` and `shared/guidelines/gitignore-discipline.md`. Skill state and policy boundaries follow `shared/definitions/stateful-skill-definitions.md` (§ State vs Skill Package; § State-Sync Notice at Execution End) and `shared/definitions/mechanism-policy-definitions.md` (§ Consumption Contract), reached by pointer and never restated here.
+
+## Delegation return contract (委派回传契约)
+
+A delegation return MUST be a structured result. Every form MUST carry at least the following required items (必需项):
+
+| Required item (必填项) | Requirement (要求) |
+|---|---|
+| Result or deliverable path (结果或交付物路径) | The path of the result or deliverable produced by the delegated skill |
+| Evidence pointer (证据指针) | A resolvable pointer to the evidence backing the result |
+| Explicit anomaly line (显式异常行) | One explicit anomaly line: `ANOMALY: <one-line fact>` when anomalies exist, or exactly `未发现异常` when none exists; a missing anomaly line is itself an anomaly |
+| Concurrency reading triple (并发读数三元组) | `requested` / `effective` / `effective_reason`; when an interval was not evaluated, record the existing `not_evaluated` literal, never `0` or an estimate |
+| Returner identity (返回者身份) | The identity of the returning executor (the delegated skill or child execution identity) |
+
+`isolated-subagent` MUST additionally carry the `harness` receipt — `harness=<resolved AGENTS.md path>` or `harness=absent` — and the settlement evidence required by the existing Termination contract (`shared/definitions/superagent-definitions.md` § Termination). `inline-session` MUST NOT fabricate a harness receipt or a settlement value.
+
+A return missing any required item is **incomplete** (不完整回传), and the parent MUST NOT consume its conclusion. The parent MUST NOT fill or backfill any missing field (不得补填缺失字段), and a missing item MUST NOT be completed by the parent on the delegatee's behalf. These return items are the existing envelope's return elements; no second return schema is defined here.
+
+## Failure and anomaly propagation (失败与异常传播)
+
+Failure and anomaly classification and propagation follow the existing owners by pointer; this page adds no new classification, gate or settlement value.
+
+- **Fast-fail binary triage.** The fast-fail binary triage (repair vs adjudication, 修正 vs 决策) and the explicit anomaly line `ANOMALY: <one-line fact>` follow `shared/guidelines/fast-fail.md`. An explicit `ANOMALY: <one-line fact>` line MUST be propagated verbatim (逐层原样上送), never swallowed, rewritten or fabricated.
+- **Confirmation gates unchanged.** Confirmation gate control follows `shared/guidelines/confirmation-gates.md`; no new confirmation gate is introduced by delegation (不新增门).
+- **Termination settlement values unchanged.** For `isolated-subagent`, the settlement values follow the closed set owned by `shared/definitions/superagent-definitions.md` § Termination; no surface adds a new settlement value or invents a value outside that closed set, and such a value MUST NOT be invented (不得新增或自创取值). `inline-session` produces no settlement value.
+- **Verbatim layer-by-layer propagation.** Failures, anomalies and incomplete returns MUST be propagated verbatim layer by layer to the parent (逐层原样上送); the parent MUST NOT fake success (禁止伪装成功), MUST NOT perform a silent retry (禁止静默重试), and MUST NOT perform a silent repair (禁止静默修复). Reactions remain the existing report / retry / stop rules owned by `shared/definitions/superagent-definitions.md` § Reactions; reporting an abnormal or incomplete return is mandatory and no layer may downgrade it.
+
+## Inline-session input/output preservation (内联形态输入/输出保留义务)
+
+`inline-session` uses the same semantic contract as `isolated-subagent` for its input and its output (同一语义合同), omitting only dispatch-only fields (派发专属字段): the role-edge seven-field downlink, the workdir harness triple and the settlement evidence. Its input fields are the rows of § Input payload field table that are not dispatch-only, and its return carries the same required items listed in § Delegation return contract (结果路径、证据指针、异常行、并发三元组与返回者身份).
+
+- **Preserve the anomaly line and the STATE-SYNC notice verbatim.** The caller MUST preserve verbatim the delegated skill's `STATE-SYNC` notice line and explicit anomaly line (原样保留 STATE-SYNC 行与异常行，不吞掉、不伪造), following the relay-preservation precedent in `skills/internal/run-skills/SKILL.md` and the notice owner `shared/definitions/stateful-skill-definitions.md` § State-Sync Notice at Execution End.
+- **Fail-closed.** Failure MUST be fail-closed (失败关闭): the caller stops and propagates the failure rather than claiming success or continuing on an unverified result.
+- **No fabricated dispatch artifacts.** `inline-session` MUST NOT fabricate a dispatch edge, a settlement value or a harness receipt (不得伪造派发边、结算值或 harness 回执); it has no independent Execution and no role edge, and it still carries the chain identity for post-processing attribution.
+
+## Accounting identity equivalence (记账身份等价)
+
+For accounting and post-processing attribution, `inline-session` and `isolated-subagent` delegated executions of the same target skill share the same unit identity `skill:<name>` and the same shared run identity, and `inline-session` creates no new unit type (内联与隔离形态的同一被委派技能共享同一单元身份 `skill:<name>` 与共享 run 身份，内联不产生新单元类型). The identity value `skill:<name>` is identical for both forms; this page adds no new unit type, no second store and no second record type.
+
+The equivalence and difference matrix above and post-processing attribution share this same identity口径 (同一口径). Even though `inline-session` forms no dispatch edge, it still carries the chain identity layer by layer (see § Relation to the superagent–subagent structure), so post-processing attribution remains possible. The identity and attribution rules are consistent with the four-unit precedent in `shared/workflow/feedback-step.md` § Nesting rule and the command → skill precedent in `templates/commands/review.md`: command `/speckit.<cmd>`, skill `skill:<name>` (same for both forms), custom `custom:<owner>/<name>`. Per-unit accounting itself is owned by `shared/workflow/feedback-step.md` § Nesting rule and adds no new mechanism.
