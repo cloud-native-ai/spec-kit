@@ -566,10 +566,11 @@ def test_self_and_static_cycle_findings(tmp_path: Path):
     assert {f["skill"] for f in cycle_findings} == {"alpha", "beta"}
 
     acyclic_tree = _make_tree(tmp_path / "acyclic")
+    handoff = {"alpha": "beta", "beta": "gamma"}
     for target in ("alpha", "beta", "gamma"):
         _write_skill(acyclic_tree, target, body=(
-            _decl(target, [f"- `{nxt}` \u2014 when handing off to {nxt}"])
-            if target != "gamma" else "Terminal skill.\n"
+            _decl(target, [f"- `{handoff[target]}` \u2014 when handing off to {handoff[target]}"])
+            if target in handoff else "Terminal skill.\n"
         ))
     acyclic_proc, acyclic_payload = _check(acyclic_tree)
     assert acyclic_proc.returncode == 0, f"{acyclic_proc.stdout}\n{acyclic_proc.stderr}"

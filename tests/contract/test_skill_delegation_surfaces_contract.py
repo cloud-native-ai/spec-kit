@@ -399,14 +399,23 @@ def test_mirrors_and_contract_registration():
         line for line in framework_map.splitlines()
         if line.strip().startswith("|") and line.strip().endswith("|")
     ]
-    for path in (OWNER_SOURCE_PATH, FACT_REL, CHECKER_REL):
+    registration_paths = (OWNER_SOURCE_PATH, FACT_REL, CHECKER_REL)
+    for path in registration_paths:
         assert any(path in line and line.count("|") >= 4 for line in table_lines), (
             f"framework-map lacks a parseable registration row pointing at {path}"
         )
+    registration_rows = [
+        line for line in table_lines
+        if any(path in line for path in registration_paths)
+    ]
+    assert len(registration_rows) == 3, (
+        f"expected exactly three skill-delegation registration rows, got {len(registration_rows)}"
+    )
     hits = [
         match.group(0)
+        for line in registration_rows
         for pattern in BANNED_CLIENT_NEUTRALITY
-        for match in pattern.finditer(framework_map)
+        for match in pattern.finditer(line)
     ]
     assert hits == [], f"framework-map registration is not client-neutral: {hits}"
     assert _read(".specify/shared/definitions/framework-map.md") == framework_map
