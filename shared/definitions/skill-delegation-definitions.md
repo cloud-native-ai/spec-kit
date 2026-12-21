@@ -250,7 +250,7 @@ A delegation consumes only the caller's existing concurrency slots, the verifier
 
 ## Write domain and territory (写域与 territory 规则)
 
-Every delegation MUST declare its write domain / territory (每次委派 MUST 声明写域/territory). Concurrent delegated units' file-level write domains MUST be disjoint; when they intersect, the existing single-writer / line registry / worktree-per-write-line / ownership mechanism serializes or refuses the delegation — MUST NOT silently parallel-write and MUST NOT introduce a second lock (no second lock; 不引入第二把锁).
+Every delegation MUST declare its write domain / territory (每次委派 MUST 声明写域/territory). Concurrent delegated units' file-level write domains MUST be disjoint; when they intersect, the existing 单写者 / line registry / worktree-per-write-line / ownership mechanism owned by `shared/definitions/subagent-definitions.md` § Dispatch-Time Governance Obligation serializes or refuses the delegation — MUST NOT silently parallel-write and MUST NOT introduce a second lock (no second lock; 不引入第二把锁).
 
 - `isolated-subagent` works inside its declared `<workdir>` and, when isolated, inside its independent worktree; it MUST NOT write outside the declared write domain.
 - `inline-session` shares the caller's session and write scope, and MUST NOT write outside the caller's declared write domain or above its layer (内联形态共享调用者会话与写作用域，MUST NOT 越出调用者已声明写域或在其外层写入).

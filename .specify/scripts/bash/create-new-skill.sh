@@ -116,6 +116,7 @@ main() {
 
     to_workspace_relative() {
         local path="$1"
+        # Out-of-root fallback prints an absolute path (C-46 temporary output-dir render test).
         python3 - "$ROOT_DIR" "$path" << 'PYEOF'
 from pathlib import Path
 import sys

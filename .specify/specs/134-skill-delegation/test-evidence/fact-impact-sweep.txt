@@ -112,3 +112,18 @@ tests/contract/test_run_skills_wiring.py
 $ grep -n -F -e 'exactly one' tests/contract/test_skill_reference_consumers.py
 8:   carries **exactly one** reference to the framework-source owner path
 152:        "'exactly one reference each' needs every consumer's own line"
+
+## F-17 (2026-12-21 review-repair-r1)
+$ grep -rn --include='*.py' -F -e 'tests/contract/test_sdd_loop_driver_skill.py' tests/
+tests/contract/test_sdd_loop_driver_skill.py:416:    "tests/contract/test_sdd_loop_driver_skill.py",
+tests/contract/test_non_regression_064.py:175:        "tests/contract/test_sdd_loop_driver_skill.py",
+tests/contract/test_driver_gate_batch_containment.py:58:    "tests/contract/test_sdd_loop_driver_skill.py",
+tests/contract/test_085_disposal_table.py:69:    "tests/contract/test_sdd_loop_driver_skill.py",
+# affected: test_driver_gate_batch_containment.py (GUARD_SUITES byte pin) -> DECLARED_GUARD_UPDATES 134 entry; others coincidental path lists
+## F-18 (2026-12-21 review-repair-r1)
+$ grep -rn --include='*.py' -F -e 'single-writer' tests/contract/test_structure_review_owner.py
+tests/contract/test_structure_review_owner.py:113:    "single-writer",
+tests/contract/test_structure_review_owner.py:156:    "single-writer",
+$ grep -rln --include='*.py' -F -e 'shared/definitions/subagent-definitions.md' tests/ | sort
+(16 files; affected: tests/contract/test_structure_review_owner.py INTEGRATION_OWNERS byte pin -> DECLARED_INTEGRATION_OWNER_UPDATES; others coincidental references)
+# wording scan over all touched shared/ files against SECOND_DECLARATION_TOKENS: 0 hits (owner page uses 单写者)

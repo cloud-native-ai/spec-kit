@@ -3,7 +3,7 @@
 **Requirement ID**: 134
 **Requirement Key**: `134-skill-delegation`
 **Branch**: `134-skill-delegation`
-**Related Feature**: Feature 134 Skill Delegation（技能委派）— Status `Planned`（plan 阶段 `Draft → Planned`；tasks 阶段不改状态）
+**Related Feature**: Feature 134 Skill Delegation（技能委派）— Status `Planned`（dated 历史记录：2026-12-21 tasks 阶段；plan 阶段 `Draft → Planned`，tasks 阶段不改状态；此后 implement close-out 已同趟把两载体迁为 `Implemented`，当前状态以载体为准）
 **Input**: Design documents from `.specify/specs/134-skill-delegation/`
 **Prerequisites**: plan.md (required), requirements.md (required), research.md, data-model.md, contracts/ (4 files, 60 clauses C-01…C-60), quickstart.md, feature-ref.md, checklists/requirements.md
 **Basis**: plan commit `896b3f05d`（Expected Artifact Set standard 69 成员；Mirror Obligations 10 行；Fact Impact Sweep affected 6 个既有测试文件 / 7 个命中条目；34 FR / 10 SC / 15 Shared Strings / 16 Assumptions）

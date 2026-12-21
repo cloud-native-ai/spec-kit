@@ -37,7 +37,7 @@
 **Project Type**: 框架规范 + 单文件只读检查器 + 技能模板/接入面接线 + pytest 守卫（文档/框架仓库）；不新增顶层目录。
 **Performance Goals**: 无运行时 SLA；检查器单次扫描 61 个 `SKILL.md`（及夹具树）为毫秒级文本处理，无轮询、无 daemon。
 **Constraints**: 只读零写盘；单一声明事实 + 源码不内嵌第二份字面量；客户端中性（shipped 面不出现框架 spec 路径/Feature 编号）；既有 owner 与引擎 schema 零改动；131 owner 逐字节未改；不新增技能/命令/依赖/第二机制；镜像仅由生成器产出；不 push。
-**Scale/Scope**: 3 个新共享根文件（owner 文档 / 事实 / 检查器）+ 20 个既有共享根文件编辑（13 个技能 `SKILL.md`/清单 + 7 个非技能共享根：`contract.yaml` / `subagent-definitions.md` / `framework-map.md` / `skills-template.md` / `skills.md` / `create-new-skill.sh` / `docs/reference/skills/specification.md`）+ 4 个新测试模块 + 6 个既有测试文件重钉 + 模板与技能镜像；plan 设计 bundle：4 份契约 60 条款（C-01…C-60）+ data-model（13 实体 / 14 不变量 / 20 校验规则）+ quickstart（S-1 已执行 + S-2…S-11 计划）+ feature-ref + research；生命周期载体 2 个（Feature 134 详情 + 索引 134 行）。
+**Scale/Scope**: 3 个新共享根文件（owner 文档 / 事实 / 检查器）+ 20 个既有共享根文件编辑（13 个技能 `SKILL.md`/清单 + 7 个非技能共享根：`contract.yaml` / `subagent-definitions.md` / `framework-map.md` / `skills-template.md` / `skills.md` / `create-new-skill.sh` / `docs/reference/skills/specification.md`）+ 4 个新测试模块 + 6 个既有测试文件重钉 + 2 个既有守卫模块的声明式 allowance 更新（review-repair-r1）+ 模板与技能镜像；plan 设计 bundle：4 份契约 60 条款（C-01…C-60）+ data-model（13 实体 / 14 不变量 / 20 校验规则）+ quickstart（S-1 已执行 + S-2…S-11 计划）+ feature-ref + research；生命周期载体 2 个（Feature 134 详情 + 索引 134 行）。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
 
@@ -72,7 +72,7 @@
 | X | Documentation Naming & Location Conventions | ✅ Pass | 新文件落既有命名与位置（`shared/definitions/`、`shared/declarations/facts/`、`scripts/python/`、`tests/{contract,integration}/`）；无保留名冲突；无新顶层目录 |
 | XI | Dogfooding (Self-Application) | ✅ Pass | 两顶帽子具名：改动先落框架源（`shared/`、`skills/`、`scripts/`、`templates/`），`.specify/` 镜像经 `sync-mirrors.py --write` 生成；实例文档双写 `templates/skills.md` ↔ `.specify/skills.md` |
 | XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用 `declaration_reader.py`、`script_interface_cli.py`、`sync-mirrors.py`、`run-tests.sh` 与既有引擎；未新增生成器/构建脚本/工具记录（检查器本身是 FR-025 明确要求的交付能力） |
-| XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Controlled Execution 与 Change Validation：句级识别器实测 61 技能回填模拟 0 未声明误差（`test-evidence/m04-audit-probe.txt`）；Fact Impact Sweep affected 6 测试文件 + 两项变异演练设计（C-55）；既有引擎零 schema 回归断言（C-51/C-55） |
+| XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 强化 Controlled Execution 与 Change Validation：句级识别器实测 61 技能回填模拟 0 未声明误差（`test-evidence/m04-audit-probe.txt`）；Fact Impact Sweep affected 6 测试文件 + review-repair-r1 增补 2 个按路径/共享树钉值的既有守卫（F-17/F-18）+ 两项变异演练设计（C-55）；既有引擎零 schema 回归断言（C-51/C-55） |
 | XIV | One Source of Truth (Authority & Reference Discipline) | ⚠ Partial — see Complexity Tracking | 概念唯一 owner [[STR-001]]；机器值域唯一 fact（C-40）；既有 owner 指针引用不复述（C-05/C-11）；Partial 原因：检查器在 `scripts/python/skill-delegation-check.py` 内实现 `skill-reference-definitions.md` 的 NP-2…NP-8 归一化，与该 owner § Boundary「仅 tests/ 可执行」存在跨 owner 张力（T-002；Complexity Tracking 第 1 行）；Pinned 字面量仅在 Shared Strings 与守卫测试 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | owner 文档对基准读者写作（术语定义在页首/边界表带 owner 指针）；检查器 detail 为事实描述并引用 owner；quickstart 逐例 Premises |
 | XVI | Fast Fail (Surface Load-Bearing Anomalies, Repair the Rest) | ✅ Pass | 缺输入/坏 fact exit 2；不完整回传父层不消费不补填；声明未声明/非法内联理由具名拒绝；同作者审计发现与处置落 `test-evidence/plan-audit.md` |
@@ -89,7 +89,7 @@
 
 **Gates Status**: ⚠ 25/26 rows Pass，1 Partial（XIV — 已登记于 Complexity Tracking 并对应 Decision Tension T-002），0 Fail；其余门禁全部通过。
 
-**Re-check after Phase 1**: 2026-12-21 — 设计产物（`research.md`、`data-model.md`、4 份契约 60 条款、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：25 行 Pass + 1 行 Partial（XIV，已登记 Complexity Tracking 与 T-002），0 Fail。复检要点：① C-01…C-60 与 requirements 34 FR / 10 SC 全覆盖（`feature-ref.md` §4/§5）；② data-model 的 13 实体 / 14 不变量 / 20 校验规则与契约一致；③ 检查器 CLI/退出码/finding 封集与 fact 键集合一致（C-36…C-41）；④ Fact Impact Sweep `affected` 仅 6 个既有测试文件（F-7/F-8/F-9）；⑤ 变更集 ⊆ `requirements.md` SC-010 的允许差异集（单一公式与 EAS 快照 `test-evidence/eas-snapshot-896b3f05d.txt` 见 SC-010），无未定义聚合词；⑥ 同作者审计发现已处置（`test-evidence/plan-audit.md`）。
+**Re-check after Phase 1**: 2026-12-21 — 设计产物（`research.md`、`data-model.md`、4 份契约 60 条款、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：25 行 Pass + 1 行 Partial（XIV，已登记 Complexity Tracking 与 T-002），0 Fail。复检要点：① C-01…C-60 与 requirements 34 FR / 10 SC 全覆盖（`feature-ref.md` §4/§5）；② data-model 的 13 实体 / 14 不变量 / 20 校验规则与契约一致；③ 检查器 CLI/退出码/finding 封集与 fact 键集合一致（C-36…C-41）；④ Fact Impact Sweep `affected` 6 个 token 遍既有测试文件（F-7/F-8/F-9）于 2026-12-21 review-repair-r1 增补 2 个按路径/共享树钉值的既有守卫（F-17/F-18），共 8 个（EAS 快照成员不变）；⑤ 变更集 ⊆ `requirements.md` SC-010 的允许差异集（单一公式与 EAS 快照 `test-evidence/eas-snapshot-896b3f05d.txt` 见 SC-010），无未定义聚合词；⑥ 同作者审计发现已处置（`test-evidence/plan-audit.md`）。
 
 ## Decision Tensions
 
@@ -285,7 +285,7 @@ tests/contract/{test_sdd_loop_driver_skill.py,test_non_regression_070.py,test_sd
 
 **Record shape**: this section carries one instance of the fact-impact-sweep record; `contracts/` 与 `data-model.md` 不复写该形状。原始完整输出见 `test-evidence/fact-impact-sweep.txt`（所有命令 repo-root-relative、可复算）。
 **Scope**: `tests/`（`--include='*.py'`；窄域条目在各自 scope 内具名）——既有钉住断言的宿主树；`tests/` 外（如 `.specify/archive/specs/069a-…/pre-change-file-hashes.txt`）不属于本 sweep 的测试树范围，另在末尾基线说明中披露。
-**Reading**: hits — `affected` 仅 6 个测试文件（F-7 四个 H2 钉值文件，F-8/F-9 两个 contract.yaml 键集/尾行文件）；其余命中为 `coincidental` 或零命中。`F-1…F-4` 显式零命中。
+**Reading**: hits — `affected` 8 个测试文件：token 遍 6 个（F-7 四个 H2 钉值文件，F-8/F-9 两个 contract.yaml 键集/尾行文件）+ 2026-12-21 review-repair-r1 按缺陷发现补入的 2 个按路径/共享树字面量钉值的既有守卫（F-17 `tests/contract/test_driver_gate_batch_containment.py`、F-18 `tests/contract/test_structure_review_owner.py`）；其余命中为 `coincidental` 或零命中。`F-1…F-4` 显式零命中。
 
 ### F-1 — token: `skill-delegation`（新 slug/名称）
 
@@ -476,6 +476,25 @@ tests/contract/{test_sdd_loop_driver_skill.py,test_non_regression_070.py,test_sd
 - **hits**:
   - coincidental `tests/contract/test_skill_reference_consumers.py:8` — reason: docstring；断言逻辑不变。
   - coincidental `tests/contract/test_skill_reference_consumers.py:152` — reason: 失败消息；断言逻辑不变，受 F-12 约束保护。
+
+### F-17 — path pin: Feature 119 containment guard pinning `tests/contract/test_sdd_loop_driver_skill.py`
+
+- **pattern**: `'tests/contract/test_sdd_loop_driver_skill.py'`
+- **scope**: `tests/`（`--include='*.py'`）
+- **command**: `grep -rln --include='*.py' -F -e 'tests/contract/test_sdd_loop_driver_skill.py' tests/ | sort`
+- **hits**:
+  - affected `tests/contract/test_driver_gate_batch_containment.py:58`（`GUARD_SUITES`）— 按路径钉 `test_sdd_loop_driver_skill.py` 逐字节等于 `1d6a6a8e9`；review-repair-r1 以声明式 allowance 处理：`DECLARED_GUARD_UPDATES` 增加 dated 条目 `2026-12-21 Feature 134 T074 / C-56 (FR-033): re-pin PINNED_H2_SECTIONS adds "Delegation Declaration" before "Wrap-up"; assertions unchanged; disclosed in 16db5b20e and review-repair-r1`；其余 6 个 guard suite 仍逐字节相等。
+  - coincidental `tests/contract/test_sdd_loop_driver_skill.py:416`（`FEATURE_DELIVERABLE_PATHS` 自列）、`tests/contract/test_non_regression_064.py:175`（存在性列表）、`tests/contract/test_085_disposal_table.py:69`（存在性列表）— 仅路径存在性/清单引用，无字节钉值；不变，全量套件 `comm -13` 为空证明零新增失败。
+
+### F-18 — path/token pin: Feature 131 owner guard pinning `shared/definitions/subagent-definitions.md` and `SECOND_DECLARATION_TOKENS`
+
+- **pattern**: `'shared/definitions/subagent-definitions.md'` / `'single-writer'`
+- **scope**: `tests/`（`--include='*.py'`）
+- **command**: `grep -rln --include='*.py' -E 'shared/definitions/subagent-definitions\.md|single-writer' tests/ | sort`
+- **hits**:
+  - affected `tests/contract/test_structure_review_owner.py:50`（`INTEGRATION_OWNERS`）— 按路径钉 `shared/definitions/subagent-definitions.md`（源与 `.specify/` 镜像）逐字节等于 131 implement-entry baseline；review-repair-r1 以声明式 allowance 处理：`DECLARED_INTEGRATION_OWNER_UPDATES` 仅允许在 § Dispatch-Time Governance Obligation 追加恰一行（前缀 `Bounded allowance (A-08):`），原三禁逐字保留、镜像同步（disclosed in 3195f8d93; review-repair-r1）；其余 8 个 integration owner 与 concurrency engine 仍逐字节相等。
+  - affected 词面规避 — `SECOND_DECLARATION_TOKENS`（`tests/contract/test_structure_review_owner.py:124-145`）含 `single-writer` 扫描非 spec `shared/`；owner 页写域句改写为不含任何 `SECOND_DECLARATION_TOKENS` 字面量的等价表述（`单写者 / line registry / worktree-per-write-line / ownership mechanism`，并指向 `shared/definitions/subagent-definitions.md` § Dispatch-Time Governance Obligation）；本特性改动的全部 `shared/` 文件扫描零命中。
+  - coincidental 其他引用 `shared/definitions/subagent-definitions.md` 路径的既有测试（存在性/指针/段落断言）— 未改其断言，全量套件 `comm -13` 为空证明零新增失败。
 
 **基线说明（非本 sweep 测试树范围，披露用）**：`tests/contract/test_expression_compatibility.py` 的 069a 冻结哈希清单（`.specify/archive/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt`）包含 9 个本特性将触碰的技能 `SKILL.md`；该测试文件的 7 个用例在 133 冻结失败名基线（`.specify/specs/133-loop-state-recovery/baseline-failed.txt:94-100`）中已红，本特性不新增失败名（implement 阶段以 `comm -13` 证明）。
 

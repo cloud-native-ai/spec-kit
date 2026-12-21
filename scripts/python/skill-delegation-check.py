@@ -372,6 +372,8 @@ def _resolve_name_reference(name, skill_index):
         layers = {entry["layer"] for entry in matches}
         if len(layers) > 1:
             return "failure", "name resolves to two distinct layers"
+        if len(matches) > 1:
+            return "failure", "name resolves to more than one case-insensitive candidate"
         return "skill", matches[0]["name"]
     return "failure", "name does not resolve to a skill"
 

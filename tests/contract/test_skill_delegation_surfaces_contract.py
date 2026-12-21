@@ -30,31 +30,31 @@ DOC_SPEC_REL = "docs/reference/skills/specification.md"
 
 EXPECTED_DECLARATIONS = {
     "skills/internal/manage-instructions/SKILL.md": [
-        ("memory-recall", r"Action\s*4|召回|recall|memory-recall"),
-        ("memory-record", r"Action\s*8|记录|record|memory-record"),
+        ("memory-recall", r"^Action 4 前置记忆召回时触发$"),
+        ("memory-record", r"^Action 8 收尾记录本 run 产出时触发$"),
     ],
     "skills/internal/manage-todo/SKILL.md": [
-        ("memory-recall", r"Collection|召回|recall|memory-recall"),
-        ("memory-record", r"非平凡|non[- ]?trivial|记录|record|memory-record"),
+        ("memory-recall", r"^Collection 前记忆召回时触发$"),
+        ("memory-record", r"^非平凡 run 收尾记录时触发$"),
     ],
     "skills/internal/research-feature/SKILL.md": [
-        ("study-code", r"研究|报告|study|context|study-code"),
+        ("study-code", r"^需要当前项目上下文研究或其报告时触发$"),
     ],
     "skills/external/sdd-loop-driver/SKILL.md": [
-        ("create-agent", r"实例|instantiat|阶段|观察者|observer|create-agent"),
-        ("run-agent", r"拓扑|派发|topology|dispatch|阶段|观察者|run-agent"),
+        ("create-agent", r"^需实例化阶段/观察者实例时触发$"),
+        ("run-agent", r"^需按拓扑承载派发阶段/观察者执行时触发$"),
     ],
     "skills/external/sdd-project-setup/SKILL.md": [
-        ("run-agent", r"远端|bootstrap|remote|派发|dispatch|run-agent"),
+        ("run-agent", r"^远端拓扑经外部子代理派发 bootstrap 命令时触发$"),
     ],
     "skills/external/sdd-house-keeping/SKILL.md": [
-        ("run-agent", r"远端|H2|H3|remote|派发|dispatch|run-agent"),
+        ("run-agent", r"^远端拓扑经外部子代理派发 H2/H3 命令时触发$"),
     ],
     "skills/external/humanize-conclusion/SKILL.md": [
-        ("run-agent", r"Run\s*Mode|运行模式|run mode|执行体|派发|run-agent"),
+        ("run-agent", r"^运行模式经 Run Mode 派发单一执行体时触发$"),
     ],
     "skills/external/coaching-skills/SKILL.md": [
-        ("improve-skills", r"计划|plan|偏离|improve-skills|应用|apply"),
+        ("improve-skills", r"^执行结束且偏离计划写定后经既有 improve-skills 入口应用计划时触发$"),
     ],
 }
 
