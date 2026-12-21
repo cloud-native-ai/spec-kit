@@ -1,0 +1,24 @@
+# T059 — eight-skill backfill verification readings
+
+Date: 2026-12-21
+Worktree: `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation`
+
+## Tests (unique entry: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh)
+
+- `tests/contract/test_skill_delegation_surfaces_contract.py::test_eight_skill_declaration_sections_exact` — passed
+- `tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings` — passed
+- Result: `2 passed in 6.32s` (exit 0)
+
+## Checker
+
+- Command: `python3 scripts/python/skill-delegation-check.py --action check --repo . --format json`
+- Exit code: 0
+- Output: `{"schema_version": 1, "action": "check", "tree_mode": "framework-source", "verdict": "pass", "skills_checked": 61, "findings": [], "fact": "skill-delegation"}`
+- Text form: `skill-delegation-check: verdict=pass skills=61 findings=0`
+
+## Edges backfilled: 8 skills / 11 declaration edges (C-47)
+
+manage-instructions: memory-recall, memory-record; manage-todo: memory-recall, memory-record;
+research-feature: study-code; sdd-loop-driver: create-agent, run-agent;
+sdd-project-setup: run-agent; sdd-house-keeping: run-agent; humanize-conclusion: run-agent;
+coaching-skills: improve-skills.
