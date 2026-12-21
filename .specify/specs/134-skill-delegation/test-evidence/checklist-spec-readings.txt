@@ -1,0 +1,50 @@
+# Dated spec readings for checklist stage — 134-skill-delegation — 2026-12-21
+# worktree: . (branch 134-skill-delegation; stage_base=1b05a1336; feature base 8dd79206e5d987b89496f2b2e22330daf2b7f5a6)
+# All values measured read-only on 2026-12-21 from this worktree.
+
+## requirements.md
+file_lines: 463
+FR: 34
+SC: 10 (final 6 / supporting 4)
+user_stories: 7
+acceptance_scenarios: 28
+edge_cases: 24
+assumptions_A: 16
+runtime_stack_RS: 6
+execution_premises_EP: 6 (verified 5 / unverified 1)
+open_questions_Q: 4
+clarifications_Q_lines: 11
+shared_strings_STR: 15
+FR_definition_rows_total: 44
+requirements_boundary_table_rows: 11
+requirements_equivalence_matrix_rows: 8
+explicit_exclusions: 8
+key_entities: 8
+requirements_C_clause_tokens: 0
+input_line_chars: 309
+input_quote_chars: 278
+
+## plan.md / contracts / tasks / registry
+plan_lines: 566
+expected_artifact_set_members: 69
+decision_tensions: 3
+fact_impact_sweep_entries: 16
+contracts: 4 files / 60 clauses -> forms-and-contracts.contract.md=12(C-13..C-24); owner-and-boundaries.contract.md=12(C-01..C-12); postprocessing-and-delivery.contract.md=15(C-46..C-60); recursion-and-declaration.contract.md=21(C-25..C-45)
+C03_declares_rows: 12 (contains "至少覆盖以下十二行")
+C03_row12_131_record_class: present
+tasks_lines: 518
+tasks_checkbox_rows: 91
+tests_mode_on: yes
+task_green_claims: 66
+pinned_existing_test_files_in_plan: 6 (test_sdd_loop_driver_skill.py, test_non_regression_070.py, test_sdd_project_setup_skill.py, test_sdd_house_keeping_skill.py, test_declaration_facts.py, test_structure_review_declarations.py)
+features_data_rows: 127
+total_features_header: 127
+feature_134_status: Planned
+feature_detail_files: 118
+
+## checklist-stage target readings
+boundary_table_gap: requirements FR-004 expansion has 11 rows; plan C-03 requires >=12 rows including the 131 assessment-record vs wrap-up record-class row (measured above)
+requirements_clarification_9_vs_14: clarify rescan found 14 path-reference files vs requirements initial 9 (requirements §现状锚点 carries the correction in the same bullet)
+checker_stdlib_network_in_requirements: stdlib hits=0; network hits=0 (FR-025/A-10 do not mention them; plan C36/C42/C44 do)
+declaration_reader_in_requirements: occurrences=1 (Clarifications only)
+search_terms_commands: read-only python regex scans over requirements.md / plan.md / contracts / tasks.md / features.md in this worktree (no writes)

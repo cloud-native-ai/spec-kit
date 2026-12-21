@@ -1,0 +1,16 @@
+# Checklist self-check — 134-skill-delegation — 2026-12-21
+# file: .specify/specs/134-skill-delegation/checklists/requirements-quality-2026-12-21.md
+items: 40
+ids: CHK001 .. CHK040
+contiguous_unique: True
+traceable_items: 40/40
+missing_anchor_items: none
+dimension_tagged_items: 40/40
+missing_dimension_items: none
+forbidden_leading_hits: none
+FR_distinct: 34/34 all
+SC_distinct: 10/10 all
+contract_clause_refs_Cnn_distinct: 44 C03,C06,C08,C12,C18,C20,C21,C22,C23,C24,C25,C27,C28,C29,C30,C31,C32,C34,C35,C36,C37,C38,C39,C40,C41,C42,C43,C44,C45,C46,C47,C48,C49,C50,C51,C52,C53,C54,C55,C56,C57,C58,C59,C60
+edge_case_anchor_mentions: 4
+sections: 13
+lines: 104
