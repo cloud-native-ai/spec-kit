@@ -411,6 +411,11 @@ def test_mirrors_and_contract_registration():
     assert len(registration_rows) == 3, (
         f"expected exactly three skill-delegation registration rows, got {len(registration_rows)}"
     )
+    for row in registration_rows:
+        assert row.count("|") == 4, (
+            "framework-map registration row must keep the three-column table shape "
+            f"(exactly four '|'): {row}"
+        )
     hits = [
         match.group(0)
         for line in registration_rows

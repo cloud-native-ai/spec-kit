@@ -365,6 +365,8 @@ def test_checker_repo_tree_pass_and_exit_zero(tmp_path: Path):
     empty_proc = _run_checker(["--action", "check", "--repo", str(empty), "--format", "json"])
     assert empty_proc.returncode == 2
     assert "verdict" not in empty_proc.stdout.lower()
+    assert empty_proc.stdout == ""
+    assert "owner-unavailable" in empty_proc.stderr
     assert empty_proc.stderr.strip()
 
 
@@ -380,6 +382,8 @@ def test_checker_missing_and_malformed_fact_exit_two(tmp_path: Path):
     )
     assert missing_proc.returncode == 2
     assert "verdict" not in missing_proc.stdout.lower()
+    assert missing_proc.stdout == ""
+    assert "declaration-absent: skill-delegation" in missing_proc.stderr
     assert missing_proc.stderr.strip()
 
     no_layer = _make_tree(tmp_path / "nolayer", layer_present=False)
@@ -389,6 +393,8 @@ def test_checker_missing_and_malformed_fact_exit_two(tmp_path: Path):
     )
     assert no_layer_proc.returncode == 2
     assert "verdict" not in no_layer_proc.stdout.lower()
+    assert no_layer_proc.stdout == ""
+    assert "owner-unavailable" in no_layer_proc.stderr
     assert no_layer_proc.stderr.strip()
 
     malformed = _make_tree(
@@ -401,6 +407,8 @@ def test_checker_missing_and_malformed_fact_exit_two(tmp_path: Path):
     )
     assert malformed_proc.returncode == 2
     assert "verdict" not in malformed_proc.stdout.lower()
+    assert malformed_proc.stdout == ""
+    assert "owner-unavailable" in malformed_proc.stderr
     assert malformed_proc.stderr.strip()
 
     incomplete = _make_tree(
@@ -422,6 +430,8 @@ def test_checker_missing_and_malformed_fact_exit_two(tmp_path: Path):
     )
     assert incomplete_proc.returncode == 2
     assert "verdict" not in incomplete_proc.stdout.lower()
+    assert incomplete_proc.stdout == ""
+    assert "owner-unavailable" in incomplete_proc.stderr
     assert incomplete_proc.stderr.strip()
 
 

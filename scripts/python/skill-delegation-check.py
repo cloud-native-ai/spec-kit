@@ -85,7 +85,9 @@ CLIENT_LADDER = (".specify/skills/", ".specify/skills/internal/")
 
 
 class InputError(Exception):
-    pass
+    def __init__(self, detail, labeled=False):
+        super().__init__(detail)
+        self.labeled = labeled
 
 
 def _is_cjk(text):
@@ -191,22 +193,37 @@ def _validate_domains(body):
 
 def _load_domains(repo):
     if declaration_reader is None:
-        raise InputError("scripts/python/declaration_reader.py is unavailable")
+        raise InputError(
+            "owner-unavailable: scripts/python/declaration_reader.py is unavailable",
+            labeled=True)
     try:
         body = declaration_reader.load_fact(str(repo), FACT_SLUG)["body"]
+    except declaration_reader.DeclarationError as error:
+        if not getattr(error, "degraded", False) and \
+                getattr(error, "template", None) == declaration_reader.ABSENT_FINDING:
+            raise InputError(declaration_reader.absent_label(FACT_SLUG), labeled=True)
+        raise InputError(
+            "owner-unavailable: skill-delegation fact unusable: %s" % error, labeled=True)
     except Exception as error:
-        raise InputError("skill-delegation fact unusable: %s" % error)
-    return _validate_domains(body)
+        raise InputError(
+            "owner-unavailable: skill-delegation fact unusable: %s" % error, labeled=True)
+    try:
+        return _validate_domains(body)
+    except InputError as error:
+        raise InputError("owner-unavailable: %s" % error, labeled=True)
 
 
 def _detect_tree_mode(repo):
     if not repo.is_dir():
-        raise InputError("repository root is not a directory: %s" % repo)
+        raise InputError(
+            "owner-unavailable: repository root is not a directory: %s" % repo, labeled=True)
     if (repo / "skills" / "external").is_dir() or (repo / "skills" / "internal").is_dir():
         return "framework-source"
     if (repo / ".specify" / "skills").is_dir():
         return "client-install"
-    raise InputError("cannot determine tree mode: neither skill layer is present under %s" % repo)
+    raise InputError(
+        "owner-unavailable: cannot determine tree mode: neither skill layer is present under %s"
+        % repo, labeled=True)
 
 
 def _skill_entries(repo, mode):
@@ -733,7 +750,10 @@ def main(argv=None):
         entries = _skill_entries(repo, mode)
         findings = _check(repo, mode, domains, entries)
     except InputError as error:
-        print("skill-delegation-check: %s" % error, file=sys.stderr)
+        if error.labeled:
+            print(str(error), file=sys.stderr)
+        else:
+            print("skill-delegation-check: %s" % error, file=sys.stderr)
         return EXIT_INPUT
     verdict = "pass" if not findings else "fail"
     payload = {
