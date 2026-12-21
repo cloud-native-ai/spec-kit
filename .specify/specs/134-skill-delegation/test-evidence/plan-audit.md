@@ -1,0 +1,45 @@
+# Plan-stage same-author audit — 134-skill-delegation (2026-12-21)
+
+Condition: same-author (the plan artifacts — `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`, `feature-ref.md` — were authored in this session by the same agent that runs the Constitution Check and Post-Generation Quality Gate scoring). Per `.specify/shared/workflow/objective-analysis-gate.md`, detection was delegated to two fresh-context read-only subagents with disjoint scopes (Explore-type read-only agents; no file writes):
+
+- **Audit A — Constitution compliance & scope closure**: constitution v1.23.0 (26 principles) vs `plan.md` § Constitution Check; Decision Tensions admissibility; Expected Artifact Set / lifecycle target; mirror obligations; Execution Premises; Inherited Blockers; scope closure & client-neutrality constraints; cross-owner tension honesty.
+- **Audit B — Post-generation quality & internal consistency**: `research.md`, `data-model.md`, four contract files, `quickstart.md`, `feature-ref.md`, plan template integrity & Phase 1 summary counts, clause→FR/SC coverage, quickstart premises/routes, Fact Impact Sweep hit coverage, overlap adjudication consistency, deliberation-marker scan.
+
+Both agents were instructed to assume defects exist and to derive severity from the propagation surface (first field). Both returned explicit completion lines (`AUDIT-A-DONE`, `AUDIT-B-DONE`).
+
+## Audit A — findings and disposition
+
+| Propagation | Severity | Location | Issue | Disposition |
+|---|---|---|---|---|
+| `contracts/recursion-and-declaration.contract.md` | major | plan Constitution XIV / Gates Status; T-002; C-34/V-05 | Row XIV was marked Pass while T-002 deliberately places a second executable skill-reference normalization under `scripts/`, conflicting with `shared/definitions/skill-reference-definitions.md:125`; Gates Status claimed 26/26 Pass. | **Fixed**: XIV marked `⚠ Partial — see Complexity Tracking` with T-002/T-002-cited evidence; Complexity Tracking table added (why needed: FR-025/Clarifications mandate normalization by accepted forms + NP-2…NP-8 and A-12 forbids editing that owner; simpler alternatives rejected); Gates Status → 25/26 Pass, 1 Partial, 0 Fail; Re-check after Phase 1 aligned. |
+| `.specify/features/134-skill-delegation.md` | major | plan evidence pointers; feature detail | `test-evidence/plan.jsonl` and `test-evidence/plan-audit.md` were cited as settled evidence but did not exist at audit time. | **Fixed**: both files created before close-out (`plan.jsonl` E3 stage-status row; this `plan-audit.md` dated record); feature detail evidence list updated. |
+| `none` | minor | plan T-002 `revision_trigger` | Trigger restated an already-existing owner boundary sentence as a future condition. | **Fixed**: trigger rewritten to genuine future events (owner accept-form/NP-order revision ≥1; ≥1 divergence vs `tests/contract/skill_reference_matrix.py`; explicit gate allow/forbid revision). |
+| `none` | minor | plan T-003 `discriminating_evidence`; research M-04 | 0-vs-11 split claim had no retained reproducible command/output. | **Fixed**: reproducible probe script + output saved to `test-evidence/m04-audit-probe.txt` (refined rules yield SKILL.md-only 7 hits / 0 undeclared; references-inclusive 19 hits / 9 undeclared); plan T-003, PA3, research M-04/R-04 and feature detail corrected to 9 and cite the evidence file. |
+| `none` | minor | plan Summary fidelity ledger / row XXV | Single aggregate `carried` entry lacked stable anchor, the four load-bearing classes, and back-translation record. | **Fixed**: ledger now anchors `requirements.md:18 **Input**` (278 chars), carries class-by-class mapping (range/quality/audience-modality-order) and a back-translation check line; row XXV evidence updated. |
+| `none` | minor | plan row III; research R-12 | III claimed every R-01…R-12 has a rejected alternative; R-12 had none. | **Fixed**: R-12 gains a `Rejected` bullet (skip gates/audit as docs-only; or run pytest in docs-only stage). |
+| `none` | minor | plan row XIII | Generic evidence without measurement/path. | **Fixed**: row XIII cites `test-evidence/m04-audit-probe.txt` (61-skill 0-error probe), Fact Impact Sweep affected 6 test files, two mutation drills (C-55), existing-engine regression assertions (C-51/C-55). |
+| `none` | minor | plan row XVIII | Evidence claimed names from requirements; `skill-delegation-check.py` came from Q-02 plan ruling. | **Fixed**: row XVIII now distinguishes existing requirement/clarify names from the Q-02 descriptive own-choice name following sibling checker conventions (`surface-interface-check.py`/`structure-review-check.py`). |
+| `none` | minor | plan PA9/research vs Mirror Obligations | `templates/skills.md` two downstream faces were merged into one row despite the two-row rule. | **Fixed**: Mirror Obligations table split into two source rows (`templates/skills.md` mirror face → `.specify/templates/skills.md`; manual dual-write face → `.specify/skills.md`; same split in `feature-ref.md` §3). |
+
+## Audit B — findings and disposition
+
+| Propagation | Severity | Location | Issue | Disposition |
+|---|---|---|---|---|
+| `tests/contract/test_skill_delegation_validator_contract.py` (fact-pinning guard) | medium | research R-02/R-08 vs data-model | Wrong V-id references: R-02/R-08 pointed to V-08 (cycle rule) for `audit_exclusion_markers`/verbs; actual mappings are V-11 (verbs) and V-12 (exclusions). | **Fixed**: R-02 → V-12/C-41; R-08 → V-11/V-12/C-40/C-41. |
+| `tests/contract/` + `tests/integration/` 4 new guard modules | medium | quickstart route (b) names vs contracts | 31 planned test function names in quickstart occurred nowhere in plan/contracts/feature-ref/data-model. | **Fixed**: C-55 now carries a "Planned test-function inventory" naming all 31 functions grouped by module (owner 11 / validator 12 / surfaces 4 / postprocessing 4); quickstart names match. |
+| `tests/contract/test_skill_delegation_validator_contract.py` (finding-envelope exact-key guard) | low | data-model E-06 vs contract C-37 | E-06 listed `order_key` as a finding field while C-37 requires exactly five JSON keys. | **Fixed**: E-06 marks `order_key` as derived/non-serialized; JSON output keys are exactly `code`/`skill`/`path`/`line`/`detail`. |
+| `tasks.md` (FR→task traceability) | low | feature-ref §4 FR-007/FR-008/FR-009 | FR-007 pointed to C-20 and FR-008 to C-18 (non-covering); FR-009 to C-16/C-17. | **Fixed**: FR-007 → C-14; FR-008 → C-15; FR-009 → C-16 (FR-010 retains C-17/C-24). |
+| `test-evidence/scope-closure.txt` (SC-010 path classification) | low | plan Technical Context scale arithmetic | "13 个技能 + 2 个..." ≠ 20 edited shared-root files. | **Fixed**: now states 13 skill files + 7 non-skill shared roots (contract.yaml / subagent-definitions.md / framework-map.md / skills-template.md / skills.md / create-new-skill.sh / docs specification), 13 + 7 = 20. |
+| `tests/contract/test_non_regression_070.py` | low | plan F-7 anchor | Cited def line 313; actual def line 306, expected/assert block lines 317-326. | **Fixed**: F-7 cites lines 285 / 306 / 317-326. |
+| `test-evidence/plan.jsonl` | low | plan/research E3 pointer | `plan.jsonl` absent at audit time. | **Fixed**: E3 stage-status row written to `test-evidence/plan.jsonl` before close-out. |
+
+## Post-fix re-verification (2026-12-21)
+
+- `python3 .specify/scripts/python/validate-requirements.py .specify/specs/134-skill-delegation/requirements.md` → `status: ok`, 0 error / 0 warning (464 lines / 44 definition rows / 15 shared strings), exit 0.
+- `python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/134-skill-delegation --stage plan --repo .` → `decision=pass`, errors=0, advisories=103 (all `missing-path` for not-yet-created deliverables/placeholders), `fr=34 / sc=10 / clauses=60 / files=11`, exit 0.
+- `python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/134-skill-delegation` → `status: ok`, 0 error / 0 warning, 3 records, exit 0.
+- `python3 scripts/python/clause_extract.py .specify/specs/134-skill-delegation/contracts/*.md` → 4 files `md-bold-closed`, 12 + 12 + 21 + 15 = 60 clauses, ids contiguous C-01…C-60.
+- `python3 scripts/python/sync-mirrors.py --check` → rc 0, all pairs byte-identical (baseline unchanged: no implementation edits in this stage).
+- `overlap-check.py` → `decision=overlap`, `checked_specs=115`, `current_paths=23`, `overlaps=180` (same-path 147 / nested-path 33, 54 other specs), 3 new files zero same-path overlap; adjudicated in `feature-ref.md` §8.
+- Deterministic state: full captures in `test-evidence/plan-gates.txt`; sweep raw hits in `test-evidence/fact-impact-sweep.txt`; probe in `test-evidence/m04-audit-probe.txt`.
+- Downgrade rate: 0 findings downgraded at validation — Audit A reported 1 major + 8 minor, Audit B 2 medium + 5 low; all confirmed findings were repaired by the author and deterministic gates were rerun after the fixes (single detection wave per scope + author fixes + deterministic gates; same shape as the 125/129/133 precedent).

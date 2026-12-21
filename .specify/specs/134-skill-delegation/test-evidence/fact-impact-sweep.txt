@@ -1,0 +1,114 @@
+# Fact Impact Sweep raw hits — 134-skill-delegation (2026-12-21)
+## F-1
+$ grep -rn --include='*.py' -F -e 'skill-delegation' tests/
+(zero hits)
+## F-2
+$ grep -rn --include='*.py' -F -e 'Delegation Declaration' tests/
+(zero hits)
+## F-3
+$ grep -rn --include='*.py' -E -e 'isolated-subagent|inline-session|session-bound-context|no-isolated-carrier|interactive-continuity|delegation-cycle|delegation-depth-exceeded|undeclared-delegation-target|unresolvable-delegation-target|duplicate-delegation-target|forbidden-delegation-target|empty-delegation-condition|malformed-delegation-declaration' tests/
+(zero hits)
+## F-4
+$ grep -rn --include='*.py' -E -e 'skill-delegation-check|skill-delegation\.yaml|skill-delegation-definitions' tests/
+(zero hits)
+## F-5a
+$ grep -rn --include='*.py' -F -e 'MUST NOT reference any driver/loop skill' tests/
+tests/contract/test_agents_run_skill_wiring.py:211:    assert "MUST NOT reference any driver/loop skill" in text
+tests/contract/test_sdd_invocation_governance.py:90:    "MUST NOT reference any driver/loop skill",
+## F-5b
+$ grep -rn --include='*.py' -F -e 'MUST NOT instruct the subagent to load any skill' tests/
+tests/contract/test_agents_run_skill_wiring.py:212:    assert "MUST NOT instruct the subagent to load any skill" in text
+tests/contract/test_sdd_invocation_governance.py:91:    "MUST NOT instruct the subagent to load any skill",
+## F-5c
+$ grep -rn --include='*.py' -F -e 'MUST NOT contain loop logic' tests/
+tests/contract/test_agents_run_skill_wiring.py:213:    assert "MUST NOT contain loop logic" in text
+tests/contract/test_sdd_invocation_governance.py:92:    "MUST NOT contain loop logic",
+## F-6
+$ grep -rn --include='*.py' -F -e 'Anti-nesting obligation' tests/
+tests/contract/test_sdd_invocation_governance.py:84:PROBE_START = "Anti-nesting obligation"
+tests/contract/test_role_transition_payload.py:220:    block = _section(run_agent, "**Anti-nesting obligation", "**Pre-dispatch probe")
+tests/contract/test_role_transition_payload.py:235:            "**Anti-nesting obligation",
+## F-7
+$ grep -rln --include='*.py' -F -e 'What This Skill Does' tests/ | sort
+tests/contract/test_non_regression_070.py
+tests/contract/test_sdd_house_keeping_skill.py
+tests/contract/test_sdd_loop_driver_skill.py
+tests/contract/test_sdd_project_setup_skill.py
+## F-8
+$ grep -rn --include='*.py' -E 'POST_131_FACT_KEYS|POST_132_FACT_KEYS|allowed_post_baseline' tests/
+tests/contract/test_declaration_facts.py:74:POST_132_FACT_KEYS = {
+tests/contract/test_declaration_facts.py:82:POST_131_FACT_KEYS = {"pre-action-structure-review"}
+tests/contract/test_declaration_facts.py:478:        | POST_131_FACT_KEYS | POST_132_FACT_KEYS), (
+tests/contract/test_structure_review_declarations.py:287:    allowed_post_baseline = {
+tests/contract/test_structure_review_declarations.py:292:    assert set(contract) - set(baseline) == allowed_post_baseline, (
+tests/contract/test_structure_review_declarations.py:294:        "found extra: %r" % (set(contract) - set(baseline) - allowed_post_baseline)
+tests/contract/test_structure_review_declarations.py:305:        r'POST_131_FACT_KEYS\s*=\s*\{\s*"pre-action-structure-review"\s*\}', text
+tests/contract/test_structure_review_declarations.py:307:        "missing subject: POST_131_FACT_KEYS = {\"pre-action-structure-review\"} is not present "
+tests/contract/test_structure_review_declarations.py:310:    assert re.search(r"\|\s*POST_110_FACT_KEYS\s*\|\s*POST_131_FACT_KEYS", text), (
+tests/contract/test_structure_review_declarations.py:311:        "POST_131_FACT_KEYS must be unioned into the exact-key assertion without weakening it (C-03)"
+## F-9
+$ grep -rn --include='*.py' -F -e 'registration line must be appended as the last line' tests/
+tests/contract/test_structure_review_declarations.py:275:    ), "registration line must be appended as the last line of contract.yaml (C-03)"
+## F-10
+$ grep -rln --include='*.py' -E 'skills-template\.md|create-new-skill\.sh' tests/ | sort
+tests/contract/test_feedback_skill_conformance.py
+tests/contract/test_feedback_step_reference_form.py
+tests/contract/test_no_nested_skills.py
+tests/contract/test_portable_skill_creation.py
+tests/contract/test_runtime_mode_gate.py
+tests/contract/test_shared_reference_rewrite.py
+tests/contract/test_skill_install_layout_contract.py
+tests/contract/test_stateful_skill_attribute.py
+tests/contract/test_stateful_skill_notice.py
+tests/contract/test_stateful_skill_surfaces.py
+tests/contract/test_surface_interface_contract.py
+tests/contract/test_token_efficiency_gates.py
+tests/integration/test_skill_install_layout_integration.py
+tests/integration/test_stateful_skill_fresh_init.py
+## F-11
+$ grep -rln --include='*.py' -F -e 'framework-map' tests/ | sort
+tests/contract/test_communication_channel.py
+tests/contract/test_directory_governance.py
+tests/contract/test_dogfooding_practice.py
+tests/contract/test_framework_map_archive_row.py
+tests/contract/test_general_best_practices.py
+tests/contract/test_pin_audit_wiring.py
+tests/contract/test_pinning_distribution.py
+tests/contract/test_prompt_adherence_owner.py
+tests/contract/test_runtime_store_layout.py
+tests/contract/test_stateful_skill_surfaces.py
+tests/contract/test_store_layout_live_refs.py
+tests/contract/test_superagent_definitions.py
+tests/contract/test_superagent_zero_mechanism.py
+## F-12
+$ grep -n -F -e 'skill-reference-definitions.md' tests/contract/test_skill_reference_consumers.py
+9:   ``shared/definitions/skill-reference-definitions.md`` and no reference string
+42:OWNER_PATH = "shared/definitions/skill-reference-definitions.md"
+61:    "owner": ("shared/definitions/skill-reference-definitions.md",),
+62:    "owner-mirror": (".specify/shared/definitions/skill-reference-definitions.md",),
+118:            if MIRROR_PREFIX + "skill-reference-definitions.md" in line]
+165:    broken = text.replace(OWNER_PATH, MIRROR_PREFIX + "skill-reference-definitions.md", 1)
+382:    assert permitted_class("shared/definitions/skill-reference-definitions.md") == "owner"
+383:    assert permitted_class(".specify/shared/definitions/skill-reference-definitions.md") \
+## F-13
+$ grep -rn --include='*.py' -E 'SKILL\.md"\) == 1|skill_mentions|est_tokens_controllable|budget_tokens' tests/contract/test_humanize_command_surface.py
+145:    skill_mentions = text.count("SKILL.md")
+146:    assert skill_mentions == 1, (
+147:        f"delegation must name exactly one skill (found {skill_mentions} SKILL.md mentions)"
+744:    assert text.count("SKILL.md") == 1, (
+1736:    assert metrics["budget_tokens"] <= 5000, (
+1737:        f"the body budget may not be raised above 5000 tokens (WC-07): {metrics['budget_tokens']}"
+1739:    assert metrics["est_tokens_controllable"] <= 5000, (
+1740:        f"SKILL.md controllable body is {metrics['est_tokens_controllable']} tokens (WC-07)"
+## F-14
+$ grep -rn --include='*.py' -F -e '"stateful" not in scaffold' tests/contract/test_stateful_skill_attribute.py
+255:    assert "stateful" not in scaffold, (
+## F-15
+$ grep -rln --include='*.py' -E 'GUIDE_SRC|GUIDE_LIVE|templates/skills\.md|\.specify/skills\.md' tests/contract/ | sort
+tests/contract/test_context_management_owner.py
+tests/contract/test_registry_completeness.py
+tests/contract/test_run_skills_wiring.py
+## F-16
+$ grep -n -F -e 'exactly one' tests/contract/test_skill_reference_consumers.py
+8:   carries **exactly one** reference to the framework-source owner path
+152:        "'exactly one reference each' needs every consumer's own line"

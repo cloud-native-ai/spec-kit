@@ -3,9 +3,9 @@
 **Feature ID**: 134
 **Name**: Skill Delegation（技能委派）
 **Description**: 在整个框架中明确定义和规范技能之间的委派行为：建立单一概念 owner（`shared/definitions/skill-delegation-definitions.md`）承载术语定义、相邻概念边界、两种封闭实现形态（`isolated-subagent` 通常形态 / `inline-session` 特殊场景封闭理由）与选择判据、复用既有信封的输入/输出契约与失败传播、递归嵌套的循环/深度/预算不放大/写域/反嵌套边界、技能内 `## Delegation Declaration` 声明与动态触发及确定性只读校验、以及委派链中各单元以自身 `(unit_id, run_id)` 完成 feedback / run-determination / exec-quant 等框架后处理的正确归属；复用-first，不新增第二套机制/存储/注册表/运行时。
-**Status**: Draft
+**Status**: Planned
 **Created**: 2026-12-21
-**Last Updated**: 2026-12-21（requirements 落盘：FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 条 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory）；E3 not-run-docs-only（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6）；clarify 落账：Mode A 11 条裁决、Shared Strings 15（新增 STR-011…STR-015）、声明行文法/finding 集/软交接与 runner 边界/最小声明事实/131 owner 不改写、Q-01/Q-03/Q-04 resolved、Q-02 留 plan、verify 0 error / pre-analyze pass / overlap clear；E3 not-run-docs-only（stage_base=32724fe5f））
+**Last Updated**: 2026-12-21（requirements 落盘：FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 条 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory）；E3 not-run-docs-only（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6）；clarify 落账：Mode A 11 条裁决、Shared Strings 15（新增 STR-011…STR-015）、声明行文法/finding 集/软交接与 runner 边界/最小声明事实/131 owner 不改写、Q-01/Q-03/Q-04 resolved、Q-02 留 plan、verify 0 error / pre-analyze pass / overlap clear；E3 not-run-docs-only（stage_base=32724fe5f）；plan 落账：Draft → Planned；设计 bundle = plan/research/data-model（13 E / 14 I / 20 V）/4 契约 60 条款 C-01…C-60/quickstart（S-1…S-11）/feature-ref；Q-02 裁定：新只读检查器 scripts/python/skill-delegation-check.py（--action check/--repo/--format；0/1/2）+ 最小声明事实 skill-delegation.yaml（5 statement keys，contract.yaml append-only 登记）+ 未声明审计 SM-only 句级识别器；Decision Tensions T-001…T-003；Fact Impact Sweep affected 6 个测试文件（F-7×4、F-8/F-9×2）；EAS standard 69 成员；pre-analyze --stage plan pass（0 error / 103 missing-path advisory）；validate-decision-tensions ok（3 records）；clause_extract 4 files 60 clauses md-bold-closed；overlap-check decision=overlap（23 declared paths / 180 overlaps / 115 checked specs，全部裁定为既有 owner 面增量编辑）；E3 not-run-docs-only（stage_base=00357b04b））
 
 **Readers**: spec-kit 维护者、技能作者与框架代理——需要核对 Feature 134（Skill Delegation（技能委派））的问题范围、需求契约、阶段状态与交付面的读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者判定。
 **Reading scenario**: 当需要核对 Feature 134（Skill Delegation（技能委派））的当前状态与状态迁移依据、关键变更、需求摘要、相关文件路径或追溯其阶段证据时打开本文档。
@@ -39,6 +39,15 @@ Clarify 阶段（2026-12-21，Mode A，无人值守自裁决）：
 - **门读数（`test-evidence/clarify-gates.txt`）**：`validate-requirements.py` status ok（0 error / 0 warning；464 行 / 44 definition rows / 15 shared strings；七项全 pass）；`pre-analyze-check.py --stage requirements --repo .` decision=pass（0 error / 9 advisory，均为计划交付未落地路径提示）；`overlap-check.py` decision=clear（checked=1 / overlaps=0）；flow-class lookup `execution / - / source=declaration`；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`，stage_base=`32724fe5f`）。
 - **证据**：`test-evidence/clarify-binding-rescan.txt`、`test-evidence/clarify-cross-skill-audit.txt`、`test-evidence/clarify-gates.txt`、`test-evidence/clarify.jsonl`。
 
+Plan 阶段（2026-12-21，无人值守自裁决）：
+
+- **Q-02 已裁定**：确定性只读校验/审计器载体 = 新单用途脚本 `scripts/python/skill-delegation-check.py`（+镜像；仅标准库、零写盘、确定性），CLI `--action check [--repo <root>] [--format text|json]`，退出码 0/1/2，JSON/text 信封与 7 类 finding 标签（[[STR-007]]/[[STR-009]]/[[STR-011]]…[[STR-015]]）见契约 C-36…C-38；未声明审计扫描面闭合为 `SKILL.md` 正文，句级闭词识别器（`execution_context_verbs`）与五类排除组（`pointer`/`handoff`/`inbound`/`negation`/`runner`）全部落事实；实测 61 技能回填模拟后 0 未声明误差。
+- **最小声明事实**：`shared/declarations/facts/skill-delegation.yaml`（`kind: mapping`；`statement` 5 键：`finding_labels` / `declaration_grammar` / `driver_loop_targets` / `execution_context_verbs` / `audit_exclusion_markers`）；`contract.yaml` 末尾 append-only 登记 `skill-delegation: shared/declarations/facts/skill-delegation.yaml`；形态值/理由码/深度上限不落 fact。
+- **设计 bundle**：`plan.md`（26 条 Constitution Check 全 Pass；Decision Tensions T-001/T-002/T-003；EAS standard 69 成员；Mirror Obligations 10 行；Fact Impact Sweep F-1…F-16 affected 6 个测试文件；Execution Premises EP-001…EP-006；Inherited Blockers 10 条抽取行全处置；SC Acceptance Coverage 10 行）、`research.md`（M-01…M-10 + R-01…R-12）、`data-model.md`（13 E / 14 I / 20 V）、`contracts/` 4 文件 60 条款 C-01…C-60、`quickstart.md`（S-1 已执行 + S-2…S-11 计划）、`feature-ref.md`（23 声明交付根、34 FR→条款、10 SC→证据、overlap 180 条裁决）。
+- **跨 owner 张力披露**：T-002 检查器内实现技能引用归一化（requirements FR-025/Clarifications 优先于 `skill-reference-definitions.md` § Boundary，不改该 owner）；T-003 审计扫描面不含 references（实测 references-inclusive 9 条噪声/候选；`test-evidence/m04-audit-probe.txt`）；T-001 新单用途检查器而非扩展现有检查器。
+- **门读数（`test-evidence/plan-gates.txt`）**：`validate-requirements.py` status ok（0 error / 0 warning；464 行 / 44 definition rows / 15 shared strings）；`pre-analyze-check.py --stage plan --repo .` decision=pass（0 error / 103 advisory，均为计划交付未落地路径 missing-path；fr 34 / sc 10 / clauses 60 / files 11）；`validate-decision-tensions.py` ok（3 records，0 error / 0 warning）；`clause_extract.py` 4 文件 md-bold-closed、C-01…C-60 连续；`overlap-check.py` decision=overlap（checked_specs=115 / current_paths=23 / overlaps=180：same-path 147 + nested-path 33，全部裁定为既有 owner 面增量编辑，3 个新文件零 same-path 重叠）；`sync-mirrors.py --check` rc 0 基线；E3 `not-run-docs-only`（`test-evidence/plan.jsonl`，stage_base=`00357b04b`）。
+- **证据**：`test-evidence/{plan-gates.txt, plan.jsonl, plan-audit.md, research-measurements.txt, fact-impact-sweep.txt, overlap-plan.json}`。
+
 ## Key Changes
 
 1. Requirements artifact landed: `.specify/specs/134-skill-delegation/requirements.md` — FR-001…FR-034 / SC-001…SC-010 / Shared Strings / Assumptions / Runtime Stack / Execution Premises; Flow Class `execution`; the commission original preserved verbatim in `**Input**`.
@@ -55,8 +64,14 @@ Clarify 阶段（2026-12-21，Mode A，无人值守自裁决）：
 - Feature Index: .specify/features.md
 - Feature Detail: .specify/features/134-skill-delegation.md
 - Requirements: .specify/specs/134-skill-delegation/requirements.md
+- Plan: .specify/specs/134-skill-delegation/plan.md
+- Research: .specify/specs/134-skill-delegation/research.md
+- Data Model: .specify/specs/134-skill-delegation/data-model.md
+- Contracts: .specify/specs/134-skill-delegation/contracts/（owner-and-boundaries / forms-and-contracts / recursion-and-declaration / postprocessing-and-delivery）
+- Quickstart: .specify/specs/134-skill-delegation/quickstart.md
+- Feature Reference: .specify/specs/134-skill-delegation/feature-ref.md
 - Quality Checklist: .specify/specs/134-skill-delegation/checklists/requirements.md
-- Evidence: .specify/specs/134-skill-delegation/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-21.txt / candidate-binding.txt / requirements.jsonl / clarify-binding-rescan.txt / clarify-cross-skill-audit.txt / clarify-gates.txt / clarify.jsonl）
+- Evidence: .specify/specs/134-skill-delegation/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-21.txt / candidate-binding.txt / requirements.jsonl / clarify-binding-rescan.txt / clarify-cross-skill-audit.txt / clarify-gates.txt / clarify.jsonl / plan-gates.txt / plan.jsonl / plan-audit.md / research-measurements.txt / fact-impact-sweep.txt / overlap-plan.json）
 
 ## Status Tracking
 
@@ -64,3 +79,4 @@ Clarify 阶段（2026-12-21，Mode A，无人值守自裁决）：
 |------|-------|--------|------|
 | 2026-12-21 | requirements | Draft | FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；`validate-requirements.py` status ok（0 error / 0 warning；442 行 / 44 definition rows / 10 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；E3 `not-run-docs-only`（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6）；Feature 134 注册为 Draft（Total Features 126 → 127）；候选绑定留 clarify 复扫（A-03） |
 | 2026-12-21 | clarify | Draft | Mode A；Q-01/Q-03/Q-04 resolved，Q-02 仍 deferred（owner plan）；11 条追加裁决；Shared Strings 15（新增 STR-011…STR-015）；声明行文法 / finding 集 / 软交接与 runner 回退边界 / 最小声明事实 / additive 反嵌套边界 / 131 owner 不改写；回填清单 8 技能 11 边；`validate-requirements.py` 0 error / 0 warning（464 行 / 44 definition rows / 15 shared strings）；`pre-analyze-check --stage requirements` decision=pass（0 error / 9 advisory）；`overlap-check` clear；E3 `not-run-docs-only`（stage_base=32724fe5f）；状态保持 Draft（clarify 无状态迁移） |
+| 2026-12-21 | plan | Planned | Draft → Planned；plan 设计 bundle（plan/research/data-model 13E-14I-20V/4 契约 60 条款 C-01…C-60/quickstart S-1…S-11/feature-ref）；Q-02 裁定（新只读检查器 `scripts/python/skill-delegation-check.py` + 最小事实 `skill-delegation.yaml` 5 statement keys + SM-only 句级审计识别器）；Decision Tensions T-001…T-003；EAS standard 69 成员；Fact Impact Sweep affected 6 测试文件；`pre-analyze-check --stage plan` decision=pass（0 error / 103 missing-path advisory；fr 34 / sc 10 / clauses 60 / files 11）；`validate-decision-tensions.py` ok（3 records）；`clause_extract.py` 4 files md-bold-closed C-01…C-60；`overlap-check.py` decision=overlap（23 declared paths / 180 overlaps / 115 checked specs，全部裁定为既有 owner 面增量编辑）；`sync-mirrors.py --check` rc 0 基线；E3 `not-run-docs-only`（stage_base=00357b04b） |
