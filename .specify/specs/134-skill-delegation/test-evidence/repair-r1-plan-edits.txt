@@ -1,0 +1,7 @@
+PLAN-EDIT: plan.md — a2-F001 converge scope-closure formula to SC-010 single owner; a1-F003 align owner editable/read-only split; a1-F002 roster single-source pointer；分类=minor
+PLAN-EDIT: data-model.md — a2-F001 I-14 scope-closure formula points to SC-010 single owner；分类=minor
+PLAN-EDIT: feature-ref.md — a2-F001 §8 review rule points to SC-010; a1-F001/F004 SC-010 evidence pointers；分类=minor
+PLAN-EDIT: contracts/owner-and-boundaries.contract.md — a1-F001/F004 C-12 unique verbatim predicate, EAS snapshot, worktree-inclusive command, dirty baseline；分类=minor
+PLAN-EDIT: contracts/recursion-and-declaration.contract.md — a1-F002 C-30/C-34 roster single source in fact driver_loop_targets；分类=minor
+PLAN-EDIT: contracts/postprocessing-and-delivery.contract.md — a2-F001 C-58 scope-closure pointer to SC-010; a3-F002 C-46 and C-55 install-state pointer path；分类=minor
+PLAN-EDIT: research.md — a1-F002 R-02 roster single source in fact; a3-F002 R-09 install-state pointer path；分类=minor

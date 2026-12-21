@@ -189,7 +189,7 @@
 - **I-11 声明是潜在集合**：动态触发按条件求值；不静态全量调用；未触发不构成缺陷；未声明执行引用是缺陷。
 - **I-12 零写盘只读检查器**：检查器仅读；退出码 0/1/2；同输入同输出；缺失/坏 fact → exit 2。
 - **I-13 逐单元自记**：链上每个运行时可达合格单元以自身 `(unit_id, run_id)` 记账；共享 run id、unit_id 互异；同键至多一条；不代写/不回填/不父写子或子写父。
-- **I-14 范围闭合**：变更集 ⊆ Expected Artifact Set ∪ 规格子树证据类 ∪ 注册载体 ∪ wrap-up 记录类；131 owner 与既有引擎 schema 逐字节未改；无 push。
+- **I-14 范围闭合**：变更集 ⊆ `requirements.md` SC-010 的允许差异集（单一公式与 EAS 快照 `test-evidence/eas-snapshot-896b3f05d.txt` 见 SC-010；注册载体已由 EAS lifecycle-target 成员承载）；131 owner 与既有引擎 schema 逐字节未改；无 push。
 
 ## 3. 校验与转换规则（V-01…V-20）
 

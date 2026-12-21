@@ -1,10 +1,23 @@
-# Verbatim check — 2026-12-21 (requirements stage, line 134-skill-delegation)
-# Method: python3 substring comparison of brief §1.1 commission quote vs requirements.md **Input** payload
+# Verbatim check — 2026-12-21 (requirements stage; repair-r1 refreshed persistent reference, 2026-12-21)
+# Owner: requirements.md FR-001 and SC-010 ① (single predicate and comparison window)
+# Window: payload between the '**Input**: User description: "' prefix and the final closing quote '"'
+#         on the **Input** line (prefix and enclosing quote explicitly excluded from the window)
+# Canonical persistent reference:
+#   length: 278 Unicode code points (UTF-8: 704 bytes)
+#   payload_sha256: 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+#   structural offsets within payload (0-based): double-space 56/150/212; embedded quote 216/219
+# Recompute command (repo root):
+#   python3 -c 'import hashlib;t=open(".specify/specs/134-skill-delegation/requirements.md",encoding="utf-8").read().split("**Input**: User description: \"",1)[1].split("\n",1)[0];p=t[:t.rfind("\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+# Expected output:
+#   278 704 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
 brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/134-skill-delegation/brief-requirements.md
 requirements_path: .specify/specs/134-skill-delegation/requirements.md
 quote_count: 278 chars
+quote_utf8_bytes: 704
+quote_sha256: 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
 quote_present_in_input_line: True
-RESULT: PASS — brief §1.1 original is a verbatim substring of the **Input** payload.
+brief_matches_persistent_reference: True
+RESULT: PASS — the extracted payload is byte-identical to the persistent canonical reference (278 chars; SHA-256 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad).
 # Punctuation/spacing preserved (ASCII comma+space, period+two-spaces, ASCII parentheses, straight quotes): PASS
 
 # Observed Input line (verbatim from requirements.md):

@@ -12,10 +12,10 @@
 
 把用户委托原文（`requirements.md` `**Input**` 逐字承载，278 chars）收敛为一套可判定、可复算的技能间委派规范与最小落点：
 
-- **单一概念 owner（[[STR-001]]）**：新建 `shared/definitions/skill-delegation-definitions.md`（+镜像），单一声明 skill-to-skill 委派定义与调用者/被委派者/根会话责任、12 行相邻概念边界表（命令→技能、superagent↔subagent、`isolated-subagent`/`inline-session` 两行、文档引用、团队/代理席位与调用 `run-agent` 技能的口径、软交接、`run-skills`/命令面回退、同作者检测、嵌套 SDD、普通指针、131 记录类区分）、与 superagent–subagent 结构的关系、两封闭形态与选择判据、复用既有信封的输入/输出契约与失败传播、递归/循环/深度/预算/写域/反嵌套/嵌套 SDD 规则、声明语义与动态触发、只读检查规则与后处理归属。既有 owner 仅最小指针/加法接线（`superagent-definitions.md`、`skill-reference-definitions.md`、`surface-interface-definitions.md`、`stateful-skill-definitions.md`、`agent-definitions.md`、`feedback-step.md`、`artifact-commit-step.md`、`stage-prompts.md` 与 131 owner 文档逐字节未改）。
+- **单一概念 owner（[[STR-001]]）**：新建 `shared/definitions/skill-delegation-definitions.md`（+镜像），单一声明 skill-to-skill 委派定义与调用者/被委派者/根会话责任、12 行相邻概念边界表（命令→技能、superagent↔subagent、`isolated-subagent`/`inline-session` 两行、文档引用、团队/代理席位与调用 `run-agent` 技能的口径、软交接、`run-skills`/命令面回退、同作者检测、嵌套 SDD、普通指针、131 记录类区分）、与 superagent–subagent 结构的关系、两封闭形态与选择判据、复用既有信封的输入/输出契约与失败传播、递归/循环/深度/预算/写域/反嵌套/嵌套 SDD 规则、声明语义与动态触发、只读检查规则与后处理归属。既有 owner 仅按指针引用或最小接线：只读指针引用 owner（逐字节未改）为 `superagent-definitions.md`、`skill-reference-definitions.md`、`surface-interface-definitions.md`、`stateful-skill-definitions.md`、`agent-definitions.md`、`feedback-step.md`、`artifact-commit-step.md`、`stage-prompts.md` 与 131 owner 文档；可编辑面仅 `subagent-definitions.md`（A-08 additive 边界句）、`skills/internal/run-agent/SKILL.md`（同句）及接入/模板/指南/参考面（FR-032 清单；详见 C-05/C-07/C-08/C-46/C-48）。
 - **两形态与判据**：封闭 `isolated-subagent`（默认；独立子代理以目标 `SKILL.md` 为唯一有界任务权威，既有 fork/subprocess 承载、七字段下行+四注入+workdir harness 三件套、Termination 结算）与 `inline-session`（仅 `session-bound-context` / `no-isolated-carrier` / `interactive-continuity` 三理由、当前会话同步、严格串行永不计并发、不承载 N≥2 或 SDD、不伪造派发边/结算）；省事/更快/简单/成本/无理由/闭集外理由被具名拒绝且不静默降级；等价/差异矩阵逐项成文。
 - **输入/输出与失败**：输入由三段骨架、命令→技能模板字段、七字段/四注入、workdir harness 三件套、决策块、快速失败条款组合（无第二载荷 schema，缺字段阻断派发）；回传携带结果/证据/异常行/并发三元组/身份（隔离另含 `harness=` 回执与 Termination 结算证据），缺项不完整且父层不消费不补填；失败/异常按既有快速失败与结算值原样逐层上送；内联保留异常行与 STATE-SYNC 行。
-- **递归/嵌套边界**：链身份逐层携带（父/子/共享 run/链根/深度/特性上下文）与逐子项聚合；自委派/祖先回环 `delegation-cycle`；深度上限 2 条委派边、超限 `delegation-depth-exceeded` 且不可抬高；槽位/预算不放大、N≥2 仅合法进程承载、缺区间 `not_evaluated`；写域由既有机制串行化或拒绝；反嵌套禁令逐条保留，仅对 `subagent-definitions.md` § Dispatch-Time Governance Obligation 追加 A-08 allowance 句并同步 `run-agent/SKILL.md`；driver/loop roster 初值仅 `sdd-loop-driver`；嵌套 SDD 正交。
+- **递归/嵌套边界**：链身份逐层携带（父/子/共享 run/链根/深度/特性上下文）与逐子项聚合；自委派/祖先回环 `delegation-cycle`；深度上限 2 条委派边、超限 `delegation-depth-exceeded` 且不可抬高；槽位/预算不放大、N≥2 仅合法进程承载、缺区间 `not_evaluated`；写域由既有机制串行化或拒绝；反嵌套禁令逐条保留，仅对 `subagent-definitions.md` § Dispatch-Time Governance Obligation 追加 A-08 allowance 句并同步 `run-agent/SKILL.md`；driver/loop roster 机器读单一真源为 fact `driver_loop_targets`（初值仅 `sdd-loop-driver`；owner 页只留含义与指针）；嵌套 SDD 正交。
 - **声明面与只读校验**：技能 `SKILL.md` 的 `## Delegation Declaration`（[[STR-010]]）文法（`- \`<target>\` — <condition>`、U+2014、空/缺席=不委派、至多一节）、目标按既有技能引用归一化为 `skill`、七类 finding 标签（[[STR-007]]/[[STR-009]]/[[STR-011]]…[[STR-015]]）；新增单用途只读确定性检查器 `scripts/python/skill-delegation-check.py`（`--action check [--repo <root>] [--format text|json]`，0/1/2，零写盘，读最小声明事实）；未声明审计只判 `SKILL.md` 正文的显式执行引用（句级闭合词表 + 五类排除组），8 技能 11 边回填后 61 技能零误差。
 - **最小机器值域**：`shared/declarations/facts/skill-delegation.yaml`（`kind: mapping`；`finding_labels`、`declaration_grammar`、`driver_loop_targets`、`execution_context_verbs`、`audit_exclusion_markers` 五键）经 `declaration_reader.py` 读取、`contract.yaml` 末尾 append-only 登记；缺/坏 exit 2；源码不内嵌第二份字面量。
 - **接入与后处理归属**：模板/脚手架只登记可选声明且缺省无声明；create-skills / improve-skills / run-skills / run-agent 接入；`.specify/skills.md`（双写 `templates/skills.md`）与 `docs/reference/skills/specification.md` 指针；framework-map +3 行；逐单元 `(unit_id, run_id)` 自记（内联与隔离同 `skill:<name>`，共享 run id，`--feature`/`--feature-id`，既有引擎 duplicate/`simple-unit` 语义不变）、只读阶段 `WRAPUP-DEFERRED: <原因>` 继承、STATE-SYNC 行保留、probe/closeout/observer/evidence/mirror 单 owner 不新增第二套。
@@ -85,11 +85,11 @@
 | XXIII | AI-Generated Code Review Policy | ✅ Pass | 本变更为 AI 撰写；同作者检测与质量门由 fresh-context 只读子代理执行并记录；不新增第二评审台账 |
 | XXIV | Surface Interface Classification (表面接口分类) | ✅ Pass | 无新 command/skill 面；新检查器为只读脚本（非 surface），不参与 skill/command 表面名册；技能与命令的 `classification` 标记不变 |
 | XXV | Commission Fidelity (委托保真) | ✅ Pass | 委托原文由 `requirements.md:18` `**Input**` 逐字承载（278 chars，SC-010）；Summary 携带 owner 形态 fidelity ledger（稳定锚 + 要件四类 carried/disposed + 回译校验）；plan 不改写原文 |
-| XXVI | Gitignore Discipline (忽略纪律) | ✅ Pass | 无未忽略 scratch：只读探针与证据落既有 worktree/`test-evidence/`；变更集只含 EAS 与规格子树证据类；临时探针清理；不触碰既有脏文件 |
+| XXVI | Gitignore Discipline (忽略纪律) | ✅ Pass | 无未忽略 scratch：只读探针与证据落既有 worktree/`test-evidence/`；变更集 ⊆ SC-010 允许差异集（单一公式 owner：`requirements.md` SC-010；EAS 快照 `test-evidence/eas-snapshot-896b3f05d.txt`；注册载体已由 EAS lifecycle-target 成员承载）；临时探针清理；不触碰既有脏文件（基线 `test-evidence/dirty-file-baseline.txt`） |
 
 **Gates Status**: ⚠ 25/26 rows Pass，1 Partial（XIV — 已登记于 Complexity Tracking 并对应 Decision Tension T-002），0 Fail；其余门禁全部通过。
 
-**Re-check after Phase 1**: 2026-12-21 — 设计产物（`research.md`、`data-model.md`、4 份契约 60 条款、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：25 行 Pass + 1 行 Partial（XIV，已登记 Complexity Tracking 与 T-002），0 Fail。复检要点：① C-01…C-60 与 requirements 34 FR / 10 SC 全覆盖（`feature-ref.md` §4/§5）；② data-model 的 13 实体 / 14 不变量 / 20 校验规则与契约一致；③ 检查器 CLI/退出码/finding 封集与 fact 键集合一致（C-36…C-41）；④ Fact Impact Sweep `affected` 仅 6 个既有测试文件（F-7/F-8/F-9）；⑤ 变更集 ⊆ Expected Artifact Set ∪ 规格子树证据类，无未定义聚合词；⑥ 同作者审计发现已处置（`test-evidence/plan-audit.md`）。
+**Re-check after Phase 1**: 2026-12-21 — 设计产物（`research.md`、`data-model.md`、4 份契约 60 条款、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：25 行 Pass + 1 行 Partial（XIV，已登记 Complexity Tracking 与 T-002），0 Fail。复检要点：① C-01…C-60 与 requirements 34 FR / 10 SC 全覆盖（`feature-ref.md` §4/§5）；② data-model 的 13 实体 / 14 不变量 / 20 校验规则与契约一致；③ 检查器 CLI/退出码/finding 封集与 fact 键集合一致（C-36…C-41）；④ Fact Impact Sweep `affected` 仅 6 个既有测试文件（F-7/F-8/F-9）；⑤ 变更集 ⊆ `requirements.md` SC-010 的允许差异集（单一公式与 EAS 快照 `test-evidence/eas-snapshot-896b3f05d.txt` 见 SC-010），无未定义聚合词；⑥ 同作者审计发现已处置（`test-evidence/plan-audit.md`）。
 
 ## Decision Tensions
 
@@ -389,7 +389,7 @@ tests/contract/{test_sdd_loop_driver_skill.py,test_non_regression_070.py,test_sd
   - coincidental `tests/contract/test_no_nested_skills.py` — reason: 扫描嵌套技能目录；不新增目录。
   - coincidental `tests/contract/test_portable_skill_creation.py` — reason: 模板无 Tools 小节、保留 Resources 小节；新增注释不触碰。
   - coincidental `tests/contract/test_runtime_mode_gate.py` — reason: 模板 Feedback runtime-mode 门；不变。
-  - coincidental `tests/contract/test_shared_reference_rewrite.py` — reason: 模板的 `shared/<type>/<file>` 路径形态解析；新增 `shared/definitions/skill-delegation-definitions.md` 指向将存在的源文档，合法。
+  - coincidental `tests/contract/test_shared_reference_rewrite.py` — reason: 模板的 `shared/<type>/<file>` 路径形态解析；新增模板指针使用安装态路径 `.specify/shared/definitions/skill-delegation-definitions.md`（测试 docstring 允许模板硬编码安装态路径），合法。
   - coincidental `tests/contract/test_skill_install_layout_contract.py` — reason: 运行脚手架到临时目录校验 JSON 载荷；输出契约不变，新增注释指针不改变字段。
   - coincidental `tests/contract/test_stateful_skill_attribute.py` — reason: `assert "stateful" not in scaffold`（line 255）；脚手架指针注释不含 `stateful` 字样；模板 frontmatter 既有 stateful 注释保持。
   - coincidental `tests/contract/test_stateful_skill_notice.py` — reason: stateful 提示面；不变。
@@ -562,5 +562,5 @@ Backfilled after the artifacts landed (counts measured from the written files, 2
 | SC-007 | US7 场景 1 | 变更集路径归类、结构化搜索、依赖/目录清单与 `sync-mirrors.py --check` 输出（C-09, C-10, C-45, C-54, C-57, C-59；`test-evidence/scope-closure.txt`） |
 | SC-008 | US7 场景 2 | 唯一入口 `run-tests.sh` 守卫输出、两项变异演练红跑记录、冻结失败名基线 `comm -13` 空（C-55, C-56；`test-evidence/mutation-drills.txt`、`guard-suite.txt`） |
 | SC-009 | US7 场景 1 | 源↔镜像 `cmp` 与 `--check`、framework-map/指南/docs 指针检索、文档一致性（C-07, C-08, C-60；`test-evidence/` mirror 读数） |
-| SC-010 | US7 场景 4 | `test-evidence/verbatim-check.txt`（`**Input**` 278 chars）、相对 feature base 的变更集归类与禁止项扫描（C-12, C-58） |
+| SC-010 | US7 场景 4 | `test-evidence/verbatim-check.txt`（`**Input**` 278 chars + SHA-256 持久化快照）、`test-evidence/eas-snapshot-896b3f05d.txt`（EAS 69 成员快照）、`test-evidence/dirty-file-baseline.txt`、相对 feature base 的变更集归类与禁止项扫描（C-12, C-58） |
 

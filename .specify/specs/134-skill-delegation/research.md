@@ -89,7 +89,7 @@
 - **Decision**: `fact: skill-delegation`，`kind: mapping`，`statement` 恰含 5 个键（全部是校验器判决路径上的机器读封闭值域）：
   1. `finding_labels`（7 值）：`delegation-cycle`、`undeclared-delegation-target`、`unresolvable-delegation-target`、`duplicate-delegation-target`、`forbidden-delegation-target`、`empty-delegation-condition`、`malformed-delegation-declaration`。
   2. `declaration_grammar`（mapping）：`heading`（`## Delegation Declaration`）、`item_prefix`（`- `）、`separator`（空格 + U+2014 + 空格）、`target_delimiter`（反引号）。
-  3. `driver_loop_targets`（初值仅 `sdd-loop-driver`；扩员修订 owner + 同步守卫）。
+  3. `driver_loop_targets`（初值仅 `sdd-loop-driver`；机器读单一真源；扩员修订该 fact + 同步守卫，owner 页只留含义与指针）。
   4. `execution_context_verbs`（闭合词表：`delegate/delegates/delegated/delegation/invoke/invokes/invoked/dispatch/dispatches/dispatched/apply/applies/applied/call/calls/called/execute/executes/executed/委派/委托/调用/派发/驱动/执行`）。
   5. `audit_exclusion_markers`（mapping 五组：`pointer` / `handoff` / `inbound` / `negation` / `runner`，精确成员见 data-model V-12 与契约 C-41）。
   `consumers`: `scripts/python/skill-delegation-check.py`、`tests/contract/test_skill_delegation_validator_contract.py`；`former_carriers: []`。
@@ -131,7 +131,7 @@
 
 ### R-09 模板/脚手架「缺省无声明」
 
-- **Decision**: `templates/skills-template.md` 在 frontmatter 后的注释区新增 `<!-- OPTIONAL ... ## Delegation Declaration ... shared/definitions/skill-delegation-definitions.md ... -->` 指针（HTML 注释，非活动 H2 节）；`scripts/bash/create-new-skill.sh` 头部加一行注释指针（不写 `stateful`，不动 `--help`/JSON 契约）；脚手架输出（模板渲染）保留注释指针但不含活动 `## Delegation Declaration` 节；守卫以渲染后扫描未注释 H2 行断言缺省无声明，并断言两处指针存在。
+- **Decision**: `templates/skills-template.md` 在 frontmatter 后的注释区新增 `<!-- OPTIONAL ... ## Delegation Declaration ... .specify/shared/definitions/skill-delegation-definitions.md ... -->` 指针（HTML 注释，非活动 H2 节；安装态路径）；`scripts/bash/create-new-skill.sh` 头部加一行注释指针（同一安装态路径 `.specify/shared/definitions/skill-delegation-definitions.md`；不写 `stateful`，不动 `--help`/JSON 契约）；脚手架输出（模板渲染）保留注释指针但不含活动 `## Delegation Declaration` 节；守卫以渲染后扫描未注释 H2 行断言缺省无声明，并断言两处指针存在。
 - **Rejected**: 在模板中放一个空 `## Delegation Declaration` 节（「脚手架产物缺省无声明」要求缺省无活动节；空节也会进 H2 钉值面）；改动脚本参数/输出契约。
 
 ### R-10 后处理归属：零新机制、指针引用既有 owner

@@ -113,7 +113,7 @@
 | SC-007 | C-09, C-10, C-45, C-54, C-57, C-59 | 变更集路径归类与结构化搜索（无第二机制/存储/注册表/运行时/调度器/队列/依赖/未登记目录）；131 owner 字节未改；`sync-mirrors.py --check` 零新增漂移 |
 | SC-008 | C-55, C-56 | 唯一入口 `run-tests.sh` 守卫输出、两项变异演练红跑记录（`test-evidence/mutation-drills.txt`）、冻结失败名基线 `comm -13` 为空、6 个 pinned-test 同趟重钉披露 |
 | SC-009 | C-07, C-08, C-60 | owner/fact/checker/subagent-definitions/framework-map/模板/指南 源↔镜像 `cmp` 与 `--check`；指针检索（framework-map 行、skills.md、docs 页）；无新增常驻 instructions 节 |
-| SC-010 | C-12, C-58 | `test-evidence/verbatim-check.txt`（`**Input**` 278 chars 原文）、相对 feature base 的变更集归类与结构化扫描读数（允许集外路径 0、禁止项 0、无 push） |
+| SC-010 | C-12, C-58 | `test-evidence/verbatim-check.txt`（`**Input**` 278 chars + SHA-256 持久化快照）、`test-evidence/eas-snapshot-896b3f05d.txt`（EAS 69 成员快照）、`test-evidence/dirty-file-baseline.txt` 与相对 feature base 的变更集归类读数（允许集外路径 0、禁止项 0、无 push） |
 
 ## 6. 同趟守卫与 pinned-test 披露（EAS 成员）
 
@@ -134,6 +134,6 @@
 
 1. **三个新增共享根文件**（`shared/definitions/skill-delegation-definitions.md`、`shared/declarations/facts/skill-delegation.yaml`、`scripts/python/skill-delegation-check.py`）：**零 `same-path` 重叠**；仅 11 条 `nested-path` 重叠，均因既有特性把所在父目录（`scripts/python`、`shared/declarations`、`shared/declarations/facts`、`shared/definitions`）登记为其交付面所致——父目录级声明不构成文件所有权冲突，新增文件由本特性首次创建。
 2. **20 个既有共享根文件编辑**（`shared/definitions/subagent-definitions.md`、`shared/definitions/framework-map.md`、`shared/declarations/contract.yaml`、`templates/skills-template.md`、`templates/skills.md`、`scripts/bash/create-new-skill.sh`、`docs/reference/skills/specification.md` 与 13 个技能 `SKILL.md`/清单）：`same-path` 147 条全部落在这些既有文件上，源于历史各特性曾交付同一文件（如 `framework-map.md` 18、`contract.yaml` 5、`subagent-definitions.md` 11）。本特性的改动仅为 FR-032 允许的最小指针式接线 / additive 边界句 / append-only 登记 / 8 技能声明回填（C-47 插入 `## Delegation Declaration` 节）；文件所有权仍归既有 owner 特性，本特性只增量编辑同一共享面，无并发写冲突（本线为唯一在途写线，历史特性已收束）。
-3. **结论**：重叠全部为预期且已裁定；不修改声明集合；`plan.md` § Decision Tensions 与此裁决一致（无第二交付面）。**复核规则**：implement 阶段的变更集必须 ⊆ `plan.md` § Expected Artifact Set（不再扩大既有文件编辑面）。
+3. **结论**：重叠全部为预期且已裁定；不修改声明集合；`plan.md` § Decision Tensions 与此裁决一致（无第二交付面）。**复核规则**：implement 阶段的变更集必须 ⊆ `requirements.md` SC-010 的允许差异集（单一公式与 EAS 快照见 SC-010；不扩大既有文件编辑面）。
 
 
