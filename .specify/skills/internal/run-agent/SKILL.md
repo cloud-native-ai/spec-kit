@@ -301,6 +301,8 @@ driver/loop skill (e.g. `sdd-loop-driver`), MUST NOT instruct the subagent to lo
 and MUST NOT contain loop logic — the loader of a driver manual is the driver itself, and a
 subagent that receives the manual becomes a second driver, so the hierarchy escapes.
 
+Bounded allowance (A-08): only when the caller is a skill and initiates one `isolated-subagent` delegation under the skill-delegation contract, the dispatch prompt MAY name exactly one target skill that the caller's `## Delegation Declaration` has declared and that is not a driver/loop target, using that target's `SKILL.md` as the bounded task authority of the leaf — this is not loading any other skill and involves no search and no menu, it grants no `dispatch_duty`, the child stays a leaf, and the delegation remains bounded by the depth and cycle limits.
+
 **The narrowed hierarchy is depth 2, not an exemption**: 循环层级深度 2，其三个条件的完整谓词、
 链上三个禁令、virtual 模态排除与「每成员一运行」的硬上限的唯一声明位点是
 `.specify/shared/definitions/subagent-definitions.md` § Dispatch-Time Governance Obligation —

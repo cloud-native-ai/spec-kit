@@ -209,3 +209,62 @@ Failure and anomaly classification and propagation follow the existing owners by
 For accounting and post-processing attribution, `inline-session` and `isolated-subagent` delegated executions of the same target skill share the same unit identity `skill:<name>` and the same shared run identity, and `inline-session` creates no new unit type (内联与隔离形态的同一被委派技能共享同一单元身份 `skill:<name>` 与共享 run 身份，内联不产生新单元类型). The identity value `skill:<name>` is identical for both forms; this page adds no new unit type, no second store and no second record type.
 
 The equivalence and difference matrix above and post-processing attribution share this same identity口径 (同一口径). Even though `inline-session` forms no dispatch edge, it still carries the chain identity layer by layer (see § Relation to the superagent–subagent structure), so post-processing attribution remains possible. The identity and attribution rules are consistent with the four-unit precedent in `shared/workflow/feedback-step.md` § Nesting rule and the command → skill precedent in `templates/commands/review.md`: command `/speckit.<cmd>`, skill `skill:<name>` (same for both forms), custom `custom:<owner>/<name>`. Per-unit accounting itself is owned by `shared/workflow/feedback-step.md` § Nesting rule and adds no new mechanism.
+
+## Delegation chain identity and aggregation (委派链身份与逐子项聚合)
+
+Every delegation carries the chain identity layer by layer. The chain identity fields are:
+
+| Chain field (链身份字段) | Value and rule (取值与规则) |
+|---|---|
+| Parent identity (`parent_id`) | The identity of the parent execution or caller skill that hands the bounded responsibility to the child. |
+| Child identity (`child_id`) | For `isolated-subagent`, the dispatch label of the isolated child execution; for `inline-session`, the target skill identity plus the chain record (no dispatch edge). |
+| Shared run identity (`run_id`) | One shared run identity across the whole chain, following the existing run-id rules; it is never re-minted per delegation. |
+| Chain root identity (`root_id`) | The identity of the chain-root execution (the root executor, depth 0); every layer keeps the same chain root. |
+| Depth position (`depth`) | Chain root execution = 0, and each delegation layer increments by 1 (see § Closed depth cap). |
+| Feature context (特性上下文) | The requirement key and, when registered, the feature id; carried layer by layer when present (存在时逐层携带). |
+| Active ancestry (`active_ancestry`) | The active skills and executions in the chain; used by the refusal in § Cycle and self-delegation refusal. |
+
+**Aggregation rule (聚合规则)**: every child return keeps per-child attribution — each child's result, evidence path, failure and anomaly (每个子项的结果、证据路径、失败与异常). An aggregate result MUST NOT replace child evidence (聚合结果不替代子项证据): it retains every child's result, evidence path, failure and anomaly, and the parent can drill down layer by layer (父层可逐层下钻). The chain identity fields map to the existing role downlink identity fields and the post-processing unit key by pointer; this page adds no second identity store and no second record type.
+
+## Cycle and self-delegation refusal (循环与自委派拒绝)
+
+No skill may delegate to itself or to any ancestor or active skill in the delegation chain (任何技能 MUST NOT 委派给自身或委派链中任一祖先/活动技能). A delegation to the caller itself or to any ancestor or active skill in the chain MUST be refused and named `delegation-cycle`, and the refusal MUST produce no second execution (不产生第二次执行，不执行该委派).
+
+`run-skills` executing its own target as an ordinary invocation stays runner recursion per boundary table row ⑧ and is not a skill-to-skill delegation; this cycle refusal does not rewrite that runner recursion.
+
+## Closed depth cap (封闭深度上限)
+
+The delegation depth is a closed cap: from the chain-root execution (depth 0) there are at most 2 delegation edges — depth 1 and depth 2 are allowed, and depth 2 is the last permitted layer (自链根执行 depth 0 起最多 2 条委派边，depth 1 与 depth 2 允许). A delegation that would exceed the cap MUST be refused and named `delegation-depth-exceeded`.
+
+No skill or configuration may raise this cap (任何技能或配置不得抬高该上限): this cap is closed and MUST NOT be raised, and no configuration option exists to increase it. The refusal reason is named `delegation-depth-exceeded`; the cap is evaluated at runtime, and the static declaration checker does not emit `delegation-depth-exceeded` (运行时求值，静态声明校验器不发射该理由).
+
+The existing SDD permitted chain of depth 2 and its authorization predicate (`shared/definitions/subagent-definitions.md` § Dispatch-Time Governance Obligation) remain independent and co-exist with this cap: this cap adds no configuration option, and delegation MUST NOT extend the SDD chain depth or grant SDD hosting eligibility (delegation MUST NOT 扩展 SDD 链深度或授予 SDD 承载资格).
+
+## Budget and slot non-amplification (槽位与预算不放大)
+
+A delegation consumes only the caller's existing concurrency slots, the verifier reserve and the unit budget caps; it MUST NOT create a new slot pool and MUST NOT raise the limits of `shared/declarations/facts/concurrency-slot-and-reserve.yaml`, the `unit_count_ceiling`, or the per-run cap (每次委派只消耗调用者既有并发槽位、verifier reserve 与单元预算上限，MUST NOT 新建槽位池、抬高 `shared/declarations/facts/concurrency-slot-and-reserve.yaml` 上限、抬高 `unit_count_ceiling` 或 per-run cap).
+
+- N ≥ 2 concurrent delegated units MUST run on a legal process carrier — fork (same-family) or subprocess (heterogeneous) as owned by `shared/definitions/subagent-definitions.md` § Three Execution Modes; the host in-process subagent path and a session-creation API are not carriers.
+- `inline-session` is strictly serial and is never counted as a concurrency carrier, a concurrency slot, or a reserve (内联形态永不计为并发承载、并发槽位或 reserve).
+- Each unit's concurrency reading triple (`requested` / `effective` / `effective_reason`) enters the parent aggregation layer by layer; a missing interval is recorded as `not_evaluated`, and MUST NOT be written as `0` or an estimate (缺失区间记 `not_evaluated`，MUST NOT 写 `0` 或估算).
+
+## Write domain and territory (写域与 territory 规则)
+
+Every delegation MUST declare its write domain / territory (每次委派 MUST 声明写域/territory). Concurrent delegated units' file-level write domains MUST be disjoint; when they intersect, the existing single-writer / line registry / worktree-per-write-line / ownership mechanism serializes or refuses the delegation — MUST NOT silently parallel-write and MUST NOT introduce a second lock (no second lock; 不引入第二把锁).
+
+- `isolated-subagent` works inside its declared `<workdir>` and, when isolated, inside its independent worktree; it MUST NOT write outside the declared write domain.
+- `inline-session` shares the caller's session and write scope, and MUST NOT write outside the caller's declared write domain or above its layer (内联形态共享调用者会话与写作用域，MUST NOT 越出调用者已声明写域或在其外层写入).
+
+## Anti-nesting boundary and driver/loop target roster (反嵌套边界与 driver/loop 目标名册)
+
+The anti-nesting governance, its original bans and their additive bounded allowance are owned by `shared/definitions/subagent-definitions.md` § Dispatch-Time Governance Obligation, with the identical allowance sentence carried in the anti-nesting block of `skills/internal/run-agent/SKILL.md`; this page reaches them by pointer and restates none of their text. On the delegation side, a driver/loop skill MUST NOT be named as a delegation target, a delegation prompt carries no loop logic, delegation grants no `dispatch_duty`, and a delegated skill stays a leaf inside the depth and cycle limits above (被委派技能保持叶子).
+
+The driver/loop target roster has exactly one machine-readable source: the `driver_loop_targets` statement member of the minimal declaration fact `shared/declarations/facts/skill-delegation.yaml` (the fact is the single machine-readable truth, 机器读单一真源; its membership is recorded only there). This page states only its meaning — a target listed in `driver_loop_targets` is a driver/loop skill forbidden as a delegation target and flagged by the deterministic checker — and points at the fact; expanding the roster requires revising that fact and syncing the guards. No skill or configuration may extend the roster (不得由技能扩展).
+
+## Nested SDD orthogonality (嵌套 SDD 正交)
+
+A nested SDD run started by a team seat through `skills/external/sdd-loop-driver/references/nested-invocation.md` is not a skill-to-skill delegation; the skill-delegation rules and nested SDD invocation are orthogonal (嵌套 SDD 调用与技能委派正交).
+
+- Skill delegation MUST NOT be used to start, host or replace a nested SDD run (不得用于启动、承载或替代嵌套 SDD 运行), and a delegated skill MUST NOT become a driver host (被委派技能 MUST NOT 成为 driver host).
+- The existing authorization predicate, the six entry checks and the handoff contract owned by `skills/external/sdd-loop-driver/references/nested-invocation.md` remain unchanged; delegation adds no entry check, no authorization bypass and no second handoff protocol.
+- The pre-action structure-review reading records owned by `shared/definitions/pre-action-structure-review-definitions.md` and per-unit Wrap-up accounting remain distinct record classes; delegation writes no second structure-review record (不写第二份结构评估记录) and does not rely on the unlanded `delegation-reuse carrier` (不依赖未落地缺口，不作既有机制引用).
