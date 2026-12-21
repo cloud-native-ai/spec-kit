@@ -1,0 +1,20 @@
+# US1 guards — 134-skill-delegation (T015)
+# captured_at: 2026-12-21T09:12:43Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_owner_contract.py::test_owner_doc_exists_sections_and_single_definition_point tests/contract/test_skill_delegation_owner_contract.py::test_boundary_table_rows_and_owner_pointers tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: f2588fdcfd607f2d67cd75ab856be003e82cfa11
+# --- raw runner output (complete) ---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_owner_contract.py::test_owner_doc_exists_sections_and_single_definition_point tests/contract/test_skill_delegation_owner_contract.py::test_boundary_table_rows_and_owner_pointers tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [3 items]
+
+...                                                                      [100%]
+============================== 3 passed in 6.26s ===============================
+# exit_code: 0

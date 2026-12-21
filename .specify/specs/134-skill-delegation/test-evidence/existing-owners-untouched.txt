@@ -1,0 +1,30 @@
+# Existing owner read-only boundary verification — 134-skill-delegation (T013)
+# captured_at: 2026-12-21T09:12:38Z
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: f2588fdcfd607f2d67cd75ab856be003e82cfa11
+# feature_base: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+
+## 1. Read-only owner docs byte-identical to feature base (git diff --exit-code)
+$ git diff --exit-code 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- shared/definitions/superagent-definitions.md shared/definitions/skill-reference-definitions.md shared/definitions/surface-interface-definitions.md shared/definitions/stateful-skill-definitions.md shared/definitions/agent-definitions.md shared/workflow/feedback-step.md shared/workflow/artifact-commit-step.md skills/external/sdd-loop-driver/references/stage-prompts.md
+[exit_code=0]
+# output: (empty) / exit 0 = all eight files byte-identical to feature base
+
+## 2. Second-definition-point grep across shared/definitions (excluding the new owner page)
+$ grep -rnE 'single source of truth[^\n]{0,120}(skill[- ]to[- ]skill delegation|skill delegation)' shared/definitions/*.md | grep -v 'shared/definitions/skill-delegation-definitions.md'
+[exit_code=1] (1 = zero hits)
+# raw matches before exclusion (only the single owner page may match):
+shared/definitions/skill-delegation-definitions.md:3:This file is the **single source of truth** for **skill-to-skill delegation** (技能委派). It owns the definition and responsibility split, the adjacent-concept boundary table, the two closed delegation forms and their selection rule, the input/output contract boundary, the recursion and nesting rules, declaration semantics and dynamic triggering, the deterministic read-only validation rules, post-processing ownership, and the wiring surface. Every other document reaches this page by pointer and MUST NOT restate its closed sets, criteria or tables.
+
+## 3. Closed-set tokens in the eight read-only owner docs (zero hits expected)
+$ grep -nE 'isolated-subagent|inline-session|session-bound-context|no-isolated-carrier|interactive-continuity|delegation-cycle|delegation-depth-exceeded' shared/definitions/superagent-definitions.md shared/definitions/skill-reference-definitions.md shared/definitions/surface-interface-definitions.md shared/definitions/stateful-skill-definitions.md shared/definitions/agent-definitions.md shared/workflow/feedback-step.md shared/workflow/artifact-commit-step.md skills/external/sdd-loop-driver/references/stage-prompts.md
+[exit_code=1] (1 = zero hits)
+
+## 4. SHA-256 of read-only owner docs (cross-check with guard hashes)
+b5c9cf5b14fd2644371af20025c73141694cb526055a1eb49bdb82f0758628d9  shared/definitions/superagent-definitions.md
+379a9a82f2601e1ec77a1b8274ca5f50055d3491cb9f93149d0ecae77a2867cb  shared/definitions/skill-reference-definitions.md
+ad3dca3586071a03d9b10d050e8b17659be3d0659fae9c4b4035fd65a6bcc739  shared/definitions/surface-interface-definitions.md
+ab5a496ba5bceca7fec041b58471c263e0ace537ddf72cfcccaf0c5742c767b9  shared/definitions/stateful-skill-definitions.md
+d45dcdba79bb8b1c758aab9140b3bd59a366060063f8f3be6baa9d65a90ee193  shared/definitions/agent-definitions.md
+ed654053e5a2f9bfa356dc0ef96d11186e9c1e9da3e81eb71dfef3f3101817f8  shared/workflow/feedback-step.md
+23d7b067410e3e65edea410b8cec19c1a0f3be50777543229a899b11f0e46286  shared/workflow/artifact-commit-step.md
+53dba26a0b76728f64c05ba8fc76c41fb8465d8822328dc55c46be7f1bcd69c0  skills/external/sdd-loop-driver/references/stage-prompts.md
