@@ -111,3 +111,9 @@ All six gate commands from `tasks.md` § Completion Gate were run on the candida
 - **GATE-6** — Gitignore Discipline two checkpoints recorded: T001 pre-write reading in `notes/pre-change-measurements.md` §8 (`check-ignore` for `notes/` and `test-evidence/` paths: `not-ignored`, intended deliverable classification); T085 `test-evidence/scope-closure.txt` §7a/§7b records `check-ignore` over all 189 change-set paths (`189/189 not-ignored`) and `classify` for the 12-path staging candidate set (rc 0, all `intended`, zero `untracked-unignored-outside-candidates`; denied candidates never staged). Verdict: **PASS**.
 
 Completion Gate verdict: all GATE-1…GATE-6 PASS.
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+HARD_GATE_END_SHA=9463ab038737a989433367964d5b8d537d208ed6
+`base` 取本线 feature base `8dd79206e5d987b89496f2b2e22330daf2b7f5a6`（`requirements.md` 首次落盘提交 `5159733f6` 的基线参照物）。`end` 行由实现阶段在收尾提交中写入**收尾前的候选树**（即 `CLOSURE_READING_COMMIT`），由驱动 U4 在收尾提交落账后重写为该收尾提交本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。该两行由 implement-integrate 写入（END 由驱动 U4 重写为被校验收尾提交并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`）。
