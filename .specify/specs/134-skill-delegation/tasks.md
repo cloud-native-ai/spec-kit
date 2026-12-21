@@ -27,7 +27,7 @@
 - DoD-9: `.specify/specs/134-skill-delegation/verification.md` 以 `SC-001`…`SC-010` 逐条记录状态/值/备注（final-path SC-001…SC-006 为 `pass`）并含三键 smoke 记录、GATE-5 红跑记录块与 mutation drill 记录；范围闭合按 SC-010 包含性声明判定：允许差异集之外路径数 0、禁止项扫描 0、131 owner 逐字节未改、不 push、既有脏文件未提交/未还原
 - DoD-10: Feature 134 两载体（`.specify/features/134-skill-delegation.md`、`.specify/features.md` 134 行）按 owner 状态机同步实现读数（tasks 阶段不改 Status；`Total Features` 127 不变）；不新增技能、`/speckit.*` 命令、第二套机制/存储/注册表/运行时/调度器/队列/依赖
 
-**DoD Status**: pending
+**DoD Status**: satisfied (2026-12-21 review-repair-r3) — 3 review 回归已修（I1/I2 声明式 allowance 更新、I3 owner 页词面规避 + checker case-rule 多候选 failure）；r3 全量套件相对冻结 286 名失败基线 `LC_ALL=C comm -13` 为空（0 新失败，证据 `test-evidence/review-repair-r3-full.txt`、`review-repair-new-failures-r3.txt`）；DoD-1…DoD-10 逐项满足（SC-010 supporting 保留 `partial` 与 3 条 disclosed driver/framework 路径，feature-authored violation 0；证据 `verification.md`、`test-evidence/review-repair-r1.md`）
 
 ## Completion Gate
 

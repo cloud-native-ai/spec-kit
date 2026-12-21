@@ -1,25 +1,27 @@
-# T085 — Scope-closure inclusive claim (SC-010 five elements, 134-skill-delegation)
-# mode: final-refresh
-# captured_at: 2026-12-21T10:29:05Z
+# Review-repair-r3 — Scope-closure inclusive claim (SC-010 five elements, 134-skill-delegation)
+# mode: review-repair-r3 final-refresh
+# captured_at: 2026-12-21T11:11:25Z
 # worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
-# HEAD: 12c53dd6587033d25e3a36512fe27c59d6938358
+# HEAD: 79aad2539d4d5f4a9d58e76dbb56823b0a88aab4 (r3 working tree; this commit lands this file)
 # feature_base: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
 # clauses: contracts/postprocessing-and-delivery.contract.md#C-58
 
 ## 0. Owner and five elements (pointer-only)
 
-- Owner of the allowed-delta formula, comparison unit, invariants and overturn conditions: `requirements.md` SC-010 (single formula; no restatement here).
+- Owner of the allowed-delta formula, comparison unit, invariants and overturn conditions: `requirements.md` SC-010 (single formula; no restatement here). The SC-010 ② allowed set includes the r1-declared `declared existing-guard updates` class, restricted to exactly two paths: `tests/contract/test_driver_gate_batch_containment.py` and `tests/contract/test_structure_review_owner.py`.
 - Closed-set-claims five elements (baseline referent / comparison unit / allowed-set source / complement + structural invariants / undefined-aggregate cleanup): `.specify/shared/guidelines/closed-set-claims.md`.
 
 ## 1. Comparison unit — worktree-inclusive change set from feature base
 
 ```text
 $ git diff --name-only 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
-# tracked diff entries: 180
+# tracked diff entries: 235
 $ git ls-files --others --exclude-standard
-# untracked entries: 9
-# union (sorted, de-duplicated): 189
+# untracked entries: 6
+# union (sorted, de-duplicated): 241
 ```
+
+New untracked paths in this r3 working tree (all under `.specify/specs/134-skill-delegation/test-evidence/`, parent directory pre-existing at `79aad2539`): `review-repair-full-failed-r3.txt`, `review-repair-new-failures-r3.txt`, `review-repair-r1.md`, `review-repair-r3-case-rule-fixture.txt`, `review-repair-r3-full.txt`, `review-repair-r3-status-digest-unit.txt`.
 
 ## 2. EAS snapshot verification (allowed-set referent fixed by committed snapshot)
 
@@ -30,37 +32,49 @@ $ awk '/^members:$/{f=1;next} f' .specify/specs/134-skill-delegation/test-eviden
 69
 ```
 
-EAS members parsed: 69 (snapshot declares 69); list_sha256 recomputed = `269f456ec8fcc188b615e6a347cdb34673d8984649502a8fef2bed62dfa6dcb0` (matches snapshot `269f456ec8fcc188b615e6a347cdb34673d8984649502a8fef2bed62dfa6dcb0`); all members present on disk: True; missing: none.
+EAS members parsed: 69 (snapshot declares 69); list_sha256 recomputed = `269f456ec8fcc188b615e6a347cdb34673d8984649502a8fef2bed62dfa6dcb0` (matches snapshot); all 69 members are in the change set and exist on disk: True; missing: none.
 
 ## 3. Per-path classification (every path in the change set)
 
 Classes (per SC-010 ② allowed difference set, plus disclosed driver/framework artifacts):
 
 - EAS snapshot member: 69
-- spec-subtree evidence class: 93
-- stage wrap-up record class (this line, run r20261221T070615Z-134a): 24
+- declared existing-guard updates: 2 (r1 declared class, NOT EAS members)
+- spec-subtree evidence class: 126
+- stage wrap-up record class (this line, run r20261221T070615Z-134a): 41
 - disclosed driver/framework artifact (outside literal SC-010 allowed set; not feature-authored): 3
 - VIOLATION (feature-authored path outside declared/authorized classes): 0
+
+Counts: 241 = EAS 69 + spec-subtree evidence 126 + stage wrap-up 41 + declared existing-guard updates 2 + disclosed driver/framework 3; total 241.
+
+Note on review-stage dated records: `.specify/specs/134-skill-delegation/review.md` and `.specify/specs/134-skill-delegation/code-review.md` (review-stage outputs of this line) are grouped in the spec-subtree evidence class as dated stage records under the spec subtree (driver owner note: `notes/`, `review.md`, `verification.md` are dated records, `skills/external/sdd-loop-driver/references/efficiency-model.md:350`; `pre-analyze-check.py` scope note). The driver E2 baseline slot `.specify/specs/134-skill-delegation/baseline-failed.txt` remains outside the literal enumeration and stays in the disclosed driver/framework class.
+
+### Declared existing-guard updates (2; inside SC-010 ② allowed set)
+
+| path | declared update | provenance |
+|---|---|---|
+| `tests/contract/test_driver_gate_batch_containment.py` | `DECLARED_GUARD_UPDATES` adds dated entry for Feature 134 T074 / C-56 re-pin (`test_sdd_loop_driver_skill.py`); assertions unchanged; other 6 guard suites byte-identical | review-repair-r1 (`ba6e3f53e`); requirements SC-010 ②; plan Fact Impact Sweep F-17; C-56 |
+| `tests/contract/test_structure_review_owner.py` | `DECLARED_INTEGRATION_OWNER_UPDATES` allows only `shared/definitions/subagent-definitions.md` (source + `.specify/` mirror) to add exactly one line prefixed `Bounded allowance (A-08):`; original three bans verbatim; mirror equality asserted | review-repair-r1 (`ba6e3f53e`); requirements SC-010 ②; plan Fact Impact Sweep F-18; C-56 |
 
 ### Disclosed driver/framework artifacts (outside literal allowed set)
 
 | path | class | provenance |
 |---|---|---|
-| `.qoder/agents/sdd-observer-134-skill-delegation.agent.md` | line-setup observer instance (driver startup via `create-agent`; driver SKILL: stage commands MUST NOT create observer instances; requirements.md § 现状锚点 records `589c6fe91` as previous-stage completion) | commit `589c6fe91` |
+| `.qoder/agents/sdd-observer-134-skill-delegation.agent.md` | line-setup observer instance (driver startup via `create-agent`) | commit `589c6fe91` |
 | `.specify/agents/instances/sdd-observer-134-skill-delegation.agent.md` | line-setup observer instance (same commit) | commit `589c6fe91` |
-| `.specify/specs/134-skill-delegation/baseline-failed.txt` | driver E2 baseline slot (owner spelling `<spec-dir>/baseline-failed.txt` per `skills/internal/implement-feature/SKILL.md` § Test runs + `skills/external/sdd-loop-driver/references/efficiency-model.md` § evidence path spelling + `stage-prompts.md` E2 baseline) | commit `6168a02d9` |
+| `.specify/specs/134-skill-delegation/baseline-failed.txt` | driver E2 baseline slot (owner spelling `<spec-dir>/baseline-failed.txt`; 286 frozen names, sha256 `7811f724…3336`) | commit `6168a02d9` |
 
-Precedent applied as review (prior cross-session disposition): `132-pinning-audit/verification.md` SC-009 `partial` (framework stage-accounting paths incl. observer instance) and `133-loop-state-recovery/verification.md` SC-010 `partial` (driver slot `baseline-failed.txt` 1 + framework stage-accounting 27 incl. observer instance). Same disclosed form; feature-authored violation count = 0.
+Precedent applied as review (prior cross-session disposition): `132-pinning-audit/verification.md` SC-009 `partial` and `133-loop-state-recovery/verification.md` SC-010 `partial`. Same disclosed form; feature-authored violation count = 0.
 
 ### Literal containment reading (SC-010 ②)
 
-- literal allowed set (EAS ∪ spec-subtree evidence ∪ stage wrap-up record) = 186
-- change set = 189
+- literal allowed set (EAS 69 ∪ spec-subtree evidence 126 ∪ stage wrap-up records 41 ∪ declared existing-guard updates 2) = 238
+- change set = 241
 - allowed-delta-outside (literal) = 3
 - paths outside literal allowed set: ['.qoder/agents/sdd-observer-134-skill-delegation.agent.md', '.specify/agents/instances/sdd-observer-134-skill-delegation.agent.md', '.specify/specs/134-skill-delegation/baseline-failed.txt']
 - of those, feature-authored violations = 0
 
-Reading: the literal allowed set has a 3-path delta, all three driver/framework-produced (2 line-setup observer instance files + 1 driver E2 baseline slot); none is feature-authored and none touches product/docs/existing-spec surfaces. Per the 132/133 precedent this is recorded as a disclosed partial reading, not a feature violation: SC-010 supporting status = `partial` with the five-field measurement ladder in `verification.md`.
+Reading: with the r1-declared `declared existing-guard updates` class inside the allowed set, the literal allowed set has a 3-path delta, all three driver/framework-produced (2 line-setup observer instance files + 1 driver E2 baseline slot); none is feature-authored and none touches product/docs/existing-spec surfaces. Per the 132/133 precedent this is recorded as a disclosed partial reading, not a feature violation: SC-010 supporting status = `partial` with the five-field measurement ladder in `verification.md`.
 
 ### Full path lists by class
 
@@ -135,7 +149,11 @@ Reading: the literal allowed set has a 3-path delta, all three driver/framework-
   tests/contract/test_structure_review_declarations.py
   tests/integration/test_skill_delegation_postprocessing.py
 
-== spec-subtree evidence class (93) ==
+== declared existing-guard updates (2) ==
+  tests/contract/test_driver_gate_batch_containment.py
+  tests/contract/test_structure_review_owner.py
+
+== spec-subtree evidence class (126) ==
   .specify/specs/134-skill-delegation/checklists/requirements-quality-2026-12-21.md
   .specify/specs/134-skill-delegation/checklists/requirements.md
   .specify/specs/134-skill-delegation/checkpoints/01-requirements.md
@@ -144,12 +162,15 @@ Reading: the literal allowed set has a 3-path delta, all three driver/framework-
   .specify/specs/134-skill-delegation/checkpoints/04-tasks.md
   .specify/specs/134-skill-delegation/checkpoints/05-checklist.md
   .specify/specs/134-skill-delegation/checkpoints/06-analyze.md
+  .specify/specs/134-skill-delegation/checkpoints/07-implement.md
+  .specify/specs/134-skill-delegation/code-review.md
   .specify/specs/134-skill-delegation/coverage-baseline.txt
   .specify/specs/134-skill-delegation/journal.md
   .specify/specs/134-skill-delegation/notes/pre-change-measurements.md
   .specify/specs/134-skill-delegation/notes/quickstart-run.md
   .specify/specs/134-skill-delegation/notes/red-first-evidence.md
   .specify/specs/134-skill-delegation/requirements.md
+  .specify/specs/134-skill-delegation/review.md
   .specify/specs/134-skill-delegation/test-evidence/analyze.jsonl
   .specify/specs/134-skill-delegation/test-evidence/analyze/a1-findings.md
   .specify/specs/134-skill-delegation/test-evidence/analyze/a2-findings.md
@@ -172,6 +193,8 @@ Reading: the literal allowed set has a 3-path delta, all three driver/framework-
   .specify/specs/134-skill-delegation/test-evidence/clarify-gates.txt
   .specify/specs/134-skill-delegation/test-evidence/clarify.jsonl
   .specify/specs/134-skill-delegation/test-evidence/client-neutrality.txt
+  .specify/specs/134-skill-delegation/test-evidence/closure-verdict-rerun.json
+  .specify/specs/134-skill-delegation/test-evidence/closure-verdict.json
   .specify/specs/134-skill-delegation/test-evidence/coverage-accounting.txt
   .specify/specs/134-skill-delegation/test-evidence/dirty-file-baseline.txt
   .specify/specs/134-skill-delegation/test-evidence/docs-consistency.txt
@@ -211,10 +234,36 @@ Reading: the literal allowed set has a 3-path delta, all three driver/framework-
   .specify/specs/134-skill-delegation/test-evidence/requirements-validator.txt
   .specify/specs/134-skill-delegation/test-evidence/requirements.jsonl
   .specify/specs/134-skill-delegation/test-evidence/research-measurements.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-arc.json
+  .specify/specs/134-skill-delegation/test-evidence/review-mirrors.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-new-failures.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-receipt-output.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-full-failed-r2.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-full-failed-r3.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-full-failed.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-new-failures-r2.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-new-failures-r3.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-new-failures.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r1-full.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r1-plan-edits.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r1.md
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r2-full.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r2-targeted.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r3-case-rule-fixture.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r3-full.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-repair-r3-status-digest-unit.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-selection.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-smoke-run.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-targeted-failed-names.txt
+  .specify/specs/134-skill-delegation/test-evidence/review-targeted.txt
+  .specify/specs/134-skill-delegation/test-evidence/review.jsonl
   .specify/specs/134-skill-delegation/test-evidence/scope-closure.txt
   .specify/specs/134-skill-delegation/test-evidence/smoke-2026-12-21.txt
+  .specify/specs/134-skill-delegation/test-evidence/stage-evidence-index.md
   .specify/specs/134-skill-delegation/test-evidence/tasks-gates.txt
   .specify/specs/134-skill-delegation/test-evidence/tasks.jsonl
+  .specify/specs/134-skill-delegation/test-evidence/u4-guard-reading.txt
+  .specify/specs/134-skill-delegation/test-evidence/u4-rerun.json
   .specify/specs/134-skill-delegation/test-evidence/us1-guards.txt
   .specify/specs/134-skill-delegation/test-evidence/us2-guards.txt
   .specify/specs/134-skill-delegation/test-evidence/us3-guards.txt
@@ -222,39 +271,58 @@ Reading: the literal allowed set has a 3-path delta, all three driver/framework-
   .specify/specs/134-skill-delegation/test-evidence/us4-mirrors.txt
   .specify/specs/134-skill-delegation/test-evidence/us4-pkg5-evidence.txt
   .specify/specs/134-skill-delegation/test-evidence/us6-guards.txt
+  .specify/specs/134-skill-delegation/test-evidence/us7-lifecycle.txt
   .specify/specs/134-skill-delegation/test-evidence/verbatim-check.txt
   .specify/specs/134-skill-delegation/test-evidence/workspace-analyze.json
   .specify/specs/134-skill-delegation/test-evidence/workspace-checklist.json
   .specify/specs/134-skill-delegation/test-evidence/workspace-clarify.json
+  .specify/specs/134-skill-delegation/test-evidence/workspace-implement.json
   .specify/specs/134-skill-delegation/test-evidence/workspace-plan.json
   .specify/specs/134-skill-delegation/test-evidence/workspace-requirements.json
   .specify/specs/134-skill-delegation/test-evidence/workspace-tasks.json
 
-== stage wrap-up record class (24) ==
+== stage wrap-up record class (41) ==
   .specify/exec-quant/records/20261221T071925204564Z-45515a09.json
   .specify/exec-quant/records/20261221T073408080897Z-fe90587d.json
   .specify/exec-quant/records/20261221T080108371827Z-b469c844.json
   .specify/exec-quant/records/20261221T081306840052Z-cff26025.json
   .specify/exec-quant/records/20261221T082043090029Z-3f005fd1.json
   .specify/exec-quant/records/20261221T085049375817Z-c86a6bfb.json
+  .specify/exec-quant/records/20261221T103744268172Z-d8400ad4.json
+  .specify/exec-quant/records/20261221T104839418742Z-a2906ed7.json
+  .specify/exec-quant/records/20261221T104839746013Z-fd2d44a0.json
+  .specify/exec-quant/records/20261221T104840069302Z-c02dd48f.json
+  .specify/exec-quant/records/20261221T104840390513Z-9fbb917e.json
   .specify/feedback/20261221T071925Z-speckit-requirements.md
   .specify/feedback/20261221T073415Z-speckit-clarify.md
   .specify/feedback/20261221T080118Z-speckit-plan.md
   .specify/feedback/20261221T081313Z-speckit-tasks.md
   .specify/feedback/20261221T082048Z-speckit-checklist.md
   .specify/feedback/20261221T085055Z-speckit-analyze.md
+  .specify/feedback/20261221T103749Z-speckit-implement.md
+  .specify/feedback/20261221T104853Z-skill-review-sdd-process.md
+  .specify/feedback/20261221T104853Z-speckit-review.md
+  .specify/feedback/20261221T104854Z-skill-code-review.md
+  .specify/feedback/20261221T104854Z-skill-review-feature-quality.md
   .specify/retention/closeout/20261221T071930Z-r20261221T070615Z-134a-134-skill-delegation-requirements.md
   .specify/retention/closeout/20261221T073422Z-r20261221T070615Z-134a-134-skill-delegation-clarify.md
   .specify/retention/closeout/20261221T080123Z-r20261221T070615Z-134a-134-skill-delegation-plan.md
   .specify/retention/closeout/20261221T081318Z-r20261221T070615Z-134a-134-skill-delegation-tasks.md
   .specify/retention/closeout/20261221T082056Z-r20261221T070615Z-134a-134-skill-delegation-checklist.md
   .specify/retention/closeout/20261221T085104Z-r20261221T070615Z-134a-134-skill-delegation-analyze.md
+  .specify/retention/closeout/20261221T103752Z-r20261221T070615Z-134a-134-skill-delegation-implement.md
+  .specify/retention/closeout/20261221T104900Z-r20261221T070615Z-134a-134-skill-delegation-review.md
   .specify/session/20261221T071924Z-run-determination-speckit-requirements-r20261221t070615z-134.md
   .specify/session/20261221T073407Z-run-determination-speckit-clarify-r20261221t070615z-134a.md
   .specify/session/20261221T080105Z-run-determination-speckit-plan-r20261221t070615z-134a.md
   .specify/session/20261221T081306Z-run-determination-speckit-tasks-r20261221t070615z-134a.md
   .specify/session/20261221T082040Z-run-determination-speckit-checklist-r20261221t070615z-134a.md
   .specify/session/20261221T085048Z-run-determination-speckit-analyze-r20261221t070615z-134a.md
+  .specify/session/20261221T103742Z-run-determination-speckit-implement-r20261221t070615z-134a.md
+  .specify/session/20261221T104835Z-run-determination-speckit-review-r20261221t070615z-134a.md
+  .specify/session/20261221T104836Z-run-determination-skill-code-review-r20261221t070615z-134a.md
+  .specify/session/20261221T104836Z-run-determination-skill-review-feature-quality-r20261221t070.md
+  .specify/session/20261221T104836Z-run-determination-skill-review-sdd-process-r20261221t070615z.md
 
 == disclosed — observer instance (2) ==
   .qoder/agents/sdd-observer-134-skill-delegation.agent.md
@@ -283,18 +351,17 @@ rc=0 (0 = schema/values/storage/threshold/dedupe keys unchanged)
 $ git diff --exit-code 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- shared/definitions/pre-action-structure-review-definitions.md .specify/shared/definitions/pre-action-structure-review-definitions.md
 rc=0 (0 = 131 owner byte-identical)
 $ cmp shared/definitions/pre-action-structure-review-definitions.md .specify/shared/definitions/pre-action-structure-review-definitions.md
-rc=0 (source/mirror identical); 131 owner vs base blob byte-identical: True
+rc=0 (source/mirror identical)
 $ git diff --name-only --diff-filter=A 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- shared scripts templates skills docs
 scripts/python/skill-delegation-check.py
 shared/declarations/facts/skill-delegation.yaml
 shared/definitions/skill-delegation-definitions.md
 # count=3 (exactly the three C-54 shared-root deliverables)
 $ python3 scripts/python/sync-mirrors.py --check
-rc=0 (no NEW drift; full output in test-evidence/mirror-proof.txt)
-$ new-file parent directories pre-existing at feature base
-flags=none over 142 new/untracked files
+rc=0 (no NEW drift; full output in test-evidence/mirror-proof.txt and test-evidence/review-repair-r1.md §4)
+$ new-file parent directories: r3 untracked 6/6 parents pre-existing at 79aad2539; no new-file parent outside the declared spec subtree lacks a feature-base pre-existing repo dir
 $ wrap-up record attribution to this line (134-skill-delegation / run r20261221T070615Z-134a)
-wrap-up files=24; all line-attributable=True
+wrap-up files=41; all line-attributable=True
 $ added paths outside allowed classes matching mechanism-name pattern (store|registry|scheduler|queue|daemon)
 hits=none
 ```
@@ -307,16 +374,16 @@ Frozen baseline: `test-evidence/dirty-file-baseline.txt` (commit `9be09ff18`, 20
 
 ```text
 $ git -C /storage/project/cloud-native-ai/spec-kit status --porcelain=v1 -- .specify/trigger/index.json
-M .specify/trigger/index.json
+ M .specify/trigger/index.json
 $ sha256sum /storage/project/cloud-native-ai/spec-kit/.specify/trigger/index.json
-f919e25616535b7e4afc81b02d6bfda871560e4205d8cdd1a327fa4c3fdcf080  .specify/trigger/index.json
+81b45aa158d58e892a92c9f306b99e62b066273a78e79fe8d200c204ed199ce2  /storage/project/cloud-native-ai/spec-kit/.specify/trigger/index.json
 $ git -C /storage/project/cloud-native-ai/spec-kit show HEAD:.specify/trigger/index.json | sha256sum
 2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90  -
 $ git -C /storage/project/cloud-native-ai/spec-kit rev-parse HEAD
 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
 $ git -C /storage/project/cloud-native-ai/spec-kit diff -- .specify/trigger/index.json
 diff --git a/.specify/trigger/index.json b/.specify/trigger/index.json
-index c59abb091..c12a5e740 100644
+index c59abb091..2034cf84a 100644
 --- a/.specify/trigger/index.json
 +++ b/.specify/trigger/index.json
 @@ -1,7 +1,7 @@
@@ -324,11 +391,11 @@ index c59abb091..c12a5e740 100644
    "store": ".specify/memory/trigger/",
    "schemaVersion": 1,
 -  "updated": "2026-12-16T12:17:49Z",
-+  "updated": "2026-12-21T08:54:18Z",
++  "updated": "2026-12-21T11:06:38Z",
    "config": {
      "enabled": true,
      "threshold": 5,
-# main-repo file mtime (UTC): 2026-12-21T08:54:18Z
+# main-repo file mtime (UTC): 2026-12-21T11:06:38Z
 $ worktree git status --porcelain=v1 -- .specify/trigger/index.json
 (empty)
 $ worktree git diff --exit-code 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- .specify/trigger/index.json
@@ -341,9 +408,9 @@ $ git log --name-only --format= 8dd79206e5d987b89496f2b2e22330daf2b7f5a6..HEAD -
 Reading (against the frozen baseline):
 
 - baseline: status `M .specify/trigger/index.json`; working_sha256 `bb7ed0e3a92ed6b57ec03da182cd4317b5d88aa3666e2e3edd427e02ff5b591a`; head_blob_sha256 `2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90`; main-repo HEAD `8dd79206e5d987b89496f2b2e22330daf2b7f5a6`.
-- now: status ` M .specify/trigger/index.json` (still ` M` — not restored); head blob sha256 `2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90` (matches baseline); main-repo HEAD `8dd79206e5d987b89496f2b2e22330daf2b7f5a6` (unchanged); working_sha256 `f919e25616535b7e4afc81b02d6bfda871560e4205d8cdd1a327fa4c3fdcf080` (DRIFT: differs from baseline).
-- the drift is a one-line change of the `updated` timestamp (`2026-12-16T12:17:49Z` → `2026-12-21T08:54:18Z`) in the main repo's `.specify/trigger/index.json`, file mtime 2026-12-21T08:54:18Z (08:54:18Z, 13 minutes after baseline capture at 08:41:01Z and before this PKG-10 began ~10:15Z); not produced by this line's worktree (worktree copy equals HEAD blob `2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90` and diff vs base rc 0).
-- invariant reading: existing dirty file NOT committed (not in any line commit; main repo HEAD unchanged) and NOT restored (status still ` M`, content still differs from HEAD). The baseline's supplementary `unchanged working_sha256` leg is falsified by the external trigger-index update; recorded honestly and disclosed in SC-010 note/ladder and the return ANOMALY line.
+- now: status ` M .specify/trigger/index.json` (still ` M` — not restored); head blob sha256 `2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90` (matches baseline); main-repo HEAD `8dd79206e5d987b89496f2b2e22330daf2b7f5a6` (unchanged); working_sha256 `81b45aa158d58e892a92c9f306b99e62b066273a78e79fe8d200c204ed199ce2` (DRIFT: differs from baseline; previous disclosed reading `f919e256…` at 2026-12-21T08:54:18Z).
+- the drift is a one-line change of the `updated` timestamp (`2026-12-16T12:17:49Z` → `2026-12-21T11:06:38Z`) in the main repo's `.specify/trigger/index.json`, file mtime 2026-12-21T11:06:38Z (during this r3 full-suite window; external trigger-index update, not produced by this line's worktree: worktree copy equals HEAD blob `2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90` and diff vs base rc 0).
+- invariant reading: existing dirty file NOT committed (not in any line commit; main repo HEAD unchanged) and NOT restored (status still ` M`, content still differs from HEAD). The baseline's supplementary `unchanged working_sha256` leg is falsified by the external trigger-index updates; recorded honestly and disclosed in SC-010 note/value and the r3 return ANOMALY line.
 
 ## 6. No-push check (SC-010 ② invariant)
 
@@ -362,32 +429,31 @@ Reading: no upstream configured for `134-skill-delegation` and zero matching rem
 ### 7a. check-ignore reading for the change-set paths
 
 ```text
-$ # NUL-separated stdin: python3 .specify/scripts/python/gitignore-gate.py check-ignore --stdin  # 189 paths
+$ # NUL-separated stdin: tr '\n' '\0' < change-set | python3 .specify/scripts/python/gitignore-gate.py check-ignore --stdin  # 241 paths
 rc=1 (1 = at least one not-ignored, expected for intended deliverables)
-verdicts={'not-ignored': 189}
+results=241 verdicts={'not-ignored': 241}
 ```
 
-Reading: every changed/untracked path is `not-ignored` — intended deliverables / dated records under the spec subtree (`test-evidence/`, `notes/`) or declared EAS/wrap-up records; no ignored scratch path is tracked or staged. `notes/` and `test-evidence/` path classification was recorded at T001 (`notes/pre-change-measurements.md` §8) and is re-read here.
+Reading: every changed/untracked path is `not-ignored` — intended deliverables / dated records under the spec subtree (`test-evidence/`, `notes/`) or declared EAS/wrap-up/guard records; no ignored scratch path is tracked or staged. `notes/` and `test-evidence/` path classification was recorded at T001 (`notes/pre-change-measurements.md` §8) and is re-read here.
 
 ### 7b. classify reading for the staging candidate set
 
 ```text
-$ git status --porcelain=v1  # staging candidate set at this reading (12 paths)
-  .specify/specs/134-skill-delegation/notes/quickstart-run.md
-  .specify/specs/134-skill-delegation/tasks.md
-  .specify/specs/134-skill-delegation/test-evidence/client-neutrality.txt
-  .specify/specs/134-skill-delegation/test-evidence/docs-consistency.txt
-  .specify/specs/134-skill-delegation/test-evidence/fidelity.txt
-  .specify/specs/134-skill-delegation/test-evidence/mirror-proof.txt
-  .specify/specs/134-skill-delegation/test-evidence/non-goals-audit.txt
-  .specify/specs/134-skill-delegation/test-evidence/non-goals.txt
-  .specify/specs/134-skill-delegation/test-evidence/scope-closure.txt
-  .specify/specs/134-skill-delegation/test-evidence/smoke-2026-12-21.txt
-  .specify/specs/134-skill-delegation/test-evidence/verbatim-check.txt
-  .specify/specs/134-skill-delegation/verification.md
-$ python3 .specify/scripts/python/gitignore-gate.py classify -- <12 intended paths>
+$ git status --porcelain=v1  # staging candidate set at this reading (11 paths)
+ M .specify/features/134-skill-delegation.md
+ M .specify/specs/134-skill-delegation/tasks.md
+ M .specify/specs/134-skill-delegation/test-evidence/implement.jsonl
+ M .specify/specs/134-skill-delegation/verification.md
+ M .specify/specs/134-skill-delegation/test-evidence/scope-closure.txt
+?? .specify/specs/134-skill-delegation/test-evidence/review-repair-full-failed-r3.txt
+?? .specify/specs/134-skill-delegation/test-evidence/review-repair-new-failures-r3.txt
+?? .specify/specs/134-skill-delegation/test-evidence/review-repair-r1.md
+?? .specify/specs/134-skill-delegation/test-evidence/review-repair-r3-case-rule-fixture.txt
+?? .specify/specs/134-skill-delegation/test-evidence/review-repair-r3-full.txt
+?? .specify/specs/134-skill-delegation/test-evidence/review-repair-r3-status-digest-unit.txt
+$ python3 .specify/scripts/python/gitignore-gate.py classify --intended <each of the 11 paths> -- <11 paths>
 rc=0
-result verdicts={'intended': 12}; finding kinds={'tracked-ignored': 47}; untracked-unignored-outside-candidates=0
+results=11 verdicts={'intended': 11}; finding kinds={'tracked-ignored': 47}; untracked-unignored-outside-candidates=0
 ```
 
 Reading: all staging candidates classify `intended` (rc 0); zero `untracked-unignored-outside-candidates` findings (the `tracked-ignored` findings are the repository's pre-existing tracked files matched by ignore rules, none under this feature or among the staging candidates); denied candidates never staged.
@@ -401,4 +467,4 @@ Reading: all staging candidates classify `intended` (rc 0); zero `untracked-unig
 - existing dirty file not committed / not restored = yes (working_sha256 drift disclosed)
 - no push = yes
 
-RESULT: classification executed per requirements SC-010 single formula; feature-authored violations 0; prohibited-item scan 0; literal allowed-delta-outside = 3 disclosed driver/framework artifacts (observer instance x2 + driver E2 baseline slot `baseline-failed.txt`) — same disclosed form as 132 SC-009 / 133 SC-010; SC-010 supporting status = `partial` with the five-field measurement ladder (see verification.md).
+RESULT: classification executed per requirements SC-010 single formula (incl. r1-declared `declared existing-guard updates` class, 2 paths); feature-authored violations 0; prohibited-item scan 0; literal allowed-delta-outside = 3 disclosed driver/framework artifacts (observer instance x2 + driver E2 baseline slot `baseline-failed.txt`) — same disclosed form as 132 SC-009 / 133 SC-010; SC-010 supporting status = `partial` with the five-field measurement ladder (see verification.md).
