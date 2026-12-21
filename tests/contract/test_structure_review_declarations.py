@@ -271,10 +271,14 @@ def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untou
     text = _require_file(CONTRACT_YAML).read_text(encoding="utf-8")
     lines = text.rstrip("\n").splitlines()
     assert lines[-1] == (
-        "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
+        "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
     ), "registration line must be appended as the last line of contract.yaml (C-03)"
+    assert lines[-2] == (
+        "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
+    ), "the 131 registration line must remain immediately before the last line (C-03)"
     contract = dr.load_contract(str(REPO_ROOT))
     assert contract["pre-action-structure-review"] == FACT_REL
+    assert contract["skill-delegation"] == "shared/declarations/facts/skill-delegation.yaml"
     baseline = dr.parse_subset(
         _baseline_blob(CONTRACT_REL).decode("utf-8"), "baseline-contract.yaml"
     )
@@ -282,12 +286,14 @@ def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untou
         assert key in contract, "pre-existing contract key vanished: %s (C-03)" % key
         assert contract[key] == value, "pre-existing contract key changed: %s (C-03)" % key
     # Feature 132 (pinning-audit, contract C-27) adds four flat pinning-fact registration
-    # keys on top of the 131 baseline; the pre-existing keys stay untouched. The exact
+    # keys on top of the 131 baseline; Feature 134 (skill-delegation, contract C-54/C-56)
+    # adds the skill-delegation flat key. The pre-existing keys stay untouched. The exact
     # additive set is pinned so an unrelated addition still fails this guard.
     allowed_post_baseline = {
         "pre-action-structure-review",
         "pinning-declaration-kinds", "pinning-forms",
         "pinning-finding-labels", "pinning-scan-surface",
+        "skill-delegation",
     }
     assert set(contract) - set(baseline) == allowed_post_baseline, (
         "contract additions must be the registered post-baseline flat keys only (C-03); "

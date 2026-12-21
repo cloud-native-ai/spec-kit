@@ -314,12 +314,16 @@ def test_skill_sections_are_additive_only():
     # 2026-11-28 (Feature 113): the machine-facing surface contract block is a second
     # sanctioned insertion — it lands immediately before the compiled Wrap-up section,
     # after the observer section; every predecessor keeps its position.
+    # 134 intentional pin update (2026-12-21): the backfilled Delegation Declaration
+    # section lands immediately before the compiled Wrap-up section; every predecessor
+    # keeps its relative order.
     expected = (
         PREDECESSOR_H2_SECTIONS[:7]
         + [DECOMPOSITION_H2]
         + PREDECESSOR_H2_SECTIONS[7:-1]
         + [SDD_OBSERVER_H2]
         + ["Default Response"]
+        + ["Delegation Declaration"]
         + PREDECESSOR_H2_SECTIONS[-1:]
     )
     assert sections == expected, (
