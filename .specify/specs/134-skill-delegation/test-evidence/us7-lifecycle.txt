@@ -1,0 +1,47 @@
+# T090 — Lifecycle carrier sync + record-based close-out sequence (134-skill-delegation)
+# captured_at: 2026-12-21T10:30:46Z
+# candidate tree C (CLOSURE_READING_COMMIT): 9463ab038737a989433367964d5b8d537d208ed6
+# payload: .specify/specs/134-skill-delegation/test-evidence/closure-verdict.json
+# closure reading: exit 0 / verdict=accept / claimed_status=Planned / reasons=[] / waived=[] / final_path pass=6 total=6
+
+## Two-carrier sync (landed in this single close-out commit B)
+
+- .specify/features/134-skill-delegation.md: **Status** Planned -> Implemented; **Last Updated** appended; Latest Review implement paragraph added; Key Changes item 9 added; Related Files (Verification / Quickstart Run / Implement Evidence) added; Status Tracking implement row added.
+- .specify/features.md: 134 row Status Planned -> Implemented; 134 row Last Updated implementation readings appended; global **Last Updated** header appended; **Total Features** remains 127; only the 134 data row changed.
+- .specify/specs/134-skill-delegation/test-evidence/closure-verdict.json: engine payload (complete, --json-out) from the clean candidate tree C.
+- .specify/specs/134-skill-delegation/test-evidence/stage-evidence-index.md: Stage rows + Closure-use reading identity rows.
+
+## Reading identity
+
+CLOSURE_READING_COMMIT=9463ab038737a989433367964d5b8d537d208ed6
+CLOSURE_READING_TREE_STATE=candidate-close-out-tree
+CLOSURE_READING_AT=2026-12-21T10:30:05Z
+closure_reading_command=python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/134-skill-delegation --repo . --json-out .specify/specs/134-skill-delegation/test-evidence/closure-verdict.json
+closure_reading_exit_code=0
+closure_reading_verdict=accept
+closure_reading_payload=.specify/specs/134-skill-delegation/test-evidence/closure-verdict.json
+closure_reading_reasons=none
+closure_reading_waived=none
+closure_reading_claimed_status=Planned
+closure_reading_working_tree=clean (git status --porcelain empty at the reading, before the payload write)
+
+## Staging candidate set for close-out commit B
+
+```text
+$ git status --porcelain=v1
+ M .specify/features.md
+ M .specify/features/134-skill-delegation.md
+?? .specify/specs/134-skill-delegation/test-evidence/closure-verdict.json
+?? .specify/specs/134-skill-delegation/test-evidence/stage-evidence-index.md
+?? .specify/specs/134-skill-delegation/test-evidence/us7-lifecycle.txt
+```
+
+## Gitignore Discipline classify reading (commit B candidate set)
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py classify --intended .specify/specs/134-skill-delegation/test-evidence/closure-verdict.json --intended .specify/specs/134-skill-delegation/test-evidence/stage-evidence-index.md --intended .specify/specs/134-skill-delegation/test-evidence/us7-lifecycle.txt --intended .specify/features/134-skill-delegation.md --intended .specify/features.md -- .specify/specs/134-skill-delegation/test-evidence/closure-verdict.json .specify/specs/134-skill-delegation/test-evidence/stage-evidence-index.md .specify/specs/134-skill-delegation/test-evidence/us7-lifecycle.txt .specify/features/134-skill-delegation.md .specify/features.md
+rc=0
+results: {'intended': 5}
+finding kinds: {'tracked-ignored': 47}
+untracked-unignored-outside-candidates: 0
+```
