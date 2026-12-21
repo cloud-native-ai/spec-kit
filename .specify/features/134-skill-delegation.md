@@ -1,0 +1,59 @@
+# Feature Detail: Skill Delegation（技能委派）
+
+**Feature ID**: 134
+**Name**: Skill Delegation（技能委派）
+**Description**: 在整个框架中明确定义和规范技能之间的委派行为：建立单一概念 owner（`shared/definitions/skill-delegation-definitions.md`）承载术语定义、相邻概念边界、两种封闭实现形态（`isolated-subagent` 通常形态 / `inline-session` 特殊场景封闭理由）与选择判据、复用既有信封的输入/输出契约与失败传播、递归嵌套的循环/深度/预算不放大/写域/反嵌套边界、技能内 `## Delegation Declaration` 声明与动态触发及确定性只读校验、以及委派链中各单元以自身 `(unit_id, run_id)` 完成 feedback / run-determination / exec-quant 等框架后处理的正确归属；复用-first，不新增第二套机制/存储/注册表/运行时。
+**Status**: Draft
+**Created**: 2026-12-21
+**Last Updated**: 2026-12-21（requirements 落盘：FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 条 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory）；E3 not-run-docs-only（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6））
+
+**Readers**: spec-kit 维护者、技能作者与框架代理——需要核对 Feature 134（Skill Delegation（技能委派））的问题范围、需求契约、阶段状态与交付面的读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者判定。
+**Reading scenario**: 当需要核对 Feature 134（Skill Delegation（技能委派））的当前状态与状态迁移依据、关键变更、需求摘要、相关文件路径或追溯其阶段证据时打开本文档。
+
+## Overview
+
+Standalone Feature registered at the requirements stage of line `134-skill-delegation` (2026-12-21, per the dispatch brief's fixed identity 134 / slug `skill-delegation`).
+
+Motivation: the framework already invokes skills from commands (`templates/commands/*.md`), and skills reference other skills' `SKILL.md` paths (measured: 9 skills with explicit cross-skill path references; `sdd-loop-driver` delegates to `create-agent` / `run-agent` and soft-handoffs `sdd-project-setup` / `sdd-house-keeping`), but **skill-to-skill delegation** has no unified semantics, no canonical implementation forms, no input/output contract, no recursion/nesting rules, no skill-internal declaration surface, and no explicit per-unit attribution of framework post-processing (feedback, run-determination, exec-quant, state-sync, closeout, etc.) across a delegation chain. The single textual mention of an "existing delegation-reuse carrier" (`shared/definitions/pre-action-structure-review-definitions.md:37`) has no implementation or declaration in the repository and is recorded as an un-landed gap without inventing it.
+
+The feature lands one concept owner document (`shared/definitions/skill-delegation-definitions.md` + runtime mirror) with minimal pointer-level integration into existing owners and skill authoring/runtime surfaces; introduces no second mechanism, store, registry, runtime, dispatcher, queue, skill or command.
+
+## Latest Review
+
+Requirements 阶段（2026-12-21，无人值守自裁决）：
+
+- **委托原文逐字承载**：`**Input**` 逐字承载派发简报 §1.1 的用户委托原文（含原语言、标点、双空格与引号；Commission Fidelity XXV；FR-001、SC-010）；逐字符比对记录见 `test-evidence/verbatim-check.txt`。
+- **语义与相邻边界（US1）**：单一 owner 文档 [[STR-001]] 定义 skill-to-skill 委派及调用者/被委派者/根会话责任；与命令→技能、superagent↔subagent 角色边、`run-skills` runner、文档引用、团队/代理席位、同作者检测、嵌套 SDD 与普通指针逐行可判定划界；与 superagent-subagent 结构的关系明确不新增角色/层/协议（FR-002…FR-005、SC-001）。
+- **两种实现形态（US2）**：封闭两值 [[STR-002]]（通常：独立子代理调用目标技能，遵循 superagent-subagent 结构、既有派发承载与角色信封）与 [[STR-003]]（特殊：当前 agent/session 同步内联）；默认选 [[STR-002]]，内联仅以封闭理由 [[STR-004]] / [[STR-005]] / [[STR-006]] 之一成立并记录；等价面与差异面逐项成文（FR-006…FR-010、SC-002）。
+- **输入/输出契约（US3）**：输入由既有信封组合（三段骨架、命令→技能模板字段、七字段下行与四注入、workdir harness 三件套、决策块），不另起第二载荷；回传结构化结果/证据/异常行/并发三元组/身份（隔离另含 harness 回执与结算证据），缺项不完整且不消费/不补填；失败沿用快速失败与既有结算值集；内联保留异常行与 STATE-SYNC、不伪造结算（FR-011…FR-015、SC-003）。
+- **递归与嵌套（US5）**：链身份/深度/共享 run/特性上下文逐层传递与逐子项聚合；自委派与祖先回环拒绝 [[STR-007]]；深度上限 2 条委派边、超限拒绝 [[STR-008]]；槽位/预算不放大；写域冲突由既有机制串行化或拒绝；反嵌套禁令保留，仅对 `subagent-definitions.md` § Dispatch-Time Governance Obligation 做最小边界句修订；嵌套 SDD 调用正交（FR-016…FR-022、SC-005）。
+- **技能内声明与动态触发（US4）**：`SKILL.md` 内 `## Delegation Declaration`（[[STR-010]]）逐行「归一化目标引用 + 非空触发条件」，缺席=不委派，未声明调用具名 [[STR-009]]；声明为潜在集合、运行时按条件动态触发并记录已触发项；确定性只读校验/审计（退出码 0/1/2、零写盘）覆盖解析/重复/自身/祖先/禁用目标/空条件与既有技能回填；create-skills / improve-skills / run-skills / run-agent / 模板/脚手架与镜像分发接入（FR-023…FR-026、SC-004）。
+- **框架后处理正确性（US6）**：每个运行时可达合格单元以自身 `(unit_id, run_id)` 完成自身 Run Determination / Exec Quant / Feedback Record；共享 run id、unit_id 互异；`duplicate` 与 `simple-unit` 语义沿用；`--feature`/`--feature-id` 传递；只读阶段三步记账例外与 `WRAPUP-DEFERRED` 继承；STATE-SYNC 原样保留；probe/closeout/observer/evidence/mirror 无第二套（FR-027…FR-031、SC-006）。
+- **复用-first 与边界（US7）**：唯一新概念 owner + 既有 owner 最小指针式修订；不新增第二套机制/存储/注册表/运行时/调度器/队列/依赖；不新增技能或命令；守卫与变异演练、镜像零漂移、范围闭合与委托保真按包含性声明判定（FR-032…FR-034、SC-007…SC-010）。
+
+门读数：`validate-requirements.py` status ok（0 error / 0 warning；442 行 / 44 definition rows / 10 shared strings；七项检查全 pass）；`flow-class-check.py --action lookup --unit-id "spec:134-skill-delegation"` → `flow_class=execution`、`flow_type=-`、`source=declaration`（rc 0）；`pre-analyze-check.py --stage requirements --repo .` decision=pass（0 error / 0 advisory；fr 34 / sc 10）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`，stage_base=`8dd79206e5d987b89496f2b2e22330daf2b7f5a6`）。
+
+## Key Changes
+
+1. Requirements artifact landed: `.specify/specs/134-skill-delegation/requirements.md` — FR-001…FR-034 / SC-001…SC-010 / Shared Strings / Assumptions / Runtime Stack / Execution Premises; Flow Class `execution`; the commission original preserved verbatim in `**Input**`.
+2. Single owner definition (`shared/definitions/skill-delegation-definitions.md`, pointer-only integration) for delegation semantics and adjacent-concept boundaries (FR-002…FR-005).
+3. Two closed delegation forms with decidable selection criteria and equivalence/difference matrix (FR-006…FR-010).
+4. Delegation input/output contract reusing existing envelopes, incomplete-return refusal and failure propagation (FR-011…FR-015).
+5. Recursion/nesting bounds: identity/aggregation, cycle refusal, depth cap, budget non-amplification, write-domain isolation, minimal anti-nesting boundary revision (FR-016…FR-022).
+6. Skill-internal declaration (`## Delegation Declaration`), dynamic triggering, deterministic read-only validation/audit and authoring/runtime wiring (FR-023…FR-026).
+7. Framework post-processing per-unit attribution and dedupe semantics reusing existing engines and rules (FR-027…FR-031).
+8. Reuse-first landing, guard tests/mutation drill, documentation/dual-identity and scope closure (FR-032…FR-034).
+
+## Related Files
+
+- Feature Index: .specify/features.md
+- Feature Detail: .specify/features/134-skill-delegation.md
+- Requirements: .specify/specs/134-skill-delegation/requirements.md
+- Quality Checklist: .specify/specs/134-skill-delegation/checklists/requirements.md
+- Evidence: .specify/specs/134-skill-delegation/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-21.txt / candidate-binding.txt / requirements.jsonl）
+
+## Status Tracking
+
+| Date | Stage | Status | Note |
+|------|-------|--------|------|
+| 2026-12-21 | requirements | Draft | FR-001…FR-034 / SC-001…SC-010 / Shared Strings 10 / A-01…A-16 / RS-001…RS-006 / EP-001…EP-006；`validate-requirements.py` status ok（0 error / 0 warning；442 行 / 44 definition rows / 10 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error / 0 advisory）；E3 `not-run-docs-only`（stage_base=8dd79206e5d987b89496f2b2e22330daf2b7f5a6）；Feature 134 注册为 Draft（Total Features 126 → 127）；候选绑定留 clarify 复扫（A-03） |

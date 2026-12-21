@@ -1,0 +1,27 @@
+# Candidate feature binding scan — 134-skill-delegation (requirements stage, 2026-12-21)
+
+Scan command (read-only): parse `.specify/features.md` rows + `.specify/features/*.md`; this file records the
+candidate facts relevant to skill-to-skill delegation and the requirements-stage registration outcome.
+
+| Candidate | Status (measured in .specify/features.md) | What it owns | Relation to 134 |
+|-----------|-------------------------------------------|--------------|-----------------|
+| 013 Skills Command | Implemented | skills create/improve/merge/coach/run, two-layer install model; 057 spec; 121 stateful-skills evolution | orthogonal (skill lifecycle & distribution) |
+| 019 Agents Command | Ready for Review | three-layer agent taxonomy, single-agent create/refine/run (104) | boundary: isolated form reuses its dispatch faces |
+| 027 Team Management | Ready for Review | team definitions, seats, orchestration (103/108) | orthogonal: seat dispatch is not skill delegation |
+| 028 Feedback Mechanism | Implemented | feedback store/engine, wrap-up reflection/dedupe/threshold rules | cited owner (per-unit accounting semantics unchanged) |
+| 058 无人值守 SDD 循环驱动机制 | Implemented | U0–U6 driver, stage dispatch, U4 accounting verification | cited owner (driver topology, WRAPUP-DEFERRED reused) |
+| 060 「驱动子代理」机制 | Implemented | create-agent / run-agent / improve-agent shared dispatch mechanics | orthogonal |
+| 083 元技能治理 | Ready for Review | skill-reference grammar & failure semantics owner | cited owner (target normalization reused) |
+| 095 Super Agent Role | Ready for Review | superagent/subagent relative role, role-edge, 7 downlink fields, termination | cited owner (isolated form follows it; no new role/layer) |
+| 096 SDD Observer Agent | Ready for Review | line observer instance + journal | boundary: delegation adds no second observer/journal |
+| 122 Super↔Sub Communication Channel | Implemented | channel classification, probe, stdio fallback | orthogonal (channel rules unchanged) |
+| 123 Commission Fidelity | Implemented | original-commission precedence, fidelity ledger | cited owner (Input verbatim) |
+| 131 Pre-Action Structure Review | Ready for Review | structure face of one-shot pre-assessment; owner page line 37 mentions an "existing delegation-reuse carrier" | boundary: repo-wide grep finds only that single mention; no implementation/declaration exists; recorded as un-landed gap, not invented (A-09) |
+
+Adjudication (requirements stage, per dispatch brief §0 fixed identity):
+- None of the candidates owns skill-to-skill delegation semantics, two forms + selection criteria, input/output
+  contract, recursion/nesting rules, skill-internal declaration/dynamic trigger, or delegation-chain post-processing
+  attribution.
+- Registered a standalone Feature `134` row in `.specify/features.md` (`Total Features` 126 → 127) and
+  `.specify/features/134-skill-delegation.md` with Status `Draft` (initial state owned by feature-integration.md).
+- `/speckit.clarify` MUST re-scan candidates under the reuse-first gate and record keep-or-rebind (A-03 / Q-01).
