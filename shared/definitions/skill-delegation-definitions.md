@@ -75,3 +75,66 @@ This table only draws the boundary; it MUST NOT alter the semantics of the cited
 - `isolated-subagent` for each delegation forms exactly one role edge: the parent is the caller execution and the child is the delegated skill execution. It follows the seven-field downlink, the returning uplink, the termination settlement and the role-depth semantics owned by `shared/definitions/superagent-definitions.md`, reached by pointer and not restated here.
 - The model MUST NOT add a new role value, a fourth layer, an entity type, or a second protocol.
 - `inline-session` forms no dispatch edge — it has no independent Execution and no role edge — but it still carries the chain identity used for post-processing ownership.
+
+## Delegation forms (委派形态)
+
+The delegation form is a **closed two-value set**, case-sensitive and written verbatim as `isolated-subagent` and `inline-session`. Every delegation selects exactly one of the two values and records the selected form verbatim in the caller's result or return. The closed sets MUST NOT be extended by any skill or configuration (不可扩展); a third form or an implicit form MUST NOT be invented (不得发明第三形态或隐含形态).
+
+### `isolated-subagent` (usual and default form)
+
+`isolated-subagent` is the usual and default form (通常形态、默认形态). It MUST invoke the delegated skill through an independent subagent: a new, isolated-context Agent Execution whose sole bounded task authority is the target skill's `SKILL.md`, landing through the existing dispatch carriers — the same-family fork carrier or the heterogeneous subprocess carrier (native only under the existing single-dispatch rule; the host in-process subagent path MUST NOT serve as a concurrency carrier; a session-creation API is not a carrier). Its payload carries the seven-field downlink (七字段下行), the four injections (四注入), and the workdir harness triple (workdir harness 三件套). The parent settles the attempt under the existing Termination contract and consumes only a complete return. It MUST NOT add a dispatch mechanism, scheduler, queue, or new carrier.
+
+### `inline-session` (special-scenario form)
+
+`inline-session` is the special-scenario form (特殊场景形态): the current agent, inside the current session (当前 agent、当前 session), synchronously reads and follows the target skill's `SKILL.md` and returns the result directly to the caller. It has no independent context (无独立上下文), no concurrency, and shares the session budget and write scope with the caller. It is strictly serial (严格串行) and is never counted as a concurrency carrier, a concurrency slot, or a reserve (永不计入并发承载、并发槽位或 reserve). It MUST NOT host N≥2 concurrent delegations or an SDD run (不得承载 N≥2 并发或 SDD 运行). It MUST NOT fabricate a dispatch edge, a settlement value, or a harness receipt (不得伪造派发边、结算值或 harness 回执).
+
+## Form selection rule (形态选择规则)
+
+- When the responsibility can be expressed as a bounded payload and a legal isolated carrier exists, the caller MUST choose `isolated-subagent`; this is the default (默认 / usually), and a default fall into `inline-session` is not allowed.
+- The caller MAY choose `inline-session` only when at least one closed reason below holds; the selected reason code MUST be recorded in the caller's result (记录于调用者结果).
+- 「省事 / 更快 / 简单 / 成本」(convenience / expedient, faster, simpler / easier, cost), an out-of-set reason, or an inline choice with no encoded reason MUST be rejected and named an **illegal inline reason** (非法内联理由). A rejected inline request MUST NOT be silently downgraded to `inline-session` (不得静默降级) and MUST NOT be rewritten into a legal reason.
+- `no-isolated-carrier` MUST be grounded in an existing carrier-capability probe or host-capability reading — never a bare assertion（以既有载体能力探针或宿主能力读数为据，不凭断言）.
+
+## Inline-session closed reason set and constraints (内联形态的封闭理由集与约束)
+
+The `inline-session` form is valid only when at least one reason from the **closed reason set** holds and is recorded in the caller's result. The closed reason set is exactly:
+
+1. `session-bound-context` — the delegated skill depends on the live context of the current session, which a bounded payload cannot express.
+2. `no-isolated-carrier` — the host provides no legal isolated carrier; this follows the existing virtual-degradation semantics, and `no-isolated-carrier` MUST be grounded in an existing carrier-capability probe or host-capability reading — never a bare assertion（以既有载体能力探针或宿主能力读数为据，不凭断言）.
+3. `interactive-continuity` — same-turn interactive continuity or synchronous interaction is required.
+
+Constraints of `inline-session`:
+
+- Execution is synchronous inside the current agent and current session (当前 agent、当前 session 内同步执行); the caller reads and follows the target skill's `SKILL.md`, with no independent context.
+- `inline-session` is strictly serial (严格串行) and is never counted as a concurrency carrier, a concurrency slot, or a reserve (永不计入并发承载、并发槽位或 reserve).
+- It MUST NOT host N≥2 concurrent delegations or an SDD run (不得承载 N≥2 并发或 SDD 运行).
+- It MUST NOT fabricate a dispatch edge, a settlement value, or a harness receipt (不得伪造派发边、结算值或 harness 回执).
+- The reason code and the selected form MUST be re-decidable at review (复核时可重新判定).
+- Both closed sets (the two form values and the three inline reason codes) MUST NOT be extended by any skill or configuration (两闭集不得由任何技能或配置扩展; not extensible).
+
+## Equivalence and difference matrix (等价面与差异面矩阵)
+
+**Equivalence faces (等价面)** — the two forms share the same semantic contract on all six faces:
+
+| Equivalence face (等价面) | `isolated-subagent` | `inline-session` |
+|---|---|---|
+| Semantic contract / delegation definition (语义合同 / 委派语义定义) | same (相同) | same (相同) |
+| Input/output contract obligations (输入/输出契约义务) | same (相同) | same (相同) |
+| Identity and ownership for post-processing accounting (身份与归属，用于后处理记账) | same (相同) | same (相同) |
+| Failure and anomaly propagation (失败与异常传播) | same (相同) | same (相同) |
+| Declaration and dynamic triggering (声明与动态触发) | same (相同) | same (相同) |
+| Post-processing responsibility (后处理责任) | same (相同) | same (相同) |
+
+**Difference dimensions (差异面)** — the seven dimensions and their values:
+
+| Dimension (维度) | `isolated-subagent` | `inline-session` |
+|---|---|---|
+| Context inheritance (上下文继承) | Independent context; receives only the bounded payload (独立上下文，仅收有界载荷) | Shares the current session context and budget (共享当前会话上下文与预算) |
+| Permissions and write scope (权限与写范围) | Declared workdir / write domain; independent worktree when isolated (声明 workdir / 写域；独立时用独立 worktree) | Caller session scope; MUST NOT write outside it (调用者会话作用域，不得越界写入) |
+| Visibility (可见性) | Existing dispatch records / artifact triplet (既有派发记录 / 产物三元组) | In-session inline activity (会话内联活动) |
+| Failure return channel (失败回传通道) | Existing Termination settlement and uplink (既有 Termination 结算与 uplink) | Direct return, fail-closed, no settlement edge (直接返回，fail-closed，无结算边) |
+| Accounting identity (记账身份) | Independent `unit_id` + shared run identity (独立 `unit_id` + 共享 run 身份) | Unit identity on the same chain + shared run identity (同一链上的单元身份 + 共享 run 身份) |
+| Concurrency (并发) | May be a concurrency unit; N≥2 requires a legal process carrier (可作并发单元，N≥2 须合法进程承载) | Strictly serial, never counted as a concurrency carrier (严格串行，永不计为并发承载) |
+| Nesting constraint (嵌套约束) | Role edge chain governed by depth/cycle and anti-nesting bounds (角色边链受深度/循环与反嵌套约束) | In-session chain governed by depth/cycle and write-scope bounds (会话内链受深度/循环与写域约束) |
+
+Consumers MUST cite this matrix by pointer and MUST NOT restate it (消费者按指针引用本矩阵，不复述).
