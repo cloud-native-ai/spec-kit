@@ -41,7 +41,7 @@ READ_ONLY_OWNER_HASHES = {
     "shared/workflow/artifact-commit-step.md":
         "23d7b067410e3e65edea410b8cec19c1a0f3be50777543229a899b11f0e46286",
     "skills/external/sdd-loop-driver/references/stage-prompts.md":
-        "53dba26a0b76728f64c05ba8fc76c41fb8465d8822328dc55c46be7f1bcd69c0",
+        "7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656",
     "shared/definitions/pre-action-structure-review-definitions.md":
         "284162a4d052192658ab660719dbd2145c985bceffa9e3ded3ba59eb0e43bdbd",
 }

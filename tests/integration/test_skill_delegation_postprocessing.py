@@ -33,7 +33,7 @@ PRE_ACTION = ROOT / "shared/definitions/pre-action-structure-review-definitions.
 
 READ_ONLY_HASHES = {
     "skills/external/sdd-loop-driver/references/stage-prompts.md":
-        "53dba26a0b76728f64c05ba8fc76c41fb8465d8822328dc55c46be7f1bcd69c0",
+        "7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656",
     "shared/definitions/stateful-skill-definitions.md":
         "ab5a496ba5bceca7fec041b58471c263e0ace537ddf72cfcccaf0c5742c767b9",
     "shared/workflow/feedback-step.md":

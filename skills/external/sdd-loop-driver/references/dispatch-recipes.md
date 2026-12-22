@@ -59,6 +59,7 @@
 - **输出纪律**：子派发 brief MUST 要求执行者用工具**分段写文件**（每次 Write/Edit 一部分），禁止在一个回复里输出整段实现或整份测试；每段回传改动清单、测试计数、提交哈希。这样同时规避 output-token 上限。
 - **状态字段**：状态脊记录 `turn_budget`、`sub_dispatch`、`part_scope`、`checkpoint`；预算耗尽/输出上限属 U5 预算触顶，按卡死处置上报，不得伪完成。
 - **决策块（决策 backed 派发，owner 按指针）**：阶段派发实施一个已记录决策时，载荷 MUST 携带 `decision_block`（任务权威内容，不是第八个角色字段）；块的五个字段、确认与实施回执义务归 `.specify/shared/definitions/decision-definitions.md` § 传递与实施——按指针抵达，本文件不复述。
+- **阶段提示词纪律指针**：阶段子代理工具批处理与阅读最小化五类默认纪律（含来源指针）的唯一 owner 正文见 `stage-prompts.md` § 第②段「执行要求（默认纪律，每次派发原样携带）」代码围栏块；本文件不复述其条款正文。
 
 ## Recipe 1 — 阶段提示词文件（Stage Prompt File）
 
