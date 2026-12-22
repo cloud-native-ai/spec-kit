@@ -5,7 +5,7 @@
 **Description**: 降低 SDD 驱动与子代理工具往返开销、消除驱动会话上下文过载与监听阻塞，并降低定向守卫测试的进程启动开销：阶段提示词骨架的工具批处理与阅读最小化纪律（stage-prompts 第②段唯一 owner + 确定性守卫）、driver 上下文预算与阈值前受控交接/重入护栏（复用状态脊/loop-state/reentry，保持 HR4/HR5/HR9）、写包并行准入与纯证据/文档小包合并的 verifier 成本收敛（worktree-per-write-line + wp-gate 确定性校验 + C-074 如实报告 + 每包独立校验不破）、定向测试调用约定（efficiency-model §2 唯一 owner，`--workers 4` / `--serial`，全量槽位维持默认并行，不改 086/098 契约）；不新增第二套机制/存储/注册表/运行时/依赖，不放宽质量门或哨兵语义。
 **Status**: Draft
 **Created**: 2026-12-22
-**Last Updated**: 2026-12-22（requirements 落盘：FR-001…FR-023 / SC-001…SC-008 / Shared Strings 7 条 / A-01…A-13 / RS-001…RS-007 / EP-001…EP-008；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory，feature detail 建立后复核）；E3 not-run-docs-only stage_base=`a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`；Total Features 127 → 128）
+**Last Updated**: 2026-12-22（requirements 落盘：FR-001…FR-023 / SC-001…SC-008 / Shared Strings 7 条 / A-01…A-13 / RS-001…RS-007 / EP-001…EP-008；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass（0 error / 0 advisory，feature detail 建立后复核）；E3 not-run-docs-only stage_base=`a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`；Total Features 127 → 128）；2026-12-22（clarify 落盘：Mode A 9 条追加裁决；Shared Strings 7 → 13（STR-008…STR-013）；`reentry-required` 必填键集与 `spine_next_action`；WG-19 / `serial-unjustified` / 合并闭白名单；`token-efficiency.md` owner 路径与小文件阈值；80% 客户端中性触发；runner `--workers` 核实与固定代表性子集；两槽位对齐；Q-01/Q-02 resolved；validator status ok 0 error / 0 warning（370 行 / 31 definition rows / 13 shared strings）；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass；E3 not-run-docs-only）
 
 **Readers**: spec-kit 维护者、SDD 驱动代理与测试运行器维护者——需要核对 Feature 136（SDD 循环效率）的问题范围、需求契约、阶段状态与交付面的读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者判定。
 **Reading scenario**: 当需要核对 Feature 136 的当前状态与阶段证据、四个效率方向的关键变更、需求摘要或相关文件路径时打开本文档。
@@ -28,7 +28,18 @@ Requirements 阶段（2026-12-22，无人值守自裁决）：
 
 门读数：`validate-requirements.py` status ok（0 error / 0 warning；349 行 / 31 definition rows / 7 shared strings；七项检查全 pass）；`flow-class-check.py --action lookup --unit-id "spec:136-sdd-loop-efficiency"` → `flow_class=execution`、`flow_type=-`、`source=declaration`（rc 0）；`pre-analyze-check.py --stage requirements --repo .` decision=pass（0 error / 0 advisory，feature detail 建立后复核；fr=23 sc=8）；E3 行 `status=not-run-docs-only`（stage_base=`a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`）。
 
-证据：`test-evidence/{flow-class-lookup-before.txt, flow-class-lookup.txt, requirements-validator.txt, pre-analyze.txt, requirements.jsonl, verbatim-check.txt, measurements-2026-12-22.txt, candidate-binding.txt}`。
+Clarify 阶段（2026-12-22，Mode A 自裁决，9 条追加裁决）：
+
+- **Feature 绑定**：按 reuse-first 复扫确认保留独立 Feature 136（`Draft`）；三处载体一致（`features.md` 128 数据行 = Total 128，无 135 预留行；详情与 requirements Related Feature 一致）。
+- **方向 2 状态与键集**：上下文阈值交接置 `reentry-required`（不是 `stalled`）；check-spine pass 必填 `spine_schema: v1`、`spine_state: reentry-required`、`spine_stage`、`spine_attempt`、`spine_last_verdict`、`spine_evidence`，`next_action` 写 `spine_next_action` 未知键；80% 单点 owner 在 `state-awareness.md` § 驱动者生命周期与 watchbeat 写入契约，客户端中性（宿主无可观测读数时阶段/包边界强制交接）。
+- **Shared Strings**：7 → 13（新增 `worktree-per-write-line`、`WG-19`、`serial-unjustified`、`spine_next_action`、`--workers <N|auto>`、`write-alone`）；既有值逐字命中仓内载体；`serial-reason.yaml` 6 码闭集不扩张。
+- **方向 1/2 owner 与钉住**：`token-efficiency.md` 唯一 owner 为 `shared/guidelines/token-efficiency.md`（镜像 `.specify/shared/guidelines/token-efficiency.md`），小文件阈值 ≤100 行且 ≤10 KB 只引用不复制；stage-prompts 既有 G5 / 三段骨架 / 自包含 / 镜像 parity / `test_suite_tier_contract.py` 全量行钉住与 `test_skill_delegation_postprocessing.py` 内容哈希钉值同趟重钉；无 `sed` 反扫描冲突。
+- **方向 3**：wp-gate 新增 WG-19（finding `serial-unjustified`，blocking reject），070 `contracts/wp-gate.md` 标题 WG-01…WG-19；写包并发由 `write_isolation: worktree` 表达、`pattern` 既有只读语义不变；纯证据/文档合并闭白名单为 `.specify/specs/<feature-spec-dir>/` 或 `docs/` 下写包，合并须满足有界上限/无环/输出完整枚举，每合并包仍恰一独立 E6 verifier；本线 implement 同受约束。
+- **方向 4**：`run-tests.sh` 实测支持 `--workers <N|auto>`/`--workers=`、`--serial`、`--full`、`--names-out`；086/098 契约与 4 个钉住测试路径已核实；固定代表性子集 = `tests/contract/test_reanchoring_contract.py` + `tests/contract/test_sdd_workflow_removed.py`（2 文件 8 节点，默认 vs `--workers 4`）与单节点/单文件 `test_reanchoring_contract.py`（默认 vs `--serial`）。
+- **两槽位与范围**：FR-021/SC-007 明确全量仅有 `baseline`（implement 起点 E2）与 `closure`（review 后）两槽位，implement 内无第二次全量；`templates/commands/` 与 per-tool 副本不在修改面；客户端中性范围与 `sync-mirrors.py` 投影对按 FR-020；Q-01/Q-02 全部 `resolved`。
+- 本阶段门读数与证据：`test-evidence/clarify-gates.txt`、`clarify-binding-rescan.txt`、`clarify-owner-facts.txt`、`clarify.jsonl`。
+
+证据：`test-evidence/{flow-class-lookup-before.txt, flow-class-lookup.txt, requirements-validator.txt, pre-analyze.txt, requirements.jsonl, verbatim-check.txt, measurements-2026-12-22.txt, candidate-binding.txt, clarify-gates.txt, clarify-binding-rescan.txt, clarify-owner-facts.txt, clarify.jsonl}`。
 
 ## Key Changes
 
@@ -51,10 +62,11 @@ Requirements 阶段（2026-12-22，无人值守自裁决）：
 - Feature Detail: .specify/features/136-sdd-loop-efficiency.md
 - Requirements: .specify/specs/136-sdd-loop-efficiency/requirements.md
 - Quality Checklist: .specify/specs/136-sdd-loop-efficiency/checklists/requirements.md
-- Evidence: .specify/specs/136-sdd-loop-efficiency/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / requirements.jsonl / verbatim-check.txt / measurements-2026-12-22.txt / candidate-binding.txt）
+- Evidence: .specify/specs/136-sdd-loop-efficiency/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / requirements.jsonl / verbatim-check.txt / measurements-2026-12-22.txt / candidate-binding.txt / clarify-gates.txt / clarify-binding-rescan.txt / clarify-owner-facts.txt / clarify.jsonl）
 
 ## Status Tracking
 
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-22 | requirements | Draft | FR-001…FR-023 / SC-001…SC-008 / Shared Strings 7 / A-01…A-13 / RS-001…RS-007 / EP-001…EP-008；`validate-requirements.py` status ok（0 error / 0 warning；349 行 / 31 definition rows / 7 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check.py --stage requirements --repo .` decision=pass（0 error / 0 advisory after detail）；E3 `status=not-run-docs-only`（stage_base=`a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`）；Total Features 127 → 128；`create-new-requirements.sh` 未运行（固定身份手工 scaffold） |
+| 2026-12-22 | clarify | Draft | Mode A（`plan.md` 不存在）9 条追加裁决；Shared Strings 7 → 13（STR-008…STR-013）；`reentry-required` 必填键集与 `spine_next_action`；`token-efficiency.md` owner 路径/阈值引用；80% 客户端中性触发；WG-19 / `serial-unjustified` / 合并闭白名单；runner `--workers` 支持核实、086/098 路径与代表性子集（2 文件 8 节点 + 单节点/单文件）；两槽位对齐；`templates/commands/` 不在修改面、客户端中性/镜像投影范围；Q-01/Q-02 resolved；`validate-requirements.py` status ok（0 error / 0 warning；370 行 / 31 definition rows / 13 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass；E3 `not-run-docs-only`（stage_base=`a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`）；Feature 绑定三处一致（128 数据行 = Total 128，无 135 预留行） |
