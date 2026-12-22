@@ -1,0 +1,77 @@
+# Plan-Owned & Verbatim Check — implement (PKG-0, T003)
+
+- **Date**: 2026-12-23
+- **Line / Run / Attempt**: `136-sdd-loop-efficiency` / `r20261222T154500Z-136a` / `pkg0-a1`
+- **HEAD**: `03dd0f99fdeb5e0691feda71ba0da51e3eed9b5d`
+- **Task**: T003 — 承载 FR-001
+
+## 1. Plan-owned artifacts vs plan checkpoint `6f839cd11`
+
+Command:
+
+```
+git diff --stat 6f839cd11 -- .specify/specs/136-sdd-loop-efficiency/plan.md \
+  .specify/specs/136-sdd-loop-efficiency/research.md \
+  .specify/specs/136-sdd-loop-efficiency/data-model.md \
+  .specify/specs/136-sdd-loop-efficiency/contracts \
+  .specify/specs/136-sdd-loop-efficiency/quickstart.md \
+  .specify/specs/136-sdd-loop-efficiency/feature-ref.md
+```
+
+Reading:
+
+```
+ .specify/specs/136-sdd-loop-efficiency/feature-ref.md |  2 +-
+ .specify/specs/136-sdd-loop-efficiency/plan.md        | 11 +++++++----
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+```
+
+Byte-identical to `6f839cd11` (empty diff, rc 0):
+- `.specify/specs/136-sdd-loop-efficiency/research.md`
+- `.specify/specs/136-sdd-loop-efficiency/data-model.md`
+- `.specify/specs/136-sdd-loop-efficiency/contracts/` (4 contract files)
+- `.specify/specs/136-sdd-loop-efficiency/quickstart.md`
+
+## 2. Premise drift — falsified premise, disclosed correction
+
+The T003 premise "plan-owned artifacts byte-identical to plan checkpoint `6f839cd11`" is falsified
+for two files by the authorized analyze `repair-r1` commit `1e7768891`
+(`fix(136-sdd-loop-efficiency): analyze repair-r1 — close confirmed HIGH a1-F001, a1-F002, a3-F001`).
+The declared minor PLAN-EDITs (recorded in `test-evidence/repair-r1-plan-edits.txt`) are:
+- `plan.md`: EAS 47 → 50 plus 3 `handoff-governance` entries; count typo fixes (`6→7` sources at
+  line 37; `R-01…R-13` 13 decisions at line 555)
+- `feature-ref.md`: EAS member count 47 → 50 plus 3 `handoff-governance` entries (line 101)
+
+Verification that nothing beyond the declared repair-r1 edits exists:
+
+```
+$ git diff --stat 1e7768891 HEAD -- .specify/specs/136-sdd-loop-efficiency/plan.md .specify/specs/136-sdd-loop-efficiency/feature-ref.md
+(empty output, rc 0)
+```
+
+```
+$ git diff 6f839cd11 HEAD -- plan.md feature-ref.md   > current.diff
+$ git show 1e7768891 -- plan.md feature-ref.md        > repair.diff
+normalized comparison (stripping `index` / `@@` hunk headers and the commit preamble):
+identical — no differing hunk content
+```
+
+Conclusion: `plan.md` and `feature-ref.md` carry ONLY the repair-r1 declared edits; no undeclared
+post-plan edit exists. `repair-r1` (`1e7768891`) is the carried baseline anchor after
+re-anchoring; `6f839cd11` remains the valid anchor for the four untouched artifacts above.
+
+## 3. `requirements.md` `**Input**` window verbatim check
+
+Extraction: text between the prefix `User description: "` and the closing `"` at end of that line
+in `.specify/specs/136-sdd-loop-efficiency/requirements.md`.
+
+```
+chars: 283
+utf8_bytes: 453
+sha256: f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+expected: chars=283 / UTF-8 bytes=453 / sha256=f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+match: yes
+window: "/sdd-loop-driver 在 spec-kit 仓库（/storage/project/cloud-native-ai/spec-kit）完成 SDD 无人值守全流程开发：降低 SDD 驱动与子代理工具往返开销、消除驱动会话上下文过载与监听阻塞，并降低定向守卫测试的进程启动开销（基于 Feature 135 运行实测诊断）。feature_number=136；line_id=136-sdd-loop-efficiency；run_id=r20261222T154500Z-136a；push 未授权（MUST NOT push）；observer=on"
+```
+
+`requirements.md` stays read-only (no modification; clean in `git status --short` at implement entry).
