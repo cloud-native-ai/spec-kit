@@ -1,0 +1,77 @@
+# T031 — Direction-4 guard red run (before editing owner §2.9 and caller surfaces)
+
+captured_at: 2026-12-22T17:30:44Z
+repo_head_before_edits: 17f16054c1db7f3a6d1c280a495d0870efcdb931
+new_test_file: tests/contract/test_sdd_loop_driver_test_invocation_convention.py
+new_test_file_sha256: 52f94add031ea96269f297340dfa1634d9da15e820b1be9ee382e4b9a0f0434d
+
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+
+rc: 1
+
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+  # test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+
+result_summary: 19 failed, 5 passed in 0.16s
+
+failing_test_names:
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_01_owner_section_2_9_exists_and_is_named
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_01_owner_carries_no_drift_issues
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_02_owner_2_9_carries_all_operative_tokens
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_02_owner_2_9_maps_single_node_or_file_to_serial
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_02_owner_2_9_maps_general_targeted_small_set_to_workers_4
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_02_owner_2_9_keeps_full_slots_default_parallel_without_worker_flag
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_02_owner_2_9_forbids_new_parameters_full_suite_under_targeted_name_and_downgrade
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_03_owner_2_9_states_runner_parameter_reality
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_04_implement_feature_test_runs_carries_convention
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_04_create_tasks_guidance_carries_convention
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_04_coordinator_workflow_carries_convention
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_04_executor_workflow_carries_convention
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_05_mutated_owner_missing_workers_token_turns_guard_red
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_05_mutated_owner_missing_section_turns_guard_red
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_05_mutated_caller_without_pointer_and_tokens_turns_guard_red[skills/internal/implement-feature/SKILL.md]
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_05_mutated_caller_without_pointer_and_tokens_turns_guard_red[skills/internal/create-tasks/SKILL.md]
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_05_mutated_caller_without_pointer_and_tokens_turns_guard_red[agents/sdd-implement-coordinator.agent.md]
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_05_mutated_caller_without_pointer_and_tokens_turns_guard_red[agents/sdd-implement-executor.agent.md]
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_10_owner_2_9_and_caller_projections_are_client_neutral
+
+assertion_summary:
+  1. test_ti_01_owner_section_2_9_exists_and_is_named
+     AssertionError: missing heading: ### 2.9 定向测试调用约定
+  2. test_ti_01_owner_carries_no_drift_issues
+     AssertionError: owner heading missing: ### 2.9 定向测试调用约定; owner §2 missing literal: §2.9 定向测试调用约定; owner subsection missing: ### 2.9
+  3. test_ti_02_owner_2_9_*  (5 tests)
+     AssertionError: owner subsection missing: ### 2.9 (sec29 is None — token/mapping lines not yet present)
+  4. test_ti_03_owner_2_9_states_runner_parameter_reality
+     AssertionError: owner subsection missing: ### 2.9
+  5. test_ti_04_implement_feature_test_runs_carries_convention
+     AssertionError: implement-feature SKILL.md Test runs carries neither operative tokens nor a §2.9 pointer
+  6. test_ti_04_create_tasks_guidance_carries_convention
+     AssertionError: create-tasks SKILL.md Tests Are Constitution-Driven carries neither operative tokens nor a §2.9 pointer
+  7. test_ti_04_coordinator_workflow_carries_convention
+     AssertionError: coordinator agent Workflow carries neither operative tokens nor a §2.9 pointer
+  8. test_ti_04_executor_workflow_carries_convention
+     AssertionError: executor agent Workflow carries neither operative tokens nor a §2.9 pointer
+  9. test_ti_05_mutated_owner_missing_workers_token_turns_guard_red
+     AssertionError: assert '--workers 4' in text (owner §2.9 not yet present)
+ 10. test_ti_05_mutated_owner_missing_section_turns_guard_red
+     AssertionError: assert '### 2.9 定向测试调用约定' in text (owner §2.9 not yet present)
+ 11. test_ti_05_mutated_caller_without_pointer_and_tokens_turns_guard_red[4 callers]
+     AssertionError: mutation did not apply to <caller> (no §2.9/--workers 4/--serial yet)
+ 12. test_ti_10_owner_2_9_and_caller_projections_are_client_neutral
+     AssertionError: assert None is not None (owner §2.9 subsection missing)
+
+passing_tests_at_red_state (5):
+  - test_ti_04_stage_prompts_para2_and_budget_block_carry_convention (projected earlier by WP-02 T008)
+  - test_ti_04_caller_surfaces_have_no_bare_interpreter_test_command
+  - test_ti_05_mutated_caller_with_bare_interpreter_command_turns_guard_red
+  - test_ti_05_prose_only_mutation_stays_quiet
+  - test_ti_05_mutated_caller_without_pointer_and_tokens_turns_guard_red[skills/external/sdd-loop-driver/references/stage-prompts.md]
+
+raw_output_tail:
+  FFFFFFFF.FFFF.FF.FFFF..F                                                 [100%]
+  =========================== short test summary info ============================
+  FAILED tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_01_owner_section_2_9_exists_and_is_named
+  ... (19 failed, 5 passed in 0.16s)
