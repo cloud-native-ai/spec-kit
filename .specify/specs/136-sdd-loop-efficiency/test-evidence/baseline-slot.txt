@@ -1,0 +1,32 @@
+# Baseline Slot (E2) — 136-sdd-loop-efficiency (implement PKG-0, T004)
+
+- **Date**: 2026-12-23 (UTC 2026-12-22T17:13:33Z)
+- **Line / Run / Attempt**: `136-sdd-loop-efficiency` / `r20261222T154500Z-136a` / `pkg0-a1`
+- **Task**: T004 — 承载 FR-021
+- **Slot**: E2 implement-start full-suite baseline (the only full run in implement; closure slot belongs to the driver/integrator)
+
+## Command
+
+```
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/136-sdd-loop-efficiency/baseline-failed.txt
+```
+
+## Reading
+
+- exit code (rc): `1` (baseline existing failures; rc=1 is expected — 134/135 baselines were also rc=1)
+- passed: `16`
+- failed: `2`
+- pytest summary line: `========= 2 failed, 16 passed, 12027 deselected, 15 warnings in 19.01s =========`
+- failed-names path: `.specify/specs/136-sdd-loop-efficiency/baseline-failed.txt`
+- failed-names lines: `289` (sorted, de-duplicated FAILED test-id list)
+- failed-names sha256: `173115bed8f748a658bf67e6a9814acc402bc63ae308906e29f3134509997c3d`
+- full run log: `.specify/specs/136-sdd-loop-efficiency/test-evidence/e2-baseline-run.txt`
+- transport row: `.specify/specs/136-sdd-loop-efficiency/test-evidence/implement.jsonl` (seq=1, slot=baseline)
+
+## Premise-drift reading (captured referent SHA vs task-row premise SHA)
+
+- captured referent SHA (`git rev-parse HEAD` at implement PKG-0): `7e30d4cf5910ec842423108c15e942d7e8ce576e`
+- task-row premise SHA: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b` (reference base commit; `a7fce6aaf` = chore(134-skill-delegation) U6 records)
+- difference: spec/plan/tasks/checklist/analyze and handoff/observer/registry documents under `.specify/` (and `.qoder/` observer agent) only; implementation source trees unchanged:
+  `git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b HEAD -- src skills agents scripts shared templates tests docs` -> 0 lines (empty)
+- spec dir 136 changed paths count since premise: `77` (requirements/clarify/plan/tasks/checklist/analyze/handoff/checkpoints/test-evidence — no implementation source)

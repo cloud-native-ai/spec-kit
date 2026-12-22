@@ -1,0 +1,5 @@
+task: T004
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/baseline-slot.txt ; cmd rc=1 passed=16 failed=2 failed_names_sha256=173115bed8f748a658bf67e6a9814acc402bc63ae308906e29f3134509997c3d"
+at: "2026-12-22T17:13:33Z"
