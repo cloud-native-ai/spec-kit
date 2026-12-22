@@ -1,0 +1,199 @@
+# US6 pinned-test re-pins verification (T083)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg9` · attempt `pkg9-a1`
+- date: 2026-12-22
+- contract: C-59 (FR-021, SC-008)
+- feature base: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`
+
+## Test run (unique entry `scripts/bash/run-tests.sh`)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_declaration_facts.py \
+  tests/contract/test_structure_review_declarations.py \
+  tests/contract/test_skill_delegation_surfaces_contract.py \
+  tests/contract/test_stage_class_wiring.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py tests/contract/test_skill_delegation_surfaces_contract.py tests/contract/test_stage_class_wiring.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [95 items]
+
+........................................................................ [ 75%]
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 95 passed, 384 warnings in 8.41s =======================
+run_tests_rc=0
+```
+
+- Result: 95 passed, 0 failed, exit 0 (10+10+4+11 test functions across the four files, 95 parametrized items).
+
+## Diff review vs feature base (only C-59 re-pin edits)
+
+```text
+$ git diff --stat a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- \
+  tests/contract/test_declaration_facts.py \
+  tests/contract/test_structure_review_declarations.py \
+  tests/contract/test_skill_delegation_surfaces_contract.py \
+  tests/contract/test_stage_class_wiring.py
+ tests/contract/test_declaration_facts.py                  |  8 +++++++-
+ tests/contract/test_skill_delegation_surfaces_contract.py |  9 +++++----
+ tests/contract/test_stage_class_wiring.py                 |  8 +++++++-
+ tests/contract/test_structure_review_declarations.py      | 13 +++++++++----
+ 4 files changed, 28 insertions(+), 10 deletions(-)
+
+$ git diff --numstat a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- <the 4 files>
+7	1	tests/contract/test_declaration_facts.py
+5	4	tests/contract/test_skill_delegation_surfaces_contract.py
+7	1	tests/contract/test_stage_class_wiring.py
+9	4	tests/contract/test_structure_review_declarations.py
+
+$ git diff --check a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- <the 4 files>
+diff_check_rc=0
+
+$ git log --oneline a7fce6aaf444f694ac2db22a59942d4a67d8eb2b..HEAD -- <the 4 files>
+a66c086b3 test(135-path-time-positioning): implement PKG-8 T078-T081 — same-trip pinned-test re-pins, task ticks
+```
+
+### Per-file confirmation (C-59; no weakened assertion)
+
+| File | Re-pin edit observed | Check |
+|------|----------------------|-------|
+| `tests/contract/test_declaration_facts.py` | Adds `POST_135_FACT_KEYS = {"path-time-positioning"}` after `POST_134_FACT_KEYS`; unions `\| POST_135_FACT_KEYS` at the end of the exact key-set assertion; `POST_110_FACT_KEYS \| POST_131_FACT_KEYS` adjacency and all existing constants/assertions intact. | OK — exact-equality assertion preserved and extended, no assertion removed/loosened. |
+| `tests/contract/test_structure_review_declarations.py` | Last-line expectation updated to `path-time-positioning: shared/declarations/facts/path-time-positioning.yaml`; `skill-delegation: …` moved to `lines[-2]`; `pre-action-structure-review: …` moved to `lines[-3]`; `"path-time-positioning"` added to `allowed_post_baseline`; exact-set assertion expression unchanged; all other pinned literals unchanged. | OK — `set(contract) - set(baseline) == allowed_post_baseline` still exact. |
+| `tests/contract/test_skill_delegation_surfaces_contract.py` | `len(lines) == 121` → `== 122`; `lines[-1]` = new path-time-positioning line; `lines[-2]` = `skill-delegation: …`; existing `pre-action-structure-review` assertion retained at `lines[-3]`; exactness retained. | OK — only the pinned values shifted with the append-only registration line. |
+| `tests/contract/test_stage_class_wiring.py` | `BASELINE_SHA256["implement"]` re-measured after the C-52 `implement.md` pointer bullet (`279da3b6…` → `39ef5418…`) with an explanatory comment; the other 6 template hashes and the assertion expression unchanged. | OK — only the named `implement` pinned value moved; strip-wiring leg unchanged. |
+
+No assertion was deleted, skipped, or weakened in any of the four files; every diff hunk is an additive exact-pin
+update described by C-59.
+
+## Appendix — full diff vs feature base
+
+```diff
+diff --git a/tests/contract/test_declaration_facts.py b/tests/contract/test_declaration_facts.py
+index 5bd914838..09581ac11 100644
+--- a/tests/contract/test_declaration_facts.py
++++ b/tests/contract/test_declaration_facts.py
+@@ -82,6 +82,12 @@ POST_132_FACT_KEYS = {
+ # `registered_facts` tail stay untouched.
+ POST_134_FACT_KEYS = {"skill-delegation"}
+ 
++# 2026-12-22 (135-path-time-positioning, contract C-59):
++# the minimal path-time-positioning declaration fact registers by the same additive flat-key
++# shape after the 093 / 105 / 110 / 131 / 132 / 134 precedent; the pre-existing keys and the
++# `registered_facts` tail stay untouched.
++POST_135_FACT_KEYS = {"path-time-positioning"}
++
+ # 2026-12-18 (131-pre-action-structure-review, contract C-03): the structure-review domain
+ # fact registers by the same additive flat-key shape after the 093/105/110 precedent; the
+ # pre-existing keys and the `registered_facts` tail stay untouched.
+@@ -481,7 +487,7 @@ def test_registration_is_additive_and_both_consumers_are_in_scope():
+     assert not vanished, f"pre-existing contract keys vanished: {sorted(vanished)}"
+     assert set(contract) - PRE_EXISTING_CONTRACT_KEYS == (
+         {"registered_facts"} | POST_094_FACT_KEYS | POST_105_FACT_KEYS | POST_110_FACT_KEYS
+-        | POST_131_FACT_KEYS | POST_132_FACT_KEYS | POST_134_FACT_KEYS), (
++        | POST_131_FACT_KEYS | POST_132_FACT_KEYS | POST_134_FACT_KEYS | POST_135_FACT_KEYS), (
+         "the registration is the only change to contract.yaml (C-86); unexpected keys: "
+         f"{sorted(set(contract) - PRE_EXISTING_CONTRACT_KEYS - {'registered_facts'})}")
+     top_level = re.findall(r"^([a-z_]+):", contract_path.read_text(encoding="utf-8"),
+diff --git a/tests/contract/test_skill_delegation_surfaces_contract.py b/tests/contract/test_skill_delegation_surfaces_contract.py
+index 29b8de08b..c7177bb3e 100644
+--- a/tests/contract/test_skill_delegation_surfaces_contract.py
++++ b/tests/contract/test_skill_delegation_surfaces_contract.py
+@@ -383,11 +383,12 @@ def test_mirrors_and_contract_registration():
+     assert contract_mirror.is_file(), f"missing mirror: .specify/{CONTRACT_REL}"
+     assert contract_mirror.read_bytes() == (REPO_ROOT / CONTRACT_REL).read_bytes()
+     lines = contract.splitlines()
+-    assert len(lines) == 121, (
+-        f"contract.yaml must gain one append-only line (120 -> 121); got {len(lines)}"
++    assert len(lines) == 122, (
++        f"contract.yaml must gain one append-only line per registration (120 -> 122); got {len(lines)}"
+     )
+-    assert lines[-1] == "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
+-    assert lines[-2] == (
++    assert lines[-1] == "path-time-positioning: shared/declarations/facts/path-time-positioning.yaml"
++    assert lines[-2] == "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
++    assert lines[-3] == (
+         "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
+     )
+ 
+diff --git a/tests/contract/test_stage_class_wiring.py b/tests/contract/test_stage_class_wiring.py
+index 8728e9645..99062989d 100644
+--- a/tests/contract/test_stage_class_wiring.py
++++ b/tests/contract/test_stage_class_wiring.py
+@@ -187,6 +187,12 @@ BASELINE_COMMIT = "c1cd4600"
+ #: restores the frozen body plus that authored bullet — and only the two pinned values
+ #: move. Freshly computed with the module's own strip_wiring; disclosed in the
+ #: feature's verification record.
++#: Re-measured 2026-12-22 (Feature 135): `templates/commands/implement.md` gains one authored
++#: Path-Time Positioning pointer bullet inside `## Skill Delegation` (outside the 077 wiring
++#: card), per contracts/declaration-and-wiring.contract.md C-52. The strip-away-the-card leg
++#: is unchanged in substance — stripping the card still restores the frozen body plus that
++#: authored bullet — and only the `implement` pinned value moves. Freshly computed with the
++#: module's own strip_wiring; disclosed in the feature's verification record.
+ BASELINE_SHA256 = {
+     "requirements": "290a8f6131cca61a6f98597a12be77be8c97a09c6f6e5de2c0e57ee84b3fa855",
+     "clarify": "392e16db981c6a4feafc45e9ba188ead1b28006cdb1430ae9632f05242d3b3d3",
+@@ -194,7 +200,7 @@ BASELINE_SHA256 = {
+     "tasks": "402d9331996e4b62886e9e97dc62cfa7bbc5d0e91e266e884bd69cbae1f292b0",
+     "checklist": "6d9b9f5fe508793eaac5e112093e45c2c77ba430f193fc16be3e3ea1c9f5ea95",
+     "analyze": "4f8fe2ee72018b77d63be25412d23df23a7a6a3af28a6d3d726ea6c8546d22a3",
+-    "implement": "279da3b6a3401bc55b1aa90fa9906b239b0ffd27a5ff5fa3fbecc2d360d6584e",
++    "implement": "39ef54189215f61be89e03a5288550ffe19525ce0abc3ccd0ea8d38eef03c800",
+ }
+ 
+ # The two pre-077 wiring entry points keep their bytes in this feature.
+diff --git a/tests/contract/test_structure_review_declarations.py b/tests/contract/test_structure_review_declarations.py
+index d58e12d2d..6c04ac6ba 100644
+--- a/tests/contract/test_structure_review_declarations.py
++++ b/tests/contract/test_structure_review_declarations.py
+@@ -271,11 +271,14 @@ def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untou
+     text = _require_file(CONTRACT_YAML).read_text(encoding="utf-8")
+     lines = text.rstrip("\n").splitlines()
+     assert lines[-1] == (
+-        "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
++        "path-time-positioning: shared/declarations/facts/path-time-positioning.yaml"
+     ), "registration line must be appended as the last line of contract.yaml (C-03)"
+     assert lines[-2] == (
++        "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
++    ), "the 134 registration line must remain immediately before the last line (C-03)"
++    assert lines[-3] == (
+         "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
+-    ), "the 131 registration line must remain immediately before the last line (C-03)"
++    ), "the 131 registration line must remain immediately before the 134 line (C-03)"
+     contract = dr.load_contract(str(REPO_ROOT))
+     assert contract["pre-action-structure-review"] == FACT_REL
+     assert contract["skill-delegation"] == "shared/declarations/facts/skill-delegation.yaml"
+@@ -287,13 +290,15 @@ def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untou
+         assert contract[key] == value, "pre-existing contract key changed: %s (C-03)" % key
+     # Feature 132 (pinning-audit, contract C-27) adds four flat pinning-fact registration
+     # keys on top of the 131 baseline; Feature 134 (skill-delegation, contract C-54/C-56)
+-    # adds the skill-delegation flat key. The pre-existing keys stay untouched. The exact
+-    # additive set is pinned so an unrelated addition still fails this guard.
++    # adds the skill-delegation flat key; Feature 135 (path-time-positioning, contract C-49)
++    # adds the path-time-positioning flat key. The pre-existing keys stay untouched. The
++    # exact additive set is pinned so an unrelated addition still fails this guard.
+     allowed_post_baseline = {
+         "pre-action-structure-review",
+         "pinning-declaration-kinds", "pinning-forms",
+         "pinning-finding-labels", "pinning-scan-surface",
+         "skill-delegation",
++        "path-time-positioning",
+     }
+     assert set(contract) - set(baseline) == allowed_post_baseline, (
+         "contract additions must be the registered post-baseline flat keys only (C-03); "
+```
