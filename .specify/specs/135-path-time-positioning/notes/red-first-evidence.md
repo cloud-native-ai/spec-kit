@@ -1,7 +1,7 @@
 # Red-first evidence — 135-path-time-positioning (T010, 2026-12-22)
 
 Red run captured at the moment before any implementation edit on the pre-implementation tree
-(worktree HEAD `ad0130a15034d2949841f56586e26082b82babadc83`; HEAD unchanged by PKG-1).
+(worktree HEAD `ad0130a15034d2949841f56586e26082babadc83`; HEAD unchanged by PKG-1).
 
 ## Run record
 

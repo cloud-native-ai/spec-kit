@@ -1,7 +1,7 @@
 # Pre-change measurements — 135-path-time-positioning (implement stage, PKG-1 / T001, 2026-12-22)
 
 All readings re-derived read-only in this worktree before any implementation edit
-(worktree HEAD `ad0130a15034d2949841f56586e26082b82babadc83`; branch `135-path-time-positioning`;
+(worktree HEAD `ad0130a15034d2949841f56586e26082babadc83`; branch `135-path-time-positioning`;
 task-row premise SHA = plan commit `366986a261864da63f57a8758c5c3c41d7107957`; commands repo-root relative).
 
 ## Counts and frozen premises

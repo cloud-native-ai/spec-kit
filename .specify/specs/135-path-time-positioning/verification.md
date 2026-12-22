@@ -9,7 +9,7 @@
 
 # -- Baseline (recorded once, BEFORE any /speckit.implement work changes the tree) --
 
-baseline_commit=ad0130a15034d2949841f56586e26082b82babadc83
+baseline_commit=ad0130a15034d2949841f56586e26082babadc83
 baseline_date=2026-12-22
 baseline_branch=135-path-time-positioning
 baseline_tree_clean=dirty
