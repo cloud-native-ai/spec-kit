@@ -16,11 +16,11 @@
 
 ### E-03 — Temporal Component（时间组件）
 - **字段**：`input`（原始时间 token）、`input_category`（fact `time_input_categories`：`full-commit` / `abbreviated-commit` / `mutable-ref`）、`normalized_commit`（完整小写提交对象 ID；仅 resolve/check 成功时）、`object_format`（`sha1` → 40 / `sha256` → 64；仓库上下文探测）。
-- **约束**：解析后一律归一化为完整小写提交对象 ID 并披露输入类别；可变 ref 在调用时解析一次并写入结果，不作为冻结锚点持久化；大写/混合大小写十六进制不属提交 ID 类；区间/相对表达式/reflog 等 `invalid-locator`（FR-006、FR-010）。
+- **约束**：`parse` 无仓库词法分类 `input_category`（`full-commit` = 恰 40/64 位小写 hex；`abbreviated-commit` = ≥4 位且非 40/64 位小写 hex；`mutable-ref` = 其余可接受输入，含大写/混合大小写 hex）且不归一化；`resolve`/`check` 按仓库对象格式与对象库唯一性核对并归一化为完整小写提交对象 ID 并披露输入类别；可变 ref 在调用时解析一次并写入结果，不作为冻结锚点持久化；大写/混合大小写十六进制不属提交 ID 类（按 `mutable-ref` 候选，无同名 ref → `revision-unresolvable`）；区间/相对表达式/reflog 等 `invalid-locator`（FR-006、FR-010）。
 
 ### E-04 — Content Anchor（内容锚点）
 - **字段**：`kind`（fact `anchor_kinds`：`line` / `heading` / `symbol`）、`value`（解码后的值）、`resolved_line`（resolve/check 成功时的 1-based 行号；`line` 锚点为其 n；`heading` / `symbol` 为唯一命中所在行）。
-- **约束**：每定位符至多一个；空值/缺 `=`/未知种类/多个锚点/未转义 `#` → `invalid-locator`；非空但不合种类判据或不可唯一命中 → `anchor-unresolvable`（FR-005、FR-006）。
+- **约束**：每定位符至多一个；空值/缺 `=`/未知种类/多个锚点/未转义 `#` → `invalid-locator`；非空但不合种类判据或不可唯一命中 → `anchor-unresolvable`；`format` 不访问仓库：非法锚点（未知种类、空值、`line` 非 `[1-9][0-9]*`、`symbol` 非 ASCII 标识符）按语法/种类/形状违规记 `invalid-locator`，不使用 `anchor-unresolvable`（FR-005、FR-006）。
 
 ### E-05 — Content Identity（内容标识）
 - **字段**：`blob_oid`（完整小写十六进制 blob 对象 ID；长度按仓库对象格式）、`match`（`equal` / `mismatch`）。
@@ -28,7 +28,7 @@
 
 ### E-06 — Resolution Result（解析结果）
 - **字段**：`category`（fact `result_categories` 11 值）、`exit_class`（0 / 1 / 2）、`message`（失败模板文案）、`commit` / `input_category` / `path` / `blob` / `anchor` / `workspace_observation`（成功时）。
-- **类别与退出**：`resolved`（0）；`invalid-locator`、`unsafe-path`、`revision-unresolvable`、`path-absent`、`not-a-file`、`anchor-unresolvable`、`content-mismatch`、`object-missing`（1）；`not-a-git-repo`、`unreadable`（2）；用法/输入/环境错误（未声明选项、非法参数、畸形结构化输入、格式非法内容标识、空输入集、事实不可用）以 stderr 诊断退出 2（不伪造结果类别）。
+- **类别与退出**：`resolved`（0）；`invalid-locator`、`unsafe-path`、`revision-unresolvable`、`path-absent`、`not-a-file`、`anchor-unresolvable`、`content-mismatch`、`object-missing`（1）；`not-a-git-repo`、`unreadable`（2）；用法/输入/环境错误（未声明选项、非法参数、畸形结构化输入（schema 级：非 JSON、非 JSON 对象、未知键、类型错误、缺必填字段，含 `format` 携带 `content_identity`；仅含内容标识缺时间/路径为 `invalid-locator` 具名例外）、格式非法内容标识、空输入集、事实不可用）以 stderr 诊断退出 2（不伪造结果类别）。
 - **单条判定优先级**：语法/分段/转义/路径安全 → 仓库/时间解析 → 路径存在/对象类型 → 锚点解析 → 内容标识比对；多值冲突退出优先级 `2 > 1 > 0`（FR-008、FR-009）。
 
 ### E-07 — Workspace Observation（工作区观察）
@@ -102,7 +102,7 @@
 | V-05 | 解码后路径为绝对、前导 `./`、`.`/`..` 段、空段、尾斜杠、反斜杠、NUL/控制字符 | `unsafe-path`（exit 1，固定检查顺序） |
 | V-06 | 时间 token 含 `..`、`~`、`^`、`@{`、括号/通配/空白/控制字符等禁用 revision 表达式 | `invalid-locator`（exit 1） |
 | V-07 | 40/64 位完整 ID 形状长度与仓库对象格式不符 | `revision-unresolvable`（exit 1），不回退为缩写/ref |
-| V-08 | 缩写歧义/不存在、ref 不存在、非 commit 对象、annotated tag 剥离链后非 commit | `revision-unresolvable`（exit 1） |
+| V-08 | 缩写歧义/不存在、缩写形状不短于仓库完整 ID 长度（如 SHA-1 收到 41–63 位）、ref 不存在、非 commit 对象、annotated tag 剥离链后非 commit | `revision-unresolvable`（exit 1） |
 | V-09 | 浅克隆/部分克隆缺 commit/tree/blob 对象（含解析过程缺失对象） | `object-missing`（exit 1），不 fetch/不回退 |
 | V-10 | 该提交树无精确路径（含重命名不跟随、大小写/Unicode 不同） | `path-absent`（exit 1） |
 | V-11 | 路径条目为 tree（040000）、symlink（120000）、gitlink（160000） | `not-a-file`（exit 1） |
@@ -111,7 +111,7 @@
 | V-14 | `symbol` 非 ASCII 标识符或全文整词命中 0 次或多次 | `anchor-unresolvable`（exit 1） |
 | V-15 | 带锚点时 blob 严格 UTF-8 解码失败或含 NUL；不带锚点可回报 blob ID | `anchor-unresolvable`（exit 1） / 正常 `resolved` |
 | V-16 | 显式结构化 `content_identity` 格式非法 / 格式合法但与 blob 不等 / 只给内容标识无空间+时间 | 格式非法 exit 2（字符/形状先校验；长度在仓库上下文对象格式探测后核对，仍 exit 2）；不等 `content-mismatch`（exit 1）；仅内容标识 `invalid-locator`（exit 1，按 `2>1>0` 在仓库环境错误之后判定） |
-| V-17 | 结构化输入畸形（非 JSON、未知键、类型错、缺必填、format 带 `content_identity`；例外：resolve 携带 `content_identity` 缺时间/路径 → V-16 `invalid-locator`）；format 非规范时间 / 非法路径 / 非法锚点 | 畸形 exit 2；空时间/空路径 `invalid-locator`（exit 1）；format 非规范时间 → `invalid-locator`（exit 1）；format 非法路径或非法锚点 → `unsafe-path`（exit 1） |
+| V-17 | 结构化输入畸形（schema 级封闭边界：非 JSON、非 JSON 对象、未知键、类型错、缺必填、format 带 `content_identity`；具名例外：resolve 携带 `content_identity` 缺时间/路径 → V-16 `invalid-locator`）；format 非规范时间 / 非法路径 / 非法锚点 | 畸形 exit 2；空时间/空路径 `invalid-locator`（exit 1）；format 非规范时间或非法锚点 → `invalid-locator`（exit 1）；format 非法路径 → `unsafe-path`（exit 1） |
 | V-18 | `parse` 输入含合法语法的 ref/对象/锚点但仓库不可解析 | 仍成功（parse 不访问仓库、不判可解析性） |
 | V-19 | `resolve`/`check` 缺 `--repo`、路径非 Git 仓库、顶级目录不可解析、不可读 | 用法错 exit 2 / `not-a-git-repo` exit 2 / `unreadable` exit 2 |
 | V-20 | 工作区状态（clean/dirty/absent/not-applicable） | 按 E-07 判定；解析不受影响 |

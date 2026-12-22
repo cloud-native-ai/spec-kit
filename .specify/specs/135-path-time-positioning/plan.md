@@ -48,7 +48,7 @@
 - **PA3 — Q-02 已裁定**：最小接线集合 = 3 shared workflow + 3 命令模板 + 10 技能 = 16 源文件，按载体族覆盖表（C-55）；代理模板经实测无直接写入者不入集合（C-54）；`framework-map.md` 增 3 行；镜像与副本经既有生成器（C-56）。
 - **PA4 — 声明事实单份 mapping + flat-key 登记**：`path-time-positioning.yaml` 单文件 `kind: mapping`（与 134 先例同构）；`contract.yaml` 末尾追加 1 行；同趟重钉 3 个既有登记守卫（C-59），不改 `registered_facts` 序列。
 - **PA5 — 引擎条件表与启动一致性校验**：引擎持最小发射条件表并在启动时经 `declaration_reader.load_fact` 与事实成员集做相等断言，失配/缺失/损坏退出 2；条件表是发射词汇表而非第二 owner；守卫从事实读取期望集合复算（C-41；Decision Tension T-002）。
-- **PA6 — 语法/锚点语义**：`parse` 不访问仓库、不判可解析性；`format` 只接受规范结构化位置值并拒绝非规范时间组件（`invalid-locator` exit 1）与非法路径/非法锚点（`unsafe-path` exit 1）及畸形输入（exit 2）；`heading` 判据与 `pin-audit.py::_heading_texts` 同源且不改 pin-audit；`line`/`symbol`/二进制规则按 C-22…C-24。
+- **PA6 — 语法/锚点语义**：`parse` 不访问仓库、不判可解析性，按 FR-006 无仓库词法规则披露 `input_category`（`full-commit`/`abbreviated-commit`/`mutable-ref`）且不归一化；`format` 只接受规范结构化位置值并拒绝非规范时间组件与非法锚点（`invalid-locator` exit 1）、非法路径（`unsafe-path` exit 1）及 schema 级畸形输入（exit 2）；仅含内容标识缺时间/路径的结构化输入为 `invalid-locator` 具名例外（exit 1）；`heading` 判据与 `pin-audit.py::_heading_texts` 同源且不改 pin-audit；`line`/`symbol`/二进制规则按 C-22…C-24。
 - **PA7 — 工作区观察只读实现**：只对可变 ref 且解析提交 == 当前 HEAD 且有工作树时计算；`clean` 用 nofollow lstat + 字节比较 + 只读索引同 blob ID；其余为 `dirty`/`absent`/`not-applicable`（C-32；Decision Tension T-003）。
 - **PA8 — 仓库上下文显式化**：`resolve`/`check` 必填 `--repo`，禁止默认/祖先 `.specify` 搜索；嵌套 worktree 解析自身 gitdir/HEAD/对象库；bare 允许（C-33/C-46；Decision Tension T-004）。
 - **PA9 — 只读与确定性**：`sys.dont_write_bytecode = True`、零写盘/零网络/不 fetch/不改 Git 状态、argv 数组、固定环境变量、双跑逐字节一致、`script-interface-check.py` 零新增违规（C-42…C-44）。
