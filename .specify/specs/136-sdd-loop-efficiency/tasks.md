@@ -3,7 +3,7 @@
 **Requirement ID**: 136
 **Requirement Key**: `136-sdd-loop-efficiency`
 **Branch**: `136-sdd-loop-efficiency`
-**Related Feature**: Feature 136 SDD Loop Efficiency（SDD 循环效率）— Status `Planned`（plan 阶段 `Draft → Planned` 已落账；`Implemented` 由 `/speckit.implement` 按 Pre-Status-Flip Gate 在 close-out 翻转）
+**Related Feature**: Feature 136 SDD Loop Efficiency（SDD 循环效率）— Status `Implemented`（implement close-out 已落账；历史记录：plan 阶段 `Draft → Planned` 已落账、`Implemented` 由 `/speckit.implement` 按 Pre-Status-Flip Gate 在 close-out 翻转；review 通过后将迁移 `Ready for Review`）
 **Input**: Design documents from `.specify/specs/136-sdd-loop-efficiency/`
 **Prerequisites**: plan.md (required), requirements.md (required; 23 FR / 8 SC / 13 Shared Strings / A-01…A-13 / RS-001…RS-007 / EP-001…EP-008 / Clarifications Session 2026-12-22), research.md (M-01…M-15 / R-01…R-13), data-model.md (E-1…E-12 / I-01…I-14 / V-01…V-16), contracts/ (4 files, 46 clauses PD-01…PD-09 / CB-01…CB-14 / PA-01…PA-13 / TI-01…TI-10), quickstart.md (S-1…S-10), feature-ref.md, checklists/requirements.md
 **Basis**: plan commit `5095ee81f`（plan checkpoint `6f839cd11`；Expected Artifact Set standard 50 members；Mirror Obligations 4 rows；Fact Impact Sweep F-1…F-25 中 affected 3 = F-1 两处 stage-prompts SHA-256 宿主 + F-22 `_write_pair(overlap=False)` 夹具）
@@ -26,7 +26,7 @@
 - DoD-8: `.specify/specs/136-sdd-loop-efficiency/verification.md` 以 `SC-001`…`SC-008` 逐条记录状态/值/备注与 `**Path**`（final-path SC-001…SC-005 为 `pass`），含三键 smoke 记录（`smoke_command=`、`smoke_exit_code=0`、`smoke_evidence_path=`）、每项 red-first 的完整 `## Red-run record — ` 块（五键各恰一次）、方向 1/2/4 与 WG-19 变异演练记录、RS-001…RS-007 joint acceptance 读数、Completion Gate GATE-1…GATE-6 实跑读数、`deferred_tasks=` 与 `## Recorded bounds（记录式硬门；115 规则）`
 - DoD-9: 记录式硬门收尾：候选树 C 两载体仍为 `Planned` 时 `closure-acceptance-check.py` 得 `verdict=accept`（exit 0）并写 `test-evidence/closure-verdict.json`；`test-evidence/stage-evidence-index.md` 含 `CLOSURE_READING_COMMIT`/`CLOSURE_READING_TREE_STATE`/`CLOSURE_READING_AT` 三身份行；同一 implement close-out 提交内两载体 `.specify/features/136-sdd-loop-efficiency.md` 与 `.specify/features.md` 136 行/文件级 Last Updated 同步翻为 `Implemented`（`Total Features` 128 不变）；未 push；未触碰 135 线产物、主仓既有脏文件与 `journal.md`（不暂存）
 
-**DoD Status**: pending
+**DoD Status**: green (2026-12-23 review-repair-r1) — 47/47 任务行 `[x]`；四方向交付与镜像、记录式硬门、0 新增失败已复测满足 DoD-1…DoD-9
 
 ## Completion Gate
 
