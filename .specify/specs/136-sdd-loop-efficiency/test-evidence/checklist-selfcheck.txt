@@ -1,0 +1,20 @@
+# Checklist self-check — 136-sdd-loop-efficiency — 2026-12-23
+# file: .specify/specs/136-sdd-loop-efficiency/checklists/requirements-quality-2026-12-23.md
+items: 40
+ids: CHK001 .. CHK040
+contiguous_unique: True
+traceable_items: 40/40
+missing_anchor_items: none
+dimension_tagged_items: 40/40
+missing_dimension_items: none
+forbidden_leading_hits: none
+FR_distinct: 23/23 all
+SC_distinct: 8/8 all
+contract_clause_refs_PD_distinct: 9 PD-01,PD-02,PD-03,PD-04,PD-05,PD-06,PD-07,PD-08,PD-09
+contract_clause_refs_CB_distinct: 14 CB-01,CB-02,CB-03,CB-04,CB-05,CB-06,CB-07,CB-08,CB-09,CB-10,CB-11,CB-12,CB-13,CB-14
+contract_clause_refs_PA_distinct: 13 PA-01,PA-02,PA-03,PA-04,PA-05,PA-06,PA-07,PA-08,PA-09,PA-10,PA-11,PA-12,PA-13
+contract_clause_refs_TI_distinct: 10 TI-01,TI-02,TI-03,TI-04,TI-05,TI-06,TI-07,TI-08,TI-09,TI-10
+contract_clause_refs_total_distinct: 46
+edge_case_anchor_mentions: 4
+sections: 8
+lines: 89
