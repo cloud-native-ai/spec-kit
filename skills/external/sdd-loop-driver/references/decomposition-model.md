@@ -204,6 +204,20 @@ WG-16 is the preflight check for resource isolation: every concurrently dispatch
 
 On re-entry the driver reads the spine, re-runs `watch-target.sh --once` for any detached runners, and **never redispatches a completed package**. A U5 stage retry starts a new `stage_attempt` with a fresh plan fence, a fresh plan hash, and a fresh per-package attempt counter; earlier records remain in the spine. The re-dispatch count is derived from the ledger's `dispatch` events (§14, OR-14), never from a counter file; re-entry continues only from recorded state, never from session memory (FR-019).
 
+### 13.6 Pure evidence/doc small-package merge (PA-08…PA-10)
+
+**Pure evidence/doc small-package merge** runs in the driver's cut-time packaging prompt logic only: it adds no runtime engine, script, scheduler, queue, registry, or second ownership model.
+
+**Closed whitelist.** A package is a *pure evidence/doc write package* only when `kind=write` and every normalized entry of its `owned_paths` lies under the current feature's spec directory `.specify/specs/<feature-spec-dir>/` or the documentation tree `docs/`, and no entry lies under `src/`, `tests/`, `templates/`, `agents/`, `skills/`, `scripts/`, `shared/`, or `.specify/{shared,skills,agents,scripts,templates}/`. Any candidate package with a write path outside this closed whitelist MUST NOT merge.
+
+**Path normalization.** An `owned_paths` entry is normalized by resolving it relative to the repository root, converting to POSIX separators, resolving `.` / `..` segments and symlinks (`realpath`), and stripping any trailing `/`; normalized paths are compared repository-relative so that any file-level equality or directory-prefix containment in either direction counts as intersecting. This same normalization definition governs the admission predicate in section 13.
+
+**Admissibility.** When a stage has two or more pure evidence/doc write packages, the driver MUST merge them into fewer bounded packages whenever the merged package (a) stays within the existing single-package boundedness limits owned by WG-09 — summed `bounded_by` counts over a shared unit: `tasks` ≤8, `clauses` ≤40, and any other unit a positive integer — with merged `max_turns` (the sum of the source `max_turns`) in 1..500, (b) introduces no dependency cycle, and (c) preserves output coverage. Otherwise the driver MUST NOT merge; the closed no-merge reasons are `outside-whitelist`, `unbounded`, `cycle`, and `coverage-broken`.
+
+**Merged package shape.** A merged package enumerates all original outputs rather than summarizing them: `required_outputs` and `outputs` are the full unions of every source package's entries, `owned_paths` is the union of normalized paths, `depends_on` is the union with edges internal to the merged group removed, `bounded_by` is the summed bound, and acceptance criteria are the union of the sources' criteria. Candidate groups are formed deterministically: packages are visited in lexicographic `wp_id` order and folded into an existing group only when the resulting merged package stays admissible; otherwise the package remains in a separate group.
+
+**Verification unchanged.** A merge only reduces package count and verifier count: each resulting package (merged or not) still receives exactly one independent fresh-context verifier and one E6 verdict covering all its acceptance criteria, outputs, and `evidence_refs[]` (section 15, VI-01…VI-04); a missing, unreadable, malformed, or ambiguous verdict still counts as `fail` and keeps dependents blocked, with no second verdict location or batch verifier.
+
 ## 14. Retry, delta, and escalation (OR-14…OR-16)
 
 The per-package retry counter is derived by counting ledger `dispatch` events for `(stage, stage_attempt, wp_id)`; there is no counter file (OR-14). Attempt 1 is admitted without a delta. Attempt 2 requires a `retry_delta` naming `scope`, `budget`, or `topology` (OR-15); `wp-gate.py --check retry` validates it. Attempt 3, a package already at two attempts, a split child's further attempt, and any proposed split of a child are `retry-exhausted`.
