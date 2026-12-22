@@ -25,6 +25,8 @@ Each segment is delegated to its existing skill by runtime path. This template o
 
 All four segments are described by the same five fields, in this order: `Skill`, `Judgment object`, `Severity vocabulary`, `Inputs`, `Outputs`.
 
+Time-frozen review references (时间冻结引用) bind per `.specify/shared/definitions/path-time-positioning-definitions.md`, which owns the definition and boundary; the existing segment responsibilities and vocabularies above stay unchanged.
+
 ### Segment 1 — process segment (`review-sdd-process`)
 
 - **Skill**: `review-sdd-process` — runtime path `.specify/skills/internal/review-sdd-process/SKILL.md`.

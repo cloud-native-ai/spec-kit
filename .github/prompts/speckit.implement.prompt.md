@@ -35,6 +35,7 @@ The executable core of this command is the **`implement-feature`** skill (`.spec
 - **Also owned by the skill**: mid-run user directives (scope revision — upstream first, append-only tasks, re-verify the touched surface), the opt-in Long-Run self-iterating loop (state file, iteration cap, stagnation two-strike), and the Optional Git Commit fallback (`.specify/templates/commit-template.md`, explicit user approval only).
 - **Outputs**: every task `[X]` or honestly `[~]`, the `## Completion Gate` re-validated against the current tree, `verification.md` populated, phase-boundary commits landed.
 - **Pinning (consumer side)**: at wrap-up, when the tree carries pin declarations, run `python3 .specify/scripts/python/pin-audit.py --workspace-root <repo>` once, carry findings and exceptions as disclosed non-blocking facts (非阻断披露) into the wrap-up report, and report exit 3 unreadable carriers honestly (never read as clean); no auto-fix, findings are not a blocking gate.
+- **Path-Time Positioning (consumer side)**: when writing or verifying 时间冻结引用(time-frozen references), bind them per `.specify/shared/definitions/path-time-positioning-definitions.md` and use the read-only engine `check` where deterministic validation applies; the existing wrap-up steps and fields stay unchanged.
 
 > **Fast Fail 实例指针**:本文件中"即停 / 即中止 / 不得静默降级"一类规则是快速失败纪律的既有**实例**;其判据与两份清单的唯一真源是 `.specify/shared/guidelines/fast-fail.md`(本文件引用它,MUST NOT 复述它)。
 
