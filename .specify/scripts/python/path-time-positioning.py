@@ -439,9 +439,21 @@ def _check_path_safety(path):
         code = ord(char)
         if code < 0x20 or code == 0x7F:
             raise LocatorFailure("unsafe-path", MSG_CONTROL_PATH)
+        if 0xD800 <= code <= 0xDFFF:
+            raise LocatorFailure("unsafe-path", MSG_CONTROL_PATH)
+
+
+def _anchor_value_has_control(value):
+    for char in value:
+        code = ord(char)
+        if code < 0x20 or code == 0x7F or 0xD800 <= code <= 0xDFFF:
+            return True
+    return False
 
 
 def _validate_time_token(token):
+    if token == "@":
+        raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
     if ":" in token:
         raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
     if ".." in token or "@{" in token or "//" in token:
@@ -506,6 +518,8 @@ def _parse_locator(text):
             raise LocatorFailure("invalid-locator", MSG_UNKNOWN_ANCHOR_KIND)
         if anchor_value_decoded == "":
             raise LocatorFailure("invalid-locator", MSG_EMPTY_ANCHOR_VALUE)
+        if _anchor_value_has_control(anchor_value_decoded):
+            raise LocatorFailure("invalid-locator", MSG_INVALID_CANONICAL_ANCHOR)
         anchor = {"kind": anchor_kind_raw, "value": anchor_value_decoded}
     category = _classify_time(temporal)
     return ParsedLocator(temporal, category, path_decoded, anchor)
@@ -533,6 +547,8 @@ def _format_structured(obj):
             raise LocatorFailure("invalid-locator", MSG_UNKNOWN_ANCHOR_KIND)
         if value == "":
             raise LocatorFailure("invalid-locator", MSG_EMPTY_ANCHOR_VALUE)
+        if _anchor_value_has_control(value):
+            raise LocatorFailure("invalid-locator", MSG_INVALID_CANONICAL_ANCHOR)
         if kind == "line" and not LINE_NUMBER_RE.fullmatch(value):
             raise LocatorFailure("invalid-locator", MSG_INVALID_CANONICAL_ANCHOR)
         if kind == "symbol" and not SYMBOL_RE.fullmatch(value):
@@ -648,8 +664,11 @@ def _git_run(repo_path, args, global_flags=()):
     command.extend(args)
     try:
         return subprocess.run(
-            command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            env=_git_env(), shell=False)
+            command, stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            env=_git_env(), shell=False, timeout=60)
+    except subprocess.TimeoutExpired:
+        raise EnvironmentResult("unreadable", MSG_UNREADABLE)
     except OSError:
         raise EnvironmentResult("unreadable", MSG_UNREADABLE)
 
@@ -782,8 +801,16 @@ def _open_repo(repo_arg):
                 raise EnvironmentResult("unreadable", MSG_UNREADABLE)
             raise _not_a_repo_error(path)
         top = proc_top.stdout.decode("utf-8", "surrogateescape").rstrip("\n")
-        if top:
-            worktree = top
+        if not top:
+            raise _not_a_repo_error(path)
+        try:
+            is_root = Path(repo_arg).resolve() == Path(top).resolve()
+        except (OSError, RuntimeError):
+            is_root = False
+        if not is_root:
+            raise EnvironmentResult("not-a-git-repo", MSG_NOT_A_GIT_REPO)
+        path = Path(top)
+        worktree = top
         proc_index = _git_run(path, ["rev-parse", "--git-path", "index"])
         if proc_index.returncode == 0:
             index_rel = proc_index.stdout.decode(
@@ -827,6 +854,9 @@ def _tag_chain_missing_object(ctx, oid):
             if line == b"":
                 break
         if not target:
+            return False
+        if len(target) != ctx.full_len or not all(
+                char in HEX_LOWER for char in target):
             return False
         current = target
     return False
@@ -969,10 +999,12 @@ def _resolve_anchor(anchor, blob_bytes):
     if kind == "line":
         if not LINE_NUMBER_RE.fullmatch(value):
             raise LocatorFailure("anchor-unresolvable", MSG_ANCHOR_VALUE_KIND)
-        number = int(value)
         lines = _split_lf_lines(text)
-        if number > len(lines):
+        line_count = str(len(lines))
+        if len(value) > len(line_count) or (
+                len(value) == len(line_count) and value > line_count):
             raise LocatorFailure("anchor-unresolvable", MSG_LINE_OUT_OF_RANGE)
+        number = int(value)
         return {"kind": "line", "value": value, "line": number}
     if kind == "heading":
         matches = []
@@ -1076,10 +1108,14 @@ def _resolve_parsed(ctx, parsed, content_identity):
 def _write_stdout(text):
     stream = getattr(sys.stdout, "buffer", None)
     if stream is not None:
-        stream.write(text.encode("utf-8"))
+        stream.write(text.encode("utf-8", errors="backslashreplace"))
         stream.flush()
     else:
-        sys.stdout.write(text)
+        try:
+            sys.stdout.write(text)
+        except UnicodeEncodeError:
+            sys.stdout.write(
+                text.encode("utf-8", errors="backslashreplace").decode("ascii"))
         sys.stdout.flush()
 
 
