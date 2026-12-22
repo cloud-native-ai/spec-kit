@@ -1,0 +1,30 @@
+# Clause coverage accounting — 135-path-time-positioning (tasks stage)
+# Date: 2026-12-22 · stage: tasks · all commands repo-root relative (worktree root)
+
+## Freeze (task stage, first full-tree accounting)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/135-path-time-positioning --freeze > .specify/specs/135-path-time-positioning/coverage-baseline.txt
+rc=0
+baseline lines: 787 (2 header + 785 codepoint-sorted uncovered clause names; frozen-from .specify/specs/*/contracts/* excluding 135-path-time-positioning; base-sha: fac9960e4413; files: 450 = parsed 347 + named 103)
+# frozen baseline file: .specify/specs/135-path-time-positioning/coverage-baseline.txt
+
+## Accounting (claim-time reading over the written tasks.md)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/135-path-time-positioning
+rc=0
+# companion (must be non-empty on a green run): claimed clauses 62, scanned files 454, clause universe 3651, FR universe 23
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 23 of 23 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+# uncovered beyond baseline: 0
+# FR universe: 23
+# FR claimed: 23
+# FR uncovered: 0
+# 0 error(s), 1 warning(s)   [warning: pre-existing 103 md-none files corpus-wide, baseline-internal]
+# status: ok
+
+## Claim distribution (from tasks.md [green:] tags; verified in test-evidence/plan-derived-coverage.txt)
+# contracts/positioning-semantics.contract.md: 14 unique claims C-01…C-14, ascending
+# contracts/grammar-and-anchors.contract.md: 19 unique claims C-15…C-33, ascending
+# contracts/engine-interface.contract.md: 15 unique claims C-34…C-48, ascending
+# contracts/declaration-and-wiring.contract.md: 14 unique claims C-49…C-62, ascending
+# total: 62 claims, 62 unique, 0 collisions, 0 uncovered beyond baseline
