@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only deterministic path-time positioning engine (Feature 135)."""
+"""Read-only deterministic path-time positioning engine."""
 import sys
 
 sys.dont_write_bytecode = True
@@ -805,6 +805,33 @@ def _open_repo(repo_arg):
     return RepoContext(path, bare, object_format, full_len, worktree, head_commit)
 
 
+def _tag_chain_missing_object(ctx, oid):
+    current = oid
+    for _ in range(100):
+        probe = _run_git(ctx, ["cat-file", "-t", current])
+        if probe.returncode != 0:
+            return True
+        kind = probe.stdout.decode("utf-8", "replace").strip()
+        if kind == "commit":
+            return False
+        if kind != "tag":
+            return False
+        body = _run_git(ctx, ["cat-file", "tag", current])
+        if body.returncode != 0:
+            return True
+        target = None
+        for line in body.stdout.split(b"\n"):
+            if line.startswith(b"object "):
+                target = line[len(b"object "):].strip().decode("ascii", "replace")
+                break
+            if line == b"":
+                break
+        if not target:
+            return False
+        current = target
+    return False
+
+
 def _resolve_commit(ctx, token, category):
     if category == "full-commit":
         if len(token) != ctx.full_len:
@@ -820,6 +847,8 @@ def _resolve_commit(ctx, token, category):
                 ctx, ["rev-parse", "--verify", "--end-of-options", "%s^{commit}" % token])
             if peel.returncode == 0 and peel.stdout.strip():
                 return peel.stdout.decode("utf-8", "replace").strip().lower()
+            if _tag_chain_missing_object(ctx, token):
+                raise LocatorFailure("object-missing", MSG_OBJECT_MISSING)
             raise LocatorFailure("revision-unresolvable", MSG_ANNOTATED_TAG_PEEL)
         raise LocatorFailure("revision-unresolvable", MSG_REVISION_NOT_COMMIT)
     if category == "abbreviated-commit":
@@ -850,6 +879,8 @@ def _resolve_commit(ctx, token, category):
                 ctx, ["rev-parse", "--verify", "--end-of-options", "%s^{commit}" % oid])
             if peel.returncode == 0 and peel.stdout.strip():
                 return peel.stdout.decode("utf-8", "replace").strip().lower()
+            if _tag_chain_missing_object(ctx, oid):
+                raise LocatorFailure("object-missing", MSG_OBJECT_MISSING)
             raise LocatorFailure("revision-unresolvable", MSG_ANNOTATED_TAG_PEEL)
         raise LocatorFailure("revision-unresolvable", MSG_REVISION_NOT_COMMIT)
     proc = _run_git(ctx, ["rev-parse", "--verify", "--symbolic-full-name", token])
@@ -866,10 +897,19 @@ def _resolve_commit(ctx, token, category):
             return commit
         raise LocatorFailure("revision-unresolvable", MSG_REVISION_NOT_COMMIT)
     direct = _run_git(ctx, ["rev-parse", "--verify", "--end-of-options", full_ref])
-    if direct.returncode == 0:
+    if direct.returncode == 0 and direct.stdout.strip():
         obj = direct.stdout.decode("utf-8", "replace").strip()
         type_proc = _run_git(ctx, ["cat-file", "-t", obj])
-        if type_proc.returncode == 0 and type_proc.stdout.decode("utf-8", "replace").strip() == "tag":
+        if type_proc.returncode != 0:
+            raise LocatorFailure("object-missing", MSG_OBJECT_MISSING)
+        obj_type = type_proc.stdout.decode("utf-8", "replace").strip()
+        if obj_type == "commit":
+            if len(obj) == ctx.full_len and all(char in HEX_LOWER for char in obj):
+                return obj
+            raise LocatorFailure("revision-unresolvable", MSG_REVISION_NOT_COMMIT)
+        if obj_type == "tag":
+            if _tag_chain_missing_object(ctx, obj):
+                raise LocatorFailure("object-missing", MSG_OBJECT_MISSING)
             raise LocatorFailure("revision-unresolvable", MSG_ANNOTATED_TAG_PEEL)
     raise LocatorFailure("revision-unresolvable", MSG_REVISION_NOT_COMMIT)
 
