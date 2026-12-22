@@ -5,7 +5,7 @@
 **Description**: 在整个框架中引入文件路径的时空定位机制：文件路径提供空间定位，Git 版本标识提供时间定位，只有两者结合才能明确指向一个文件或内容。建立单一概念 owner（`shared/definitions/path-time-positioning-definitions.md`）定义术语、组成（空间组件 + 时间组件，可选内容锚点与独立内容标识）、活路径引用 vs 时间冻结引用边界、规范形态与可接受变体/转义/往返、时间与对象类型语义、只读确定性引擎（`parse`/`format`/`resolve`/`check`，封闭结果类别与退出码，离线零写盘、不联网、不 fetch、不改 Git 状态）对非 Git/浅克隆缺对象/脏工作区/重命名不跟随/路径安全的如实失败、框架各面 MUST/MAY/MUST NOT 采用义务与兼容/迁移范围；复用-first，不新增第二套机制/存储/注册表/运行时/调度器/依赖/命令/技能。
 **Status**: Draft
 **Created**: 2026-12-22
-**Last Updated**: 2026-12-22（requirements 落盘：FR-001…FR-023 / SC-001…SC-010 / Shared Strings 6 条 / A-01…A-17 / RS-001…RS-008 / EP-001…EP-006；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass；E3 not-run-docs-only（stage_base=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b）；候选绑定扫描留 clarify 复扫）
+**Last Updated**: 2026-12-22（requirements 落盘：FR-001…FR-023 / SC-001…SC-010 / Shared Strings 6 条 / A-01…A-17 / RS-001…RS-008 / EP-001…EP-006；validator status ok 0 error / 0 warning；flow-class lookup execution / - / source=declaration；pre-analyze --stage requirements decision=pass；E3 not-run-docs-only（stage_base=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b）；候选绑定扫描留 clarify 复扫）；clarify 2026-12-22 落账：Mode A 9 条追加裁决（Q-03 保留独立 Feature 135 Draft 不改绑；Q-04 resolved 留 implement glossary `origin=auto`/`status=proposed`；Q-01/Q-02 保持 deferred 归 plan）；新增 `### 采用分类判据与面类映射` 表；FR-005…FR-014、FR-019、FR-021…FR-023 与 SC-002…SC-005、A-03…A-17、Edge Cases 收紧；validate-requirements status ok 0 error / 0 warning（462 行 / 33 definition rows / 6 shared strings）；pre-analyze --stage requirements decision=pass（0 error / 5 advisory 均为计划交付路径）；overlap-check decision=clear；flow-class execution / - / source=declaration；E3 not-run-docs-only（stage_base=b598bbfe57bec6629b0bcb38420e874657713e1d）；`**Input**` 未改动（114 字符 / UTF-8 306 字节 / SHA-256 `ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d`）
 
 **Readers**: spec-kit 维护者、框架代理与贡献者、下游项目读者——需要核对 Feature 135（Path-Time Positioning（文件路径的时空定位））的问题范围、需求契约、当前状态与交付面的读者；读者基准不新建，按 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者判定。
 **Reading scenario**: 当需要核对 Feature 135 的定义、规范形态、解析/校验语义、框架采用义务、阶段状态与证据，或追溯其 requirements 阶段裁决时打开本文档。
@@ -32,6 +32,18 @@ Requirements 阶段（2026-12-22，无人值守自裁决）：
 
 门读数：`validate-requirements.py` status ok（0 error / 0 warning；431 行 / 33 definition rows / 6 shared strings；七项检查全 pass）；`flow-class-check.py --action lookup --unit-id "spec:135-path-time-positioning"` → `flow_class=execution`、`flow_type=-`、`source=declaration`（rc 0）；`pre-analyze-check.py --stage requirements --repo .` decision=pass（0 error；missing-path advisory 为 plan/implement 交付路径）；E3 `not-run-docs-only`（`test-evidence/requirements.jsonl`）。
 
+Clarify 阶段（2026-12-22，Mode A，无人值守自裁决）追加 9 条裁决（`## Clarifications` Session 2026-12-22）：
+
+- **Q-03（resolved）**：按 reuse-first 门复扫保留独立 Feature 135（`Draft` 不迁移、不改绑；128 数据行 / 119 详情文件 / 主题关键词仅自身与两处无关命中 / 保留标识符 0 命中 / 候选无同主题 sibling 先例；读数见 `test-evidence/clarify-binding-rescan.txt`）。
+- **Q-04（resolved）**：词汇表词条留 implement 收尾经既有 glossary 协议以 `origin=auto` / `status=proposed` 落盘并指向 owner（unattended 无用户确认，不用 `user`/`confirmed`）；本阶段不写入 `.specify/glossary.md`。**Q-01/Q-02（保持 deferred）**：分别归 `/speckit.plan` 的 CLI/JSON/文案/事实精确键名与 plan Fact Impact Sweep 精确接线集合；其语义边界已由本次 clarify 固定。
+- **规范形态与转义（Q/A 3）**：第一个 `:` 切分（路径内 `:`、`@`、空格、Unicode 字面数据）；首个未转义 `#` 分锚点、首个 `=` 分种类/值；封闭转义闭集恰为 `%25`/`%23`（大写），其他 `%XX`/孤立 `%`/未转义 `#` 一律 `invalid-locator`；`parse(format(x)) == x` 的 `x` 限规范结构化位置值（不含内容标识）；`format` 只接受完整小写提交 ID/合法路径/规范锚点并拒绝缩写、可变 ref、大写十六进制；既有 `path#Heading` 语法/行为不变（FR-006、SC-002）。
+- **内容锚点语义（Q/A 4）**：`line`（无符号无前导零 1-based 十进制、LF 切行、空 blob 0 行）、`heading`（与 `path#Heading`/`pin-audit.py::_heading_texts` 同源、去首尾空白逐字相等、区分大小写、全 blob 恰命中一次）、`symbol`（ASCII 标识符 `[A-Za-z_][A-Za-z0-9_]*`、整标识符字面匹配、全文含注释/字符串恰一次、不做语言语义解析）；空锚点值 `invalid-locator` vs 非空非法值 `anchor-unresolvable`；二进制 = 严格 UTF-8 解码失败或含 NUL（带锚点 `anchor-unresolvable`）；内容标识独立于文本语法与往返比较，格式非法退出 2、不匹配 `content-mismatch`（FR-005、FR-008、SC-002）。
+- **时间与仓库状态（Q/A 5）**：完整提交 ID 40/64 位须匹配仓库对象格式、小写十六进制；完整形状长度不符/缩写歧义/非 commit/annotated tag 剥离后非 commit 判 `revision-unresolvable`；可变 ref 调用时一次解析并归一化，冻结载体只允许完整提交 ID；工作区观察四值 `not-applicable`/`clean`/`dirty`/`absent` 的精确判定条件；解析只针对提交树/blob，不读工作树/索引内容；浅克隆 `object-missing` 不 fetch；显式仓库上下文、禁止引擎自身路径或 `.specify/` 祖先搜索自定位，嵌套 worktree 解析为其自身 gitdir/HEAD/对象库（FR-010…FR-012、SC-004）。
+- **采用分类判据（Q/A 6）**：新增 `### 采用分类判据与面类映射` 表（判据问句 + 14 个面类映射）；活路径引用与时间冻结引用边界、混合载体按字段/行归类、多提交记录逐路径绑定、既有指针前缀/文法不变且不造第二套文法（FR-013、FR-014、SC-005）。
+- **引擎契约与复用边界（Q/A 7–9）**：`parse`/`format`/`resolve`/`check` 四动作语义闭合；退出码 `2>1>0`、空输入集合退出 2、批量输入序稳定带索引、重复项各自独立；11 类封闭结果与 `format` 拒绝归类；声明事实经 `declaration_reader` 读取失配/损坏退出 2；既有 owner（pinning/pin-audit、evidence、journal、seal、skill-reference、docs pointer、`path:line`、feedback/wrap-up、SDD 阶段链/状态脊、observer/journal）语义与格式不变；新增落点恰为一个 owner 文档、一份最小声明事实、一个只读引擎 + 指针接线 + 守卫/镜像/glossary 义务（FR-007…FR-009、FR-018…FR-022、SC-003、SC-007、SC-009）。
+
+clarify 门读数：`validate-requirements.py` status ok（0 error / 0 warning；462 行 / 33 definition rows / 6 shared strings）；`pre-analyze-check.py --stage requirements` decision=pass（0 error / 5 advisory 均为计划交付路径）；`overlap-check.py` decision=clear；`flow-class-check.py --action lookup` execution / - / source=declaration；E3 `not-run-docs-only`（`test-evidence/clarify.jsonl`，stage_base=`b598bbfe57bec6629b0bcb38420e874657713e1d`）；`**Input**` 逐字未改。
+
 ## Key Changes
 
 1. 概念 owner 文档 `shared/definitions/path-time-positioning-definitions.md`（+ `.specify/shared/` 镜像）：术语与定义、组成、活路径 vs 时间冻结区分、相邻概念边界表、规范形态与可接受变体/转义/往返、时间/锚点/内容标识值域、解析与校验语义（封闭结果与退出码）、框架面采用分类表、兼容与非目标（FR-002…FR-006、FR-013、FR-014）。
@@ -48,10 +60,11 @@ Requirements 阶段（2026-12-22，无人值守自裁决）：
 - Feature Detail: .specify/features/135-path-time-positioning.md
 - Requirements: .specify/specs/135-path-time-positioning/requirements.md
 - Quality Checklist: .specify/specs/135-path-time-positioning/checklists/requirements.md
-- Evidence: .specify/specs/135-path-time-positioning/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-22.txt / candidate-binding.txt / requirements.jsonl）
+- Evidence: .specify/specs/135-path-time-positioning/test-evidence/（flow-class-lookup-before.txt / flow-class-lookup.txt / requirements-validator.txt / pre-analyze.txt / verbatim-check.txt / measurements-2026-12-22.txt / candidate-binding.txt / requirements.jsonl）；clarify 证据（clarify-binding-rescan.txt / clarify-taxonomy-scan.txt / clarify-gates.txt / clarify.jsonl）
 
 ## Status Tracking
 
 | Date | Stage | Status | Note |
 |------|-------|--------|------|
 | 2026-12-22 | requirements | Draft | FR-001…FR-023 / SC-001…SC-010 / Shared Strings 6 / A-01…A-17 / RS-001…RS-008 / EP-001…EP-006；`validate-requirements.py` status ok（0 error / 0 warning；431 行 / 33 definition rows / 6 shared strings）；flow-class lookup `execution` / `-` / `source=declaration`；`pre-analyze-check --stage requirements` decision=pass（0 error；missing-path advisory 为 plan/implement 交付路径）；E3 `not-run-docs-only`（stage_base=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b）；Feature 135 注册为 Draft（Total Features 127 → 128）；候选绑定留 clarify 复扫（A-03 / Q-03） |
+| 2026-12-22 | clarify | Draft | Mode A 9 条追加裁决（Q-03 保留独立 Feature 135 Draft 不改绑；Q-04 resolved；Q-01/Q-02 deferred 归 plan）；新增 `### 采用分类判据与面类映射` 表；规范形态/封闭转义 `%25`/`%23`/锚点判据/时间与工作区观察/引擎动作与退出码/批量与空输入/既有 owner 边界收紧；FR 23 / SC 10 / Assumptions 17 / Shared Strings 6（计数不变）；`validate-requirements.py` status ok（0 error / 0 warning；462 行 / 33 definition rows / 6 shared strings）；`pre-analyze-check --stage requirements` decision=pass（0 error / 5 advisory 均为计划交付路径）；`overlap-check` decision=clear；flow-class lookup `execution` / `-` / `source=declaration`；E3 `not-run-docs-only`（stage_base=b598bbfe57bec6629b0bcb38420e874657713e1d）；`**Input**` 未改 |

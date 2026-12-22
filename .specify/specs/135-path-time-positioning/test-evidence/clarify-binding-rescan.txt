@@ -1,0 +1,55 @@
+# Clarify binding re-scan — 135-path-time-positioning (clarify stage, 2026-12-22)
+
+Read-only measurements in this worktree at stage_base b598bbfe57bec6629b0bcb38420e874657713e1d
+(feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b). Binding-rule owner:
+`.specify/shared/workflow/feature-integration.md` § Feature Binding Rules.
+
+## Q-03 — reuse-first Feature binding re-scan (clarify adjudication)
+
+Registry and detail scan (read-only):
+- `.specify/features.md`: 128 data rows (`grep -c '^| [0-9][0-9][0-9]'` = 128), `**Total Features**: 128`;
+  row 135 present with Status `Draft`, Feature Details `.specify/features/135-path-time-positioning.md`,
+  Spec Path `.specify/specs/135-path-time-positioning/requirements.md` (registered at requirements).
+- `.specify/features/*.md`: 119 detail files; topical keyword scan
+  `grep -rilE '时空|spatiotemporal|spatio-temporal|path-time|path_time|路径.*时间|时间.*路径|时间定位|空间定位'`
+  hits only `.specify/features/135-path-time-positioning.md` (own detail) and `.specify/features.md` (own
+  135 row); two additional detail hits are incidental Chinese-pattern matches with unrelated subjects:
+  `069-execution-expression-sdd.md:94` ("时间 + 切片状态 + 详情路径") and
+  `071-review-code-integration.md:30,32,34` ("base..head 且 head 在运行开始时解析一次" / review range).
+- Reserved-identifier re-check: `spatiotemporal|spatio-temporal|path-time|path_time|时空定位` over
+  `shared/ skills/ templates/ scripts/ src/ docs/` (excluding `__pycache__`) = 0 hits.
+
+Candidate roster re-checked (requirements Related Feature table; Status read from `.specify/features.md`):
+- 120 Pinning Methodology — Ready for Review (bound specs: 120-pinning-methodology, 132-pinning-audit)
+- 132 Pinning Audit — Ready for Review (bound spec: 132-pinning-audit)
+- 083 元技能治理：机制/策略分离与技能引用归一化 — Ready for Review (bound spec: 083-mechanism-policy-separation)
+- 038 Evidence Infrastructure — Implemented (bound spec: 034-evidence-infra)
+- 096 SDD Observer Agent — Ready for Review (bound spec: 096-sdd-observer-agent)
+- 099 Speckit Seal — Ready for Review (bound specs: 074-goal-team-sdd-unification, 099-speckit-seal, 100-seal-slice-archive)
+- 058 无人值守 SDD 循环驱动机制 — Implemented (bound specs: 058-sdd-loop-driver, 067-loop-efficiency-hardening, 075-sdd-loop-efficiency)
+- 124 Documentation Pattern Discipline — Ready for Review (bound spec: 124-docs-pattern-discipline)
+- 105 Runtime Store Layout — Ready for Review (legacy index-only row: no own detail file; Feature Details
+  points to `.specify/features/024-specification-workspace-versioning.md`; Spec Path
+  `.specify/specs/105-runtime-store-layout/requirements.md`)
+- 123 Commission Fidelity — Implemented (bound spec: 123-commission-fidelity)
+- 129 Docs Evidence Gate — Ready for Review (bound spec: 129-docs-evidence-gate)
+
+Binding-precedent heuristic (feature-integration.md rule 1): no candidate carries a topical sibling spec
+that absorbed path + Git-version composite positioning work — 120/132 own pinning methodology and pin
+audit (spatial-only `path#Heading` locator + read-only audit); 038 the evidence layer; 096 journal
+pointers; 099 seal receipts; 058 the SDD driver/state spine; 124 docs pointer grammar; 105 storage
+layout; 123 commission fidelity; 129 docs evidence gate; 083 skill-reference grammar. Each candidate is
+an adjacent/boundary owner, none owns the composite path + Git version positioning scope.
+
+Adjudication (Q-03): KEEP standalone Feature 135 (`Path-Time Positioning（文件路径的时空定位）`,
+Status `Draft`). No rebind.
+- `/speckit.clarify` owns no status transition (feature-integration.md § Status State Machine):
+  Status remains `Draft`; no other Feature row is edited or regressed.
+- Registration duties were discharged at requirements (index row 135 + detail file exist); clarify
+  records this re-scan outcome in requirements.md (Related Feature / A-03 / Q-03), the Feature 135
+  detail file and the index row's Last Updated cell only.
+
+## overlap-check baseline (read-only, before clarify edits)
+
+command: python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/135-path-time-positioning --repo .
+result: decision=clear current_spec=135-path-time-positioning checked_specs=["135-path-time-positioning"] overlaps=[] note="current feature has no declaration artifact" rc=0
