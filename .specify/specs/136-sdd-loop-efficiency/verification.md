@@ -177,7 +177,7 @@ Completion Gate verdict: GATE-1 PASS; GATE-2 PASS; GATE-3 recorded (41/47 rows `
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
-HARD_GATE_END_SHA=PENDING_CANDIDATE_C
+HARD_GATE_END_SHA=75133ccd38022c7a3cd56b88d5843ee373b23e13
 
 ## Notes
 
