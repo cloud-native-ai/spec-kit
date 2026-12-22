@@ -1,6 +1,6 @@
 ---
 contract: handoff/v1
-state: active
+state: fulfilled
 goal_slug: 136-sdd-loop-efficiency
 team_slug: 136-sdd-loop-efficiency
 created: 2026-12-23
