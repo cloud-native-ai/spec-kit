@@ -30,6 +30,7 @@ skill 本体是**自包含手册**（SKILL.md + references/ + scripts/），三�
 - 投递后宿主按手册驱动循环：断点探测 → 阶段派发（远端脱离后台自跑；本地经 fork / subprocess 进程承载）→ 统一监听（fork 子进程与远端 runner 同规：长轮询窗口，事件优先）→ 哨兵与独立校验 → 续环 → git 状态判定合并收尾。
 - **目标项目侧依赖**：仅当子代理要在目标项目执行 `/speckit.*` 阶段命令时，目标项目才需要具备 `.specify/` 结构；目标项目无 `.specify/` 时机制报告停线、不自动初始化。
 - **与 setup / house-keeping 的交接**：目标解析共享 `shared/workflow/target-resolution.md`；本技能强依赖 `.specify/`，从显式路径/会话 cwd 向上搜索最近的合法 `.specify/` 根，找不到就拒绝执行并 handoff `sdd-project-setup` / 提示 `specify init`。preflight ⑤ fail → `sdd-project-setup` 做 bootstrap；setup 返回 `bootstrap-complete / maintenance-pending` → `sdd-house-keeping` H1–H4 做首次维护，H4 三条件成立才是 `ready`；house-keeping 不可用时，只有 preflight ⑤ 通过才可继续并记 `maintenance=not_evaluated`。目标项目已初始化、仅需维护 → 直接 `sdd-house-keeping`；本技能不执行初始化或周期维护，只推进 SDD 阶段。
+- **阶段提示词默认纪律（方向 1 指针）**：每次阶段派发的第②段执行要求（工具批处理与阅读最小化）的 owner 是 `references/stage-prompts.md` § 第②段「执行要求（默认纪律，每次派发原样携带）」；相邻面只携带指针或受守卫投影，本页不复述条款或阈值。
 
 ## 机制归属（Feature 060 委派化）
 
@@ -78,6 +79,7 @@ skill 本体是**自包含手册**（SKILL.md + references/ + scripts/），三�
 - **与 watcher 的关系**：有活动 watch target 时 `loop_state` 与 `watch-target.sh` 的判定逐字一致（`verdict_source=watcher`）；无 target 时按 `requirements.md` FR-004 的优先级在本地派生（`verdict_source=derived`）。判定状态机与退出码语义的 owner 是 `references/watch-model.md`，本入口不复述、不改写。
 - **与 Registry 的关系**：`scripts/line-registry.py` 的条目提供路径与 `stage` 回退（显式参数 > Registry 条目 > 环境约定 > `null`）；条目缺失记 `status=missing` 且不致命，绝不猜路径、不扫进程。
 - **只读边界**：快照与 `check-spine` 不改任何 mtime、不写四件套与工作树；`stop` 只是建议，停线须在最终快照与用户显式决定之后由 `recover stop --apply` 执行。恢复的规则、锁/隔离/上送件/恢复记录字段 owner 是 `references/state-awareness.md`。
+- **驱动上下文预算与阈值前交接（方向 2 指针）**：上下文预算与阈值前交接规则的 owner 是 `references/state-awareness.md` § 驱动者生命周期与 watchbeat 写入契约（子节「上下文预算与阈值前交接」）；skill 手册 Hard Requirements 第 17 条只携带运行期指针，本页不复述规则表或值域。
 
 ## 运行效率优化（075-sdd-loop-efficiency 切片；058 演化）
 
@@ -87,6 +89,7 @@ skill 本体是**自包含手册**（SKILL.md + references/ + scripts/），三�
 - **两槽位测试预算**：每线只有 implement 起点 baseline 与 review 后 closure 两次全量；中间阶段与 review 用 `targeted-set-v1` 定向集并记录证据；槽外全量必须是有原因与证据的显式例外，缺失证据报 `unknown`。
 - **plan 只小修约束**：plan 完成后下游只允许小修并须 `PLAN-EDIT:` 声明；实质改动必须显式异常回传并由驱动按两分支处置；requirements 门内变更按最新锚点 re-baseline。
 - **进度可见与脱离**：阶段 runner 默认 stream-json，原始事件流与派生 live log 同时保留；本地与远端都用 `nohup` 脱离；`--once` 重入只核验、不重派。
+- **定向测试调用约定（方向 4 指针）**：单测节点/单测文件、一般定向小集与全量槽位的调用形态映射 owner 是 `references/efficiency-model.md` §2.9 定向测试调用约定；各调用面只携带 operative tokens 或 §2.9 指针，本页不复述映射表。
 
 **上游效率门（2026-10-21 增补）**：
 
@@ -107,6 +110,7 @@ skill 本体是**自包含手册**（SKILL.md + references/ + scripts/），三�
 - **团队形状**：`templates/stage-team-preset.md` 是运行域 preset——不写入 `.specify/teams/`，不改 `create-team` / `run-team`。
 - **报表**：`scripts/wp-report.py` 从状态脊派生协调报告；缺失来源记 `not_evaluated`。
 - **边界**：只新增 U4 之前的步骤；哨兵、U4、阶段链、两槽位测试预算、plan 小修约束，以及 064/067/068 语义均不变。
+- **写包并行准入与纯证据/文档小包合并（方向 3 指针）**：并行准入判据（`write_isolation=worktree` 并发或具名串行理由）、纯证据/文档小包合并的闭白名单与有界/无环/覆盖完整判据、以及合并后每结果包仍恰一独立 verifier 的语义，owner 是 `references/decomposition-model.md` §13 / §13.6 / §15（WG-19 `serial-unjustified` 门禁见 §12 与 `scripts/wp-gate.py`）；093 事实文件（`serial-reason.yaml` / `concurrency-slot-and-reserve.yaml` / `effective-concurrency.yaml`）只读引用、本页不复述判据与值域。
 
 ## 并发归属与生命周期
 

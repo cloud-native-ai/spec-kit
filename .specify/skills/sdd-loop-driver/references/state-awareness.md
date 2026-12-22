@@ -195,7 +195,22 @@ probe 模式下不执行本地 git 证据计算，因此 `uncommitted_artifacts=
 - **同回合派发+监听**：U2 派发与首个 U3 监听窗口 MUST 在同一驱动回合内启动；只派发不监听属生命周期违规。
 - **结束会话前先写脊**：驱动者确须结束会话前 MUST 把状态脊写为 `stalled` 或 `reentry-required`（含当前阶段、已试次数、最近判定与证据指针）并显式上报；静默退出不是合法输出。
 - **watchbeat 写入义务**：驱动者在每个 U3 窗口开始写 `<state-dir>/watchbeat-<line>-<stage>`（`event=watch-window`）、窗口返回刷新（`event=watch-return`）；单行空格信封字段为 `run=<run_id>`、`stage=<stage>`、`window=<整数秒>`、`at=<整数 epoch>`、`event`；写入 MUST 原子覆盖（临时文件 + 替换或单行短写）。该标记**只证驱动者存在**、不是存活证据、不参与完成/存活判定（也不参与 `loop_state`、`DONE`、attempt 计数或任何 watcher 判定）。`snapshot` 只读消费不写；`recover watch --apply` 只刷新 `event=watch-return`（不写脊、不写恢复记录、不递增 attempt）。watch 判定与阈值的唯一 owner 仍是 `references/watch-model.md`。
-- **`check-spine` 调用点**：`check-spine` 在每次 U2 派发前与写 `stalled` 前运行，非零结果阻断该动作并把校验结果记录到状态脊（以脊散文或未知 `spine_*` 字段记录，不新增被校验器要求的必填键）。
+- **`check-spine` 调用点**：`check-spine` 在每次 U2 派发前与写 `stalled` 前运行，并在写 `reentry-required` 前同样运行；非零结果阻断该动作并把校验结果记录到状态脊（以脊散文或未知 `spine_*` 字段记录，不新增被校验器要求的必填键）。
+
+### 上下文预算与阈值前交接（context budget & pre-threshold handoff）
+
+本小节是 driver 上下文预算纪律与阈值触发语义的详细 owner；`SKILL.md` Hard Requirements 只给运行期指针/摘要，其他文件只引用本小节，不复制阈值表，调优 MUST 只改本小节并同步守卫字面量。
+
+- **禁止整份回读（CB-02）**：driver MUST NOT 把 `raw-*.jsonl`、大 `log-*.log` 或整份 evidence 原文读入自身会话上下文；例外仅限当前编辑目标，或低于 `.specify/shared/guidelines/token-efficiency.md` § 小文件阈值，或按该文件 § 升级阶梯逐级升级并记录理由。
+- **摘要来源与上限（CB-03）**：driver 消费 watcher 状态、verdict、evidence 或日志时 MUST 只消费脚本摘要、verdict 计数/失败名、`git diff --stat` 或 `loop-state.py --action snapshot` 的字段投影；每个 driver 工具输出的摘要规模 MUST 不超过 `.specify/shared/guidelines/token-efficiency.md` § 小文件阈值（只以指针引用，不复制阈值表），超限读取仅按 CB-02 例外处理。
+- **投影恢复（CB-04）**：窗口返回或阶段边界时 driver MUST 用脚本摘要或 `loop-state.py --action snapshot` 投影恢复状态上下文，MUST NOT 重读整份日志或 raw 流来“恢复现场”；`snapshot` 只读语义保持不变。
+- **阈值触发（CB-05，单点 owner）**：driver 观测到上下文使用达到配置窗口的 **80%** 或宿主触发一次压缩事件时（二者先到为准）MUST 在继续下一阶段/下一监听窗口之前执行下面的交接投影；该阈值数值与触发语义单点定义在本小节，其他文件只引用本小节，调优 MUST 只改本小节并同步守卫字面量。
+- **客户端中性与边界节奏（CB-06）**：触发规则 MUST 客户端中性，不要求任何客户端专有字段（仓内未定义的字段一律不得作为必需输入）；宿主可观测上下文比例或压缩事件时按 CB-05 触发；宿主不暴露此类读数或信号时，driver MUST 在每个阶段/包边界检查点强制执行同一交接投影，并在收到压缩事件时立即执行；MUST NOT 要求客户端 API 扩展，也不得凭猜测声明未达阈值。
+- **状态脊交接记录（CB-07）**：交接 MUST 写入既有状态脊机读 fence（`<!-- loop-state:begin -->` … `<!-- loop-state:end -->`），携带键集：`spine_schema: v1`、`spine_state: reentry-required`、`spine_stage`（八个已知阶段之一）、`spine_attempt`（非负整数）、`spine_last_verdict`（watcher 判定集 `RUNNING/DONE/INCOMPLETE/ANOMALY/FAILED/DEAD/TIMEOUT/NO_SIGNAL` 内任一；`reentry-required` 接受任意已记录判定）、`spine_evidence`（至少一个非空指针的逗号分隔列表）与 `spine_next_action`（driver 必填；`next_action` MUST 写作 `spine_next_action`，作为未知 `spine_*` 键被保留且不报违规）。`check-spine` 对 `reentry-required` 的逐状态必填集合恰为 `spine_stage`、`spine_attempt`、`spine_last_verdict`、`spine_evidence`（加上全局 `spine_schema`/`spine_state` 共六键，不含 `spine_next_action`）；非 `spine_` 前缀键触发 `non-spine-key`，空值触发 `empty-value`，缺必填键触发 `missing-required-field`。MUST NOT 新建第二状态存储、第二台账或守护进程。
+- **写前校验（CB-08）**：`check-spine` 在既有“每次 U2 派发前与写 `stalled` 前运行”之外扩展为写 `reentry-required` 前同样运行；非零结果阻断该交接动作并把校验结果记录到状态脊（以脊散文或未知 `spine_*` 字段记录，不新增被校验器要求的必填键）。既有 `check-spine` 退出码 0/1/2 与 `result=pass|failed` 语义不变。
+- **重入复用与在跑工作保持（CB-09）**：交接后续跑 MUST 复用既有 `loop-state.py` 的 snapshot / check-spine / recover 与 `reentry-required` 重入通道；MUST 保留运行中子进程身份（不 kill 子进程、不丢 runner 身份、不删证据）；MUST NOT 重派已完成阶段（续跑状态只从状态脊/既有记录读取，不依赖会话记忆）；MUST NOT 新建第二状态存储、第二台账或守护进程；既有 `snapshot` 只读与 `recover` 默认 dry-run（零写零锁零提交，只有 `--apply` 才落盘）语义保持不变。
+- **置 `reentry-required` 而非 `stalled`（CB-10）**：阈值/边界交接 MUST 置 `spine_state: reentry-required`，不得置 `stalled`（`stalled` 仍需 `spine_stall_reason` 且与 `DONE` 判定冲突，只用于停线上送）；`reentry-required` 下 `spine_last_verdict` 接受任意已记录判定，不得额外强制 RUNNING 冲突规则——既有 `check-spine` 的 `verdict-state-conflict` 判定只适用于 `done`/`retrying`/`stalled`/`running`，不适用于 `reentry-required`。
+- **晚到或后台化 watcher 结果重导（CB-11）**：watcher tool_result 晚于窗口/期限交付或被宿主移入后台时，driver MUST 用 `watch-target.sh --once` 与 `loop-state.py --action snapshot` 重新导出权威状态并按既有 U4/U5 规则路由：不把晚到的 `DONE`/`FAILED`/`ANOMALY` 误判为超时，也不因窗口到期伪判完成；收到 `TIMEOUT` 后先跑一次 `--once` 最终快照，`pid=alive` 且 `heartbeat=fresh` 时不得仅凭 TIMEOUT 停线或杀进程。HR4（先写脊后动）、HR5（同回合派发+监听、结束会话前写 `stalled`/`reentry-required`）、HR9（监听命令携带字面量递增 `--iter`）原文与 watcher 判定状态机/退出码 10–16 MUST 保持不变。
 
 ## 退出码与只读边界
 

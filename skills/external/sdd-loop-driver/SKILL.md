@@ -154,6 +154,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - **何时拆解**：`auto` 仅在门返回 `admit`、至少两个包且 WG-13 收益测试成立时拆解；否则 `single-package`（`reason=not-beneficial`）。不可表示、门在唯一一次修复后仍拒绝、或拆解层不可用（exit 2）→ `fallback`，具名原因，且绝不运行部分包集。
 - **门**：`scripts/wp-gate.py --check plan|preflight|retry`——确定性、stdlib-only、不派发、不写脊；拒绝码与退出码以 §12 和 `contracts/wp-gate.md` 为准。
 - **调度**：§13——依赖验证后才就绪、写包独占、只读并发受 `slot_cap` 限制、失败隔离、重入不重派。
+- **并行准入与纯证据/文档小包合并（方向 3 指针）**：写包并行准入判据、WG-19（`serial-unjustified`）与纯证据/文档小包合并的闭白名单及有界/无环/覆盖完整判据，owner 是 `references/decomposition-model.md` §13 / §13.6（§12 WG-19；§15 每结果包仍恰一独立 verifier）；093 事实文件 `.specify/shared/declarations/facts/serial-reason.yaml`、`concurrency-slot-and-reserve.yaml`、`effective-concurrency.yaml` 只读引用、本节不复述值域。
 - **先划分后派发（C-073）**：协调者 MUST 先产出包集再派发——每个包命名其范围、输入与输出路径；派发临时包（ad hoc packages）即 `unpartitioned`。协调者自身工具集缺派发能力时，该包集仍是可用的交付物（后到的可派发执行者无需重新推导）。
 - **真实执行形态（C-074）**：协调者 MUST 报告实际达成的执行形态，即使它是串行——「划分就绪、执行串行」是具名披露（附理由码），MUST NOT 沉默；不得把串行运行呈现为并发。
 - **能力裁决与槽位上限逐次下传（C-071）**：每次派发 MUST 携带当次读出的能力裁决与槽位上限；一次派发 MUST NOT 继承上一次派发的读数；本规则只加派发载荷，不改任何步骤顺序。

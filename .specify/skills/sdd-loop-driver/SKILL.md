@@ -127,6 +127,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 14. **方向审计（Direction audit）**：每个检查点 MUST 包含五问方向审计（owner：`references/checkpoint-protocol.md` § Direction audit）；驱动 MUST 按 T0/T1/T2 分层重载方向契约与 Hard Requirements（T0 每检查点、T1 每阶段边界/轮次上限/压缩后、T2 仅在派发形态不清或处置卡死时），审计判定只有 `on-track` / `correction-applied` / `decision-needed` 三值，结论是陈述、MUST NOT 以征求用户「继续」收尾（HR1）。
 15. **结算指针（派发职责，owner 按指针）**: 本驱动派发的每个阶段尝试按 `.specify/shared/definitions/superagent-definitions.md` § Termination 结算（C1 四件套 + stage sidecar/spine；判定面 `.specify/scripts/python/role-edge-check.py --action settle`）；本节只给指针，不复制值表、证据矩阵或载体私有判定副本。
 16. **校验与恢复纪律**：`scripts/loop-state.py --action check-spine` 是只读校验动作（退出码 0/1/2）；`scripts/loop-state.py --action recover` 默认 dry-run（零写、零提交、零移动、零加锁），只有显式 `--apply` 才按裁决动作落盘；两者规则、恢复动作/结果封闭集与锁/隔离/上送件/恢复记录字段的 owner 是 `references/state-awareness.md`，本手册只给调用纪律指针，不复述表。
+17. **上下文预算与阈值前交接（运行期指针）**：driver 上下文预算规则的详细 owner 是 `references/state-awareness.md` § 驱动者生命周期与 watchbeat 写入契约，本手册只给指针与要点、不复述规则表：driver MUST NOT 把 `raw-*.jsonl`、大 `log-*.log` 或整份 evidence 原文读入自身会话（例外仅当前编辑目标或按 `.specify/shared/guidelines/token-efficiency.md` § 升级阶梯记录理由）；只消费脚本摘要、verdict 计数/失败名、`git diff --stat` 或 `loop-state.py --action snapshot` 的字段投影，输出摘要按 `token-efficiency.md` § 小文件阈值指针（不复制阈值表），并以摘要或快照而非重读日志恢复上下文。driver 观测到上下文使用达到配置窗口的 80% 或宿主触发压缩事件（先到为准）时，MUST 在继续下一阶段/下一监听窗口前把交接写入既有状态脊机读 fence：`spine_schema: v1`、`spine_state: reentry-required`（不置 `stalled`）、`spine_stage`、`spine_attempt`、`spine_last_verdict`、`spine_evidence`、`spine_next_action`，写 `reentry-required` 前运行 `check-spine`；规则客户端中性（不要求仓内未定义的客户端专有字段），宿主无可观测读数时在每个阶段/包边界检查点执行同一交接投影；续跑复用既有 `loop-state.py` snapshot / check-spine / recover 与 `reentry-required` 重入通道，保留运行中子进程身份、不重派已完成阶段、不建第二状态存储/第二台账/守护进程。watcher 结果晚到或后台化时用 `watch-target.sh --once` 与 `loop-state.py --action snapshot` 重导权威状态，不误判 TIMEOUT/DONE。HR4、HR5、HR9 原文保持不变。
 ## Discipline Defaults
 
 阶段提示词骨架第二段把五条默认纪律写进每次派发；纪律全文与 owner 是 `references/stage-prompts.md` § Stage Prompt Skeleton，本手册不复述。
@@ -153,6 +154,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - **何时拆解**：`auto` 仅在门返回 `admit`、至少两个包且 WG-13 收益测试成立时拆解；否则 `single-package`（`reason=not-beneficial`）。不可表示、门在唯一一次修复后仍拒绝、或拆解层不可用（exit 2）→ `fallback`，具名原因，且绝不运行部分包集。
 - **门**：`scripts/wp-gate.py --check plan|preflight|retry`——确定性、stdlib-only、不派发、不写脊；拒绝码与退出码以 §12 和 `contracts/wp-gate.md` 为准。
 - **调度**：§13——依赖验证后才就绪、写包独占、只读并发受 `slot_cap` 限制、失败隔离、重入不重派。
+- **并行准入与纯证据/文档小包合并（方向 3 指针）**：写包并行准入判据、WG-19（`serial-unjustified`）与纯证据/文档小包合并的闭白名单及有界/无环/覆盖完整判据，owner 是 `references/decomposition-model.md` §13 / §13.6（§12 WG-19；§15 每结果包仍恰一独立 verifier）；093 事实文件 `.specify/shared/declarations/facts/serial-reason.yaml`、`concurrency-slot-and-reserve.yaml`、`effective-concurrency.yaml` 只读引用、本节不复述值域。
 - **先划分后派发（C-073）**：协调者 MUST 先产出包集再派发——每个包命名其范围、输入与输出路径；派发临时包（ad hoc packages）即 `unpartitioned`。协调者自身工具集缺派发能力时，该包集仍是可用的交付物（后到的可派发执行者无需重新推导）。
 - **真实执行形态（C-074）**：协调者 MUST 报告实际达成的执行形态，即使它是串行——「划分就绪、执行串行」是具名披露（附理由码），MUST NOT 沉默；不得把串行运行呈现为并发。
 - **能力裁决与槽位上限逐次下传（C-071）**：每次派发 MUST 携带当次读出的能力裁决与槽位上限；一次派发 MUST NOT 继承上一次派发的读数；本规则只加派发载荷，不改任何步骤顺序。
