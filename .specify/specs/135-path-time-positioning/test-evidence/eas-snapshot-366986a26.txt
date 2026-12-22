@@ -1,0 +1,84 @@
+# Expected Artifact Set snapshot — 135-path-time-positioning
+# Source: .specify/specs/135-path-time-positioning/plan.md § Expected Artifact Set at plan commit 366986a26
+# Frozen allowed-delta referent for requirements.md SC-010 ②; does not follow later plan.md edits.
+source_commit: 366986a26
+source_path: .specify/specs/135-path-time-positioning/plan.md
+member_count: 74
+list_sha256: 758415ad484580784f364f83856a526a263cdfdff403cccbafcb9fc0c50837b9
+# list_sha256 = SHA-256 of the member lines below (listed order, each LF-terminated).
+# Recompute: awk '/^members:$/{f=1;next} f' <this-file> | sha256sum
+members:
+.specify/specs/135-path-time-positioning/plan.md
+.specify/specs/135-path-time-positioning/research.md
+.specify/specs/135-path-time-positioning/data-model.md
+.specify/specs/135-path-time-positioning/contracts/positioning-semantics.contract.md
+.specify/specs/135-path-time-positioning/contracts/grammar-and-anchors.contract.md
+.specify/specs/135-path-time-positioning/contracts/engine-interface.contract.md
+.specify/specs/135-path-time-positioning/contracts/declaration-and-wiring.contract.md
+.specify/specs/135-path-time-positioning/quickstart.md
+.specify/specs/135-path-time-positioning/feature-ref.md
+.specify/specs/135-path-time-positioning/tasks.md
+.specify/specs/135-path-time-positioning/verification.md
+shared/definitions/path-time-positioning-definitions.md
+.specify/shared/definitions/path-time-positioning-definitions.md
+shared/declarations/facts/path-time-positioning.yaml
+.specify/shared/declarations/facts/path-time-positioning.yaml
+shared/declarations/contract.yaml
+.specify/shared/declarations/contract.yaml
+scripts/python/path-time-positioning.py
+.specify/scripts/python/path-time-positioning.py
+shared/definitions/framework-map.md
+.specify/shared/definitions/framework-map.md
+shared/workflow/evidence-step.md
+.specify/shared/workflow/evidence-step.md
+shared/workflow/feature-integration.md
+.specify/shared/workflow/feature-integration.md
+shared/workflow/acceptance-hardening.md
+.specify/shared/workflow/acceptance-hardening.md
+templates/commands/implement.md
+templates/commands/review.md
+templates/commands/seal.md
+.claude/commands/speckit.implement.md
+.claude/commands/speckit.review.md
+.claude/commands/speckit.seal.md
+.github/prompts/speckit.implement.prompt.md
+.github/prompts/speckit.review.prompt.md
+.github/prompts/speckit.seal.prompt.md
+.qoder/commands/speckit.implement.md
+.qoder/commands/speckit.review.md
+.qoder/commands/speckit.seal.md
+.opencode/command/speckit.implement.md
+.opencode/command/speckit.review.md
+.opencode/command/speckit.seal.md
+skills/internal/review-feature-quality/SKILL.md
+.specify/skills/internal/review-feature-quality/SKILL.md
+skills/internal/review-sdd-process/SKILL.md
+.specify/skills/internal/review-sdd-process/SKILL.md
+skills/internal/code-review/SKILL.md
+.specify/skills/internal/code-review/SKILL.md
+skills/internal/implement-feature/SKILL.md
+.specify/skills/internal/implement-feature/SKILL.md
+skills/internal/seal-artifact/SKILL.md
+.specify/skills/internal/seal-artifact/SKILL.md
+skills/internal/collect-evidence/SKILL.md
+.specify/skills/internal/collect-evidence/SKILL.md
+skills/internal/manage-features/SKILL.md
+.specify/skills/internal/manage-features/SKILL.md
+skills/internal/manage-history/SKILL.md
+.specify/skills/internal/manage-history/SKILL.md
+skills/internal/memory-record/SKILL.md
+.specify/skills/internal/memory-record/SKILL.md
+skills/external/sdd-loop-driver/SKILL.md
+.specify/skills/sdd-loop-driver/SKILL.md
+tests/contract/test_path_time_positioning_owner.py
+tests/contract/test_path_time_positioning_grammar.py
+tests/contract/test_path_time_positioning_engine.py
+tests/contract/test_path_time_positioning_declarations.py
+tests/contract/test_path_time_positioning_wiring.py
+tests/integration/test_path_time_positioning_init.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_structure_review_declarations.py
+tests/contract/test_skill_delegation_surfaces_contract.py
+tests/contract/test_stage_class_wiring.py
+.specify/features/135-path-time-positioning.md
+.specify/features.md
