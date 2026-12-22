@@ -1,0 +1,5 @@
+task: T013
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us2-red-run.txt ; cmd rc=1 (11 failed clause assertions, 15 passed fixture tests) before owner/skill edits"
+at: "2026-12-22T17:22:45Z"

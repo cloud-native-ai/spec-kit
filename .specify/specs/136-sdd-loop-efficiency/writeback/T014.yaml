@@ -1,0 +1,5 @@
+task: T014
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: "skills/external/sdd-loop-driver/SKILL.md (Hard Requirements item 17 runtime pointer; HR4/HR5/HR9 verbatim; no new H2; markers preserved) ; .specify/specs/136-sdd-loop-efficiency/test-evidence/us2-guard.txt ; guard rc=0 (26 passed)"
+at: "2026-12-22T17:22:45Z"
