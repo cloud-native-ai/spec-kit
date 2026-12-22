@@ -1,0 +1,58 @@
+# US6 carrier-family coverage and pointer-only boundary — T075
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg8` · attempt `pkg8-a1`
+- date: 2026-12-22
+- contract: C-55 (FR-013, FR-016, SC-005, SC-006)
+
+## Carrier-family coverage reading (read-only)
+
+```text
+FAMILY review.md
+  templates/commands/review.md pointer_hits=1 lines=[48]
+  skills/internal/review-feature-quality/SKILL.md pointer_hits=1 lines=[193]
+  skills/internal/review-sdd-process/SKILL.md pointer_hits=1 lines=[217]
+  skills/internal/code-review/SKILL.md pointer_hits=1 lines=[104]
+  shared/workflow/acceptance-hardening.md pointer_hits=1 lines=[842]
+FAMILY verification.md
+  templates/commands/implement.md pointer_hits=1 lines=[54]
+  skills/internal/implement-feature/SKILL.md pointer_hits=1 lines=[469]
+  shared/workflow/acceptance-hardening.md pointer_hits=1 lines=[842]
+FAMILY evidence
+  shared/workflow/evidence-step.md pointer_hits=1 lines=[65]
+  skills/internal/collect-evidence/SKILL.md pointer_hits=1 lines=[65]
+FAMILY state-spine/checkpoint
+  skills/external/sdd-loop-driver/SKILL.md pointer_hits=1 lines=[193]
+FAMILY seal receipt
+  templates/commands/seal.md pointer_hits=1 lines=[41]
+  skills/internal/seal-artifact/SKILL.md pointer_hits=1 lines=[114]
+FAMILY feature registry/detail dated records
+  shared/workflow/feature-integration.md pointer_hits=1 lines=[110]
+  skills/internal/manage-features/SKILL.md pointer_hits=1 lines=[158]
+FAMILY history/session/knowledge records
+  skills/internal/manage-history/SKILL.md pointer_hits=1 lines=[237]
+  skills/internal/memory-record/SKILL.md pointer_hits=1 lines=[71]
+```
+
+- All seven time-sensitive carrier families carry at least one pointer wiring; every listed member carries exactly one pointer sentence naming the owner page.
+- Pointer-only boundary (closed-set/criteria/table copy, live-reference freezing, second pointer grammar, client-neutrality banned patterns and `BLOCKING_RE`) is asserted by the guard below over every pointer hit and over the immutable live-reference/instructions surfaces.
+
+## Guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_carrier_family_coverage_and_pointer_only_boundary
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_carrier_family_coverage_and_pointer_only_boundary
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.27s ===============================
+t075_rc=0
+```
