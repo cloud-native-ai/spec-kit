@@ -1,0 +1,1395 @@
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not serial and not slow" tests/contract/test_acceptance_premises.py tests/contract/test_acceptance_state_machine.py tests/contract/test_binding_model.py tests/contract/test_carrier_and_settlement.py tests/contract/test_channel_engineering.py tests/contract/test_checkpoint_protocol.py tests/contract/test_checkpoint_recurrence.py tests/contract/test_client_guard_sweep.py tests/contract/test_closure_hard_gate.py tests/contract/test_commission_fidelity.py tests/contract/test_concurrency_disposal.py tests/contract/test_concurrency_high_order.py tests/contract/test_criterion_vocabulary_scan.py tests/contract/test_decision_governance_contracts.py tests/contract/test_declaration_facts.py tests/contract/test_directory_governance.py tests/contract/test_dispatch_recipes_tdd_segment.py tests/contract/test_driver_gate_batch_containment.py tests/contract/test_expression_compatibility.py tests/contract/test_harness_triple_structure.py tests/contract/test_help_body_preservation.py tests/contract/test_journal_engine.py tests/contract/test_line_registration_wiring.py tests/contract/test_line_run_contract.py tests/contract/test_line_state_blocked.py tests/contract/test_loop_state_contract.py tests/contract/test_loop_state_recovery_contract.py tests/contract/test_no_spec_local_writes.py tests/contract/test_non_regression_064.py tests/contract/test_non_regression_070.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_sdd_carrier_contract.py tests/contract/test_sdd_diffusion.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_sdd_observer_agent.py tests/contract/test_sdd_observer_lifecycle.py tests/contract/test_settlement_carriers.py tests/contract/test_settlement_preservation.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_stage_class_wiring.py tests/contract/test_structure_review_declarations.py tests/contract/test_superagent_zero_mechanism.py tests/contract/test_validation_carrier_contract.py tests/contract/test_verifier_dispatch_death.py tests/integration/test_expression_line_pilot.py tests/integration/test_path_time_positioning_init.py tests/integration/test_sdd_loop_efficiency_runner.py tests/integration/test_skill_delegation_postprocessing.py tests/integration/test_temp_team_worktree_queue.py tests/unit/test_admission_check.py tests/unit/test_audit_budget_authorizations.py tests/unit/test_audit_plan_changes.py tests/unit/test_audit_test_budget.py tests/unit/test_derive_live_log.py tests/unit/test_isomorphism_checker.py tests/unit/test_status_digest_unit.py tests/unit/test_wp_gate_085.py
+# test runner: mode=parallel workers=4 dist=load passes=2 tier=fast excluded_slow=1
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [980 items]
+
+...........F..................F......FF.F.....F..........F.............. [  7%]
+....................................FF.F.....F...F..F.................F. [ 14%]
+....................................F................................... [ 22%]
+........................................................................ [ 29%]
+......F...F...F.F.FF.........................F.......................... [ 36%]
+..........................................F............................. [ 44%]
+........................................F.......F....................... [ 51%]
+..............F......................................................... [ 58%]
+........................................................................ [ 66%]
+....................................................................F... [ 73%]
+...........................F..F......................................... [ 80%]
+........................................................................ [ 88%]
+.......................................F...............................F [ 95%]
+FF.FF..F...F.......F.....F..........F.F.....                             [100%]
+=================================== FAILURES ===================================
+____ test_the_three_management_skills_cite_owners_and_restate_no_arguments _____
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_three_management_skills_cite_owners_and_restate_no_arguments():
+        manage = _owner_text(MANAGE_GOAL)
+        run = _owner_text(RUN_TEAM)
+        improve = _owner_text(IMPROVE_TEAM)
+    
+        # Every procedure follows the new paths and model: the retired goal directory and
+        # the spec-local definition store survive in none of the three.
+        for label, text in (("manage-goal", manage), ("run-team", run),
+                            ("improve-team", improve)):
+            assert ".specify/goal/" not in text, (
+                f"{label} still names the retired `.specify/goal/` directory")
+            spec_local = re.findall(
+                r"(?:\.specify/specs/[^\s`'\"]+|<spec-dir>)/(?:goal|team)\b", text)
+            assert not spec_local, (
+                f"{label} names a spec-local goal/team store: {spec_local}")
+    
+        # The team landing point belongs to the two team-side skills. Feature 101 separated
+        # the layers: a Goal is never bound by a team (`goal-definitions.md`
+        # § Relationship to Its Neighbours), so manage-goal states the Goal archive instead
+        # and names the team surfaces as Anchor-side.
+        for label, text in (("run-team", run), ("improve-team", improve)):
+            assert ".specify/teams/<slug>" in text, (
+                f"{label} must state the team archive landing point")
+        assert ".specify/teams/<slug>" not in manage, (
+            "manage-goal must not claim a team landing point — teams bind Anchors")
+        assert ".specify/goals/<goal-slug>/goal.md" in manage, (
+            "manage-goal must state the Goal archive landing point")
+        assert ".specify/goals/" in manage
+    
+        # manage-goal owns the goal-side procedure: it cites the concept owner (the Goal
+        # schema owner) and the Anchor owner for the shared lifecycle, and cites the
+        # engine's help as the action-argument owner. The Anchor-only modes are named as
+        # refusals in the Anchor owner's hands, not implemented here.
+        assert "shared/definitions/goal-definitions.md" in manage
+        assert "shared/definitions/anchor-definitions.md" in manage
+        assert "goal-utils.py" in manage and "--help" in manage, (
+            "manage-goal must cite the engine's help as the action-argument owner")
+        assert "migrate-archive" in manage and "`/speckit.anchor`" in manage, (
+            "the goal skill names the Anchor-only modes it refuses and their owner")
+    
+        # run-team cites the action and concept owners and documents the additive
+        # `binding` key of the run-checks payload (T048's documentation half).
+        assert "goal-utils.py" in run
+>       assert "skills/internal/create-team/references/conceptual-model.md" in run
+E       assert 'skills/internal/create-team/references/conceptual-model.md' in '---\nname: run-team\ndescription: 执行一个已建代理团队(/speckit.team run 的承载技能)——五查预检经 goal-utils 引擎唯一判定,目标重述、双结构渲染、present & e...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/contract/test_binding_model.py:673: AssertionError
+_______________ test_completion_path_identical_on_both_channels ________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35112/popen-gw1/test_completion_path_identical0')
+
+    def test_completion_path_identical_on_both_channels(tmp_path):
+        """C-041: sentinel literal + last-non-empty-line + exit record stay the same set.
+    
+        The protocol channel is not implemented in this line, so the cross-channel per-value
+        comparison is NOT executed; the reading is taken on the only implemented channel
+        (stdio) and no fixture stands in for a real protocol channel.
+        """
+        boundary = _channel_section()
+        assert "completion sentinel literal" in boundary
+        assert "independent of the channel" in boundary
+        assert "present unchanged on both channels" in boundary
+    
+        sentinel_body = 'cat >/dev/null\nprintf "working\\nSTAGE-DONE\\n"\n'
+        no_sentinel_body = 'cat >/dev/null\nprintf "working\\nnot-done\\n"\n'
+        failing_body = 'cat >/dev/null\nprintf "boom\\nSTAGE-DONE\\n"\nexit 2\n'
+    
+        proc_a, reading_a, state_a, sidecar_a = _run_stage(tmp_path / "plain", sentinel_body, channel=False)
+        proc_b, reading_b, state_b, sidecar_b = _run_stage(tmp_path / "channel", sentinel_body, channel=True)
+        proc_c, reading_c, _, _ = _run_stage(tmp_path / "no-sentinel", no_sentinel_body, channel=False)
+        proc_d, reading_d, _, _ = _run_stage(tmp_path / "failing", failing_body, channel=False)
+    
+        assert proc_a.returncode == 0, proc_a.stderr
+        assert reading_a == {"exit": 0, "sentinel": 1}, reading_a
+        assert proc_b.returncode == 0, proc_b.stderr
+        assert reading_b == reading_a, (
+            "the completion reading changed when the channel fields were added"
+        )
+        assert reading_c == {"exit": 0, "sentinel": 0}, reading_c
+        assert reading_d == {"exit": 2, "sentinel": 1}, reading_d
+    
+>       assert not (set(CHANNEL_FIELDS) & set(sidecar_a)), (
+            "the plain run gained channel fields it never asked for"
+        )
+E       AssertionError: the plain run gained channel fields it never asked for
+E       assert not ({'capability_probe_ref', 'capability_reading', 'capability_reason', 'channel', 'channel_preference', 'channel_reason'} & {'capability_probe_ref', 'capability_reading', 'capability_reason', 'channel', 'channel_preference', 'channel_reason', ...})
+E        +  where {'capability_probe_ref', 'capability_reading', 'capability_reason', 'channel', 'channel_preference', 'channel_reason'} = set(('channel', 'channel_reason', 'channel_preference', 'capability_reading', 'capability_reason', 'capability_probe_ref'))
+E        +  and   {'capability_probe_ref', 'capability_reading', 'capability_reason', 'channel', 'channel_preference', 'channel_reason', ...} = set({'capability_probe_ref': '135-path-time-positioning-review-r2.channel-probe.json', 'capability_reading': 'unsupported', 'capability_reason': 'transport-conflicts-completion-path', 'channel': 'stdio', ...})
+
+tests/contract/test_carrier_and_settlement.py:995: AssertionError
+____________________ test_additive_fields_ignored_by_engine ____________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35112/popen-gw1/test_additive_fields_ignored_b0')
+
+    def test_additive_fields_ignored_by_engine(tmp_path):
+        """C-049: same attempt ± channel fields → same settlement reading per value."""
+        # Precondition group: the C2 writer lands the six fields on the existing record and
+        # keeps the three required fields' set/order/values.
+        channel_attempt, channel_logs = _run_dispatch(tmp_path / "writer-on", channel=True)
+        plain_attempt, _plain_logs = _run_dispatch(tmp_path / "writer-off", channel=False)
+        assert set(CHANNEL_FIELDS) <= set(channel_attempt)
+>       assert not (set(CHANNEL_FIELDS) & set(plain_attempt))
+E       AssertionError: assert not ({'capability_probe_ref', 'capability_reading', 'capability_reason', 'channel', 'channel_preference', 'channel_reason'} & {'attempt_id', 'capability_probe_ref', 'capability_reading', 'capability_reason', 'carrier', 'channel', ...})
+E        +  where {'capability_probe_ref', 'capability_reading', 'capability_reason', 'channel', 'channel_preference', 'channel_reason'} = set(('channel', 'channel_reason', 'channel_preference', 'capability_reading', 'capability_reason', 'capability_probe_ref'))
+E        +  and   {'attempt_id', 'capability_probe_ref', 'capability_reading', 'capability_reason', 'carrier', 'channel', ...} = set({'attempt_id': 'seat-a', 'capability_probe_ref': '135-path-time-positioning-review-r2.channel-probe.json', 'capability_reading': 'unsupported', 'capability_reason': 'transport-conflicts-completion-path', ...})
+
+tests/contract/test_carrier_and_settlement.py:1125: AssertionError
+_____________________________ test_gate_neutrality _____________________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_gate_neutrality() -> None:
+        """C-405: zero new gate hits against the re-baselined reading; FR-025 stays byte-identical."""
+        record = read(GATE_RECORD)
+        effective = {
+            key: int(re.search(rf"^{key}: (\d+)$", record, re.M).group(1))
+            for key in (
+                "effective_baseline_blocking",
+                "effective_baseline_destructive",
+                "effective_baseline_governance_kept",
+                "effective_baseline_reversible",
+                "effective_baseline_violations",
+            )
+        }
+        assert effective["effective_baseline_blocking"] == 30, (
+            "the recorded effective baseline is not the merged-tree re-baselined 30"
+        )
+    
+        current = run_scanner_summary()
+        assert current["violations"] == effective["effective_baseline_violations"] == 0, (
+            current
+        )
+        for key in ("blocking", "destructive", "governance_kept", "reversible"):
+            assert current[key] == effective[f"effective_baseline_{key}"], (key, current, effective)
+    
+        # Zero NEW hits on the feature-touched faces: only the two pre-existing
+        # dispatch-recipes members appear, nothing else touched by this feature does.
+        scan = subprocess.run(
+            [sys.executable, str(SCANNER), "--json"],
+            capture_output=True,
+            text=True,
+            cwd=str(ROOT),
+        )
+        assert scan.returncode == 0, scan.stderr
+        gates = json.loads(scan.stdout)["gates"]
+        hits = [gate for gate in gates if gate["file"] in FEATURE_TOUCHED_FACES]
+        assert len(hits) == 2, [(gate["file"], gate["line"]) for gate in hits]
+        assert all(gate["file"].endswith("dispatch-recipes.md") for gate in hits), hits
+    
+        # FR-025 preservation: the three owner artifacts are byte-identical to the effective
+        # baseline (default fbab7a45c; no recorded re-baseline ruling replaces it).
+        quiet = subprocess.run(
+            ["git", "diff", "--quiet", f"{FR025_BASELINE}..HEAD", "--", *FR025_PATHS],
+            cwd=str(ROOT),
+        )
+>       assert quiet.returncode == 0, (
+            "the FR-025 preservation owners drifted from the effective baseline"
+        )
+E       AssertionError: the FR-025 preservation owners drifted from the effective baseline
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['git', 'diff', '--quiet', 'fbab7a45c..HEAD', '--', 'shared/declarations/facts/driver-completion...oop-driver/references/watch-model.md', 'skills/external/sdd-loop-driver/references/efficiency-model.md'], returncode=1).returncode
+
+tests/contract/test_decision_governance_contracts.py:562: AssertionError
+___________ test_d2_the_real_spec_dir_emits_no_phantom_inherited_row ___________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_d2_the_real_spec_dir_emits_no_phantom_inherited_row():
+        """The shape a real plan has — and the two ways the fixtures cannot reproduce it.
+    
+        A fixture declares dependency files by fixture-local names and carries a
+        `feature-detail.md`; a real spec dir mentions its own `verification.md` in prose and reads its
+        claimed status from the repository registry. Both producers must agree on the real dir with
+        no fabricated `081:*` row (F1) and with the legal `inherited-later` row accepted (F2).
+        """
+        record = _pre_record(_pre(SPEC))
+>       assert record["decision"] == "pass", record["findings"]
+E       AssertionError: [{'check': 'dangling-id', 'line': 85, 'message': 'references contract clause C-58 which is not defined', 'path': 'plan... 'references contract clause C-53 which is not defined', 'path': 'contracts/review-composition.contract.md', ...}, ...]
+E       assert 'fail' == 'pass'
+E         
+E         - pass
+E         + fail
+
+tests/contract/test_acceptance_premises.py:554: AssertionError
+_____ test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it ______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it():
+        """The pin is valid only while re-reading it reproduces it — and a mismatch is exit-2 class."""
+        for tool, reading in _live_readings().items():
+            assert reading, "%s produced no reading; a pin comparison on nothing proves nothing" % tool
+>           assert _assert_pin(tool, reading)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_acceptance_premises.py:638: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tool = 'pytest', reading = 'pytest 8.4.2'
+
+    def _assert_pin(tool, reading):
+        """Compare one reading against its recorded pin; a difference is an input error."""
+        pins = _pins()
+        if tool not in pins:
+            raise PinMismatch("no recorded pin for %r in %s" % (tool, PINS))
+        if reading.strip() != pins[tool].strip():
+>           raise PinMismatch(
+                "%s reads %r but %s records %r — the comparison is invalid (input error, exit 2), "
+                "which is not a new failure" % (tool, reading.strip(), PINS.name, pins[tool].strip())
+            )
+E           contract.test_acceptance_premises.PinMismatch: pytest reads 'pytest 8.4.2' but plan-runner-pins.txt records 'pytest 9.0.3' — the comparison is invalid (input error, exit 2), which is not a new failure
+
+tests/contract/test_acceptance_premises.py:627: PinMismatch
+______________________ test_u4_additive_readings_present _______________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_u4_additive_readings_present():
+        text = _text(DRIVER)
+        index_114 = text.find(DRIVER_114_MARK)
+        index_115 = text.find(DRIVER_PARAGRAPH_MARK)
+        print("driver marks: 114 at %d, 115 at %d" % (index_114, index_115))
+        assert index_115 >= 0, (
+            "stage-prompts.md § Independent Verification must carry a `%s` paragraph (C-107)"
+            % DRIVER_PARAGRAPH_MARK
+        )
+        assert 0 <= index_114 < index_115, (
+            "the 115 paragraph must sit immediately after the 114 paragraph (T011); positions "
+            "114=%d 115=%d" % (index_114, index_115)
+        )
+        between = text[index_114:index_115]
+>       assert between.count("\n") <= 2, (
+            "nothing may sit between the 114 paragraph and the 115 paragraph; found %r" % (between,)
+        )
+E       AssertionError: nothing may sit between the 114 paragraph and the 115 paragraph; found '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成并点名载体与当前值。review 的 U4 MUST 读取 review 记录中的评审区间，并与 implement 记录携带的 `REVIEW_BASE`/`REVIEW_HEAD` 比对；不一致即判未完成。\n\n**验证器派发判死读数（119）**：每次验证器子派发 MUST 携带两项判死读数并首先核验，任一触发即判该次派发死亡——墙钟上限 **12 分钟** 与「自上一次 verdict 起连续 **20** 个验证器事件仍无 verdict」。四项事件模型一并声明一次：**验证器事件单位** = 该次子派发自身事件流中的一行事件；**verdict 事件定义** = 携带该次校验结论的事件；**事件流来源** = 该次验证器子派发自身的 stream（不是阶段 watcher 流）；**墙钟的起点** = 该次派发开始时记录的 `wall_clock_start`。两项读数只作用于验证器子派发层：watcher 判定/退出码与 § U5 的阶段 deadline 与重试上限逐字不变。判死后驱动 MUST 直接进入既有 U5 停环动作（状态脊 `stalled` + 四要素上送件；其余动作归 § U5 owner）：该停线 MUST NOT 消耗阶段重试计数，U5 步骤 1–2 对既有终止判定的重试路由逐字不变，MUST NOT 新增 Registry 转态；MUST NOT 向验证器进程发出任何 kill/terminate 信号。判死后验证 MUST 回退为直接重读（由 U4 执行者在该次判死处置内、停线上送之前完成），记录基础短语 `validated: direct re-read`（owner：`../../internal/analyze-artifacts/references/validation-and-report.md` § 5.5；评审侧同形引用 `../../internal/review-sdd-process/SKILL.md` § 5；驱动只引用基础短语，判死原因记录在驱动自有的派发行）。判死原因 `wall-clock` / `no-progress` 记入该派发行的 `cause` 字段。每次派发的读数在该阶段证据记录文件 `test-evidence/<stage>.jsonl` 中追加一行 `row_type: verifier-dispatch`，携带请求的墙钟上限、墙钟起点、实际经过时间、自上次 verdict 起的事件数、结果（`verdict` / `dead`）、原因（`wall-clock` / `no-progress` / `na`）、死亡时的回退行与证据指针。fallback 率 = 判死并回退的派发数 / 该阶段验证器派发总数，由这些行复算；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值。边界：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'
+E       assert 3 <= 2
+E        +  where 3 = <built-in method count of str object at 0x5652036f9d40>('\n')
+E        +    where <built-in method count of str object at 0x5652036f9d40> = '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成...：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'.count
+
+tests/contract/test_closure_hard_gate.py:619: AssertionError
+----------------------------- Captured stdout call -----------------------------
+driver marks: 114 at 7119, 115 at 8578
+______________ test_c5_non_wiring_files_keep_their_frozen_hashes _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_non_wiring_files_keep_their_frozen_hashes():
+>       manifest = _hash_manifest()
+                   ^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_compatibility.py:1048: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expression_compatibility.py:399: in _hash_manifest
+    text = _read(HASH_MANIFEST)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), "expected file missing: %s" % path.relative_to(REPO_ROOT)
+E       AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt').is_file
+
+tests/contract/test_expression_compatibility.py:325: AssertionError
+______________ test_c5_untouchable_framework_paths_are_unchanged _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_untouchable_framework_paths_are_unchanged():
+        # Slice-scoped completion guard: it answers "did 069a touch these?" — a later
+        # feature that legitimately edits them refreshes its own baseline record.
+        proc = _git(
+            "diff",
+            "--name-only",
+            PRE_CHANGE_HEAD,
+            "--",
+            "src/specify_cli",
+            "AGENTS.md",
+            ".specify/instructions.md",
+        )
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        changed = [
+            line.strip() for line in proc.stdout.splitlines()
+            if line.strip() and line.strip() not in ALLOWED_POST_BASELINE_PATHS
+        ]
+>       assert not changed, (
+            "paths the slice must not touch changed relative to %s: %r"
+            % (PRE_CHANGE_HEAD[:8], changed)
+        )
+E       AssertionError: paths the slice must not touch changed relative to 01d1feaa: ['src/specify_cli/_provenance.py']
+E       assert not ['src/specify_cli/_provenance.py']
+
+tests/contract/test_expression_compatibility.py:1157: AssertionError
+_______________________ test_c5_wiring_surface_is_closed _______________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_wiring_surface_is_closed():
+        offenders: list[str] = []
+        for path in sorted(COMMANDS_DIR.glob("*.md")):
+            if path.name in WIRING_TEMPLATES + POST_077_WIRING_TEMPLATES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (path.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+        for skill_file in sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        ):
+            if skill_file.relative_to(REPO_ROOT).as_posix() in WIRING_SKILLS:
+                continue
+            text = skill_file.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (skill_file.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+>       assert not offenders, (
+            "C-5: wiring is closed to W1-W4; extra references found:\n- "
+            + "\n- ".join(offenders)
+        )
+E       AssertionError: C-5: wiring is closed to W1-W4; extra references found:
+E         - templates/commands/feedback.md -> flow-class-check.py
+E         - skills/external/improve-docs/SKILL.md -> doc-consistency-check.py
+E         - skills/internal/create-team/SKILL.md -> flow-class-check.py
+E       assert not ['templates/commands/feedback.md -> flow-class-check.py', 'skills/external/improve-docs/SKILL.md -> doc-consistency-check.py', 'skills/internal/create-team/SKILL.md -> flow-class-check.py']
+
+tests/contract/test_expression_compatibility.py:1223: AssertionError
+_______________ test_c9_pre_completion_specs_stay_byte_identical _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c9_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, (
+                "SC-008: %s changed — 062 / 067 / 068 are referenced, never rewritten" % rel
+            )
+E           AssertionError: SC-008: .specify/specs/067-loop-efficiency-hardening/requirements.md changed — 062 / 067 / 068 are referenced, never rewritten
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_compatibility.py:1385: AssertionError
+______________ test_c6_feedback_step_edit_is_additive_single_line ______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c6_feedback_step_edit_is_additive_single_line():
+        proc = _git("diff", "-U0", PRE_CHANGE_HEAD, "--", "shared/workflow/feedback-step.md")
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        removed: list[str] = []
+        added: list[str] = []
+        for line in proc.stdout.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+            if line.startswith("-"):
+                removed.append(line)
+            elif line.startswith("+") and line[1:].strip():
+                added.append(line[1:])
+        declared_removals = {
+            text for texts in C6_LATER_REMOVALS.values() for text in texts
+        }
+        undeclared = [line for line in removed if line[1:] not in declared_removals]
+>       assert not undeclared, (
+            "C-6: the existing complexity criterion and red-line paragraphs must stay "
+            "byte-identical — undeclared removed lines: %r (declared: %r)"
+            % (undeclared, sorted(declared_removals))
+        )
+E       AssertionError: C-6: the existing complexity criterion and red-line paragraphs must stay byte-identical — undeclared removed lines: ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.specify/memory/trigger/telemetry.jsonl` MUST NOT be read', '-mutation authority, and it is never written under `.specify/memory/feedback/`. It feeds', '-   The engine zips all pending entries into `.specify/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`'] (declared: ['  (`--threshold` / `SPECKIT_FEEDBACK_THRESHOLD`).', '- The engine store lives at `.specify/feedback/`; threshold defaults to `10`'])
+E       assert not ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.sp...fy/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`']
+
+tests/contract/test_expression_compatibility.py:1515: AssertionError
+______________________ test_in_set_structural_invariants _______________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_in_set_structural_invariants():
+        base, end = _sha_rows()
+        entry = _entry_sha()
+        rows = _name_status(base, end)
+        readings: list[str] = []
+    
+        # (1) generated copies — content parity, not mere presence.
+        for source in EDITED_SOURCES:
+            for candidate in DECLARED_COPIES:
+                if not candidate.startswith(".specify/"):
+                    continue
+                if not candidate.endswith(source.split("/")[-1]):
+                    continue
+                src_bytes = _bytes(ROOT / source)
+                copy_bytes = _bytes(ROOT / candidate)
+                readings.append("mirror %s == %s: %s"
+                                % (source, candidate, src_bytes == copy_bytes and bool(src_bytes)))
+                assert src_bytes and src_bytes == copy_bytes, (
+                    "the mirror %s must be byte-identical to its source %s (C-205)" % (candidate, source)
+                )
+        for argv, label in (
+            (["python3", "scripts/python/sync-mirrors.py", "--check"], "sync-mirrors --check"),
+            (["python3", "scripts/python/regen-command-copies.py", "--check"],
+             "regen-command-copies --check"),
+        ):
+            proc = subprocess.run(argv, cwd=str(ROOT), capture_output=True, text=True)
+            readings.append("%s rc=%d" % (label, proc.returncode))
+            assert proc.returncode == 0, (
+                "%s must stay clean — a copy that is present but not equal to its generator output is "
+                "not parity (C-205):\n%s" % (label, proc.stdout + proc.stderr)
+            )
+        for copy in DECLARED_COPIES:
+            if copy.startswith(".specify/"):
+                continue
+            assert OWNER_ANCHOR in _text(ROOT / copy), (
+                "the per-tool copy %s must carry the pointer line" % copy
+            )
+    
+        # (2) edited sources.
+        owner_text = _text(OWNER)
+        assert FOUR_CONDITIONS in owner_text and FOUR_TRANSITIONS in owner_text, (
+            "the owner page's four conditions and four transitions must still be present in the "
+            "judged tree (C-205)"
+        )
+        driver_text = _text(DRIVER)
+        assert "四条件同时成立" in driver_text, "the driver reference must keep its four-condition literal"
+        assert "三条件同时成立" not in driver_text, (
+            "the driver reference must not carry the old three-condition wording"
+        )
+        paragraph = _driver_paragraph()
+        assert paragraph, "the driver reference must carry the 115 paragraph"
+        added, removed = _changed_lines(base, end, DRIVER_REL)
+        stray = [line for line in added if line.strip() and line not in paragraph]
+        readings.append("driver added lines %d / removed %d / stray %d"
+                        % (len(added), len(removed), len(stray)))
+        assert not removed, "the driver reference edit must be additive; removed: %r" % (removed,)
+>       assert not stray, (
+            "the driver reference may add only the 115 paragraph (with its owner pointer); stray "
+            "added lines: %r" % (stray,)
+        )
+E       AssertionError: the driver reference may add only the 115 paragraph (with its owner pointer); stray added lines: ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶段证据索引中的 `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`）：载荷缺失、为空或不可解析，或身份行缺失、不可解析、`CLOSURE_READING_COMMIT` 不等于被校验收尾提交的第一父提交（`git rev-parse <收尾提交>^`），即判未完成并具名；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树（该提交之树，两载体已为 `Implemented`）上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集逐条 `--waive CODE:TARGET` 复现，`waived` 为空时复跑不带豁免；复跑 `verdict` 非 `accept` 即判未完成；复跑的读数捕获通道 MUST NOT 覆盖执行侧载荷——用独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出；豁免集无法复现时两读数不可比，判未完成并点名；(4) 读数身份匹配是可比性前置条件；身份匹配后两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有 `stage-status` 行约定留痕（owner：`skills/external/sdd-loop-driver/references/efficiency-model.md` § 2.4；行落 `EVIDENCE_DIR`）；(6) 收口后包含性读数（一次性、有界）：收尾提交落账之后，U4 MUST 先把 `verification.md` 的 `HARD_GATE_END_SHA` 行由实现阶段写入的收尾前值重写为被校验收尾提交本身并提交该记录行，再运行 `tests/contract/test_closure_hard_gate.py`，由守卫读取 `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` 判定 `base..end`，并把读数（判定条目数、派生集合规模、逐类结构不变量）落入 `EVIDENCE_DIR`；END 行缺失、不可重写或守卫非绿即判未完成；判定范围恰为 `base..end`，`end` 之后的任何提交不受本门约束。任一读数缺失、为空、不可解析、读数身份不匹配、非 `accept`、两读数 `verdict` 不一致、豁免集无法复现，或收口后包含性读数缺失 / 非绿，阶段 MUST 判未完成并点名缺失项或读数与载荷指针，下一阶段 MUST NOT 派发。义务定义见 `shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+E       assert not ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶...ow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+
+tests/contract/test_closure_hard_gate.py:933: AssertionError
+__________________ test_uplink_and_message_classes_identical ___________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_uplink_and_message_classes_identical():
+        """C-051: definition-source uniqueness over the change set (count = 0)."""
+        owner = _owner_text()
+        uplink = _paragraph_starting_with(owner, "**Uplink.**")
+        for phrase in UPLINK_PHRASES:
+            assert phrase in uplink, f"the five-element uplink lost {phrase!r}"
+        message = _paragraph_starting_with(owner, "**Message classes.**")
+        assert "closed set of four tokens" in message
+        for token in MESSAGE_TOKENS:
+            assert f"`{token}`" in message, f"the message class {token} is missing"
+    
+        change = _change_set()
+        scanned = set()
+        for rel in change:
+            in_scope = any(rel.startswith(root + "/") for root in SCAN_ROOTS) or rel.startswith(
+                ".specify/"
+            )
+            if not in_scope:
+                continue
+            if rel == OWNER_REL or _record_exempt(rel) or _mirror_identical(rel):
+                continue
+            scanned.add(rel)
+        offenders = [
+            rel
+            for rel in sorted(scanned)
+            if _second_uplink_body_text(
+                (REPO_ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+            )
+        ]
+>       assert offenders == [], (
+            "the change set carries a second defining body of the uplink elements or the "
+            f"message classes: {offenders}"
+        )
+E       AssertionError: the change set carries a second defining body of the uplink elements or the message classes: ['.specify/specs/134-skill-delegation/tasks.md']
+E       assert ['.specify/sp...ion/tasks.md'] == []
+E         
+E         Left contains one more item: '.specify/specs/134-skill-delegation/tasks.md'
+E         Use -v to get more diff
+
+tests/contract/test_carrier_and_settlement.py:1268: AssertionError
+_______ test_no_runtime_surface_uses_temporary_or_global_as_a_criterion ________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_runtime_surface_uses_temporary_or_global_as_a_criterion():
+        hits = _criterion_hits()
+>       assert not hits, (
+            "the retired classification vocabulary survives on a runtime surface "
+            "(FR-022 allows it only in the owner's historical record and the temp-directory "
+            f"exemption); hits: {len(hits)}\n" + "\n".join(hits))
+E       AssertionError: the retired classification vocabulary survives on a runtime surface (FR-022 allows it only in the owner's historical record and the temp-directory exemption); hits: 2
+E         skills/external/sdd-loop-driver/references/decomposition-model.md:362 [retired-scope-value] ## 22. Team mode (scope = spec)
+E         skills/external/sdd-loop-driver/references/decomposition-model.md:369 [temporary-goal-team] - **Slot cap**: every run (temporary-team mode included) resolves the ceiling through `wp-gate.py --slot-cap-ceiling`'s declared default (ch
+E       assert not ['skills/external/sdd-loop-driver/references/decomposition-model.md:362 [retired-scope-value] ## 22. Team mode (scope ...un (temporary-team mode included) resolves the ceiling through `wp-gate.py --slot-cap-ceiling`'s declared default (ch"]
+
+tests/contract/test_criterion_vocabulary_scan.py:101: AssertionError
+___ test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order ____
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order():
+        line = _rule_line()
+        assert "`.specify/constitution.md` § IV" in line
+>       assert "`skills/internal/implement-feature/SKILL.md` Step 6" in line
+E       AssertionError: assert '`skills/internal/implement-feature/SKILL.md` Step 6' in '- **TDD 重段切包（119）**（TDD 顺序 owner：`.specify/constitution.md` § IV 与 `../../internal/implement-feature/SKILL.md` Step 6...放在「测试写作」与「实现 + 转绿」之间，两段各成一次派发；每段的 `run-turn-budget` MUST 按该段任务行 × 实测回合数定尺，替代再次上调阶段级常数。非 TDD 阶段或无测试写作任务的包为 no-op，不强制拆分。'
+
+tests/contract/test_dispatch_recipes_tdd_segment.py:88: AssertionError
+________ test_zero_script_and_agent_template_changes_since_the_baseline ________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_zero_script_and_agent_template_changes_since_the_baseline():
+        completed = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "diff", "--stat", BASELINE_COMMIT,
+             "--", "scripts/", "agents/"],
+            capture_output=True, text=True, timeout=120)
+        assert completed.returncode == 0, completed.stderr
+>       assert completed.stdout.strip() == "", (
+            "gate ② must not touch scripts/ or agents/:\n" + completed.stdout)
+E       AssertionError: gate ② must not touch scripts/ or agents/:
+E          agents/structure-adjuster.agent.md       |    2 +-
+E          scripts/bash/check-prerequisites.sh      |   45 +-
+E          scripts/bash/common-todo.sh              |    4 +-
+E          scripts/bash/common.sh                   |  193 +++-
+E          scripts/bash/create-new-requirements.sh  |   12 +-
+E          scripts/bash/create-new-skill.sh         |   12 +-
+E          scripts/bash/generate-instructions.sh    |   25 +-
+E          scripts/python/channel-probe.py          |  400 +++++++++
+E          scripts/python/declared-branch-check.py  |  642 ++++++++++++++
+E          scripts/python/doc-consistency-check.py  |  307 ++++++-
+E          scripts/python/feedback-utils.py         |   73 +-
+E          scripts/python/gitignore-gate.py         |  514 +++++++++++
+E          scripts/python/goal-utils.py             |  216 +++--
+E          scripts/python/mieb-assessment.py        |  910 +++++++++++++++++++
+E          scripts/python/path-time-positioning.py  | 1421 ++++++++++++++++++++++++++++++
+E          scripts/python/pin-audit.py              |  841 ++++++++++++++++++
+E          scripts/python/run-determination.py      |    1 +
+E          scripts/python/sanitize-utils.py         |    7 +-
+E          scripts/python/skill-delegation-check.py |  782 ++++++++++++++++
+E          scripts/python/structure-review-check.py |  824 +++++++++++++++++
+E          scripts/python/team-view.py              |   78 +-
+E          scripts/python/validate-checklist.py     | 1351 ++++++++++++++++++++++++++++
+E          scripts/python/validate-requirements.py  |   64 +-
+E          23 files changed, 8522 insertions(+), 202 deletions(-)
+E         
+E       assert 'agents/struc... deletions(-)' == ''
+E         
+E         + agents/structure-adjuster.agent.md       |    2 +-
+E         +  scripts/bash/check-prerequisites.sh      |   45 +-
+E         +  scripts/bash/common-todo.sh              |    4 +-
+E         +  scripts/bash/common.sh                   |  193 +++-
+E         +  scripts/bash/create-new-requirements.sh  |   12 +-
+E         +  scripts/bash/create-new-skill.sh         |   12 +-...
+E         
+E         ...Full output truncated (18 lines hidden), use '-vv' to show
+
+tests/contract/test_dispatch_recipes_tdd_segment.py:142: AssertionError
+____ test_b_only_declared_owner_surfaces_changed_under_the_six_source_roots ____
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_b_only_declared_owner_surfaces_changed_under_the_six_source_roots():
+        rows = _name_status(SOURCE_ROOTS)
+        changed = {path for status, path in rows if status[0] in ("A", "M", "D", "R", "C")}
+        outside = sorted(changed - DECLARED_SURFACES)
+>       assert outside == [], (
+            "changes outside the declared owner surfaces under the six source roots: %r"
+            % outside)
+E       AssertionError: changes outside the declared owner surfaces under the six source roots: ['agents/structure-adjuster.agent.md', 'scripts/bash/check-prerequisites.sh', 'scripts/bash/common-todo.sh', 'scripts/bash/common.sh', 'scripts/bash/create-new-requirements.sh', 'scripts/bash/create-new-skill.sh', 'scripts/bash/generate-instructions.sh', 'scripts/python/channel-probe.py', 'scripts/python/declared-branch-check.py', 'scripts/python/doc-consistency-check.py', 'scripts/python/feedback-utils.py', 'scripts/python/gitignore-gate.py', 'scripts/python/goal-utils.py', 'scripts/python/mieb-assessment.py', 'scripts/python/path-time-positioning.py', 'scripts/python/pin-audit.py', 'scripts/python/run-determination.py', 'scripts/python/sanitize-utils.py', 'scripts/python/skill-delegation-check.py', 'scripts/python/structure-review-check.py', 'scripts/python/team-view.py', 'scripts/python/validate-checklist.py', 'scripts/python/validate-requirements.py', 'shared/declarations/contract.yaml', 'shared/declarations/exclusions/no-harness-asset.yaml', 'shared/declarations/facts/coordinator-dispatch-verdict.yaml', 'shared/declarations/facts/mieb-activation.yaml', 'shared/declarations/facts/path-time-positioning.yaml', 'shared/declarations/facts/pinning-declaration-kinds.yaml', 'shared/declarations/facts/pinning-finding-labels.yaml', 'shared/declarations/facts/pinning-forms.yaml', 'shared/declarations/facts/pinning-scan-surface.yaml', 'shared/declarations/facts/pre-action-structure-review.yaml', 'shared/declarations/facts/skill-delegation.yaml', 'shared/definitions/commission-fidelity-definitions.md', 'shared/definitions/derivation-definitions.md', 'shared/definitions/framework-map.md', 'shared/definitions/mieb-definitions.md', 'shared/definitions/path-time-positioning-definitions.md', 'shared/definitions/pinning-definitions.md', 'shared/definitions/pre-action-structure-review-definitions.md', 'shared/definitions/probe-definitions.md', 'shared/definitions/prompt-adherence-definitions.md', 'shared/definitions/skill-delegation-definitions.md', 'shared/definitions/stateful-skill-definitions.md', 'shared/definitions/subagent-definitions.md', 'shared/definitions/superagent-definitions.md', 'shared/guidelines/checklist-methodology.md', 'shared/guidelines/critique-and-self-critique.md', 'shared/guidelines/gitignore-discipline.md', 'shared/guidelines/pinning-guidelines.md', 'shared/guidelines/requirements-guidelines.md', 'shared/guidelines/self-explanatory.md', 'shared/patterns/pinning-pattern.md', 'shared/workflow/acceptance-hardening.md', 'shared/workflow/artifact-commit-step.md', 'shared/workflow/evidence-step.md', 'shared/workflow/expression-gates.md', 'shared/workflow/feature-integration.md', 'shared/workflow/symlink-model.md', 'skills/external/coaching-skills/SKILL.md', 'skills/external/coaching-skills/references/nested-runs.md', 'skills/external/coaching-skills/references/preflight.md', 'skills/external/coaching-skills/references/trainee-resolution.md', 'skills/external/create-docs/SKILL.md', 'skills/external/create-docs/assets/notes-frontmatter-template.yaml', 'skills/external/create-docs/references/diagram-obligation.md', 'skills/external/create-docs/references/engine-invocations.md', 'skills/external/create-docs/scripts/docs-utils.py', 'skills/external/create-pages/SKILL.md', 'skills/external/create-skills/SKILL.md', 'skills/external/create-skills/references/agent-propagation.md', 'skills/external/create-skills/references/creation-playbook.md', 'skills/external/create-skills/references/mechanism-policy-check.md', 'skills/external/create-skills/references/skill-anatomy.md', 'skills/external/create-skills/references/skill-creation-quality-checklist.md', 'skills/external/create-skills/references/standalone-mode.md', 'skills/external/database-utils/SKILL.md', 'skills/external/database-utils/references/README.md', 'skills/external/database-utils/references/setup-and-usage.md', 'skills/external/document-utils/SKILL.md', 'skills/external/document-utils/references/docx-editing.md', 'skills/external/document-utils/references/pptx-editing.md', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd', 'skills/external/document-utils/scripts/office/schemas/mce/mc.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2010.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2012.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2018.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-cex-2018.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-cid-2016.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-symex-2015.xsd', 'skills/external/document-utils/themes/arctic-frost.md', 'skills/external/document-utils/themes/botanical-garden.md', 'skills/external/document-utils/themes/desert-rose.md', 'skills/external/document-utils/themes/forest-canopy.md', 'skills/external/document-utils/themes/golden-hour.md', 'skills/external/document-utils/themes/midnight-galaxy.md', 'skills/external/document-utils/themes/modern-minimalist.md', 'skills/external/document-utils/themes/ocean-depths.md', 'skills/external/document-utils/themes/sunset-boulevard.md', 'skills/external/document-utils/themes/tech-innovation.md', 'skills/external/draw-diagram/SKILL.md', 'skills/external/draw-diagram/assets/delivery.css', 'skills/external/draw-diagram/docs/.speckit/audit/20261202T153907Z-docs-audit.md', 'skills/external/draw-diagram/references/delivery-contract.md', 'skills/external/draw-diagram/references/diagram-reading.md', 'skills/external/draw-diagram/references/evaluation-form.md', 'skills/external/draw-diagram/references/format-conversion.md', 'skills/external/draw-diagram/references/grid-and-size.md', 'skills/external/draw-diagram/references/layout-blueprint.md', 'skills/external/draw-diagram/references/layout-probe.md', 'skills/external/draw-diagram/references/legend-mechanism.md', 'skills/external/draw-diagram/references/merge-provenance.md', 'skills/external/draw-diagram/references/merge-provenance/drawio.baseline.txt', 'skills/external/draw-diagram/references/merge-provenance/echarts.baseline.txt', 'skills/external/draw-diagram/references/merge-provenance/excalidraw.baseline.txt', 'skills/external/draw-diagram/references/merge-provenance/mermaid.baseline.txt', 'skills/external/draw-diagram/references/merge-provenance/plantuml.baseline.txt', 'skills/external/draw-diagram/references/progressive-disclosure.md', 'skills/external/draw-diagram/references/quality-gate.md', 'skills/external/draw-diagram/references/routing-matrix.md', 'skills/external/draw-diagram/references/routing-space.md', 'skills/external/draw-diagram/references/self-deploy-render-service.md', 'skills/external/draw-diagram/references/semantic-model.md', 'skills/external/draw-diagram/references/style-preset.md', 'skills/external/draw-diagram/references/two-phase-loop.md', 'skills/external/draw-diagram/references/types/d3js/assets/template.html', 'skills/external/draw-diagram/references/types/d3js/d3js.md', 'skills/external/draw-diagram/references/types/d3js/scripts/tests/test_build_native.py', 'skills/external/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py', 'skills/external/draw-diagram/references/types/drawio/drawio.md', 'skills/external/draw-diagram/references/types/drawio/references/mxgraph-format.md', 'skills/external/draw-diagram/references/types/drawio/references/render-and-export.md', 'skills/external/draw-diagram/references/types/drawio/scripts/architecture.py', 'skills/external/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py', 'skills/external/draw-diagram/references/types/echarts/assets/template.html', 'skills/external/draw-diagram/references/types/echarts/best-practices/best-practices.md', 'skills/external/draw-diagram/references/types/echarts/best-practices/pitfalls.md', 'skills/external/draw-diagram/references/types/echarts/echarts.md', 'skills/external/draw-diagram/references/types/echarts/references/echarts-guide.md', 'skills/external/draw-diagram/references/types/echarts/references/sds-realization.md', 'skills/external/draw-diagram/references/types/echarts/scripts/check-layout.mjs', 'skills/external/draw-diagram/references/types/echarts/scripts/sync-config.mjs', 'skills/external/draw-diagram/references/types/echarts/scripts/tests/test_edge_series_normalize.py', 'skills/external/draw-diagram/references/types/echarts/scripts/tests/test_native_readback.py', 'skills/external/draw-diagram/references/types/echarts/scripts/vendor-echarts.sh', 'skills/external/draw-diagram/references/types/echarts/scripts/verify-deliverable.mjs', 'skills/external/draw-diagram/references/types/excalidraw/best-practices/best-practices.md', 'skills/external/draw-diagram/references/types/excalidraw/excalidraw.md', 'skills/external/draw-diagram/references/types/excalidraw/references/guide/server-deployment.md', 'skills/external/draw-diagram/references/types/excalidraw/references/howto/03-scene-json-generation.md', 'skills/external/draw-diagram/references/types/excalidraw/references/howto/04-rendering-and-output.md', 'skills/external/draw-diagram/references/types/excalidraw/references/sds-realization.md', 'skills/external/draw-diagram/references/types/excalidraw/scripts/render-excalidraw.sh', 'skills/external/draw-diagram/references/types/mermaid/mermaid.md', 'skills/external/draw-diagram/references/types/mermaid/references/document/00-mermaid-overview.md', 'skills/external/draw-diagram/references/types/mermaid/references/howto/12-rendering-and-output.md', 'skills/external/draw-diagram/references/types/mermaid/references/howto/13-wbs-diagram.md', 'skills/external/draw-diagram/references/types/mermaid/references/howto/14-gantt-diagram.md', 'skills/external/draw-diagram/references/types/mermaid/scripts/measure-svg-layout.py', 'skills/external/draw-diagram/references/types/mermaid/scripts/render-mermaid.sh', 'skills/external/draw-diagram/references/types/mermaid/server/README.md', 'skills/external/draw-diagram/references/types/mermaid/server/docker-run.sh', 'skills/external/draw-diagram/references/types/mermaid/tests/test_compose_flowchart.py', 'skills/external/draw-diagram/references/types/mermaid/tests/test_native_readback.py', 'skills/external/draw-diagram/references/types/plantuml/best-practices/pitfalls.md', 'skills/external/draw-diagram/references/types/plantuml/plantuml.md', 'skills/external/draw-diagram/references/types/plantuml/references/howto/10-layout-planning.md', 'skills/external/draw-diagram/references/types/plantuml/references/howto/12-rendering-and-output.md', 'skills/external/draw-diagram/references/types/plantuml/references/howto/15-mindmap-diagram.md', 'skills/external/draw-diagram/references/types/plantuml/references/howto/17-yaml-diagram.md', 'skills/external/draw-diagram/references/types/plantuml/references/index.md', 'skills/external/draw-diagram/references/types/plantuml/references/sds-realization.md', 'skills/external/draw-diagram/references/types/plantuml/scripts/measure-svg-layout.py', 'skills/external/draw-diagram/references/types/plantuml/scripts/render-plantuml.sh', 'skills/external/draw-diagram/references/types/plantuml/scripts/run-scoped-tests.py', 'skills/external/draw-diagram/references/visual-layering.md', 'skills/external/draw-diagram/scripts/architecture_roles.py', 'skills/external/draw-diagram/scripts/canonicalize-readback.py', 'skills/external/draw-diagram/scripts/check-edge-overlap.py', 'skills/external/draw-diagram/scripts/check-grid.py', 'skills/external/draw-diagram/scripts/check-legend-isolation.py', 'skills/external/draw-diagram/scripts/check-manifest.py', 'skills/external/draw-diagram/scripts/check-ownership.py', 'skills/external/draw-diagram/scripts/check-preset.py', 'skills/external/draw-diagram/scripts/check-routes.py', 'skills/external/draw-diagram/scripts/check-routing-space.py', 'skills/external/draw-diagram/scripts/check-visual-encoding.py', 'skills/external/draw-diagram/scripts/check-zorder.py', 'skills/external/draw-diagram/scripts/extract-ldm.py', 'skills/external/draw-diagram/scripts/extract-svg-layout.py', 'skills/external/draw-diagram/scripts/handoff.py', 'skills/external/draw-diagram/scripts/measure-lateral.py', 'skills/external/draw-diagram/scripts/native-readers.py', 'skills/external/draw-diagram/scripts/probe-conformance.py', 'skills/external/draw-diagram/scripts/read-diagram.py', 'skills/external/draw-diagram/scripts/route-edges.py', 'skills/external/draw-diagram/scripts/split-collinear-lanes.py', 'skills/external/draw-diagram/scripts/tests/test_read_diagram.py', 'skills/external/draw-diagram/tests/test_architecture_roles.py', 'skills/external/draw-diagram/tests/test_contract_invariants.py', 'skills/external/draw-diagram/tests/test_readback_contract.py', 'skills/external/draw-diagram/tests/test_render_client.py', 'skills/external/draw-diagram/tests/test_run_record.py', 'skills/external/draw-diagram/tests/test_scripts.py', 'skills/external/draw-diagram/tests/test_visual_encoding.py', 'skills/external/git-utils/SKILL.md', 'skills/external/git-utils/references/bootstrap-commands.md', 'skills/external/git-utils/references/closeout-commands.md', 'skills/external/git-utils/references/health-check-commands.md', 'skills/external/git-utils/references/instructions-lookup.md', 'skills/external/git-utils/references/merge-provenance.md', 'skills/external/git-utils/references/observe-hook.md', 'skills/external/git-utils/references/workflow-models.md', 'skills/external/humanize-conclusion/SKILL.md', 'skills/external/humanize-conclusion/references/content-mode.md', 'skills/external/humanize-conclusion/references/report-shape.md', 'skills/external/humanize-conclusion/references/run-mode.md', 'skills/external/improve-docs/SKILL.md', 'skills/external/improve-docs/references/workflow-detail.md', 'skills/external/improve-skills/SKILL.md', 'skills/external/improve-skills/references/claude-code-guide.md', 'skills/external/improve-skills/references/constraint-placement.md', 'skills/external/improve-skills/references/copilot-guide.md', 'skills/external/improve-skills/references/loop-playbook.md', 'skills/external/improve-skills/references/pushdown-optimization.md', 'skills/external/improve-skills/references/self-optimization-grant.md', 'skills/external/improve-skills/references/skill-quality-checklist.md', 'skills/external/improve-skills/references/skill-slimming-principles.md', 'skills/external/merge-skills/SKILL.md', 'skills/external/merge-skills/references/decommission-and-wiring.md', 'skills/external/merge-skills/references/provenance-record.md', 'skills/external/merge-skills/references/restructure-mapping.md', 'skills/external/sdd-house-keeping/SKILL.md', 'skills/external/sdd-house-keeping/references/maintenance-recipes.md', 'skills/external/sdd-house-keeping/scripts/logical-framework.py', 'skills/external/sdd-loop-driver/SKILL.md', 'skills/external/sdd-loop-driver/references/cli/hermes.md', 'skills/external/sdd-loop-driver/references/cli/index.md', 'skills/external/sdd-loop-driver/references/decomposition-model.md', 'skills/external/sdd-loop-driver/references/nested-invocation.md', 'skills/external/sdd-loop-driver/references/observer-lifecycle.md', 'skills/external/sdd-loop-driver/references/state-awareness.md', 'skills/external/sdd-loop-driver/references/watch-model.md', 'skills/external/sdd-loop-driver/scripts/loop-state.py', 'skills/external/sdd-loop-driver/scripts/stage-runner.sh', 'skills/external/sdd-loop-driver/templates/stage-team-preset.md', 'skills/external/sdd-project-setup/SKILL.md', 'skills/external/sdd-project-setup/references/setup-recipes.md', 'skills/external/sdd-project-setup/scripts/hook-health.py', 'skills/external/sdd-project-setup/scripts/logical-framework.py', 'skills/external/ssh-utils/SKILL.md', 'skills/external/ssh-utils/references/pitfalls.md', 'skills/external/ssh-utils/references/recipes.md', 'skills/external/study-code/SKILL.md', 'skills/external/study-code/references/strip-repo-guide.md', 'skills/external/study-code/references/uml-visualization-guide.md', 'skills/external/study-online/SKILL.md', 'skills/external/study-online/references/report-template.md', 'skills/external/study-online/references/self-improvement-contract.md', 'skills/internal/analyze-artifacts/SKILL.md', 'skills/internal/analyze-artifacts/references/detection-and-severity.md', 'skills/internal/analyze-artifacts/references/validation-and-report.md', 'skills/internal/archive-session/SKILL.md', 'skills/internal/clarify-artifact/SKILL.md', 'skills/internal/code-review/SKILL.md', 'skills/internal/collect-evidence/SKILL.md', 'skills/internal/collect-evidence/references/evidence-discipline.md', 'skills/internal/create-agent/SKILL.md', 'skills/internal/create-agent/references/execution-config.md', 'skills/internal/create-agent/templates/agent-capacity-knowledge-manager-template.md', 'skills/internal/create-agent/templates/agent-capacity-module-designer-template.md', 'skills/internal/create-agent/templates/agent-capacity-qa-engineer-template.md', 'skills/internal/create-agent/templates/agent-capacity-requirements-analyst-template.md', 'skills/internal/create-agent/templates/agent-capacity-system-designer-template.md', 'skills/internal/create-agent/templates/agent-capacity-test-engineer-template.md', 'skills/internal/create-agent/templates/agent-capacity-ux-analyst-template.md', 'skills/internal/create-agent/templates/agent-parallel-orchestration-template.md', 'skills/internal/create-agent/templates/agent-role-knowledge-manager-template.md', 'skills/internal/create-agent/templates/agent-role-module-designer-template.md', 'skills/internal/create-agent/templates/agent-role-qa-engineer-template.md', 'skills/internal/create-agent/templates/agent-role-requirements-analyst-template.md', 'skills/internal/create-agent/templates/agent-role-system-designer-template.md', 'skills/internal/create-agent/templates/agent-role-team-supervisor-template.md', 'skills/internal/create-agent/templates/agent-role-test-engineer-template.md', 'skills/internal/create-agent/templates/agent-role-ux-analyst-template.md', 'skills/internal/create-agent/templates/agent-serial-orchestration-template.md', 'skills/internal/create-agent/templates/agent-stage-evaluator-template.md', 'skills/internal/create-agent/templates/agent-stage-executor-template.md', 'skills/internal/create-agent/templates/agent-stage-optimizer-template.md', 'skills/internal/create-agent/templates/agent-triad-orchestration-template.md', 'skills/internal/create-agent/templates/agent-workflow-schema.md', 'skills/internal/create-checklist/SKILL.md', 'skills/internal/create-plan/SKILL.md', 'skills/internal/create-requirements/SKILL.md', 'skills/internal/create-tasks/SKILL.md', 'skills/internal/create-tasks/references/phase-shapes.md', 'skills/internal/create-team/SKILL.md', 'skills/internal/create-team/references/capacity-vs-responsibility.md', 'skills/internal/create-team/references/conceptual-model.md', 'skills/internal/create-team/references/create-mode.md', 'skills/internal/create-team/references/execution-guide.md', 'skills/internal/create-team/references/goal.md', 'skills/internal/create-team/references/handoff-contract-template.md', 'skills/internal/create-team/references/team-presets.md', 'skills/internal/create-team/scripts/dispatch.sh', 'skills/internal/create-team/templates/agent-parallel-orchestration-template.md', 'skills/internal/create-team/templates/agent-role-team-supervisor-template.md', 'skills/internal/create-team/templates/agent-serial-orchestration-template.md', 'skills/internal/create-team/templates/agent-stage-evaluator-template.md', 'skills/internal/create-team/templates/agent-stage-executor-template.md', 'skills/internal/create-team/templates/agent-stage-optimizer-template.md', 'skills/internal/create-team/templates/agent-triad-orchestration-template.md', 'skills/internal/create-team/templates/agent-workflow-schema.md', 'skills/internal/create-team/templates/agents/agent-parallel-orchestration-template.md', 'skills/internal/create-team/templates/agents/agent-serial-orchestration-template.md', 'skills/internal/create-team/templates/agents/agent-stage-evaluator-template.md', 'skills/internal/create-team/templates/agents/agent-stage-executor-template.md', 'skills/internal/create-team/templates/agents/agent-stage-optimizer-template.md', 'skills/internal/create-team/templates/agents/agent-team-supervisor-template.md', 'skills/internal/create-team/templates/agents/agent-triad-orchestration-template.md', 'skills/internal/create-tools/SKILL.md', 'skills/internal/create-tools/templates/tool-project-script-template.md', 'skills/internal/debt-audit/SKILL.md', 'skills/internal/decide-batch/SKILL.md', 'skills/internal/derive-architecture/SKILL.md', 'skills/internal/implement-feature/SKILL.md', 'skills/internal/improve-agent/SKILL.md', 'skills/internal/improve-agent/references/claude-code-guide.md', 'skills/internal/improve-agent/references/copilot-guide.md', 'skills/internal/improve-team/SKILL.md', 'skills/internal/improve-tools/SKILL.md', 'skills/internal/manage-agents/SKILL.md', 'skills/internal/manage-anchor/SKILL.md', 'skills/internal/manage-constitution/SKILL.md', 'skills/internal/manage-features/SKILL.md', 'skills/internal/manage-feedback/SKILL.md', 'skills/internal/manage-feedback/references/path-a-digest.md', 'skills/internal/manage-feedback/references/path-b-and-probe.md', 'skills/internal/manage-goal/SKILL.md', 'skills/internal/manage-history/SKILL.md', 'skills/internal/manage-instructions/SKILL.md', 'skills/internal/manage-todo/SKILL.md', 'skills/internal/memory-recall/SKILL.md', 'skills/internal/memory-record/SKILL.md', 'skills/internal/research-feature/SKILL.md', 'skills/internal/review-feature-quality/SKILL.md', 'skills/internal/review-feature-quality/references/artifact-and-implementation-review.md', 'skills/internal/review-sdd-process/SKILL.md', 'skills/internal/run-agent/SKILL.md', 'skills/internal/run-agent/references/dispatch-preflight.md', 'skills/internal/run-interview/SKILL.md', 'skills/internal/run-skills/SKILL.md', 'skills/internal/run-team/SKILL.md', 'skills/internal/sanitize-materials/SKILL.md', 'skills/internal/seal-artifact/SKILL.md', 'skills/internal/self-improvement/SKILL.md', 'skills/internal/study-kb/SKILL.md', 'skills/internal/summarize-project/SKILL.md', 'skills/internal/summarize-project/references/reporting-playbook.md', 'skills/internal/view-team/SKILL.md', 'src/specify_cli/__init__.py', 'src/specify_cli/_provenance.py', 'templates/checklist-template.md', 'templates/commands/analyze.md', 'templates/commands/anchor.md', 'templates/commands/checklist.md', 'templates/commands/clarify.md', 'templates/commands/derive.md', 'templates/commands/docs.md', 'templates/commands/feedback.md', 'templates/commands/goal.md', 'templates/commands/history.md', 'templates/commands/implement.md', 'templates/commands/improve.md', 'templates/commands/instructions.md', 'templates/commands/interview.md', 'templates/commands/measure.md', 'templates/commands/plan.md', 'templates/commands/requirements.md', 'templates/commands/research.md', 'templates/commands/review.md', 'templates/commands/sanitize.md', 'templates/commands/seal.md', 'templates/commands/session.md', 'templates/commands/skills.md', 'templates/commands/status.md', 'templates/commands/tasks.md', 'templates/commands/team.md', 'templates/commands/todo.md', 'templates/commands/tools.md', 'templates/constitution-template.md', 'templates/feature-details-template.md', 'templates/instructions-template.md', 'templates/plan-template.md', 'templates/requirements-template.md', 'templates/skills-template.md', 'templates/skills.md', 'templates/tasks-template.md', 'templates/verification-log-template.md']
+E       assert ['agents/stru...kill.sh', ...] == []
+E         
+E         Left contains 431 more items, first extra item: 'agents/structure-adjuster.agent.md'
+E         Use -v to get more diff
+
+tests/contract/test_driver_gate_batch_containment.py:145: AssertionError
+___ test_c_only_additions_and_the_one_declared_test_edit_appear_under_tests ____
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c_only_additions_and_the_one_declared_test_edit_appear_under_tests():
+        rows = _name_status(("tests/",))
+        assert rows, "the test tree carries no difference at all — the feature added no tests"
+        violations = []
+        for status, path in rows:
+            if status.startswith("A"):
+                continue
+            if status.startswith("M") and path == DECLARED_TEST_EDIT:
+                continue
+            violations.append("%s %s" % (status, path))
+>       assert violations == [], (
+            "tests/ carries changes beyond additions and the declared non-guard edit: %r"
+            % violations)
+E       AssertionError: tests/ carries changes beyond additions and the declared non-guard edit: ['M tests/contract/test_acceptance_state_machine.py', 'M tests/contract/test_binding_model.py', 'M tests/contract/test_checker_form.py', 'M tests/contract/test_compile_propagation_order.py', 'M tests/contract/test_constitution_double_landing.py', 'M tests/contract/test_decision_governance_contracts.py', 'M tests/contract/test_declaration_facts.py', 'M tests/contract/test_docs_step_injection.py', 'M tests/contract/test_docs_utils_cli.py', 'M tests/contract/test_expression_compatibility.py', 'M tests/contract/test_expression_gate_wiring.py', 'M tests/contract/test_fast_fail_discipline.py', 'M tests/contract/test_feedback_step_reference_form.py', 'M tests/contract/test_feedback_utils_cli.py', 'M tests/contract/test_goal_definition.py', 'M tests/contract/test_install_script.py', 'M tests/contract/test_live_semantic_residue.py', 'M tests/contract/test_loop_state_contract.py', 'M tests/contract/test_migration_distribution.py', 'M tests/contract/test_non_regression_070.py', 'M tests/contract/test_proactive_trigger_section.py', 'M tests/contract/test_requirements_checker.py', 'M tests/contract/test_review_feedback_boundary.py', 'M tests/contract/test_review_p1_recheck_waiver.py', 'M tests/contract/test_run_checks.py', 'M tests/contract/test_script_interface_contract.py', 'M tests/contract/test_sdd_house_keeping_skill.py', 'M tests/contract/test_sdd_loop_driver_skill.py', 'M tests/contract/test_sdd_project_setup_skill.py', 'M tests/contract/test_seal_boundaries.py', 'M tests/contract/test_sealed_status_domain.py', 'M tests/contract/test_source_stamp.py', 'M tests/contract/test_spec_feature_binding_integrity.py', 'M tests/contract/test_stage_class_wiring.py', 'M tests/contract/test_status_gate_owner.py', 'M tests/contract/test_team_view_degradation_contract.py', 'M tests/contract/test_temp_goal_contract.py', 'M tests/contract/test_wrap_up_line_budget.py', 'M tests/fixtures/acceptance-hardening/inherited-clean/plan.md', 'M tests/fixtures/acceptance-hardening/inherited-mutation/plan.md', 'M tests/fixtures/acceptance-hardening/positive/plan.md', 'M tests/fixtures/acceptance-hardening/premise-mutation/plan.md', 'M tests/fixtures/acceptance-hardening/runtime-gap-mutation/plan.md', 'M tests/fixtures/acceptance-hardening/runtime-zero-row/plan.md', 'M tests/fixtures/expression_line/requirements.md', 'R100 tests/fixtures/non-disposable/corpus-a1/.specify/session/features.md', 'R100 tests/fixtures/non-disposable/corpus-a1/.specify/features.md', 'R100 tests/fixtures/non-disposable/corpus-x/.specify/session/features.md', 'R100 tests/fixtures/non-disposable/corpus-x/.specify/features.md', 'M tests/integration/test_docs_command_scenarios.py', 'M tests/integration/test_expression_line_pilot.py', 'M tests/integration/test_feedback_threshold.py', 'M tests/integration/test_store_layout_migration_us1_us2.py', 'M tests/integration/test_store_layout_migration_us3_us6.py', 'M tests/integration/test_team_view_program.py', 'M tests/unit/bash_hardening_sandbox.py', 'M tests/unit/requirements_scaffold.py', 'M tests/unit/test_check_prerequisites_host_fallback.py', 'M tests/unit/test_common_injection_hardening.py', 'M tests/unit/test_common_json_escape.py', 'M tests/unit/test_create_new_plan_template_guard.py', 'M tests/unit/test_create_new_requirements_json.py', 'M tests/unit/test_create_new_requirements_root.py', 'M tests/unit/test_feedback_utils.py', 'M tests/unit/test_loop_state_engine.py', 'M tests/unit/test_sanitize_checks_refs.py', 'M tests/unit/test_team_view_parsers.py']
+E       assert ['M tests/con...acts.py', ...] == []
+E         
+E         Left contains 67 more items, first extra item: 'M tests/contract/test_acceptance_state_machine.py'
+E         Use -v to get more diff
+
+tests/contract/test_driver_gate_batch_containment.py:181: AssertionError
+__________________________ test_c1_zero_new_commands ___________________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_zero_new_commands():
+        template_files = sorted(COMMANDS_DIR.glob("*.md"))
+        stems = sorted(path.stem for path in template_files)
+>       assert stems == sorted(FROZEN_COMMANDS), (
+            "command template name set drifted (C-1: zero new / renamed / deleted "
+            "commands). expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_COMMANDS),
+                len(stems),
+                sorted(set(stems) ^ set(FROZEN_COMMANDS)),
+            )
+        )
+E       AssertionError: command template name set drifted (C-1: zero new / renamed / deleted commands). expected 32, found 33; symmetric difference: ['decide']
+E       assert ['agents', 'a...itution', ...] == ['agents', 'a...itution', ...]
+E         
+E         At index 6 diff: 'decide' != 'derive'
+E         Left contains one more item: 'tools'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:447: AssertionError
+______________________ test_c1_skill_inventory_is_frozen _______________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_skill_inventory_is_frozen():
+        found = sorted(
+            "%s/%s" % (layer, directory.name)
+            for layer in ("external", "internal")
+            for directory in (SKILLS_DIR / layer).iterdir()
+            if directory.is_dir() and (directory / "SKILL.md").is_file()
+        )
+>       assert found == sorted(FROZEN_SKILLS), (
+            "skill inventory drifted (C-1: zero new / renamed / deleted skills). "
+            "expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_SKILLS),
+                len(found),
+                sorted(set(found) ^ set(FROZEN_SKILLS)),
+            )
+        )
+E       AssertionError: skill inventory drifted (C-1: zero new / renamed / deleted skills). expected 60, found 61; symmetric difference: ['internal/decide-batch']
+E       assert ['external/co...t-utils', ...] == ['external/co...t-utils', ...]
+E         
+E         At index 31 diff: 'internal/decide-batch' != 'internal/derive-architecture'
+E         Left contains one more item: 'internal/view-team'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:473: AssertionError
+_______ test_c10_section_5_registers_the_line_at_both_engine_candidates ________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c10_section_5_registers_the_line_at_both_engine_candidates():
+        body = _subsection(_read(RUN_TEAM), "### 5.")
+        for candidate in ENGINE_CANDIDATES:
+>           assert candidate in body, (
+                f"§5 must name the A-17 engine candidate {candidate!r} (framework source first, "
+                "then the downstream-only copy)"
+            )
+E           AssertionError: §5 must name the A-17 engine candidate 'skills/external/sdd-loop-driver/scripts/line-registry.py' (framework source first, then the downstream-only copy)
+E           assert 'skills/external/sdd-loop-driver/scripts/line-registry.py' in '### 5. Present & Execute\n\n**Run line 登记（任何席位派发之前）**: 呈现 anchor 与两个结构之前，先为本轮登记一条 run line。run-id 按本仓 requirements 10...re the user-facing output; seat streams stay in their artifact paths. A tool result is not user-facing presentation.\n'
+
+tests/contract/test_line_registration_wiring.py:245: AssertionError
+_______________________ test_trigger_edit_moves_no_gate ________________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_trigger_edit_moves_no_gate():
+        proc = run_engine_in_process(GATE_SCANNER, ["--root", str(REPO_ROOT), "--json"])
+        assert proc.returncode == 0, proc.stderr
+        total = json.loads(proc.stdout)["total"]
+>       assert total == PRE_CHANGE_GATE_TOTAL, (
+            f"the confirmation-gate scan total moved from the pre-change {PRE_CHANGE_GATE_TOTAL} to "
+            f"{total}; the headroom on that budget is 0, so this slice's sentence must add no "
+            "gate-scannable declaration (C-19)"
+        )
+E       AssertionError: the confirmation-gate scan total moved from the pre-change 27 to 30; the headroom on that budget is 0, so this slice's sentence must add no gate-scannable declaration (C-19)
+E       assert 30 == 27
+
+tests/contract/test_sdd_diffusion.py:578: AssertionError
+_____________ test_c11_self_containment_no_runtime_framework_reads _____________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c11_self_containment_no_runtime_framework_reads():
+        for rel in [
+            "SKILL.md",
+            "references/dispatch-recipes.md",
+            "references/stage-prompts.md",
+        ]:
+            text = (SKILL_DIR / rel).read_text(encoding="utf-8")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if ".specify/" in line:
+                    context = line + "|" + \
+                        text.splitlines()[lineno - 2] if lineno > 1 else line
+>                   assert not re.search(r"MUST[^.]*\.specify/|必须先读|运行时必读", context), (
+                        f"{rel}:{lineno} reads like a runtime obligation on a framework path"
+                    )
+E                   AssertionError: references/dispatch-recipes.md:55 reads like a runtime obligation on a framework path
+E                   assert not <re.Match object; span=(26, 43), match='MUST 经 `.specify/'>
+E                    +  where <re.Match object; span=(26, 43), match='MUST 经 `.specify/'> = <function search at 0x7f52e56ce3e0>('MUST[^.]*\\.specify/|必须先读|运行时必读', '- **测试入口（FR-036）**：任何测试执行 MUST 经 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。|')
+E                    +    where <function search at 0x7f52e56ce3e0> = re.search
+
+tests/contract/test_sdd_loop_driver_skill.py:433: AssertionError
+______________ test_the_goal_team_section_uses_the_binding_model _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_goal_team_section_uses_the_binding_model():
+        text = _skill_text()
+    
+        assert GOAL_TEAM_HEADING in text, (
+            "the Goal/Team section is retitled to the binding model")
+        assert "Goal/Team（085）" not in text, "the retired section title is gone"
+    
+        section = text[text.index(GOAL_TEAM_HEADING):]
+        section = section[:section.index("\n\n")]
+        # Where the definitions land, under which binding, with both owners cited.
+        assert ".specify/anchoring/<slug>/goal.md" in section, (
+            "the goal archive layer is named")
+        assert ".specify/teams/<slug>/team.md" in section, (
+            "the team archive layer is named")
+>       assert BINDING_OWNER in section and TEAM_OWNER in section, (
+            "both concept owners are cited by path rather than restated")
+E       AssertionError: both concept owners are cited by path rather than restated
+E       assert ('shared/definitions/goal-definitions.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。' and 'skills/internal/create-team/references/conceptual-model.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。')
+
+tests/contract/test_sdd_loop_driver_skill.py:647: AssertionError
+______________ test_digest_field_set_matches_the_frozen_baseline _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_digest_field_set_matches_the_frozen_baseline():
+        baseline_top, baseline_rows = _baseline_fields()
+        assert baseline_top, "the frozen digest baseline carries no top-level keys"
+        result = subprocess.run(
+            [sys.executable, str(DIGEST), "--action", "digest", "--format", "json",
+             "--workspace", "."],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=120,
+        )
+        assert result.returncode == 0, "status-digest failed: %s" % result.stderr[-800:]
+        payload = json.loads(result.stdout)
+>       assert sorted(payload) == baseline_top, (
+            "digest top-level field set drifted from the frozen baseline"
+        )
+E       AssertionError: digest top-level field set drifted from the frozen baseline
+E       assert ['all_entries...ated_at', ...] == ['all_entries...omitted', ...]
+E         
+E         At index 4 diff: 'executors' != 'generated_at'
+E         Left contains 2 more items, first extra item: 'state_summary'
+E         Use -v to get more diff
+
+tests/contract/test_sdd_observer_lifecycle.py:340: AssertionError
+___________ test_the_fallback_literal_and_owner_pointers_are_present ___________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_fallback_literal_and_owner_pointers_are_present():
+        section = _independent_verification()
+        assert "validated: direct re-read" in section
+>       assert "skills/internal/analyze-artifacts/references/validation-and-report.md" in section
+E       AssertionError: assert 'skills/internal/analyze-artifacts/references/validation-and-report.md' in '\n\n阶段完成判定由**独立校验步骤**执行——校验者不是该阶段的执行子代理（由主代理自身核验，或另行派发一个校验子代理）。四条件同时成立才判完成：\n\n1. **哨兵（必要条件）**：本次阶段输出的最后一行是 `<STAGE>-...DEFERRED` 的，U4 不得放行。**U3 返回 `DONE` 只是候选**，四条件同时成立才放行；`INCOMPLETE`（退出 rc=0 但哨兵缺失）按伪完成判未完成。校验结论含逐项证据指针，可被第二位复核者独立复现。\n\n'
+
+tests/contract/test_verifier_dispatch_death.py:150: AssertionError
+_______ test_test_budget_keeps_one_baseline_and_at_most_one_closure_slot _______
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_test_budget_keeps_one_baseline_and_at_most_one_closure_slot():
+        audit = _load_module("audit_test_budget", BUDGET_AUDIT)
+>       _text, rows = audit.read_fence(str(SPINE))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_settlement_preservation.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+skills/external/sdd-loop-driver/scripts/audit-test-budget.py:85: in read_fence
+    text = Path(path).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/state/background-silent-failure.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/state/background-silent-failure.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+___________ test_shipped_surface_has_no_framework_runtime_references ___________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.contract
+    def test_shipped_surface_has_no_framework_runtime_references():
+        violations = []
+        for root_name in SHIPPED_ROOTS:
+            for path in (REPO_ROOT / root_name).rglob("*"):
+                if not path.is_file() or path.suffix not in {".md", ".py", ".sh", ".yaml", ".yml", ".json"}:
+                    continue
+                rel = path.relative_to(REPO_ROOT).as_posix()
+                text = path.read_text(encoding="utf-8", errors="replace")
+                for pattern in BANNED_PATTERNS:
+                    for m in pattern.finditer(text):
+                        line = text[: m.start()].count("\n") + 1
+                        snippet = text.splitlines()[line - 1].strip()[:90]
+                        violations.append(f"{rel}:{line}: {snippet}")
+        fresh = [v for v in violations
+                 if v.split(":")[0] not in KNOWN_DEBT]
+>       assert not fresh, (
+            "shipped (client-visible) files reference the framework project's own "
+            "runtime artifacts; rewrite from the client-project perspective:\n"
+            + "\n".join(fresh[:15])
+        )
+E       AssertionError: shipped (client-visible) files reference the framework project's own runtime artifacts; rewrite from the client-project perspective:
+E         shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contract.md` C-6: t
+E         shared/declarations/contract.yaml:79: # Feature 094, contract `contracts/command-family-and-declarations.md` C-83 / C-84 / C-85
+E         shared/declarations/contract.yaml:103: # Feature 110 (context management), contract `contracts/declarations-and-domains.contract.
+E         shared/declarations/contract.yaml:112: # Feature 132 (pinning-audit), contract `contracts/wiring-and-distribution.contract.md`
+E         shared/declarations/facts/prompt-adherence-signals.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the six signal row ids (FR-018, FR-
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:13: note: "New in Feature 132; no earlier artifact carried a declaration-kind vocabulary."
+E         shared/declarations/facts/goal-team-command-family.yaml:1: # Feature 094, contract `contracts/command-family-and-declarations.md` C-76 / C-77 / C-78;
+E         shared/declarations/facts/prompt-adherence-reading-status.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the closed reading-status literals 
+E         shared/declarations/facts/pinning-scan-surface.yaml:1: # Feature 132 pinning-audit, contract C-27 — the scan-surface mapping.
+E         shared/declarations/facts/pinning-scan-surface.yaml:34: note: "New in Feature 132; tests, dated records and generated mirrors are outside the surf
+E         shared/declarations/facts/prompt-adherence-strengths.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — attribution strength, closed set (F
+E         shared/declarations/facts/prompt-adherence-deviation-classes.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the three deviation classes (FR-018
+E         shared/declarations/facts/pinning-forms.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-form vocabulary (point
+E         shared/declarations/facts/pinning-forms.yaml:12: note: "New in Feature 132; pointer carries an owner target, inline carries the pinned text
+E       assert not ['shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contrac...aration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /', ...]
+
+tests/contract/test_shipped_surface_client_neutrality.py:111: AssertionError
+__________ test_c43_two_renders_over_one_registry_are_byte_identical ___________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0')
+
+    def test_c43_two_renders_over_one_registry_are_byte_identical(tmp_path):
+        """Contract C-43: the ordering is total, so the same registry yields the same first-N set."""
+        workspace = tmp_path / "workspace"
+        workspace.mkdir()
+        registry = _twelve_entry_registry(tmp_path, workspace)
+    
+        first = _json_stdout(_digest(workspace, registry, "--cap", "5", "--format", "json"))
+        second = _json_stdout(_digest(workspace, registry, "--cap", "5", "--format", "json"))
+    
+        # `generated_at` is the reading's own clock, so it is the one field two runs cannot share. Every rendered
+        # entry, the omitted count and the ordering are what determinism is about.
+        first.pop("generated_at", None)
+        second.pop("generated_at", None)
+>       assert first == second, (
+            "two readings over one registry must be identical below the clock;\nfirst:\n%r\nsecond:\n%r"
+            % (first, second)
+        )
+E       AssertionError: two readings over one registry must be identical below the clock;
+E         first:
+E         {'all_entries': [{'age': '1118h27m', 'age_seconds': 4026436, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T02:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-02', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T02:00:00Z', 'worktree_path': '-'}, {'age': '1119h27m', 'age_seconds': 4030036, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T01:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-01', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T01:00:00Z', 'worktree_path': '-'}, {'age': '1120h27m', 'age_seconds': 4033636, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T00:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-00', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T00:00:00Z', 'worktree_path': '-'}, {'age': '1111h27m', 'age_seconds': 4001236, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T09:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-09', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T09:00:00Z', 'worktree_path': '-'}, {'age': '1112h27m', 'age_seconds': 4004836, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T08:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-08', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T08:00:00Z', 'worktree_path': '-'}, {'age': '1113h27m', 'age_seconds': 4008436, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T07:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-07', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T07:00:00Z', 'worktree_path': '-'}, {'age': '1114h27m', 'age_seconds': 4012036, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T06:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-06', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T06:00:00Z', 'worktree_path': '-'}, {'age': '1115h27m', 'age_seconds': 4015636, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T05:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-05', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T05:00:00Z', 'worktree_path': '-'}, {'age': '1116h27m', 'age_seconds': 4019236, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T04:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-04', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T04:00:00Z', 'worktree_path': '-'}, {'age': '1117h27m', 'age_seconds': 4022836, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T03:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-03', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T03:00:00Z', 'worktree_path': '-'}, {'age': '1119h27m', 'age_seconds': 4030036, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T01:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-11', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T01:00:00Z', 'worktree_path': '-'}, {'age': '1120h27m', 'age_seconds': 4033636, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T00:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-10', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T00:00:00Z', 'worktree_path': '-'}], 'cap': 5, 'efficiency': {'available': False, 'depth': None, 'elements': [], 'error': None, 'withheld': ''}, 'entries': [{'age': '1118h27m', 'age_seconds': 4026436, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T02:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-02', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T02:00:00Z', 'worktree_path': '-'}, {'age': '1119h27m', 'age_seconds': 4030036, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T01:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-01', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T01:00:00Z', 'worktree_path': '-'}, {'age': '1120h27m', 'age_seconds': 4033636, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T00:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-00', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T00:00:00Z', 'worktree_path': '-'}, {'age': '1111h27m', 'age_seconds': 4001236, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T09:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-09', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T09:00:00Z', 'worktree_path': '-'}, {'age': '1112h27m', 'age_seconds': 4004836, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T08:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-08', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T08:00:00Z', 'worktree_path': '-'}], 'executors': [], 'omitted': 7, 'profile': 'long-run', 'registry_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/registry', 'stale_bound_seconds': 900, 'state_summary': 'active', 'workspace': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace'}
+E         second:
+E         {'all_entries': [{'age': '1118h27m', 'age_seconds': 4026437, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T02:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-02', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T02:00:00Z', 'worktree_path': '-'}, {'age': '1119h27m', 'age_seconds': 4030037, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T01:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-01', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T01:00:00Z', 'worktree_path': '-'}, {'age': '1120h27m', 'age_seconds': 4033637, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T00:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-00', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T00:00:00Z', 'worktree_path': '-'}, {'age': '1111h27m', 'age_seconds': 4001237, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T09:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-09', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T09:00:00Z', 'worktree_path': '-'}, {'age': '1112h27m', 'age_seconds': 4004837, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T08:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-08', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T08:00:00Z', 'worktree_path': '-'}, {'age': '1113h27m', 'age_seconds': 4008437, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T07:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-07', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T07:00:00Z', 'worktree_path': '-'}, {'age': '1114h27m', 'age_seconds': 4012037, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T06:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-06', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T06:00:00Z', 'worktree_path': '-'}, {'age': '1115h27m', 'age_seconds': 4015637, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T05:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-05', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T05:00:00Z', 'worktree_path': '-'}, {'age': '1116h27m', 'age_seconds': 4019237, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T04:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-04', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T04:00:00Z', 'worktree_path': '-'}, {'age': '1117h27m', 'age_seconds': 4022837, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T03:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-03', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T03:00:00Z', 'worktree_path': '-'}, {'age': '1119h27m', 'age_seconds': 4030037, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T01:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-11', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T01:00:00Z', 'worktree_path': '-'}, {'age': '1120h27m', 'age_seconds': 4033637, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T00:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-10', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T00:00:00Z', 'worktree_path': '-'}], 'cap': 5, 'efficiency': {'available': False, 'depth': None, 'elements': [], 'error': None, 'withheld': ''}, 'entries': [{'age': '1118h27m', 'age_seconds': 4026437, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T02:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-02', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T02:00:00Z', 'worktree_path': '-'}, {'age': '1119h27m', 'age_seconds': 4030037, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T01:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-01', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T01:00:00Z', 'worktree_path': '-'}, {'age': '1120h27m', 'age_seconds': 4033637, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': True, 'last_activity_at': '2026-11-06T00:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-00', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'active', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T00:00:00Z', 'worktree_path': '-'}, {'age': '1111h27m', 'age_seconds': 4001237, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T09:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-09', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T09:00:00Z', 'worktree_path': '-'}, {'age': '1112h27m', 'age_seconds': 4004837, 'branch': '-', 'cli': 'qodercli', 'cli_pid': None, 'created_at': '2026-11-06T00:00:00Z', 'depth': None, 'is_active': False, 'last_activity_at': '2026-11-06T08:00:00Z', 'last_event': 'registered', 'line_activity': None, 'line_id': 't027-line-08', 'parent': None, 'project_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace', 'role_set_marker': None, 'roles': [], 'run_id': 'r20261106T000000Z-aaaa', 'runner_pid': None, 'stage': '-', 'stale': True, 'stale_bound_seconds': 900, 'state': 'blocked', 'triplet': {'heartbeat_path': '-', 'log_path': '-', 'status_path': '-'}, 'updated_at': '2026-11-06T08:00:00Z', 'worktree_path': '-'}], 'executors': [], 'omitted': 7, 'profile': 'long-run', 'registry_dir': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/registry', 'stale_bound_seconds': 900, 'state_summary': 'active', 'workspace': '/tmp/pytest-of-agent/pytest-35112/popen-gw3/test_c43_two_renders_over_one_0/workspace'}
+E       assert {'all_entries...', ...}], ...} == {'all_entries...', ...}], ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'entries': [{'age': '1118h27m', 'age_seconds': 4026436, 'branch': '-', 'cli': 'qodercli', ...}, {'age': '1119h27m', '...ch': '-', 'cli': 'qodercli', ...}, {'age': '1112h27m', 'age_seconds': 4004836, 'branch': '-', 'cli': 'qodercli', ...}]} != {'entries': [{'age': '1118h27m', 'age_seconds': 4026437, 'branch': '-', 'cli': 'qodercli', ...}, {'age': '1119h27m', '...ch': '-', 'cli': 'qodercli', ...}, {'age': '1112h27m', 'age_seconds': 4004837, 'branch': '-', 'cli': 'qodercli', ...}]}
+E         {'all_entries': [{'age': '1118h27...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/unit/test_status_digest_unit.py:667: AssertionError
+________________________ test_zero_new_machinery_audit _________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_zero_new_machinery_audit():
+        """C-055: every FR-021 member counts zero introduced files; the seed turns red."""
+        members = _fr021_members()
+        counts = _mechanism_counts(_audited_change_set(), members)
+        for member in members:
+>           assert counts[member] == [], (
+                f"the change set introduces FR-021 member {member!r}: {counts[member]}"
+            )
+E           AssertionError: the change set introduces FR-021 member '第二状态面': ['.specify/scripts/python/skill-delegation-check.py', 'scripts/python/skill-delegation-check.py']
+E           assert ['.specify/sc...ion-check.py'] == []
+E             
+E             Left contains 2 more items, first extra item: '.specify/scripts/python/skill-delegation-check.py'
+E             Use -v to get more diff
+
+tests/contract/test_channel_engineering.py:460: AssertionError
+_________________ test_delivery_form_within_prompt_script_doc __________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_delivery_form_within_prompt_script_doc():
+        """C-056: runtime deliverables are prompts, scripts/recipes or documents."""
+        change = _change_set()
+        assert PROBE_REL in change, (
+            "artifact missing: the new functional script scripts/python/channel-probe.py "
+            "did not enter the change set"
+        )
+        assert Path(PROBE_REL).suffix == ".py"
+>       assert _delivery_form_offenders(change) == [], (
+            "a delivery artifact falls outside prompt/script-recipe/document: "
+            f"{_delivery_form_offenders(change)}"
+        )
+E       AssertionError: a delivery artifact falls outside prompt/script-recipe/document: ['.gitignore', '.specify/agents/.render-manifest.json', '.specify/goals/draw-diagram-interactive/summary/data/check-coherence.txt', '.specify/goals/draw-diagram-interactive/summary/data/engine-out.json', '.specify/goals/draw-diagram-interactive/summary/data/input-validation.json', '.specify/goals/draw-diagram-interactive/summary/data/measure-wbs.json', '.specify/goals/draw-diagram-interactive/summary/data/project-input.yaml', '.specify/goals/draw-diagram-interactive/summary/data/project.db', '.specify/goals/draw-diagram-interactive/summary/data/verify-chart-data.txt', '.specify/shared/declarations/contract.yaml', '.specify/shared/declarations/exclusions/no-harness-asset.yaml', '.specify/shared/declarations/facts/coordinator-dispatch-verdict.yaml', '.specify/shared/declarations/facts/driver-gate-roster.yaml', '.specify/shared/declarations/facts/mieb-activation.yaml', '.specify/shared/declarations/facts/path-time-positioning.yaml', '.specify/shared/declarations/facts/pinning-declaration-kinds.yaml', '.specify/shared/declarations/facts/pinning-finding-labels.yaml', '.specify/shared/declarations/facts/pinning-forms.yaml', '.specify/shared/declarations/facts/pinning-scan-surface.yaml', '.specify/shared/declarations/facts/pre-action-structure-review.yaml', '.specify/shared/declarations/facts/skill-delegation.yaml', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd', '.specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd', '.specify/skills/document-utils/scripts/office/schemas/mce/mc.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-2010.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-2012.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-2018.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-cex-2018.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-cid-2016.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd', '.specify/skills/document-utils/scripts/office/schemas/microsoft/wml-symex-2015.xsd', '.specify/specs/123-commission-fidelity/baseline-failed.txt', '.specify/specs/123-commission-fidelity/coverage-baseline.txt', '.specify/specs/123-commission-fidelity/final-failed-amendment.txt', '.specify/specs/123-commission-fidelity/final-failed-merged.txt', '.specify/specs/123-commission-fidelity/final-failed-r2.txt', '.specify/specs/123-commission-fidelity/final-failed.txt', '.specify/specs/124-docs-pattern-discipline/baseline-failed.txt', '.specify/specs/124-docs-pattern-discipline/coverage-baseline.txt', '.specify/specs/124-docs-pattern-discipline/final-failed-merged.txt', '.specify/specs/124-docs-pattern-discipline/final-failed.txt', '.specify/specs/125-gitignore-discipline/baseline-failed.txt', '.specify/specs/125-gitignore-discipline/coverage-baseline.txt', '.specify/specs/125-gitignore-discipline/final-failed-merged.txt', '.specify/specs/125-gitignore-discipline/final-failed.txt', '.specify/specs/127-deterministic-checklist-gate/baseline-failed.txt', '.specify/specs/127-deterministic-checklist-gate/coverage-baseline.txt', '.specify/specs/127-deterministic-checklist-gate/final-failed-merged.txt', '.specify/specs/127-deterministic-checklist-gate/final-failed.txt', '.specify/specs/128-requirements-sc-acceptance/baseline-failed.txt', '.specify/specs/128-requirements-sc-acceptance/coverage-baseline.txt', '.specify/specs/128-requirements-sc-acceptance/final-failed.txt', '.specify/specs/129-docs-evidence-gate/baseline-failed.txt', '.specify/specs/129-docs-evidence-gate/coverage-baseline.txt', '.specify/specs/129-docs-evidence-gate/final-failed.txt', '.specify/specs/130-mieb-bounded-overdelivery/baseline-failed.txt', '.specify/specs/130-mieb-bounded-overdelivery/coverage-baseline.txt', '.specify/specs/130-mieb-bounded-overdelivery/final-failed-merged-clean-worktree.txt', '.specify/specs/130-mieb-bounded-overdelivery/final-failed-merged-r2.txt', '.specify/specs/130-mieb-bounded-overdelivery/final-failed-merged-r3.txt', '.specify/specs/130-mieb-bounded-overdelivery/final-failed-merged.txt', '.specify/specs/130-mieb-bounded-overdelivery/final-failed.txt', '.specify/specs/131-pre-action-structure-review/baseline-failed.txt', '.specify/specs/131-pre-action-structure-review/coverage-baseline.txt', '.specify/specs/131-pre-action-structure-review/final-failed-merged.txt', '.specify/specs/131-pre-action-structure-review/final-failed-r2.txt', '.specify/specs/131-pre-action-structure-review/final-failed.txt', '.specify/specs/132-pinning-audit/baseline-failed.txt', '.specify/specs/132-pinning-audit/coverage-baseline.txt', '.specify/specs/132-pinning-audit/final-failed-merged-r2.txt', '.specify/specs/132-pinning-audit/final-failed-merged.txt', '.specify/specs/132-pinning-audit/final-failed-r2.txt', '.specify/specs/132-pinning-audit/final-failed.txt', '.specify/specs/133-loop-state-recovery/baseline-failed.txt', '.specify/specs/133-loop-state-recovery/coverage-baseline.txt', '.specify/specs/133-loop-state-recovery/final-failed-merged.txt', '.specify/specs/133-loop-state-recovery/final-failed-r2.txt', '.specify/specs/133-loop-state-recovery/final-failed.txt', '.specify/specs/134-skill-delegation/baseline-failed.txt', '.specify/specs/134-skill-delegation/coverage-baseline.txt', '.specify/specs/134-skill-delegation/final-failed-merged.txt', '.specify/specs/134-skill-delegation/final-failed.txt', '.specify/specs/135-path-time-positioning/baseline-failed.txt', '.specify/specs/135-path-time-positioning/coverage-baseline.txt', '.specify/trigger/index.json', 'docs/.speckit/runs/20261215T121500Z-eae4ed56-diagram-trace.json', 'feedback/feedback-cws-lib-bash-20261208T211944.zip', 'feedback/feedback-cws-lib-go-20261208T211943.zip', 'feedback/feedback-cws-lib-python-20261203T211621.zip', 'feedback/feedback-cws-lib-python-20261208T211942.zip', 'feedback/feedback-xuanji-api-20261125T073023Z.zip', 'feedback/feedback-xuanji-api-20261125T123658Z.zip', 'feedback/feedback-xuanji-api-20261208T211939.zip', 'feedback/feedback-xuanji-extension-20261216T211207.zip', 'feedback/feedback-xuanji-images-20261130T212456.zip', 'shared/declarations/contract.yaml', 'shared/declarations/exclusions/no-harness-asset.yaml', 'shared/declarations/facts/coordinator-dispatch-verdict.yaml', 'shared/declarations/facts/driver-gate-roster.yaml', 'shared/declarations/facts/mieb-activation.yaml', 'shared/declarations/facts/path-time-positioning.yaml', 'shared/declarations/facts/pinning-declaration-kinds.yaml', 'shared/declarations/facts/pinning-finding-labels.yaml', 'shared/declarations/facts/pinning-forms.yaml', 'shared/declarations/facts/pinning-scan-surface.yaml', 'shared/declarations/facts/pre-action-structure-review.yaml', 'shared/declarations/facts/skill-delegation.yaml', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd', 'skills/external/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd', 'skills/external/document-utils/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd', 'skills/external/document-utils/scripts/office/schemas/mce/mc.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2010.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2012.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-2018.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-cex-2018.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-cid-2016.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd', 'skills/external/document-utils/scripts/office/schemas/microsoft/wml-symex-2015.xsd']
+E       assert ['.gitignore'...bs.json', ...] == []
+E         
+E         Left contains 175 more items, first extra item: '.gitignore'
+E         Use -v to get more diff
+
+tests/contract/test_channel_engineering.py:500: AssertionError
+___________________________ test_one_file_per_entry ____________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35112/popen-gw1/test_one_file_per_entry0')
+
+    def test_one_file_per_entry(tmp_path):
+        """C-057: per-entry probe records, no shared mutable store, index on read."""
+        skill = _read(RUN_AGENT)
+        recipes_rel = "skills/external/sdd-loop-driver/references/dispatch-recipes.md"
+        recipes = _read(REPO_ROOT / recipes_rel)
+        for text, source in ((skill, RUN_AGENT_REL), (recipes, recipes_rel)):
+            assert "<label>.channel-probe.json" in text, (
+                f"{source} no longer documents the per-entry probe record name"
+            )
+            assert "逐件文件" in text or "per-entry" in text, (
+                f"{source} no longer states that the probe record is one file per entry"
+            )
+    
+        # No shared probe aggregate entered the change set, and the existing dispatch
+        # log root gained no committed shared index.
+        change = _change_set()
+>       assert not any(rel.startswith(".specify/agents/") for rel in change), (
+            "a probe/store file was committed under the existing dispatch log root"
+        )
+E       AssertionError: a probe/store file was committed under the existing dispatch log root
+E       assert not True
+E        +  where True = any(<generator object test_one_file_per_entry.<locals>.<genexpr> at 0x7f4f2bc892a0>)
+
+tests/contract/test_channel_engineering.py:555: AssertionError
+____________________________ test_no_new_directory _____________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_new_directory():
+        """C-059: no new runtime directory and no new top-level directory."""
+        change = _change_set()
+        existing = _baseline_directories()
+>       assert _directory_violations(change, existing) == [], (
+            f"the change set creates a forbidden directory: {_directory_violations(change, existing)}"
+        )
+E       AssertionError: the change set creates a forbidden directory: ['new runtime directory: .specify/anchoring/093-concurrency-by-default', 'new runtime directory: .specify/anchoring/cws-workspace-cluster', 'new runtime directory: .specify/anchoring/draw-plantuml-optimizer', 'new runtime directory: .specify/anchoring/five-layer-alignment', 'new runtime directory: .specify/anchoring/requirement-implement-monitor', 'new runtime directory: .specify/anchoring/summarize-project-optimizer', 'new runtime directory: .specify/archive/goal-team/trees/088-speckit-visualization/teams/088-speckit-visualization', 'new runtime directory: .specify/archive/goal-team/trees/093-concurrency-by-default', 'new runtime directory: .specify/archive/goal-team/trees/093-concurrency-by-default/goal', 'new runtime directory: .specify/archive/goal-team/trees/093-concurrency-by-default/goal/093-concurrency-by-default', 'new runtime directory: .specify/archive/specs/002-mcp-tool-call', 'new runtime directory: .specify/archive/specs/002-mcp-tool-call/checklists', 'new runtime directory: .specify/archive/specs/002-mcp-tool-call/contracts', 'new runtime directory: .specify/archive/specs/004-speckit-tools-command', 'new runtime directory: .specify/archive/specs/004-speckit-tools-command/checklists', 'new runtime directory: .specify/archive/specs/004-speckit-tools-command/contracts', 'new runtime directory: .specify/archive/specs/005-tool-skill-ids', 'new runtime directory: .specify/archive/specs/005-tool-skill-ids/checklists', 'new runtime directory: .specify/archive/specs/005-tool-skill-ids/contracts', 'new runtime directory: .specify/archive/specs/011-ai-tools-support', 'new runtime directory: .specify/archive/specs/011-ai-tools-support/checklists', 'new runtime directory: .specify/archive/specs/011-ai-tools-support/contracts', 'new runtime directory: .specify/archive/specs/014-agent-framework-refactor', 'new runtime directory: .specify/archive/specs/014-agent-framework-refactor/checklists', 'new runtime directory: .specify/archive/specs/014-agent-framework-refactor/contracts', 'new runtime directory: .specify/archive/specs/015-role-based-agents', 'new runtime directory: .specify/archive/specs/015-role-based-agents/checklists', 'new runtime directory: .specify/archive/specs/019-tier2-hermes-iflow', 'new runtime directory: .specify/archive/specs/019-tier2-hermes-iflow/checklists', 'new runtime directory: .specify/archive/specs/019-tier2-hermes-iflow/contracts', 'new runtime directory: .specify/archive/specs/026-agent-team-management', 'new runtime directory: .specify/archive/specs/026-agent-team-management/checklists', 'new runtime directory: .specify/archive/specs/026-agent-team-management/contracts', 'new runtime directory: .specify/exec-quant/aggregated/cws-lib-go-35985887', 'new runtime directory: .specify/exec-quant/aggregated/cws-lib-go-35985887/records', 'new runtime directory: .specify/exec-quant/aggregated/xuanji-agent-00de1124', 'new runtime directory: .specify/exec-quant/aggregated/xuanji-agent-00de1124/records', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/ISO-IEC29500-4_2016', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/ecma', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/ecma/fouth-edition', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/mce', 'new runtime directory: .specify/skills/document-utils/scripts/office/schemas/microsoft', 'new runtime directory: .specify/specs/006-add-qoder-support/test-evidence', 'new runtime directory: .specify/specs/009-claude-code-support/test-evidence', 'new runtime directory: .specify/specs/123-commission-fidelity', 'new runtime directory: .specify/specs/123-commission-fidelity/checklists', 'new runtime directory: .specify/specs/123-commission-fidelity/checkpoints', 'new runtime directory: .specify/specs/123-commission-fidelity/contracts', 'new runtime directory: .specify/specs/123-commission-fidelity/notes', 'new runtime directory: .specify/specs/123-commission-fidelity/test-evidence', 'new runtime directory: .specify/specs/123-commission-fidelity/test-evidence/analyze', 'new runtime directory: .specify/specs/124-docs-pattern-discipline', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/checklists', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/checkpoints', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/contracts', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/notes', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/test-evidence', 'new runtime directory: .specify/specs/124-docs-pattern-discipline/test-evidence/analyze', 'new runtime directory: .specify/specs/125-gitignore-discipline', 'new runtime directory: .specify/specs/125-gitignore-discipline/checklists', 'new runtime directory: .specify/specs/125-gitignore-discipline/checkpoints', 'new runtime directory: .specify/specs/125-gitignore-discipline/contracts', 'new runtime directory: .specify/specs/125-gitignore-discipline/notes', 'new runtime directory: .specify/specs/125-gitignore-discipline/test-evidence', 'new runtime directory: .specify/specs/125-gitignore-discipline/test-evidence/analyze', 'new runtime directory: .specify/specs/127-deterministic-checklist-gate', 'new runtime directory: .specify/specs/127-deterministic-checklist-gate/checklists', 'new runtime directory: .specify/specs/127-deterministic-checklist-gate/checkpoints', 'new runtime directory: .specify/specs/127-deterministic-checklist-gate/contracts', 'new runtime directory: .specify/specs/127-deterministic-checklist-gate/test-evidence', 'new runtime directory: .specify/specs/127-deterministic-checklist-gate/test-evidence/analyze', 'new runtime directory: .specify/specs/128-requirements-sc-acceptance', 'new runtime directory: .specify/specs/128-requirements-sc-acceptance/checklists', 'new runtime directory: .specify/specs/128-requirements-sc-acceptance/checkpoints', 'new runtime directory: .specify/specs/128-requirements-sc-acceptance/contracts', 'new runtime directory: .specify/specs/128-requirements-sc-acceptance/test-evidence', 'new runtime directory: .specify/specs/128-requirements-sc-acceptance/test-evidence/analyze', 'new runtime directory: .specify/specs/129-docs-evidence-gate', 'new runtime directory: .specify/specs/129-docs-evidence-gate/checklists', 'new runtime directory: .specify/specs/129-docs-evidence-gate/checkpoints', 'new runtime directory: .specify/specs/129-docs-evidence-gate/contracts', 'new runtime directory: .specify/specs/129-docs-evidence-gate/notes', 'new runtime directory: .specify/specs/129-docs-evidence-gate/test-evidence', 'new runtime directory: .specify/specs/129-docs-evidence-gate/test-evidence/analyze', 'new runtime directory: .specify/specs/130-mieb-bounded-overdelivery', 'new runtime directory: .specify/specs/130-mieb-bounded-overdelivery/checklists', 'new runtime directory: .specify/specs/130-mieb-bounded-overdelivery/checkpoints', 'new runtime directory: .specify/specs/130-mieb-bounded-overdelivery/contracts', 'new runtime directory: .specify/specs/130-mieb-bounded-overdelivery/notes', 'new runtime directory: .specify/specs/130-mieb-bounded-overdelivery/test-evidence', 'new runtime directory: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/analyze', 'new runtime directory: .specify/specs/131-pre-action-structure-review', 'new runtime directory: .specify/specs/131-pre-action-structure-review/checklists', 'new runtime directory: .specify/specs/131-pre-action-structure-review/checkpoints', 'new runtime directory: .specify/specs/131-pre-action-structure-review/contracts', 'new runtime directory: .specify/specs/131-pre-action-structure-review/test-evidence', 'new runtime directory: .specify/specs/131-pre-action-structure-review/test-evidence/analyze', 'new runtime directory: .specify/specs/132-pinning-audit', 'new runtime directory: .specify/specs/132-pinning-audit/checklists', 'new runtime directory: .specify/specs/132-pinning-audit/checkpoints', 'new runtime directory: .specify/specs/132-pinning-audit/contracts', 'new runtime directory: .specify/specs/132-pinning-audit/notes', 'new runtime directory: .specify/specs/132-pinning-audit/test-evidence', 'new runtime directory: .specify/specs/132-pinning-audit/test-evidence/analyze', 'new runtime directory: .specify/specs/133-loop-state-recovery', 'new runtime directory: .specify/specs/133-loop-state-recovery/checklists', 'new runtime directory: .specify/specs/133-loop-state-recovery/checkpoints', 'new runtime directory: .specify/specs/133-loop-state-recovery/contracts', 'new runtime directory: .specify/specs/133-loop-state-recovery/notes', 'new runtime directory: .specify/specs/133-loop-state-recovery/test-evidence', 'new runtime directory: .specify/specs/133-loop-state-recovery/test-evidence/analyze', 'new runtime directory: .specify/specs/134-skill-delegation', 'new runtime directory: .specify/specs/134-skill-delegation/checklists', 'new runtime directory: .specify/specs/134-skill-delegation/checkpoints', 'new runtime directory: .specify/specs/134-skill-delegation/contracts', 'new runtime directory: .specify/specs/134-skill-delegation/notes', 'new runtime directory: .specify/specs/134-skill-delegation/test-evidence', 'new runtime directory: .specify/specs/134-skill-delegation/test-evidence/analyze', 'new runtime directory: .specify/specs/135-path-time-positioning', 'new runtime directory: .specify/specs/135-path-time-positioning/checklists', 'new runtime directory: .specify/specs/135-path-time-positioning/checkpoints', 'new runtime directory: .specify/specs/135-path-time-positioning/contracts', 'new runtime directory: .specify/specs/135-path-time-positioning/notes', 'new runtime directory: .specify/specs/135-path-time-positioning/test-evidence', 'new runtime directory: .specify/specs/135-path-time-positioning/test-evidence/analyze', 'new runtime directory: .specify/studies/five-layer-alignment', 'new runtime directory: .specify/studies/five-layer-alignment/runs', 'new runtime directory: .specify/studies/five-layer-alignment/runs/r20261215T071923Z-bae7', 'new runtime directory: .specify/studies/five-layer-alignment/runs/r20261215T095429Z-94a2', 'new runtime directory: .specify/teams/five-layer-alignment', 'new runtime directory: .specify/teams/five-layer-alignment/runs']
+E       assert ['new runtime...timizer', ...] == []
+E         
+E         Left contains 132 more items, first extra item: 'new runtime directory: .specify/anchoring/093-concurrency-by-default'
+E         Use -v to get more diff
+
+tests/contract/test_channel_engineering.py:669: AssertionError
+_____________________________ test_grounded_naming _____________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_grounded_naming():
+        """C-060: official spellings only; the owner page stays the naming source."""
+        members = _fr021_members()  # the audit's member set read at its owner stays readable
+        assert members
+        owner = _read(OWNER_PAGE)
+        channel = _h2_section(owner, "## Communication Channel (通信通道)")
+        assert channel.strip(), (
+            "artifact missing: the owner page channel section (the naming owner) is absent"
+        )
+        identifier_rows = [
+            cells[0].strip("`")
+            for table in _tables(channel)
+            for cells in table[1:]
+            if len(cells) >= 2 and cells[0].startswith("`") and cells[1].startswith("`")
+            and "∧" in cells[1]
+        ]
+        identifiers = sorted(set(identifier_rows))
+        assert identifiers, "the owner page protocol identifier table produced no identifiers"
+    
+        banned_hits = []
+        for rel in sorted(_change_set()):
+>           text = (REPO_ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:719: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/feedback/feedback-cws-lib-bash-20261208T211944.zip')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'ignore'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/feedback/feedback-cws-lib-bash-20261208T211944.zip'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+_________________ test_instructions_pointer_section_untouched __________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_instructions_pointer_section_untouched():
+        """C-063: instructions files unchanged; the existing budget assertions pass."""
+        base = _baseline_commit()
+        diff = _git(
+            "diff", "--name-only", f"{base}..HEAD", "--",
+            INSTRUCTIONS_TEMPLATE_REL, INSTRUCTIONS_LIVE_REL,
+        )
+        assert diff.returncode == 0, diff.stderr
+        # 2026-12-11 (merge, gitlab a8f9dbedb): the remote series adds the Qoder IDE
+        # `.qoder/rules/instructions.md` pointer to the template — a legal pointer addition outside
+        # this line. The live instructions surface stays closed; the budget assertions below still
+        # run, and a template change beyond that named amendment is still red.
+        #
+        # 2026-12-15 (Feature 125): FR-005 adds the named top-level section
+        # `## Gitignore Discipline (忽略纪律)` to the template and the live instructions — a legal
+        # addition outside this line. The template allowance is unchanged; the live surface is
+        # opened ONLY for that named section: stripping it from HEAD must reproduce BASELINE byte
+        # for byte (existing lines stay untouched) and the section text must match the template's
+        # same-named section. Any other live change is still red.
+        allowed = {INSTRUCTIONS_TEMPLATE_REL, INSTRUCTIONS_LIVE_REL}
+        offenders = [path for path in diff.stdout.split() if path not in allowed]
+        assert not offenders, (
+            f"the instructions pointer surface changed: {offenders}"
+        )
+        allowed_section_re = re.compile(
+            r"(?ms)^## Gitignore Discipline \(忽略纪律\)\n.*?(?=^## )"
+        )
+        live_head = _read(REPO_ROOT / INSTRUCTIONS_LIVE_REL)
+        live_base = _git_show_bytes(base, INSTRUCTIONS_LIVE_REL).decode("utf-8")
+        live_matches = allowed_section_re.findall(live_head)
+        assert len(live_matches) == 1, (
+            "the named 2026-12-15 `## Gitignore Discipline (忽略纪律)` section must occur "
+            f"exactly once in {INSTRUCTIONS_LIVE_REL}; got {len(live_matches)}"
+        )
+>       assert allowed_section_re.sub("", live_head) == live_base, (
+            "the live instructions changed beyond the named 2026-12-15 "
+            "`## Gitignore Discipline (忽略纪律)` section"
+        )
+E       AssertionError: the live instructions changed beyond the named 2026-12-15 `## Gitignore Discipline (忽略纪律)` section
+E       assert '## Project O...es nothing.\n' == '## Project O...ended here.\n'
+E         
+E         Skipping 32291 identical leading characters in diff, use -v to show
+E         -  Path**: /Users/liuqiming.lqm/project/cloud-native-ai/spec-kit
+E         ?           -  ----------------
+E         +  Path**: /storage/project/cloud-native-ai/spec-kit
+E         ?            +++++
+E           - **Languages**: Python `>=3.8` (`pyproject.toml`)...
+E         
+E         ...Full output truncated (72 lines hidden), use '-vv' to show
+
+tests/contract/test_channel_engineering.py:963: AssertionError
+__________________________ test_no_adaptation_promise __________________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_adaptation_promise():
+        """C-067: no commitment to adapt the protocol channel for every host CLI."""
+        research = _read(REPO_ROOT / SPEC_DIR_REL / "research.md")
+        offenders = []
+        for rel in sorted(_change_set()):
+            if _record_exempt(rel):
+                continue
+>           text = (REPO_ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_channel_engineering.py:1310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/feedback/feedback-cws-lib-bash-20261208T211944.zip')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = 'ignore'
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/feedback/feedback-cws-lib-bash-20261208T211944.zip'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+_ test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged _
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged():
+        protocol = _text(PROTOCOL)
+        skill = _text(SKILL)
+    
+        # The goal/team sentences are written in the binding model's vocabulary.
+        assert "goal_slug" in protocol, "the goal sentence names the goal by its binding identity"
+        assert "`goal_slug`" in skill, "the driver writes the new spine key"
+    
+        # The retired scope syntax appears nowhere in the driver's protocol or manual.
+        for text, name in ((protocol, "checkpoint-protocol.md"), (skill, "SKILL.md")):
+            for retired in RETIRED_SCOPE_SYNTAX:
+                assert retired not in text, (
+                    f"{name} still carries the retired scope syntax {retired!r}")
+    
+        # The legacy spine keys survive only as a read-only alias statement, never as a
+        # write instruction: the driver's write rule names the new keys.
+        assert "origin_spec_dir" in skill, "the new spine key set is complete"
+        assert "MUST 只落新键" in skill or "writes the new keys only" in skill, (
+            "the driver states the new keys are the only write targets")
+    
+        # Preserved: the stage chain and the completion-sentinel authority.
+        assert STAGE_CHAIN in skill, "the stage chain literal is unchanged"
+        assert "sentinel" in protocol, "the sentinel remains the completion authority"
+        assert "### 5. Direction audit" in protocol, (
+            "the direction audit stays a mandatory checkpoint part")
+    
+        # Preserved: the five parts stay in order and no new part is inserted.
+        headings = [line for line in protocol.splitlines() if line.startswith("### ")]
+        numbered = headings[:5]
+        assert [h.split()[1] for h in numbered] == ["1.", "2.", "3.", "4.", "5."], (
+            f"the checkpoint part sequence changed: {numbered}")
+    
+        # Decomposition §22 is retitled to the binding model, not the retired scope.
+        decomposition = (
+            ROOT / "skills/external/sdd-loop-driver/references/decomposition-model.md"
+        ).read_text(encoding="utf-8")
+>       assert "## 22. Team mode (a goal-bound team)" in decomposition
+E       AssertionError: assert '## 22. Team mode (a goal-bound team)' in '# Decomposition Model — Runtime Owner (Parts 1–5)\n\n**Feature**: 070 — Task Decomposition & Team Coordination for Su...declarations/facts/concurrency-slot-and-reserve.yaml`; this file carries no ceiling and no cap number (C-082/C-083).\n'
+
+tests/contract/test_checkpoint_protocol.py:107: AssertionError
+_______ test_skill_md_and_the_existing_protocol_guard_are_byte_identical _______
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_skill_md_and_the_existing_protocol_guard_are_byte_identical():
+>       assert _git_empty("skills/external/sdd-loop-driver/SKILL.md") == "", (
+            "SKILL.md must not be edited by this feature")
+E       AssertionError: SKILL.md must not be edited by this feature
+E       assert 'skills/exter... deletions(-)' == ''
+E         
+E         + skills/external/sdd-loop-driver/SKILL.md | 69 +++++++++++++++++---------------
+E         +  1 file changed, 37 insertions(+), 32 deletions(-)
+
+tests/contract/test_checkpoint_recurrence.py:157: AssertionError
+___________ test_c56_changed_paths_stay_on_the_declared_edit_surface ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c56_changed_paths_stay_on_the_declared_edit_surface():
+        status = [s.split("\t")[-1] for s in changed_name_status()]
+        allowed_exact = {
+            "scripts/python/feedback-utils.py",
+            "scripts/python/probe-utils.py",
+            "shared/guidelines/dogfooding.md",
+            "shared/workflow/self-improvement-workflow.md",
+            "skills/internal/code-review/SKILL.md",
+            "skills/internal/code-review/scripts/git-delta-review.sh",
+            "skills/internal/manage-feedback/SKILL.md",
+            "skills/internal/manage-feedback/references/path-a-digest.md",
+            "skills/internal/self-improvement/SKILL.md",
+            "templates/commands/feedback.md",
+            "templates/commands/improve.md",
+            "templates/commands/review.md",
+            # ID register is updated by review's REC-registration duty (071/063
+            # obligations) — a legitimate project record, not a hand edit of
+            # framework sources. Narrow exact entry; do NOT widen the runtime-store prefixes.
+            ".specify/register.md",
+        }
+        allowed_prefixes = (
+            "docs/reference/commands/",   # command reference docs (C-56)
+            ".specify/specs/072-client-self-improvement/",   # this feature's spec artifacts
+            ".specify/features",    # feature registry rows (072 line + detail)
+            ".specify/exec-quant/records/",   # dogfooding loop records (new entries only)
+            ".specify/session/",                # dogfooding loop records (new entries only)
+            ".specify/feedback/",               # dogfooding loop records (new entries only)
+            "tests/contract/", "tests/fixtures/",      # contract tests are the declared surface
+            ".claude/commands/", ".github/prompts/",
+            ".opencode/command/", ".qoder/commands/",  # per-tool copies (regenerated)
+            ".specify/scripts/", ".specify/shared/",  # mirrors
+            ".specify/skills/",  # all skill mirrors are produced by sync-mirrors (generated, never hand-edited)
+        )
+        offenders = []
+        for rel in status:
+            if rel in allowed_exact or rel.startswith(allowed_prefixes):
+                continue
+            if rel.startswith(".specify/scripts/"):
+                continue
+            offenders.append(rel)
+>       assert not offenders, (
+            "C-56: files outside the declared framework-source edit surface were changed:\n"
+            + "\n".join(offenders)
+        )
+E       AssertionError: C-56: files outside the declared framework-source edit surface were changed:
+E         .specify/memory/exec-quant/records/20261027T095403802726Z-129b7f05.json
+E         .specify/memory/exec-quant/records/20261027T095404023158Z-571875a4.json
+E         .specify/memory/exec-quant/records/20261027T132218809972Z-30520f91.json
+E         .specify/memory/exec-quant/records/20261027T132235209553Z-b8e8e274.json
+E         .specify/memory/exec-quant/records/20261027T132235544529Z-347f2468.json
+E         .specify/memory/features.md
+E         .specify/memory/features/072.md
+E         .specify/memory/feedback/20261027T095404Z-speckit-plan.md
+E         .specify/memory/feedback/20261027T132218Z-speckit-review.md
+E         .specify/memory/feedback/20261027T132235Z-skill-code-review.md
+E         .specify/memory/feedback/20261027T132235Z-skill-review-sdd-process.md
+E         .specify/memory/register.md
+E         .specify/memory/session/20261027T095352Z-run-determination-skill-create-plan-r20261027t095352z-072pla.md
+E         .specify/memory/session/20261027T095352Z-run-determination-speckit-plan-r20261027t095352z-072plan.md
+E         .specify/memory/session/20261027T132218Z-run-determination-speckit-review-20261027t132204z.md
+E         .specify/memory/session/20261027T132234Z-run-determination-skill-review-sdd-process-20261027t132204z.md
+E         .specify/memory/session/20261027T132235Z-run-determination-skill-code-review-20261027t132204z.md
+E       assert not ['.specify/memory/exec-quant/records/20261027T095403802726Z-129b7f05.json', '.specify/memory/exec-quant/records/202610...4.json', '.specify/memory/exec-quant/records/20261027T132235544529Z-347f2468.json', '.specify/memory/features.md', ...]
+
+tests/contract/test_client_guard_sweep.py:519: AssertionError
+___________ test_c57_shipped_text_adds_no_fresh_neutrality_violation ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c57_shipped_text_adds_no_fresh_neutrality_violation():
+        violations: Dict[str, List[str]] = {}
+        for root_name in ("templates", "shared", "skills", "agents"):
+            for path in (FRAMEWORK_ROOT / root_name).rglob("*"):
+                if not path.is_file() or path.suffix not in {".md", ".py", ".sh", ".yaml", ".yml", ".json"}:
+                    continue
+                rel = path.relative_to(FRAMEWORK_ROOT).as_posix()
+                text = path.read_text(encoding="utf-8", errors="replace")
+                for pattern in (
+                    re.compile(r"\b(?:req|requirement)\s+\d{3}\b", re.IGNORECASE),
+                    re.compile(r"\bFeature\s+\d{3}\b"),
+                    re.compile(r"\.specify/specs/\d{3}-"),
+                    re.compile(r"\.specify/features/\d{3}"),
+                ):
+                    if pattern.search(text):
+                        violations.setdefault(rel, []).append(pattern.pattern)
+        fresh = sorted(set(violations) - PRE_EXISTING_NEUTRALITY_DEBT)
+>       assert not fresh, (
+            "C-57: Feature 072 shipped text introduced fresh framework-runtime "
+            "references:\n" + "\n".join(fresh)
+        )
+E       AssertionError: C-57: Feature 072 shipped text introduced fresh framework-runtime references:
+E         shared/best-practices/README.md
+E         shared/declarations/contract.yaml
+E         shared/declarations/facts/concurrency-contract.yaml
+E         shared/declarations/facts/driver-gate-roster.yaml
+E         shared/declarations/facts/goal-team-command-family.yaml
+E         shared/declarations/facts/goal-team-handoff-threshold.yaml
+E         shared/declarations/facts/journal-format.yaml
+E         shared/declarations/facts/mieb-activation.yaml
+E         shared/declarations/facts/non-disposable-review-surface.yaml
+E         shared/declarations/facts/pinning-declaration-kinds.yaml
+E         shared/declarations/facts/pinning-finding-labels.yaml
+E         shared/declarations/facts/pinning-forms.yaml
+E         shared/declarations/facts/pinning-scan-surface.yaml
+E         shared/declarations/facts/prompt-adherence-deviation-classes.yaml
+E         shared/declarations/facts/prompt-adherence-layers.yaml
+E         shared/declarations/facts/prompt-adherence-reading-status.yaml
+E         shared/declarations/facts/prompt-adherence-signals.yaml
+E         shared/declarations/facts/prompt-adherence-strengths.yaml
+E         shared/declarations/facts/runtime-store-layout.yaml
+E         shared/definitions/framework-map.md
+E         shared/definitions/harness-triple-definitions.md
+E         shared/definitions/non-disposable-definitions.md
+E         shared/definitions/pinning-definitions.md
+E         shared/definitions/script-interface-definitions.md
+E         shared/definitions/sdd-routing-definitions.md
+E         shared/definitions/subagent-definitions.md
+E         skills/external/humanize-conclusion/references/content-mode.md
+E         skills/external/sdd-loop-driver/references/efficiency-model.md
+E         skills/external/sdd-loop-driver/scripts/pre-analyze-check.py
+E         skills/internal/create-team/references/handoff-contract-template.md
+E         skills/internal/improve-team/SKILL.md
+E         skills/internal/manage-history/SKILL.md
+E         skills/internal/view-team/SKILL.md
+E       assert not ['shared/best-practices/README.md', 'shared/declarations/contract.yaml', 'shared/declarations/facts/concurrency-contra...d/declarations/facts/goal-team-command-family.yaml', 'shared/declarations/facts/goal-team-handoff-threshold.yaml', ...]
+
+tests/contract/test_client_guard_sweep.py:559: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_binding_model.py::test_the_three_management_skills_cite_owners_and_restate_no_arguments
+FAILED tests/contract/test_carrier_and_settlement.py::test_completion_path_identical_on_both_channels
+FAILED tests/contract/test_carrier_and_settlement.py::test_additive_fields_ignored_by_engine
+FAILED tests/contract/test_decision_governance_contracts.py::test_gate_neutrality
+FAILED tests/contract/test_acceptance_premises.py::test_d2_the_real_spec_dir_emits_no_phantom_inherited_row
+FAILED tests/contract/test_acceptance_premises.py::test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+FAILED tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+FAILED tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+FAILED tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+FAILED tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+FAILED tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+FAILED tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+FAILED tests/contract/test_carrier_and_settlement.py::test_uplink_and_message_classes_identical
+FAILED tests/contract/test_criterion_vocabulary_scan.py::test_no_runtime_surface_uses_temporary_or_global_as_a_criterion
+FAILED tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order
+FAILED tests/contract/test_dispatch_recipes_tdd_segment.py::test_zero_script_and_agent_template_changes_since_the_baseline
+FAILED tests/contract/test_driver_gate_batch_containment.py::test_b_only_declared_owner_surfaces_changed_under_the_six_source_roots
+FAILED tests/contract/test_driver_gate_batch_containment.py::test_c_only_additions_and_the_one_declared_test_edit_appear_under_tests
+FAILED tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+FAILED tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+FAILED tests/contract/test_line_registration_wiring.py::test_c10_section_5_registers_the_line_at_both_engine_candidates
+FAILED tests/contract/test_sdd_diffusion.py::test_trigger_edit_moves_no_gate
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+FAILED tests/contract/test_sdd_observer_lifecycle.py::test_digest_field_set_matches_the_frozen_baseline
+FAILED tests/contract/test_verifier_dispatch_death.py::test_the_fallback_literal_and_owner_pointers_are_present
+FAILED tests/contract/test_settlement_preservation.py::test_test_budget_keeps_one_baseline_and_at_most_one_closure_slot
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+FAILED tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+FAILED tests/contract/test_channel_engineering.py::test_zero_new_machinery_audit
+FAILED tests/contract/test_channel_engineering.py::test_delivery_form_within_prompt_script_doc
+FAILED tests/contract/test_channel_engineering.py::test_one_file_per_entry - ...
+FAILED tests/contract/test_channel_engineering.py::test_no_new_directory - As...
+FAILED tests/contract/test_channel_engineering.py::test_grounded_naming - Fil...
+FAILED tests/contract/test_channel_engineering.py::test_instructions_pointer_section_untouched
+FAILED tests/contract/test_channel_engineering.py::test_no_adaptation_promise
+FAILED tests/contract/test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged
+FAILED tests/contract/test_checkpoint_recurrence.py::test_skill_md_and_the_existing_protocol_guard_are_byte_identical
+FAILED tests/contract/test_client_guard_sweep.py::test_c56_changed_paths_stay_on_the_declared_edit_surface
+FAILED tests/contract/test_client_guard_sweep.py::test_c57_shipped_text_adds_no_fresh_neutrality_violation
+============ 41 failed, 939 passed, 8 warnings in 105.40s (0:01:45) ============
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 982 items / 981 deselected / 1 selected
+
+tests/contract/test_sdd_loop_driver_skill.py .                           [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 1 passed, 981 deselected, 2 warnings in 17.99s ================
+# failed-name list written: .specify/specs/135-path-time-positioning/test-evidence/review-r2-targeted-failed-names.txt (41 entries) passes=2

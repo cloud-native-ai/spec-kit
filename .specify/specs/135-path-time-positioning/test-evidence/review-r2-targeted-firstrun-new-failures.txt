@@ -1,0 +1,1 @@
+tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
