@@ -25,6 +25,8 @@ pytestmark = pytest.mark.contract
 ROOT = Path(__file__).resolve().parents[2]
 OWNER_REL = "shared/definitions/path-time-positioning-definitions.md"
 MIRROR_REL = ".specify/shared/definitions/path-time-positioning-definitions.md"
+FACT_REL = "shared/declarations/facts/path-time-positioning.yaml"
+FACT_MIRROR_REL = ".specify/shared/declarations/facts/path-time-positioning.yaml"
 OWNER = ROOT / OWNER_REL
 MIRROR = ROOT / MIRROR_REL
 
@@ -67,6 +69,12 @@ IMMUTABLE_EXISTING_OWNERS = {
     "shared/guidelines/checklist-methodology.md": (
         "a078dced561cc7a4600176a64d27abe1ac1dad6ec942afd2fa7e7176fe51c6dd"
     ),
+}
+
+# Pre-existing owner pages carry their own `## Owner Declaration(所有者声明)`
+# heading; that shared convention is not a second definition point for this concept.
+EXISTING_OWNER_DECLARATION_FILES = set(IMMUTABLE_EXISTING_OWNERS) | {
+    "shared/definitions/prompt-adherence-definitions.md",
 }
 
 RESULT_CATEGORIES = (
@@ -319,10 +327,21 @@ def _scan_second_definition(texts):
         if rel in (OWNER_REL, MIRROR_REL):
             continue
         for line in text.splitlines():
-            if line.strip() in heading_set:
-                violations.append(f"{rel}: duplicate owner chapter heading {line.strip()!r}")
+            heading = line.strip()
+            if (
+                heading in heading_set
+                and not (
+                    heading == CHAPTERS[0]
+                    and rel in EXISTING_OWNER_DECLARATION_FILES
+                )
+            ):
+                violations.append(f"{rel}: duplicate owner chapter heading {heading!r}")
             if "空间组件" in line and "时间组件" in line:
                 violations.append(f"{rel}: definition restatement (spatial+temporal components)")
+        if rel in (FACT_REL, FACT_MIRROR_REL):
+            # The declaration fact is the authorized machine projection of the
+            # owner's value domain (C-49 / E-08 / T012), not an owner-page restatement.
+            continue
         present = {cat for cat in RESULT_CATEGORIES if cat in text}
         if len(present) >= 4:
             violations.append(f"{rel}: closed result-category restatement {sorted(present)}")

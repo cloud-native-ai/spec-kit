@@ -247,7 +247,8 @@ def test_registration_line_append_only_and_reader_reads():
     payload = json.loads(proc.stdout.decode("utf-8"))
     body = payload.get("body", payload)
     assert body["fact"] == "path-time-positioning"
-    assert list(body["statement"]) == list(STATEMENT_KEYS)
+    assert set(body["statement"]) == set(STATEMENT_KEYS)
+    assert body["statement"] == statement
     assert body["statement"]["result_categories"] == RESULT_CATEGORIES
 
 
