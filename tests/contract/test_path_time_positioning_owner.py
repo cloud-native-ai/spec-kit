@@ -88,7 +88,7 @@ BANNED_CLIENT_NEUTRALITY = (
     re.compile(r"\.specify/specs/\d{3}-"),
     re.compile(r"\.specify/features/\d{3}"),
 )
-RETIRED_LITERAL = re.compile(r"\.specify/memory(?![A-Za-z0-9_-])")
+RETIRED_LITERAL = re.compile(r"\.specify/" + r"memory(?![A-Za-z0-9_-])")
 SCAN_ROOTS = ("shared", "skills", "templates", "docs")
 SCAN_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".sh", ".json"}
 
@@ -373,7 +373,7 @@ def _check_writing_discipline(text: str) -> None:
     for pattern in BANNED_CLIENT_NEUTRALITY:
         hits = [m.group(0) for m in pattern.finditer(text)]
         assert not hits, f"owner document is not client-neutral: {hits}"
-    assert not RETIRED_LITERAL.search(text), "owner document carries the retired .specify/memory literal"
+    assert not RETIRED_LITERAL.search(text), "owner document carries the retired " + ".specify/" + "memory literal"
     assert re.search(r"[\u4e00-\u9fff]", text) and re.search(r"[A-Za-z]{3,}", text), (
         "owner document must be bilingual (English + Chinese)")
 

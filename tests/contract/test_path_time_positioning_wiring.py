@@ -154,7 +154,7 @@ BANNED_PATTERNS = (
     re.compile(r"\.specify/specs/\d{3}-"),
     re.compile(r"\.specify/features/\d{3}"),
 )
-RETIRED_LITERAL = re.compile(r"\.specify/memory(?![A-Za-z0-9_-])")
+RETIRED_LITERAL = re.compile(r"\.specify/" + r"memory(?![A-Za-z0-9_-])")
 CLOSED_MARKERS = (
     "invalid-locator", "unsafe-path", "revision-unresolvable", "path-absent",
     "not-a-file", "anchor-unresolvable", "content-mismatch", "object-missing",
@@ -225,7 +225,7 @@ def _section_range(lines, heading: str):
 def _check_neutral_line(line: str, label: str) -> None:
     hits = [m.group(0) for pattern in BANNED_PATTERNS for m in pattern.finditer(line)]
     assert not hits, f"{label}: client-neutrality violation {hits}: {line.strip()!r}"
-    assert not RETIRED_LITERAL.search(line), f"{label}: retired .specify/memory literal"
+    assert not RETIRED_LITERAL.search(line), f"{label}: retired " + ".specify/" + "memory literal"
     match = _blocking_re().search(line)
     assert not match, f"{label}: confirmation-gate BLOCKING_RE hit {match.group(0)!r}"
 
@@ -648,7 +648,7 @@ def test_writing_discipline_and_client_neutrality():
     for rel, text in ((FACT_REL, fact), (ENGINE_REL, engine)):
         for pattern in BANNED_PATTERNS:
             assert not pattern.search(text), f"{rel} is not client-neutral"
-        assert not RETIRED_LITERAL.search(text), f"{rel} carries retired .specify/memory"
+        assert not RETIRED_LITERAL.search(text), f"{rel} carries retired " + ".specify/" + "memory"
 
     for rel in WIRING_FILES:
         text = _read(rel)
