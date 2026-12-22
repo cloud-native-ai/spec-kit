@@ -1850,3 +1850,249 @@ def test_engine_guard_red_fixture_on_failure_categories(tmp_path):
     with pytest.raises(AssertionError):
         _expect_category(mutated, "resolved", 0)
 
+
+# --------------------------------------------------------------------------- #
+# Review-repair-r1 regression guards — round-1 blocking / important findings
+# --------------------------------------------------------------------------- #
+
+def test_subdir_repo_rejected_as_not_a_git_repo(tmp_path):
+    _require_engine()
+    fixture = _make_repo(tmp_path)
+    repo, c1 = fixture["repo"], fixture["c1"]
+    subdir = repo / "src"
+    assert subdir.is_dir(), "fixture must provide a worktree subdirectory"
+
+    # A worktree subdirectory is accepted by Git ancestor discovery, but --repo
+    # must name the worktree root: both root-relative and subdirectory-relative
+    # locators fail as an environment error (never resolved / path-absent).
+    for locator in (f"{c1}:src/app.py", f"{c1}:app.py"):
+        run = _resolve(subdir, locator=locator)
+        assert run.rc == 2, (locator, run.rc, run.out, run.err)
+        payload = _json(run)
+        assert payload["result"] == "not-a-git-repo", (locator, payload)
+        assert payload["message"] == "repository path is not a git repository"
+        assert set(payload) == {"schema_version", "action", "result", "message"}
+        assert "resolved" not in run.out
+
+    run = _check(subdir, f"{c1}:src/app.py", f"{c1}:app.py")
+    assert run.rc == 2, (run.rc, run.out, run.err)
+    payload = _json(run)
+    assert payload["result"] == "not-a-git-repo", payload
+    assert "results" not in payload
+    assert "resolved" not in run.out
+
+    # Root forms normalize to the same worktree root and stay accepted.
+    for repo_arg, cwd in (
+        (str(repo), None),
+        (str(repo) + "/", None),
+        (".", repo),
+    ):
+        run = _run("--action", "resolve", "--repo", repo_arg,
+                   "--locator", f"{c1}:src/app.py", "--format", "json",
+                   cwd=cwd)
+        assert run.rc == 0, (repo_arg, run.rc, run.out, run.err)
+        assert _json(run)["result"] == "resolved"
+
+    # A nested worktree root resolves as its own root and stays accepted.
+    outer = _init_repo(tmp_path / "outer_root")
+    _write_tree(outer, {"a.txt": "outer\n"})
+    _commit_all(outer, "outer")
+    worktree = outer / "wt"
+    _git(outer, "worktree", "add", "-q", "-b", "wt", str(worktree), "HEAD")
+    run = _resolve(worktree, locator="HEAD:a.txt")
+    assert run.rc == 0, run.err[:300]
+    assert _json(run)["result"] == "resolved"
+
+
+def test_oversized_line_anchor_is_anchor_unresolvable(tmp_path):
+    _require_engine()
+    fixture = _simple_repo(tmp_path, "huge_line", "hello\nworld\n")
+    repo, commit = fixture["repo"], fixture["commit"]
+    huge = "9" * 5000
+
+    parsed = _parse(f"{commit}:src/app.py#line={huge}")
+    assert parsed.rc == 0, (parsed.rc, parsed.out[:200], parsed.err[:200])
+    assert _json(parsed)["anchor"] == {"kind": "line", "value": huge}
+
+    formatted = _format({"temporal": commit, "path": "src/app.py",
+                         "anchor": {"kind": "line", "value": huge}})
+    assert formatted.rc == 0, (
+        formatted.rc, formatted.out[:200], formatted.err[:200])
+    locator = _json(formatted)["locator"]
+    assert locator == f"{commit}:src/app.py#line={huge}"
+    reparsed = _parse(locator)
+    assert reparsed.rc == 0, reparsed.err[:200]
+    assert _json(reparsed)["anchor"] == {"kind": "line", "value": huge}
+
+    run = _resolve(repo, locator=locator)
+    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] == "anchor-unresolvable", payload
+    assert payload["message"] == "line number out of range", payload
+    assert "internal error" not in run.err
+
+    # A mixed check batch still emits every per-item result and exits 1.
+    valid = f"{commit}:src/app.py#line=1"
+    batch = _check(repo, valid, locator, valid)
+    assert batch.rc == 1, (batch.rc, batch.out[:300], batch.err[:200])
+    assert "internal error" not in batch.err
+    payload = _json(batch)
+    results = payload["results"]
+    assert [item["index"] for item in results] == [0, 1, 2], results
+    assert [item["result"] for item in results] == [
+        "resolved", "anchor-unresolvable", "resolved"], results
+    assert results[1]["message"] == "line number out of range", results[1]
+    assert payload["summary"] == {"total": 3, "resolved": 2, "failed": 1}
+
+    text_batch = _run("--action", "check", "--repo", str(repo),
+                      "--locator", valid, "--locator", locator,
+                      "--locator", valid)
+    assert text_batch.rc == 1, (
+        text_batch.rc, text_batch.out[:300], text_batch.err[:200])
+    assert "check[0]: resolved" in text_batch.out
+    assert "check[1]: anchor-unresolvable: line number out of range" in text_batch.out
+    assert "check[2]: resolved" in text_batch.out
+    assert "check summary: total=3 resolved=2 failed=1" in text_batch.out
+
+
+def test_surrogate_and_control_anchor_inputs_rejected_cleanly(tmp_path):
+    _require_engine()
+    fixture = _simple_repo(tmp_path, "unicode_guard", "hello\n")
+    repo, commit = fixture["repo"], fixture["commit"]
+
+    # Lone surrogate in a structured path -> unsafe-path (never internal error).
+    raw = json.dumps(
+        {"temporal": FULL40, "path": "src/\ud800.py"}, ensure_ascii=True)
+    run = _run("--action", "format", "--structured", raw, "--format", "json")
+    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] == "unsafe-path", payload
+    assert payload["message"] == "control character in path", payload
+    assert "internal error" not in run.err
+
+    # NUL cannot travel through argv; structured input must classify it.
+    run = _run("--action", "format", "--structured",
+               json.dumps({"temporal": FULL40, "path": "src/\u0000x.py"}),
+               "--format", "json")
+    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] == "unsafe-path", payload
+    assert payload["message"] == "NUL character in path", payload
+
+    # Text escapes stay inside the closed escaping contract (%25/%23 only).
+    run = _parse(f"{FULL40}:src/%00x.py")
+    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] == "invalid-locator", payload
+    assert payload["message"] == "malformed escape sequence", payload
+    assert "internal error" not in run.err
+
+    # Raw non-UTF-8 argv bytes decode to surrogateescape code points.
+    raw_locator = FULL40.encode("ascii") + b":src/\x80.py"
+    proc = subprocess.run(
+        [sys.executable.encode(), str(ENGINE).encode(),
+         b"--action", b"parse", b"--locator", raw_locator,
+         b"--format", b"json"],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=str(ROOT))
+    run = Run(proc)
+    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] == "unsafe-path", payload
+    assert payload["message"] == "control character in path", payload
+    assert "internal error" not in run.err
+
+    # Heading anchor values with NUL / newline / surrogate -> invalid-locator.
+    for value in ("abc\u0000", "abc\n", "\ud800"):
+        raw = json.dumps(
+            {"temporal": FULL40, "path": "src/app.py",
+             "anchor": {"kind": "heading", "value": value}},
+            ensure_ascii=True)
+        run = _run("--action", "format", "--structured", raw, "--format", "json")
+        assert run.rc == 1, (
+            repr(value), run.rc, run.out[:200], run.err[:200])
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (repr(value), payload)
+        assert payload["message"] == "invalid canonical anchor", (
+            repr(value), payload)
+        assert "internal error" not in run.err
+
+    # %00 anchor escapes and structured control values fail cleanly.
+    for locator in (f"{FULL40}:src/app.py#heading=%00",
+                    f"{FULL40}:src/app.py#heading=abc%00"):
+        run = _parse(locator)
+        assert run.rc == 1, (locator, run.rc, run.out[:200], run.err[:200])
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (locator, payload)
+        assert payload["message"] == "malformed escape sequence", (
+            locator, payload)
+        assert "internal error" not in run.err
+    run = _resolve(repo, locator=f"{commit}:src/app.py#heading=%00")
+    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] == "invalid-locator", payload
+    assert payload["message"] == "malformed escape sequence", payload
+    assert "internal error" not in run.err
+
+    raw = json.dumps(
+        {"temporal": commit, "path": "src/app.py",
+         "anchor": {"kind": "heading", "value": "abc\u0000"}},
+        ensure_ascii=True)
+    run = _run("--action", "resolve", "--repo", str(repo),
+               "--structured", raw, "--format", "json")
+    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] in RESULT_CATEGORIES, payload
+    assert payload["result"] != "resolved", payload
+    assert "internal error" not in run.err
+
+
+def test_malformed_tag_body_target_rejected_without_option_injection(tmp_path):
+    _require_engine()
+    fixture = _simple_repo(tmp_path, "malformed_tag", "hello\n")
+    repo = fixture["repo"]
+
+    for target_line in (b"object --help", b"object deadbeef"):
+        raw = target_line + b"\ntype commit\ntag bogus\n\nmsg\n"
+        proc = subprocess.run(
+            ["git", "-C", str(repo), "hash-object", "--literally", "-t", "tag",
+             "-w", "--stdin"],
+            input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            env=_git_env())
+        assert proc.returncode == 0, (
+            proc.stderr.decode("utf-8", "replace")[:300])
+        tag_sha = proc.stdout.decode("ascii").strip()
+        assert len(tag_sha) == 40 and all(
+            c in "0123456789abcdef" for c in tag_sha)
+
+        run = _resolve(repo, locator=f"{tag_sha}:src/app.py")
+        assert run.rc == 1, (
+            target_line, run.rc, run.out[:200], run.err[:200])
+        payload = _json(run)
+        assert payload["result"] == "revision-unresolvable", (
+            target_line, payload)
+        assert payload["message"] == "annotated tag does not peel to a commit", (
+            target_line, payload)
+        assert "Traceback" not in run.err
+        assert "internal error" not in run.err
+        assert "usage:" not in run.err.lower()
+
+
+def test_bare_at_rejected_as_unsupported_temporal(tmp_path):
+    _require_engine()
+    fixture = _simple_repo(tmp_path, "bare_at", "hello\n")
+    repo = fixture["repo"]
+
+    for run in (_parse("@:src/app.py"), _resolve(repo, locator="@:src/app.py")):
+        assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", payload
+        assert payload["message"] == "unsupported temporal expression", payload
+
+    # Accepted time forms stay unaffected.
+    run = _resolve(repo, locator="HEAD:src/app.py")
+    assert run.rc == 0, run.err[:300]
+    assert _json(run)["input_category"] == "mutable-ref"
+    run = _resolve(repo, locator=f"{fixture['commit']}:src/app.py")
+    assert run.rc == 0, run.err[:300]
+    assert _json(run)["input_category"] == "full-commit"
+
