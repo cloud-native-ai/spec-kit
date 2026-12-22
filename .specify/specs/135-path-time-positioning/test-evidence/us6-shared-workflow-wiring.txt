@@ -1,0 +1,86 @@
+# US6 shared-workflow pointer wiring — T055–T058
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg6` · attempt `pkg6-a1`
+- date: 2026-12-22
+- contract: C-51 (FR-016, FR-020, SC-006)
+
+## Red-first reading (pre-edit)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_shared_workflow_pointer_wiring_anchors
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_shared_workflow_pointer_wiring_anchors
+E   AssertionError: shared/workflow/evidence-step.md: expected exactly one pointer sentence naming path-time-positioning-definitions.md, got 0
+rc=1
+```
+
+## T055–T057 source edits and mirror sync
+
+- `shared/workflow/evidence-step.md`: appended 1 pointer sentence at the end of `## Notes for embedders`.
+- `shared/workflow/feature-integration.md`: appended 1 pointer sentence at the end of `## Feature Continuous Evolution`.
+- `shared/workflow/acceptance-hardening.md`: inserted 1 pointer sentence at the end of `## Review Composition`, before `## Success Criteria Acceptance Coverage`.
+
+```text
+$ python3 scripts/python/sync-mirrors.py --write --only shared/workflow/evidence-step.md
+scope --only: shared/workflow/evidence-step.md
+DIFF .specify/shared/workflow/evidence-step.md
+sync  shared/ -> .specify/shared/ (1 files)
+write_rc=0
+$ python3 scripts/python/sync-mirrors.py --write --only shared/workflow/feature-integration.md
+scope --only: shared/workflow/feature-integration.md
+DIFF .specify/shared/workflow/feature-integration.md
+sync  shared/ -> .specify/shared/ (1 files)
+write_rc=0
+$ python3 scripts/python/sync-mirrors.py --write --only shared/workflow/acceptance-hardening.md
+scope --only: shared/workflow/acceptance-hardening.md
+DIFF .specify/shared/workflow/acceptance-hardening.md
+sync  shared/ -> .specify/shared/ (1 files)
+write_rc=0
+```
+
+## T058 structural readings
+
+```text
+$ grep -rn "path-time-positioning-definitions.md" shared/workflow
+shared/workflow/feature-integration.md:110:- 时间冻结引用(time-frozen reference)：dated feature-register content claims bind a time-frozen reference form — see the owner page `shared/definitions/path-time-positioning-definitions.md`; current-state fields stay live references and the existing rules above stay unchanged.
+shared/workflow/evidence-step.md:65:- 时间冻结引用(time-frozen reference)：dated evidence content claims bind a time-frozen reference form — see the owner page `shared/definitions/path-time-positioning-definitions.md`; existing evidence rules and fields above stay unchanged.
+shared/workflow/acceptance-hardening.md:842:Time-frozen positioning of review and verification records: review and verification record time context binds per the owner page `shared/definitions/path-time-positioning-definitions.md` (时间冻结引用 / time-frozen reference); the existing vocabulary and gates above stay unchanged.
+
+$ git diff --numstat -- shared/workflow/evidence-step.md shared/workflow/feature-integration.md shared/workflow/acceptance-hardening.md
+2	0	shared/workflow/acceptance-hardening.md
+1	0	shared/workflow/evidence-step.md
+1	0	shared/workflow/feature-integration.md
+
+$ for f in shared/workflow/evidence-step.md shared/workflow/feature-integration.md shared/workflow/acceptance-hardening.md; do cmp "$f" ".specify/$f"; echo "cmp_rc[$f]=$?"; done
+cmp_rc[shared/workflow/evidence-step.md]=0
+cmp_rc[shared/workflow/feature-integration.md]=0
+cmp_rc[shared/workflow/acceptance-hardening.md]=0
+
+$ H2 counts (baseline from HEAD vs current)
+shared/workflow/evidence-step.md: baseline=3 current=3
+shared/workflow/feature-integration.md: baseline=5 current=5
+shared/workflow/acceptance-hardening.md: baseline=12 current=12
+```
+
+- Exactly the 3 anchor sections carry the pointer (one line each); existing lines unchanged (additions only, zero deletions); no new `##` sections; pointer-only content verified by the guard's `_assert_pointer_only` (no closed-set/table restatement, no second grammar, no client-neutrality or confirmation-gate hit); mirrors byte-identical.
+
+## Guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_shared_workflow_pointer_wiring_anchors
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_shared_workflow_pointer_wiring_anchors
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 7.04s ===============================
+t058_rc=0
+```
