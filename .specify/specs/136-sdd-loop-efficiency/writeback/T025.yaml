@@ -1,0 +1,5 @@
+task: T025
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us3-mutation.txt ; WG-19 early-return mutation rc=1 (5 named WG-19 tests red) ; exact restore sha256 192bb6b81afb12a0aa1dc05cf4a3555f0e79d0a02b0449fae71ba16652226a66, mutation-only diff empty ; rerun rc=0 (93 passed)"
+at: "2026-12-22T17:31:50Z"

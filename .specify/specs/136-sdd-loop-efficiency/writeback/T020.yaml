@@ -1,0 +1,5 @@
+task: T020
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us3-red-run.txt ; pre-implementation red run rc=1 (21 named WG-19/direction-3 failures, 225 passed, fixture-updated admit case green)"
+at: "2026-12-22T17:31:50Z"
