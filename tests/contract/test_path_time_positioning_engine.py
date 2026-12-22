@@ -102,13 +102,16 @@ def _json(run: Run) -> dict:
 
 
 def _parse(locator: str, *extra, **kwargs) -> Run:
-    return _run("--action", "parse", "--locator", locator, *extra, **kwargs)
+    return _run(
+        "--action", "parse", "--locator", locator, "--format", "json",
+        *extra, **kwargs)
 
 
 def _format(structured: dict, *extra, **kwargs) -> Run:
     return _run(
         "--action", "format",
         "--structured", json.dumps(structured, ensure_ascii=False),
+        "--format", "json",
         *extra, **kwargs)
 
 
@@ -212,9 +215,11 @@ def _make_repo(tmp_path: Path, name: str = "repo"):
     _git(repo, "tag", "-a", "blob-ann", blob, "-m", "annotated blob tag")
 
     (repo / "src/app.py").write_bytes(b"hello\nworld\nmore\n")
+    (repo / "new").mkdir()
     _git(repo, "mv", "old/name.txt", "new/name.txt")
     (repo / "added.txt").write_bytes(b"new\n")
     _git(repo, "add", "-A")
+    _git(repo, "update-index", "--add", "--cacheinfo", f"160000,{sub_sha},submod")
     _git(repo, "commit", "-q", "-m", "second")
     c2 = _git_out(repo, "rev-parse", "HEAD")
     return {
@@ -1291,6 +1296,13 @@ def test_repository_discovery_and_environment_results(tmp_path):
         assert payload["result"] == "unreadable"
         assert payload["message"] == "repository or object is unreadable"
         assert set(payload) == {"schema_version", "action", "result", "message"}
+
+        run = _check(unread["repo"], f"{unread['commit']}:src/app.py")
+        assert run.rc == 2, (run.rc, run.out, run.err)
+        payload = _json(run)
+        assert payload["result"] == "unreadable"
+        assert "results" not in payload
+        assert "resolved" not in run.out
     finally:
         os.chmod(unread["repo"], 0o755)
 
@@ -1299,13 +1311,6 @@ def test_repository_discovery_and_environment_results(tmp_path):
     assert run.rc == 2
     payload = _json(run)
     assert payload["result"] == "not-a-git-repo"
-    assert "results" not in payload
-    assert "resolved" not in run.out
-
-    run = _check(unread["repo"], f"{unread['commit']}:src/app.py")
-    assert run.rc == 2
-    payload = _json(run)
-    assert payload["result"] == "unreadable"
     assert "results" not in payload
     assert "resolved" not in run.out
 

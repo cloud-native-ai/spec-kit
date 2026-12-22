@@ -185,6 +185,7 @@ def _make_repo(tmp_path: Path):
     _git(repo, "tag", "-a", "blob-ann", blob, "-m", "annotated blob tag")
 
     (repo / "src/app.py").write_bytes((APP_PY + "gamma = 2\n").encode("utf-8"))
+    (repo / "new").mkdir()
     _git(repo, "mv", "old/name.txt", "new/name.txt")
     (repo / "added_c2.txt").write_bytes(b"new\n")
     _git(repo, "add", "-A")
