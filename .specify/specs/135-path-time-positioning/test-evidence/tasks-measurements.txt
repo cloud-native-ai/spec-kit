@@ -1,0 +1,61 @@
+# 135-path-time-positioning tasks-stage premise measurements (2026-12-22)
+HEAD=fac9960e44130759905b87232666672fcd5ff555
+branch=135-path-time-positioning
+feature_base=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+$ grep -cE '^- \*\*FR-[0-9]{3}\*\*:' .specify/specs/135-path-time-positioning/requirements.md
+23
+$ grep -cE '^- \*\*SC-[0-9]{3}\*\*:' .specify/specs/135-path-time-positioning/requirements.md
+10
+$ grep -cE '^- \*\*C-[0-9]+\*\*:' .specify/specs/135-path-time-positioning/contracts/*.md
+.specify/specs/135-path-time-positioning/contracts/declaration-and-wiring.contract.md:0
+.specify/specs/135-path-time-positioning/contracts/engine-interface.contract.md:0
+.specify/specs/135-path-time-positioning/contracts/grammar-and-anchors.contract.md:0
+.specify/specs/135-path-time-positioning/contracts/positioning-semantics.contract.md:0
+$ awk '/^### Expected Artifact Set/,/^### Mirror Obligations/' .specify/specs/135-path-time-positioning/plan.md | grep -c '^| `'
+74
+$ grep -c 'affected' .specify/specs/135-path-time-positioning/test-evidence/fact-impact-sweep.txt; tail -1 ...
+# Summary: affected 4 nodes (F-6 x3, F-7 x1); all other hits coincidental (see plan.md § Fact Impact Sweep)
+$ wc -l shared/declarations/contract.yaml && tail -1 shared/declarations/contract.yaml
+121 shared/declarations/contract.yaml
+skill-delegation: shared/declarations/facts/skill-delegation.yaml
+$ ls shared/declarations/facts/*.yaml | wc -l
+52
+$ wc -l shared/definitions/framework-map.md
+81 shared/definitions/framework-map.md
+$ ls -d skills/external/*/ | wc -l; ls -d skills/internal/*/ | wc -l; find skills/external skills/internal -maxdepth 2 -name SKILL.md | wc -l
+18
+43
+61
+$ grep -c '^| 135 ' .specify/features.md; grep '^\*\*Total Features\*\*' .specify/features.md
+1
+**Total Features**: 128
+$ wc -l tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py tests/contract/test_skill_delegation_surfaces_contract.py tests/contract/test_stage_class_wiring.py
+  523 tests/contract/test_declaration_facts.py
+  462 tests/contract/test_structure_review_declarations.py
+  441 tests/contract/test_skill_delegation_surfaces_contract.py
+  585 tests/contract/test_stage_class_wiring.py
+ 2011 total
+$ for f in deliverables; test -e
+absent shared/definitions/path-time-positioning-definitions.md
+absent .specify/shared/definitions/path-time-positioning-definitions.md
+absent shared/declarations/facts/path-time-positioning.yaml
+absent .specify/shared/declarations/facts/path-time-positioning.yaml
+absent scripts/python/path-time-positioning.py
+absent .specify/scripts/python/path-time-positioning.py
+absent tests/contract/test_path_time_positioning_owner.py
+absent tests/contract/test_path_time_positioning_grammar.py
+absent tests/contract/test_path_time_positioning_engine.py
+absent tests/contract/test_path_time_positioning_declarations.py
+absent tests/contract/test_path_time_positioning_wiring.py
+absent tests/integration/test_path_time_positioning_init.py
+absent .specify/specs/135-path-time-positioning/tasks.md
+$ grep -nE 'path-time-positioning|path_time_positioning|spatiotemporal|时空定位' tests/ --include='*.py' | wc -l
+0
+$ ls .specify/specs/135-path-time-positioning/notes 2>&1
+ls: cannot access '.specify/specs/135-path-time-positioning/notes': No such file or directory
+$ grep -cE '^- \*\*C-[0-9]+\*\*' .specify/specs/135-path-time-positioning/contracts/*.md
+.specify/specs/135-path-time-positioning/contracts/declaration-and-wiring.contract.md:14
+.specify/specs/135-path-time-positioning/contracts/engine-interface.contract.md:15
+.specify/specs/135-path-time-positioning/contracts/grammar-and-anchors.contract.md:19
+.specify/specs/135-path-time-positioning/contracts/positioning-semantics.contract.md:14
+# 62 clauses = 14 + 19 + 15 + 14 (C-01…C-62); naive `grep -oE 'C-[0-9]+' contracts/*.md` would over-count prose references, so clause_extract.py / definition-line count is the denominator.

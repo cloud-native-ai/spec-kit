@@ -1,0 +1,56 @@
+# T024 — US2 guard verification (pkg3)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg3` · attempt `pkg3-a1`
+- date: 2026-12-22
+- test runner: unique entry `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh` (targeted subset; no full-suite run)
+
+## T024 command and output (parse/format subset)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_grammar.py::test_canonical_form_and_segmentation \
+  tests/contract/test_path_time_positioning_grammar.py::test_closed_escaping_and_literal_characters \
+  tests/contract/test_path_time_positioning_grammar.py::test_path_safety_rejections \
+  tests/contract/test_path_time_positioning_grammar.py::test_time_variant_classification_and_rejected_expressions \
+  tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases \
+  tests/contract/test_path_time_positioning_grammar.py::test_parse_format_roundtrip_and_format_rejections \
+  tests/contract/test_path_time_positioning_grammar.py::test_grammar_guard_red_fixture_on_illegal_inputs
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_grammar.py::test_canonical_form_and_segmentation tests/contract/test_path_time_positioning_grammar.py::test_closed_escaping_and_literal_characters tests/contract/test_path_time_positioning_grammar.py::test_path_safety_rejections tests/contract/test_path_time_positioning_grammar.py::test_time_variant_classification_and_rejected_expressions tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases tests/contract/test_path_time_positioning_grammar.py::test_parse_format_roundtrip_and_format_rejections tests/contract/test_path_time_positioning_grammar.py::test_grammar_guard_red_fixture_on_illegal_inputs
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [7 items]
+
+.......                                                                  [100%]
+============================== 7 passed in 8.18s ===============================
+rc=0
+```
+
+## Mirror comparisons (owner doc + engine source)
+
+```text
+$ cmp shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md
+owner_cmp_rc=0
+$ cmp scripts/python/path-time-positioning.py .specify/scripts/python/path-time-positioning.py
+engine_cmp_rc=0
+$ python3 scripts/python/sync-mirrors.py --write --only scripts/python/path-time-positioning.py
+scope --only: scripts/python/path-time-positioning.py
+ok    scripts/ == .specify/scripts/ (1 files, byte-identical)
+sync_rc=0
+```
+
+Hashes (source == mirror for both pairs):
+
+```text
+03355f4b1da60370dbe37aa490dd6f8920fe44743b7356436835531fc40b619f  shared/definitions/path-time-positioning-definitions.md
+03355f4b1da60370dbe37aa490dd6f8920fe44743b7356436835531fc40b619f  .specify/shared/definitions/path-time-positioning-definitions.md
+243342d1d74c43570a2e763c096a22b510926eebccc221df2d235cc213d22603  scripts/python/path-time-positioning.py
+243342d1d74c43570a2e763c096a22b510926eebccc221df2d235cc213d22603  .specify/scripts/python/path-time-positioning.py
+```
+
+Result: T024 subset 7 passed, 0 failed, exit 0; owner doc and engine source mirrors byte-identical.

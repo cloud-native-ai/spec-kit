@@ -214,6 +214,7 @@ category), top 3 recommendations.
 - **Remediation is not this skill.** It produces findings and recommendations; applying
   improvements to .specify/templates/commands/scripts, or iterating requirements/plan, is a
   follow-up the maintainer or a later run performs.
+- **Time-frozen process review records**: process review records bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing rules above stay unchanged.
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../review-sdd-process/SKILL.md` 并遵照正文执行（不经人类聊天入口）

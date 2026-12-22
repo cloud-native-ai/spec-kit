@@ -234,6 +234,7 @@ starts only after Step B and only on the **confirmed set**; Steps 1–6 keep the
 - **Single-session data operations** (export, naming, archiving one session as a data object) are `/speckit.session`'s job — that command manages session **data** and does not parse content into concepts. This skill always operates on the full corpus and parses content into themes.
 - **Memory persistence** (writing distilled knowledge into long-term project memory) is not this skill — the invoking command offers it as a follow-up; this skill writes only `.specify/history/` for the distillation face and the confirmed execute-segment paths (repairs plus the spec's `test-evidence/`).
 - **Codifying conventions** surfaced by the distillation (constitution / instructions updates) is separate commands' work; this skill only records them in the history documents.
+- **Time-frozen dated records in history stores**: history, session and knowledge dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the layout and existing boundaries above stay unchanged.
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../manage-history/SKILL.md` 并遵照正文执行（不经人类聊天入口）

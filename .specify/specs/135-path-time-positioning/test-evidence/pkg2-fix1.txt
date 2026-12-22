@@ -1,0 +1,164 @@
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_declarations.py
+# date: 2026-12-22T13:05:15Z
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_declarations.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [12 items]
+
+.....F.FFF..                                                             [100%]
+=================================== FAILURES ===================================
+__________________ test_fact_tamper_and_drift_counterexamples __________________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34789/popen-gw10/test_fact_tamper_and_drift_cou0')
+
+    def test_fact_tamper_and_drift_counterexamples(tmp_path):
+        _require_fact_subject()
+        original = _read(FACT, FACT_REL)
+        _check_fact_schema(original)
+    
+        # Guard-level red fixtures over mutated copies of the fact text.
+        tampered = _append_member(original, "result_categories", "undeclared-category")
+        assert tampered != original
+        with pytest.raises(AssertionError):
+            _check_fact_schema(tampered)
+        removed = original.replace("    - unreadable\n", "", 1)
+        if removed == original:
+            removed = original.replace("- unreadable\n", "", 1)
+        assert removed != original, "fixture could not remove a result_categories member"
+        with pytest.raises(AssertionError):
+            _check_fact_schema(removed)
+        wrong_kind = original.replace("kind: mapping", "kind: sequence", 1)
+        assert wrong_kind != original
+        with pytest.raises(AssertionError):
+            _check_fact_schema(wrong_kind)
+        _check_fact_schema(original)
+    
+        # Contract drift counterexamples (missing last line, extra line, edited prefix).
+        lines = _contract_lines(_read(CONTRACT, CONTRACT_REL))
+        _check_contract_lines(lines)
+        for mutated_lines in (
+            lines[:-1],
+            lines + ["another-fact: shared/declarations/facts/another-fact.yaml"],
+            lines[:1] + ["first-key: changed"] + lines[2:],
+        ):
+            with pytest.raises(AssertionError):
+                _check_contract_lines(mutated_lines)
+    
+        # Mirror drift counterexample in tmp_path.
+        src = tmp_path / "source.txt"
+        mirror = tmp_path / "mirror.txt"
+        src.write_bytes(b"same\n")
+        mirror.write_bytes(b"same\n")
+        _check_mirror_pair(src, mirror, "source.txt", "mirror.txt")
+        mirror.write_bytes(b"drifted\n")
+        with pytest.raises(AssertionError):
+            _check_mirror_pair(src, mirror, "source.txt", "mirror.txt")
+        mirror.write_bytes(b"same\n")
+        _check_mirror_pair(src, mirror, "source.txt", "mirror.txt")
+    
+        # Engine tampered-fact mismatch counterexample via a tmp_path copy.
+>       eng_repo = _engine_repo_copy(tmp_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_declarations.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34789/popen-gw10/test_fact_tamper_and_drift_cou0')
+
+    def _engine_repo_copy(tmp_path: Path) -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_declarations.py:195: AssertionError
+_________________ test_owner_chapter_structure_and_fact_groups _________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_chapter_structure_and_fact_groups():
+        text = _owner_text()
+        actual = [name for name, _body in _chapter_blocks(text)]
+>       assert actual == list(CHAPTERS), (
+            f"owner page must carry exactly the 11 fixed H2 chapters in order;\n"
+            f"expected={list(CHAPTERS)}\nactual={actual}")
+E       AssertionError: owner page must carry exactly the 11 fixed H2 chapters in order;
+E         expected=['## Owner Declaration(所有者声明)', '## Definition and Components(定义与组成)', '## Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)', '## Canonical Form, Variants and Escaping(规范形态、可接受变体与转义)', '## Content Anchors and Content Identity(内容锚点与内容标识)', '## Time, Object and Repository Semantics(时间、对象与仓库语义)', '## Resolution and Validation Semantics(解析与校验语义)', '## Adjacent Concept Boundaries(相邻概念边界)', '## Framework Surface Adoption Classification(框架面采用分类)', '## Compatibility, Migration and Non-Goals(兼容、迁移与非目标)', '## Declarations and Engine Pointers(声明事实与引擎指针)']
+E         actual=['## Owner Declaration(所有者声明)', '## Definition and Components(定义与组成)', '## Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)', '## Canonical Form, Variants and Escaping(规范形态、可接受变体与转义)', '## Content Anchors and Content Identity(内容锚点与内容标识)', '## Time, Object and Repository Semantics(时间、对象与仓库语义)', '## Adjacent Concept Boundaries(相邻概念边界)']
+E       assert ['## Owner De...象与仓库语义)', ...] == ['## Owner De...象与仓库语义)', ...]
+E         
+E         At index 6 diff: '## Adjacent Concept Boundaries(相邻概念边界)' != '## Resolution and Validation Semantics(解析与校验语义)'
+E         Right contains 4 more items, first extra item: '## Adjacent Concept Boundaries(相邻概念边界)'
+E         Use -v to get more diff
+
+tests/contract/test_path_time_positioning_owner.py:425: AssertionError
+__________________ test_adoption_classification_table_14_rows __________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_adoption_classification_table_14_rows():
+        text = _owner_text()
+>       _check_adoption_table(text)
+
+tests/contract/test_path_time_positioning_owner.py:419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:264: in _check_adoption_table
+    section = _section(text, CHAPTERS[8])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Path-Time Positioning（文件路径的时空定位）\n\n## Owner Declaration(所有者声明)\n\n本文件是「文件路径的时空定位(Path-Time Positioning)」概念的**单一真源(.../ digest） | 否（独立可选组件） | 只校验内容一致性，无路径/时间定位，不能单独或替代定位 | 本 owner（`Content Anchors and Content Identity(内容锚点与内容标识)` 节） |\n'
+heading = '## Framework Surface Adoption Classification(框架面采用分类)'
+
+    def _section(text: str, heading: str) -> str:
+        for name, body in _chapter_blocks(text):
+            if name == heading:
+                return body
+>       raise AssertionError(f"missing owner chapter heading: {heading!r}")
+E       AssertionError: missing owner chapter heading: '## Framework Surface Adoption Classification(框架面采用分类)'
+
+tests/contract/test_path_time_positioning_owner.py:154: AssertionError
+_________________ test_owner_guard_red_fixture_on_mutated_copy _________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34789/popen-gw7/test_owner_guard_red_fixture_o0')
+
+    def test_owner_guard_red_fixture_on_mutated_copy(tmp_path):
+        text = _owner_text()
+        _check_owner_ownership_and_definition(text)
+        _check_boundary_table(text)
+>       _check_adoption_table(text)
+
+tests/contract/test_path_time_positioning_owner.py:522: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:264: in _check_adoption_table
+    section = _section(text, CHAPTERS[8])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Path-Time Positioning（文件路径的时空定位）\n\n## Owner Declaration(所有者声明)\n\n本文件是「文件路径的时空定位(Path-Time Positioning)」概念的**单一真源(.../ digest） | 否（独立可选组件） | 只校验内容一致性，无路径/时间定位，不能单独或替代定位 | 本 owner（`Content Anchors and Content Identity(内容锚点与内容标识)` 节） |\n'
+heading = '## Framework Surface Adoption Classification(框架面采用分类)'
+
+    def _section(text: str, heading: str) -> str:
+        for name, body in _chapter_blocks(text):
+            if name == heading:
+                return body
+>       raise AssertionError(f"missing owner chapter heading: {heading!r}")
+E       AssertionError: missing owner chapter heading: '## Framework Surface Adoption Classification(框架面采用分类)'
+
+tests/contract/test_path_time_positioning_owner.py:154: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_declarations.py::test_fact_tamper_and_drift_counterexamples
+FAILED tests/contract/test_path_time_positioning_owner.py::test_owner_chapter_structure_and_fact_groups
+FAILED tests/contract/test_path_time_positioning_owner.py::test_adoption_classification_table_14_rows
+FAILED tests/contract/test_path_time_positioning_owner.py::test_owner_guard_red_fixture_on_mutated_copy
+========================= 4 failed, 8 passed in 6.82s ==========================
+
+# exit_code: 1

@@ -1,0 +1,1233 @@
+# Red-first run capture — 135-path-time-positioning (T010, 2026-12-22, pre-implementation tree)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py
+# exit_code: 1
+# failed: 55 / 55 (all failures AssertionError: missing subject: <new deliverable path>; zero import/syntax/fixture errors)
+# --------------------------------------------------------------------------
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [55 items]
+
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                  [100%]
+=================================== FAILURES ===================================
+___________ test_fresh_init_per_tool_command_copies_include_pointer ____________
+[gw53] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw53/test_fresh_init_per_tool_comma0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9448a17710>
+
+    def test_fresh_init_per_tool_command_copies_include_pointer(tmp_path, monkeypatch):
+>       _require_sources()
+
+tests/integration/test_path_time_positioning_init.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_sources() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL) + WORKFLOW_RELS + SKILL_RELS:
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/integration/test_path_time_positioning_init.py:63: AssertionError
+_____________ test_registration_line_append_only_and_reader_reads ______________
+[gw40] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_registration_line_append_only_and_reader_reads():
+>       _require_fact_subject()
+
+tests/contract/test_path_time_positioning_declarations.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_fact_subject() -> None:
+>       assert FACT.is_file(), f"missing subject: {FACT_REL}"
+E       AssertionError: missing subject: shared/declarations/facts/path-time-positioning.yaml
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/declarations/facts/path-time-positioning.yaml').is_file
+
+tests/contract/test_path_time_positioning_declarations.py:81: AssertionError
+__________________ test_fact_tamper_and_drift_counterexamples __________________
+[gw41] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw41/test_fact_tamper_and_drift_cou0')
+
+    def test_fact_tamper_and_drift_counterexamples(tmp_path):
+>       _require_fact_subject()
+
+tests/contract/test_path_time_positioning_declarations.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_fact_subject() -> None:
+>       assert FACT.is_file(), f"missing subject: {FACT_REL}"
+E       AssertionError: missing subject: shared/declarations/facts/path-time-positioning.yaml
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/declarations/facts/path-time-positioning.yaml').is_file
+
+tests/contract/test_path_time_positioning_declarations.py:81: AssertionError
+____________________ test_fresh_init_mirrors_byte_identical ____________________
+[gw54] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw54/test_fresh_init_mirrors_byte_i0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc0fb016ad0>
+
+    def test_fresh_init_mirrors_byte_identical(tmp_path, monkeypatch):
+>       project = _fresh_project(tmp_path, monkeypatch, "qoder", "fresh_mirrors")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_path_time_positioning_init.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_path_time_positioning_init.py:86: in _fresh_project
+    _require_sources()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_sources() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL) + WORKFLOW_RELS + SKILL_RELS:
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/integration/test_path_time_positioning_init.py:63: AssertionError
+_________________ test_adjacent_concept_boundary_table_13_rows _________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_adjacent_concept_boundary_table_13_rows():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:394: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+___________ test_command_template_pointer_wiring_and_per_tool_copies ___________
+[gw44] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_command_template_pointer_wiring_and_per_tool_copies():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+___________________ test_owner_doc_ownership_and_definition ____________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_doc_ownership_and_definition():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+____________ test_carrier_family_coverage_and_pointer_only_boundary ____________
+[gw47] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_carrier_family_coverage_and_pointer_only_boundary():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:473: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+____________ test_existing_owners_and_existing_carriers_compatible _____________
+[gw49] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_existing_owners_and_existing_carriers_compatible():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+_______________ test_contract_yaml_exact_keys_and_mirror_parity ________________
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_contract_yaml_exact_keys_and_mirror_parity():
+>       _require_fact_subject()
+
+tests/contract/test_path_time_positioning_declarations.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_fact_subject() -> None:
+>       assert FACT.is_file(), f"missing subject: {FACT_REL}"
+E       AssertionError: missing subject: shared/declarations/facts/path-time-positioning.yaml
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/declarations/facts/path-time-positioning.yaml').is_file
+
+tests/contract/test_path_time_positioning_declarations.py:81: AssertionError
+__________________ test_adoption_classification_table_14_rows __________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_adoption_classification_table_14_rows():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+__________ test_agent_templates_no_direct_time_frozen_content_claims ___________
+[gw46] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_agent_templates_no_direct_time_frozen_content_claims():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+_________________ test_live_vs_time_frozen_criteria_and_forms __________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_live_vs_time_frozen_criteria_and_forms():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:373: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+___________ test_writing_discipline_and_no_new_instructions_section ____________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_writing_discipline_and_no_new_instructions_section():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:487: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+___________________ test_anchor_syntax_invalid_locator_cases ___________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_anchor_syntax_invalid_locator_cases():
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:445: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+______________________ test_fact_schema_keys_and_members _______________________
+[gw39] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fact_schema_keys_and_members():
+>       _require_fact_subject()
+
+tests/contract/test_path_time_positioning_declarations.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_fact_subject() -> None:
+>       assert FACT.is_file(), f"missing subject: {FACT_REL}"
+E       AssertionError: missing subject: shared/declarations/facts/path-time-positioning.yaml
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/declarations/facts/path-time-positioning.yaml').is_file
+
+tests/contract/test_path_time_positioning_declarations.py:81: AssertionError
+_________________ test_owner_chapter_structure_and_fact_groups _________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_chapter_structure_and_fact_groups():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:404: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+_________________ test_dual_identity_mirrors_and_distribution __________________
+[gw48] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_dual_identity_mirrors_and_distribution():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:508: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+_________________ test_closed_escaping_and_literal_characters __________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_closed_escaping_and_literal_characters():
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+_________________ test_shared_workflow_pointer_wiring_anchors __________________
+[gw43] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_shared_workflow_pointer_wiring_anchors():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+__________________ test_framework_map_three_registration_rows __________________
+[gw50] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_framework_map_three_registration_rows():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:596: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+_________________________ test_path_safety_rejections __________________________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_path_safety_rejections():
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+______________ test_parse_format_roundtrip_and_format_rejections _______________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_parse_format_roundtrip_and_format_rejections():
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:511: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+___________ test_content_identity_text_absence_and_structured_cases ____________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw14/test_content_identity_text_abs0')
+
+    def test_content_identity_text_absence_and_structured_cases(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:598: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+________________ test_writing_discipline_and_client_neutrality _________________
+[gw51] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_writing_discipline_and_client_neutrality():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:637: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+__________ test_time_variant_classification_and_rejected_expressions ___________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_time_variant_classification_and_rejected_expressions():
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+____________________ test_line_anchor_resolution_semantics _____________________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw15/test_line_anchor_resolution_se0')
+
+    def test_line_anchor_resolution_semantics(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:664: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+___________ test_existing_owners_immutable_and_no_second_definition ____________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_existing_owners_immutable_and_no_second_definition():
+        for rel, expected in IMMUTABLE_EXISTING_OWNERS.items():
+            path = ROOT / rel
+            assert path.is_file(), f"missing subject: {rel}"
+            assert _sha256(path) == expected, (
+                f"existing owner {rel} must stay byte-identical to the feature base")
+        # The three wired workflow carriers keep their existing owner headings.
+        anchors = {
+            "shared/workflow/evidence-step.md": "## Notes for embedders",
+            "shared/workflow/feature-integration.md": "## Feature Continuous Evolution",
+            "shared/workflow/acceptance-hardening.md": "## Review Composition",
+            "shared/workflow/acceptance-hardening.md#2": "## Success Criteria Acceptance Coverage",
+        }
+        for key, heading in anchors.items():
+            rel = key.split("#", 1)[0]
+            text = _read(ROOT / rel)
+            assert heading in text.splitlines(), f"{rel} lost existing owner heading {heading!r}"
+        # Existing owner semantic anchors / formats stay intact.
+        assert "path#Heading" in _read(ROOT / "shared/definitions/pinning-definitions.md")
+        assert "pointer_kinds" in _read(ROOT / "shared/declarations/facts/journal-format.yaml")
+        assert "Source Pointer Grammar" in _read(ROOT / "docs/concepts/documentation-model.md")
+        assert "file-line" in _read(ROOT / "shared/guidelines/checklist-methodology.md")
+        assert "evidenceRefs" in _read(
+            ROOT / "skills/internal/collect-evidence/references/evidence-contract.md")
+        assert "pinned_commit" in _read(ROOT / "scripts/python/seal-utils.py")
+    
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:478: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+____________________ test_symbol_anchor_and_binary_non_utf8 ____________________
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw17/test_symbol_anchor_and_binary_0')
+
+    def test_symbol_anchor_and_binary_non_utf8(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:763: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+_________________ test_owner_guard_red_fixture_on_mutated_copy _________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw7/test_owner_guard_red_fixture_o0')
+
+    def test_owner_guard_red_fixture_on_mutated_copy(tmp_path):
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_owner.py:500: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_path_time_positioning_owner.py:98: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), f"missing subject: {path.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_owner.py:93: AssertionError
+____________________ test_heading_anchor_matches_pin_audit _____________________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw16/test_heading_anchor_matches_pi0')
+
+    def test_heading_anchor_matches_pin_audit(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:712: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+_____________________ test_canonical_form_and_segmentation _____________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_canonical_form_and_segmentation():
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+_____________________ test_skill_pointer_wiring_ten_skills _____________________
+[gw45] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_skill_pointer_wiring_ten_skills():
+>       _require_new_deliverables()
+
+tests/contract/test_path_time_positioning_wiring.py:406: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_new_deliverables() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL):
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/contract/test_path_time_positioning_wiring.py:171: AssertionError
+_______ test_fresh_init_receives_owner_fact_engine_and_updated_surfaces ________
+[gw52] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw52/test_fresh_init_receives_owner0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab056cf450>
+
+    def test_fresh_init_receives_owner_fact_engine_and_updated_surfaces(tmp_path, monkeypatch):
+>       project = _fresh_project(tmp_path, monkeypatch, "qoder", "fresh_qoder")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_path_time_positioning_init.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_path_time_positioning_init.py:86: in _fresh_project
+    _require_sources()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_sources() -> None:
+        for rel in (OWNER_REL, FACT_REL, ENGINE_REL) + WORKFLOW_RELS + SKILL_RELS:
+>           assert (ROOT / rel).is_file(), f"missing subject: {rel}"
+E           AssertionError: missing subject: shared/definitions/path-time-positioning-definitions.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning') / 'shared/definitions/path-time-positioning-definitions.md').is_file
+
+tests/integration/test_path_time_positioning_init.py:63: AssertionError
+____________________ test_pin_audit_compatibility_unchanged ____________________
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw18/test_pin_audit_compatibility_u0')
+
+    def test_pin_audit_compatibility_unchanged(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:824: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+_______________ test_grammar_guard_red_fixture_on_illegal_inputs _______________
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_grammar_guard_red_fixture_on_illegal_inputs():
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_grammar.py:854: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_engine() -> Path:
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_grammar.py:84: AssertionError
+______________________ test_json_and_text_output_schemas _______________________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw22/test_json_and_text_output_sche0')
+
+    def test_json_and_text_output_schemas(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_____________ test_rename_case_unicode_unsafe_path_and_not_a_file ______________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw37/test_rename_case_unicode_unsaf0')
+
+    def test_rename_case_unicode_unsafe_path_and_not_a_file(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1717: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+___________________ test_read_only_zero_write_offline_probe ____________________
+[gw29] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw29/test_read_only_zero_write_offl0')
+
+    def test_read_only_zero_write_offline_probe(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_____________ test_structured_input_validation_and_error_partition _____________
+[gw27] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw27/test_structured_input_validati0')
+
+    def test_structured_input_validation_and_error_partition(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:923: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+____________________ test_workspace_observation_four_values ____________________
+[gw35] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw35/test_workspace_observation_fou0')
+
+    def test_workspace_observation_four_values(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1561: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+________________________ test_single_entry_four_actions ________________________
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw20/test_single_entry_four_actions0')
+
+    def test_single_entry_four_actions(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_______________________ test_fail_closed_error_handling ________________________
+[gw32] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw32/test_fail_closed_error_handlin0')
+
+    def test_fail_closed_error_handling(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_______________ test_explicit_repo_nested_worktree_bare_shallow ________________
+[gw36] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw36/test_explicit_repo_nested_work0')
+
+    def test_explicit_repo_nested_worktree_bare_shallow(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1638: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_____________ test_closed_result_label_emission_eleven_categories ______________
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw24/test_closed_result_label_emiss0')
+
+    def test_closed_result_label_emission_eleven_categories(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:696: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+___________________ test_declaration_fact_startup_validation ___________________
+[gw28] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw28/test_declaration_fact_startup_0')
+
+    def test_declaration_fact_startup_validation(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1046: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+________________ test_batch_ordering_duplicates_and_empty_input ________________
+[gw26] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw26/test_batch_ordering_duplicates0')
+
+    def test_batch_ordering_duplicates_and_empty_input(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:863: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_________________________ test_error_message_templates _________________________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw23/test_error_message_templates0')
+
+    def test_error_message_templates(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:563: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+______________________ test_no_state_explicit_invocation _______________________
+[gw33] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw33/test_no_state_explicit_invocat0')
+
+    def test_no_state_explicit_invocation(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+___________ test_double_run_determinism_and_environment_independence ___________
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw30/test_double_run_determinism_an0')
+
+    def test_double_run_determinism_and_environment_independence(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+______________ test_repository_discovery_and_environment_results _______________
+[gw31] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw31/test_repository_discovery_and_0')
+
+    def test_repository_discovery_and_environment_results(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1249: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_________________________ test_exit_codes_and_priority _________________________
+[gw25] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw25/test_exit_codes_and_priority0')
+
+    def test_exit_codes_and_priority(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:782: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+___________ test_cli_flags_option_matrix_help_version_unknown_option ___________
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw21/test_cli_flags_option_matrix_h0')
+
+    def test_cli_flags_option_matrix_help_version_unknown_option(tmp_path):
+>       help_repo, help_engine = _engine_repo_copy(tmp_path, "helpeng", include_fact=False)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_path_time_positioning_engine.py:355: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw21/test_cli_flags_option_matrix_h0')
+name = 'helpeng', include_fact = False
+
+    def _engine_repo_copy(tmp_path: Path, name: str = "eng", include_fact: bool = True):
+        """Copy the engine + sibling helpers (+ declaration layer) into a tmp repo."""
+>       assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:276: AssertionError
+_____________ test_engine_guard_red_fixture_on_failure_categories ______________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw38/test_engine_guard_red_fixture_0')
+
+    def test_engine_guard_red_fixture_on_failure_categories(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1791: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+_______________ test_time_normalization_and_object_type_fixtures _______________
+[gw34] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34769/popen-gw34/test_time_normalization_and_ob0')
+
+    def test_time_normalization_and_object_type_fixtures(tmp_path):
+>       _require_engine()
+
+tests/contract/test_path_time_positioning_engine.py:1463: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = None
+
+    def _require_engine(path: Path = None) -> Path:
+        target = Path(path) if path is not None else ENGINE
+>       assert target.is_file(), f"missing subject: {target.relative_to(ROOT).as_posix()}"
+E       AssertionError: missing subject: scripts/python/path-time-positioning.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/scripts/python/path-time-positioning.py').is_file
+
+tests/contract/test_path_time_positioning_engine.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_path_time_positioning_init.py::test_fresh_init_per_tool_command_copies_include_pointer
+FAILED tests/contract/test_path_time_positioning_declarations.py::test_registration_line_append_only_and_reader_reads
+FAILED tests/contract/test_path_time_positioning_declarations.py::test_fact_tamper_and_drift_counterexamples
+FAILED tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+FAILED tests/contract/test_path_time_positioning_owner.py::test_adjacent_concept_boundary_table_13_rows
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_command_template_pointer_wiring_and_per_tool_copies
+FAILED tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_carrier_family_coverage_and_pointer_only_boundary
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+FAILED tests/contract/test_path_time_positioning_declarations.py::test_contract_yaml_exact_keys_and_mirror_parity
+FAILED tests/contract/test_path_time_positioning_owner.py::test_adoption_classification_table_14_rows
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_agent_templates_no_direct_time_frozen_content_claims
+FAILED tests/contract/test_path_time_positioning_owner.py::test_live_vs_time_frozen_criteria_and_forms
+FAILED tests/contract/test_path_time_positioning_owner.py::test_writing_discipline_and_no_new_instructions_section
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases
+FAILED tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members
+FAILED tests/contract/test_path_time_positioning_owner.py::test_owner_chapter_structure_and_fact_groups
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_dual_identity_mirrors_and_distribution
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_closed_escaping_and_literal_characters
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_shared_workflow_pointer_wiring_anchors
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_path_safety_rejections
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_parse_format_roundtrip_and_format_rejections
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_content_identity_text_absence_and_structured_cases
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_writing_discipline_and_client_neutrality
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_time_variant_classification_and_rejected_expressions
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_line_anchor_resolution_semantics
+FAILED tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_symbol_anchor_and_binary_non_utf8
+FAILED tests/contract/test_path_time_positioning_owner.py::test_owner_guard_red_fixture_on_mutated_copy
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_heading_anchor_matches_pin_audit
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_canonical_form_and_segmentation
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_skill_pointer_wiring_ten_skills
+FAILED tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_pin_audit_compatibility_unchanged
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_grammar_guard_red_fixture_on_illegal_inputs
+FAILED tests/contract/test_path_time_positioning_engine.py::test_json_and_text_output_schemas
+FAILED tests/contract/test_path_time_positioning_engine.py::test_rename_case_unicode_unsafe_path_and_not_a_file
+FAILED tests/contract/test_path_time_positioning_engine.py::test_read_only_zero_write_offline_probe
+FAILED tests/contract/test_path_time_positioning_engine.py::test_structured_input_validation_and_error_partition
+FAILED tests/contract/test_path_time_positioning_engine.py::test_workspace_observation_four_values
+FAILED tests/contract/test_path_time_positioning_engine.py::test_single_entry_four_actions
+FAILED tests/contract/test_path_time_positioning_engine.py::test_fail_closed_error_handling
+FAILED tests/contract/test_path_time_positioning_engine.py::test_explicit_repo_nested_worktree_bare_shallow
+FAILED tests/contract/test_path_time_positioning_engine.py::test_closed_result_label_emission_eleven_categories
+FAILED tests/contract/test_path_time_positioning_engine.py::test_declaration_fact_startup_validation
+FAILED tests/contract/test_path_time_positioning_engine.py::test_batch_ordering_duplicates_and_empty_input
+FAILED tests/contract/test_path_time_positioning_engine.py::test_error_message_templates
+FAILED tests/contract/test_path_time_positioning_engine.py::test_no_state_explicit_invocation
+FAILED tests/contract/test_path_time_positioning_engine.py::test_double_run_determinism_and_environment_independence
+FAILED tests/contract/test_path_time_positioning_engine.py::test_repository_discovery_and_environment_results
+FAILED tests/contract/test_path_time_positioning_engine.py::test_exit_codes_and_priority
+FAILED tests/contract/test_path_time_positioning_engine.py::test_cli_flags_option_matrix_help_version_unknown_option
+FAILED tests/contract/test_path_time_positioning_engine.py::test_engine_guard_red_fixture_on_failure_categories
+FAILED tests/contract/test_path_time_positioning_engine.py::test_time_normalization_and_object_type_fixtures
+============================== 55 failed in 6.45s ==============================
+
+# exit_code: 1

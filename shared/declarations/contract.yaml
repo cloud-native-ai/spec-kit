@@ -119,3 +119,4 @@ pinning-finding-labels: shared/declarations/facts/pinning-finding-labels.yaml
 pinning-scan-surface: shared/declarations/facts/pinning-scan-surface.yaml
 pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml
 skill-delegation: shared/declarations/facts/skill-delegation.yaml
+path-time-positioning: shared/declarations/facts/path-time-positioning.yaml

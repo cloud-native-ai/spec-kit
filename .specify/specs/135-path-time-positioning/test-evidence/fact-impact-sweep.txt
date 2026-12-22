@@ -1,0 +1,66 @@
+# Fact Impact Sweep raw hits — 135-path-time-positioning (2026-12-22; scope tests/ --include=*.py unless noted)
+
+## F-1
+$ grep -rnE "path-time-positioning|path_time_positioning|spatiotemporal|spatio-temporal|时空定位" tests/ --include='*.py'
+(no output; rc 1)
+## F-2
+$ grep -rnE "path-time-positioning-definitions\.md|path-time-positioning\.yaml|path-time-positioning\.py" tests/ --include='*.py'
+(no output; rc 1)
+## F-3
+$ grep -rnE "anchor_kinds|time_input_categories|workspace_observations|canonical_form_tokens|result_categories" tests/ --include='*.py'
+(no output; rc 1)
+## F-4
+$ grep -rnE "invalid-locator|unsafe-path|revision-unresolvable|path-absent|not-a-file|content-mismatch|object-missing|not-a-git-repo|anchor-unresolvable" tests/ --include='*.py'
+tests/contract/test_harness_triple_structure.py:236:    ("STR-012", "negative-exclusion-anchor-unresolvable", "verify", (),
+## F-5
+$ grep -rnE "full-commit|abbreviated-commit|mutable-ref" tests/ --include='*.py'
+(no output; rc 1)
+## F-6
+$ grep -rnE "POST_134_FACT_KEYS|POST_131_FACT_KEYS|allowed_post_baseline|len\(lines\) == 121|registration line must be appended|POST_132_FACT_KEYS" tests/ --include='*.py'
+tests/contract/test_skill_delegation_surfaces_contract.py:386:    assert len(lines) == 121, (
+tests/contract/test_declaration_facts.py:74:POST_132_FACT_KEYS = {
+tests/contract/test_declaration_facts.py:83:POST_134_FACT_KEYS = {"skill-delegation"}
+tests/contract/test_declaration_facts.py:88:POST_131_FACT_KEYS = {"pre-action-structure-review"}
+tests/contract/test_declaration_facts.py:484:        | POST_131_FACT_KEYS | POST_132_FACT_KEYS | POST_134_FACT_KEYS), (
+tests/contract/test_structure_review_declarations.py:275:    ), "registration line must be appended as the last line of contract.yaml (C-03)"
+tests/contract/test_structure_review_declarations.py:292:    allowed_post_baseline = {
+tests/contract/test_structure_review_declarations.py:298:    assert set(contract) - set(baseline) == allowed_post_baseline, (
+tests/contract/test_structure_review_declarations.py:300:        "found extra: %r" % (set(contract) - set(baseline) - allowed_post_baseline)
+tests/contract/test_structure_review_declarations.py:311:        r'POST_131_FACT_KEYS\s*=\s*\{\s*"pre-action-structure-review"\s*\}', text
+tests/contract/test_structure_review_declarations.py:313:        "missing subject: POST_131_FACT_KEYS = {\"pre-action-structure-review\"} is not present "
+tests/contract/test_structure_review_declarations.py:316:    assert re.search(r"\|\s*POST_110_FACT_KEYS\s*\|\s*POST_131_FACT_KEYS", text), (
+tests/contract/test_structure_review_declarations.py:317:        "POST_131_FACT_KEYS must be unioned into the exact-key assertion without weakening it (C-03)"
+## F-7 (single file)
+$ grep -rnE "BASELINE_SHA256|279da3b6a3401bc55b1aa90fa9906b239b0ffd27a5ff5fa3fbecc2d360d6584e" tests/contract/test_stage_class_wiring.py
+190:BASELINE_SHA256 = {
+197:    "implement": "279da3b6a3401bc55b1aa90fa9906b239b0ffd27a5ff5fa3fbecc2d360d6584e",
+558:    assert _sha256_text(stripped) == BASELINE_SHA256[stem], (
+## F-8
+$ grep -rnE "container_audit_empty_delta|container_audit_zero_new_members|container-baseline" tests/ --include='*.py'
+tests/contract/test_pinning_distribution.py:44:CONTAINER = ROOT / ".specify" / "specs" / "120-pinning-methodology" / "test-evidence" / "container-baseline"
+tests/contract/test_pinning_distribution.py:481:def test_container_audit_empty_delta():
+tests/contract/test_stateful_skill_surfaces.py:466:    candidates = sorted(EVIDENCE.glob("container-baseline-*.txt"))
+tests/contract/test_stateful_skill_surfaces.py:508:def test_container_audit_zero_new_members():
+## F-9
+$ grep -rnE "exactly three skill-delegation registration rows|framework_map\.splitlines\(\)\) >= 81" tests/ --include='*.py'
+tests/contract/test_skill_delegation_surfaces_contract.py:395:    assert len(framework_map.splitlines()) >= 81, (
+tests/contract/test_skill_delegation_surfaces_contract.py:412:        f"expected exactly three skill-delegation registration rows, got {len(registration_rows)}"
+## F-10
+$ grep -rnE "BANNED_PATTERNS|RETIRED_LITERAL" tests/ --include='*.py'
+tests/contract/test_shipped_surface_client_neutrality.py:30:BANNED_PATTERNS = [
+tests/contract/test_shipped_surface_client_neutrality.py:89:            for pattern in BANNED_PATTERNS
+tests/contract/test_shipped_surface_client_neutrality.py:104:            for pattern in BANNED_PATTERNS:
+tests/contract/test_store_layout_live_refs.py:44:RETIRED_LITERAL = re.compile(r"\.specify/memory(?![A-Za-z0-9_-])")
+tests/contract/test_store_layout_live_refs.py:122:        return RETIRED_LITERAL.search(path.read_text(encoding="utf-8")) is not None
+tests/contract/test_store_layout_live_refs.py:155:    return [(number, line) for number, line in enumerate(lines, 1) if RETIRED_LITERAL.search(line)]
+## F-11
+$ grep -rn "GATE_TOTAL" tests/ --include='*.py'
+tests/contract/test_clause_coverage.py:87:GATE_TOTAL = 27  # stale-pin update (067 T025, 2026-10-22): owner fact = scan-confirmation-gates.py
+tests/contract/test_clause_coverage.py:296:    assert int(m.group(1)) == GATE_TOTAL, (
+tests/contract/test_sdd_diffusion.py:113:PRE_CHANGE_GATE_TOTAL = 27
+tests/contract/test_sdd_diffusion.py:578:    assert total == PRE_CHANGE_GATE_TOTAL, (
+tests/contract/test_sdd_diffusion.py:579:        f"the confirmation-gate scan total moved from the pre-change {PRE_CHANGE_GATE_TOTAL} to "
+tests/contract/test_neutrality_budget.py:54:GATE_TOTAL = 27  # stale-pin update (067 T025, 2026-10-22): owner fact = live scan total,
+tests/contract/test_neutrality_budget.py:176:    assert total == GATE_TOTAL, (
+tests/contract/test_neutrality_budget.py:177:        f"the feature changed the blocking-gate total from {GATE_TOTAL} to {total}; the "
+# Summary: affected 4 nodes (F-6 x3, F-7 x1); all other hits coincidental (see plan.md § Fact Impact Sweep)

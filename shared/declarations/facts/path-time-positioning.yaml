@@ -1,0 +1,56 @@
+# path-time-positioning declaration fact — the one minimal declaration fact.
+# Meanings are owned by shared/definitions/path-time-positioning-definitions.md;
+# scripts/python/path-time-positioning.py reads this fact through declaration_reader.py.
+fact: path-time-positioning
+kind: mapping
+statement:
+  actions:
+    - parse
+    - format
+    - resolve
+    - check
+  anchor_kinds:
+    - line
+    - heading
+    - symbol
+  time_input_categories:
+    - full-commit
+    - abbreviated-commit
+    - mutable-ref
+  result_categories:
+    - resolved
+    - invalid-locator
+    - unsafe-path
+    - revision-unresolvable
+    - path-absent
+    - not-a-file
+    - anchor-unresolvable
+    - content-mismatch
+    - object-missing
+    - not-a-git-repo
+    - unreadable
+  workspace_observations:
+    - not-applicable
+    - clean
+    - dirty
+    - absent
+  canonical_form_tokens:
+    temporal_path_separator: ":"
+    anchor_lead: "#"
+    anchor_kind_value_separator: "="
+    escape_lead: "%"
+    escape_percent: "%25"
+    escape_hash: "%23"
+  exit_codes:
+    ok: 0
+    locator-failure: 1
+    input-error: 2
+consumers:
+  - scripts/python/path-time-positioning.py
+  - tests/contract/test_path_time_positioning_owner.py
+  - tests/contract/test_path_time_positioning_grammar.py
+  - tests/contract/test_path_time_positioning_engine.py
+  - tests/contract/test_path_time_positioning_declarations.py
+  - tests/contract/test_path_time_positioning_wiring.py
+  - tests/integration/test_path_time_positioning_init.py
+former_carriers: []
