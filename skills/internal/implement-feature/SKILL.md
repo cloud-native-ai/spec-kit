@@ -467,6 +467,7 @@ gate's approval routing in step 8). After implementation, generate commit comman
 - **The mechanical write-gate engine stays an invocation instruction**: this skill carries
   when/how to run `gate-check.py` and what each exit code obligates; the gate's rule model
   is owned by the script and `.specify/gate.yaml`, never restated here.
+- **Time-frozen verification records**: verification records and frozen references bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing boundaries above stay unchanged.
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../implement-feature/SKILL.md` 并遵照正文执行（不经人类聊天入口）

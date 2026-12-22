@@ -1,0 +1,68 @@
+# Docs-sync evaluation — 135-path-time-positioning (T087)
+# captured_at: 2026-12-22T15:45:00Z (UTC)
+# worktree: .specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+# protocol owner: .specify/shared/workflow/docs-step.md (Canonical `## Documentation` Step)
+# task: tasks.md T087; contract clauses: positioning-semantics C-14; declaration-and-wiring C-61
+
+## 1. Gate
+
+Run reached wrap-up of substantial work (implement stage of Feature 135: concept owner page
+`shared/definitions/path-time-positioning-definitions.md` + mirror, minimal declaration fact,
+read-only deterministic engine `scripts/python/path-time-positioning.py` + mirror, 16 pointer-only
+wiring sources, framework-map 3 rows, 6 new guard modules, 4 same-trip re-pinned tests,
+verification and scope closure). The project has a documentation space (root entry files +
+`docs/` tree). Gate passed → evaluate.
+
+## 2. Assess — information this run produced a reader of the project docs would need
+
+Produced by this run:
+
+- one internal framework mechanism: Path-Time Positioning (文件路径的时空定位) — concept owner page,
+  minimal declaration fact, read-only deterministic engine (`parse`/`format`/`resolve`/`check`),
+  pointer-only wiring into 16 existing framework surfaces, and 3 `framework-map.md` registration rows;
+- no new `/speckit.*` command, no new skill, no new CLI flag or user-facing command behavior change,
+  no docs layout/structure change, no new convention for the docs space.
+
+Assessment against the docs space's scope (`docs/` = spec-kit's own dev documentation: tutorials,
+concept/decision notes, command/agent/skill/CLI reference; internal framework mechanisms are carried
+by their owners in `shared/definitions/` + `shared/definitions/framework-map.md`, which are distributed
+to client projects, whereas `docs/` is not):
+
+- grep of `docs/` for the new owner path `path-time-positioning-definitions` → 0 hits (the mechanism is
+  not a docs-space subject; no existing docs page claims it or needs its pointer updated);
+- the only docs mention of an owner-page mechanism is `docs/reference/skills/specification.md:48`
+  citing `shared/definitions/skill-delegation-definitions.md` for the skill-delegation declaration
+  surface, unrelated to Feature 135;
+- the feature's documentation obligations are already carried inside the framework surface: owner page
+  [[STR-001]] (11 chapters), `framework-map.md` 3 rows, pointer wiring, and the glossary term entry
+  registered via the existing glossary protocol (`.specify/glossary.md`, `origin=auto` /
+  `status=proposed`, see `test-evidence/glossary-proposal.txt`);
+- no user-facing capability, changed behavior, ADR-worthy decision, structural/layout change or new
+  convention for the docs space was produced by this run.
+
+Supporting doc-form readings (read-only):
+
+```text
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/features/135-path-time-positioning.md
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/135-path-time-positioning/requirements.md
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 .specify/scripts/python/doc-consistency-check.py --action verify --spec-dir .specify/specs/135-path-time-positioning --faces reader
+faces: reader=not-applicable
+files_scanned: 13
+findings: 0
+rc=0
+```
+
+## 3. Conclusion
+
+无需记录
+
+(Internal framework mechanism carried by the owner page `shared/definitions/path-time-positioning-definitions.md`
++ `framework-map.md`; no `docs/` dev-docs change landed; no docs-space write performed.)

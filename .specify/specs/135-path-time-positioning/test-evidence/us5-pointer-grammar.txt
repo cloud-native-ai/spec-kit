@@ -1,0 +1,43 @@
+# US5 single pointer grammar and no second definition (T052)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg5` · attempt `pkg5-a1`
+- date: 2026-12-22
+- feature base: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`
+
+## Scan scope
+
+- Owner page: `shared/definitions/path-time-positioning-definitions.md`
+- 16 wiring sources (US6 pointer wiring lands later; all 16 are byte-identical to feature base at this US5 stage):
+  - `shared/workflow/evidence-step.md`, `shared/workflow/feature-integration.md`, `shared/workflow/acceptance-hardening.md`
+  - `templates/commands/implement.md`, `templates/commands/review.md`, `templates/commands/seal.md`
+  - `skills/internal/review-feature-quality/SKILL.md`, `skills/internal/review-sdd-process/SKILL.md`, `skills/internal/code-review/SKILL.md`, `skills/internal/implement-feature/SKILL.md`, `skills/internal/seal-artifact/SKILL.md`, `skills/internal/collect-evidence/SKILL.md`, `skills/internal/manage-features/SKILL.md`, `skills/internal/manage-history/SKILL.md`, `skills/internal/memory-record/SKILL.md`
+  - `skills/external/sdd-loop-driver/SKILL.md`
+
+## Scan command and output
+
+```text
+$ python3 - <<'PY'
+# 1) check 16 wiring sources exist and are unchanged vs feature base
+# 2) owner H2 chapter count/order/uniqueness
+# 3) count existing pointer grammar tokens in owner page (pointer references only:
+#    path#Heading, path:line, evidenceRefs, persistent:, runtime:, commit:<sha>, Source:, base..head)
+# 4) owner-guard second-definition / closed-set restatement predicates over the 16 sources:
+#    duplicate owner chapter headings; "空间组件"+"时间组件" restatement;
+#    >=4 result categories; >=3 anchor-kind tokens (#line=/#heading=/#symbol=);
+#    both escape tokens %25 + %23; owner-concept reference before US6 wiring
+# 5) new/second pointer-prefix invention scan over owner + 16 sources:
+#    \b(?:path-time|ptp|ptl|spatiotemporal):
+PY
+wiring_sources=16 missing=[]
+owner_h2_chapters=11 fixed_order=True duplicates=False
+owner_grammar_pointer_counts: path#Heading=8, path:line=5, evidenceRefs=5, persistent:=6, runtime:=4, commit:<sha>=7, Source:=7, base..head=6
+second_definition_or_restatement_violations=0
+new_pointer_prefix_hits=0
+wiring_sources_diff_vs_feature_base_rc=0 (US6 wiring not yet applied)
+```
+
+## Reading
+
+- Owner page is the single definition point: 11 fixed-order H2 chapters, no duplicate heading; existing pointer grammars (`path#Heading`, `path:line`, `evidenceRefs`, `persistent:`/`runtime:`, `commit:<sha>`, `Source:`, `base..head`) appear only as pointer references with their original semantics preserved.
+- The 16 wiring sources stay byte-identical to feature base (`git diff --exit-code` rc 0): zero redefined or duplicated pointer grammars, zero second definition point, zero closed-set restatement; new pointer-prefix invention scan yields zero hits.
+- US6 will append only minimal pointer sentences pointing at the owner page without introducing a second pointer grammar.

@@ -1,0 +1,53 @@
+# Clarify taxonomy coverage scan — 135-path-time-positioning (clarify stage, 2026-12-22)
+
+## Preconditions (measured)
+- Mode: **A — post-requirements, clarifying `requirements.md`** (`plan.md` absent; target
+  `.specify/specs/135-path-time-positioning/requirements.md`).
+- Writability probe: `requirements.md` writable=yes; spec dir writable=yes (fail-fast probe passed).
+- Flow-class lookup (`spec:135-path-time-positioning`): flow_class=execution, flow_type=-,
+  source=declaration, error=null (rc 0).
+- Same-author detection gate (owner `.specify/shared/workflow/objective-analysis-gate.md`):
+  requirements.md was produced in the prior requirements subagent session; this clarify stage runs in
+  a fresh session, so the gate's firing condition ("artifacts under analysis were produced by the agent
+  now running the command, in the current session") does not hold. The coverage scan was performed
+  directly in this session; the materiality filter is applied (a question is raised only when its
+  answer changes a downstream artifact). The dispatch brief's nine clarification focus areas were used
+  as bounded input, plus the taxonomy sweep below.
+
+## Taxonomy coverage (Mode A categories)
+| Category | Scan status (before → after) | Provenance / resolution anchor |
+|----------|------------------------------|--------------------------------|
+| Feature Linkage | Partial → Clear | Binding rescan performed; keep standalone Feature 135 (`Draft`); `test-evidence/clarify-binding-rescan.txt`; requirements Related Feature / A-03 / Q-03 resolved; Clarifications row 1 |
+| Functional Scope & Behavior | Partial → Clear | Error-class partition (empty vs invalid anchor value, binary, content-identity format), parse/format/resolve/check action boundaries, check empty set and exit-code precedence, format rejection semantics, adoption classification criteria; FR-005…FR-009, FR-013…FR-014 updated; Clarifications rows 3, 4, 6, 7, 9 |
+| Domain & Data Model | Partial → Clear | Canonical structured location value vs optional content identity (outside text grammar and round-trip equality); anchor value semantics (line/heading/symbol); time input classes and normalized commit ID; FR-005/006/010, Key Entities, Clarifications rows 3, 4, 9 |
+| Interaction & UX Flow | Partial → Clear | Machine-facing action semantics, error/empty states, deterministic batch ordering fixed; CLI flags/JSON schema/error wording explicitly deferred to plan (Q-01 owner `/speckit.plan`); Clarifications rows 7, 9 |
+| Non-Functional Quality Attributes | Partial → Clear | Determinism, zero-write/bytecode-cache, no network/fetch/Git-state mutation, explicit repository context (no ancestor/self-location heuristic), workspace observation rule; FR-007/011/012; Clarifications rows 5, 7 |
+| Integration & External Dependencies | Partial → Clear | Git CLI read-only object queries, SHA-1/SHA-256 object formats (40/64 hex), abbreviated-ID ambiguity, annotated-tag peeling, non-commit rejection, shallow/missing objects `object-missing` without fetch; FR-010/011; Clarifications rows 5, 9 |
+| Edge Cases & Failure Handling | Partial → Clear | Edge cases extended: path containing `:` literal after first `:`; closed escapes `%25`/`%23`; raw `#` forbidden in anchor value; line counting/empty blob; binary = NUL or invalid UTF-8; batch duplicates/empty input; content identity format; repo-context/self-match; Clarifications rows 3, 4, 5, 7, 9 |
+| Constraints & Tradeoffs | Clear | No second mechanism/storage/registry/runtime/dependency/command/skill; no backfill; existing pointer grammars unchanged (FR-015…FR-020, explicit exclusions) |
+| Terminology & Consistency | Partial → Clear | Bilingual term and aliases confirmed (`Path-Time Positioning（文件路径的时空定位）`); glossary landing timing/status adjudicated (implement, `origin=auto`, `status=proposed`, pointer to owner, not merged synonym); Q-04 resolved; A-04/A-16 updated; Clarifications row 2 |
+| Completion Signals | Partial → Clear | SC wording tightened in place for clarified grammar/anchor/engine/workspace/adoption boundaries; all 10 SC remain measurable with `Path` markers; Clarifications rows 3–7 |
+| Misc / Placeholders | Clear | `validate-requirements.py` marker-count pass (0); no active `[NEEDS CLARIFICATION:` markers; no unresolved placeholders |
+| Deferred-by-assumption | Partial → Clear | Remaining deferrals carry explicit owner/timing/disposition: Q-01 (owner `/speckit.plan`, timing plan) for CLI/JSON/fact-key presentation, Q-02 (owner `/speckit.plan`, timing plan Fact Impact Sweep) for exact wiring set; Q-03/Q-04 resolved here; A-05/A-06/A-07/A-09/A-11/A-12/A-14/A-16 updated with the decisions taken now |
+
+## Measured anchors used by adjudications (read-only, 2026-12-22)
+- `shared/definitions/pinning-definitions.md:168-170` § 定位符(path#Heading): locator `path#Heading`,
+  path and heading non-empty, target file exists, heading text (after leading `#` run and one space)
+  matches verbatim and appears exactly once.
+- `scripts/python/pin-audit.py:114` `HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")`;
+  `scripts/python/pin-audit.py:392-398` `_heading_texts(text)` iterates `text.splitlines()`, appends
+  `match.group(2).strip()`; `_resolve_locator` compares heading by exact count == 1 (line 423). The new
+  `#heading=<text>` matcher is aligned to this existing owner/pin-audit behavior rather than a second
+  heading rule.
+- `shared/definitions/script-interface-definitions.md` § 1.0: read-only scripts are optional-read-only
+  for `-h`/`--help`/`--version`, while FR-007 requires the engine to satisfy the full contract anyway.
+- `.specify/features.md`: 128 data rows / Total Features 128 / 135 row Draft; 119 detail files
+  (105 legacy index-only without own detail).
+- `requirements.md` `**Input**` payload: 114 Unicode chars / UTF-8 306 bytes / SHA-256
+  `ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d`; brief §1.1 equal (verbatim
+  re-check recorded in `test-evidence/clarify-gates.txt`).
+
+## Residual ambiguity status
+No critical ambiguity remains unowned. Plan-level presentation items (CLI flags, JSON schema keys,
+error message wording, fact internal key names/schema details, exact wiring face set) stay under Q-01 /
+Q-02 with explicit owner `/speckit.plan` and timing plan; no `[NEEDS CLARIFICATION:` marker is active.

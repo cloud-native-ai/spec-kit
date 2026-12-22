@@ -1,0 +1,20 @@
+# Existing-dirty-file baseline — 135-path-time-positioning (owner for SC-010 invariant)
+# Frozen at plan stage entry (stage_base 54083aa02ab52807d896f0a255d010633860310d), feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b.
+# Invariant: existing dirty files MUST NOT be committed or restored; line commits only feature artifacts.
+recorded_at: 2026-12-22 (plan stage read-only verification)
+
+[main_repository]
+root: /storage/project/cloud-native-ai/spec-kit
+head_at_baseline: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+command: git -C /storage/project/cloud-native-ai/spec-kit status --porcelain=v1 -- .specify/trigger/index.json
+status: " M .specify/trigger/index.json"
+path: .specify/trigger/index.json
+working_sha256: 4ff7cd1489d2880b126ba8301c8d34a4cdfbf6e485f1f1c446d0be2f6b3b482c
+head_blob_sha256: 2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90
+
+[line_worktree]
+root: .specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+branch: 135-path-time-positioning
+base_commit: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+entries_at_plan_start: "?? .specify/specs/135-path-time-positioning/journal.md (observer-owned; never read/written/committed by this stage)"
+closure_check: "git status --porcelain=v1 shows no tracked modification of any baseline path; main-repo baseline path remains modified with unchanged working_sha256; no push: git config --get branch.135-path-time-positioning.remote exits non-zero and git for-each-ref 'refs/remotes/*/135-path-time-positioning' is empty."

@@ -192,6 +192,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - 不绑定特定项目族或工作区命名规则：别名、用户、路径、CLI、断点阶段全部入口参数化。
 - 同仓多写线：worktree-per-write-line + Ownership Manifest + 确定性集成队列；规则见 `references/dispatch-recipes.md` Recipe 7 与 `references/stage-prompts.md` Concurrency Isolation。worktree 仅在合并成功后移除。
 - 目标项目未安装 spec-kit（无 `.specify/`）时：**委托 sdd-project-setup** 做 bootstrap（本技能不执行初始化）；bootstrap 返回 `maintenance-pending` 时，再**委托 sdd-house-keeping H1–H4** 做首次维护，取得 ready 凭证后重入循环。
+- 时间冻结引用(time-frozen reference)：state spine and checkpoint time context binds per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md`; the existing boundary rules above stay unchanged.
 
 ## Subagent Create & Dispatch Delegation（子代理创建与派发委派）
 

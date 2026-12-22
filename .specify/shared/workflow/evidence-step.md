@@ -62,3 +62,4 @@ python3 .specify/scripts/python/evidence-utils.py --action collect --target <uni
 - 引用方式:在 SKILL.md 相应步骤写"按 `.specify/shared/workflow/evidence-step.md` 执行 Step A/B(+E)",零复制定义。
 - Node 环境缺失时 Node 型泳道降级、纯 Python 型泳道仍可用——消费流程按可用泳道进行,边界如实申明。泳道的**成员与次序**由 `shared/declarations/facts/evidence-lanes.yaml#/statement` 单一拥有（本行不枚举；Node 型/原生型的划分归 `scripts/python/evidence-utils.py`）。
 - `.specify/evidence/` 不进入 feedback 打包(package)范围。
+- 时间冻结引用(time-frozen reference)：dated evidence content claims bind a time-frozen reference form — see the owner page `shared/definitions/path-time-positioning-definitions.md`; existing evidence rules and fields above stay unchanged.

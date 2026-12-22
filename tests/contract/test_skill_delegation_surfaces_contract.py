@@ -383,11 +383,12 @@ def test_mirrors_and_contract_registration():
     assert contract_mirror.is_file(), f"missing mirror: .specify/{CONTRACT_REL}"
     assert contract_mirror.read_bytes() == (REPO_ROOT / CONTRACT_REL).read_bytes()
     lines = contract.splitlines()
-    assert len(lines) == 121, (
-        f"contract.yaml must gain one append-only line (120 -> 121); got {len(lines)}"
+    assert len(lines) == 122, (
+        f"contract.yaml must gain one append-only line per registration (120 -> 122); got {len(lines)}"
     )
-    assert lines[-1] == "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
-    assert lines[-2] == (
+    assert lines[-1] == "path-time-positioning: shared/declarations/facts/path-time-positioning.yaml"
+    assert lines[-2] == "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
+    assert lines[-3] == (
         "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
     )
 

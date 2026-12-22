@@ -1,0 +1,135 @@
+# Wrap-up — 135-path-time-positioning review round 2 — run r20261222T101738Z-135a
+# NOTE: same run_id as review round 1 (per dispatch). All engines key on (unit_id, run_id); existing round-1 records are returned as duplicate and never overwritten (engine rule disclosed), so round-2 wrap-up results are captured here and in the round-2 close-out receipt.
+
+### run-determination /speckit.review
+$ python3 .specify/scripts/python/run-determination.py --action determine --unit-id /speckit.review --unit-type command --run-id r20261222T101738Z-135a --complexity complex --qualification qualified --feature 135-path-time-positioning --feature-id 135
+duplicate: /speckit.review r20261222T101738Z-135a was already determined
+[rc=0]
+
+### exec-quant /speckit.review
+$ python3 .specify/scripts/python/exec-quant.py --action collect --unit-id /speckit.review --unit-type command --run-id r20261222T101738Z-135a
+exec-quant: duplicate record for (/speckit.review, r20261222T101738Z-135a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/exec-quant/records
+[rc=0]
+
+### feedback-utils record /speckit.review
+$ python3 .specify/scripts/python/feedback-utils.py --action record --unit-id /speckit.review --unit-type command --run-id r20261222T101738Z-135a --feature 135-path-time-positioning --feature-id 135 --review 'review round 2 for 135-path-time-positioning: PASS; four segments + ARC; round-1 blocking/important items independently re-verified closed; code not-evaluated gate allow with 1 important answered; carriers Implemented -> Ready for Review; post-migration ARC accept/agree' --points 'Round 2 review completed; round-1 blockers closed; residual important answered; see review.md and code-review.md'
+{
+  "id": "20261222T161138Z-speckit-review",
+  "path": ".specify/feedback/20261222T161138Z-speckit-review.md",
+  "duplicate": true,
+  "count_since_submission": 957,
+  "open_count": 98,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 98,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+[rc=0]
+
+### run-determination skill:review-sdd-process
+$ python3 .specify/scripts/python/run-determination.py --action determine --unit-id skill:review-sdd-process --unit-type skill --run-id r20261222T101738Z-135a --complexity complex --qualification qualified --feature 135-path-time-positioning --feature-id 135
+duplicate: skill:review-sdd-process r20261222T101738Z-135a was already determined
+[rc=0]
+
+### exec-quant skill:review-sdd-process
+$ python3 .specify/scripts/python/exec-quant.py --action collect --unit-id skill:review-sdd-process --unit-type skill --run-id r20261222T101738Z-135a
+exec-quant: duplicate record for (skill:review-sdd-process, r20261222T101738Z-135a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/exec-quant/records
+[rc=0]
+
+### feedback-utils record skill:review-sdd-process
+$ python3 .specify/scripts/python/feedback-utils.py --action record --unit-id skill:review-sdd-process --unit-type skill --run-id r20261222T101738Z-135a --feature 135-path-time-positioning --feature-id 135 --review 'review round 2 for 135-path-time-positioning: PASS; four segments + ARC; round-1 blocking/important items independently re-verified closed; code not-evaluated gate allow with 1 important answered; carriers Implemented -> Ready for Review; post-migration ARC accept/agree' --points 'Round 2 review completed; round-1 blockers closed; residual important answered; see review.md and code-review.md'
+{
+  "id": "20261222T161138Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261222T161138Z-skill-review-sdd-process.md",
+  "duplicate": true,
+  "count_since_submission": 957,
+  "open_count": 98,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 98,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+[rc=0]
+
+### run-determination skill:review-feature-quality
+$ python3 .specify/scripts/python/run-determination.py --action determine --unit-id skill:review-feature-quality --unit-type skill --run-id r20261222T101738Z-135a --complexity complex --qualification qualified --feature 135-path-time-positioning --feature-id 135
+duplicate: skill:review-feature-quality r20261222T101738Z-135a was already determined
+[rc=0]
+
+### exec-quant skill:review-feature-quality
+$ python3 .specify/scripts/python/exec-quant.py --action collect --unit-id skill:review-feature-quality --unit-type skill --run-id r20261222T101738Z-135a
+exec-quant: duplicate record for (skill:review-feature-quality, r20261222T101738Z-135a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/exec-quant/records
+[rc=0]
+
+### feedback-utils record skill:review-feature-quality
+$ python3 .specify/scripts/python/feedback-utils.py --action record --unit-id skill:review-feature-quality --unit-type skill --run-id r20261222T101738Z-135a --feature 135-path-time-positioning --feature-id 135 --review 'review round 2 for 135-path-time-positioning: PASS; four segments + ARC; round-1 blocking/important items independently re-verified closed; code not-evaluated gate allow with 1 important answered; carriers Implemented -> Ready for Review; post-migration ARC accept/agree' --points 'Round 2 review completed; round-1 blockers closed; residual important answered; see review.md and code-review.md'
+{
+  "id": "20261222T161138Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261222T161138Z-skill-review-feature-quality.md",
+  "duplicate": true,
+  "count_since_submission": 957,
+  "open_count": 98,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 98,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+[rc=0]
+
+### run-determination skill:code-review
+$ python3 .specify/scripts/python/run-determination.py --action determine --unit-id skill:code-review --unit-type skill --run-id r20261222T101738Z-135a --complexity complex --qualification qualified --feature 135-path-time-positioning --feature-id 135
+duplicate: skill:code-review r20261222T101738Z-135a was already determined
+[rc=0]
+
+### exec-quant skill:code-review
+$ python3 .specify/scripts/python/exec-quant.py --action collect --unit-id skill:code-review --unit-type skill --run-id r20261222T101738Z-135a
+exec-quant: duplicate record for (skill:code-review, r20261222T101738Z-135a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/exec-quant/records
+[rc=0]
+
+### feedback-utils record skill:code-review
+$ python3 .specify/scripts/python/feedback-utils.py --action record --unit-id skill:code-review --unit-type skill --run-id r20261222T101738Z-135a --feature 135-path-time-positioning --feature-id 135 --review 'review round 2 for 135-path-time-positioning: PASS; four segments + ARC; round-1 blocking/important items independently re-verified closed; code not-evaluated gate allow with 1 important answered; carriers Implemented -> Ready for Review; post-migration ARC accept/agree' --points 'Round 2 review completed; round-1 blockers closed; residual important answered; see review.md and code-review.md'
+{
+  "id": "20261222T161138Z-skill-code-review",
+  "path": ".specify/feedback/20261222T161138Z-skill-code-review.md",
+  "duplicate": true,
+  "count_since_submission": 957,
+  "open_count": 98,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 98,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+[rc=0]
+
+
+
+## Docs Sync Eval (command Wrap-up step 6)
+无需记录 — review round 2 produced only feature-scoped review records (`review.md`, `code-review.md`, rounds archives, `test-evidence/review-r2-*`), lifecycle carrier status migration and wrap-up records; no project documentation-space change (no new capability, behavior, ADR-worthy decision, structural/layout change or convention for docs/); the internal Path-Time Positioning mechanism is already carried by its owner page and framework-map; docs-sync evaluation concludes 无需记录.
+
+## Threshold Notice (command Wrap-up step 4; non-blocking)
+feedback-utils --action record returned duplicate=true for all four units (round-1 records remain; open_count=98, threshold=10, prompt_basis=open, framework_hat=true, should_prompt=true). Unattended non-blocking notification only: the user may run `/speckit.feedback` (or skip this time, or stop prompting); no pause, no automated transmission, no external message sent.
+
+## Token Reflection (command Wrap-up step 5)
+Run Determination source args (session file / token rows / elapsed ms) were not injected by the unattended dispatch; the run-determination calls returned duplicate (round-1 record axes remain not_evaluated: token/elapsed source_unavailable; artifact_correctness no_declared_checks; satisfaction pending_next_turn); no token counts were fabricated. Deterministic judgments (targeted selection comparison, ARC pre/post, mirror/copy checks, code-review receipt/report) were delegated to scripts; the fresh-context reviewer outputs were consumed as structured summaries rather than raw wholesale dumps; no `token-efficiency` marker finding to record.
+
+## State Sync Notice (skills Wrap-up step 7)
+`skill:review-sdd-process`, `skill:review-feature-quality`, `skill:code-review` are stateless (no `stateful: true` declaration); State-Sync Notice condition not met → zero lines emitted.
+
+## Close-out
+- receipt: `.specify/retention/closeout/20261222T163507Z-r20261222T101738Z-135a-135-path-time-positioning-review-r2.md`
+- records commit: this commit (review.md + code-review.md + round-1 archives + review-r2 evidence + review.jsonl append + two-carrier migration + receipt; duplicate engines wrote no new records)
+- merge: not-run — merge belongs to driver U6
+- push targets: skipped — dispatch instruction: no push
+- deviations: run_id reuse -> four units returned duplicate (no overwrite, no new records); code segment not-evaluated gate=allow with 1 important answered; first targeted run hit known wall-clock flake test_c43 (isolated 29 passed rc 0; clean rerun comm -13 empty); PLAN-EDIT none; carriers Implemented -> Ready for Review migrated in this same commit; post-migration ARC accept/agree; no push
+- failure: none
+
+## Gitignore Discipline classify (review round 2 candidate set, 29 paths)
+{"results":[{"path":".specify/features.md","verdict":"intended"},{"path":".specify/features/135-path-time-positioning.md","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/code-review.md","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/review.md","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review.jsonl","verdict":"intended"},{"path":".specify/retention/closeout/20261222T163507Z-r20261222T101738Z-135a-135-path-time-positioning-review-r2.md","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/code-review-20261222T162539Z.md","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-arc-postmigration.json","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-arc.json","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-base-triage.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-capture-output.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-code-notes.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-code-start.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-mirrors.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-new-failures-rerun.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-new-failures.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-receipt-output.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-report-output.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-selection-list.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-selection.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-smoke-run.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-status-digest-rerun.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-targeted-failed-names.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-targeted-firstrun-new-failures.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-targeted-rerun-failed-names.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-targeted-rerun.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-targeted.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-r2-wrapup.txt","verdict":"intended"},{"path":".specify/specs/135-path-time-positioning/test-evidence/review-round1-archive.md","verdict":"intended"}],"findings":[{"path":".claude/settings.local.json","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/baseline-full.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/feature-matrix-final.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/feature-matrix.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/full-suite-final.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/full-suite.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/mutation-p0-green.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/mutation-p0-red.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-1.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-2.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-1.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-2.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/notes/baseline-full-suite.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review-smoke-rerun.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review-targeted-run.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review2-smoke-rerun.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review2-targeted-run.log","kind":"tracked-ignored"},{"path":".specify/specs/135-path-time-positioning/journal.md","kind":"untracked-unignored-outside-candidates"},{"path":"tests/fixtures/seal-archive/runtime-present/.specify/state/100-fixture-parent.md","kind":"tracked-ignored"},{"path":"tests/fixtures/seal-archive/runtime-present/.specify/state/100a-fixture-alpha.md","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/c1-state/heartbeat-demo-line-implement.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/c1-state/log-demo-line-implement.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/legacy/logs/legacy-run.live.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/versioned/logs/versioned-run.live.log","kind":"tracked-ignored"}]}

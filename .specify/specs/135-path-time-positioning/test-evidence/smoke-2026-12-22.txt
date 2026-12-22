@@ -1,0 +1,21 @@
+# Feature 135 smoke — engine guard module (T086 feature smoke)
+line: 135-path-time-positioning · run: r20261222T101738Z-135a · package: pkg9 · attempt: pkg9-a1
+at: 2026-12-22T15:21:58Z
+command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_engine.py
+---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_engine.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [19 items]
+
+...................                                                      [100%]
+============================== 19 passed in 8.51s ==============================
+---
+exit_code: 0
+finished_at: 2026-12-22T15:22:08Z

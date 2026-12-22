@@ -68,6 +68,7 @@ For a user emphasis, use `session` with tags `user-emphasis,key:<ascii-slug>` so
 - Engine (shared project script): `${SKILL_WORKDIR}/.specify/scripts/python/memory-utils.py`.
 - Memory stores (runtime output): `${SKILL_WORKDIR}/.specify/session/` and `${SKILL_WORKDIR}/.specify/knowledge/` — the two memory tiers are first-class top-level stores, and no other memory directory exists.
 - The engine creates these directories on first write; the per-scope entry list is scan-derived, never a persisted index.
+- **Time-frozen dated memory records**: memory/session dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the path conventions above stay unchanged.
 
 ## Resource ID
 - Canonical ID: `<SKILL:.specify/skills/internal/memory-record/SKILL.md>`

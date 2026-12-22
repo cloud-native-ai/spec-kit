@@ -1,0 +1,123 @@
+# US6 dual identity, mirror obligations and distribution — T076
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg8` · attempt `pkg8-a1`
+- date: 2026-12-22
+- contract: C-56 (FR-018, FR-022, SC-007, SC-009)
+
+## Pre-edit baseline (T001, `test-evidence/tasks-baseline-mirrors.txt`)
+
+```text
+$ python3 scripts/python/sync-mirrors.py --check
+rc=0; templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 145 / shared 150 files byte-identical + 6 projection ok
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+rc=0
+```
+
+## Mirror generator check (post-edit)
+
+```text
+$ /usr/bin/python3 scripts/python/sync-mirrors.py --check
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (146 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (152 files, byte-identical)
+sync_rc=0
+
+$ /usr/bin/python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+regen_rc=0
+```
+
+- No NEW drift vs the T001 pre-edit baseline: counts moved only by the feature's new deliverables (`scripts` 145→146 = new engine; `shared` 150→152 = new owner document + new declaration fact); every projection reports `ok`; both generators rc 0.
+- No `.specify/templates/commands/` mirror exists (retired); asserted by the guard below.
+
+## `cmp` of the 10 Mirror Obligations rows (source ↔ mirror)
+
+Rows 1–8 (18 source↔mirror pairs; byte-identical):
+
+```text
+cmp shared/definitions/path-time-positioning-definitions.md <-> .specify/shared/definitions/path-time-positioning-definitions.md: IDENTICAL
+cmp shared/declarations/facts/path-time-positioning.yaml <-> .specify/shared/declarations/facts/path-time-positioning.yaml: IDENTICAL
+cmp shared/declarations/contract.yaml <-> .specify/shared/declarations/contract.yaml: IDENTICAL
+cmp shared/definitions/framework-map.md <-> .specify/shared/definitions/framework-map.md: IDENTICAL
+cmp shared/workflow/evidence-step.md <-> .specify/shared/workflow/evidence-step.md: IDENTICAL
+cmp shared/workflow/feature-integration.md <-> .specify/shared/workflow/feature-integration.md: IDENTICAL
+cmp shared/workflow/acceptance-hardening.md <-> .specify/shared/workflow/acceptance-hardening.md: IDENTICAL
+cmp scripts/python/path-time-positioning.py <-> .specify/scripts/python/path-time-positioning.py: IDENTICAL
+cmp skills/internal/review-feature-quality/SKILL.md <-> .specify/skills/internal/review-feature-quality/SKILL.md: IDENTICAL
+cmp skills/internal/review-sdd-process/SKILL.md <-> .specify/skills/internal/review-sdd-process/SKILL.md: IDENTICAL
+cmp skills/internal/code-review/SKILL.md <-> .specify/skills/internal/code-review/SKILL.md: IDENTICAL
+cmp skills/internal/implement-feature/SKILL.md <-> .specify/skills/internal/implement-feature/SKILL.md: IDENTICAL
+cmp skills/internal/seal-artifact/SKILL.md <-> .specify/skills/internal/seal-artifact/SKILL.md: IDENTICAL
+cmp skills/internal/collect-evidence/SKILL.md <-> .specify/skills/internal/collect-evidence/SKILL.md: IDENTICAL
+cmp skills/internal/manage-features/SKILL.md <-> .specify/skills/internal/manage-features/SKILL.md: IDENTICAL
+cmp skills/internal/manage-history/SKILL.md <-> .specify/skills/internal/manage-history/SKILL.md: IDENTICAL
+cmp skills/internal/memory-record/SKILL.md <-> .specify/skills/internal/memory-record/SKILL.md: IDENTICAL
+cmp skills/external/sdd-loop-driver/SKILL.md <-> .specify/skills/sdd-loop-driver/SKILL.md: IDENTICAL
+pair_count= 18
+```
+
+Row 9 (per-tool command copies; generated via `regen-command-copies.py`, `--check` rc 0 above):
+
+```text
+no .specify/templates/commands mirror: CONFIRMED
+.claude/commands/speckit.implement.md pointer_hits=1
+.claude/commands/speckit.review.md pointer_hits=1
+.claude/commands/speckit.seal.md pointer_hits=1
+.github/prompts/speckit.implement.prompt.md pointer_hits=1
+.github/prompts/speckit.review.prompt.md pointer_hits=1
+.github/prompts/speckit.seal.prompt.md pointer_hits=1
+.qoder/commands/speckit.implement.md pointer_hits=1
+.qoder/commands/speckit.review.md pointer_hits=1
+.qoder/commands/speckit.seal.md pointer_hits=1
+.opencode/command/speckit.implement.md pointer_hits=1
+.opencode/command/speckit.review.md pointer_hits=1
+.opencode/command/speckit.seal.md pointer_hits=1
+```
+
+Row 10 (tests / spec subtree / lifecycle targets / test-evidence): no mirror, no distribution obligation.
+
+## Guard run (dual identity + fresh-init distribution)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/integration/test_path_time_positioning_init.py \
+  tests/contract/test_path_time_positioning_wiring.py::test_dual_identity_mirrors_and_distribution
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/integration/test_path_time_positioning_init.py tests/contract/test_path_time_positioning_wiring.py::test_dual_identity_mirrors_and_distribution
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [4 items]
+
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_per_tool_command_copies_include_pointer
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_per_tool_command_copies_include_pointer
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 4 passed, 6 warnings in 11.66s ========================
+t076_rc=0
+```

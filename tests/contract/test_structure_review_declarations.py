@@ -271,11 +271,14 @@ def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untou
     text = _require_file(CONTRACT_YAML).read_text(encoding="utf-8")
     lines = text.rstrip("\n").splitlines()
     assert lines[-1] == (
-        "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
+        "path-time-positioning: shared/declarations/facts/path-time-positioning.yaml"
     ), "registration line must be appended as the last line of contract.yaml (C-03)"
     assert lines[-2] == (
+        "skill-delegation: shared/declarations/facts/skill-delegation.yaml"
+    ), "the 134 registration line must remain immediately before the last line (C-03)"
+    assert lines[-3] == (
         "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
-    ), "the 131 registration line must remain immediately before the last line (C-03)"
+    ), "the 131 registration line must remain immediately before the 134 line (C-03)"
     contract = dr.load_contract(str(REPO_ROOT))
     assert contract["pre-action-structure-review"] == FACT_REL
     assert contract["skill-delegation"] == "shared/declarations/facts/skill-delegation.yaml"
@@ -287,13 +290,15 @@ def test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untou
         assert contract[key] == value, "pre-existing contract key changed: %s (C-03)" % key
     # Feature 132 (pinning-audit, contract C-27) adds four flat pinning-fact registration
     # keys on top of the 131 baseline; Feature 134 (skill-delegation, contract C-54/C-56)
-    # adds the skill-delegation flat key. The pre-existing keys stay untouched. The exact
-    # additive set is pinned so an unrelated addition still fails this guard.
+    # adds the skill-delegation flat key; Feature 135 (path-time-positioning, contract C-49)
+    # adds the path-time-positioning flat key. The pre-existing keys stay untouched. The
+    # exact additive set is pinned so an unrelated addition still fails this guard.
     allowed_post_baseline = {
         "pre-action-structure-review",
         "pinning-declaration-kinds", "pinning-forms",
         "pinning-finding-labels", "pinning-scan-surface",
         "skill-delegation",
+        "path-time-positioning",
     }
     assert set(contract) - set(baseline) == allowed_post_baseline, (
         "contract additions must be the registered post-baseline flat keys only (C-03); "
