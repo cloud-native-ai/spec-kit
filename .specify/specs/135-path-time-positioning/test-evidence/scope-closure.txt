@@ -63,6 +63,9 @@ Classes (per SC-010 ② allowed difference set, plus disclosed out-of-set paths)
 - glossary term registration class: 1 (`.specify/glossary.md`, +1 row only for this feature's term entry; see `test-evidence/glossary-proposal.txt`)
 - OUTSIDE literal SC-010 ② allowed difference set (disclosed): 5
   - feature-authored: 2 — `test-evidence/pkg3-fix1.md`, `test-evidence/pkg3-fix1.txt`
+    (review-repair-r1: both files were migrated into the spec-subtree evidence class at
+    `.specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.md` / `pkg3-fix1.txt`;
+    this line records the historical pkg10 reading, current reading in `test-evidence/scope-closure-r1.txt`)
   - driver/framework artifacts (not feature-authored): 3 — `.qoder/agents/sdd-observer-135-path-time-positioning.agent.md`, `.specify/agents/instances/sdd-observer-135-path-time-positioning.agent.md`, `.specify/specs/135-path-time-positioning/baseline-failed.txt`
 
 Counts: 213 = EAS 74 + spec-subtree evidence 109 + stage wrap-up 24 + glossary 1 + outside 5;
@@ -77,8 +80,8 @@ and feature-authored violation count (2) are unchanged.
 
 | path | class | provenance | sha256 |
 |---|---|---|---|
-| `test-evidence/pkg3-fix1.md` | feature-authored stray fix evidence (repo-root `test-evidence/`, outside the spec-subtree evidence class; not an EAS member) | commit `d167718f9` fix(135-path-time-positioning): pkg3-fix1 — repair new guard test fixtures | `3b38f30d303b567e9b061497af19bf53e33ffebc66642d799bf738675ea9bd13` |
-| `test-evidence/pkg3-fix1.txt` | feature-authored stray fix evidence (same; raw test output for pkg3-fix1) | commit `d167718f9` | `247ade1a718111f3433630eeb6e417742af5fb2a4a0ac444745dc61ff09a9ae0` |
+| `test-evidence/pkg3-fix1.md` | feature-authored stray fix evidence (repo-root `test-evidence/`, outside the spec-subtree evidence class; not an EAS member); review-repair-r1 migrated to spec 子树 `.specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.md` | commit `d167718f9` fix(135-path-time-positioning): pkg3-fix1 — repair new guard test fixtures | `3b38f30d303b567e9b061497af19bf53e33ffebc66642d799bf738675ea9bd13` |
+| `test-evidence/pkg3-fix1.txt` | feature-authored stray fix evidence (same; raw test output for pkg3-fix1); review-repair-r1 migrated to spec 子树 `.specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.txt` | commit `d167718f9` | `247ade1a718111f3433630eeb6e417742af5fb2a4a0ac444745dc61ff09a9ae0` |
 | `.qoder/agents/sdd-observer-135-path-time-positioning.agent.md` | driver/framework artifact — line-setup observer instance (not feature-authored) | commit `024d3f71d` chore(135-path-time-positioning): observer instance | `aa18e9dc7e8ccc9601afacbc7307f94e66f6659856785e0f4f6212b62c4de195` |
 | `.specify/agents/instances/sdd-observer-135-path-time-positioning.agent.md` | driver/framework artifact — line-setup observer instance (same commit) | commit `024d3f71d` | `6431a58b7be4d4c0151e41e9f7bfe90c52e020ead954ee176df9a10fc80ed68e` |
 | `.specify/specs/135-path-time-positioning/baseline-failed.txt` | driver/framework artifact — driver E2 baseline slot (`<spec-dir>/baseline-failed.txt`, full-suite baseline; implement.jsonl seq 1, 286 failed names, sha256 `7811f724…3336`) | commit `606662886` chore(135-path-time-positioning): implement PKG-1 setup — ... E2 baseline | `7811f724c7ebb8d387c4fb0722b15b17262211711a34e3a9a17fb11dfcc23336` |
@@ -90,6 +93,11 @@ feature-authored fix-package records that landed outside the spec-subtree eviden
 committed evidence is outside this package's write surface and requires an owner ruling). The two
 observer instance files and the driver E2 baseline slot are driver/framework-produced artifacts outside
 the literal enumeration — same disclosed form as 132 SC-009 / 133 SC-010 / 134 SC-010.
+Review-repair-r1 follow-up (2026-12-23): the two stray files were relocated with `git mv` into the
+spec-subtree evidence class at `.specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.md` /
+`pkg3-fix1.txt` (content unchanged, sha256 as above); the historical reading above is preserved; the
+current reading is recorded in `test-evidence/scope-closure-r1.txt` (feature-authored violations 0;
+literal allowed-delta-outside 3 driver/framework artifacts).
 
 ### Literal containment reading (SC-010 ②)
 
@@ -329,8 +337,8 @@ out-of-set paths are disclosed as `ANOMALY:` lines in the package return.
   .qoder/agents/sdd-observer-135-path-time-positioning.agent.md
   .specify/agents/instances/sdd-observer-135-path-time-positioning.agent.md
   .specify/specs/135-path-time-positioning/baseline-failed.txt
-  test-evidence/pkg3-fix1.md
-  test-evidence/pkg3-fix1.txt
+  test-evidence/pkg3-fix1.md   # historical pkg10 reading; review-repair-r1 migrated -> .specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.md
+  test-evidence/pkg3-fix1.txt  # historical pkg10 reading; review-repair-r1 migrated -> .specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.txt
 
 ## 4. Commission fidelity — **Input** SHA-256 recompute (unchanged)
 
@@ -478,6 +486,7 @@ in the candidate set and never added/committed/deleted.
 
 - EAS snapshot: 74/74 members present; `list_sha256` recomputed matches header.
 - literal allowed-delta-outside = 5 (2 feature-authored `test-evidence/pkg3-fix1.*` + 3 driver/framework artifacts: 2 observer instance files + 1 driver E2 baseline slot)
+  (review-repair-r1: the 2 feature-authored files were migrated into the spec-subtree evidence class; current reading in `test-evidence/scope-closure-r1.txt`: feature-authored violations 0, literal allowed-delta-outside 3)
 - feature-authored VIOLATION = 2
 - prohibited-item scan hits = 0
 - `**Input**` SHA-256 unchanged = True (`114 306 ee0372b2…a22d`)
@@ -490,3 +499,7 @@ class, 1 path). Literal containment leg NOT satisfied: 5 paths outside the close
 enumeration (2 feature-authored stray pkg3-fix1 evidence files at repo-root `test-evidence/` + 3
 driver/framework artifacts). SC-010 supporting status = `partial` with the five-field measurement ladder
 in `verification.md`; disclosed as `ANOMALY:` lines in the implement package return.
+Review-repair-r1 follow-up: the 2 feature-authored stray files are migrated into the spec-subtree
+evidence class (`.../test-evidence/pkg3-fix1.{md,txt}`); current reading `scope-closure-r1.txt` records
+feature-authored violations 0 and literal allowed-delta-outside 3 driver/framework artifacts; SC-010
+stays supporting `partial` with the five-field ladder in `verification.md`.
