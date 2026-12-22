@@ -59,6 +59,69 @@
 
 **不回溯重写(no retro rewrite)**：新义务只适用于新建或修改的内容；既有记录（spec、docs、features、history、session、knowledge、evidence、journal 与 dated 记录）MUST NOT 被回溯改写或回填，既有 `base..head` 区间语义与 review/acceptance 归属不变。
 
+## Canonical Form, Variants and Escaping(规范形态、可接受变体与转义)
+
+**规范文本形态(canonical text form)**：`<commit-id>:<path>[#<anchor>]`。其中：
+
+- `<commit-id>` 为完整小写十六进制提交对象 ID(complete lowercase hex commit object ID)，长度随仓库对象格式（`sha1` → 40 位、`sha256` → 64 位）；
+- `<path>` 为仓库根相对 POSIX 路径(repo-root-relative POSIX path)；
+- `[#<anchor>]` 为可选且至多一个的内容锚点；仓库身份 MUST NOT 内嵌于定位符；**内容标识(content identity) MUST NOT 出现在规范文本语法中**。
+
+**固定分段顺序(fixed segmentation order)**：
+
+1. 在**首个 `:`(first `:`)** 处切分为时间组件（左侧 MUST 非空）与路径短语（右侧 MUST 非空）：缺失 `:`、时间组件为空或路径短语为空均记 `invalid-locator`；时间组件 MUST 不含 `:`，路径短语中 `:` 之后的字符是合法字面数据；
+2. 在路径短语的**首个未转义 `#`** 处切分为路径短语与可选锚点短语（至多一个锚点；`#` 字面数据必须先编码为 `%23`；锚点短语中再次出现未转义 `#` 即多个锚点，记 `invalid-locator`）；
+3. 在锚点短语的**首个 `=`** 处切分为锚点种类与锚点值（只有首个 `=` 是分隔符，值内 `=` 为字面数据）；
+4. 按封闭转义规则解码路径与锚点值；
+5. 对解码后的路径做路径安全校验（见本章下文）；
+6. 判定锚点种类与空值语法（空值、缺 `=`、未知种类、多个锚点均记 `invalid-locator`；非空值的语义判据归本页 `Content Anchors and Content Identity(内容锚点与内容标识)` 节）。
+
+**封闭转义(closed escaping)**：百分号编码 MUST 且仅 MAY 用于 `%` → `%25` 与 `#` → `%23` 两个字符，十六进制数字 MUST 大写；`%` 与 `#` 在路径与锚点值中都必须以该编码出现。任何其他 `%XX`（含小写十六进制、解码为其他字符）、孤立 `%`、二次解码或未转义 `#` 一律记 `invalid-locator`，MUST NOT 静默规范化。**单次解码(single decode)**：`%2523` 解码为字面三字符 `%23`，不再继续解码为 `#`。路径中的 `/`、`@`、`:`（首个 `:` 之后）、空格、Unicode 与锚点值中的 `@`、`:`、空格、Unicode、`=` 均按字面保留并可往返；不做大小写折叠(case folding)或 Unicode 归一化(NFC/NFD normalization)。
+
+**结构化等价形态(structured equivalent form)**：结构化字段形态与文本等价：必填时间组件字段与路径字段，可选单一锚点对象（种类 + 已解码值），可选内容标识字段（独立于文本定位语法）。`resolve` 结构化输入仅提供内容标识而缺时间/路径字段时是畸形结构化输入的具名例外（按 `invalid-locator` 退出 1 拒绝，不按畸形结构化输入退出 2）。
+
+**往返与 format 边界(round-trip and format boundary)**：`x` 指规范结构化位置值（时间组件为完整小写提交对象 ID、已解码合法路径、可选规范锚点；**不含内容标识**）——`parse(format(x)) == x` MUST 成立，`format` 输出规范文本形态（最小必要转义：路径与锚点值仅 `%`/`#` 编码为 `%25`/`%23` 且大写，`line` 无前导零），且对以规范时间组件构成的合法输入 `s`，`format(parse(s))` MUST 产生规范文本形态。`format` MUST 只接受规范时间组件，拒绝缩写提交、大写/混合大小写十六进制、`HEAD`/branch/tag 与非规范时间组件，以及未知种类、空值、`line` 非 `[1-9][0-9]*`、`symbol` 非 ASCII 标识符等非法锚点 → `invalid-locator`（退出 1）；拒绝非法路径 → `unsafe-path`（退出 1）；畸形结构化输入（非 JSON、非 JSON 对象、缺必填字段、类型错误、未知键、携带 `content_identity`）→ 退出 2。`format` MUST NOT 静默升级、解析或降级为完整提交 ID，不访问仓库，不使用 `anchor-unresolvable`。对含可变时间变体的合法输入，`parse` 成功并按无仓库词法类别披露输入类别（不归一化），但 `format` 拒绝，须先 `resolve` 归一化为完整提交 ID 后再格式化。
+
+**与 pinning locator 的兼容**：既有 `path#Heading` pinning locator 的语法与行为 MUST 保持兼容，不被改写，也不因本机制被要求携带时间组件；仅含 `path#Heading` 而无时间组件的输入不是合法时空定位（归 pinning owner 处理）。
+
+**路径安全(path safety)**：解码后的路径 MUST 被校验并拒绝下列形态：绝对路径 / 前导 `/`、前导 `./`、任意 `.` 或 `..` 段、空段、尾斜杠、反斜杠 `\`、NUL 与控制字符（`ord < 0x20` 或 `0x7F`）→ 一律记 `unsafe-path`（退出 1）。检查顺序固定，MUST NOT 静默清理后继续；空路径属上文语法失败记 `invalid-locator`。
+
+**精确树匹配(exact tree matching)**：路径匹配 MUST 只经 Git 树对象按字节/码点精确匹配——不遍历文件系统、不跟随符号链接、不做大小写折叠、不做 NFC/NFD 归一化、不跟随重命名历史（缺失即 `path-absent`）。子进程调用 MUST 使用 argv 数组而非 shell 插值。
+
+**可接受时间输入与词法分类(accepted time inputs and lexical categories)**：可接受时间输入封闭为三类，`parse` 的无仓库词法分类只按下述规则判定，**不归一化**、不做对象格式核对或唯一性解析；对象格式核对、唯一性解析与归一化为完整小写提交对象 ID 的职责只归 `resolve`/`check`：
+
+- **`full-commit`**：完整提交对象 ID 形状——**恰 40 或 64 位小写 ASCII 十六进制字符**（`[0-9a-f]`）；与目标仓库实际对象格式无关。
+- **`abbreviated-commit`**：缩写提交形状——**长度 ≥4 且长度不为 40/64 的小写 ASCII 十六进制字符**（`[0-9a-f]`）串。
+- **`mutable-ref`**：其余可接受时间输入——`HEAD`、branch 名、轻量或 annotated tag 名（剥离到提交），以及大写或混合大小写十六进制等不属上述提交 ID 形状的可接受 token；大写/混合大小写十六进制不属提交 ID 类，按 `mutable-ref` 候选披露。
+
+**被拒绝的时间表达式(rejected expressions)**：区间（`base..head`）、相对 revision 表达式（`~`、`^` 等）、reflog 选择符（`@{...}`）及其他 revision 表达式、空白/控制字符、`?`、`*`、`[`、`\`、前导 `-`、前导/尾随 `/`、`//`、`.lock` 后缀一律记 `invalid-locator`（退出 1）；时间 token MUST 非空且不含 `:`。
+
+## Content Anchors and Content Identity(内容锚点与内容标识)
+
+**内容锚点(content anchor)**：可选且每个定位符至多一个；种类封闭为 `line` / `heading` / `symbol`。锚点值 MUST 先按封闭转义规则解码后再判定。
+
+- **`line`**：值 MUST 为无符号、无前导零的 ASCII 十进制 1-based 正整数（`[1-9][0-9]*`）；目标 blob MUST 按 LF（`\n`）切行，末尾换行不产生额外空行，空 blob 行数为 0；值非法（0、负数、前导零、非十进制、含空白）或行号越界 → `anchor-unresolvable`（退出 1）；空值 `#line=` → `invalid-locator`；成功时解析位置为第 n 行（1-based）。
+- **`heading`**：匹配规则 MUST 与既有 `path#Heading` locator 同源（owner：`shared/definitions/pinning-definitions.md` § 定位符；执行实现：`scripts/python/pin-audit.py::_heading_texts` 与 `HEADING_RE = ^(#{1,6})\s+(.*?)\s*$`）——逐行取行首 `#` 运行加空白后的标题文本并去首尾空白，与解码后的 `<text>` 逐字相等（区分大小写、不做 Unicode 归一化），在目标 blob 中恰出现一次；0 次或多次 → `anchor-unresolvable`（退出 1）；标题值中的 `#`/`%` 分别以 `%23`/`%25` 转义；空值 `#heading=` → `invalid-locator`；本引擎 MUST NOT 修改 pin-audit 或其 4 份事实/finding 集。
+- **`symbol`**：解码后的值 MUST 为 ASCII 标识符形态 `[A-Za-z_][A-Za-z0-9_]*`，并按最大连续 `[A-Za-z0-9_]` 片段作为整标识符字面出现（两侧不紧邻 `[A-Za-z0-9_]`），在目标 blob 全文（含注释与字符串文本）恰命中一次；0 次、多次或非标识符形态 → `anchor-unresolvable`（退出 1）；MUST NOT 做语言特定解析、作用域判定或注释/字符串排除；空值 `#symbol=` → `invalid-locator`。
+
+**锚点语法与错误分区**：空锚点值、缺失 `=`、未知种类、多个锚点或未转义 `#` 一律记 `invalid-locator`；非空但不满足种类判据或无法唯一命中记 `anchor-unresolvable`（退出 1）。**`format` 的非法锚点**（未知种类、空值、`line` 非 `[1-9][0-9]*`、`symbol` 非 ASCII 标识符等语法/种类/形状违规）记 `invalid-locator`（退出 1），不访问仓库，且永不使用 `anchor-unresolvable`。
+
+**二进制与非 UTF-8(binary / non-UTF-8)**：任何锚点种类均要求目标 blob 可严格解码为 UTF-8 且不含 NUL 字节；严格 UTF-8 解码失败或含 NUL 时，带锚点记 `anchor-unresolvable`（退出 1），不带锚点时仍可解析路径并回报 blob 对象 ID。
+
+**内容标识(content identity)**：可选且独立的 Git blob 对象 ID（完整小写十六进制，长度随仓库对象格式：`sha1` 40 / `sha256` 64）。它 MUST NOT 出现在规范文本定位语法内，MUST NOT 参与 `parse(format(x)) == x` 比较，MUST NOT 替代空间组件或时间组件；结构化输入只提供内容标识而无空间+时间组件时按 `invalid-locator` 拒绝（退出 1，畸形结构化输入的具名例外，不归 exit 2）。仅在结构化输入显式提供且格式合法时与解析出的 blob 对象 ID 比对，不等记 `content-mismatch`（退出 1）；格式非法的内容标识属结构化输入错误（退出 2）；未提供时不做任何内容一致声称。
+
+## Time, Object and Repository Semantics(时间、对象与仓库语义)
+
+**输入类别披露与归一化(input category and normalization)**：时间输入按无仓库词法规则归入封闭类别并披露：`full-commit`（恰 40/64 位小写十六进制字符）、`abbreviated-commit`（≥4 位且非 40/64 位的小写十六进制字符）、`mutable-ref`（其余可接受输入，含大写或混合大小写十六进制，以及 `HEAD`、branch、轻量或 annotated tag）。`parse` 只分类、**不归一化**；归一化为完整小写提交对象 ID MUST 只在 `resolve`/`check` 执行。
+
+**对象格式与时间解析(object format and time resolution)**：仓库对象格式经只读 Git 查询读取（`sha1` → 40 位、`sha256` → 64 位）。完整 ID 形状但长度与仓库对象格式不符 MUST 判 `revision-unresolvable`（退出 1），不回退解释为缩写或 ref；缩写形状不短于仓库完整 ID 长度、缩写歧义、ref 不存在、非 commit 对象、annotated tag 剥离链后仍非 commit MUST 判 `revision-unresolvable`；annotated tag MUST 剥离链至提交；大写或混合大小写十六进制按 `mutable-ref` 候选解析（无同名 ref/tag 判 `revision-unresolvable`，`format` 拒绝为 `invalid-locator`）。可变 ref 在调用时对当前仓库状态解析一次、归一化为完整提交 ID 写入结果且返回后不再改变；**冻结载体只允许完整提交 ID**，可变 ref/缩写提交 MUST NOT 持久化为冻结锚点；引擎 MUST NOT fetch 或自动解析缺失对象。
+
+**对象类型与路径目标(object types and path targets)**：时间组件 MUST 解析为提交对象；路径目标 MUST 解析为该提交树中的常规文件 blob（mode `100644`/`100755`）；路径指向树（`040000`）、符号链接（`120000`）、gitlink 子模块（`160000`）MUST 判 `not-a-file`（退出 1）；路径在该提交树不存在（含重命名不跟随、大小写/Unicode 不同）MUST 判 `path-absent`（退出 1）；只有常规文件 blob 可进入锚点或内容标识判定。
+
+**工作区观察(workspace_observation)**：封闭四值为 `not-applicable` / `clean` / `dirty` / `absent`。`not-applicable` = 输入为不可变提交（完整或缩写），或输入为可变 ref 但解析提交不等于当前 `HEAD`，或上下文为 bare 仓库（无工作树）。仅当输入类别为 `mutable-ref`、解析提交等于当前 `HEAD` 且上下文有工作树时计算：`absent` = 工作树中该路径无目录项；`clean` = 工作树该路径为常规文件、字节内容等于解析 blob 字节、且索引以同一 blob 对象 ID 跟踪；`dirty` = 其余情形（内容字节不同、索引对象不同或未跟踪、已暂存改动、工作树路径非普通文件等）。观察 MUST 只读（nofollow `lstat`、字节比较 + 只读索引查询）且不刷新索引或写入状态；观察永不改变解析结果，解析 MUST NOT 读取工作树或索引内容作为来源。
+
+**显式仓库上下文与只读边界(explicit repository context)**：仓库上下文 MUST 只由显式 `--repo PATH` 提供（`resolve`/`check` 必填），MUST NOT 从引擎自身路径或 `.specify/` 祖先搜索自定位；上下文非 Git 仓库或顶级目录不可解析 MUST 判 `not-a-git-repo`（退出 2）；仓库或对象存储不可读 MUST 判 `unreadable`（退出 2）；嵌套 worktree MUST 解析为其自身 gitdir/HEAD/对象库；bare 仓库可作解析上下文（观察 `not-applicable`）；缺失 commit/tree/blob 对象（浅克隆/部分克隆）MUST 判 `object-missing`（退出 1），MUST NOT fetch 或回退；只读 Git 对象查询 MUST 使用 argv 数组与固定只读环境，MUST NOT 写工作树、索引、refs 或对象库，也不得访问网络。
+
 ## Adjacent Concept Boundaries(相邻概念边界)
 
 下表逐行划清本概念与相邻概念的边界，每行给出「概念 / 是否时空定位 / 可判定判据 / 既有 owner 指针」。本表 MUST NOT 推翻既有 owner 的语义，也 MUST NOT 把既有活引用重定义为时空定位；既有 owner 的语法、字段与语义保持原样，需要时只以指针抵达。
