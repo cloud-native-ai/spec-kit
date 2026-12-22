@@ -111,6 +111,7 @@ State the target, every action actually run with its exit status, the engine out
 - **Do not call the acceptance engine directly.** The seal judgment obtains its closure verdict from `closure-acceptance-check.py` through the seal engine; a second invocation or a hand-rolled reading would be a second source of truth.
 - **Read-only records stay read-only.** Review records, code-review records and measurement files are inputs; never edit, re-verdict or downgrade them.
 - **Anomalies surface.** A missing engine, an unreadable output or a disagreement between report and tree is reported at the point it appears, following `.specify/shared/guidelines/fast-fail.md`.
+- **Seal receipt time context**: seal receipt time context binds per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing behavior rules above stay unchanged.
 
 ## Boundaries
 

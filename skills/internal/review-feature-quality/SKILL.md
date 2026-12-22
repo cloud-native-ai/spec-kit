@@ -190,6 +190,7 @@ requirement still does not move that record, and the record does not move this s
   to it.
 - **Remediation is not this skill.** It produces verdicts and findings; repairing an artifact or the
   delta is a follow-up run's work.
+- **Time-frozen review assertions**: time-frozen review assertions bind per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing review contract above stays unchanged.
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../review-feature-quality/SKILL.md` 并遵照正文执行（不经人类聊天入口）

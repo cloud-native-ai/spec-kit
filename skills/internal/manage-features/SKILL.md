@@ -155,6 +155,7 @@ Three binding rules of the application:
   (input/environment error) → refuse by name: surface the engine's verdict and `reason`
   and the `/speckit.seal` pointer, and leave the row unchanged. Registry reconcile stays
   with this skill; the admission criterion is never re-implemented here.
+- **Time-frozen dated records in the feature registry**: feature registry dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); current-state fields stay live references and the existing boundaries above stay unchanged.
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../manage-features/SKILL.md` 并遵照正文执行（不经人类聊天入口）
