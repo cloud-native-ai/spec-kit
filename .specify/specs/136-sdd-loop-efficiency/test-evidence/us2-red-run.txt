@@ -1,0 +1,39 @@
+T013 — Direction-2 red run (guard authored before owner/skill edits)
+Task: T013 (blockedBy T012) — red-run `tests/contract/test_sdd_loop_driver_context_budget.py`
+Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_context_budget.py -q
+rc: 1
+Summary: 11 failed, 15 passed (fixture tests passed against the real loop-state.py; failures are the pre-edit clause assertions)
+Failing test names:
+- test_cb01_detailed_owner_and_skill_runtime_pointer
+- test_cb02_forbidden_whole_file_reads
+- test_cb03_summary_only_sources_and_threshold_pointer
+- test_cb04_projection_recovery
+- test_cb05_threshold_80_single_owner_literal
+- test_cb06_client_neutral_trigger_and_boundary_cadence
+- test_cb07_handoff_keys_and_machine_fence
+- test_cb08_check_spine_call_point_before_reentry_required
+- test_cb09_reentry_reuses_existing_channel_and_preserves_running_work
+- test_cb10_reentry_required_not_stalled_and_conflict_scope
+- test_cb11_late_or_detached_watcher_rederivation
+Assertion summary:
+- test_cb01: AssertionError — lifecycle owner section missing context-budget clause / SKILL Hard Requirements item 17 missing.
+- test_cb02: AssertionError — CB-02 clause missing 'raw-*.jsonl' in lifecycle section.
+- test_cb03: AssertionError — CB-03 clause missing '脚本摘要' in lifecycle section.
+- test_cb04: AssertionError — CB-04 clause missing '投影' in lifecycle section.
+- test_cb05: AssertionError — lifecycle 80% trigger value appears 0 times (single-owner literal missing).
+- test_cb06: AssertionError — CB-06 clause missing '客户端中性' in lifecycle section.
+- test_cb07: AssertionError — CB-07 clause missing machine fence / handoff keys in lifecycle section.
+- test_cb08: AssertionError: CB-08 clause missing '写 `reentry-required` 前'.
+- test_cb09: AssertionError: CB-09 clause missing '重入通道'.
+- test_cb10: AssertionError: CB-10 clause missing '不得置 `stalled`'.
+- test_cb11: AssertionError: CB-11 clause missing 'watch-target.sh --once'.
+Passing fixture evidence (pre-edit baseline, real engine):
+- test_cb07_handoff_fixture_passes_real_check_spine: rc 0, result=pass, reason=valid, violations=[]
+- test_cb07_next_action_non_spine_key_and_spine_next_action_passes: next_action -> rc 1 non-spine-key; spine_next_action -> rc 0 pass
+- test_cb09_resume_fixture_does_not_redispatch_completed_stage: snapshot loop_state=REENTRY_REQUIRED recovery_action=stop reason=stalled-handoff, zero writes
+- test_cb10_reentry_required_with_done_passes_real_check_spine: rc 0 pass
+- test_cb12_missing_required_key_fails_real_check_spine (6 params): rc 1 result=failed with schema-unsupported/state-missing/missing-required-field
+- test_cb12_empty_value_fails_real_check_spine: rc 1 empty-value
+- test_cb12_snapshot_is_read_only: rc 0, tree signature unchanged
+- test_cb12_recover_default_dry_run_zero_writes: rc 0, result=dry-run, applied=false, tree signature unchanged
+Artifacts: tests/contract/test_sdd_loop_driver_context_budget.py (new, T012)
