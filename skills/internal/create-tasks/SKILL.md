@@ -194,6 +194,8 @@ red-first (tests declared as migration/regression exceptions excluded), the gene
 red-run Completion Gate item from `.specify/templates/tasks-template.md` § Completion Gate — the
 row skeleton lives there and restates no threshold.
 
+**Test invocation convention projection (owner: `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.9 定向测试调用约定)**: when a task row carries a test command, a single test node or single test file uses `--serial`; a general targeted small set uses `--workers 4`; full slots keep `run-tests.sh --full --names-out` default-parallel with no explicit worker flag; the mapping is owned by §2.9 and is not restated here.
+
 **Template-only / doc-feature gate**: if the constitution (or plan.md's Constitution
 Check) carries a *template-only features* principle (e.g. a Principle VII-style rule that
 template/prompt/doc artifacts are governed by structural contract tests rather than
