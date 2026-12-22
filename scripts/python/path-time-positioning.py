@@ -386,7 +386,8 @@ def _require_fact():
     except Exception as error:
         raise UsageError(
             "declaration fact %r is unusable: %s" % (FACT_SLUG, _error_detail(error)))
-    detail = _validate_fact_body(fact.get("body"))
+    body = fact.get("body") if isinstance(fact, dict) else None
+    detail = _validate_fact_body(body)
     if detail is not None:
         raise UsageError(
             "declaration fact %r is unusable: %s" % (FACT_SLUG, detail))
@@ -665,6 +666,84 @@ def _run_git(ctx, args, global_flags=()):
     return proc
 
 
+def _dir_listable(path):
+    try:
+        os.listdir(path)
+        return True
+    except OSError:
+        return False
+
+
+def _file_openable(path):
+    try:
+        with open(path, "rb"):
+            return True
+    except OSError:
+        return False
+
+
+def _git_metadata_unreadable(repo_path):
+    dot_git = Path(repo_path) / ".git"
+    if os.path.lexists(dot_git):
+        if dot_git.is_dir():
+            if not _dir_listable(dot_git):
+                return True
+            head = dot_git / "HEAD"
+            if os.path.lexists(head) and not _file_openable(head):
+                return True
+            objects = dot_git / "objects"
+            if os.path.lexists(objects) and not _dir_listable(objects):
+                return True
+            return False
+        if dot_git.is_file():
+            try:
+                pointer = dot_git.read_text(encoding="utf-8", errors="surrogateescape")
+            except OSError:
+                return True
+            line = pointer.strip().splitlines()[0] if pointer.strip() else ""
+            if not line.startswith("gitdir:"):
+                return False
+            target_text = line[len("gitdir:"):].strip()
+            if not target_text:
+                return False
+            gitdir = Path(target_text)
+            if not gitdir.is_absolute():
+                gitdir = Path(repo_path) / gitdir
+            if not os.path.lexists(gitdir):
+                return False
+            if not _dir_listable(gitdir):
+                return True
+            common = gitdir
+            commondir_file = gitdir / "commondir"
+            if os.path.lexists(commondir_file):
+                try:
+                    common_text = commondir_file.read_text(
+                        encoding="utf-8", errors="surrogateescape").strip()
+                except OSError:
+                    return True
+                if common_text:
+                    common = Path(common_text)
+                    if not common.is_absolute():
+                        common = gitdir / common
+            objects = common / "objects"
+            if os.path.lexists(objects) and not _dir_listable(objects):
+                return True
+            return False
+        return False
+    head = Path(repo_path) / "HEAD"
+    objects = Path(repo_path) / "objects"
+    if os.path.lexists(head) and os.path.lexists(objects):
+        if not _file_openable(head) or not _dir_listable(objects):
+            return True
+    return False
+
+
+def _not_a_repo_error(repo_path):
+    if _git_metadata_unreadable(repo_path):
+        return EnvironmentResult("unreadable", MSG_UNREADABLE)
+    return EnvironmentResult("not-a-git-repo", MSG_NOT_A_GIT_REPO)
+
+
 def _open_repo(repo_arg):
     path = Path(repo_arg)
     try:
@@ -681,13 +760,13 @@ def _open_repo(repo_arg):
     if proc.returncode != 0:
         if _is_permission_error(proc):
             raise EnvironmentResult("unreadable", MSG_UNREADABLE)
-        raise EnvironmentResult("not-a-git-repo", MSG_NOT_A_GIT_REPO)
+        raise _not_a_repo_error(path)
     bare = proc.stdout.decode("utf-8", "replace").strip() == "true"
     proc_fmt = _git_run(path, ["rev-parse", "--show-object-format"])
     if proc_fmt.returncode != 0:
         if _is_permission_error(proc_fmt):
             raise EnvironmentResult("unreadable", MSG_UNREADABLE)
-        raise EnvironmentResult("not-a-git-repo", MSG_NOT_A_GIT_REPO)
+        raise _not_a_repo_error(path)
     object_format = proc_fmt.stdout.decode("utf-8", "replace").strip()
     if object_format == "sha1":
         full_len = 40
@@ -701,10 +780,20 @@ def _open_repo(repo_arg):
         if proc_top.returncode != 0:
             if _is_permission_error(proc_top):
                 raise EnvironmentResult("unreadable", MSG_UNREADABLE)
-            raise EnvironmentResult("not-a-git-repo", MSG_NOT_A_GIT_REPO)
+            raise _not_a_repo_error(path)
         top = proc_top.stdout.decode("utf-8", "surrogateescape").rstrip("\n")
         if top:
             worktree = top
+        proc_index = _git_run(path, ["rev-parse", "--git-path", "index"])
+        if proc_index.returncode == 0:
+            index_rel = proc_index.stdout.decode(
+                "utf-8", "surrogateescape").rstrip("\n")
+            if index_rel:
+                index_path = Path(index_rel)
+                if not index_path.is_absolute():
+                    index_path = path / index_path
+                if os.path.lexists(index_path) and not _file_openable(index_path):
+                    raise EnvironmentResult("unreadable", MSG_UNREADABLE)
     head_commit = None
     proc_head = _git_run(path, ["rev-parse", "--verify", "--end-of-options", "HEAD^{commit}"])
     if proc_head.returncode == 0:
