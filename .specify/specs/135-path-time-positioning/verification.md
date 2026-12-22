@@ -137,5 +137,5 @@ Completion Gate verdict: all GATE-1…GATE-6 PASS.
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
-HARD_GATE_END_SHA=d0ce062ad28876fc408cab2c203b33cabb6d8029
+HARD_GATE_END_SHA=ad3febdf58f5b4b7598772542a8af7d33cbc341c
 `base` 取本线 feature base `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`。`end` 行此刻写入**候选收尾树** C（`CLOSURE_READING_COMMIT=d0ce062ad28876fc408cab2c203b33cabb6d8029`），由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身（`ad3febdf58f5b4b7598772542a8af7d33cbc341c`）并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。该两行由 implement-integrate 写入（END 由驱动 U4 重写为被校验收尾提交并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`）。
