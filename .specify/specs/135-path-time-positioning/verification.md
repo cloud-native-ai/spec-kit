@@ -133,3 +133,9 @@ Completion Gate verdict: all GATE-1…GATE-6 PASS.
 - Classification: EAS snapshot members 74 (74/74 present; `list_sha256` recomputed matches header); spec-subtree evidence class 109; stage wrap-up records 24; glossary term registration class 1 (`.specify/glossary.md`, +1 row); declared existing-guard updates outside EAS 0; OUTSIDE literal SC-010 ② allowed set 5 — 2 feature-authored (`test-evidence/pkg3-fix1.md`, `test-evidence/pkg3-fix1.txt`) + 3 driver/framework artifacts (2 observer instance files + driver E2 baseline slot `.specify/specs/135-path-time-positioning/baseline-failed.txt`); feature-authored violations 2; prohibited-item scan 0; no push; existing dirty file not committed / not restored (working_sha256 drift `4ff7cd14…` → `0a160f8f…` disclosed).
 - Literal allowed-delta-outside = 5; SC-010 supporting status = `partial` with the five-field measurement ladder above. Evidence: `test-evidence/scope-closure.txt`.
 - Hard-gate note: `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` are left for implement-integrate / driver U4 (not written by pkg10); the close-out reading identity (`CLOSURE_READING_*`) and payload live in `test-evidence/stage-evidence-index.md` and `test-evidence/closure-verdict.json` from close-out commit B.
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+HARD_GATE_END_SHA=d0ce062ad28876fc408cab2c203b33cabb6d8029
+`base` 取本线 feature base `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`。`end` 行此刻写入**候选收尾树** C（`CLOSURE_READING_COMMIT=d0ce062ad28876fc408cab2c203b33cabb6d8029`），由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身（`ad3febdf58f5b4b7598772542a8af7d33cbc341c`）并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。该两行由 implement-integrate 写入（END 由驱动 U4 重写为被校验收尾提交并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`）。
