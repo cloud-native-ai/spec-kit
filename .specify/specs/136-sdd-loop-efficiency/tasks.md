@@ -6,7 +6,7 @@
 **Related Feature**: Feature 136 SDD Loop Efficiency（SDD 循环效率）— Status `Planned`（plan 阶段 `Draft → Planned` 已落账；`Implemented` 由 `/speckit.implement` 按 Pre-Status-Flip Gate 在 close-out 翻转）
 **Input**: Design documents from `.specify/specs/136-sdd-loop-efficiency/`
 **Prerequisites**: plan.md (required), requirements.md (required; 23 FR / 8 SC / 13 Shared Strings / A-01…A-13 / RS-001…RS-007 / EP-001…EP-008 / Clarifications Session 2026-12-22), research.md (M-01…M-15 / R-01…R-13), data-model.md (E-1…E-12 / I-01…I-14 / V-01…V-16), contracts/ (4 files, 46 clauses PD-01…PD-09 / CB-01…CB-14 / PA-01…PA-13 / TI-01…TI-10), quickstart.md (S-1…S-10), feature-ref.md, checklists/requirements.md
-**Basis**: plan commit `5095ee81f`（plan checkpoint `6f839cd11`；Expected Artifact Set standard 47 members；Mirror Obligations 4 rows；Fact Impact Sweep F-1…F-25 中 affected 3 = F-1 两处 stage-prompts SHA-256 宿主 + F-22 `_write_pair(overlap=False)` 夹具）
+**Basis**: plan commit `5095ee81f`（plan checkpoint `6f839cd11`；Expected Artifact Set standard 50 members；Mirror Obligations 4 rows；Fact Impact Sweep F-1…F-25 中 affected 3 = F-1 两处 stage-prompts SHA-256 宿主 + F-22 `_write_pair(overlap=False)` 夹具）
 
 **Tests Mode**: ON — 宪法 Principle IV「Test-First & Contract-Driven Implementation」（`.specify/constitution.md` § Core Principles IV：Write or update tests BEFORE implementing new behavior；Pure functions/utilities MUST have unit tests；Critical flows MUST have automated regression coverage；Integration/contract tests MUST cover cross-service communication and external APIs）与 Principle VII「Specification-Plan-Task-Implementation Workflow」（Workflow Gates NON-NEGOTIABLE）共同要求先写或先更新测试再实现；本特性交付可执行门禁改动（`wp-gate.py` WG-19）与四个方向的结构守卫/提示词契约测试，不属 template-only 豁免；四个新守卫模块与既有测试增量经唯一入口 `scripts/bash/run-tests.sh`（`SPECKIT_PYTHON=/usr/bin/python3`；单测/单文件 `--serial`，一般定向小集 `--workers 4`，全量槽位 `--full --names-out` 缺省并行）先红后绿，红先义务按 `.specify/shared/workflow/acceptance-hardening.md` § Verification Vocabulary 记录，红跑完成门见 GATE-5。
 
@@ -49,7 +49,7 @@
 
 ## Plan-Derived Coverage
 
-*Sources = plan `## Fact Impact Sweep` 的 affected 条目（F-1 两处宿主 + F-22 一处夹具）与 `### Expected Artifact Set` 的 47 成员；本表不构成第三套成员枚举。*
+*Sources = plan `## Fact Impact Sweep` 的 affected 条目（F-1 两处宿主 + F-22 一处夹具）与 `### Expected Artifact Set` 的 50 成员；本表不构成第三套成员枚举。*
 
 | # | Source | Entry | Action | Owning task(s) | Note |
 |---|--------|-------|--------|----------------|------|
@@ -104,7 +104,7 @@
 | 49 | affected-pinned-test | `tests/integration/test_skill_delegation_postprocessing.py::test_feature_flags_and_readonly_deferred_pointer`（F-1 `READ_ONLY_HASHES` line 36） | execute re-pin | T008 | 同一 SHA-256 第二处宿主同趟重钉 |
 | 50 | affected-pinned-test | `tests/unit/test_wp_gate.py::_write_pair(overlap=False)`（F-22 line 589; calls lines 665,677,715,830,842） | execute re-pin | T018 | 夹具补 `write_isolation: "worktree"`，`test_preflight_admits_a_covered_plan` admit 断言强度保持 |
 
-- **Sources**: exactly the plan's `## Fact Impact Sweep` affected entries (F-1 ×2 hosts, F-22 ×1 fixture) and the plan's `### Expected Artifact Set` 47 members. No row names an entry the plan does not carry.
+- **Sources**: exactly the plan's `## Fact Impact Sweep` affected entries (F-1 ×2 hosts, F-22 ×1 fixture) and the plan's `### Expected Artifact Set` 50 members. No row names an entry the plan does not carry.
 - **Actions**: `produce` / `update` / `execute re-pin` (and `verify` only for standard-spec-stage members produced by an earlier stage or consumed at baseline/closure).
 - **Fact Impact Sweep**: F-2…F-21 and F-23…F-25 are coincidental or zero-hit (no re-pin); the 3 affected hits are owned by T008 and T018.
 

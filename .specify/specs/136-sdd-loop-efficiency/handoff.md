@@ -23,7 +23,9 @@ None.
 
 ## Task Reference
 
-T001–T047 (id range) as defined in `.specify/specs/136-sdd-loop-efficiency/tasks.md`.
+T001–T043 (id range) as defined in `.specify/specs/136-sdd-loop-efficiency/tasks.md` — crew-executed range: implementation, test guards, evidence and notes assembly; every write path these tasks need lies inside `## Territory`.
+
+T044–T047 (id range) — spec-side tasks, never handed to the crew: `verification.md` derivation and Completion Gate readings (T044–T045), protected-surface check and record-gate close-out two-carrier flip (T046–T047). All task-row closures in `.specify/specs/136-sdd-loop-efficiency/tasks.md` (`[ ]` → `[X]`) are spec-side writes only (C-62/C-67): the crew MUST NOT edit `tasks.md`.
 
 ## Territory
 
@@ -54,7 +56,7 @@ SC-001…SC-008 from `.specify/specs/136-sdd-loop-efficiency/requirements.md`.
 
 ## Writeback
 
-One record per completed task at `.specify/specs/136-sdd-loop-efficiency/writeback/<T-NNN>.yaml` carrying `task`, `outcome`, `run_id`, `evidence`, and `at` (C-65).
+One record per completed task at `.specify/specs/136-sdd-loop-efficiency/writeback/<T-NNN>.yaml` carrying `task`, `outcome`, `run_id`, `evidence`, and `at` (C-65). The spec side marks `[X]` in `tasks.md` from the writeback set plus independent verification results (C-66/C-67).
 
 ## Crew
 

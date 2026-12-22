@@ -1,0 +1,15 @@
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/plan.md:37 — 计数笔误修正 `6 个 sdd-loop-driver 源` → `7 个 sdd-loop-driver 源`（同行列举 7 项）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/plan.md:50 — PA10 EAS 总数 47 → 50 并补 3 handoff-governance 类（a1-F002 / SC-008 允许类）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/plan.md:92 — Re-check EAS 总数 47 → 50 并补 3 handoff-governance 类；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/plan.md:248 — EAS 表追加 `.specify/anchoring/136-sdd-loop-efficiency/anchor.md`（handoff-governance，094 handoff 建档产物，SC-008 允许类）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/plan.md:249 — EAS 表追加 `.specify/teams/136-sdd-loop-efficiency/team.md`（handoff-governance，094 handoff 建档产物，SC-008 允许类）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/plan.md:250 — EAS 表追加 `.specify/specs/136-sdd-loop-efficiency/handoff.md`（handoff-governance，094 handoff 建档产物，SC-008 允许类）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/plan.md:555 — 计数笔误修正 `R-01…R-13（12 项裁决）` → `（13 项裁决）`；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/feature-ref.md:101 — EAS 成员计数字面 47 → 50 并补 3 handoff-governance（纯数字/类别行级同步）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/tasks.md:9 — EAS 成员计数字面 `47 members` → `50 members`（仅数字，不改任务结构/依赖）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/tasks.md:52 — EAS 成员计数字面 `47 成员` → `50 成员`（仅数字，不改任务结构/依赖）；分类=minor
+PLAN-EDIT: .specify/specs/136-sdd-loop-efficiency/tasks.md:107 — EAS 成员计数字面 `47 members` → `50 members`（仅数字，不改任务结构/依赖）；分类=minor
+PLAN-EDIT: .specify/features/136-sdd-loop-efficiency.md:36 — a1-F001 同步：clarify 记录点名两处 stage-prompts SHA-256 宿主；分类=minor
+PLAN-EDIT: .specify/features/136-sdd-loop-efficiency.md:47 — EAS 成员计数 47 → 50 并补 3 handoff-governance；分类=minor
+PLAN-EDIT: .specify/features/136-sdd-loop-efficiency.md:68 — EAS 成员计数 47 → 50（含 3 handoff-governance）；分类=minor
+PLAN-EDIT: .specify/features/136-sdd-loop-efficiency.md:72 — Expected artifact set 计数 47 → 50 并补 3 handoff-governance；分类=minor

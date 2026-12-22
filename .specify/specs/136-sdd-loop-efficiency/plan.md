@@ -34,7 +34,7 @@
 **Project Type**: prompt/document framework + 确定性 Python 门禁脚本 + 声明事实 + pytest 守卫（无 UI、无网络、无常驻服务）。
 **Performance Goals**: 本特性收益是结构性而非 SLA：减少阶段子代理工具往返与重复整读（方向 1）、降低 driver 上下文膨胀与 watcher 延迟交付空转（方向 2）、并行化写域不相交写包并收敛低价值 verifier 次数（方向 3）、消除默认 `-n auto` 进程启动开销且不改 runner 契约（方向 4）；WG-19 为 O(P²) 小规模包对检查（P≤少量包），确定性无 I/O 增量。
 **Constraints**: 变更集 MUST ⊆ `plan.md` § Expected Artifact Set 具名成员 ∪ `.specify/specs/136-sdd-loop-efficiency/` 规格子树 ∪ 阶段记录类（SC-008）；客户端中性零违规（shipped roots + `scripts/` 框架源；不新增 `KNOWN_DEBT` 豁免）；`state-awareness.md` 另守 `Feature \d{3}` 与 `.specify/specs/` 零命中；镜像由生成器产出且 `--check` 零 NEW drift（基线 rc 0）；`scripts/bash/run-tests.sh`、086/098 契约与 4 个钉住测试、`templates/commands/`、per-tool 副本、`.specify/glossary.md` 零改动；不新增机制/存储/注册表/调度器/依赖；既有钉住测试不削弱（仅 2 处哈希重钉 + 1 处夹具补 `write_isolation`）；不触碰 135 线与主仓脏文件；不 push。
-**Scale/Scope**: 4 方向 × 1 唯一 owner 各自；13 个源/文档文件（6 个 sdd-loop-driver 源：`SKILL.md`、`stage-prompts.md`、`dispatch-recipes.md`、`decomposition-model.md`、`state-awareness.md`、`efficiency-model.md`、`scripts/wp-gate.py`＝7 项；`implement-feature`/`create-tasks` 2 项；2 个 implement 角色模板；`docs` 页 1 项；070 `wp-gate.md` 契约 1 项）+ 11 个 `.specify/` 镜像投影 + 4 个新守卫模块 + 6 个既有测试文件修改 + 2 个 lifecycle 载体；设计 bundle：4 份契约 46 条款（PD-01…PD-09 / CB-01…CB-14 / PA-01…PA-13 / TI-01…TI-10）+ `data-model.md`（12 实体 / 14 不变量 / 16 校验规则）+ `quickstart.md`（S-1…S-10）+ `feature-ref.md` + `research.md`（M-01…M-15 / R-01…R-13）。
+**Scale/Scope**: 4 方向 × 1 唯一 owner 各自；13 个源/文档文件（7 个 sdd-loop-driver 源：`SKILL.md`、`stage-prompts.md`、`dispatch-recipes.md`、`decomposition-model.md`、`state-awareness.md`、`efficiency-model.md`、`scripts/wp-gate.py`＝7 项；`implement-feature`/`create-tasks` 2 项；2 个 implement 角色模板；`docs` 页 1 项；070 `wp-gate.md` 契约 1 项）+ 11 个 `.specify/` 镜像投影 + 4 个新守卫模块 + 6 个既有测试文件修改 + 2 个 lifecycle 载体；设计 bundle：4 份契约 46 条款（PD-01…PD-09 / CB-01…CB-14 / PA-01…PA-13 / TI-01…TI-10）+ `data-model.md`（12 实体 / 14 不变量 / 16 校验规则）+ `quickstart.md`（S-1…S-10）+ `feature-ref.md` + `research.md`（M-01…M-15 / R-01…R-13）。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
 
@@ -47,7 +47,7 @@
 - **PA7 — 哈希钉值与既有守卫**：`stage-prompts.md` 内容 SHA-256 由两处测试钉住（`test_skill_delegation_postprocessing.py`、`test_skill_delegation_owner_contract.py`），实现同趟以新内容新哈希重钉；三个 `SKILL.md` 在 `test_expression_compatibility.py` 的既有豁免 markers 保留；`test_loop_state_recovery_contract.py` / `test_loop_state_contract.py` / `test_suite_tier_contract.py` / `test_sdd_loop_driver_skill.py` / `test_sdd_loop_driver_efficiency.py` 不修改且保持绿。
 - **PA8 — 镜像与分发**：源侧编辑 `skills/`、`agents/`、`docs/`、070 契约后，经 `sync-mirrors.py --write` 投影 11 个 `.specify/` 镜像并用 `--check` 验证无 NEW drift（编辑前基线 rc 0）；`regen-command-copies.py` 不运行（无模板改动）；不手改镜像。
 - **PA9 — 同作者目标审计**：按 `.specify/shared/workflow/objective-analysis-gate.md` 派发 2 个互不相交只读作用域（A: plan.md Constitution Check/EAS/Decision Tensions/Premises/SC coverage；B: contracts/data-model/quickstart/feature-ref 一致性），结果与处置落 `test-evidence/plan-audit.md`（`research.md` R-11）。
-- **PA10 — EAS 与范围控制**：Expected Artifact Set `standard` 完整列出 13 源/文档文件 + 11 镜像 + 4 新守卫 + 6 既有测试 + 2 lifecycle + 11 standard = 47 成员；禁止遗漏镜像/测试；无允许集外变更（SC-008）。
+- **PA10 — EAS 与范围控制**：Expected Artifact Set `standard` 完整列出 13 源/文档文件 + 11 镜像 + 4 新守卫 + 6 既有测试 + 2 lifecycle + 11 standard + 3 handoff-governance = 50 成员；禁止遗漏镜像/测试；无允许集外变更（SC-008）。
 - **PA11 — 事实以实测为准**：本 plan 引用的行号/计数/路径均为 2026-12-23 本 worktree 实测（`test-evidence/plan-measurements.txt`、`plan-sweep.txt`）；未测项不宣称；Phase 1 计数在产物落盘后回填。
 - **PA12 — 测试预算**：plan 阶段不改可执行/测试路径，`targeted-set-v1` 记 E3 `status=not-run-docs-only`（`stage_base=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`，六项缩减字段）；不运行 pytest/新增守卫；全量仅 implement baseline 与 closure 两槽位。
 - **PA13 — 契约条款域前缀（避免外部 C-xxx 冲突）**：4 份契约使用域前缀编号（`PD-01…PD-09` / `CB-01…CB-14` / `PA-01…PA-13` / `TI-01…TI-10`，共 46 条），见 `research.md` R-13。原因：`requirements.md` 只读且含外部契约引用 `C-001`/`C-016`/`C-069`…`C-074`；若本地条款使用 `C-` 前缀，`pre-analyze-check.py` 会把 24 处外部引用误报为 84 条 `dangling-id` error。域前缀使外部引用归 `external-clause` advisory，与 070 先例一致；`clause-form` 对 4 份契约报 `md-none`/0 extractable（4 条非阻塞 advisory，已披露）；`pre-analyze` summary `clauses=46`。不改 `requirements.md`、不修改共享 `clause_extract.py`、不使用 waiver。
@@ -89,7 +89,7 @@
 
 **Gates Status**: ✅ All gates pass — 26/26 rows Pass，无 Fail / Partial 行。
 
-**Re-check after Phase 1**: 2026-12-23 — Phase 1 产物（`research.md`、`data-model.md`、4 份契约 46 条款、`quickstart.md`、`feature-ref.md`）落盘后复核本表：26 行维持 Pass。复检要点：① PD-01…PD-09 / CB-01…CB-14 / PA-01…PA-13 / TI-01…TI-10 覆盖 FR-001…FR-023（`feature-ref.md` §3）；② `data-model.md` 12 实体 / 14 不变量 / 16 校验规则与契约一致；③ EAS 含 13 源/文档文件 + 11 镜像 + 4 新守卫 + 6 既有测试 + 2 lifecycle + 11 standard = 47 成员；④ Fact Impact Sweep `affected: 3`（F-1 两处哈希测试 + F-22 `_write_pair` 夹具），其余命中 coincidental/zero-hit；⑤ 同作者审计（Scope A/B）发现已处置并记录 `test-evidence/plan-audit.md`；⑥ 变更集 ⊆ EAS ∪ 规格子树 ∪ 阶段记录类。
+**Re-check after Phase 1**: 2026-12-23 — Phase 1 产物（`research.md`、`data-model.md`、4 份契约 46 条款、`quickstart.md`、`feature-ref.md`）落盘后复核本表：26 行维持 Pass。复检要点：① PD-01…PD-09 / CB-01…CB-14 / PA-01…PA-13 / TI-01…TI-10 覆盖 FR-001…FR-023（`feature-ref.md` §3）；② `data-model.md` 12 实体 / 14 不变量 / 16 校验规则与契约一致；③ EAS 含 13 源/文档文件 + 11 镜像 + 4 新守卫 + 6 既有测试 + 2 lifecycle + 11 standard + 3 handoff-governance = 50 成员；④ Fact Impact Sweep `affected: 3`（F-1 两处哈希测试 + F-22 `_write_pair` 夹具），其余命中 coincidental/zero-hit；⑤ 同作者审计（Scope A/B）发现已处置并记录 `test-evidence/plan-audit.md`；⑥ 变更集 ⊆ EAS ∪ 规格子树 ∪ 阶段记录类。
 
 ## Decision Tensions
 
@@ -245,6 +245,9 @@ tests/contract/test_skill_delegation_owner_contract.py     # modify: stage-promp
 | `tests/contract/test_skill_delegation_owner_contract.py` | pinned-test | modify | Fact Impact Sweep F-1 affected：同一 SHA-256 第二处宿主新哈希重钉 |
 | `.specify/features/136-sdd-loop-efficiency.md` | lifecycle-target | modify | 详情文件：`Draft → Planned` + plan 记录/Latest Review/Status Tracking |
 | `.specify/features.md` | lifecycle-target | modify | 136 行 Status `Draft → Planned` 与 Last Updated + 文件级 Last Updated（`Total Features` 128 不变） |
+| `.specify/anchoring/136-sdd-loop-efficiency/anchor.md` | handoff-governance | update | 094 handoff 建档产物（tasks U4 后按 C-68 产生；SC-008 允许类 handoff-governance） |
+| `.specify/teams/136-sdd-loop-efficiency/team.md` | handoff-governance | update | 094 handoff 建档产物（tasks U4 后按 C-68 产生；SC-008 允许类 handoff-governance） |
+| `.specify/specs/136-sdd-loop-efficiency/handoff.md` | handoff-governance | update | 094 handoff 建档产物（tasks U4 后按 C-68 产生；SC-008 允许类 handoff-governance） |
 
 - **Lifecycle target**: present — `.specify/features/136-sdd-loop-efficiency.md` 详情文件与 `.specify/features.md` 索引 136 行；登记规则由 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules 拥有，本节不复述。
 
@@ -549,7 +552,7 @@ Backfilled after the artifacts landed (counts measured from the written files, 2
 | Contracts | `contracts/` | 4 files, 46 clauses（PD-01…PD-09 / CB-01…CB-14 / PA-01…PA-13 / TI-01…TI-10）：`prompt-discipline` PD-01…PD-09（9）、`context-budget` CB-01…CB-14（14）、`parallel-admission-and-merge` PA-01…PA-13（13）、`test-invocation-convention` TI-01…TI-10（10） |
 | Quickstart | `quickstart.md` | 10 scenarios（S-1…S-10；S-7 executed-at-plan，其余逐例标注 planned-post-implement 与前提） |
 | Feature reference | `feature-ref.md` | 23 FR→条款映射 + 8 SC→证据映射 + 交付根/镜像映射 + 6 边界分组 |
-| Research | `research.md` | M-01…M-15（15 项实测）+ R-01…R-13（12 项裁决）+ 受影响既有钉住测试清单 |
+| Research | `research.md` | M-01…M-15（15 项实测）+ R-01…R-13（13 项裁决）+ 受影响既有钉住测试清单 |
 | Evidence | `test-evidence/` | `plan-gates.txt` / `plan-audit.md` / `plan.jsonl` / `plan-measurements.txt` / `plan-sweep.txt` |
 
 契约形态读数（2026-12-23，`pre-analyze-check --stage plan` 读数以 `test-evidence/plan-gates.txt` 实际输出为准；本表不预写门结果计数）：46 条域前缀条款（`PD-01…PD-09` / `CB-01…CB-14` / `PA-01…PA-13` / `TI-01…TI-10`，`definitions()` 识别 `clauses=46`）；因 requirements 只读且引用外部 `C-xxx`，`clause_extract` 记 4 契约 `md-none` / 0 extractable 并各发 1 条 `clause-form` advisory（非阻塞、与 070 域前缀先例同形，见 PA13 / R-13）。

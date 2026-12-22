@@ -98,7 +98,7 @@
 
 ## 5. Expected Artifact Set 映射要点
 
-`plan.md` § `### Expected Artifact Set` 为唯一完整清单（标准成员 + 13 个框架/文档源文件 + 11 个镜像文件 + 4 个新守卫模块 + 6 个既有测试文件 + 2 个 lifecycle 载体 = 47 成员）。关键映射：
+`plan.md` § `### Expected Artifact Set` 为唯一完整清单（标准成员 + 13 个框架/文档源文件 + 11 个镜像文件 + 4 个新守卫模块 + 6 个既有测试文件 + 2 个 lifecycle 载体 + 3 个 handoff-governance 成员 = 50 成员）。关键映射：
 - 方向 1: `stage-prompts.md`（owner）+ `dispatch-recipes.md`/`decomposition-model.md`（指针）+ 新守卫 + 2 个哈希重钉测试（`test_skill_delegation_postprocessing.py`、`test_skill_delegation_owner_contract.py`）。
 - 方向 2: `state-awareness.md` + `SKILL.md` + 新守卫（`context_budget`）。
 - 方向 3: `decomposition-model.md` + `wp-gate.py` + `wp-gate.md`（070 契约）+ 3 个既有 WP 测试文件 + 并发高序契约测试（FR-014 断言增补）+ 新守卫（`package_merge`）。
