@@ -1,0 +1,4 @@
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+..........                                                               [100%]
+10 passed in 0.08s
