@@ -242,7 +242,7 @@ $ python3 skills/external/sdd-loop-driver/scripts/overlap-check.py \
   --spec-dir .specify/specs/135-path-time-positioning --repo . \
   --json-out .specify/.tmp/pkg9-quickstart/overlap-requickstart.json
 {"decision": "overlap", "current_spec": "135-path-time-positioning", ...}
-rc=0
+rc=1   # overlap-check contract exit code for decision=overlap (matches plan baseline plan-gates.txt rc=1; script ran normally)
 # readings: checked_specs=116, current_paths=21, overlaps=203 (same-path 152 / nested-path 51),
 # decision=overlap; scratch sha256 45dc22b4… vs plan evidence sha256 8ace8f10…
 # JSON equal except `checked_at` timestamp (2026-12-22T15:20:31Z vs 2026-12-22T11:18:18Z) →
@@ -263,9 +263,10 @@ scanned: 462 lines, 33 definition rows, 6 shared strings
 rc=0
 ```
 
-Readings: all five S-8 gate commands recomputed green (pre-analyze pass 0 errors; decision-tensions ok;
-62 clauses extracted; overlap decision=overlap with 21 current paths / 203 overlaps identical to the plan
-evidence apart from the `checked_at` timestamp; requirements validator ok 0 errors 0 warnings).
+Readings: four S-8 gate commands recomputed `rc=0` green (pre-analyze pass 0 errors; decision-tensions ok;
+clause_extract 62 clauses; requirements validator ok 0 errors 0 warnings), and `overlap-check` exited
+`rc=1` by contract with `decision=overlap` — same decision and overlap readings as the plan baseline
+(21 current paths / 203 overlaps; JSON identical apart from the `checked_at` timestamp).
 `overlap-check` output went to a scratch JSON so the plan evidence file was not overwritten.
 
 ## S-9 — teardown

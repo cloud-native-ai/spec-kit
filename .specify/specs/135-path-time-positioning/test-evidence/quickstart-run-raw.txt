@@ -246,6 +246,7 @@ positioning-semantics.contract.md	form=md-bold-closed	clauses=14
   C-12
   C-13
   C-14
+rc=0
 
 ## S-8 overlap-check + validate-requirements + comparison
 === S-8 overlap-check ===
