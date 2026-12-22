@@ -189,6 +189,8 @@ SD-15 owns the closed list of mechanisms this layer does not add; the runtime ru
 
 Before dispatch the driver applies SD-13: the outgoing prompt must not name or load `sdd-loop-driver`, must not instruct the subagent to load any skill, and must contain no loop logic. A failing prompt is not dispatched and the block is recorded. The check is `run-agent` dispatch governance, cited here, not redefined.
 
+The stage-prompt execution discipline (tool batching and read minimization) is owned by `stage-prompts.md` § 第②段「执行要求（默认纪律，每次派发原样携带）」; the outgoing prompt carries that segment verbatim and this file points to it without restating the discipline.
+
 ### 13.5 Resource isolation and re-entry (SD-14, SD-16)
 
 WG-16 is the preflight check for resource isolation: every concurrently dispatchable package declares an isolated port block, temporary directory, cache directory, or a non-empty shared read-only resource; no package starts a global service or writes a shared mutable cache.
