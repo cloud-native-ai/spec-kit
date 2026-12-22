@@ -1,0 +1,65 @@
+# US6 agent instruction face exclusion reading — T074
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg7` · attempt `pkg7-a1`
+- date: 2026-12-22
+- contract: C-54 (FR-016, SC-006)
+
+## Read-only scan (pre- and post-edit, no template or rendered copy edited)
+
+```text
+$ ls agents/*.agent.md | wc -l
+20
+
+$ grep -rnE "path-time-positioning|时间冻结|time-frozen|path-time locator|spatiotemporal" agents/
+(0 hits; rc=1)
+
+$ grep -rnE "time-frozen|时间冻结|path-time-positioning-definitions\.md|canonical locator|<commit-id>:|<commit>:" agents/ | wc -l
+0
+
+$ grep -rnE "persistent:commit|runtime:|journal-utils\.py" agents/
+agents/sdd-observer.agent.md:32:Write surface: exactly two surfaces — the line's journal through `scripts/python/journal-utils.py`, and your own execution artifacts under the existing `.specify/agents/execution/logs/` layout. Writing the state spine, stage artifacts, feature registry or glossary is a defect, never a judgement call.
+
+$ sha256 of agents/ tree (rel path + bytes, sorted)
+agents_files=20 digest=5a5af35bf342977c9818e71881765ba85109c6cec6e3b0c1f25cc60052bf74cd
+
+$ for d in .claude/agents .qoder/agents .github/agents; do
+    echo "$d: files=$(find "$d" -type f | wc -l) journal-utils=$(grep -rn 'journal-utils.py' "$d" | wc -l) persistent-commit=$(grep -rn 'persistent:commit' "$d" | wc -l) owner-filename=$(grep -rn 'path-time-positioning-definitions.md' "$d" | wc -l) path-time-positioning=$(grep -rn 'path-time-positioning' "$d" | wc -l)"
+  done
+.claude/agents: files=25 journal-utils=5 persistent-commit=0 owner-filename=0 path-time-positioning=0
+.qoder/agents: files=37 journal-utils=29 persistent-commit=0 owner-filename=0 path-time-positioning=7
+.github/agents: files=25 journal-utils=5 persistent-commit=0 owner-filename=0 path-time-positioning=0
+
+$ grep -rn 'path-time-positioning' .claude/agents .qoder/agents .github/agents | cut -d: -f1 | sort | uniq -c
+      7 .qoder/agents/sdd-observer-135-path-time-positioning.agent.md
+
+$ git status --short -- agents/ .claude/agents .qoder/agents .github/agents
+(empty; rc=0)
+```
+
+- No agent template under `agents/*.agent.md` directly authors time-frozen file-content claims: zero hits for time-frozen / path-time-positioning / the owner filename across the 20 templates; their tree digest `5a5af35b...` equals the feature-base digest pinned by the guard (`AGENTS_DIGEST`).
+- The only writer of dated records is the observer (`agents/sdd-observer.agent.md`): its write surface goes through the existing `scripts/python/journal-utils.py` pointer grammar (the existing `journal-format.yaml` `persistent:commit:<sha>` / record-level context owner), whose grammar and owner stay unchanged. No `persistent:commit` literal is carried by any agent template or rendered host copy; the pointer grammar is consumed through `journal-utils.py`.
+- Rendered host copies contain only `journal-utils.py` journal pointers (39 files across `.claude/agents`, `.qoder/agents`, `.github/agents`); zero hits for the owner filename, and the 7 `path-time-positioning` hits are all the pre-existing per-line runtime observer instance `.qoder/agents/sdd-observer-135-path-time-positioning.agent.md` naming its line — not a direct time-frozen content claim and not edited.
+- `git status --short -- agents/ .claude/agents .qoder/agents .github/agents` is empty: no `agents/` template or rendered host copy was edited by this package.
+
+## T074 guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_agent_templates_no_direct_time_frozen_content_claims
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_agent_templates_no_direct_time_frozen_content_claims
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.27s ===============================
+t074_rc=0
+```
+
+- Verdict: no agent template or rendered host copy is edited; the agent instruction face requires no pointer wiring under C-54.
