@@ -1,0 +1,408 @@
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not serial and not slow" tests/contract/test_declaration_facts.py tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py tests/contract/test_sdd_loop_driver_context_budget.py tests/contract/test_sdd_loop_driver_package_merge.py tests/contract/test_sdd_loop_driver_test_invocation_convention.py tests/contract/test_sdd_loop_driver_wp_gate.py tests/contract/test_sdd_loop_driver_wp_coordination.py tests/contract/test_concurrency_high_order.py tests/unit/test_wp_gate.py tests/contract/test_sdd_loop_driver_wp_model.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_closure_hard_gate.py tests/contract/test_closure_acceptance_check.py tests/contract/test_shipped_surface_client_neutrality.py
+# test runner: mode=parallel workers=4 dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [519 items]
+
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+..........F..F.......................................................... [ 83%]
+..F..................................................................... [ 97%]
+.FFF.F...F....F                                                          [100%]
+=================================== FAILURES ===================================
+_____________ test_c11_self_containment_no_runtime_framework_reads _____________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c11_self_containment_no_runtime_framework_reads():
+        for rel in [
+            "SKILL.md",
+            "references/dispatch-recipes.md",
+            "references/stage-prompts.md",
+        ]:
+            text = (SKILL_DIR / rel).read_text(encoding="utf-8")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if ".specify/" in line:
+                    context = line + "|" + \
+                        text.splitlines()[lineno - 2] if lineno > 1 else line
+>                   assert not re.search(r"MUST[^.]*\.specify/|必须先读|运行时必读", context), (
+                        f"{rel}:{lineno} reads like a runtime obligation on a framework path"
+                    )
+E                   AssertionError: references/dispatch-recipes.md:55 reads like a runtime obligation on a framework path
+E                   assert not <re.Match object; span=(26, 43), match='MUST 经 `.specify/'>
+E                    +  where <re.Match object; span=(26, 43), match='MUST 经 `.specify/'> = <function search at 0x7f83124623e0>('MUST[^.]*\\.specify/|必须先读|运行时必读', '- **测试入口（FR-036）**：任何测试执行 MUST 经 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。|')
+E                    +    where <function search at 0x7f83124623e0> = re.search
+
+tests/contract/test_sdd_loop_driver_skill.py:433: AssertionError
+______________ test_the_goal_team_section_uses_the_binding_model _______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_goal_team_section_uses_the_binding_model():
+        text = _skill_text()
+    
+        assert GOAL_TEAM_HEADING in text, (
+            "the Goal/Team section is retitled to the binding model")
+        assert "Goal/Team（085）" not in text, "the retired section title is gone"
+    
+        section = text[text.index(GOAL_TEAM_HEADING):]
+        section = section[:section.index("\n\n")]
+        # Where the definitions land, under which binding, with both owners cited.
+        assert ".specify/anchoring/<slug>/goal.md" in section, (
+            "the goal archive layer is named")
+        assert ".specify/teams/<slug>/team.md" in section, (
+            "the team archive layer is named")
+>       assert BINDING_OWNER in section and TEAM_OWNER in section, (
+            "both concept owners are cited by path rather than restated")
+E       AssertionError: both concept owners are cited by path rather than restated
+E       assert ('shared/definitions/goal-definitions.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。' and 'skills/internal/create-team/references/conceptual-model.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。')
+
+tests/contract/test_sdd_loop_driver_skill.py:647: AssertionError
+______________________ test_u4_additive_readings_present _______________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_u4_additive_readings_present():
+        text = _text(DRIVER)
+        index_114 = text.find(DRIVER_114_MARK)
+        index_115 = text.find(DRIVER_PARAGRAPH_MARK)
+        print("driver marks: 114 at %d, 115 at %d" % (index_114, index_115))
+        assert index_115 >= 0, (
+            "stage-prompts.md § Independent Verification must carry a `%s` paragraph (C-107)"
+            % DRIVER_PARAGRAPH_MARK
+        )
+        assert 0 <= index_114 < index_115, (
+            "the 115 paragraph must sit immediately after the 114 paragraph (T011); positions "
+            "114=%d 115=%d" % (index_114, index_115)
+        )
+        between = text[index_114:index_115]
+>       assert between.count("\n") <= 2, (
+            "nothing may sit between the 114 paragraph and the 115 paragraph; found %r" % (between,)
+        )
+E       AssertionError: nothing may sit between the 114 paragraph and the 115 paragraph; found '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成并点名载体与当前值。review 的 U4 MUST 读取 review 记录中的评审区间，并与 implement 记录携带的 `REVIEW_BASE`/`REVIEW_HEAD` 比对；不一致即判未完成。\n\n**验证器派发判死读数（119）**：每次验证器子派发 MUST 携带两项判死读数并首先核验，任一触发即判该次派发死亡——墙钟上限 **12 分钟** 与「自上一次 verdict 起连续 **20** 个验证器事件仍无 verdict」。四项事件模型一并声明一次：**验证器事件单位** = 该次子派发自身事件流中的一行事件；**verdict 事件定义** = 携带该次校验结论的事件；**事件流来源** = 该次验证器子派发自身的 stream（不是阶段 watcher 流）；**墙钟的起点** = 该次派发开始时记录的 `wall_clock_start`。两项读数只作用于验证器子派发层：watcher 判定/退出码与 § U5 的阶段 deadline 与重试上限逐字不变。判死后驱动 MUST 直接进入既有 U5 停环动作（状态脊 `stalled` + 四要素上送件；其余动作归 § U5 owner）：该停线 MUST NOT 消耗阶段重试计数，U5 步骤 1–2 对既有终止判定的重试路由逐字不变，MUST NOT 新增 Registry 转态；MUST NOT 向验证器进程发出任何 kill/terminate 信号。判死后验证 MUST 回退为直接重读（由 U4 执行者在该次判死处置内、停线上送之前完成），记录基础短语 `validated: direct re-read`（owner：`../../internal/analyze-artifacts/references/validation-and-report.md` § 5.5；评审侧同形引用 `../../internal/review-sdd-process/SKILL.md` § 5；驱动只引用基础短语，判死原因记录在驱动自有的派发行）。判死原因 `wall-clock` / `no-progress` 记入该派发行的 `cause` 字段。每次派发的读数在该阶段证据记录文件 `test-evidence/<stage>.jsonl` 中追加一行 `row_type: verifier-dispatch`，携带请求的墙钟上限、墙钟起点、实际经过时间、自上次 verdict 起的事件数、结果（`verdict` / `dead`）、原因（`wall-clock` / `no-progress` / `na`）、死亡时的回退行与证据指针。fallback 率 = 判死并回退的派发数 / 该阶段验证器派发总数，由这些行复算；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值。边界：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'
+E       assert 3 <= 2
+E        +  where 3 = <built-in method count of str object at 0x557a5e382bb0>('\n')
+E        +    where <built-in method count of str object at 0x557a5e382bb0> = '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成...：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'.count
+
+tests/contract/test_closure_hard_gate.py:619: AssertionError
+----------------------------- Captured stdout call -----------------------------
+driver marks: 114 at 7589, 115 at 9048
+______________________ test_in_set_structural_invariants _______________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_in_set_structural_invariants():
+        base, end = _sha_rows()
+        entry = _entry_sha()
+        rows = _name_status(base, end)
+        readings: list[str] = []
+    
+        # (1) generated copies — content parity, not mere presence.
+        for source in EDITED_SOURCES:
+            for candidate in DECLARED_COPIES:
+                if not candidate.startswith(".specify/"):
+                    continue
+                if not candidate.endswith(source.split("/")[-1]):
+                    continue
+                src_bytes = _bytes(ROOT / source)
+                copy_bytes = _bytes(ROOT / candidate)
+                readings.append("mirror %s == %s: %s"
+                                % (source, candidate, src_bytes == copy_bytes and bool(src_bytes)))
+                assert src_bytes and src_bytes == copy_bytes, (
+                    "the mirror %s must be byte-identical to its source %s (C-205)" % (candidate, source)
+                )
+        for argv, label in (
+            (["python3", "scripts/python/sync-mirrors.py", "--check"], "sync-mirrors --check"),
+            (["python3", "scripts/python/regen-command-copies.py", "--check"],
+             "regen-command-copies --check"),
+        ):
+            proc = subprocess.run(argv, cwd=str(ROOT), capture_output=True, text=True)
+            readings.append("%s rc=%d" % (label, proc.returncode))
+            assert proc.returncode == 0, (
+                "%s must stay clean — a copy that is present but not equal to its generator output is "
+                "not parity (C-205):\n%s" % (label, proc.stdout + proc.stderr)
+            )
+        for copy in DECLARED_COPIES:
+            if copy.startswith(".specify/"):
+                continue
+            assert OWNER_ANCHOR in _text(ROOT / copy), (
+                "the per-tool copy %s must carry the pointer line" % copy
+            )
+    
+        # (2) edited sources.
+        owner_text = _text(OWNER)
+        assert FOUR_CONDITIONS in owner_text and FOUR_TRANSITIONS in owner_text, (
+            "the owner page's four conditions and four transitions must still be present in the "
+            "judged tree (C-205)"
+        )
+        driver_text = _text(DRIVER)
+        assert "四条件同时成立" in driver_text, "the driver reference must keep its four-condition literal"
+        assert "三条件同时成立" not in driver_text, (
+            "the driver reference must not carry the old three-condition wording"
+        )
+        paragraph = _driver_paragraph()
+        assert paragraph, "the driver reference must carry the 115 paragraph"
+        added, removed = _changed_lines(base, end, DRIVER_REL)
+        stray = [line for line in added if line.strip() and line not in paragraph]
+        readings.append("driver added lines %d / removed %d / stray %d"
+                        % (len(added), len(removed), len(stray)))
+        assert not removed, "the driver reference edit must be additive; removed: %r" % (removed,)
+>       assert not stray, (
+            "the driver reference may add only the 115 paragraph (with its owner pointer); stray "
+            "added lines: %r" % (stray,)
+        )
+E       AssertionError: the driver reference may add only the 115 paragraph (with its owner pointer); stray added lines: ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶段证据索引中的 `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`）：载荷缺失、为空或不可解析，或身份行缺失、不可解析、`CLOSURE_READING_COMMIT` 不等于被校验收尾提交的第一父提交（`git rev-parse <收尾提交>^`），即判未完成并具名；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树（该提交之树，两载体已为 `Implemented`）上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集逐条 `--waive CODE:TARGET` 复现，`waived` 为空时复跑不带豁免；复跑 `verdict` 非 `accept` 即判未完成；复跑的读数捕获通道 MUST NOT 覆盖执行侧载荷——用独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出；豁免集无法复现时两读数不可比，判未完成并点名；(4) 读数身份匹配是可比性前置条件；身份匹配后两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有 `stage-status` 行约定留痕（owner：`skills/external/sdd-loop-driver/references/efficiency-model.md` § 2.4；行落 `EVIDENCE_DIR`）；(6) 收口后包含性读数（一次性、有界）：收尾提交落账之后，U4 MUST 先把 `verification.md` 的 `HARD_GATE_END_SHA` 行由实现阶段写入的收尾前值重写为被校验收尾提交本身并提交该记录行，再运行 `tests/contract/test_closure_hard_gate.py`，由守卫读取 `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` 判定 `base..end`，并把读数（判定条目数、派生集合规模、逐类结构不变量）落入 `EVIDENCE_DIR`；END 行缺失、不可重写或守卫非绿即判未完成；判定范围恰为 `base..end`，`end` 之后的任何提交不受本门约束。任一读数缺失、为空、不可解析、读数身份不匹配、非 `accept`、两读数 `verdict` 不一致、豁免集无法复现，或收口后包含性读数缺失 / 非绿，阶段 MUST 判未完成并点名缺失项或读数与载荷指针，下一阶段 MUST NOT 派发。义务定义见 `shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+E       assert not ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶...ow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+
+tests/contract/test_closure_hard_gate.py:933: AssertionError
+__________________________ test_audit_writes_nothing ___________________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35696/popen-gw2/test_audit_writes_nothing0')
+
+    def test_audit_writes_nothing(tmp_path):
+        """C-11, under the contract's own test name: the audit reports and writes nothing.
+    
+        Two subjects, because neither alone proves the whole claim. The **fixture copy** under
+        `tmp_path` is a tree an implementation actually could modify — a recursive content hash before
+        and after the run fails the moment the audit caches, locks, or rewrites anything under the
+        root it reads. The **`git status --porcelain`** pair is C-11's named verification, observed
+        over the repository this test runs in: it is attributed to the tree it actually observes (the
+        checkout), which is why the copy lives outside it — the fixture and the status read never
+        share a root, so neither assertion silently stands in for the other.
+        """
+        case = tmp_path / "audit-history"
+        shutil.copytree(AUDIT_ROOT, case)
+        before_hash = _tree_hash(case)
+        before_status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=str(ROOT), capture_output=True, text=True
+        ).stdout
+    
+        proc = _run_audit("--repo", str(case))
+    
+        after_hash = _tree_hash(case)
+        after_status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=str(ROOT), capture_output=True, text=True
+        ).stdout
+    
+>       assert proc.returncode == 0, proc.stdout + proc.stderr
+E       AssertionError: closure-acceptance-check: input error: audit registry not found: /tmp/pytest-of-agent/pytest-35696/popen-gw2/test_audit_writes_nothing0/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').returncode
+
+tests/contract/test_closure_acceptance_check.py:511: AssertionError
+_ test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding _
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding():
+        """C-10: findings do not change the exit code — 0 whenever the inputs parse.
+    
+        902 is the case's unaffected subject: the same `Implemented` claim, but with the evidence the
+        rules demand, so the audit judges it `accept`. An audit that reported every enumerated row, or
+        one that turned a finding into a non-zero exit, would be a verdict engine wearing an audit's
+        name — the mode's exit code reflects input validity only.
+        """
+>       proc, payload = _run_audit_json("--repo", str(AUDIT_ROOT))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_closure_acceptance_check.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('--repo', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/tests/fixtures/acceptance-hardening/audit-history')
+proc = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n')
+@py_assert1 = ''
+@py_assert3 = <built-in method strip of str object at 0x7f3df4f41a60>
+
+    def _run_audit_json(*args):
+        proc = _run_audit("--json", *args)
+>       assert proc.stdout.strip(), "no audit payload on stdout:\n%s\n%s" % (proc.stdout, proc.stderr)
+E       AssertionError: no audit payload on stdout:
+E         
+E         closure-acceptance-check: input error: audit registry not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/tests/fixtures/acceptance-hardening/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f3df4f41a60>()
+E        +    where <built-in method strip of str object at 0x7f3df4f41a60> = ''.strip
+E        +      where '' = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').stdout
+
+tests/contract/test_closure_acceptance_check.py:466: AssertionError
+_ test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason __
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason():
+        """C-12: the list is readable without re-running the checker.
+    
+        901 is the case's would-become-`Blocked` subject: its claim (`Implemented`) exceeds its
+        evidence under the new rules, so the report carries the claimed status, the computed verdict
+        and **every** reason — the zero-pass refusal and the claim-exceeds-evidence refusal, both —
+        rather than a count or a single representative line.
+        """
+>       proc, payload = _run_audit_json("--repo", str(AUDIT_ROOT))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_closure_acceptance_check.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('--repo', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/tests/fixtures/acceptance-hardening/audit-history')
+proc = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n')
+@py_assert1 = ''
+@py_assert3 = <built-in method strip of str object at 0x7f02a69c3a60>
+
+    def _run_audit_json(*args):
+        proc = _run_audit("--json", *args)
+>       assert proc.stdout.strip(), "no audit payload on stdout:\n%s\n%s" % (proc.stdout, proc.stderr)
+E       AssertionError: no audit payload on stdout:
+E         
+E         closure-acceptance-check: input error: audit registry not found: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/tests/fixtures/acceptance-hardening/audit-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)
+E         
+E       assert ''
+E        +  where '' = <built-in method strip of str object at 0x7f02a69c3a60>()
+E        +    where <built-in method strip of str object at 0x7f02a69c3a60> = ''.strip
+E        +      where '' = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees...it-history/.specify/features.md (--audit-existing reads <root>/.specify/features.md under the root given by --repo)\n').stdout
+
+tests/contract/test_closure_acceptance_check.py:466: AssertionError
+_ test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode _
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35696/popen-gw2/test_audit_skips_a_row_whose_s0')
+
+    def test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode(tmp_path):
+        """A registry row that claims `Implemented` but names no spec dir is reported, not obeyed.
+    
+        The real registry carries such rows (a feature implemented before the `Spec Path` column
+        existed). Turning one into an input error would end the audit of an entire repository over a
+        fact about a single row; silently skipping it would be the false green C-02 exists to remove.
+        The audit reports the row as not judged, with the reason, and keeps exit 0.
+        """
+        case = tmp_path / "audit-history"
+        shutil.copytree(AUDIT_ROOT, case)
+        registry = case / ".specify" / "features.md"
+        registry.write_text(
+>           registry.read_text(encoding="utf-8").replace(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                ".specify/specs/901-audit-blocked/requirements.md", "-"
+            ),
+            encoding="utf-8",
+        )
+
+tests/contract/test_closure_acceptance_check.py:618: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-agent/pytest-35696/popen-gw2/test_audit_skips_a_row_whose_s0/audit-history/.specify/features.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-agent/pytest-35696/popen-gw2/test_audit_skips_a_row_whose_s0/audit-history/.specify/features.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+___________ test_shipped_surface_has_no_framework_runtime_references ___________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.contract
+    def test_shipped_surface_has_no_framework_runtime_references():
+        violations = []
+        for root_name in SHIPPED_ROOTS:
+            for path in (REPO_ROOT / root_name).rglob("*"):
+                if not path.is_file() or path.suffix not in {".md", ".py", ".sh", ".yaml", ".yml", ".json"}:
+                    continue
+                rel = path.relative_to(REPO_ROOT).as_posix()
+                text = path.read_text(encoding="utf-8", errors="replace")
+                for pattern in BANNED_PATTERNS:
+                    for m in pattern.finditer(text):
+                        line = text[: m.start()].count("\n") + 1
+                        snippet = text.splitlines()[line - 1].strip()[:90]
+                        violations.append(f"{rel}:{line}: {snippet}")
+        fresh = [v for v in violations
+                 if v.split(":")[0] not in KNOWN_DEBT]
+>       assert not fresh, (
+            "shipped (client-visible) files reference the framework project's own "
+            "runtime artifacts; rewrite from the client-project perspective:\n"
+            + "\n".join(fresh[:15])
+        )
+E       AssertionError: shipped (client-visible) files reference the framework project's own runtime artifacts; rewrite from the client-project perspective:
+E         shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contract.md` C-6: t
+E         shared/declarations/contract.yaml:79: # Feature 094, contract `contracts/command-family-and-declarations.md` C-83 / C-84 / C-85
+E         shared/declarations/contract.yaml:103: # Feature 110 (context management), contract `contracts/declarations-and-domains.contract.
+E         shared/declarations/contract.yaml:112: # Feature 132 (pinning-audit), contract `contracts/wiring-and-distribution.contract.md`
+E         shared/declarations/facts/prompt-adherence-signals.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the six signal row ids (FR-018, FR-
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:13: note: "New in Feature 132; no earlier artifact carried a declaration-kind vocabulary."
+E         shared/declarations/facts/goal-team-command-family.yaml:1: # Feature 094, contract `contracts/command-family-and-declarations.md` C-76 / C-77 / C-78;
+E         shared/declarations/facts/prompt-adherence-reading-status.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the closed reading-status literals 
+E         shared/declarations/facts/pinning-scan-surface.yaml:1: # Feature 132 pinning-audit, contract C-27 — the scan-surface mapping.
+E         shared/declarations/facts/pinning-scan-surface.yaml:34: note: "New in Feature 132; tests, dated records and generated mirrors are outside the surf
+E         shared/declarations/facts/prompt-adherence-strengths.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — attribution strength, closed set (F
+E         shared/declarations/facts/prompt-adherence-deviation-classes.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the three deviation classes (FR-018
+E         shared/declarations/facts/pinning-forms.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-form vocabulary (point
+E         shared/declarations/facts/pinning-forms.yaml:12: note: "New in Feature 132; pointer carries an owner target, inline carries the pinned text
+E       assert not ['shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contrac...aration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /', ...]
+
+tests/contract/test_shipped_surface_client_neutrality.py:111: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+FAILED tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_writes_nothing
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_reports_only_affected_features_and_exits_zero_despite_the_finding
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_reports_the_affected_feature_with_claim_verdict_and_every_reason
+FAILED tests/contract/test_closure_acceptance_check.py::test_audit_skips_a_row_whose_spec_path_names_nothing_without_leaving_the_mode
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+================== 9 failed, 510 passed, 8 warnings in 3.09s ===================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 520 items / 519 deselected / 1 selected
+
+tests/contract/test_sdd_loop_driver_skill.py .                           [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 1 passed, 519 deselected, 2 warnings in 16.72s ================
+# failed-name list written: .specify/specs/136-sdd-loop-efficiency/test-evidence/review-r2-targeted-failed.txt (9 entries) passes=2
