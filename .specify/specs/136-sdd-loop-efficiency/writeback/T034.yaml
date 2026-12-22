@@ -1,0 +1,5 @@
+task: T034
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us5-guard.txt ; cmd rc=1 (workers 4; 159 passed, 9 failed: 8 pre-existing unrelated branch drift + 1 expected mirror-sync transient pending PKG-F); zero diff vs base a7fce6aa rc=0"
+at: "2026-12-22T17:34:00Z"

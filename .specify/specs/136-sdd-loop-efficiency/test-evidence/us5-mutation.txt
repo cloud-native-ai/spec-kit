@@ -1,0 +1,47 @@
+# T036 — Direction-4 mutation drill (TI-09)
+
+captured_at: 2026-12-22T17:33:30Z
+task: T036
+subject: skills/external/sdd-loop-driver/references/efficiency-model.md (§2.9 定向测试调用约定)
+pre-drill_commit: 0fd98d0dc (T030–T033 part commit)
+
+## captured content hash (before mutation)
+sha_before: 333b64f30e70e8748372df3e111238be3a902d9de04e7933fbba0347c7853188
+
+## mutation applied (temporary only)
+removed from the owner §2.9 一般定向小集 bullet the operative token:
+  --workers 4   ->   --workers
+occurrence count asserted == 1 before replacement; sha_mutated: 988577c7825c883c96458b1326d92c0ed56463953f2d3b012aac88b018006e91
+
+## red run (mutated tree)
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+  # test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+rc: 1
+result: 4 failed, 20 passed in 0.11s
+failing_test_names:
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_01_owner_carries_no_drift_issues
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_02_owner_2_9_carries_all_operative_tokens
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_02_owner_2_9_maps_general_targeted_small_set_to_workers_4
+  - tests/contract/test_sdd_loop_driver_test_invocation_convention.py::test_ti_05_mutated_owner_missing_workers_token_turns_guard_red
+assertion_summary:
+  - owner §2.9 missing operative token: --workers 4
+  - owner §2.9 missing mapping semantics (general targeted small set -> --workers 4): ('--workers 4',)
+  - assert '--workers 4' in text (mutation-sensitivity negative test)
+
+## restore
+restore_method: git checkout -- skills/external/sdd-loop-driver/references/efficiency-model.md (file was clean at pre-drill commit 0fd98d0dc)
+restored_bytes_identical_to_capture: True
+sha_restored: 333b64f30e70e8748372df3e111238be3a902d9de04e7933fbba0347c7853188 (equals sha_before)
+git diff --exit-code -- skills/external/sdd-loop-driver/references/efficiency-model.md: rc=0, empty diff (mutation-only diff empty)
+
+## green re-run after restore
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+  # test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+rc: 0
+result: 24 passed in 0.08s
