@@ -122,19 +122,20 @@
 
 ## Adjacent Concept Boundaries(相邻概念边界)
 
-下表逐行划清本概念与相邻概念的边界，每行给出「概念 / 是否时空定位 / 可判定判据 / 既有 owner 指针」。本表 MUST NOT 推翻既有 owner 的语义，也 MUST NOT 把既有活引用重定义为时空定位；既有 owner 的语法、字段与语义保持原样，需要时只以指针抵达。
+本章逐行划清本概念与相邻概念的边界，每行给出「概念 / 是否文件时空坐标 / 可判定判据 / 既有 owner 指针」。本表 MUST NOT 推翻既有 owner 的语义，也 MUST NOT 把既有活引用重定义为文件时空坐标；既有 owner 的语法、字段与语义保持原样，需要时只以指针抵达。
 
-| 概念(concept) | 是否时空定位(is path-time positioning) | 可判定判据(decidable criterion) | 既有 owner 指针(existing owner pointer) |
-|---------------|-----------------------------------------|---------------------------------|------------------------------------------|
+| 概念(concept) | 是否文件时空坐标(is file space-time coordinate) | 可判定判据(decidable criterion) | 既有 owner 指针(existing owner pointer) |
+|---------------|-------------------------------------------------|---------------------------------|------------------------------------------|
 | 普通文件路径 / Markdown 链接 / docs `Source:` pointer | 否（活路径引用） | 空间-only、无时间组件，指向当前 owner 或当前位置 | `docs/concepts/documentation-model.md` § Source Pointer Grammar；`shared/guidelines/one-source-of-truth.md` |
-| `path#Heading` pinning locator | 否（空间-only 活定位符） | 路径 + 标题锚点，无时间组件；pin-audit 只解析声明 | `shared/definitions/pinning-definitions.md` § 定位符；`scripts/python/pin-audit.py` |
-| `path:line` | 否（空间-only 活引用） | 路径 + 行号，校验文件存在与行范围，无时间 | `shared/guidelines/checklist-methodology.md` § file-line |
-| 技能引用（bare / slash / at / `skill:` / 路径） | 否 | 技能名/路径归一化到技能或命令面，非文件内容定位 | `shared/definitions/skill-reference-definitions.md` |
-| 证据指针 / `evidenceRefs` | 否（可作时间敏感载体取值） | 仓库相对路径或不可逆哈希，无时间；需要时间时用本机制组合 | `skills/internal/collect-evidence/references/evidence-contract.md` |
-| journal 指针 `persistent:<kind>:<target>[#<anchor>]` / `runtime:<kind>:<target>` 与 `commit:<sha>` | 否（单组件指针文法） | `persistent:commit:<sha>` 只时间、路径指针只空间；并列出现不等于组合定位符；journal 文法不变 | `shared/declarations/facts/journal-format.yaml`；`scripts/python/journal-utils.py` |
-| `commit:<sha>` / `base..head` / `REVIEW_BASE` / `REVIEW_HEAD` | 否（时间-only 或区间） | 标识版本或区间，不指向具体路径/内容；区间不接受为时间组件，可作记录级上下文 | `skills/external/sdd-loop-driver/references/stage-prompts.md`；`shared/workflow/acceptance-hardening.md` |
-| 依赖版本 pin（`pyproject.toml`） | 否 | 工具/依赖版本约束，非内容定位 | `pyproject.toml` |
-| seal `pinned_commit` | 否（时间-only 字段） | 封装回执的提交身份（40 字符小写 hex），可作记录级时间上下文 | `scripts/python/seal-utils.py` |
+| `path#Heading` pinning locator 与 pin-audit | 否（空间-only 活定位符；文件内部标题定位） | 路径 + 标题锚点，无时间组件；pin-audit 只解析声明 | `shared/definitions/pinning-definitions.md` § 定位符；`scripts/python/pin-audit.py` |
+| `path:line` | 否（空间-only 活引用；文件内部行定位） | 路径 + 行号，校验文件存在与行范围，无时间 | `shared/guidelines/checklist-methodology.md` § file-line |
+| 内容锚点 / `[#<selector>]`（`line`/`heading`/`symbol`） | 否（已从本协议移除；selector 形态/旧形态输入判 `invalid-locator` 退出 1） | 不再属于本协议语法/模型；`#` 仅在 `<filepath>` 中作字面文件名字符；文件内部定位归相邻机制 | 本 owner（`File-Level Scope and Removed Dimensions(文件级范围与已移除维度)` 节）；`shared/definitions/pinning-definitions.md` |
+| 技能引用（bare / slash / at / `skill:` / 路径） | 否 | 归一化到技能或命令面，不定位文件条目 | `shared/definitions/skill-reference-definitions.md` |
+| 证据指针 / `evidenceRefs` | 否（可作时间敏感载体取值） | 仓库相对路径或不可逆哈希，无时间 | `skills/internal/collect-evidence/references/evidence-contract.md` |
+| journal 指针 `persistent:<kind>:<target>[#<anchor>]` / `runtime:<kind>:<target>` 与 `commit:<sha>` | 否（单组件指针文法） | `persistent:commit:<sha>` 时间-only、路径指针空间-only；并列出现不等于组合定位符；journal 文法不变 | `shared/declarations/facts/journal-format.yaml`；`scripts/python/journal-utils.py` |
+| `commit:<sha>` / `base..head` / `REVIEW_BASE` / `REVIEW_HEAD` | 否（时间-only 或区间） | 标识版本或区间，不指向具体文件条目；区间不接受为时间组件 | `skills/external/sdd-loop-driver/references/stage-prompts.md`；`shared/workflow/acceptance-hardening.md` |
+| 依赖版本 pin（`pyproject.toml`） | 否 | 工具/依赖版本约束，非文件定位 | `pyproject.toml` |
+| seal `pinned_commit` | 否（时间-only 字段） | 封装回执的提交身份，可作记录级时间上下文 | `scripts/python/seal-utils.py` |
 | 状态脊 `stage_base_commit` / `spine_stage_base_commit` | 否（记录级时间字段） | 阶段基线提交 ID，可作上下文绑定 | `skills/external/sdd-loop-driver/references/state-awareness.md`；`skills/external/sdd-loop-driver/scripts/loop-state.py` |
 | Anchor / Goal 定义 | 否（活撰写定义） | `.specify/anchoring/`、`.specify/goals/` 的活档案；引用为活路径 | `shared/definitions/anchor-definitions.md`；`shared/definitions/goal-definitions.md` |
 | `git rev-parse` / `git show <rev>:<path>` / `git blame` | 否（既有 git 用法） | 既有查询操作，语义不变；引擎只复用同类只读对象查询 | git 本身；既有脚本如 `scripts/python/doc-consistency-check.py` |
@@ -142,37 +143,37 @@
 
 ## Framework Surface Adoption Classification(框架面采用分类)
 
-本章把活路径引用与时间冻结引用的判据映射到框架各面类，给出逐面类可判定的分类与 MUST / MAY / MUST NOT 义务；判据的完整语义与接受形态归本页 `Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节，本章只作面类映射并指向各类既有 owner。
+本章把活路径引用与时间冻结引用的判据映射到框架各面类，给出逐面类可判定的分类与 MUST / MAY / MUST NOT 义务；判据的完整语义与接受形态归本页 `Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节，本章只作面类映射并指向各类既有 owner。本协议只定位**文件条目(file entry)**（定位文件本身，不定位文件内容）；文件内部的行/标题定位归相邻机制 `path:line` 与 `path#Heading` pinning（语义与格式不变），本协议不越界、不复制。既有指针文法与检验问句保持不变。
 
 **固定判据顺序(fixed decision order)**：
 
-① **活路径引用(live path reference)**：引用意在指向当前 owner / 当前定义 / 当前文件位置，并预期随文件演化继续指向当前内容 → 保持空间-only(spatial-only)，MUST NOT 被要求、自动改写或追溯冻结；
-② **时间冻结引用(time-frozen reference)**：引用陈述某一 Git 版本下文件内容或过去状态（dated 记录、评审 / 验证 / checkpoint / 状态脊 / seal / 历史等载体中的内容主张）→ MUST 组合空间与时间（自包含规范定位符，或同记录 / 同一明确限定小节内唯一显式不可变或已归一化提交上下文，或逐引用显式提交绑定）；
+① **活路径引用(live path reference)**：引用意在指向当前 owner / 当前定义 / 当前文件位置，并预期随文件演化继续指向当前文件 → 保持空间-only(spatial-only)，MUST NOT 被要求、自动改写或追溯冻结；
+② **时间冻结引用(time-frozen reference)**：引用陈述某一 Git 版本下文件条目或其过去状态（dated 记录、评审 / 验证 / checkpoint / 状态脊 / seal / 历史等载体中的内容主张）→ MUST 组合文件条目路径与时间（自包含规范定位符，或同记录 / 同一明确限定小节内唯一显式不可变或已归一化提交上下文，或逐引用显式提交绑定）；
 ③ **混合载体(mixed carrier)**：同一载体同时包含当前态字段与 dated 内容主张时，按字段/行(field/line) 分别归类——当前态字段是活路径引用，dated 内容主张是时间冻结引用；
-④ **拒绝隐式上下文(rejected implicit context)**：没有显式时间上下文而使用「当前 HEAD / 最新版本 / mtime」等措辞的写法 MUST NOT 被接受为时空定位。
+④ **拒绝隐式上下文(rejected implicit context)**：没有显式时间上下文而使用「当前 HEAD / 最新版本 / mtime」等措辞的写法 MUST NOT 被接受为文件时空坐标。
 
-**检验问句(test question)**：若目标文件在后续提交发生变化，该陈述是否仍在陈述**旧内容(old content)**？是 → 时间冻结引用；否（应继续指向当前内容）→ 活路径引用。
+**检验问句(test question)**：若目标文件在后续提交发生变化，该陈述是否仍在陈述**旧内容(old content)**？是 → 时间冻结引用；否（应继续指向当前文件）→ 活路径引用。
 
-下表逐行给出 14 个框架面类的分类、判据、义务与既有 owner 指针：
+下表逐行给出 14 个框架面类的分类、可判定判据、义务与既有 owner 指针：
 
 | 面类(face class) | 分类(classification) | 可判定判据(decidable criterion) | 义务(MUST / MAY / MUST NOT) | 既有 owner 指针(existing owner pointer) |
 |------------------|----------------------|----------------------------------|-----------------------------|------------------------------------------|
 | `shared/definitions/`、`shared/guidelines/`、`shared/workflow/`、`shared/patterns/`、`shared/declarations/`、glossary、framework-map、instructions 的交叉引用 | 活路径引用(live path reference) | 指向当前 owner 或节锚，应随原文演化；无时间组件 | MUST 保持空间-only；MUST NOT 被要求冻结、自动改写或追溯加时间组件；仅在明确引用历史内容时 MAY 以时间冻结形态出现 | `shared/guidelines/one-source-of-truth.md`；本页 `Adjacent Concept Boundaries(相邻概念边界)` 节 |
 | docs 链接与 `Source:` pointer grammar | 活路径引用(live path reference) | 路径 + 可选 `#anchor`，无时间组件，指向当前 owner；需要陈述历史内容时改用本机制 | MUST 保持无时间组件与既有 `Source:` pointer 文法；MUST NOT 重定义 `Source:` pointer 文法；MUST NOT 从既有 docs 链接自动推断时间 | `docs/concepts/documentation-model.md` § Source Pointer Grammar |
-| `path#Heading` pinning locator 与 pin 声明 / pin-audit | 活路径引用（空间-only locator） | 路径 + 标题锚点，无时间组件；pin-audit 只解析活载体 | MUST 保持既有语法、语义与既有事实与 finding 集不变；MUST NOT 追加时间组件或作为时空定位符重写；不作为时空定位符 | `shared/definitions/pinning-definitions.md` § 定位符；`scripts/python/pin-audit.py` |
-| `path:line` 文件行引用 | 活路径引用(live path reference) | 路径 + 行号，无时间组件；嵌在 dated 冻结记录中时由该记录上下文绑定 | MUST 保持既有校验与语义；MUST NOT 重定义；作为冻结主张时 MUST 按本页 `Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节绑定时间 | `shared/guidelines/checklist-methodology.md` § file-line |
-| 技能引用（bare / slash / at / `skill:` / 路径） | 活路径 / 名称归一化引用(live reference) | 归一化到技能或命令面，不定位文件内容 | MUST 按既有语法归一化；MUST NOT 被视为时空定位或改成冻结形态；MAY 作为普通路径出现在 dated 记录的上下文绑定中 | `shared/definitions/skill-reference-definitions.md` |
-| 证据 `findings.json` / `evidenceRefs` 与 test-evidence dated 记录 | 混合载体(mixed)：合同字段为活指针；dated 证据的内容主张为时间冻结引用 | `evidenceRefs` 为仓库相对路径或不可逆哈希；记录对某提交内容的断言属 dated record | 合同形状 MUST 不变；dated 证据声明某版本内容时 MUST 以自包含定位符或同记录显式提交上下文绑定；MUST NOT 回溯改写旧证据 | `skills/internal/collect-evidence/references/evidence-contract.md`；`scripts/python/evidence-utils.py` |
-| journal 指针 `persistent:<kind>:<target>[#<anchor>]` / `runtime:<kind>:<target>` 与 `commit:<sha>` | 现有单组件指针文法不变；journal 为 dated 记录 | `persistent:commit:<sha>` 时间-only、路径指针空间-only；并列出现不等于组合定位符 | MUST 保持既有指针文法与封闭 `pointer_kinds`；journal 中的文件内容主张 MUST 以自包含定位符或该记录 / 条目显式提交上下文绑定；MUST NOT 重定义 journal 文法 | `shared/declarations/facts/journal-format.yaml`；`scripts/python/journal-utils.py` |
-| 评审记录 `review.md`（`REVIEW_BASE` / `REVIEW_HEAD`）、验证记录 `verification.md`（`baseline_commit`）、checkpoint（`checkpoints/*.md`）、状态脊（`stage_base_commit` / `spine_stage_base_commit`）、seal 回执（`pinned_commit`） | 时间冻结引用(time-frozen reference)（dated 记录载体） | 对某一提交下内容或状态的主张；字段为记录级显式时间上下文 | MUST 使路径内容主张绑定到该记录唯一不可变或已归一化提交上下文，或使用自包含规范定位符；多提交（base+head）记录 MUST 逐路径绑定对应提交；MUST NOT 把可变 ref 或缩写提交写入冻结锚点；既有字段与格式 MUST 不变 | `skills/external/sdd-loop-driver/references/stage-prompts.md`；`skills/external/sdd-loop-driver/references/state-awareness.md`；`scripts/python/loop-state.py`；`scripts/python/seal-utils.py` |
-| feature 注册表 / 详情、register 的 dated 记录与 Status Tracking 行 | 混合载体(mixed)：当前态字段活引用；dated 记录内容主张时间冻结引用 | 当前 Spec Path / 详情链接 / owner 指针是活引用；dated 行对过去内容的主张属 dated record | 当前态字段 MUST 保持活引用；新建或修改的 dated 内容主张 MUST 按本页 `Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节绑定时间；MUST NOT 回溯改写既有 dated 行 | `.specify/features.md`；`.specify/features/<ID>.md`；`shared/workflow/feature-integration.md` |
-| history / session / knowledge / memory 记录 | 时间冻结引用(time-frozen reference)（dated 记录） | 记录过往会话、知识或决策时对文件内容的引用 | 新建或修改的内容主张 MUST 使用自包含定位符或同记录显式提交上下文；布局与文法 MUST 不变；MUST NOT 回溯重写 | `.specify/history/`、`.specify/session/`、`.specify/knowledge/` |
+| `path#Heading` pinning locator 与 pin 声明 / pin-audit | 活路径引用（空间-only locator；文件内部标题定位） | 路径 + 标题锚点，无时间组件；pin-audit 只解析活载体；文件内部标题定位归相邻机制，不是文件时空坐标 | MUST 保持既有语法、语义与既有事实与 finding 集不变；MUST NOT 追加时间组件或作为文件时空坐标重写；不作为本坐标 | `shared/definitions/pinning-definitions.md` § 定位符；`scripts/python/pin-audit.py` |
+| `path:line` 文件行引用 | 活路径引用（文件内部行定位） | 路径 + 行号，无时间组件；嵌在 dated 冻结记录中时由该记录上下文绑定；文件内部行定位归相邻机制，不是文件时空坐标 | MUST 保持既有校验与语义；MUST NOT 被本协议取代或重定义；作为冻结主张时 MUST 按本页 `Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节绑定时间 | `shared/guidelines/checklist-methodology.md` § file-line |
+| 技能引用（bare / slash / at / `skill:` / 路径） | 活路径 / 名称归一化引用(live reference) | 归一化到技能或命令面，不定位文件条目 | MUST 按既有语法归一化；MUST NOT 被视为文件时空坐标或改成冻结形态；MAY 作为普通路径出现在 dated 记录的上下文绑定中 | `shared/definitions/skill-reference-definitions.md` |
+| 证据 `findings.json` / `evidenceRefs` 与 test-evidence dated 记录 | 混合载体(mixed)：合同字段为活指针；dated 证据的内容主张为时间冻结引用 | `evidenceRefs` 为仓库相对路径或不可逆哈希；记录对某提交下文件条目的断言属 dated record | 合同形状 MUST 不变；dated 证据声明某版本文件条目时 MUST 以自包含定位符或同记录显式提交上下文绑定；MUST NOT 回溯改写旧证据 | `skills/internal/collect-evidence/references/evidence-contract.md`；`scripts/python/evidence-utils.py` |
+| journal 指针 `persistent:<kind>:<target>[#<anchor>]` / `runtime:<kind>:<target>` 与 `commit:<sha>` | 现有单组件指针文法不变；journal 为 dated 记录 | `persistent:commit:<sha>` 时间-only、路径指针空间-only；并列出现不等于组合定位符 | MUST 保持既有指针文法与封闭 `pointer_kinds`；journal 中的文件条目内容主张 MUST 以自包含定位符或该记录 / 条目显式提交上下文绑定；MUST NOT 重定义 journal 文法 | `shared/declarations/facts/journal-format.yaml`；`scripts/python/journal-utils.py` |
+| 评审记录 `review.md`（`REVIEW_BASE` / `REVIEW_HEAD`）、验证记录 `verification.md`（`baseline_commit`）、checkpoint（`checkpoints/*.md`）、状态脊（`stage_base_commit` / `spine_stage_base_commit`）、seal 回执（`pinned_commit`） | 时间冻结引用(time-frozen reference)（dated 记录载体） | 对某一提交下文件条目或状态的主张；字段为记录级显式时间上下文 | MUST 使路径内容主张绑定到该记录唯一不可变或已归一化提交上下文，或使用自包含规范定位符；多提交（base+head）记录 MUST 逐路径绑定对应提交；MUST NOT 把可变 ref 或缩写提交写入冻结锚点；既有字段与格式 MUST 不变 | `skills/external/sdd-loop-driver/references/stage-prompts.md`；`skills/external/sdd-loop-driver/references/state-awareness.md`；`scripts/python/loop-state.py`；`scripts/python/seal-utils.py` |
+| feature 注册表 / 详情、register 的 dated 记录与 Status Tracking 行 | 混合载体(mixed)：当前态字段活引用；dated 记录内容主张时间冻结引用 | 当前 Spec Path / 详情链接 / owner 指针是活引用；dated 行对过去文件条目的主张属 dated record | 当前态字段 MUST 保持活引用；新建或修改的 dated 内容主张 MUST 按本页 `Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节绑定时间；MUST NOT 回溯改写既有 dated 行 | `.specify/features.md`；`.specify/features/<ID>.md`；`shared/workflow/feature-integration.md` |
+| history / session / knowledge / memory 记录 | 时间冻结引用(time-frozen reference)（dated 记录） | 记录过往会话、知识或决策时对文件条目的引用 | 新建或修改的内容主张 MUST 使用自包含定位符或同记录显式提交上下文；布局与文法 MUST 不变；MUST NOT 回溯重写 | `.specify/history/`、`.specify/session/`、`.specify/knowledge/` |
 | Anchor / Goal 定义（`.specify/anchoring/`、`.specify/goals/`） | 活路径引用(live path reference) | 活撰写定义，引用当前档案 | MUST 保持活路径引用；MUST NOT 被强制冻结；MAY 在 dated 记录中作为路径引用由记录上下文绑定 | `shared/definitions/anchor-definitions.md`；`shared/definitions/goal-definitions.md` |
-| 依赖版本 pin（`pyproject.toml` 等） | 非时空定位(non-path-time-positioning)（版本约束） | 工具或依赖版本，不是文件内容定位 | MUST NOT 被当作路径时空定位符或要求时间组件；MAY 按既有依赖管理语义维护 | `pyproject.toml` |
-| 提交与区间引用（`commit:<sha>`、`base..head`、`REVIEW_BASE` / `REVIEW_HEAD`） | 时间-only 身份或区间引用(temporal-only / interval) | 只标识提交或区间，不指向具体路径内容；不可变提交可作记录级上下文；区间不是单文件时间组件 | MUST 保留既有 diff / review 语义；区间 MUST NOT 作为本机制时间组件（`invalid-locator`）；MAY 作同记录上下文（`Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节） | `skills/external/sdd-loop-driver/references/stage-prompts.md`；`shared/workflow/acceptance-hardening.md` |
+| 依赖版本 pin（`pyproject.toml` 等） | 非文件时空坐标(non-file-space-time-coordinate)（版本约束） | 工具或依赖版本，不是文件条目定位 | MUST NOT 被当作文件时空坐标或要求时间组件；MAY 按既有依赖管理语义维护 | `pyproject.toml` |
+| 提交与区间引用（`commit:<sha>`、`base..head`、`REVIEW_BASE` / `REVIEW_HEAD`） | 时间-only 身份或区间引用(temporal-only / interval) | 只标识提交或区间，不指向具体文件条目内容；不可变提交可作记录级上下文；区间不是单文件时间组件 | MUST 保留既有 diff / review 语义；区间 MUST NOT 作为本机制时间组件（`invalid-locator`）；MAY 作同记录上下文（`Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)` 节） | `skills/external/sdd-loop-driver/references/stage-prompts.md`；`shared/workflow/acceptance-hardening.md` |
 | commands / templates / skills / agents 指令面 | 活指令文本(live instruction face) | 引用 owner 或路径应始终指向当前规范 | MUST 保持自身路径引用为活引用；写入或核验冻结引用的指令 MUST 以指针引用概念 owner `shared/definitions/path-time-positioning-definitions.md`（适用处引用引擎 `scripts/python/path-time-positioning.py` 的 `check`）；MUST NOT 复制 owner 判据或强制冻结活引用 | 模板 / 技能 / 代理指令各自的既有 owner；本页 `Compatibility, Migration and Non-Goals(兼容、迁移与非目标)` 节 |
 
-**分类约束(constraints)**：本表 MUST NOT 与活路径 / 时间冻结判据矛盾，MUST NOT 要求冻结活路径引用，MUST NOT 禁止时间敏感面使用同记录上下文绑定形态，MUST NOT 重定义任何既有指针前缀或文法，也 MUST NOT 发明第二套指针文法；既有文法（`path`、`path#Heading`、`path:line`、`evidenceRefs`、`commit:<sha>`、`runtime:*`、`persistent:*`、`Source:` pointer、技能引用）保持原样。新义务只适用于新建或修改的内容，不回溯回填。
+**分类约束(constraints)**：本表 MUST NOT 与活路径 / 时间冻结判据矛盾，MUST NOT 要求冻结活路径引用，MUST NOT 禁止时间敏感面使用同记录上下文绑定形态，MUST NOT 重定义任何既有指针前缀或文法，也 MUST NOT 发明第二套指针文法；既有文法（`path`、`path#Heading`、`path:line`、`evidenceRefs`、`commit:<sha>`、`runtime:*`、`persistent:*`、`Source:` pointer、技能引用）保持原样，检验问句保持不变。新义务只适用于新建或修改的内容，不回溯回填。
 
 ## Compatibility, Migration and Non-Goals(兼容、迁移与非目标)
 
@@ -180,20 +181,22 @@
 
 **迁移范围(migration)**：本机制 MUST NOT 对既有 spec、docs、features、history、session、knowledge、evidence、journal 与 dated 记录做全仓重写或回溯回填(no repo-wide rewrite or backfill)；新义务只适用于新建或修改的内容；既有 `base..head` 区间语义与 review / acceptance 归属不变；模板与指令面更新后使未来输出自然合规，既有守卫断言 MUST NOT 被削弱。
 
-**历史交付与旧格式(historical delivery and legacy rejection)**：历史交付 `135-path-time-positioning` 及其规格、证据与状态只读保留，不清除、不回溯改写、不回退；旧格式 `<40hex>:<path>` 与 selector 形态输入一律判 `invalid-locator`（退出 1）拒绝——本能力于 2026-12-22 刚合入、尚无持久旧坐标需要兼容，明确拒绝可避免两套格式并存造成混淆。
+**历史交付只读(historical delivery read-only)**：历史交付 `135-path-time-positioning` 及其规格、证据与状态只读保留，不清除、不回溯改写、不回退；其坐标协议定义由本页取代声明取代，历史交付记录本身保持原样。
 
-**非目标(non-goals)**：本机制 MUST NOT 引入第二套存储、注册表、数据库、常驻服务、调度器、队列、缓存、持久索引或账本、运行时平台或第三方依赖；MUST NOT 访问网络、自动 fetch、修改 Git 历史或 push；MUST NOT 新增 `/speckit.*` 命令或技能、守护进程或新的强制工作流门(forced gate)；MUST NOT 回溯重写既有记录或改变既有 owner 语义；MUST NOT 接受区间或相对 revision 表达式作为单文件时间组件；MUST NOT 跟随重命名历史；不做 `git blame` 语义；不做语言特定符号解析；MUST NOT 以 mtime 或「最新 HEAD」作时间定位；MUST NOT 强迫冻结活路径；内容哈希或内容标识 MUST NOT 替代时空定位，也不从哈希反推路径或内容位置。
+**旧格式与 selector 拒绝理由(legacy format and selector rejection rationale)**：旧格式 `<40hex>:<path>`（含 `<commit-id>:<path>` 与带 `#line=`/`#heading=`/`#symbol=` 的旧坐标）以及任何 selector 形态输入（`#…` 出现在 `<hash>` 位置或坐标尾部、`[#<selector>]` 作为定位符组成部分）在文本定位符动作中 MUST 一律判 `invalid-locator`（退出 1）拒绝，MUST NOT 自动转换、兼容接受或降级。裁决理由：本能力于 2026-12-22 刚合入、尚无历史持久坐标需要兼容；明确拒绝旧格式与 selector 形态可避免两套格式(dual-format)并存造成混淆(confusion)，是「不易混淆、易用」的关键。
+
+**非目标(non-goals)**：本机制 MUST NOT 引入第二套存储、注册表、数据库、常驻服务、调度器、队列、缓存、持久索引或账本、运行时平台或第三方依赖；MUST NOT 访问网络、自动 fetch、修改 Git 历史或 push；MUST NOT 新增 `/speckit.*` 命令或技能、守护进程或新的强制工作流门(forced gate)；MUST NOT 回溯重写既有记录或改变既有 owner 语义；MUST NOT 接受区间或相对 revision 表达式作为单文件时间组件；MUST NOT 跟随重命名历史；不做 `git blame` 语义；不做语言特定符号解析；MUST NOT 以 mtime 或「最新 HEAD」作时间定位；MUST NOT 强迫冻结活路径；内容哈希或内容标识 MUST NOT 替代时空坐标，也不从哈希反推路径或内容位置。
 
 ## Declarations and Engine Pointers(声明事实与引擎指针)
 
 **语义 owner 指针(semantic owner pointer)**：本文件 `shared/definitions/path-time-positioning-definitions.md`（运行时镜像 `.specify/shared/definitions/path-time-positioning-definitions.md`）是「文件时空坐标(File Space-Time Coordinate)」的单一语义 owner(single semantic owner)；其他位置 MUST 只按路径或节锚引用本页，MUST NOT 提供第二定义点或复述本页的闭集、表格或判据。
 
-**最小声明事实指针(declaration fact pointer)**：机器可读的封闭值域由唯一最小声明事实 `shared/declarations/facts/path-time-positioning.yaml`（登记于 `shared/declarations/contract.yaml`；运行时镜像 `.specify/shared/declarations/facts/path-time-positioning.yaml`）单一声明，并经 `scripts/python/declaration_reader.py` 读取。各封闭值域的成员只在声明事实出现一次；本页与引擎不复述第二份成员清单，只以指针抵达。
+**声明事实指针(declaration fact pointer)**：机器可读闭集由唯一最小声明事实 `shared/declarations/facts/path-time-positioning.yaml` 单一声明（运行时镜像 `.specify/shared/declarations/facts/path-time-positioning.yaml`），并由 `scripts/python/declaration_reader.py` 只读读取。各封闭值域的成员只在声明事实出现一次；本页与引擎不复述第二份成员清单，只以指针抵达。
 
-**只读确定性引擎指针(read-only deterministic engine pointer)**：唯一引擎为 `scripts/python/path-time-positioning.py`（运行时镜像 `.specify/scripts/python/path-time-positioning.py`），是显式调用、只读、离线、确定性的解析与校验工具，具有四个封闭动作；其动作语义、输出 schema、错误模板与退出码语义归本页 `Resolution and Validation Semantics(解析与校验语义)` 节及声明事实拥有，代码不持有第二份对外值域副本。
+**只读确定性引擎指针(read-only deterministic engine pointer)**：唯一引擎为 `scripts/python/path-time-positioning.py`（运行时镜像 `.specify/scripts/python/path-time-positioning.py`），是显式调用、只读、离线、确定性的解析与校验工具，动作封闭为四值且无第五动作、无子命令、无第二引擎；动作语义、输出 schema、错误模板与退出码归本页 `Resolution and Validation Semantics(解析与校验语义)` 节及声明事实拥有，代码不持有第二份对外闭集副本。
 
-**事实三层启动校验(declaration fact three-layer startup validation)**：引擎在每次动作执行前（`-h` / `--help` / `--version` 除外）经 `scripts/python/declaration_reader.py` 从引擎所属仓库加载并校验声明事实 `path-time-positioning`，执行三层启动校验(three-layer startup validation)：层 A1（CLI 用法/选项矩阵——`--action {parse,format,resolve,check}` 合法选项域为协议接口固定常量，在 fact 加载前校验）、层 A2（顶层/statement 键集、类型/结构与协议标量常量 `scheme_prefix: "file://"`、`filepath_hash_separator: "@"`、退出码 0/1/2 校验）、层 B（四个封闭成员词表作为运行时发射/分类词汇仅来自读取结果并作为唯一发射词汇，不硬编码第二份运行时成员表）；事实缺失、损坏、结构不合或协议标量常量失配 MUST 以退出 2 失败关闭且不输出结果，MUST NOT 静默默认或返回成功。
+**事实三层启动校验(declaration fact three-layer startup validation)**：引擎在每次动作执行前（`-h` / `--help` / `--version` 除外）经 `scripts/python/declaration_reader.py` 从引擎所属仓库加载并校验声明事实 `path-time-positioning`，执行三层启动校验(three-layer startup validation)：层 A1（CLI 用法/选项矩阵——`--action {parse,format,resolve,check}` 合法选项域为协议接口固定常量，在 fact 加载前校验；允许且必须硬编码该协议固定选项域元组，不属第二份成员词表）；层 A2（顶层/statement 键集、类型/结构与协议标量常量校验，协议标量常量由协议接口固定，允许且必须校验）；层 B（四个成员词表 `actions`/`time_input_categories`/`result_categories`/`workspace_observations` 作为运行时发射/分类/派发词汇，其成员 MUST 仅来自该次读取结果并作为唯一发射词汇，引擎 MUST NOT 硬编码并行的运行时成员表，也不得对这些成员做集合/键集合相等断言 against 硬编码期望值；「无第二份硬编码值域副本」专指层 B）。事实缺失、损坏、结构不合、键集失配或协议标量常量失配 MUST 以退出 2 失败关闭且不输出结果，MUST NOT 静默默认或返回成功。
 
-**镜像与复制指针(mirror and replication pointers)**：框架源改动先落 `shared/` 与 `scripts/`；运行时镜像经 `scripts/python/sync-mirrors.py` 生成且与本页、声明事实、引擎各自逐字节一致（`.specify/shared/definitions/path-time-positioning-definitions.md`、`.specify/shared/declarations/facts/path-time-positioning.yaml`、`.specify/scripts/python/path-time-positioning.py`），MUST NOT 手改镜像；分发与副本沿用既有生成器，不新增第二套投影机制。
+**镜像与复制指针(mirror and replication pointers)**：框架源改动先落 `shared/` 与 `scripts/`；运行时镜像由 `scripts/python/sync-mirrors.py` 生成且与本页、声明事实、引擎各自逐字节一致（`.specify/shared/definitions/path-time-positioning-definitions.md`、`.specify/shared/declarations/facts/path-time-positioning.yaml`、`.specify/scripts/python/path-time-positioning.py`），MUST NOT 手改镜像；分发与副本沿用既有生成器，不新增第二套投影机制。
 
 **无第二机制成员(non-membership of any second mechanism)**：本概念的全部机制成员恰为语义 owner 本页、单一声明事实 `shared/declarations/facts/path-time-positioning.yaml`、单一引擎 `scripts/python/path-time-positioning.py` 与既有面的最小指针接线、登记与守卫；MUST NOT 存在第二套存储、注册表、数据库、服务、调度器、队列、缓存、持久索引、依赖、第二引擎或第二定义点。
