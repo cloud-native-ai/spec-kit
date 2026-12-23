@@ -49,7 +49,7 @@
 | quickstart.md | 87 | `.specify/specs/126-analyze-report-persistence/quickstart.md` | S-1…S-4（S-3 检查器调用按例声明前提；S-4 实测） |
 | research.md | 130 | `.specify/specs/126-analyze-report-persistence/research.md` | Q1–Q9 / M-01…M-10 / C-D1…C-D5 |
 | feature-ref.md | 107 | `.specify/specs/126-analyze-report-persistence/feature-ref.md` | 9 交付根 + 镜像映射 + FR→条款 23 行 + SC→证据 10 行 |
-| contracts/ ×5 | 141（25/33/25/29/27） | `.specify/specs/126-analyze-report-persistence/contracts/` | 5 份契约 33 条款 C-01…C-33（persistence-carrier 6 / ledger-records 9 / digest-and-checker 5 / owner-and-wiring 7 / guard-and-boundary 6） |
+| contracts/ ×5 | 141（digest 25 / guard 27 / ledger 33 / owner 29 / persistence 27） | `.specify/specs/126-analyze-report-persistence/contracts/` | 5 份契约 33 条款 C-01…C-33（persistence-carrier 6 / ledger-records 9 / digest-and-checker 5 / owner-and-wiring 7 / guard-and-boundary 6） |
 | verification.md | 137 | `.specify/specs/126-analyze-report-persistence/verification.md` | 红跑五键块；smoke 三键；SC-001…SC-010 行；RS-006/007/008 joint_acceptance；GATE-1…5；HARD_GATE base/end |
 | checklists/ | — | `.specify/specs/126-analyze-report-persistence/checklists/` | `requirements.md` + `requirements-quality-2026-12-16.md`（40 CHK / 14 类高风险面） |
 | checkpoints/ | — | `.specify/specs/126-analyze-report-persistence/checkpoints/` | 01-requirements … 07-implement 七份阶段 checkpoint |
@@ -58,7 +58,7 @@
 | Owner page | 151 | `shared/definitions/analyze-report-definitions.md`（镜像 `.specify/shared/definitions/analyze-report-definitions.md`） | 持久化契约唯一 owner（12 章 / 12 双语标题 / 7 双语术语；byte-identical 镜像） |
 | Checker | 908 | `scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`） | 只读 stdlib 检查器：`--spec-dir/--round/--repo/--json`，退出码 0/1/2，verdict match/stale/missing-digest/invalid，-h/--help/--version，未声明选项 exit 2 |
 | Guard module | 1871 | `tests/contract/test_analyze_report_persistence.py` | 40 个测试函数：C-01…C-33 红/绿 fixture + 结构断言 + EAS 字面钉 + fresh-init 分发 |
-| Lifecycle carriers | 157 / 101 | `.specify/features.md`（126 行）/ `.specify/features/126-analyze-report-persistence.md` | 本评审迁移 `Implemented → Ready for Review`（Total Features 121） |
+| Lifecycle carriers | 157 / 109 | `.specify/features.md`（126 行）/ `.specify/features/126-analyze-report-persistence.md` | 本评审迁移 `Implemented → Ready for Review`（Total Features 121） |
 | Review evidence | 本文件 + 1 | `.specify/specs/126-analyze-report-persistence/test-evidence/review-report.md` · `review-targeted-run.txt` | 四段 + ARC + 迁移 + 定向重跑/探测器读数 |
 
 ## 1. Process Execution Timeline
