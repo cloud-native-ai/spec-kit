@@ -1,0 +1,70 @@
+# T035 — Script Interface Contract check (implement pkg3)
+
+- date: 2026-12-23
+- subject: `scripts/python/path-time-positioning.py` (mirror `.specify/scripts/python/path-time-positioning.py` byte-identical)
+
+## Scoped check over the new engine (zero violations)
+
+```text
+$ python3 .specify/scripts/python/script-interface-check.py --files scripts/python/path-time-positioning.py
+candidates=1 applicable=1 exempt=1 violations=0
+rc=0
+```
+
+JSON form of the same probe (key readings):
+
+```text
+$ python3 .specify/scripts/python/script-interface-check.py --files scripts/python/path-time-positioning.py --json
+rc=0
+violations=0
+violation_rows=[]
+findings=[]
+applicable=1 exempt=1
+candidate.path=scripts/python/path-time-positioning.py
+candidate.applicable=true basis=marker-fired decided_by=run-semantics
+candidate.help=true
+candidate.help_content={"usage": true, "options": true, "side-effects": true, "exit-codes": true}
+candidate.version="path-time-positioning.py 0.0.22"
+candidate.version_ok=true
+candidate.unknown_rejected=true
+candidate.rejection={"exit_non_zero": true, "output_before_action": true, "recognized_does_not_rescue": true, "rescue_basis": "rejected", "rescued_by_declaration": false, "separator_respected": true}
+candidate.zero_side_effect=true
+mode=subset
+exemptions=[{"basis": "optional-read-only", "path": "scripts/python/path-time-positioning.py"}]
+```
+
+Mirror projection check:
+
+```text
+$ python3 .specify/scripts/python/script-interface-check.py --check-projection
+candidates=0 applicable=0 exempt=0 violations=0
+proj_rc=0
+```
+
+Full raw output: `.specify/specs/137-file-spacetime-coordinate/test-evidence/script-interface-check.raw.txt`.
+
+Note: the unscoped full-repository invocation probes every candidate including
+`scripts/bash/run-tests.sh`, which launches the whole test suite inside the probe
+sandbox and exhausts the 900s probe budget (203 unrelated candidates reported
+`probe-budget-exhausted`/pre-existing findings; no violation row was reported for
+`scripts/python/path-time-positioning.py` before the budget trip). Verification was
+therefore scoped to the new engine file with `--files`, which is the checker's
+supported subset mode (`mode: "subset"`) and the same scoping used by the historical
+feature 135 evidence. Zero violation rows were reported for the new engine.
+
+## Direct flag readings (engine source)
+
+```text
+$ python3 scripts/python/path-time-positioning.py --help
+usage/options/side-effects/exit-codes labels present; zero side effects
+$ python3 scripts/python/path-time-positioning.py --version
+path-time-positioning.py 0.0.22
+$ python3 scripts/python/path-time-positioning.py --action parse --locator file://src/app.py@0123456789abcdef0123456789abcdef01234567 --bogus
+path-time-positioning: unrecognized option: --bogus  (exit 2, stdout empty)
+$ python3 scripts/python/path-time-positioning.py --action parse --locator file://src/app.py@0123456789abcdef0123456789abcdef01234567 -- --bogus
+path-time-positioning: unrecognized option: --bogus  (exit 2, stdout empty)
+```
+
+Result: `violations=0`, `violation_rows=[]`, exit 0; four help labels present; single-line
+`--version` via `script_interface_cli.py` runtime framework version; undeclared options
+(including after bare `--`) rejected with exit 2 before any read; zero side effects.

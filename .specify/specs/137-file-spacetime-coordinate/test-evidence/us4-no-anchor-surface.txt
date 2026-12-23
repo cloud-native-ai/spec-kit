@@ -1,0 +1,57 @@
+# US4 No-Anchor / Content-Identity Surface Evidence — 137-file-spacetime-coordinate (T037)
+
+- Date: 2026-12-23
+- Tasks: T037
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## Scan for removed-surface tokens (expect zero hits)
+
+command:
+`grep -n -E 'anchor_kinds|anchor-unresolvable|content-mismatch|content_identity' scripts/python/path-time-positioning.py shared/definitions/path-time-positioning-definitions.md shared/declarations/facts/path-time-positioning.yaml`
+exit_code: 1 (no matches)
+result: zero hits for all four tokens across engine, owner and declaration fact.
+mirror copies (read-only `cmp` -> rc 0): `.specify/scripts/python/path-time-positioning.py`, `.specify/shared/definitions/path-time-positioning-definitions.md`, `.specify/shared/declarations/facts/path-time-positioning.yaml`.
+
+## Engine CLI help surface (expect zero anchor/selector/content_identity flags)
+
+command:
+`python3 scripts/python/path-time-positioning.py --help | grep -i -E 'anchor|selector|content.?identity'`
+exit_code: 1 (no matches)
+closed options shown by help:
+```
+usage: path-time-positioning.py [-h] [--action {parse,format,resolve,check}]
+  --action {parse,format,resolve,check}
+  --locator TEXT
+  --structured JSON
+  --repo PATH
+  --format {text,json}
+  --version
+```
+
+## Four-action dispatch and single closed entry
+
+- engine entry files: `scripts/python/path-time-positioning.py` and its `.specify/scripts/python/` mirror only (`ls scripts/python/*path*time*.py .specify/scripts/python/*path*time*.py` -> one source file + one mirror).
+- layer A1 option-domain tuple in `_validate_matrix`: `action_option_domain = ("parse", "format", "resolve", "check")` (line 166); `_dispatch` (line 1177) branches on `action == "parse"` / `"format"` / `"resolve"` and otherwise `_cmd_check`; no fifth action, no subcommand, no second engine.
+- `tests/contract/test_path_time_positioning_engine.py::test_single_entry_four_actions` passed in the engine guard run (exit 0).
+
+## Selector-form text and removed structured keys behavior
+
+- selector-form text (parse):
+  command: `python3 scripts/python/path-time-positioning.py --action parse --locator "file://src/app.py@0123456789abcdef0123456789abcdef01234567#line=3" --format json`
+  exit_code: 1
+  stdout: `{"schema_version":1,"action":"parse","locator":"file://src/app.py@0123456789abcdef0123456789abcdef01234567#line=3","result":"invalid-locator","message":"selector is not part of a file coordinate"}`
+- structured `anchor` key (format):
+  command: `python3 scripts/python/path-time-positioning.py --action format --structured '{"filepath":"src/app.py","hash":"0123456789abcdef0123456789abcdef01234567","anchor":"line=1"}' --format json`
+  exit_code: 2
+  stdout: (empty)
+  stderr: `path-time-positioning: malformed structured input: unknown key 'anchor'`
+- structured `selector` key (resolve):
+  command: `python3 scripts/python/path-time-positioning.py --action resolve --repo /nonexistent --structured '{"filepath":"src/app.py","hash":"0123456789abcdef0123456789abcdef01234567","selector":"#line=1"}' --format json`
+  exit_code: 2
+  stdout: (empty)
+  stderr: `path-time-positioning: malformed structured input: unknown key 'selector'`
+- structured `content_identity` key (resolve):
+  command: `python3 scripts/python/path-time-positioning.py --action resolve --repo /nonexistent --structured '{"filepath":"src/app.py","hash":"0123456789abcdef0123456789abcdef01234567","content_identity":"0123456789abcdef0123456789abcdef01234567"}' --format json`
+  exit_code: 2
+  stdout: (empty)
+  stderr: `path-time-positioning: malformed structured input: unknown key 'content_identity'`
