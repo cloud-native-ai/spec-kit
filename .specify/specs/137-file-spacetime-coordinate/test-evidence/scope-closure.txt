@@ -179,3 +179,45 @@ findings: 47 pre-existing tracked-ignored + 1 untracked-unignored-outside-candid
 ```
 
 The 6-path candidate set is fully `intended`; no denied candidate is staged.
+
+### Candidate set C — candidate close-out tree (T059–T061 pre-C commit)
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py classify --repo . \
+    --intended .specify/specs/137-file-spacetime-coordinate/tasks.md \
+    --intended .specify/specs/137-file-spacetime-coordinate/verification.md \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/scope-closure.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/gate1-run.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/gate1-failed-names-current.txt \
+    -- <the same 5 paths>
+results: 5/5 verdict=intended; denied candidates = 0; rc=0
+findings: 47 pre-existing tracked-ignored paths (none a candidate)
+```
+
+The 5-path candidate set is fully `intended`; no denied candidate is staged.
+
+## 7. Final classification at candidate tree C
+
+```text
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb | wc -l
+180
+$ git ls-files --others --exclude-standard | sort
+.specify/specs/137-file-spacetime-coordinate/test-evidence/gate1-failed-names-current.txt
+.specify/specs/137-file-spacetime-coordinate/test-evidence/gate1-run.txt
+# (2 untracked at capture), union = 182
+```
+
+Final classification of the union (182 = 180 tracked diff + 2 untracked):
+
+- EAS snapshot members: 27 (27/27 present; recomputed `list_sha256` matches header
+  `a7e29a69f1e571a14f943d6ed210be3eb6c6a65479d0c18dc664c44702e66bc1`)
+- spec-subtree evidence class (`.specify/specs/137-file-spacetime-coordinate/`): 131
+- stage wrap-up records (`.specify/{session,feedback,exec-quant/records,retention/closeout}/`): 24
+- plan-declared in-place update class outside the above: 0 (`.specify/glossary.md` is an EAS member)
+- OUTSIDE allowed-delta set: **0**
+- feature-authored violations: **0**
+
+The close-out commit B subsequently adds spec-subtree evidence paths (`closure-verdict.json`,
+`stage-evidence-index.md`, close-out receipt, rerun payload): the post-B union grows only in the
+spec-subtree evidence class; OUTSIDE allowed-delta count and feature-authored violation count remain 0.
+The B candidate-set classify reading is recorded in `test-evidence/close-out-receipt.txt`.
