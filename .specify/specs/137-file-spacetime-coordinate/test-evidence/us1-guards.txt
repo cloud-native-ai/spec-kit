@@ -1,0 +1,52 @@
+# US1 Guards Evidence — 137-file-spacetime-coordinate (implement pkg2, T018)
+
+- Date: 2026-12-23
+- Tasks: T014, T015, T016, T017, T018
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## T018 guard tests (unique test entry, targeted --workers 4)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows --workers 4`
+exit_code: 0
+result: `2 passed in 0.50s`
+raw_output: `.specify/specs/137-file-spacetime-coordinate/test-evidence/us1-guards.raw.txt`
+
+## Term and alias grep readings (owner / glossary / framework-map)
+
+literal preferred term `文件时空坐标(File Space-Time Coordinate)`:
+- owner_count=4
+- glossary_count=1
+- framework_map_count=3
+
+alias presence (literal substring counts; `-F` fixed string):
+`文件时空坐标(File Space-Time Coordinate) | owner=4 glossary=1 framework-map=3`
+`文件的时空坐标 | owner=1 glossary=1 framework-map=0`
+`时空坐标 | owner=9 glossary=1 framework-map=3`
+`coordinate | owner=5 glossary=1 framework-map=2`
+`file spacetime coordinate | owner=1 glossary=1 framework-map=0`
+`spacetime coordinate | owner=1 glossary=1 framework-map=0`
+`file coordinate | owner=4 glossary=1 framework-map=0`
+
+framework-map rows (three-column three-row form; paths resolvable):
+- line 77 owner row: `文件时空坐标(File Space-Time Coordinate) definitions` -> `shared/definitions/path-time-positioning-definitions.md`
+- line 78 fact row: `文件时空坐标(File Space-Time Coordinate) declaration fact` -> `shared/declarations/facts/path-time-positioning.yaml`
+- line 79 engine row: `文件时空坐标(File Space-Time Coordinate) engine` -> `scripts/python/path-time-positioning.py`
+
+## Glossary conflict detection / validation (T016)
+
+initial conflict detection before in-place update:
+command: `python3 scripts/python/glossary-utils.py --action detect-conflict --canonical "文件时空坐标(File Space-Time Coordinate)" --variants "文件的时空坐标, 时空坐标, coordinate, file spacetime coordinate, spacetime coordinate, file coordinate, Path-Time Positioning（文件路径的时空定位）, 文件路径的时空定位"`
+output: `{"conflict": true, "kind": "homophone/near-duplicate", "collidesWith": ["Path-Time Positioning（文件路径的时空定位）"]}`
+resolution: existing proposed entry updated in place at `.specify/glossary.md:216`; no second entry created; legacy name kept only as historical alias variant.
+
+post-update validation:
+command: `python3 scripts/python/glossary-utils.py --action validate`
+output: `{"valid": true, "path": "<worktree>/.specify/glossary.md"}`
+exit_code: 0
+
+## Mirror parity (source vs .specify mirror, byte-identical)
+
+- `cmp shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md` -> rc 0
+- `cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md` -> rc 0
+- `sync-mirrors.py --write --only` run for each edited framework source before `cmp`.

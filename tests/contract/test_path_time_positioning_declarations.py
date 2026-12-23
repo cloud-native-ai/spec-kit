@@ -1,10 +1,11 @@
-"""Contract guard: the minimal declaration fact and append-only registration (Feature 135).
+"""Contract guard: the minimal declaration fact and append-only registration (Feature 137).
 
-Covers `contracts/declaration-and-wiring.contract.md` C-49 / C-56:
-the fact schema and closed members, the append-only `contract.yaml`
-registration line (121 -> 122) read through `declaration_reader.py`, tampered /
-corrupt / missing fact counterexamples (engine exit 2 via a tmp_path copy),
-and byte-level mirror parity for the fact and the registration file.
+Covers `contracts/declaration-and-wiring.contract.md` C-38…C-40 / C-50:
+the fact schema with the exact six-key statement and two-key canonical tokens,
+the nine closed result categories, the append-only `contract.yaml` registration
+line (121 -> 122) read through `declaration_reader.py`, tampered / corrupt /
+missing fact counterexamples (engine exit 2 via a tmp_path copy), and byte-level
+mirror parity for the fact and the registration file.
 """
 from __future__ import annotations
 
@@ -34,6 +35,8 @@ CONTRACT = ROOT / CONTRACT_REL
 CONTRACT_MIRROR = ROOT / CONTRACT_MIRROR_REL
 ENGINE = ROOT / ENGINE_REL
 
+FULL40 = "0123456789abcdef0123456789abcdef01234567"
+
 # Feature-base content hash of the 121-line shared/declarations/contract.yaml.
 CONTRACT_BASELINE_LINES = 121
 CONTRACT_BASELINE_SHA256 = (
@@ -44,7 +47,6 @@ REGISTRATION_LINE = "path-time-positioning: shared/declarations/facts/path-time-
 TOP_LEVEL_KEYS = ("fact", "kind", "statement", "consumers", "former_carriers")
 STATEMENT_KEYS = (
     "actions",
-    "anchor_kinds",
     "time_input_categories",
     "result_categories",
     "workspace_observations",
@@ -52,21 +54,15 @@ STATEMENT_KEYS = (
     "exit_codes",
 )
 ACTIONS = ["parse", "format", "resolve", "check"]
-ANCHOR_KINDS = ["line", "heading", "symbol"]
 TIME_INPUT_CATEGORIES = ["full-commit", "abbreviated-commit", "mutable-ref"]
 RESULT_CATEGORIES = [
     "resolved", "invalid-locator", "unsafe-path", "revision-unresolvable",
-    "path-absent", "not-a-file", "anchor-unresolvable", "content-mismatch",
-    "object-missing", "not-a-git-repo", "unreadable",
+    "path-absent", "not-a-file", "object-missing", "not-a-git-repo", "unreadable",
 ]
 WORKSPACE_OBSERVATIONS = ["not-applicable", "clean", "dirty", "absent"]
 CANONICAL_FORM_TOKENS = {
-    "temporal_path_separator": ":",
-    "anchor_lead": "#",
-    "anchor_kind_value_separator": "=",
-    "escape_lead": "%",
-    "escape_percent": "%25",
-    "escape_hash": "%23",
+    "scheme_prefix": "file://",
+    "filepath_hash_separator": "@",
 }
 EXIT_CODES = {"ok": "0", "locator-failure": "1", "input-error": "2"}
 
@@ -84,7 +80,7 @@ def _require_fact_subject() -> None:
 def _load_reader():
     reader_path = ROOT / READER_REL
     assert reader_path.is_file(), f"missing subject: {READER_REL}"
-    spec = importlib.util.spec_from_file_location("declaration_reader_135", reader_path)
+    spec = importlib.util.spec_from_file_location("declaration_reader_137", reader_path)
     assert spec is not None and spec.loader is not None, "unable to load declaration_reader.py"
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -127,10 +123,11 @@ def _check_fact_schema(text: str) -> None:
     assert isinstance(statement, dict), "statement must be a mapping"
     assert list(statement) == list(STATEMENT_KEYS), (
         f"statement keys must be {list(STATEMENT_KEYS)} in order, got {list(statement)}")
+    assert "anchor_kinds" not in statement, "statement must not retain anchor_kinds"
+    assert "anchor_kinds" not in text, "fact must not retain anchor_kinds"
 
     checks = (
         ("actions", ACTIONS),
-        ("anchor_kinds", ANCHOR_KINDS),
         ("time_input_categories", TIME_INPUT_CATEGORIES),
         ("result_categories", RESULT_CATEGORIES),
         ("workspace_observations", WORKSPACE_OBSERVATIONS),
@@ -145,6 +142,10 @@ def _check_fact_schema(text: str) -> None:
         f"canonical_form_tokens keys drifted: {list(tokens)}")
     for key, expected in CANONICAL_FORM_TOKENS.items():
         assert str(tokens[key]) == expected, (key, tokens[key], expected)
+    for retired in ("temporal_path_separator", "anchor_lead",
+                    "anchor_kind_value_separator", "escape_lead",
+                    "escape_percent", "escape_hash"):
+        assert retired not in tokens, f"canonical_form_tokens retains removed token {retired!r}"
 
     exit_codes = statement["exit_codes"]
     assert isinstance(exit_codes, dict), "exit_codes must be a mapping"
@@ -191,6 +192,12 @@ def _append_member(text: str, key: str, member: str) -> str:
     raise AssertionError(f"fixture could not locate block list {key!r}")
 
 
+def _insert_leftover_anchor_kinds(text: str) -> str:
+    marker = "statement:\n"
+    assert marker in text, "fixture could not locate statement block"
+    return text.replace(marker, marker + "  anchor_kinds:\n    - line\n", 1)
+
+
 def _engine_repo_copy(tmp_path: Path) -> Path:
     assert ENGINE.is_file(), f"missing subject: {ENGINE_REL}"
     repo = tmp_path / "engine_repo"
@@ -235,6 +242,7 @@ def test_registration_line_append_only_and_reader_reads():
     fact = reader.load_fact(ROOT, "path-time-positioning")
     statement = fact["body"]["statement"]
     assert list(statement) == list(STATEMENT_KEYS)
+    assert "anchor_kinds" not in statement
 
     reader_cli = ROOT / ".specify" / "scripts" / "python" / "declaration_reader.py"
     assert reader_cli.is_file(), "missing subject: .specify/scripts/python/declaration_reader.py"
@@ -250,6 +258,8 @@ def test_registration_line_append_only_and_reader_reads():
     assert set(body["statement"]) == set(STATEMENT_KEYS)
     assert body["statement"] == statement
     assert body["statement"]["result_categories"] == RESULT_CATEGORIES
+    assert len(body["statement"]["result_categories"]) == 9
+    assert body["statement"]["canonical_form_tokens"] == CANONICAL_FORM_TOKENS
 
 
 def test_fact_tamper_and_drift_counterexamples(tmp_path):
@@ -272,6 +282,15 @@ def test_fact_tamper_and_drift_counterexamples(tmp_path):
     assert wrong_kind != original
     with pytest.raises(AssertionError):
         _check_fact_schema(wrong_kind)
+    leftover_anchor = _insert_leftover_anchor_kinds(original)
+    assert leftover_anchor != original
+    with pytest.raises(AssertionError):
+        _check_fact_schema(leftover_anchor)
+    wrong_scheme = original.replace(
+        'scheme_prefix: "file://"', 'scheme_prefix: "http://"', 1)
+    assert wrong_scheme != original
+    with pytest.raises(AssertionError):
+        _check_fact_schema(wrong_scheme)
     _check_fact_schema(original)
 
     # Contract drift counterexamples (missing last line, extra line, edited prefix).
@@ -309,14 +328,14 @@ def test_fact_tamper_and_drift_counterexamples(tmp_path):
     def _parse_with(engine: Path):
         return subprocess.run(
             [sys.executable, str(engine), "--action", "parse",
-             "--locator", "0123456789abcdef0123456789abcdef01234567:src/app.py",
+             "--locator", f"file://src/app.py@{FULL40}",
              "--format", "json"],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
     ok = _parse_with(eng_engine)
     assert ok.returncode == 0, ok.stderr.decode("utf-8", "replace")[:300]
 
-    fact.write_text(tampered, encoding="utf-8")
+    fact.write_text(leftover_anchor, encoding="utf-8")
     bad = _parse_with(eng_engine)
     assert bad.returncode == 2, (bad.returncode, bad.stdout, bad.stderr)
     assert bad.stdout == b""

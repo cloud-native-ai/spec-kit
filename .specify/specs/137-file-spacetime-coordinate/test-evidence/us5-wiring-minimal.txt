@@ -1,0 +1,36 @@
+# US5 Wiring Minimal Set Measured Classification Evidence — 137-file-spacetime-coordinate (T049)
+
+- Date: 2026-12-23
+- Tasks: T049 (blockedBy T048)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. 16-source grep measurement
+
+command:
+`grep -rnE 'path-time-positioning|path_time_positioning|Path-Time Positioning|anchor_kinds|#line=|#heading=|#symbol=|<commit-id>|<commit>:' shared/workflow templates/commands skills/internal skills/external`
+
+result: 17 hit lines total:
+- 16 wiring sources, exactly one pointer hit each (`WIRING_FILES_WITH_HITS=16`, `EACH_WIRING_ONE_HIT=True`):
+  - 3 shared workflows: `shared/workflow/evidence-step.md:65`, `shared/workflow/feature-integration.md:110`, `shared/workflow/acceptance-hardening.md:842`
+  - 3 command templates: `templates/commands/implement.md:54`, `templates/commands/review.md:48`, `templates/commands/seal.md:41`
+  - 10 skills: `skills/internal/review-feature-quality/SKILL.md:193`, `skills/internal/review-sdd-process/SKILL.md:217`, `skills/internal/code-review/SKILL.md:104`, `skills/internal/implement-feature/SKILL.md:470`, `skills/internal/seal-artifact/SKILL.md:114`, `skills/internal/collect-evidence/SKILL.md:65`, `skills/internal/manage-features/SKILL.md:158`, `skills/internal/manage-history/SKILL.md:237`, `skills/internal/memory-record/SKILL.md:71`, `skills/external/sdd-loop-driver/SKILL.md:195`
+- 1 known non-wiring existing git usage: `skills/external/sdd-loop-driver/references/efficiency-model.md:225` (`git show <commit>:requirements.md` example) — existing git usage, stays.
+- Old-format literals / anchor descriptions in the 16 wiring sources: `#line=` 0, `#heading=` 0, `#symbol=` 0, `<40hex>:` 0, `<commit-id>:` 0.
+- Unchanged set vs feature base `2e4bfa60a04c8c64d2bbb38207c09878f55535fb`: `git diff --name-only <base> -- <16 wiring files>` -> empty; unchanged set = 16, changed set = 0.
+
+## 2. Command copies / templates
+
+- command: `python3 scripts/python/regen-command-copies.py --check` -> `OK: all per-tool command copies match the source templates.` exit 0.
+- `git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- <12 per-tool copies>` -> empty (12 per-tool copies unchanged).
+- `git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- templates/commands` -> empty (command templates unchanged).
+
+## 3. Wiring guard nodes (unique entry, --serial)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py::test_shared_workflow_pointer_wiring_anchors tests/contract/test_path_time_positioning_wiring.py::test_command_template_pointer_wiring_and_per_tool_copies tests/contract/test_path_time_positioning_wiring.py::test_skill_pointer_wiring_ten_skills tests/contract/test_path_time_positioning_wiring.py::test_carrier_family_coverage_and_pointer_only_boundary --serial -q`
+
+output:
+```
+4 passed in 0.43s
+```
+exit_code: 0

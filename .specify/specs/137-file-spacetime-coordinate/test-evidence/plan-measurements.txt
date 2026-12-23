@@ -1,0 +1,43 @@
+# plan-stage measurements — 2026-12-23 (read-only checks; worktree-relative)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+branch: 137-file-spacetime-coordinate
+head: 19caeb5a696a9d506f0bae4e49ab3919e48d339f
+feature_base: 2e4bfa60a04c8c64d2bbb38207c09878f55535fb
+git_status_short_during_measurement:
+  ?? .specify/specs/137-file-spacetime-coordinate/contracts/
+  ?? .specify/specs/137-file-spacetime-coordinate/data-model.md
+  ?? .specify/specs/137-file-spacetime-coordinate/feature-ref.md
+  ?? .specify/specs/137-file-spacetime-coordinate/plan.md
+  ?? .specify/specs/137-file-spacetime-coordinate/quickstart.md
+  ?? .specify/specs/137-file-spacetime-coordinate/research.md
+  ?? .specify/specs/137-file-spacetime-coordinate/test-evidence/fact-impact-sweep.txt
+  ?? .specify/specs/137-file-spacetime-coordinate/test-evidence/overlap-plan.json
+  ?? .specify/specs/137-file-spacetime-coordinate/test-evidence/plan-measurements.txt
+sync_mirrors_check: rc=0 (templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 146 / shared 152 byte-identical; 6 projection ok)
+regen_command_copies_check: rc=0 (all per-tool command copies match source templates)
+shared/definitions/path-time-positioning-definitions.md: lines=209 bytes=46813
+shared/declarations/facts/path-time-positioning.yaml: lines=56 bytes=1505
+scripts/python/path-time-positioning.py: lines=1421 bytes=52494
+shared/declarations/contract.yaml: lines=122 bytes=5858
+shared/definitions/framework-map.md: lines=84 bytes=22064
+.specify/glossary.md: lines=216 bytes=80765
+tests/contract/test_path_time_positioning_owner.py: lines=549
+tests/contract/test_path_time_positioning_grammar.py: lines=886
+tests/contract/test_path_time_positioning_engine.py: lines=2098
+tests/contract/test_path_time_positioning_declarations.py: lines=359
+tests/contract/test_path_time_positioning_wiring.py: lines=705
+tests/integration/test_path_time_positioning_init.py: lines=238
+features_data_rows: 130
+features_total_header: **Total Features**: 130
+feature_135_status: Ready for Review
+feature_136_status: Ready for Review
+feature_137_status: Draft
+wiring_sources_ptr_hits: 16 (3 shared workflow + 3 command templates + 10 skills; one pointer sentence each; zero old-format literal)
+wiring_old_literal_hits_in_16_sources: 0
+extra_git_usage_hit: skills/external/sdd-loop-driver/references/efficiency-model.md:225 (git show <commit>:requirements.md; existing git usage, unchanged)
+fact_impact_sweep_raw_hits: F-1=65 F-2=81 F-3=11 F-4=18 F-5=47 F-6=38 F-7=0 F-8=5 (see fact-impact-sweep.txt)
+contract_yaml_line122: path-time-positioning: shared/declarations/facts/path-time-positioning.yaml
+owner_fact_engine_paths_present: yes yes yes
+guard_modules_present: 6/6
+declaration_consumer_guards_statement_member_assertions: 0 (test_declaration_facts.py::POST_135_FACT_KEYS key-only; test_structure_review_declarations.py::contract registration only; test_skill_delegation_surfaces_contract.py::len(lines)==122 only)
+dependency_locator_rows_for_inherited_blockers: 14 (135:SC-010_status; 132:SC-009_status; 038:deferred_tasks; 058:SC-001..SC-008_status x8; 058:deferred_tasks; 123:SC-007_status; 124:SC-008_status)

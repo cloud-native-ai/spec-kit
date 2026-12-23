@@ -1,0 +1,7 @@
+# overlap-check — captured 2026-12-23
+# command: python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --repo .
+--- stdout+stderr ---
+{"decision": "clear", "current_spec": "137-file-spacetime-coordinate", "checked_specs": ["137-file-spacetime-coordinate"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-23T04:03:25Z"}
+overlap-check: current=137-file-spacetime-coordinate checked=1 overlaps=0 decision=clear
+rc=0
+# adjudication note (requirements stage): requirements.md declares no delivery paths yet (feature-ref.md/plan.md are plan-owned and absent), so current_paths=0 and decision is clear by the tool's contract. Feature 135 (predecessor) and Feature 136 (efficiency discipline) are read-only/untouched; in-place evolution overlaps with 135's owner/fact/engine/6-guard/glossary/framework-map paths are intentional reuse-evolution and MUST be adjudicated in the plan-stage Fact Impact Sweep / feature-ref overlap table (not silent).

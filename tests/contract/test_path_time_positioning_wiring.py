@@ -1,12 +1,14 @@
-"""Contract guard: pointer wiring, carrier coverage, mirrors and distribution (Feature 135).
+"""Contract guard: pointer wiring, carrier coverage, mirrors and distribution (Feature 137).
 
-Covers `contracts/declaration-and-wiring.contract.md` C-50…C-57, C-61:
+Covers `contracts/declaration-and-wiring.contract.md` C-45…C-47, C-51:
 the 16 wired source files (3 shared workflows, 3 command templates, 10
 skill SKILL.md files) with exact anchor placement and pointer-only sentences,
-per-tool command copies, framework-map three registration rows, dual-identity
-mirrors and generator checks, agent-template exclusion read-only, existing
-owner immutability / carrier compatibility with no retro rewrite, and writing
-discipline / client neutrality / no new instructions section.
+per-tool command copies, framework-map three registration rows updated to the
+preferred term and `file://<filepath>@<hash>` description, the glossary existing
+single proposed entry updated in place, dual-identity mirrors and generator
+checks, agent-template exclusion read-only, existing owner immutability /
+carrier compatibility with no retro rewrite, and writing discipline / client
+neutrality / no new instructions section.
 """
 from __future__ import annotations
 
@@ -179,10 +181,11 @@ BANNED_PATTERNS = (
 RETIRED_LITERAL = re.compile(r"\.specify/" + r"memory(?![A-Za-z0-9_-])")
 CLOSED_MARKERS = (
     "invalid-locator", "unsafe-path", "revision-unresolvable", "path-absent",
-    "not-a-file", "anchor-unresolvable", "content-mismatch", "object-missing",
-    "not-a-git-repo", "unreadable", "`resolved`", "#line=", "#heading=",
-    "#symbol=", "%25", "%23", "空间组件", "时间组件", "缺一不可",
+    "not-a-file", "object-missing", "not-a-git-repo", "unreadable", "`resolved`",
+    "file://", "@", "scheme_prefix", "filepath_hash_separator",
+    "空间组件", "时间组件", "缺一不可",
 )
+CANONICAL_TERM = "文件时空坐标(File Space-Time Coordinate)"
 SECOND_GRAMMAR = re.compile(r"\b(?:ptp|ptime|path_time_positioning):")
 
 _BASELINE_CACHE = {}
@@ -318,6 +321,26 @@ def _check_carrier_pointer(rel: str, heading: str, mirror_rel: str = None) -> in
             f"{mirror_rel} must be byte-identical to {rel}")
     return number
 
+
+def _check_glossary_entry() -> None:
+    glossary = _read(".specify/glossary.md")
+    rows = [line for line in glossary.splitlines() if line.strip().startswith("|")]
+    canonical_rows = [line for line in rows if CANONICAL_TERM in line.split("|")[1]]
+    assert len(canonical_rows) == 1, (
+        "glossary must carry exactly one proposed entry whose term cell is the "
+        f"preferred canonical term {CANONICAL_TERM!r}: {canonical_rows}")
+    row = canonical_rows[0]
+    for alias in ("文件的时空坐标", "时空坐标", "coordinate",
+                  "file spacetime coordinate", "spacetime coordinate", "file coordinate"):
+        assert alias.lower() in row.lower(), f"glossary entry misses alias {alias!r}: {row}"
+    assert OWNER_REL in row or "path-time-positioning-definitions.md" in row, (
+        "glossary entry must point at the unique owner page")
+    cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+    assert "auto" in cells, f"glossary entry must keep origin=auto: {row}"
+    assert "proposed" in cells, f"glossary entry must keep status=proposed: {row}"
+    old_terms = [line for line in rows if "Path-Time Positioning" in line.split("|")[1]]
+    assert not old_terms, (
+        f"glossary must not keep a second conflicting Path-Time Positioning entry: {old_terms}")
 
 # --------------------------------------------------------------------------- #
 # C-51 — shared-workflow pointer wiring
@@ -600,7 +623,7 @@ def test_existing_owners_and_existing_carriers_compatible():
     specs = ROOT / ".specify" / "specs"
     leaks = []
     for path in specs.iterdir():
-        if path.name.startswith("135-") or not path.is_dir():
+        if path.name.startswith(("135-", "137-")) or not path.is_dir():
             continue
         for child in path.rglob("*"):
             if child.is_file() and child.suffix in (".md", ".yaml", ".json", ".txt"):
@@ -610,7 +633,7 @@ def test_existing_owners_and_existing_carriers_compatible():
     features_dir = ROOT / ".specify" / "features"
     if features_dir.is_dir():
         for path in features_dir.iterdir():
-            if path.is_file() and not path.name.startswith("135-"):
+            if path.is_file() and not path.name.startswith(("135-", "137-")):
                 assert OWNER_FILENAME not in path.read_text(encoding="utf-8", errors="replace"), (
                     f"existing feature detail rewritten: {path.name}")
     for store in (".specify/history", ".specify/session", ".specify/knowledge"):
@@ -659,6 +682,16 @@ def test_framework_map_three_registration_rows():
     for row in registration:
         assert row in extra_lines
 
+    joined = "\n".join(registration)
+    assert CANONICAL_TERM in joined, (
+        f"framework-map three rows must carry the preferred term {CANONICAL_TERM!r}")
+    assert "file://" in joined, (
+        "framework-map three rows must describe the file://<filepath>@<hash> form")
+    assert "anchor" not in joined.lower(), (
+        f"framework-map three rows still describe anchors: {joined}")
+    assert "content identity" not in joined.lower(), (
+        f"framework-map three rows still describe content identity: {joined}")
+
     mirror = ROOT / ".specify" / "shared" / "definitions" / "framework-map.md"
     assert mirror.is_file(), "missing mirror subject: .specify/shared/definitions/framework-map.md"
     assert mirror.read_bytes() == (ROOT / rel).read_bytes()
@@ -675,8 +708,9 @@ def test_writing_discipline_and_client_neutrality():
         assert not pattern.search(owner), f"owner document is not client-neutral: {pattern.pattern}"
     assert not RETIRED_LITERAL.search(owner)
     assert not _blocking_re().search(owner), "owner document has a confirmation-gate hit"
-    assert "Path-Time Positioning（文件路径的时空定位）" in owner
+    assert CANONICAL_TERM in owner
     assert re.search(r"[\u4e00-\u9fff]", owner) and re.search(r"[A-Za-z]{3,}", owner)
+    _check_glossary_entry()
 
     fact = _read(FACT_REL)
     engine = _read(ENGINE_REL)
@@ -703,3 +737,5 @@ def test_writing_discipline_and_client_neutrality():
         text = path.read_text(encoding="utf-8")
         assert OWNER_FILENAME not in text
         assert "# Path-Time Positioning" not in text
+        assert "# 文件时空坐标" not in text
+        assert "# File Space-Time Coordinate" not in text

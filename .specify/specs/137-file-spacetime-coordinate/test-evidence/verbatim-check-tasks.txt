@@ -1,0 +1,18 @@
+# verbatim commission check (tasks/implement re-verification) — 2026-12-23
+# task: T004 — 承载 FR-001, SC-009
+# method: locate the `**Input**:` block (terminated by the blank line), take the payload between the
+#         `User description: "` prefix and the block's final closing quote `"` (exclusive of both),
+#         and compare byte-for-byte with the canonical reference recorded in test-evidence/verbatim-check.txt
+requirements_line_present: True
+requirements_file: .specify/specs/137-file-spacetime-coordinate/requirements.md
+requirements_sha256: 2e2155406986768b3bec95ac0def32c4fe8bf7a252aaa3fb9938ec8f06a9e0d4
+canonical_payload_chars: 195
+canonical_payload_bytes_utf8: 423
+canonical_payload_sha256: 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+requirements_payload_chars: 195
+requirements_payload_bytes_utf8: 423
+requirements_payload_sha256: 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+byte_identical: True
+compare_rc: 0
+recompute_verdict: PASS
+requirements_modified: False

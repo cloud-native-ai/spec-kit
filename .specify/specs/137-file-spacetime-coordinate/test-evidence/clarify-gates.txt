@@ -1,0 +1,76 @@
+# Clarify deterministic gates — captured 2026-12-23T04:12:16Z
+# line 137-file-spacetime-coordinate; stage clarify (Mode A; plan.md absent); stage_base 83c4938b1045fa2a9921e82a5165acb217f3b9d6
+# feature base 2e4bfa60a04c8c64d2bbb38207c09878f55535fb
+
+## clarify preconditions
+mode: A — plan.md absent, target .specify/specs/137-file-spacetime-coordinate/requirements.md
+plan_owned_present: none (plan.md / tasks.md / research.md / data-model.md / contracts/ / quickstart.md / feature-ref.md absent)
+writability probe: requirements.md writable=yes (mode -rw-------); spec dir writable=yes
+spine: read-only at .specify/state/137-file-spacetime-coordinate.md (not modified)
+
+## flow-class lookup (clarify precondition read, once per stage)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:137-file-spacetime-coordinate" --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-23T04:12:05Z",
+  "unit_id": "spec:137-file-spacetime-coordinate",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+rc=0
+
+## validate-requirements.py
+# command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/137-file-spacetime-coordinate/requirements.md
+file: .specify/specs/137-file-spacetime-coordinate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 407 lines, 32 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## pre-analyze-check.py
+# command: python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-23T04:12:06Z"}
+rc=0
+
+## overlap-check.py
+# command: python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --repo .
+overlap-check: current=137-file-spacetime-coordinate checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "137-file-spacetime-coordinate", "checked_specs": ["137-file-spacetime-coordinate"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-23T04:12:06Z"}
+rc=0
+# adjudication note (clarify stage): requirements.md declares no delivery paths yet (feature-ref.md/plan.md are plan-owned and absent), so current_paths=0 and decision is clear by the tool's contract. Clarify does not create plan artifacts. In-place evolution overlap with Feature 135 (owner/fact/engine/6 guards/glossary/framework-map/wiring) remains intentionally deferred to the plan-stage Fact Impact Sweep / feature-ref overlap table (not silent).
+
+## counts after clarify write-back
+FR definitions: 22 (unchanged from requirements)
+SC definitions: 10 (unchanged; all carry **Path** markers)
+Assumptions: 18 (A-01…A-18, updated in place)
+Shared Strings: 8 (STR-001…STR-008; obsolete STR-009 `%25` / STR-010 `%23` removed by the zero-escaping closed-set ruling)
+Open Questions: 2 (Q-01/Q-02 deferred to /speckit.plan; no blocking marker)
+Clarifications session 2026-12-23 rows: 10 (append-only; requirements baseline had 0 session rows)
+Edge Cases bullets: 13
+Adoption classification face rows: 14
+
+## verbatim re-check (clarify did not modify **Input**)
+payload window: `**Input**: User description: "` … closing `"` (exact bytes across the embedded newline)
+payload chars: 195
+payload UTF-8 bytes: 423
+payload SHA-256: 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+canonical brief §1 repr equality: True
+
+## plan-owned files
+PLAN-EDIT: none (no plan.md / contracts / data-model / quickstart / research / feature-ref created or touched)
+
+## E3 test-budget row
+test-evidence/clarify.jsonl — stage=clarify, row_type=stage-status, status=not-run-docs-only (docs-only stage; no executable/test path changed)

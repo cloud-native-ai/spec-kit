@@ -1,0 +1,6 @@
+# pre-analyze requirements gate — captured 2026-12-23
+# command: python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --stage requirements --repo .
+--- stdout+stderr ---
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-23T04:03:25Z"}
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+rc=0

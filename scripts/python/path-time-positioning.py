@@ -23,70 +23,41 @@ import declaration_reader
 SCRIPT_NAME = "path-time-positioning.py"
 FACT_SLUG = "path-time-positioning"
 
-ACTIONS = ("parse", "format", "resolve", "check")
-ANCHOR_KINDS = ("line", "heading", "symbol")
-TIME_INPUT_CATEGORIES = ("full-commit", "abbreviated-commit", "mutable-ref")
-RESULT_CATEGORIES = (
-    "resolved",
-    "invalid-locator",
-    "unsafe-path",
-    "revision-unresolvable",
-    "path-absent",
-    "not-a-file",
-    "anchor-unresolvable",
-    "content-mismatch",
-    "object-missing",
-    "not-a-git-repo",
-    "unreadable",
-)
-WORKSPACE_OBSERVATIONS = ("not-applicable", "clean", "dirty", "absent")
-CANONICAL_FORM_TOKENS = {
-    "temporal_path_separator": ":",
-    "anchor_lead": "#",
-    "anchor_kind_value_separator": "=",
-    "escape_lead": "%",
-    "escape_percent": "%25",
-    "escape_hash": "%23",
-}
-EXIT_CODES = {"ok": 0, "locator-failure": 1, "input-error": 2}
+PREFIX = "file://"
 EXIT_CODES_FACT = {"ok": "0", "locator-failure": "1", "input-error": "2"}
+TOP_LEVEL_KEYS = ("fact", "kind", "statement", "consumers", "former_carriers")
 STATEMENT_KEYS = (
     "actions",
-    "anchor_kinds",
     "time_input_categories",
     "result_categories",
     "workspace_observations",
     "canonical_form_tokens",
     "exit_codes",
 )
-STATEMENT_LISTS = (
-    ("actions", ACTIONS),
-    ("anchor_kinds", ANCHOR_KINDS),
-    ("time_input_categories", TIME_INPUT_CATEGORIES),
-    ("result_categories", RESULT_CATEGORIES),
-    ("workspace_observations", WORKSPACE_OBSERVATIONS),
+STATEMENT_LIST_KEYS = (
+    "actions",
+    "time_input_categories",
+    "result_categories",
+    "workspace_observations",
 )
+CANONICAL_FORM_TOKENS = {
+    "scheme_prefix": "file://",
+    "filepath_hash_separator": "@",
+}
 
 EXIT_OK = 0
 EXIT_LOCATOR_FAILURE = 1
 EXIT_INPUT_ERROR = 2
 
 HEX_LOWER = set("0123456789abcdef")
-HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
-LINE_NUMBER_RE = re.compile(r"[1-9][0-9]*")
-SYMBOL_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
-MSG_MISSING_SEP = "missing temporal/path separator ':'"
-MSG_EMPTY_TEMPORAL = "empty temporal component"
-MSG_EMPTY_PATH = "empty path component"
-MSG_MALFORMED_ESCAPE = "malformed escape sequence"
-MSG_MULTIPLE_ANCHORS = "multiple anchors"
-MSG_MISSING_EQ = "missing '=' in anchor"
-MSG_UNKNOWN_ANCHOR_KIND = "unknown anchor kind"
-MSG_EMPTY_ANCHOR_VALUE = "empty anchor value"
+MSG_MISSING_PREFIX = "missing scheme prefix 'file://'"
+MSG_MISSING_AT = "missing '@' separator"
+MSG_EMPTY_FILEPATH = "empty filepath component"
+MSG_EMPTY_HASH = "empty hash component"
+MSG_SELECTOR = "selector is not part of a file coordinate"
 MSG_UNSUPPORTED_TEMPORAL = "unsupported temporal expression"
 MSG_NON_CANONICAL_TEMPORAL = "non-canonical temporal component"
-MSG_INVALID_CANONICAL_ANCHOR = "invalid canonical anchor"
 
 MSG_ABSOLUTE_PATH = "absolute path"
 MSG_LEADING_DOT_SLASH = "leading './'"
@@ -105,11 +76,6 @@ MSG_ANNOTATED_TAG_PEEL = "annotated tag does not peel to a commit"
 
 MSG_PATH_ABSENT = "path absent from commit tree"
 MSG_NOT_A_FILE = "path is not a regular file blob"
-MSG_ANCHOR_VALUE_KIND = "anchor value does not match kind"
-MSG_LINE_OUT_OF_RANGE = "line number out of range"
-MSG_ANCHOR_EXACT_ONCE = "anchor does not match exactly once"
-MSG_BLOB_NOT_TEXT = "blob is not decodable text"
-MSG_CONTENT_MISMATCH = "content identity does not match resolved blob"
 MSG_OBJECT_MISSING = "required git object missing"
 MSG_NOT_A_GIT_REPO = "repository path is not a git repository"
 MSG_UNREADABLE = "repository or object is unreadable"
@@ -134,13 +100,12 @@ class EnvironmentResult(Exception):
 
 
 class ParsedLocator:
-    __slots__ = ("temporal_input", "input_category", "path", "anchor")
+    __slots__ = ("filepath", "hash", "input_category")
 
-    def __init__(self, temporal_input, input_category, path, anchor):
-        self.temporal_input = temporal_input
+    def __init__(self, filepath, hash_token, input_category):
+        self.filepath = filepath
+        self.hash = hash_token
         self.input_category = input_category
-        self.path = path
-        self.anchor = anchor
 
 
 class RepoContext:
@@ -198,13 +163,14 @@ def _scan_argv(argv):
 
 
 def _validate_matrix(seen):
+    action_option_domain = ("parse", "format", "resolve", "check")
     actions = seen["action"]
     if not actions:
         raise UsageError("missing required option: --action")
     if len(actions) > 1:
         raise UsageError("option --action may be given once")
     action = actions[0]
-    if action not in ACTIONS:
+    if action not in action_option_domain:
         raise UsageError("invalid choice for --action: %s" % action)
     formats = seen["format"]
     if len(formats) > 1:
@@ -270,8 +236,8 @@ def _build_help_parser():
     parser = argparse.ArgumentParser(
         prog=SCRIPT_NAME,
         description=(
-            "Read-only deterministic path-time positioning engine: parse, format, "
-            "resolve and check path-time locators against explicit Git repositories."
+            "Read-only deterministic file space-time coordinate engine: parse, format, "
+            "resolve and check file://<filepath>@<hash> locators against explicit Git repositories."
         ),
         add_help=True,
     )
@@ -289,11 +255,11 @@ def _build_help_parser():
     )
     parser.add_argument(
         "--locator", metavar="TEXT", action="append",
-        help="text locator <commit-id>:<path>[#<anchor>] (repeatable for check)",
+        help="text locator file://<filepath>@<hash> (repeatable for check)",
     )
     parser.add_argument(
         "--structured", metavar="JSON",
-        help="structured position value as one JSON object (format and resolve)",
+        help="structured file coordinate value as one JSON object {filepath, hash} (format and resolve)",
     )
     parser.add_argument(
         "--repo", metavar="PATH",
@@ -327,40 +293,48 @@ def _version_line():
 
 def _error_detail(error):
     detail = getattr(error, "detail", None)
-    if detail:
-        return str(detail)
-    return str(error)
+    text = str(detail if detail else error)
+    try:
+        root = str(_engine_repo())
+    except Exception:
+        root = ""
+    if root and root in text:
+        text = text.replace(root + os.sep, "").replace(root, ".")
+    return text
 
 
 def _validate_fact_body(body):
     if not isinstance(body, dict):
         return "fact body is not a mapping"
-    for key in ("fact", "kind", "statement", "consumers", "former_carriers"):
+    for key in TOP_LEVEL_KEYS:
         if key not in body:
             return "missing required key %r" % key
+    if set(body) != set(TOP_LEVEL_KEYS):
+        return "fact top-level keys do not match the declared schema"
     if body["fact"] != FACT_SLUG:
         return "fact name mismatch"
     if body["kind"] != "mapping":
         return "fact kind is not mapping"
     consumers = body["consumers"]
-    if not isinstance(consumers, list) or not all(
+    if not isinstance(consumers, list) or not consumers or not all(
             isinstance(item, str) and item.strip() for item in consumers):
-        return "consumers is not a list of strings"
+        return "consumers is not a non-empty list of strings"
     if not isinstance(body["former_carriers"], list):
         return "former_carriers is not a list"
     statement = body["statement"]
     if not isinstance(statement, dict):
         return "statement is not a mapping"
-    if set(statement) != set(STATEMENT_KEYS):
+    if set(statement) != set(STATEMENT_KEYS) or len(statement) != len(STATEMENT_KEYS):
         return "statement keys do not match the declared schema"
-    for key, expected in STATEMENT_LISTS:
+    for key in STATEMENT_LIST_KEYS:
         value = statement[key]
-        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        if not isinstance(value, list) or not all(
+                isinstance(item, str) and item.strip() for item in value):
             return "statement.%s is not a list of strings" % key
+        if not value:
+            return "statement.%s is not a non-empty list" % key
         if len(value) != len(set(value)):
             return "statement.%s contains duplicate members" % key
-        if set(value) != set(expected):
-            return "statement.%s does not equal the engine condition table" % key
     tokens = statement["canonical_form_tokens"]
     if not isinstance(tokens, dict):
         return "statement.canonical_form_tokens is not a mapping"
@@ -368,15 +342,18 @@ def _validate_fact_body(body):
         return "statement.canonical_form_tokens keys do not match"
     for key, expected in CANONICAL_FORM_TOKENS.items():
         if not isinstance(tokens[key], str) or tokens[key] != expected:
-            return "statement.canonical_form_tokens does not equal the engine condition table"
+            return "statement.canonical_form_tokens does not equal the protocol scalar constants"
     exit_codes = statement["exit_codes"]
     if not isinstance(exit_codes, dict):
         return "statement.exit_codes is not a mapping"
     if set(exit_codes) != set(EXIT_CODES_FACT):
         return "statement.exit_codes keys do not match"
     for key, expected in EXIT_CODES_FACT.items():
-        if not isinstance(exit_codes[key], str) or exit_codes[key] != expected:
-            return "statement.exit_codes does not equal the engine condition table"
+        value = exit_codes[key]
+        if isinstance(value, bool) or not isinstance(value, (str, int)):
+            return "statement.exit_codes does not equal the protocol scalar constants"
+        if str(value) != expected:
+            return "statement.exit_codes does not equal the protocol scalar constants"
     return None
 
 
@@ -391,31 +368,14 @@ def _require_fact():
     if detail is not None:
         raise UsageError(
             "declaration fact %r is unusable: %s" % (FACT_SLUG, detail))
-
-def _decode_component(raw):
-    out = []
-    index = 0
-    length = len(raw)
-    while index < length:
-        char = raw[index]
-        if char != "%":
-            out.append(char)
-            index += 1
-            continue
-        escaped = raw[index + 1:index + 3]
-        if escaped == "25":
-            out.append("%")
-        elif escaped == "23":
-            out.append("#")
-        else:
-            raise LocatorFailure("invalid-locator", MSG_MALFORMED_ESCAPE)
-        index += 3
-    return "".join(out)
+    return body["statement"]
 
 
-def _escape_component(text):
-    return text.replace("%", "%25").replace("#", "%23")
-
+def _require_member(vocab, vocabulary, member):
+    if member not in vocab[vocabulary]:
+        raise UsageError(
+            "declaration fact %r is unusable: %s member %r is not declared"
+            % (FACT_SLUG, vocabulary, member))
 
 def _check_path_safety(path):
     if path.startswith("/"):
@@ -437,24 +397,14 @@ def _check_path_safety(path):
         raise LocatorFailure("unsafe-path", MSG_NUL_PATH)
     for char in path:
         code = ord(char)
-        if code < 0x20 or code == 0x7F:
-            raise LocatorFailure("unsafe-path", MSG_CONTROL_PATH)
-        if 0xD800 <= code <= 0xDFFF:
-            raise LocatorFailure("unsafe-path", MSG_CONTROL_PATH)
-
-
-def _anchor_value_has_control(value):
-    for char in value:
-        code = ord(char)
         if code < 0x20 or code == 0x7F or 0xD800 <= code <= 0xDFFF:
-            return True
-    return False
+            raise LocatorFailure("unsafe-path", MSG_CONTROL_PATH)
 
 
 def _validate_time_token(token):
-    if token == "@":
-        raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
-    if ":" in token:
+    if "#" in token or "[" in token:
+        raise LocatorFailure("invalid-locator", MSG_SELECTOR)
+    if ":" in token or "{" in token or "}" in token:
         raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
     if ".." in token or "@{" in token or "//" in token:
         raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
@@ -464,9 +414,9 @@ def _validate_time_token(token):
         raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
     for char in token:
         code = ord(char)
-        if code < 0x20 or code == 0x7F or char.isspace():
+        if code < 0x20 or code == 0x7F or 0xD800 <= code <= 0xDFFF or char.isspace():
             raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
-        if char in "~^?*[\\":
+        if char in "~^?*]\\":
             raise LocatorFailure("invalid-locator", MSG_UNSUPPORTED_TEMPORAL)
 
 
@@ -479,50 +429,22 @@ def _classify_time(token):
 
 
 def _parse_locator(text):
-    colon = text.find(":")
-    if colon < 0:
-        raise LocatorFailure("invalid-locator", MSG_MISSING_SEP)
-    temporal = text[:colon]
-    path_phrase = text[colon + 1:]
-    if temporal == "":
-        raise LocatorFailure("invalid-locator", MSG_EMPTY_TEMPORAL)
-    if path_phrase == "":
-        raise LocatorFailure("invalid-locator", MSG_EMPTY_PATH)
-    hash_index = path_phrase.find("#")
-    anchor_phrase = None
-    anchor_kind_raw = None
-    anchor_value_raw = None
-    if hash_index >= 0:
-        path_raw = path_phrase[:hash_index]
-        anchor_phrase = path_phrase[hash_index + 1:]
-        if "#" in anchor_phrase:
-            raise LocatorFailure("invalid-locator", MSG_MULTIPLE_ANCHORS)
-        if path_raw == "":
-            raise LocatorFailure("invalid-locator", MSG_EMPTY_PATH)
-        equals = anchor_phrase.find("=")
-        if equals < 0:
-            raise LocatorFailure("invalid-locator", MSG_MISSING_EQ)
-        anchor_kind_raw = anchor_phrase[:equals]
-        anchor_value_raw = anchor_phrase[equals + 1:]
-    else:
-        path_raw = path_phrase
-    path_decoded = _decode_component(path_raw)
-    anchor_value_decoded = None
-    if anchor_phrase is not None:
-        anchor_value_decoded = _decode_component(anchor_value_raw)
-    _check_path_safety(path_decoded)
-    _validate_time_token(temporal)
-    anchor = None
-    if anchor_phrase is not None:
-        if anchor_kind_raw not in ANCHOR_KINDS:
-            raise LocatorFailure("invalid-locator", MSG_UNKNOWN_ANCHOR_KIND)
-        if anchor_value_decoded == "":
-            raise LocatorFailure("invalid-locator", MSG_EMPTY_ANCHOR_VALUE)
-        if _anchor_value_has_control(anchor_value_decoded):
-            raise LocatorFailure("invalid-locator", MSG_INVALID_CANONICAL_ANCHOR)
-        anchor = {"kind": anchor_kind_raw, "value": anchor_value_decoded}
-    category = _classify_time(temporal)
-    return ParsedLocator(temporal, category, path_decoded, anchor)
+    if not text.startswith(PREFIX):
+        raise LocatorFailure("invalid-locator", MSG_MISSING_PREFIX)
+    rest = text[len(PREFIX):]
+    at = rest.rfind("@")
+    if at < 0:
+        raise LocatorFailure("invalid-locator", MSG_MISSING_AT)
+    filepath = rest[:at]
+    hash_token = rest[at + 1:]
+    if filepath == "":
+        raise LocatorFailure("invalid-locator", MSG_EMPTY_FILEPATH)
+    if hash_token == "":
+        raise LocatorFailure("invalid-locator", MSG_EMPTY_HASH)
+    _check_path_safety(filepath)
+    _validate_time_token(hash_token)
+    category = _classify_time(hash_token)
+    return ParsedLocator(filepath, hash_token, category)
 
 
 def _is_canonical_commit_shape(token):
@@ -530,118 +452,57 @@ def _is_canonical_commit_shape(token):
 
 
 def _format_structured(obj):
-    temporal = obj["temporal"]
-    path = obj["path"]
-    anchor = obj.get("anchor")
-    if temporal == "":
-        raise LocatorFailure("invalid-locator", MSG_EMPTY_TEMPORAL)
-    if not _is_canonical_commit_shape(temporal):
+    filepath = obj["filepath"]
+    hash_token = obj["hash"]
+    if filepath == "":
+        raise LocatorFailure("invalid-locator", MSG_EMPTY_FILEPATH)
+    if hash_token == "":
+        raise LocatorFailure("invalid-locator", MSG_EMPTY_HASH)
+    _check_path_safety(filepath)
+    if "#" in hash_token or "[" in hash_token:
+        raise LocatorFailure("invalid-locator", MSG_SELECTOR)
+    if not _is_canonical_commit_shape(hash_token):
         raise LocatorFailure("invalid-locator", MSG_NON_CANONICAL_TEMPORAL)
-    if path == "":
-        raise LocatorFailure("invalid-locator", MSG_EMPTY_PATH)
-    _check_path_safety(path)
-    if anchor is not None:
-        kind = anchor["kind"]
-        value = anchor["value"]
-        if kind not in ANCHOR_KINDS:
-            raise LocatorFailure("invalid-locator", MSG_UNKNOWN_ANCHOR_KIND)
-        if value == "":
-            raise LocatorFailure("invalid-locator", MSG_EMPTY_ANCHOR_VALUE)
-        if _anchor_value_has_control(value):
-            raise LocatorFailure("invalid-locator", MSG_INVALID_CANONICAL_ANCHOR)
-        if kind == "line" and not LINE_NUMBER_RE.fullmatch(value):
-            raise LocatorFailure("invalid-locator", MSG_INVALID_CANONICAL_ANCHOR)
-        if kind == "symbol" and not SYMBOL_RE.fullmatch(value):
-            raise LocatorFailure("invalid-locator", MSG_INVALID_CANONICAL_ANCHOR)
-    locator = "%s:%s" % (temporal, _escape_component(path))
-    if anchor is not None:
-        locator += "#%s=%s" % (anchor["kind"], _escape_component(anchor["value"]))
-    return locator
+    return "%s%s@%s" % (PREFIX, filepath, hash_token)
 
 
-def _malformed(field):
-    raise UsageError("malformed structured input: %s" % field)
+def _malformed(detail):
+    raise UsageError("malformed structured input: %s" % detail)
 
 
 def _load_structured(raw, action):
     try:
         obj = json.loads(raw)
     except Exception:
-        _malformed("json")
+        _malformed("invalid JSON")
     if not isinstance(obj, dict):
-        _malformed("root")
-    if action == "format":
-        allowed = {"temporal", "path", "anchor"}
-    else:
-        allowed = {"temporal", "path", "anchor", "content_identity"}
+        _malformed("not a JSON object")
+    allowed = ("filepath", "hash")
     for key in obj:
         if key not in allowed:
-            _malformed(str(key))
-    if "anchor" in obj:
-        anchor = obj["anchor"]
-        if not isinstance(anchor, dict):
-            _malformed("anchor")
-        for key in anchor:
-            if key not in ("kind", "value"):
-                _malformed("anchor")
-        if "kind" not in anchor or "value" not in anchor:
-            _malformed("anchor")
-        if not isinstance(anchor["kind"], str) or not isinstance(anchor["value"], str):
-            _malformed("anchor")
-    if action == "format":
-        if "temporal" not in obj:
-            _malformed("temporal")
-        if "path" not in obj:
-            _malformed("path")
-        if not isinstance(obj["temporal"], str):
-            _malformed("temporal")
-        if not isinstance(obj["path"], str):
-            _malformed("path")
-        return obj
-    has_identity = "content_identity" in obj
-    if has_identity and not isinstance(obj["content_identity"], str):
-        _malformed("content_identity")
-    if "temporal" in obj and not isinstance(obj["temporal"], str):
-        _malformed("temporal")
-    if "path" in obj and not isinstance(obj["path"], str):
-        _malformed("path")
-    if not has_identity:
-        if "temporal" not in obj:
-            _malformed("temporal")
-        if "path" not in obj:
-            _malformed("path")
+            _malformed("unknown key '%s'" % key)
+    for key in allowed:
+        if key not in obj:
+            _malformed("missing key '%s'" % key)
+    if not isinstance(obj["filepath"], str):
+        _malformed("filepath must be a string")
+    if not isinstance(obj["hash"], str):
+        _malformed("hash must be a string")
     return obj
 
 
 def _parsed_from_structured(obj):
-    temporal = obj.get("temporal")
-    path = obj.get("path")
-    if temporal is None or temporal == "":
-        raise LocatorFailure("invalid-locator", MSG_EMPTY_TEMPORAL)
-    if path is None or path == "":
-        raise LocatorFailure("invalid-locator", MSG_EMPTY_PATH)
-    _check_path_safety(path)
-    _validate_time_token(temporal)
-    anchor = None
-    if "anchor" in obj:
-        raw_anchor = obj["anchor"]
-        kind = raw_anchor["kind"]
-        value = raw_anchor["value"]
-        if kind not in ANCHOR_KINDS:
-            raise LocatorFailure("invalid-locator", MSG_UNKNOWN_ANCHOR_KIND)
-        if value == "":
-            raise LocatorFailure("invalid-locator", MSG_EMPTY_ANCHOR_VALUE)
-        anchor = {"kind": kind, "value": value}
-    category = _classify_time(temporal)
-    return ParsedLocator(temporal, category, path, anchor)
+    filepath = obj["filepath"]
+    hash_token = obj["hash"]
+    if filepath == "":
+        raise LocatorFailure("invalid-locator", MSG_EMPTY_FILEPATH)
+    if hash_token == "":
+        raise LocatorFailure("invalid-locator", MSG_EMPTY_HASH)
+    _check_path_safety(filepath)
+    _validate_time_token(hash_token)
+    category = _classify_time(hash_token)
+    return ParsedLocator(filepath, hash_token, category)
 
-
-def _valid_content_identity(value, full_len):
-    if not isinstance(value, str):
-        return False
-    if len(value) != full_len:
-        return False
-    return all(char in HEX_LOWER for char in value)
 
 def _git_env():
     env = dict(os.environ)
@@ -978,56 +839,6 @@ def _read_blob(ctx, blob_oid):
     return proc.stdout
 
 
-def _split_lf_lines(text):
-    if text == "":
-        return []
-    parts = text.split("\n")
-    if text.endswith("\n"):
-        parts = parts[:-1]
-    return parts
-
-
-def _resolve_anchor(anchor, blob_bytes):
-    try:
-        text = blob_bytes.decode("utf-8")
-    except UnicodeDecodeError:
-        raise LocatorFailure("anchor-unresolvable", MSG_BLOB_NOT_TEXT)
-    if "\x00" in text:
-        raise LocatorFailure("anchor-unresolvable", MSG_BLOB_NOT_TEXT)
-    kind = anchor["kind"]
-    value = anchor["value"]
-    if kind == "line":
-        if not LINE_NUMBER_RE.fullmatch(value):
-            raise LocatorFailure("anchor-unresolvable", MSG_ANCHOR_VALUE_KIND)
-        lines = _split_lf_lines(text)
-        line_count = str(len(lines))
-        if len(value) > len(line_count) or (
-                len(value) == len(line_count) and value > line_count):
-            raise LocatorFailure("anchor-unresolvable", MSG_LINE_OUT_OF_RANGE)
-        number = int(value)
-        return {"kind": "line", "value": value, "line": number}
-    if kind == "heading":
-        matches = []
-        for line_number, line in enumerate(text.splitlines(), 1):
-            match = HEADING_RE.match(line)
-            if match and match.group(2).strip() == value:
-                matches.append(line_number)
-        if len(matches) != 1:
-            raise LocatorFailure("anchor-unresolvable", MSG_ANCHOR_EXACT_ONCE)
-        return {"kind": "heading", "value": value, "line": matches[0]}
-    if kind == "symbol":
-        if not SYMBOL_RE.fullmatch(value):
-            raise LocatorFailure("anchor-unresolvable", MSG_ANCHOR_VALUE_KIND)
-        pattern = re.compile(
-            r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(value))
-        hits = list(pattern.finditer(text))
-        if len(hits) != 1:
-            raise LocatorFailure("anchor-unresolvable", MSG_ANCHOR_EXACT_ONCE)
-        line_number = text.count("\n", 0, hits[0].start()) + 1
-        return {"kind": "symbol", "value": value, "line": line_number}
-    raise LocatorFailure("invalid-locator", MSG_UNKNOWN_ANCHOR_KIND)
-
-
 def _observe_workspace(ctx, parsed, commit, blob_oid, blob_bytes):
     if ctx.bare or not ctx.worktree:
         return "not-applicable"
@@ -1035,7 +846,7 @@ def _observe_workspace(ctx, parsed, commit, blob_oid, blob_bytes):
         return "not-applicable"
     if ctx.head_commit is None or commit != ctx.head_commit:
         return "not-applicable"
-    parts = parsed.path.split("/")
+    parts = parsed.filepath.split("/")
     current = Path(ctx.worktree)
     for component in parts[:-1]:
         current = current / component
@@ -1063,13 +874,13 @@ def _observe_workspace(ctx, parsed, commit, blob_oid, blob_bytes):
     if data != blob_bytes:
         return "dirty"
     proc = _git_run(
-        Path(ctx.worktree), ["ls-files", "-s", "-z", "--", parsed.path],
+        Path(ctx.worktree), ["ls-files", "-s", "-z", "--", parsed.filepath],
         global_flags=("--literal-pathspecs",))
     if proc.returncode != 0:
         if _is_permission_error(proc):
             raise EnvironmentResult("unreadable", MSG_UNREADABLE)
         return "dirty"
-    target = parsed.path.encode("utf-8")
+    target = parsed.filepath.encode("utf-8")
     entries = []
     for record in proc.stdout.split(b"\x00"):
         if not record or b"\t" not in record:
@@ -1085,23 +896,17 @@ def _observe_workspace(ctx, parsed, commit, blob_oid, blob_bytes):
     return "dirty"
 
 
-def _resolve_parsed(ctx, parsed, content_identity):
-    commit = _resolve_commit(ctx, parsed.temporal_input, parsed.input_category)
-    blob_oid = _lookup_path(ctx, commit, parsed.path)
+def _resolve_parsed(ctx, parsed):
+    commit = _resolve_commit(ctx, parsed.hash, parsed.input_category)
+    blob_oid = _lookup_path(ctx, commit, parsed.filepath)
     blob_bytes = _read_blob(ctx, blob_oid)
-    anchor_out = None
-    if parsed.anchor is not None:
-        anchor_out = _resolve_anchor(parsed.anchor, blob_bytes)
-    if content_identity is not None and content_identity != blob_oid:
-        raise LocatorFailure("content-mismatch", MSG_CONTENT_MISMATCH)
     observation = _observe_workspace(ctx, parsed, commit, blob_oid, blob_bytes)
     return {
-        "temporal_input": parsed.temporal_input,
+        "hash": parsed.hash,
         "input_category": parsed.input_category,
         "commit": commit,
-        "path": parsed.path,
+        "filepath": parsed.filepath,
         "blob": blob_oid,
-        "anchor": anchor_out,
         "workspace_observation": observation,
     }
 
@@ -1143,6 +948,7 @@ def _write_output(config, payload, text_lines):
 
 
 def _emit_environment_result(config, action, failure):
+    _require_member(config["vocab"], "result_categories", failure.result)
     payload = {
         "schema_version": 1,
         "action": action,
@@ -1155,19 +961,13 @@ def _emit_environment_result(config, action, failure):
     return EXIT_INPUT_ERROR
 
 
-def _anchor_text(anchor):
-    if anchor is None:
-        return "none"
-    if "line" in anchor:
-        return "%s:%s:%s" % (anchor["kind"], anchor["value"], anchor["line"])
-    return "%s:%s" % (anchor["kind"], anchor["value"])
-
-
 def _cmd_parse(config):
+    vocab = config["vocab"]
     locator = config["locators"][0]
     try:
         parsed = _parse_locator(locator)
     except LocatorFailure as failure:
+        _require_member(vocab, "result_categories", failure.result)
         payload = {
             "schema_version": 1,
             "action": "parse",
@@ -1179,31 +979,28 @@ def _cmd_parse(config):
             config, payload,
             ["parse: %s: %s" % (failure.result, failure.message)])
         return EXIT_LOCATOR_FAILURE
+    _require_member(vocab, "time_input_categories", parsed.input_category)
     payload = {
         "schema_version": 1,
         "action": "parse",
         "locator": locator,
-        "temporal_input": parsed.temporal_input,
+        "filepath": parsed.filepath,
+        "hash": parsed.hash,
         "input_category": parsed.input_category,
-        "path": parsed.path,
-        "anchor": (
-            None if parsed.anchor is None
-            else {"kind": parsed.anchor["kind"], "value": parsed.anchor["value"]}
-        ),
     }
-    line = "parse: temporal_input=%s input_category=%s path=%s anchor=%s" % (
-        parsed.temporal_input, parsed.input_category, parsed.path,
-        _anchor_text(payload["anchor"]),
-    )
+    line = "parse: filepath=%s hash=%s input_category=%s" % (
+        parsed.filepath, parsed.hash, parsed.input_category)
     _write_output(config, payload, [line])
     return EXIT_OK
 
 
 def _cmd_format(config):
+    vocab = config["vocab"]
     obj = _load_structured(config["structured"], "format")
     try:
         locator = _format_structured(obj)
     except LocatorFailure as failure:
+        _require_member(vocab, "result_categories", failure.result)
         payload = {
             "schema_version": 1,
             "action": "format",
@@ -1247,27 +1044,27 @@ def _resolve_success_payload(input_form, locator, data):
     }
     if input_form == "text":
         payload["locator"] = locator
-    payload["temporal_input"] = data["temporal_input"]
-    payload["input_category"] = data["input_category"]
+    payload["filepath"] = data["filepath"]
+    payload["hash"] = data["hash"]
     payload["commit"] = data["commit"]
-    payload["path"] = data["path"]
     payload["blob"] = data["blob"]
-    payload["anchor"] = data["anchor"]
     payload["workspace_observation"] = data["workspace_observation"]
+    payload["input_category"] = data["input_category"]
     return payload
 
 
 def _resolve_text_line(data):
     return (
-        "resolve: resolved commit=%s input_category=%s path=%s blob=%s "
-        "anchor=%s workspace_observation=%s" % (
-            data["commit"], data["input_category"], data["path"], data["blob"],
-            _anchor_text(data["anchor"]), data["workspace_observation"],
+        "resolve: resolved commit=%s input_category=%s filepath=%s hash=%s blob=%s "
+        "workspace_observation=%s" % (
+            data["commit"], data["input_category"], data["filepath"], data["hash"],
+            data["blob"], data["workspace_observation"],
         )
     )
 
 
 def _cmd_resolve(config):
+    vocab = config["vocab"]
     structured_obj = None
     if config["structured"] is not None:
         structured_obj = _load_structured(config["structured"], "resolve")
@@ -1277,21 +1074,14 @@ def _cmd_resolve(config):
         return _emit_environment_result(config, "resolve", failure)
     input_form = "structured" if structured_obj is not None else "text"
     locator = config["locators"][0] if input_form == "text" else None
-    content_identity = None
-    try:
-        if structured_obj is not None and "content_identity" in structured_obj:
-            content_identity = structured_obj["content_identity"]
-            if not _valid_content_identity(content_identity, ctx.full_len):
-                raise UsageError("invalid content identity format")
-    except UsageError as error:
-        return _fail(str(error))
     try:
         if structured_obj is not None:
             parsed = _parsed_from_structured(structured_obj)
         else:
             parsed = _parse_locator(locator)
-        data = _resolve_parsed(ctx, parsed, content_identity)
+        data = _resolve_parsed(ctx, parsed)
     except LocatorFailure as failure:
+        _require_member(vocab, "result_categories", failure.result)
         payload = _resolve_failure_payload(
             failure.result, failure.message, input_form, locator)
         _write_output(
@@ -1300,6 +1090,9 @@ def _cmd_resolve(config):
         return EXIT_LOCATOR_FAILURE
     except EnvironmentResult as failure:
         return _emit_environment_result(config, "resolve", failure)
+    _require_member(vocab, "result_categories", "resolved")
+    _require_member(vocab, "time_input_categories", data["input_category"])
+    _require_member(vocab, "workspace_observations", data["workspace_observation"])
     payload = _resolve_success_payload(input_form, locator, data)
     _write_output(config, payload, [_resolve_text_line(data)])
     return EXIT_OK
@@ -1310,17 +1103,17 @@ def _check_success_item(index, locator, data):
         "index": index,
         "locator": locator,
         "result": "resolved",
-        "temporal_input": data["temporal_input"],
         "input_category": data["input_category"],
+        "filepath": data["filepath"],
+        "hash": data["hash"],
         "commit": data["commit"],
-        "path": data["path"],
         "blob": data["blob"],
-        "anchor": data["anchor"],
         "workspace_observation": data["workspace_observation"],
     }
 
 
 def _cmd_check(config):
+    vocab = config["vocab"]
     try:
         ctx = _open_repo(config["repo"])
     except EnvironmentResult as failure:
@@ -1329,8 +1122,9 @@ def _cmd_check(config):
     for index, locator in enumerate(config["locators"]):
         try:
             parsed = _parse_locator(locator)
-            data = _resolve_parsed(ctx, parsed, None)
+            data = _resolve_parsed(ctx, parsed)
         except LocatorFailure as failure:
+            _require_member(vocab, "result_categories", failure.result)
             results.append({
                 "index": index,
                 "locator": locator,
@@ -1340,6 +1134,9 @@ def _cmd_check(config):
             continue
         except EnvironmentResult as failure:
             return _emit_environment_result(config, "check", failure)
+        _require_member(vocab, "result_categories", "resolved")
+        _require_member(vocab, "time_input_categories", data["input_category"])
+        _require_member(vocab, "workspace_observations", data["workspace_observation"])
         results.append(_check_success_item(index, locator, data))
     resolved_count = sum(1 for item in results if item["result"] == "resolved")
     failed_count = len(results) - resolved_count
@@ -1358,10 +1155,10 @@ def _cmd_check(config):
     for item in results:
         if item["result"] == "resolved":
             lines.append(
-                "check[%d]: resolved commit=%s input_category=%s path=%s blob=%s "
-                "anchor=%s workspace_observation=%s" % (
+                "check[%d]: resolved commit=%s input_category=%s filepath=%s hash=%s blob=%s "
+                "workspace_observation=%s" % (
                     item["index"], item["commit"], item["input_category"],
-                    item["path"], item["blob"], _anchor_text(item["anchor"]),
+                    item["filepath"], item["hash"], item["blob"],
                     item["workspace_observation"],
                 )
             )
@@ -1379,6 +1176,7 @@ def _cmd_check(config):
 
 def _dispatch(config):
     action = config["action"]
+    _require_member(config["vocab"], "actions", action)
     if action == "parse":
         return _cmd_parse(config)
     if action == "format":
@@ -1402,7 +1200,7 @@ def main(argv=None):
         return EXIT_OK
     try:
         config = _validate_matrix(seen)
-        _require_fact()
+        config["vocab"] = _require_fact()
         return _dispatch(config)
     except UsageError as error:
         return _fail(str(error))

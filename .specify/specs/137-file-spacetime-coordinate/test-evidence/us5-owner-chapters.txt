@@ -1,0 +1,54 @@
+# US5 Owner Chapters 11-H2 and Single Definition Point Evidence — 137-file-spacetime-coordinate (T043)
+
+- Date: 2026-12-23
+- Tasks: T043 (blockedBy T042,T038,T015,T022,T024)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Fixed 11 H2 chapter order (grep)
+
+command:
+`grep -n '^## ' shared/definitions/path-time-positioning-definitions.md`
+
+output:
+```
+5:## Owner Declaration(所有者声明)
+26:## Definition and Components(定义与组成)
+46:## Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)
+67:## Canonical Form, Segmentation and Escaping(规范形态、切分与转义)
+89:## File-Level Scope and Removed Dimensions(文件级范围与已移除维度)
+101:## Time, Object and Repository Semantics(时间、对象与仓库语义)
+113:## Resolution and Validation Semantics(解析与校验语义)
+123:## Adjacent Concept Boundaries(相邻概念边界)
+144:## Framework Surface Adoption Classification(框架面采用分类)
+178:## Compatibility, Migration and Non-Goals(兼容、迁移与非目标)
+190:## Declarations and Engine Pointers(声明事实与引擎指针)
+```
+
+H2 count:
+11
+
+Order matches the 11 fixed chapters: Owner Declaration → Definition and Components → Live Path Reference vs Time-Frozen Reference → Canonical Form, Segmentation and Escaping → File-Level Scope and Removed Dimensions → Time, Object and Repository Semantics → Resolution and Validation Semantics → Adjacent Concept Boundaries → Framework Surface Adoption Classification → Compatibility, Migration and Non-Goals → Declarations and Engine Pointers.
+
+## 2. Mirror parity
+
+command:
+`python3 scripts/python/sync-mirrors.py --write --only shared/definitions/path-time-positioning-definitions.md && cmp shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md`
+
+result: mirror synced; cmp exit 0 (byte-identical).
+
+## 3. Guard nodes (unique entry, --serial)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_owner.py::test_owner_chapter_structure_and_fact_groups tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition --serial -q`
+
+output:
+```
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_path_time_positioning_owner.py::test_owner_chapter_structure_and_fact_groups tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+..                                                                       [100%]
+2 passed in 0.18s
+```
+
+## 4. Single definition point reading
+
+- The 11 fixed H2 chapter headings appear only in the owner page and its generated `.specify/shared/` mirror; `test_existing_owners_immutable_and_no_second_definition` passed (exit 0), confirming no second definition point / closed-set restatement outside the owner page and existing owners byte-identical.

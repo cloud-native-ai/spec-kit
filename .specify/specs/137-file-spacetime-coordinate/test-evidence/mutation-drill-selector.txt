@@ -1,0 +1,69 @@
+# Mutation Drill 2 — Selector-Suffix Parse Injection (T050)
+
+- Date: 2026-12-23
+- Tasks: T050 (blockedBy T049)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Gitignore gate / scratch verdict before first write
+
+command:
+`python3 .specify/scripts/python/gitignore-gate.py check-ignore .specify/.tmp/pkg4-mutation-engine-legacy.py.bak .specify/.tmp/pkg4-mutation-engine-selector.py.bak .specify/.tmp/pkg4-drill2-red.txt`
+
+verdict:
+```
+{"results":[{"path":".specify/.tmp/pkg4-mutation-engine-legacy.py.bak","verdict":"ignored"},{"path":".specify/.tmp/pkg4-mutation-engine-selector.py.bak","verdict":"ignored"},{"path":".specify/.tmp/pkg4-drill2-red.txt","verdict":"ignored"}]}
+```
+exit_code: 0 (all scratch paths ignored).
+
+## 2. Backup and mutation
+
+- backup: `/bin/cp -f scripts/python/path-time-positioning.py .specify/.tmp/pkg4-mutation-engine-selector.py.bak`; `cmp` exit 0; sha256 `86f6d85778de4f97bded52e8c1b591ac8cb0e27454cf950f107048d903cb404c`.
+- mutation applied to `scripts/python/path-time-positioning.py` `_parse_locator`: inject selector-suffix acceptance at the `<hash>` position — `if hash_token.endswith("#line=3"): hash_token = hash_token[: -len("#line=3")]` before `_validate_time_token`, so `file://src/app.py@<hash>#line=3` parses instead of failing `invalid-locator`.
+
+## 3. Named red failure (grammar guard)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases --serial -q`
+
+output (complete):
+```
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_anchor_syntax_invalid_locator_cases ___________________
+
+    def test_anchor_syntax_invalid_locator_cases():
+        _require_engine()
+        # Any selector form in the hash position is invalid-locator with the selector message.
+        for locator in (
+            f"file://src/app.py@{FULL40}#line=3",
+            f"file://src/app.py@{FULL40}#heading=Guide",
+            f"file://src/app.py@{FULL40}#symbol=foo",
+            f"file://src/app.py@{FULL40}[#0]",
+            f"file://src/app.py@[#{FULL40}]",
+            f"file://src/app.py@{FULL40}[0]",
+        ):
+            run = _parse(locator)
+>           assert run.rc == 1, locator
+E           AssertionError: file://src/app.py@0123456789abcdef0123456789abcdef01234567#line=3
+E           assert 0 == 1
+E            +  where 0 = <contract.test_path_time_positioning_grammar.Run object at 0x7f9791e18ad0>.rc
+
+tests/contract/test_path_time_positioning_grammar.py:524: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases
+1 failed in 0.12s
+```
+exit_code: 1 (named guard turned red).
+
+## 4. Byte-identical restore and green rerun
+
+- restore: `/bin/cp -f .specify/.tmp/pkg4-mutation-engine-selector.py.bak scripts/python/path-time-positioning.py`; `cmp` source vs backup exit 0; `cmp` source vs `.specify/scripts/python/path-time-positioning.py` mirror exit 0; sha256 `86f6d85778de4f97bded52e8c1b591ac8cb0e27454cf950f107048d903cb404c`.
+- rerun: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases --serial -q` -> `1 passed in 1.24s`, exit_code 0.
+- scratch cleanup: backup and raw capture removed at work-item end.
+
+## 5. Rejection rationale present in owner and requirements
+
+- `shared/definitions/path-time-positioning-definitions.md`: tokens `2026-12-22`, `两套格式`, `dual-format`, `混淆`, `confusion`, `invalid-locator`, `旧格式`, `selector` all present.
+- `.specify/specs/137-file-spacetime-coordinate/requirements.md`: `2026-12-22`, `两套格式`, `混淆`, `invalid-locator`, `旧格式`, `selector` present.
