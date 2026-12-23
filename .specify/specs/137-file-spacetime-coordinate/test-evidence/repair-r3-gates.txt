@@ -1,0 +1,196 @@
+# Analyze repair-r3 deterministic gates — Feature 137-file-spacetime-coordinate
+# Date: 2026-12-23 · stage: analyze repair-r3
+# worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+# HEAD: e10a1cd01 · branch: 137-file-spacetime-coordinate
+# Test budget: repair artifacts only (docs-only) — no pytest run.
+
+## 1. validate-requirements
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/137-file-spacetime-coordinate/requirements.md
+file: .specify/specs/137-file-spacetime-coordinate/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 407 lines, 32 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## 2. validate-decision-tensions
+$ python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/137-file-spacetime-coordinate
+spec: .specify/specs/137-file-spacetime-coordinate
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 480 lines, 5 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+rc=0
+
+## 3. clause_extract (contracts/*.md)
+$ python3 .specify/scripts/python/clause_extract.py .specify/specs/137-file-spacetime-coordinate/contracts/*.md
+coordinate-grammar.contract.md	form=md-bold-closed	clauses=16
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+  C-07
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+  C-15
+  C-16
+declaration-and-wiring.contract.md	form=md-bold-closed	clauses=15
+  C-38
+  C-39
+  C-40
+  C-41
+  C-42
+  C-43
+  C-44
+  C-45
+  C-46
+  C-47
+  C-48
+  C-49
+  C-50
+  C-51
+  C-52
+engine-interface.contract.md	form=md-bold-closed	clauses=21
+  C-17
+  C-18
+  C-19
+  C-20
+  C-21
+  C-22
+  C-23
+  C-24
+  C-25
+  C-26
+  C-27
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+  C-33
+  C-34
+  C-35
+  C-36
+  C-37
+rc=0
+
+## 4. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/137-file-spacetime-coordinate/tasks.md
+PASS: .specify/specs/137-file-spacetime-coordinate/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## 5. account-clause-coverage (claim-time accounting; summary lines)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/137-file-spacetime-coordinate
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-13
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-14
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-15
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-16
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-17
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-18
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-19
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-20
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-21
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-22
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-23
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 22
+FR claimed: 22
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 52, scanned files 461, clause universe 3703, FR universe 22
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 22 of 22 FRs cited from citation groups
+  [clause-unparsable] fail (107) — 107 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+rc=0
+
+## 6. decomposition-check --mode tasks
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/137-file-spacetime-coordinate/requirements.md --tasks .specify/specs/137-file-spacetime-coordinate/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 22, "task_count": 61, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-23T06:22:40Z"}
+rc=0
+
+## 7. pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=10 waived=0
+{"stage": "tasks", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 191, "message": "path does not exist under the repo: .specify/specs/137-"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 266, "message": "path does not exist under the repo: .specify/specs/137-"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 266, "message": "path does not exist under the repo: .specify/features/137"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 126, "message": "path does not exist under the repo: .specify/.tmp/qs-137-resolve/repo"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 168, "message": "path does not exist under the repo: .specify/.tmp/qs-137-resolve"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 173, "message": "path does not exist under the repo: .specify/.tmp/qs-137-check/repo"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 173, "message": "path does not exist under the repo: src/app.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 209, "message": "path does not exist under the repo: .specify/.tmp/qs-137-check"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 22, "message": "path does not exist under the repo: .specify/specs/137-"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 22, "message": "path does not exist under the repo: .specify/features/137"}], "summary": {"errors": 0, "advisories": 10, "waived": 0, "fr": 22, "sc": 10, "tasks": 61, "clauses": 52, "files": 12}, "checked_at": "2026-12-23T06:22:41Z"}
+rc=0
+
+## 8. pre-analyze-check --stage plan
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=10 waived=0
+{"stage": "plan", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 191, "message": "path does not exist under the repo: .specify/specs/137-"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 266, "message": "path does not exist under the repo: .specify/specs/137-"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 266, "message": "path does not exist under the repo: .specify/features/137"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 126, "message": "path does not exist under the repo: .specify/.tmp/qs-137-resolve/repo"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 168, "message": "path does not exist under the repo: .specify/.tmp/qs-137-resolve"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 173, "message": "path does not exist under the repo: .specify/.tmp/qs-137-check/repo"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 173, "message": "path does not exist under the repo: src/app.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 209, "message": "path does not exist under the repo: .specify/.tmp/qs-137-check"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 22, "message": "path does not exist under the repo: .specify/specs/137-"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 22, "message": "path does not exist under the repo: .specify/features/137"}], "summary": {"errors": 0, "advisories": 10, "waived": 0, "fr": 22, "sc": 10, "tasks": 61, "clauses": 52, "files": 12}, "checked_at": "2026-12-23T06:22:41Z"}
+rc=0
+
+## 9. sync-mirrors --check
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (146 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (152 files, byte-identical)
+rc=0
+
+## 10. validate-checklist
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/137-file-spacetime-coordinate/checklists/requirements-quality-2026-12-23.md
+file: .specify/specs/137-file-spacetime-coordinate/checklists/requirements-quality-2026-12-23.md
+status: ok
+  [chk-contiguous] pass (0)
+  [traceability] pass (0)
+  [forbidden-leading] pass (0)
+  [file-line] pass (0)
+  [soft-cap] pass (0)
+scanned: 104 lines, 40 items, 40 traceable, ratio 1.0
+0 error(s), 0 warning(s)
+rc=0
+
+## 11. git diff --check
+$ git diff --check
+rc=0
+
+## 12. supplementary repair-r3 readings
+scan_text_structured_conflated = 0
+scan_old_two_layer_wording = 0
+scan_generic_layered_validation = 0
+scan_startup_assertion = 0
+scan_anchor_resolvable = 0
+scan_pin_audit_unchanged_claim = 0
+scan_close_out_T060 = 0
+task_rows = 61 missing_refs = 0 closure_from_T061 = 61 missing = []
+premise_snapshot_plan236_match = True
+F12_raw = {'tests/contract/test_path_time_positioning_grammar.py': 31, 'tests/contract/test_path_time_positioning_engine.py': 25, 'tests/contract/test_path_time_positioning_owner.py': 0, 'tests/contract/test_path_time_positioning_declarations.py': 0, 'tests/contract/test_path_time_positioning_wiring.py': 0, 'tests/integration/test_path_time_positioning_init.py': 0} total = 56
+
+## 13. gitignore-gate classify (staging candidates = 15 intended paths)
+$ python3 .specify/scripts/python/gitignore-gate.py classify --intended .specify/specs/137-file-spacetime-coordinate/checklists/requirements-quality-2026-12-23.md .specify/specs/137-file-spacetime-coordinate/contracts/coordinate-grammar.contract.md .specify/specs/137-file-spacetime-coordinate/contracts/declaration-and-wiring.contract.md .specify/specs/137-file-spacetime-coordinate/contracts/engine-interface.contract.md .specify/specs/137-file-spacetime-coordinate/data-model.md .specify/specs/137-file-spacetime-coordinate/feature-ref.md .specify/specs/137-file-spacetime-coordinate/plan.md .specify/specs/137-file-spacetime-coordinate/quickstart.md .specify/specs/137-file-spacetime-coordinate/requirements.md .specify/specs/137-file-spacetime-coordinate/research.md .specify/specs/137-file-spacetime-coordinate/tasks.md .specify/specs/137-file-spacetime-coordinate/test-evidence/fact-impact-sweep.txt .specify/specs/137-file-spacetime-coordinate/test-evidence/plan-derived-coverage.txt .specify/specs/137-file-spacetime-coordinate/test-evidence/repair-r3-gates.txt .specify/specs/137-file-spacetime-coordinate/test-evidence/repair-r3.md -- .specify/specs/137-file-spacetime-coordinate/checklists/requirements-quality-2026-12-23.md .specify/specs/137-file-spacetime-coordinate/contracts/coordinate-grammar.contract.md .specify/specs/137-file-spacetime-coordinate/contracts/declaration-and-wiring.contract.md .specify/specs/137-file-spacetime-coordinate/contracts/engine-interface.contract.md .specify/specs/137-file-spacetime-coordinate/data-model.md .specify/specs/137-file-spacetime-coordinate/feature-ref.md .specify/specs/137-file-spacetime-coordinate/plan.md .specify/specs/137-file-spacetime-coordinate/quickstart.md .specify/specs/137-file-spacetime-coordinate/requirements.md .specify/specs/137-file-spacetime-coordinate/research.md .specify/specs/137-file-spacetime-coordinate/tasks.md .specify/specs/137-file-spacetime-coordinate/test-evidence/fact-impact-sweep.txt .specify/specs/137-file-spacetime-coordinate/test-evidence/plan-derived-coverage.txt .specify/specs/137-file-spacetime-coordinate/test-evidence/repair-r3-gates.txt .specify/specs/137-file-spacetime-coordinate/test-evidence/repair-r3.md
+{"results":[{"path":".specify/specs/137-file-spacetime-coordinate/checklists/requirements-quality-2026-12-23.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/contracts/coordinate-grammar.contract.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/contracts/declaration-and-wiring.contract.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/contracts/engine-interface.contract.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/data-model.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/feature-ref.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/plan.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/quickstart.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/requirements.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/research.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/tasks.md","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/fact-impact-sweep.txt","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/plan-derived-coverage.txt","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/repair-r3-gates.txt","verdict":"intended"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/repair-r3.md","verdict":"intended"}],"findings":[{"path":".claude/settings.local.json","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/baseline-full.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/feature-matrix-final.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/feature-matrix.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/full-suite-final.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/full-suite.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/mutation-p0-green.log","kind":"tracked-ignored"},{"path":".specify/specs/064-subagent-concurrency/notes/postreview-logs/mutation-p0-red.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/fake-done/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-1.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/retry-limit/log-2.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/success/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence-replay/timeout/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/fake-done/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-1.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/retry-limit/log-2.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/success/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/dispatch.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/events.log","kind":"tracked-ignored"},{"path":".specify/specs/075-sdd-loop-efficiency/notes/stall-evidence/timeout/log-0.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/notes/baseline-full-suite.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review-smoke-rerun.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review-targeted-run.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review2-smoke-rerun.log","kind":"tracked-ignored"},{"path":".specify/specs/119-driver-gate-batch/test-evidence/review2-targeted-run.log","kind":"tracked-ignored"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/a1-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/a2-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/a3-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/r2-a1-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/r2-a2-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/r2-a3-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/r3-a1-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/r3-a2-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/r3-a3-findings.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/verify-h1.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/verify-h2.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/verify-r2.md","kind":"untracked-unignored-outside-candidates"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/analyze/verify-r3.md","kind":"untracked-unignored-outside-candidates"},{"path":"tests/fixtures/seal-archive/runtime-present/.specify/state/100-fixture-parent.md","kind":"tracked-ignored"},{"path":"tests/fixtures/seal-archive/runtime-present/.specify/state/100a-fixture-alpha.md","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/c1-state/heartbeat-demo-line-implement.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/c1-state/log-demo-line-implement.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/legacy/logs/legacy-run.live.log","kind":"tracked-ignored"},{"path":"tests/fixtures/settlement/versioned/logs/versioned-run.live.log","kind":"tracked-ignored"}]}
+rc=0 paths=15

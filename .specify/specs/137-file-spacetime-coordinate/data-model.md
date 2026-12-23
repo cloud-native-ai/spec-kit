@@ -10,7 +10,7 @@
 
 ### E-01 — File Space-Time Coordinate（文件时空坐标）
 
-文件条目的唯一坐标实体，由三部分组成：协议前缀 `file://`、仓库根相对 filepath、Git 版本标识 hash；文本规范形态 `file://<filepath>@<hash>`。**不含** anchor、selector、line/heading/symbol 或 content_identity。字段：
+文件条目的唯一坐标实体；规范文本形态由三部分组成：固定协议前缀 `file://`、仓库根相对 filepath、Git 版本标识 hash（文本规范形态 `file://<filepath>@<hash>`）；结构化值恰为两键 `{filepath, hash}`——协议前缀由协议固定、不是字段/不参与键集（E-06）。**不含** anchor、selector、line/heading/symbol 或 content_identity。字段：
 
 | 字段 | 类型 | 来源 | 约束 |
 |------|------|------|------|
@@ -96,7 +96,7 @@
 | `filepath` | string | 是 | 按 `E-02` 校验；空串 → `invalid-locator` |
 | `hash` | string | 是 | 按 `E-03`/C-08 校验；空串 → `invalid-locator` |
 
-未知键（含已移除的 `anchor`/`selector`/`content_identity`）、缺键、类型错误、非 JSON、非对象 → 畸形结构化输入（退出 2），无例外分支（C-10、C-11、C-20）。
+未知键（含已移除的 `anchor`/`selector`/`content_identity` 以及 `locator`/`prefix` 等文本/前缀键）、缺键、类型错误、非 JSON、非对象 → 畸形结构化输入（退出 2），无例外分支（C-10、C-11、C-20）。
 
 ### E-07 — Declaration Fact（声明事实）
 
@@ -162,7 +162,7 @@
 - **I-09** 路径目标是常规文件 blob（`100644`/`100755`）；树/符号链接/gitlink 为 `not-a-file`，缺席为 `path-absent`；空/二进制/非 UTF-8 文件可解析（C-13）。
 - **I-10** `workspace_observation` 四值条件封闭；只有可变 ref + 解析提交 = HEAD + 有工作树时计算三值，观察只读不改变解析结果（C-16）。
 - **I-11** 结果类别恰 9 值；退出码 0/1/2 优先级 `2 > 1 > 0`；空输入集退出 2 无 `resolved`；非 `resolved` 不出现在退出 0（C-26、C-27）。
-- **I-12** 声明事实 `statement` 恰 6 键、`canonical_form_tokens` 恰 2 键、结果 9 值；引擎启动经 `declaration_reader.py` 读取该事实并执行分层校验——层 A：顶层/statement 键集、类型/结构与协议标量常量（`scheme_prefix:"file://"`/`filepath_hash_separator:"@"`、`exit_codes` 0/1/2）校验允许且必须；层 B：四成员词表（`actions`/`time_input_categories`/`result_categories`/`workspace_observations`）的成员仅来自读取结果并作为唯一发射词汇，无硬编码第二份成员表、无集合/键集合相等断言；缺失/损坏/结构键集失配退出 2（C-30、C-38）。
+- **I-12** 声明事实 `statement` 恰 6 键、`canonical_form_tokens` 恰 2 键、结果 9 值；引擎启动经 `declaration_reader.py` 读取该事实并执行三层校验——层 A1（CLI 用法/选项矩阵，协议接口契约，fact 加载前）：`--action {parse,format,resolve,check}` 合法选项域与选项组合矩阵，允许且必须以硬编码合法选项域校验（`invalid choice for --action: <value>`；`_validate_matrix` 选项域元组属此层，不是第二份成员词表）；层 A2：顶层/statement 键集、类型/结构与协议标量常量（`scheme_prefix:"file://"`/`filepath_hash_separator:"@"`、`exit_codes` 0/1/2）校验允许且必须；层 B：四成员词表（`actions`/`time_input_categories`/`result_categories`/`workspace_observations`）作为运行时发射/分类词汇，其成员仅来自读取结果并作为唯一发射词汇，无硬编码第二份运行时成员表、无集合/键集合相等断言（「无第二份硬编码值域副本」专指层 B）；缺失/损坏/结构键集失配退出 2（C-30、C-38）。
 - **I-13** 引擎只读/离线/确定：零写盘、无字节码/缓存/锁/临时文件、无网络、不 fetch、不改 Git 状态；双跑逐字节一致；输出无时间戳/绝对路径；help/version 零副作用；未声明选项退出 2（C-31…C-34、C-33）。
 
 ## 校验规则（V-01…V-20）
@@ -173,7 +173,7 @@
 - **V-04** hash token 为区间/相对表达式/reflog（`{`/`}` 禁用，文本 `file://src/app.py@HEAD@{1}` 切分后 hash `{1}` 与结构化 `HEAD@{1}` 对称拒绝）/通配（`?`/`*`）/`]`/反斜杠 `\`/前导 `-`/斜杠边界/`.lock`/`:`/空白/控制字符 → `invalid-locator`（`unsupported temporal expression`，exit 1）；`#`/`[` 归 V-03 selector 消息（C-05）。
 - **V-05** filepath 路径安全违例 → `unsafe-path`（exit 1），消息按违规类型取固定模板。（C-04）
 - **V-06** `format` 的 hash 不是完整小写 40/64 位 hex（缩写/可变 ref/大写混合 hex/含 `#`/`[`）→ `invalid-locator`（exit 1）；filepath 非法 → `unsafe-path`（exit 1）。（C-08）
-- **V-07** 结构化输入非 JSON、非对象、缺键、未知键（含 `anchor`/`selector`/`content_identity`）、类型错误 → stderr 退出 2，无结果标签。（C-10、C-20）
+- **V-07** 结构化输入非 JSON、非对象、缺键、未知键（含 `anchor`/`selector`/`content_identity`/`locator`/`prefix`）、类型错误 → stderr 退出 2，无结果标签。（C-10、C-20）
 - **V-08** 结构化 `{filepath:"", hash:"..."}` 或 `{"filepath":"...", "hash":""}` → `invalid-locator`（exit 1）；结构化 `filepath` 路径安全违例 → `unsafe-path`（exit 1）。（C-10）
 - **V-09** `parse` 成功 → exit 0，JSON 键序 `{schema_version,action,locator,filepath,hash,input_category}`；失败 → `{schema_version,action,locator,result,message}`。（C-21）
 - **V-10** `format` 成功 → exit 0，`{schema_version,action,locator}`；规范文本 `file://<filepath>@<hash>`；失败 → `{schema_version,action,result,message}`。（C-22）
@@ -184,6 +184,6 @@
 - **V-15** 非 Git / 不存在 / 非根子目录 → `not-a-git-repo`（结果信封 exit 2）；仓库/索引/对象不可读 → `unreadable`（结果信封 exit 2）。（C-14、C-35）
 - **V-16** `check` 混合结果 → 按输入序带 0-based `index` 与原始 `locator`；重复项独立不去重；`summary.total = len(results)`、`resolved + failed = total`；任一失败 exit 1，全部成功 exit 0。（C-24、C-29）
 - **V-17** 空 `check` 输入集 → exit 2，stdout 为空且无 `resolved`；环境/用法错误先于逐条判定且无部分 `resolved`。（C-27、C-28）
-- **V-18** 事实缺失/损坏/结构键集或协议标量常量失配（含 `statement` 键集滞留 `anchor_kinds`、`canonical_form_tokens`/`exit_codes` 标量值不符）→ exit 2，无结果输出；四成员词表的未实现/已移除成员不靠代码内第二份硬编码成员表检测（T-005 代价，结构校验 + 引擎控制流 fail-closed）。（C-30）
+- **V-18** 事实缺失/损坏/结构键集或协议标量常量失配（含 `statement` 键集滞留 `anchor_kinds`、`canonical_form_tokens`/`exit_codes` 标量值不符）→ exit 2，无结果输出；层 B 四成员运行时词表的超集未实现/已移除成员不靠代码内第二份硬编码成员表检测（T-005 代价：额外成员不被发射、不退出 2，逃逸由 revision_trigger 监测；子集缺失所需发射标签时由结构/键集校验与引擎控制流 fail-closed 退出 2）。（C-30）
 - **V-19** `-h`/`--help`/`--version` → exit 0 且零副作用；未声明选项（含裸 `--` 后）→ exit 2。（C-18、C-33）
 - **V-20** 仓库上下文只取显式 `--repo`（工作树根或 bare 根）；嵌套 worktree 用自身 gitdir/HEAD/对象库；工作区观察按 E-05 条件取值；解析不读工作树/索引内容作来源。（C-14、C-16、C-35）

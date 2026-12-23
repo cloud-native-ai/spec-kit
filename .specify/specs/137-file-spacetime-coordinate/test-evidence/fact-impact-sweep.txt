@@ -650,6 +650,68 @@ tests/contract/test_path_time_positioning_wiring.py:477:            ["git", "-C"
 tests/integration/test_path_time_positioning_init.py:151:         "--locator", f"{FULL40}:src/app.py", "--format", "json"],
 # classification: affected engine 144 (incl. 3 module-level git/f-string hits 214,235,288 coincidental) / grammar 36 (module line 184 coincidental) / declarations 1 (line 312; line 202 coincidental) / init 1 (line 151); coincidental wiring lines 215,477 (existing git show usage).
 
+## F-12 — repair-r3 补入：旧错误消息模板（6 pinned-test 模块）
+$ grep -rnE "missing temporal/path separator ':'|empty temporal component|empty path component|malformed escape sequence|multiple anchors|missing '=' in anchor|unknown anchor kind|empty anchor value|invalid canonical anchor|anchor value does not match kind|line number out of range|anchor does not match exactly once|blob is not decodable text|content identity does not match resolved blob|invalid content identity format" tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_path_time_positioning_owner.py tests/integration/test_path_time_positioning_init.py
+
+tests/contract/test_path_time_positioning_engine.py:581:        (_parse("no-colon"), "missing temporal/path separator ':'"),
+tests/contract/test_path_time_positioning_engine.py:582:        (_parse(":src/app.py"), "empty temporal component"),
+tests/contract/test_path_time_positioning_engine.py:583:        (_parse(f"{c1}:"), "empty path component"),
+tests/contract/test_path_time_positioning_engine.py:584:        (_parse(f"{c1}:p%2f"), "malformed escape sequence"),
+tests/contract/test_path_time_positioning_engine.py:585:        (_parse(f"{c1}:p#line=1#line=2"), "multiple anchors"),
+tests/contract/test_path_time_positioning_engine.py:586:        (_parse(f"{c1}:p#line"), "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_engine.py:587:        (_parse(f"{c1}:p#kind=x"), "unknown anchor kind"),
+tests/contract/test_path_time_positioning_engine.py:588:        (_parse(f"{c1}:p#line="), "empty anchor value"),
+tests/contract/test_path_time_positioning_engine.py:592:                  "anchor": {"kind": "line", "value": "abc"}}), "invalid canonical anchor"),
+tests/contract/test_path_time_positioning_engine.py:631:            "anchor-unresolvable", "anchor value does not match kind")
+tests/contract/test_path_time_positioning_engine.py:633:            "anchor-unresolvable", "line number out of range")
+tests/contract/test_path_time_positioning_engine.py:635:            "anchor-unresolvable", "anchor does not match exactly once")
+tests/contract/test_path_time_positioning_engine.py:637:            "anchor-unresolvable", "blob is not decodable text")
+tests/contract/test_path_time_positioning_engine.py:642:        "content-mismatch", "content identity does not match resolved blob")
+tests/contract/test_path_time_positioning_engine.py:674:         "invalid content identity format"),
+tests/contract/test_path_time_positioning_engine.py:984:    assert _json(run)["message"] == "empty temporal component"
+tests/contract/test_path_time_positioning_engine.py:987:    assert _json(run)["message"] == "empty path component"
+tests/contract/test_path_time_positioning_engine.py:1003:            assert "invalid content identity format" in run.err
+tests/contract/test_path_time_positioning_engine.py:1931:    assert payload["message"] == "line number out of range", payload
+tests/contract/test_path_time_positioning_engine.py:1944:    assert results[1]["message"] == "line number out of range", results[1]
+tests/contract/test_path_time_positioning_engine.py:1953:    assert "check[1]: anchor-unresolvable: line number out of range" in text_batch.out
+tests/contract/test_path_time_positioning_engine.py:1987:    assert payload["message"] == "malformed escape sequence", payload
+tests/contract/test_path_time_positioning_engine.py:2015:        assert payload["message"] == "invalid canonical anchor", (
+tests/contract/test_path_time_positioning_engine.py:2026:        assert payload["message"] == "malformed escape sequence", (
+tests/contract/test_path_time_positioning_engine.py:2033:    assert payload["message"] == "malformed escape sequence", payload
+tests/contract/test_path_time_positioning_grammar.py:255:    # Segmentation errors: missing ':', empty time, empty path, multiple anchors.
+tests/contract/test_path_time_positioning_grammar.py:257:        ("no-colon-here", "missing temporal/path separator ':'"),
+tests/contract/test_path_time_positioning_grammar.py:258:        (":src/app.py", "empty temporal component"),
+tests/contract/test_path_time_positioning_grammar.py:259:        (f"{FULL40}:", "empty path component"),
+tests/contract/test_path_time_positioning_grammar.py:260:        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:261:        (f"{FULL40}:p#line=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:262:        (f"{FULL40}:p#bogus=x", "unknown anchor kind"),
+tests/contract/test_path_time_positioning_grammar.py:263:        (f"{FULL40}:p#line", "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_grammar.py:311:        assert payload["message"] == "malformed escape sequence", (locator, payload)
+tests/contract/test_path_time_positioning_grammar.py:380:    assert payload["message"] == "empty path component"
+tests/contract/test_path_time_positioning_grammar.py:385:    assert payload["message"] == "malformed escape sequence"
+tests/contract/test_path_time_positioning_grammar.py:448:        (f"{FULL40}:p#line=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:449:        (f"{FULL40}:p#heading=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:450:        (f"{FULL40}:p#symbol=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:451:        (f"{FULL40}:p#line", "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_grammar.py:452:        (f"{FULL40}:p#heading", "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_grammar.py:453:        (f"{FULL40}:p#kind=x", "unknown anchor kind"),
+tests/contract/test_path_time_positioning_grammar.py:454:        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:455:        (f"{FULL40}:p#heading=A#b", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:490:        "invalid canonical anchor", "empty anchor value", "unknown anchor kind",
+tests/contract/test_path_time_positioning_grammar.py:649:    assert payload["message"] == "content identity does not match resolved blob"
+tests/contract/test_path_time_positioning_grammar.py:699:        assert payload["message"] == "line number out of range", (path, suffix, payload)
+tests/contract/test_path_time_positioning_grammar.py:705:        assert payload["message"] == "anchor value does not match kind", (value, payload)
+tests/contract/test_path_time_positioning_grammar.py:745:    assert _json(run)["message"] == "multiple anchors"
+tests/contract/test_path_time_positioning_grammar.py:756:        assert payload["message"] == "anchor does not match exactly once", (locator, payload)
+tests/contract/test_path_time_positioning_grammar.py:782:    assert payload["message"] == "anchor does not match exactly once"
+tests/contract/test_path_time_positioning_grammar.py:791:    assert payload["message"] == "anchor does not match exactly once"
+tests/contract/test_path_time_positioning_grammar.py:801:        assert payload["message"] == "anchor value does not match kind", (value, payload)
+tests/contract/test_path_time_positioning_grammar.py:804:    # with an anchor they are anchor-unresolvable (blob is not decodable text).
+tests/contract/test_path_time_positioning_grammar.py:817:            assert payload["message"] == "blob is not decodable text", (path, suffix, payload)
+tests/contract/test_path_time_positioning_grammar.py:847:    assert payload["message"] == "missing temporal/path separator ':'"
+# classification: raw 56 (grammar 31 / engine 25); not hit by F-1..F-11: 37 (grammar 22 / engine 15). All 37 lines lie in 9 grammar test nodes + 4 engine test nodes; all those nodes are already listed under F-1/F-2/F-10/F-11 except test_pin_audit_compatibility_unchanged (grammar.py:847), newly added and re-pinned to `missing scheme prefix 'file://'` per C-01/C-25.
+# note: old message templates removed from the new protocol; old anchor/content-identity/escape message assertions are re-pinned to new-protocol selector/legacy/control/structured-unknown-key/zero-escaping/file-level semantics per plan F-10/F-11/F-12.
+
 ## Additional 16 wiring-source measurement (outside tests/; read-only)
 $ grep -rn 'path-time-positioning\|path_time_positioning\|Path-Time Positioning\|anchor_kinds\|#line=\|#heading=\|#symbol=\|<commit-id>\|<commit>:' shared/workflow templates/commands skills/internal skills/external
 shared/workflow/feature-integration.md:110:- 时间冻结引用(time-frozen reference)：dated feature-register content claims bind a time-frozen reference form — see the owner page `shared/definitions/path-time-positioning-definitions.md`; current-state fields stay live references and the existing rules above stay unchanged.
