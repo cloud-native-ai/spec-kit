@@ -1,0 +1,15 @@
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_c01_c02_c03_owner_carrier_rules tests/contract/test_analyze_report_persistence.py::test_c05_owner_read_only_boundary_rules tests/contract/test_analyze_report_persistence.py::test_c06_owner_proof_timing_rules tests/contract/test_analyze_report_persistence.py::test_c28_a_report_and_ledger_four_files_parseable tests/contract/test_analyze_report_persistence.py::test_c28_a_zero_finding_round_persists_explicit_verdict tests/contract/test_analyze_report_persistence.py::test_c04_missing_carrier_is_never_read_as_zero_finding tests/contract/test_analyze_report_persistence.py::test_c05_c06_checker_leaves_analysis_artifacts_unchanged tests/contract/test_analyze_report_persistence.py::test_structure_owner_mirror_byte_identical tests/contract/test_analyze_report_persistence.py::test_structure_checker_mirror_byte_identical
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_analyze_report_persistence.py::test_c01_c02_c03_owner_carrier_rules tests/contract/test_analyze_report_persistence.py::test_c05_owner_read_only_boundary_rules tests/contract/test_analyze_report_persistence.py::test_c06_owner_proof_timing_rules tests/contract/test_analyze_report_persistence.py::test_c28_a_report_and_ledger_four_files_parseable tests/contract/test_analyze_report_persistence.py::test_c28_a_zero_finding_round_persists_explicit_verdict tests/contract/test_analyze_report_persistence.py::test_c04_missing_carrier_is_never_read_as_zero_finding tests/contract/test_analyze_report_persistence.py::test_c05_c06_checker_leaves_analysis_artifacts_unchanged tests/contract/test_analyze_report_persistence.py::test_structure_owner_mirror_byte_identical tests/contract/test_analyze_report_persistence.py::test_structure_checker_mirror_byte_identical
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 9 items
+
+tests/contract/test_analyze_report_persistence.py .........              [100%]
+
+============================== 9 passed in 0.31s ===============================
+EXIT_CODE=0
