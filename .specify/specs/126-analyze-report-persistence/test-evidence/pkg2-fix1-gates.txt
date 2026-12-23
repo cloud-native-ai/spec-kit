@@ -1,0 +1,110 @@
+# pkg2-fix1 gates — 126-analyze-report-persistence (T013 C-20 verdict label fix)
+
+**Date**: 2026-12-23 (UTC)
+**Role**: implement pkg2-fix1 executor (leaf; correction of T013 sole fail from fresh-context verify-implement-pkg2)
+**Workdir**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Defect authority**: `test-evidence/verify-implement-pkg2.md` §T013; `contracts/digest-and-checker.contract.md` C-18/C-20; `shared/definitions/analyze-report-definitions.md` §12:145-146; `data-model.md:126`
+**Concurrency reading**: requested=24 / effective=1 / effective_reason=single-unit
+**Fix kind**: correction (single reading consistent with C-18/C-20/owner §12; no contract/owner/plan edit)
+
+## Change (source + mirror + guard fixture)
+
+- `scripts/python/analyze-report-check.py:641` (`_validate_digest`, `marker == "supplied"` + prior authoritative round, non-match branch):
+  `if entry != auth_entry:` → `if entry is not None and entry != auth_entry:`
+  — missing entry (`entry is None`) keeps raw `missing-digest`; `invalid` only for an existing entry differing from authority.
+  No other branch semantic changed (rc=1 / closure_evidence=false / delta carried_over were already correct).
+- Mirror regenerated: `python3 scripts/python/sync-mirrors.py --write --only scripts` → `.specify/scripts/python/analyze-report-check.py:641` same line.
+- Guard fixture added: `tests/contract/test_analyze_report_persistence.py:1479` `test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest`
+  (round-01 I-01 fixed+match authority 1; round-02 I-01 carried fixed, entries={} missing I-01, provenance supplied, authority 1 → verdict `missing-digest`, closure_evidence false, delta carried_over ["I-01"], resolved []).
+
+## Red-first reading (unfixed engine, fixture added)
+
+Command:
+```
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest -q
+```
+Output (tail):
+```
+>       assert res["verdict"] == "missing-digest", res
+E       AssertionError: {'closure_evidence': False, 'marker': 'supplied', 'verdict': 'invalid'}
+E       assert 'invalid' == 'missing-digest'
+E         
+E         - missing-digest
+E         + invalid
+
+tests/contract/test_analyze_report_persistence.py:1505: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_analyze_report_persistence.py::test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest
+1 failed in 0.16s
+rc=1
+```
+
+## Green reading (after fix + mirror regen)
+
+Command:
+```
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest -q
+```
+Output:
+```
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_analyze_report_persistence.py::test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+.                                                                        [100%]
+1 passed in 0.12s
+rc=0
+```
+
+## Digest guard node set (C-16/C-17/C-18/C-20 + authority branches)
+
+Command:
+```
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial \
+  tests/contract/test_analyze_report_persistence.py::test_c16_c17_digest_schema_and_match \
+  tests/contract/test_analyze_report_persistence.py::test_c18_digest_stale_variants \
+  tests/contract/test_analyze_report_persistence.py::test_c18_digest_missing_and_invalid_entries \
+  tests/contract/test_analyze_report_persistence.py::test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest \
+  tests/contract/test_analyze_report_persistence.py::test_c11_c18_no_authority_branch_unverified_and_first_authority \
+  tests/contract/test_analyze_report_persistence.py::test_c11_c18_authority_verbatim_stale_and_reanchor \
+  tests/contract/test_analyze_report_persistence.py::test_c11_retained_rejected_excluded_and_no_digest_required \
+  -q
+```
+Output:
+```
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_analyze_report_persistence.py::test_c16_c17_digest_schema_and_match tests/contract/test_analyze_report_persistence.py::test_c18_digest_stale_variants tests/contract/test_analyze_report_persistence.py::test_c18_digest_missing_and_invalid_entries tests/contract/test_analyze_report_persistence.py::test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest tests/contract/test_analyze_report_persistence.py::test_c11_c18_no_authority_branch_unverified_and_first_authority tests/contract/test_analyze_report_persistence.py::test_c11_c18_authority_verbatim_stale_and_reanchor tests/contract/test_analyze_report_persistence.py::test_c11_retained_rejected_excluded_and_no_digest_required -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+.......                                                                  [100%]
+7 passed in 1.15s
+rc=0
+```
+
+## Mirror parity and interface gates
+
+```
+$ python3 scripts/python/sync-mirrors.py --write --only scripts
+scope --only: scripts
+DIFF .specify/scripts/python/analyze-report-check.py
+sync  scripts/ -> .specify/scripts/ (1 files)
+...
+write_rc=0
+
+$ python3 scripts/python/sync-mirrors.py --check --only scripts
+scope --only: scripts
+ok    scripts/ == .specify/scripts/ (141 files, byte-identical)
+...
+check_rc=0
+
+$ cmp scripts/python/analyze-report-check.py .specify/scripts/python/analyze-report-check.py
+cmp_rc=0
+
+$ python3 scripts/python/script-interface-check.py --files scripts/python/analyze-report-check.py,.specify/scripts/python/analyze-report-check.py
+candidates=2 applicable=2 exempt=2 violations=0
+interface_rc=0
+```
+
+## Scope / discipline
+
+- Touched paths: `scripts/python/analyze-report-check.py`, `.specify/scripts/python/analyze-report-check.py` (generated), `tests/contract/test_analyze_report_persistence.py`, `test-evidence/pkg2-fix1-gates.txt`.
+- No contract / owner / data-model / plan-owned edits (C-18/C-20/§12 already specify missing-digest; implementation aligned to contract).
+- No `--full` test run; targeted `--serial` only. No push, no branch change, explicit-path `git add` only.
+- **Anomalies**: 未发现异常
+

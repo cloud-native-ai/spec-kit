@@ -638,7 +638,7 @@ def _validate_digest(ledger_by_id, digest_doc, round_doc, target_round, repo,
                     closure = True
                     expected_auth = target_round if entry != auth_entry else prior_auth
                 else:
-                    if entry != auth_entry:
+                    if entry is not None and entry != auth_entry:
                         verdict = "invalid"
                     expected_auth = prior_auth
                     closure = False

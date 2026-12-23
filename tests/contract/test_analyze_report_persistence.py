@@ -1476,6 +1476,38 @@ def test_c18_digest_missing_and_invalid_entries(tmp_path: Path):
         assert payload_i["delta"]["resolved"] == []
 
 
+def test_c20_supplied_missing_entry_with_prior_authority_is_missing_digest(tmp_path: Path):
+    # C-18: missing entry -> missing-digest (invalid is only for an existing,
+    # structurally invalid entry); holds for supplied + prior-authority too.
+    repo, spec = _make_repo(tmp_path / "supplied-missing-authority")
+    entry = _line_entry("src/target.txt", 2, "beta")
+    _write_round(
+        spec, repo, 1,
+        [_finding("I-01", severity="MEDIUM", disposition="fixed", status="new", round=1)],
+        entries={"I-01": entry},
+        meta={"digest_provenance": {"I-01": "supplied"},
+              "digest_authority": {"I-01": 1}},
+    )
+    proc1, payload1 = _run_json(["--spec-dir", spec, "--repo", repo])
+    assert proc1.returncode == 0, proc1.stdout + proc1.stderr
+    assert _digest_result(payload1, "I-01")["verdict"] == "match"
+
+    _write_round(
+        spec, repo, 2,
+        [_finding("I-01", severity="MEDIUM", disposition="fixed", status="carried", round=2)],
+        entries={},
+        meta={"digest_provenance": {"I-01": "supplied"},
+              "digest_authority": {"I-01": 1}},
+    )
+    proc2, payload2 = _run_json(["--spec-dir", spec, "--repo", repo, "--round", "02"])
+    assert proc2.returncode == 1
+    res = _digest_result(payload2, "I-01")
+    assert res["verdict"] == "missing-digest", res
+    assert res["closure_evidence"] is False
+    assert payload2["delta"]["carried_over"] == ["I-01"]
+    assert payload2["delta"]["resolved"] == []
+
+
 # =========================================================================== #
 # FR-021 checker CLI probes, FR-020 (d)/(e), C-33 EAS drift guard, structure
 # =========================================================================== #
