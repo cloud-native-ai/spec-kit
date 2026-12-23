@@ -1,0 +1,42 @@
+# US5 framework-map Three Registration Rows Evidence — 137-file-spacetime-coordinate (T048)
+
+- Date: 2026-12-23
+- Tasks: T048 (blockedBy T047,T017)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Three registration rows (three-column form)
+
+command:
+`grep -n 'path-time-positioning' shared/definitions/framework-map.md`
+
+output:
+```
+77:| 文件时空坐标(File Space-Time Coordinate) definitions | `shared/definitions/path-time-positioning-definitions.md` | owner page for the file space-time coordinate — definition and components, live path reference vs time-frozen reference boundary, canonical form `file://<filepath>@<hash>` segmentation and zero-escaping, file-level scope and removed dimensions, time/object/repository semantics, resolution and validation semantics, adjacent-concept boundary table, framework-surface adoption classification table, compatibility/migration/non-goals, and declaration/engine pointers (framework source: `shared/definitions/`) |
+78:| 文件时空坐标(File Space-Time Coordinate) declaration fact | `shared/declarations/facts/path-time-positioning.yaml` | minimal declaration fact — machine closed value domains for the file space-time coordinate mechanism (`file://<filepath>@<hash>` form; six-key statement), registered in `shared/declarations/contract.yaml` and read through `scripts/python/declaration_reader.py` (framework source: `shared/declarations/facts/`) |
+79:| 文件时空坐标(File Space-Time Coordinate) engine | `scripts/python/path-time-positioning.py` | read-only deterministic engine — parse, format, resolve and check actions for `file://<filepath>@<hash>` with text or JSON output, exit codes 0/1/2, zero disk writes and no network; reads the declaration fact at startup (framework source: `scripts/python/`) |
+```
+
+- Three-column, three-row form: each row is `| face | path | description |`; paths:
+  - resolves: `shared/definitions/path-time-positioning-definitions.md` (True)
+  - resolves: `shared/declarations/facts/path-time-positioning.yaml` (True)
+  - resolves: `scripts/python/path-time-positioning.py` (True)
+- Preferred term `文件时空坐标(File Space-Time Coordinate)` and `file://<filepath>@<hash>` description present in the three rows; no anchor/content-identity wording.
+- Client-neutral text: `test_framework_map_three_registration_rows` passed (includes `_check_neutral_line` on each row).
+
+## 2. Mirror parity
+
+command:
+`cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md`
+
+result: exit 0 (byte-identical).
+
+## 3. Guard node (unique entry, --serial)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows --serial -q`
+
+output:
+```
+1 passed in 0.06s
+```
+exit_code: 0

@@ -1,0 +1,30 @@
+# US5 Bilingual Term Binding and Aliases Evidence — 137-file-spacetime-coordinate (T044)
+
+- Date: 2026-12-23
+- Tasks: T044 (blockedBy T043)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Canonical term literal placements
+
+literal: `文件时空坐标(File Space-Time Coordinate)` (checked verbatim)
+
+- Owner Declaration chapter: present (`OWNER_DECLARATION_HAS_TERM=True`)
+- Definition and Components chapter: present (`DEFINITION_HAS_TERM=True`); the chapter's canonical term sentence reads: `**规范双语术语(canonical bilingual term)**：`文件时空坐标(File Space-Time Coordinate)`。`
+- Glossary entry (line 216): term cell `文件时空坐标(File Space-Time Coordinate)`, `origin=auto`, `status=proposed`
+- framework-map rows (lines 77, 78, 79: owner / fact / engine): each carries the canonical term and `file://`
+
+## 2. Aliases and legacy name
+
+Aliases present in owner Definition chapter: `文件的时空坐标`, `时空坐标`, `coordinate`, `file spacetime coordinate`, `spacetime coordinate`, `file coordinate` (all True).
+Legacy name: `Path-Time Positioning（文件路径的时空定位）` recorded as framework historical name and provenance only (`仅作框架特性历史名与来源(history only)，不作首选坐标术语`); glossary keeps it only as historical alias (`Path-Time Positioning（历史名称）`, `文件路径的时空定位（历史名称）`), no conflicting old-term row.
+
+## 3. Guard nodes (unique entry, --workers 4)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition tests/contract/test_path_time_positioning_wiring.py::test_writing_discipline_and_client_neutrality tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows --workers 4 -q`
+
+output:
+```
+3 passed in 0.50s
+```
+exit_code: 0
