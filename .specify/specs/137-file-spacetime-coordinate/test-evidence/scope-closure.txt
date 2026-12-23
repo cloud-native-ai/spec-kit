@@ -161,3 +161,21 @@ findings: 47 pre-existing tracked-ignored paths (none a candidate; unchanged rep
 ```
 
 The 8-path candidate set is fully `intended`; no denied candidate is staged.
+
+### Candidate set 2 — quickstart + verification close + smoke commit (T057–T058)
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py classify --repo . \
+    --intended .specify/specs/137-file-spacetime-coordinate/tasks.md \
+    --intended .specify/specs/137-file-spacetime-coordinate/verification.md \
+    --intended .specify/specs/137-file-spacetime-coordinate/notes/quickstart-run.md \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/smoke-2026-12-23.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/overlap-plan.json \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/scope-closure.txt \
+    -- <the same 6 paths>
+results: 6/6 verdict=intended; denied candidates = 0; rc=0
+findings: 47 pre-existing tracked-ignored + 1 untracked-unignored-outside-candidates
+          (.specify/specs/137-file-spacetime-coordinate/test-evidence/gate1-run.txt, in-flight GATE-1 capture, not part of set 2)
+```
+
+The 6-path candidate set is fully `intended`; no denied candidate is staged.
