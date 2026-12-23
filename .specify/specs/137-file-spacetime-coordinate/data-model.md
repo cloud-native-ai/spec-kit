@@ -34,7 +34,7 @@
 
 | 字段 | 类型 | 约束 |
 |------|------|------|
-| `token` | string | 非空；非 `:`/`#`/空白/控制字符；非区间/相对表达式/reflog/通配（`?`/`*`/`[`/`]`）/反斜杠 `\`/前导 `-`/斜杠边界/`.lock`；`#`/`[` 取 selector 消息（V-03），其余非法 token 取 `unsupported temporal expression`（V-04）；`@` 不被本层禁止（只有切分点之前的文件路径侧含 `@`） |
+| `token` | string | 非空；非 `:`/`#`/`{`/`}`/空白/控制字符；非区间/相对表达式/reflog/通配（`?`/`*`/`[`/`]`）/反斜杠 `\`/前导 `-`/斜杠边界/`.lock`；`#`/`[` 取 selector 消息（V-03），其余非法 token 取 `unsupported temporal expression`（V-04）；`{`/`}` 禁用使文本末位切分后的 `{1}` 与结构化 `HEAD@{1}` 对称拒绝；`@` 不被本层禁止：文本切分后 hash 侧不含 `@`（末位切分），结构化 `hash` 字符串可含 `@` 但须按 C-05 逐项判定；filepath 侧 `{`/`}` 为字面字符 |
 | `input_category` | enum（3） | `full-commit`（恰 40/64 小写 hex）、`abbreviated-commit`（≥4 且非 40/64 小写 hex）、`mutable-ref`（其余含 HEAD/branch/tag/大写混合 hex）（C-07） |
 | `normalized_commit` | string（resolve/check 输出） | 完整小写 commit 对象 ID，长度随仓库对象格式 `sha1` 40 / `sha256` 64（C-12、C-15） |
 
@@ -162,7 +162,7 @@
 - **I-09** 路径目标是常规文件 blob（`100644`/`100755`）；树/符号链接/gitlink 为 `not-a-file`，缺席为 `path-absent`；空/二进制/非 UTF-8 文件可解析（C-13）。
 - **I-10** `workspace_observation` 四值条件封闭；只有可变 ref + 解析提交 = HEAD + 有工作树时计算三值，观察只读不改变解析结果（C-16）。
 - **I-11** 结果类别恰 9 值；退出码 0/1/2 优先级 `2 > 1 > 0`；空输入集退出 2 无 `resolved`；非 `resolved` 不出现在退出 0（C-26、C-27）。
-- **I-12** 声明事实 `statement` 恰 6 键、`canonical_form_tokens` 恰 2 键、结果 9 值；引擎启动经 `declaration_reader.py` 断言相等，缺失/损坏/失配退出 2 且无第二份对外值域副本（C-30、C-38）。
+- **I-12** 声明事实 `statement` 恰 6 键、`canonical_form_tokens` 恰 2 键、结果 9 值；引擎启动经 `declaration_reader.py` 读取该事实并以读取所得值域为唯一发射词汇，缺失/损坏/结构键集失配退出 2 且无第二份硬编码值域副本（C-30、C-38）。
 - **I-13** 引擎只读/离线/确定：零写盘、无字节码/缓存/锁/临时文件、无网络、不 fetch、不改 Git 状态；双跑逐字节一致；输出无时间戳/绝对路径；help/version 零副作用；未声明选项退出 2（C-31…C-34、C-33）。
 
 ## 校验规则（V-01…V-20）
@@ -170,7 +170,7 @@
 - **V-01** 无 `file://` 前缀 / 旧 `<40hex>:<path>` / 其他 scheme → `invalid-locator`（`missing scheme prefix 'file://'`，exit 1）。（C-01、C-06）
 - **V-02** 无 `@` / 空 filepath / 空 hash → `invalid-locator`（exit 1），分别取 `missing '@' separator` / `empty filepath component` / `empty hash component`。（C-02）
 - **V-03** hash 位置出现 `#` 或 `[`（含尾部 `#line=3`、`[#<selector>]`）→ `invalid-locator`（`selector is not part of a file coordinate`，exit 1）；filepath 中字面 `#` 合法。（C-05、C-06）
-- **V-04** hash token 为区间/相对表达式/reflog/通配（`?`/`*`）/`]`/反斜杠 `\`/前导 `-`/斜杠边界/`.lock`/`:`/空白/控制字符 → `invalid-locator`（`unsupported temporal expression`，exit 1）；`#`/`[` 归 V-03 selector 消息（C-05）。
+- **V-04** hash token 为区间/相对表达式/reflog（`{`/`}` 禁用，文本 `file://src/app.py@HEAD@{1}` 切分后 hash `{1}` 与结构化 `HEAD@{1}` 对称拒绝）/通配（`?`/`*`）/`]`/反斜杠 `\`/前导 `-`/斜杠边界/`.lock`/`:`/空白/控制字符 → `invalid-locator`（`unsupported temporal expression`，exit 1）；`#`/`[` 归 V-03 selector 消息（C-05）。
 - **V-05** filepath 路径安全违例 → `unsafe-path`（exit 1），消息按违规类型取固定模板。（C-04）
 - **V-06** `format` 的 hash 不是完整小写 40/64 位 hex（缩写/可变 ref/大写混合 hex/含 `#`/`[`）→ `invalid-locator`（exit 1）；filepath 非法 → `unsafe-path`（exit 1）。（C-08）
 - **V-07** 结构化输入非 JSON、非对象、缺键、未知键（含 `anchor`/`selector`/`content_identity`）、类型错误 → stderr 退出 2，无结果标签。（C-10、C-20）
@@ -184,6 +184,6 @@
 - **V-15** 非 Git / 不存在 / 非根子目录 → `not-a-git-repo`（结果信封 exit 2）；仓库/索引/对象不可读 → `unreadable`（结果信封 exit 2）。（C-14、C-35）
 - **V-16** `check` 混合结果 → 按输入序带 0-based `index` 与原始 `locator`；重复项独立不去重；`summary.total = len(results)`、`resolved + failed = total`；任一失败 exit 1，全部成功 exit 0。（C-24、C-29）
 - **V-17** 空 `check` 输入集 → exit 2，stdout 为空且无 `resolved`；环境/用法错误先于逐条判定且无部分 `resolved`。（C-27、C-28）
-- **V-18** 事实缺失/损坏/失配（含 `statement` 残留 `anchor_kinds` 或已移除类别）→ exit 2，无结果输出。（C-30）
+- **V-18** 事实缺失/损坏/结构键集失配（含 `statement` 残留 `anchor_kinds` 或已移除类别）→ exit 2，无结果输出。（C-30）
 - **V-19** `-h`/`--help`/`--version` → exit 0 且零副作用；未声明选项（含裸 `--` 后）→ exit 2。（C-18、C-33）
 - **V-20** 仓库上下文只取显式 `--repo`（工作树根或 bare 根）；嵌套 worktree 用自身 gitdir/HEAD/对象库；工作区观察按 E-05 条件取值；解析不读工作树/索引内容作来源。（C-14、C-16、C-35）

@@ -35,7 +35,7 @@
 
 - **C-29** (batch ordering, duplicates and deterministic output): 批量 `check` MUST 按输入顺序稳定输出并携带 0-based `index` 与原始 `locator`；重复定位符各自给出独立结果、不去重、不改变判定；`summary` 计数 MUST 一致（`total = results 长度`、`resolved + failed = total`）；任何按内容排序的清单（如有）MUST 按 UTF-8 字节序稳定排序；同一仓库状态与同一输入的两次运行 MUST 在 `--format text` 与 `--format json` 下都逐字节一致（键序固定、无环境依赖）。(FR-010; SC-004)
 
-- **C-30** (declaration fact startup validation and no second tuple): 引擎 MUST 在每次动作执行前（`-h`/`--help`/`--version` 除外）经 `scripts/python/declaration_reader.py` 从引擎所属仓库解析并加载事实 `path-time-positioning`（绝不从目标 `--repo` 加载）；校验顶层键集 `{fact, kind, statement, consumers, former_carriers}`、`statement` 键集精确为 6 键（`actions`/`time_input_categories`/`result_categories`/`workspace_observations`/`canonical_form_tokens`/`exit_codes`）、各封闭成员集与引擎发射条件表集合相等（`actions` 4、`time_input_categories` 3、`result_categories` 9、`workspace_observations` 4、`canonical_form_tokens` 恰 2 键 `scheme_prefix: "file://"` 与 `filepath_hash_separator: "@"`、`exit_codes` 三键 `ok: 0`/`locator-failure: 1`/`input-error: 2`）；加载失败、必填键缺失、类型/结构不合或任一集合失配 MUST 以退出 2 失败关闭且不输出结果；引擎 MUST NOT 持有第二份对外值域副本、静默默认或返回成功；`statement` 残留 `anchor_kinds` 或已移除类别 MUST 退出 2。(FR-013; SC-004, SC-005)
+- **C-30** (declaration fact startup validation and no second tuple): 引擎 MUST 在每次动作执行前（`-h`/`--help`/`--version` 除外）经 `scripts/python/declaration_reader.py` 从引擎所属仓库解析并加载事实 `path-time-positioning`（绝不从目标 `--repo` 加载）；校验顶层键集 `{fact, kind, statement, consumers, former_carriers}`、`statement` 键集精确为 6 键（`actions`/`time_input_categories`/`result_categories`/`workspace_observations`/`canonical_form_tokens`/`exit_codes`）、各封闭成员集的类型与结构（非空字符串列表/映射）、`canonical_form_tokens` 恰 2 键（`scheme_prefix: "file://"` 与 `filepath_hash_separator: "@"`）、`exit_codes` 三键（`ok: 0`/`locator-failure: 1`/`input-error: 2`）；引擎的最小发射条件表 MUST 即该次读取所得的值域（单一真源），发射与断言所用成员词表 MUST 来自该读取结果，引擎代码 MUST NOT 硬编码第二份对外值域副本；加载失败、必填键缺失、类型/结构不合或任一结构/键集失配 MUST 以退出 2 失败关闭且不输出结果，MUST NOT 静默默认或返回成功；`statement` 残留 `anchor_kinds` 或已移除类别 MUST 退出 2。(FR-013; SC-004, SC-005)
 
 - **C-31** (read-only, zero-write, offline): 引擎 MUST 只读：在 sibling import 之前设置 `sys.dont_write_bytecode = True`；零写盘（不写文件、缓存、索引、锁或临时文件，不留 `__pycache__`）；零网络、不 fetch；不写/不改 Git 状态（工作树、索引、refs、对象库）；只经只读 Git 对象查询解析，子进程 MUST 用 argv 数组（不启用 shell）；不得调用任何会刷新索引或触发 lazy fetch 的 Git 行为；运行前后仓库树（含工作树、索引、refs、对象库）哈希一致；守卫以只读探针与 socket 阻断/环境探针断言。(FR-011, FR-012; SC-004)
 
@@ -68,7 +68,7 @@
 | C-27 | FR-009, FR-010 | SC-004 | 退出码 0/1/2 与优先级断言 |
 | C-28 | FR-010, FR-011 | SC-004 | 固定判定顺序/无部分成功断言 |
 | C-29 | FR-010 | SC-004 | 批量顺序/索引/重复项/双跑一致断言 |
-| C-30 | FR-013 | SC-004, SC-005 | 事实启动加载/失配退出 2/无第二闭集断言 |
+| C-30 | FR-013 | SC-004, SC-005 | 事实启动读取/结构键集失配退出 2/唯一发射词汇断言 |
 | C-31 | FR-011, FR-012 | SC-004 | 只读探针（零写盘/无缓存/无网络/无 Git 状态变更） |
 | C-32 | FR-012 | SC-004 | 双跑逐字节一致与环境无关断言 |
 | C-33 | FR-012 | SC-004 | Script Interface Contract 四标签/单行 version/零新增违规 |

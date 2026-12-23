@@ -10,9 +10,9 @@
 
 ## Summary
 
-将 Feature 135 的时空定位能力**原地演进**为「文件时空坐标（File Space-Time Coordinate）」：
+将 Feature 135 的时空定位能力**原地演进**为「文件时空坐标(File Space-Time Coordinate)」：
 
-- 术语与协议：首选双语术语 [[STR-007]]（`文件时空坐标（File Space-Time Coordinate）`）；规范文本形态 `file://<filepath>@<hash>`，固定字面前缀 [[STR-004]]，按**最后一个 `@`** 切分，零转义字面路径，路径安全校验保留（FR-002…FR-007）。
+- 术语与协议：首选双语术语 [[STR-007]]（`文件时空坐标(File Space-Time Coordinate)`）；规范文本形态 `file://<filepath>@<hash>`，固定字面前缀 [[STR-004]]，按**最后一个 `@`** 切分，零转义字面路径，路径安全校验保留（FR-002…FR-007）。
 - 定位对象：只定位 Git 提交树中的文件条目（常规文件 blob `100644`/`100755`）；彻底移除 `[#<selector>]` / `line`/`heading`/`symbol` 锚点与 `content_identity` 维度；任何 selector 形态或旧格式 `<40hex>:<path>` 输入一律判 [[STR-006]]（exit 1），不静默兼容（FR-005、FR-008）。
 - 单套交付面：仍为唯一 owner [[STR-001]]、唯一声明事实 [[STR-002]]（键 [[STR-008]]、`statement` 精确 6 键、`canonical_form_tokens` 精确 2 键、`contract.yaml` 保持 122 行）、唯一只读确定性引擎 [[STR-003]]（四动作 `parse`/`format`/`resolve`/`check`、9 类封闭结果、退出码 0/1/2 优先级 `2>1>0`）；同步 6 个守卫、glossary 既有词条、framework-map 三行；16 个既有接线源实测纯指针、零改动；不新增第二套协议/owner/fact/engine/存储/命令/技能（FR-013、FR-014、FR-015）。
 - Q-01 在 `research.md` + `contracts/engine-interface.contract.md`/`contracts/coordinate-grammar.contract.md` 裁定；Q-02 在 `contracts/declaration-and-wiring.contract.md` + 本文件 Fact Impact Sweep 裁定。
@@ -28,7 +28,7 @@
 **Target Platform**: POSIX（Linux 宿主，Git CLI 可用）；Python 3.8+；引擎跨平台标准库实现（路径与 Git 只读查询）。
 **Project Type**: single（Spec Kit 框架源 + 同仓 `.specify/` 运行时投影，two hats）。
 **Performance Goals**: 无吞吐指标；只读确定性优先：同一输入与仓库状态双跑输出逐字节一致；单次动作仅做只读 Git 对象查询与工作区只读观察（无常驻、无网络）。
-**Constraints**: 只读/离线/零写盘（含 `sys.dont_write_bytecode=True`、无 `__pycache__`/锁/临时文件）、零网络、不 fetch、不改 Git 状态；输出不含时间戳/绝对路径；事实启动相等断言失败即 exit 2；client-neutral shipped 文本；镜像不手改；不 push、不切分支。
+**Constraints**: 只读/离线/零写盘（含 `sys.dont_write_bytecode=True`、无 `__pycache__`/锁/临时文件）、零网络、不 fetch、不改 Git 状态；输出不含时间戳/绝对路径；声明事实启动读取/结构校验失败即 exit 2；client-neutral shipped 文本；镜像不手改；不 push、不切分支。
 **Scale/Scope**: 4 个框架源共享交付根（owner/fact/engine/framework-map）+ 4 个 `.specify/` 镜像 + 1 个 glossary 既有词条 + 6 个重编守卫模块 + 2 个生命周期载体 + 本规格设计 bundle（plan/research/data-model/3 contracts/quickstart/feature-ref）；16 个接线源与模板/per-tool 副本零改动；EAS 27 成员。
 
 ## Constitution Check
@@ -52,7 +52,7 @@
 | XI | Dogfooding (Self-Application) | ✅ Pass | 走自身 SDD 流程（requirements→clarify→plan）；mechanism fix 落框架源 `shared/`、`scripts/` 并由生成器投影镜像（C-40、C-51） |
 | XII | Tool Reuse Over Ad-Hoc Generation | ✅ Pass | 复用既有 `script_interface_cli.py`/`declaration_reader.py`/`sync-mirrors.py`/守卫骨架；不新增检查器或工具记录（C-17、C-30、C-51） |
 | XIII | Better-Harness Orientation (Improvement North Star) | ✅ Pass | 提升 Change Validation（封闭结果/退出码/确定性）与 Task Understanding（简明双语术语 + `file://` 协议前缀）；不改反馈红线 |
-| XIV | One Source of Truth (Authority & Reference Discipline) | ⚠ Partial — see Complexity Tracking | 语义 owner [[STR-001]]、机器值域 owner [[STR-002]]、正文只按指针引用；引擎保留最小发射条件表并启动时与事实做集合相等断言（T-005，Complexity Tracking 第 1 行） |
+| XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 语义 owner [[STR-001]]、机器值域 owner [[STR-002]]、正文只按指针引用；引擎的最小发射条件表即启动时经 `declaration_reader.py` 读取声明事实所得的值域（单一真源），不硬编码第二份对外值域副本（T-005） |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | 术语以简明中英文双语并列 [[STR-007]]；错误消息封闭英文短句；owner 与 glossary 提供定义与指针；无未解释行话 |
 | XVI | Fast Fail (Surface Load-Bearing Anomalies, Repair the Rest) | ✅ Pass | plan 阶段实测校正 brief 陈旧前提（Total 130、3 消费者守卫无需重钉），均披露于 `research.md`/`feature-ref.md`；事实失配=exit 2；子代理注入 fast-fail 子句 |
 | XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 无新顶层目录；临时夹具使用 `.specify/.tmp/`（已忽略，quickstart S-9）；新 spec 制品在既定规格子树 |
@@ -66,9 +66,9 @@
 | XXV | Commission Fidelity (委托保真) | ✅ Pass | `requirements.md` 的 `**Input**` 逐字保留（195 字符 / UTF-8 423 字节 / SHA-256 `08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898`，C-52）；本 plan 不转述或改写委托原文，三要点（双语术语+`file://`、只定位文件去 selector、`<filepath>@hash`）逐项落契约与任务 |
 | XXVI | Gitignore Discipline (忽略纪律) | ✅ Pass | 本阶段写入均在已跟踪规格子树/载体/证据；临时夹具用忽略根 `.specify/.tmp/`；提交前跑 `gitignore-gate.py classify`；无未忽略 scratch（quickstart S-9） |
 
-**Gates Status**: ✅ 25 Pass + 1 Partial (XIV, 已对应 Complexity Tracking 第 1 行与 T-005) + 0 Fail；无无理由 Fail。
+**Gates Status**: ✅ 26 Pass + 0 Partial + 0 Fail；无无理由 Fail。
 
-**Re-check after Phase 1**: 2026-12-23 — 复检同一表（26 行）；设计产物（`research.md`、`data-model.md`、3 份契约 C-01…C-52、`quickstart.md`、`feature-ref.md`）落盘后复核：XIV 仍 Partial 且 Complexity Tracking 对应；其余 25 条 Pass；0 Fail。
+**Re-check after Phase 1**: 2026-12-23 — 复检同一表（26 行）；设计产物（`research.md`、`data-model.md`、3 份契约 C-01…C-52、`quickstart.md`、`feature-ref.md`）落盘后复核：XIV 按 T-005 单一事实读取为 Pass；26 条 Pass；0 Fail；Complexity Tracking 无违规行。
 
 ## Decision Tensions
 
@@ -117,19 +117,19 @@ Fields: `decision`, `antithesis`, `binding_constraints` (with `pole_a` and `pole
   - pole_a: requirements Clarifications 第 1 条与 FR-006/SC-003 明确按最后一个 `@` 切分，使含 `@` 的路径（如 `user@host/file.py`）无歧义并满足往返 `parse(format(x)) == x`；`format` 不做转义（T-001 零转义）。
   - pole_b: 首个 `@` 切分让左侧 filepath 扫描最短，在零转义下若路径含 `@` 需要额外转义规则（与 T-001 冲突）；转义分隔符则新增编码层。
 - **discriminating_evidence**: 对 `file://user@host/file.py@8824d1e9b03bd93e093583b029611e58a992ce77` 分别实现切分并复算 `parse(format(x)) == x`：末位 `@` 方案得 filepath `user@host/file.py`、hash 完整 40 位，`format(parse(s))` 还原同一规范文本；首个 `@` 方案得 filepath `user`、hash `host/file.py@8824...`，规范化往返不等（`format(parse(s)) != s`，或 hash 被判非法）。对 `file://a@b@c`：末位方案 filepath `a@b`、hash `c`（两侧合法 token 时往返一致），首个方案 filepath `a`、hash `b@c` 往返不等。结果二值（末位方案原样往返 / 首个方案往返不等或拒绝）。
-- **expected_sacrifice**: SC-003 Source ↓ 切分实现必须从右往左扫描；hash 侧若含 `@` 无法表达（自然判 `invalid-locator`），且 `file://` 后无主机语义意味着 `user@host/...` 会被当作仓库根相对路径（而非 host）。
+- **expected_sacrifice**: SC-003 Source ↓ 切分实现必须从右往左扫描；文本形式 hash 侧无法表达含 `@` 的 token（末位 `@` 切分将其并入 filepath；结构化 `hash` 含 `@` 仍按 C-05 判定），且 hash 禁用 `{`/`}`（reflog 花括号：文本 `file://src/app.py@HEAD@{1}` 切分后 hash `{1}` 与结构化 `HEAD@{1}` 对称判 `invalid-locator`），`file://` 后无主机语义意味着 `user@host/...` 会被当作仓库根相对路径（而非 host）。
 - **revision_trigger**: 若真实仓库路径大量以 `@` 结尾导致末位切分无法解析，或需要支持含 `@` 的可变 ref 名 → 重开评估切分规则或引入显式转义/结构化优先并同步 C-02/C-03。
 
-### T-005 — 引擎保留最小发射条件表并与事实启动断言，而非纯事实动态派生
+### T-005 — 引擎以启动读取的声明事实值域为唯一发射词汇，而非在代码中硬编码第二份发射条件表
 
-- **decision**: 引擎在代码中保留最小发射条件表（`actions` 4、`time_input_categories` 3、`result_categories` 9、`workspace_observations` 4、`canonical_form_tokens` 2 键、`exit_codes` 3 键），每次动作前（help/version 除外）经 `declaration_reader.py` 从引擎所属仓库加载 fact `path-time-positioning` 并做集合/键集合相等断言；缺失/损坏/失配 exit 2，不持有第二份对外值域副本或静默默认（C-30、C-38）。
-- **antithesis**: 引擎完全从事实动态派生所有封闭集合（只做 schema 存在性/类型校验，不保留成员表）；当值域需要频繁增删且希望事实改动零代码同步时它更优——单处编辑即生效、引擎更小。
+- **decision**: 引擎的最小发射条件表即每次动作前（`-h`/`--help`/`--version` 除外）经 `scripts/python/declaration_reader.py` 从引擎所属仓库读取 fact `path-time-positioning` 所得的值域（单一真源）；发射与断言所用成员词表 MUST 来自该读取结果，引擎代码 MUST NOT 硬编码第二份对外值域副本；事实缺失、损坏或结构/键集不合（含必填键缺失、类型错误、`statement` 残留 `anchor_kinds` 或已移除类别）exit 2 且不输出结果，MUST NOT 静默默认（C-30、C-38）。
+- **antithesis**: 在引擎代码中硬编码最小发射条件表（`actions` 4、`time_input_categories` 3、`result_categories` 9、`workspace_observations` 4、`canonical_form_tokens` 2 键、`exit_codes` 3 键）并在启动时与事实做集合/键集合相等断言；当需要在事实被篡改加入未实现成员时独立检测失配，它更优——可发现事实声明了代码未实现的成员。
 - **binding_constraints**:
-  - pole_a: requirements FR-013 与 SC-004 明确要求引擎启动经 `declaration_reader.py` 做集合相等断言，事实缺失/损坏/失配必须退出 2 且不得持有第二份对外值域副本或静默接受；篡改事实加入未实现成员必须 fail-closed。
-  - pole_b: 纯动态派生让新增/改名成员只需事实一处编辑，避免两处同步成本与漂移风险。
-- **discriminating_evidence**: 在临时副本把 `statement.result_categories` 增加一个引擎未实现的成员并运行引擎：条件表相等方案 exit 2 且 stdout 为空；纯动态派生方案不会因该篡改 exit 2（可能按未知成员运行或忽略）；恢复事实后条件表方案正常。结果二值（退出 2 / 非退出 2）。
-- **expected_sacrifice**: SC-004 Source ↑ 值域成员增删时必须同时编辑事实与引擎条件表两处，变更集扩大为两处同步编辑与一次守卫重钉。
-- **revision_trigger**: 若封闭值域在任一自然季度发生 ≥2 次增删，或出现条件表与事实同步成为重复缺陷源（≥1 次失配逃逸）→ 重开评估改为守卫从事实派生期望集合并废弃引擎成员表。
+  - pole_a: requirements FR-013 与 SC-004 明确要求引擎每次动作前经 `declaration_reader.py` 读取该事实，以读取所得值域作为唯一发射词汇且不硬编码第二份对外值域副本；事实缺失/损坏/结构键集失配必须退出 2 且不得静默默认。
+  - pole_b: 代码内硬编码发射条件表在事实被篡改加入未实现成员时可独立检测失配，但会形成与事实并行的第二份成员词表，违反 One Source of Truth 与 FR-013 的「不得硬编码第二份值域副本」，且需要两处同步编辑，正是本决策拒绝的方案。
+- **discriminating_evidence**: 在临时副本对 fact 做结构/键集损坏（如删除 `statement` 必填键或残留 `anchor_kinds`）并运行引擎，两方案均应 exit 2 且 stdout 为空；再检视引擎源码是否持有与事实并行的 6 值域硬编码成员表并执行集合相等断言：选定方案无第二份硬编码成员表（发射/断言词表来自读取结果），反题方案持有并据此断言。结果二值（无第二份硬编码成员表 / 有第二份硬编码成员表）。
+- **expected_sacrifice**: SC-004 Source ↓ 引擎不再保留与事实并行的独立成员表，事实被篡改加入未实现成员时不能靠第二份表做集合失配检测，只能依赖结构/键集校验与引擎控制流本身 fail-closed（退出 2、不静默接受）。
+- **revision_trigger**: 若事实被篡改加入未实现成员并造成逃逸（≥1 次失配逃逸），或结构/键集校验不足以 fail-closed，或封闭值域需要独立于事实的编译期断言 → 重开评估改为在守卫/测试中从事实派生期望集合或引入构建期校验，不回到引擎内第二份硬编码成员表。
 
 ## Project Structure
 
@@ -267,12 +267,12 @@ tests/integration/test_path_time_positioning_init.py      # integration guard re
 - **scope**: `tests/`（`--include=*.py`）
 - **command**: `grep -rnE "Path-Time Positioning|文件路径的时空定位|时空定位" tests/ --include='*.py'`
 - **hits**（11 行；完整行列表见 `test-evidence/fact-impact-sweep.txt` § F-3）:
-  - affected `tests/contract/test_path_time_positioning_owner.py`（lines 1,46,515,526）— current: `CANONICAL_TERM = "Path-Time Positioning（文件路径的时空定位）"`、docstring、instructions 断言与 mutation replace — expected re-pin: `CANONICAL_TERM = "文件时空坐标（File Space-Time Coordinate）"`（[[STR-007]]），别名与旧名仅历史来源；mutation 用新术语替换。
-  - affected `tests/contract/test_path_time_positioning_wiring.py:678` — current: `assert "Path-Time Positioning（文件路径的时空定位）" in owner` — expected re-pin: `assert "文件时空坐标（File Space-Time Coordinate）" in owner` 并保留 client-neutral/别名断言。
+  - affected `tests/contract/test_path_time_positioning_owner.py`（lines 1,46,515,526）— current: `CANONICAL_TERM = "Path-Time Positioning（文件路径的时空定位）"`、docstring、instructions 断言与 mutation replace — expected re-pin: `CANONICAL_TERM = "文件时空坐标(File Space-Time Coordinate)"`（[[STR-007]]），别名与旧名仅历史来源；mutation 用新术语替换。
+  - affected `tests/contract/test_path_time_positioning_wiring.py:678` — current: `assert "Path-Time Positioning（文件路径的时空定位）" in owner` — expected re-pin: `assert "文件时空坐标(File Space-Time Coordinate)" in owner` 并保留 client-neutral/别名断言。
   - coincidental `tests/contract/test_path_time_positioning_wiring.py:355,365` — reason: 断言 `templates/commands/implement.md` 既有指针 bullet 以 `- **Path-Time Positioning (consumer side)**:` 开头；16 接线源实测纯指针零改动（C-47），该断言保持通过。
   - coincidental `tests/contract/test_path_time_positioning_wiring.py:705` — reason: `# Path-Time Positioning not in instructions`；instructions 零改动（C-51），断言保持。
   - coincidental `tests/contract/test_stage_class_wiring.py:191` — reason: 注释提到 implement.md 的指针 bullet；implement.md 未改，strip-card 基线哈希不变。
-  - affected `tests/integration/test_path_time_positioning_init.py`（lines 1,105）— current: `assert "Path-Time Positioning（文件路径的时空定位）" in owner` — expected re-pin: `assert "文件时空坐标（File Space-Time Coordinate）" in owner`。
+  - affected `tests/integration/test_path_time_positioning_init.py`（lines 1,105）— current: `assert "Path-Time Positioning（文件路径的时空定位）" in owner` — expected re-pin: `assert "文件时空坐标(File Space-Time Coordinate)" in owner`。
 
 ### F-4 — token/count: 结果类别常量与断言 `result_categories|RESULT_CATEGORIES`
 
@@ -392,9 +392,7 @@ Owner of this table's shape, its `Disposition` domain, the `Source row` / `Carri
 
 ## Complexity Tracking
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| XIV One Source of Truth — 引擎在代码中保留最小发射条件表（6 个 statement 值域的成员词表）并在启动时与事实做集合相等断言 | FR-013 明确要求引擎启动时与自身条件表比对、缺失/损坏/失配退出 2 且不得静默接受；事实仍为唯一对外机器值域 owner，条件表仅为发射词汇并在失配时 fail-closed（Decision Tension T-005，C-30） | 纯事实动态派生无法区分「事实被篡改加入未实现成员」与合法值域，不能按 FR-013 在失配时退出 2；把条件表改为生成物需新增生成器/构建步骤，违反零第二机制与复用-first（C-52） |
+无宪法违规：XIV One Source of Truth 已按 T-005 处置为 Pass——引擎的最小发射条件表即启动时经 `declaration_reader.py` 读取声明事实所得的值域（单一真源），引擎代码不硬编码第二份对外值域副本。
 
 ## Document Structure
 

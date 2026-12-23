@@ -239,7 +239,7 @@ python3 scripts/python/regen-command-copies.py --check
 实现后预期（C-51）：两条均 rc 0；相对编辑前基线（S-1 读数）无 NEW drift；`shared/` 与 `.specify/shared/`、`scripts/` 与 `.specify/scripts/` 逐字节一致；per-tool 副本未变化。
 
 ```bash
-grep -n '文件时空坐标（File Space-Time Coordinate）' shared/definitions/path-time-positioning-definitions.md .specify/glossary.md
+grep -n '文件时空坐标(File Space-Time Coordinate)' shared/definitions/path-time-positioning-definitions.md .specify/glossary.md
 ```
 
 实现后预期（C-42/C-45）：owner 与 glossary 均命中 [[STR-007]]；glossary 仍为既有单条词条（无第二冲突词条）。
