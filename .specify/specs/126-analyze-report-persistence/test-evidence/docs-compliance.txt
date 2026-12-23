@@ -1,0 +1,102 @@
+# Docs & claims compliance — 126-analyze-report-persistence (T026)
+
+**Date**: 2026-12-23 (UTC)
+**Workdir**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Task**: T026 (blockedBy T023) — documentation expression and claims compliance review
+**Clause**: `contracts/guard-and-boundary.contract.md#C-30` — 承载 FR-023
+**Dated readings**: all counts/paths below measured on 2026-12-23 against the worktree tree.
+
+## 1. Bilingual core concepts at the definition site (owner page)
+
+Owner page `shared/definitions/analyze-report-definitions.md` (151 lines, mirror byte-identical):
+
+```text
+$ grep -cE '^## [0-9]+\. .*\(.*\)' shared/definitions/analyze-report-definitions.md
+12
+```
+
+All 12 owned chapters carry bilingual headings (English + `中文` in parentheses), e.g.
+`## 1. Carrier Roots and Round Directories(载体根与轮次目录)` … `## 12. After-Text Digest and
+Verification Verdicts(修复后核对摘要与核对判决)`; the `Owner Declaration` also carries 7 bilingual
+core-term bullets (`Analyze report(分析报告)` … `Authoritative round(权威轮)`). Consumers
+(SKILL.md / template / driver / docs) carry pointers only, no rule-body restatement (guarded by
+`test_fr020_e_owner_single_definition_point` and `test_fr020_e_pointer_list_and_consumer_pointers`).
+
+## 2. Human-facing messages (User-Facing Comprehension)
+
+- Checker human output is plain-language and enumerates the verdict/error with IDs (observed in
+  `notes/quickstart-run.md` S-3b/S-3d): `status: fail`, `digest H-01: stale
+  (closure_evidence=False, marker=supplied)`, `error: fixed-not-closed [H-01]: fixed ID H-01 not
+  closed: stale`; input errors name the missing subject (`analyze-reports/ not found under …`).
+- `--help` / `--version` surface: closed labels `usage` / `options` / `side-effects` / `exit-codes`
+  and single-line version `analyze-report-check.py 0.0.22`.
+- `docs/reference/commands/analyze.md` description is reader-facing: `**Readers**` line 3 and
+  `**Reading scenario**` line 4 preserved; Key Characteristics line 74 states read-only on analysis
+  artifacts with a pointer to owner §5.
+
+## 3. Closed-Set Claims five elements (SC-009 / C-33)
+
+The feature's containment claim (requirements SC-009 line 365, FR-022 line 275, contract C-33) carries:
+
+1. **Baseline referent**: feature base commit `3152eaa21` (`3152eaa216f281b881e5df14ca68180fac3e142c`).
+2. **Comparison unit**: `git diff --name-only 3152eaa21..HEAD` ∪ unignored working-tree changes
+   (`git status --porcelain`, ignored paths excluded).
+3. **Allowed-delta source (derivable + guard-pinned)**: `plan.md` § Expected Artifact Set 35 named
+   members (parsed table count = 35 below) pinned by an independent literal guard
+   (`tests/contract/test_analyze_report_persistence.py::test_c33_eas_drift_guard_literal_pin`;
+   `len(EXPECTED_EAS_MEMBERS)==35`, sorted literal sha pin, add-row/remove-row drills turn comparison
+   red; non-circular) ∪ `.specify/specs/126-analyze-report-persistence/**` path family ∪ Wrap-up
+   bookkeeping record families (`.specify/exec-quant/records/`, `.specify/feedback/`,
+   `.specify/retention/closeout/`, `.specify/session/`) ∪ this line's observer instance paths
+   (`.qoder/agents/sdd-observer-126-*`, `.specify/agents/instances/sdd-observer-126-*`).
+4. **Complement assertion + structural invariants**: outside the allowed set byte-identical to
+   baseline; inside, structural invariants (contract clauses parse, JSONL/JSON parse, existing
+   section orders/guard pins unchanged, pointers resolve) — measured in T027/T029 evidence.
+5. **Undefined aggregates cleared**: the claim does not rely on undefined aggregates. Scan over new
+   normative surfaces (`grep -nE '未受影响|其余|所有其他'` on owner page/an analyze sources/docs):
+   hits are only bounded non-claim uses — owner §5 line 76 ("其余任何路径写入即违规" bounded by the
+   enumerated sanctioned surface), owner §9 line 91 ("其余 disposition" bounded by the closed
+   disposition set), and the pre-existing expression-branch sentence in `templates/commands/analyze.md`
+   line 44 (not part of the containment claim). No undecided aggregate carries the SC-009 claim.
+
+```text
+$ sed -n '200,236p' plan.md | grep -cE '^\| `'
+35
+$ grep -nE '未受影响|其余|所有其他' shared/definitions/analyze-report-definitions.md ...
+(only the bounded non-claim uses listed above)
+```
+
+Counts/paths/line numbers are dated (2026-12-23) and re-derivable by the commands quoted here and in
+`test-evidence/scope-closure.txt` / `test-evidence/verbatim-check-final.txt`.
+
+## 4. Docs-sync evaluation (per `.specify/shared/workflow/docs-step.md`, 2026-12-23)
+
+Assess: this feature's user-facing documentation impact is `/speckit.analyze` behavior change
+(read-only on analysis artifacts + persisted carrier pointer). The only matching page in `docs/` is
+`docs/reference/commands/analyze.md`, already aligned in T016 (commit from pkg2; diff changes only
+line 74 characteristic to `Read-only on analysis artifacts` + owner `analyze-report-definitions.md`
+§5 pointer, preserving Readers/Reading scenario).
+
+```text
+$ grep -rn 'analyze-reports\|analyze-report-definitions\|analyze-report-check' docs/ --include='*.md'
+docs/reference/commands/analyze.md:74: - **Read-only on analysis artifacts** — ... `<spec-dir>/analyze-reports/round-<NN>/` ... `shared/definitions/analyze-report-definitions.md` § 5
+
+$ grep -rn 'findings JSONL\|No file writes\|stage log' docs/ --include='*.md'
+(no matches)
+
+$ python3 scripts/python/doc-consistency-check.py --action verify --faces reader --spec-dir .specify/specs/126-analyze-report-persistence
+doc-consistency-check: verify
+checked_at: 2026-12-23T12:15:58Z
+faces: reader=not-applicable
+files_scanned: 14
+findings: 0
+rc=0
+```
+
+**Conclusion (one of the two closed outcomes)**: `无需记录` — `docs/reference/commands/analyze.md`
+already carries the aligned read-only wording + owner pointer (T016); no other docs page matches the
+feature change and no additional docs target needs recording in this package. Documentation-model
+compliance: pointer-only change (no concrete-fact copy; owner stays single truth), no docs
+restructure/move required.
+
+Anomalies: 未发现异常

@@ -1,0 +1,186 @@
+# Scope closure audit — 126-analyze-report-persistence (T029 / SC-009 / C-33)
+
+**Date**: 2026-12-23 (UTC)
+**Workdir**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Baseline referent**: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (`3152eaa21`)
+**Comparison unit**: `git diff --name-only 3152eaa21..HEAD` ∪ unignored working-tree changes (`git status --porcelain`); snapshot at capture plus the five C/B evidence artifacts listed as planned (all under the 126 spec path family).
+
+## Allowed-delta set (C-33 four-way union, closed-set-claims five elements)
+
+1. **EAS 35 named members** — parsed from `plan.md` § Expected Artifact Set; equals guard literal pin in `tests/contract/test_analyze_report_persistence.py` (`len(EXPECTED_EAS_MEMBERS)==35`, sorted-literal sha256 pin `9c1cb7826053f823ae0f54c54d85d7c9ada3b2593e6d0a76583380ab37c008a0`; parsed==literal True; guard `test_c33_eas_drift_guard_literal_pin` 1 passed rc0, including add-row/remove-row red drills).
+2. **126 spec path family** — `.specify/specs/126-analyze-report-persistence/**` (includes `tasks.md`, `checklists/**`, `checkpoints/**`, `test-evidence/**`, `notes/**`, `coverage-baseline.txt`).
+3. **Wrap-up bookkeeping record family** — `.specify/exec-quant/records/`, `.specify/feedback/`, `.specify/retention/closeout/`, `.specify/session/`.
+4. **This line observer instance paths** — `.qoder/agents/sdd-observer-126-*`, `.specify/agents/instances/sdd-observer-126-*`.
+
+## Reading
+
+- baseline EAS parsed count = 35; guard literal count = 35; parsed==literal = True; pin sha256 match = True
+- EAS members present in change set: 35/35 (missing: none)
+- change-set total = **149** paths: EAS-member 35 + spec-126-family 89 + wrapup-record-family 23 + observer-instance 2 + **VIOLATION 0**
+- complement assertion: paths outside the allowed set = 0 (violation count = 0) → outside of the allowed set is byte-identical to baseline by construction (no path outside changed)
+- snapshot at capture: 144 paths (tracked diff since base 134 + unignored worktree 14); planned evidence artifacts added before commit C and close-out B (5): `scope-closure.txt`, `pkg3-gates.txt`, `closure-verdict.json`, `stage-evidence-index.md`, `close-out-receipt.txt` — all classified `spec-126-family`
+- structural invariants inside allowed set: contract clauses 5 files / 33 clauses parse (C-01…C-33, `clause_extract`); JSON/JSONL change files parse; existing section order/guard pins preserved (protected guard diff 0; `test_existing_protected_guard_pins_preserved` green); owner/checker mirrors byte-identical (`sync-mirrors --check` rc0, `cmp` rc0); pointers resolve (guard green)
+- boundary invariants: `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.1 source+mirror zero change (sha256 6de05d7b…3d6a == base); existing spec dirs (125 and earlier) zero change (`git diff --name-only` + porcelain grep = 0); no new top-level `.specify/` runtime store/daemon/service; no push (no upstream, 0 remote same-name refs)
+- pre-existing untracked verifier outputs (`verify-implement-pkg1.md`, `verify-implement-pkg2.md`, `verify-implement-pkg2-fix1.md`) left untouched and classified under `spec-126-family`; no pre-existing dirty file committed/restored
+- EAS drift-guard literal test: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_c33_eas_drift_guard_literal_pin -q` → `1 passed in 0.06s`, rc=0
+
+## Change set with classification (149 paths)
+
+### EAS-member (35)
+- `.claude/commands/speckit.analyze.md`
+- `.github/prompts/speckit.analyze.prompt.md`
+- `.opencode/command/speckit.analyze.md`
+- `.qoder/commands/speckit.analyze.md`
+- `.specify/features.md`
+- `.specify/features/126-analyze-report-persistence.md`
+- `.specify/scripts/python/analyze-report-check.py`
+- `.specify/shared/definitions/analyze-report-definitions.md`
+- `.specify/shared/definitions/framework-map.md`
+- `.specify/skills/internal/analyze-artifacts/SKILL.md`
+- `.specify/skills/internal/analyze-artifacts/references/validation-and-report.md`
+- `.specify/skills/sdd-loop-driver/references/dispatch-recipes.md`
+- `.specify/skills/sdd-loop-driver/references/stage-prompts.md`
+- `.specify/specs/126-analyze-report-persistence/contracts/digest-and-checker.contract.md`
+- `.specify/specs/126-analyze-report-persistence/contracts/guard-and-boundary.contract.md`
+- `.specify/specs/126-analyze-report-persistence/contracts/ledger-records.contract.md`
+- `.specify/specs/126-analyze-report-persistence/contracts/owner-and-wiring.contract.md`
+- `.specify/specs/126-analyze-report-persistence/contracts/persistence-carrier.contract.md`
+- `.specify/specs/126-analyze-report-persistence/data-model.md`
+- `.specify/specs/126-analyze-report-persistence/feature-ref.md`
+- `.specify/specs/126-analyze-report-persistence/plan.md`
+- `.specify/specs/126-analyze-report-persistence/quickstart.md`
+- `.specify/specs/126-analyze-report-persistence/requirements.md`
+- `.specify/specs/126-analyze-report-persistence/research.md`
+- `.specify/specs/126-analyze-report-persistence/verification.md`
+- `docs/reference/commands/analyze.md`
+- `scripts/python/analyze-report-check.py`
+- `shared/definitions/analyze-report-definitions.md`
+- `shared/definitions/framework-map.md`
+- `skills/external/sdd-loop-driver/references/dispatch-recipes.md`
+- `skills/external/sdd-loop-driver/references/stage-prompts.md`
+- `skills/internal/analyze-artifacts/SKILL.md`
+- `skills/internal/analyze-artifacts/references/validation-and-report.md`
+- `templates/commands/analyze.md`
+- `tests/contract/test_analyze_report_persistence.py`
+
+### spec-126-family (89)
+- `.specify/specs/126-analyze-report-persistence/baseline-failed.txt`
+- `.specify/specs/126-analyze-report-persistence/checklists/requirements-quality-2026-12-16.md`
+- `.specify/specs/126-analyze-report-persistence/checklists/requirements.md`
+- `.specify/specs/126-analyze-report-persistence/checkpoints/01-requirements.md`
+- `.specify/specs/126-analyze-report-persistence/checkpoints/02-clarify.md`
+- `.specify/specs/126-analyze-report-persistence/checkpoints/03-plan.md`
+- `.specify/specs/126-analyze-report-persistence/checkpoints/04-tasks.md`
+- `.specify/specs/126-analyze-report-persistence/checkpoints/05-checklist.md`
+- `.specify/specs/126-analyze-report-persistence/checkpoints/06-analyze.md`
+- `.specify/specs/126-analyze-report-persistence/coverage-baseline.txt`
+- `.specify/specs/126-analyze-report-persistence/notes/pre-change-measurements.md`
+- `.specify/specs/126-analyze-report-persistence/notes/quickstart-run.md`
+- `.specify/specs/126-analyze-report-persistence/notes/red-first-evidence.md`
+- `.specify/specs/126-analyze-report-persistence/tasks.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/a1-findings.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/a2-findings.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/a3-findings.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/findings.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/merged-report.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/verify-h1.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/verify-h2.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/verify-r1.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/analyze/verify-r2.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/boundary-check.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/checklist-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/checklist-selfcheck.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/checklist-spec-readings.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/checklist.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/clarify-facts.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/clarify-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/clarify.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/close-out-receipt.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/closure-verdict.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/coverage-accounting.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/distribution-check.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/docs-compliance.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/e2-baseline-run.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/flow-class-lookup.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/implement.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/live-sync.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/loop-state-checklist.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/loop-state-clarify.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/loop-state-plan.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/loop-state-requirements.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/loop-state-tasks.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/measurements-2026-12-16.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/mirror-parity.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/pkg1-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/pkg2-fix1-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/pkg2-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/pkg3-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/plan-audit.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/plan-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/plan.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/pre-analyze.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/red-first-2026-12-16.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/red-run-pkg1.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/repair-r1-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/repair-r1.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/repair-r2-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/repair-r2.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/requirements-validator.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/requirements.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/research-measurements.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/scope-closure.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/smoke-2026-12-16.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/stage-evidence-index.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/targeted-failed.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/targeted-run.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/tasks-gates.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/tasks.jsonl`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/us1-guard-run.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/us2-guard-run.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/us3-guard-run.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/us4-guard-run.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/us5-guard-run.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/verbatim-baseline.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/verbatim-check-final.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/verbatim-check.txt`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/verify-implement-pkg1.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/verify-implement-pkg2-fix1.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/verify-implement-pkg2.md`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/workspace-checklist.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/workspace-clarify.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/workspace-plan.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/workspace-requirements.json`
+- `.specify/specs/126-analyze-report-persistence/test-evidence/workspace-tasks.json`
+
+### wrapup-record-family (23)
+- `.specify/exec-quant/records/20261216T080420459714Z-e8ae1388.json`
+- `.specify/exec-quant/records/20261216T081347238115Z-c3cd5367.json`
+- `.specify/exec-quant/records/20261216T082926942290Z-cb39cca7.json`
+- `.specify/exec-quant/records/20261216T083628242951Z-f154b8f7.json`
+- `.specify/exec-quant/records/20261216T084130774893Z-15839bd0.json`
+- `.specify/exec-quant/records/20261223T110129618504Z-e5692219.json`
+- `.specify/feedback/20261216T080420Z-speckit-requirements.md`
+- `.specify/feedback/20261216T081351Z-speckit-clarify.md`
+- `.specify/feedback/20261216T082927Z-speckit-plan.md`
+- `.specify/feedback/20261216T083635Z-skill-create-tasks.md`
+- `.specify/feedback/20261216T084142Z-skill-create-checklist.md`
+- `.specify/feedback/20261223T110129Z-skill-analyze-artifacts.md`
+- `.specify/retention/closeout/20261216T081422Z-r20261216T075255Z-126a-126-analyze-report-persistence-clarify.md`
+- `.specify/retention/closeout/20261216T082929Z-r20261216T075255Z-126a-126-analyze-report-persistence-plan.md`
+- `.specify/retention/closeout/20261216T083641Z-r20261216T075255Z-126a-126-analyze-report-persistence-tasks.md`
+- `.specify/retention/closeout/20261216T084148Z-r20261216T075255Z-126a-126-analyze-report-persistence-checklist.md`
+- `.specify/retention/closeout/20261223T110138Z-r20261223T102210Z-126b-126-analyze-report-persistence-analyze.md`
+- `.specify/session/20261216T080420Z-run-determination-speckit-requirements-r20261216t075255z-126.md`
+- `.specify/session/20261216T081341Z-run-determination-speckit-clarify-r20261216t075255z-126a.md`
+- `.specify/session/20261216T082926Z-run-determination-speckit-plan-r20261216t075255z-126a.md`
+- `.specify/session/20261216T083626Z-run-determination-skill-create-tasks-r20261216t075255z-126a.md`
+- `.specify/session/20261216T084125Z-run-determination-skill-create-checklist-r20261216t075255z-1.md`
+- `.specify/session/20261223T110129Z-run-determination-skill-analyze-artifacts-r20261223t102210z.md`
+
+### observer-instance (2)
+- `.qoder/agents/sdd-observer-126-analyze-report-persistence.agent.md`
+- `.specify/agents/instances/sdd-observer-126-analyze-report-persistence.agent.md`
+
+Anomalies: 未发现异常
