@@ -1,0 +1,1314 @@
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load  
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=full excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [234 items]
+
+....s...........FFFFFEE.EEEEEsEE.EEEE...E..EEEEEEE..EEE.EEE.EE..E.E.EEE. [ 30%]
+..EEE....EE..E.E......E.E.EEE.........E.......E......................... [ 61%]
+........................................................................ [ 92%]
+..................                                                       [100%]
+==================================== ERRORS ====================================
+_ ERROR collecting .specify/skills/draw-diagram/references/types/drawio/scripts/tests/test_native_readback.py _
+import file mismatch:
+imported module 'test_native_readback' has this __file__ attribute:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py
+which is not the same as the test file we want to collect:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/drawio/scripts/tests/test_native_readback.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting .specify/skills/draw-diagram/references/types/echarts/scripts/tests/test_native_readback.py _
+import file mismatch:
+imported module 'test_native_readback' has this __file__ attribute:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py
+which is not the same as the test file we want to collect:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/echarts/scripts/tests/test_native_readback.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting .specify/skills/draw-diagram/references/types/excalidraw/scripts/tests/test_native_readback.py _
+import file mismatch:
+imported module 'test_native_readback' has this __file__ attribute:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py
+which is not the same as the test file we want to collect:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/excalidraw/scripts/tests/test_native_readback.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting .specify/skills/draw-diagram/references/types/mermaid/tests/test_native_readback.py _
+import file mismatch:
+imported module 'test_native_readback' has this __file__ attribute:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py
+which is not the same as the test file we want to collect:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/mermaid/tests/test_native_readback.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting .specify/skills/draw-diagram/references/types/plantuml/tests/test_native_readback.py _
+import file mismatch:
+imported module 'test_native_readback' has this __file__ attribute:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/d3js/scripts/tests/test_native_readback.py
+which is not the same as the test file we want to collect:
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/skills/draw-diagram/references/types/plantuml/tests/test_native_readback.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR at setup of ArchitectureTests.test_cli_compile_validate_and_no_overwrite _
+[gw31] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...pes/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_cli_compile_validate_and_no_overwrite (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_cli_help_version_and_unknown_option _
+[gw32] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_cli_help_version_and_unknown_option (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+____________ ERROR at setup of ArchitectureTests.test_deleted_edge _____________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...raw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_deleted_edge (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__________ ERROR at setup of ArchitectureTests.test_duplicate_xml_id ___________
+[gw40] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_duplicate_xml_id (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_compiled_plan_has_no_shared_segments_or_border_labels _
+[gw34] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...ts/tests/test_architecture.py::ArchitectureTests::test_compiled_plan_has_no_shared_segments_or_border_labels (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+___ ERROR at setup of ArchitectureTests.test_crossing_and_collinear_metrics ____
+[gw35] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...nces/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_crossing_and_collinear_metrics (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_deterministic_and_order_independent _
+[gw39] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_deterministic_and_order_independent (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__________ ERROR at setup of ArchitectureTests.test_default_layer_lca __________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...iagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_default_layer_lca (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+____ ERROR at setup of ArchitectureTests.test_port_capacity_and_grid_budget ____
+[gw58] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...ences/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_port_capacity_and_grid_budget (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_excessive_detour_relaxes_crossing_penalty _
+[gw41] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_excessive_detour_relaxes_crossing_penalty (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_xml_entities_and_malformed_rejected _
+[gw75] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_xml_entities_and_malformed_rejected (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_crossings_at_bends_and_shared_terminal _
+[gw36] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...es/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_crossings_at_bends_and_shared_terminal (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+____ ERROR at setup of ArchitectureTests.test_unknown_xml_visual_attributes ____
+[gw72] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...ences/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_unknown_xml_visual_attributes (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_label_style_geometry_and_jump_contract _
+[gw50] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...es/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_style_geometry_and_jump_contract (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_three_level_lca_and_relative_coordinates _
+[gw68] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_three_level_lca_and_relative_coordinates (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__ ERROR at setup of ArchitectureTests.test_explicit_preserved_route_and_via ___
+[gw43] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...es/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_explicit_preserved_route_and_via (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+___ ERROR at setup of ArchitectureTests.test_label_mutation_not_missing_edge ___
+[gw49] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...ces/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_mutation_not_missing_edge (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_cli_invalid_paths_duplicate_keys_and_existing_report _
+[gw33] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...pts/tests/test_architecture.py::ArchitectureTests::test_cli_invalid_paths_duplicate_keys_and_existing_report (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_label_unresolved_retains_relation_and_warns _
+[gw51] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...awio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_unresolved_retains_relation_and_warns (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+___ ERROR at setup of ArchitectureTests.test_auto_labels_avoid_zone_borders ____
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...nces/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_auto_labels_avoid_zone_borders (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__ ERROR at setup of ArchitectureTests.test_roundtrip_counts_and_native_cells __
+[gw63] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...s/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_roundtrip_counts_and_native_cells (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_label_changes_do_not_change_business_geometry _
+[gw47] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...io/scripts/tests/test_architecture.py::ArchitectureTests::test_label_changes_do_not_change_business_geometry (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_label_explicit_override_and_collision _
+[gw48] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...pes/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_explicit_override_and_collision (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__ ERROR at setup of ArchitectureTests.test_preserve_requires_explicit_route ___
+[gw59] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...es/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_preserve_requires_explicit_route (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+______________ ERROR at setup of ArchitectureTests.test_moved_box ______________
+[gw52] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...s/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_moved_box (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_______ ERROR at setup of ArchitectureTests.test_title_crossing_readback _______
+[gw71] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_title_crossing_readback (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_label_auto_clear_and_deterministic __
+[gw46] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_auto_clear_and_deterministic (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_proper_crossings_exclude_contacts_and_overlap _
+[gw60] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...io/scripts/tests/test_architecture.py::ArchitectureTests::test_proper_crossings_exclude_contacts_and_overlap (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+______ ERROR at setup of ArchitectureTests.test_zone_border_crossing_rule ______
+[gw76] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...eferences/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_zone_border_crossing_rule (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_______ ERROR at setup of ArchitectureTests.test_no_solution_no_fallback _______
+[gw53] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_no_solution_no_fallback (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_shared_segment_pairs_skip_shared_terminals _
+[gw65] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...rawio/scripts/tests/test_architecture.py::ArchitectureTests::test_shared_segment_pairs_skip_shared_terminals (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_______ ERROR at setup of ArchitectureTests.test_overlap_and_containment _______
+[gw56] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_overlap_and_containment (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_repair_accepts_only_strictly_better_routes _
+[gw61] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...rawio/scripts/tests/test_architecture.py::ArchitectureTests::test_repair_accepts_only_strictly_better_routes (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_shared_segment_metric_and_pair_detection _
+[gw64] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_shared_segment_metric_and_pair_detection (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_hidden_cell_and_changed_arrow_rejected _
+[gw44] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...es/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_hidden_cell_and_changed_arrow_rejected (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+____________ ERROR at setup of ArchitectureTests.test_reversed_edge ____________
+[gw62] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...aw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_reversed_edge (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_____________ ERROR at setup of ArchitectureTests.test_through_box _____________
+[gw69] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_through_box (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_________ ERROR at setup of ArchitectureTests.test_zone_to_descendant __________
+[gw77] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...agram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_zone_to_descendant (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_title_barrier_and_impossible_route __
+[gw70] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_title_barrier_and_impossible_route (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__ ERROR at setup of ArchitectureTests.test_parallel_edges_get_distinct_ports __
+[gw57] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...s/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_parallel_edges_get_distinct_ports (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__________ ERROR at setup of ArchitectureTests.test_wrong_edge_parent __________
+[gw73] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...iagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_wrong_edge_parent (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_svg_missing_padding_or_displaced_background_rejected _
+[gw67] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...pts/tests/test_architecture.py::ArchitectureTests::test_svg_missing_padding_or_displaced_background_rejected (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_svg_label_compatibility_and_rotation _
+[gw66] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...ypes/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_svg_label_compatibility_and_rotation (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+___ ERROR at setup of ArchitectureTests.test_numeric_and_schema_fail_closed ____
+[gw55] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...nces/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_numeric_and_schema_fail_closed (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_________ ERROR at setup of ArchitectureTests.test_wrong_vertex_parent _________
+[gw74] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...gram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_wrong_vertex_parent (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+____________ ERROR at setup of ArchitectureTests.test_nonorthogonal ____________
+[gw54] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...aw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_nonorthogonal (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__________ ERROR at setup of ArchitectureTests.test_input_rejections ___________
+[gw45] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_input_rejections (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+_ ERROR at setup of ArchitectureTests.test_explicit_label_on_zone_border_rejected _
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+cls = <class 'test_architecture.ArchitectureTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("architecture", SCRIPT)
+        cls.arch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.arch)
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...es/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_explicit_label_on_zone_border_rejected (setup)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+=================================== FAILURES ===================================
+_________________ ReadDiagramTests.test_source_tamper_rejected _________________
+[gw138] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_read_diagram.ReadDiagramTests testMethod=test_source_tamper_rejected>
+
+    def setUp(self):
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/scripts/tests/test_read_diagram.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...specify/skills/draw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_source_tamper_rejected (call)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+___ ReadDiagramTests.test_partial_native_requires_visual_or_explicit_opt_in ____
+[gw137] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_read_diagram.ReadDiagramTests testMethod=test_partial_native_requires_visual_or_explicit_opt_in>
+
+    def setUp(self):
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/scripts/tests/test_read_diagram.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r.../scripts/tests/test_read_diagram.py::ReadDiagramTests::test_partial_native_requires_visual_or_explicit_opt_in (call)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+______ ReadDiagramTests.test_drawio_nonstandard_roots_and_nested_geometry ______
+[gw135] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_read_diagram.ReadDiagramTests testMethod=test_drawio_nonstandard_roots_and_nested_geometry>
+
+    def setUp(self):
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/scripts/tests/test_read_diagram.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...agram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_drawio_nonstandard_roots_and_nested_geometry (call)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+________ ReadDiagramTests.test_visual_fallback_and_certainty_rejection _________
+[gw139] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_read_diagram.ReadDiagramTests testMethod=test_visual_fallback_and_certainty_rejection>
+
+    def setUp(self):
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/scripts/tests/test_read_diagram.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...aw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_visual_fallback_and_certainty_rejection (call)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+__________________ ReadDiagramTests.test_native_format_matrix __________________
+[gw136] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <test_read_diagram.ReadDiagramTests testMethod=test_native_format_matrix>
+
+    def setUp(self):
+>       root = Path(os.environ["DRAW_DIAGRAM_TEST_OUTPUT"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+skills/draw-diagram/scripts/tests/test_read_diagram.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'SSH_CLIENT_HOST_NAME': 'workspace_docker_baremetal_8', 'SPECKIT_PYTHON': '/usr/bin/python3', 'LS_COLORS': 'r...'.specify/skills/draw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_native_format_matrix (call)'})
+key = 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+>   ???
+E   KeyError: 'DRAW_DIAGRAM_TEST_OUTPUT'
+
+<frozen os>:679: KeyError
+=========================== short test summary info ============================
+FAILED skills/draw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_source_tamper_rejected
+FAILED skills/draw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_partial_native_requires_visual_or_explicit_opt_in
+FAILED skills/draw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_drawio_nonstandard_roots_and_nested_geometry
+FAILED skills/draw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_visual_fallback_and_certainty_rejection
+FAILED skills/draw-diagram/scripts/tests/test_read_diagram.py::ReadDiagramTests::test_native_format_matrix
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_native_readback.py
+ERROR skills/draw-diagram/references/types/echarts/scripts/tests/test_native_readback.py
+ERROR skills/draw-diagram/references/types/excalidraw/scripts/tests/test_native_readback.py
+ERROR skills/draw-diagram/references/types/mermaid/tests/test_native_readback.py
+ERROR skills/draw-diagram/references/types/plantuml/tests/test_native_readback.py
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_cli_compile_validate_and_no_overwrite
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_cli_help_version_and_unknown_option
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_deleted_edge
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_duplicate_xml_id
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_compiled_plan_has_no_shared_segments_or_border_labels
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_crossing_and_collinear_metrics
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_deterministic_and_order_independent
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_default_layer_lca
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_port_capacity_and_grid_budget
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_excessive_detour_relaxes_crossing_penalty
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_xml_entities_and_malformed_rejected
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_crossings_at_bends_and_shared_terminal
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_unknown_xml_visual_attributes
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_style_geometry_and_jump_contract
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_three_level_lca_and_relative_coordinates
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_explicit_preserved_route_and_via
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_mutation_not_missing_edge
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_cli_invalid_paths_duplicate_keys_and_existing_report
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_unresolved_retains_relation_and_warns
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_auto_labels_avoid_zone_borders
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_roundtrip_counts_and_native_cells
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_changes_do_not_change_business_geometry
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_explicit_override_and_collision
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_preserve_requires_explicit_route
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_moved_box
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_title_crossing_readback
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_label_auto_clear_and_deterministic
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_proper_crossings_exclude_contacts_and_overlap
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_zone_border_crossing_rule
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_no_solution_no_fallback
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_shared_segment_pairs_skip_shared_terminals
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_overlap_and_containment
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_repair_accepts_only_strictly_better_routes
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_shared_segment_metric_and_pair_detection
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_hidden_cell_and_changed_arrow_rejected
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_reversed_edge
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_through_box
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_zone_to_descendant
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_title_barrier_and_impossible_route
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_parallel_edges_get_distinct_ports
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_wrong_edge_parent
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_svg_missing_padding_or_displaced_background_rejected
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_svg_label_compatibility_and_rotation
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_numeric_and_schema_fail_closed
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_wrong_vertex_parent
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_nonorthogonal
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_input_rejections
+ERROR skills/draw-diagram/references/types/drawio/scripts/tests/test_architecture.py::ArchitectureTests::test_explicit_label_on_zone_border_rejected
+============= 5 failed, 179 passed, 2 skipped, 53 errors in 8.81s ==============
+scripts/bash/run-tests.sh: line 379: .specify/specs/137-file-spacetime-coordinate/final-failed.txt: No such file or directory
+scripts/bash/run-tests.sh: line 380: .specify/specs/137-file-spacetime-coordinate/final-failed.txt: No such file or directory
+# failed-name list written: .specify/specs/137-file-spacetime-coordinate/final-failed.txt ( entries) passes=1

@@ -1,0 +1,5 @@
+tests/contract/test_goal_migration.py::TestHistoricalFacesArePreserved::test_historical_face_is_not_empty
+tests/contract/test_settlement_carriers.py::test_c2_signal_traps_write_termination_records[1-HUP-1]
+tests/contract/test_settlement_carriers.py::test_c2_signal_traps_write_termination_records[2-INT-2]
+tests/unit/test_loop_state_engine.py::test_salvage_gate_requires_a_complete_record
+tests/unit/test_loop_state_engine.py::test_terminal_states_with_unknown_commit_baseline_never_verify
