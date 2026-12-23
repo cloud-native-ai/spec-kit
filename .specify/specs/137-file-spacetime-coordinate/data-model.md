@@ -42,7 +42,7 @@
 
 ### E-04 — Resolution Result（解析结果）
 
-`resolve` 成功记录与 `check` 逐项成功记录是两种不同形状（C-23、C-24）：
+`resolve` 成功记录与 `check` 逐项成功记录是两种不同形状（C-23、C-24）；成功记录的 `result` 固定为 `resolved`，失败类别属独立失败记录形状（带 `message`、无 success-only 字段，见下）。
 
 **resolve 成功记录**：
 
@@ -50,7 +50,7 @@
 |------|------|------|
 | `schema_version` | int | 1 |
 | `action` | enum | `resolve` |
-| `result` | enum（9） | `resolved` 或失败类别之一（E-09） |
+| `result` | string（固定值） | 固定为 `resolved`（C-23、C-24）；失败类别属独立失败记录形状（见下，C-26/E-09） |
 | `input_form` | enum | `text` / `structured` |
 | `locator` | string | 仅 `text` 输入出现；`structured` 输入省略 |
 | `filepath` | string | 原样字面 filepath |
@@ -66,7 +66,7 @@
 |------|------|------|
 | `index` | int | 0-based 输入序 |
 | `locator` | string | 原文本定位符 |
-| `result` | enum（9） | `resolved` 或失败类别之一（E-09） |
+| `result` | string（固定值） | 固定为 `resolved`（C-23、C-24）；失败类别属独立失败记录形状（见下，C-26/E-09） |
 | `input_category` | enum（3） | 输入时间类别 |
 | `filepath` | string | 原样字面 filepath |
 | `hash` | string | 输入时间 token |
@@ -74,7 +74,9 @@
 | `blob` | string | 常规文件 blob 对象 ID |
 | `workspace_observation` | enum（4） | 四值观察（E-05） |
 
-`check` 信封 `{schema_version:1, action:"check", results:[...], summary:{total, resolved, failed}}` 的 `summary` 与 `schema_version`/`action` 属信封层；逐项失败为 `{index, locator, result, message}`（C-24、C-29）。结果 MUST NOT 含 `anchor`/`content_identity` 字段。
+`resolve` 失败记录为独立形状（C-23）：定位符失败 `{schema_version, action:"resolve", result, input_form, locator?(仅 text 输入), message}`；环境失败（`not-a-git-repo`/`unreadable`）`{schema_version, action:"resolve", result, message}`。失败记录的 `result` 取 9 值闭集中的非 `resolved` 类别（C-26、E-09），带 `message`，不含 `filepath`/`hash`/`commit`/`blob`/`workspace_observation`/`input_category` 等 success-only 字段。
+
+`check` 信封 `{schema_version:1, action:"check", results:[...], summary:{total, resolved, failed}}` 的 `summary` 与 `schema_version`/`action` 属信封层；逐项成功 `result` 固定为 `resolved`，逐项失败为 `{index, locator, result, message}`（失败 `result` 取 9 值闭集中的非 `resolved` 类别，带 `message`、不含 success-only 字段；C-24、C-26、C-29）。结果 MUST NOT 含 `anchor`/`content_identity` 字段。
 
 ### E-05 — Workspace Observation（工作区观察）
 
@@ -94,7 +96,7 @@
 | 字段 | 类型 | 必填 | 约束 |
 |------|------|------|------|
 | `filepath` | string | 是 | 按 `E-02` 校验；空串 → `invalid-locator` |
-| `hash` | string | 是 | 按 `E-03`/C-08 校验；空串 → `invalid-locator` |
+| `hash` | string | 是 | 按 `E-03`/C-05 词法校验（三类时间输入 `full-commit`/`abbreviated-commit`/`mutable-ref` 均合法，含大写/混合 hex 属 `mutable-ref`，C-07/C-12/FR-011）；`format` 另施 C-08 规范形校验（完整小写 40/64 位 `[0-9a-f]`，拒缩写/可变 ref/大写混合 hex）；任一动作遇 C-05 非法 token → `invalid-locator`；空串 → `invalid-locator` |
 
 未知键（含已移除的 `anchor`/`selector`/`content_identity` 以及 `locator`/`prefix` 等文本/前缀键）、缺键、类型错误、非 JSON、非对象 → 畸形结构化输入（退出 2），无例外分支（C-10、C-11、C-20）。
 
@@ -177,7 +179,7 @@
 - **V-08** 结构化 `{filepath:"", hash:"..."}` 或 `{"filepath":"...", "hash":""}` → `invalid-locator`（exit 1）；结构化 `filepath` 路径安全违例 → `unsafe-path`（exit 1）。（C-10）
 - **V-09** `parse` 成功 → exit 0，JSON 键序 `{schema_version,action,locator,filepath,hash,input_category}`；失败 → `{schema_version,action,locator,result,message}`。（C-21）
 - **V-10** `format` 成功 → exit 0，`{schema_version,action,locator}`；规范文本 `file://<filepath>@<hash>`；失败 → `{schema_version,action,result,message}`。（C-22）
-- **V-11** `resolve` 成功 → `resolved`（exit 0），字段按 E-04 固定键序；定位符失败 exit 1；环境失败（`not-a-git-repo`/`unreadable`）结果信封 exit 2。（C-23、C-27）
+- **V-11** `resolve` 成功 → `resolved`（exit 0），字段按 E-04 固定键序；定位符失败 exit 1（E-04 定位符失败形状）；环境失败（`not-a-git-repo`/`unreadable`）结果信封 exit 2（E-04 环境失败形状）。（C-23、C-27）
 - **V-12** 完整 commit ID 长度不符仓库对象格式 / 缩写歧义 / ref 不存在 / 非 commit / annotated tag 剥离后非 commit → `revision-unresolvable`（exit 1）。（C-15）
 - **V-13** 提交树中路径不存在 → `path-absent`（exit 1）；树/符号链接/gitlink → `not-a-file`（exit 1）。（C-13）
 - **V-14** 浅克隆缺失 commit/tree/blob → `object-missing`（exit 1），不 fetch。（C-15）

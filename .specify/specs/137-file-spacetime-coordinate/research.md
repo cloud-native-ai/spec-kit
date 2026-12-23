@@ -38,7 +38,7 @@
 
 ### R-02 — Q-01：结构化输入字段名与畸形分区
 
-结构化字段名钉死为 `{filepath, hash}` 两键（均为必填字符串；无 `anchor`/`selector`/`content_identity` 键；无别名字段）。`format` 与 `resolve` 均只接受该二键闭集：非 JSON、非 JSON 对象、缺键、未知键（含已移除的 `anchor`/`selector`/`content_identity` 以及 `locator`/`prefix`）、类型错误 → `malformed structured input: <detail>`（stderr，exit 2），`<detail>` 封闭为 `invalid JSON` / `not a JSON object` / `missing key '<name>'` / `unknown key '<name>'` / `filepath must be a string` / `hash must be a string`。字段存在但为空或非法值属定位符级失败：空 filepath / 空 hash → `invalid-locator`（exit 1），路径安全违例 → `unsafe-path`（exit 1）。依据：requirements FR-007/FR-009/FR-010、Clarifications「content_identity 移除」。
+结构化字段名钉死为 `{filepath, hash}` 两键（均为必填字符串；无 `anchor`/`selector`/`content_identity` 键；无别名字段）。`format` 与 `resolve` 均只接受该二键闭集：非 JSON、非 JSON 对象、缺键、未知键（含已移除的 `anchor`/`selector`/`content_identity` 以及 `locator`/`prefix`）、类型错误 → `malformed structured input: <detail>`（stderr，exit 2），`<detail>` 封闭为 `invalid JSON` / `not a JSON object` / `missing key '<name>'` / `unknown key '<name>'` / `filepath must be a string` / `hash must be a string`。字段存在但为空或非法值属定位符级失败：空 filepath / 空 hash → `invalid-locator`（exit 1），路径安全违例 → `unsafe-path`（exit 1）；hash 按动作面校验——`format` → C-08 完整小写 40/64 位 hex（拒缩写/可变 ref/大写混合 hex），`resolve` → E-03/C-05 词法（三类时间输入 `full-commit`/`abbreviated-commit`/`mutable-ref` 均合法，含大写/混合 hex 属 `mutable-ref`；C-07/C-12/FR-011），非法 token → `invalid-locator`。依据：requirements FR-007/FR-009/FR-010、Clarifications「content_identity 移除」。
 
 ### R-03 — Q-01：文本/JSON 输出 schema 与固定键序
 
