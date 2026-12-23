@@ -1,0 +1,1153 @@
+# repair-r1 gates — 126-analyze-report-persistence
+# Date: 2026-12-23 (UTC) · executor: analyze repair-r1 (leaf) · worktree: .specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+# concurrency reading: requested=24 / effective=1 / effective_reason=single-unit
+
+## Gate 1 — validate-requirements.py
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/126-analyze-report-persistence/requirements.md
+file: .specify/specs/126-analyze-report-persistence/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 402 lines, 33 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+# exit code: 0
+
+## Gate 2 — validate-decision-tensions.py
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/126-analyze-report-persistence
+spec: .specify/specs/126-analyze-report-persistence
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 404 lines, 4 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+# exit code: 0
+
+## Gate 3 — clause_extract.py (contract clauses continuity/citation)
+$ python3 scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md
+digest-and-checker.contract.md	form=md-bold-closed	clauses=5
+  C-16
+  C-17
+  C-18
+  C-19
+  C-20
+guard-and-boundary.contract.md	form=md-bold-closed	clauses=6
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+  C-33
+ledger-records.contract.md	form=md-bold-closed	clauses=9
+  C-07
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+  C-15
+owner-and-wiring.contract.md	form=md-bold-closed	clauses=7
+  C-21
+  C-22
+  C-23
+  C-24
+  C-25
+  C-26
+  C-27
+persistence-carrier.contract.md	form=md-bold-closed	clauses=6
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+# exit code: 0
+
+## Gate 4 — validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/126-analyze-report-persistence/tasks.md --json
+{
+  "file": ".specify/specs/126-analyze-report-persistence/tasks.md",
+  "errors": [],
+  "warnings": [],
+  "status": "PASS",
+  "green_claims": [
+    {
+      "contract_file": "contracts/guard-and-boundary.contract.md",
+      "clause_id": "C-28",
+      "task_id": "T003",
+      "phase": "## Phase 2: Foundational (Blocking Prerequisites)"
+    },
+    {
+      "contract_file": "contracts/persistence-carrier.contract.md",
+      "clause_id": "C-01",
+      "task_id": "T005",
+      "phase": "## Phase 3: User Story 1 - analyze 报告与 JSONL ledger 成为 spec 目录下的一等持久化制品 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/persistence-carrier.contract.md",
+      "clause_id": "C-02",
+      "task_id": "T005",
+      "phase": "## Phase 3: User Story 1 - analyze 报告与 JSONL ledger 成为 spec 目录下的一等持久化制品 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/persistence-carrier.contract.md",
+      "clause_id": "C-03",
+      "task_id": "T005",
+      "phase": "## Phase 3: User Story 1 - analyze 报告与 JSONL ledger 成为 spec 目录下的一等持久化制品 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/persistence-carrier.contract.md",
+      "clause_id": "C-04",
+      "task_id": "T005",
+      "phase": "## Phase 3: User Story 1 - analyze 报告与 JSONL ledger 成为 spec 目录下的一等持久化制品 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/persistence-carrier.contract.md",
+      "clause_id": "C-05",
+      "task_id": "T006",
+      "phase": "## Phase 3: User Story 1 - analyze 报告与 JSONL ledger 成为 spec 目录下的一等持久化制品 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/persistence-carrier.contract.md",
+      "clause_id": "C-06",
+      "task_id": "T006",
+      "phase": "## Phase 3: User Story 1 - analyze 报告与 JSONL ledger 成为 spec 目录下的一等持久化制品 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-07",
+      "task_id": "T008",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-08",
+      "task_id": "T008",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-09",
+      "task_id": "T008",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-10",
+      "task_id": "T008",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-11",
+      "task_id": "T009",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-12",
+      "task_id": "T009",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-13",
+      "task_id": "T009",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-14",
+      "task_id": "T010",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/ledger-records.contract.md",
+      "clause_id": "C-15",
+      "task_id": "T010",
+      "phase": "## Phase 4: User Story 2 - stable finding IDs、dispositions 与跨轮次一致 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/digest-and-checker.contract.md",
+      "clause_id": "C-16",
+      "task_id": "T012",
+      "phase": "## Phase 5: User Story 3 - finding→locus+after-text digest 与确定性核对 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/digest-and-checker.contract.md",
+      "clause_id": "C-17",
+      "task_id": "T012",
+      "phase": "## Phase 5: User Story 3 - finding→locus+after-text digest 与确定性核对 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/digest-and-checker.contract.md",
+      "clause_id": "C-18",
+      "task_id": "T012",
+      "phase": "## Phase 5: User Story 3 - finding→locus+after-text digest 与确定性核对 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/digest-and-checker.contract.md",
+      "clause_id": "C-19",
+      "task_id": "T013",
+      "phase": "## Phase 5: User Story 3 - finding→locus+after-text digest 与确定性核对 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/digest-and-checker.contract.md",
+      "clause_id": "C-20",
+      "task_id": "T013",
+      "phase": "## Phase 5: User Story 3 - finding→locus+after-text digest 与确定性核对 (Priority: P1)"
+    },
+    {
+      "contract_file": "contracts/owner-and-wiring.contract.md",
+      "clause_id": "C-21",
+      "task_id": "T015",
+      "phase": "## Phase 6: User Story 4 - OSOT：持久化契约的唯一 owner 文档与指针接线 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/owner-and-wiring.contract.md",
+      "clause_id": "C-22",
+      "task_id": "T016",
+      "phase": "## Phase 6: User Story 4 - OSOT：持久化契约的唯一 owner 文档与指针接线 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/owner-and-wiring.contract.md",
+      "clause_id": "C-23",
+      "task_id": "T017",
+      "phase": "## Phase 6: User Story 4 - OSOT：持久化契约的唯一 owner 文档与指针接线 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/owner-and-wiring.contract.md",
+      "clause_id": "C-24",
+      "task_id": "T020",
+      "phase": "## Phase 7: User Story 5 - 相关点修复：coverage 命令接口不一致（`--spec` → exit 2）(Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/owner-and-wiring.contract.md",
+      "clause_id": "C-25",
+      "task_id": "T021",
+      "phase": "## Phase 8: User Story 6 - 自托管双身份：框架源、分发投影与 driver 接线 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/owner-and-wiring.contract.md",
+      "clause_id": "C-26",
+      "task_id": "T022",
+      "phase": "## Phase 8: User Story 6 - 自托管双身份：框架源、分发投影与 driver 接线 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/owner-and-wiring.contract.md",
+      "clause_id": "C-27",
+      "task_id": "T023",
+      "phase": "## Phase 8: User Story 6 - 自托管双身份：框架源、分发投影与 driver 接线 (Priority: P2)"
+    },
+    {
+      "contract_file": "contracts/guard-and-boundary.contract.md",
+      "clause_id": "C-29",
+      "task_id": "T024",
+      "phase": "## Phase 9: User Story 7 - 相关点边界裁定：segmented-run 每阶段边界全量基线回归（明确不采纳）(Priority: P3)"
+    },
+    {
+      "contract_file": "contracts/guard-and-boundary.contract.md",
+      "clause_id": "C-30",
+      "task_id": "T026",
+      "phase": "## Phase 10: Polish & Cross-Cutting Concerns"
+    },
+    {
+      "contract_file": "contracts/guard-and-boundary.contract.md",
+      "clause_id": "C-31",
+      "task_id": "T027",
+      "phase": "## Phase 10: Polish & Cross-Cutting Concerns"
+    },
+    {
+      "contract_file": "contracts/guard-and-boundary.contract.md",
+      "clause_id": "C-32",
+      "task_id": "T028",
+      "phase": "## Phase 10: Polish & Cross-Cutting Concerns"
+    },
+    {
+      "contract_file": "contracts/guard-and-boundary.contract.md",
+      "clause_id": "C-33",
+      "task_id": "T029",
+      "phase": "## Phase 10: Polish & Cross-Cutting Concerns"
+    }
+  ]
+}
+# exit code: 0
+
+## Gate 5 — account-clause-coverage.py
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence
+spec-dir: .specify/specs/126-analyze-report-persistence
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 422 files: parsed 319 + named-unparseable 103 == 422  [relational sentinel OK]
+  per form (counts owned by notes/clause-form-census.md, re-derive, never restate): md-bold-closed 220 files/2510 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 102 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+  .yaml: parsed 7 / total 7 / named 0
+named-unparseable: 103 (use --list-named to expand)
+clause universe: 3296 distinct names over 319 parsed files (3315 ids extracted)
+  collapsed: 19 extracted ids share a name with another in the same file, so the distinct-name denominator is smaller than the id count — the owner's yaml-openapi form names a clause by its HTTP method key, which one file may declare under several paths. Reported, never absorbed; qualifying those ids is research.md A-8, not this run's call.
+
+== clause coverage (universe: contract files per the owner's forms; claimed: tasks.md [green:] declarations) ==
+claimed clauses (this feature): 33
+baseline: .specify/specs/126-analyze-report-persistence/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+UNCOVERED: 006-add-qoder-support/contracts/qoder-support.openapi.yaml#get
+UNCOVERED: 006-add-qoder-support/contracts/qoder-support.openapi.yaml#post
+UNCOVERED: 009-claude-code-support/contracts/claude-code-support.openapi.yaml#get
+UNCOVERED: 009-claude-code-support/contracts/claude-code-support.openapi.yaml#post
+UNCOVERED: 012-skill-home-workdir/contracts/skill-home-workdir-template.openapi.yaml#post
+UNCOVERED: 013-portable-skill-creation/contracts/portable-skill-creation.openapi.yaml#mirror-parity
+UNCOVERED: 013-portable-skill-creation/contracts/portable-skill-creation.openapi.yaml#no-mandatory-tool-manifests
+UNCOVERED: 013-portable-skill-creation/contracts/portable-skill-creation.openapi.yaml#no-refresh-tools-in-script
+UNCOVERED: 013-portable-skill-creation/contracts/portable-skill-creation.openapi.yaml#no-tool-discovery-step
+UNCOVERED: 013-portable-skill-creation/contracts/portable-skill-creation.openapi.yaml#no-tool-manifest-in-checklist
+UNCOVERED: 013-portable-skill-creation/contracts/portable-skill-creation.openapi.yaml#no-tool-template-boilerplate
+UNCOVERED: 016-refactor-tools-command/contracts/tools-command.openapi.yaml#get
+UNCOVERED: 016-refactor-tools-command/contracts/tools-command.openapi.yaml#patch
+UNCOVERED: 016-refactor-tools-command/contracts/tools-command.openapi.yaml#post
+UNCOVERED: 018-cli-priority-support/contracts/cli-priority-support.openapi.yaml#get
+UNCOVERED: 018-cli-priority-support/contracts/cli-priority-support.openapi.yaml#post
+UNCOVERED: 020-speckit-todo-command/contracts/search-todo-cli.md#C-1
+UNCOVERED: 020-speckit-todo-command/contracts/search-todo-cli.md#C-2
+UNCOVERED: 020-speckit-todo-command/contracts/search-todo-cli.md#C-3
+UNCOVERED: 020-speckit-todo-command/contracts/search-todo-cli.md#C-4
+UNCOVERED: 020-speckit-todo-command/contracts/search-todo-cli.md#C-5
+UNCOVERED: 020-speckit-todo-command/contracts/search-todo-cli.md#C-6
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-001
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-002
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-003
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-004
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-005
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-006
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-007
+UNCOVERED: 021-agent-specific-config/contracts/agent-specific-config.contract.md#C-008
+UNCOVERED: 025-agent-skill-enablement/contracts/agent-skill-enablement-contract.md#C-1
+UNCOVERED: 025-agent-skill-enablement/contracts/agent-skill-enablement-contract.md#C-2
+UNCOVERED: 025-agent-skill-enablement/contracts/agent-skill-enablement-contract.md#C-3
+UNCOVERED: 025-agent-skill-enablement/contracts/agent-skill-enablement-contract.md#C-4
+UNCOVERED: 025-agent-skill-enablement/contracts/agent-skill-enablement-contract.md#C-5
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-file-format.md#C-1
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-file-format.md#C-2
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-file-format.md#C-3
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-file-format.md#C-4
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-file-format.md#C-5
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-file-format.md#C-6
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-protocol.md#C-1
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-protocol.md#C-2
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-protocol.md#C-3
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-protocol.md#C-4
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-protocol.md#C-5
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-utils-cli.md#C-1
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-utils-cli.md#C-2
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-utils-cli.md#C-3
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-utils-cli.md#C-4
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-utils-cli.md#C-5
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-utils-cli.md#C-6
+UNCOVERED: 029-glossary-mechanism/contracts/glossary-utils-cli.md#C-7
+UNCOVERED: 029-glossary-mechanism/contracts/instruction-init.md#C-1
+UNCOVERED: 029-glossary-mechanism/contracts/instruction-init.md#C-2
+UNCOVERED: 029-glossary-mechanism/contracts/instruction-init.md#C-3
+UNCOVERED: 029-glossary-mechanism/contracts/instruction-init.md#C-4
+UNCOVERED: 029-glossary-mechanism/contracts/instruction-init.md#C-5
+UNCOVERED: 030-summarize-project/contracts/visual-reporting-skills.openapi.yaml#get
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-1
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-10
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-2
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-3
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-4
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-5
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-6
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-7
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-8
+UNCOVERED: 031-task-complexity-rubric/contracts/rubric-section.md#C-9
+UNCOVERED: 032-dogfooding-practice/contracts/dogfooding-artifacts.md#C-1
+UNCOVERED: 032-dogfooding-practice/contracts/dogfooding-artifacts.md#C-2
+UNCOVERED: 032-dogfooding-practice/contracts/dogfooding-artifacts.md#C-3
+UNCOVERED: 032-dogfooding-practice/contracts/dogfooding-artifacts.md#C-4
+UNCOVERED: 032-dogfooding-practice/contracts/dogfooding-artifacts.md#C-5
+UNCOVERED: 032-dogfooding-practice/contracts/dogfooding-artifacts.md#C-6
+UNCOVERED: 032-dogfooding-practice/contracts/dogfooding-artifacts.md#C-7
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-1
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-10
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-11
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-12
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-13
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-14
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-15
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-16
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-17
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-18
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-2
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-3
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-4
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-5
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-6
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-7
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-8
+UNCOVERED: 033-docs-command/contracts/docs-command-template.md#C-9
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-1
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-2
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-3
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-4
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-5
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-6
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-7
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-8
+UNCOVERED: 033-docs-command/contracts/docs-step-injection.md#C-9
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-1
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-10
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-11
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-12
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-2
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-3
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-4
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-5
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-6
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-7
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-8
+UNCOVERED: 033-docs-command/contracts/docs-utils-cli.md#C-9
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-1
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-2
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-3
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-4
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-5
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-6
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-7
+UNCOVERED: 040-agent-metadata-portability/contracts/neutral-metadata-schema.md#C-8
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-1
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-2
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-3
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-4
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-5
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-6
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-7
+UNCOVERED: 041-refactor-feedback-probe/contracts/engine-cli.md#C-8
+UNCOVERED: 041-refactor-feedback-probe/contracts/entry-schema.md#C-1
+UNCOVERED: 041-refactor-feedback-probe/contracts/entry-schema.md#C-2
+UNCOVERED: 041-refactor-feedback-probe/contracts/entry-schema.md#C-3
+UNCOVERED: 041-refactor-feedback-probe/contracts/entry-schema.md#C-4
+UNCOVERED: 041-refactor-feedback-probe/contracts/feedback-command.md#C-1
+UNCOVERED: 041-refactor-feedback-probe/contracts/feedback-command.md#C-2
+UNCOVERED: 041-refactor-feedback-probe/contracts/feedback-command.md#C-3
+UNCOVERED: 041-refactor-feedback-probe/contracts/feedback-command.md#C-4
+UNCOVERED: 041-refactor-feedback-probe/contracts/feedback-command.md#C-5
+UNCOVERED: 041-refactor-feedback-probe/contracts/feedback-command.md#C-6
+UNCOVERED: 041-refactor-feedback-probe/contracts/probe-registry.md#C-1
+UNCOVERED: 041-refactor-feedback-probe/contracts/probe-registry.md#C-2
+UNCOVERED: 041-refactor-feedback-probe/contracts/probe-registry.md#C-3
+UNCOVERED: 041-refactor-feedback-probe/contracts/probe-registry.md#C-4
+UNCOVERED: 041-refactor-feedback-probe/contracts/probe-registry.md#C-5
+UNCOVERED: 041-refactor-feedback-probe/contracts/probe-registry.md#C-6
+UNCOVERED: 042-goal-team-creation/contracts/creation-territory-disjoint.contract.md#C-1
+UNCOVERED: 042-goal-team-creation/contracts/creation-territory-disjoint.contract.md#C-2
+UNCOVERED: 042-goal-team-creation/contracts/creation-territory-disjoint.contract.md#C-3
+UNCOVERED: 042-goal-team-creation/contracts/creation-territory-disjoint.contract.md#C-4
+UNCOVERED: 042-goal-team-creation/contracts/decomposition-proposal.contract.md#C-1
+UNCOVERED: 042-goal-team-creation/contracts/decomposition-proposal.contract.md#C-2
+UNCOVERED: 042-goal-team-creation/contracts/decomposition-proposal.contract.md#C-3
+UNCOVERED: 042-goal-team-creation/contracts/decomposition-proposal.contract.md#C-4
+UNCOVERED: 042-goal-team-creation/contracts/decomposition-proposal.contract.md#C-5
+UNCOVERED: 042-goal-team-creation/contracts/focus-target-resolution.contract.md#C-1
+UNCOVERED: 042-goal-team-creation/contracts/focus-target-resolution.contract.md#C-2
+UNCOVERED: 042-goal-team-creation/contracts/focus-target-resolution.contract.md#C-3
+UNCOVERED: 042-goal-team-creation/contracts/focus-target-resolution.contract.md#C-4
+UNCOVERED: 042-goal-team-creation/contracts/goal-based-create.contract.md#C-1
+UNCOVERED: 042-goal-team-creation/contracts/goal-based-create.contract.md#C-2
+UNCOVERED: 042-goal-team-creation/contracts/goal-based-create.contract.md#C-3
+UNCOVERED: 042-goal-team-creation/contracts/goal-based-create.contract.md#C-4
+UNCOVERED: 042-goal-team-creation/contracts/goal-based-create.contract.md#C-5
+UNCOVERED: 043-init-commit-stamp/contracts/build-embedding.contract.md#C-1
+UNCOVERED: 043-init-commit-stamp/contracts/build-embedding.contract.md#C-2
+UNCOVERED: 043-init-commit-stamp/contracts/build-embedding.contract.md#C-3
+UNCOVERED: 043-init-commit-stamp/contracts/build-embedding.contract.md#C-4
+UNCOVERED: 043-init-commit-stamp/contracts/source-stamp-resolution.contract.md#C-1
+UNCOVERED: 043-init-commit-stamp/contracts/source-stamp-resolution.contract.md#C-2
+UNCOVERED: 043-init-commit-stamp/contracts/source-stamp-resolution.contract.md#C-3
+UNCOVERED: 043-init-commit-stamp/contracts/source-stamp-write.contract.md#C-1
+UNCOVERED: 043-init-commit-stamp/contracts/source-stamp-write.contract.md#C-2
+UNCOVERED: 043-init-commit-stamp/contracts/source-stamp-write.contract.md#C-3
+UNCOVERED: 043-init-commit-stamp/contracts/source-stamp-write.contract.md#C-4
+UNCOVERED: 044-reduce-confirmation-flows/contracts/confirmation-taxonomy-contract.md#C-1
+UNCOVERED: 044-reduce-confirmation-flows/contracts/confirmation-taxonomy-contract.md#C-2
+UNCOVERED: 044-reduce-confirmation-flows/contracts/confirmation-taxonomy-contract.md#C-3
+UNCOVERED: 044-reduce-confirmation-flows/contracts/confirmation-taxonomy-contract.md#C-4
+UNCOVERED: 044-reduce-confirmation-flows/contracts/confirmation-taxonomy-contract.md#C-5
+UNCOVERED: 044-reduce-confirmation-flows/contracts/confirmation-taxonomy-contract.md#C-6
+UNCOVERED: 044-reduce-confirmation-flows/contracts/confirmation-taxonomy-contract.md#C-7
+UNCOVERED: 044-reduce-confirmation-flows/contracts/execution-report-contract.md#C-1
+UNCOVERED: 044-reduce-confirmation-flows/contracts/execution-report-contract.md#C-2
+UNCOVERED: 044-reduce-confirmation-flows/contracts/execution-report-contract.md#C-3
+UNCOVERED: 044-reduce-confirmation-flows/contracts/execution-report-contract.md#C-4
+UNCOVERED: 044-reduce-confirmation-flows/contracts/execution-report-contract.md#C-5
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-probe-protocol.md#C-1
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-probe-protocol.md#C-2
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-probe-protocol.md#C-3
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-probe-protocol.md#C-4
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-scanner-contract.md#C-1
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-scanner-contract.md#C-2
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-scanner-contract.md#C-3
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-scanner-contract.md#C-4
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-scanner-contract.md#C-5
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-scanner-contract.md#C-6
+UNCOVERED: 044-reduce-confirmation-flows/contracts/gate-scanner-contract.md#C-7
+UNCOVERED: 044-reduce-confirmation-flows/contracts/team-flow-contract.md#C-1
+UNCOVERED: 044-reduce-confirmation-flows/contracts/team-flow-contract.md#C-2
+UNCOVERED: 044-reduce-confirmation-flows/contracts/team-flow-contract.md#C-3
+UNCOVERED: 044-reduce-confirmation-flows/contracts/team-flow-contract.md#C-4
+UNCOVERED: 044-reduce-confirmation-flows/contracts/team-flow-contract.md#C-5
+UNCOVERED: 044-reduce-confirmation-flows/contracts/team-flow-contract.md#C-6
+UNCOVERED: 044-reduce-confirmation-flows/contracts/team-flow-contract.md#C-7
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-1
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-10
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-2
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-3
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-4
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-5
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-6
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-7
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-8
+UNCOVERED: 047-feedback-introspection/contracts/command-mode.md#C-9
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-1
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-10
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-11
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-12
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-13
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-14
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-15
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-2
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-3
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-4
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-5
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-6
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-7
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-8
+UNCOVERED: 047-feedback-introspection/contracts/engine-cli.md#C-9
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-1
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-10
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-11
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-12
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-2
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-3
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-4
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-5
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-6
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-7
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-8
+UNCOVERED: 047-feedback-introspection/contracts/introspection-report.md#C-9
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-1
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-10
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-11
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-12
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-13
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-14
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-15
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-16
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-2
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-3
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-4
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-5
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-6
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-7
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-8
+UNCOVERED: 050-proactive-flow-trigger/contracts/discipline-doc.md#C-9
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-1
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-10
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-2
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-3
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-4
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-5
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-6
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-7
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-8
+UNCOVERED: 050-proactive-flow-trigger/contracts/seed-derivation.md#C-9
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-1
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-10
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-11
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-12
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-13
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-14
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-15
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-16
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-17
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-18
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-19
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-2
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-20
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-21
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-22
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-23
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-3
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-4
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-5
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-6
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-7
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-8
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-engine.md#C-9
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-1
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-10
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-11
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-12
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-2
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-3
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-4
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-5
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-6
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-7
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-8
+UNCOVERED: 050-proactive-flow-trigger/contracts/trigger-section.md#C-9
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-1
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-10
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-11
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-2
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-3
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-4
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-5
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-6
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-7
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-8
+UNCOVERED: 051-user-facing-comprehension/contracts/ambient-section.md#C-9
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-1
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-10
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-11
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-12
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-13
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-2
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-3
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-4
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-5
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-6
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-7
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-8
+UNCOVERED: 051-user-facing-comprehension/contracts/constitution-export.md#C-9
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-1
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-10
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-11
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-12
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-13
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-14
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-15
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-16
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-17
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-18
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-2
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-3
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-4
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-5
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-6
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-7
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-8
+UNCOVERED: 051-user-facing-comprehension/contracts/discipline-doc.md#C-9
+UNCOVERED: 051-user-facing-comprehension/contracts/gate-neutrality.md#C-1
+UNCOVERED: 051-user-facing-comprehension/contracts/gate-neutrality.md#C-2
+UNCOVERED: 051-user-facing-comprehension/contracts/gate-neutrality.md#C-3
+UNCOVERED: 051-user-facing-comprehension/contracts/gate-neutrality.md#C-4
+UNCOVERED: 051-user-facing-comprehension/contracts/gate-neutrality.md#C-5
+UNCOVERED: 051-user-facing-comprehension/contracts/gate-neutrality.md#C-6
+UNCOVERED: 051-user-facing-comprehension/contracts/gate-neutrality.md#C-7
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-1
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-10
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-11
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-12
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-13
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-14
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-2
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-3
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-4
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-5
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-6
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-7
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-8
+UNCOVERED: 051-user-facing-comprehension/contracts/surface-pointers.md#C-9
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-1
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-10
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-11
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-12
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-13
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-14
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-15
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-16
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-17
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-18
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-19
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-2
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-3
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-4
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-5
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-6
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-7
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-8
+UNCOVERED: 052-fast-fail-principle/contracts/ambient-section.md#C-9
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-1
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-10
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-11
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-12
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-13
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-14
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-15
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-16
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-17
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-18
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-19
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-2
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-20
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-21
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-22
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-23
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-3
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-4
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-5
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-6
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-7
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-8
+UNCOVERED: 052-fast-fail-principle/contracts/constitution-export.md#C-9
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-1
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-10
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-11
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-12
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-13
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-14
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-15
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-16
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-17
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-18
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-19
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-2
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-20
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-21
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-22
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-3
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-4
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-5
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-6
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-7
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-8
+UNCOVERED: 052-fast-fail-principle/contracts/discipline-doc.md#C-9
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-1
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-10
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-11
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-12
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-13
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-14
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-15
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-16
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-17
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-18
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-19
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-2
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-20
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-21
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-22
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-23
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-24
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-25
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-26
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-3
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-4
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-5
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-6
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-7
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-8
+UNCOVERED: 052-fast-fail-principle/contracts/dispatch-injection.md#C-9
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-1
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-10
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-11
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-12
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-13
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-14
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-15
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-16
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-17
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-2
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-3
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-4
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-5
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-6
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-7
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-8
+UNCOVERED: 052-fast-fail-principle/contracts/gate-neutrality.md#C-9
+UNCOVERED: 058-sdd-loop-driver/contracts/distribution-and-docs.md#C-20
+UNCOVERED: 058-sdd-loop-driver/contracts/distribution-and-docs.md#C-21
+UNCOVERED: 058-sdd-loop-driver/contracts/distribution-and-docs.md#C-22
+UNCOVERED: 058-sdd-loop-driver/contracts/skill-structure.md#C-13
+UNCOVERED: 058-sdd-loop-driver/contracts/skill-structure.md#C-14
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-01
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-02
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-03
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-04
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-05
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-06
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-07
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-08
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-09
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-10
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-11
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-12
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-13
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-14
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-15
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-16
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-17
+UNCOVERED: 081-acceptance-hardening/contracts/closure-acceptance-check.contract.md#C-18
+UNCOVERED: 082-self-explanatory-integration/contracts/constitution-double-landing.contract.md#C-20
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-001
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-002
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-003
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-004
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-005
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-006
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-007
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-008
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-009
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-010
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-011
+UNCOVERED: 084-harness-triple-structure/contracts/declaration-schema.contract.md#C-012
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-013
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-014
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-015
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-016
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-017
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-018
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-019
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-020
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-021
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-022
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-023
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-024
+UNCOVERED: 084-harness-triple-structure/contracts/distribution-and-mirror.contract.md#C-025
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-026
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-027
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-028
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-029
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-030
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-031
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-032
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-033
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-034
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-035
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-036
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-037
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-038
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-039
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-040
+UNCOVERED: 084-harness-triple-structure/contracts/harness-triple-check.contract.md#C-041
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-042
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-043
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-044
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-045
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-046
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-047
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-048
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-049
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-050
+UNCOVERED: 084-harness-triple-structure/contracts/migration-batches.contract.md#C-051
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-052
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-053
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-054
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-055
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-056
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-057
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-058
+UNCOVERED: 084-harness-triple-structure/contracts/shared-reader.contract.md#C-059
+UNCOVERED: 085-sdd-temporary-goal-team/contracts/checkpoint-and-agents.md#C-014
+UNCOVERED: 088-speckit-visualization/contracts/efficiency-element.contract.md#C-65
+UNCOVERED: 088-speckit-visualization/contracts/efficiency-element.contract.md#C-69
+UNCOVERED: 088-speckit-visualization/contracts/efficiency-element.contract.md#C-70
+UNCOVERED: 088-speckit-visualization/contracts/efficiency-element.contract.md#C-71
+UNCOVERED: 088-speckit-visualization/contracts/measure-report.contract.md#C-60
+UNCOVERED: 088-speckit-visualization/contracts/ownership-map.contract.md#C-48
+UNCOVERED: 088-speckit-visualization/contracts/reporter-seat.contract.md#C-14
+UNCOVERED: 088-speckit-visualization/contracts/reporter-seat.contract.md#C-18
+UNCOVERED: 088-speckit-visualization/contracts/reporter-seat.contract.md#C-21
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-02
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-03
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-05
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-06
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-07
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-08
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-09
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-10
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-11
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-12
+UNCOVERED: 088-speckit-visualization/contracts/reporting-obligations.contract.md#C-13
+UNCOVERED: 088-speckit-visualization/contracts/status-digest.contract.md#C-72
+UNCOVERED: 088-speckit-visualization/contracts/status-report.contract.md#C-23
+UNCOVERED: 088-speckit-visualization/contracts/status-report.contract.md#C-30
+UNCOVERED: 088-speckit-visualization/contracts/supervision-report.contract.md#C-36
+UNCOVERED: 088-speckit-visualization/contracts/supervision-report.contract.md#C-38
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-004
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-005
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-006
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-007
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-008
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-009
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-010
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-012
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-017
+UNCOVERED: 093-concurrency-by-default/contracts/declaration-facts.contract.md#C-018
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-041
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-044
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-045
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-047
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-048
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-049
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-050
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-051
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-052
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-053
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-054
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-055
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-056
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-057
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-058
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-059
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-060
+UNCOVERED: 093-concurrency-by-default/contracts/executor-obligations.contract.md#C-062
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-080
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-081
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-083
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-085
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-086
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-087
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-088
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-089
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-090
+UNCOVERED: 093-concurrency-by-default/contracts/existing-semantics-disposal.contract.md#C-091
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-064
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-065
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-066
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-069
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-071
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-073
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-074
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-075
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-076
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-077
+UNCOVERED: 093-concurrency-by-default/contracts/high-order-executors.contract.md#C-078
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-026
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-027
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-029
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-034
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-037
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-038
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-039
+UNCOVERED: 093-concurrency-by-default/contracts/judgement-engine.contract.md#C-040
+UNCOVERED: 095-superagent-role/contracts/harness-landing.contract.md#C-2
+UNCOVERED: 095-superagent-role/contracts/harness-landing.contract.md#C-4
+UNCOVERED: 095-superagent-role/contracts/harness-landing.contract.md#C-6
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-10
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-2
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-3
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-4
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-5
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-6
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-7
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-8
+UNCOVERED: 095-superagent-role/contracts/role-edge-engine.contract.md#C-9
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-1
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-10
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-11
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-12
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-3
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-4
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-5
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-6
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-7
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-8
+UNCOVERED: 095-superagent-role/contracts/role-transition-payload.contract.md#C-9
+UNCOVERED: 095-superagent-role/contracts/status-digest-role-view.contract.md#C-2
+UNCOVERED: 095-superagent-role/contracts/status-digest-role-view.contract.md#C-3
+UNCOVERED: 095-superagent-role/contracts/status-digest-role-view.contract.md#C-4
+UNCOVERED: 095-superagent-role/contracts/status-digest-role-view.contract.md#C-5
+UNCOVERED: 095-superagent-role/contracts/status-digest-role-view.contract.md#C-6
+UNCOVERED: 095-superagent-role/contracts/status-digest-role-view.contract.md#C-8
+UNCOVERED: 097-speckit-migrate-command/contracts/migrate-cli.md#C-6
+UNCOVERED: 097-speckit-migrate-command/contracts/migrate-cli.md#C-7
+UNCOVERED: 097-speckit-migrate-command/contracts/migrate-engine.md#C-5
+UNCOVERED: 097-speckit-migrate-command/contracts/migrate-engine.md#C-8
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-1
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-10
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-11
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-12
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-2
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-3
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-4
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-5
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-6
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-7
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-8
+UNCOVERED: 101-anchor-goal-realignment/contracts/anchor-command.contract.md#C-9
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-13
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-14
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-15
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-16
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-17
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-18
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-19
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-20
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-21
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-command.contract.md#C-22
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-23
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-24
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-25
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-26
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-27
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-28
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-29
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-30
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-31
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-32
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-33
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-34
+UNCOVERED: 101-anchor-goal-realignment/contracts/goal-engine.contract.md#C-35
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-36
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-37
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-38
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-39
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-40
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-41
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-42
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-43
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-44
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-45
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-46
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-47
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-48
+UNCOVERED: 101-anchor-goal-realignment/contracts/migration-cleanup.contract.md#C-49
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-01
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-04
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-07
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-08
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-10
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-12
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-13
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-15
+UNCOVERED: 102-line-registry-registration/contracts/line-registration-scan.contract.md#C-17
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-01
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-05
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-06
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-07
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-08
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-10
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-11
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-13
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-16
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-17
+UNCOVERED: 102-line-registry-registration/contracts/line-run.contract.md#C-19
+UNCOVERED: 102-line-registry-registration/contracts/wiring-surfaces.contract.md#C-01
+UNCOVERED: 102-line-registry-registration/contracts/wiring-surfaces.contract.md#C-05
+UNCOVERED: 102-line-registry-registration/contracts/wiring-surfaces.contract.md#C-07
+UNCOVERED: 102-line-registry-registration/contracts/wiring-surfaces.contract.md#C-10
+UNCOVERED: 102-line-registry-registration/contracts/wiring-surfaces.contract.md#C-14
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-01
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-02
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-03
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-04
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-05
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-06
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-07
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-08
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-09
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-10
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-11
+UNCOVERED: 103-team-view/contracts/team-view-command.contract.md#C-12
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-24
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-25
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-26
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-27
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-28
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-29
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-30
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-31
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-32
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-33
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-34
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-35
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-36
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-37
+UNCOVERED: 103-team-view/contracts/team-view-program.contract.md#C-38
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-13
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-14
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-15
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-16
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-17
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-18
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-19
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-20
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-21
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-22
+UNCOVERED: 103-team-view/contracts/view-team-skill.contract.md#C-23
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 23
+FR claimed: 23
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 33, scanned files 422, clause universe 3296, FR universe 23
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 23 of 23 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+# exit code: 0
+
+## Gate 6 — decomposition-check.py --mode tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/126-analyze-report-persistence/requirements.md --tasks .specify/specs/126-analyze-report-persistence/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 23, "task_count": 32, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-23T10:36:03Z"}
+# exit code: 0
+
+## Gate 7 — pre-analyze-check.py --stage tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/126-analyze-report-persistence --stage tasks --repo .
+{"stage": "tasks", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 258, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 258, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 274, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 298, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 298, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 304, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 304, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 361, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 365, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 386, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 397, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 397, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 18, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 20, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 44, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 44, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 44, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 44, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 68, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 74, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 83, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 192, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 192, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 214, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 215, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 217, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 234, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 247, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 247, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 248, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 251, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 255, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 10, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 18, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 18, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 20, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 53, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 54, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 56, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 73, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 150, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 161, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 162, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 163, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 175, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 176, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 177, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 178, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 190, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 192, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 204, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 207, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 233, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 233, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 233, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 234, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 258, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 346, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 7, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 111, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 112, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 121, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 185, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 20, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 56, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 6, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 48, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 54, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 56, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 95, "message": "path does not exist under the repo: .specify/specs/069a-.../notes/pre-change-file-hashes.txt"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 96, "message": "path does not exist under the repo: .specify/archive/specs/069a-.../"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 15, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 26, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 39, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 39, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 40, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 43, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 47, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/digest-and-checker.contract.md", "line": 5, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/digest-and-checker.contract.md", "line": 14, "message": "path does not exist under the repo: .specify/scripts/python/analyze-report-check.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/guard-and-boundary.contract.md", "line": 5, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/guard-and-boundary.contract.md", "line": 11, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/guard-and-boundary.contract.md", "line": 16, "message": "path does not exist under the repo: tests/contract/test_analyze_report_persistence.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/ledger-records.contract.md", "line": 5, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/owner-and-wiring.contract.md", "line": 5, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/owner-and-wiring.contract.md", "line": 11, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/owner-and-wiring.contract.md", "line": 11, "message": "path does not exist under the repo: .specify/shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/owner-and-wiring.contract.md", "line": 16, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/persistence-carrier.contract.md", "line": 5, "message": "path does not exist under the repo: shared/definitions/analyze-report-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements-quality-2026-12-16.md", "line": 17, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence/brief-requirements.md"}], "summary": {"errors": 0, "advisories": 90, "waived": 0, "fr": 23, "sc": 10, "tasks": 32, "clauses": 33, "files": 14}, "checked_at": "2026-12-23T10:36:03Z"}pre-analyze-check: stage=tasks decision=pass errors=0 advisories=90 waived=0
+
+# exit code: 0
+
+## Gate 8 — verbatim baseline recomputation (FR-001 / SC-010)
+$ python3 <inline verification: requirements payloads vs test-evidence/verbatim-baseline.json>
+section1 chars=113 sha256=f2fdae7b2e665f02ae9fdfb0fbe8fa7b825e4b292db18dd8d7745967a3bb737b equal=True
+section2 chars=595 sha256=3c629a10a81a155f24083bbdd663896774eedbe0a0332487cb64d2a126ce5bf2 equal=True
+baseline sha match: True
+# exit code: 0
+
+## Gate 9 — FR-014 mechanical definition-point predicate simulation (pre-implement tree)
+$ python3 <inline: git ls-files *.md minus exclusion list, five signature groups all-hit>
+tracked_md=8064 counted_surface_md=714 definition_point_hits=[]
+note: owner page shared/definitions/analyze-report-definitions.md is an implement-time deliverable (absent pre-implement); non-owner hits = 0
+# exit code: 0
+
+## Gate 10 — sync-mirrors.py --check (no mirror-source edit in repair-r1)
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+# exit code: 0
+
+## Gate 11 — bilingual-expression-check scan (not applicable)
+# repair-r1 touched only spec-chain documents (requirements.md/contracts/data-model/quickstart/feature-ref/tasks/evidence).
+# Bilingual Expression coverage closed set (shared/guidelines/bilingual-expression.md § 覆盖定义面) is not touched;
+# owner definition page shared/definitions/analyze-report-definitions.md is an implement-time deliverable and absent here.
+# no covered definition-surface edit => scan not required; existing spec-doc scan findings are outside the covered closed set.
+
+## Gate 12 — residual term grep
+$ grep (closed write surface / old delta formula / three-state wording)
+# no residual match (grep pattern returned no lines)

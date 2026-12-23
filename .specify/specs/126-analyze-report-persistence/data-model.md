@@ -45,7 +45,7 @@
 | `locations` | 非空列表 | 是 | 每项 E-6 locus 文法（至少一处） |
 | `evidence` | string 或结构化 | 是 | 证据引用（路径/行/引文） |
 | `disposition` | 封闭四值 | 是 | E-5：`open` / `fixed` / `deferred` / `rejected` |
-| `status` | 封闭三值 | 是 | `new` / `carried` / `residue`（本轮来源） |
+| `status` | 封闭三值 | 是 | `new` / `carried` / `residue`（本轮来源）；上一轮已关闭行（`fixed`/`rejected`）在第 N+1 轮取 `carried`、disposition 不变 |
 | `round` | 整数 | 是 | 当前轮次号（与目录 `<NN>` 一致） |
 | `reason` | string | 条件 | `deferred` / `rejected` 与全部 residue row 必填非空 |
 | C/H 验证字段 | 结构化 | 条件 | 经独立验证的 CRITICAL/HIGH 保留结论（`confirm` / `downgrade` / `reject`）、依据、`evidence_supported` 与 `evidence_not_supported` |
@@ -56,9 +56,9 @@
 | 值 | 语义 | 附加要求 |
 |----|------|----------|
 | `open` | 仍开放 | — |
-| `fixed` | 声明已修复 | MUST 有经 C-18 核对通过的 E-7 digest 条目（`match`）；缺条目判 `missing-digest`、不通过 |
+| `fixed` | 声明已修复 | MUST 有经 C-18 核对通过的 E-7 digest 条目（`match`）；缺条目判 `missing-digest`、不通过；跨轮保留（`status: "carried"`）时按 C-11 携带权威轮条目，Resolved 跨后续轮持久 |
 | `deferred` | 延后 | MUST 带非空 `reason` |
-| `rejected` | 误报/拒绝 | MUST 带非空 `reason`（保留历史，不静默删 ID） |
+| `rejected` | 误报/拒绝 | MUST 带非空 `reason`（保留历史，不静默删 ID）；跨轮保留（`status: "carried"`）且不入 delta 三桶 |
 
 ### E-6 Locus（位置）
 
@@ -74,7 +74,7 @@
 | `path` | 常量路径 | `<spec-dir>/analyze-reports/round-<NN>/digest.json` |
 | `schema_version` | 整数 | 1 |
 | `round` | 整数 | `<NN>` |
-| `entries` | 映射 | 键 = E-3 finding ID（与 ledger 同 ID 空间）；值如下 |
+| `entries` | 映射 | 键 = E-3 finding ID（与 ledger 同 ID 空间）；值如下；保留的上一轮 `fixed` 行条目按 C-11 从权威轮原样携带（`locus`/`after_text`/`sha256` 逐字相同） |
 | `entries[].locus` | string | E-6 文法 |
 | `entries[].after_text` | string | locus 处修复后该行去除行终止符后的原文（保留首尾空白） |
 | `entries[].sha256` | string | `after_text` UTF-8 字节的小写 hex SHA-256 |
@@ -110,7 +110,7 @@
 |------|------|------|
 | `path` | 路径 | `shared/definitions/analyze-report-definitions.md` |
 | `mirror` | 路径 | `.specify/shared/definitions/analyze-report-definitions.md`（`sync-mirrors.py` 生成，byte-identical） |
-| `scope` | 定义点 | 路径/文件拼写、ledger 字段与最小 schema、stable ID 规则、disposition 封闭词表与 residue 规则、跨轮规则与 round record 字段、digest 契约与核对规则、只读例外；全仓定义点计数 = 1 |
+| `scope` | 定义点 | 路径/文件拼写、ledger 字段与最小 schema、stable ID 规则、disposition 封闭词表与 residue 规则、跨轮规则与 round record 字段、digest 契约与核对规则、只读例外；全仓定义点计数 = 1（按 `requirements.md` FR-014 机械谓词：计 `.md` 文件、五组契约签名字面全命中、排除清单排除机械副本/dated 设计来源/guard copy） |
 | `boundary` | 约束 | 不引入既有 `shared/definitions/*.md` 跨文件扫描禁用标记；零新增 blocking 确认门措辞 |
 | `area_map` | 路径 | `shared/definitions/framework-map.md` Feature specs 行（+ `.specify/shared/definitions/framework-map.md` 镜像）：`analyze-reports/` 目录种类登记（directory-governance §3，创建即登记） |
 
@@ -155,7 +155,7 @@
 - **Round-Directory 1 — 4 Carrier（E-9 → E-1/E-2/E-7/E-8）**：每轮目录恰含四件固定文件；四件同轮绑定（`round` 一致）。
 - **Ledger — Finding（E-2 → N × E-4）**：ledger 每行一条 finding 记录；`id` 由 E-3 约束。
 - **Ledger — Digest（E-4.disposition=fixed → E-7.entries[id]）**：`fixed` 声明必须由同 ID digest 条目与当前文件复算构成关闭证据。
-- **Delta view（E-2(round N-1) × E-2(round N) → New/Carried over/Resolved）**：由前后持久化记录确定性派生，不依赖会话记忆。
+- **Delta view（E-2(round N-1) × E-2(round N) → New/Carried over/Resolved）**：由前后持久化记录确定性派生，不依赖会话记忆；上一轮已关闭行（`fixed`/`rejected`）以 `status: "carried"`、disposition 不变保留（`fixed` 携带权威轮 digest 条目），Resolved 跨后续轮持久，保留 `rejected` 行排除出三桶（C-11、C-13）。
 - **Owner — Consumers（E-10 → E-11/E-12/E-13/风险面）**：规则正文只在 E-10；其余面按路径/锚点指针引用。
 - **Checker — Digest/Leder/Repository（E-11 → E-2/E-7/E-6）**：检查器读 ledger/digest 与当前文件，输出 verdict 与退出码。
 
@@ -167,14 +167,14 @@
 - **I-04**：finding ID 匹配 `^[A-Z]-\d{2}$`，ledger 内唯一，跨轮全局唯一、不复用、不重编号。
 - **I-05**：`disposition` ∈ {`open`,`fixed`,`deferred`,`rejected`}；`deferred`/`rejected` 与 residue row 的 `reason` 非空。
 - **I-06**：C/H-only 轮的 residue row 集合 == 上一轮 open MEDIUM/LOW 集合；缺一不关闭门禁。
-- **I-07**：第 N+1 轮 ledger 包含上一轮 ledger 的全部 ID（无静默丢失）。
-- **I-08**：New / Carried over / Resolved 由两轮记录确定性派生；Resolved 仅含 `fixed` + digest `match`。
+- **I-07**：第 N+1 轮 ledger 包含上一轮 ledger 的全部 ID（无静默丢失）；上一轮已关闭行（`fixed`/`rejected`）以 `status: "carried"`、disposition 不变保留，保留 `fixed` 行在 N+1 `digest.json` 携带权威轮条目。
+- **I-08**：New / Carried over / Resolved 由两轮记录确定性派生；Resolved 仅含 `fixed` + digest `match` 且跨后续轮持久；保留 `rejected` 行排除出 New/Carried over/Resolved 三桶（Carried over 要求 disposition 非 `rejected`）。
 - **I-09**：`round.json` 含 C-14 全部必填字段；增量轮的 `touched_loci`/`reused_domains`/`carried` 已落盘。
 - **I-10**：`digest.json` `entries` 按 ID 键入 `{locus, after_text, sha256}`；`sha256 == sha256(utf8(after_text))`（小写 hex）。
 - **I-11**：`fixed` 缺 digest 条目 → `missing-digest`；条目结构无效 → `invalid`；文件缺失/行漂移/越界/文本不同/sha256 矛盾 → `stale`；四条件全真 → `match`；四者皆非 fixed 关闭证据。
 - **I-12**：零 finding 轮四件文件俱在（ledger 0 行、digest `entries: {}`、`round.json verdict: "zero-findings"` + `passes_run` + `sampling`）；缺文件不等于零 finding。
 - **I-13**：既有 `round-NN/` 目录不被覆盖、修改或删除；上一轮记录可按路径/轮次检索且字节不变。
-- **I-14**：持久化契约定义点计数 = 1（E-10）；消费面只含指针、不复述规则表。
+- **I-14**：持久化契约定义点计数 = 1（E-10；按 FR-014 机械谓词与排除清单，命中集合恰为 owner 页）；消费面只含指针、不复述规则表。
 - **I-15**：analyze 对分析对象产物严格只读；只写 E-14 声明写面与 Wrap-up 记账；只读证明先于持久化落盘且不排除路径。
 - **I-16**：7 个 analyze 面陈旧 `--spec <spec-dir>` 形态计数 = 0；记录的命令形态被引擎接受（非 exit 2 参数错误）。
 - **I-17**：driver 的 analyze 产物核验/门说明指向最新 `round-NN/` 的 `report.md` 与 `findings.jsonl`，无 log-only 唯一产品措辞。
@@ -183,12 +183,12 @@
 ## 校验规则（V）
 
 - **V-01**：`tests/contract/test_analyze_report_persistence.py` 断言载体路径/four files、JSONL 可解析与最小字段（C-01…C-04、C-08）。
-- **V-02**：两轮 fixture 断言 ID 沿用/新分配、无静默删除、C/H-only residue 集合相等、delta 派生（C-07、C-11…C-13）。
+- **V-02**：两轮 fixture 断言 ID 沿用/新分配、无静默删除、C/H-only residue 集合相等、已关闭行（`fixed`/`rejected`）跨轮保留与权威轮条目携带、Resolved 跨轮持久与保留 `rejected` 排除、delta 派生（C-07、C-11…C-13）。
 - **V-03**：digest fixture 断言 `match` / `stale`（文件缺失、行漂移、文本变化、sha256 矛盾）/ `missing-digest` / `invalid` 四态（C-16…C-18）。
 - **V-04**：检查器 CLI fixture 断言 `--spec-dir/--round/--repo/--json`、默认 round/repo、退出码 0/1/2、`--help/--version`/未知选项（C-19、C-20）。
 - **V-05**：只读边界断言：运行前后分析对象产物字节不变、新增路径仅限声明载体与 Wrap-up 记账（C-05、C-06）。
 - **V-06**：coverage 参数形态经引擎解析通过（非 exit 2）+ 7 文件陈旧形态计数 0 + 既有 `test_clause_coverage.py` 不改写且为绿（C-24）。
-- **V-07**：owner 定义点检索计数 = 1；消费面指针可解析、无规则表复述（C-21、C-22）。
+- **V-07**：owner 定义点机械检索计数 = 1（FR-014 谓词：命中集合恰为 owner 页）；消费面指针可解析、无规则表复述（C-21、C-22）。
 - **V-08**：镜像/命令副本 parity：`sync-mirrors.py --check` 与 `regen-command-copies.py --check` 相对编辑前基线无新增漂移；触碰对 byte-identical（C-26、C-27）。
 - **V-09**：fresh `specify init` fixture 收到更新后的 analyze 技能/模板/owner 页/检查器（C-26）。
 - **V-10**：driver 文案定位最新 `round-NN` 持久化 report/ledger，无唯一 log-only 措辞（C-25）。

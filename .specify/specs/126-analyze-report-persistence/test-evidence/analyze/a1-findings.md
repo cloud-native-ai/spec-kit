@@ -25,7 +25,7 @@
   - propagation_surface: SC-004 acceptance criterion + FR-002/FR-010 persistence write contract
 
 - id: a1-F003 | severity: HIGH | category: F | artifact: REQ:257 (FR-014)
-  - claim: "全仓定义点计数 MUST = 1" (FR-014/SC-005) is self-referential and lacks a mechanical counting criterion: REQ itself restates the full contract body (paths, ID regex, disposition vocabulary, 12 round.json fields, digest.json schema), while FR-014 enumerates only six consumer surfaces and neither excludes the spec chain (REQ/contracts/data-model) nor defines what counts as a definition point.
+  - claim: "全仓定义点计数 MUST = 1" (FR-014/SC-005) is self-referential and lacks a mechanical counting criterion: REQ itself restates the full contract body (paths, ID regex, disposition vocabulary, 11 round.json fields, digest.json schema), while FR-014 enumerates only six consumer surfaces and neither excludes the spec chain (REQ/contracts/data-model) nor defines what counts as a definition point.
   - locations: REQ:257 (FR-014); REQ:360 (SC-005); REQ:236 (FR-002); REQ:243 (FR-006); REQ:245 (FR-008); REQ:247 (FR-010); REQ:252 (FR-012); CHKQ:22 (CHK003); CHKQ:56 (CHK022)
   - evidence: FR-014 "report/ledger/digest 的完整规范正文（路径约定与文件拼写、ledger 字段与最小记录 schema、stable ID 规则、disposition 封闭词表与残留规则、跨轮次规则与 round record 字段、after-text digest 契约与核对规则、只读例外）MUST 拥有恰一个权威 owner 文档 ... 全仓定义点计数 MUST = 1"; SC-005 "判据：定义点检索计数 + 指针解析"; REQ:247 enumerates "`round.json` 必填字段：`schema_version`（1）..."; CHK022 "spec 自身的 `contracts/` 与 `data-model.md` 也完整枚举字段与封闭词表，它们是否被明文排除在计数之外".
   - propagation_surface: SC-005 acceptance criterion + FR-020(e) guard + owner-document/contracts authoring
@@ -73,7 +73,7 @@
   - propagation_surface: FR-021 checker round lookup + FR-017 driver verification + owner doc
 
 - id: a1-F011 | severity: MEDIUM | category: E | artifact: REQ:272-273 (FR-020/FR-021)
-  - claim: FR-021's checker validation enumeration ("对持久化 ledger/digest 做机械校验：...") omits `round.json` required fields (FR-010's 12 fields) and FR-007's conditional C/H validation fields (`confirm`/`downgrade`/`reject` conclusion + `evidence_supported`/`evidence_not_supported` boundaries), while FR-020(a) guards only "报告与 JSONL ledger ... 最小必填字段"; no deterministic validation duty is assigned to those fields (key names for 结论/依据 also unpinned).
+  - claim: FR-021's checker validation enumeration ("对持久化 ledger/digest 做机械校验：...") omits `round.json` required fields (FR-010's 11 fields) and FR-007's conditional C/H validation fields (`confirm`/`downgrade`/`reject` conclusion + `evidence_supported`/`evidence_not_supported` boundaries), while FR-020(a) guards only "报告与 JSONL ledger ... 最小必填字段"; no deterministic validation duty is assigned to those fields (key names for 结论/依据 also unpinned).
   - locations: REQ:244 (FR-007); REQ:247 (FR-010); REQ:272-273 (FR-020/FR-021); REQ:356 (SC-001)
   - evidence: FR-021 "对持久化 ledger/digest 做机械校验：JSONL 可解析、最小必填字段、ID 形态 `^[A-Z]-\d{2}$` 与唯一性/不复用、disposition 封闭集与必需理由、C/H-only residue 行集合完整、上一轮 ID 无静默丢失、`fixed` 的 digest 存在性与 FR-013 的 match/stale 判定"; FR-007 "条件字段 `reason` ... 与 C/H 验证字段（经独立验证的 CRITICAL/HIGH MUST 保留 `confirm`/`downgrade`/`reject` 结论、依据与 `evidence_supported` / `evidence_not_supported` 证据边界）".
   - propagation_surface: FR-021 checker contract + FR-020 guards

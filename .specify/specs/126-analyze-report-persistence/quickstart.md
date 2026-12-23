@@ -33,10 +33,15 @@ round 2（修复后复检）读取 round 1 已持久化 ledger，而非依赖会
    出现在本轮 ledger（同 ID、`disposition` ∈ 封闭词表、非空 `reason`）；集合必须相等，否则不关闭门禁。
 3. **新 finding**：本轮首次出现的问题取该类别前缀下未占用的新序号（`^[A-Z]-\d{2}$`）。
 4. **fixed 证据**：声明 `disposition: "fixed"` 的 finding 必须在同轮 `digest.json` 有同 ID 条目并满足核对的
-   `match` 判决；缺条目或 `stale` 不算 fixed、不计入 Resolved。
-5. **delta 派生**：New = 本轮首次出现 ID；Carried over = 两轮均出现且本轮无有效 `fixed` 证据；Resolved =
-   本轮 `fixed` 且 digest `match` 的上一轮 ID。
-6. **保留**：round 1 目录及其文件不被修改、删除或覆盖，仍按路径/轮次可检索。
+   `match` 判决；缺条目或 `stale`/`invalid` 不算 fixed、不计入 Resolved；上一轮已关闭的 `fixed` 行在本轮保留时，
+   同轮 `digest.json` 原样携带权威轮条目，检查器按本轮条目对当前文件核对。
+5. **已关闭行保留**：上一轮 `fixed`/`rejected` 行在本轮以 `status: "carried"`、disposition 不变保留
+   （`rejected` 保留非空 `reason`）；保留 `fixed` 行在 `digest.json` 原样携带权威轮（首次 `fixed`+`match` 轮）
+   条目；保留 `rejected` 行不要求 digest 条目。
+6. **delta 派生**：New = 本轮首次出现 ID；Resolved = 本轮 `fixed` 且 digest `match` 的 ID，或任一前轮已获有效
+   `fixed` 证据并跨后续轮按 `status: "carried"` 保留且携带条目仍 `match` 的 ID（Resolved 跨轮持久）；
+   Carried over = 两轮均出现、本轮无有效 `fixed` 证据且 disposition 非 `rejected`；保留的 `rejected` 行不入三桶。
+7. **保留**：round 1 目录及其文件不被修改、删除或覆盖，仍按路径/轮次可检索。
 
 ## S-3 — 确定性检查器调用（按例声明前提，implement 后可用）
 

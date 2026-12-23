@@ -1,0 +1,25 @@
+{
+  "feature": "126-analyze-report-persistence",
+  "date": "2026-12-23",
+  "purpose": "Durable canonical baseline for FR-001 / SC-010; keeps the verbatim comparison recomputable after the transient dispatch brief under .specify/.tmp is cleaned.",
+  "source": "dispatch brief-requirements.md §1 / §2 (transient copy under .specify/.tmp); payload windows per FR-001",
+  "window_rules": {
+    "section1": "requirements: text between 'User description: \"' and the next '\"'; brief: text after the '## 1.' heading line up to the '## 2.' heading, surrounding newlines stripped; internal newlines and the blank line between paragraphs included; no whitespace normalization",
+    "section2": "text from '主题：' to before the next '## ' heading in the '## 特性切片（逐字自派发简报 §2）' section (brief: §2 body from '主题：' to the '## 3.' heading, surrounding newlines stripped); '> ' blockquote prefixes and blank lines included; no whitespace normalization"
+  },
+  "section1": {
+    "payload": "处理所有的feedback,对于较大的改动可以使用并发的子代理执行sdd-loop-driver技能进行完整的sdd流程\n\n用户在本轮已确认选择：启动 4 个并发 SDD（每条特性一条独立 SDD 线，跑完整 SDD 流程）。",
+    "chars": 113,
+    "sha256": "f2fdae7b2e665f02ae9fdfb0fbe8fa7b825e4b292db18dd8d7745967a3bb737b"
+  },
+  "section2": {
+    "payload": "主题：**analyze 报告/发现的一等持久化与 finding digest**\n\nbacklog 行 379（improve-skills）原文：\n> analyze report 无一等持久化(仅在阶段日志); `findings JSONL` 无载体; finding→locus+after-text digest 缺失(7+ entries) | `skills/internal/analyze-artifacts/SKILL.md`, `skills/internal/analyze-artifacts/references/validation-and-report.md`, `templates/commands/analyze.md`, `skills/external/sdd-loop-driver/references/stage-prompts.md`\n\nbacklog 行 388（speckit-requirements）原文：\n> analyze report/ledger 一等持久化(stable IDs+dispositions); segmented-run 每阶段边界全量基线回归 | `skills/internal/analyze-artifacts/**`, `skills/external/sdd-loop-driver/**`",
+    "chars": 595,
+    "sha256": "3c629a10a81a155f24083bbdd663896774eedbe0a0332487cb64d2a126ce5bf2"
+  },
+  "verified": {
+    "requirements_path": ".specify/specs/126-analyze-report-persistence/requirements.md",
+    "baseline_equals_requirements_payloads": true,
+    "result": "PASS"
+  }
+}
