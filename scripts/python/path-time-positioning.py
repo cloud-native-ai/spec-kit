@@ -24,7 +24,6 @@ SCRIPT_NAME = "path-time-positioning.py"
 FACT_SLUG = "path-time-positioning"
 
 PREFIX = "file://"
-ACTIONS = ("parse", "format", "resolve", "check")
 EXIT_CODES_FACT = {"ok": "0", "locator-failure": "1", "input-error": "2"}
 TOP_LEVEL_KEYS = ("fact", "kind", "statement", "consumers", "former_carriers")
 STATEMENT_KEYS = (
@@ -35,7 +34,7 @@ STATEMENT_KEYS = (
     "canonical_form_tokens",
     "exit_codes",
 )
-STATEMENT_MEMBER_LISTS = (
+STATEMENT_LIST_KEYS = (
     "actions",
     "time_input_categories",
     "result_categories",
@@ -164,13 +163,14 @@ def _scan_argv(argv):
 
 
 def _validate_matrix(seen):
+    action_option_domain = ("parse", "format", "resolve", "check")
     actions = seen["action"]
     if not actions:
         raise UsageError("missing required option: --action")
     if len(actions) > 1:
         raise UsageError("option --action may be given once")
     action = actions[0]
-    if action not in ACTIONS:
+    if action not in action_option_domain:
         raise UsageError("invalid choice for --action: %s" % action)
     formats = seen["format"]
     if len(formats) > 1:
@@ -293,9 +293,14 @@ def _version_line():
 
 def _error_detail(error):
     detail = getattr(error, "detail", None)
-    if detail:
-        return str(detail)
-    return str(error)
+    text = str(detail if detail else error)
+    try:
+        root = str(_engine_repo())
+    except Exception:
+        root = ""
+    if root and root in text:
+        text = text.replace(root + os.sep, "").replace(root, ".")
+    return text
 
 
 def _validate_fact_body(body):
@@ -321,7 +326,7 @@ def _validate_fact_body(body):
         return "statement is not a mapping"
     if set(statement) != set(STATEMENT_KEYS) or len(statement) != len(STATEMENT_KEYS):
         return "statement keys do not match the declared schema"
-    for key in STATEMENT_MEMBER_LISTS:
+    for key in STATEMENT_LIST_KEYS:
         value = statement[key]
         if not isinstance(value, list) or not all(
                 isinstance(item, str) and item.strip() for item in value):
@@ -363,6 +368,14 @@ def _require_fact():
     if detail is not None:
         raise UsageError(
             "declaration fact %r is unusable: %s" % (FACT_SLUG, detail))
+    return body["statement"]
+
+
+def _require_member(vocab, vocabulary, member):
+    if member not in vocab[vocabulary]:
+        raise UsageError(
+            "declaration fact %r is unusable: %s member %r is not declared"
+            % (FACT_SLUG, vocabulary, member))
 
 def _check_path_safety(path):
     if path.startswith("/"):
@@ -935,6 +948,7 @@ def _write_output(config, payload, text_lines):
 
 
 def _emit_environment_result(config, action, failure):
+    _require_member(config["vocab"], "result_categories", failure.result)
     payload = {
         "schema_version": 1,
         "action": action,
@@ -948,10 +962,12 @@ def _emit_environment_result(config, action, failure):
 
 
 def _cmd_parse(config):
+    vocab = config["vocab"]
     locator = config["locators"][0]
     try:
         parsed = _parse_locator(locator)
     except LocatorFailure as failure:
+        _require_member(vocab, "result_categories", failure.result)
         payload = {
             "schema_version": 1,
             "action": "parse",
@@ -963,6 +979,7 @@ def _cmd_parse(config):
             config, payload,
             ["parse: %s: %s" % (failure.result, failure.message)])
         return EXIT_LOCATOR_FAILURE
+    _require_member(vocab, "time_input_categories", parsed.input_category)
     payload = {
         "schema_version": 1,
         "action": "parse",
@@ -978,10 +995,12 @@ def _cmd_parse(config):
 
 
 def _cmd_format(config):
+    vocab = config["vocab"]
     obj = _load_structured(config["structured"], "format")
     try:
         locator = _format_structured(obj)
     except LocatorFailure as failure:
+        _require_member(vocab, "result_categories", failure.result)
         payload = {
             "schema_version": 1,
             "action": "format",
@@ -1045,6 +1064,7 @@ def _resolve_text_line(data):
 
 
 def _cmd_resolve(config):
+    vocab = config["vocab"]
     structured_obj = None
     if config["structured"] is not None:
         structured_obj = _load_structured(config["structured"], "resolve")
@@ -1061,6 +1081,7 @@ def _cmd_resolve(config):
             parsed = _parse_locator(locator)
         data = _resolve_parsed(ctx, parsed)
     except LocatorFailure as failure:
+        _require_member(vocab, "result_categories", failure.result)
         payload = _resolve_failure_payload(
             failure.result, failure.message, input_form, locator)
         _write_output(
@@ -1069,6 +1090,9 @@ def _cmd_resolve(config):
         return EXIT_LOCATOR_FAILURE
     except EnvironmentResult as failure:
         return _emit_environment_result(config, "resolve", failure)
+    _require_member(vocab, "result_categories", "resolved")
+    _require_member(vocab, "time_input_categories", data["input_category"])
+    _require_member(vocab, "workspace_observations", data["workspace_observation"])
     payload = _resolve_success_payload(input_form, locator, data)
     _write_output(config, payload, [_resolve_text_line(data)])
     return EXIT_OK
@@ -1089,6 +1113,7 @@ def _check_success_item(index, locator, data):
 
 
 def _cmd_check(config):
+    vocab = config["vocab"]
     try:
         ctx = _open_repo(config["repo"])
     except EnvironmentResult as failure:
@@ -1099,6 +1124,7 @@ def _cmd_check(config):
             parsed = _parse_locator(locator)
             data = _resolve_parsed(ctx, parsed)
         except LocatorFailure as failure:
+            _require_member(vocab, "result_categories", failure.result)
             results.append({
                 "index": index,
                 "locator": locator,
@@ -1108,6 +1134,9 @@ def _cmd_check(config):
             continue
         except EnvironmentResult as failure:
             return _emit_environment_result(config, "check", failure)
+        _require_member(vocab, "result_categories", "resolved")
+        _require_member(vocab, "time_input_categories", data["input_category"])
+        _require_member(vocab, "workspace_observations", data["workspace_observation"])
         results.append(_check_success_item(index, locator, data))
     resolved_count = sum(1 for item in results if item["result"] == "resolved")
     failed_count = len(results) - resolved_count
@@ -1147,6 +1176,7 @@ def _cmd_check(config):
 
 def _dispatch(config):
     action = config["action"]
+    _require_member(config["vocab"], "actions", action)
     if action == "parse":
         return _cmd_parse(config)
     if action == "format":
@@ -1170,7 +1200,7 @@ def main(argv=None):
         return EXIT_OK
     try:
         config = _validate_matrix(seen)
-        _require_fact()
+        config["vocab"] = _require_fact()
         return _dispatch(config)
     except UsageError as error:
         return _fail(str(error))
