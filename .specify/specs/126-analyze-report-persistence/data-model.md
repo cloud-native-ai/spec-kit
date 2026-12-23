@@ -56,7 +56,7 @@
 | 值 | 语义 | 附加要求 |
 |----|------|----------|
 | `open` | 仍开放 | — |
-| `fixed` | 声明已修复 | MUST 有经 C-18 核对通过的 E-7 digest 条目（`match`）；缺条目判 `missing-digest`、不通过；跨轮保留（`status: "carried"`）时按 C-11 携带权威轮条目，Resolved 跨后续轮持久 |
+| `fixed` | 声明已修复 | MUST 有经 C-18 核对通过的 E-7 digest 条目（`match`）；缺条目判 `missing-digest`、不通过；跨轮保留（`status: "carried"`）时按 C-11 携带权威轮条目（无权威轮时携带最近 `fixed` 声明条目并标 `unverified`、本轮可补交 valid+`match` 条目成为首个权威轮；锚定行被后续无关编辑改变时按 C-18 re-anchor 新 valid+`match` 条目取代旧权威轮），Resolved 跨后续轮持久 |
 | `deferred` | 延后 | MUST 带非空 `reason` |
 | `rejected` | 误报/拒绝 | MUST 带非空 `reason`（保留历史，不静默删 ID）；跨轮保留（`status: "carried"`）且不入 delta 三桶 |
 
@@ -74,7 +74,7 @@
 | `path` | 常量路径 | `<spec-dir>/analyze-reports/round-<NN>/digest.json` |
 | `schema_version` | 整数 | 1 |
 | `round` | 整数 | `<NN>` |
-| `entries` | 映射 | 键 = E-3 finding ID（与 ledger 同 ID 空间）；值如下；保留的上一轮 `fixed` 行条目按 C-11 从权威轮原样携带（`locus`/`after_text`/`sha256` 逐字相同） |
+| `entries` | 映射 | 键 = E-3 finding ID（与 ledger 同 ID 空间）；值如下；保留的上一轮 `fixed` 行条目按 C-11 从权威轮原样携带（`locus`/`after_text`/`sha256` 逐字相同；无权威轮时携带最近 `fixed` 声明条目并标 `unverified`，本轮可补交 valid+`match` 条目成为首个权威轮；re-anchor 轮以新 valid+`match` 条目取代旧权威轮） |
 | `entries[].locus` | string | E-6 文法 |
 | `entries[].after_text` | string | locus 处修复后该行去除行终止符后的原文（保留首尾空白） |
 | `entries[].sha256` | string | `after_text` UTF-8 字节的小写 hex SHA-256 |
@@ -155,7 +155,7 @@
 - **Round-Directory 1 — 4 Carrier（E-9 → E-1/E-2/E-7/E-8）**：每轮目录恰含四件固定文件；四件同轮绑定（`round` 一致）。
 - **Ledger — Finding（E-2 → N × E-4）**：ledger 每行一条 finding 记录；`id` 由 E-3 约束。
 - **Ledger — Digest（E-4.disposition=fixed → E-7.entries[id]）**：`fixed` 声明必须由同 ID digest 条目与当前文件复算构成关闭证据。
-- **Delta view（E-2(round N-1) × E-2(round N) → New/Carried over/Resolved）**：由前后持久化记录确定性派生，不依赖会话记忆；上一轮已关闭行（`fixed`/`rejected`）以 `status: "carried"`、disposition 不变保留（`fixed` 携带权威轮 digest 条目），Resolved 跨后续轮持久，保留 `rejected` 行排除出三桶（C-11、C-13）。
+- **Delta view（E-2(round N-1) × E-2(round N) → New/Carried over/Resolved）**：由前后持久化记录确定性派生，不依赖会话记忆；上一轮已关闭行（`fixed`/`rejected`）以 `status: "carried"`、disposition 不变保留（`fixed` 携带权威轮 digest 条目；无权威轮时携带最近 `fixed` 声明条目 `unverified`，本轮可补交 valid+`match` 成为首个权威轮；锚定行变化时 re-anchor 新 valid+`match` 取代旧权威轮），Resolved 跨后续轮持久，三桶互斥（新 `fixed`+`match` 归 New 不重计 Resolved），保留 `rejected` 行排除出三桶（C-11、C-13、C-18）。
 - **Owner — Consumers（E-10 → E-11/E-12/E-13/风险面）**：规则正文只在 E-10；其余面按路径/锚点指针引用。
 - **Checker — Digest/Leder/Repository（E-11 → E-2/E-7/E-6）**：检查器读 ledger/digest 与当前文件，输出 verdict 与退出码。
 
@@ -167,11 +167,11 @@
 - **I-04**：finding ID 匹配 `^[A-Z]-\d{2}$`，ledger 内唯一，跨轮全局唯一、不复用、不重编号。
 - **I-05**：`disposition` ∈ {`open`,`fixed`,`deferred`,`rejected`}；`deferred`/`rejected` 与 residue row 的 `reason` 非空。
 - **I-06**：C/H-only 轮的 residue row 集合 == 上一轮 open MEDIUM/LOW 集合；缺一不关闭门禁。
-- **I-07**：第 N+1 轮 ledger 包含上一轮 ledger 的全部 ID（无静默丢失）；上一轮已关闭行（`fixed`/`rejected`）以 `status: "carried"`、disposition 不变保留，保留 `fixed` 行在 N+1 `digest.json` 携带权威轮条目。
-- **I-08**：New / Carried over / Resolved 由两轮记录确定性派生；Resolved 仅含 `fixed` + digest `match` 且跨后续轮持久；保留 `rejected` 行排除出 New/Carried over/Resolved 三桶（Carried over 要求 disposition 非 `rejected`）。
+- **I-07**：第 N+1 轮 ledger 包含上一轮 ledger 的全部 ID（无静默丢失）；上一轮已关闭行（`fixed`/`rejected`）以 `status: "carried"`、disposition 不变保留，保留 `fixed` 行在 N+1 `digest.json` 携带权威轮条目（无权威轮时携带最近 `fixed` 声明条目 `unverified` 或补交 valid+`match` 条目成为首个权威轮；re-anchor 以新 valid+`match` 条目取代旧权威轮）。
+- **I-08**：New / Carried over / Resolved 由两轮记录确定性派生且三桶互斥（New 仅前轮不存在；Resolved 仅上一轮已存在 ID 且 `fixed` + digest `match`，含权威轮携带仍 `match` 与 re-anchor `match`，跨后续轮持久；新 `fixed`+`match` 归 New 不计 Resolved；无权威轮的上一轮 `fixed` 行补交 valid+`match` 前归 Carried over）；保留 `rejected` 行排除出三桶（Carried over 要求 disposition 非 `rejected`）。
 - **I-09**：`round.json` 含 C-14 全部必填字段；增量轮的 `touched_loci`/`reused_domains`/`carried` 已落盘。
 - **I-10**：`digest.json` `entries` 按 ID 键入 `{locus, after_text, sha256}`；`sha256 == sha256(utf8(after_text))`（小写 hex）。
-- **I-11**：`fixed` 缺 digest 条目 → `missing-digest`；条目结构无效 → `invalid`；文件缺失/行漂移/越界/文本不同/sha256 矛盾 → `stale`；四条件全真 → `match`；四者皆非 fixed 关闭证据。
+- **I-11**：`fixed` 缺 digest 条目 → `missing-digest`；条目结构无效或保留 `fixed` 行携带条目与权威轮不一致（非 re-anchor）→ `invalid`；文件缺失/行漂移/越界/文本不同/sha256 矛盾 → `stale`（携带条目为旧权威条目且锚定行已变时为 `stale`，可经 re-anchor 新 valid+`match` 条目恢复）；四条件全真 → `match`；`match` 是唯一 fixed 关闭证据；无权威轮分支的 `unverified` 携带条目不计 `match`。
 - **I-12**：零 finding 轮四件文件俱在（ledger 0 行、digest `entries: {}`、`round.json verdict: "zero-findings"` + `passes_run` + `sampling`）；缺文件不等于零 finding。
 - **I-13**：既有 `round-NN/` 目录不被覆盖、修改或删除；上一轮记录可按路径/轮次检索且字节不变。
 - **I-14**：持久化契约定义点计数 = 1（E-10；按 FR-014 机械谓词与排除清单，命中集合恰为 owner 页）；消费面只含指针、不复述规则表。
@@ -183,7 +183,7 @@
 ## 校验规则（V）
 
 - **V-01**：`tests/contract/test_analyze_report_persistence.py` 断言载体路径/four files、JSONL 可解析与最小字段（C-01…C-04、C-08）。
-- **V-02**：两轮 fixture 断言 ID 沿用/新分配、无静默删除、C/H-only residue 集合相等、已关闭行（`fixed`/`rejected`）跨轮保留与权威轮条目携带、Resolved 跨轮持久与保留 `rejected` 排除、delta 派生（C-07、C-11…C-13）。
+- **V-02**：两轮 fixture 断言 ID 沿用/新分配、无静默删除、C/H-only residue 集合相等、已关闭行（`fixed`/`rejected`）跨轮保留与权威轮条目携带、无权威轮分支（计 Carried over / 补交 valid+`match` 成为首个权威轮）、re-anchor 取代旧权威轮、Resolved 跨轮持久与保留 `rejected` 排除、三桶互斥 delta 派生（C-07、C-11…C-13）。
 - **V-03**：digest fixture 断言 `match` / `stale`（文件缺失、行漂移、文本变化、sha256 矛盾）/ `missing-digest` / `invalid` 四态（C-16…C-18）。
 - **V-04**：检查器 CLI fixture 断言 `--spec-dir/--round/--repo/--json`、默认 round/repo、退出码 0/1/2、`--help/--version`/未知选项（C-19、C-20）。
 - **V-05**：只读边界断言：运行前后分析对象产物字节不变、新增路径仅限声明载体与 Wrap-up 记账（C-05、C-06）。

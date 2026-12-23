@@ -4,8 +4,8 @@
   "purpose": "Durable canonical baseline for FR-001 / SC-010; keeps the verbatim comparison recomputable after the transient dispatch brief under .specify/.tmp is cleaned.",
   "source": "dispatch brief-requirements.md §1 / §2 (transient copy under .specify/.tmp); payload windows per FR-001",
   "window_rules": {
-    "section1": "requirements: text between 'User description: \"' and the next '\"'; brief: text after the '## 1.' heading line up to the '## 2.' heading, surrounding newlines stripped; internal newlines and the blank line between paragraphs included; no whitespace normalization",
-    "section2": "text from '主题：' to before the next '## ' heading in the '## 特性切片（逐字自派发简报 §2）' section (brief: §2 body from '主题：' to the '## 3.' heading, surrounding newlines stripped); '> ' blockquote prefixes and blank lines included; no whitespace normalization"
+    "section1": "same extraction rule both sides (FR-001): (1) line terminators normalized to '\\n'; (2) leading/trailing blank lines stripped (only window-edge lines that are empty after line-terminator removal; internal blank lines and indentation preserved verbatim); (3) no other whitespace normalization. requirements: text between 'User description: \"' and the next '\"'; brief: text after the '## 1.' heading line up to the '## 2.' heading",
+    "section2": "same extraction rule both sides (FR-001): (1) line terminators normalized to '\\n'; (2) leading/trailing blank lines stripped (only window-edge whole lines empty after line-terminator removal; internal blank lines, indentation and '> ' blockquote prefixes preserved verbatim); (3) no other whitespace normalization. requirements: text from '主题：' to before the next '## ' heading in the '## 特性切片（逐字自派发简报 §2）' section; brief: §2 body from '主题：' to before the '## 3.' heading"
   },
   "section1": {
     "payload": "处理所有的feedback,对于较大的改动可以使用并发的子代理执行sdd-loop-driver技能进行完整的sdd流程\n\n用户在本轮已确认选择：启动 4 个并发 SDD（每条特性一条独立 SDD 线，跑完整 SDD 流程）。",

@@ -36,7 +36,7 @@
 **Target Platform**: 框架仓（framework sources `skills/`、`shared/`、`scripts/`、`templates/commands/`、`docs/` + `.specify/` 运行时镜像 + per-tool 副本）；下游项目经 `specify init` 既有复制路径接收改动。
 **Project Type**: prompt/document framework + 只读 Python 检查器 + pytest 契约守卫（无 UI、无网络、无常驻服务）。
 **Performance Goals**: 无运行时性能 SLA；检查器对 ledger/digest 做线性读取与复算，毫秒—亚秒级；无网络调用。
-**Constraints**: 变更集 MUST ⊆ Expected Artifact Set ∪ 126 spec 证据/产物路径族（`contracts/guard-and-boundary.contract.md` C-33 Closed-Set Claims 五要件：基线参照物 `3152eaa21`）；只读于分析对象产物，只写声明载体与既有 Wrap-up 记账；不新增守护进程/服务/顶层 store；不修改测试预算 owner（`efficiency-model.md` §2.1）；不手改镜像/per-tool 副本；定义点计数 = 1；7 文件陈旧 `--spec` 形态清零；既有守卫断言不削弱。
+**Constraints**: 变更集 MUST ⊆ C-33 允许差异集 = Expected Artifact Set 具名成员（守卫字面钉）∪ 126 spec 证据/产物路径族 ∪ Wrap-up 记账记录族 ∪ 本线 observer 实例路径（`contracts/guard-and-boundary.contract.md` C-33 Closed-Set Claims 五要件：基线参照物 `3152eaa21`）；只读于分析对象产物，只写声明载体与既有 Wrap-up 记账；不新增守护进程/服务/顶层 store；不修改测试预算 owner（`efficiency-model.md` §2.1）；不手改镜像/per-tool 副本；定义点计数 = 1；7 文件陈旧 `--spec` 形态清零；既有守卫断言不削弱。
 **Scale/Scope**: 规格子树 1 plan + 1 research + 1 data-model + 1 quickstart + 5 contracts（33 条款 C-01…C-33）+ 1 feature-ref + 证据 4 份；框架源 9 个编辑/新建面（2 新建：owner 页 + 检查器；6 既有编辑：analyze SKILL、validation-and-report、analyze 命令模板、stage-prompts、dispatch-recipes、framework-map Feature specs 行）+ 1 docs 页；镜像/副本：`.specify/shared/` 2（owner 页 + framework-map）、`.specify/scripts/python/` 1、`.specify/skills/internal/analyze-artifacts/` 2、`.specify/skills/sdd-loop-driver/` 2、4 份 per-tool analyze 副本；测试面 1 个新守卫模块（既有受钉测试零改写）。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
@@ -91,7 +91,7 @@
 
 **Gates Status**: ✅ All gates pass — 26/26 rows Pass，无 Fail / Partial 行。
 
-**Re-check after Phase 1**: 2026-12-16 — 设计产物（`research.md`、`data-model.md`、5 份契约、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 33 条主条款覆盖 FR-001…FR-023 与 SC-001…SC-010（`feature-ref.md` 映射表）；② 契约 C-01…C-33 连续且可被 `clause_extract` 解析；③ 载体路径/ID/disposition/digest/检查器 CLI 在 data-model、契约、quickstart 与 requirements 间一致；④ 变更集 ⊆ Expected Artifact Set ∪ 126 spec 证据路径族（C-33）；⑤ Fact Impact Sweep 无 affected 既有测试、新守卫列入 EAS。
+**Re-check after Phase 1**: 2026-12-16 — 设计产物（`research.md`、`data-model.md`、5 份契约、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 33 条主条款覆盖 FR-001…FR-023 与 SC-001…SC-010（`feature-ref.md` 映射表）；② 契约 C-01…C-33 连续且可被 `clause_extract` 解析；③ 载体路径/ID/disposition/digest/检查器 CLI 在 data-model、契约、quickstart 与 requirements 间一致；④ 变更集 ⊆ C-33 允许差异集（EAS 具名成员 ∪ 126 spec 路径族 ∪ Wrap-up 记账记录族 ∪ 本线 observer 实例路径）；⑤ Fact Impact Sweep 无 affected 既有测试、新守卫列入 EAS。
 
 ## Decision Tensions
 
@@ -236,7 +236,7 @@ tests/contract/test_analyze_report_persistence.py                # 新守卫（F
 | `.specify/features.md` | lifecycle-target | modify | 126 行状态 `Draft → Planned` 与 Last Updated（表头同趟） |
 
 - **Lifecycle target**: present — `.specify/features/<ID>.md` 详情文件与 `.specify/features.md` 索引行；登记规则由 `.specify/shared/workflow/feature-integration.md` § Feature Binding Rules 拥有，本节不复述。
-- **证据落点类**: `.specify/specs/126-analyze-report-persistence/` 下的阶段证据文件（`test-evidence/`、`checkpoints/` 等，路径族谓词）由 C-33 允许差异集路径族覆盖，不逐件枚举。
+- **证据落点类**: `.specify/specs/126-analyze-report-persistence/` 下的阶段证据文件（`test-evidence/`、`checkpoints/` 等，路径族谓词）由 C-33 允许差异集路径族覆盖；Wrap-up 记账记录族与 observer 实例路径同为 C-33 允许差异集非 EAS 类，不逐件枚举。
 
 ### Mirror Obligations
 

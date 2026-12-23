@@ -79,14 +79,14 @@
 | SC | 证据载体 |
 |----|----------|
 | SC-001 | 守卫持久化/字段/零 finding 用例输出 + fixture `report.md`/`findings.jsonl`（C-01…C-04、C-08） |
-| SC-002 | 两轮 fixture 测试输出（ID 沿用/新 ID、residue、已关闭行保留与权威轮携带、delta、前轮保留）（C-07、C-11…C-15） |
+| SC-002 | 两轮 fixture 测试输出（ID 沿用/新 ID、residue、已关闭行保留与权威轮携带、无权威轮分支与 re-anchor、三桶互斥 delta、前轮保留）（C-07、C-11…C-15） |
 | SC-003 | 检查器 fixture 输出（match/stale/missing-digest/invalid 四态 + 退出码/结构化判定）（C-16…C-20） |
 | SC-004 | 运行前后分析对象产物字节比对与写入路径清单 + 只读证明时序读数（C-05、C-06） |
 | SC-005 | FR-014 机械定义点检索命令输出（命中集合恰为 owner 页）+ 消费面指针解析记录 + 既有守卫输出（C-21…C-23） |
 | SC-006 | 引擎参数解析/执行输出 + 7 文件陈旧形态检索计数 0 + `test_clause_coverage.py` 运行输出（C-24） |
 | SC-007 | `sync-mirrors.py --check`/`regen-command-copies.py --check` 输出 + fresh init fixture + driver 文案定位（C-25…C-27） |
 | SC-008 | 唯一入口 `run-tests.sh` 定向运行输出与失败名基线比较 + 守卫红/绿逐项结果（C-28、C-31） |
-| SC-009 | 相对 `3152eaa21` 变更集（`git diff --name-only 3152eaa21..HEAD` ∪ 未忽略工作树变更）逐路径归类（EAS 成员 / 126 spec 路径族 / violation）+ 补集逐字节与结构不变量读数 + 预算 owner 零改动检查 + 边界声明（C-29、C-33） |
+| SC-009 | 相对 `3152eaa21` 变更集（`git diff --name-only 3152eaa21..HEAD` ∪ 未忽略工作树变更）逐路径归类（EAS 成员 / 126 spec 路径族 / Wrap-up 记账记录族 / 本线 observer 实例路径 / violation）+ EAS 漂移守卫字面钉 + 补集逐字节与结构不变量读数 + 预算 owner 零改动检查 + 边界声明（C-29、C-33） |
 | SC-010 | `test-evidence/verbatim-baseline.json` + `test-evidence/verbatim-check.txt` + 评审抽查 + docs 表述对齐 + E3 行（C-27、C-30、C-32） |
 
 ## 跨特性边界（reference-not-copy）
