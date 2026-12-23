@@ -194,6 +194,8 @@ red-first (tests declared as migration/regression exceptions excluded), the gene
 red-run Completion Gate item from `.specify/templates/tasks-template.md` § Completion Gate — the
 row skeleton lives there and restates no threshold.
 
+**Test invocation convention projection (owner: `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.9 定向测试调用约定)**: when a task row carries a test command, a single test node or single test file uses `--serial`; a general targeted small set uses `--workers 4`; full slots keep `run-tests.sh --full --names-out` default-parallel with no explicit worker flag; the mapping is owned by §2.9 and is not restated here.
+
 **Template-only / doc-feature gate**: if the constitution (or plan.md's Constitution
 Check) carries a *template-only features* principle (e.g. a Principle VII-style rule that
 template/prompt/doc artifacts are governed by structural contract tests rather than
@@ -462,7 +464,7 @@ breakdown may expose new Features or invalidate old ones. Update
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
-1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:create-tasks" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE>`
+1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:create-tasks" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE> --feature <FEATURE>`
    尖括号为本轮运行时值——代入后照抄执行(占位 = 参数名去 --、转下划线、全大写;渲染集 = 引擎 manifest required + source,身份对已带实值)
 2. Exec Quant — `python3 .specify/scripts/python/exec-quant.py --action collect --unit-id "skill:create-tasks" --unit-type skill`；source args when available: `--run-id <RUN_ID>`
 3. Feedback Record — `python3 .specify/scripts/python/feedback-utils.py --action record --unit-id "skill:create-tasks" --unit-type skill --run-id <RUN_ID> --review <REVIEW> --points <POINTS>`

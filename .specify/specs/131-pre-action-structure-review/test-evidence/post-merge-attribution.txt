@@ -1,0 +1,25 @@
+# Post-merge gate (114) — 131-pre-action-structure-review — 2026-12-18
+
+- Integration tree: master @ merge commit 788202df2 (merge of 131-pre-action-structure-review @ 810e2290a into master @ 3ee961a17)
+- Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/131-pre-action-structure-review/final-failed-merged.txt
+- Reading: parallel 279 failed / 11349 passed / 4 skipped + serial 2 failed / 16 passed = 281 failed names (rc=1)
+- Name-level compare vs frozen E2 baseline (baseline-failed.txt, 285 names): comm -13 -> new 3; comm -23 -> fixed 7
+- New names:
+  1. tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured  (teams: measured 25 != enumerated 26)
+  2. tests/contract/test_structure_review_readonly.py::test_engine_run_writes_nothing_to_the_tree  (FileNotFoundError: .specify/.tmp/tools-refresh.4BiJze disappeared mid-snapshot)
+  3. tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after  (live-state dependent digest expectation)
+
+## Decisive experiments
+
+- Clean detached worktree @ merge commit 788202df2: the 3 tests -> 3 passed (rc=0).
+- Clean detached worktree @ pre-merge master 3ee961a17 (the 2 pre-existing tests only; the new readonly test does not exist there): -> 2 passed (rc=0).
+- Main repo live tree, isolated single run: 2 failed / 1 passed (the two pre-existing tests fail on the dirty live tree; structure_review_readonly passes).
+
+## Attribution
+
+All 3 new names are environment-attributed to the main repo's dirty live working tree and non-hermetic repo-root live state under a parallel full run:
+- `.specify/trigger/index.json` was dirty before and after the run (never modified/reverted/committed by this line);
+- concurrent lines' runtime activity and parallel-run transient writes (e.g. `.specify/.tmp/tools-refresh.*` created and removed during the readonly test's before/after tree snapshot) explain the FileNotFoundError and the live count drift;
+- on clean trees at both the merge commit and the pre-merge master the same tests pass, so no code regression is carried by this merge.
+
+Verdict: pass-with-attribution (new 3 / fixed 7; zero code-attributable new failure).

@@ -1,0 +1,48 @@
+# Dated spec readings for checklist stage — 136-sdd-loop-efficiency — 2026-12-23
+# worktree: . (branch 136-sdd-loop-efficiency; stage_base=d1736a85dbb63617b8d2de64725caeb186eb95fb; feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b)
+# All values measured read-only on 2026-12-23 from this worktree.
+
+## requirements.md
+file_lines_wc: 369
+validator_scanned_lines: 370
+FR: 23 (FR-001..FR-023)
+SC: 8 (SC-001..SC-008; final 5 / supporting 3)
+user_stories: 6 (US1..US6)
+edge_cases: 24
+assumptions_A: 13 (A-01..A-13)
+runtime_stack_RS: 7 (RS-001..RS-007)
+execution_premises_EP: 8 (verified 6 / unverified 2 [EP-007, EP-008])
+open_questions_Q: 2 (Q-01/Q-02 resolved)
+clarifications_q_lines: 9 (Session 2026-12-22)
+shared_strings_STR: 13 (STR-001..STR-013)
+FR_definition_rows_total: 31 (23 FR + 8 SC)
+requirements_C_clause_tokens_present: C-01,C-02,C-04,C-05,C-06,C-07,C-08,C-13,C-15,C-16,C-69,C-70,C-71,C-73,C-74 (normalized)
+input_line_chars: 283
+input_line_bytes: 453
+input_sha256: f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+
+## plan.md / contracts / tasks / registry
+plan_lines: 570
+expected_artifact_set_members: 47 (11 standard-spec-stage + 24 feature-delivery [13 source/doc + 11 mirrors] + 10 pinned-test + 2 lifecycle-target)
+decision_tensions: 3 (T-001..T-003)
+fact_impact_sweep_entries: 25 (F-1..F-25; affected 3: F-1 two hosts + F-22 _write_pair fixture)
+contracts: 4 files / 46 clauses -> prompt-discipline PD-01..PD-09 (9); context-budget CB-01..CB-14 (14); parallel-admission-and-merge PA-01..PA-13 (13); test-invocation-convention TI-01..TI-10 (10)
+tasks_lines: 448
+tasks_checkbox_rows: 47 (T001..T047)
+tests_mode_on: yes
+clause_coverage: 46/46 (non-checkbox ledger, one owning task each)
+features_data_rows: 128
+total_features_header: 128
+feature_136_status: Planned
+
+## checklist-stage target readings (gap-scan evidence)
+verdict_state_conflict_in_requirements: 0 (requirements only says "无 `running` 额外冲突规则"; exact term in contract CB-10)
+test_skill_delegation_owner_contract_in_requirements: 0 (FR-004 names only test_skill_delegation_postprocessing.py; plan PA7 names both hosts)
+_write_pair_in_requirements: 0; F-22_in_requirements: 0 (fixture update carried only by plan PA7 / tasks T018)
+CLOSURE_READING_in_requirements: 0; HARD_GATE_in_requirements: 0 (recorded hard-gate identities live only in tasks DoD-9)
+094_in_requirements: 0; handoff.md/team.md/anchor.md_in_requirements: 0
+094 handoff archive paths in plan EAS/FIS: .specify/anchoring=0, .specify/teams=0, handoff.md=0, anchor.md=0, team.md=0, handoff-territory-check=0
+plan EAS checklist/dated-file paths: requirements-quality=0; checklists/=0 (SC-008 allowed-delta relies on spec-subtree evidence class)
+context_usage_ratio_in_requirements: 3 (only named as a field NOT required; client-neutral rule)
+WG-01_in_requirements: 11 (WG-01..WG-18 baseline + WG-19 family expansion)
+search_terms_commands: read-only python regex scans over requirements.md / plan.md / contracts / tasks.md / features.md in this worktree (no writes)

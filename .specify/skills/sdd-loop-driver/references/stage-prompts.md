@@ -42,6 +42,12 @@
 - 不要 push（除非明确授权）——远程推送属破坏性操作。
 - 只推进当前阶段；下一阶段由主代理派发，不要自行越阶段。
 - 测试执行唯一入口是 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态 `-n <effective> --dist load`；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。
+- 批处理纪律 (a)：禁止用 `sed`/`cat`/`grep`/`echo` 做碎片式逐文件读取；优先 `Read`/`Grep`/`Glob` 或单次脚本批量提取。
+- 批处理纪律 (b)：同批只读检查合并为一次工具调用。
+- 批处理纪律 (c)：只读任务所需行段/条款，不要整文件反复注入。
+- 批处理纪律 (d)：批量落笔后一次跑校验门。
+- 批处理纪律来源指针：纪律来源为 `.specify/shared/guidelines/token-efficiency.md` 的摘要优先（Summary-First）/升级阶梯（Escalation Ladder）；此处只按指针引用，不复制其阈值表。
+- 定向测试调用（owner：`efficiency-model.md` §2.9 定向测试调用约定）：单个测试节点或单测文件选择用 `--serial`；一般定向小集用 `--workers 4`；全量槽位保持 `run-tests.sh --full --names-out` 默认并行形态、不显式加 worker 标志。
 ```
 
 > 上列前四条为 G5 默认纪律的**逐字纪律行**（对齐框架 fast-fail 与 confirmation-gates 两份判据文件的英文真源；执行侧以本文件的行文为准，不解析框架文档）。
@@ -126,6 +132,8 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 | requirements U4 | `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage requirements --repo <repo>` | `fail` → 修复制品后重跑；连续两轮失败按 stall 处置 |
 | plan U4（tasks 派发前） | `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage plan --repo <repo>` | 同上 |
 | tasks U4（analyze 派发前） | `python3 <skill-dir>/scripts/decomposition-check.py --mode tasks --requirements <spec-dir>/requirements.md --tasks <spec-dir>/tasks.md`，随后 `python3 <skill-dir>/scripts/pre-analyze-check.py --spec-dir <spec-dir> --stage tasks --repo <repo>` | `split-required` 或 `fail` → 不得派发 analyze |
+| checklist U4（implement 派发前） | `python3 .specify/scripts/python/validate-checklist.py <new checklist> --requirements <spec-dir>/requirements.md --json` | exit 0 且 `status=ok` 为完成条件之一；非 0 或非 ok → 修复 checklist 后重跑 |
+| 每次 U2 派发前 | `scripts/loop-state.py --action check-spine --line-id <line> --spine <spine>` | 非零阻断该派发并把校验结果记录到状态脊；规则/违规码指针与 watchbeat 写入义务见 `references/state-awareness.md` |
 
 - 预检失败是**阶段门失败**，不是 analyze 的替代：修复后仍必须派发 analyze 并满足其 CRITICAL/HIGH 判据。
 - `--strict` 把 `missing-path` advisory 升级为阻挡；`--waive CHECK:path:line` 只做逐行豁免，理由写入状态脊。
@@ -188,6 +196,8 @@ EVIDENCE_DIR.
 ```
 
 **授权追加（119）**：预算放宽时，在同一个 `<!-- test-budget:begin/end -->` 围栏内**追加**一条授权行——判别键 `kind: authorizations`，携带 `seq`（正整数、在授权行之间严格递增）、`date`（ISO-8601）、`scope`（其 `selection` 为非空的测试选择面）、`slots`（封闭槽位集内的非空数组）与 `source`；审计按 `seq` 严格最大的最新一条授权判定。若保留遗留 `test_budget_after_baseline` 字段，其所在行 MUST 带 `legacy: true` 与 `derived_from_seq: <n>` 派生标记；不新增围栏、槽位值或台账。
+
+**定向测试调用投影（owner：`references/efficiency-model.md` §2.9 定向测试调用约定）**：一般定向小集携带 `--workers 4`；单个测试节点或单测文件选择携带 `--serial`；全量槽位保持 `run-tests.sh --full --names-out` 默认并行形态且不显式加 worker 标志；映射全文只归 §2.9，本块只携带 operative tokens 与指针。
 
 ### implement 证据面（表达类，C-017…C-019）
 
@@ -296,6 +306,8 @@ sleep turn and do not start any resident service.
 - 预算（budget）与节奏（cadence）：预算降级沿用 on_80pct report-only / on_100pct halt 形态；cadence 仅指**回退形态（间隔轮询）**的检查频率，缺省长轮询窗口不使用固定 cadence（见 `watch-model.md` §4–§5）。
 
 ### 处置程序
+
+- **U2 派发前与 U5 停线前**：运行 `scripts/loop-state.py --action check-spine --line-id <line> --spine <spine>`（非零阻断该动作并把校验结果记录到状态脊）；watchbeat 写入义务与规则见 `references/state-awareness.md`（窗口开始 `event=watch-window`、窗口返回 `event=watch-return`；只证驱动者存在、不参与完成/存活判定）。
 
 1. 终止判定 → 处置：
    - `ANOMALY` / `FAILED` / `DEAD` / `NO_SIGNAL` → 重试（重试前修复可归因原因：环境、提示词、断点判定、启动路径），计一次已试次数；

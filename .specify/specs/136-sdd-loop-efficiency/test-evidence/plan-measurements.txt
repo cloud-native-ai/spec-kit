@@ -1,0 +1,242 @@
+# Plan Phase 0 measurements — Feature 136 (2026-12-23, read-only)
+branch= 136-sdd-loop-efficiency HEAD= 76782659240d9e716c8ec0c0be690989b0d0b83b feature_base=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+
+## File line counts and sha256
+  297  001fb908ddcd5939  skills/external/sdd-loop-driver/SKILL.md
+  494  53dba26a0b76728f  skills/external/sdd-loop-driver/references/stage-prompts.md
+  423  6c8a63b25b6c1d84  skills/external/sdd-loop-driver/references/dispatch-recipes.md
+  369  c3105126c89ee5ca  skills/external/sdd-loop-driver/references/decomposition-model.md
+  212  41ca82876ba83d7a  skills/external/sdd-loop-driver/references/state-awareness.md
+  411  6de05d7ba24291a4  skills/external/sdd-loop-driver/references/efficiency-model.md
+  296  5ee9de1888593d24  skills/external/sdd-loop-driver/references/watch-model.md
+ 2092  3c352226f396733b  skills/external/sdd-loop-driver/scripts/wp-gate.py
+ 5276  599acce3b8ed01d2  skills/external/sdd-loop-driver/scripts/loop-state.py
+  463  1df2fbc458fbf4d7  scripts/bash/run-tests.sh
+  490  6d7c6cfd643b7568  skills/internal/implement-feature/SKILL.md
+  472  b4eef4f61725917b  skills/internal/create-tasks/SKILL.md
+   55  d4c08ff5d4954a4b  agents/sdd-implement-coordinator.agent.md
+   54  eeb1d004b9662343  agents/sdd-implement-executor.agent.md
+  146  84a1855440b36efd  docs/reference/skills/sdd-loop-driver.md
+   24  92ee6279c8340d24  .specify/specs/070-subagent-task-teams/contracts/wp-gate.md
+   19  3f53f9479f1eae54  .specify/specs/070-subagent-task-teams/contracts/verification-and-integration.md
+   21  8acb7753fa5ce9bf  .specify/specs/070-subagent-task-teams/contracts/scheduler-and-dispatch.md
+  664  bbf50ed086182001  tests/contract/test_sdd_loop_driver_skill.py
+ 1031  d6560c8517089bdc  tests/contract/test_loop_state_recovery_contract.py
+  807  e978a91153ddcdf1  tests/contract/test_loop_state_contract.py
+  717  a3a0e74bba2c25c2  tests/contract/test_sdd_loop_driver_efficiency.py
+  348  d0c037ae43a801a1  tests/contract/test_sdd_loop_driver_wp_gate.py
+ 1393  b04480704b552b97  tests/unit/test_wp_gate.py
+ 1724  7fc6b62a7d1237fb  tests/contract/test_sdd_loop_driver_wp_coordination.py
+  710  c6612677fe9fa5f0  tests/contract/test_suite_tier_contract.py
+  885  8e842cb711d5f371  tests/contract/test_run_tests_runner_contract.py
+  504  019c7b3c9c8e4ac3  tests/contract/test_parallel_consistency_contract.py
+  149  f4a56a39c2629405  tests/contract/test_test_entry_guard.py
+  341  9fc8a34886a080a6  tests/integration/test_skill_delegation_postprocessing.py
+  120  7bedd7eb8560d3d8  tests/contract/test_shipped_surface_client_neutrality.py
+ 1543  c995f7bc71ee0b14  tests/contract/test_expression_compatibility.py
+  406  4f0e84a9dc951988  tests/contract/test_non_regression_070.py
+   32  b6e3ce852f1b60aa  tests/contract/test_reanchoring_contract.py
+   30  4579fed9d082f740  tests/contract/test_sdd_workflow_removed.py
+
+## Owner anchors
+[skills/external/sdd-loop-driver/references/stage-prompts.md] '第②段：执行要求' -> 1 hit(s)
+    35:### 第②段：执行要求（默认纪律，每次派发原样携带）
+[skills/external/sdd-loop-driver/references/stage-prompts.md] '直接执行不要确认' -> 1 hit(s)
+    38:- 直接执行不要确认；访谈式问题自行裁决并记录假设（假设记录位置：spec 文件的 Assumptions 节或提交说明）。
+[skills/external/sdd-loop-driver/references/stage-prompts.md] '测试执行唯一入口' -> 1 hit(s)
+    44:- 测试执行唯一入口是 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态 `-n <effective> --dist load`；测试路径与其余参数原样转交，单测调试同样走 runner）；
+[skills/external/sdd-loop-driver/references/stage-prompts.md] '## Test Budget Blocks' -> 1 hit(s)
+    170:## Test Budget Blocks（测试预算块，全部阶段）
+[skills/external/sdd-loop-driver/references/stage-prompts.md] '## Independent Verification' -> 1 hit(s)
+    87:## Independent Verification（独立校验程序，U4）
+[skills/external/sdd-loop-driver/SKILL.md] '4. **状态脊**' -> 1 hit(s)
+    116:4. **状态脊**：每线状态文件在 U2 派发前、U3 终止判定时、U4 校验后、U5 停线时先写后动；续环与重入只认状态脊，不依赖会话记忆。
+[skills/external/sdd-loop-driver/SKILL.md] '5. **驱动者生命周期**' -> 1 hit(s)
+    117:5. **驱动者生命周期**：U2 派发与首个 U3 监听窗口 MUST 在同一驱动回合内启动，只派发不监听属生命周期违规；U3 是当前运行内的有界等待（进程承载用窗口——fork 子进程与远端 runner 同规；见 `reference
+[skills/external/sdd-loop-driver/SKILL.md] '9. **监听签名唯一**' -> 1 hit(s)
+    121:9. **监听签名唯一**：每个监听窗口的 Shell 调用 MUST 在命令文本中携带字面量迭代标识——watcher 用 `--iter "<run_id>-w<NN>"`，hook 长读传第 6 个参数——`NN` 逐窗口递增，连续两
+[skills/external/sdd-loop-driver/SKILL.md] '16. **校验与恢复纪律**' -> 1 hit(s)
+    129:16. **校验与恢复纪律**：`scripts/loop-state.py --action check-spine` 是只读校验动作（退出码 0/1/2）；`scripts/loop-state.py --action recover`
+[skills/external/sdd-loop-driver/SKILL.md] '## Discipline Defaults' -> 1 hit(s)
+    130:## Discipline Defaults
+[skills/external/sdd-loop-driver/SKILL.md] '## References' -> 1 hit(s)
+    170:## References
+[skills/external/sdd-loop-driver/references/state-awareness.md] '## 驱动者生命周期与 watchbeat 写入契约' -> 1 hit(s)
+    191:## 驱动者生命周期与 watchbeat 写入契约
+[skills/external/sdd-loop-driver/references/state-awareness.md] '--action check-spine' -> 2 hit(s)
+    22:| 校验 | `loop-state.py --action check-spine --line-id <line> [--spine …] [--state-dir …] [--spec-dir …] [--repo …] [--out
+    164:`--action check-spine` 是只读校验动作：读状态脊（显式 `--spine` 或 Registry 条目解析），严格校验 fenced 机读段并输出 `schema_version=1` 信封（`action="chec
+[skills/external/sdd-loop-driver/references/state-awareness.md] '23' -> 2 hit(s)
+    22:| 校验 | `loop-state.py --action check-spine --line-id <line> [--spine …] [--state-dir …] [--spec-dir …] [--repo …] [--out
+    172:- **违规码封闭表**：共 23 码，运行期唯一机器权威是 `scripts/loop-state.py` 的 `VIOLATION_CODES`（含 `machine-segment-missing`、`malformed-fence`
+[skills/external/sdd-loop-driver/references/decomposition-model.md] '## 12.' -> 1 hit(s)
+    145:## 12. Gate invocation, repair, and fallback pointers
+[skills/external/sdd-loop-driver/references/decomposition-model.md] '## 13.' -> 6 hit(s)
+    158:## 13. Scheduler and dispatch (SD-01…SD-16)
+    164:### 13.1 Readiness and the write-alone rule (SD-02, SD-03, SD-06)
+    172:### 13.2 Read-only concurrency and the slot cap (SD-04, SD-05)
+    178:### 13.3 Collection, verifier dispatch, and failure isolation (SD-09…SD-12)
+    184:### 13.4 Dispatch topologies (SD-07, SD-08, SD-15)
+    192:### 13.5 Resource isolation and re-entry (SD-14, SD-16)
+[skills/external/sdd-loop-driver/references/decomposition-model.md] '## 15.' -> 2 hit(s)
+    212:## 15. Independent verification (VI-01…VI-06)
+    220:### 15.1 Verdict failure handling
+[skills/external/sdd-loop-driver/references/decomposition-model.md] 'write_isolation=worktree' -> 3 hit(s)
+    170:Under `write_isolation=worktree`, readiness and verification are unchanged, but up to `slot_cap` ready write packages ru
+    174:Up to `slot_cap` read-only packages run concurrently; under `write_isolation=worktree`, up to `slot_cap` write packages 
+    271:The selected pattern is graph-derived and always takes precedence over the preset's declared default. `iteration` requir
+[skills/external/sdd-loop-driver/references/decomposition-model.md] 'write-alone' -> 5 hit(s)
+    164:### 13.1 Readiness and the write-alone rule (SD-02, SD-03, SD-06)
+    168:Every write package is dispatched **write-alone under `shared-tree` isolation**: if a write is ready, the driver stops l
+    170:Under `write_isolation=worktree`, readiness and verification are unchanged, but up to `slot_cap` ready write packages ru
+    210:`tests/fixtures/wp_driver_sim.py` is a **test-only** deterministic model of the algorithm above. It proves the mechanica
+    366:- **`write_isolation`**: an optional plan field with the closed values `shared-tree` (default) and `worktree`. Under `sh
+[skills/external/sdd-loop-driver/references/efficiency-model.md] '## 2.' -> 9 hit(s)
+    83:## 2. 两槽位测试预算（Test Budget）
+    85:### 2.1 全量定义与作用域
+    100:### 2.2 台账与证据分工
+    107:### 2.3 固定选择程序 `targeted-set-v1`
+    119:### 2.4 E3 证据字段与完整性
+    128:### 2.5 审计、例外与修复
+[skills/external/sdd-loop-driver/references/efficiency-model.md] '### 2.8' -> 1 hit(s)
+    149:### 2.8 表达类的文档门禁槽位（类条件）
+[skills/external/sdd-loop-driver/references/efficiency-model.md] '### 2.9' -> 0 hit(s)
+[skills/external/sdd-loop-driver/scripts/wp-gate.py] 'def _plan_findings' -> 1 hit(s)
+    1782:def _plan_findings(plan, args, attempt, base_plan_hash, amendments, repo_root):
+[skills/external/sdd-loop-driver/scripts/wp-gate.py] 'def _finalize_plan_verdict' -> 1 hit(s)
+    1819:def _finalize_plan_verdict(plan, findings, graph, layers):
+[skills/external/sdd-loop-driver/scripts/wp-gate.py] 'def _paths_overlap' -> 1 hit(s)
+    1025:def _paths_overlap(left, right):
+[skills/external/sdd-loop-driver/scripts/wp-gate.py] 'def _independent' -> 2 hit(s)
+    598:def _independent(graph, left, right):
+    604:def _independent_read_only_pair(packages, graph):
+[skills/external/sdd-loop-driver/scripts/wp-gate.py] 'def run(' -> 1 hit(s)
+    1856:def run(args):
+[skills/external/sdd-loop-driver/scripts/wp-gate.py] 'ADVISORY_CODES' -> 2 hit(s)
+    53:ADVISORY_CODES = ("not-beneficial",)
+    1823:if finding["code"] not in ADVISORY_CODES
+[skills/external/sdd-loop-driver/scripts/loop-state.py] 'elif state == "reentry-required"' -> 1 hit(s)
+    1058:elif state == "reentry-required":
+[skills/external/sdd-loop-driver/scripts/loop-state.py] 'verdict-state-conflict' -> 3 hit(s)
+    74:"verdict-state-conflict", "branch-mismatch", "base-commit-mismatch",
+    1091:"verdict-state-conflict", "spine_last_verdict",
+    3302:"verdict-state-conflict": cs_seg(cs_replace(
+[skills/external/sdd-loop-driver/scripts/loop-state.py] 'SPINE_STATE_VALUES' -> 3 hit(s)
+    76:SPINE_STATE_VALUES = ["running", "retrying", "stalled", "reentry-required",
+    992:elif fields["state"] not in SPINE_STATE_VALUES:
+    995:"spine_state must be one of %s" % ", ".join(SPINE_STATE_VALUES)))
+[skills/external/sdd-loop-driver/scripts/loop-state.py] 'VIOLATION_CODES' -> 1 hit(s)
+    67:VIOLATION_CODES = [
+[skills/external/sdd-loop-driver/references/dispatch-recipes.md] '## 阶段子代理预算与分段' -> 1 hit(s)
+    53:## 阶段子代理预算与分段（Stage Subagent Budget & Bounded Dispatch）
+[skills/external/sdd-loop-driver/references/dispatch-recipes.md] 'write_isolation=worktree' -> 1 hit(s)
+    57:- **有界分段**：大阶段（implement >40 任务，或契约 >80 条）MUST 拆成 **~10 任务/包（每包 ≤16）**，并发上限取运行期槽位上限（读 `.specify/shared/declarations/fact
+[skills/internal/implement-feature/SKILL.md] 'Test runs — the runner is the only entry' -> 1 hit(s)
+    201:**Test runs — the runner is the only entry**: every test execution in this skill MUST go through
+[skills/internal/implement-feature/SKILL.md] 'run-tests.sh' -> 2 hit(s)
+    202:`.specify/scripts/bash/run-tests.sh` (its default is the parallel form `-n <effective> --dist load`; test
+    219:run, verify that suite's collection count (`bash .specify/scripts/bash/run-tests.sh <path> --collect-only -q`) is non-ze
+[skills/internal/create-tasks/SKILL.md] '### Tests Are Constitution-Driven' -> 1 hit(s)
+    153:### Tests Are Constitution-Driven (NOT a Fixed Default)
+[skills/internal/create-tasks/SKILL.md] 'Red-first emission duty' -> 1 hit(s)
+    190:**Red-first emission duty**: when Tests Mode is ON and at least one new-behavior test is
+[agents/sdd-implement-coordinator.agent.md] 'run-tests.sh' -> 1 hit(s)
+    38:4. Verify your own output exists and is non-empty; when verification runs tests, every execution goes through `scripts/b
+[agents/sdd-implement-executor.agent.md] 'run-tests.sh' -> 1 hit(s)
+    37:4. Verify your own output exists and is non-empty; every test execution goes through `scripts/bash/run-tests.sh` (test p
+[docs/reference/skills/sdd-loop-driver.md] '## 状态感知快照' -> 1 hit(s)
+    65:## 状态感知快照（065a-state-awareness）
+[docs/reference/skills/sdd-loop-driver.md] '## 运行效率优化' -> 1 hit(s)
+    82:## 运行效率优化（075-sdd-loop-efficiency 切片；058 演化）
+[docs/reference/skills/sdd-loop-driver.md] '## 任务拆解与配合' -> 1 hit(s)
+    100:## 任务拆解与配合（070-subagent-task-teams 切片）
+
+## mirror baseline
+sync-mirrors --check rc= 0
+  ok    scripts/ == .specify/scripts/ (145 files, byte-identical)
+  projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+  projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+  projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+  projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+  projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+  projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+  ok    shared/ == .specify/shared/ (150 files, byte-identical)
+
+## agent mirror path existence
+present .specify/agents/templates/sdd-implement-coordinator.agent.md
+present .specify/agents/templates/sdd-implement-executor.agent.md
+present .specify/skills/sdd-loop-driver/references/stage-prompts.md
+present .specify/skills/internal/implement-feature/SKILL.md
+present .specify/skills/internal/create-tasks/SKILL.md
+
+## run-tests.sh option surface
+--workers: 4 line(s); first=codes="0 pytest passed; pytest's own exit code otherwise; 2 an unrecognized option, a malformed --wo
+--serial: 2 line(s); first=#     decided situations: --serial (explicit), a run already inside a parallel worker
+--full: 6 line(s); first=#     excludes tests marked `slow`; `full` (the --full flag) runs every collected test. A caller
+--names-out: 8 line(s); first=#     a serial run, which is why --names-out stays the comparison surface.
+SPECKIT_PYTHON: 2 line(s); first=for candidate in "${SPECKIT_PYTHON:-}" "$repo_venv" ".venv/bin/python" "python3" "python"; do
+
+## representative subset
+tests/contract/test_reanchoring_contract.py def_test_count= 4 ['def test_owner_document_carries_both_concepts_and_the_tiers():', 'def test_both_constitution_surfaces_carry_the_principle():', 'def test_both_instruction_surfaces_carry_the_ambient_section():', 'def test_agent_definitions_carry_the_obligation_pointer():']
+tests/contract/test_sdd_workflow_removed.py def_test_count= 4 ['def test_sdd_workflow_skill_dir_absent_in_source():', 'def test_sdd_workflow_skill_dir_absent_in_installed_mirror():', 'def test_instructions_skill_list_omits_sdd_workflow():', 'def test_skill_count_no_longer_twenty():']
+
+## serial-reason fact
+condition_index:
+    - FR-005(b)
+    - FR-005(c)
+    - FR-005(d)
+    - FR-005(e)
+  codes:
+    - code: dependency-edge
+      group: condition-bound
+      condition: FR-005(b)
+      meaning: an unsatisfied dependency edge keeps a unit blocked
+      evidence_form: dependency-edge
+      evidence_requirement: resolvable predecessor unit id plus its completion verdict pointer
+    - code: write-conflict
+      group: condition-bound
+      condition: FR-005(c)
+      meaning: write domains intersect and no isolation form is declared
+      evidence_form: write-conflict
+      evidence_requirement: the intersecting file-level path set
+    - code: host-no-parallel
+      group: condition-bound
+      condition: FR-005(d)
+      meaning: the host cannot run units in parallel and no external-process form is used
+      evidence_form: host-probe
+      evidence_requirement: the runtime capability probe reading and its landing point
+    - code: budget-reserve
+      group: condition-bound
+      condition: FR-005(e)
+      meaning: the slot budget after the verifier reserve is below two
+      evidence_form: budget-readings
+      evidence_requirement: the slot and budget readings before and after the reserve deduction
+    - code: single-unit
+      group: factual
+
+## slot/reserve fact (selected)
+3:# The one machine-read owner of `slot_cap_default` and `verifier_reserve`, the per-unit budget bound and
+13:  slot_cap_default: 6
+14:  verifier_reserve: 1
+23:  effective_available: min(slot_cap, ceiling, remaining_budget) - verifier_reserve
+24:  degradation_rule: effective_available < 2 => serial with the budget-reserve code
+33:note: "T-001's collapse: the value that used to live in the stage-team preset (slot_cap_default 6), the decomposition model's map default (6) and the state spine's decomposition_slot_cap key all become projections of this entry; the ceiling stays with the gate script's declared default because it is enforced at dispatch, not configured. The verifier reserve is at least one slot per FR-015 and is deducted before dispatch, so a run with fewer than two slots left degrades to serial with the budget-reserve code rather than sharing a slot between executor and verifier. FR-020's 'unique definition point' is this block: max_turns is the budget unit and the round ceiling is two dispatches, which is the existing retry admission rule (attempt 1 without a delta, attempt 2 with a material delta, attempt 3 exhausted) read from one place."
+
+## client-neutrality scan roots and known debt (inventory only)
+15:KNOWN_DEBT (2026-08-15 audit, follow-up): five skill files still reference
+28:SHIPPED_ROOTS = ["templates", "shared", "skills", "agents"]
+30:BANNED_PATTERNS = [
+37:KNOWN_DEBT = {
+82:        assert path.relative_to(REPO_ROOT).parts[0] in SHIPPED_ROOTS, (
+85:        assert rel not in KNOWN_DEBT, f"{rel} MUST stay audited, not allowlisted"
+89:            for pattern in BANNED_PATTERNS
+98:    for root_name in SHIPPED_ROOTS:
+104:            for pattern in BANNED_PATTERNS:
+110:             if v.split(":")[0] not in KNOWN_DEBT]
+117:    if any(v.split(":")[0] in KNOWN_DEBT for v in violations):
+119:        for rel in KNOWN_DEBT:
+
+## requirements counts
+FR definitions: 23
+SC definitions: 8
+STR rows: 13

@@ -1,0 +1,26 @@
+# US2 (T009/T010/T011) — untracked baseline guard readings
+# Captured: 2026-12-16T09:23:17Z
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+
+## Command: guard class (b) untracked node-ids
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_fresh_passes_with_head_baseline tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_stale_reports_as_of_stale tests/contract/test_docs_evidence_gate.py::test_c25b_non_git_stays_not_evaluated tests/contract/test_docs_evidence_gate.py::test_c25b_unborn_head_stays_not_evaluated tests/contract/test_docs_evidence_gate.py::test_c25b_same_day_before_after_commit_parity
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_fresh_passes_with_head_baseline tests/contract/test_docs_evidence_gate.py::test_c25b_untracked_stale_reports_as_of_stale tests/contract/test_docs_evidence_gate.py::test_c25b_non_git_stays_not_evaluated tests/contract/test_docs_evidence_gate.py::test_c25b_unborn_head_stays_not_evaluated tests/contract/test_docs_evidence_gate.py::test_c25b_same_day_before_after_commit_parity
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [5 items]
+
+.....                                                                    [100%]
+============================== 5 passed in 6.35s ===============================
+exit_code=0
+
+## Degradation record field confirmation (non-git fixture, CLI JSON)
+probe_rc=1
+degradation_count=1
+keys=face,line,path,reason,status
+face=evidence status=not-evaluated path=/tmp/tmp.Ok09DXFTAa/doc.md line=3 reason_nonempty=True

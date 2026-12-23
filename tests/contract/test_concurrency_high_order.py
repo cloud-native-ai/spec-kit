@@ -284,3 +284,125 @@ def test_in_process_fanout_is_not_a_concurrency_mechanism():
     assert _judge_mechanism({"mechanism": "subprocess"}) == []
     assert _judge_mechanism({"mechanism": "in-process"}), (
         "the host-internal in-process fan-out is BANNED as a concurrency carrier")
+
+
+# --------------------------------------------------------------------------- #
+# Direction 3 — parallel admission, closed-set serial reason, C-074 shape
+# --------------------------------------------------------------------------- #
+DRIVER_MODEL = (
+    REPO_ROOT / "skills" / "external" / "sdd-loop-driver" / "references"
+    / "decomposition-model.md"
+)
+HIGH_ORDER_CONTRACT = (
+    REPO_ROOT / ".specify" / "specs" / "093-concurrency-by-default"
+    / "contracts" / "high-order-executors.contract.md"
+)
+SERIAL_REASON_FACT = (
+    REPO_ROOT / "shared" / "declarations" / "facts" / "serial-reason.yaml"
+)
+
+
+def _section_13(root: Path) -> str:
+    path = (
+        root / "skills" / "external" / "sdd-loop-driver" / "references"
+        / "decomposition-model.md"
+    )
+    text = path.read_text(encoding="utf-8")
+    if "## 13." not in text:
+        return ""
+    return text.split("## 13.", 1)[1].split("\n## ", 1)[0]
+
+
+def _judge_parallel_admission(root: Path) -> list:
+    section = _section_13(root)
+    required = (
+        ("Write-package parallel admission predicate", "the admission predicate must be named"),
+        ("ready write packages", "the predicate must name ready write packages"),
+        ("`verdict=pass`", "readiness must require ledger verdict=pass"),
+        ("evidence pointer", "readiness must require an evidence pointer"),
+        ("file-level pairwise disjoint", "owned_paths must be file-level pairwise disjoint"),
+        ("fork or subprocess", "a legal fork/subprocess process carrier is required"),
+        ("in-process", "the in-process carrier must be excluded"),
+        ("`verifier_reserve`", "the budget must deduct verifier_reserve"),
+        ("concurrency-slot-and-reserve.yaml", "the slot fact owner must be referenced"),
+        ("`write_isolation=worktree`", "the admitted shape must be write_isolation=worktree"),
+        ("`worktree-per-write-line`", "the future form must use worktree-per-write-line"),
+        ("`requested`", "the reading triple must record requested"),
+        ("`effective_reason`", "the reading triple must record effective_reason"),
+        ("`serial_reason_code`", "serial must carry closed-set serial_reason_code"),
+        ("`serial_reason_evidence`", "serial must carry non-empty serial_reason_evidence"),
+        ("serial-reason.yaml", "the closed-set owner must be referenced, not copied"),
+        ("effective-concurrency.yaml", "the effective-concurrency fact owner must be referenced"),
+        ("C-074", "the truthful execution-shape obligation must be named"),
+        ("MUST NOT be presented as concurrent", "serial must never be presented as concurrent"),
+        ("pattern=parallel", "the pattern read-only semantics must be named"),
+        ("shared-tree", "the serial isolation must be named"),
+    )
+    findings = []
+    for pattern, message in required:
+        if pattern not in section:
+            findings.append(("parallel-admission", message))
+    return findings
+
+
+def _judge_truthful_shape(contract: str, section: str) -> list:
+    findings = []
+    for clause in ("C-069", "C-070", "C-071", "C-073", "C-074"):
+        if clause not in contract:
+            findings.append(("truthful-shape", "preserved clause missing: %s" % clause))
+    if "report the real execution shape even when it is serial" not in contract:
+        findings.append(("truthful-shape", "C-074 normative sentence lost"))
+    for token in (
+        "`requested`",
+        "`effective`",
+        "`effective_reason`",
+        "`serial_reason_code`",
+        "`serial_reason_evidence`",
+        "MUST NOT be presented as concurrent",
+    ):
+        if token not in section:
+            findings.append(("truthful-shape", "section 13 lacks truthful-shape token %s" % token))
+    return findings
+
+
+def test_parallel_admission_contract_on_the_live_tree():
+    assert _judge_parallel_admission(REPO_ROOT) == []
+
+
+def test_truthful_execution_shape_c074_preserved():
+    contract = HIGH_ORDER_CONTRACT.read_text(encoding="utf-8")
+    section = _section_13(REPO_ROOT)
+    assert _judge_truthful_shape(contract, section) == []
+
+
+def test_reverting_parallel_admission_turns_the_judgement_red(tmp_path):
+    root = tmp_path / "tree"
+    target = (
+        root / "skills" / "external" / "sdd-loop-driver" / "references"
+        / "decomposition-model.md"
+    )
+    target.parent.mkdir(parents=True)
+    text = DRIVER_MODEL.read_text(encoding="utf-8")
+    mutated = text.replace(
+        "Write-package parallel admission predicate",
+        "Write-package admission note",
+        1,
+    )
+    assert mutated != text, "fixture premise: the admission predicate must exist"
+    target.write_text(mutated, encoding="utf-8")
+    findings = _judge_parallel_admission(root)
+    assert any(code == "parallel-admission" for code, _ in findings), findings
+
+
+def test_presenting_serial_as_concurrent_turns_the_judgement_red():
+    contract = HIGH_ORDER_CONTRACT.read_text(encoding="utf-8")
+    section = _section_13(REPO_ROOT)
+    assert _judge_truthful_shape(contract, section) == []
+    mutated = section.replace(
+        "MUST NOT be presented as concurrent",
+        "may be presented as concurrent",
+        1,
+    )
+    assert mutated != section
+    findings = _judge_truthful_shape(contract, mutated)
+    assert any(code == "truthful-shape" for code, _ in findings), findings

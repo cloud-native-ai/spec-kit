@@ -80,7 +80,7 @@ The `store-layout` dimension moves every declared runtime store from the retired
 | generated/placeholder duplicates (`.gitkeep`, a declared generated artifact) | the old duplicate is `superseded` (path + digest recorded in `entries[]`); the preserved new-side copy stays untouched |
 | the old or new store path is a symbolic link | refuse `symlink-source` / `symlink-target`, name the path; never followed, never unlinked |
 | the source or target is unwritable | refuse `permission-denied`; no partial success is claimed |
-| unclaimed members remain in the retired container (`draft/`, `git-workflow.md`, user files) | refuse `unknown-residue`, list every remaining path, preserve the container (zero deletion), run outcome `blocked` (exit 3) |
+| unclaimed members remain in the retired container (`draft/`, `git-workflow.md`, user files) | refuse `unknown-residue`, list every remaining path, preserve the container (zero deletion), run outcome `blocked` (exit 3), name the repair entry `/speckit.sanitize --lane layout` |
 | no path remains | the container — and the empty directories left by other dimensions — is removed |
 
 A rerun after a completed relocation is `clean` with zero moves and the retired container stays absent. An interrupted apply resumes from the receipt's own records: already-moved entries are verified against their recorded digests and never moved twice; a digest mismatch (a concurrent writer changed the object) fails the run with `status=aborted`, every moved entry still recorded for resume.

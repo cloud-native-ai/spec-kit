@@ -1,0 +1,143 @@
+# Review-stage deterministic gates — 127-deterministic-checklist-gate — 2026-12-16T11:50:20Z
+
+## validate-requirements
+{
+  "file": ".specify/specs/127-deterministic-checklist-gate/requirements.md",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "id-contiguous",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "doc-order",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "ref-resolvable",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "marker-count",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "dup-id",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "path-marker",
+      "status": "pass",
+      "count": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "scanned": {
+    "lines": 402,
+    "definition_rows": 37,
+    "shared_strings": 6
+  }
+}
+ rc=0
+
+## validate-tasks
+PASS: .specify/specs/127-deterministic-checklist-gate/tasks.md — 0 error(s), 0 warning(s)
+ rc=0
+
+## validate-decision-tensions
+usage: validate-decision-tensions.py [-h] --spec SPEC [--json]
+validate-decision-tensions.py: error: the following arguments are required: --spec
+
+## pre-analyze requirements
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=7 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 534, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 537, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 94, "message": "path does not exist under the repo: .specify/skills/..."}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 131, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 165, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/..."}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 46, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements-quality-2026-12-16.md", "line": 17, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md"}], "summary": {"errors": 0, "advisories": 7, "waived": 0, "fr": 28, "sc": 9, "tasks": 48, "clauses": 42, "files": 14}, "checked_at": "2026-12-16T11:50:20Z"}
+
+## pre-analyze plan
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=7 waived=0
+{"stage": "plan", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 534, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 537, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 94, "message": "path does not exist under the repo: .specify/skills/..."}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 131, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 165, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/..."}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 46, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements-quality-2026-12-16.md", "line": 17, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md"}], "summary": {"errors": 0, "advisories": 7, "waived": 0, "fr": 28, "sc": 9, "tasks": 48, "clauses": 42, "files": 14}, "checked_at": "2026-12-16T11:50:20Z"}
+
+## pre-analyze tasks
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=7 waived=0
+{"stage": "tasks", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 534, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 537, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 94, "message": "path does not exist under the repo: .specify/skills/..."}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 131, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 165, "message": "path does not exist under the repo: .specify/specs/069a-flow-classification-docs-gates/notes/..."}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 46, "message": "path does not exist under the repo: .specify/skills/internal/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements-quality-2026-12-16.md", "line": 17, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md"}], "summary": {"errors": 0, "advisories": 7, "waived": 0, "fr": 28, "sc": 9, "tasks": 48, "clauses": 42, "files": 14}, "checked_at": "2026-12-16T11:50:21Z"}
+
+## account-clause-coverage
+
+companion (must be non-empty on a green run): claimed clauses 42, scanned files 422, clause universe 3305, FR universe 28
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 28 of 28 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+
+## doc-consistency reader on checklist
+doc-consistency-check: verify
+checked_at: 2026-12-16T11:50:32Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+
+## script-interface-check
+usage: script-interface-check.py [-h] [--root ROOT] [--json]
+                                 [--files PATH[,PATH]] [--emit-rule]
+                                 [--skip-probe] [--sandbox DIR]
+                                 [--budget-seconds N] [--check-projection]
+                                 [--version]
+script-interface-check.py: error: unrecognized arguments: scripts/python/validate-checklist.py .specify/scripts/python/validate-checklist.py scripts/python/run-determination.py
+
+## compile-embeds --check
+compile-embeds --check: 87 units, zero drift
+ rc=0
+
+## regen-command-copies --check
+OK: all per-tool command copies match the source templates.
+ rc=0
+
+## sync-mirrors --check
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (141 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+ rc=0
+
+## audit-plan-changes (spec-relative plan-owned paths)
+usage: audit-plan-changes.py [-h] --repo REPO --base BASE --head HEAD
+                             --plan-owned PLAN_OWNED --declarations
+                             DECLARATIONS
+audit-plan-changes.py: error: the following arguments are required: --repo
+
+## validate-decision-tensions (corrected invocation)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 723 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+
+## script-interface-check (corrected invocation)
+candidates=3 applicable=3 exempt=3 violations=0
+ rc=0
+
+## audit-plan-changes (corrected invocation; declarations empty file)
+    ".specify/specs/127-deterministic-checklist-gate/plan.md,.specify/specs/127-deterministic-checklist-gate/data-model.md,.specify/specs/127-deterministic-checklist-gate/contracts,.specify/specs/127-deterministic-checklist-gate/quickstart.md,.specify/specs/127-deterministic-checklist-gate/research.md,.specify/specs/127-deterministic-checklist-gate/feature-ref.md"
+  ],
+  "touched_paths": [],
+  "uncommitted_paths": [],
+  "declaration_lines": [],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "none",
+  "diff_stats": []
+}

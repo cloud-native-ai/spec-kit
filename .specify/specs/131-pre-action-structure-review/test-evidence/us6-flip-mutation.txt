@@ -1,0 +1,52 @@
+# T029 US6 seeded-red flip legs and fact mutation drill verification — 131-pre-action-structure-review
+date: 2026-12-18
+
+## 1. flip legs + mutation drill via sole test entry (read-only)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_scenarios.py -k "flip_leg or mutation_drill"
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_structure_review_scenarios.py -k flip_leg or mutation_drill
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [10 items]
+
+..........                                                               [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 10 passed, 384 warnings in 6.77s =======================
+exit_code=0
+
+## 2. seeded-red flip legs present in the guard module (each flips one expected field, raises AssertionError on assert_judgement)
+$ grep -n 'def test_seeded_red_flip_leg\|pytest.raises(AssertionError)' tests/contract/test_structure_review_scenarios.py
+407:def test_seeded_red_flip_leg_typo_fix():
+412:    with pytest.raises(AssertionError):
+416:def test_seeded_red_flip_leg_multi_artifact():
+421:    with pytest.raises(AssertionError):
+425:def test_seeded_red_flip_leg_atomic_acceptance():
+430:    with pytest.raises(AssertionError):
+434:def test_seeded_red_flip_leg_over_split():
+439:    with pytest.raises(AssertionError):
+
+## 3. mutation drill confirmation (test names and targeted readings)
+$ grep -n 'def test_mutation_drill' tests/contract/test_structure_review_scenarios.py
+446:def test_mutation_drill_margin_half_invalidates_the_axis_rationale():
+455:def test_mutation_drill_margin_out_of_domain_is_input_error():
+464:def test_mutation_drill_ceiling_two_changes_the_ceiling_binding_decision():
+478:def test_mutation_drill_ceiling_below_two_is_input_error():
+485:def test_mutation_drill_ceiling_non_integer_is_input_error():
+492:def test_mutation_drill_slot_fact_mutation_leaves_structure_ceiling_decision_unchanged():
+covered readings: facts-margin-half -> degree-rationale-incomplete exit 1; facts-margin-out-of-domain -> exit 2;
+facts-ceiling-two -> ceiling-binding decision change; facts-ceiling-below-two / facts-ceiling-non-integer -> exit 2;
+concurrency-slot-and-reserve.yaml slot_cap_default/verifier_reserve mutation -> structure ceiling and admission unchanged

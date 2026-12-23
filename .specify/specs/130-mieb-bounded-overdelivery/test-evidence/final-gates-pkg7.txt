@@ -1,0 +1,72 @@
+# T051 Completion Gate readings — 130-mieb-bounded-overdelivery pkg7 (2026-12-18)
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+
+## GATE-1 — full suite vs baseline
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg7-full-failed-names.txt
+raw capture: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg7-full-run.txt
+==== 284 failed, 11430 passed, 4 skipped, 2690 warnings in 95.96s (0:01:35) ====
+========= 2 failed, 16 passed, 11718 deselected, 14 warnings in 21.23s =========
+combined: passed=11446 failed=286 skipped=4; exit_code=1
+failed-name list: 286 entries; sha256 7166d5b63a492a6621c4898665222a155946059226b856e4fbef3d179279bba4
+$ LC_ALL=C comm -13 <(LC_ALL=C sort baseline-failed.txt) <(LC_ALL=C sort pkg7-full-failed-names.txt)
+tests/contract/test_settlement_scope.py::test_no_second_settlement_value_table_on_declaration_surfaces
+tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+comm -13 -> 2 names (both attributed: see test-evidence/pkg7-gate1-attribution.txt; 0 feature-attributable new failures)
+$ LC_ALL=C comm -23 <(LC_ALL=C sort baseline-failed.txt) <(LC_ALL=C sort pkg7-full-failed-names.txt)
+tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+comm -23 -> 1 fixed name
+
+## GATE-2 — mirror obligations
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (142 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (142 files, byte-identical)
+[sync_check_rc=0]
+$ cmp shared/definitions/mieb-definitions.md .specify/shared/definitions/mieb-definitions.md
+[cmp_rc=0]
+$ cmp shared/declarations/facts/mieb-activation.yaml .specify/shared/declarations/facts/mieb-activation.yaml
+[cmp_rc=0]
+$ cmp scripts/python/mieb-assessment.py .specify/scripts/python/mieb-assessment.py
+[cmp_rc=0]
+$ cmp templates/instructions-template.md .specify/templates/instructions-template.md
+[cmp_rc=0]
+
+## GATE-3 — open task rows
+$ grep -cE '^- \[[ >]\]' .specify/specs/130-mieb-bounded-overdelivery/tasks.md
+0
+(T049–T051 set [X]; 0 open, 0 in-progress rows)
+
+## GATE-4 — final-path SC status & smoke record
+$ python3 <parse verification.md>
+final-path criteria: ['SC-001', 'SC-002', 'SC-003', 'SC-004', 'SC-005', 'SC-006', 'SC-007']
+SC-001 status rows: ['pass']
+SC-002 status rows: ['pass']
+SC-003 status rows: ['pass']
+SC-004 status rows: ['pass']
+SC-005 status rows: ['pass']
+SC-006 status rows: ['pass']
+SC-007 status rows: ['pass']
+smoke_command lines: 1
+smoke_exit_code lines: 1 ['0']
+smoke_evidence_path lines: 1 ['.specify/specs/130-mieb-bounded-overdelivery/test-evidence/smoke-2026-12-18.txt']
+evidence exists: True size: 1596
+
+## GATE-5 — red-run record
+$ awk '<block scan>' .specify/specs/130-mieb-bounded-overdelivery/verification.md
+[awk_rc=0]
+(B) exit_code: total=1 nonzero=1
+(C) failing_count: total=1 positive=1
+(D) evidence_path values:
+  .specify/specs/130-mieb-bounded-overdelivery/test-evidence/red-first-2026-12-18.txt -> test -s rc 0 (exists, non-empty)
+(E) command: total=1 nonempty=1
+RUN→READ: red_run_failing_count=156 matches red_run_failing_names entries 156 (unique 156, sorted True, agreement True); label covers the same five guard modules as the red-first claim; evidence file red-first-2026-12-18.txt exists and is non-empty (256610 bytes)

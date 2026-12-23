@@ -1,0 +1,5 @@
+task: T016
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us2-guard.txt ; directed set cmd rc=1 (100 passed, 9 failed: 8 frozen-baseline + 1 mirror-drift pending PKG-F sync-mirrors) ; guard 26/26 rc=0 ; recovery excl mirror 10/10 rc=0 ; real check-spine fixtures recorded"
+at: "2026-12-22T17:22:45Z"

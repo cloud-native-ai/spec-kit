@@ -1,0 +1,59 @@
+# Tasks-stage gates — 129-docs-evidence-gate
+# Date: 2026-12-16 · stage_base: 965fad538 · all commands repo-root relative (worktree root)
+
+## Gate 1 — validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/129-docs-evidence-gate/tasks.md
+PASS: .specify/specs/129-docs-evidence-gate/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## Gate 2 — decomposition-check.py --mode tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/129-docs-evidence-gate/requirements.md --tasks .specify/specs/129-docs-evidence-gate/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 20, "task_count": 35, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-16T08:37:35Z"}
+rc=0
+
+## Gate 3 — pre-analyze-check.py --stage tasks
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/129-docs-evidence-gate --stage tasks --repo .
+{"stage": "tasks", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 215, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 265, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 272, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 347, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 16, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 18, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 32, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 48, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 66, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 167, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 167, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 196, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 212, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 212, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 10, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 21, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 60, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 130, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 142, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 228, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 229, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 231, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "tasks.md", "line": 330, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 37, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 48, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 72, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 84, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 107, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 117, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 19, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 40, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/dual-identity-and-guards.contract.md", "line": 7, "message": "path does not exist under the repo: tests/contract/test_docs_evidence_gate.py"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 42, "message": "path does not exist under the repo: docs/.speckit/validate-baseline.json"}], "summary": {"errors": 0, "advisories": 33, "waived": 0, "fr": 20, "sc": 10, "tasks": 35, "clauses": 28, "files": 12}, "checked_at": "2026-12-16T08:37:35Z"}
+rc=0
+
+# NOTE: 33 advisories are expected missing-path hints: tests/contract/test_docs_evidence_gate.py (new guard, implement deliverable) and docs/.speckit/validate-baseline.json (per-project runtime declaration fixed by Q3, not a deliverable of this repository). 0 errors, decision=pass.
+
+## Gate 4 — account-clause-coverage.py (claim-time reading)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/129-docs-evidence-gate --freeze > .specify/specs/129-docs-evidence-gate/coverage-baseline.txt
+rc=0; baseline lines: 787 (2 header + 785 sorted names); base-sha: base-sha: 965fad5386c1
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/129-docs-evidence-gate
+spec-dir: .specify/specs/129-docs-evidence-gate
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 421 files: parsed 318 + named-unparseable 103 == 421  [relational sentinel OK]
+  per form (counts owned by notes/clause-form-census.md, re-derive, never restate): md-bold-closed 219 files/2505 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 102 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+  .yaml: parsed 7 / total 7 / named 0
+named-unparseable: 103 (use --list-named to expand)
+clause universe: 3291 distinct names over 318 parsed files (3310 ids extracted)
+  collapsed: 19 extracted ids share a name with another in the same file, so the distinct-name denominator is smaller than the id count — the owner's yaml-openapi form names a clause by its HTTP method key, which one file may declare under several paths. Reported, never absorbed; qualifying those ids is research.md A-8, not this run's call.
+
+== clause coverage (universe: contract files per the owner's forms; claimed: tasks.md [green:] declarations) ==
+claimed clauses (this feature): 28
+baseline: .specify/specs/129-docs-evidence-gate/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 20
+FR claimed: 20
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 28, scanned files 421, clause universe 3291, FR universe 20
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 20 of 20 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+rc=0 (pre-existing corpus-wide clause-unparsable warning: 103 named files, 1 positive-form parse doubt; not produced by this feature)
+
+## Gate 5 — clause claims form check (28 claims, one per clause)
+$ grep -o "\[green: [^]]*\]" .specify/specs/129-docs-evidence-gate/tasks.md | sort | uniq -c | wc -l
+29
+# 28 distinct clause claims; validate-tasks reported 0 errors / 0 warnings (no green-clause-collision / green-cross-phase / green-dangling)

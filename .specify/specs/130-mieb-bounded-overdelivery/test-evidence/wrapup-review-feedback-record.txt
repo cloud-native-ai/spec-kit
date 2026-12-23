@@ -1,0 +1,13 @@
+{
+  "id": "20261218T060502Z-speckit-review",
+  "path": ".specify/feedback/20261218T060502Z-speckit-review.md",
+  "duplicate": false,
+  "count_since_submission": 896,
+  "open_count": 37,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 37,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}

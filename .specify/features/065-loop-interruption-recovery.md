@@ -2,10 +2,10 @@
 
 **Feature ID**: 065
 **Name**: SDD 循环中断感知与状态恢复
-**Description**: Deliver read-only loop snapshots, probes, and recovery recommendations; recover, check-spine, heartbeat-stalled, lifecycle validation, salvage, and apply locks remain Planned.
-**Status**: Planned
+**Description**: Deliver read-only loop snapshots, probes, and recovery recommendations; recover, check-spine, heartbeat-stalled, lifecycle validation, salvage, and apply locks delivered under feature 133 (065b/065c).
+**Status**: Ready for Review
 **Created**: 2026-10-21
-**Last Updated**: 2026-11-22
+**Last Updated**: 2026-12-18
 
 **Readers**: spec-kit 维护者、代理与贡献者——需要核对 Feature 065（SDD 循环中断感知与状态恢复）的功能范围、当前状态、交付面与 dated history 的读者；读者判定沿用 `.specify/shared/guidelines/user-facing-comprehension.md` § 基准读者与覆盖协议 的全局基准读者。  
 **Reading scenario**: 当需要核对 Feature 065（SDD 循环中断感知与状态恢复）的当前状态与状态迁移依据、关键变更、实现注记、相关规格/文件路径，或追溯其历史记录与残余事项时打开本文档。
@@ -17,6 +17,23 @@
 本 Feature 在 Feature 058 的 U0–U6、每线状态脊、阶段哨兵与 watcher 判定之上增加四层增量：A 只读状态聚合入口（`loop-state.py snapshot`）；B 八类中断形态检测与驱动者生命周期校验（`check-spine`）；C 按判定执行 `resume / retry / stop` 的恢复程序；D watchbeat 驱动者存在标记与同线恢复锁。它不改变 watcher 判定、不改各 `/speckit.*` 命令内部流程、不引入常驻服务或新运行时依赖。
 
 ## Latest Review
+
+Review 阶段（2026-12-18，四段评审 + ARC；spec `133-loop-state-recovery` 承接本 Feature 剩余切片 065b/065c）：
+
+- **评审区间**：`REVIEW_BASE=b0e6ef62c`；`REVIEW_HEAD=5e4794317`（与 implement 记录一致）。
+- **四段结论**：过程段 pass / 制品段 pass / 实现段 pass / 代码段 `not-evaluated`（gate allow：blocking 0 / important 0 / suggestion 2 / nitpick 1 / praise 4）；ARC `verdict=accept`，`agree`，final_path pass 7/7。
+- **发现**：P0 0 / P1 0 / P2 7（详见 `review.md` § Findings）。
+- **迁移判定**：`Implemented → Ready for Review` 四条件全真，由驱动在 review 记录后执行（两载体同趟更新）。
+
+2026-12-18 `/speckit.implement`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成实现阶段（候选树记录）：`tasks.md` 52/52 任务闭合（Setup 3 / Foundational 2 / US1 4 / US2 8 / US3 9 / US4 6 / US5 6 / US6 11 / Polish 3）；四个新守卫模块（unit 17 / check-spine contract 8 / recovery contract 11 / integration 18 = 54 tests）与既有 `test_loop_state_contract.py`（28 tests）经唯一入口 `scripts/bash/run-tests.sh` 全绿；`loop-state.py --self-test` 64 passed / 0 failed（含 check-spine 通过/23 违规夹具与 recover 六条关键路径）；三项变异演练（`unwatched` 检测、`retry` 隔离移动、salvage 门）各转红至少一条具名测试并 sha256 复原；失败名基线差 `comm -13` 为空（11 条剩余失败均为冻结基线既有条目）；`check-spine` 只读校验器、`heartbeat-stalled`/`lifecycle-spine-violation` 两类形态与动作阶梯、`recover` 六动作（dry-run 默认 / `--apply` / salvage 门 / 隔离 / 上送件 / 同线锁 / 幂等）交付；`SKILL.md` / `references/state-awareness.md` / `docs/reference/skills/sdd-loop-driver.md` / `references/stage-prompts.md` 最小指针与镜像零漂移；T041 单点更新 `test_not_implemented_action_refusal_envelope` 已披露；范围闭合 violation 0（literal delta：framework stage-accounting / driver slot / authorized-repair fixture 类另行披露）；证据 `test-evidence/{guard-suite.txt,us6-compat-guards.txt,us6-065a-regression.txt,script-interface.txt,us6-docs-mirror.txt,guard-suite.txt,mutation-drills.txt,self-test.txt,us6-compat.txt,baseline-diff.txt,scope-closure.txt}` 与 `verification.md`（SC-001…SC-010）。候选树保持 `Planned`；close-out 依驱动裁定（fast-fail adjudication 2026-12-18）由 Pre-Status-Flip Gate 翻至 `Implemented`（closure-acceptance-check verdict=accept、claimed_status=Planned、final_path pass=7/7；payload `test-evidence/closure-verdict.json`，读数身份 `test-evidence/stage-evidence-index.md`）。
+
+2026-12-18 `/speckit.checklist`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成 checklist 阶段：新增 dated 需求质量清单 `checklists/requirements-quality-2026-12-18.md`（40 条 CHK001…CHK040 / 12 类高风险面 / 40/40 追溯锚 / FR 20/20 + SC 10/10 覆盖）；既有 `checklists/requirements.md` 原样保留。确定性门：`validate-requirements.py` status ok（0 error / 0 warning；403 lines / 30 definition rows / 8 shared strings）；`validate-checklist.py` status ok（exit 0，五项结构检查全 pass，40 items，traceable 40/40）；`doc-consistency-check.py --faces reader` reader=pass（companion reader,duplicate pass）；`pre-analyze-check --stage checklist` 无该阶段算子（usage error exit 2，记为工具覆盖读数）。证据 `test-evidence/{checklist-gates.txt,checklist-spec-readings.txt,checklist-selfcheck.txt,checklist-validator-requirements-quality-2026-12-18.json,checklist.jsonl}`（E3 `status=not-run-docs-only`，stage_base=`2cf933464`）。plan-owned 制品零触碰；Feature 065 状态保持 `Planned`（不新建 Feature 133 行/详情）。
+
+2026-12-18 `/speckit.tasks`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成 tasks 阶段：`tasks.md` 落盘 52 条任务（Setup 3 / Foundational 2 / US1 4 / US2 8 / US3 9 / US4 6 / US5 6 / US6 11 / Polish 3；Tests Mode ON — 宪法 Principle IV，四个新增测试模块先红后绿；`[green:]` 70 条认领覆盖 4 份契约 C-01…C-70 各一次且升序）；`coverage-baseline.txt` 冻结 787 行（2 header + 785 names，base-sha `7959d7d996c5`）；确定性门：`validate-tasks.py` PASS 0 error / 0 warning（52 任务行，FR ≤ 120 / 任务行 ≤ 160）、`decomposition-check.py --mode tasks` decision=proceed（fr=20 task=52）、`pre-analyze-check.py --stage tasks` decision=pass（errors=0，120 预期 advisory：64 external-clause + 56 missing-path）、`account-clause-coverage.py` status ok（claimed clauses 70、FR 20/20、uncovered-beyond-baseline 0）；证据 `test-evidence/{tasks-gates.txt,coverage-accounting.txt,tasks.jsonl}`（E3 `status=not-run-docs-only`，stage_base=`7959d7d99`）。plan-owned `quickstart.md` 仅做一处 minor 措辞小修（计数读数顺序，避免 count-claim 误读，已按 PLAN-EDIT 声明）。Feature 065 状态保持 `Planned`（不新建 Feature 133 行/详情）；交付/验收记录仍由本详情承接。
+
+2026-12-18 `/speckit.plan`（spec `133-loop-state-recovery`，剩余切片 065b/065c 演化规格）完成 plan 阶段：设计 bundle 落盘——`plan.md`、`research.md`（M-01…M-10 实测 + R-01…R-16 裁决）、`data-model.md`（12 实体 / 13 不变量 / 20 校验规则）、4 份契约共 70 条款（`check-spine` C-01…C-16、`recovery-program` C-17…C-48、`interruption-forms` C-49…C-57、`compatibility-and-tests` C-58…C-70）、`quickstart.md`（S-1 已执行基线 + S-2…S-10 计划）、`feature-ref.md`（FR 20/20、SC 10/10 映射）。确定性门：`pre-analyze-check --stage plan` pass（0 errors / 81 expected advisories；fr=20 sc=10 clauses=70 files=11）；`validate-decision-tensions.py` status ok（0/0，2 records）；`validate-requirements.py` 0/0；`clause_extract.py` 四文件均 `md-bold-closed` 且 C-01…C-70 连续；`sync-mirrors.py --check --only skills/external/sdd-loop-driver` ok（35 files byte-identical）。同作者审计 A/B（fresh-context 只读）发现已全部处置并复跑门（`test-evidence/plan-audit.md`）。Feature 065 状态保持 `Planned`（已为 Planned，本阶段无状态迁移；不新建 Feature 133 行/详情）；绑定与交付/验收记录仍由本详情承接。E3 测试预算 `test-evidence/plan.jsonl`（`status=not-run-docs-only`，stage_base=`6cb3dfad0`）。
+
+2026-12-18 `/speckit.clarify`（Mode A，无人值守；spec `133-loop-state-recovery`）完成绑定：`133-loop-state-recovery` 作为本 Feature 的剩余切片（065b/065c）演化规格绑定，不新建 Feature 133 行/详情（reuse-first：本 Feature 的 umbrella 规格与 5 份契约已拥有该范围，且本详情记录 `recover` / `check-spine` / `heartbeat-stalled` / `lifecycle-spine-violation` / `salvage` / `apply locks` remain Planned；先例 `121-stateful-skills`→013 与 `065a-state-awareness`→065）。绑定同步落账：本文件 Related Specifications 与 `.specify/features.md` 065 行 Last Updated；Feature 状态保持 `Planned`（clarify 不迁移；终态由索引行 Status 列承接，后续 plan / tasks / implement / review / seal 推进）。该规格追加 5 条裁决（绑定、check-spine 信封与违规码词表、两类中断形态与动作阶梯插入点、recover 旗标与零写语义、resume/retry/stop/锁/钉值测试/文档边界）；`validate-requirements.py` 0 error / 0 warning（403 lines / 30 definition rows / 8 shared strings）；`pre-analyze-check --stage requirements` pass（0 error / 0 advisory）；`overlap-check.py` clear。
 
 2026-11-22 implementation audit: only `snapshot`, `--probe`, and `--self-test` are delivered. The snapshot aggregates state evidence and returns recovery suggestions while detecting six of the eight declared interruption classes. `recover` and `check-spine` still return structured refusals; heartbeat-stalled and lifecycle-spine-violation are not clearly emitted, and recovery apply, salvage, and the apply lock remain unimplemented. `Planned` is therefore retained.
 
@@ -66,6 +83,7 @@
 - Slice 065a Specification: .specify/specs/065a-state-awareness/requirements.md
 - Slice 065a Plan: .specify/specs/065a-state-awareness/plan.md
 - Quality Checklist: .specify/specs/065-loop-interruption-recovery/checklists/requirements.md
+- Dated Requirements-Quality Checklist (133): .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
 - Source Brief Snapshot: .specify/specs/065-loop-interruption-recovery/notes/source-requirement.md
 - Decomposition Gate Record: .specify/specs/065-loop-interruption-recovery/notes/decomposition-gate.md
 
@@ -91,6 +109,13 @@
   Plan: .specify/specs/065a-state-awareness/plan.md
   Tasks: .specify/specs/065a-state-awareness/tasks.md（2026-10-21 tasks 阶段；当前活动执行基线）
   Bind: 2026-10-21 `/speckit.plan`（共享 Feature 065；切片目录独立）
+- Remainder-Slices Evolution Specification: .specify/specs/133-loop-state-recovery/requirements.md
+  Quality Checklist: .specify/specs/133-loop-state-recovery/checklists/requirements.md
+  Checklist (dated): .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md（2026-12-18 `/speckit.checklist`；40 条 CHK / 12 类高风险面 / FR 20/20 + SC 10/10 追溯；门读数见 test-evidence/checklist-gates.txt）
+  Bind: 2026-12-18 `/speckit.clarify` Mode A（无人值守；reuse-first 门复扫）——绑定本 Feature（`Planned`）作为其剩余切片（065b/065c）演化规格，不新建 Feature 133 行/详情；理由：本 Feature 的 umbrella 规格与 5 份契约已拥有该范围、本详情记录剩余能力 remain Planned；先例 121→013 与 065a→065。Feature 065 的终态由本 Feature 索引行 Status 列承接（clarify 保持 `Planned`），交付/验收记录由本详情承接。
+  Plan: .specify/specs/133-loop-state-recovery/plan.md（2026-12-18 `/speckit.plan`；Phase 0/1 设计 bundle：research.md / data-model.md / contracts/×4 / quickstart.md / feature-ref.md）
+  Tasks: .specify/specs/133-loop-state-recovery/tasks.md（2026-12-18 `/speckit.tasks`；52 任务、70 条款绿点认领、coverage-baseline.txt 冻结；门读数见 test-evidence/tasks-gates.txt）
+  Gates: test-evidence/plan-gates.txt（pre-analyze plan pass 0 errors / 81 expected advisories；decision-tensions ok 2 records；validate-requirements 0/0；mirror check ok）；test-evidence/plan-audit.md；test-evidence/tasks-gates.txt（validate-tasks 0/0；decomposition proceed fr=20 task=52；pre-analyze tasks pass 0 errors / 120 expected advisories；account-clause-coverage ok claimed 70 FR 20/20）；test-evidence/checklist-gates.txt（validate-requirements 0/0；validate-checklist status ok 5 checks pass 40 items traceable 40/40；doc-consistency reader pass；pre-analyze checklist 无算子记为工具覆盖）
 - Historical Slice (archived 2026-10-22): .specify/archive/specs/066-loop-state-awareness-a/requirements.md
   Quality Checklist: .specify/archive/specs/066-loop-state-awareness-a/checklists/requirements.md
   Parent FR Mapping: .specify/archive/specs/066-loop-state-awareness-a/notes/parent-fr-mapping.md

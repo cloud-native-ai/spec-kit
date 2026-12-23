@@ -1,0 +1,87 @@
+# Glossary term proposal + checks — 135-path-time-positioning (T087)
+# captured_at: 2026-12-22T15:45:00Z (UTC)
+# worktree: .specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+# protocol owner: .specify/shared/workflow/glossary.md
+# contract clauses: contracts/positioning-semantics.contract.md#C-04; contracts/declaration-and-wiring.contract.md#C-61
+# task: tasks.md T087 (bilingual glossary term registration at implement wrap-up)
+
+## 1. Proposal (recorded through the engine; origin=auto / status=proposed, unattended — no user confirmation)
+
+- canonical: Path-Time Positioning（文件路径的时空定位）
+- variants: path-time positioning, spatiotemporal positioning, 时空定位, path-time locator
+- meaning: 文件路径的时空定位:以 Git 提交对象(时间组件)与仓库根相对路径(空间组件,可选内容锚点)共同定位文件内容的概念;活路径引用与时间冻结引用边界、规范形态、只读确定性引擎及框架面采用义务的唯一真源: shared/definitions/path-time-positioning-definitions.md(提案来源:spec 135)
+- origin: auto
+- status: proposed
+- owner pointer: shared/definitions/path-time-positioning-definitions.md ([[STR-001]])
+- writing discipline: 双语术语; 指向 owner; 不复制闭集 (不枚举 anchor_kinds / time_input_categories / result_categories / workspace_observations / canonical_form_tokens / exit_codes 的成员); 不与既有词条合并同义
+
+## 2. Structural conflict detection (before write)
+
+```text
+$ python3 .specify/scripts/python/glossary-utils.py --action detect-conflict --canonical "Path-Time Positioning（文件路径的时空定位）" --variants "path-time positioning, spatiotemporal positioning, 时空定位, path-time locator"
+{
+  "conflict": false,
+  "kind": null,
+  "collidesWith": []
+}
+rc=0
+```
+
+Reading: no identical canonical, no variant already bound to another canonical, no canonical already bound as another entry's variant → structural conflict false.
+
+## 3. Prompt-side conflict judgment (phonetic/near-duplicate + same-term/different-meaning)
+
+- Near-duplicate / phonetic check: no existing canonical or variant is a homophone or near-duplicate of `Path-Time Positioning（文件路径的时空定位）` / `path-time positioning` / `spatiotemporal positioning` / `时空定位` / `path-time locator` (glossary scan of all 191 pre-existing entries found 0 hits on `时空定位`, `spatiotemporal`, `path-time`).
+- Same-term/different-meaning check: no existing entry denotes path+time file positioning; nearest adjacent entries are distinct concepts and remain unmerged:
+  - `Pinning (钉住)` — authoring methodology for placing concrete contract statements by disclosure layer (owner `shared/definitions/pinning-definitions.md`); not a file-location concept; `path#Heading` locator stays a spatial-only live reference.
+  - `Anchor` — project-level long-lived end-state definition (`shared/definitions/anchor-definitions.md`); unrelated to file-path positioning.
+  - `History KB (历史知识库)` — time-axis session distillation (`/speckit.history`); not a file-location concept.
+  - `Memory Layer (记忆层)` — cross-session knowledge sharing layer; not a file-location concept.
+- Decision: non-conflicting; per glossary protocol §3 a non-conflicting write proceeds directly (non-blocking). Unattended run: origin=auto / status=proposed only; never user/confirmed.
+
+## 4. Engine write (programmatic, glossary-utils.py add)
+
+```text
+$ python3 .specify/scripts/python/glossary-utils.py --action add --canonical "Path-Time Positioning（文件路径的时空定位）" --variants "path-time positioning, spatiotemporal positioning, 时空定位, path-time locator" --meaning "文件路径的时空定位:以 Git 提交对象(时间组件)与仓库根相对路径(空间组件,可选内容锚点)共同定位文件内容的概念;活路径引用与时间冻结引用边界、规范形态、只读确定性引擎及框架面采用义务的唯一真源: shared/definitions/path-time-positioning-definitions.md(提案来源:spec 135)" --origin auto --status proposed
+{
+  "written": true,
+  "canonical": "Path-Time Positioning（文件路径的时空定位）",
+  "count": 192
+}
+rc=0
+```
+
+## 5. Post-write validation and readings
+
+```text
+$ python3 .specify/scripts/python/glossary-utils.py --action validate
+{
+  "valid": true,
+  "path": ".specify/glossary.md"
+}
+rc=0
+
+$ python3 .specify/scripts/python/glossary-utils.py --action list  # count
+count 192   (pre-write 191 → +1 entry)
+Path-Time Positioning（文件路径的时空定位） -> variants=['path-time positioning', 'spatiotemporal positioning', '时空定位', 'path-time locator']; origin=auto; status=proposed
+
+$ grep -n 'Path-Time Positioning' .specify/glossary.md
+216:| Path-Time Positioning（文件路径的时空定位） | path-time positioning, spatiotemporal positioning, 时空定位, path-time locator | 文件路径的时空定位:以 Git 提交对象(时间组件)与仓库根相对路径(空间组件,可选内容锚点)共同定位文件内容的概念;活路径引用与时间冻结引用边界、规范形态、只读确定性引擎及框架面采用义务的唯一真源: shared/definitions/path-time-positioning-definitions.md(提案来源:spec 135) | auto | proposed |
+
+$ git diff --numstat -- .specify/glossary.md
+1	0	.specify/glossary.md
+
+$ git diff -- .specify/glossary.md
+@@ -213,3 +213,4 @@
+ | Stateful Skill (有状态的技能) | ...
+ | 声明分支 (Declared Branch) | ...
+ | 观察复发计数 | ...
++| Path-Time Positioning（文件路径的时空定位） | ... | auto | proposed |
+```
+
+Reading: exactly one line appended at the end of the existing table; all pre-existing entries (including `Pinning (钉住)`, `Anchor`, `History KB (历史知识库)`, `Memory Layer (记忆层)`) are byte-identical (numstat 1 insertion, 0 deletions); origin=auto / status=proposed; bilingual canonical; owner pointer present; no closed-set restatement.
+
+## 6. Result
+
+- Glossary proposal written to `.specify/glossary.md` (only change: this feature's implement-wrap-up term entry; SC-010 glossary term registration class).
+- Conflict detection: structural false; prompt-side no conflict; not merged as synonym with Pinning / Anchor / History / Memory; no closed-set copy; engine validate ok.

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "line_id": "130-mieb-bounded-overdelivery",
+  "run_id": "r20261218T024002Z-130a",
+  "stage": "analyze",
+  "loop_state": "UNKNOWN",
+  "verdict_source": "derived",
+  "loop_state_reason": "unknown",
+  "watch_verdict": {
+    "present": false,
+    "status": "na",
+    "value_state": "na",
+    "verdict": null,
+    "reason": null,
+    "exit_code": null,
+    "attribution": null,
+    "detail": null
+  },
+  "recovery_action": "stop",
+  "recovery_reason": "evidence-gap",
+  "recovery_decision": {
+    "action": "stop",
+    "reason": "evidence-gap",
+    "preconditions": [
+      "no evaluable evidence set (or spine missing after dispatch)"
+    ],
+    "blocked_by": []
+  },
+  "false_completion": false,
+  "spine": {
+    "path": "/storage/project/cloud-native-ai/spec-kit/.specify/state/130-mieb-bounded-overdelivery.md",
+    "status": "present",
+    "schema": "legacy",
+    "state": null,
+    "state_value_state": "unknown",
+    "consistent": null,
+    "fields": {
+      "stage_started_at": null,
+      "stage_deadline_epoch": null,
+      "stage_base_commit": null,
+      "attempt": null,
+      "retry_limit": null,
+      "last_verdict": null,
+      "salvage": null,
+      "salvage_evidence": null,
+      "salvage_at": null,
+      "pid_path": null,
+      "status_path": null,
+      "log_path": null,
+      "heartbeat_path": null,
+      "run_id": null
+    },
+    "missing_fields": [
+      "stage_started_at",
+      "stage_deadline_epoch",
+      "stage_base_commit",
+      "attempt",
+      "retry_limit",
+      "run_id"
+    ]
+  },
+  "registry": {
+    "status": "present",
+    "path": "/home/agent/.local/state/spec-kit/lines/130-mieb-bounded-overdelivery.json",
+    "state": "active",
+    "stage": "analyze-integrate",
+    "run_id": "r20261218T024002Z-130a",
+    "spine_path": "/storage/project/cloud-native-ai/spec-kit/.specify/state/130-mieb-bounded-overdelivery.md"
+  },
+  "paths": {
+    "state_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery",
+    "spec_dir": ".specify/specs/130-mieb-bounded-overdelivery",
+    "repo": ".",
+    "spine": "/storage/project/cloud-native-ai/spec-kit/.specify/state/130-mieb-bounded-overdelivery.md",
+    "probe": null
+  },
+  "thresholds": {
+    "source": "unknown",
+    "value_state": "unknown",
+    "start_grace": null,
+    "deadline_grace": null,
+    "heartbeat_max_age": null,
+    "retry_limit": 3
+  },
+  "evidence": {
+    "evidence_source": "local",
+    "pid": {
+      "status": "missing",
+      "value_state": "na",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/pid-130-mieb-bounded-overdelivery-analyze",
+      "pid": null,
+      "start": null,
+      "at": null,
+      "alive": null,
+      "identity": null,
+      "attribution": null
+    },
+    "status": {
+      "status": "missing",
+      "value_state": "na",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/status-130-mieb-bounded-overdelivery-analyze",
+      "exit_code": null,
+      "at": null,
+      "sentinel": null,
+      "run_id": null,
+      "stage": null,
+      "event": null,
+      "legacy": null,
+      "attribution": null
+    },
+    "log": {
+      "status": "missing",
+      "value_state": "na",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/log-130-mieb-bounded-overdelivery-analyze.log",
+      "last_line": null,
+      "sentinel_present": false,
+      "sentinel": null,
+      "anomaly": false
+    },
+    "heartbeat": {
+      "status": "missing",
+      "value_state": "na",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/heartbeat-130-mieb-bounded-overdelivery-analyze.log",
+      "at": null,
+      "mtime_ns": null,
+      "fresh": null,
+      "attribution": null
+    },
+    "watchbeat": {
+      "status": "missing",
+      "value_state": "na",
+      "path": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/watchbeat-130-mieb-bounded-overdelivery-analyze",
+      "run_id": null,
+      "stage": null,
+      "window": null,
+      "at": null,
+      "event": null,
+      "fresh": null
+    },
+    "hook": {
+      "status": "na",
+      "value_state": "na",
+      "path": null,
+      "observed_at": null
+    },
+    "artifacts": {
+      "status": "present",
+      "value_state": "known",
+      "stage": "analyze",
+      "complete": true,
+      "commit_required": false,
+      "no_change_allowed": true,
+      "items": []
+    },
+    "commits": {
+      "status": "na",
+      "value_state": "na",
+      "base": null,
+      "pathspec": [],
+      "commits": [],
+      "touching": null
+    }
+  },
+  "interruptions": [
+    {
+      "form": "artifacts-without-completion",
+      "detail": "all required stage artifacts are complete but no final-line sentinel exists",
+      "evidence": [
+        {
+          "signal": "artifacts",
+          "path": null
+        }
+      ],
+      "detector": "065a"
+    }
+  ],
+  "missing_artifacts": [],
+  "uncommitted_artifacts": [],
+  "stale_signals": [],
+  "evaluated_at": "2026-12-18T04:18:12Z"
+}

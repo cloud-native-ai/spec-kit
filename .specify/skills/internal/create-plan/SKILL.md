@@ -154,8 +154,13 @@ Before finishing, verify the filled IMPL_PLAN contains (a) **no** residual
 `# Implementation Plan:` heading (no duplicated template body appended), and (c) the
 `**Requirement → Feature**` stamp. The template's self-referential **Note** line (the one
 mentioning `[PLACEHOLDER]` replacement) is REMOVED when filling — keeping it
-false-positives check (a). Fix the file if any check fails. Then report branch, IMPL_PLAN
-path, and generated artifacts.
+false-positives check (a). Fix the file if any check fails. Before plan finalization, fill the
+plan template's `## Success Criteria Acceptance Coverage` section — one valid row per `SC-NNN`
+defined in `requirements.md` (semantics owner:
+`.specify/shared/workflow/acceptance-hardening.md` § Success Criteria Acceptance Coverage) —
+then run
+`python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage plan --spec-dir <SPECS_DIR> --repo .`
+and report its gate reading in the completion report. Then report branch, IMPL_PLAN path, and generated artifacts.
 
 ## Feature Integration
 
@@ -346,7 +351,7 @@ After generating all Phase 1 artifacts (especially contract documents under
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
-1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:create-plan" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE>`
+1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:create-plan" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE> --feature <FEATURE>`
    尖括号为本轮运行时值——代入后照抄执行(占位 = 参数名去 --、转下划线、全大写;渲染集 = 引擎 manifest required + source,身份对已带实值)
 2. Exec Quant — `python3 .specify/scripts/python/exec-quant.py --action collect --unit-id "skill:create-plan" --unit-type skill`；source args when available: `--run-id <RUN_ID>`
 3. Feedback Record — `python3 .specify/scripts/python/feedback-utils.py --action record --unit-id "skill:create-plan" --unit-type skill --run-id <RUN_ID> --review <REVIEW> --points <POINTS>`

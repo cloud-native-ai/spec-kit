@@ -1,0 +1,15 @@
+# Verbatim check — 2026-12-18 (requirements stage, line 133-loop-state-recovery)
+# Method: python3 substring comparison of brief §1.1 commission quotes vs requirements.md **Input** payload
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/133-loop-state-recovery/brief-requirements.md
+requirements_path: .specify/specs/133-loop-state-recovery/requirements.md
+quote_1: PASS (chars=63)
+  text: 和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.
+quote_2: PASS (chars=119)
+  text: 按仓内 SDD 流程为 ai-harness 领先的缺口建线；建议先取 G11 loop-state recovery、G2 Pre-Action Structure Review、G1 MIEB、G3 pin-audit 等优先级最高项
+RESULT: PASS — both §1.1 originals are verbatim substrings of the **Input** payload.
+
+# Observed Input lines (verbatim from requirements.md):
+# **Input**: User description: "和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏."
+# **Input (follow-up, same commission, verbatim)**: User description: "按仓内 SDD 流程为 ai-harness 领先的缺口建线；建议先取 G11 loop-state recovery、G2 Pre-Action Structure Review、G1 MIEB、G3 pin-audit 等优先级最高项"
+# Punctuation preserved: Chinese comma `,` + period `.` in quote_1: PASS; full-width semicolon `；` + enumeration comma `、` in quote_2: PASS
+# Path in quote_1 preserved verbatim: /storage/project/cloud-native-ai/ai-harness: PASS

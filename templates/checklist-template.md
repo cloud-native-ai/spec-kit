@@ -2,6 +2,8 @@
 
 **Purpose**: [Brief description of what this checklist covers]
 **Created**: [DATE]
+**Readers**: [Target readers — e.g. requirement authors, reviewers, stage-gate operators]
+**Reading scenario**: [When to open this checklist and the decision it supports]
 **Feature (Requirement Scope)**: [Link to feature entry or feature directory]
 **Requirements (What)**: [Link to requirements.md]
 **Specifications (How, context only)**: [Link to plan.md / tasks.md if relevant]

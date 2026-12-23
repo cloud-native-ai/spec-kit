@@ -1,0 +1,38 @@
+requested: 2
+effective: 2
+effective_reason: concurrent
+evidence:
+  structure:
+    class: decomposable
+    class_evidence: same unit set declared in reversed order; digest follows declaration order
+    units:
+      - unit_id: unit-b
+        scope: produce artifact B
+        inputs: []
+        output_paths:
+          - dist/b.txt
+        write_domain:
+          - src/b.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-b
+      - unit_id: unit-a
+        scope: produce artifact A
+        inputs: []
+        output_paths:
+          - dist/a.txt
+        write_domain:
+          - src/a.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-a
+    graph_digest: 710ced814ea7d49c8ecd13a6c440291dae18a81bdd3c986e180c4d35040fbac2
+    degree_rationale:
+      - unit_id: unit-b
+        obligation: write-isolation
+        evidence: separated file-level write paths src/b.txt
+      - unit_id: unit-a
+        axis: elapsed-time
+        comparison_basis: merged path 4.0s versus split 1.0s
+        margin: 0.25
+    refusals: []

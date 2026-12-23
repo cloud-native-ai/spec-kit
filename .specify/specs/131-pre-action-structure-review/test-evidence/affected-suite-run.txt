@@ -1,0 +1,128 @@
+# T034 targeted affected-suite regression run — 131-pre-action-structure-review (re-run after guard snapshot fix)
+date: 2026-12-18
+implement_entry_baseline_failed=.specify/specs/131-pre-action-structure-review/baseline-failed.txt (285 names, sha256 f30cc04fd2cae138e7040ab61f48f392235f3aae2b85990cfe9aa4e938d2ab46)
+selection_basis=targeted-set-v1: the five new structure-review guard modules plus the Fact Impact Sweep affected pinned test (test_declaration_facts.py) and the related existing concurrency/script-interface guards named by task row T034
+selected_paths:
+  tests/contract/test_structure_review_owner.py
+  tests/contract/test_structure_review_declarations.py
+  tests/contract/test_structure_review_judgement.py
+  tests/contract/test_structure_review_readonly.py
+  tests/contract/test_structure_review_scenarios.py
+  tests/contract/test_declaration_facts.py
+  tests/contract/test_concurrency_declarations.py
+  tests/contract/test_concurrency_units.py
+  tests/unit/test_concurrency_check_engine.py
+  tests/contract/test_script_interface_contract.py
+
+## attempt 1 (pre-fix) note
+Attempt 1 is preserved in affected-suite-run-attempt1-pre-fix.txt / affected-suite-failed-attempt1.names.txt:
+test_structure_review_readonly.py::test_engine_run_writes_nothing_to_the_tree was a cross-worker race
+(the tree snapshot did not exclude the sanctioned concurrent temp root .specify/.tmp/, where
+test_declaration_facts.py workers create/remove s094 scratch dirs). Fixed by excluding the
+precedent CONCURRENT_PREFIXES (including .specify/.tmp/) from _snapshot_tree, matching
+tests/contract/test_context_management_readonly.py; assertion strength for engine writes is unchanged.
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <selected paths> -q --names-out .specify/specs/131-pre-action-structure-review/test-evidence/affected-suite-failed.names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_structure_review_owner.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_readonly.py tests/contract/test_structure_review_scenarios.py tests/contract/test_declaration_facts.py tests/contract/test_concurrency_declarations.py tests/contract/test_concurrency_units.py tests/unit/test_concurrency_check_engine.py tests/contract/test_script_interface_contract.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 32%]
+.......................................................s................ [ 64%]
+......................................................................F. [ 96%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+_________________ test_five_actions_each_produce_one_envelope __________________
+[gw124] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32545/popen-gw124/test_five_actions_each_produce0')
+
+    def test_five_actions_each_produce_one_envelope(tmp_path):
+        cases = {
+            "classify": ["classify", "--repo", REPO_ROOT],
+            "coverage": ["coverage", "--repo", REPO_ROOT, "--stage", "requirements"],
+            "serial-reason": [
+                "serial-reason", "--repo", REPO_ROOT,
+                "--record", _write_subset(tmp_path / "serial.yaml", [
+                    "pattern: serial",
+                    "codes:",
+                    "  - single-unit",
+                    "evidence:",
+                    "  single-unit:",
+                    "    units:",
+                    "      - only-unit",
+                ]),
+            ],
+            "reading": [
+                "reading", "--repo", REPO_ROOT,
+                "--record", _write_subset(tmp_path / "reading.yaml", [
+                    "requested: 1",
+                    "units:",
+                    "  - unit_id: unit-a",
+                    "    dispatched_at: 100",
+                    "    settled_at: 200",
+                    "effective_reason: one representable unit",
+                ]),
+            ],
+            "capability": [
+                "capability", "--repo", REPO_ROOT,
+                "--record", _write_subset(tmp_path / "capability.yaml", ["{}"]),
+            ],
+        }
+        for action, args in cases.items():
+            out = tmp_path / ("%s.json" % action)
+            proc = _run_engine(*args, "--json-out", out)
+            # 0 = pass, 1 = a documented check failed, 2 = input/environment error
+            # (the live capability action is fail-closed on the unadjudicated verdict fact).
+            assert proc.returncode in (0, 1, 2), "%s exited %d: %s" % (action, proc.returncode, proc.stderr)
+            if proc.returncode == 2:
+                combined = proc.stdout + proc.stderr + (out.read_text(encoding="utf-8") if out.is_file() else "")
+>               assert "owner-unavailable" in combined or "error" in combined.lower(), (
+                    "%s exited 2 without a named reason: %s" % (action, combined))
+E               AssertionError: capability exited 2 without a named reason: capability: decision=not-applicable findings=1 -> /tmp/pytest-of-agent/pytest-32545/popen-gw124/test_five_actions_each_produce0/capability.json
+E                 {
+E                   "action": "capability",
+E                   "checked_at": "2026-12-18T04:34:24Z",
+E                   "decision": "not-applicable",
+E                   "findings": [
+E                     {
+E                       "code": "record-outside-subset",
+E                       "evidence_ptr": "",
+E                       "message": "/tmp/pytest-of-agent/pytest-32545/popen-gw124/test_five_actions_each_produce0/capability.yaml:1: expected `key: value`",
+E                       "subject": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review"
+E                     }
+E                   ],
+E                   "measured": {}
+E                 }
+E                 
+E               assert ('owner-unavailable' in 'capability: decision=not-applicable findings=1 -> /tmp/pytest-of-agent/pytest-32545/popen-gw124/test_five_actions_eac...tive-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review"\n    }\n  ],\n  "measured": {}\n}\n' or 'error' in 'capability: decision=not-applicable findings=1 -> /tmp/pytest-of-agent/pytest-32545/popen-gw124/test_five_actions_eac...tive-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review"\n    }\n  ],\n  "measured": {}\n}\n')
+E                +  where 'capability: decision=not-applicable findings=1 -> /tmp/pytest-of-agent/pytest-32545/popen-gw124/test_five_actions_eac...tive-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review"\n    }\n  ],\n  "measured": {}\n}\n' = <built-in method lower of str object at 0x561eac8d55a0>()
+E                +    where <built-in method lower of str object at 0x561eac8d55a0> = 'capability: decision=not-applicable findings=1 -> /tmp/pytest-of-agent/pytest-32545/popen-gw124/test_five_actions_eac...tive-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review"\n    }\n  ],\n  "measured": {}\n}\n'.lower
+
+tests/unit/test_concurrency_check_engine.py:185: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_concurrency_check_engine.py::test_five_actions_each_produce_one_envelope
+1 failed, 223 passed, 1 skipped, 384 warnings in 14.48s
+# failed-name list written: .specify/specs/131-pre-action-structure-review/test-evidence/affected-suite-failed.names.txt (1 entries) passes=1
+run_exit_code=1
+
+## failure-name comparison against implement-entry frozen baseline
+baseline_failed_count=285
+captured_failed_count=1
+$ comm -13 .specify/specs/131-pre-action-structure-review/baseline-failed.txt .specify/specs/131-pre-action-structure-review/test-evidence/affected-suite-failed.names.txt
+comm_13_exit_code=0
+new_failure_names=0
+
+## captured failed names (all must be members of the frozen baseline)
+tests/unit/test_concurrency_check_engine.py::test_five_actions_each_produce_one_envelope

@@ -29,7 +29,6 @@ from tests.unit.bash_hardening_sandbox import (
     SAFE_EVAL,
     SOURCE_COMMON,
     make_repo,
-    needs_host_lib,
     plan_template,
     run_script,
     run_snippet,
@@ -37,7 +36,7 @@ from tests.unit.bash_hardening_sandbox import (
     spec_dir,
 )
 
-pytestmark = needs_host_lib
+pytestmark = pytest.mark.unit
 
 #: The four callers that consume get_feature_paths through eval.
 EVAL_CALLERS = [

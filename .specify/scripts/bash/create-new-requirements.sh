@@ -244,9 +244,9 @@ sys.stdout.buffer.write(result.encode("utf-8"))
     # Escape a string for safe embedding in a JSON value (RFC 8259): backslash and quote
     # first, then the named control escapes, then any remaining U+0001-U+001F encoded as
     # \uXXXX — encoded, never stripped, so the value round-trips (upstream 9c0c1446e +
-    # 2e55bdd3f). Defined here because no escaper is reachable from this script: common.sh
-    # publishes none, and common-todo.sh keeps json_escape_string inside its own main(),
-    # which sourcing does not publish.
+    # 2e55bdd3f). Kept local so the script still works if common.sh is absent;
+    # common-todo.sh keeps json_escape_string inside its own main(), which sourcing
+    # does not publish.
     json_escape() {
         local s="$1"
         s="${s//\\/\\\\}"
@@ -313,9 +313,9 @@ sys.stdout.buffer.write(result.encode("utf-8"))
     # `.specify` resolves exactly as before, and the marker walk from the script's own
     # directory remains the last resort for --no-git projects.
     #
-    # This resolution is local to this script on purpose: common.sh publishes the host
-    # library's git-first `git_repo_root`, a different contract owned elsewhere, and that
-    # helper is left untouched.
+    # This resolution is local to this script on purpose: common.sh publishes a
+    # git-first `git_repo_root`, a different contract (here the `.specify` marker
+    # outranks git), and that helper is left untouched.
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
     REPO_ROOT="$(find_specify_root "$(pwd)" || true)"

@@ -1,0 +1,163 @@
+# E3 targeted run — 130-mieb-bounded-overdelivery pkg7 (T049–T051)
+# Date: 2026-12-18T05:49:25Z
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py tests/contract/test_migration_distribution.py tests/contract/test_run_checks.py tests/contract/test_validate_tasks_parallel_safety.py tests/integration/test_acceptance_smoke.py --names-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg7-targeted-failed-names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py tests/contract/test_migration_distribution.py tests/contract/test_run_checks.py tests/contract/test_validate_tasks_parallel_safety.py tests/integration/test_acceptance_smoke.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [239 items]
+
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+....F................................................................... [ 90%]
+......F...............F                                                  [100%]
+=================================== FAILURES ===================================
+____ test_c7_tasks_command_points_at_the_baseline_owner_without_copying_it _____
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c7_tasks_command_points_at_the_baseline_owner_without_copying_it():
+        text = _norm(TASKS_CMD.read_text(encoding="utf-8"))
+        assert BASELINE_POINTER in text, (
+            "the tasks generation skill must point at the implement-feature skill's "
+            "`**Test runs**` bullet, the owner of the failing-test baseline path"
+        )
+>       assert BASELINE_OWNER_CMD in text, "the pointer must name the owner file"
+E       AssertionError: the pointer must name the owner file
+E       assert 'skills/internal/implement-feature/SKILL.md' in '--- name: create-tasks description: Fill the feature\'s design artifacts into a dependency-ordered, immediately execu...State Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"'
+
+tests/contract/test_validate_tasks_parallel_safety.py:469: AssertionError
+_________ test_c1_the_action_exists_and_the_roster_grew_by_exactly_one _________
+[gw185] linux -- Python 3.11.11 /usr/bin/python3
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7f282b8ab410>
+
+    def test_c1_the_action_exists_and_the_roster_grew_by_exactly_one(capsys):
+        mod = _load()
+        with pytest.raises(SystemExit):
+            mod.main(["--help"])
+        out = capsys.readouterr().out
+        choices = [m.group(1) for m in re.finditer(r"\{([a-z,-]+)\}", out)]
+        names = next((c.split(",") for c in choices if "run-checks" in c), [])
+        assert names, f"no action choices row in --help:\n{out}"
+        assert "run-checks" in names, f"run-checks is not an action: {names}"
+>       assert len(names) == len(ACTIONS) == 11, (
+            f"the roster was 10 before this feature and must be exactly 11 now: {names}"
+        )
+E       AssertionError: the roster was 10 before this feature and must be exactly 11 now: ['resolve-scope', 'create', 'validate', 'check-statement', 'list', 'status', 'objective', 'criteria', 'migrate', 'bind', 'binding', 'targets', 'run-checks', 'probe-residual', 'command-family', 'handoff-decision', 'command-mode', 'handoff-ref', 'migrate-archive', 'backfill-bindings', 'goal-create', 'goal-list', 'goal-view', 'goal-modify', 'goal-status', 'cleanup']
+E       assert 26 == 11
+E        +  where 26 = len(['resolve-scope', 'create', 'validate', 'check-statement', 'list', 'status', ...])
+E        +  and   11 = len(['create', 'validate', 'check-statement', 'list', 'status', 'objective', ...])
+
+tests/contract/test_run_checks.py:267: AssertionError
+____________________________ test_acceptance_smoke _____________________________
+[gw46] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33377/popen-gw46/test_acceptance_smoke0')
+
+    def test_acceptance_smoke(tmp_path):
+        """The three sub-checks, one run, one evidence file — and no green without each of them."""
+        results = []
+    
+        # ---- sub-check 1: `specify init` on a tmp_path fixture ------------------ #
+        specify = _specify_bin()
+        project = "smoke-081"
+        init = _run([specify] + INIT_ARGS, tmp_path)
+        project_dir = tmp_path / project
+        spec_tree = project_dir / ".specify"
+        generated = sorted(
+            str(p.relative_to(project_dir)) for p in spec_tree.iterdir()
+        ) if spec_tree.is_dir() else []
+        results.append({
+            "sub": 1,
+            "heading": "specify init builds a `.specify/` tree from the checkout's own templates",
+            "name": "specify init",
+            "command": "%s %s   # cwd: <tmp_path>" % (Path(specify).name, " ".join(INIT_ARGS)),
+            "exit": init.returncode,
+            "note": "generated: %s" % (", ".join(generated) or "<none>"),
+            "detail": init.stdout + init.stderr,
+        })
+    
+        # ---- sub-check 2: the closure checker on both fixture sets -------------- #
+        for case, expected_exit, expected_verdict in (
+            ("positive", 0, "accept"),
+            ("negative", 1, "block"),
+        ):
+            fixture = FIXTURES / case
+            command = [sys.executable, str(CHECKER), "--spec-dir", str(fixture), "--json"]
+            proc = _run(command, ROOT)
+            try:
+                payload = json.loads(proc.stdout) if proc.stdout.strip() else {}
+            except json.JSONDecodeError:
+                payload = {}
+            codes = [reason.get("code") for reason in payload.get("reasons", [])]
+            results.append({
+                "sub": 2,
+                "heading": "the closure checker on both fixture sets",
+                "name": "closure checker on %s" % case,
+                "command": "python3 %s --spec-dir tests/fixtures/acceptance-hardening/%s --json"
+                           % (CHECKER_REL, case),
+                "exit": proc.returncode,
+                "note": "verdict=%s reasons=%s" % (payload.get("verdict"), codes),
+                "detail": proc.stderr,
+                "expected_exit": expected_exit,
+                "expected_verdict": expected_verdict,
+                "verdict": payload.get("verdict"),
+                "codes": codes,
+            })
+    
+        # ---- sub-check 3: the per-tool command copies still match their source --- #
+        regen = _run([sys.executable, REGEN_REL, "--check"], ROOT)
+        results.append({
+            "sub": 3,
+            "heading": "the per-tool command copies still match their templates",
+            "name": "per-tool command copies",
+            "command": "python3 %s --check" % REGEN_REL,
+            "exit": regen.returncode,
+            "note": ("mismatches: %d" % len(regen.stdout.splitlines())) if regen.returncode else "mismatches: none",
+            "detail": regen.stdout + regen.stderr,
+        })
+    
+        _write_evidence(results)
+    
+        # ---- assertions, one per sub-check, each naming its own evidence --------- #
+        assert spec_tree.is_dir(), (
+            "sub-check 1: `specify init` produced no `.specify/` tree under %s (exit %d)\n%s"
+            % (tmp_path, init.returncode, _truncate(init.stdout + init.stderr))
+        )
+        assert init.returncode == 0, (
+            "sub-check 1: `specify init` exited %d\n%s"
+            % (init.returncode, _truncate(init.stdout + init.stderr))
+        )
+        for member in ("templates", "scripts", "memory"):
+>           assert (spec_tree / member).is_dir(), (
+                "sub-check 1: the generated `.specify/` tree has no %r directory; the resolver "
+                "fallback delivered an incomplete template set" % member
+            )
+E           AssertionError: sub-check 1: the generated `.specify/` tree has no 'memory' directory; the resolver fallback delivered an incomplete template set
+E           assert False
+E            +  where False = is_dir()
+E            +    where is_dir = (PosixPath('/tmp/pytest-of-agent/pytest-33377/popen-gw46/test_acceptance_smoke0/smoke-081/.specify') / 'memory').is_dir
+
+tests/integration/test_acceptance_smoke.py:183: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_validate_tasks_parallel_safety.py::test_c7_tasks_command_points_at_the_baseline_owner_without_copying_it
+FAILED tests/contract/test_run_checks.py::test_c1_the_action_exists_and_the_roster_grew_by_exactly_one
+FAILED tests/integration/test_acceptance_smoke.py::test_acceptance_smoke - As...
+================= 3 failed, 236 passed, 384 warnings in 9.11s ==================
+# failed-name list written: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg7-targeted-failed-names.txt (3 entries) passes=1
+[exit_code=1]

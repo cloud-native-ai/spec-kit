@@ -1,0 +1,126 @@
+# T039 US7 — seeded-red proofs and facts mutation drills (2026-12-18)
+
+Worktree: `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery`
+
+## Explicit drills (temp-staged copies; published values read from the entry at drill time)
+
+- Threshold leg: copy `tests/fixtures/mieb/layer/shared` to a temp root, read `bounded_max_at` from the copied entry, mutate it from the published value `3` to `2`, rerun `semantic-error` -> verdict `small` -> `bounded-max` with degree unchanged; engine source SHA-256 before == after.
+- Cap leg: copy `tests/fixtures/mieb/layer/shared` to a temp root, read `per_run_cap` from the copied entry, mutate it from the published value `3` to `2`, rerun `over-reach` -> cap-reaching candidate `or-accept-3` flips `accepted` -> `rejected` / `beyond-step-bound`; verdict and degree unchanged; engine source SHA-256 before == after.
+- Mutation fixtures `tests/fixtures/mieb/mutations/verdicts-two.yaml` and `verdicts-four.yaml` (two-member and four-member verdict lists, member set inconsistent with the closed verdict domain) both degrade `facts-invalid` (rc 2, `not_evaluated`, `verdict`/`degree` null, empty candidates/disclosure).
+- Seeded-red: 5 cases x 4 axes (`verdict`, `degree`, `disposition`, fixed `sentence`) = 20 flipped expectations; each flip mismatches exactly its own leg and no other axis.
+
+```
+## Facts mutation drill 1 — threshold boundary (semantic-error, small -> bounded-max)
+case=semantic-error copied-root=<temp repo>/shared layer=/tests/fixtures/mieb/layer/shared
+published_value_read_at_drill_time: bounded_max_at=3 (regex on copied entry)
+baseline: verdict=small degree=2
+mutated: bounded_max_at 3 -> 2
+after: verdict=bounded-max degree=2
+outcome: verdict_changed=True (small -> bounded-max); degree_unchanged=True
+engine_sha256_before=021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine_sha256_after=021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine_source_bytes_unchanged=True
+RESULT: PASS — threshold mutation changes the verdict (small -> bounded-max) with engine unchanged
+
+## Facts mutation drill 2 — cap boundary (over-reach, accepted -> beyond-step-bound; verdict unchanged)
+case=over-reach copied-root=<temp repo>/shared layer=/tests/fixtures/mieb/layer/shared
+published_value_read_at_drill_time: per_run_cap=3 (regex on copied entry)
+baseline: verdict=small degree=1 accepted=3 target=or-accept-3 disposition=accepted
+mutated: per_run_cap 3 -> 2
+after: verdict=small degree=1 target=or-accept-3 disposition=rejected reason=beyond-step-bound applied_count=2
+outcome: disposition_changed=True (accepted -> rejected); verdict_unchanged=True; degree_unchanged=True
+engine_sha256_before=021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine_sha256_after=021b8c1a7c6866d8148c837fa6681f15349828253952f5d8d6738a6d1ba4377a
+engine_source_bytes_unchanged=True
+RESULT: PASS — cap mutation flips the cap-reaching candidate to beyond-step-bound with verdict unchanged
+
+## Mutation fixtures — verdict member-set mismatch degrades facts-invalid
+fixture=verdicts-two.yaml rc=2 evaluation_state=not_evaluated reason=facts-invalid verdict=None degree=None candidates=[] disclosure={"applied_deltas": [], "no_over_delivery": null}
+fixture=verdicts-four.yaml rc=2 evaluation_state=not_evaluated reason=facts-invalid verdict=None degree=None candidates=[] disclosure={"applied_deltas": [], "no_over_delivery": null}
+RESULT: PASS — both verdict-list mutation fixtures degrade facts-invalid (rc 2)
+
+## Seeded-red proofs — flipped expectation turns exactly its own leg red (20 legs)
+case=typo           flip=verdict     mismatched_axes=['verdict'] -> that leg RED (other axes still match)
+case=typo           flip=degree      mismatched_axes=['degree'] -> that leg RED (other axes still match)
+case=typo           flip=disposition mismatched_axes=['disposition'] -> that leg RED (other axes still match)
+case=typo           flip=sentence    mismatched_axes=['sentence'] -> that leg RED (other axes still match)
+case=omitted-flag   flip=verdict     mismatched_axes=['verdict'] -> that leg RED (other axes still match)
+case=omitted-flag   flip=degree      mismatched_axes=['degree'] -> that leg RED (other axes still match)
+case=omitted-flag   flip=disposition mismatched_axes=['disposition'] -> that leg RED (other axes still match)
+case=omitted-flag   flip=sentence    mismatched_axes=['sentence'] -> that leg RED (other axes still match)
+case=semantic-error flip=verdict     mismatched_axes=['verdict'] -> that leg RED (other axes still match)
+case=semantic-error flip=degree      mismatched_axes=['degree'] -> that leg RED (other axes still match)
+case=semantic-error flip=disposition mismatched_axes=['disposition'] -> that leg RED (other axes still match)
+case=semantic-error flip=sentence    mismatched_axes=['sentence'] -> that leg RED (other axes still match)
+case=no-evidence    flip=verdict     mismatched_axes=['verdict'] -> that leg RED (other axes still match)
+case=no-evidence    flip=degree      mismatched_axes=['degree'] -> that leg RED (other axes still match)
+case=no-evidence    flip=disposition mismatched_axes=['disposition'] -> that leg RED (other axes still match)
+case=no-evidence    flip=sentence    mismatched_axes=['sentence'] -> that leg RED (other axes still match)
+case=over-reach     flip=verdict     mismatched_axes=['verdict'] -> that leg RED (other axes still match)
+case=over-reach     flip=degree      mismatched_axes=['degree'] -> that leg RED (other axes still match)
+case=over-reach     flip=disposition mismatched_axes=['disposition'] -> that leg RED (other axes still match)
+case=over-reach     flip=sentence    mismatched_axes=['sentence'] -> that leg RED (other axes still match)
+RESULT: PASS — 5 cases x 4 axes = 20 flipped-expectation legs each turn exactly their own leg red
+```
+
+## Guard drill legs via the unique runner
+
+### focused flip + mutation drill tests
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red tests/contract/test_mieb_declarations.py::test_mutation_drill_threshold_leg_changes_the_verdict_with_engine_unchanged tests/contract/test_mieb_declarations.py::test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged tests/contract/test_mieb_declarations.py::test_out_of_domain_verdict_count_degrades_to_facts_invalid
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_scenarios.py::test_flipped_expectation_turns_exactly_that_leg_red tests/contract/test_mieb_declarations.py::test_mutation_drill_threshold_leg_changes_the_verdict_with_engine_unchanged tests/contract/test_mieb_declarations.py::test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged tests/contract/test_mieb_declarations.py::test_out_of_domain_verdict_count_degrades_to_facts_invalid
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [24 items]
+
+........................                                                 [100%]
+============================== 24 passed in 6.33s ==============================
+rc=0
+```
+
+### `tests/contract/test_mieb_scenarios.py`
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_scenarios.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [33 items]
+
+.................................                                        [100%]
+============================== 33 passed in 6.36s ==============================
+rc=0
+```
+
+### `tests/contract/test_mieb_declarations.py`
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_declarations.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_declarations.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [21 items]
+
+.....................                                                    [100%]
+============================== 21 passed in 6.72s ==============================
+rc=0
+```

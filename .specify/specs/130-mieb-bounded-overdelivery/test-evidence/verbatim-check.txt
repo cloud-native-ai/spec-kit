@@ -1,0 +1,13 @@
+# Verbatim check — 2026-12-18 (requirements stage, line 130-mieb-bounded-overdelivery)
+# Method: python3 exact comparison of brief §1.1 authorization quote vs requirements.md **Input** payload
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/130-mieb-bounded-overdelivery/brief-requirements.md
+requirements_path: .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+brief_quote_len: 63
+input_payload_len: 63
+quote: '和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.'
+payload: '和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.'
+RESULT: PASS — §1.1 user authorization original is an exact match of the **Input** payload.
+confirmed_selection_quote_len: 119
+confirmed_selection_verbatim_in_requirements: PASS
+ah_prefix_or_ah_path_in_requirements (expected 0 in FR/SC/Assumptions; only ai-harness reference allowed in overview/measurements):
+  lines_with_ah_prefix_or_dot_ah: 0

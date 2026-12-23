@@ -1,0 +1,10 @@
+# checker case-rule reproduction — 2026-12-21 review-repair-r3
+# fixture (sanctioned root .specify/.tmp/, removed after capture):
+#   skills/external/Alpha/SKILL.md  (name: Alpha)
+#   skills/external/alpha/SKILL.md  (name: alpha)
+#   skills/external/owner/SKILL.md  declares: - `ALPHA` — when a bounded task needs alpha
+#   shared/declarations/facts/skill-delegation.yaml copied from repo
+$ python3 scripts/python/skill-delegation-check.py --action check --repo .specify/.tmp/review-repair-r3-case-rule/repo --format json
+{"schema_version": 1, "action": "check", "tree_mode": "framework-source", "verdict": "fail", "skills_checked": 3, "findings": [{"code": "unresolvable-delegation-target", "skill": "owner", "path": "skills/external/owner/SKILL.md", "line": 10, "detail": "target reference 'ALPHA' is not a resolvable skill (name resolves to more than one case-insensitive candidate)"}], "fact": "skill-delegation"}
+
+[exit=1]

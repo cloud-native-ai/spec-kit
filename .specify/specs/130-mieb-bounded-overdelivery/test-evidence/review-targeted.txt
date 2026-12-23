@@ -1,0 +1,547 @@
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py tests/contract/test_fast_fail_discipline.py tests/contract/test_pinning_distribution.py tests/contract/test_decision_governance_contracts.py tests/contract/test_instructions_section_propagation.py tests/contract/test_instructions_size_budget.py tests/contract/test_instructions_budget_superagent_section.py tests/contract/test_mirror_parity_suite.py tests/contract/test_declaration_facts.py tests/contract/test_confirmation_gates_sweep.py tests/contract/test_closure_hard_gate.py tests/integration/test_acceptance_smoke.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1448 items]
+
+........................................................................ [  4%]
+........................................................................ [  9%]
+...........F.......................F.................................... [ 14%]
+........................................................................ [ 19%]
+...........F............F...........F..........................F........ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+.....................................................................F.. [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+...................................F.................................... [ 94%]
+...........................................F.F..F......FF......F........ [ 99%]
+...F....                                                                 [100%]
+=================================== FAILURES ===================================
+______________________ test_a17_instance_points_sentinel _______________________
+[gw102] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_a17_instance_points_sentinel():
+        """C-17: anti-vacuity for C-16 -- the convergence actually happened."""
+        total = sum(
+            1 for rel in INSTANCE_POINTS for line in _lines(ROOT / rel) if AMBIENT_POINTER in line
+        )
+        assert total >= 1, "C-17 sentinel: no instance point gained a pointer at all"
+>       assert total == len(INSTANCE_POINTS), (
+            f"C-17 sentinel: {total} pointer lines across {len(INSTANCE_POINTS)} points -- "
+            "'zero body changes' must mean 'only pointers were added', not 'nothing was done'"
+        )
+E       AssertionError: C-17 sentinel: 9 pointer lines across 8 points -- 'zero body changes' must mean 'only pointers were added', not 'nothing was done'
+E       assert 9 == 8
+E        +  where 8 = len({'skills/external/draw-diagram/SKILL.md': '静默降级', 'skills/internal/clarify-artifact/SKILL.md': 'If no `requirements.md... silently degrade to inline goal creation', 'skills/internal/implement-feature/SKILL.md': 'Writability pre-probe', ...})
+
+tests/contract/test_fast_fail_discipline.py:941: AssertionError
+__________________ test_x22_cross_discipline_change_recorded ___________________
+[gw114] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_x22_cross_discipline_change_recorded():
+        """C-22: this is the only change to a Feature-051-owned artifact, traced in four places."""
+        traces = (
+            SPEC_DIR / "plan.md",
+            SPEC_DIR / "feature-ref.md",
+            ROOT / ".specify" / "memory" / "features" / "051.md",
+            ROOT / ".specify" / "memory" / "features" / "052.md",
+        )
+        for tr in traces:
+>           assert tr.is_file(), f"C-22: trace location missing: {tr.relative_to(ROOT)}"
+E           AssertionError: C-22: trace location missing: .specify/memory/features/051.md
+E           assert False
+E            +  where False = is_file()
+E            +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery/.specify/memory/features/051.md').is_file
+
+tests/contract/test_fast_fail_discipline.py:1449: AssertionError
+__________________ test_a16_instance_points_one_pointer_each ___________________
+[gw101] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_a16_instance_points_one_pointer_each():
+        """C-16: each named instance point carries exactly one pointer, its body verbatim intact."""
+        assert len(INSTANCE_POINTS) == 8, (
+            f"C-16: the closed enumeration holds {len(INSTANCE_POINTS)} files; the contract names 8"
+        )
+        for rel, fragment in INSTANCE_POINTS.items():
+            path = ROOT / rel
+            assert path.is_file(), f"C-16: enumerated instance point does not exist: {rel}"
+            lines = _lines(path)
+            hits = [line for line in lines if AMBIENT_POINTER in line]
+>           assert len(hits) == 1, f"C-16: {rel} carries {len(hits)} pointer lines; expected exactly 1"
+E           AssertionError: C-16: skills/internal/implement-feature/SKILL.md carries 2 pointer lines; expected exactly 1
+E           assert 2 == 1
+E            +  where 2 = len(['  shape as a NEW test name (§ Test runs and `.specify/shared/guidelines/fast-fail.md` own the', '本 skill 中"即停 / 即中止 / 不得静默降级"一类规则是快速失败纪律的既有**实例**;其判据与两份清单的唯一真源是 `.specify/shared/guidelines/fast-fail.md`(本 skill 引用它,MUST NOT 复述它)。'])
+
+tests/contract/test_fast_fail_discipline.py:926: AssertionError
+___________________ test_inverse_samples[framework-map-rows] ___________________
+[gw142] linux -- Python 3.11.11 /usr/bin/python3
+
+case = <function _inv_framework_map at 0x7f6a01f5a520>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33393/popen-gw142/test_inverse_samples_framework0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:670: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:579: in _inv_framework_map
+    _framework_map_rows(source)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+map_text = '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+
+    def _framework_map_rows(map_text: str) -> None:
+        for path in (
+            ".specify/shared/definitions/pinning-definitions.md",
+            ".specify/shared/guidelines/pinning-guidelines.md",
+            ".specify/shared/patterns/pinning-pattern.md",
+        ):
+            lines = [line for line in map_text.splitlines() if path in line and line.strip().startswith("|")]
+>           assert len(lines) == 1, f"framework map carries {len(lines)} rows for {path}; expected 1"
+E           AssertionError: framework map carries 0 rows for .specify/shared/definitions/pinning-definitions.md; expected 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:230: AssertionError
+_______________ test_i10_channel_two_factory_presets_byte_equal ________________
+[gw119] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_i10_channel_two_factory_presets_byte_equal():
+        """C-10: every framework agent preset carries exactly one pair, byte-identical to the owner."""
+        owner = _clause_interval(_text(DOC))
+        assert len(FACTORY_PRESETS) == 18, f"C-10: expected 18 framework agent presets, the constant holds {len(FACTORY_PRESETS)}"  # 087: + reporter; 096: + sdd-observer
+>       assert sorted(ROOT.glob("agents/*.agent.md")) == sorted(FACTORY_PRESETS), (
+            "C-10: the bounded preset set no longer matches agents/*.agent.md -- update the enumeration deliberately"
+        )
+E       AssertionError: C-10: the bounded preset set no longer matches agents/*.agent.md -- update the enumeration deliberately
+E       assert [PosixPath('/...ent.md'), ...] == [PosixPath('/...ent.md'), ...]
+E         
+E         At index 4 diff: PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery/agents/sdd-debt-fixer.agent.md') != PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery/agents/sdd-implement-coordinator.agent.md')
+E         Left contains 2 more items, first extra item: PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery/agents/skill-verifier.agent.md')
+E         Use -v to get more diff
+
+tests/contract/test_fast_fail_discipline.py:1611: AssertionError
+___________________________ test_framework_map_rows ____________________________
+[gw137] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_framework_map_rows():
+>       _framework_map_rows(_read(FRAMEWORK_MAP))
+
+tests/contract/test_pinning_distribution.py:462: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+map_text = '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+
+    def _framework_map_rows(map_text: str) -> None:
+        for path in (
+            ".specify/shared/definitions/pinning-definitions.md",
+            ".specify/shared/guidelines/pinning-guidelines.md",
+            ".specify/shared/patterns/pinning-pattern.md",
+        ):
+            lines = [line for line in map_text.splitlines() if path in line and line.strip().startswith("|")]
+>           assert len(lines) == 1, f"framework map carries {len(lines)} rows for {path}; expected 1"
+E           AssertionError: framework map carries 0 rows for .specify/shared/definitions/pinning-definitions.md; expected 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:230: AssertionError
+_____________________ test_g9_total_equals_frozen_baseline _____________________
+[gw131] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_g9_total_equals_frozen_baseline():
+        """G-9: the live total EQUALS the frozen value (not <=), and violations is empty."""
+        import json
+        frozen = json.loads(_text(GATE_BASELINE))["confirmationGates"]
+        payload = _scan_json()
+>       assert payload["total"] == frozen["total"], (
+            f"G-9: gate total moved from the frozen {frozen['total']} to {payload['total']}; "
+            "the integer headroom on the budget is 0"
+        )
+E       AssertionError: G-9: gate total moved from the frozen 23 to 30; the integer headroom on the budget is 0
+E       assert 30 == 23
+
+tests/contract/test_fast_fail_discipline.py:2028: AssertionError
+_______________________ test_container_audit_empty_delta _______________________
+[gw139] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_container_audit_empty_delta():
+>       _container_audit(ROOT, CONTAINER)
+
+tests/contract/test_pinning_distribution.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery')
+frozen_dir = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery/.specify/specs/120-pinning-methodology/test-evidence/container-baseline')
+overrides = {}
+
+    def _container_audit(root: Path, frozen_dir: Path, overrides: dict | None = None) -> None:
+        overrides = overrides or {}
+        problems = []
+        for name, derive in DERIVATIONS.items():
+            frozen_file = Path(frozen_dir) / name
+            assert frozen_file.is_file(), f"missing frozen container list: {frozen_file}"
+            frozen = [
+                line for line in frozen_file.read_text(encoding="utf-8").splitlines() if line.strip()
+            ]
+            derived = overrides.get(name) or derive(root)
+            delta = sorted(set(derived) ^ set(frozen))
+            if delta:
+                problems.append(f"{name}: {len(delta)} unexpected entries, first: {delta[:3]}")
+>       assert not problems, f"container audit found a non-empty allowed delta: {problems}"
+E       AssertionError: container audit found a non-empty allowed delta: ["scanners.txt: 11 unexpected entries, first: ['scripts/python/declared-branch-check.py', 'scripts/python/validate-checklist.py', 'skills/external/draw-diagram/scripts/check-edge-overlap.py']", "executables.txt: 28 unexpected entries, first: ['scripts/python/channel-probe.py', 'scripts/python/declared-branch-check.py', 'scripts/python/gitignore-gate.py']", "gate-hits.txt: 26 unexpected entries, first: ['gate-006|skills/external/create-docs/SKILL.md|100|destructive|keep_gate', 'gate-006|skills/external/create-docs/SKILL.md|97|destructive|keep_gate', 'gate-007|skills/external/create-docs/SKILL.md|115|destructive|keep_gate']"]
+E       assert not ["scanners.txt: 11 unexpected entries, first: ['scripts/python/declared-branch-check.py', 'scripts/python/validate-che...e-docs/SKILL.md|97|destructive|keep_gate', 'gate-007|skills/external/create-docs/SKILL.md|115|destructive|keep_gate']"]
+
+tests/contract/test_pinning_distribution.py:438: AssertionError
+______________________ test_u4_additive_readings_present _______________________
+[gw88] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_u4_additive_readings_present():
+        text = _text(DRIVER)
+        index_114 = text.find(DRIVER_114_MARK)
+        index_115 = text.find(DRIVER_PARAGRAPH_MARK)
+        print("driver marks: 114 at %d, 115 at %d" % (index_114, index_115))
+        assert index_115 >= 0, (
+            "stage-prompts.md § Independent Verification must carry a `%s` paragraph (C-107)"
+            % DRIVER_PARAGRAPH_MARK
+        )
+        assert 0 <= index_114 < index_115, (
+            "the 115 paragraph must sit immediately after the 114 paragraph (T011); positions "
+            "114=%d 115=%d" % (index_114, index_115)
+        )
+        between = text[index_114:index_115]
+>       assert between.count("\n") <= 2, (
+            "nothing may sit between the 114 paragraph and the 115 paragraph; found %r" % (between,)
+        )
+E       AssertionError: nothing may sit between the 114 paragraph and the 115 paragraph; found '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成并点名载体与当前值。review 的 U4 MUST 读取 review 记录中的评审区间，并与 implement 记录携带的 `REVIEW_BASE`/`REVIEW_HEAD` 比对；不一致即判未完成。\n\n**验证器派发判死读数（119）**：每次验证器子派发 MUST 携带两项判死读数并首先核验，任一触发即判该次派发死亡——墙钟上限 **12 分钟** 与「自上一次 verdict 起连续 **20** 个验证器事件仍无 verdict」。四项事件模型一并声明一次：**验证器事件单位** = 该次子派发自身事件流中的一行事件；**verdict 事件定义** = 携带该次校验结论的事件；**事件流来源** = 该次验证器子派发自身的 stream（不是阶段 watcher 流）；**墙钟的起点** = 该次派发开始时记录的 `wall_clock_start`。两项读数只作用于验证器子派发层：watcher 判定/退出码与 § U5 的阶段 deadline 与重试上限逐字不变。判死后驱动 MUST 直接进入既有 U5 停环动作（状态脊 `stalled` + 四要素上送件；其余动作归 § U5 owner）：该停线 MUST NOT 消耗阶段重试计数，U5 步骤 1–2 对既有终止判定的重试路由逐字不变，MUST NOT 新增 Registry 转态；MUST NOT 向验证器进程发出任何 kill/terminate 信号。判死后验证 MUST 回退为直接重读（由 U4 执行者在该次判死处置内、停线上送之前完成），记录基础短语 `validated: direct re-read`（owner：`../../internal/analyze-artifacts/references/validation-and-report.md` § 5.5；评审侧同形引用 `../../internal/review-sdd-process/SKILL.md` § 5；驱动只引用基础短语，判死原因记录在驱动自有的派发行）。判死原因 `wall-clock` / `no-progress` 记入该派发行的 `cause` 字段。每次派发的读数在该阶段证据记录文件 `test-evidence/<stage>.jsonl` 中追加一行 `row_type: verifier-dispatch`，携带请求的墙钟上限、墙钟起点、实际经过时间、自上次 verdict 起的事件数、结果（`verdict` / `dead`）、原因（`wall-clock` / `no-progress` / `na`）、死亡时的回退行与证据指针。fallback 率 = 判死并回退的派发数 / 该阶段验证器派发总数，由这些行复算；分母为零时 MUST 记字面量 `not_evaluated`，MUST NOT 写 0 或估计值。边界：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'
+E       assert 3 <= 2
+E        +  where 3 = <built-in method count of str object at 0x56062377ab80>('\n')
+E        +    where <built-in method count of str object at 0x56062377ab80> = '**阶段增补读数（114）**：implement 的 U4 MUST 额外读取特性索引行与详情文件的状态面——两载体不是 `Implemented`（即 `Planned → Implemented` 未落账）或彼此不一致即判未完成...：宿主无法派发子代理的路径（`driver-u4` / `host-no-subagent`）不在本判死内、不触发本读数；恰在墙钟边界返回的 verdict 以先到者为序——已持有 verdict 的派发 MUST NOT 被判死。\n'.count
+
+tests/contract/test_closure_hard_gate.py:619: AssertionError
+----------------------------- Captured stdout call -----------------------------
+driver marks: 114 at 7119, 115 at 8578
+______________________ test_prompt_adherence_containment _______________________
+[gw139] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_prompt_adherence_containment():
+>       _containment(_read(ADHERENCE), _read(BASELINE), ROOT)
+
+tests/contract/test_pinning_distribution.py:486: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current_text = '# Prompt Adherence Definitions(提示遵从度评价定义·真源)\n\n> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Eval...行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。\n钉住方法论(怎么把规则跨层钉住,与本评价的分工边界):`shared/definitions/pinning-definitions.md`。\n'
+baseline_text = '# Prompt Adherence Definitions(提示遵从度评价定义·真源)\n\n> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Eval...shared/definitions/script-interface-definitions.md`)。发现性是框架地图的两行(owner 文档行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。\n'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery')
+
+    def _containment(current_text: str, baseline_text: str, root: Path) -> None:
+        segment = "pinning-definitions.md"
+        lines = current_text.splitlines()
+        hits = [line for line in lines if segment in line]
+        assert len(hits) == 1, (
+            f"the 109 owner page carries {len(hits)} lines naming {segment}; exactly one is allowed")
+        assert "shared/definitions/pinning-definitions.md" in hits[0], (
+            "the single added line must be a path pointer to the owner page")
+        assert _resolve(root, "shared/definitions/pinning-definitions.md"), (
+            "the added pointer does not resolve")
+        removed = "\n".join(line for line in lines if segment not in line)
+>       assert removed == baseline_text.rstrip("\n"), (
+            "removing the single allowed line does not reproduce the implementation-entry baseline")
+E       AssertionError: removing the single allowed line does not reproduce the implementation-entry baseline
+E       assert '# Prompt Adh...令或 skill 包装器。' == '# Prompt Adh...令或 skill 包装器。'
+E         
+E         Skipping 190 identical leading characters in diff, use -v to show
+E         - .md`,安装为 `.specify/shared/definitions/prompt-adherence-definitions.md`。它拥有受评价的前提链、双层模型、信号目录(行与准入判据)、读取契约字段含义、盲区登记与本特性红线;任何其他承载这些事实的表面 MUST 指向本文件,MUST NOT 复述其表格或枚举。分工(FR-019):本文件拥有**含义**;五个声明事实 `shared/declarations/facts/prompt-adherence-*.yaml` 拥有**值域**,经 `scripts/python/declaration_reader.py` 读取;引擎 `scripts/python/prompt-adherence.py` 拥有 **schema 与行为**;框架地图与任何技能/命令面只携带指针。
+E         ?           ---------
+E         + .md`,安装为 `shared/definitions/prompt-adherence-definitions.md`。它拥有受评价的前提链、双层模型、信号目录(行与准入判据)、读取契约字段含义、盲区登记与本特性红线;...
+E         
+E         ...Full output truncated (194 lines hidden), use '-vv' to show
+
+tests/contract/test_pinning_distribution.py:293: AssertionError
+_____________________________ test_gate_neutrality _____________________________
+[gw152] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_gate_neutrality() -> None:
+        """C-405: zero new gate hits against the re-baselined reading; FR-025 stays byte-identical."""
+        record = read(GATE_RECORD)
+        effective = {
+            key: int(re.search(rf"^{key}: (\d+)$", record, re.M).group(1))
+            for key in (
+                "effective_baseline_blocking",
+                "effective_baseline_destructive",
+                "effective_baseline_governance_kept",
+                "effective_baseline_reversible",
+                "effective_baseline_violations",
+            )
+        }
+        assert effective["effective_baseline_blocking"] == 30, (
+            "the recorded effective baseline is not the merged-tree re-baselined 30"
+        )
+    
+        current = run_scanner_summary()
+        assert current["violations"] == effective["effective_baseline_violations"] == 0, (
+            current
+        )
+        for key in ("blocking", "destructive", "governance_kept", "reversible"):
+            assert current[key] == effective[f"effective_baseline_{key}"], (key, current, effective)
+    
+        # Zero NEW hits on the feature-touched faces: only the two pre-existing
+        # dispatch-recipes members appear, nothing else touched by this feature does.
+        scan = subprocess.run(
+            [sys.executable, str(SCANNER), "--json"],
+            capture_output=True,
+            text=True,
+            cwd=str(ROOT),
+        )
+        assert scan.returncode == 0, scan.stderr
+        gates = json.loads(scan.stdout)["gates"]
+        hits = [gate for gate in gates if gate["file"] in FEATURE_TOUCHED_FACES]
+        assert len(hits) == 2, [(gate["file"], gate["line"]) for gate in hits]
+        assert all(gate["file"].endswith("dispatch-recipes.md") for gate in hits), hits
+    
+        # FR-025 preservation: the three owner artifacts are byte-identical to the effective
+        # baseline (default fbab7a45c; no recorded re-baseline ruling replaces it).
+        quiet = subprocess.run(
+            ["git", "diff", "--quiet", f"{FR025_BASELINE}..HEAD", "--", *FR025_PATHS],
+            cwd=str(ROOT),
+        )
+>       assert quiet.returncode == 0, (
+            "the FR-025 preservation owners drifted from the effective baseline"
+        )
+E       AssertionError: the FR-025 preservation owners drifted from the effective baseline
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['git', 'diff', '--quiet', 'fbab7a45c..HEAD', '--', 'shared/declarations/facts/driver-completion...oop-driver/references/watch-model.md', 'skills/external/sdd-loop-driver/references/efficiency-model.md'], returncode=1).returncode
+
+tests/contract/test_decision_governance_contracts.py:562: AssertionError
+___________________ test_residual_total_within_sc002_target ____________________
+[gw98] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_residual_total_within_sc002_target() -> None:
+        if not BASELINE.is_file():
+            pytest.skip("baseline.json not present (pre-implementation checkout)")
+        baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+        payload = run_scanner()
+        cap = baseline["total"] * 0.25
+>       assert payload["total"] <= cap, (
+            f"SC-002 target missed: residual {payload['total']} > 25% of baseline {baseline['total']}"
+        )
+E       AssertionError: SC-002 target missed: residual 30 > 25% of baseline 93
+E       assert 30 <= 23.25
+
+tests/contract/test_confirmation_gates_sweep.py:164: AssertionError
+___________________ test_no_reversible_gates_remain_blocking ___________________
+[gw186] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_no_reversible_gates_remain_blocking() -> None:
+        payload = run_scanner()
+        reversible = [g for g in payload["gates"] if g["action_class"] == "reversible"]
+>       assert reversible == [], (
+            "reversible gates still present in blocking form: "
+            + ", ".join(f"{g['file']}:{g['line']}" for g in reversible[:10])
+        )
+E       AssertionError: reversible gates still present in blocking form: skills/external/sdd-loop-driver/references/dispatch-recipes.md:200
+E       assert [{'action_cla...te-012', ...}] == []
+E         
+E         Left contains one more item: {'action_class': 'reversible', 'evidence': '两级判据:可逆动作自动执行', 'file': 'skills/external/sdd-loop-driver/references/dispatch-recipes.md', 'id': 'gate-012', ...}
+E         Use -v to get more diff
+
+tests/contract/test_confirmation_gates_sweep.py:152: AssertionError
+______________________ test_in_set_structural_invariants _______________________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_in_set_structural_invariants():
+        base, end = _sha_rows()
+        entry = _entry_sha()
+        rows = _name_status(base, end)
+        readings: list[str] = []
+    
+        # (1) generated copies — content parity, not mere presence.
+        for source in EDITED_SOURCES:
+            for candidate in DECLARED_COPIES:
+                if not candidate.startswith(".specify/"):
+                    continue
+                if not candidate.endswith(source.split("/")[-1]):
+                    continue
+                src_bytes = _bytes(ROOT / source)
+                copy_bytes = _bytes(ROOT / candidate)
+                readings.append("mirror %s == %s: %s"
+                                % (source, candidate, src_bytes == copy_bytes and bool(src_bytes)))
+                assert src_bytes and src_bytes == copy_bytes, (
+                    "the mirror %s must be byte-identical to its source %s (C-205)" % (candidate, source)
+                )
+        for argv, label in (
+            (["python3", "scripts/python/sync-mirrors.py", "--check"], "sync-mirrors --check"),
+            (["python3", "scripts/python/regen-command-copies.py", "--check"],
+             "regen-command-copies --check"),
+        ):
+            proc = subprocess.run(argv, cwd=str(ROOT), capture_output=True, text=True)
+            readings.append("%s rc=%d" % (label, proc.returncode))
+            assert proc.returncode == 0, (
+                "%s must stay clean — a copy that is present but not equal to its generator output is "
+                "not parity (C-205):\n%s" % (label, proc.stdout + proc.stderr)
+            )
+        for copy in DECLARED_COPIES:
+            if copy.startswith(".specify/"):
+                continue
+            assert OWNER_ANCHOR in _text(ROOT / copy), (
+                "the per-tool copy %s must carry the pointer line" % copy
+            )
+    
+        # (2) edited sources.
+        owner_text = _text(OWNER)
+        assert FOUR_CONDITIONS in owner_text and FOUR_TRANSITIONS in owner_text, (
+            "the owner page's four conditions and four transitions must still be present in the "
+            "judged tree (C-205)"
+        )
+        driver_text = _text(DRIVER)
+        assert "四条件同时成立" in driver_text, "the driver reference must keep its four-condition literal"
+        assert "三条件同时成立" not in driver_text, (
+            "the driver reference must not carry the old three-condition wording"
+        )
+        paragraph = _driver_paragraph()
+        assert paragraph, "the driver reference must carry the 115 paragraph"
+        added, removed = _changed_lines(base, end, DRIVER_REL)
+        stray = [line for line in added if line.strip() and line not in paragraph]
+        readings.append("driver added lines %d / removed %d / stray %d"
+                        % (len(added), len(removed), len(stray)))
+        assert not removed, "the driver reference edit must be additive; removed: %r" % (removed,)
+>       assert not stray, (
+            "the driver reference may add only the 115 paragraph (with its owner pointer); stray "
+            "added lines: %r" % (stray,)
+        )
+E       AssertionError: the driver reference may add only the 115 paragraph (with its owner pointer); stray added lines: ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶段证据索引中的 `CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` / `CLOSURE_READING_AT`）：载荷缺失、为空或不可解析，或身份行缺失、不可解析、`CLOSURE_READING_COMMIT` 不等于被校验收尾提交的第一父提交（`git rev-parse <收尾提交>^`），即判未完成并具名；(2) 载荷 `verdict` 非 `accept` 即判未完成，具名 reasons 与载荷指针；(3) 在 implement 收尾提交的确切树（该提交之树，两载体已为 `Implemented`）上独立复跑同一判定引擎，载荷 `waived` 非空时以相同豁免集逐条 `--waive CODE:TARGET` 复现，`waived` 为空时复跑不带豁免；复跑 `verdict` 非 `accept` 即判未完成；复跑的读数捕获通道 MUST NOT 覆盖执行侧载荷——用独立路径（如 `$EVIDENCE_DIR/u4-rerun.json`）或标准输出；豁免集无法复现时两读数不可比，判未完成并点名；(4) 读数身份匹配是可比性前置条件；身份匹配后两读数只在 `verdict` 上要求一致——`claimed_status` 的执行侧 `Planned` 与 U4 侧 `Implemented` 是预期差异；(5) U4 读数（命令、退出码、`verdict`、载荷指针）按既有 `stage-status` 行约定留痕（owner：`skills/external/sdd-loop-driver/references/efficiency-model.md` § 2.4；行落 `EVIDENCE_DIR`）；(6) 收口后包含性读数（一次性、有界）：收尾提交落账之后，U4 MUST 先把 `verification.md` 的 `HARD_GATE_END_SHA` 行由实现阶段写入的收尾前值重写为被校验收尾提交本身并提交该记录行，再运行 `tests/contract/test_closure_hard_gate.py`，由守卫读取 `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA` 判定 `base..end`，并把读数（判定条目数、派生集合规模、逐类结构不变量）落入 `EVIDENCE_DIR`；END 行缺失、不可重写或守卫非绿即判未完成；判定范围恰为 `base..end`，`end` 之后的任何提交不受本门约束。任一读数缺失、为空、不可解析、读数身份不匹配、非 `accept`、两读数 `verdict` 不一致、豁免集无法复现，或收口后包含性读数缺失 / 非绿，阶段 MUST 判未完成并点名缺失项或读数与载荷指针，下一阶段 MUST NOT 派发。义务定义见 `shared/workflow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+E       assert not ['**阶段增补读数（115）**：implement 的 U4 MUST 额外执行记录式硬门的两个读数与一次收口后包含性读数——(1) 读取 `$EVIDENCE_DIR/closure-verdict.json` 及其读数身份行（阶...ow/acceptance-hardening.md` § Feature Status § The record-based hard gate at implement close-out（本段只携带读数程序与指针，不复述定义）。']
+
+tests/contract/test_closure_hard_gate.py:933: AssertionError
+____________________________ test_acceptance_smoke _____________________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33393/popen-gw12/test_acceptance_smoke0')
+
+    def test_acceptance_smoke(tmp_path):
+        """The three sub-checks, one run, one evidence file — and no green without each of them."""
+        results = []
+    
+        # ---- sub-check 1: `specify init` on a tmp_path fixture ------------------ #
+        specify = _specify_bin()
+        project = "smoke-081"
+        init = _run([specify] + INIT_ARGS, tmp_path)
+        project_dir = tmp_path / project
+        spec_tree = project_dir / ".specify"
+        generated = sorted(
+            str(p.relative_to(project_dir)) for p in spec_tree.iterdir()
+        ) if spec_tree.is_dir() else []
+        results.append({
+            "sub": 1,
+            "heading": "specify init builds a `.specify/` tree from the checkout's own templates",
+            "name": "specify init",
+            "command": "%s %s   # cwd: <tmp_path>" % (Path(specify).name, " ".join(INIT_ARGS)),
+            "exit": init.returncode,
+            "note": "generated: %s" % (", ".join(generated) or "<none>"),
+            "detail": init.stdout + init.stderr,
+        })
+    
+        # ---- sub-check 2: the closure checker on both fixture sets -------------- #
+        for case, expected_exit, expected_verdict in (
+            ("positive", 0, "accept"),
+            ("negative", 1, "block"),
+        ):
+            fixture = FIXTURES / case
+            command = [sys.executable, str(CHECKER), "--spec-dir", str(fixture), "--json"]
+            proc = _run(command, ROOT)
+            try:
+                payload = json.loads(proc.stdout) if proc.stdout.strip() else {}
+            except json.JSONDecodeError:
+                payload = {}
+            codes = [reason.get("code") for reason in payload.get("reasons", [])]
+            results.append({
+                "sub": 2,
+                "heading": "the closure checker on both fixture sets",
+                "name": "closure checker on %s" % case,
+                "command": "python3 %s --spec-dir tests/fixtures/acceptance-hardening/%s --json"
+                           % (CHECKER_REL, case),
+                "exit": proc.returncode,
+                "note": "verdict=%s reasons=%s" % (payload.get("verdict"), codes),
+                "detail": proc.stderr,
+                "expected_exit": expected_exit,
+                "expected_verdict": expected_verdict,
+                "verdict": payload.get("verdict"),
+                "codes": codes,
+            })
+    
+        # ---- sub-check 3: the per-tool command copies still match their source --- #
+        regen = _run([sys.executable, REGEN_REL, "--check"], ROOT)
+        results.append({
+            "sub": 3,
+            "heading": "the per-tool command copies still match their templates",
+            "name": "per-tool command copies",
+            "command": "python3 %s --check" % REGEN_REL,
+            "exit": regen.returncode,
+            "note": ("mismatches: %d" % len(regen.stdout.splitlines())) if regen.returncode else "mismatches: none",
+            "detail": regen.stdout + regen.stderr,
+        })
+    
+        _write_evidence(results)
+    
+        # ---- assertions, one per sub-check, each naming its own evidence --------- #
+        assert spec_tree.is_dir(), (
+            "sub-check 1: `specify init` produced no `.specify/` tree under %s (exit %d)\n%s"
+            % (tmp_path, init.returncode, _truncate(init.stdout + init.stderr))
+        )
+        assert init.returncode == 0, (
+            "sub-check 1: `specify init` exited %d\n%s"
+            % (init.returncode, _truncate(init.stdout + init.stderr))
+        )
+        for member in ("templates", "scripts", "memory"):
+>           assert (spec_tree / member).is_dir(), (
+                "sub-check 1: the generated `.specify/` tree has no %r directory; the resolver "
+                "fallback delivered an incomplete template set" % member
+            )
+E           AssertionError: sub-check 1: the generated `.specify/` tree has no 'memory' directory; the resolver fallback delivered an incomplete template set
+E           assert False
+E            +  where False = is_dir()
+E            +    where is_dir = (PosixPath('/tmp/pytest-of-agent/pytest-33393/popen-gw12/test_acceptance_smoke0/smoke-081/.specify') / 'memory').is_dir
+
+tests/integration/test_acceptance_smoke.py:183: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_fast_fail_discipline.py::test_a17_instance_points_sentinel
+FAILED tests/contract/test_fast_fail_discipline.py::test_x22_cross_discipline_change_recorded
+FAILED tests/contract/test_fast_fail_discipline.py::test_a16_instance_points_one_pointer_each
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[framework-map-rows]
+FAILED tests/contract/test_fast_fail_discipline.py::test_i10_channel_two_factory_presets_byte_equal
+FAILED tests/contract/test_pinning_distribution.py::test_framework_map_rows
+FAILED tests/contract/test_fast_fail_discipline.py::test_g9_total_equals_frozen_baseline
+FAILED tests/contract/test_pinning_distribution.py::test_container_audit_empty_delta
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+FAILED tests/contract/test_pinning_distribution.py::test_prompt_adherence_containment
+FAILED tests/contract/test_decision_governance_contracts.py::test_gate_neutrality
+FAILED tests/contract/test_confirmation_gates_sweep.py::test_residual_total_within_sc002_target
+FAILED tests/contract/test_confirmation_gates_sweep.py::test_no_reversible_gates_remain_blocking
+FAILED tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+FAILED tests/integration/test_acceptance_smoke.py::test_acceptance_smoke - As...
+================ 15 failed, 1433 passed, 384 warnings in 11.19s ================
+# failed-name list written: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-targeted-failed-names.txt (15 entries) passes=1

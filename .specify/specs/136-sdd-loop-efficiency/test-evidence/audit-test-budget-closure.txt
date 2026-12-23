@@ -1,0 +1,6 @@
+exit=0
+slots=baseline:1 closure:1 reruns=0 exceptions=0 unknown=0 environment_failures=0
+stages=6 complete=6
+0 latest=none
+status=ok
+

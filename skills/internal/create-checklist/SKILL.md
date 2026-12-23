@@ -1,6 +1,6 @@
 ---
 name: create-checklist
-description: Generate a requirements-quality checklist for the current feature — "unit tests for requirements writing" that validate the quality, clarity and completeness of requirements rather than implementation behaviour. Produces a NEW dated checklist file under the requirements directory, items numbered from CHK001 in question form, grouped by quality dimension, ≥80% traceable to a requirement or an explicit gap, soft-capped at 40. Use this when the user mentions ["checklist", "requirements checklist", "质量检查清单", "需求质量", "CHK", "unit tests for english", "spec quality gate", "需求验收清单", "quality dimensions"].
+description: Generate a requirements-quality checklist for the current feature — "unit tests for requirements writing" that validate the quality, clarity and completeness of requirements rather than implementation behaviour. Produces a NEW dated checklist file under the requirements directory, items numbered from CHK001 in question form, grouped by quality dimension, with the traceability floor, forbidden leading words and soft cap owned by the methodology page (`shared/guidelines/checklist-methodology.md`) and the engine constants in `scripts/python/validate-checklist.py`. Use this when the user mentions ["checklist", "requirements checklist", "质量检查清单", "需求质量", "CHK", "unit tests for english", "spec quality gate", "需求验收清单", "quality dimensions"].
 classification: internal
 skill_id: "<SKILL:.specify/skills/internal/create-checklist/SKILL.md>"
 ---
@@ -105,10 +105,14 @@ an item guarding nothing is visible as *untraceable* instead of passing as cover
 - Apply the methodology: group by quality dimensions (**Completeness · Clarity ·
   Consistency · Measurability · Coverage · Edge Cases · Non-Functional · Dependencies ·
   Ambiguities**); each item is a *question* + a quality-dimension bracket + a traceability
-  reference; **≥80 % of items must carry traceability** (`[Req §X]`, `[Gap]`,
-  `[Ambiguity]`, …); **soft cap 40 items**, prioritized by risk/impact.
+  reference. The traceability floor, the forbidden leading words and the soft cap
+  (including the `**Overflow**:` declaration syntax) are owned by
+  `.specify/shared/guidelines/checklist-methodology.md` and the engine constants
+  `TRACEABILITY_FLOOR_PERCENT`, `FORBIDDEN_LEADING` and `SOFT_CAP_ITEMS` in
+  `scripts/python/validate-checklist.py` — follow that owner page; do not duplicate the
+  thresholds or vocabularies here.
 
-**PROHIBITED**: items starting with "Verify / Test / Confirm / Check" followed by
+**PROHIBITED**: items whose leading word belongs to `FORBIDDEN_LEADING` followed by
 implementation behaviour.
 
 **REQUIRED**: question patterns such as *"Are [X] defined/specified?"* and
@@ -119,7 +123,23 @@ implementation behaviour.
 Follow `.specify/templates/checklist-template.md` for the canonical format. If it is unavailable: an
 H1 title, a purpose/meta block, `##` category sections, and `- [ ] CHK### <item>` lines.
 
-### 7. Report
+### 7. Validate
+
+After generating the checklist and before reporting, run the deterministic validator:
+
+```bash
+python3 .specify/scripts/python/validate-checklist.py <new checklist> --requirements <requirements.md> --json
+```
+
+- On exit 1 (error findings): fix the checklist and rerun until exit 0 before reporting.
+- On exit 2 (input/parse error): stop as an input error and report it.
+- On exit 0: continue to the report.
+
+Write the exit code, the `errors`/`warnings` counts and the overall verdict into the skill report,
+and write that run's `--json` payload to
+`<spec-dir>/test-evidence/checklist-validator-<checklist-stem>.json` as stage evidence.
+
+### 8. Report
 
 Output: file path, item count, focus areas, depth level, and any user-specified items that
 were incorporated.
@@ -152,7 +172,7 @@ status **`Implemented → Ready for Review`** when applicable.
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
-1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:create-checklist" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE>`
+1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:create-checklist" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE> --feature <FEATURE>`
    尖括号为本轮运行时值——代入后照抄执行(占位 = 参数名去 --、转下划线、全大写;渲染集 = 引擎 manifest required + source,身份对已带实值)
 2. Exec Quant — `python3 .specify/scripts/python/exec-quant.py --action collect --unit-id "skill:create-checklist" --unit-type skill`；source args when available: `--run-id <RUN_ID>`
 3. Feedback Record — `python3 .specify/scripts/python/feedback-utils.py --action record --unit-id "skill:create-checklist" --unit-type skill --run-id <RUN_ID> --review <REVIEW> --points <POINTS>`

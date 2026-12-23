@@ -1,0 +1,17 @@
+{
+  "class": "must-not-decompose",
+  "class_evidence_contains": "atomic-acceptance",
+  "deciding_shape": "atomic-acceptance",
+  "decision": "pass",
+  "degree_rationale": 1,
+  "degree_refusals": 0,
+  "digest": "c09c61c0df8a17187a596b35a42e26da793067f41311b55c94e7df15710d8fb7",
+  "effective_reason": "single-unit",
+  "exit_status": 0,
+  "facts_mutation": null,
+  "finding_codes": [],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "atomic-acceptance",
+  "units": 1
+}

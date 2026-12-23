@@ -782,8 +782,8 @@ def test_a7_section_counts_20_to_21_and_21_to_22():
     ambient section is added to the template and carried into live by the T021
     regeneration (41 -> 42 template, 42 -> 43 live).
     """
-    TPL_EXPECTED = 43  # 2026-12-14 Feature 125 Gitignore Discipline: +1 ambient section
-    LIVE_EXPECTED = 44  # the reconcile carries that same section into the live file
+    TPL_EXPECTED = 44  # 2026-12-18 Feature 130 MIEB ambient section: +1
+    LIVE_EXPECTED = 45  # the reconcile carries that same section into the live file
     tpl = sum(1 for line in _lines(INSTR) if line.startswith("## "))
     live = sum(1 for line in _lines(INSTR_LIVE) if line.startswith("## "))
     assert tpl == TPL_EXPECTED, (

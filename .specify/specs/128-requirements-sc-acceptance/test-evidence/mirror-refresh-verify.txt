@@ -1,0 +1,64 @@
+# Final mirror refresh-verify — 2026-12-16 (implement pkg7, T041)
+
+Package: pkg7 / attempt pkg7-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (FR-018, FR-019; Mirror Obligations rows 1–10)
+
+## 1. sync-mirrors --check (run twice — repeatable zero drift)
+$ python3 scripts/python/sync-mirrors.py --check   # run 1
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+exit=0
+$ python3 scripts/python/sync-mirrors.py --check   # run 2
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+exit=0
+
+## 2. Byte-identical cmp for every touched source/mirror pair (rows 1–10)
+$ cmp templates/requirements-template.md .specify/templates/requirements-template.md
+exit=0   # row 1
+$ cmp templates/plan-template.md .specify/templates/plan-template.md
+exit=0   # row 2
+$ cmp shared/guidelines/requirements-guidelines.md .specify/shared/guidelines/requirements-guidelines.md
+exit=0   # row 3
+$ cmp shared/workflow/acceptance-hardening.md .specify/shared/workflow/acceptance-hardening.md
+exit=0   # row 4
+$ cmp shared/workflow/expression-gates.md .specify/shared/workflow/expression-gates.md
+exit=0   # row 5
+$ cmp shared/declarations/facts/driver-gate-roster.yaml .specify/shared/declarations/facts/driver-gate-roster.yaml
+exit=0   # row 6
+$ cmp skills/internal/create-requirements/SKILL.md .specify/skills/internal/create-requirements/SKILL.md
+exit=0   # row 7
+$ cmp skills/internal/create-plan/SKILL.md .specify/skills/internal/create-plan/SKILL.md
+exit=0   # row 8
+$ cmp skills/external/sdd-loop-driver/scripts/pre-analyze-check.py .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py
+exit=0   # row 9
+$ cmp scripts/python/validate-requirements.py .specify/scripts/python/validate-requirements.py
+exit=0   # row 10
+
+## 3. Tree state
+$ git status --porcelain -- templates shared skills scripts
+(empty above = no mirror/source edits from this refresh-verify)
+$ git status --porcelain -- .specify/templates .specify/shared .specify/skills .specify/scripts
+(empty above = mirrors unchanged)

@@ -1,0 +1,26 @@
+# US3 lint guard run — 127-deterministic-checklist-gate — T021 (PKG-2, US3)
+# date: 2026-12-16
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <US3 lint fixture subset: 16 unit nodes covering three lint rules red/green>
+# rules: scope-predicate-drift, modal-verb-consistency, credential-channel-cross-reference
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_validate_checklist.py::test_lint_scope_predicate_consistent_sample_is_green tests/unit/test_validate_checklist.py::test_lint_scope_predicate_quantifier_drift_is_red tests/unit/test_validate_checklist.py::test_lint_scope_predicate_condition_drift_is_red tests/unit/test_validate_checklist.py::test_lint_scope_predicate_subject_drift_is_red tests/unit/test_validate_checklist.py::test_lint_modal_fr_missing_modal_is_red tests/unit/test_validate_checklist.py::test_lint_modal_variant_is_red tests/unit/test_validate_checklist.py::test_lint_modal_fr_sc_tier_mismatch_is_red tests/unit/test_validate_checklist.py::test_lint_modal_descriptive_sc_is_exempt tests/unit/test_validate_checklist.py::test_lint_modal_inline_code_span_examples_are_not_matched tests/unit/test_validate_checklist.py::test_lint_modal_consistent_sample_is_green tests/unit/test_validate_checklist.py::test_lint_credential_dangling_anchor_is_red tests/unit/test_validate_checklist.py::test_lint_credential_one_way_reference_is_red tests/unit/test_validate_checklist.py::test_lint_credential_conflict_pairing_is_red tests/unit/test_validate_checklist.py::test_lint_credential_non_triggered_sample_is_green tests/unit/test_validate_checklist.py::test_lint_credential_consistent_pairing_is_green tests/unit/test_validate_checklist.py::test_lint_red_fixtures_emit_rule_named_findings_and_exit_1
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [17 items]
+
+.................                                                        [100%]
+=============================== warnings summary ===============================
+tests/unit/test_validate_checklist.py:35: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/tests/unit/test_validate_checklist.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 17 passed, 192 warnings in 6.29s =======================
+
+# exit_status=0

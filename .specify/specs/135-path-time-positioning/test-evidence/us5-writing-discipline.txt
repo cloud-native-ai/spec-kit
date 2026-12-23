@@ -1,0 +1,64 @@
+# US5 writing discipline and instructions boundary (T051)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg5` · attempt `pkg5-a1`
+- date: 2026-12-22
+- feature base: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`
+
+## Remediation before the final scan
+
+The new engine `scripts/python/path-time-positioning.py` initially carried `(Feature 135)` in its module docstring, which matched the client-neutrality banned pattern `\bFeature\s+\d{3}\b`. The docstring was changed to `"""Read-only deterministic path-time positioning engine."""`, the engine mirror was resynced, and the replay below is clean.
+
+## Scan: client-neutrality banned patterns, confirmation-gate `BLOCKING_RE`, retired literal
+
+Scope: new shipped sources and their mirrors (owner doc, declaration fact, engine) — the only shipped sources introduced by this feature. `BLOCKING_RE` is loaded from `scripts/python/scan-confirmation-gates.py`; retired literal is `\.specify/memory(?![A-Za-z0-9_-])`.
+
+```text
+$ python3 - <<'PY'   # same predicates as tests/contract/test_path_time_positioning_owner.py
+# BANNED: req/requirement NNN, Feature NNN, .specify/specs/NNN-, .specify/features/NNN
+# BLOCKING_RE from scripts/python/scan-confirmation-gates.py
+# RETIRED: .specify/memory(?![A-Za-z0-9_-])
+PY
+scan_scope: new shipped sources and mirrors
+shared/definitions/path-time-positioning-definitions.md: banned={'req/requirement NNN': 0, 'Feature NNN': 0, '.specify/specs/NNN-': 0, '.specify/features/NNN': 0} blocking_hits=0 retired_hits=0
+.specify/shared/definitions/path-time-positioning-definitions.md: banned={'req/requirement NNN': 0, 'Feature NNN': 0, '.specify/specs/NNN-': 0, '.specify/features/NNN': 0} blocking_hits=0 retired_hits=0
+shared/declarations/facts/path-time-positioning.yaml: banned={'req/requirement NNN': 0, 'Feature NNN': 0, '.specify/specs/NNN-': 0, '.specify/features/NNN': 0} blocking_hits=0 retired_hits=0
+.specify/shared/declarations/facts/path-time-positioning.yaml: banned={'req/requirement NNN': 0, 'Feature NNN': 0, '.specify/specs/NNN-': 0, '.specify/features/NNN': 0} blocking_hits=0 retired_hits=0
+scripts/python/path-time-positioning.py: banned={'req/requirement NNN': 0, 'Feature NNN': 0, '.specify/specs/NNN-': 0, '.specify/features/NNN': 0} blocking_hits=0 retired_hits=0
+.specify/scripts/python/path-time-positioning.py: banned={'req/requirement NNN': 0, 'Feature NNN': 0, '.specify/specs/NNN-': 0, '.specify/features/NNN': 0} blocking_hits=0 retired_hits=0
+TOTAL banned=0 blocking_hits=0 retired_hits=0
+.specify/instructions.md: owner_path_hits=0 heading_hits=0
+templates/instructions-template.md: owner_path_hits=0 heading_hits=0
+```
+
+Existing untouched shipped files retain their historical baseline hits (e.g. `shared/guidelines/confirmation-gates.md` policy text); this feature's new/modified content introduces zero hits and no existing file was edited.
+
+## Instructions boundary vs feature base
+
+```text
+$ git diff --exit-code a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- .specify/instructions.md templates/instructions-template.md
+(no output)
+instructions_diff_rc=0
+```
+
+No new resident instructions section; neither instructions file mentions `path-time-positioning-definitions.md` or `# Path-Time Positioning`.
+
+## Guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_owner.py::test_writing_discipline_and_no_new_instructions_section
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py::test_writing_discipline_and_no_new_instructions_section
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.31s ===============================
+t051_rc=0
+```

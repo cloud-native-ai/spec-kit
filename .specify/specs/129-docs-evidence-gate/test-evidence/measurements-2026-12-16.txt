@@ -1,0 +1,70 @@
+# Dated measurements — 2026-12-16 (requirements stage, line 129-docs-evidence-gate)
+# Dated record only; read-only probes were run in the sanctioned scratch root <worktree>/.specify/.tmp/probe129/
+# and are not part of the tracked tree.
+
+## 1. Static anchors (2026-12-16, worktree 129-docs-evidence-gate, base 3152eaa21)
+git --version: git version 2.43.5
+scripts/python/doc-consistency-check.py: 1756 lines
+  FACES (line 42): ("reader", "evidence", "duplicate", "count")
+  GRADE_MARKERS (line 50): ("证据：", "证据:")
+  parse_annotation (line 442); check_evidence (line 464); check_evidence line 480:
+    parsed = parse_annotation(raw) if any(m in raw for m in GRADE_MARKERS) else None
+  last_commit_date (line 406): git -C <parent> log -1 --format=%cs -- <name>
+    empty output -> (None, "no commit history for %s" % path.name)
+  check_evidence lines 520-530: commit is None -> degradation status=not-evaluated
+  check_evidence lines 531-541: as_of < commit -> finding rule=as-of-stale
+  structure action baseline: STRUCTURE_BASELINE_NAME = "structure-baseline.txt" (line 143)
+skills/external/create-docs/scripts/docs-utils.py: 1008 lines
+  actions: scan expire clean archive-check stats validate fix-links audit obligation
+  cmd_validate(root, extra_special=None): lines 221-289; no baseline/exemption parameter
+  main(): validate accepts only --root and --allow-special (repeatable); exit 1 when violations non-empty
+shared/workflow/expression-gates.md: 190 lines
+  section "## 证据分级与 as-of": lines 75-87; line 85 as-of-stale = 早于该文件最后一次提交日期
+  operator rows: G-plan-structure line 49; G-implement-structure line 56 (判据为零新增违规)
+  section "## 结构/链接/构建只是必要条件": lines 89-93 (2026-10-24 快照 violations = 3)
+  section "## 三项基线": lines 108-121 (expression-class close-out baselines, distinct from validate baseline)
+mirrors (cmp -s, 2026-12-16): identical for all three touched pairs
+  scripts/python/doc-consistency-check.py == .specify/scripts/python/doc-consistency-check.py
+  skills/external/create-docs/scripts/docs-utils.py == .specify/skills/create-docs/scripts/docs-utils.py
+  shared/workflow/expression-gates.md == .specify/shared/workflow/expression-gates.md
+related guards (wc -l / grep -c '^def test_'):
+  tests/contract/test_doc_consistency_checker.py 704 / 28
+  tests/contract/test_docs_utils_cli.py 210 / 11
+  tests/unit/test_doc_consistency_rules.py 323 / 14
+  tests/contract/test_expression_gates_doc.py 793 / 21
+  tests/contract/test_expression_gate_wiring.py 618 / 16
+  tests/integration/test_expression_line_pilot.py 601 / 12
+
+## 2. Probe 1 — inline-code marker misdetection (evidence face)
+fixture .specify/.tmp/probe129/probe.md line 6:
+  本行只有行内代码提及 `证据：` 语法（没有真正的标注）。
+command: python3 scripts/python/doc-consistency-check.py --action verify --faces evidence --path .specify/.tmp/probe129/probe.md --format json
+observed: faces.evidence=fail; findings=[{face: evidence, rule: grade-asof-unpaired, path: .specify/.tmp/probe129/probe.md, line: 6,
+          snippet: "本行只有行内代码提及 `证据：` 语法（没有真正的标注）。", fix_direction: "补齐标注（等级与 as-of 成组出现）"}]; rc=1
+
+## 3. Probe 2 — untracked file degrades to not-evaluated (evidence face)
+command:
+  git -C .specify/.tmp/probe129/repo init -q && git -C .specify/.tmp/probe129/repo commit -q --allow-empty -m init
+  # newdoc.md (untracked, 6 lines): 断言（证据：实测，as-of 2026-12-16，source: `pytest -q` exit 0）。
+  python3 scripts/python/doc-consistency-check.py --action verify --faces evidence --path <abs>/repo/newdoc.md --format json
+observed: faces.evidence=not-evaluated; findings=[]; degradations=[{face: evidence, status: not-evaluated,
+          path: .specify/.tmp/probe129/repo/newdoc.md, line: 6, reason: "no commit history for newdoc.md"}]; rc=1
+
+## 4. Probe 3 — pointer-only commit resets the as-of baseline (evidence face)
+fixture .specify/.tmp/probe129/repo2/doc.md committed 2026-12-15 (GIT_AUTHOR_DATE/GIT_COMMITTER_DATE 2026-12-15T10:00:00Z)
+  line: 断言（证据：实测，as-of 2026-12-15，source: `pytest -q` exit 0）。
+before pointer-only commit: faces.evidence=pass; findings=[]; rc=0
+pointer-only commit (2026-12-16T10:00:00Z): inserted pointer reference "见 owner 指针：shared/workflow/expression-gates.md；"
+after pointer-only commit: faces.evidence=fail; findings rule=as-of-stale; rc=1
+git log --format='%cs %s' -- doc.md:
+  2026-12-16 pointer-only
+  2026-12-15 init
+
+## 5. Probe 4 — docs-utils validate has no baseline/exemption surface (evidence from source + repo reading)
+source anchors: cmd_validate has no baseline/exemption input; main() accepts --allow-special only for validate; exit 1 on non-empty violations.
+command: python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root .
+observed: {"violations": []}; rc=0  (this repo currently has zero validate violations; the repeated-reporting defect applies to any project with pre-existing violations, e.g. the 2026-10-24 snapshot violations=3 recorded in expression-gates.md line 92)
+
+## 6. Notes
+- Scratch probes live under <worktree>/.specify/.tmp/probe129/ (gitignored; sanctioned temp root); not committed.
+- Commands/readings above are the reproducibility basis for FR-002…FR-012 and SC-001…SC-004.

@@ -94,8 +94,8 @@ python3 .specify/scripts/python/feedback-utils.py --action <action> [options]
 | Action | Purpose |
 |--------|---------|
 | `record` | Write one entry; idempotent per `(unit_id, run_id)`; increments the count on a new entry. |
-| `status` | Read counters; `should_prompt = count_since_submission >= threshold`. |
-| `list` | List recent entries (filters: `--unit-id`, `--unit-type`, `--since`, `--limit` — `0` = no limit; `--contains <text>` case-insensitive substring over entry summary + body, engine-side read, summary-level output; plus `--slice`, `--kind`, `--disposition`). |
+| `status` | Read counters; `should_prompt = prompt_count >= threshold`, where `prompt_count` is hat-aware: `open_count` (entries without a disposition) in a framework project, `count_since_submission` in a client project. |
+| `list` | List recent entries (filters: `--unit-id`, `--unit-type`, `--since`, `--limit` — `0` = no limit; `--contains <text>` case-insensitive substring over entry summary + body, engine-side read, summary-level output; plus `--slice`, `--kind`, `--disposition`). `--format json` emits `{"count": N, "matches": [...]}`: `count` is the total number of filtered matches before `--limit`, `matches` is the returned page. |
 | `dispose` | Mark one entry's disposition (`--id` + `--to processed|ignored`; optional `--reason`/`--ref` provenance); index and entry frontmatter both updated, body never rewritten. |
 | `mark-submitted` | Reset `count_since_submission` to 0 and stamp `submitted_at` (written to `state/submitted-at.json`; entries are kept). Local bookkeeping only — NOT an upload. |
 | `reindex` | Explicit reconciliation and migration entry point (req 055): derives entries from the entry files, materializes store scalars into `state/`, retires a legacy `index.json`, and reports `migrated`. Idempotent. |
@@ -132,10 +132,25 @@ Entries accumulate across runs. The threshold's default value is owned by
 own; the framework source form is the one to read), and it is overridable via
 `--threshold` or `SPECKIT_FEEDBACK_THRESHOLD`. Only an **explicit** `--threshold`
 that differs from the stored value is persisted — into `state/threshold.json`
-(req 055; env/CLI resolution stays ephemeral). When
-`count_since_submission >= threshold`, `record`/`status` return `should_prompt: true`,
-and the agent surfaces a **single** consolidated prompt. On confirmation, `mark-submitted`
-resets the counter. Below threshold, no prompt appears.
+(req 055; env/CLI resolution stays ephemeral).
+
+Two derived counters are reported by `status` / `record`, and the engine chooses the
+threshold basis from the repo's hat (`framework_hat`):
+
+- `count_since_submission` — entries recorded after `submitted_at`; the **Path B
+  packaging** counter. `mark-submitted` resets it. A client project uses this as
+  `prompt_count`.
+- `open_count` — entries without a disposition (the same set as
+  `list --disposition open`). A framework project digests in place and never submits
+  upstream, so its `prompt_count` is `open_count`; disposing entries (a completed
+  Path A digest) clears it without `mark-submitted`.
+
+`status` / `record` return `prompt_count`, `prompt_basis` (`open` | `submitted`),
+`open_count` and `framework_hat` alongside `should_prompt`, which stays
+`prompt_count >= threshold` (degraded to `false` with `threshold_label` when the
+declaration layer is absent). When `should_prompt` is true, `record`/`status` return
+`should_prompt: true`, and the agent surfaces a **single** consolidated prompt. Below
+threshold, no prompt appears.
 
 ## Dedup & partial runs
 
@@ -201,7 +216,7 @@ the row exists: `docs/reference/history/00-cross-cutting-lessons.md` § 二十�
 
 ## Processing side: package → manual send
 
-When `count_since_submission >= threshold`, the consolidated prompt offers three choices:
+When the engine's `should_prompt` is true, the consolidated prompt offers three choices:
 **package** / **skip this time** / **stop prompting** (raise the threshold). The prompt
 points the user at a user-facing path rather than an engine call — the wording rule that
 requires it is defined once in `shared/guidelines/user-facing-comprehension.md`; under the hood, packaging runs:

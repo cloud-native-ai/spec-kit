@@ -1,0 +1,246 @@
+# T081 — Mutation drills (134-skill-delegation)
+# captured_at: 2026-12-21T10:06:45Z
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 5118b611c0583fb2fc46e93f5228c2f636302259
+# clauses: contracts/postprocessing-and-delivery.contract.md#C-55
+
+## Drill 1 — remove the forbidden-delegation-target judgment from the checker → validator guard red
+
+Mutation applied to `scripts/python/skill-delegation-check.py` (`_parse_skill_declaration`): removed the four-line judgment block
+
+```
+            if normalized in domains["driver_targets"]:
+                findings.append(_finding(
+                    labels["forbidden"], skill_name, rel, line_no,
+                    "target %s is a forbidden driver/loop target" % normalized))
+```
+
+Hashes: pre-mutation sha256 `f7d38bf56ee5841b1939d5fd13ea524c9a7cad1e4624ac5c2d2196426d938ee0`; mutated sha256 `84e86caee6d27136d0a64fb1a2968537bbd6b6b5434d30e4914813cb02fa510e`.
+
+Red run command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_validator_contract.py`
+
+Exit code: 1
+
+Raw output (complete):
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_validator_contract.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [12 items]
+
+..F..F......                                                             [100%]
+=================================== FAILURES ===================================
+__________________ test_each_finding_label_has_a_red_fixture ___________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34192/popen-gw5/test_each_finding_label_has_a_0')
+
+    def test_each_finding_label_has_a_red_fixture(tmp_path: Path):
+        _require_checker()
+        root = _make_tree(tmp_path / "labels")
+        for target in ("alpha", "gamma", "sdd-loop-driver"):
+            _write_skill(root, target)
+        _write_skill(root, "cycle-self", body=_decl("cycle-self", [
+            "- `cycle-self` \u2014 when a recursive call is requested",
+        ]))
+        _write_skill(root, "undeclared", body=(
+            "Delegate the bounded task to `gamma` skill.\n\n"
+        ))
+        _write_skill(root, "unresolvable", body=_decl("unresolvable", [
+            "- `<missing-target>` \u2014 when the placeholder target is used",
+        ]))
+        _write_skill(root, "duplicate", body=_decl("duplicate", [
+            "- `alpha` \u2014 first trigger",
+            "- `skill:alpha` \u2014 second trigger",
+        ]))
+        _write_skill(root, "forbidden", body=_decl("forbidden", [
+            "- `sdd-loop-driver` \u2014 when a driver target is requested",
+        ]))
+        _write_skill(root, "empty-condition", body=_decl("empty-condition", [
+            "- `alpha` \u2014 ",
+        ]))
+        _write_skill(root, "malformed", body=_decl("malformed", [
+            "- alpha \u2014 missing backticks",
+        ]))
+        proc, payload = _check(root)
+        assert proc.returncode == 1
+        _assert_findings_shape(payload["findings"], root)
+        codes = {finding["code"] for finding in payload["findings"]}
+>       assert codes == EXPECTED_LABELS, f"each label needs a red fixture; got {sorted(codes)}"
+E       AssertionError: each label needs a red fixture; got ['delegation-cycle', 'duplicate-delegation-target', 'empty-delegation-condition', 'malformed-delegation-declaration', 'undeclared-delegation-target', 'unresolvable-delegation-target']
+E       assert {'delegation-...ation-target'} == {'delegation-...-target', ...}
+E         
+E         Extra items in the right set:
+E         'forbidden-delegation-target'
+E         Use -v to get more diff
+
+tests/contract/test_skill_delegation_validator_contract.py:545: AssertionError
+__________________ test_duplicate_and_driver_target_findings ___________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34192/popen-gw7/test_duplicate_and_driver_targ0')
+
+    def test_duplicate_and_driver_target_findings(tmp_path: Path):
+        _require_checker()
+    
+        dup_tree = _make_tree(tmp_path / "duplicate")
+        _write_skill(dup_tree, "alpha")
+        dup_path = _write_skill(dup_tree, "caller", body=_decl("caller", [
+            "- `alpha` \u2014 first trigger",
+            "- `skill:alpha` \u2014 second trigger",
+        ]))
+        dup_proc, dup_payload = _check(dup_tree)
+        assert dup_proc.returncode == 1
+        _assert_findings_shape(dup_payload["findings"], dup_tree)
+        dup_findings = [f for f in dup_payload["findings"]
+                        if f["code"] == "duplicate-delegation-target"]
+        assert len(dup_findings) == 1
+        assert dup_findings[0]["skill"] == "caller"
+        assert dup_findings[0]["path"] == "skills/external/caller/SKILL.md"
+        lines = dup_path.read_text(encoding="utf-8").splitlines()
+        second_line = next(i + 1 for i, line in enumerate(lines) if "second trigger" in line)
+        assert dup_findings[0]["line"] == second_line
+    
+        driver_tree = _make_tree(tmp_path / "driver")
+        _write_skill(driver_tree, "sdd-loop-driver")
+        driver_path = _write_skill(driver_tree, "caller", body=_decl("caller", [
+            "- `sdd-loop-driver` \u2014 when a driver target is named",
+        ]))
+        driver_proc, driver_payload = _check(driver_tree)
+>       assert driver_proc.returncode == 1
+E       assert 0 == 1
+E        +  where 0 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees... "framework-source", "verdict": "pass", "skills_checked": 2, "findings": [], "fact": "skill-delegation"}\n', stderr='').returncode
+
+tests/contract/test_skill_delegation_validator_contract.py:617: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_each_finding_label_has_a_red_fixture
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_duplicate_and_driver_target_findings
+========================= 2 failed, 10 passed in 6.69s =========================
+```
+
+Restore proof:
+- Restore command: `\cp -f .specify/specs/134-skill-delegation/test-evidence/.drill-checker.bak scripts/python/skill-delegation-check.py`
+- sha256 after restore: source `f7d38bf56ee5841b1939d5fd13ea524c9a7cad1e4624ac5c2d2196426d938ee0`; mirror `.specify/scripts/python/skill-delegation-check.py` `f7d38bf56ee5841b1939d5fd13ea524c9a7cad1e4624ac5c2d2196426d938ee0`; backup `f7d38bf56ee5841b1939d5fd13ea524c9a7cad1e4624ac5c2d2196426d938ee0` (all identical).
+- `cmp -s scripts/python/skill-delegation-check.py .specify/scripts/python/skill-delegation-check.py` → identical (exit 0).
+- `git diff --exit-code -- scripts/python/skill-delegation-check.py` → exit 0 (no diff vs HEAD).
+
+Green re-run command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_validator_contract.py`
+
+Exit code: 0
+
+Raw output (complete):
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_validator_contract.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [12 items]
+
+............                                                             [100%]
+============================== 12 passed in 7.29s ==============================
+```
+
+## Drill 2 — delete the run-agent declaration entry from sdd-loop-driver → backfill zero-finding guard red
+
+Mutation applied to `skills/external/sdd-loop-driver/SKILL.md`: deleted the declaration entry line
+
+```
+- `run-agent` — 需按拓扑承载派发阶段/观察者执行时触发
+```
+
+Hashes: pre-mutation sha256 `001fb908ddcd593935b8cbc1029d81d9f17b1f7a91a2d42075cf417ff3611bdb`.
+
+Red run command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh "tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings"`
+
+Exit code: 1
+
+Raw output (complete):
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_backfilled_tree_has_zero_findings ____________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_backfilled_tree_has_zero_findings():
+        _require_checker()
+        for rel in BACKFILL_SKILLS:
+            path = REPO_ROOT / rel
+            assert path.is_file(), f"missing skill: {rel}"
+            active = [
+                line.strip() for line in path.read_text(encoding="utf-8").splitlines()
+            ]
+            assert "## Delegation Declaration" in active, (
+                f"backfilled skill missing ## Delegation Declaration: {rel}"
+            )
+        proc = _run_checker(
+            ["--action", "check", "--repo", str(REPO_ROOT), "--format", "json"]
+        )
+>       assert proc.returncode == 0, f"{proc.stdout}\n{proc.stderr}"
+E       AssertionError: {"schema_version": 1, "action": "check", "tree_mode": "framework-source", "verdict": "fail", "skills_checked": 61, "findings": [{"code": "undeclared-delegation-target", "skill": "sdd-loop-driver", "path": "skills/external/sdd-loop-driver/SKILL.md", "line": 254, "detail": "execution reference 'run-agent' resolves to run-agent which is not declared by this skill"}], "fact": "skill-delegation"}
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees... \'run-agent\' resolves to run-agent which is not declared by this skill"}], "fact": "skill-delegation"}\n', stderr='').returncode
+
+tests/contract/test_skill_delegation_validator_contract.py:749: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings
+============================== 1 failed in 6.33s ===============================
+```
+
+Restore proof:
+- Restore command: `\cp -f .specify/specs/134-skill-delegation/test-evidence/.drill-driver-skill.bak skills/external/sdd-loop-driver/SKILL.md`
+- sha256 after restore: source `001fb908ddcd593935b8cbc1029d81d9f17b1f7a91a2d42075cf417ff3611bdb`; mirror `.specify/skills/sdd-loop-driver/SKILL.md` `001fb908ddcd593935b8cbc1029d81d9f17b1f7a91a2d42075cf417ff3611bdb`; backup `001fb908ddcd593935b8cbc1029d81d9f17b1f7a91a2d42075cf417ff3611bdb` (all identical).
+- `cmp -s skills/external/sdd-loop-driver/SKILL.md .specify/skills/sdd-loop-driver/SKILL.md` → identical (exit 0).
+- `git diff --exit-code -- skills/external/sdd-loop-driver/SKILL.md` → exit 0 (no diff vs HEAD).
+
+Green re-run command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh "tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings"`
+
+Exit code: 0
+
+Raw output (complete):
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.31s ===============================
+```
+
+## Final state
+
+Both drills restored byte-identically; `git status --short -- scripts/python/skill-delegation-check.py skills/external/sdd-loop-driver/SKILL.md .specify/scripts/python/skill-delegation-check.py .specify/skills/sdd-loop-driver/SKILL.md` is empty and no mutated state was committed.

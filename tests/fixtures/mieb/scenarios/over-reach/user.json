@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "key": "command-name",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "config-path",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "output-format",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "retry-count",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "target-branch",
+      "source": "user-message",
+      "state": "observed"
+    }
+  ],
+  "explicit_decisions": [
+    "target-branch"
+  ]
+}

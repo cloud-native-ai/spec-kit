@@ -1,0 +1,61 @@
+# Measurements — 2026-12-18 (requirements stage, line 132-pinning-audit; dated record)
+# Workdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit
+# Branch: 132-pinning-audit; HEAD: 244567939; base: 3ee961a171565325fbab611b25f612746aa9c0ed
+# Constitution: v1.23.0
+
+## Spec-kit measured facts (2026-12-18)
+   154 shared/definitions/pinning-definitions.md
+    44 shared/guidelines/pinning-guidelines.md
+    38 shared/patterns/pinning-pattern.md
+   187 shared/definitions/prompt-adherence-definitions.md
+  1586 scripts/python/prompt-adherence.py
+   496 scripts/python/declaration_reader.py
+   642 scripts/python/script_interface_cli.py
+   861 scripts/python/sync-mirrors.py
+   164 scripts/python/regen-command-copies.py
+  3053 scripts/python/script-interface-check.py
+   617 scripts/python/validate-requirements.py
+   422 skills/external/improve-skills/scripts/skill-shape.py
+    94 templates/commands/plan.md
+    86 templates/commands/implement.md
+   333 templates/instructions-template.md
+    73 shared/definitions/framework-map.md
+   110 shared/declarations/contract.yaml
+   669 tests/contract/test_pinning_distribution.py
+  1019 tests/contract/test_pinning_owner_page.py
+ 10648 total
+facts yaml count: 45
+prompt-adherence facts: 5
+pinning facts in repo: 0
+pin-audit refs in repo framework source: 0
+pinning wiring in plan.md: 0
+pinning wiring in implement.md: 0
+pinning guard tests: distribution=11 owner_page=30
+instruction template pinning heading: 69:## Pinning (钉住)
+framework-map pinning rows: 65,67,68
+
+## ai-harness read-only reference (2026-12-18)
+  812 /storage/project/cloud-native-ai/ai-harness/scripts/python/pin-audit.py
+   14 /storage/project/cloud-native-ai/ai-harness/shared/declarations/facts/pinning-declaration-kinds.yaml
+   13 /storage/project/cloud-native-ai/ai-harness/shared/declarations/facts/pinning-forms.yaml
+   22 /storage/project/cloud-native-ai/ai-harness/shared/declarations/facts/pinning-finding-labels.yaml
+   34 /storage/project/cloud-native-ai/ai-harness/shared/declarations/facts/pinning-scan-surface.yaml
+  206 /storage/project/cloud-native-ai/ai-harness/shared/definitions/pinning-definitions.md
+   99 /storage/project/cloud-native-ai/ai-harness/shared/guidelines/pinning.md
+  122 /storage/project/cloud-native-ai/ai-harness/shared/guidelines/pinning-patterns.md
+   55 /storage/project/cloud-native-ai/ai-harness/.ah/features/108-pinning-methodology.md
+ 1377 total
+ah spec 104 files: baseline-failed.txt checklists code-review.md contracts coverage-baseline.txt data-model.md feature-ref.md merge-manifest.json notes plan.md quickstart.md requirements.md review.md seal.md tasks.md test-evidence verification.md
+ah spec 104 contracts: 4 files, 616 lines
+ah spec 104 research.md present: no
+ah pin-audit --version: pin-audit.py 0.0.22
+ah pin-audit declared options: --workspace-root, --json (DECLARED_OPTIONS line 60); exit codes 0/1/2/3 (lines 90-93)
+ah example marker lines: pinning-patterns.md 74,92,111; pinning.md 75
+
+## Local gate readings (verbatim elsewhere under test-evidence/)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 362 lines, 30 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+flow-class: flow_class: execution; flow_type: -; source: declaration
+pre-analyze: pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0

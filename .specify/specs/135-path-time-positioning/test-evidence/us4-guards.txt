@@ -1,0 +1,50 @@
+# US4 guards — anchors, workspace observation, explicit repo boundary (T042–T045)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg5` · attempt `pkg5-a1`
+- date: 2026-12-22
+- feature base: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`
+
+## T042–T044 — engine semantics verified and hardened
+
+- **T042 (anchor resolution / content identity)**: verified in `scripts/python/path-time-positioning.py` — `line` `[1-9][0-9]*` 1-based with LF split (trailing LF adds no empty line; empty blob 0 lines); `heading` via the pin-audit `HEADING_RE = ^(#{1,6})\s+(.*?)\s*$` / `_heading_texts` trimmed case-sensitive exact single match; `symbol` ASCII identifier `[A-Za-z_][A-Za-z0-9_]*` whole-word literal single hit over the full blob (no language parsing / scope / comment exclusion); strict UTF-8 decode without NUL required only when an anchor is present (no-anchor path still returns blob id); content identity compared after anchor (`content-mismatch` when legal blob OID differs; content-identity-only without spatial+temporal is the named `invalid-locator` exit-1 exception).
+- **T043 (workspace observation closed four values)**: verified in `_observe_workspace` — computed only for `mutable-ref`, resolved commit == current `HEAD`, and a non-bare worktree; `not-applicable` for immutable full/abbreviated inputs, other-commit refs, or bare repos; `absent` when the path has no worktree directory entry; `clean` when regular worktree file bytes equal resolved blob bytes and `git --no-optional-locks ls-files -s -z -- <path>` tracks the same blob id; `dirty` otherwise (bytes/index/untracked/staged/non-regular/parent symlink). Observation uses nofollow `lstat`, byte compare, and a read-only index query with `--no-optional-locks`, `GIT_OPTIONAL_LOCKS=0`, `GIT_NO_LAZY_FETCH=1`; resolution never reads the worktree/index as a source (`blob` stays the committed blob when the worktree is dirty).
+- **T044 (explicit repo / read-only Git boundary)**: verified `--repo` required for `resolve`/`check` with no default/engine-path/`.specify/` ancestor search; nested worktree resolves its own gitdir/HEAD/objects; bare context allowed with observation `not-applicable`; object format from `rev-parse --show-object-format` (sha1→40 / sha256→64); `--literal-pathspecs ls-tree -z`, `cat-file blob`, fixed read-only env, argv-only subprocess calls, rename not followed, case/Unicode exact.
+  - **T044 hardening applied in this package**: refs and annotated tags whose target commit object is missing (shallow/partial-style state) now report `object-missing` (exit 1) instead of `revision-unresolvable`; `_tag_chain_missing_object` walks tag chains read-only via `cat-file -t` / `cat-file tag` to distinguish a missing object from a tag that peels to a non-commit. Manually probed with temporary fixtures: broken ref → `object-missing`, broken annotated tag (name and full tag OID) → `object-missing`, tag-to-blob → `revision-unresolvable` / `annotated tag does not peel to a commit`, valid commit → `resolved`. No fetch / no fallback.
+
+## Engine mirror sync (`--only` + `cmp`, T042–T044)
+
+```text
+$ python3 scripts/python/sync-mirrors.py --write --only scripts/python/path-time-positioning.py
+scope --only: scripts/python/path-time-positioning.py
+DIFF .specify/scripts/python/path-time-positioning.py
+sync  scripts/ -> .specify/scripts/ (1 files)
+$ cmp scripts/python/path-time-positioning.py .specify/scripts/python/path-time-positioning.py
+rc=0
+```
+
+## T045 — US4 guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_grammar.py \
+  tests/contract/test_path_time_positioning_engine.py::test_time_normalization_and_object_type_fixtures \
+  tests/contract/test_path_time_positioning_engine.py::test_workspace_observation_four_values \
+  tests/contract/test_path_time_positioning_engine.py::test_explicit_repo_nested_worktree_bare_shallow \
+  tests/contract/test_path_time_positioning_engine.py::test_rename_case_unicode_unsafe_path_and_not_a_file
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py::test_time_normalization_and_object_type_fixtures tests/contract/test_path_time_positioning_engine.py::test_workspace_observation_four_values tests/contract/test_path_time_positioning_engine.py::test_explicit_repo_nested_worktree_bare_shallow tests/contract/test_path_time_positioning_engine.py::test_rename_case_unicode_unsafe_path_and_not_a_file
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [16 items]
+
+................                                                         [100%]
+============================== 16 passed in 8.23s ===============================
+rc=0
+```
+
+- Grammar module: 12 passed; engine US4 fixtures: 4 passed (time normalization/object types, workspace observation four values, explicit repo/nested worktree/bare/shallow, rename/case/Unicode/unsafe path/not-a-file).

@@ -12,13 +12,10 @@ Measured on this fork before the port:
   function was reachable: common.sh did not publish it, so every value came out
   empty and stderr carried "json_escape: command not found".
 
-Adaptation note (the reason there is no new escaper body in common.sh): the complete
-escaper is owned by the host shell library, ``$CWS_LIB_BASH_HOME/profile.d/04_format.sh``.
-common.sh's library-link captures each published name with ``declare -f`` inside a
-subshell that sources the host library FIRST, so a json_escape defined at common.sh's
-file scope is shadowed before capture — it would be dead code. The port therefore
-publishes the host owner and routes every interpolated value through it. These cases
-pin the behaviour, not the implementation, so they stay true if the owner changes.
+Adaptation note: the complete escaper is owned by ``scripts/bash/common.sh``
+(``json_escape``) and published through its library-link; no external host shell
+library is required. These cases pin the behaviour, not the implementation, so they
+stay true if the owner changes.
 
 Anti-vacuity: every case compares the PARSED value against the original payload, so an
 escaper that dropped, stripped or emptied a character fails; and the caller cases
@@ -33,7 +30,6 @@ import pytest
 from tests.unit.bash_hardening_sandbox import (
     SOURCE_COMMON,
     make_repo,
-    needs_host_lib,
     plan_template,
     run_script,
     run_snippet,
@@ -41,7 +37,7 @@ from tests.unit.bash_hardening_sandbox import (
     spec_dir,
 )
 
-pytestmark = needs_host_lib
+pytestmark = pytest.mark.unit
 
 #: Short payloads on purpose: the owner escapes per character, so a long corpus would
 #: make this module slow without measuring anything more.

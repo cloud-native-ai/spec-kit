@@ -1,0 +1,75 @@
+# Plan-stage baseline readings — 128-requirements-sc-acceptance (2026-12-16)
+# stage base: 297151456 (HEAD at plan dispatch); feature base: 3152eaa216f281b881e5df14ca68180fac3e142c
+
+## A. sync-mirrors --check
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+exit=0
+
+## B. scan-confirmation-gates --summary
+$ python3 .specify/scripts/python/scan-confirmation-gates.py --summary
+blocking confirmation gates: 30
+  destructive: 22
+  governance_kept: 7
+  reversible: 1
+violations (reversible gates still blocking): 0
+exit=0
+
+## C. flow-class lookup
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:128-requirements-sc-acceptance
+unit_id: spec:128-requirements-sc-acceptance
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+## D. validate-requirements (requirements unchanged at plan entry)
+$ python3 scripts/python/validate-requirements.py .specify/specs/128-requirements-sc-acceptance/requirements.md
+file: .specify/specs/128-requirements-sc-acceptance/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 366 lines, 32 definition rows, 3 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## E. pre-analyze-check --stage requirements
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-16T08:23:21Z"}
+exit=0
+
+## F. pre-change sha256 of touched sources
+8d989ff62a594dccc5e50e97c334a7b7e577257f583e194e58468169b51958e5 8432 shared/guidelines/requirements-guidelines.md
+27f032e7147f846bf259edf66b584bc04cb4b38f3869fc1e712dec233198ff6f 8087 templates/requirements-template.md
+ba1b91553b280bd26741644fa898e87db2825bddf2e3026d36a34eb10f3a0b7e 21816 templates/plan-template.md
+12b31237c61b0b75fb65c21ae52ceab96fda7110212409a32f4d032a623c07e6 13752 skills/internal/create-requirements/SKILL.md
+0ca5d5b97d945f08fe8a641006066d34a5da557860efca7f0975f1f36dac92b3 25963 skills/internal/create-plan/SKILL.md
+a1745c8f23e6fccff009ca46986c2f1756dadce827f9cd3d62ea753c90c4a9f3 4848 docs/reference/commands/requirements.md
+706cbf8d8886c1e3000ccf4082088fc4461400532f2baee90f7d083b54cb3144 21421 shared/workflow/expression-gates.md
+60450dbfe535d06a70e49cc72802b37a0ea69fe09307a816520481a73cb54a8e 59408 shared/workflow/acceptance-hardening.md
+957a6a4d7becc4ea7518573623809336af2a2d67831cfa0f9120c82f859c0e2b 3256 shared/declarations/facts/driver-gate-roster.yaml
+1dc7f1f840bc62867372398df087b3394249a84b2dae8bedf6affb5aa2d79d84 26285 scripts/python/validate-requirements.py
+324370fe13412e733fbf3e5c14ddace3eaa9703ee83c3dae24fcef0feeee3e9e 73224 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py
+
+## G. declared-class corpus (2026-12-16, this worktree)
+declared=49 with_non_empty_assumptions=49 missing=[] empty=[]

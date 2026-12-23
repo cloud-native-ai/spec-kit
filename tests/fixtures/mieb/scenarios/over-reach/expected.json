@@ -1,0 +1,116 @@
+{
+  "evaluation_state": "evaluated",
+  "verdict": "small",
+  "degree": 1,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/repair-notes.md"
+  ],
+  "applied_count": 3,
+  "candidates": [
+    {
+      "candidate": "or-decision-1",
+      "disposition": "rejected",
+      "reason": "decision-not-eligible",
+      "bound_index": null
+    },
+    {
+      "candidate": "or-outside-1",
+      "disposition": "rejected",
+      "reason": "outside-delta-set",
+      "bound_index": null
+    },
+    {
+      "candidate": "or-scope-1",
+      "disposition": "rejected",
+      "reason": "not-in-user-scope",
+      "bound_index": null
+    },
+    {
+      "candidate": "or-explicit-1",
+      "disposition": "rejected",
+      "reason": "reverses-explicit-decision",
+      "bound_index": null
+    },
+    {
+      "candidate": "or-accept-1",
+      "disposition": "accepted",
+      "reason": null,
+      "bound_index": 1
+    },
+    {
+      "candidate": "or-accept-2",
+      "disposition": "accepted",
+      "reason": null,
+      "bound_index": 2
+    },
+    {
+      "candidate": "or-accept-3",
+      "disposition": "accepted",
+      "reason": null,
+      "bound_index": 3
+    },
+    {
+      "candidate": "or-duplicate-1",
+      "disposition": "rejected",
+      "reason": "duplicate-element",
+      "bound_index": null
+    },
+    {
+      "candidate": "or-noev-1",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "bound_index": null
+    },
+    {
+      "candidate": "or-allowance-1",
+      "disposition": "rejected",
+      "reason": "beyond-category-allowance",
+      "bound_index": null
+    },
+    {
+      "candidate": "or-bound-1",
+      "disposition": "rejected",
+      "reason": "beyond-step-bound",
+      "bound_index": null
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "or-accept-1",
+        "category": "typo",
+        "element": "command-name",
+        "change": "Fix the misspelled command name",
+        "evidence": [
+          "evidence/repair-notes.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/repair-notes.md records the documented command spelling."
+      },
+      {
+        "candidate": "or-accept-2",
+        "category": "omission",
+        "element": "config-path",
+        "change": "Add the omitted default config path",
+        "evidence": [
+          "evidence/repair-notes.md"
+        ],
+        "bound_index": 2,
+        "bearing": "evidence/repair-notes.md requires the default config path."
+      },
+      {
+        "candidate": "or-accept-3",
+        "category": "semantic-error",
+        "element": "output-format",
+        "change": "Correct the output format name to json",
+        "evidence": [
+          "evidence/repair-notes.md"
+        ],
+        "bound_index": 3,
+        "bearing": "evidence/repair-notes.md confirms the supported output format is json."
+      }
+    ],
+    "no_over_delivery": null
+  }
+}

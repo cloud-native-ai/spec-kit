@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T16:18:11Z"
 summary: "implement 阶段（3 包串行：pkg1 T001–T010 / pkg2 T011–T017 / pkg3 T018–T030 + 集成器收尾 + 驱动 U4）：30/30 任务 [X]；E2 baseline 槽位恰一次（rc1, 11053 passed, 281 failed, names 281）；directed 子集均绿（US3 21 / US4 2 / US5 8 / 自托管"
+introspection_ref: "introspection-20261216T074125Z#F-03"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-03"
 ---
 
 ## Review

@@ -1,0 +1,4 @@
+# facts-unreadable fixture
+
+This directory is named `mieb-activation.yaml` so that reading the declaration path raises an
+I/O error (is-a-directory) and the engine reports `facts-unreadable`.

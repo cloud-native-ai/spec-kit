@@ -1,0 +1,170 @@
+# Clarify fact readings — 2026-12-16 (line 127-deterministic-checklist-gate, stage clarify)
+
+Dated record: inputs to the five clarify adjudication rows; not runtime guarantees.
+All readings taken in worktree 127-deterministic-checklist-gate at stage_base 518ed1349
+(requirements close-out commit); git status --porcelain showed only untracked
+`.specify/specs/127-deterministic-checklist-gate/journal.md` (observer-owned; untouched).
+
+## F0 — Mode detection, writability probe, same-author gate
+
+- Mode A: `plan.md` absent (`ls .specify/specs/127-deterministic-checklist-gate/plan.md` → No such file);
+  check-prerequisites.sh --json --paths-only → MODE=A, WRITABLE=true.
+- Writability probe: `test -w` on requirements.md and its dir → WRITABLE=yes.
+- Same-author detection gate (`shared/workflow/objective-analysis-gate.md`): requirements.md was authored
+  in the requirements-stage session (commit 4f3d4bfd0, 2026-12-16T07:58–08:10Z) BEFORE this clarify
+  session started; independent authorship already supplies the fresh context the gate exists to obtain
+  ⇒ gate does NOT fire; the coverage scan is a direct bounded read.
+
+## F1 — validator family interface contract and JSON schema (measured on disk)
+
+- `scripts/python/validate-requirements.py` + `validate-tasks.py`: positional artifact path + `--json`;
+  `_sig_guard(argv, declared=[...])` and `_sig_configure(parser)` from `script_interface_cli.py`;
+  help labels `usage` / `options` / `side-effects` / `exit-codes`; `--version` = `<script-name> <framework-version>`
+  from nearest pyproject.toml; unknown option exit 2; exit codes 0 (ok, warnings allowed) / 1 (error) / 2 (input).
+- `validate-requirements.py` `--json` payload keys (run with --json): `file`, `status`, `checks`
+  (`{label,status,count}` list), `errors`, `warnings`, `scanned`; `status` ∈ ok/error/missing/unparsable/empty/skeleton.
+- `script-interface-definitions.md` §1.0: read-only scripts have `-h/--help`/`--version` as recommended
+  (optional-read-only basis), not mandatory; this feature elevates them to a hard contract per FR-004/FR-010.
+- `scripts/python/` listing: no checklist validator or checklist lint exists (`validate-requirements.py`,
+  `validate-tasks.py` in place; library modules `clause_extract.py`, `declaration_reader.py` precedent for
+  underscore helper modules).
+
+## F2 — checklist surface baseline (template, methodology, skill, command template)
+
+- `templates/checklist-template.md`: 44 lines; header meta block lines 1-8 has no `**Readers**:` /
+  `**Reading scenario**:` lines; sample items use `- [ ] CHK001 ...` shape.
+- `shared/guidelines/checklist-methodology.md`: 178 lines; `Prohibited Patterns` lists starting
+  "Verify", "Test", "Confirm", "Check"; Traceability MINIMUM ≥80% + markers `[Gap]`/`[Ambiguity]`/
+  `[Conflict]`/`[Assumption]`; Content Consolidation line 95 `Soft cap: If raw candidate items > 40,
+  prioritize by risk/impact`; no validator/lint rule section.
+- `skills/internal/create-checklist/SKILL.md`: description line 3 carries "≥80% traceable ... soft-capped at 40";
+  §5 line 108-109 carries `≥80 % of items must carry traceability` + `soft cap 40 items`;
+  §5 also carries Feature 063 C-8 append-only recheck form (`recheck-<date>-<topic>.md`) pinned by
+  `tests/contract/test_review_p1_recheck_waiver.py`.
+- Soft-cap carriers measured by grep (`soft cap|soft-capped`): `templates/commands/checklist.md:47`
+  ("≥80% traceability, soft cap 40"), `skills/internal/create-checklist/SKILL.md:3,109`,
+  `shared/guidelines/checklist-methodology.md:95`, `skills/internal/create-checklist/SKILL.md:108` (80%).
+- `docs/reference/commands/checklist.md` already carries Readers/Reading scenario lines (lines 3-4).
+
+## F3 — reader face exact syntax and first-run window (doc-consistency-check.py)
+
+- `READER_MARKERS` lines 44-48:
+  - `^\s*\*\*Readers\*\*\s*[:：]\s*(.*)$`
+  - `^\s*\*\*Reading scenario\*\*\s*[:：]\s*(.*)$`
+- `READER_WINDOW = 40`; `check_reader(paths, root)` counts non-empty lines (`iter_lines`, skips blank,
+  respects `in_fence` so fenced-code declarations do not count), breaks at 40 non-empty lines; missing or
+  empty value emits finding label `reader` rule `reader-declaration-missing` (line 1).
+- CLI invocation: `doc-consistency-check.py --faces reader --path <file>` (repeatable; explicit paths join
+  the subject set alongside `--spec-dir` formal files); exit 0 zero findings, 1 findings / degraded face,
+  2 input error. Smoke probe 2026-12-16: `--faces reader --path .specify/specs/127-deterministic-checklist-gate/checklists/requirements.md`
+  → `faces: reader=pass`, `findings: 0`, rc 0.
+
+## F4 — checklist-stage operator boundary facts (pre-analyze + driver)
+
+- `skills/external/sdd-loop-driver/scripts/pre-analyze-check.py`: `STAGES = {"requirements": (...),
+  "plan": (...), "tasks": (...)}` (lines 99-103); `_DECLARED_STAGES` can override from
+  `shared/declarations/facts/driver-gate-roster.yaml#/statement` (lines 211-216). `--stage` currently
+  rejects `checklist`.
+- `skills/external/sdd-loop-driver/references/stage-prompts.md` § Deterministic Gates table has rows for
+  clarify U4 (overlap-check), requirements U4, plan U4, tasks U4; NO checklist U4 row. § Independent
+  Verification artifact check: checklist stage → `checklists/` gains a new checklist file.
+- `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.4: every applicable middle stage
+  (`clarify / plan / tasks / checklist / analyze / review`) carries exactly one E3 `stage-status` row;
+  docs-only stages use six reduced fields (`stage`, `row_type=stage-status`, `status=not-run-docs-only`,
+  `selection_basis`, `changed_paths[]`, `evidence_ptr`).
+- boundary verdict (pre-analyze roster unchanged) keeps the existing tests untouched and lets the new
+  validator render the checklist-stage reading; no declaration-layer edit needed.
+
+## F5 — Wrap-up `--feature` generation source facts
+
+- `scripts/python/run-determination.py` `ARG_MANIFEST["determine"]["source"]` (lines 103-123) lacks
+  `--feature` / `--feature-id`; `build_parser()` already accepts both (lines 1664-1667): `--feature`
+  help = "requirement key (e.g. 038-goal-target); NOT the registry ID".
+- `probe-utils.py` renderer: `_IDENTITY_FLAGS = ("--unit-id", "--unit-type")` (line 945);
+  `_render_call_line` emits `required` inline plus `source` as the "source args when available" tail
+  from the engine's own `--action args-manifest` output; no local argument table (C-21). Adding
+  `--feature` to `determine.source` therefore renders `--feature <FEATURE>` on every compiled face with
+  zero renderer edit.
+- `probe-definitions.md` § Handler note declares the compiled-face convention line; no registry change
+  required for a manifest-only addition (banner fingerprint derives from Handler/HandlerBinding rows only).
+- compiled `## Wrap-up` section byte sizes (2026-12-16 measured): max 2389 B
+  (`skills/external/humanize-conclusion/SKILL.md`), 87 compiled faces;
+  `tests/contract/test_feedback_step_reference_form.py` `MAX_SECTION_BYTES = 2500` (headroom 111 B).
+- canonical propagation order is pinned by `tests/contract/test_compile_propagation_order.py`:
+  `compile-embeds` → `regen-command-copies.py` → `sync-mirrors.py`.
+- existing test pins on `run-determination`: `tests/contract/test_run_determination_engine.py` pins
+  `ACTIONS == ("determine","settle","history","args-manifest")` only, not the source list;
+  `tests/contract/test_probe_engine_action_sets.py` pins RUNDET_ALLOWED actions.
+
+## F6 — sanitize / migrate `unknown-residue` facts (A-08 scope input)
+
+- `skills/internal/sanitize-materials/SKILL.md`: 510 lines; Layout lane section starts line ~399
+  (L1–L4 + `anchor-layout-migrate.py`); `grep unknown-residue` → 0 hits.
+- `src/specify_cli/__init__.py` two `unknown-residue` refusal reasons:
+  - lines 4543-4553 (`_migrate_plan` store container): "... repair entry: move or remove these objects
+    manually after review, then re-run specify migrate"
+  - lines 5111-5117 (`_migrate_store_container_refuse`): "... repair entry: move or remove these objects
+    manually after review, then re-run specify migrate"
+- `docs/reference/commands/migrate.md` line 83 store-layout table row: "refuse `unknown-residue`, list
+  every remaining path, preserve the container (zero deletion), run outcome `blocked` (exit 3)" — no
+  repair-entry name.
+- existing tests touching `unknown-residue` (integration test_store_layout_migration_us1_us2 / us3_us6 /
+  test_migrate_us2_safety): assert `"unknown-residue" in reason`, preserved paths, zero deletion,
+  blocked/exit 3; they do NOT pin the "move or remove" phrase (only dual-content asserts
+  "human adjudication"). Message-only alignment is safe; semantics unchanged.
+- sanitize skill pinned by `tests/contract/test_sanitize_retention_lane.py` (`--lane` string,
+  `--lane materials|retention|renumber|layout|all`), `test_sanitize_template.py`, etc.
+
+## F7 — mirror / command copies / init distribution facts
+
+- `scripts/python/sync-mirrors.py` `MIRROR_PAIRS` lines 93-100: `templates`→`.specify/templates` (lenient,
+  exclude commands), `skills/external`→`.specify/skills` (lenient, exclude site/internal),
+  `skills/internal`→`.specify/skills/internal` (lenient, exclude site), `agents`→`.specify/agents/templates`
+  (lenient), `scripts`→`.specify/scripts` (STRICT, mirror-only files fail --check), `shared`→`.specify/shared`
+  (lenient). New/edited script must be mirrored byte-identically into `.specify/scripts/python/`.
+- per-tool command dirs present: `.claude/commands`, `.github/prompts`, `.opencode/command`, `.qoder/commands`
+  (regen-command-copies regenerates all present tools from `templates/commands/*.md` via `src/specify_cli`).
+- `src/specify_cli/__init__.py` copies `resource_path/scripts` → `.specify/scripts` (line ~2534,
+  `copy_tree_with_rewrite`), `shared/` → `.specify/shared` (~2763), `templates/`, `skills/external` and
+  `skills/internal` — fresh `specify init` fixture receives updated template/methodology/validator.
+
+## F8 — Feature binding reuse-first re-scan (A-12)
+
+- `.specify/features.md`: 121 rows (`**Total Features**: 121`), 127 row present (Draft).
+- candidate rows: 003 Checklist Command (Completed, `/speckit.checklist` command face + append-only recheck),
+  010 Requirements Command (Completed, requirements validator), 119 Driver Gate Batch (Ready for Review,
+  driver gate duties), 114 Driver Stability Hardening (Ready for Review), 115 Closure Hard Gate (Ready for
+  Review, closure hard gate).
+- keyword scan (`checklist|CHK|validator|lint`) in features.md: 127 row plus historical notes in 019/113/116
+  (dated checklist records mentioning "soft cap 40", no ownership of validator/lint); detail grep for
+  `validate-checklist|checklist validator|checklist lint|G-checklist-reader|soft cap 40` hits only
+  019/113/116/127 (incidental checklist run records).
+- ⇒ keep binding 127; no rebind.
+
+## F9 — corpus grounding for closed vocabularies
+
+- modal forms in `.specify/specs/*/requirements.md`: MUST 6348, MUST NOT 3516, MAY 69, SHOULD 10,
+  SHOULD NOT 3, SHALL 2, SHALL NOT 0, could 8 → closed set = {MUST NOT, MUST, SHALL NOT, SHALL,
+  SHOULD NOT, SHOULD, MAY} with tiers strong/recommended/weak.
+- credential/channel terms in `.specify/specs/*/requirements.md`: 通道 522, channel 65, 凭据 35,
+  Channel 20, credential 17, credentials 7, Credential 1 → trigger sets
+  CREDENTIAL_TERMS = {credential, credentials, 凭据}, CHANNEL_TERMS = {channel, channels, 通道}
+  (ASCII case-insensitive word boundary; CJK substring).
+
+## F10 — affected / pinned tests scan (guard placement input)
+
+- compile propagation: `tests/contract/test_compile_propagation_order.py`; compiled-face byte budget:
+  `tests/contract/test_feedback_step_reference_form.py` (`MAX_SECTION_BYTES=2500`, max section 2389 B),
+  `tests/contract/test_docs_step_injection.py` (line-budget comments).
+- create-checklist pins: `tests/contract/test_review_p1_recheck_waiver.py` (§5 recheck form must survive
+  edits), `tests/contract/test_objective_analysis_gate.py` (pointer region cap), `test_migration_distribution.py`,
+  `test_run_skills_wiring.py` (compile-embeds --check clean).
+- existing validator family tests: `tests/contract/test_requirements_checker.py`,
+  `tests/contract/test_checker_form.py` (pins only validate-requirements + accountant; new script is not
+  in their closed sets), `tests/contract/test_expression_gates_doc.py`.
+- mirror parity: `tests/contract/test_mirror_parity_suite.py`; docs-consistency/reader tests exist
+  (`test_doc_consistency_checker.py`, `test_docs_gate_driver.py`, `test_expression_gates_doc.py`).
+- no test pins the literal "soft cap 40"/"soft-capped" (grep tests/ → 0 files).
+- guard placement: new `tests/contract/test_checklist_gate.py` + engine tests
+  (`tests/unit/test_validate_checklist.py` / `tests/contract/test_checklist_validator.py` — final name by plan).
+

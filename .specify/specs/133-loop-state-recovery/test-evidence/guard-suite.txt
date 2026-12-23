@@ -1,0 +1,73 @@
+# Guard suite — 133-loop-state-recovery (T044, C-65)
+
+**Date**: 2026-12-18 (implement pkg4) · worktree root relative
+
+## Command and result
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_loop_state_recovery_contract.py tests/integration/test_loop_state_recovery_matrix.py
+rc=0
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/unit/test_loop_state_spine_recovery.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_loop_state_recovery_contract.py tests/integration/test_loop_state_recovery_matrix.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [54 items]
+
+......................................................                   [100%]
+=============================== warnings summary ===============================
+tests/unit/test_loop_state_spine_recovery.py:31: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery/tests/unit/test_loop_state_spine_recovery.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 54 passed, 192 warnings in 11.48s =======================
+```
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <same 4 modules> --collect-only -q
+rc=0 · `54 tests collected` · 54 `::test_` node ids.
+
+## Pass/fail counts
+
+| Module | `def test_` functions | Result |
+|--------|-----------------------|--------|
+| `tests/unit/test_loop_state_spine_recovery.py` | 17 | all passed |
+| `tests/contract/test_loop_state_check_spine_contract.py` | 8 | all passed |
+| `tests/contract/test_loop_state_recovery_contract.py` | 11 | all passed |
+| `tests/integration/test_loop_state_recovery_matrix.py` | 18 | all passed |
+| **Total collected** | **54** | **54 passed / 0 failed, rc 0** |
+
+## C-65 matrix coverage
+
+- unit module: check-spine legal/violation matrix (fence, line rules, state/type,
+  required-state/salvage/conflict, rule order), the two new forms positive/inverse
+  (`test_heartbeat_stalled_warning_and_inverse_samples`,
+  `test_lifecycle_spine_violation_and_exclusions`), I1–I8 order and ladder insertion
+  (`test_interruption_order_i1_i8_and_ladder_insertion`), pure isolation/lock/prose
+  helpers, stale-unisolated row + closed reason vocabulary — all present/green.
+- check-spine contract module: CLI boundary/exit ladder 0/1/2, envelope and violation
+  shape, closed 23-code table, `--out` realpath boundary, identity checks in temp git
+  repo (and skip when repo absent), read-only mtime/content audit, legacy spine split —
+  all present/green.
+- recovery contract module: recover envelope/result closed set, flags legality matrix
+  (exit 2), dry-run zero write, no-run-identity refusal, verify/none zero write, watch
+  refresh/already-applied/window-unknown, doc/owner-reference/mirror pins (T033),
+  US6 compatibility + Script Interface guards (T039), plus
+  `test_self_test_output_contract_and_no_refusal_loop` (filled T044 matrix cell for
+  C-65's `--self-test` output contract: ok/FAIL line shape, summary line, exit-code
+  parity, check-spine pass + 23 violation fixtures, empty `REFUSAL_OWNER` seam and no
+  refusal loop) — all present/green.
+- integration matrix: resume explicit-path commit/refusals/no-change/salvage/implement
+  rewrite/repeat, retry isolation dir/partial failure/zero delete/repeat, stop handoff
+  four elements + watcher fields + `process_action=none`/no kill/explicit decision/
+  rebuild, watch/verify/none zero-write, lock contention/`--break-lock`/
+  `action-changed`/two-line concurrency, 065a snapshot regression control, and
+  missing/unknown evidence — all present/green.
+
+Pre-write gitignore-gate check-ignore for this evidence file: verdict
+`not-ignored` (intended deliverable / dated record; rc 1).

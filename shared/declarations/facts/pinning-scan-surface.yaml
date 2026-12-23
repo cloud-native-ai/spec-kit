@@ -1,0 +1,34 @@
+# Feature 132 pinning-audit, contract C-27 — the scan-surface mapping.
+# The one machine-readable owner of what the audit scans and what it cannot observe.
+# The engine resolves its family roots from this statement only; it carries no root list of its own.
+# The source-shadows-runtime rule selects exactly one side of each mirror pair: a framework-source
+# root, when it exists, shadows its .specify/ counterpart.
+fact: pinning-scan-surface
+kind: mapping
+statement:
+  rule: source-shadows-runtime
+  families:
+    - name: skills
+      source: skills
+      runtime: .specify/skills
+    - name: templates
+      source: templates
+      runtime: .specify/templates
+    - name: shared
+      source: shared
+      runtime: .specify/shared
+  instruction_surface: .specify/instructions.md
+  exclusions:
+    - machine-regenerated mirror copies of a scanned source
+    - test carriers and fixtures
+    - dated records under the spec directories
+  non_observable:
+    - whether a text should have been pinned
+    - whether a pin improved runtime adherence
+    - the runtime adherence reading itself (owned by the prompt-adherence engine)
+    - whether a pin's reason is valid
+    - whether emphasis improved attention
+consumers:
+  - scripts/python/pin-audit.py
+former_carriers: []
+note: "New in Feature 132; tests, dated records and generated mirrors are outside the surface by construction."

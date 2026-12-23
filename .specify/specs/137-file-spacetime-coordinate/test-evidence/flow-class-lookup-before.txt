@@ -1,0 +1,20 @@
+# flow-class lookup BEFORE writing the declaration line (captured 2026-12-23, spec dir scaffold pending)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:137-file-spacetime-coordinate --format json
+--- stdout+stderr ---
+{
+  "action": "lookup",
+  "checked_at": "2026-12-23T04:00:13Z",
+  "unit_id": "spec:137-file-spacetime-coordinate",
+  "flow_class": null,
+  "flow_type": null,
+  "source": "default",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": {
+    "label": "owner-unavailable",
+    "detail": "spec input not found: .specify/specs/137-file-spacetime-coordinate/requirements.md"
+  }
+}
+owner-unavailable: spec input not found: .specify/specs/137-file-spacetime-coordinate/requirements.md
+rc=2

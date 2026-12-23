@@ -1,0 +1,2 @@
+tests/contract/test_goal_migration.py::TestHistoricalFacesArePreserved::test_historical_face_is_not_empty
+tests/contract/test_store_layout_live_refs.py::test_tests_literal_confined_to_declared_set

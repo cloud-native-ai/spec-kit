@@ -1,0 +1,14 @@
+{
+  "id": "20261218T025030Z-speckit-requirements",
+  "path": ".specify/feedback/20261218T025030Z-speckit-requirements.md",
+  "duplicate": false,
+  "count_since_submission": 890,
+  "open_count": 31,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 31,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+rc=0

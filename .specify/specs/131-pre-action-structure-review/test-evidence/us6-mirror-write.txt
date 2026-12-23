@@ -1,0 +1,54 @@
+# T025 mirror write — 131-pre-action-structure-review
+date: 2026-12-18
+head_before=488204b70e2e188715ca9c322e2f8428e4ff4c5c
+
+## pre-write check (drift expected: mirrors not yet generated)
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+MISS  .specify/scripts/python/structure-review-check.py
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+MISS  .specify/shared/declarations/facts/pre-action-structure-review.yaml
+MISS  .specify/shared/definitions/pre-action-structure-review-definitions.md
+DIFF .specify/shared/declarations/contract.yaml
+DRIFT detected — run: python3 scripts/python/sync-mirrors.py --write
+exit_code=2
+
+## write
+$ python3 scripts/python/sync-mirrors.py --write --only shared --only scripts
+scope --only: shared, scripts
+MISS  .specify/scripts/python/structure-review-check.py
+sync  scripts/ -> .specify/scripts/ (1 files)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+MISS  .specify/shared/declarations/facts/pre-action-structure-review.yaml
+MISS  .specify/shared/definitions/pre-action-structure-review-definitions.md
+DIFF .specify/shared/declarations/contract.yaml
+sync  shared/ -> .specify/shared/ (3 files)
+exit_code=0
+
+## generated mirrors (git status)
+ M .specify/shared/declarations/contract.yaml
+?? .specify/scripts/python/structure-review-check.py
+?? .specify/shared/declarations/facts/pre-action-structure-review.yaml
+?? .specify/shared/definitions/pre-action-structure-review-definitions.md
+
+## four projections
+cmp shared/definitions/pre-action-structure-review-definitions.md .specify/shared/definitions/pre-action-structure-review-definitions.md -> exit 0 (byte-identical)
+cmp shared/declarations/facts/pre-action-structure-review.yaml .specify/shared/declarations/facts/pre-action-structure-review.yaml -> exit 0 (byte-identical)
+cmp shared/declarations/contract.yaml .specify/shared/declarations/contract.yaml -> exit 0 (byte-identical)
+cmp scripts/python/structure-review-check.py .specify/scripts/python/structure-review-check.py -> exit 0 (byte-identical)
+
+head_after=488204b70e2e188715ca9c322e2f8428e4ff4c5c

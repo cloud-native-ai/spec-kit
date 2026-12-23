@@ -109,7 +109,7 @@ def git_branch(repo: Path) -> str:
 
 def minimal_env(**extra: str) -> dict[str, str]:
     """An ``env -i``-style environment: only what the script genuinely needs."""
-    keep = ("PATH", "HOME", "CWS_LIB_BASH_HOME")
+    keep = ("PATH", "HOME")
     base = {k: os.environ[k] for k in keep if k in os.environ}
     base.update(extra)
     return base

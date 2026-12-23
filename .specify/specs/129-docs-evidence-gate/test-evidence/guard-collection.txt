@@ -1,0 +1,55 @@
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" --collect-only tests/contract/test_docs_evidence_gate.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 39 items
+
+<Dir 129-docs-evidence-gate>
+  <Dir tests>
+    <Package contract>
+      <Module test_docs_evidence_gate.py>
+        <Function test_c25a_inline_code_only_marker_produces_no_finding>
+        <Function test_c25a_prose_marker_existing_rules_fire>
+        <Function test_c25a_backticked_source_value_is_parsed_intact>
+        <Function test_c25a_prose_offset_after_earlier_inline_code_marker>
+        <Function test_c25b_untracked_fresh_passes_with_head_baseline>
+        <Function test_c25b_untracked_stale_reports_as_of_stale>
+        <Function test_c25b_non_git_stays_not_evaluated>
+        <Function test_c25b_unborn_head_stays_not_evaluated>
+        <Function test_c25b_same_day_before_after_commit_parity>
+        <Function test_c25c_content_pointer_content_sequence>
+        <Function test_c25c_first_commit_is_content_baseline>
+        <Function test_c25c_whitespace_only_change_is_content>
+        <Function test_c25c_mixed_pointer_and_content_is_content>
+        <Function test_c25d_default_validate_unchanged_and_ignores_baseline_file>
+        <Function test_c25d_update_baseline_initial_freeze>
+        <Function test_c25d_validate_with_baseline_known_exit_zero>
+        <Function test_c25d_new_violation_reported_exit_one>
+        <Function test_c25d_identity_change_is_new_and_old_entry_stale>
+        <Function test_c25d_fixed_violation_leaves_stale_entry_visible>
+        <Function test_c25d_missing_and_malformed_baseline_input_errors>
+        <Function test_c25d_update_baseline_lifecycle_note_and_idempotence>
+        <Function test_c25d_allow_special_flows_through_classification>
+        <Function test_c25e_gate_then_commit_end_to_end>
+        <Function test_c25e_stale_and_malformed_annotation_fail_gate>
+        <Function test_c25e_new_out_of_baseline_structure_violation_fails_gate>
+        <Function test_c25f_help_zero_side_effects>
+        <Function test_c25f_docs_utils_help_advertises_baseline_and_note>
+        <Function test_c25f_checker_help_lists_declared_options>
+        <Function test_c25f_version_single_line_identity>
+        <Function test_c25f_undeclared_options_rejected_including_after_separator>
+        <Function test_c25f_docs_utils_accepts_update_baseline_action>
+        <Function test_c25f_flag_scope_baseline_and_note>
+        <Function test_c25f_checker_json_and_action_surface_preserved>
+        <Function test_c25g_rule_sentences_owned_by_expression_gates>
+        <Function test_c25g_rule_sentences_not_restated_in_engine_sources>
+        <Function test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side>
+        <Function test_c25h_mirror_pairs_byte_identical_and_sync_check_clean>
+        <Function test_c25h_source_and_mirror_shapes_agree>
+        <Function test_structure_invariants_from_contracts>
+
+========================= 39 tests collected in 0.04s ==========================

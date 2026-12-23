@@ -1,0 +1,5 @@
+task: T010
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us1-guard.txt ; 52 passed, 11 failed rc=1 (10 failures pre-existing in baseline-failed.txt; 1 expected mirror-drift transient pending T038 sync); new guard 10/10 green"
+at: "2026-12-22T17:22:45Z"

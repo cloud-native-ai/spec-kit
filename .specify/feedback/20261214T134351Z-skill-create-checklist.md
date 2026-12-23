@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T13:43:51Z"
 summary: "Checklist stage for line 125-gitignore-discipline (unattended): produced a NEW dated requirements-quality checklist `.specify/specs/125-gitignore-discipline/checklists/requirements-quality-2026-12-14."
+introspection_ref: "introspection-20261216T074125Z#F-05"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-05"
 ---
 
 ## Review

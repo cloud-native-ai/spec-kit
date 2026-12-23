@@ -7,9 +7,12 @@ scope: "local"
 probe: "speckit-clarify-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-11T06:36:56Z"
 summary: "Clarify stage (Mode A) for line 124-docs-pattern-discipline: 5 adjudications + A-09 reuse-first re-scan integrated — (1) single machine-readable index owner stays the docs root index layer, with reaso"
+introspection_ref: "introspection-20261216T074125Z#F-04"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-04"
 ---
 
 ## Review

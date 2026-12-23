@@ -1,0 +1,137 @@
+# M-04 audit recognizer probe — reproducible evidence (2026-12-21)
+# Worktree 134-skill-delegation; read-only scan over 61 skills with A-11 8-skill/11-edge declarations simulated.
+# Command: python3 .specify/.tmp/m04_probe.py  (probe source inlined below; scratch script removed after capture)
+
+```python
+import re, pathlib
+root = pathlib.Path('.').resolve()
+skills = {}
+for layer, base in (('external', root/'skills'/'external'), ('internal', root/'skills'/'internal')):
+    for d in sorted(base.iterdir()):
+        if d.is_dir() and (d/'SKILL.md').is_file():
+            skills[d.name] = (layer, d)
+declared = {
+ 'manage-instructions': {'memory-recall','memory-record'},
+ 'manage-todo': {'memory-recall','memory-record'},
+ 'research-feature': {'study-code'},
+ 'sdd-loop-driver': {'create-agent','run-agent'},
+ 'sdd-project-setup': {'run-agent'},
+ 'sdd-house-keeping': {'run-agent'},
+ 'humanize-conclusion': {'run-agent'},
+ 'coaching-skills': {'improve-skills'},
+}
+EN = r'delegat(?:e|es|ed|ion)|invok(?:e|es|ed)|dispatch(?:es|ed)?|appl(?:y|ies|ied)|execut(?:e|es|ed)|call(?:s|ed)?'
+ZH = r'委派|委托|调用|派发|驱动|执行'
+cue = re.compile(r'(?i)(?<![\w-])(?:%s)(?![\w-])|%s' % (EN, ZH))
+pointer = re.compile(r'(§|\bowner\b|\brules?\b|\bsee\b|\breference\b|\bconcept\b|\bcontract\b|\bconvention\b|\bbelongs?\s+to\b|参考|见|定义|规则|契约|概念|约定|解释|归|本身|软协同|handoff|hand[ -]?off|hand[ -]?over|交接|回交)')
+neg = re.compile(r'(?i)\b(?:no|not|never|none)\b|不适用|不得|禁止|不调用|不委派|不执行|不派发|MUST NOT')
+inbound = re.compile(r'(?i)\b(?:delegated|invoked|called|dispatched)\s+(?:by|from)\b|由\s*`[^`]+`\s*(?:委派|调用|派发)|被(?:委派|调用|派发|驱动)')
+runner = re.compile(r'run-skills|命令面回退|command-face fallback')
+def norm(tok):
+    t=tok.strip()
+    if '<' in t or '>' in t: return None
+    if len(t)>=2 and t[0]==t[-1] and t[0] in '"\'': t=t[1:-1]
+    if t.startswith('skill:'): t=t[6:]
+    if t.startswith('@') or t.startswith('/'): t=t[1:]
+    if t.endswith('SKILL.md'): t=t[:-8].rstrip('/')
+    if t.endswith('/'): t=t[:-1]
+    if not t: return None
+    if '/' in t:
+        name=t.rstrip('/').split('/')[-1]
+        if name in skills: return name
+        for nm in skills:
+            if nm.lower()==name.lower(): return nm
+        return None
+    if t in skills: return t
+    if t.lower().startswith('speckit.'): return None
+    for nm in skills:
+        if nm.lower()==t.lower(): return nm
+    return None
+def clean_lines(text, strip_sections):
+    lines=text.splitlines()
+    if lines and lines[0].strip()=='---':
+        end=next((i for i in range(1,len(lines)) if lines[i].strip()=='---'),0)
+        lines=lines[end+1:]; base=end+2
+    else: base=1
+    out=[]; fence=None; html=False; skip=False
+    for idx,l in enumerate(lines):
+        s=l.strip()
+        m=re.match(r'^(`{3,}|~{3,})', s)
+        if m:
+            if fence is None: fence=m.group(1)
+            elif s.startswith(fence): fence=None
+            continue
+        if fence: continue
+        if html:
+            if '-->' in s: html=False
+            continue
+        if '<!--' in s:
+            if '-->' not in s: html=True
+            continue
+        if strip_sections and l.startswith('## '):
+            skip = s in ('## Delegation Declaration','## Programmatic Contract')
+        if skip: continue
+        out.append((base+idx, l))
+    return out
+def split_sentences(line):
+    segs=[]; buf=[]; i=0; n=len(line); code=False
+    while i<n:
+        ch=line[i]
+        if ch=='`':
+            code = not code; buf.append(ch); i+=1; continue
+        if not code and ch in '。；;':
+            segs.append(''.join(buf)); buf=[]; i+=1; continue
+        if not code and ch in '.!?' and (i+1>=n or line[i+1].isspace()):
+            segs.append(''.join(buf)); buf=[]; i+=1; continue
+        buf.append(ch); i+=1
+    segs.append(''.join(buf))
+    return segs
+def scan(name, text, strip_sections):
+    res=[]
+    for lineno,line in clean_lines(text, strip_sections):
+        for seg in split_sentences(line):
+            spans=re.findall(r'`([^`\n]+)`', seg)
+            targets=sorted({n for n in (norm(s) for s in spans) if n and n!=name and n!='run-skills'})
+            if not targets: continue
+            if not cue.search(seg): continue
+            if pointer.search(seg): continue
+            if neg.search(seg): continue
+            if inbound.search(seg): continue
+            if runner.search(seg): continue
+            for t in targets:
+                res.append((name, t, seg.strip()[:100]))
+    return res
+def run(include_refs):
+    allh=[]
+    for name,(layer,d) in skills.items():
+        files=[(d/'SKILL.md', True)]
+        if include_refs and (d/'references').is_dir():
+            files += [(p, False) for p in sorted((d/'references').rglob('*.md'))]
+        for p, strip in files:
+            for h in scan(name, p.read_text(encoding='utf-8'), strip):
+                allh.append(h)
+    und=[h for h in allh if h[1] not in declared.get(h[0],set())]
+    return allh, und
+for label, inc in (('SKILL.md-only (A-11 backfill simulated)', False), ('SKILL.md + references/**/*.md', True)):
+    allh, und = run(inc)
+    print('SCOPE:', label)
+    print('  total_hits=%d declared_hits=%d undeclared=%d' % (len(allh), len(allh)-len(und), len(und)))
+    for h in sorted(und):
+        print('  UNDECLARED %s -> %s | %s' % (h[0], h[1], h[2]))
+```
+
+```text
+SCOPE: SKILL.md-only (A-11 backfill simulated)
+  total_hits=7 declared_hits=7 undeclared=0
+SCOPE: SKILL.md + references/**/*.md
+  total_hits=19 declared_hits=10 undeclared=9
+  UNDECLARED create-skills -> improve-skills | Applies to `create-skills` (before Register) and to `improve-skills` (for behavior-changing edits)
+  UNDECLARED create-team -> improve-team | `improve-team` 才能执行晋级/降级（改 `config.maturity`），且必须有证据：
+  UNDECLARED create-team -> improve-team | 执行晋级的 `improve-team` MUST 亲自重跑核验（聚合 run-log、抽查对应 runs/ 报告与证据路径），并把核验命令与输出片段附进晋级记录——声称"已达标"而无可复算证据的晋级
+  UNDECLARED create-team -> run-team | `run-team` re-checks it before dispatch
+  UNDECLARED create-team -> sdd-loop-driver | 本 Stage 维度**不是** SDD 阶段名册:SDD 的阶段名册(阶段链与其顺序、哨兵、状态脊)仍由驱动所有,唯一真源是 `../../external/sdd-loop-driver/SKIL
+  UNDECLARED sdd-loop-driver -> improve-team | - Apply through `improve-team` / `/speckit.team modify`
+  UNDECLARED sdd-loop-driver -> seal-artifact | **派发什么**：恰好一次有界执行（技能 `seal-artifact`），提示词 = 「读取并遵循 `../../internal/seal-artifact/SKILL.md`，对 `<spec-
+  UNDECLARED sdd-project-setup -> sdd-house-keeping | 调用 `sdd-house-keeping` H0–H4（同一目标、同一模式
+  UNDECLARED sdd-project-setup -> ssh-utils | - 远端：以上判定与安装经 `ssh-utils` 的 `ssh-exec.py --host <alias> --user <run-user> --cwd <project-dir> --cmd 
+```

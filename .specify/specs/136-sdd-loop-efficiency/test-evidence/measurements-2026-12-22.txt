@@ -1,0 +1,31 @@
+# measurements anchor — 2026-12-22 (requirements stage, read-only checks)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency
+branch: 136-sdd-loop-efficiency
+feature_base: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+prev_commit: 3116e2d28 (observer instance)
+file_lines skills/external/sdd-loop-driver/SKILL.md: 297
+file_lines skills/external/sdd-loop-driver/references/stage-prompts.md: 494
+file_lines skills/external/sdd-loop-driver/references/dispatch-recipes.md: 423
+file_lines skills/external/sdd-loop-driver/references/decomposition-model.md: 369
+file_lines skills/external/sdd-loop-driver/references/state-awareness.md: 212
+file_lines skills/external/sdd-loop-driver/references/watch-model.md: 296
+file_lines skills/external/sdd-loop-driver/references/efficiency-model.md: 411
+file_lines skills/external/sdd-loop-driver/scripts/loop-state.py: 5276
+file_lines skills/external/sdd-loop-driver/scripts/wp-gate.py: 2092
+file_lines scripts/bash/run-tests.sh: 463
+135_spine_write_isolation_line468_contains_shared_tree: True
+135_spine_write_isolation_line468_contains_serial_reason_write_conflict: True
+135_spine_line699_contains_925k_and_56min_observation: True
+135_tmp_scan: files=720 raw_jsonl=100 logs=50 total_bytes=83971953 raw_bytes=67618942 largest_raw=raw-135-path-time-positioning-plan.jsonl(12334518)
+sync_mirrors_check_rc: 0
+sync_mirrors_check_tail: ok    shared/ == .specify/shared/ (150 files, byte-identical)
+test_file tests/contract/test_sdd_loop_driver_skill.py: 664 lines
+test_file tests/contract/test_sdd_loop_driver_efficiency.py: 717 lines
+test_file tests/contract/test_sdd_loop_driver_wp_coordination.py: 1724 lines
+test_file tests/contract/test_sdd_loop_driver_wp_gate.py: 348 lines
+test_file tests/contract/test_sdd_loop_driver_wp_model.py: 909 lines
+test_file tests/contract/test_run_tests_runner_contract.py: 885 lines
+test_file tests/contract/test_suite_tier_contract.py: 710 lines
+test_file tests/contract/test_parallel_consistency_contract.py: 504 lines
+test_file tests/contract/test_test_entry_guard.py: 149 lines
+brief_transcribed_135_numbers_note: 3172 tool_use / 1607 model turns / 357.6M input tokens / 3.19M output tokens / plan 2019.6s(=94% model wait) / driver 148.4M input / 6.27s->2.33s/1.44s are transcribed from the dispatch brief and were NOT independently re-measured at the same counting method in requirements

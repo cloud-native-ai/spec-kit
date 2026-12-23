@@ -1,0 +1,61 @@
+# Deterministic gates — 135-path-time-positioning (tasks stage)
+# Date: 2026-12-22 · stage: tasks · worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+# stage_base: fac9960e44130759905b87232666672fcd5ff555 (plan close-out checkpoint 03)
+# Test budget: docs-only stage (tasks artifacts only) — E3 status=not-run-docs-only (test-evidence/tasks.jsonl); no pytest run.
+
+## 1. Coverage baseline freeze
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/135-path-time-positioning --freeze > .specify/specs/135-path-time-positioning/coverage-baseline.txt
+rc=0
+# coverage-baseline.txt: 787 lines (2 header + 785 names; base-sha: fac9960e4413; files: 450 = parsed 347 + named 103)
+
+## 2. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/135-path-time-positioning/tasks.md
+PASS: .specify/specs/135-path-time-positioning/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## 3. decomposition-check --mode tasks
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/135-path-time-positioning/requirements.md --tasks .specify/specs/135-path-time-positioning/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 23, "task_count": 90, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-22T11:33:06Z"}
+rc=0
+
+## 4. pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/135-path-time-positioning --stage tasks --repo .
+decision=pass stage=tasks errors=0 advisories=179 waived=0 fr=23 sc=10 tasks=90 clauses=62 files=12
+# all 179 findings are severity=advisory check=missing-path for not-yet-created deliverables (owner doc, fact, engine, 6 guard modules, wiring targets) and example/placeholder paths in plan/contracts/quickstart; 0 error, 0 other check classes
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=179 waived=0
+rc=0
+
+## 5. account-clause-coverage (claim-time accounting)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/135-path-time-positioning
+uncovered beyond baseline: 0
+FR universe: 23
+FR claimed: 23
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 62, scanned files 454, clause universe 3651, FR universe 23
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 23 of 23 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+rc=0
+
+## 6. flow-class-check lookup
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:135-path-time-positioning" --repo .
+unit_id: spec:135-path-time-positioning
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+
+## Plan-derived coverage / claim distribution verification
+# test-evidence/plan-derived-coverage.txt:
+#   eas_members=74; coverage_table_rows=80 (74 + 6 affected pinned hit entries F-6 x5 + F-7 x1); eas_members_uncovered=0
+#   claims: positioning-semantics 14 C-01..C-14 / grammar-and-anchors 19 C-15..C-33 / engine-interface 15 C-34..C-48 / declaration-and-wiring 14 C-49..C-62; total 62 unique, all ascending, 0 collisions
+
+## PLAN CONSTRAINT
+# No plan-owned artifact (plan.md, data-model.md, contracts/, quickstart.md, research.md, feature-ref.md) was modified in this stage.
+# No PLAN-EDIT declarations; no ANOMALY.

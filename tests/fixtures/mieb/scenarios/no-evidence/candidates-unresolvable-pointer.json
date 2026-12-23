@@ -1,0 +1,14 @@
+[
+  {
+    "id": "noev-unres-1",
+    "category": "omission",
+    "class": "correction",
+    "element": "release-decision",
+    "change": "Add the omitted release precondition",
+    "evidence": [
+      "evidence/does-not-exist.md",
+      "../outside-repo.md"
+    ],
+    "bearing": "The referenced local record is not present."
+  }
+]

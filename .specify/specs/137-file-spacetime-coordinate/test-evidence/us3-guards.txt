@@ -1,0 +1,34 @@
+# US3 Guards Evidence — 137-file-spacetime-coordinate (implement pkg3, T024–T028)
+
+- Date: 2026-12-23
+- Tasks: T024, T025, T026, T027, T028
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## T024 — owner chapter `Time, Object and Repository Semantics`
+
+Rewritten in place in `shared/definitions/path-time-positioning-definitions.md`:
+- closed time input categories `full-commit` (40/64 lowercase hex), `abbreviated-commit` (>=4, not 40/64 lowercase hex), `mutable-ref` (other accepted tokens incl. HEAD/branch/lightweight or annotated tag and uppercase/mixed hex); `parse` lexical only with no normalization;
+- repo object format `sha1` 40 / `sha256` 64; revision failure taxonomy (`revision-unresolvable`, `object-missing` without fetch; annotated-tag peel chain);
+- commit-tree regular-file blob only (`100644`/`100755`; tree `040000`/symlink `120000`/gitlink `160000` -> `not-a-file`; missing -> `path-absent`; empty/binary/non-UTF-8 still resolve blob id; no anchor/selector/content-identity dimension);
+- explicit `--repo` repository context (nested worktree own gitdir/HEAD/object store; bare repo; no engine-path or `.specify/` ancestor self-location);
+- workspace observation four values (`not-applicable`/`clean`/`dirty`/`absent`), read-only and never changing resolution.
+
+## T025–T027 — engine CLI / parse-format-structured / resolve-check schemas
+
+Implemented and verified in `scripts/python/path-time-positioning.py`:
+- closed single-file entry with four actions (`parse`/`format`/`resolve`/`check`), closed flag set, per-action option matrix, `-h`/`--help` four labels via `script_interface_cli.py`, single-line `--version`, undeclared options (incl. after bare `--`) exit 2 before any read, fixed usage diagnostic templates;
+- `--structured` single JSON object with exact `{filepath, hash}` keys for `format`/`resolve` (malformed shape exit 2), action-split hash validation (`format` canonical full lowercase 40/64 hex; `resolve` C-05/E-03 lexical three categories), `parse` lexical classification with no normalization, `format` canonical emission and round-trip, fixed JSON/text output schemas and key order;
+- `resolve`/`check` normalization to full lowercase commit object ID through the target repo read-only Git object store, annotated-tag peel, shared/sha256 object formats, exact commit-tree path lookup, regular-file blob proof, explicit `--repo` only (nested worktree/bare/no ancestor self-location), workspace observation four values read-only, fixed resolve/check schemas.
+
+## T028 guard tests (unique test entry, targeted --workers 4)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py::test_json_and_text_output_schemas tests/contract/test_path_time_positioning_engine.py::test_time_normalization_and_object_type_fixtures tests/contract/test_path_time_positioning_engine.py::test_workspace_observation_four_values tests/contract/test_path_time_positioning_engine.py::test_explicit_repo_nested_worktree_bare_shallow --workers 4`
+exit_code: 0
+result: `16 passed in 4.49s`
+raw_output: `.specify/specs/137-file-spacetime-coordinate/test-evidence/us3-guards.raw.txt`
+
+## Mirror parity (source vs .specify mirror, byte-identical)
+
+- `python3 scripts/python/sync-mirrors.py --write --only shared/definitions/path-time-positioning-definitions.md` then `cmp shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md` -> rc 0
+- `python3 scripts/python/sync-mirrors.py --write --only scripts/python/path-time-positioning.py` then `cmp scripts/python/path-time-positioning.py .specify/scripts/python/path-time-positioning.py` -> rc 0

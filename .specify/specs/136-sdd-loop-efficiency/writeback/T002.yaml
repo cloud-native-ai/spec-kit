@@ -1,0 +1,5 @@
+task: T002
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/coverage-accounting.txt ; coverage-baseline.txt sha256=c611f823f5fa2bbf21a4c7f0151aa6e5f38f93ada3ee255e0cc58acf0e8bdba2 ; freeze rc=0; accountant rc=1 status=uncovered (disclosed md-none seam)"
+at: "2026-12-22T17:12:46Z"

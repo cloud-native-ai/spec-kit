@@ -1,0 +1,13 @@
+[
+  {
+    "id": "omission-1",
+    "category": "omission",
+    "class": "correction",
+    "element": "deploy-step",
+    "change": "Add the omitted --namespace flag to the deploy command",
+    "evidence": [
+      "evidence/runbook.md"
+    ],
+    "bearing": "evidence/runbook.md requires the --namespace flag on every deploy command."
+  }
+]

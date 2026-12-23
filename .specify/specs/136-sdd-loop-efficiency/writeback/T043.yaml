@@ -1,0 +1,5 @@
+task: T043
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/notes/red-first-evidence.md ; .specify/specs/136-sdd-loop-efficiency/test-evidence/mutation-drills.md ; 5 red-run blocks (rc=1; 7/11/21/1/19 failing; evidence paths us1..us5-red-run.txt exist non-empty) + 4 mutation drills restored byte-identically (sha256 equal to formal files)"
+at: "2026-12-22T17:56:30Z"

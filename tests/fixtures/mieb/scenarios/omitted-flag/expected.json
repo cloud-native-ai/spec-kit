@@ -1,0 +1,34 @@
+{
+  "evaluation_state": "evaluated",
+  "verdict": "bounded-max",
+  "degree": 3,
+  "reason": "grounding-available",
+  "grounding_evidence": [
+    "evidence/runbook.md"
+  ],
+  "applied_count": 1,
+  "candidates": [
+    {
+      "candidate": "omission-1",
+      "disposition": "accepted",
+      "reason": null,
+      "bound_index": 1
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [
+      {
+        "candidate": "omission-1",
+        "category": "omission",
+        "element": "deploy-step",
+        "change": "Add the omitted --namespace flag to the deploy command",
+        "evidence": [
+          "evidence/runbook.md"
+        ],
+        "bound_index": 1,
+        "bearing": "evidence/runbook.md requires the --namespace flag on every deploy command."
+      }
+    ],
+    "no_over_delivery": null
+  }
+}

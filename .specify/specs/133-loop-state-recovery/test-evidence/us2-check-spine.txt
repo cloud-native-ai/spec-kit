@@ -1,0 +1,32 @@
+# US2 verification — 133-loop-state-recovery (T017)
+
+**Date**: 2026-12-18T04:34:25Z · implement pkg2 · worktree root relative
+
+## Command and result
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_check_spine_contract.py tests/unit/test_loop_state_spine_recovery.py
+rc=0
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_loop_state_check_spine_contract.py tests/unit/test_loop_state_spine_recovery.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [21 items]
+
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+tests/unit/test_loop_state_spine_recovery.py:30: 192 warnings
+  /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery/tests/unit/test_loop_state_spine_recovery.py:30: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 21 passed, 192 warnings in 7.20s =======================
+```
+
+Captured rc=0

@@ -1,0 +1,56 @@
+# Measurements — 131-pre-action-structure-review / requirements (dated record, 2026-12-18)
+
+All readings measured on base commit 3ee961a171565325fbab611b25f612746aa9c0ed in worktree
+/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/131-pre-action-structure-review.
+
+## Gap readings (textual hits)
+- command: git grep -nI 'pre-action-structure\|structure-review' 3ee961a17 -- shared scripts skills templates tests src | wc -l
+  reading: 0
+- command: git grep -l 'mieb\|MIEB' 3ee961a17 -- shared scripts skills templates tests src | wc -l
+  reading: 0
+
+## Existing owners presence / sizes (wc -l)
+- shared/declarations/facts/effective-concurrency.yaml                          35
+- shared/declarations/facts/serial-reason.yaml                                 62
+- shared/declarations/facts/concurrency-class.yaml                             58
+- shared/declarations/facts/concurrency-slot-and-reserve.yaml                   33
+- shared/declarations/facts/concurrency-contract.yaml                          71
+- shared/definitions/subagent-definitions.md                                  224  (§ The Concurrency Obligation line 23; Pre-action assessment paragraph lines 33-40)
+- shared/guidelines/task-complexity-rubric.md                                   19
+- shared/guidelines/confirmation-gates.md                                      149
+- scripts/python/concurrency-check.py                                         1575  (actions: classify / serial-reason / reading / coverage / capability)
+- scripts/python/declaration_reader.py                                         496  (block-subset/v1; load_fact)
+- scripts/python/script_interface_cli.py                                       642  (configure_parser / guard_argv / VersionAction)
+- scripts/python/script-interface-check.py                                    3053
+- scripts/python/sync-mirrors.py                                               861
+- tests/contract/test_concurrency_units.py                                     439
+- tests/unit/test_concurrency_check_engine.py                                  310
+- tests/contract/test_concurrency_declarations.py                              413
+
+## serial-reason vocabulary (shared/declarations/facts/serial-reason.yaml)
+- condition-bound: dependency-edge, write-conflict, host-no-parallel, budget-reserve
+- factual: single-unit, mechanism-not-yet-landed
+- each code carries evidence_form + evidence_requirement; vocabulary closed (NOT extended by this feature)
+
+## Mirror parity
+- command: python3 scripts/python/sync-mirrors.py --check
+  reading: rc=0; ok shared/ == .specify/shared/ (140 files, byte-identical)
+
+## Ambient instructions boundary readings
+- templates/instructions-template.md: 39,104 bytes
+- .specify/instructions.md: 42,942 bytes
+- scripts/bash/generate-instructions.sh INSTRUCTIONS_BUDGET_BYTES=43008 (66 bytes headroom)
+- H2 section counts: template 43 / live 44 (pinned by existing contract tests); no Concurrency Obligation section in template
+
+## Probe — additive evidence.structure block tolerated by existing reading judge
+- file: .specify/.tmp/probe-131/reading.yaml (sanctioned temp root, .specify/.gitignore line 30 `.tmp/`; removed after probe)
+- fixture: requested: 2 / effective: 1 / effective_reason: one unit ready first / pattern: serial / one unit with intervals / evidence.structure block
+- command: python3 scripts/python/concurrency-check.py reading --repo . --record .specify/.tmp/probe-131/reading.yaml --json-out .specify/.tmp/probe-131/out.json
+- reading: rc=0; decision=pass; findings=0
+- follow-up: probe directory removed; worktree unchanged
+
+## Gate readings after requirements.md landed
+- validate-requirements.py: status ok; 0 error / 0 warning; 395 lines, 35 definition rows, 4 shared strings (see requirements-validator.txt)
+- flow-class-check.py --action lookup --unit-id "spec:131-pre-action-structure-review": flow_class=execution, flow_type=-, source=declaration, rc=0 (see flow-class-lookup.txt)
+- pre-analyze-check.py --stage requirements --repo . --spec-dir .specify/specs/131-pre-action-structure-review: decision=pass, 0 error / 15 advisory (expected missing-path for not-yet-created owner doc, facts entry and their mirrors), rc=0 (see pre-analyze.txt)
+- verbatim check against brief §1.1: PASS (see verbatim-check.txt)

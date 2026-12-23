@@ -1,0 +1,58 @@
+# GATE-1 new-name attribution — 130-mieb-bounded-overdelivery pkg7 T051 (2026-12-18)
+
+Full-suite capture: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg7-full-run.txt
+Failed names:       .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg7-full-failed-names.txt (286 entries)
+Baseline:           .specify/specs/130-mieb-bounded-overdelivery/baseline-failed.txt (285 entries)
+
+## Name-level comparison (LC_ALL=C sort + comm)
+$ LC_ALL=C comm -13 <(LC_ALL=C sort baseline-failed.txt) <(LC_ALL=C sort pkg7-full-failed-names.txt)
+tests/contract/test_settlement_scope.py::test_no_second_settlement_value_table_on_declaration_surfaces
+tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+[comm_rc=0]
+$ LC_ALL=C comm -23 <(LC_ALL=C sort baseline-failed.txt) <(LC_ALL=C sort pkg7-full-failed-names.txt)
+tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+
+## Attribution 1 — tests/contract/test_settlement_scope.py::test_no_second_settlement_value_table_on_declaration_surfaces
+Root cause: pre-existing parallel-test race. tests/contract/test_sync_mirrors_only.py:39-43 transiently creates
+templates/sync-only-probe.md and deletes it in finally; the sweep test reads every templates/**/*.md concurrently
+and hits FileNotFoundError on that probe path (pkg7-full-run.txt lines 4359-4386).
+Same race on record: .specify/specs/128-requirements-sc-acceptance/test-evidence/closure-attribution.txt
+(identical attribution for the same sync-only-probe race); .specify/feedback/20261216T114200Z-skill-sdd-loop-driver.md item 6.
+Isolation probe:
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_settlement_scope.py::test_no_second_settlement_value_table_on_declaration_surfaces
+.                                                                        [100%]
+============================== 1 passed in 6.36s ===============================
+[rc=0]
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_settlement_scope.py::test_no_second_settlement_value_table_on_declaration_surfaces
+.                                                                        [100%]
+============================== 1 passed in 6.37s ===============================
+[rc=0]
+
+## Attribution 2 — tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+Root cause: pre-existing wall-clock flake. Each render derives age_seconds from the current clock; when the second
+boundary is crossed between the two subprocess invocations, every age_seconds increments by 1 and the dict
+comparison fails (pkg7-full-run.txt lines 8120-8183: 3642243 vs 3642244). No feature file is read by this test.
+Same failure on record: .specify/specs/095-superagent-role/test-evidence/closure-suite.txt:7641 and review-r2-guards.txt:10.
+Isolation probe:
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+.                                                                        [100%]
+============================== 1 passed in 6.29s ===============================
+[rc=0]
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+FAILED tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+============================== 1 failed in 6.33s ===============================
+[rc=1]
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+.                                                                        [100%]
+============================== 1 passed in 6.56s ===============================
+[rc=0]
+
+## Feature-surface check in the same full run
+$ grep -cE 'test_mieb_(owner|declarations|engine|readonly|scenarios)' pkg7-full-failed-names.txt
+0
+## Verdict
+pass-with-attribution — 2 new names vs baseline, both attributed to pre-existing non-deterministic tests:
+- settlement_scope: parallel probe-file race; isolation probe green 2/2.
+- status_digest c43: wall-clock age_seconds tick; isolation probe 2 passed / 1 failed across 3 runs, and the
+  failed probe is the same two-render age_seconds +1 assertion (not a deterministic regression).
+zero feature-attributable new failures; five MIEB guards 0 failures in this full run (167 passed in smoke).

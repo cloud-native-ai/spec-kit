@@ -1,0 +1,42 @@
+{
+  "close_out_commit_B": "216987e95b044164a96f2046f41b4060578d09dc",
+  "candidate_commit_C": "75133ccd38022c7a3cd56b88d5843ee373b23e13",
+  "u4_driver_record_commit": "b1c159d56dae28764cc8658d433c137094aafd5f",
+  "B_parent_equals_C": true,
+  "closure_verdict_json": {
+    "verdict": "accept",
+    "claimed_status": "Planned",
+    "reasons": [],
+    "final_path": {
+      "blocked": 0,
+      "deferred": 0,
+      "fail": 0,
+      "partial": 0,
+      "pass": 5,
+      "total": 5,
+      "unknown": 0
+    },
+    "waived": []
+  },
+  "u4_rerun_json": {
+    "verdict": "accept",
+    "claimed_status": "Implemented",
+    "reasons": [],
+    "final_path": {
+      "blocked": 0,
+      "deferred": 0,
+      "fail": 0,
+      "partial": 0,
+      "pass": 5,
+      "total": 5,
+      "unknown": 0
+    },
+    "waived": []
+  },
+  "test_closure_hard_gate_rc": 1,
+  "test_closure_hard_gate_new_failures_vs_baseline": [],
+  "test_closure_hard_gate_in_baseline_failures": [
+    "tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants",
+    "tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present"
+  ]
+}

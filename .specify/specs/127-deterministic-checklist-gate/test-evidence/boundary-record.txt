@@ -1,0 +1,44 @@
+# Checklist-stage deterministic boundary record — 127-deterministic-checklist-gate — T030 (PKG-3, US5)
+
+**Date**: 2026-12-16
+**Requirement**: FR-019 / C-30 (checklist-stage deterministic operator boundary)
+**Decision**: 划界 (boundary) — `pre-analyze-check.py --stage` keeps its three-value roster
+(requirements / plan / tasks) unchanged and is NOT extended to checklist; the checklist-stage
+deterministic structural reading is provided by `scripts/python/validate-checklist.py`.
+
+## 1. pre-analyze-check.py --stage roster stays three values (unchanged)
+
+File: `skills/external/sdd-loop-driver/scripts/pre-analyze-check.py` (read-only observation; file not modified)
+
+```python
+STAGES = {
+    "requirements": ("requirements.md",),
+    "plan": ("requirements.md", "plan.md"),
+    "tasks": ("requirements.md", "plan.md", "tasks.md"),
+}
+```
+
+- Roster values: `requirements`, `plan`, `tasks` — 3 values; no `checklist` entry.
+- `--stage` contract and its gate tests are unchanged and not weakened.
+
+## 2. Checklist-stage deterministic reading interface
+
+- `create-checklist` invokes `python3 .specify/scripts/python/validate-checklist.py <new checklist> --requirements <requirements.md> --json`
+  after generation and before reporting, and writes the `--json` payload to
+  `<spec-dir>/test-evidence/checklist-validator-<checklist-stem>.json` as stage evidence.
+- Driver checklist U4 re-runs the same command:
+  `python3 .specify/scripts/python/validate-checklist.py <new checklist> --requirements <spec-dir>/requirements.md --json`
+  and requires exit 0 with `status=ok` as one of its completion conditions.
+
+## 3. Driver pointer line (one line, § Deterministic Gates)
+
+File: `skills/external/sdd-loop-driver/references/stage-prompts.md` (§ Deterministic Gates table;
+the driver edit is limited to this one checklist U4 row; mirror synced by sync-mirrors.py)
+
+```text
+| checklist U4（implement 派发前） | `python3 .specify/scripts/python/validate-checklist.py <new checklist> --requirements <spec-dir>/requirements.md --json` | exit 0 且 `status=ok` 为完成条件之一；非 0 或非 ok → 修复 checklist 后重跑 |
+```
+
+- The line names `validate-checklist.py`, the checklist stage, and `--json`.
+- Deterministic structure readings are produced only by the engine; no new daemon, service, registry
+  or second rule copy is introduced.

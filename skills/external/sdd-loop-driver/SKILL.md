@@ -114,7 +114,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 2. **独立校验**：阶段完成判定不由执行者自报——校验者不是该阶段执行子代理；哨兵在而产物缺 = 伪完成，判未完成；阶段 Wrap-up 记账缺失（且未返回 `WRAPUP-DEFERRED`）同样按伪完成判未完成（记账核验归 `references/stage-prompts.md` § Independent Verification）。
 3. **卡死处置**：达重试上限（缺省 3 次）或阶段超时（缺省 180 分钟）→ 停环、落状态脊、出上送件四要素（发现了什么 / 为何吃重 / 已产生的中间产物逐项可定位 / 可选处置）。
 4. **状态脊**：每线状态文件在 U2 派发前、U3 终止判定时、U4 校验后、U5 停线时先写后动；续环与重入只认状态脊，不依赖会话记忆。
-5. **驱动者生命周期**：U3 是当前运行内的有界等待（进程承载用窗口——fork 子进程与远端 runner 同规；见 `references/watch-model.md`），驱动者必须存活到全线收束或显式停线上送；独立 `sleep` 回合与「挂监视器后等通知/恢复」均不合法——除非宿主已被探针证明能自动恢复同一运行。确须结束时，唯一合法路径是把状态脊写为 stalled/reentry-required 并显式上报。
+5. **驱动者生命周期**：U2 派发与首个 U3 监听窗口 MUST 在同一驱动回合内启动，只派发不监听属生命周期违规；U3 是当前运行内的有界等待（进程承载用窗口——fork 子进程与远端 runner 同规；见 `references/watch-model.md`），驱动者必须存活到全线收束或显式停线上送；独立 `sleep` 回合与「挂监视器后等通知/恢复」均不合法——除非宿主已被探针证明能自动恢复同一运行。驱动者确须结束会话前 MUST 把状态脊写为 `stalled` 或 `reentry-required`（含当前阶段、已试次数、最近判定与证据指针）并显式上报——静默退出不是合法输出。驱动者在每个 U3 窗口开始写 watchbeat 标记（`event=watch-window`）、窗口返回刷新（`event=watch-return`），该标记只证驱动者存在、不是存活证据、不参与完成/存活判定。`check-spine` 在每次 U2 派发前与写 `stalled` 前运行，非零结果阻断该动作并把校验结果记录到状态脊。规则与违规码指针见 `references/state-awareness.md`。
 6. **驱动拓扑**：加载者即驱动者，亲自执行 U0–U6；阶段子代理只收三段骨架提示词；本地拓扑的阶段派发用 **fork 承载**（同族 `qodercli` 子进程经 `scripts/stage-runner.sh`）或 **subprocess 承载**（异构 agent 自身 CLI 的独立子进程），宿主内建 in-process subagent 路径 **BANNED**、不作为并发承载；远端用外部 CLI；反嵌套义务真源在 run-agent 派发治理，本手册于 U2 派发前自检。
 7. **流程不可替换**：U0/U1 与阶段计划写出前禁止直接编辑目标仓库；禁止用 improve-skills/create-skills 等维护路径替代 SDD 阶段链（目标为本仓库时同样适用）。唯一例外：入口显式声明「只做技能维护、不走 SDD」。
 8. **快照只读**：`scripts/loop-state.py` 的 snapshot 只读——MUST NOT 写状态脊、四件套、Registry 或工作树（唯一写路径是显式 `--out`，且落在 state dir / repo 内一律拒绝），MUST NOT 杀进程、删证据或移除 worktree；`stop` 在 065a 只是建议。字段面与检测读法 owner 是 `references/state-awareness.md`。
@@ -126,6 +126,8 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 
 14. **方向审计（Direction audit）**：每个检查点 MUST 包含五问方向审计（owner：`references/checkpoint-protocol.md` § Direction audit）；驱动 MUST 按 T0/T1/T2 分层重载方向契约与 Hard Requirements（T0 每检查点、T1 每阶段边界/轮次上限/压缩后、T2 仅在派发形态不清或处置卡死时），审计判定只有 `on-track` / `correction-applied` / `decision-needed` 三值，结论是陈述、MUST NOT 以征求用户「继续」收尾（HR1）。
 15. **结算指针（派发职责，owner 按指针）**: 本驱动派发的每个阶段尝试按 `.specify/shared/definitions/superagent-definitions.md` § Termination 结算（C1 四件套 + stage sidecar/spine；判定面 `.specify/scripts/python/role-edge-check.py --action settle`）；本节只给指针，不复制值表、证据矩阵或载体私有判定副本。
+16. **校验与恢复纪律**：`scripts/loop-state.py --action check-spine` 是只读校验动作（退出码 0/1/2）；`scripts/loop-state.py --action recover` 默认 dry-run（零写、零提交、零移动、零加锁），只有显式 `--apply` 才按裁决动作落盘；两者规则、恢复动作/结果封闭集与锁/隔离/上送件/恢复记录字段的 owner 是 `references/state-awareness.md`，本手册只给调用纪律指针，不复述表。
+17. **上下文预算与阈值前交接（运行期指针）**：driver 上下文预算规则的详细 owner 是 `references/state-awareness.md` § 驱动者生命周期与 watchbeat 写入契约，本手册只给指针与要点、不复述规则表：driver MUST NOT 把 `raw-*.jsonl`、大 `log-*.log` 或整份 evidence 原文读入自身会话（例外仅当前编辑目标或按 `.specify/shared/guidelines/token-efficiency.md` § 升级阶梯记录理由）；只消费脚本摘要、verdict 计数/失败名、`git diff --stat` 或 `loop-state.py --action snapshot` 的字段投影，输出摘要按 `token-efficiency.md` § 小文件阈值指针（不复制阈值表），并以摘要或快照而非重读日志恢复上下文。driver 观测到上下文使用达到配置窗口的 80% 或宿主触发压缩事件（先到为准）时，MUST 在继续下一阶段/下一监听窗口前把交接写入既有状态脊机读 fence：`spine_schema: v1`、`spine_state: reentry-required`（不置 `stalled`）、`spine_stage`、`spine_attempt`、`spine_last_verdict`、`spine_evidence`、`spine_next_action`，写 `reentry-required` 前运行 `check-spine`；规则客户端中性（不要求仓内未定义的客户端专有字段），宿主无可观测读数时在每个阶段/包边界检查点执行同一交接投影；续跑复用既有 `loop-state.py` snapshot / check-spine / recover 与 `reentry-required` 重入通道，保留运行中子进程身份、不重派已完成阶段、不建第二状态存储/第二台账/守护进程。watcher 结果晚到或后台化时用 `watch-target.sh --once` 与 `loop-state.py --action snapshot` 重导权威状态，不误判 TIMEOUT/DONE。HR4、HR5、HR9 原文保持不变。
 ## Discipline Defaults
 
 阶段提示词骨架第二段把五条默认纪律写进每次派发；纪律全文与 owner 是 `references/stage-prompts.md` § Stage Prompt Skeleton，本手册不复述。
@@ -152,6 +154,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - **何时拆解**：`auto` 仅在门返回 `admit`、至少两个包且 WG-13 收益测试成立时拆解；否则 `single-package`（`reason=not-beneficial`）。不可表示、门在唯一一次修复后仍拒绝、或拆解层不可用（exit 2）→ `fallback`，具名原因，且绝不运行部分包集。
 - **门**：`scripts/wp-gate.py --check plan|preflight|retry`——确定性、stdlib-only、不派发、不写脊；拒绝码与退出码以 §12 和 `contracts/wp-gate.md` 为准。
 - **调度**：§13——依赖验证后才就绪、写包独占、只读并发受 `slot_cap` 限制、失败隔离、重入不重派。
+- **并行准入与纯证据/文档小包合并（方向 3 指针）**：写包并行准入判据、WG-19（`serial-unjustified`）与纯证据/文档小包合并的闭白名单及有界/无环/覆盖完整判据，owner 是 `references/decomposition-model.md` §13 / §13.6（§12 WG-19；§15 每结果包仍恰一独立 verifier）；093 事实文件 `.specify/shared/declarations/facts/serial-reason.yaml`、`concurrency-slot-and-reserve.yaml`、`effective-concurrency.yaml` 只读引用、本节不复述值域。
 - **先划分后派发（C-073）**：协调者 MUST 先产出包集再派发——每个包命名其范围、输入与输出路径；派发临时包（ad hoc packages）即 `unpartitioned`。协调者自身工具集缺派发能力时，该包集仍是可用的交付物（后到的可派发执行者无需重新推导）。
 - **真实执行形态（C-074）**：协调者 MUST 报告实际达成的执行形态，即使它是串行——「划分就绪、执行串行」是具名披露（附理由码），MUST NOT 沉默；不得把串行运行呈现为并发。
 - **能力裁决与槽位上限逐次下传（C-071）**：每次派发 MUST 携带当次读出的能力裁决与槽位上限；一次派发 MUST NOT 继承上一次派发的读数；本规则只加派发载荷，不改任何步骤顺序。
@@ -171,10 +174,10 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - **框架声明层（本手册引用的两条取值）**——阶段序列 `.specify/shared/declarations/facts/driver-stage-sequence.yaml#/statement`、完成哨兵 `.specify/shared/declarations/facts/driver-completion-sentinels.yaml#/statement`：两条取值由声明单一拥有，引擎经 `scripts/loop-state.py` 的共享读取入口读取，本手册与 `references/` 各文件只引用路径，不复述取值。
 - `references/dispatch-recipes.md` — 五大执行机制、阶段链与哨兵、hook/SSH 窗口、线路登记。
 - `references/watch-model.md` — 统一监听模型：信号源、判定状态机、窗口/期限、多线 manifest、hook/SSH 与故障矩阵。
-- `references/state-awareness.md` — 状态感知快照 owner：入口与调用形态、六类检测与两类保留形态、§Derived Mapping（镜像 FR-004）、§Stage Artifact Map、probe 契约、动作建议与 watchbeat 读法；本手册与其它 references 只引用其章节，不复述整表。
+- `references/state-awareness.md` — 状态感知与恢复 owner：入口与调用形态、八类中断形态检测（含 065b 两类）、`check-spine` 规则与违规码指针、恢复程序（动作/结果封闭集、锁、隔离、上送件、恢复记录字段）、生命周期与 watchbeat 写读契约、§Derived Mapping（镜像 FR-004）、§Stage Artifact Map、probe 契约；本手册与其它 references 只引用其章节，不复述整表。
 - `references/stage-prompts.md` — 三段骨架、独立校验、Line/Envelope/Ingress、重接线、变体、并发隔离、卡死处置。
 - `references/nested-invocation.md` — 团队内调用入口的完整契约：入口校验表、handoff schema（字段集封闭、三值 outcome、集成身份四事实）、写线登记、失败与卡死交回、消费方义务。
-- `scripts/loop-state.py` — 只读快照引擎（`snapshot` / `--probe` / `--self-test`；`recover`、`check-spine` 返回结构化拒绝），字段面与退出码契约见 `references/state-awareness.md`。
+- `scripts/loop-state.py` — 状态感知与恢复引擎（只读 `snapshot` / `--probe` / `--self-test` / `--action check-spine`；默认 dry-run 的 `--action recover`，`--apply` 才落盘），字段面、规则与退出码契约见 `references/state-awareness.md`。
 - `scripts/watch-target.sh` — 长轮询 watcher 参考实现（快照、归属过滤、hook、lease、逐窗口 `--iter` 迭代标识）。
 - `scripts/hook-stop.sh` / `watch-hook.sh` — Stop hook 模板与远端同身份长读。
 - `scripts/line-registry.py` — 环境级 Registry、原子写/同线锁、信封分类、消息入口、集成队列。
@@ -189,6 +192,7 @@ Hook 只是提前完成信号；完成仍由退出记录 + 哨兵判定。契约
 - 不绑定特定项目族或工作区命名规则：别名、用户、路径、CLI、断点阶段全部入口参数化。
 - 同仓多写线：worktree-per-write-line + Ownership Manifest + 确定性集成队列；规则见 `references/dispatch-recipes.md` Recipe 7 与 `references/stage-prompts.md` Concurrency Isolation。worktree 仅在合并成功后移除。
 - 目标项目未安装 spec-kit（无 `.specify/`）时：**委托 sdd-project-setup** 做 bootstrap（本技能不执行初始化）；bootstrap 返回 `maintenance-pending` 时，再**委托 sdd-house-keeping H1–H4** 做首次维护，取得 ready 凭证后重入循环。
+- 时间冻结引用(time-frozen reference)：state spine and checkpoint time context binds per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md`; the existing boundary rules above stay unchanged.
 
 ## Subagent Create & Dispatch Delegation（子代理创建与派发委派）
 
@@ -275,13 +279,18 @@ driver 以追加式小节写入状态脊；小节只追加、latest wins，obser
 - `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（目标或范围二选一），不猜测执行；回答后按本技能声明的入口继续。
 - `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。
 
+## Delegation Declaration
+
+- `create-agent` — 需实例化阶段/观察者实例时触发
+- `run-agent` — 需按拓扑承载派发阶段/观察者执行时触发
+
 ## Wrap-up
 
 <!-- AUTO-GENERATED by probe-utils.py --action compile-embeds — truth source: .specify/shared/definitions/probe-definitions.md (## Handler / ## HandlerBinding) — fingerprint: 92309d9f2697 — do not edit; edit the registry, then recompile -->
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
-1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:sdd-loop-driver" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE>`
+1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:sdd-loop-driver" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE> --feature <FEATURE>`
    尖括号为本轮运行时值——代入后照抄执行(占位 = 参数名去 --、转下划线、全大写;渲染集 = 引擎 manifest required + source,身份对已带实值)
 2. Exec Quant — `python3 .specify/scripts/python/exec-quant.py --action collect --unit-id "skill:sdd-loop-driver" --unit-type skill`；source args when available: `--run-id <RUN_ID>`
 3. Feedback Record — `python3 .specify/scripts/python/feedback-utils.py --action record --unit-id "skill:sdd-loop-driver" --unit-type skill --run-id <RUN_ID> --review <REVIEW> --points <POINTS>`

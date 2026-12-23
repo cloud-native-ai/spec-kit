@@ -1,0 +1,5 @@
+task: T009
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us1-guard.txt ; pointer-only lines in dispatch-recipes.md § 阶段子代理预算与分段 and decomposition-model.md § 13.4 ; guard test_pd04_* passed rc=0"
+at: "2026-12-22T17:22:45Z"

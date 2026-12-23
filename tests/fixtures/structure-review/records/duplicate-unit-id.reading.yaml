@@ -1,0 +1,34 @@
+requested: 2
+effective: 2
+effective_reason: concurrent
+evidence:
+  structure:
+    class: decomposable
+    class_evidence: two units reusing one unit id
+    units:
+      - unit_id: unit-dup
+        scope: first supposed unit
+        inputs: []
+        output_paths:
+          - dist/x.txt
+        write_domain:
+          - src/x.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-x
+      - unit_id: unit-dup
+        scope: second supposed unit
+        inputs: []
+        output_paths:
+          - dist/y.txt
+        write_domain:
+          - src/y.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-y
+    graph_digest: f779079e7fdb0dc2e078aad9f16c20769bcb45d3eab636848313f2e83f453dd9
+    degree_rationale:
+      - unit_id: unit-dup
+        obligation: write-isolation
+        evidence: separated file-level write paths src/x.txt and src/y.txt
+    refusals: []

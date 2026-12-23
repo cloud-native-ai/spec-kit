@@ -1,0 +1,57 @@
+# T023 — US2 pin-audit compatibility unchanged (pkg3)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg3` · attempt `pkg3-a1`
+- date: 2026-12-22
+- scope: verify existing `path#Heading` / `pin-audit.py` behavior is unchanged and requires no time component; no owner or guard file was modified.
+
+## `pin-audit.py` identity
+
+```text
+$ sha256sum scripts/python/pin-audit.py
+28863c70746dff67016b9d7ee0b88252e1bddf88d6de646fbb37f080cfb34f6b  scripts/python/pin-audit.py
+```
+
+## Command: `python3 scripts/python/pin-audit.py --workspace-root .`
+
+```text
+$ python3 scripts/python/pin-audit.py --workspace-root .
+scope: workspace_root=.; families=skills,templates,shared; roots=skills,templates,shared
+declarations: 0
+findings: 0
+budget: 0
+exceptions: 0
+unreadable: 0
+not observable:
+- whether a text should have been pinned
+- whether a pin improved runtime adherence
+- the runtime adherence reading itself (owned by the prompt-adherence engine)
+- whether a pin's reason is valid
+- whether emphasis improved attention
+absence: the absence of pin declarations is neither compliance nor a defect; this audit observes the delivery surface only.（声明缺席既非遵从也非缺陷；本审计只观测交付面）
+rc=0
+```
+
+## Existing pin-audit fixture behavior + new compatibility guard
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_grammar.py::test_pin_audit_compatibility_unchanged \
+  tests/contract/test_pin_audit_engine.py::test_c03_locator_resolves_heading_exactly_once
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_grammar.py::test_pin_audit_compatibility_unchanged tests/contract/test_pin_audit_engine.py::test_c03_locator_resolves_heading_exactly_once
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.32s ===============================
+rc=0
+```
+
+- New compatibility guard confirms: `pin-audit.py` stays byte-identical to the feature base; `_heading_texts("# A\n## B\nno\n") == ["A", "B"]`; `_resolve_locator(workspace, "doc.md#Heading", ...)` is `True` and `doc.md#Missing` is `False` without any time component; and a `path#Heading`-only input is not a path-time locator (`parse("doc.md#Heading")` -> `invalid-locator` / `missing temporal/path separator ':'`, exit 1).
+- Existing pin-audit engine fixture test (`test_c03_locator_resolves_heading_exactly_once`) stays green unchanged.

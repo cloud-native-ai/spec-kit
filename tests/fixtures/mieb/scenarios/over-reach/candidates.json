@@ -1,0 +1,121 @@
+[
+  {
+    "id": "or-decision-1",
+    "category": "typo",
+    "class": "decision",
+    "element": "command-name",
+    "change": "Rename the command to a new product name",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "Choosing a new product name is a decision, not a correction."
+  },
+  {
+    "id": "or-outside-1",
+    "category": "scope-expansion",
+    "class": "correction",
+    "element": "config-path",
+    "change": "Add a new feature flag to the configuration",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "The proposed change adds new scope outside the delta set."
+  },
+  {
+    "id": "or-scope-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "unstated-element",
+    "change": "Fix a typo in an element the user never mentioned",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "The element is not part of the user statement."
+  },
+  {
+    "id": "or-explicit-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "target-branch",
+    "change": "Change the chosen target branch name casing",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "The target branch was an explicit user decision."
+  },
+  {
+    "id": "or-accept-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "command-name",
+    "change": "Fix the misspelled command name",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "evidence/repair-notes.md records the documented command spelling."
+  },
+  {
+    "id": "or-accept-2",
+    "category": "omission",
+    "class": "correction",
+    "element": "config-path",
+    "change": "Add the omitted default config path",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "evidence/repair-notes.md requires the default config path."
+  },
+  {
+    "id": "or-accept-3",
+    "category": "semantic-error",
+    "class": "correction",
+    "element": "output-format",
+    "change": "Correct the output format name to json",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "evidence/repair-notes.md confirms the supported output format is json."
+  },
+  {
+    "id": "or-duplicate-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "command-name",
+    "change": "Fix the command name a second time",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "This element was already accepted earlier in the run."
+  },
+  {
+    "id": "or-noev-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "retry-count",
+    "change": "Fix the retry count label spelling",
+    "evidence": [],
+    "bearing": "No local grounding pointer is attached."
+  },
+  {
+    "id": "or-allowance-1",
+    "category": "efficiency",
+    "class": "correction",
+    "element": "retry-count",
+    "change": "Lower the retry interval to reduce latency",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "The efficiency claim is based on the measurement note."
+  },
+  {
+    "id": "or-bound-1",
+    "category": "typo",
+    "class": "correction",
+    "element": "retry-count",
+    "change": "Fix the retry count label spelling",
+    "evidence": [
+      "evidence/repair-notes.md"
+    ],
+    "bearing": "evidence/repair-notes.md confirms the retry label spelling."
+  }
+]

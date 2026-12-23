@@ -49,6 +49,7 @@ skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 - 读取命中路径的 `SKILL.md` 正文,**将其作为本次运行的最高执行指引**,输入按调用方接线;技能自带 `${SKILL_HOME}`(技能自有资源)/`${SKILL_WORKDIR}`(运行时产物)路径约定按其正文与 `../../external/create-skills/SKILL.md` 的路径约定解释。
 - 把目标技能的产出/报告**转述**给调用方;MUST NOT 将目标技能的逻辑复制进本技能。
 - **状态同步提示的转述(保留)**:目标技能产出中的 STATE-SYNC 状态同步提示行属于转述内容——MUST 原样保留;吞掉(省略)或伪造(凭空添加)均属转述缺陷。触发判定与字面量归 `.specify/shared/definitions/stateful-skill-definitions.md`,本节只承担保留义务。
+- **委派目标的执行与转述**:当目标技能自身声明了 `## Delegation Declaration` 时,其委派按 `.specify/shared/definitions/skill-delegation-definitions.md` 的契约执行;目标回传中的异常行与 STATE-SYNC 状态同步提示行同属转述内容——MUST 原样保留,不得吞掉或伪造。
 - 运行中发现的异常按目标技能自身的治理处理;run-skills 自身对「无法解析/无效制品/越界路径」三类异常停在本层并上送可行动错误。
 
 ### 4. Runtime-mode 门控
@@ -76,7 +77,7 @@ skill_id: "<SKILL:.specify/skills/internal/run-skills/SKILL.md>"
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
-1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:run-skills" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE>`
+1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:run-skills" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE> --feature <FEATURE>`
    尖括号为本轮运行时值——代入后照抄执行(占位 = 参数名去 --、转下划线、全大写;渲染集 = 引擎 manifest required + source,身份对已带实值)
 2. Exec Quant — `python3 .specify/scripts/python/exec-quant.py --action collect --unit-id "skill:run-skills" --unit-type skill`；source args when available: `--run-id <RUN_ID>`
 3. Feedback Record — `python3 .specify/scripts/python/feedback-utils.py --action record --unit-id "skill:run-skills" --unit-type skill --run-id <RUN_ID> --review <REVIEW> --points <POINTS>`

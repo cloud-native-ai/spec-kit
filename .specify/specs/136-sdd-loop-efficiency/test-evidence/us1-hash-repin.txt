@@ -1,0 +1,53 @@
+# T008 — stage-prompts.md direction-1 + direction-4 edits and SHA-256 re-pins
+
+captured_at: 2026-12-22T17:26:00Z
+task: T008
+files_edited:
+  - skills/external/sdd-loop-driver/references/stage-prompts.md
+  - tests/integration/test_skill_delegation_postprocessing.py
+  - tests/contract/test_skill_delegation_owner_contract.py
+
+## stage-prompts.md edits
+- § 第②段 fenced block: appended the five PD-02 discipline lines (a) sed/cat/grep/echo ban + Read/Grep/Glob or single-script batch extraction, (b) same-batch read-only checks merged into one tool call, (c) read needed line ranges/clauses not whole-file reposts, (d) one gate run after batched writes, (e) source pointer to `.specify/shared/guidelines/token-efficiency.md` Summary-First / Escalation Ladder (pointer only, no threshold numbers).
+- G5 five discipline lines untouched verbatim.
+- § 第②段 direction-4 projection line added: operative tokens `--serial`, `--workers 4`, `run-tests.sh --full --names-out`, pointer `efficiency-model.md` `§2.9`.
+- `## Test Budget Blocks` projection paragraph added: `--workers 4`, `--serial`, `§2.9` pointer, no `baseline-failed.txt` / `final-failed.txt` on any new line.
+- New lines carry no `MUST[^.]*\.specify/`, `必须先读` or `运行时必读` adjacency (per-line c11 check below).
+- `git diff --stat`: stage-prompts.md | 8 ++++++++ (5 discipline lines + 1 direction-4 line + blank line + 1 Test Budget Blocks projection paragraph).
+
+## SHA-256 re-pin
+old: 53dba26a0b76728f64c05ba8fc76c41fb8465d8822328dc55c46be7f1bcd69c0
+new: 7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656
+hosts re-pinned (assertion structure unchanged):
+  - tests/integration/test_skill_delegation_postprocessing.py (READ_ONLY_HASHES)
+  - tests/contract/test_skill_delegation_owner_contract.py (READ_ONLY_OWNER_HASHES)
+
+## new-line c11 adjacency check (line + previous line against MUST[^.]*\.specify/|必须先读|运行时必读)
+stage-prompts.md:49 (token-efficiency pointer line) -> hit=False
+stage-prompts.md:50 (direction-4 projection line)    -> hit=False
+stage-prompts.md:200 (Test Budget Blocks projection) -> hit=False
+
+## command
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/integration/test_skill_delegation_postprocessing.py tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_sdd_loop_driver_skill.py::test_c7_g5_discipline_lines_inlined tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_all_sections_present tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_sections_replace_placeholders tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads tests/contract/test_suite_tier_contract.py::test_the_two_slot_commands_request_the_full_tier -q
+
+rc: 1
+result: 1 failed, 19 passed in 1.84s
+
+passing nodes (19):
+  - tests/integration/test_skill_delegation_postprocessing.py (all)
+  - tests/contract/test_skill_delegation_owner_contract.py (all)
+  - tests/contract/test_sdd_loop_driver_skill.py::test_c7_g5_discipline_lines_inlined
+  - tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_all_sections_present
+  - tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_sections_replace_placeholders
+  - tests/contract/test_suite_tier_contract.py::test_the_two_slot_commands_request_the_full_tier
+
+failing node (1):
+  - tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+    AssertionError: references/dispatch-recipes.md:55 reads like a runtime obligation on a framework path
+    match='MUST 经 `.specify/`'
+    classification: PRE-EXISTING BASELINE FAILURE, unrelated to T008 additions:
+      - recorded in .specify/specs/136-sdd-loop-efficiency/baseline-failed.txt:173
+      - identical failure recorded in test-evidence/e2-baseline-run.txt:4220-4224
+      - the failing line is dispatch-recipes.md:55 (pre-existing "任何测试执行 MUST 经 `.specify/scripts/bash/run-tests.sh`"), outside stage-prompts.md
+      - the three new stage-prompts lines individually return hit=False for the c11 regex (above)
+      - test_c11 was NOT modified or weakened; baseline failure profile unchanged

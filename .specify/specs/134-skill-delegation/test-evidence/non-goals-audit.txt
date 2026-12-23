@@ -1,0 +1,91 @@
+# T086 — Non-goals and exclusions audit (134-skill-delegation)
+# captured_at: 2026-12-21T10:24:17Z
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 12c53dd6587033d25e3a36512fe27c59d6938358
+# feature_base: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+# clauses: contracts/postprocessing-and-delivery.contract.md#C-59
+
+## 1. No new skill / command / daemon / scheduler / queue / registry / second store / second payload schema / second report renderer / new runtime dependency
+
+```text
+$ find skills -name SKILL.md | wc -l   # base: 61
+61
+$ git diff --name-status 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- skills | awk '{print $1}' | sort | uniq -c
+     13 M
+$ find templates/commands -type f | wc -l   # base: 33
+33
+$ git diff --name-only 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- templates/commands | wc -l
+0
+$ git diff --name-only 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- pyproject.toml package.json requirements.txt
+# (empty above = no dependency change)
+$ ls shared/declarations/facts/*.yaml | wc -l   # base: 51 (+1 = skill-delegation.yaml minimal declaration fact)
+52
+$ git diff --name-only --diff-filter=A 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- shared scripts templates skills docs
+scripts/python/skill-delegation-check.py
+shared/declarations/facts/skill-delegation.yaml
+shared/definitions/skill-delegation-definitions.md
+# (exactly the three C-54 shared-root deliverables; no mechanism/store/registry/scheduler/queue/daemon/payload-schema/renderer file)
+# new-file parent-directory check: all parents pre-exist at feature base (scope-closure.txt §4 flags=none)
+# added/untracked path-name scan for mechanism vocabulary (registry|scheduler|queue|daemon|payload|renderer|store):
+#   only hit: .specify/specs/134-skill-delegation/test-evidence/no-second-payload-schema.txt (existing evidence record, not a deliverable)
+# added paths outside known declared prefixes: none
+```
+
+- No new skill: skill census 61 = 61; `skills/` diff has only 13 `M` entries (zero A/D/R).
+- No new `/speckit.*` command: command template count 33 = 33; `templates/commands/` diff empty.
+- No daemon / scheduler / queue / registry / second store / second payload schema / second report renderer: added shared-root files are exactly the three C-54 deliverables (owner doc, minimal declaration fact, read-only checker); no new top-level or parent directory; no path name matches mechanism vocabulary.
+- No new runtime dependency: dependency manifests unchanged; `scripts/python/skill-delegation-check.py` imports only stdlib (`__future__`, `argparse`, `json`, `pathlib`, `re`, `sys`) plus the existing local modules `declaration_reader` and `script_interface_cli`.
+- The unique minimal declaration fact `shared/declarations/facts/skill-delegation.yaml` is registered append-only at the end of `shared/declarations/contract.yaml` (last line: `skill-delegation: shared/declarations/facts/skill-delegation.yaml`); it is a declaration fact, not a payload schema.
+
+## 2. Engines schema / values / storage / threshold / dedupe keys unchanged
+
+```text
+$ git diff --exit-code 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- scripts/python/feedback-utils.py scripts/python/run-determination.py scripts/python/exec-quant.py .specify/scripts/python/feedback-utils.py .specify/scripts/python/run-determination.py .specify/scripts/python/exec-quant.py
+rc=0
+```
+
+Reading: exit 0 (empty diff) for all three engines in both framework source and `.specify/` mirror.
+
+## 3. 133-and-earlier spec dirs untouched
+
+```text
+$ git diff --name-only 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- .specify/specs/ | grep -v '^.specify/specs/134-skill-delegation/' | wc -l
+0
+$ git diff --name-only 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- .specify/features/ | grep -v '^.specify/features/134-skill-delegation.md$' | wc -l
+0
+```
+
+Reading: 0 changed paths outside `.specify/specs/134-skill-delegation/` and 0 changed feature details outside Feature 134.
+
+## 4. Existing dirty files neither committed nor restored (vs dirty-file baseline)
+
+```text
+$ git -C /storage/project/cloud-native-ai/spec-kit status --porcelain=v1 -- .specify/trigger/index.json
+ M .specify/trigger/index.json
+$ git -C /storage/project/cloud-native-ai/spec-kit rev-parse HEAD
+8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+$ sha256sum /storage/project/cloud-native-ai/spec-kit/.specify/trigger/index.json
+f919e25616535b7e4afc81b02d6bfda871560e4205d8cdd1a327fa4c3fdcf080  /storage/project/cloud-native-ai/spec-kit/.specify/trigger/index.json
+$ git -C /storage/project/cloud-native-ai/spec-kit show HEAD:.specify/trigger/index.json | sha256sum
+2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90  -
+$ git log --name-only --format= 8dd79206e5d987b89496f2b2e22330daf2b7f5a6..HEAD -- .specify/trigger/index.json
+(empty = never committed by any line commit)
+```
+
+Reading: the main-repo dirty file remains modified (` M`) and is neither committed nor restored; its HEAD blob sha256 matches the frozen baseline (`2839f334…`) and main-repo HEAD is unchanged. Disclosed drift: its working sha256 is now `f919e256…` vs baseline `bb7ed0e3…` (external one-line `updated` timestamp change at 2026-12-21T08:54:18Z, before this package; see scope-closure.txt §5).
+
+## 5. No push
+
+```text
+$ git config --get branch.134-skill-delegation.remote
+rc=1 (no output = no upstream configured)
+$ git for-each-ref 'refs/remotes/*/134-skill-delegation'
+rc=0; output=empty
+```
+
+## 6. 131 owner / mirrors (pointer to T083/T085)
+
+- 131 owner `shared/definitions/pre-action-structure-review-definitions.md` (+ mirror) byte-identical to feature base: `git diff --exit-code` rc 0; `cmp` rc 0 (see scope-closure.txt §4).
+- Mirrors not hand-edited: `sync-mirrors.py --check` rc 0 with no new drift; all source/mirror pairs cmp rc 0 (see test-evidence/mirror-proof.txt).
+
+RESULT: PASS — no new skill / command / daemon / scheduler / queue / registry / second store / second payload schema / second report renderer / new runtime dependency; engines schema/values/storage/threshold/dedupe keys unchanged; 133-and-earlier spec dirs and other feature details untouched; existing dirty files neither committed nor restored (working-sha drift disclosed, external); no push.

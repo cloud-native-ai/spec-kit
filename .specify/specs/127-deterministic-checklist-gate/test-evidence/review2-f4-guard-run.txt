@@ -1,0 +1,471 @@
+# review round 2 — F4 focused verification (byte-pin guard modules) — 127-deterministic-checklist-gate
+# date: 2026-12-16T12:03:57Z
+# REVIEW_BASE=a5627d6b7 REVIEW_HEAD=6871f2aee
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_stage_class_wiring.py tests/contract/test_humanize_command_surface.py -v --names-out .specify/.tmp/127-review2-f4-names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_stage_class_wiring.py tests/contract/test_humanize_command_surface.py -v
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [172 items]
+
+scheduling tests via LoadScheduling
+
+tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[requirements] 
+tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[plan] 
+tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[tasks] 
+tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[clarify] 
+tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[checklist] 
+tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[checklist] 
+tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[plan] 
+tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[requirements] 
+tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[tasks] 
+tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[clarify] 
+tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[checklist] 
+tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[checklist] 
+tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[analyze] 
+tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[requirements] 
+tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[clarify] 
+tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[checklist] 
+tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[analyze] 
+tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[clarify] 
+tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[plan] 
+tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[requirements] 
+tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[tasks] 
+tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[plan] 
+tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[analyze] 
+tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[analyze] 
+tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[requirements] 
+tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[clarify] 
+tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[tasks] 
+tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[plan] 
+tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[requirements] 
+tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[analyze] 
+tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[clarify] 
+tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[plan] 
+tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[tasks] 
+tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[checklist] 
+tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[tasks] 
+tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[analyze] 
+tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[clarify] 
+tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[requirements] 
+tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[plan] 
+tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[clarify] 
+tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[checklist] 
+tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[requirements] 
+tests/contract/test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched 
+tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[implement] 
+tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[checklist] 
+tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[tasks] 
+tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[tasks] 
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[requirements] 
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[clarify] 
+tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[plan] 
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[tasks] 
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[plan] 
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[checklist] 
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[analyze] 
+tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[requirements] 
+tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[plan] 
+tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[tasks] 
+tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[checklist] 
+tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[clarify] 
+tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[analyze] 
+tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[implement] 
+tests/contract/test_humanize_command_surface.py::test_c01_thin_entry_shape 
+tests/contract/test_humanize_command_surface.py::test_c05_docs_page_content 
+tests/contract/test_humanize_command_surface.py::test_c04_generated_copies_present 
+tests/contract/test_humanize_command_surface.py::test_c03_skill_frontmatter_and_self_sufficient 
+tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[analyze] 
+tests/contract/test_humanize_command_surface.py::test_c02_single_skill_delegation 
+tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[implement] 
+tests/contract/test_humanize_command_surface.py::test_c08_no_runtime_surface 
+tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve 
+tests/contract/test_humanize_command_surface.py::test_c07_skill_probe_unit_and_compiled_wrapup 
+tests/contract/test_humanize_command_surface.py::test_ip07_no_input_usage_and_hint 
+tests/contract/test_humanize_command_surface.py::test_ip03_option_domain_unchanged 
+tests/contract/test_humanize_command_surface.py::test_c10_detector_honesty_wording 
+tests/contract/test_humanize_command_surface.py::test_ip02_instruction_is_verbatim 
+tests/contract/test_humanize_command_surface.py::test_ip01_parse_is_pure_syntax 
+tests/contract/test_humanize_command_surface.py::test_ip08_empty_source_rejected 
+tests/contract/test_humanize_command_surface.py::test_c09_baseline_no_new_failures 
+tests/contract/test_humanize_command_surface.py::test_ip10_hint_placement 
+tests/contract/test_humanize_command_surface.py::test_ex01_exactly_one_dispatch 
+tests/contract/test_humanize_command_surface.py::test_ip09_migration_hint_once 
+tests/contract/test_humanize_command_surface.py::test_ex02_run_agent_carrier_only 
+tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[analyze] 
+tests/contract/test_humanize_command_surface.py::test_ex06_payload_six_items 
+tests/contract/test_humanize_command_surface.py::test_ip06_source_and_instruction_rejected 
+tests/contract/test_humanize_command_surface.py::test_ex07_payload_keeps_instruction_verbatim 
+tests/contract/test_humanize_command_surface.py::test_ex08_payload_defers_to_instruction_gates 
+tests/contract/test_humanize_command_surface.py::test_ex05_marker_matches_carrier 
+tests/contract/test_humanize_command_surface.py::test_ex04_carrier_modes 
+tests/contract/test_humanize_command_surface.py::test_ex03_temporary_executor_no_agent_file 
+tests/contract/test_humanize_command_surface.py::test_ip05_routing_table_order 
+tests/contract/test_humanize_command_surface.py::test_ip04_parse_fields_closed 
+[gw1] [  0%] PASSED tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[clarify] 
+[gw2] [  1%] PASSED tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[plan] 
+[gw11] [  1%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[checklist] 
+[gw10] [  2%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[tasks] 
+[gw38] [  2%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[tasks] 
+[gw4] [  3%] PASSED tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[checklist] 
+[gw7] [  4%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[requirements] 
+[gw25] [  4%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[checklist] 
+[gw34] [  5%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[implement] 
+[gw31] [  5%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[tasks] 
+[gw29] [  6%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[clarify] 
+[gw23] [  6%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[plan] 
+[gw18] [  7%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[checklist] 
+tests/contract/test_humanize_command_surface.py::test_ex09_envelope_is_message 
+[gw40] [  8%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[analyze] 
+[gw39] [  8%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[checklist] 
+[gw43] [  9%] PASSED tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[clarify] 
+[gw41] [  9%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[implement] 
+[gw51] [ 10%] PASSED tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[clarify] 
+[gw16] [ 11%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[plan] 
+[gw56] [ 11%] PASSED tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[implement] 
+[gw24] [ 12%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[tasks] 
+[gw8] [ 12%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[clarify] 
+tests/contract/test_humanize_command_surface.py::test_ex10_missing_anomaly_line_blocks_consumption 
+[gw3] [ 13%] PASSED tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[tasks] 
+[gw9] [ 13%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[plan] 
+[gw35] [ 14%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[requirements] 
+[gw36] [ 15%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[clarify] 
+[gw26] [ 15%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[analyze] 
+[gw42] [ 16%] PASSED tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[requirements] 
+[gw58] [ 16%] PASSED tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[clarify] 
+[gw13] [ 17%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[implement] 
+tests/contract/test_humanize_command_surface.py::test_rp01_five_sections_in_order 
+[gw61] [ 18%] PASSED tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[checklist] 
+[gw15] [ 18%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[clarify] 
+[gw17] [ 19%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[tasks] 
+[gw28] [ 19%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[requirements] 
+[gw22] [ 20%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[clarify] 
+[gw66] [ 20%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[plan] 
+[gw27] [ 21%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[implement] 
+[gw12] [ 22%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_calls_the_single_lookup_once[analyze] 
+[gw32] [ 22%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[checklist] 
+[gw71] [ 23%] PASSED tests/contract/test_humanize_command_surface.py::test_c01_thin_entry_shape 
+[gw30] [ 23%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[plan] 
+[gw74] [ 24%] PASSED tests/contract/test_humanize_command_surface.py::test_c04_generated_copies_present 
+[gw83] [ 25%] PASSED tests/contract/test_humanize_command_surface.py::test_ip03_option_domain_unchanged 
+[gw6] [ 25%] PASSED tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[implement] 
+[gw96] [ 26%] PASSED tests/contract/test_humanize_command_surface.py::test_ex06_payload_six_items 
+[gw19] [ 26%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[analyze] 
+[gw33] [ 27%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_stops_on_author_input_errors[analyze] 
+[gw44] [ 27%] PASSED tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[plan] 
+[gw59] [ 28%] PASSED tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[plan] 
+[gw37] [ 29%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_carries_no_copied_tables_or_allow_lists[plan] 
+[gw49] [ 29%] PASSED tests/contract/test_stage_class_wiring.py::test_clarify_is_inside_and_the_other_entry_points_are_untouched 
+[gw47] [ 30%] PASSED tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[analyze] 
+[gw73] [ 30%] PASSED tests/contract/test_humanize_command_surface.py::test_c03_skill_frontmatter_and_self_sufficient 
+[gw65] [ 31%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[clarify] 
+[gw50] [ 31%] PASSED tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[requirements] 
+[gw67] [ 32%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[tasks] 
+[gw60] [ 33%] PASSED tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[tasks] 
+tests/contract/test_humanize_command_surface.py::test_rp02_metadata_block 
+tests/contract/test_humanize_command_surface.py::test_rp03_main_session_writes_report 
+[gw64] [ 33%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[requirements] 
+[gw5] [ 34%] PASSED tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[analyze] 
+[gw14] [ 34%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[requirements] 
+[gw68] [ 35%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[checklist] 
+[gw62] [ 36%] PASSED tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[analyze] 
+[gw55] [ 36%] PASSED tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[analyze] 
+[gw21] [ 37%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_states_the_two_branches_and_the_degradation[requirements] 
+tests/contract/test_humanize_command_surface.py::test_rp04_zero_write_default 
+[gw86] [ 37%] PASSED tests/contract/test_humanize_command_surface.py::test_ip06_source_and_instruction_rejected 
+[gw81] [ 38%] PASSED tests/contract/test_humanize_command_surface.py::test_ip01_parse_is_pure_syntax 
+[gw91] [ 38%] PASSED tests/contract/test_humanize_command_surface.py::test_ex01_exactly_one_dispatch 
+[gw63] [ 39%] PASSED tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[implement] 
+[gw70] [ 40%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[implement] 
+[gw82] [ 40%] PASSED tests/contract/test_humanize_command_surface.py::test_ip02_instruction_is_verbatim 
+[gw69] [ 41%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_is_not_inside_another_section[analyze] 
+[gw80] [ 41%] PASSED tests/contract/test_humanize_command_surface.py::test_c10_detector_honesty_wording 
+[gw89] [ 42%] PASSED tests/contract/test_humanize_command_surface.py::test_ip09_migration_hint_once 
+[gw92] [ 43%] PASSED tests/contract/test_humanize_command_surface.py::test_ex02_run_agent_carrier_only 
+[gw84] [ 43%] PASSED tests/contract/test_humanize_command_surface.py::test_ip04_parse_fields_closed 
+[gw53] [ 44%] PASSED tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[tasks] 
+[gw97] [ 44%] PASSED tests/contract/test_humanize_command_surface.py::test_ex07_payload_keeps_instruction_verbatim 
+[gw57] [ 45%] PASSED tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[requirements] 
+[gw85] [ 45%] PASSED tests/contract/test_humanize_command_surface.py::test_ip05_routing_table_order 
+[gw93] [ 46%] PASSED tests/contract/test_humanize_command_surface.py::test_ex03_temporary_executor_no_agent_file 
+tests/contract/test_humanize_command_surface.py::test_wc01_template_declares_breaking_change 
+[gw88] [ 47%] PASSED tests/contract/test_humanize_command_surface.py::test_ip08_empty_source_rejected 
+[gw20] [ 47%] PASSED tests/contract/test_stage_class_wiring.py::test_the_card_points_at_both_owners[implement] 
+[gw72] [ 48%] PASSED tests/contract/test_humanize_command_surface.py::test_c02_single_skill_delegation 
+[gw79] [ 48%] PASSED tests/contract/test_humanize_command_surface.py::test_c09_baseline_no_new_failures 
+[gw48] [ 49%] PASSED tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[implement] 
+[gw99] [ 50%] PASSED tests/contract/test_humanize_command_surface.py::test_ex09_envelope_is_message 
+[gw54] [ 50%] PASSED tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[checklist] 
+tests/contract/test_humanize_command_surface.py::test_wc02_thin_entry_invariant 
+[gw77] [ 51%] PASSED tests/contract/test_humanize_command_surface.py::test_c07_skill_probe_unit_and_compiled_wrapup 
+[gw75] [ 51%] PASSED tests/contract/test_humanize_command_surface.py::test_c05_docs_page_content 
+[gw52] [ 52%] PASSED tests/contract/test_stage_class_wiring.py::test_each_generated_command_copy_carries_the_card[plan] 
+[gw95] [ 52%] PASSED tests/contract/test_humanize_command_surface.py::test_ex05_marker_matches_carrier 
+[gw45] [ 53%] PASSED tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[tasks] 
+[gw98] [ 54%] PASSED tests/contract/test_humanize_command_surface.py::test_ex08_payload_defers_to_instruction_gates 
+[gw0] [ 54%] PASSED tests/contract/test_stage_class_wiring.py::test_each_stage_template_carries_exactly_one_wiring_card[requirements] 
+[gw90] [ 55%] PASSED tests/contract/test_humanize_command_surface.py::test_ip10_hint_placement 
+tests/contract/test_humanize_command_surface.py::test_wc03_wiring_card_preserved 
+tests/contract/test_humanize_command_surface.py::test_wc04_no_blocking_literals 
+[gw87] [ 55%] PASSED tests/contract/test_humanize_command_surface.py::test_ip07_no_input_usage_and_hint 
+[gw101] [ 56%] PASSED tests/contract/test_humanize_command_surface.py::test_rp01_five_sections_in_order 
+tests/contract/test_humanize_command_surface.py::test_rp05_conclusion_verdict 
+[gw100] [ 56%] PASSED tests/contract/test_humanize_command_surface.py::test_ex10_missing_anomaly_line_blocks_consumption 
+tests/contract/test_humanize_command_surface.py::test_rp11_next_steps_or_none 
+tests/contract/test_humanize_command_surface.py::test_rp15_fidelity_floor 
+tests/contract/test_humanize_command_surface.py::test_rp17_expression_and_detector_honesty 
+[gw78] [ 57%] PASSED tests/contract/test_humanize_command_surface.py::test_c08_no_runtime_surface 
+tests/contract/test_humanize_command_surface.py::test_rp16_no_fabrication 
+tests/contract/test_humanize_command_surface.py::test_rp12_language_priority 
+tests/contract/test_humanize_command_surface.py::test_rp14_language_keeps_identifiers 
+tests/contract/test_humanize_command_surface.py::test_rp18_reader_comprehension 
+tests/contract/test_humanize_command_surface.py::test_ex11_no_compensating_redispatch 
+tests/contract/test_humanize_command_surface.py::test_rp13_headings_stay_english 
+tests/contract/test_humanize_command_surface.py::test_rp09_no_known_risks_explicit 
+tests/contract/test_humanize_command_surface.py::test_rp08_dispatch_record_line 
+tests/contract/test_humanize_command_surface.py::test_rp10_sources_read_list 
+tests/contract/test_humanize_command_surface.py::test_rp06_key_changes_by_impact 
+tests/contract/test_humanize_command_surface.py::test_rp07_evidence_pointers 
+[gw103] [ 58%] PASSED tests/contract/test_humanize_command_surface.py::test_rp03_main_session_writes_report 
+tests/contract/test_humanize_command_surface.py::test_ex13_aborted_reported_as_aborted 
+tests/contract/test_humanize_command_surface.py::test_ex12_failure_coordinates_no_retry 
+tests/contract/test_humanize_command_surface.py::test_ex14_evidence_locatability_check 
+tests/contract/test_humanize_command_surface.py::test_ex15_confirmation_missing_fail_closed 
+tests/contract/test_humanize_command_surface.py::test_ex18_degraded_keeps_report_contract 
+tests/contract/test_humanize_command_surface.py::test_ex19_no_network_from_humanize 
+tests/contract/test_humanize_command_surface.py::test_ex17_degraded_honesty 
+[gw46] [ 58%] PASSED tests/contract/test_stage_class_wiring.py::test_the_template_names_no_feature_number[checklist] 
+tests/contract/test_humanize_command_surface.py::test_ex16_no_proxy_answer 
+[gw102] [ 59%] PASSED tests/contract/test_humanize_command_surface.py::test_rp02_metadata_block 
+tests/contract/test_humanize_command_surface.py::test_ex21_dispatch_record_line 
+tests/contract/test_humanize_command_surface.py::test_ip11_active_run_rejected 
+[gw94] [ 59%] PASSED tests/contract/test_humanize_command_surface.py::test_ex04_carrier_modes 
+tests/contract/test_humanize_command_surface.py::test_ip12_output_occupied_rejected 
+tests/contract/test_humanize_command_surface.py::test_ip13_nested_invocation_rejected 
+tests/contract/test_humanize_command_surface.py::test_ip14_reject_paths_write_nothing 
+tests/contract/test_humanize_command_surface.py::test_sc04_denied_no_side_effect 
+tests/contract/test_humanize_command_surface.py::test_sc04_denied_verdict_and_scope 
+[gw104] [ 60%] PASSED tests/contract/test_humanize_command_surface.py::test_rp04_zero_write_default 
+tests/contract/test_humanize_command_surface.py::test_cm02_content_output_text_only 
+tests/contract/test_humanize_command_surface.py::test_cm06_injection_defense_both_modes 
+tests/contract/test_humanize_command_surface.py::test_cm07_fidelity_both_modes 
+tests/contract/test_humanize_command_surface.py::test_cm05_routing_owned_by_ip05 
+tests/contract/test_humanize_command_surface.py::test_cm04_content_mode_no_dispatch 
+tests/contract/test_humanize_command_surface.py::test_cm01_content_mode_equivalence 
+tests/contract/test_humanize_command_surface.py::test_cm08_detector_honesty_both_modes 
+tests/contract/test_humanize_command_surface.py::test_cm03_no_report_scaffold_in_content_mode 
+tests/contract/test_humanize_command_surface.py::test_ip15_content_mode_unreserved 
+tests/contract/test_humanize_command_surface.py::test_cm09_migration_example_present 
+tests/contract/test_humanize_command_surface.py::test_cm10_content_mode_wording_intact 
+tests/contract/test_humanize_command_surface.py::test_ip16_run_output_extension 
+tests/contract/test_humanize_command_surface.py::test_ip17_content_output_unchanged 
+tests/contract/test_humanize_command_surface.py::test_rp19_output_full_report_and_summary 
+tests/contract/test_humanize_command_surface.py::test_wc05_copies_regenerated 
+tests/contract/test_humanize_command_surface.py::test_rp20_atomic_write_and_force 
+[gw105] [ 61%] PASSED tests/contract/test_humanize_command_surface.py::test_wc01_template_declares_breaking_change 
+[gw121] [ 61%] PASSED tests/contract/test_humanize_command_surface.py::test_rp17_expression_and_detector_honesty 
+[gw106] [ 62%] PASSED tests/contract/test_humanize_command_surface.py::test_wc02_thin_entry_invariant 
+[gw119] [ 62%] PASSED tests/contract/test_humanize_command_surface.py::test_rp15_fidelity_floor 
+[gw107] [ 63%] PASSED tests/contract/test_humanize_command_surface.py::test_wc03_wiring_card_preserved 
+tests/contract/test_humanize_command_surface.py::test_ex20_reservation_released_all_paths 
+[gw114] [ 63%] PASSED tests/contract/test_humanize_command_surface.py::test_rp10_sources_read_list 
+[gw109] [ 64%] PASSED tests/contract/test_humanize_command_surface.py::test_rp05_conclusion_verdict 
+[gw108] [ 65%] PASSED tests/contract/test_humanize_command_surface.py::test_wc04_no_blocking_literals 
+[gw115] [ 65%] PASSED tests/contract/test_humanize_command_surface.py::test_rp11_next_steps_or_none 
+tests/contract/test_humanize_command_surface.py::test_wc06_mirror_in_sync 
+[gw120] [ 66%] PASSED tests/contract/test_humanize_command_surface.py::test_rp16_no_fabrication 
+[gw110] [ 66%] PASSED tests/contract/test_humanize_command_surface.py::test_rp06_key_changes_by_impact 
+[gw118] [ 67%] PASSED tests/contract/test_humanize_command_surface.py::test_rp14_language_keeps_identifiers 
+[gw111] [ 68%] PASSED tests/contract/test_humanize_command_surface.py::test_rp07_evidence_pointers 
+[gw117] [ 68%] PASSED tests/contract/test_humanize_command_surface.py::test_rp13_headings_stay_english 
+[gw112] [ 69%] PASSED tests/contract/test_humanize_command_surface.py::test_rp08_dispatch_record_line 
+[gw113] [ 69%] PASSED tests/contract/test_humanize_command_surface.py::test_rp09_no_known_risks_explicit 
+[gw122] [ 70%] PASSED tests/contract/test_humanize_command_surface.py::test_rp18_reader_comprehension 
+[gw116] [ 70%] PASSED tests/contract/test_humanize_command_surface.py::test_rp12_language_priority 
+tests/contract/test_humanize_command_surface.py::test_wc09_docs_output_semantics 
+tests/contract/test_humanize_command_surface.py::test_wc07_skill_body_budget 
+tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held 
+tests/contract/test_humanize_command_surface.py::test_wc08_docs_new_positioning 
+tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description 
+tests/contract/test_humanize_command_surface.py::test_wc12_contract_suite_extended 
+tests/contract/test_humanize_command_surface.py::test_wc19_ledgers_unchanged 
+tests/contract/test_humanize_command_surface.py::test_wc20_command_stays_simple 
+tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured 
+tests/contract/test_humanize_command_surface.py::test_wc14_frozen_surfaces_unchanged 
+tests/contract/test_humanize_command_surface.py::test_wc18_no_runtime_surface_added 
+tests/contract/test_humanize_command_surface.py::test_wc12_clause_test_map_is_total 
+tests/contract/test_humanize_command_surface.py::test_wc17_new_line_gate_zero 
+tests/contract/test_humanize_command_surface.py::test_wc15_run_fixtures_present 
+tests/contract/test_humanize_command_surface.py::test_wc16_command_roster_unchanged 
+[gw128] [ 71%] PASSED tests/contract/test_humanize_command_surface.py::test_ex16_no_proxy_answer 
+[gw124] [ 72%] PASSED tests/contract/test_humanize_command_surface.py::test_ex12_failure_coordinates_no_retry 
+[gw129] [ 72%] PASSED tests/contract/test_humanize_command_surface.py::test_ex17_degraded_honesty 
+[gw127] [ 73%] PASSED tests/contract/test_humanize_command_surface.py::test_ex15_confirmation_missing_fail_closed 
+[gw125] [ 73%] PASSED tests/contract/test_humanize_command_surface.py::test_ex13_aborted_reported_as_aborted 
+[gw140] [ 74%] PASSED tests/contract/test_humanize_command_surface.py::test_cm01_content_mode_equivalence 
+[gw132] [ 75%] PASSED tests/contract/test_humanize_command_surface.py::test_ex20_reservation_released_all_paths 
+[gw123] [ 75%] PASSED tests/contract/test_humanize_command_surface.py::test_ex11_no_compensating_redispatch 
+[gw135] [ 76%] PASSED tests/contract/test_humanize_command_surface.py::test_ip12_output_occupied_rejected 
+[gw136] [ 76%] PASSED tests/contract/test_humanize_command_surface.py::test_ip13_nested_invocation_rejected 
+[gw130] [ 77%] PASSED tests/contract/test_humanize_command_surface.py::test_ex18_degraded_keeps_report_contract 
+[gw153] [ 77%] PASSED tests/contract/test_humanize_command_surface.py::test_rp19_output_full_report_and_summary 
+[gw126] [ 78%] PASSED tests/contract/test_humanize_command_surface.py::test_ex14_evidence_locatability_check 
+[gw142] [ 79%] PASSED tests/contract/test_humanize_command_surface.py::test_cm03_no_report_scaffold_in_content_mode 
+[gw143] [ 79%] PASSED tests/contract/test_humanize_command_surface.py::test_cm04_content_mode_no_dispatch 
+[gw148] [ 80%] PASSED tests/contract/test_humanize_command_surface.py::test_cm09_migration_example_present 
+[gw134] [ 80%] PASSED tests/contract/test_humanize_command_surface.py::test_ip11_active_run_rejected 
+[gw133] [ 81%] PASSED tests/contract/test_humanize_command_surface.py::test_ex21_dispatch_record_line 
+[gw151] [ 81%] PASSED tests/contract/test_humanize_command_surface.py::test_ip16_run_output_extension 
+[gw146] [ 82%] PASSED tests/contract/test_humanize_command_surface.py::test_cm07_fidelity_both_modes 
+[gw144] [ 83%] PASSED tests/contract/test_humanize_command_surface.py::test_cm05_routing_owned_by_ip05 
+[gw145] [ 83%] PASSED tests/contract/test_humanize_command_surface.py::test_cm06_injection_defense_both_modes 
+[gw147] [ 84%] PASSED tests/contract/test_humanize_command_surface.py::test_cm08_detector_honesty_both_modes 
+[gw150] [ 84%] PASSED tests/contract/test_humanize_command_surface.py::test_ip15_content_mode_unreserved 
+[gw141] [ 85%] PASSED tests/contract/test_humanize_command_surface.py::test_cm02_content_output_text_only 
+[gw76] [ 86%] FAILED tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve 
+[gw152] [ 86%] PASSED tests/contract/test_humanize_command_surface.py::test_ip17_content_output_unchanged 
+[gw139] [ 87%] PASSED tests/contract/test_humanize_command_surface.py::test_sc04_denied_verdict_and_scope 
+[gw149] [ 87%] PASSED tests/contract/test_humanize_command_surface.py::test_cm10_content_mode_wording_intact 
+[gw156] [ 88%] PASSED tests/contract/test_humanize_command_surface.py::test_wc06_mirror_in_sync 
+[gw154] [ 88%] PASSED tests/contract/test_humanize_command_surface.py::test_rp20_atomic_write_and_force 
+[gw169] [ 89%] PASSED tests/contract/test_humanize_command_surface.py::test_wc19_ledgers_unchanged 
+[gw159] [ 90%] PASSED tests/contract/test_humanize_command_surface.py::test_wc09_docs_output_semantics 
+[gw163] [ 90%] PASSED tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured 
+[gw170] [ 91%] PASSED tests/contract/test_humanize_command_surface.py::test_wc20_command_stays_simple 
+[gw162] [ 91%] PASSED tests/contract/test_humanize_command_surface.py::test_wc12_contract_suite_extended 
+[gw157] [ 92%] PASSED tests/contract/test_humanize_command_surface.py::test_wc07_skill_body_budget 
+[gw158] [ 93%] PASSED tests/contract/test_humanize_command_surface.py::test_wc08_docs_new_positioning 
+[gw168] [ 93%] PASSED tests/contract/test_humanize_command_surface.py::test_wc18_no_runtime_surface_added 
+[gw171] [ 94%] PASSED tests/contract/test_humanize_command_surface.py::test_wc12_clause_test_map_is_total 
+[gw166] [ 94%] PASSED tests/contract/test_humanize_command_surface.py::test_wc16_command_roster_unchanged 
+[gw167] [ 95%] PASSED tests/contract/test_humanize_command_surface.py::test_wc17_new_line_gate_zero 
+[gw165] [ 95%] PASSED tests/contract/test_humanize_command_surface.py::test_wc15_run_fixtures_present 
+[gw155] [ 96%] PASSED tests/contract/test_humanize_command_surface.py::test_wc05_copies_regenerated 
+[gw160] [ 97%] FAILED tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held 
+[gw161] [ 97%] FAILED tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description 
+[gw164] [ 98%] PASSED tests/contract/test_humanize_command_surface.py::test_wc14_frozen_surfaces_unchanged 
+[gw131] [ 98%] PASSED tests/contract/test_humanize_command_surface.py::test_ex19_no_network_from_humanize 
+[gw137] [ 99%] PASSED tests/contract/test_humanize_command_surface.py::test_ip14_reject_paths_write_nothing 
+[gw138] [100%] PASSED tests/contract/test_humanize_command_surface.py::test_sc04_denied_no_side_effect 
+
+=================================== FAILURES ===================================
+________________________ test_c06_registry_rows_resolve ________________________
+[gw76] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c06_registry_rows_resolve():
+        # 2026-10-31 (080 renumber): Feature 062's Spec Path moved from the retired
+        # 062-humanize-command spec to its extension spec. Resolve the row's current
+        # cell instead of pinning the retired path.
+>       assert FEATURE_DETAILS.is_file(), f"feature details file missing: {FEATURE_DETAILS}"
+E       AssertionError: feature details file missing: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/memory/features/062.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/memory/features/062.md').is_file
+
+tests/contract/test_humanize_command_surface.py:220: AssertionError
+______________________ test_wc10_feature_062_status_held _______________________
+[gw160] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_wc10_feature_062_status_held():
+>       detail = _read(FEATURE_DETAILS)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_humanize_command_surface.py:1772: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_humanize_command_surface.py:100: in _read
+    return path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/memory/features/062.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/memory/features/062.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+____________________ test_wc11_feature_row_name_description ____________________
+[gw161] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_wc11_feature_row_name_description():
+>       cells = _feature_row_062()
+                ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_humanize_command_surface.py:1789: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_humanize_command_surface.py:1681: in _feature_row_062
+    for line in _read(REGISTRY).splitlines():
+                ^^^^^^^^^^^^^^^
+tests/contract/test_humanize_command_surface.py:100: in _read
+    return path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/memory/features.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate/.specify/memory/features.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+FAILED tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+FAILED tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+================= 3 failed, 169 passed, 384 warnings in 6.71s ==================
+# failed-name list written: .specify/.tmp/127-review2-f4-names.txt (3 entries) passes=1
+# exit_code: 1
+# elapsed_seconds: 9
+# failed_name_count: 3
+$ LC_ALL=C comm -13 <(LC_ALL=C sort .specify/specs/127-deterministic-checklist-gate/baseline-failed.txt) <(LC_ALL=C sort .specify/.tmp/127-review2-f4-names.txt)
+# comm_lines: 0
+# round-1 9 red names status in this run:
+
+# round-1 9 red names observed PASSED in this capture (grep -E 'PASSED.*...'): 9/9

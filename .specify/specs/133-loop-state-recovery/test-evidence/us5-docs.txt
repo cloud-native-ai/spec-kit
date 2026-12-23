@@ -1,0 +1,73 @@
+# US5 verification — 133-loop-state-recovery (T038)
+
+**Date**: 2026-12-18T05:06:45Z · implement pkg3 · worktree root relative
+
+## Command and result (T038 doc pins)
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_loop_state_recovery_contract.py
+rc=0
+
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_loop_state_recovery_contract.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/133-loop-state-recovery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [8 items]
+
+........                                                                 [100%]
+============================== 8 passed in 8.74s ===============================
+```
+
+## Doc / owner-reference / mirror pins confirmed
+
+- SKILL.md Hard Requirements carry the four lifecycle rules (a) U2 dispatch + first U3
+  listen in the same driver turn; (b) before deliberately ending a session write spine
+  stalled/reentry-required with stage/attempts/last verdict/evidence and report
+  explicitly; (c) watchbeat write obligation event=watch-window/watch-return proves
+  driver presence only, is not liveness evidence, never decides completion/liveness;
+  (d) check-spine before each U2 dispatch and before writing stalled (non-zero blocks
+  and is recorded); plus recover default dry-run / explicit --apply discipline and the
+  references/state-awareness.md pointer; References row names eight-form detection and
+  recovery owner.
+- references/state-awareness.md documents the two new forms, check-spine rules + 23-code
+  VIOLATION_CODES pointer, recovery action/result closed sets, lock path + holder fields,
+  isolation directory + handoff naming, spine_recovery_* / spine_handoff_path /
+  spine_salvage* fields, lifecycle + watchbeat write/read contract; entry table has
+  check-spine / recover invocation forms (no refusal row); no deferral notes; client
+  neutral (no Feature NNN / framework spec paths); §Derived Mapping and §Stage Artifact
+  Map tables preserved verbatim.
+- docs/reference/skills/sdd-loop-driver.md: check-spine / recover documented as real
+  capabilities and invocation forms; no "结构化拒绝" wording; owner reference pointer;
+  watcher/Registry relationships unchanged.
+- references/stage-prompts.md: minimal pointer additions at U2 pre-dispatch (Deterministic
+  Gates row) and Stall Handling (check-spine invocation + watchbeat write obligation);
+  retry_limit / 180-minute stage timeout defaults ownership untouched.
+- references/watch-model.md carries no recovery rules (zero tokens).
+- mirror parity (T037): `sync-mirrors.py --write --only skills/external/sdd-loop-driver`
+  synced 4 files, then `--check --only skills/external/sdd-loop-driver` rc=0:
+
+```text
+scope --only: skills/external/sdd-loop-driver
+ok    skills/external/ == .specify/skills/ (35 files, byte-identical)
+```
+
+- four touched source/mirror pairs `cmp` byte-identical:
+
+```text
+scripts/loop-state.py cmp_rc=0
+references/state-awareness.md cmp_rc=0
+SKILL.md cmp_rc=0
+references/stage-prompts.md cmp_rc=0
+```
+
+- existing tests/contract/test_sdd_loop_driver_skill.py observed: 23 passed / 2 failed
+  (both failures are pre-existing entries in baseline-failed.txt:
+  test_c11_self_containment_no_runtime_framework_reads,
+  test_the_goal_team_section_uses_the_binding_model).
+- gitignore-gate check-ignore for this intended deliverable before write:
+  verdict `not-ignored` (intended deliverable).

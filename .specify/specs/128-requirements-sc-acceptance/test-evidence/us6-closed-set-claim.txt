@@ -1,0 +1,76 @@
+# US6 closed-set claim five-element audit (SC-007) — 2026-12-16 (implement pkg6, T037)
+
+Package: pkg6 / attempt pkg6-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US6 — SC-007 closed-set-claims five elements)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (short `3152eaa21`)
+
+## 1. Five-element audit of the containment claim
+
+| # | Element | Reading | Verdict |
+|---|---------|---------|---------|
+| 1 | Baseline referent | `requirements.md` FR-022 (L219) / SC-007 (L289); `plan.md:39` Constraints; `data-model.md:97` E-9 `baseline_referent`; `contracts/scope-and-containment.contract.md:19` C-409 all name feature base commit `3152eaa216f281b881e5df14ca68180fac3e142c`. `git rev-parse 3152eaa21` = `3152eaa216f281b881e5df14ca68180fac3e142c`; `git cat-file -t 3152eaa21` = `commit`. | present |
+| 2 | Comparison unit | Expected Artifact Set product classes + evidence-sink class. `plan.md` § Expected Artifact Set parses to 77 named members (standard-spec-stage 13 / feature-delivery 58 / pinned-test 4 / lifecycle-target 2); all 77 present in change set (0 absent). Evidence-sink class predicate: `.specify/specs/128-requirements-sc-acceptance/test-evidence/` path family + spec-root `coverage-baseline.txt` + spec-root `baseline-failed.txt` (FR-019) — 75 paths in change set (73 + 2). `data-model.md` E-9 `comparison_unit` aligned. | present (literal gap in #4) |
+| 3 | Allowed-delta derivation | Named EAS members (77) ∪ mirror projections derived from edited sources (10 source/mirror pairs; all 20 paths in change set; `filecmp.cmp` byte-identical 10/10; paired-dir changed total 20 = expected 20; unpaired 0; `sync-mirrors.py --check` zero drift rc 0; plan Mirror Obligations 10 source rows + 1 no-mirror row) ∪ evidence-sink class (75). Literal change-set enumeration: 185 = 77 EAS + 75 sink + 33 named out-of-union paths. | derivable |
+| 4 | Complement byte-identical + structural invariants inside | Outside the allowed union, 33 paths are new vs base (7 later-stage workflow artifacts + 24 framework stage-accounting records + 2 observer instance files): they are NOT byte-identical to base, so the literal complement assertion holds for the feature-authored/sink paths but fails for these 33 named out-of-union paths. Inside the allowed set: 12 changed `.py` files compile (0 errors); 2 changed YAML files parse (0 errors); 23 changed markdown files keep base headings as a subsequence (0 failures); strict placeholder tokens 0; active clarification markers 0; existing owner body unchanged except designated edits (see `scope-closure.txt`). | inside invariants hold; literal complement gap = 33 |
+| 5 | Undefined aggregates zero | Aggregate scan over added normative lines (未受影响 / 其余 / 所有其他 / all other / rest of / remaining / leaves / unaffected / unchanged): 37 raw hits (其余 7 / unchanged 26 / unaffected 1 / leaves 3). Review classification: 0 undefined aggregate phrases carrying containment semantics — `unaffected`/`leaves` only in the explicit void-phrase definition and one inherited-blocker note; `unchanged`/`其余` are bounded annotations, named state fields, checklist questions or governance sentences with explicit scope. The claim carriers use named baseline and units; `data-model.md` E-9 `undefined_aggregates` explicitly voids "unaffected leaves" style phrases. | zero undefined |
+
+## 2. Containment reading and SC-007 evidence
+
+- Literal comparison:
+  `change_set (185) − (EAS 77 named ∪ evidence-sink 75)` = `33` paths, all in named
+  out-of-union classes (7 later-stage workflow artifacts + 24 framework stage-accounting
+  records + 2 observer instance registration files); none is an unclassified/unauthorized
+  path (`violations = 0`).
+- `byte-identical complement outside the allowed set`: holds for all other tracked paths
+  (by construction of `git diff --name-only 3152eaa21..HEAD`); literal assertion is NOT
+  satisfied for the 33 named out-of-union paths (they are new files created by later-stage
+  workflow / existing wrap-up & observer machinery).
+- Five-element claim form: all five elements are present in the claim carriers; the claim
+  is decidable (two independent reviewers recompute the same set difference and the same
+  invariants). The literal containment shortfall is the framework stage-accounting /
+  later-stage workflow / observer class documented by 123 T027 / 124 SC-008 / 125 SC-009
+  precedent (`DECLARED_ACCOUNTING_ROOTS` owner in `tests/contract/test_closure_hard_gate.py`;
+  `Wrap-up 记账必需` in `skills/external/sdd-loop-driver/references/stage-prompts.md`).
+- SC-007 reading for T043: supporting path; five elements present; feature-authored face
+  fully classified with violations 0; literal containment gap 33 paths recorded honestly as
+  a supporting-path `partial` candidate (ladder fields: blocked_at = non-environment scope
+  boundary; reduced measurement = EAS + evidence-sink face classified, violations 0,
+  invariants hold; reduced insufficient = literal change_set still includes 33 named
+  out-of-union framework/workflow paths; unblock = owner revises allowed-set definition to
+  explicitly include/exclude framework stage-accounting / observer-instance / later-stage
+  workflow artifacts or waives them, then recompute). No in-place claim rewrite or
+  substantive plan edit was performed.
+- Structural-invariant re-verification commands:
+
+```text
+$ python3 - <<'PY'   # compile all changed .py, parse changed yaml, heading subsequence
+changed_py=12 compile_errors=[]
+changed_yaml=2 yaml_errors=[]
+md_checked=23 heading_subsequence_fail=[]
+PY
+# sync-mirrors.py --check -> six pairs ok + six projections ok, rc 0
+# filecmp cmp on 10 source/mirror pairs -> 10/10 identical
+```
+
+- Contract guard run after pkg6 edits (unique entry; includes
+  `test_c409_plan_closed_set_claim_five_elements` and C-407/C-408/C-410):
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_requirements_sections_contract.py \
+    tests/contract/test_tech_agnostic_exception_contract.py \
+    tests/contract/test_sc_acceptance_gate_contract.py \
+    tests/contract/test_requirements_sc_scope_contract.py -q
+59 passed, 384 warnings in 6.98s   exit_code=0
+```
+
+## Verdict
+
+Five elements present and decidable: baseline referent named (feature base
+`3152eaa216f281b881e5df14ca68180fac3e142c`), comparison unit (EAS product classes +
+evidence-sink class) and allowed-delta derivation (named members + pinned mirror
+projections) present; inside-allowed-set structural invariants hold; zero undefined
+aggregates; violations (unauthorized) = 0. Literal complement/containment is short by 33
+named out-of-union framework/workflow paths (recorded as SC-007 supporting partial
+candidate; 124/125 precedent, no silent reclassification). C-409 / FR-021 / FR-022 / SC-007
+audit executed.

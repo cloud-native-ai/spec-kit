@@ -1,0 +1,151 @@
+# targeted-set-v1 selection — review stage — 134-skill-delegation
+# stage_base=712c831ca (REVIEW_HEAD per dispatch; review range 484e046de..712c831ca is the judged delta)
+# algorithm owner: contracts/test-budget.md TB-05; carrier: skills/external/sdd-loop-driver/references/efficiency-model.md §2.3
+# capture: head=68c2316f4; working tree had the untracked review artifacts (code-review.md present at capture)
+
+## changed_paths at stage_base=712c831ca (git diff --name-only --diff-filter=ACMR 712c831ca..HEAD ∪ git status --porcelain; 6 paths)
+.specify/specs/134-skill-delegation/checkpoints/07-implement.md
+.specify/specs/134-skill-delegation/code-review.md
+.specify/specs/134-skill-delegation/test-evidence/u4-guard-reading.txt
+.specify/specs/134-skill-delegation/test-evidence/u4-rerun.json
+.specify/specs/134-skill-delegation/test-evidence/workspace-implement.json
+.specify/specs/134-skill-delegation/verification.md
+
+## literal fixed-selector readings
+- candidates (test_roots tests/unit tests/contract tests/integration tests/scenarios, test_*.py): 684 files
+- rule (a) changed-path coverage: 94 files — the post-review-head change set is docs/evidence only and its module stems (verification, code-review, u4-rerun, ...) are generic words matching a broad slice of the corpus; the literal stem leg degenerates for evidence/documentation paths (same observation as 123/129/133)
+- rule (b) deliverable contract tests (short name skill-delegation + delivery surface paths skills/external/sdd-loop-driver, docs/reference/skills/sdd-loop-driver.md): 47 files
+- rule (c) fixture changes under test_roots in stage_base..HEAD: 0 files
+- literal union: 123 files
+
+## adopted selection (literal union + range changed test modules)
+The review range 484e046de..712c831ca edits 10 test modules; 8 of them are already in the literal union and the remaining 2 (tests/contract/test_sdd_house_keeping_skill.py, tests/contract/test_sdd_project_setup_skill.py) are appended so every changed test module is covered by the run. No full suite is run (closure slot belongs to the driver after review).
+range_changed_test_modules_in_review_range=10
+tests/contract/test_acceptance_premises.py
+tests/contract/test_acceptance_review_composition.py
+tests/contract/test_acceptance_schema_ownership.py
+tests/contract/test_acceptance_state_machine.py
+tests/contract/test_binding_model.py
+tests/contract/test_carrier_and_settlement.py
+tests/contract/test_channel_engineering.py
+tests/contract/test_checker_form.py
+tests/contract/test_checkpoint_protocol.py
+tests/contract/test_checkpoint_recurrence.py
+tests/contract/test_clarify_semantic_completeness.py
+tests/contract/test_client_armed_state.py
+tests/contract/test_client_capture.py
+tests/contract/test_client_guard_sweep.py
+tests/contract/test_client_metrics.py
+tests/contract/test_closure_acceptance_check.py
+tests/contract/test_closure_hard_gate.py
+tests/contract/test_coaching_observation_contract.py
+tests/contract/test_coaching_wiring_contract.py
+tests/contract/test_code_review_skill_contract.py
+tests/contract/test_commission_fidelity.py
+tests/contract/test_concurrency_disposal.py
+tests/contract/test_concurrency_high_order.py
+tests/contract/test_concurrency_units.py
+tests/contract/test_coverage_receipt.py
+tests/contract/test_criterion_vocabulary_scan.py
+tests/contract/test_decision_governance_contracts.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_declared_branch_check.py
+tests/contract/test_declared_branch_traceability.py
+tests/contract/test_delegation_classes.py
+tests/contract/test_directory_governance.py
+tests/contract/test_dispatch_recipes_tdd_segment.py
+tests/contract/test_driver_gate_batch_containment.py
+tests/contract/test_evidence_binding_contract.py
+tests/contract/test_expression_compatibility.py
+tests/contract/test_expression_gates_doc.py
+tests/contract/test_fast_fail_discipline.py
+tests/contract/test_flat_internal_skill_migration.py
+tests/contract/test_gate_wiring_081.py
+tests/contract/test_git_closeout_contract.py
+tests/contract/test_green_point_claim.py
+tests/contract/test_handoff_territory.py
+tests/contract/test_harness_triple_structure.py
+tests/contract/test_help_body_preservation.py
+tests/contract/test_humanize_command_surface.py
+tests/contract/test_install_script.py
+tests/contract/test_knowledge_promotion.py
+tests/contract/test_line_registration_wiring.py
+tests/contract/test_line_state_blocked.py
+tests/contract/test_loop_state_contract.py
+tests/contract/test_loop_state_recovery_contract.py
+tests/contract/test_measurement_instruments.py
+tests/contract/test_merge_provenance_gate.py
+tests/contract/test_migration_distribution.py
+tests/contract/test_nested_run_report.py
+tests/contract/test_no_spec_local_writes.py
+tests/contract/test_non_disposable_check.py
+tests/contract/test_non_disposable_contract.py
+tests/contract/test_non_regression_064.py
+tests/contract/test_non_regression_070.py
+tests/contract/test_objective_analysis_gate.py
+tests/contract/test_parallel_consistency_contract.py
+tests/contract/test_red_run_record.py
+tests/contract/test_reporting_obligations.py
+tests/contract/test_research_artifact.py
+tests/contract/test_review_code_composition.py
+tests/contract/test_review_docs_isomorphism.py
+tests/contract/test_review_feedback_boundary.py
+tests/contract/test_run_determination_engine.py
+tests/contract/test_run_skills_wiring.py
+tests/contract/test_sanitize_engine_contract.py
+tests/contract/test_sc_acceptance_gate_contract.py
+tests/contract/test_sdd_carrier_contract.py
+tests/contract/test_sdd_compat_containment.py
+tests/contract/test_sdd_diffusion.py
+tests/contract/test_sdd_house_keeping_skill.py
+tests/contract/test_sdd_loop_driver_efficiency.py
+tests/contract/test_sdd_loop_driver_skill.py
+tests/contract/test_sdd_loop_driver_wp_coordination.py
+tests/contract/test_sdd_loop_driver_wrapup_accounting.py
+tests/contract/test_sdd_observer_agent.py
+tests/contract/test_sdd_observer_lifecycle.py
+tests/contract/test_sdd_project_setup_skill.py
+tests/contract/test_seal_concurrency_and_readonly.py
+tests/contract/test_seal_merge_apply.py
+tests/contract/test_seal_merge_plan.py
+tests/contract/test_seal_seal.py
+tests/contract/test_self_explanatory_glossary.py
+tests/contract/test_settlement_contract_definitions.py
+tests/contract/test_settlement_engine.py
+tests/contract/test_settlement_preservation.py
+tests/contract/test_shipped_surface_client_neutrality.py
+tests/contract/test_skill_delegation_owner_contract.py
+tests/contract/test_skill_delegation_surfaces_contract.py
+tests/contract/test_skill_delegation_validator_contract.py
+tests/contract/test_skill_layer_visibility_guards.py
+tests/contract/test_skill_verification_discriminability.py
+tests/contract/test_stage_class_wiring.py
+tests/contract/test_status_gate_owner.py
+tests/contract/test_structure_review_declarations.py
+tests/contract/test_structure_review_judgement.py
+tests/contract/test_structure_review_owner.py
+tests/contract/test_superagent_zero_mechanism.py
+tests/contract/test_user_facing_comprehension_pointers.py
+tests/contract/test_validation_carrier_contract.py
+tests/contract/test_verifier_dispatch_death.py
+tests/integration/test_channel_fresh_init.py
+tests/integration/test_decision_governance_migrate_dryrun.py
+tests/integration/test_derive_us1.py
+tests/integration/test_docs_command_scenarios.py
+tests/integration/test_expression_line_pilot.py
+tests/integration/test_sdd_loop_efficiency_runner.py
+tests/integration/test_seal_archive_round.py
+tests/integration/test_skill_delegation_postprocessing.py
+tests/integration/test_team_view_degradation.py
+tests/integration/test_team_view_program.py
+tests/integration/test_temp_team_worktree_queue.py
+tests/integration/test_wp_coordination_dry_runs.py
+tests/unit/test_derive_validate.py
+tests/unit/test_doc_consistency_rules.py
+tests/unit/test_renumber_engine.py
+tests/unit/test_sanitize_checks_migration.py
+tests/unit/test_team_view_parsers.py
+tests/unit/test_team_view_report_recognition.py
+
+## command (executed once; raw capture review-targeted.txt; failed names review-targeted-failed-names.txt)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_acceptance_premises.py tests/contract/test_acceptance_review_composition.py tests/contract/test_acceptance_schema_ownership.py tests/contract/test_acceptance_state_machine.py tests/contract/test_binding_model.py tests/contract/test_carrier_and_settlement.py tests/contract/test_channel_engineering.py tests/contract/test_checker_form.py tests/contract/test_checkpoint_protocol.py tests/contract/test_checkpoint_recurrence.py tests/contract/test_clarify_semantic_completeness.py tests/contract/test_client_armed_state.py tests/contract/test_client_capture.py tests/contract/test_client_guard_sweep.py tests/contract/test_client_metrics.py tests/contract/test_closure_acceptance_check.py tests/contract/test_closure_hard_gate.py tests/contract/test_coaching_observation_contract.py tests/contract/test_coaching_wiring_contract.py tests/contract/test_code_review_skill_contract.py tests/contract/test_commission_fidelity.py tests/contract/test_concurrency_disposal.py tests/contract/test_concurrency_high_order.py tests/contract/test_concurrency_units.py tests/contract/test_coverage_receipt.py tests/contract/test_criterion_vocabulary_scan.py tests/contract/test_decision_governance_contracts.py tests/contract/test_declaration_facts.py tests/contract/test_declared_branch_check.py tests/contract/test_declared_branch_traceability.py tests/contract/test_delegation_classes.py tests/contract/test_directory_governance.py tests/contract/test_dispatch_recipes_tdd_segment.py tests/contract/test_driver_gate_batch_containment.py tests/contract/test_evidence_binding_contract.py tests/contract/test_expression_compatibility.py tests/contract/test_expression_gates_doc.py tests/contract/test_fast_fail_discipline.py tests/contract/test_flat_internal_skill_migration.py tests/contract/test_gate_wiring_081.py tests/contract/test_git_closeout_contract.py tests/contract/test_green_point_claim.py tests/contract/test_handoff_territory.py tests/contract/test_harness_triple_structure.py tests/contract/test_help_body_preservation.py tests/contract/test_humanize_command_surface.py tests/contract/test_install_script.py tests/contract/test_knowledge_promotion.py tests/contract/test_line_registration_wiring.py tests/contract/test_line_state_blocked.py tests/contract/test_loop_state_contract.py tests/contract/test_loop_state_recovery_contract.py tests/contract/test_measurement_instruments.py tests/contract/test_merge_provenance_gate.py tests/contract/test_migration_distribution.py tests/contract/test_nested_run_report.py tests/contract/test_no_spec_local_writes.py tests/contract/test_non_disposable_check.py tests/contract/test_non_disposable_contract.py tests/contract/test_non_regression_064.py tests/contract/test_non_regression_070.py tests/contract/test_objective_analysis_gate.py tests/contract/test_parallel_consistency_contract.py tests/contract/test_red_run_record.py tests/contract/test_reporting_obligations.py tests/contract/test_research_artifact.py tests/contract/test_review_code_composition.py tests/contract/test_review_docs_isomorphism.py tests/contract/test_review_feedback_boundary.py tests/contract/test_run_determination_engine.py tests/contract/test_run_skills_wiring.py tests/contract/test_sanitize_engine_contract.py tests/contract/test_sc_acceptance_gate_contract.py tests/contract/test_sdd_carrier_contract.py tests/contract/test_sdd_compat_containment.py tests/contract/test_sdd_diffusion.py tests/contract/test_sdd_house_keeping_skill.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_sdd_loop_driver_wp_coordination.py tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_sdd_observer_agent.py tests/contract/test_sdd_observer_lifecycle.py tests/contract/test_sdd_project_setup_skill.py tests/contract/test_seal_concurrency_and_readonly.py tests/contract/test_seal_merge_apply.py tests/contract/test_seal_merge_plan.py tests/contract/test_seal_seal.py tests/contract/test_self_explanatory_glossary.py tests/contract/test_settlement_contract_definitions.py tests/contract/test_settlement_engine.py tests/contract/test_settlement_preservation.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_layer_visibility_guards.py tests/contract/test_skill_verification_discriminability.py tests/contract/test_stage_class_wiring.py tests/contract/test_status_gate_owner.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_owner.py tests/contract/test_superagent_zero_mechanism.py tests/contract/test_user_facing_comprehension_pointers.py tests/contract/test_validation_carrier_contract.py tests/contract/test_verifier_dispatch_death.py tests/integration/test_channel_fresh_init.py tests/integration/test_decision_governance_migrate_dryrun.py tests/integration/test_derive_us1.py tests/integration/test_docs_command_scenarios.py tests/integration/test_expression_line_pilot.py tests/integration/test_sdd_loop_efficiency_runner.py tests/integration/test_seal_archive_round.py tests/integration/test_skill_delegation_postprocessing.py tests/integration/test_team_view_degradation.py tests/integration/test_team_view_program.py tests/integration/test_temp_team_worktree_queue.py tests/integration/test_wp_coordination_dry_runs.py tests/unit/test_derive_validate.py tests/unit/test_doc_consistency_rules.py tests/unit/test_renumber_engine.py tests/unit/test_sanitize_checks_migration.py tests/unit/test_team_view_parsers.py tests/unit/test_team_view_report_recognition.py --names-out .specify/specs/134-skill-delegation/test-evidence/review-targeted-failed-names.txt

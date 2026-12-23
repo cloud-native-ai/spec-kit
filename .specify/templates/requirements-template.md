@@ -49,6 +49,14 @@
   consumption channel (voice/dictated input vs typed, file import, API-only), record it
   explicitly as a first-class assumption alongside the stories — modality shapes both
   acceptance scenarios and edge cases, and surfacing it here beats burying it later.
+
+  SC CITATION: every acceptance scenario line MUST keep the Given/When/Then structure and
+  explicitly cite the `SC-NNN` criterion it covers (for example `(SC-001)`). The plan coverage
+  gate consumes these links as coverage source (a) for its `## Success Criteria Acceptance
+  Coverage` mapping; a prose mention outside the scenario block is not a coverage link. Rule
+  owner: `.specify/shared/guidelines/requirements-guidelines.md` § Acceptance Scenarios & SC
+  Citation; semantics owner: `.specify/shared/workflow/acceptance-hardening.md` § Success
+  Criteria Acceptance Coverage.
 -->
 
 ### User Story 1 - [Brief Title] (Priority: P1)
@@ -135,7 +143,10 @@
 
 <!--
   ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
+  The technology-agnostic rule is class-scoped: `expression`-class specs stay strictly
+  technology-agnostic, while `execution`-class specs may name technical carriers on the
+  machine-observable acceptance surface and must still state a measurable result. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Technology-Agnostic Exception (类作用域例外).
 -->
 
 ### Measurable Outcomes
@@ -159,6 +170,36 @@
 - **SC-002 Source**: [Data source and collection method for SC-002]  
 - **SC-003 Source**: [Data source and collection method for SC-003]
 - **SC-004 Source**: [Data source and collection method for SC-004]
+
+## Assumptions
+
+<!--
+  [[STR-001]] mandatory for declared-class specs (those whose header declares `**Flow Class**`):
+  record at least one non-empty assumption item, or write `None` explicitly when the spec rests on
+  no assumptions. The deterministic validator label `assumptions-required` judges this section on
+  declared-class specs; undeclared legacy specs are exempt. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约).
+-->
+
+## Open Questions
+
+<!--
+  [[STR-002]] optional and non-blocking only: record open questions as items carrying a stable
+  `Q-NN` id plus a disposition — `deferred` with an owner and timing, or `resolved` pointing to the
+  matching `## Clarifications` line. A blocking ambiguity stays in its requirement row as the
+  `[NEEDS CLARIFICATION:` marker; this section carries no validator label. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约).
+-->
+
+## Architecture
+
+<!--
+  [[STR-003]] optional requirement-level context: actors, components and boundaries, interfaces
+  and data flow, and constraints that frame the requirements. An Architecture assertion MUST NOT
+  define or duplicate FR or SC items; detailed design (technical context, data model, contracts,
+  structure) belongs to plan. This section carries no validator label. Rule owner:
+  `.specify/shared/guidelines/requirements-guidelines.md` § Section Contract (三节契约).
+-->
 
 ## Shared Strings *(optional, recommended when any string-literal is consumed verbatim by tests, contracts, snippets, or source)*
 

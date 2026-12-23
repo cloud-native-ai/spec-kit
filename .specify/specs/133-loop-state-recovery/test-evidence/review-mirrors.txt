@@ -1,0 +1,11 @@
+# Review mirror check — 2026-12-18T05:57:01Z
+$ python3 scripts/python/sync-mirrors.py --check --only skills/external/sdd-loop-driver
+scope --only: skills/external/sdd-loop-driver
+ok    skills/external/ == .specify/skills/ (35 files, byte-identical)
+rc=0
+
+$ cmp four touched source/mirror pairs
+cmp ok scripts/loop-state.py
+cmp ok references/state-awareness.md
+cmp ok SKILL.md
+cmp ok references/stage-prompts.md

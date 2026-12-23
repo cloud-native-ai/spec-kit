@@ -1,0 +1,37 @@
+# US5 Supersession Declaration, Client Neutrality and Historical Read-Only Evidence — 137-file-spacetime-coordinate (T045)
+
+- Date: 2026-12-23
+- Tasks: T045 (blockedBy T044)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Client-neutrality scan of shipped owner text (expect zero hits)
+
+Scanned `shared/definitions/path-time-positioning-definitions.md` and its generated mirror `.specify/shared/definitions/path-time-positioning-definitions.md` against banned patterns:
+- `\b(?:req|requirement)\s+\d{3}\b` -> []
+- `\bFeature\s+\d{3}\b` -> []
+- `\.specify/specs/\d{3}-` -> []
+- `\.specify/features/\d{3}` -> []
+- owner banned_hits: empty for all four; mirror banned_hits: empty for all four.
+
+## 2. Supersession wording (client-neutral, historical slug only)
+
+Owner lines:
+- `> 历史来源(historical provenance)：本概念在历史交付 `135-path-time-positioning` 中曾以旧复合名与旧坐标协议出现；本页原地演进，并声明本坐标协议定义取代该历史交付的坐标协议定义，历史交付记录只读保留。`
+- `**取代声明(supersession)**：本坐标协议定义（`file://<filepath>@<hash>` 文件条目定位）**取代(supersedes)** 历史交付 `135-path-time-positioning` 的坐标协议定义；该历史交付作为历史交付记录只读保留，不被改写或回退。本页文本保持 client-neutral，不引用任何特定流水线编号或规格目录。`
+- `**历史交付只读(historical delivery read-only)**：历史交付 `135-path-time-positioning` 及其规格、证据与状态只读保留，不清除、不回溯改写、不回退；其坐标协议定义由本页取代声明取代，历史交付记录本身保持原样。`
+
+`135-path-time-positioning` occurrences in owner: 3; no Feature number or spec-directory literal appears.
+
+## 3. Historical delivery trees unchanged vs feature base
+
+command:
+`git diff --exit-code 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- .specify/specs/135-path-time-positioning .specify/specs/136-sdd-loop-efficiency`
+
+result: exit 0, empty diff.
+
+## 4. 135/136 lifecycle carriers stay Ready for Review
+
+- `.specify/features.md` line 144 (135): Status cell `Ready for Review`
+- `.specify/features.md` line 145 (136): Status cell `Ready for Review`
+- `.specify/features/135-path-time-positioning.md`: `**Status**: Ready for Review`
+- `.specify/features/136-sdd-loop-efficiency.md`: `**Status**: Ready for Review`

@@ -1,0 +1,5 @@
+task: T031
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us5-red-run.txt ; cmd rc=1 (19 failed, 5 passed before edits)"
+at: "2026-12-22T17:34:00Z"

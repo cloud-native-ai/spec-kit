@@ -1,0 +1,40 @@
+requested: 2
+effective: 2
+effective_reason: concurrent
+evidence:
+  structure:
+    class: decomposable
+    class_evidence: two independent artifacts with disjoint write domains and distinct verifiers
+    units:
+      - unit_id: unit-a
+        scope: produce artifact A
+        inputs: []
+        output_paths:
+          - dist/a.txt
+        write_domain:
+          - src/a.txt
+        depends_on: []
+        carrier: external-process
+        verifier: verifier-a
+      - unit_id: unit-b
+        scope: produce artifact B from artifact A
+        inputs:
+          - dist/a.txt
+        output_paths:
+          - dist/b.txt
+        write_domain:
+          - src/b.txt
+        depends_on:
+          - unit-a
+        carrier: external-process
+        verifier: verifier-b
+    graph_digest: 1b5622ae969579389b53981e5ab2c7cfcb2201f4cb60a18a1c25567e1d7268c5
+    degree_rationale:
+      - unit_id: unit-a
+        axis: elapsed-time
+        comparison_basis: single-unit baseline 4.0s versus split 1.0s
+        margin: 0.25
+      - unit_id: unit-b
+        obligation: write-isolation
+        evidence: separated file-level write paths src/b.txt
+    refusals: []

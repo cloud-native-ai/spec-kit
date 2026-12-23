@@ -1,0 +1,79 @@
+# Checklist-stage gates — 128-requirements-sc-acceptance
+# Date: 2026-12-16 · stage_base: 82140bea2 · feature base: 3152eaa216f281b881e5df14ca68180fac3e142c
+# all commands repo-root relative (worktree root)
+
+## Gate 0 — flow-class lookup (once per stage)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:128-requirements-sc-acceptance
+unit_id: spec:128-requirements-sc-acceptance
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+# exit code: 0 — flow_class=execution / flow_type=- / source=declaration / marker=null; quartet flow_class=execution; source=declaration; marker=null; error=-
+
+## Gate 1 — validate-requirements.py (requirements.md unchanged; 0 error)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/128-requirements-sc-acceptance/requirements.md
+file: .specify/specs/128-requirements-sc-acceptance/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 366 lines, 32 definition rows, 3 shared strings
+0 error(s), 0 warning(s)
+# exit code: 0 — status ok; 366 lines, 32 definition rows, 3 shared strings; 0 error(s), 0 warning(s)
+$ git diff --exit-code HEAD -- .specify/specs/128-requirements-sc-acceptance/requirements.md
+# exit code: 0 — no diff (requirements.md not modified by checklist stage)
+
+## Gate 2 — pre-analyze-check.py --stage checklist (no checklist stage operator: tool coverage reading)
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/128-requirements-sc-acceptance --stage checklist --repo .
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+# exit code: 2 — usage error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks'); no checklist-stage operator exists in the driver gate; recorded as tool-coverage reading, not a failed check of this artifact
+
+## Gate 3 — prerequisite script
+$ bash .specify/scripts/bash/check-prerequisites.sh --json --include-tasks --include-spec --include-plan
+{"REQUIREMENTS_DIR":"\/storage\/project\/cloud-native-ai\/spec-kit\/.specify\/.tmp\/sdd-loop\/worktrees\/128-requirements-sc-acceptance\/.specify\/specs\/128-requirements-sc-acceptance","REQUIREMENT_ID":"128","FEATURE_ID":"128","FEATURE_NAME":"Requirements SC Acceptance (需求模板与 SC 验收门)","AVAILABLE_DOCS":["requirements.md","plan.md","research.md","data-model.md","contracts\/","quickstart.md","checklists\/","feature-ref.md","tasks.md"],"MODE":"C","WRITABLE":true}
+# exit code: 0 — MODE=C; WRITABLE=true; REQUIREMENTS_DIR resolved; AVAILABLE_DOCS includes requirements.md / plan.md / contracts/ / tasks.md / checklists/
+
+## Gate 4 — checklist self-check (program reading; full output in checklist-selfcheck.txt)
+$ cat .specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-selfcheck.txt | head -18
+checklist: .specify/specs/128-requirements-sc-acceptance/checklists/requirements-quality-2026-12-16.md
+item count: 40
+numbering contiguous CHK001..CHK040: True
+unique: True
+items with >=1 trace anchor: 40 / 40
+items missing anchor: none
+items citing >=1 FR/SC/clause: 40 / 40
+items missing FR/SC/clause: none
+items with dimension bracket: 40 / 40
+FR covered: 22 / 22; missing: none
+SC covered: 10 / 10; missing: none
+clauses covered: 34 / 34; missing: none
+items starting with Verify/Test/Confirm/Check: none
+primary dimension histogram: {'Clarity': 11, 'Ambiguity': 5, 'Gap': 4, 'Consistency': 4, 'Measurability': 6, 'Dependency': 1, 'Conflict': 1, 'Completeness': 3, 'Coverage': 3, 'Traceability': 2}
+per-item primary dimension: CHK001:Clarity, CHK002:Ambiguity, CHK003:Clarity, CHK004:Gap, CHK005:Ambiguity, CHK006:Consistency, CHK007:Clarity, CHK008:Consistency, CHK009:Clarity, CHK010:Measurability, CHK011:Clarity, CHK012:Clarity, CHK013:Dependency, CHK014:Conflict, CHK015:Clarity, CHK016:Completeness, CHK017:Clarity, CHK018:Gap, CHK019:Coverage, CHK020:Ambiguity, CHK021:Completeness, CHK022:Completeness, CHK023:Traceability, CHK024:Measurability, CHK025:Coverage, CHK026:Clarity, CHK027:Measurability, CHK028:Ambiguity, CHK029:Gap, CHK030:Clarity, CHK031:Coverage, CHK032:Ambiguity, CHK033:Consistency, CHK034:Measurability, CHK035:Clarity, CHK036:Measurability, CHK037:Consistency, CHK038:Gap, CHK039:Measurability, CHK040:Traceability
+has Notes section: True
+checklists dir files: ['requirements-quality-2026-12-16.md', 'requirements.md']
+FR coverage map: FR-001: CHK001,CHK002,CHK040; FR-002: CHK003,CHK004; FR-003: CHK005,CHK006,CHK007,CHK008,CHK025; FR-004: CHK006,CHK009; FR-005: CHK006,CHK010; FR-006: CHK004,CHK014,CHK033; FR-007: CHK007,CHK023,CHK024,CHK025; FR-008: CHK011,CHK012,CHK013; FR-009: CHK014; FR-010: CHK013,CHK015; FR-011: CHK017,CHK018,CHK019,CHK020; FR-012: CHK016,CHK018; FR-013: CHK017,CHK022; FR-014: CHK016,CHK020,CHK021,CHK022,CHK030; FR-015: CHK019,CHK023,CHK024; FR-016: CHK030,CHK031,CHK037; FR-017: CHK011,CHK014,CHK021,CHK032,CHK033; FR-018: CHK028,CHK029,CHK037; FR-019: CHK021,CHK026,CHK027; FR-020: CHK034,CHK035,CHK037; FR-021: CHK035,CHK036,CHK038,CHK040; FR-022: CHK008,CHK014,CHK022,CHK036,CHK037,CHK039
+# exit code: 0 — 40 items CHK001..CHK040 contiguous/unique; 40/40 trace anchors; 40/40 cite >=1 FR/SC/clause; FR 22/22, SC 10/10, clauses 34/34; prohibited starts: none
+
+## Workspace state — pre-authoring vs pre-commit
+# pre-authoring git status (measured at stage start, before writing any checklist-stage artifact): clean — empty output
+$ git status --porcelain   # after authoring this stage artifacts, before commit
+ M .specify/features.md
+ M .specify/features/128-requirements-sc-acceptance.md
+?? .specify/specs/128-requirements-sc-acceptance/checklists/requirements-quality-2026-12-16.md
+?? .specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-gates.txt
+?? .specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-selfcheck.txt
+?? .specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-spec-readings.txt
+?? .specify/specs/128-requirements-sc-acceptance/test-evidence/checklist-stage-2026-12-16.md
+?? .specify/specs/128-requirements-sc-acceptance/test-evidence/checklist.jsonl
+# exit code: 0 — only this stage's expected paths (new checklist + test-evidence files + two feature-registry carriers); no existing spec/plan-owned/dirty path touched

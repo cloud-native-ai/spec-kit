@@ -1,0 +1,21 @@
+# U4 implement — record-based hard gate readings (115) — 2026-12-18
+
+- implement closing commit: `67f5e60fa27acde433ce0c9ddff42fff3c853062`
+- 114 carrier reading: `.specify/features.md` 130 row Status=`Implemented`; `.specify/features/130-mieb-bounded-overdelivery.md` `**Status**: Implemented`; `**Total Features**: 124` = 124 data rows → 两载体一致
+- closure-verdict payload: `test-evidence/closure-verdict.json` → `verdict=accept`, `claimed_status=Implemented`, `final_path` pass=7 / total=7 (blocked 0, deferred 0, partial 0, fail 0, unknown 0), `reasons=[]`, `waived=[]`
+- identity lines (`test-evidence/stage-evidence-index.md`):
+  - `CLOSURE_READING_COMMIT=265796418290c12e8e2c8d53073021630ebf1bcb`
+  - `CLOSURE_READING_TREE_STATE=candidate-close-out-tree`
+  - `CLOSURE_READING_AT=2026-12-18T05:54:15Z`
+  - `CLOSURE_READING_COMMIT == git rev-parse 67f5e60fa^` → **MATCH**
+- rerun (same judgment engine, exact closing-commit tree, no waivers since `waived` empty):
+  - `python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --repo . --json-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/u4-rerun.json`
+  - rc=0; `verdict=accept`; `claimed_status=Implemented`; `final_path` pass=7 / total=7; `reasons=[]`; `waived=[]`
+  - 读数身份匹配：rerun 树 = 收尾提交树（HEAD clean at `67f5e60fa`）；两读数 verdict 一致（accept）
+- post-close-out containment reading (one-time, bounded):
+  - `verification.md` `HARD_GATE_END_SHA` rewritten `265796418...` → `67f5e60fa27acde433ce0c9ddff42fff3c853062`（commit `efe88e913`）；`HARD_GATE_BASE_SHA=3ee961a171565325fbab611b25f612746aa9c0ed`
+  - `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py` → rc=1；**14 passed / 2 failed**
+  - 2 failed names：`tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present`、`tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants` — 两名均在 `baseline-failed.txt`（lines 28–29）→ `comm -13` = **0 new failures**（既有基线失败、非本线回归，同 125/129 先例）
+  - 读数捕获：`test-evidence/u4-closure-hard-gate.txt`；判定条目 = 16 tests（14 pass / 2 baseline-fail）；派生集合（mirror pairs / `speckit.implement.*` 扩展 / `base..end` 提交区间）由守卫运行时复算；逐类结构不变量由 14 条通过项覆盖；`base=3ee961a17…`、`end=67f5e60fa…`
+- U4 stage-status row: appended to `test-evidence/implement.jsonl`
+- **U4 判定：PASS**

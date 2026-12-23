@@ -1,0 +1,5 @@
+task: T008
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us1-hash-repin.txt ; 19 passed, 1 pre-existing baseline failure (test_c11, baseline-failed.txt:173), rc=1 ; both SHA-256 pins re-pinned to 7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656"
+at: "2026-12-22T17:22:45Z"

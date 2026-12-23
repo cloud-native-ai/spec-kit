@@ -41,19 +41,19 @@
 
 | 阶段 | 算子 id | 执行算子 | 对应面 | 阻断级别 |
 | --- | --- | --- | --- | --- |
-| requirements | `G-req-clarity` | `python3 scripts/python/validate-requirements.py <spec dir>/requirements.md`（六项结构检查：`id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` / `path-marker`；位置参数是 `requirements.md` 路径，该脚本**不**接受 `--spec-dir`）+ `pre-analyze-check.py --stage requirements`（运行时行类第 1、2 条发现、`in-scope` 义务 ① 的输入错误判决、散文声明规则） | requirements-clarity | blocking |
+| requirements | `G-req-clarity` | `python3 scripts/python/validate-requirements.py <spec dir>/requirements.md`（七项结构检查：`id-contiguous` / `doc-order` / `ref-resolvable` / `marker-count` / `dup-id` / `path-marker` / `assumptions-required`；位置参数是 `requirements.md` 路径，该脚本**不**接受 `--spec-dir`）+ `pre-analyze-check.py --stage requirements`（运行时行类第 1、2 条发现、`in-scope` 义务 ① 的输入错误判决、散文声明规则） | requirements-clarity | blocking |
 | requirements | `G-req-evidence` | 证据三件套语法预检（`doc-consistency-check.py --faces evidence`） | evidence-asof | blocking |
 | clarify | `G-clarify-clarity` | `pre-analyze-check.py --stage requirements`（仅在需求变更后重跑一次） | requirements-clarity | blocking |
 | clarify | `G-clarify-reader` | 读者声明与阅读场景补齐（`doc-consistency-check.py --faces reader`） | reader-purpose | blocking |
-| plan | `G-plan-fact` | `pre-analyze-check.py --stage plan`（事实唯一性与悬空引用一次比对；运行时行类第 1、2 条在本阶段以 `plan.md` 可读面复读一次，`falsified` premise 缺 `Decision` 与继承 blocker 未处置两类**只**在本阶段判） | fact-consistency | blocking |
-| plan | `G-plan-structure` | 结构面复核（`docs-utils.py --action validate`，判据为零新增违规） | structure-links-build | blocking |
+| plan | `G-plan-fact` | `pre-analyze-check.py --stage plan`（事实唯一性与悬空引用一次比对；运行时行类第 1、2 条在本阶段以 `plan.md` 可读面复读一次，`falsified` premise 缺 `Decision` 与继承 blocker 未处置两类**只**在本阶段判；SC→acceptance scenario 覆盖判定语义 owner：`shared/workflow/acceptance-hardening.md` 的覆盖语义章节（标题与锚由 owner 持有，不复写），检查名登记：`shared/declarations/facts/driver-gate-roster.yaml`） | fact-consistency | blocking |
+| plan | `G-plan-structure` | 结构面复核（`python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . --baseline docs/.speckit/validate-baseline.json`；判据「零新增违规：`new` 为空」，已知/豁免与陈旧条目可见但不阻断） | structure-links-build | blocking |
 | tasks | `G-tasks-fact` | `pre-analyze-check.py --stage tasks`（计数判定，委派；并承载 `in-scope` 的第 ② 项义务——`tasks.md` 中**行级**引用该 FR 的必做任务行 `^- \[.\] T\d{3}.*\bFR-0NN\b`，`tasks.md` 首次成为阶段输入即在此） | fact-consistency | blocking |
 | tasks | `G-tasks-evidence` | 证据等级与 as-of 复核（`doc-consistency-check.py --faces evidence`） | evidence-asof | blocking |
 | checklist | `G-checklist-reader` | 读者声明复核（`doc-consistency-check.py --faces reader`） | reader-purpose | blocking |
 | checklist | `G-checklist-duplicate` | 跨文件手写副本（`doc-consistency-check.py --faces duplicate`） | fact-consistency | blocking |
 | analyze | `G-analyze-fact` | `/speckit.analyze`（调用率 100%） | fact-consistency | blocking |
 | analyze | `G-analyze-review` | 评审基线确认（`/speckit.review`，按读者基准判定） | review | blocking |
-| implement | `G-implement-structure` | 结构/链接/构建（`docs-utils.py --action validate`，零新增） | structure-links-build | blocking |
+| implement | `G-implement-structure` | 结构/链接/构建（`python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . --baseline docs/.speckit/validate-baseline.json`；判据「零新增违规：`new` 为空」，已知/豁免与陈旧条目可见但不阻断） | structure-links-build | blocking |
 | implement | `G-implement-reader` | 自然度与读者适配抽样（人工或受委托的评审代理） | reader-purpose | advisory |
 | review | `G-review-review` | `/speckit.review`（调用率 100%，按读者基准判定） | review | blocking |
 | review | `G-review-fact` | 事实一致性复核（`doc-consistency-check.py --action verify`） | fact-consistency | blocking |
@@ -80,16 +80,19 @@
 - **来源必填**：`实测` / `推断` 的 `source` 是可复算命令或退出状态，`引用` 的 `source` 是引文出处（URL / 文档路径 + 章节）。缺失或空值即 `source-missing`（阻断）。
 - 三件套成组：一条事实性断言只要出现等级或 `as-of` 任一，等级、`as-of`、`source` 三项 MUST 同时到位。
 - 行形态（机器可读，`doc-consistency-check.py` 的 `evidence` 面据此执行）：
-  - 标记：一行只有出现标记 `证据：` 时才被视为带标注的断言行；无标记的行不进入本面语法判定。
+  - 标记：一行只有在其**散文视图（prose view）**——剥离行内代码 span（单反引号或多反引号代码段）后的文本——中出现标记 `证据：` 或 `证据:` 时才被视为带标注的断言行；标记字面量只出现在行内代码 span 内时不构成注记行、不产生 finding。围栏代码块（``` / ~~~）按既有规则整段跳过；用于标记判定的剥离 MUST NOT 破坏合法标注字段中的行内代码（`source:` 值仍被正确解析）。
   - 等级：标记后的第一个 token（到 `，` 或 `（` 或行尾）；不在封闭三值内 → `grade-invalid`。
-  - `as-of`：写作 `as-of <YYYY-MM-DD>`；格式不符 → `as-of-malformed`；早于该文件最后一次提交日期 → `as-of-stale`。
+  - `as-of`：写作 `as-of <YYYY-MM-DD>`；格式不符 → `as-of-malformed`；早于该文件的 as-of 基线 → `as-of-stale`。
   - 来源：写作 `source: <文本>`；缺失或空值 → `source-missing`；只有等级或只有 `as-of` → `grade-asof-unpaired`。
+- **untracked 基线（untracked baseline）**：git 工作树内无提交历史的受检路径（untracked、已 `git add` 未提交、被忽略但经 `--path` 显式指定）的 `as-of` 基线取 `HEAD` 提交日期（`git log -1 --format=%cs HEAD`，与 tracked 文件的 `%cs` 同钟），MUST NOT 使用文件系统 mtime；其 `as-of` 早于基线时仍报 `as-of-stale`；仓库无 `HEAD`（unborn）或非 git 上下文保持显式 `not-evaluated` 降级（退出 1，`--allow-degraded` 为唯一显式放宽）；同一工作树内容同日提交前后读数一致（「同日」= 新内容提交 `%cs` 与提交前基线同日、基线未推进；跨日按既有 as-of 语义）。
+- **pointer-only commit（指针提交）**：针对某文件的某次提交相对其首父 `C^1` 的该文件旧/新全文，只改动指针/引用记号而不改动断言内容。机械判据为确定性 token 归一比较（不读提交信息措辞）：先提取指针 token 序列——Markdown 链接/图片目标（`[label](target)` / `![alt](target)` 的 target，标签文本仍按散文 token 参与内容比较）、URL（`http://` / `https://` / `ftp://` / `mailto:` 开头）、路径引用 token（含 `/` 的空白分隔 token 核心，可带 `#anchor` 与前导 `./` / `../`，且至少一个路径段含 ASCII 字母；纯数字段形态如日期 `2026/10/24` 不算路径 token）——并从文本移除指针 token 后切分剩余内容 token（ASCII 词含内部 `-` / `_` / `'`、CJK 连续段、`->`、其余非空白单字符标点），丢弃封闭的指针框架词（ASCII 不分大小写：`owner` / `pointer` / `see` / `reference` / `ref` / `path`；CJK 精确：`指针` / `路径` / `路径引用` / `见` / `链接`）与封闭的指针框架标点（反引号 `` ` ``、`:`、`：`、`→`、`->`）；当且仅当旧/新内容 token 序列逐项相等**且**指针 token 序列确有变化时判为 pointer-only，否则为内容变更提交。保守条款：文件首次提交（无首父）、文件在首父中不存在或任一 blob 不可读、`old == new`、指针与内容同时改动的混合提交、仅空白或标点改动的提交，均 MUST 按内容变更提交处理。`as-of` 基线 MUST 取该文件最近一次非 pointer-only（内容提交）的 `%cs` 提交日期：pointer-only 提交 MUST NOT 重置 as-of 基线（一次 pointer-only 提交 MUST NOT 使既有完整标注被判 `as-of-stale`），一次内容变更提交 MUST 仍推进基线到该提交的 `%cs`（早于新基线的 `as-of` 仍报 `as-of-stale`）。
+- **gate-then-commit（写入→门禁→提交）**：顺序固定为「写入/编辑（工作树）→ 门禁（对工作树内容判定，不要求先有提交）→ 提交 → 提交后复跑同一命令」；门禁 MUST 可在提交存在之前完成判定，不得要求先提交后过门禁。提交后复跑一致 = 同一工作树内容下基线未推进时，提交前与提交后的四项读数全部相同：退出码、evidence face 状态（`pass` / `fail` / `not-evaluated`）、finding `(rule, path, line)` 集与 degradation `(status, path, line, reason)` 集。**同日** = 新内容提交的 `%cs` 与提交前 as-of 基线同日（基线未推进；untracked 即与 `HEAD` 提交日期同日，tracked 内容改动即与该文件最近内容提交 `%cs` 同日）——同日提交不翻转；**跨日**（新提交 `%cs` 与提交前基线不同日，基线推进到新提交 `%cs`）按既有 as-of 语义以新基线重判：`as-of` 早于新基线 → `as-of-stale`（`as-of` 落在两基线之间、常规即 `[旧基线日, 新提交日)` 时由提交前新鲜翻转为提交后 `as-of-stale` 属允许且确定性的翻转）；`as-of < min(旧基线日, 新提交日)` 或 `as-of ≥ max(旧基线日, 新提交日)` 时两边同判、读数仍一致。pointer-only 提交后复跑仍退出 0；过期/畸形标注或基线外新增结构违规仍 MUST 非零退出。
 - 对象边界：本面描述**文档断言**。`shared/workflow/evidence-step.md` 的七态描述机制证据，`shared/guidelines/single-run-evidence.md` 描述一次执行的记录留存——两者的取值域 MUST NOT 被本面重定义、收窄或并入。
 
 ## 结构/链接/构建只是必要条件
 
 - 结构、链接、构建通过 MUST NOT 被援引为内容正确性的证据；它们只是必要条件。
-- 结构面判据 MUST 写成「零新增违规」：既有基线（2026-10-24 实测 `violations = 3` —— `broken-link` 2 + `note-frontmatter` 1）不因本特性被继承为失败，也不因本特性被顺手修复。
+- 结构面判据 MUST 写成「零新增违规」：以可复用基线调用形态判定，引擎与基线存储形态/旗标只按路径指针引用 `skills/external/create-docs/scripts/docs-utils.py` 与 `skills/external/create-docs/references/engine-invocations.md` § Validate（不复述字段或 schema）。2026-10-24 实测快照（`violations = 3` —— `broken-link` 2 + `note-frontmatter` 1）保留为 dated record，不作为机制基线；既有基线不因本特性被继承为失败，也不因本特性被顺手修复。
 - 站点层不存在时，构建算子记为 `not-applicable`（显式），不得记为通过。
 
 ## 事实一致性

@@ -1,0 +1,82 @@
+# US6 T039 — client-neutrality and scope/boundary verification (136-sdd-loop-efficiency)
+# date: 2026-12-23 (UTC)
+# recorded by: implement-wp07 (post T038 serial mirror sync; HEAD=ee737b325 + evidence)
+
+## 1. Targeted test run
+
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 \
+  tests/contract/test_shipped_surface_client_neutrality.py \
+  tests/contract/test_non_regression_070.py \
+  tests/contract/test_sdd_loop_driver_efficiency.py
+
+rc=1
+runner header: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+result: 1 failed, 62 passed, 8 warnings in 1.01s
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+
+Pre-existing baseline failure: this exact test id is in
+`.specify/specs/136-sdd-loop-efficiency/baseline-failed.txt:182` (frozen T004 baseline).
+Root cause of the failure is existing pre-base content in `shared/declarations/facts/*.yaml`
+and other KNOWN_DEBT-allowlisted shipped files (all present at feature base
+a7fce6aaf444f694ac2db22a59942d4a67d8eb2b); zero new violations were introduced by this line
+(see §2 added-line scan = 0 hits). No new failures relative to frozen baseline.
+
+## 2. BANNED_PATTERNS + absolute path / line-ID scan
+
+Patterns (owner: tests/contract/test_shipped_surface_client_neutrality.py BANNED_PATTERNS):
+  \b(?:req|requirement)\s+\d{3}\b  (IGNORECASE)
+  \bFeature\s+\d{3}\b
+  \.specify/specs/\d{3}-
+  \.specify/features/\d{3}
+Line-ID / absolute-path patterns:
+  136-sdd-loop-efficiency | \bFeature\s+136\b | \brequirement\s+136\b
+  \.specify/specs/136- | \.specify/features/136 | /storage/project/
+
+Scope: shipped roots (templates/, shared/, skills/, agents/) + framework scripts/ + docs/.
+- all-text hits in shipped roots + scripts/ (incl. pre-existing KNOWN_DEBT baseline): 178
+  (all pre-existing; none added by this line)
+- added lines across all changed source/docs files since feature base
+  (`git diff -U0 a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- templates shared skills agents scripts docs`):
+  174 added lines scanned
+- added-line BANNED_PATTERNS hits: 0
+- added-line line-ID / absolute-path hits: 0
+- changed shipped/docs files with total banned hits: only pre-existing hits, each verified
+  `present_at_base=True` (12 changed files: docs page + 6 sdd-loop-driver refs + SKILL.md +
+  2 implement/c-tasks skills + 2 agent templates + 4 new guard tests not in shipped roots):
+    docs/reference/skills/sdd-loop-driver.md:35,123 Feature 060/061 (base)
+    skills/external/sdd-loop-driver/references/decomposition-model.md:23,95,304,340,380,381,382
+      Feature 064/067/070/068 + line 6 .specify/specs/070- (all base)
+    skills/external/sdd-loop-driver/references/efficiency-model.md:98 .specify/specs/088- (base)
+
+## 3. state-awareness.md special pin
+
+skills/external/sdd-loop-driver/references/state-awareness.md (whole file):
+  `\bFeature\s+\d{3}\b` hits: 0
+  `.specify/specs/` hits: 0
+  `/storage/project/` hits: 0
+
+## 4. KNOWN_DEBT / closed sets / boundary checks
+
+- tests/contract/test_shipped_surface_client_neutrality.py unchanged vs feature base
+  (`git diff --name-only base..HEAD -- ...` = 0 paths); KNOWN_DEBT entry count = 8 (unchanged).
+- 093 facts & closed sets unchanged:
+  `git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b..HEAD -- shared/declarations/facts/` = 0 paths
+  `git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b..HEAD -- shared/declarations/` = 0 paths
+  `git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b..HEAD -- shared/` = 0 paths
+- no new dependency: `git diff --name-only base..HEAD -- pyproject.toml` = 0 paths
+- no new skill/command/second store/registry/scheduler/queue/daemon:
+  `git diff --name-status base..HEAD -- skills/ | grep '^A'` = 0 new files (only 7 modified source files)
+  `git diff --name-only base..HEAD -- templates/` = 0 paths
+  new scripts outside tests: 0 (the only added .py files are the 4 new guard tests)
+  new top-level dirs: none (only `.qoder/agents/sdd-observer-136-sdd-loop-efficiency.agent.md`
+  observer instance, `.specify/...` spec subtree/lifecycle records, `tests/` new guards)
+- `.specify/glossary.md` unchanged: `git diff --name-only base..HEAD -- .specify/glossary.md` = 0 paths
+- `templates/commands/` unchanged: `git diff --name-only base..HEAD -- templates/commands/` = 0 paths
+- per-tool command copies unchanged:
+  `git diff --name-only base..HEAD -- .claude/commands .github/prompts .qoder/commands .opencode/command`
+  = 0 paths; `python3 scripts/python/regen-command-copies.py --check` rc=0
+  ("OK: all per-tool command copies match the source templates."); generator was NOT run.
+- docs H2 set unchanged: docs/reference/skills/sdd-loop-driver.md H2 count 15 = base 15,
+  list byte-identical (`test_non_regression_070.py` docs H2 pin passed).
+- SKILL.md H2 set unchanged: 17 = base 17, list identical (no new H2).
+- mirror sync state: `python3 scripts/python/sync-mirrors.py --check` rc=0 (see us6-mirrors.txt).

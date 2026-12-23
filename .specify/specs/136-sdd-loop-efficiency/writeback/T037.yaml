@@ -1,0 +1,5 @@
+task: T037
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us6-mirrors.txt ; docs page 4 pointer bullets in existing H2 (H2 set 15 unchanged), SKILL.md 1 direction-3 pointer bullet (H2 set 17 unchanged), guard-suite rc=1 (0 new failures vs baseline)"
+at: "2026-12-22T17:45:24Z"

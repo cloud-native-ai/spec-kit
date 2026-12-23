@@ -204,6 +204,7 @@ paths and further arguments are forwarded to the framework — single-test debug
 MUST NOT be used as a reason to bypass the runner). Direct interpreter-level test commands (the
 bare test CLI or its `-m` module entry) are forbidden here, and a pipeline that pipes test output
 is forbidden because it masks the exit code.
+Targeted invocation follows the convention owned by `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.9: a single test node or single test file uses `--serial`; a general targeted small set uses `--workers 4`; full slots keep `run-tests.sh --full --names-out` default-parallel with no explicit worker flag.
 **Baseline captures names, not just counts**: record the baseline with
 `--names-out <spec-dir>/baseline-failed.txt` and re-run regression the same way, so
 zero-new-failures is proven by `comm -13 baseline current` instead of count archaeology.
@@ -466,6 +467,7 @@ gate's approval routing in step 8). After implementation, generate commit comman
 - **The mechanical write-gate engine stays an invocation instruction**: this skill carries
   when/how to run `gate-check.py` and what each exit code obligates; the gate's rule model
   is owned by the script and `.specify/gate.yaml`, never restated here.
+- **Time-frozen verification records**: verification records and frozen references bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing boundaries above stay unchanged.
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../implement-feature/SKILL.md` 并遵照正文执行（不经人类聊天入口）
@@ -480,7 +482,7 @@ gate's approval routing in step 8). After implementation, generate commit comman
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
-1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:implement-feature" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE>`
+1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:implement-feature" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE> --feature <FEATURE>`
    尖括号为本轮运行时值——代入后照抄执行(占位 = 参数名去 --、转下划线、全大写;渲染集 = 引擎 manifest required + source,身份对已带实值)
 2. Exec Quant — `python3 .specify/scripts/python/exec-quant.py --action collect --unit-id "skill:implement-feature" --unit-type skill`；source args when available: `--run-id <RUN_ID>`
 3. Feedback Record — `python3 .specify/scripts/python/feedback-utils.py --action record --unit-id "skill:implement-feature" --unit-type skill --run-id <RUN_ID> --review <REVIEW> --points <POINTS>`

@@ -1,0 +1,95 @@
+# T034 US3 owner semantics verification — targeted run
+
+- Date: 2026-12-18 (UTC)
+- Task: T034 (blockedBy T032,T033)
+- Scope: owner page audit semantics and two-sensor boundary; existing owner guard same-trip extension; 109 carriers zero byte diff
+- Command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pin_audit_owner.py tests/contract/test_pinning_owner_page.py`
+- Reading: 68 passed / 1 failed (rc 1). The single failure is `tests/contract/test_pinning_owner_page.py::test_dated_records_untouched`, which is present in the implement-entry frozen baseline (`.specify/specs/132-pinning-audit/baseline-failed.txt` line 155) — pre-existing baseline-red (dated feedback records under `.specify/feedback/` changed outside this feature); zero NEW failures.
+- New owner guard module: all `tests/contract/test_pin_audit_owner.py` checks passed (including `test_c23_109_carriers_match_the_t001_byte_baseline` and owner/mirror byte identity).
+- Same-trip extension: `FACES` 11 -> 12 with the 12th face `审计声明与语义`; existing 11 faces, three closed-set assertions and `len(keys) == 16` unchanged.
+
+## 109 carriers sha256 (T001 baseline referent; zero byte diff)
+
+$ sha256sum shared/definitions/prompt-adherence-definitions.md scripts/python/prompt-adherence.py \
+    shared/declarations/facts/prompt-adherence-*.yaml
+7709fc65db2d5840cd1af22c58ddb9b7632ad4d0f4e76785dcca36d763abe6b5  shared/definitions/prompt-adherence-definitions.md
+ce0921538fdc0f797e8972e39004c356eaf35ed421555f24291ad2734039623e  scripts/python/prompt-adherence.py
+6f41b6848accbaa42da10e7933eca16fe1100d9a0b53ef7fbecbf828329e59e4  shared/declarations/facts/prompt-adherence-deviation-classes.yaml
+f02f7db67ff8cda88c3ad21b1ae2530ddb96a7d3419ab59aeaa68d1704fb9aec  shared/declarations/facts/prompt-adherence-layers.yaml
+2bc64db75251721fe7d6e15baa48971d625e3c0cd35cb5e926840d96b4b8430b  shared/declarations/facts/prompt-adherence-reading-status.yaml
+d7752f9735f4ea5d3d9c574b32eb0f190149102b69e9735e8580023ee3cf7252  shared/declarations/facts/prompt-adherence-signals.yaml
+da4413ac46688cddf801493cdb46e8407b79a11d49de72d989dfcdbf7c8c105c  shared/declarations/facts/prompt-adherence-strengths.yaml
+
+All seven hashes equal the T001 baseline recorded in `notes/pre-change-measurements.md` § 6 (zero byte diff).
+
+## Full run output
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pin_audit_owner.py tests/contract/test_pinning_owner_page.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pin_audit_owner.py tests/contract/test_pinning_owner_page.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [69 items]
+
+..................................................................F..    [100%]
+=================================== FAILURES ===================================
+_________________________ test_dated_records_untouched _________________________
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_dated_records_untouched():
+>       _dated_records_untouched(ROOT, DATED_LIST, DATED_HASHES)
+
+tests/contract/test_pinning_owner_page.py:661: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit')
+manifest = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/specs/120-pinning-methodology/test-evidence/dated-records.txt')
+hashes = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/specs/120-pinning-methodology/test-evidence/dated-records.sha256')
+
+    def _dated_records_untouched(root: Path, manifest: Path, hashes: Path) -> None:
+        hash_rows = []
+        for line in Path(hashes).read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            digest, rel = line.split(None, 1)
+            hash_rows.append((digest, rel.strip()))
+        listed = [
+            line.strip()
+            for line in Path(manifest).read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")
+        ]
+        assert hash_rows, "the dated-record hash manifest is empty"
+        assert [rel for _, rel in hash_rows] == listed, (
+            "the hash manifest and the dated-record path list disagree")
+        changed = []
+        for digest, rel in hash_rows:
+            path = Path(root) / rel
+            if not path.is_file():
+                changed.append(f"{rel}: missing")
+                continue
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            if actual != digest:
+                changed.append(f"{rel}: content changed")
+>       assert not changed, f"dated records were modified: {changed}"
+E       AssertionError: dated records were modified: ['.specify/feedback/20261202T111920Z-speckit-requirements.md: content changed', '.specify/feedback/20261202T112900Z-speckit-clarify.md: content changed', '.specify/feedback/20261202T114619Z-speckit-plan.md: content changed', '.specify/feedback/20261203T121927Z-speckit-analyze.md: content changed', '.specify/feedback/backlog.md: content changed']
+E       assert not ['.specify/feedback/20261202T111920Z-speckit-requirements.md: content changed', '.specify/feedback/20261202T112900Z-sp...pecify/feedback/20261203T121927Z-speckit-analyze.md: content changed', '.specify/feedback/backlog.md: content changed']
+
+tests/contract/test_pinning_owner_page.py:419: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_pinning_owner_page.py::test_dated_records_untouched
+========================= 1 failed, 68 passed in 6.36s =========================
+exit_code: 1
+```
+
+## Baseline comparison for the existing module failure name
+
+$ grep -n "test_dated_records_untouched" .specify/specs/132-pinning-audit/baseline-failed.txt
+155:tests/contract/test_pinning_owner_page.py::test_dated_records_untouched
+
+=> the one failed name is a member of the frozen implement-entry baseline; new failure names = 0.

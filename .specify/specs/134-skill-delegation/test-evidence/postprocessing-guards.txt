@@ -1,0 +1,1 @@
+# T072 names this path in its task row; per orchestrator assignment the canonical US6 readings are recorded in test-evidence/us6-guards.txt (see that file).

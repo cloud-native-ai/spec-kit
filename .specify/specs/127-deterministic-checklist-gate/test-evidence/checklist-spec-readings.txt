@@ -1,0 +1,47 @@
+# Checklist-stage structural readings — 127-deterministic-checklist-gate — 2026-12-16
+# Captured at: 2026-12-16T08:52:51Z (UTC); program-derived counts, commands shown with outputs
+
+## requirements.md
+FR:   28   (# grep -cE '^- \*\*FR-[0-9]{3}\*\*:')
+SC:   9    (Path final: 4 / supporting: 5)
+US:   7    (# grep -cE '^### User Story [0-9]+')
+Edge: 12   (bullets in Edge Cases section)
+A:    15   (A-01…A-15)
+RS:   13   (RS-001…RS-013 table rows)
+EP:   8    (EP-001…EP-008 table rows)
+Q rows (Clarifications): 11   (two sessions 6 + 5)
+Shared strings: 6   (STR-001…STR-006)
+lines: 402 scanned by validate-requirements.py (37 definition rows, 6 shared strings)
+
+## contracts/
+Files: 5
+Clause bodies (primary): 42   (C-01…C-42)
+  adjacent-distribution-guard.contract.md: 10 clause bodies (C-33…C-42)
+  check-rules.contract.md: 9 clause bodies (C-08…C-16)
+  engine-interface.contract.md: 7 clause bodies (C-01…C-07)
+  lint-rules.contract.md: 7 clause bodies (C-17…C-23)
+  template-methodology-wiring.contract.md: 9 clause bodies (C-24…C-32)
+
+## plan.md
+Tensions: 3   (T-001…T-003)
+Plan assumptions (PA): 12   (PA1…PA12)
+Expected Artifact Set members: 292   (table data rows between Expected Artifact Set and Mirror Obligations)
+Fact Impact Sweep fact headings: 13   (F1…F13; affected 7 test files / 7 fact entries — static plan reading)
+Execution premises rows: 8   (all 8 verified in plan)
+
+## tasks.md
+Task rows: 48   (T001–T048)
+Phases: 10
+DoD rows: 6   Gates: 5   Green-claim tags: 42   Distinct clause ids claimed: 42 (C-01…C-42)
+
+## Registry carriers
+features.md 127 row status: Planned
+Feature detail **Status**: Planned
+Checklist stage is pre-implement: per feature-integration.md § Status State Machine the checklist command initiates no transition before implement; registry carriers left unchanged (same as 123/124/125 precedent)
+
+## Gate readings
+validate-requirements: status ok (0 error / 0 warning; 402 lines / 37 definition rows / 6 shared strings) — full output in test-evidence/checklist-gates.txt
+pre-analyze-check: no checklist stage operator (usage error exit 2) — recorded as tool coverage in test-evidence/checklist-gates.txt
+flow-class-check: flow_class=execution, flow_type=-, source=declaration, marker=null — test-evidence/checklist-gates.txt
+doc-consistency-check --faces reader: reader=pass, 0 findings, rc 0 (G-checklist-reader first-run) — test-evidence/checklist-gates.txt
+doc-consistency-check --faces reader,duplicate: reader=pass duplicate=pass, 0 findings, rc 0 — test-evidence/checklist-gates.txt

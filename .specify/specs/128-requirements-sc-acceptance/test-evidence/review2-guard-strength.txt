@@ -1,0 +1,52 @@
+# review2 guard-change substantive spot-check — 2026-12-16 — REVIEW_HEAD 6dba1bc73
+
+## F1 — tests/unit/test_pre_analyze_clause_form.py (fixture vs assertions)
+### diff db1e4ecbd..6dba1bc73 (only fixture insertion)
+ tests/unit/test_pre_analyze_clause_form.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+-        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n",
++        "| IB-001 | (none) | not-applicable | — | — | the fixture has no dependency |\n"
++        "\n## Success Criteria Acceptance Coverage\n\n"
++        "| SC | Acceptance scenario | Verification path / evidence |\n"
++        "|----|---------------------|-----------------------------|\n"
++        "| SC-001 | Given a fixture input, When the gate runs, Then one finding is recorded. | fixture-local |\n",
+### returncode assertions: db1e4ecbd tree vs 6dba1bc73 tree (line numbers stripped)
+ASSERTIONS_IDENTICAL
+### assertion count (returncode == 0):
+4
+### fixture coverage row (current):
+68:        "\n## Success Criteria Acceptance Coverage\n\n"
+        "\n## Success Criteria Acceptance Coverage\n\n"
+        "| SC | Acceptance scenario | Verification path / evidence |\n"
+        "|----|---------------------|-----------------------------|\n"
+        "| SC-001 | Given a fixture input, When the gate runs, Then one finding is recorded. | fixture-local |\n",
+### fixed-modules run result:
+40 passed, 384 warnings in 7.71s
+# failed-name list written: .specify/specs/128-requirements-sc-acceptance/test-evidence/review2-fixed-modules.names.txt (0 entries) passes=1
+
+## F2 — shared/workflow/expression-gates.md G-plan-fact cell
+gate_row_count=1
+operator_cell_contains_coverage_token=False
+operator_cell_contains_owner_title_literal=False
+owner_pointer=True
+semantics_section_wording=True
+roster_pointer=True
+check_name_not_copied=True
+### mirror cmp (source vs .specify mirror):
+cmp_exit=0
+### sync-mirrors --check exit:
+sync_exit=0
+### isomorphism guard result (fixed-modules run summary):
+40 passed / 0 failed / 0 name entries (13 clause-form cases + 27 isomorphism cases; round 1 was 4 failed + 9 passed and 2 failed + 25 passed = 40 total)
+
+## C-304 assertion boundary check
+### contract clause (contracts/sc-acceptance-coverage-gate.contract.md:14):
+14:- **C-304** (gate wiring and declaration): 检查名 `sc-acceptance-coverage` MUST 登记进 `shared/declarations/facts/driver-gate-roster.yaml` 的 `statement.checks`（blocking，MUST NOT 进入 `strict_exempt`；`stages` 不变）；确定性实现 MUST 落在既有 `skills/external/sdd-loop-driver/scripts/pre-analyze-check.py` 的 plan 阶段判定（`--stage plan`），复用既有 `G-plan-fact` 调用点；MUST NOT 新增阶段算子行、新命令、新服务或第二门禁脚本；`shared/workflow/expression-gates.md` 的 `G-plan-fact` 行 MUST 同趟以指针指向覆盖语义 owner 与检查名 roster，且 MUST NOT 复制检查名清单。 (FR-014)
+28:| C-304 | FR-014 | 同上（roster/算子行断言） |
+### current assertion (tests/contract/test_sc_acceptance_gate_contract.py):
+30:ROSTER = ROOT / "shared" / "declarations" / "facts" / "driver-gate-roster.yaml"
+459:    assert "acceptance-hardening.md" in fact_row and "覆盖语义" in fact_row, (
+462:    assert "driver-gate-roster.yaml" in fact_row, (
+### diff of C-304 assertion (db1e4ecbd..6dba1bc73):
+-    assert "acceptance-hardening.md" in fact_row and "Success Criteria Acceptance Coverage" in fact_row, (
++    assert "acceptance-hardening.md" in fact_row and "覆盖语义" in fact_row, (

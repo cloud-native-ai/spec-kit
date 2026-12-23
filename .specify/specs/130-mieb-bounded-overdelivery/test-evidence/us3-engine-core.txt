@@ -1,0 +1,604 @@
+# T022 US3 — engine core verification against guard modules (2026-12-18)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [96 items]
+
+........................F...........F.F..FFF......F.F......F...F.FFF.FF. [ 75%]
+..F.FFF..FF.F..FF.......                                                 [100%]
+=================================== FAILURES ===================================
+________ test_bearing_is_echoed_verbatim_and_never_semantically_judged _________
+[gw52] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw52/test_bearing_is_echoed_verbati0')
+
+    def test_bearing_is_echoed_verbatim_and_never_semantically_judged(tmp_path):
+        bearing = "unrelated prose that does not argue the bearing claim at all"
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", bearing=bearing)], name="leg-bearing"
+        )
+        rows = _rows(payload)
+>       assert rows["c1"]["disposition"] == "accepted"
+               ^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:981: KeyError
+_ test_sentence_is_absent_when_zero_delta_rejections_are_not_evidence_reasons __
+[gw54] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw54/test_sentence_is_absent_when_z0')
+
+    def test_sentence_is_absent_when_zero_delta_rejections_are_not_evidence_reasons(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(explicit=()),
+            _agent(0),
+            [_cand("c1"), _cand("c2", element="gamma", **{"class": "decision"})],
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        rows = _rows(payload)
+>       assert rows["c1"]["reason"] == "beyond-category-allowance", (
+               ^^^^^^^^^^
+            "the grounded candidate at the off verdict reads %r (C-14)" % rows["c1"]["reason"]
+        )
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:1018: KeyError
+_ test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged _
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw18/test_mutation_drill_cap_leg_ch0')
+
+    def test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged(
+        tmp_path,
+    ):
+        _require_engine()
+        engine_before = ENGINE.read_bytes()
+        case = SCENARIOS / "over-reach"
+        assert (case / "candidates.json").is_file(), (
+            "missing subject: the over-reach scenario fixture is absent: %s" % case
+        )
+        repo = tmp_path / "repo-cap"
+        shutil.copytree(LAYER / "shared", repo / "shared")
+        shutil.copytree(case / "evidence", repo / "evidence")
+        entry = repo / "shared" / "declarations" / "facts" / "mieb-activation.yaml"
+        text = entry.read_text(encoding="utf-8")
+        match = re.search(r"(?m)^(\s*per_run_cap:\s*)(\d+)\s*$", text)
+        assert match, "the copied entry carries no single per_run_cap line to mutate"
+        published_cap = int(match.group(2))
+        assert published_cap >= 2, (
+            "the cap drill needs per_run_cap >= 2 to cross the accepted -> beyond-step-bound "
+            "boundary with a valid value >= 1 (C-41)"
+        )
+    
+        box = tmp_path / "box-cap"
+        box.mkdir()
+        for name in ("user.json", "agent.json", "candidates.json"):
+            shutil.copy2(case / name, box / name)
+    
+        base_proc = _run_raw(repo, box)
+        assert base_proc.returncode == 0, "the baseline cap leg degraded: %s" % base_proc.stderr
+        base = json.loads(base_proc.stdout)
+        accepted_rows = [
+            row for row in base["candidates"] if row["disposition"] == "accepted"
+        ]
+>       assert len(accepted_rows) == published_cap, (
+            "the over-reach scenario accepted %d candidate(s); the drill expects the entry cap %d "
+            "to be reached so the next acceptance crosses the cap boundary (C-41)"
+            % (len(accepted_rows), published_cap)
+        )
+E       AssertionError: the over-reach scenario accepted 0 candidate(s); the drill expects the entry cap 3 to be reached so the next acceptance crosses the cap boundary (C-41)
+E       assert 0 == 3
+E        +  where 0 = len([])
+
+tests/contract/test_mieb_declarations.py:860: AssertionError
+__ test_evaluation_order_yields_one_disposition_and_one_reason_per_candidate ___
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw37/test_evaluation_order_yields_o0')
+
+    def test_evaluation_order_yields_one_disposition_and_one_reason_per_candidate(tmp_path):
+        candidates = [
+            _cand("c-decision", **{"class": "decision"}),
+            _cand("c-outside", category="not-a-category"),
+            _cand("c-scope", element="zeta"),
+            _cand("c-explicit", element="beta"),
+            _cand("c-dup-a", element="gamma"),
+            _cand("c-dup-b", element="gamma"),
+            _cand("c-noevidence", element="delta", evidence=["user-message"]),
+            _cand("c-allowance", element="epsilon", category="efficiency"),
+            _cand("c-accept-b", element="eta", category="omission"),
+            _cand("c-accept-c", element="theta", category="semantic-error"),
+            _cand("c-bound", element="alpha"),
+        ]
+        repo, user, agent, candidates_path = _scenario(
+            tmp_path, _user(), _agent(1), candidates
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates_path))
+        verdicts = _layer_verdicts()
+        assert payload["verdict"] == verdicts[1] and payload["degree"] == 1, (
+            "the order leg expects the small verdict at degree 1; got %r/%r"
+            % (payload["verdict"], payload["degree"])
+        )
+>       assert [row["candidate"] for row in payload["candidates"]] == [
+            cand["id"] for cand in candidates
+        ], "the candidate rows are not in input order (C-23)"
+E       AssertionError: the candidate rows are not in input order (C-23)
+E       assert [] == ['c-decision'...c-dup-b', ...]
+E         
+E         Right contains 11 more items, first extra item: 'c-decision'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_engine.py:662: AssertionError
+_ test_element_outside_the_user_scope_is_an_evaluation_rejection_not_a_defect __
+[gw46] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw46/test_element_outside_the_user_0')
+
+    def test_element_outside_the_user_scope_is_an_evaluation_rejection_not_a_defect(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path, _user(), _agent(1), [_cand("c1", element="zeta")]
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:845: KeyError
+_______________ test_sentence_is_absent_when_a_delta_is_applied ________________
+[gw53] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw53/test_sentence_is_absent_when_a0')
+
+    def test_sentence_is_absent_when_a_delta_is_applied(tmp_path):
+        repo, user, agent, candidates = _scenario(tmp_path, _user(), _agent(1), [_cand("c1")])
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       assert len(payload["disclosure"]["applied_deltas"]) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_mieb_engine.py:1031: AssertionError
+______________________ test_reason_leg_duplicate_element _______________________
+[gw42] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw42/test_reason_leg_duplicate_elem0')
+
+    def test_reason_leg_duplicate_element(tmp_path):
+        payload = _candidate_reading(
+            tmp_path,
+            [
+                _cand("c-first", element="alpha", category="omission"),
+                _cand("c-second", element="alpha", category="typo"),
+            ],
+            name="leg-duplicate",
+        )
+        rows = _rows(payload)
+>       assert rows["c-first"]["disposition"] == "accepted", (
+               ^^^^^^^^^^^^^^^
+            "the first acceptance on an element was not accepted: %r" % rows["c-first"]
+        )
+E       KeyError: 'c-first'
+
+tests/contract/test_mieb_engine.py:772: KeyError
+__________________ test_reason_leg_reverses_explicit_decision __________________
+[gw41] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw41/test_reason_leg_reverses_expli0')
+
+    def test_reason_leg_reverses_explicit_decision(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", element="beta")], name="leg-explicit"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:753: KeyError
+______ test_admission_leg_accepts_the_category_under_bounded_max[safety] _______
+[gw63] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw63/test_admission_leg_accepts_the0')
+category = 'safety'
+
+    @pytest.mark.parametrize("category", ("efficiency", "safety"))
+    def test_admission_leg_accepts_the_category_under_bounded_max(tmp_path, category):
+        threshold = _layer_threshold()
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(threshold),
+            [_cand("c1", category=category, element="alpha")],
+            name="admit-" + category,
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        assert payload["verdict"] == _layer_verdicts()[2], (
+            "the admission leg at degree %d reads %r; bounded-max is required"
+            % (threshold, payload["verdict"])
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:1159: KeyError
+____________ test_mixed_evidence_keeps_only_the_resolvable_pointer _____________
+[gw47] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw47/test_mixed_evidence_keeps_only0')
+
+    def test_mixed_evidence_keeps_only_the_resolvable_pointer(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path, _user(), _agent(1), [_cand("c1", evidence=["notes.md", "missing.md"])]
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:860: KeyError
+____________________ test_bound_applies_to_bounded_max_too _____________________
+[gw61] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw61/test_bound_applies_to_bounded_0')
+
+    def test_bound_applies_to_bounded_max_too(tmp_path):
+        threshold = _layer_threshold()
+        cap = _layer_cap()
+        assert cap + 1 <= len(USER_KEYS), (
+            "the bounded-max bound leg needs more than cap=%d user keys" % cap
+        )
+        candidates = [
+            _cand("c-%d" % index, element=key)
+            for index, key in enumerate(USER_KEYS[: cap + 1])
+        ]
+        repo, user, agent, candidates_path = _scenario(
+            tmp_path,
+            _user(keys=USER_KEYS, explicit=()),
+            _agent(threshold),
+            candidates,
+            name="bound-bounded-max",
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates_path))
+        assert payload["verdict"] == _layer_verdicts()[2]
+        rows = payload["candidates"]
+>       assert [row["disposition"] for row in rows[:cap]] == ["accepted"] * cap
+E       AssertionError: assert [] == ['accepted', ...', 'accepted']
+E         
+E         Right contains 3 more items, first extra item: 'accepted'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_engine.py:1210: AssertionError
+____ test_admission_leg_accepts_the_category_under_bounded_max[efficiency] _____
+[gw62] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw62/test_admission_leg_accepts_the0')
+category = 'efficiency'
+
+    @pytest.mark.parametrize("category", ("efficiency", "safety"))
+    def test_admission_leg_accepts_the_category_under_bounded_max(tmp_path, category):
+        threshold = _layer_threshold()
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(threshold),
+            [_cand("c1", category=category, element="alpha")],
+            name="admit-" + category,
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        assert payload["verdict"] == _layer_verdicts()[2], (
+            "the admission leg at degree %d reads %r; bounded-max is required"
+            % (threshold, payload["verdict"])
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:1159: KeyError
+______________________ test_reason_leg_beyond_step_bound _______________________
+[gw45] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw45/test_reason_leg_beyond_step_bo0')
+
+    def test_reason_leg_beyond_step_bound(tmp_path):
+        cap = _layer_cap()
+        assert cap + 1 <= len(USER_KEYS), (
+            "the bounded-step leg needs more than cap=%d user keys" % cap
+        )
+        candidates = [
+            _cand("c-%d" % index, element=key)
+            for index, key in enumerate(USER_KEYS[: cap + 1])
+        ]
+        payload = _candidate_reading(
+            tmp_path,
+            candidates,
+            user=_user(keys=USER_KEYS, explicit=()),
+            name="leg-bound",
+        )
+        rows = payload["candidates"]
+>       assert [row["disposition"] for row in rows[:cap]] == ["accepted"] * cap, (
+            "the first %d candidates were not accepted up to the cap: %r"
+            % (cap, [row["disposition"] for row in rows[:cap]])
+        )
+E       AssertionError: the first 3 candidates were not accepted up to the cap: []
+E       assert [] == ['accepted', ...', 'accepted']
+E         
+E         Right contains 3 more items, first extra item: 'accepted'
+E         Use -v to get more diff
+
+tests/contract/test_mieb_engine.py:826: AssertionError
+______________________ test_reason_leg_outside_delta_set _______________________
+[gw39] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw39/test_reason_leg_outside_delta_0')
+
+    def test_reason_leg_outside_delta_set(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", category="not-a-category")], name="leg-outside"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:729: KeyError
+_________ test_sorted_and_deduped_evidence_pointers_are_echoed_sorted __________
+[gw48] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw48/test_sorted_and_deduped_eviden0')
+
+    def test_sorted_and_deduped_evidence_pointers_are_echoed_sorted(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [
+                _cand(
+                    "c1",
+                    evidence=[
+                        "evidence/b.md", "evidence/a.md", "evidence/b.md", "missing.md",
+                    ],
+                )
+            ],
+        )
+        evidence_dir = repo / "evidence"
+        evidence_dir.mkdir()
+        (evidence_dir / "a.md").write_text("first record\n", encoding="utf-8")
+        (evidence_dir / "b.md").write_text("second record\n", encoding="utf-8")
+        payload = _reading(_invoke(repo, user, agent, candidates))
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:891: KeyError
+____________________ test_reason_leg_decision_not_eligible _____________________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw38/test_reason_leg_decision_not_e0')
+
+    def test_reason_leg_decision_not_eligible(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", **{"class": "decision"})], name="leg-decision"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:718: KeyError
+______________________ test_reason_leg_not_in_user_scope _______________________
+[gw40] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw40/test_reason_leg_not_in_user_sc0')
+
+    def test_reason_leg_not_in_user_scope(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", element="zeta")], name="leg-scope"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:740: KeyError
+__________________ test_reason_leg_beyond_category_allowance ___________________
+[gw44] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw44/test_reason_leg_beyond_categor0')
+
+    def test_reason_leg_beyond_category_allowance(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", category="efficiency")], name="leg-allowance"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:801: KeyError
+_____________ test_containment_and_symlink_escape_are_unresolvable _____________
+[gw49] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw49/test_containment_and_symlink_e0')
+
+    def test_containment_and_symlink_escape_are_unresolvable(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [
+                _cand("c-containment", evidence=["../outside.md"]),
+                _cand("c-symlink", element="gamma", evidence=["escape.md"]),
+                _cand("c-absolute", element="delta", evidence=[str(tmp_path / "outside.md")]),
+            ],
+        )
+        (tmp_path / "outside.md").write_text("outside the repository root\n", encoding="utf-8")
+        (repo / "escape.md").symlink_to(tmp_path / "outside.md")
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        rows = _rows(payload)
+        for cid in ("c-containment", "c-symlink", "c-absolute"):
+>           assert rows[cid]["disposition"] == "rejected" and (
+                   ^^^^^^^^^
+                rows[cid]["reason"] == "no-grounding-evidence"
+            ), "%s was not rejected no-grounding-evidence (C-24): %r" % (cid, rows[cid])
+E           KeyError: 'c-containment'
+
+tests/contract/test_mieb_engine.py:920: KeyError
+____________________ test_reason_leg_no_grounding_evidence _____________________
+[gw43] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw43/test_reason_leg_no_grounding_e0')
+
+    def test_reason_leg_no_grounding_evidence(tmp_path):
+        payload = _candidate_reading(
+            tmp_path, [_cand("c1", evidence=["user-message"])], name="leg-noev"
+        )
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:788: KeyError
+__________________ test_unreadable_evidence_file_fails_closed __________________
+[gw51] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw51/test_unreadable_evidence_file_0')
+
+    def test_unreadable_evidence_file_fails_closed(tmp_path):
+        if os.geteuid() == 0:
+            pytest.skip("a root process can read a chmod-000 file; the unreadable leg is untestable")
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [_cand("c1", evidence=["secret.md"])],
+        )
+        secret = repo / "secret.md"
+        secret.write_text("the local record\n", encoding="utf-8")
+        secret.chmod(0o000)
+        try:
+            payload = _reading(_invoke(repo, user, agent, candidates))
+        finally:
+            secret.chmod(0o644)
+>       row = _rows(payload)["c1"]
+              ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'c1'
+
+tests/contract/test_mieb_engine.py:966: KeyError
+_____ test_sentence_is_recorded_exactly_for_the_zero_delta_no_evidence_run _____
+[gw55] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw55/test_sentence_is_recorded_exac0')
+
+    def test_sentence_is_recorded_exactly_for_the_zero_delta_no_evidence_run(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path, _user(explicit=()), _agent(0), [_cand("c1", evidence=["user-message"])]
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        verdicts = _layer_verdicts()
+        assert payload["verdict"] == verdicts[0] and payload["degree"] == 0, (
+            "the no-evidence leg reads %r/%r (C-25)" % (payload["verdict"], payload["degree"])
+        )
+        assert payload["reason"] == _layer_reasons()[0]
+        assert payload["disclosure"]["applied_deltas"] == []
+>       assert payload["disclosure"]["no_over_delivery"] == SENTENCE, (
+            "the mandated sentence is %r, expected %r (C-25)"
+            % (payload["disclosure"]["no_over_delivery"], SENTENCE)
+        )
+E       AssertionError: the mandated sentence is None, expected 'no over-delivery: no grounding evidence' (C-25)
+E       assert None == 'no over-delivery: no grounding evidence'
+
+tests/contract/test_mieb_engine.py:1003: AssertionError
+__ test_message_as_evidence_is_never_grounding_and_empty_evidence_is_rejected __
+[gw50] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw50/test_message_as_evidence_is_ne0')
+
+    def test_message_as_evidence_is_never_grounding_and_empty_evidence_is_rejected(tmp_path):
+        repo, user, agent, candidates = _scenario(
+            tmp_path,
+            _user(),
+            _agent(1),
+            [
+                _cand("c-message", evidence=["user-message"]),
+                _cand("c-empty", element="gamma", evidence=[]),
+            ],
+        )
+        payload = _reading(_invoke(repo, user, agent, candidates))
+        rows = _rows(payload)
+        for cid in ("c-message", "c-empty"):
+>           assert rows[cid]["disposition"] == "rejected" and (
+                   ^^^^^^^^^
+                rows[cid]["reason"] == "no-grounding-evidence"
+            ), (
+                "%s carries no resolvable pointer and must be rejected no-grounding-evidence (C-24)"
+                % cid
+            )
+E           KeyError: 'c-message'
+
+tests/contract/test_mieb_engine.py:942: KeyError
+_____ test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two _____
+[gw68] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32664/popen-gw68/test_out_of_schema_reading_is_0')
+
+    def test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two(tmp_path):
+        repo, user, agent, candidates = _scenario(tmp_path, _user(), _agent(1), [_cand("c1")])
+        mutant = _mutant_engine_with_an_extra_field(tmp_path)
+        control = _run(
+            "--user-projection", user, "--agent-projection", agent,
+            "--candidates", candidates, "--repo", repo, "--json",
+        )
+        assert control.returncode == 0, "the unmutated engine did not complete: %s" % control.stderr
+        assert "seeded_extra" not in control.stdout
+    
+        def invoke(engine, machine):
+            argv = [
+                sys.executable, str(engine),
+                "--user-projection", str(user),
+                "--agent-projection", str(agent),
+                "--candidates", str(candidates),
+                "--repo", str(repo),
+            ]
+            if machine:
+                argv.append("--json")
+            return subprocess.run(argv, cwd=str(REPO_ROOT), capture_output=True, text=True)
+    
+        for machine in (True, False):
+            proc = invoke(mutant, machine)
+>           assert proc.returncode == 2, (
+                "an out-of-schema reading exited %d on the %s face; the input-error status is 2 "
+                "(C-26)" % (proc.returncode, "machine" if machine else "human")
+            )
+E           AssertionError: an out-of-schema reading exited 0 on the machine face; the input-error status is 2 (C-26)
+E           assert 0 == 2
+E            +  where 0 = CompletedProcess(args=['/usr/bin/python3', '/tmp/pytest-of-agent/pytest-32664/popen-gw68/test_out_of_schema_reading_is...plied_deltas": [],\n    "no_over_delivery": null\n  },\n  "seeded_extra": "outside-the-closed-schema"\n}\n', stderr='').returncode
+
+tests/contract/test_mieb_engine.py:1557: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_mieb_engine.py::test_bearing_is_echoed_verbatim_and_never_semantically_judged
+FAILED tests/contract/test_mieb_engine.py::test_sentence_is_absent_when_zero_delta_rejections_are_not_evidence_reasons
+FAILED tests/contract/test_mieb_declarations.py::test_mutation_drill_cap_leg_changes_candidate_disposition_with_verdict_unchanged
+FAILED tests/contract/test_mieb_engine.py::test_evaluation_order_yields_one_disposition_and_one_reason_per_candidate
+FAILED tests/contract/test_mieb_engine.py::test_element_outside_the_user_scope_is_an_evaluation_rejection_not_a_defect
+FAILED tests/contract/test_mieb_engine.py::test_sentence_is_absent_when_a_delta_is_applied
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_duplicate_element
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_reverses_explicit_decision
+FAILED tests/contract/test_mieb_engine.py::test_admission_leg_accepts_the_category_under_bounded_max[safety]
+FAILED tests/contract/test_mieb_engine.py::test_mixed_evidence_keeps_only_the_resolvable_pointer
+FAILED tests/contract/test_mieb_engine.py::test_bound_applies_to_bounded_max_too
+FAILED tests/contract/test_mieb_engine.py::test_admission_leg_accepts_the_category_under_bounded_max[efficiency]
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_beyond_step_bound
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_outside_delta_set
+FAILED tests/contract/test_mieb_engine.py::test_sorted_and_deduped_evidence_pointers_are_echoed_sorted
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_decision_not_eligible
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_not_in_user_scope
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_beyond_category_allowance
+FAILED tests/contract/test_mieb_engine.py::test_containment_and_symlink_escape_are_unresolvable
+FAILED tests/contract/test_mieb_engine.py::test_reason_leg_no_grounding_evidence
+FAILED tests/contract/test_mieb_engine.py::test_unreadable_evidence_file_fails_closed
+FAILED tests/contract/test_mieb_engine.py::test_sentence_is_recorded_exactly_for_the_zero_delta_no_evidence_run
+FAILED tests/contract/test_mieb_engine.py::test_message_as_evidence_is_never_grounding_and_empty_evidence_is_rejected
+FAILED tests/contract/test_mieb_engine.py::test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two
+======================== 24 failed, 72 passed in 10.71s ========================
+rc=1

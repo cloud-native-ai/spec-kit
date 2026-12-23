@@ -9,9 +9,12 @@ kind: "internal"
 slice: "commands"
 feature: "125-gitignore-discipline"
 feature_id: "125"
+disposition: "processed"
 partial: false
 created: "2026-12-14T13:10:20Z"
 summary: "Clarify stage for line 125-gitignore-discipline (Mode A, unattended self-adjudication, no user questions): six adjudication rows appended to `## Clarifications` (Q 5 -> 11, append-only) — principle nu"
+introspection_ref: "introspection-20261216T074125Z#F-01"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-01"
 ---
 
 ## Review

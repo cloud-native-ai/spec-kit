@@ -301,6 +301,10 @@ driver/loop skill (e.g. `sdd-loop-driver`), MUST NOT instruct the subagent to lo
 and MUST NOT contain loop logic — the loader of a driver manual is the driver itself, and a
 subagent that receives the manual becomes a second driver, so the hierarchy escapes.
 
+Bounded allowance (A-08): only when the caller is a skill and initiates one `isolated-subagent` delegation under the skill-delegation contract, the dispatch prompt MAY name exactly one target skill that the caller's `## Delegation Declaration` has declared and that is not a driver/loop target, using that target's `SKILL.md` as the bounded task authority of the leaf — this is not loading any other skill and involves no search and no menu, it grants no `dispatch_duty`, the child stays a leaf, and the delegation remains bounded by the depth and cycle limits.
+
+**Delegation payload boundary (owner by pointer)**: the dispatch governance also accepts the `isolated-subagent` skill-to-skill delegation payload under `.specify/shared/definitions/skill-delegation-definitions.md`, which solely owns its forms, input/output contract, recursion limits and declaration semantics. In that boundary a caller's `## Delegation Declaration` names exactly one non-driver/loop target skill, and the dispatch prompt uses the target's `SKILL.md` as that leaf's bounded task authority — the bounded allowance stated above keeps every existing anti-nesting ban, probe and dispatch obligation unchanged.
+
 **The narrowed hierarchy is depth 2, not an exemption**: 循环层级深度 2，其三个条件的完整谓词、
 链上三个禁令、virtual 模态排除与「每成员一运行」的硬上限的唯一声明位点是
 `.specify/shared/definitions/subagent-definitions.md` § Dispatch-Time Governance Obligation —
@@ -466,7 +470,7 @@ contradictions block save.
 
 **Runtime-mode gate.** If `${SKILL_WORKDIR}/.specify/` does not exist, this skill is running in standalone mode (a non–Spec Kit deployment, e.g. a global agent skills directory) — skip this entire Wrap-up step: no engine call, no feedback entry.
 
-1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:run-agent" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE>`
+1. Run Determination — `python3 .specify/scripts/python/run-determination.py --action determine --unit-id "skill:run-agent" --unit-type skill --run-id <RUN_ID> --complexity <COMPLEXITY>`；source args when available: `--session-file <SESSION_FILE> --session-rows <SESSION_ROWS> --tool <TOOL> --proxy-paths <PROXY_PATHS> --token-note <TOKEN_NOTE> --elapsed-ms <ELAPSED_MS> --elapsed-note <ELAPSED_NOTE> --names-current <NAMES_CURRENT> --names-baseline <NAMES_BASELINE> --declared-check <DECLARED_CHECK> --green-check <GREEN_CHECK> --red-first-refs <RED_FIRST_REFS> --collected <COLLECTED> --prev-user-turn-class <PREV_USER_TURN_CLASS> --unresolved-red <UNRESOLVED_RED> --red-source <RED_SOURCE> --feature <FEATURE>`
    尖括号为本轮运行时值——代入后照抄执行(占位 = 参数名去 --、转下划线、全大写;渲染集 = 引擎 manifest required + source,身份对已带实值)
 2. Exec Quant — `python3 .specify/scripts/python/exec-quant.py --action collect --unit-id "skill:run-agent" --unit-type skill`；source args when available: `--run-id <RUN_ID>`
 3. Feedback Record — `python3 .specify/scripts/python/feedback-utils.py --action record --unit-id "skill:run-agent" --unit-type skill --run-id <RUN_ID> --review <REVIEW> --points <POINTS>`

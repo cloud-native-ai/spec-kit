@@ -1,0 +1,47 @@
+# Checklist spec readings — 132-pinning-audit — 2026-12-18
+# Captured at: 2026-12-18T03:30:37Z (UTC); all values program-derived from the worktree files (no hand-typed counts)
+
+## requirements.md (validate-requirements read-out: 369 lines / 30 definition rows / 8 shared strings, status ok)
+FR count: 20 (FR-001..FR-020)
+SC count: 10 (SC-001..SC-010; final 6 / supporting 4)
+User stories: 6 (US-1..US-6)
+Acceptance scenarios: 21
+Edge Cases bullets: 15
+Assumptions: 16 (A-01..A-16)
+Runtime Stack rows: 12 (RS-001..RS-012)
+Execution Premises: 7 (EP-001..EP-007; requirements table verified 5 / unverified 2)
+Shared strings: 8 (STR-001..STR-008)
+Clarification Q lines: 10 across 2 sessions
+
+## contracts/ (4 files, 33 clauses)
+audit-entry.contract.md: 11 clauses (C-10..C-20)
+declaration-and-emphasis.contract.md: 9 clauses (C-01..C-09)
+owner-and-sensors.contract.md: 6 clauses (C-21..C-26)
+wiring-and-distribution.contract.md: 7 clauses (C-27..C-33)
+
+## plan.md (450 lines)
+Constitution Check rows: 26
+Decision Tensions: 3
+Plan Assumptions (PA): 10
+Expected Artifact Set member rows: 46
+Fact Impact Sweep fact headings: 13
+Execution Premises rows: 7 (plan table verified 6)
+
+## tasks.md (377 lines)
+Task rows: 48 (T001..T048)
+Phases: 9
+DoD rows: 6
+Completion Gate rows: 5
+Green-claim clause refs: 33 total / 33 distinct
+
+## data-model.md: E 11 / I 13 / V 16
+
+## existing guard modules (lines / def test_):
+tests/contract/test_pinning_owner_page.py: 1020 lines / 30 tests
+tests/contract/test_pinning_distribution.py: 670 lines / 11 tests
+tests/contract/test_declaration_facts.py: 503 lines / 10 tests
+tests/integration/test_pinning_fresh_init.py: 144 lines / 2 tests
+
+## feature registry: **Total Features**: 124; row 120 status contains Ready for Review: True; row 132 status contains Planned: True
+
+## new checklist: 99 lines / 40 items (CHK001..CHK040)

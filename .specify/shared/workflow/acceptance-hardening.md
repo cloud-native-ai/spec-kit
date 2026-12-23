@@ -839,6 +839,26 @@ number still. Three rules follow:
   closing-record section) and counted by a guard, so a quiet reversion to three is a failing assertion rather than a
   reading nobody re-checks.
 
+Time-frozen positioning of review and verification records: review and verification record time context binds per the owner page `shared/definitions/path-time-positioning-definitions.md` (时间冻结引用 / time-frozen reference); the existing vocabulary and gates above stay unchanged.
+
+## Success Criteria Acceptance Coverage
+
+Owner of the SC→acceptance scenario coverage semantics for the plan stage: what makes one success criterion covered, how a plan coverage row is judged, and when the judgement applies. `templates/plan-template.md` carries only the skeleton of the `## Success Criteria Acceptance Coverage` section, the plan-stage gate `pre-analyze-check.py --stage plan` implements the predicate, and the check-name roster is owned by `shared/declarations/facts/driver-gate-roster.yaml#/statement`.
+
+**Coverage link.** Every `SC-NNN` defined in `requirements.md` (definition row `^- \*\*SC-(\d{3})\*\*:`) needs at least one coverage link. A link exists through either source:
+
+- **Source (a)** — a scenario item line (numbered or bulleted) inside a requirements `**Acceptance Scenarios**` block that explicitly references the `SC-NNN`.
+- **Source (b)** — a valid row of the plan's `## Success Criteria Acceptance Coverage` table naming the `SC-NNN`, carrying a valid scenario cell and a non-empty verification path/evidence cell.
+
+**Valid scenario cell.** A scenario cell is valid when it is non-empty and points to a valid acceptance scenario — decidable when either condition holds:
+
+1. a requirements scenario locator matching `US(\d+)\s*场景\s*\d+` whose every `US<n>` resolves to an existing `### User Story <n>` heading in `requirements.md` (heading pattern `^\s*###\s+User Story\s+(\d+)\b`); or
+2. a plan-level Given/When/Then scenario carrying the three whole-word markers `Given`, `When`, `Then` in order (case-insensitive).
+
+An empty cell (`""`, `-`, `--`, `—`, `–` after stripping) or a non-empty cell matching neither form is an invalid row; an empty verification path/evidence cell makes the row invalid too. A prose-only mention of an `SC-NNN` outside both structural surfaces is not a coverage link.
+
+**Judgement.** Duplicate rows for one `SC-NNN` are all judged: one invalid row fails the judgement even beside a valid row. A requirements file that defines no `SC-NNN` yields zero uncovered items (no fabricated failure). The judgement is deterministic and rerunnable (same input, same findings and decision), makes no network call and no model judgement, and applies equally to `execution` and `expression` plans (no class branch).
+
 ## Extension Points
 
 Sections later slices add to **this** file. Each line names the owner its obligations have **today**, so that

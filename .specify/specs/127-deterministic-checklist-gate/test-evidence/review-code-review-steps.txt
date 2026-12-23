@@ -1,0 +1,90 @@
+# Review-stage code-review non-interactive path — 127-deterministic-checklist-gate — 2026-12-16T11:51:56Z
+
+$ .specify/skills/internal/code-review/scripts/git-delta-review.sh base --since a5627d6b7 --head 629de9e2b --json
+{"base":"a5627d6b7ee6c1f78ea5fbf1c14e0468f3825ffe","head":"629de9e2b1284be7f33e938f50ece3fed5338c49","base_source":"explicit"}
+rc=0
+
+$ .specify/skills/internal/code-review/scripts/git-delta-review.sh triage --since a5627d6b7 --head 629de9e2b --code-paths ...
+base=a5627d6b7ee6c1f78ea5fbf1c14e0468f3825ffe
+head=629de9e2b1284be7f33e938f50ece3fed5338c49
+base_source=explicit
+changed_files=311
+(triage output)
+
+$ .specify/skills/internal/code-review/scripts/git-delta-review.sh start --spec .specify/specs/127-deterministic-checklist-gate --since a5627d6b7 --head 629de9e2b --renderer text
+[0;32m✓ 代码段记录已创建: .specify/specs/127-deterministic-checklist-gate/code-review.md[0m
+record=.specify/specs/127-deterministic-checklist-gate/code-review.md
+archive=none
+base=a5627d6b7ee6c1f78ea5fbf1c14e0468f3825ffe
+head=629de9e2b1284be7f33e938f50ece3fed5338c49
+base_source=explicit
+renderer=text
+rc=0
+
+$ note -s blocking -f tests/contract/test_stage_class_wiring.py -l 176
+[0;32m✓ 已追加: [blocking] tests/contract/test_stage_class_wiring.py:176[0m
+
+$ note -s suggestion -f tests/contract/test_checklist_gate.py -l 445
+[0;32m✓ 已追加: [suggestion] tests/contract/test_checklist_gate.py:445[0m
+
+$ note -s praise -f scripts/python/validate-checklist.py -l 1
+[0;32m✓ 已追加: [praise] scripts/python/validate-checklist.py:1[0m
+
+$ note -s praise -f tests/contract/test_checklist_gate.py -l 232
+[0;32m✓ 已追加: [praise] tests/contract/test_checklist_gate.py:232[0m
+
+$ .specify/skills/internal/code-review/scripts/git-delta-review.sh receipt --review-file .specify/specs/127-deterministic-checklist-gate/code-review.md --since a5627d6b7 --head 629de9e2b --renderer text --skip-with-reason x78 (selectors listed in review-code-review-skip-selectors.txt)
+[0;32m✓ 覆盖率回执已写入: .specify/specs/127-deterministic-checklist-gate/code-review.md[0m
+base=a5627d6b7ee6c1f78ea5fbf1c14e0468f3825ffe
+head=629de9e2b1284be7f33e938f50ece3fed5338c49
+base_source=explicit
+renderer=text
+changed_files=311
+judged_files=24
+skipped_files=287
+gap_files=0
+lines_added=3940
+lines_deleted=74
+blocking_entries=1
+verdict=blocked
+uncommitted_scope=8
+record=.specify/specs/127-deterministic-checklist-gate/code-review.md
+
+<!-- coverage-receipt:begin -->
+receipt_version=1
+base=a5627d6b7ee6c1f78ea5fbf1c14e0468f3825ffe
+head=629de9e2b1284be7f33e938f50ece3fed5338c49
+base_source=explicit
+renderer=text
+changed_files=311
+judged_files=24
+skipped_files=287
+gap_files=0
+lines_added=3940
+lines_deleted=74
+file.001.path=.claude/commands/speckit.analyze.md
+file.001.verdict=skipped
+receipt_rc(pipe0)=0
+
+$ .specify/skills/internal/code-review/scripts/git-delta-review.sh report --summary --file .specify/specs/127-deterministic-checklist-gate/code-review.md
+[1m━━━ Review 汇总: .specify/specs/127-deterministic-checklist-gate/code-review.md ━━━[0m
+
+  🔴 [blocking]   1
+  🟠 [important]  0
+  🟢 [suggestion] 1
+  ⚪ [nitpick]    0
+  ❓ [question]   0
+  👍 [praise]     2
+
+record=.specify/specs/127-deterministic-checklist-gate/code-review.md
+blocking_entries=1
+gate=deny
+  [0;31m✗ 合入门禁: 存在 1 条 [blocking] — 必须解决后方可合入[0m
+report_rc=1
+
+$ .specify/skills/internal/code-review/scripts/git-delta-review.sh capture --review-file .specify/specs/127-deterministic-checklist-gate/code-review.md --triage run
+capture: skipped hat=framework basis=root owns framework source directories (templates/skills/shared/scripts/src/specify_cli); owner=.specify/shared/definitions/dogfooding-definitions.md § 2.1; triage=run
+capture_rc=0
+
+## Correction note (after independent P0 validation)
+The blocking note's first wording named `docs.md/humanize.md` as both failing UNCHANGED_SHA256. The independent read-only validation subagent found (and this review re-checked) that `templates/commands/humanize.md` is byte-identical across a5627d6b7..629de9e2b (sha 0b15f436... equals its pin); only `templates/commands/docs.md` fails UNCHANGED_SHA256, and test_wc13_stage_class_pin_remeasured fails in its STAGE_STEMS loop on the `requirements` BASELINE pin (line 1849). The blocking note text in code-review.md was corrected accordingly (receipt block untouched; heading count unchanged: blocking_entries=1, gate=deny).

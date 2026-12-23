@@ -1,0 +1,87 @@
+=== measurements 130-mieb-bounded-overdelivery (dated 2026-12-18) ===
+measured_at_utc: 2026-12-18T02:46:07Z
+base_commit: 3102762b227ea3b2cd3a6c3e4a9106b61c791752
+branch: 130-mieb-bounded-overdelivery
+
+--- 1. mieb hits in framework sources (shared/scripts/templates/skills/src/tests) ---
+0
+--- 2. mieb hits in docs ---
+0
+--- 3. mieb hits in .specify excluding this spec dir and observer artifacts ---
+1
+--- 4. owner paths (existence + line counts) ---
+shared/definitions/decision-definitions.md | exists=yes | lines=669
+shared/guidelines/confirmation-gates.md | exists=yes | lines=149
+shared/guidelines/fast-fail.md | exists=yes | lines=310
+shared/definitions/context-management-definitions.md | exists=yes | lines=212
+shared/definitions/prompt-adherence-definitions.md | exists=yes | lines=187
+scripts/python/context-audit.py | exists=yes | lines=724
+scripts/python/prompt-adherence.py | exists=yes | lines=1586
+scripts/python/declaration_reader.py | exists=yes | lines=496
+scripts/python/script_interface_cli.py | exists=yes | lines=642
+scripts/python/validate-requirements.py | exists=yes | lines=617
+scripts/python/flow-class-check.py | exists=yes | lines=2798
+scripts/python/sync-mirrors.py | exists=yes | lines=861
+scripts/python/scan-confirmation-gates.py | exists=yes | lines=205
+scripts/bash/run-tests.sh | exists=yes | lines=463
+templates/instructions-template.md | exists=yes | lines=333
+scripts/bash/generate-instructions.sh | exists=yes | lines=479
+--- 5. pre-analyze-check path ---
+skills/external/sdd-loop-driver/scripts/pre-analyze-check.py
+.specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py
+--- 6. fast-fail criterion heading line ---
+9:## 分流判据
+--- 7. context-management red lines line ---
+96:## Red Lines
+98:red_lines: no-persistence, no-owner-replacement, no-new-command, no-new-gate, no-watcher
+--- 8. instructions sizes/budget ---
+131:INSTRUCTIONS_BUDGET_BYTES=43008
+42942 .specify/instructions.md
+39104 templates/instructions-template.md
+82046 total
+budget=43008 live=42942 headroom(budget-1-size)=65
+--- 9. ai-harness external evidence line counts ---
+  286 /storage/project/cloud-native-ai/ai-harness/shared/definitions/mieb-definitions.md
+   87 /storage/project/cloud-native-ai/ai-harness/shared/declarations/facts/mieb-activation.yaml
+  746 /storage/project/cloud-native-ai/ai-harness/scripts/python/mieb-assessment.py
+ 1119 total
+baseline-failed.txt
+checklists
+code-review.md
+code-review-round2.md
+contracts
+--- 10. feature registry counts ---
+data_rows=123
+7:**Total Features**: 123
+--- 11. latest spec dirs ---
+127-deterministic-checklist-gate
+128-requirements-sc-acceptance
+129-docs-evidence-gate
+130-mieb-bounded-overdelivery
+--- 12. tests dirs / fixtures ---
+tests/contract
+tests/fixtures
+tests/unit
+tests/fixtures/mieb: absent
+--- 13. facts kinds (mapping examples) ---
+shared/declarations/facts/arc-verdict-mapping.yaml
+shared/declarations/facts/concurrency-class.yaml
+shared/declarations/facts/concurrency-contract.yaml
+shared/declarations/facts/context-classes.yaml
+shared/declarations/facts/coordinator-dispatch-verdict.yaml
+--- 14. contract.yaml fact_kinds ---
+15:fact_kinds:
+16-  - threshold
+17-  - closed-set
+18-  - ordered-operator-table
+19-  - mapping
+20-  - record-schema
+21-
+22-# FR-007 / data-model E-6 — the derived completeness state is two-valued, never a third value.
+--- 15. declaration facts reader surface ---
+120:def find_repo(start=None):
+330:def layer_dir(repo):
+372:def load_facts(repo, collect_errors=None):
+400:def load_fact(repo, slug):
+--- 16. spec 130 scaffold line count ---
+234 .specify/specs/130-mieb-bounded-overdelivery/requirements.md

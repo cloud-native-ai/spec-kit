@@ -1,0 +1,16 @@
+# Verbatim check — 2026-12-16 (requirements stage, line 127-deterministic-checklist-gate)
+# Method: python compare of brief §1.1/§1.2 commission blocks vs requirements.md **Input** quoted payloads
+INPUT verbatim: PASS (5 blocks compared character-for-character)
+
+# Blocks:
+1.1 授权行: brief_verbatim=PASS requirements_verbatim=PASS quoted_input_line=PASS chars=60
+行 377: brief_verbatim=PASS requirements_verbatim=PASS quoted_input_line=PASS chars=101
+行 381: brief_verbatim=PASS requirements_verbatim=PASS quoted_input_line=PASS chars=222
+行 389: brief_verbatim=PASS requirements_verbatim=PASS quoted_input_line=PASS chars=161
+行 372: brief_verbatim=PASS requirements_verbatim=PASS quoted_input_line=PASS chars=220
+
+# Commands (reproducible):
+# 1) read brief-requirements.md §1.1/§1.2 originals
+# 2) assert each block is a verbatim substring of requirements.md inside quoted **Input** lines
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/127-deterministic-checklist-gate/brief-requirements.md
+requirements_path: .specify/specs/127-deterministic-checklist-gate/requirements.md

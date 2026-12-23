@@ -1,0 +1,5 @@
+task: T015
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: "skills/external/sdd-loop-driver/references/state-awareness.md § 驱动者生命周期与 watchbeat 写入契约 (context-budget subsection CB-02..CB-11; 80% single-owner; pinned tables untouched; client-neutral) ; .specify/specs/136-sdd-loop-efficiency/test-evidence/us2-guard.txt ; guard rc=0 (26 passed)"
+at: "2026-12-22T17:22:45Z"

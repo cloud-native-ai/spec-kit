@@ -44,3 +44,10 @@ the slice appears here; `inherited-clean` is the fixture that exercises it.
 |-------|-------|------------|
 | `081b` | this fixture's own slice — the dispositions above are read here | — |
 | `081c` | the fixture's later slice, named by an `inherited-later` row's `Carrier slice` | `081b` |
+
+## Success Criteria Acceptance Coverage
+
+| SC | Acceptance scenario | Verification path / evidence |
+|----|---------------------|-----------------------------|
+| SC-001 | Given the fixture main flow starts, When the fixture runs end to end, Then the main flow completes once. | tests/contract/test_acceptance_premises.py |
+| SC-002 | Given the fixture run ends, When the hygiene note is recorded, Then the note is present beside the run. | tests/contract/test_acceptance_premises.py |

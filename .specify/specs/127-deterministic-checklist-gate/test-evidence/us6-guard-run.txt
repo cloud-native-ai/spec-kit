@@ -1,0 +1,52 @@
+# US6 guard run — 127-deterministic-checklist-gate — T036 (PKG-3, US6)
+# date: 2026-12-16
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_checklist_gate.py::test_sanitize_materials_layout_guidance_names_repair_entry tests/contract/test_checklist_gate.py::test_migrate_refusal_reasons_and_docs_point_to_same_literal tests/integration/test_store_layout_migration_us1_us2.py::test_dual_content_refuses_with_both_paths_and_leaves_both_trees tests/integration/test_store_layout_migration_us3_us6.py::test_residue_lists_every_remaining_path_and_deletes_nothing tests/integration/test_store_layout_migration_us3_us6.py::test_readonly_target_refuses_permission_denied_without_partial_success
+# scope: sanitize/migrate subset of read-only tests/contract/test_checklist_gate.py + the three T005-authored pinned migration assertions for the repair-entry literal (C-35 / C-36)
+
+## Repair-entry literal grep (source skill + mirror + refusal reasons + docs row)
+
+$ grep -n "/speckit.sanitize --lane layout" skills/internal/sanitize-materials/SKILL.md .specify/skills/internal/sanitize-materials/SKILL.md docs/reference/commands/migrate.md
+skills/internal/sanitize-materials/SKILL.md:421:  exit 3), the repair entry is `/speckit.sanitize --lane layout`: run this layout lane (L1–L4,
+.specify/skills/internal/sanitize-materials/SKILL.md:421:  exit 3), the repair entry is `/speckit.sanitize --lane layout`: run this layout lane (L1–L4,
+docs/reference/commands/migrate.md:83:| unclaimed members remain in the retired container (`draft/`, `git-workflow.md`, user files) | refuse `unknown-residue`, list every remaining path, preserve the container (zero deletion), run outcome `blocked` (exit 3), name the repair entry `/speckit.sanitize --lane layout` |
+
+$ grep -n "/speckit.sanitize --lane layout" src/specify_cli/__init__.py
+4551:                    + "; repair entry: /speckit.sanitize --lane layout (converge the "
+5116:        "/speckit.sanitize --lane layout (converge the retired-container residue "
+
+## Mirror sync (sanitize skill)
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/sanitize-materials/SKILL.md
+scope --only: skills/internal/sanitize-materials/SKILL.md
+DIFF .specify/skills/internal/sanitize-materials/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+rc=0
+$ cmp skills/internal/sanitize-materials/SKILL.md .specify/skills/internal/sanitize-materials/SKILL.md
+cmp_identical=yes (rc=0)
+
+## Targeted test run
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_checklist_gate.py::test_sanitize_materials_layout_guidance_names_repair_entry tests/contract/test_checklist_gate.py::test_migrate_refusal_reasons_and_docs_point_to_same_literal tests/integration/test_store_layout_migration_us1_us2.py::test_dual_content_refuses_with_both_paths_and_leaves_both_trees tests/integration/test_store_layout_migration_us3_us6.py::test_residue_lists_every_remaining_path_and_deletes_nothing tests/integration/test_store_layout_migration_us3_us6.py::test_readonly_target_refuses_permission_denied_without_partial_success
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/127-deterministic-checklist-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [5 items]
+
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 5 passed, 384 warnings in 10.95s =======================
+exit_status=0

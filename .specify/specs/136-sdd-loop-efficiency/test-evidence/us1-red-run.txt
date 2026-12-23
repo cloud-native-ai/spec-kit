@@ -1,0 +1,48 @@
+# T007 — Direction-1 guard red run (before editing stage-prompts.md)
+
+captured_at: 2026-12-22T17:21:14Z
+repo_head_before_edits: dc1de57f7b92c263546bc7f7034a84649f97bf24
+new_test_file: tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py (untracked at capture time)
+
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py -q
+
+rc: 1
+
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py -q
+  # test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+
+result_summary: 7 failed, 3 passed in 0.10s
+
+failing_tests_and_assertion_summary:
+  1. test_pd02_a_bans_fragmented_shell_reads_and_prefers_batch_tools
+     AssertionError: PD-02(a) missing: no line bans sed/cat/grep/echo fragmented per-file reads
+  2. test_pd02_b_merges_same_batch_read_only_checks_into_one_call
+     AssertionError: PD-02(b) missing: same-batch read-only checks must merge into one tool call
+  3. test_pd02_c_reads_needed_ranges_not_whole_file_reposts
+     AssertionError: PD-02(c) missing: read only the needed line ranges/clauses, not whole-file reposts
+  4. test_pd02_d_runs_one_gate_after_batched_writes
+     AssertionError: PD-02(d) missing: run the gate once after batched writes
+  5. test_pd03_source_pointer_names_summary_first_and_escalation_ladder_no_threshold
+     AssertionError: PD-03 source pointer missing: the 第②段 block carries no .specify/shared/guidelines/token-efficiency.md pointer
+  6. test_pd03_pointer_line_keeps_c11_self_containment_adjacency
+     AssertionError: PD-03 source pointer missing: cannot check c11 adjacency without the pointer line
+  7. test_pd04_adjacent_surfaces_point_at_the_owner
+     AssertionError: PD-04 missing: dispatch-recipes.md § 阶段子代理预算与分段 carries no pointer to stage-prompts.md § 第②段
+
+passing_tests_at_red_state (negative guards already hold):
+  - test_pd01_owner_section_carries_the_fenced_discipline_block
+  - test_pd04_adjacent_surfaces_do_not_restate_the_five_categories
+  - test_pd08_owner_and_added_pointers_are_client_neutral
+
+raw_output_tail:
+  .FFFFFFF..                                                               [100%]
+  FAILED tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd02_a_bans_fragmented_shell_reads_and_prefers_batch_tools
+  FAILED tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd02_b_merges_same_batch_read_only_checks_into_one_call
+  FAILED tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd02_c_reads_needed_ranges_not_whole_file_reposts
+  FAILED tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd02_d_runs_one_gate_after_batched_writes
+  FAILED tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd03_source_pointer_names_summary_first_and_escalation_ladder_no_threshold
+  FAILED tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd03_pointer_line_keeps_c11_self_containment_adjacency
+  FAILED tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd04_adjacent_surfaces_point_at_the_owner
+  7 failed, 3 passed in 0.10s

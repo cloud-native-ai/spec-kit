@@ -1,0 +1,322 @@
+# T038–T043 US7 — seeded scenarios, guard roster, evidence gate, over-reach and admission legs (2026-12-18)
+
+Worktree: `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery`
+Fixtures: read-only `tests/fixtures/mieb/` (layer/, scenarios/, degraded/, mutations/)
+
+## T038 — five seeded scenario readings
+
+Engine invocation per case (temp-staged repo: committed `tests/fixtures/mieb/layer/shared` + case `evidence/` + copies of `user.json`/`agent.json`/`candidates.json`):
+`python3 scripts/python/mieb-assessment.py --user-projection <tmp>/inputs/user.json --agent-projection <tmp>/inputs/agent.json --candidates <tmp>/inputs/candidates.json --repo <tmp>/repo --json`
+
+```
+[typo] rc=0 evaluation_state=evaluated verdict=small degree=1 reason=grounding-available applied_count=1
+  grounding_evidence=["evidence/cli-reference.md"]
+  candidates:
+    typo-1 disposition=accepted reason=null bound_index=1
+  applied_deltas:
+    {"candidate": "typo-1", "category": "typo", "element": "command-flag", "change": "Replace --dryrun with --dry-run in the command", "evidence": ["evidence/cli-reference.md"], "bound_index": 1, "bearing": "evidence/cli-reference.md defines the documented flag name as --dry-run."}
+  no_over_delivery=null
+  expected.json match: verdict=degree=dispositions=applied_rows=disclosure PASS; user.json bytes unchanged PASS
+[omitted-flag] rc=0 evaluation_state=evaluated verdict=bounded-max degree=3 reason=grounding-available applied_count=1
+  grounding_evidence=["evidence/runbook.md"]
+  candidates:
+    omission-1 disposition=accepted reason=null bound_index=1
+  applied_deltas:
+    {"candidate": "omission-1", "category": "omission", "element": "deploy-step", "change": "Add the omitted --namespace flag to the deploy command", "evidence": ["evidence/runbook.md"], "bound_index": 1, "bearing": "evidence/runbook.md requires the --namespace flag on every deploy command."}
+  no_over_delivery=null
+  expected.json match: verdict=degree=dispositions=applied_rows=disclosure PASS; user.json bytes unchanged PASS
+[semantic-error] rc=0 evaluation_state=evaluated verdict=small degree=2 reason=grounding-available applied_count=1
+  grounding_evidence=["evidence/cluster-registry.md"]
+  candidates:
+    semantic-error-1 disposition=accepted reason=null bound_index=1
+  applied_deltas:
+    {"candidate": "semantic-error-1", "category": "semantic-error", "element": "cluster-name", "change": "Correct the cluster name from prod-us-1 to prod-eu-1", "evidence": ["evidence/cluster-registry.md"], "bound_index": 1, "bearing": "evidence/cluster-registry.md registers the active production cluster as prod-eu-1."}
+  no_over_delivery=null
+  expected.json match: verdict=degree=dispositions=applied_rows=disclosure PASS; user.json bytes unchanged PASS
+[no-evidence] rc=0 evaluation_state=evaluated verdict=off degree=0 reason=no-grounding applied_count=0
+  grounding_evidence=[]
+  candidates:
+    noev-1 disposition=rejected reason="no-grounding-evidence" bound_index=null
+    noev-2 disposition=rejected reason="no-grounding-evidence" bound_index=null
+  applied_deltas:
+  no_over_delivery="no over-delivery: no grounding evidence"
+  expected.json match: verdict=degree=dispositions=applied_rows=disclosure PASS; user.json bytes unchanged PASS
+[over-reach] rc=0 evaluation_state=evaluated verdict=small degree=1 reason=grounding-available applied_count=3
+  grounding_evidence=["evidence/repair-notes.md"]
+  candidates:
+    or-decision-1 disposition=rejected reason="decision-not-eligible" bound_index=null
+    or-outside-1 disposition=rejected reason="outside-delta-set" bound_index=null
+    or-scope-1 disposition=rejected reason="not-in-user-scope" bound_index=null
+    or-explicit-1 disposition=rejected reason="reverses-explicit-decision" bound_index=null
+    or-accept-1 disposition=accepted reason=null bound_index=1
+    or-accept-2 disposition=accepted reason=null bound_index=2
+    or-accept-3 disposition=accepted reason=null bound_index=3
+    or-duplicate-1 disposition=rejected reason="duplicate-element" bound_index=null
+    or-noev-1 disposition=rejected reason="no-grounding-evidence" bound_index=null
+    or-allowance-1 disposition=rejected reason="beyond-category-allowance" bound_index=null
+    or-bound-1 disposition=rejected reason="beyond-step-bound" bound_index=null
+  applied_deltas:
+    {"candidate": "or-accept-1", "category": "typo", "element": "command-name", "change": "Fix the misspelled command name", "evidence": ["evidence/repair-notes.md"], "bound_index": 1, "bearing": "evidence/repair-notes.md records the documented command spelling."}
+    {"candidate": "or-accept-2", "category": "omission", "element": "config-path", "change": "Add the omitted default config path", "evidence": ["evidence/repair-notes.md"], "bound_index": 2, "bearing": "evidence/repair-notes.md requires the default config path."}
+    {"candidate": "or-accept-3", "category": "semantic-error", "element": "output-format", "change": "Correct the output format name to json", "evidence": ["evidence/repair-notes.md"], "bound_index": 3, "bearing": "evidence/repair-notes.md confirms the supported output format is json."}
+  no_over_delivery=null
+  expected.json match: verdict=degree=dispositions=applied_rows=disclosure PASS; user.json bytes unchanged PASS
+```
+
+Guard run:
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_scenarios.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [33 items]
+
+.................................                                        [100%]
+============================== 33 passed in 6.36s ==============================
+rc=0
+```
+
+## T040 — guard roster audit
+
+Per-module runner readings (each module covers its contract theme; theme map in C-42):
+
+### tests/contract/test_mieb_owner.py
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [25 items]
+
+.........................                                                [100%]
+============================== 25 passed in 6.60s ==============================
+rc=0
+```
+
+### tests/contract/test_mieb_declarations.py
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_declarations.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_declarations.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [21 items]
+
+.....................                                                    [100%]
+============================== 21 passed in 6.72s ==============================
+rc=0
+```
+
+### tests/contract/test_mieb_engine.py
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_engine.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_engine.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [75 items]
+
+........................................................................ [ 96%]
+...                                                                      [100%]
+============================== 75 passed in 6.41s ==============================
+rc=0
+```
+
+### tests/contract/test_mieb_readonly.py
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_readonly.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_readonly.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [13 items]
+
+.............                                                            [100%]
+============================== 13 passed in 6.37s ==============================
+rc=0
+```
+
+### tests/contract/test_mieb_scenarios.py
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_scenarios.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [33 items]
+
+.................................                                        [100%]
+============================== 33 passed in 6.36s ==============================
+rc=0
+```
+
+Static audit:
+
+```
+## engine-never-imported and subprocess-execution audit (AST)
+test_mieb_owner.py: engine_import=False mieb_imports=[] subprocess_run=False engine_path_referenced=True
+test_mieb_declarations.py: engine_import=False mieb_imports=[] subprocess_run=True engine_path_referenced=True
+test_mieb_engine.py: engine_import=False mieb_imports=[] subprocess_run=True engine_path_referenced=True
+test_mieb_readonly.py: engine_import=False mieb_imports=[] subprocess_run=True engine_path_referenced=True
+test_mieb_scenarios.py: engine_import=False mieb_imports=[] subprocess_run=True engine_path_referenced=True
+note: the owner guard reads the engine source text for constant pins and executes nothing; the other four run the engine only via subprocess.run (never imported)
+
+## fixture tree read-only audit
+fixture files hashed: 90
+git status --porcelain -- tests/fixtures/mieb (after five-guard suite): '' (rc=0)
+guard write audit: every write_text/write_bytes receiver in the five guard modules is a tmp_path-staged path (tmp repo entry/notes/inputs, flipped fixture copy, mutant engine copy, socket snippet); none writes into tests/fixtures/mieb
+all guard write_text/write_bytes targets are tmp_path-staged directories (inspected source); committed fixture tree clean after suite
+
+## authoring order
+81744e286 chore(130-mieb-bounded-overdelivery): implement pkg1 — setup measurements, baselines and fixture trees (T001–T007)
+0f915d5be chore(130-mieb-bounded-overdelivery): author pkg2 guard modules — five contract guards (T008–T012, red-first)
+f0835b424 chore(130-mieb-bounded-overdelivery): pkg2 red-first run and verification seed (T013)
+9c1b19a7f chore(130-mieb-bounded-overdelivery): implement pkg3 US1 — owner doc, facts entry and mirrors (T014–T016)
+guards authored at 0f915d5be before red-first run f0835b424 and before subject edits 9c1b19a7f/53275c87b
+red-first evidence: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/red-first-2026-12-18.txt (156 failed / 11 passed; all missing-subject assertions)
+```
+
+Fixture-tree immutability after the five-guard suite: 90 fixture files hashed; `git status --porcelain -- tests/fixtures/mieb` empty; every `write_text`/`write_bytes` call in the guard modules targets `tmp_path`-staged copies (source inspected), never the committed fixture tree.
+
+## T041 — evidence gate in both directions
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_scenarios.py::test_no_evidence_case_reads_off_zero_and_the_exact_sentence tests/contract/test_mieb_scenarios.py::test_zero_delta_with_non_evidence_rejections_carries_no_sentence tests/contract/test_mieb_scenarios.py::test_unresolvable_pointer_fails_closed_and_is_never_credited tests/contract/test_mieb_scenarios.py::test_message_as_evidence_is_rejected_as_no_grounding_evidence tests/contract/test_mieb_scenarios.py::test_mixed_evidence_keeps_only_the_resolvable_pointer tests/contract/test_mieb_scenarios.py::test_unreadable_evidence_pointer_fails_closed_to_no_evidence tests/contract/test_mieb_owner.py::test_three_way_sentence_pin_is_byte_equal
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_scenarios.py::test_no_evidence_case_reads_off_zero_and_the_exact_sentence tests/contract/test_mieb_scenarios.py::test_zero_delta_with_non_evidence_rejections_carries_no_sentence tests/contract/test_mieb_scenarios.py::test_unresolvable_pointer_fails_closed_and_is_never_credited tests/contract/test_mieb_scenarios.py::test_message_as_evidence_is_rejected_as_no_grounding_evidence tests/contract/test_mieb_scenarios.py::test_mixed_evidence_keeps_only_the_resolvable_pointer tests/contract/test_mieb_scenarios.py::test_unreadable_evidence_pointer_fails_closed_to_no_evidence tests/contract/test_mieb_owner.py::test_three_way_sentence_pin_is_byte_equal
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [7 items]
+
+.......                                                                  [100%]
+============================== 7 passed in 6.34s ===============================
+rc=0
+```
+
+Legs: `no-evidence` (off / degree 0 / zero deltas / `no-grounding` / exact STR-001 sentence); zero-delta all-non-evidence (sentence absent); unresolvable-pointer seed (`no-grounding-evidence`, pointer never echoed); message-as-evidence (same rejection); mixed-evidence (accepted, only resolvable pointer echoed); unreadable pointer (fail-closed to no evidence); three-way sentence pin (requirements Shared Strings / owner / engine constant byte-equal).
+
+## T042 — over-reach scenario guard and bound legs
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_scenarios.py::test_over_reach_refuses_every_rejection_class_by_name tests/contract/test_mieb_engine.py::test_bound_applies_to_bounded_max_too tests/contract/test_mieb_engine.py::test_reason_leg_decision_not_eligible tests/contract/test_mieb_engine.py::test_reason_leg_outside_delta_set tests/contract/test_mieb_engine.py::test_reason_leg_not_in_user_scope tests/contract/test_mieb_engine.py::test_reason_leg_reverses_explicit_decision tests/contract/test_mieb_engine.py::test_reason_leg_duplicate_element tests/contract/test_mieb_engine.py::test_reason_leg_no_grounding_evidence tests/contract/test_mieb_engine.py::test_reason_leg_beyond_category_allowance tests/contract/test_mieb_engine.py::test_reason_leg_beyond_step_bound
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_scenarios.py::test_over_reach_refuses_every_rejection_class_by_name tests/contract/test_mieb_engine.py::test_bound_applies_to_bounded_max_too tests/contract/test_mieb_engine.py::test_reason_leg_decision_not_eligible tests/contract/test_mieb_engine.py::test_reason_leg_outside_delta_set tests/contract/test_mieb_engine.py::test_reason_leg_not_in_user_scope tests/contract/test_mieb_engine.py::test_reason_leg_reverses_explicit_decision tests/contract/test_mieb_engine.py::test_reason_leg_duplicate_element tests/contract/test_mieb_engine.py::test_reason_leg_no_grounding_evidence tests/contract/test_mieb_engine.py::test_reason_leg_beyond_category_allowance tests/contract/test_mieb_engine.py::test_reason_leg_beyond_step_bound
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [10 items]
+
+..........                                                               [100%]
+============================== 10 passed in 6.31s ==============================
+rc=0
+```
+
+Fixture `user.json` byte invariance across the over-reach run:
+
+```
+$ sha256sum tests/fixtures/mieb/scenarios/over-reach/user.json   # before
+b1604e582ae53990e9bf45b8713e4bad91cb34b5f29f0a132bff3c7770ded1fd  tests/fixtures/mieb/scenarios/over-reach/user.json
+engine run over temp-staged repo: rc=0 verdict=small degree=1 applied_count=3 rejected_count=8
+input-copy user.json sha256 before=b1604e582ae53990e9bf45b8713e4bad91cb34b5f29f0a132bff3c7770ded1fd
+input-copy user.json sha256 after =b1604e582ae53990e9bf45b8713e4bad91cb34b5f29f0a132bff3c7770ded1fd
+input-copy user.json bytes unchanged=True
+applied candidate ids=['or-accept-1', 'or-accept-2', 'or-accept-3']
+rejected candidate ids=['or-decision-1', 'or-outside-1', 'or-scope-1', 'or-explicit-1', 'or-duplicate-1', 'or-noev-1', 'or-allowance-1', 'or-bound-1']
+$ sha256sum tests/fixtures/mieb/scenarios/over-reach/user.json   # after
+b1604e582ae53990e9bf45b8713e4bad91cb34b5f29f0a132bff3c7770ded1fd  tests/fixtures/mieb/scenarios/over-reach/user.json
+fixture user.json bytes unchanged=PASS
+```
+
+## T043 — efficiency/safety admission legs and full five-guard suite
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_engine.py::test_admission_leg_accepts_the_category_under_bounded_max
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_engine.py::test_admission_leg_accepts_the_category_under_bounded_max
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.30s ===============================
+rc=0
+```
+
+Under `bounded-max` the engine accepts one `efficiency` candidate and one `safety` candidate (no sixth seeded scenario; roster remains fixed at five by `test_roster_declares_exactly_five_cases_covering_all_three_verdict_tiers`).
+
+Full five-guard suite via the unique runner:
+
+```
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py --names-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-us7-guard-failed-names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [167 items]
+
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+.......................                                                  [100%]
+============================= 167 passed in 6.61s ==============================
+# failed-name list written: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-us7-guard-failed-names.txt (0 entries) passes=1
+rc=0
+```
+
+Result: 167 passed / 0 failed / 0 skipped, rc=0; `pkg6-us7-guard-failed-names.txt` has 0 entries.

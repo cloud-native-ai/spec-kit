@@ -1,0 +1,29 @@
+# Clause coverage accounting — 128-requirements-sc-acceptance (tasks stage)
+
+**Date**: 2026-12-16
+**Stage**: tasks (claim-time reading; not a gate verdict)
+**Commands** (repo root; read-only engine; the freeze command's redirect is the only write):
+
+```text
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/128-requirements-sc-acceptance --freeze > .specify/specs/128-requirements-sc-acceptance/coverage-baseline.txt
+# rc 0; baseline = 787 lines (2 header lines + 785 sorted names); base-sha 29636b96640d;
+# frozen-from: .specify/specs/*/contracts/* excluding 128-requirements-sc-acceptance;
+# files: 417 (parsed 314 + named 103)
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/128-requirements-sc-acceptance
+# rc 0
+```
+
+**Readings** (from the accounting command's own output; full transcript in `tasks-gates.txt` § Gate 4):
+
+- scanned 421 files: parsed 318 + named-unparseable 103 == 421  [relational sentinel OK]
+- clause universe: 3297 distinct names over 318 parsed files (3316 ids extracted)
+- claimed clauses (this feature): 34 — all 34 clause bodies (C-101…C-109 / C-201…C-206 / C-301…C-309 / C-401…C-410) claimed exactly once across task rows
+- clause-uncovered: pass (785) — 785 uncovered, 0 beyond the frozen baseline
+- coverage-baseline-delta: pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+- FR universe: 22; FR claimed: 22; FR uncovered: 0 — [fr-uncovered] pass (0) — 22 of 22 FRs cited from citation groups
+- clause-unparsable: fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declares a positive form
+  (pre-existing corpus-wide warning; the frozen corpus excludes this spec; not produced by this feature)
+- 0 error(s), 1 warning(s); status: ok
+
+**Verdict boundary**: claim-time reading only — not a gate verdict.

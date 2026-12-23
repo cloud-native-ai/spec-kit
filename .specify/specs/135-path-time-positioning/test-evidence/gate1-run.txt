@@ -1,0 +1,112 @@
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py tests/contract/test_skill_delegation_surfaces_contract.py tests/contract/test_stage_class_wiring.py tests/contract/test_pin_audit_engine.py tests/contract/test_pin_audit_declarations.py tests/contract/test_pin_audit_wiring.py tests/contract/test_pinning_owner_page.py tests/contract/test_evidence_findings_schema.py tests/contract/test_evidence_utils_cli.py tests/contract/test_evidence_step_conformance.py tests/contract/test_journal_engine.py tests/contract/test_skill_reference_grammar.py tests/contract/test_doc_consistency_checker.py tests/contract/test_seal_engine_contract.py tests/contract/test_feedback_utils_cli.py tests/contract/test_run_determination_engine.py tests/contract/test_sdd_loop_driver_wrapup_accounting.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [695 items]
+
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+.............................................................F.......... [ 31%]
+...................F.................................................... [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 62%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 93%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+_________________________ test_dated_records_untouched _________________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_dated_records_untouched():
+>       _dated_records_untouched(ROOT, DATED_LIST, DATED_HASHES)
+
+tests/contract/test_pinning_owner_page.py:661: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning')
+manifest = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/specs/120-pinning-methodology/test-evidence/dated-records.txt')
+hashes = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning/.specify/specs/120-pinning-methodology/test-evidence/dated-records.sha256')
+
+    def _dated_records_untouched(root: Path, manifest: Path, hashes: Path) -> None:
+        hash_rows = []
+        for line in Path(hashes).read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            digest, rel = line.split(None, 1)
+            hash_rows.append((digest, rel.strip()))
+        listed = [
+            line.strip()
+            for line in Path(manifest).read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")
+        ]
+        assert hash_rows, "the dated-record hash manifest is empty"
+        assert [rel for _, rel in hash_rows] == listed, (
+            "the hash manifest and the dated-record path list disagree")
+        changed = []
+        for digest, rel in hash_rows:
+            path = Path(root) / rel
+            if not path.is_file():
+                changed.append(f"{rel}: missing")
+                continue
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            if actual != digest:
+                changed.append(f"{rel}: content changed")
+>       assert not changed, f"dated records were modified: {changed}"
+E       AssertionError: dated records were modified: ['.specify/feedback/20261202T111920Z-speckit-requirements.md: content changed', '.specify/feedback/20261202T112900Z-speckit-clarify.md: content changed', '.specify/feedback/20261202T114619Z-speckit-plan.md: content changed', '.specify/feedback/20261203T121927Z-speckit-analyze.md: content changed', '.specify/feedback/backlog.md: content changed']
+E       assert not ['.specify/feedback/20261202T111920Z-speckit-requirements.md: content changed', '.specify/feedback/20261202T112900Z-sp...pecify/feedback/20261203T121927Z-speckit-analyze.md: content changed', '.specify/feedback/backlog.md: content changed']
+
+tests/contract/test_pinning_owner_page.py:419: AssertionError
+_ TestCF13FeedbackPackageExclusion.test_package_zip_contains_no_evidence_paths _
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <contract.test_evidence_findings_schema.TestCF13FeedbackPackageExclusion object at 0x7f700dc26710>
+artifacts = {'findings': {'evidence': [{'evidenceRefs': ['.specify/teams/demo-team/runs/20260101T000000Z-report.md'], 'evidenceSta...osixPath('/tmp/pytest-of-agent/pytest-35099/popen-gw2/evidence0/ws/.specify/evidence/ev-20261222-154604-project'), ...}
+
+    def test_package_zip_contains_no_evidence_paths(self, artifacts):
+        workspace = artifacts["workspace"]
+        feedback_utils = REPO_ROOT / ".specify" / "scripts" / "python" / "feedback-utils.py"
+        subprocess.run(
+            [sys.executable, str(feedback_utils), "--action", "reindex",
+             "--workspace-root", str(workspace)],
+            capture_output=True, text=True, cwd=str(workspace), timeout=120,
+        )
+        result = subprocess.run(
+            [sys.executable, str(feedback_utils), "--action", "package", "--all",
+             "--workspace-root", str(workspace)],
+            capture_output=True, text=True, cwd=str(workspace), timeout=120,
+        )
+        assert result.returncode == 0, result.stderr
+        packages_dir = workspace / ".specify" / "memory" / "feedback" / "packages"
+        zips = sorted(packages_dir.glob("feedback-*.zip"))
+>       assert zips, "package produced no zip in the isolated workspace"
+E       AssertionError: package produced no zip in the isolated workspace
+E       assert []
+
+tests/contract/test_evidence_findings_schema.py:223: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_pinning_owner_page.py::test_dated_records_untouched
+FAILED tests/contract/test_evidence_findings_schema.py::TestCF13FeedbackPackageExclusion::test_package_zip_contains_no_evidence_paths
+================== 2 failed, 693 passed, 8 warnings in 31.37s ==================
+# failed-name list written: .specify/specs/135-path-time-positioning/test-evidence/gate1-failed-names-current.txt (2 entries) passes=1

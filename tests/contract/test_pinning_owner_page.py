@@ -49,6 +49,7 @@ FACES = (
     "与相邻纪律的边界",
     "术语消歧",
     "定义 vs 提及的计量单位",
+    "审计声明与语义",
 )
 
 LAYER_TOKENS = (
@@ -230,7 +231,7 @@ def _faces(owner_text: str) -> None:
     declaration = _section(owner_text, "## Owner Declaration(所有者声明)", breaks=("## ",))
     missing = [face for face in FACES if face not in declaration]
     assert not missing, f"owner declaration misses faces: {missing}"
-    assert len(FACES) == 11
+    assert len(FACES) == 12
 
 
 def _mirror_identical(owner_path: Path, mirror_path: Path) -> None:

@@ -1,0 +1,154 @@
+# T030 degradation shape, value-domain boundaries and OSOT definition points — 129-docs-evidence-gate
+date=2026-12-16
+
+## degradation record shape (script source)
+347:        "face": face,
+700:    degradations = []
+759:                    degradations.append(
+761:                            "face": "evidence",
+762:                            "status": "not-evaluated",
+765:                            "reason": reason,
+790:    return findings, degradations
+1000:            "status": "not-run",
+1001:            "reason": "no --spec-dir; the count face needs a spec dir to delegate",
+1006:            "status": "not-run",
+1007:            "reason": "delegation target absent: %s" % ", ".join(DELEGATE_PATHS),
+1017:            "status": "not-run",
+1018:            "reason": "spec dir lacks plan.md and tasks.md; count delegation needs "
+1036:        return [], {"status": "not-run", "reason": "delegation failed to start: %s" % exc}
+1040:            "status": "not-run",
+1041:            "reason": "delegate exit 2: %s"
+1048:            "status": "not-run",
+1049:            "reason": "delegate did not return JSON on stdout (exit %d)" % proc.returncode,
+1068:        "status": "delegated",
+1069:        "reason": None,
+$ grep -n 'def make_degradation\|DEGRADATION_KEYS\|degradation' scripts/python/doc-consistency-check.py | head -20
+700:    degradations = []
+759:                    degradations.append(
+790:    return findings, degradations
+996:    """Return ``(findings, count_check)``; every degradation is explicit."""
+1107:    degradations = []
+1125:        evidence_findings, evidence_degradations = check_evidence(subjects, root)
+1127:        degradations.extend(evidence_degradations)
+1130:        elif evidence_degradations:
+1185:    return findings, statuses, count_check, degradations, subjects, owner_labels
+1756:                   degradations, owners=None):
+1769:        "degradations": degradations,
+1782:    for item in payload.get("degradations", []):
+1941:        findings, statuses, count_check, degradations, subjects, owner_labels = verify(
+1959:        degradations,
+
+## existing non-git assertions + C-25(g) OSOT guard node-ids via single entry
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_owned_by_expression_gates tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_not_restated_in_engine_sources tests/contract/test_docs_evidence_gate.py::test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side tests/contract/test_doc_consistency_checker.py::test_c04_evidence_asof_stale_not_evaluated_outside_git tests/contract/test_doc_consistency_checker.py::test_c08_not_evaluated_is_never_a_pass tests/unit/test_doc_consistency_rules.py::test_asof_staleness_outside_git_is_not_evaluated_with_reason
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_owned_by_expression_gates tests/contract/test_docs_evidence_gate.py::test_c25g_rule_sentences_not_restated_in_engine_sources tests/contract/test_docs_evidence_gate.py::test_c25g_validate_baseline_definition_points_owned_by_docs_utils_side tests/contract/test_doc_consistency_checker.py::test_c04_evidence_asof_stale_not_evaluated_outside_git tests/contract/test_doc_consistency_checker.py::test_c08_not_evaluated_is_never_a_pass tests/unit/test_doc_consistency_rules.py::test_asof_staleness_outside_git_is_not_evaluated_with_reason
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [6 items]
+
+......                                                                   [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 6 passed, 384 warnings in 6.63s ========================
+rc=0
+
+## value-domain owners (seven states / single-run discipline / structure-baseline)
+$ grep -n 'evidenceState 七态' shared/workflow/evidence-step.md
+11:5. **evidenceState 七态语义不可重定义**:`Present / Wired / Exercised / Outcome-supported / Missing / Unobserved / Not applicable`(定义见 `skills/internal/collect-evidence/references/evidence-discipline.md`);消费方只能自定义**响应方式**,不能裁剪或重定义状态语义。
+$ grep -n '^## ' shared/guidelines/single-run-evidence.md
+11:## 昂贵执行的判定
+19:## 执行时全量捕获(Capture-in-Full)
+37:## 诊断开关前置(Diagnostics-Before-the-Run)
+45:## 消费留痕而非重跑(Consume-the-Record)
+53:## 性能归因须实测(Measured-Durations-Only)
+62:## 判定边界
+$ grep -n 'STRUCTURE_BASELINE_NAME\|structure-baseline.txt' scripts/python/doc-consistency-check.py
+143:STRUCTURE_BASELINE_NAME = "structure-baseline.txt"
+1634:    path = spec_dir / STRUCTURE_BASELINE_NAME
+1646:                % (STRUCTURE_BASELINE_NAME, number)
+1661:    baseline = {"path": str(spec_dir / STRUCTURE_BASELINE_NAME), "entries": 0, "new": 0}
+$ git diff 3152eaa21..HEAD --name-only -- shared/workflow/evidence-step.md shared/guidelines/single-run-evidence.md
+(empty means unchanged)
+$ git diff 3152eaa21..HEAD -- scripts/python/doc-consistency-check.py | grep -c 'structure-baseline'
+0
+
+## six-face closed set and operator id set: base 3152eaa21 vs HEAD
+python3 probe: face table rows under ## 六面（封闭集）; operator ids inside ## 阶段算子表
+face_rows_count_base=6 head=6
+face_table_equal=True
+face_ids=['requirements-clarity', 'reader-purpose', 'evidence-asof', 'structure-links-build', 'fact-consistency', 'review']
+operator_table_rows_base=16 head=16
+operator_ids_equal=True
+operator_id_set_size=16
+operator_ids=['G-analyze-fact', 'G-analyze-review', 'G-checklist-duplicate', 'G-checklist-reader', 'G-clarify-clarity', 'G-clarify-reader', 'G-implement-reader', 'G-implement-structure', 'G-plan-fact', 'G-plan-structure', 'G-req-clarity', 'G-req-evidence', 'G-review-fact', 'G-review-review', 'G-tasks-evidence', 'G-tasks-fact']
+
+## no batch re-annotation / no existing-spec rewrite
+$ git diff 3152eaa21..HEAD --name-only -- docs/
+(empty = docs/ untouched)
+$ git diff 3152eaa21..HEAD --name-only -- .specify/specs/ | grep -v '^\.specify/specs/129-docs-evidence-gate/'
+(empty = no existing spec dir rewritten)
+$ git diff 3152eaa21..HEAD --name-only -- '*.md' | grep -v '^\.specify/specs/129-docs-evidence-gate/'
+.qoder/agents/sdd-observer-129-docs-evidence-gate.agent.md
+.specify/agents/instances/sdd-observer-129-docs-evidence-gate.agent.md
+.specify/features.md
+.specify/features/129-docs-evidence-gate.md
+.specify/feedback/20261216T080410Z-speckit-requirements.md
+.specify/feedback/20261216T081346Z-speckit-clarify.md
+.specify/feedback/20261216T082955Z-speckit-plan.md
+.specify/feedback/20261216T083850Z-speckit-tasks.md
+.specify/feedback/20261216T084314Z-skill-create-checklist.md
+.specify/feedback/20261216T090610Z-speckit-analyze.md
+.specify/retention/closeout/20261216T080422Z-r20261216T075246Z-129a-129-docs-evidence-gate-requirements.md
+.specify/retention/closeout/20261216T081400Z-r20261216T075246Z-129a-129-docs-evidence-gate-clarify.md
+.specify/retention/closeout/20261216T083002Z-r20261216T075246Z-129a-129-docs-evidence-gate-plan.md
+.specify/retention/closeout/20261216T083857Z-r20261216T075246Z-129a-129-docs-evidence-gate-tasks.md
+.specify/retention/closeout/20261216T084323Z-r20261216T075246Z-129a-129-docs-evidence-gate-checklist.md
+.specify/retention/closeout/20261216T090617Z-r20261216T075246Z-129a-129-docs-evidence-gate-analyze.md
+.specify/session/20261209T051038Z-run-determination-speckit-tasks-r20261209t050100z.md
+.specify/session/20261216T080406Z-run-determination-speckit-requirements-r20261216t075246z-129.md
+.specify/session/20261216T081333Z-run-determination-speckit-clarify-r20261216t075246z-129a.md
+.specify/session/20261216T082948Z-run-determination-speckit-plan-r20261216t075246z-129a.md
+.specify/session/20261216T083845Z-run-determination-speckit-tasks-r20261216t075246z-129a.md
+.specify/session/20261216T084306Z-run-determination-skill-create-checklist-r20261216t075246z-1.md
+.specify/session/20261216T090558Z-run-determination-speckit-analyze-r20261216t075246z-129a.md
+shared/workflow/expression-gates.md
+skills/external/create-docs/references/engine-invocations.md
+
+## OSOT definition-point scan over owner surfaces (shared, skills/external, skills/internal, scripts, templates, agents)
+owner_surface_file_count= 836
+anchor='散文视图' definition_files=['shared/workflow/expression-gates.md'] offender_files=[]
+anchor='untracked 基线' definition_files=['shared/workflow/expression-gates.md'] offender_files=[]
+anchor='指针提交' definition_files=['shared/workflow/expression-gates.md'] offender_files=[]
+anchor='gate-then-commit' definition_files=['shared/workflow/expression-gates.md'] offender_files=[]
+token='update-baseline' hit_files=['skills/external/create-docs/references/engine-invocations.md', 'skills/external/create-docs/scripts/docs-utils.py']
+token='validate-baseline.json' hit_files=['shared/workflow/expression-gates.md', 'skills/external/create-docs/references/engine-invocations.md', 'skills/external/create-docs/scripts/docs-utils.py']
+token='--action update-baseline' hit_files=['skills/external/create-docs/references/engine-invocations.md']
+flag='--baseline' hit_files=['scripts/python/account-clause-coverage.py', 'scripts/python/declared-branch-check.py', 'scripts/python/evidence-utils.py', 'scripts/python/scan-confirmation-gates.py', 'shared/workflow/expression-gates.md', 'skills/external/create-docs/references/engine-invocations.md', 'skills/external/create-docs/scripts/docs-utils.py', 'skills/external/merge-skills/SKILL.md', 'skills/external/merge-skills/references/provenance-record.md', 'skills/external/merge-skills/scripts/coverage_probe.py', 'skills/internal/create-team/scripts/build-summary-input.py', 'skills/internal/summarize-project/SKILL.md', 'skills/internal/summarize-project/references/consistency-rules.md', 'skills/internal/summarize-project/references/data-model.md', 'skills/internal/summarize-project/references/milestones.md', 'skills/internal/summarize-project/references/people-encoding.md', 'skills/internal/summarize-project/references/progress-presentation.md', 'skills/internal/summarize-project/references/reporting-playbook.md', 'skills/internal/summarize-project/references/required-info.md', 'skills/internal/summarize-project/references/task-progress.md', 'skills/internal/summarize-project/scripts/progress-engine.py', 'skills/internal/summarize-project/scripts/project-db.py']
+flag='--note' hit_files=['scripts/python/exec-quant.py', 'scripts/python/feedback-utils.py', 'scripts/python/probe-utils.py', 'shared/workflow/feedback-step.md', 'skills/external/create-docs/references/engine-invocations.md', 'skills/external/create-docs/scripts/docs-utils.py', 'skills/external/draw-diagram/references/types/d3js/scripts/build-native.py', 'skills/internal/manage-feedback/references/path-b-and-probe.md']
+
+## validate schema/flag owner docs present
+$ grep -n '^##* Validate' skills/external/create-docs/references/engine-invocations.md
+20:## Validate — the finding kinds and the baseline store
+$ grep -c 'validate-baseline.json\|update-baseline\|--baseline\|--note' skills/external/create-docs/references/engine-invocations.md
+10
+$ grep -n 'expression-gates.md\|engine-invocations.md\|docs-utils.py' shared/workflow/expression-gates.md | head -20
+3:**Owner（唯一所有者）**: 本文件 `shared/workflow/expression-gates.md` 是「文档型门禁」的唯一所有者。
+20:| 证据分级与 as-of | evidence-asof | `shared/workflow/expression-gates.md` § 证据分级与 as-of |
+21:| 结构/链接/构建 | structure-links-build | `skills/external/create-docs/SKILL.md` § Desired-State Baseline + `skills/external/create-docs/scripts/docs-utils.py` |
+49:| plan | `G-plan-structure` | 结构面复核（`python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . --baseline docs/.speckit/validate-baseline.json`；判据「零新增违规：`new` 为空」，已知/豁免与陈旧条目可见但不阻断） | structure-links-build | blocking |
+56:| implement | `G-implement-structure` | 结构/链接/构建（`python3 skills/external/create-docs/scripts/docs-utils.py --action validate --root . --baseline docs/.speckit/validate-baseline.json`；判据「零新增违规：`new` 为空」，已知/豁免与陈旧条目可见但不阻断） | structure-links-build | blocking |
+95:- 结构面判据 MUST 写成「零新增违规」：以可复用基线调用形态判定，引擎与基线存储形态/旗标只按路径指针引用 `skills/external/create-docs/scripts/docs-utils.py` 与 `skills/external/create-docs/references/engine-invocations.md` § Validate（不复述字段或 schema）。2026-10-24 实测快照（`violations = 3` —— `broken-link` 2 + `note-frontmatter` 1）保留为 dated record，不作为机制基线；既有基线不因本特性被继承为失败，也不因本特性被顺手修复。
+150:| `skill:create-docs`（W3） | Reconcile Loop 的 R6 verify 与 Authoring Flow 的 R6 验证（两处） | 沿用调用方已解析结果；无调用方（standalone）时不新读 | 读者/目的 + 证据/as-of + 事实一致性 → `doc-consistency-check.py --action verify`（对受触文档）；结构/链接/构建 → `docs-utils.py --action validate` | blocking：发现即报告并阻止「收敛完成」结论 |

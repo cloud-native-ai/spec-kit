@@ -1,0 +1,62 @@
+# Fact Impact Sweep — 130-mieb-bounded-overdelivery · 2026-12-18 · scope: tests/ --include='*.py'
+# Commands are repo-root relative; run before any edit.
+
+## F-1 — token: 'mieb' (case-insensitive; new capability/artifact names)
+$ grep -rn -i 'mieb' tests/ --include='*.py'
+rc=1
+
+## F-2 — token: 'no over-delivery' (protocol sentence)
+$ grep -rn 'no over-delivery' tests/ --include='*.py'
+rc=1
+
+## F-3 — token: 'grounding evidence' (protocol sentence words)
+$ grep -rn 'grounding evidence' tests/ --include='*.py'
+rc=1
+
+## F-4 — token: new declared domain identifiers (zero-hit reading)
+$ grep -rn -E 'grounding-gap-keys|bounded_max_at|per_run_cap|decision-not-eligible|beyond-category-allowance|beyond-step-bound' tests/ --include='*.py'
+rc=1
+
+## F-5 — count: '43008' (INSTRUCTIONS_BUDGET_BYTES value)
+$ grep -rn '43008' tests/ --include='*.py'
+tests/contract/test_decision_governance_contracts.py:634:TOTAL_CAP_BYTES = 43008  # raised 40960 -> 43008 (2026-11-28, Feature 113 ambient section)
+tests/contract/test_pinning_owner_page.py:391:    assert "43008" not in owner_text, "the instructions byte budget literal leaked in"
+tests/contract/test_pinning_owner_page.py:871:               lambda text: text + "\n- instructions budget: 43008 bytes\n")
+rc=0
+
+## F-6 — count: 'TPL_EXPECTED = 43' / 'LIVE_EXPECTED = 44' (instruction section counts)
+$ grep -rn -E 'TPL_EXPECTED = 43|LIVE_EXPECTED = 44' tests/ --include='*.py'
+tests/contract/test_pinning_distribution.py:534:    reverted = source.replace("TPL_EXPECTED = 43", "TPL_EXPECTED = 42").replace(
+tests/contract/test_pinning_distribution.py:535:        "LIVE_EXPECTED = 44", "LIVE_EXPECTED = 43")
+tests/contract/test_fast_fail_discipline.py:785:    TPL_EXPECTED = 43  # 2026-12-14 Feature 125 Gitignore Discipline: +1 ambient section
+tests/contract/test_fast_fail_discipline.py:786:    LIVE_EXPECTED = 44  # the reconcile carries that same section into the live file
+rc=0
+
+## F-7 — wording: section-count expectation literals in the pinning-distribution guard
+$ grep -rn -E 'expected 43|expected 44|"TPL_EXPECTED = 43"|"LIVE_EXPECTED = 44"' tests/ --include='*.py'
+tests/contract/test_pinning_distribution.py:194:    assert tpl.group(1) == "43", f"TPL_EXPECTED is {tpl.group(1)}, expected 43"
+tests/contract/test_pinning_distribution.py:195:    assert live.group(1) == "44", f"LIVE_EXPECTED is {live.group(1)}, expected 44"
+tests/contract/test_pinning_distribution.py:534:    reverted = source.replace("TPL_EXPECTED = 43", "TPL_EXPECTED = 42").replace(
+tests/contract/test_pinning_distribution.py:535:        "LIVE_EXPECTED = 44", "LIVE_EXPECTED = 43")
+rc=0
+
+## F-8 — token: 'INSTRUCTIONS_BUDGET_BYTES' (constant name; value owner = generator)
+$ grep -rn 'INSTRUCTIONS_BUDGET_BYTES' tests/ --include='*.py'
+tests/contract/test_superagent_definitions.py:92:    "INSTRUCTIONS_BUDGET_BYTES",
+tests/contract/test_decision_governance_contracts.py:637:BUDGET_RE = re.compile(r"^INSTRUCTIONS_BUDGET_BYTES=(\d+)$", re.M)
+tests/contract/test_decision_governance_contracts.py:704:    assert budget, "the generator declares no INSTRUCTIONS_BUDGET_BYTES"
+tests/contract/test_instructions_size_budget.py:40:_BUDGET_RE = re.compile(r"^INSTRUCTIONS_BUDGET_BYTES=(\d+)\s*$", re.M)
+tests/contract/test_instructions_size_budget.py:80:        "generate-instructions.sh no longer declares INSTRUCTIONS_BUDGET_BYTES "
+tests/contract/test_instructions_size_budget.py:375:        "INSTRUCTIONS_BUDGET_BYTES is the only definition point"
+tests/contract/test_instructions_size_budget.py:377:    assert "INSTRUCTIONS_BUDGET_BYTES" in text, (
+tests/contract/test_instructions_size_budget.py:388:        "INSTRUCTIONS_BUDGET_BYTES is the only definition point"
+tests/contract/test_instructions_size_budget.py:573:        "raise INSTRUCTIONS_BUDGET_BYTES in scripts/bash/generate-instructions.sh with the "
+tests/contract/test_instructions_budget_superagent_section.py:10:``INSTRUCTIONS_BUDGET_BYTES`` is the only definition point), never restated here. The
+tests/contract/test_instructions_budget_superagent_section.py:41:_BUDGET_RE = re.compile(r"^INSTRUCTIONS_BUDGET_BYTES=(\d+)\s*$", re.M)
+tests/contract/test_instructions_budget_superagent_section.py:69:        "generate-instructions.sh no longer declares INSTRUCTIONS_BUDGET_BYTES as a "
+tests/contract/test_instructions_budget_superagent_section.py:106:    for literal in (str(budget), f"{budget:,}", "INSTRUCTIONS_BUDGET_BYTES"):
+tests/contract/test_gitignore_discipline.py:1032:    budget_match = re.search(r"INSTRUCTIONS_BUDGET_BYTES=(\d+)", generator_text)
+tests/contract/test_gitignore_discipline.py:1033:    assert budget_match is not None, "cannot read INSTRUCTIONS_BUDGET_BYTES from generator"
+tests/contract/test_communication_channel.py:94:    "INSTRUCTIONS_BUDGET_BYTES",
+tests/contract/test_superagent_zero_mechanism.py:114:    "INSTRUCTIONS_BUDGET_BYTES",
+rc=0

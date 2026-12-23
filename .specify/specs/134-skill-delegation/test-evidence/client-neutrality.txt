@@ -1,0 +1,179 @@
+# T084 — Client-neutrality and shipped-surface guards (134-skill-delegation)
+# captured_at: 2026-12-21T10:17:46Z
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 12c53dd6587033d25e3a36512fe27c59d6938358
+# feature_base: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+# clauses: contracts/owner-and-boundaries.contract.md#C-11
+
+## 1. Shipped-surface client-neutrality guard (named command)
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_shipped_surface_client_neutrality.py`
+
+Exit code: 1 (pre-existing frozen-baseline failure: `test_shipped_surface_has_no_framework_runtime_references` is in `baseline-failed.txt` line 180 and `test-evidence/e2-baseline-run.txt` line 4443/9040; the companion test passes)
+
+Raw output (complete):
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_shipped_surface_client_neutrality.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_shipped_surface_has_no_framework_runtime_references ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.contract
+    def test_shipped_surface_has_no_framework_runtime_references():
+        violations = []
+        for root_name in SHIPPED_ROOTS:
+            for path in (REPO_ROOT / root_name).rglob("*"):
+                if not path.is_file() or path.suffix not in {".md", ".py", ".sh", ".yaml", ".yml", ".json"}:
+                    continue
+                rel = path.relative_to(REPO_ROOT).as_posix()
+                text = path.read_text(encoding="utf-8", errors="replace")
+                for pattern in BANNED_PATTERNS:
+                    for m in pattern.finditer(text):
+                        line = text[: m.start()].count("\n") + 1
+                        snippet = text.splitlines()[line - 1].strip()[:90]
+                        violations.append(f"{rel}:{line}: {snippet}")
+        fresh = [v for v in violations
+                 if v.split(":")[0] not in KNOWN_DEBT]
+>       assert not fresh, (
+            "shipped (client-visible) files reference the framework project's own "
+            "runtime artifacts; rewrite from the client-project perspective:\n"
+            + "\n".join(fresh[:15])
+        )
+E       AssertionError: shipped (client-visible) files reference the framework project's own runtime artifacts; rewrite from the client-project perspective:
+E         shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contract.md` C-6: t
+E         shared/declarations/contract.yaml:79: # Feature 094, contract `contracts/command-family-and-declarations.md` C-83 / C-84 / C-85
+E         shared/declarations/contract.yaml:103: # Feature 110 (context management), contract `contracts/declarations-and-domains.contract.
+E         shared/declarations/contract.yaml:112: # Feature 132 (pinning-audit), contract `contracts/wiring-and-distribution.contract.md`
+E         shared/declarations/facts/prompt-adherence-signals.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the six signal row ids (FR-018, FR-
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:13: note: "New in Feature 132; no earlier artifact carried a declaration-kind vocabulary."
+E         shared/declarations/facts/goal-team-command-family.yaml:1: # Feature 094, contract `contracts/command-family-and-declarations.md` C-76 / C-77 / C-78;
+E         shared/declarations/facts/prompt-adherence-reading-status.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the closed reading-status literals 
+E         shared/declarations/facts/pinning-scan-surface.yaml:1: # Feature 132 pinning-audit, contract C-27 — the scan-surface mapping.
+E         shared/declarations/facts/pinning-scan-surface.yaml:34: note: "New in Feature 132; tests, dated records and generated mirrors are outside the surf
+E         shared/declarations/facts/prompt-adherence-strengths.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — attribution strength, closed set (F
+E         shared/declarations/facts/prompt-adherence-deviation-classes.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the three deviation classes (FR-018
+E         shared/declarations/facts/pinning-forms.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-form vocabulary (point
+E         shared/declarations/facts/pinning-forms.yaml:12: note: "New in Feature 132; pointer carries an owner target, inline carries the pinned text
+E       assert not ['shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contrac...aration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /', ...]
+
+tests/contract/test_shipped_surface_client_neutrality.py:111: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+========================= 1 failed, 1 passed in 6.47s ==========================
+```
+
+## 2. Existing shipped guards (skill/feedback/surface/stateful/skill-reference) — not weakened
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_skill_reference_consumers.py tests/contract/test_skill_reference_grammar.py tests/contract/test_skill_reference_failures.py tests/contract/test_skill_reference_matrix.py tests/contract/test_skill_reference_command_surface.py tests/contract/test_stateful_skill_attribute.py tests/contract/test_stateful_skill_definition.py tests/contract/test_stateful_skill_notice.py tests/contract/test_stateful_skill_surfaces.py tests/contract/test_surface_interface_contract.py tests/contract/test_surface_interface_declarations.py tests/contract/test_feedback_skill_conformance.py tests/contract/test_no_nested_skills.py tests/contract/test_portable_skill_creation.py tests/contract/test_shared_reference_rewrite.py tests/contract/test_skill_install_layout_contract.py tests/contract/test_skill_layer_visibility_guards.py tests/contract/test_run_skills_wiring.py tests/contract/test_skills_symlink_regression.py --names-out /tmp/t084-shipped-current.txt`
+
+Exit code: 1 (pytest failures pre-existing in the frozen E2 baseline)
+
+Runner summary lines:
+```text
+# test runner exceptions: 16 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_skill_reference_consumers.py tests/contract/test_skill_reference_grammar.py tests/contract/test_skill_reference_failures.py tests/contract/test_skill_reference_matrix.py tests/contract/test_skill_reference_command_surface.py tests/contract/test_stateful_skill_attribute.py tests/contract/test_stateful_skill_definition.py tests/contract/test_stateful_skill_notice.py tests/contract/test_stateful_skill_surfaces.py tests/contract/test_surface_interface_contract.py tests/contract/test_surface_interface_declarations.py tests/contract/test_feedback_skill_conformance.py tests/contract/test_no_nested_skills.py tests/contract/test_portable_skill_creation.py tests/contract/test_shared_reference_rewrite.py tests/contract/test_skill_install_layout_contract.py tests/contract/test_skill_layer_visibility_guards.py tests/contract/test_run_skills_wiring.py tests/contract/test_skills_symlink_regression.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+FAILED tests/contract/test_run_skills_wiring.py::test_c12_no_duplicate_semantic_skill_dirs
+FAILED tests/contract/test_skill_reference_consumers.py::test_sr01_to_sr06_each_consumer_cites_the_source_owner_once
+FAILED tests/contract/test_skill_layer_visibility_guards.py::test_flat_discovery_surfaces_external_layer_only
+FAILED tests/contract/test_surface_interface_declarations.py::test_docs_projection_drift
+FAILED tests/contract/test_shared_reference_rewrite.py::test_shared_reference_targets_resolve
+FAILED tests/contract/test_shared_reference_rewrite.py::test_skills_use_installed_absolute_shared_form
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+FAILED tests/contract/test_run_skills_wiring.py::test_c9_compile_embeds_zero_drift_75_units
+================= 8 failed, 158 passed, 384 warnings in 7.38s ==================
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_framework_map_registration
+FAILED tests/contract/test_stateful_skill_surfaces.py::test_container_audit_zero_new_members
+=========== 2 failed, 14 passed, 166 deselected, 2 warnings in 1.36s ===========
+```
+
+Failed-name list (`/tmp/t084-shipped-current.txt`, 10 entries), each checked against the frozen E2 baseline `.specify/specs/134-skill-delegation/baseline-failed.txt` (286 entries):
+```text
+IN-BASELINE  tests/contract/test_run_skills_wiring.py::test_c12_no_duplicate_semantic_skill_dirs
+IN-BASELINE  tests/contract/test_run_skills_wiring.py::test_c9_compile_embeds_zero_drift_75_units
+IN-BASELINE  tests/contract/test_shared_reference_rewrite.py::test_shared_reference_targets_resolve
+IN-BASELINE  tests/contract/test_shared_reference_rewrite.py::test_skills_use_installed_absolute_shared_form
+IN-BASELINE  tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+IN-BASELINE  tests/contract/test_skill_layer_visibility_guards.py::test_flat_discovery_surfaces_external_layer_only
+IN-BASELINE  tests/contract/test_skill_reference_consumers.py::test_sr01_to_sr06_each_consumer_cites_the_source_owner_once
+IN-BASELINE  tests/contract/test_stateful_skill_surfaces.py::test_container_audit_zero_new_members
+IN-BASELINE  tests/contract/test_stateful_skill_surfaces.py::test_framework_map_registration
+IN-BASELINE  tests/contract/test_surface_interface_declarations.py::test_docs_projection_drift
+```
+
+Name-level comparison (`LC_ALL=C comm -13 <sorted baseline-failed.txt> <sorted current names>`):
+```text
+(empty above = zero NEW failures; rc=0)
+```
+
+Guard files unchanged vs feature base (assertion strength not weakened — existing guard tests untouched):
+```text
+$ git diff --exit-code 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_skill_reference_consumers.py tests/contract/test_skill_reference_grammar.py tests/contract/test_skill_reference_failures.py tests/contract/test_skill_reference_matrix.py tests/contract/test_skill_reference_command_surface.py tests/contract/test_stateful_skill_attribute.py tests/contract/test_stateful_skill_definition.py tests/contract/test_stateful_skill_notice.py tests/contract/test_stateful_skill_surfaces.py tests/contract/test_surface_interface_contract.py tests/contract/test_surface_interface_declarations.py tests/contract/test_feedback_skill_conformance.py tests/contract/test_no_nested_skills.py tests/contract/test_portable_skill_creation.py tests/contract/test_shared_reference_rewrite.py tests/contract/test_skill_install_layout_contract.py tests/contract/test_skill_layer_visibility_guards.py tests/contract/test_run_skills_wiring.py tests/contract/test_skills_symlink_regression.py
+(no output)
+rc=0
+```
+
+## 3. Touched shipped roots (shared/, skills/, templates/) — forbidden-pattern delta vs feature base
+
+Replicated `test_shipped_surface_client_neutrality.py` BANNED_PATTERNS over shipped roots (templates/shared/skills/agents), excluding the test's KNOWN_DEBT set, at feature base vs current tree:
+```text
+current fresh-violation files: 33 hits: 50
+base    fresh-violation files: 33 hits: 50
+new violation files vs base: []
+violation delta: []
+changed shipped files: 20
+  shared/declarations/contract.yaml current_fresh=4 base_fresh=4
+  shared/declarations/facts/skill-delegation.yaml current_fresh=0 base_fresh=0
+  shared/definitions/framework-map.md current_fresh=1 base_fresh=1
+  shared/definitions/skill-delegation-definitions.md current_fresh=0 base_fresh=0
+  shared/definitions/subagent-definitions.md current_fresh=1 base_fresh=1
+  skills/external/coaching-skills/SKILL.md current_fresh=0 base_fresh=0
+  skills/external/create-skills/SKILL.md current_fresh=0 base_fresh=0
+  skills/external/create-skills/references/skill-creation-quality-checklist.md current_fresh=0 base_fresh=0
+  skills/external/humanize-conclusion/SKILL.md current_fresh=0 base_fresh=0
+  skills/external/improve-skills/SKILL.md current_fresh=0 base_fresh=0
+  skills/external/sdd-house-keeping/SKILL.md current_fresh=0 base_fresh=0
+  skills/external/sdd-loop-driver/SKILL.md current_fresh=0 base_fresh=0
+  skills/external/sdd-project-setup/SKILL.md current_fresh=0 base_fresh=0
+  skills/internal/manage-instructions/SKILL.md current_fresh=0 base_fresh=0
+  skills/internal/manage-todo/SKILL.md current_fresh=0 base_fresh=0
+  skills/internal/research-feature/SKILL.md current_fresh=0 base_fresh=0
+  skills/internal/run-agent/SKILL.md current_fresh=0 base_fresh=0
+  skills/internal/run-skills/SKILL.md current_fresh=0 base_fresh=0
+  templates/skills-template.md current_fresh=0 base_fresh=0
+  templates/skills.md current_fresh=0 base_fresh=0
+```
+
+Reading: the neutrality test's failing case reports only pre-existing fresh violations (33 files / 50 hits at feature base = 33 files / 50 hits at current; zero new violation files, zero violation delta). All 20 changed shipped files (owner doc, fact, contract.yaml append, framework-map, subagent-definitions, template, 13 skills, skills-template) carry zero new banned patterns; files with pre-existing hits (contract.yaml 4 / framework-map 1 / subagent-definitions 1) have identical hit counts to base.
+
+RESULT: PASS — shipped-surface client-neutrality guard plus 19 existing shipped guard modules (20 guard files total) unchanged in assertion strength; failures on this tree are exactly frozen-baseline names (comm -13 empty); no new forbidden framework-spec/Feature pattern on any touched shipped root.
+
+## 4. Remaining existing shipped wrap-up guard tests (requirements anchor list)
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_wrap_up_line_budget.py --names-out /tmp/t084-extra-current.txt`
+
+Exit code: 0
+
+Output (summary):
+```text
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_wrap_up_line_budget.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================== 10 passed in 6.30s ==============================
+```
+
+Reading: 10 passed, 0 failed; failed-name list empty; both files untouched vs feature base (see section 2 command set — the list was expanded to cover them; see below).

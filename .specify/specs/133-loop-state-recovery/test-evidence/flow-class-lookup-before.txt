@@ -1,0 +1,22 @@
+# flow-class lookup BEFORE writing the declaration line (captured 2026-12-18T02:48:08Z)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:133-loop-state-recovery" --format json
+# stderr:
+declaration-malformed: .specify/specs/133-loop-state-recovery/requirements.md:10 carries '**Flow Class**: [FLOW CLASS]', the field must read exactly `**Flow Class**: <class>` — half-width colon, one space, no trailing whitespace, no inline comment
+# stdout:
+{
+  "action": "lookup",
+  "checked_at": "2026-12-18T02:48:08Z",
+  "unit_id": "spec:133-loop-state-recovery",
+  "flow_class": null,
+  "flow_type": null,
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": {
+    "label": "declaration-malformed",
+    "detail": ".specify/specs/133-loop-state-recovery/requirements.md:10 carries '**Flow Class**: [FLOW CLASS]', the field must read exactly `**Flow Class**: <class>` — half-width colon, one space, no trailing whitespace, no inline comment"
+  }
+}
+rc=1
+# classification: the dispatch quartet at dispatch time read flow_class=execution / source=default / error=owner-unavailable (requirements.md absent before scaffold); the scaffolded template carries the `[FLOW CLASS]` placeholder, which the engine reports as the measured condition above — resolved to execution / - / source=declaration after the declaration line lands (see flow-class-lookup.txt)

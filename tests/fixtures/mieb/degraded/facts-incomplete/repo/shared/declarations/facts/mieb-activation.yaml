@@ -1,0 +1,7 @@
+# Degraded fixture: required key `statement` is missing -> facts-incomplete.
+fact: mieb-activation
+kind: mapping
+consumers:
+  - scripts/python/mieb-assessment.py
+  - tests/contract/test_mieb_declarations.py
+former_carriers: []

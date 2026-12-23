@@ -1,0 +1,199 @@
+# Plan-stage Fact Impact Sweep readings — 128-requirements-sc-acceptance (2026-12-16)
+# Scope: tests/ (filters per command). Recorded repo-root-relative.
+
+## F1 token: assumptions-required
+$ grep -rn "assumptions-required" tests/ --include=*.py --include=*.md --include=*.sh
+
+exit=1
+
+## F2 token: sc-acceptance-coverage
+$ grep -rn "sc-acceptance-coverage" tests/ --include=*.py --include=*.md --include=*.sh
+
+exit=1
+
+## F3 token: Success Criteria Acceptance Coverage
+$ grep -rn "Success Criteria Acceptance Coverage" tests/ --include=*.py --include=*.md --include=*.sh
+
+exit=1
+
+## F4a token: Open Questions
+$ grep -rn "Open Questions" tests/ --include=*.py --include=*.md --include=*.sh
+
+tests/derive_fixtures.py:63:    "## Open Questions",
+tests/derive_fixtures.py:279:        "## Open Questions\n\n%s\n\n## Self-Audit\n\n%s\n"
+exit=0
+
+## F4b token: Q-NN
+$ grep -rn "Q-NN" tests/ --include=*.py --include=*.md --include=*.sh
+
+exit=1
+
+## F4c token: ## Architecture heading
+$ grep -rn "^## Architecture" tests/ --include=*.py --include=*.md --include=*.sh
+
+exit=1
+
+## F4d token: ## Assumptions heading (test code only)
+$ grep -rn "## Assumptions" tests/ --include=*.py
+
+tests/contract/test_coaching_expectation_contract.py:190:## Assumptions
+exit=0
+
+## F5 count/label-set pin: REQUIREMENTS_CHECKS
+$ grep -rn "REQUIREMENTS_CHECKS" tests/ --include=*.py --include=*.md --include=*.sh
+
+tests/contract/test_checker_form.py:54:VR_CHECKS = _sibling_pin("test_requirements_checker.py", "REQUIREMENTS_CHECKS")
+tests/contract/test_checker_form.py:391:        assert "REQUIREMENTS_CHECKS" in body, "US1 checker lacks a label-set pin"
+tests/contract/test_requirements_checker.py:6:This file owns the canonical pin of the US1 checker's label set (``REQUIREMENTS_CHECKS``);
+tests/contract/test_requirements_checker.py:47:REQUIREMENTS_CHECKS = {
+tests/contract/test_requirements_checker.py:59:REQUIREMENTS_CHECKS_053 = REQUIREMENTS_CHECKS - {"path-marker"}
+tests/contract/test_requirements_checker.py:107:    assert extracted == REQUIREMENTS_CHECKS
+tests/contract/test_requirements_checker.py:119:        assert label in REQUIREMENTS_CHECKS, m
+tests/contract/test_requirements_checker.py:541:    assert labels == list(REQUIREMENTS_CHECKS) or set(labels) == REQUIREMENTS_CHECKS, labels
+exit=0
+
+## F5b label count wording: 项结构检查
+$ grep -rn "项结构检查" tests/ --include=*.py --include=*.md --include=*.sh
+
+tests/contract/test_expression_gates_doc.py:781:    match = re.search(r"([零一二三四五六七八九十]+|\d+)\s*项结构检查", cell)
+tests/contract/test_expression_gates_doc.py:786:        "the owner declares %s 项结构检查 but the script's LABELS tuple holds %d: %r"
+exit=0
+
+## F6 exemption-set pin: "path-marker"}
+$ grep -rn "\"path-marker\"}" tests/ --include=*.py --include=*.md --include=*.sh
+
+tests/contract/test_checker_form.py:313:    for label in VR_CHECKS - {"path-marker"}:
+tests/contract/test_requirements_checker.py:59:REQUIREMENTS_CHECKS_053 = REQUIREMENTS_CHECKS - {"path-marker"}
+exit=0
+
+## F7 count/structure pin: PLAN_H2_SEQUENCE
+$ grep -rn "PLAN_H2_SEQUENCE" tests/ --include=*.py --include=*.md --include=*.sh
+
+tests/contract/test_expected_artifact_set_contract.py:31:PLAN_H2_SEQUENCE = [
+tests/contract/test_expected_artifact_set_contract.py:93:        assert headings == PLAN_H2_SEQUENCE, (
+exit=0
+
+## F7b plan H2 sequence literal: "## Phase 1: Design Artifacts Summary"
+$ grep -rn "\"## Phase 1: Design Artifacts Summary\"" tests/ --include=*.py --include=*.md --include=*.sh
+
+tests/contract/test_expected_artifact_set_contract.py:42:    "## Phase 1: Design Artifacts Summary",
+exit=0
+
+## F8 wording: technology-agnostic absolute statements
+$ grep -rnE "technology-agnostic|No implementation details" tests/ --include=*.py --include=*.md --include=*.sh
+
+exit=1
+
+## F9a scope predicate: **Flow Class** in test code
+$ grep -rn "\*\*Flow Class\*\*" tests/ --include=*.py
+
+tests/contract/test_pre_analyze_repo_default.py:54:        "# Requirements\n\n**Flow Class**: expression\n\nSee `%s` for the missing deliverable.\n" % MISSING,
+tests/contract/test_pre_analyze_repo_default.py:85:        "# Requirements\n\n**Flow Class**: expression\n\nSee `%s`.\n" % MISSING,
+tests/contract/test_flow_class_spec_declaration.py:6:* the declaration line is verbatim — ``**Flow Class**`` + half-width colon + one
+tests/contract/test_flow_class_spec_declaration.py:171:        tmp_path, "fx-ok", "# fixture spec\n\n**Flow Class**: expression\n"
+tests/contract/test_flow_class_spec_declaration.py:186:        "**Flow Class**：execution",                   # full-width colon
+tests/contract/test_flow_class_spec_declaration.py:188:        "**Flow Class**: execution   ",                # trailing whitespace
+tests/contract/test_flow_class_spec_declaration.py:189:        "**Flow Class**: execution <!-- keep -->",     # inline comment
+tests/contract/test_flow_class_spec_declaration.py:207:        tmp_path, "fx-case", "# fixture spec\n\n**Flow Class**: Expression\n"
+tests/contract/test_flow_class_spec_declaration.py:223:        tmp_path, "fx-bad", "# fixture spec\n\n**Flow Class**: expressive\n"
+tests/contract/test_flow_class_spec_declaration.py:249:        "**Flow Class**: execution\n"           # 5
+tests/contract/test_flow_class_spec_declaration.py:264:        "**Flow Class**: execution\n"                    # 3
+tests/contract/test_flow_class_spec_declaration.py:290:        "**Flow Class**: {first}\n"              # 3
+tests/contract/test_flow_class_spec_declaration.py:292:        "**Flow Class**: {second}\n"             # 5
+tests/contract/test_flow_class_spec_declaration.py:315:        "**Flow Class**: execution\n"           # 3
+tests/contract/test_flow_class_spec_declaration.py:319:        "**Flow Class**: execution\n"           # 7
+tests/contract/test_flow_class_spec_declaration.py:338:        "fx-invalid": ("# f\n\n**Flow Class**: expressive\n", "invalid-class"),
+tests/contract/test_flow_class_spec_declaration.py:339:        "fx-malformed": ("# f\n\n**Flow Class**：execution\n", "declaration-malformed"),
+tests/contract/test_flow_class_spec_declaration.py:341:            "# f\n\n**Flow Class**: execution\n\n**Flow Class**: execution\n",
+tests/contract/test_flow_class_spec_declaration.py:345:            "# f\n\n## Related Feature *(mandatory)*\n\n**Flow Class**: execution\n",
+tests/contract/test_flow_class_spec_declaration.py:391:        (i for i, line in enumerate(lines) if line.startswith("**Flow Class**: ")),
+tests/contract/test_flow_class_spec_declaration.py:395:        "the requirements template must carry one `**Flow Class**: ` field line"
+tests/contract/test_flow_class_spec_declaration.py:406:    line = next(line for line in lines if line.startswith("**Flow Class**: "))
+tests/contract/test_flow_class_spec_declaration.py:407:    value = line[len("**Flow Class**: "):]
+tests/contract/test_flow_class_spec_declaration.py:466:        "# fixture spec\n\n**Flow Class**: expression\n"
+tests/contract/test_flow_class_spec_declaration.py:481:        tmp_path, "fx-no-type", "# fixture spec\n\n**Flow Class**: expression\n"
+tests/contract/test_flow_class_spec_declaration.py:494:        "# fixture spec\n\n**Flow Class**: execution\n**Flow Type**: -\n",
+tests/contract/test_flow_class_spec_declaration.py:507:        "# fixture spec\n\n**Flow Class**: execution\n"
+tests/contract/test_flow_class_spec_declaration.py:523:        "# fixture spec\n\n**Flow Class**: expression\n**Flow Type**: manual\n",
+tests/contract/test_flow_class_spec_declaration.py:538:            "# f\n\n**Flow Class**: expression\n"
+tests/contract/test_flow_class_spec_declaration.py:545:            "# f\n\n**Flow Class**: expression\n"
+tests/contract/test_flow_class_spec_declaration.py:570:        "# f\n\n**Flow Class**: expression\n\n## Related Feature\n\n"
+tests/contract/test_docs_gate_driver.py:70:# `**Flow Class**:` line (`flow_class_of`) to decide whether premises apply, a
+tests/contract/test_acceptance_premises.py:811:    _rewrite(spec / "requirements.md", "**Flow Class**: execution", "**Flow Class**: expression")
+tests/contract/test_requirements_checker.py:413:# that DECLARES its flow class (`**Flow Class**: execution|expression` in the header block). The
+tests/contract/test_requirements_checker.py:422:DECLARED_HEADER = "# Spec\n\n**Flow Class**: execution\n\n"
+tests/contract/test_requirements_checker.py:520:    assert "**Flow Class**" not in text, (
+tests/contract/test_requirements_checker.py:536:    p = _write(tmp_path, "clean.md", "# Spec\n\n**Flow Class**: expression\n\n"
+tests/contract/test_document_structure_gate.py:77:    "**Flow Class**: expression\n\n"
+tests/fixtures/non-disposable/corpus-a1/scripts/python/closure-acceptance-check.py:607:                "%s declares `**Flow Class**: %s`, outside the closed set %s"
+tests/unit/test_flow_class_spec_key.py:91:DECLARED = "# fixture spec\n\n**Flow Class**: expression\n\n## Related Feature *(mandatory)*\n\n**Feature ID**: 999\n"
+tests/unit/test_flow_class_spec_key.py:93:INVALID_VALUE = "# fixture spec\n\n**Flow Class**: expressive\n\n## Related Feature *(mandatory)*\n"
+tests/integration/test_expression_line_pilot.py:17:whose ``requirements.md`` declares ``**Flow Class**: expression``, the eight operator
+tests/integration/test_expression_line_pilot.py:245:        "the fixture line declares `**Flow Class**: expression`, so the entry read must "
+exit=0
+
+## F9b scope predicate: **Flow Class** in test markdown/fixtures
+$ grep -rn "\*\*Flow Class\*\*" tests/ --include=*.md
+
+tests/fixtures/seal/single-spec/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/merged-clean/.specify/specs/099a-fixture-slice/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/merged-clean/.specify/specs/099-fixture-merged/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/dirty-spec-tree/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/closure-input-defect/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/p0-unresolved/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/state-drift/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/closure-refused/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/three-minus-one/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/from-status-invalid/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/conflict-open/.specify/specs/099a-fixture-slice/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/conflict-open/.specify/specs/099-fixture-merged/requirements.md:11:**Flow Class**: execution
+tests/fixtures/seal/seal-refusals/slice-unclosed/.specify/specs/099-fixture-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/non-disposable/corpus-a1/.specify/specs/901-fixture/requirements.md:6:**Flow Class**: execution
+tests/fixtures/non-disposable/corpus-x/.specify/specs/904-fixture/requirements.md:6:**Flow Class**: execution
+tests/fixtures/non-disposable/corpus-x/.specify/specs/903-fixture/requirements.md:6:**Flow Class**: execution
+tests/fixtures/non-disposable/corpus-x/.specify/specs/902-fixture/requirements.md:6:**Flow Class**: execution
+tests/fixtures/non-disposable/corpus-x/.specify/specs/901-fixture/requirements.md:6:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/inherited-mutation/requirements.md:18:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/audit-history/.specify/specs/902-audit-clean/requirements.md:15:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/audit-history/.specify/specs/901-audit-blocked/requirements.md:15:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/review-implemented-blocked/requirements.md:13:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/expected-artifact-missing/requirements.md:11:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/runtime-zero-row/requirements.md:15:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/smoke-mutation/requirements.md:14:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/inherited-clean/requirements.md:16:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/expr-supporting-only/requirements.md:14:**Flow Class**: expression
+tests/fixtures/acceptance-hardening/positive/requirements.md:11:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/execution-without-final/requirements.md:14:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/ladder-mutation/requirements.md:13:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/review-implemented-clean/requirements.md:11:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/mixed-path/requirements.md:14:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/premise-mutation/requirements.md:14:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/runtime-gap-mutation/requirements.md:19:**Flow Class**: execution
+tests/fixtures/acceptance-hardening/negative/requirements.md:13:**Flow Class**: execution
+tests/fixtures/expression_line/requirements.md:6:**Flow Class**: expression
+exit=0
+
+## F10 behavior: pre-analyze-check references in test code
+$ grep -rn "pre-analyze-check" tests/ --include=*.py
+
+tests/contract/test_doc_consistency_checker.py:155:    Conforming as well as minimal: the `count` face delegates to `pre-analyze-check.py --stage
+tests/contract/test_sdd_loop_driver_gates.py:25:    "pre-analyze-check.py": ("--spec-dir", "--stage", "--repo", "--strict", "--waive"),
+tests/contract/test_pre_analyze_repo_default.py:22:ENGINE = ROOT / "skills" / "external" / "sdd-loop-driver" / "scripts" / "pre-analyze-check.py"
+tests/contract/test_expression_gate_wiring.py:491:    `§ Inherited Blockers`): the count face delegates to `pre-analyze-check.py --stage plan`, and
+tests/contract/test_gate_wiring_081.py:76:OTHER_JUDGES = ("validate-requirements.py", "pre-analyze-check.py", "validate-tasks.py")
+tests/contract/test_harness_triple_structure.py:595:        "engines": ["skills/external/sdd-loop-driver/scripts/pre-analyze-check.py"],
+tests/contract/test_docs_gate_driver.py:68:# 2026-11-03 (Feature 081b, 793aff9e): `pre-analyze-check.py` becomes the fourth
+tests/contract/test_docs_gate_driver.py:78:    SKILL_DIR / "scripts" / "pre-analyze-check.py": ("flow_class",),
+tests/contract/test_expression_gates_doc.py:440:    assert "pre-analyze-check.py" in text, (
+tests/contract/test_measurement_instruments.py:233:        "pre-analyze-check.py",
+tests/contract/test_driver_gate_batch_containment.py:43:    "skills/external/sdd-loop-driver/scripts/pre-analyze-check.py",
+tests/contract/test_acceptance_premises.py:4:producers that must agree — ``skills/external/sdd-loop-driver/scripts/pre-analyze-check.py`` at its
+tests/contract/test_acceptance_premises.py:67:PRE = ROOT / "skills" / "external" / "sdd-loop-driver" / "scripts" / "pre-analyze-check.py"
+tests/contract/test_acceptance_premises.py:189:    """The reason instance a `pre-analyze-check.py` finding carries, or None."""
+tests/fixtures/non-disposable/corpus-a1/scripts/python/closure-acceptance-check.py:49:`skills/external/sdd-loop-driver/scripts/pre-analyze-check.py`, which judges the same closed set at
+tests/unit/test_pre_analyze_clause_form.py:29:SCRIPT = REPO_ROOT / "skills" / "external" / "sdd-loop-driver" / "scripts" / "pre-analyze-check.py"
+tests/unit/test_pre_analyze_gate_dod_count_skip.py:21:ENGINE = ROOT / "skills" / "external" / "sdd-loop-driver" / "scripts" / "pre-analyze-check.py"
+tests/unit/test_pre_analyze_check.py:1:"""Unit tests for pre-analyze-check.py (deterministic cross-artifact gate)."""
+tests/unit/test_pre_analyze_check.py:11:SCRIPT = REPO_ROOT / "skills" / "external" / "sdd-loop-driver" / "scripts" / "pre-analyze-check.py"
+exit=0
+

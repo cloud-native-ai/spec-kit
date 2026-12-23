@@ -1,0 +1,5 @@
+slots=baseline:1 closure:0 reruns=0 exceptions=2 unknown=1 environment_failures=0
+stages=6 complete=5
+0 latest=none
+status=fail
+reason=review: stage evidence file missing; counted in the completeness denominator (unknown)

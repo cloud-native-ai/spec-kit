@@ -1,0 +1,17 @@
+{
+  "class": "must-not-decompose",
+  "class_evidence_contains": "fixed-order",
+  "deciding_shape": "fixed-order",
+  "decision": "pass",
+  "degree_rationale": 1,
+  "degree_refusals": 0,
+  "digest": "fd921a4d9581f4d04b70146df47d12058abd9c84141191b3f202a81666367772",
+  "effective_reason": "dependency-edge",
+  "exit_status": 0,
+  "facts_mutation": null,
+  "finding_codes": [],
+  "reason": null,
+  "refusal_reasons": [],
+  "scenario": "fixed-order",
+  "units": 1
+}

@@ -1,0 +1,40 @@
+# Fresh specify init distribution — 127-deterministic-checklist-gate — T039 (PKG-4, US7)
+# date: 2026-12-16
+# path: existing copy_local_templates -> copy_tree_with_rewrite fixture (monkeypatched get_resource_path -> repo root)
+# sanctioned temp root: .specify/.tmp/127-pkg4-init-root (created and cleaned in the same operation)
+
+## Pre-write ignore check (`.specify/shared/guidelines/gitignore-discipline.md` § 2–3)
+
+$ python3 scripts/python/gitignore-gate.py check-ignore .specify/.tmp/127-pkg4-init-root
+{"results":[{"path":".specify/.tmp/127-pkg4-init-root","verdict":"ignored"}]}
+check_ignore_rc=0
+
+## Fresh fixture run
+
+$ PYTHONPATH=src /usr/bin/python3 - <<'EOF'  # specify_cli.get_resource_path = lambda: repo_root; copy_local_templates(project, "claude", "sh")
+exists:template=True size=2030
+exists:methodology=True size=18900
+exists:validator=True size=45206
+template_reader_declarations: {'Readers': True, 'Reading scenario': True}
+methodology_softcap: True overflow_decl: True rules: True examples: True
+validator_constants: True
+validator_shebang: #!/usr/bin/env python3
+init_asset:.specify/constitution.md=True
+init_asset:.specify/templates/checklist-template.md=True
+init_asset:.specify/shared/guidelines/checklist-methodology.md=True
+init_asset:.specify/scripts/python/validate-requirements.py=True
+init_asset:.specify/skills/internal/create-checklist/SKILL.md=True
+sha_validator_source: 01b8e41f44234696 sha_distributed: 01b8e41f44234696 byte_identical: True
+sha_template_source: 1c7d025ce23fe2e8 sha_distributed: 1c7d025ce23fe2e8 byte_identical: True
+cleanup: temp root removed, exists= False
+
+## Verdict
+
+PASS — fresh `specify init` fixture (via the existing `copy_local_templates` →
+`copy_tree_with_rewrite` path) receives the updated `.specify/templates/checklist-template.md`
+(with non-empty `**Readers**:` / `**Reading scenario**:` declarations),
+`.specify/shared/guidelines/checklist-methodology.md` (soft-cap convergence `SOFT_CAP_ITEMS` +
+`**Overflow**:`, rules narrative + examples), and `.specify/scripts/python/validate-checklist.py`
+(constants present; byte-identical to the source engine). Existing init distribution assets
+(`constitution.md`, `validate-requirements.py`, skill trees) are present; init distribution
+semantics unchanged. Temp root cleaned in the same operation (exists=False).

@@ -1,0 +1,15 @@
+# Verbatim check — 2026-12-16 (requirements stage, line 129-docs-evidence-gate)
+# Method: python3 substring comparison of brief §1 feature-slice quotes vs requirements.md **Input** payload
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/129-docs-evidence-gate/brief-requirements.md
+requirements_path: .specify/specs/129-docs-evidence-gate/requirements.md
+input_payload_chars: 355
+quote_1: PASS (chars=161)
+  text: doc-consistency evidence face: 任意行含 `证据：` 即当注解行(未剥离行内代码); untracked 文件 not-evaluated; pointer-only commit 重置 as-of 基线 | `scripts/python/doc-consistency-check.py`
+quote_2: PASS (chars=193)
+  text: docs-utils validate 无 exemption list/baseline(上游快照 violations 每次重复); pointer-only commit 重置 as-of 基线 | `skills/external/create-docs/scripts/docs-utils.py`, `shared/workflow/expression-gates.md`
+RESULT: PASS — both backlog originals are verbatim substrings of the **Input** payload.
+
+Backlog row 374 (improve-tools) original preserved: PASS
+Backlog row 391 (speckit-requirements) original preserved: PASS
+Backtick literal `证据：` preserved: PASS
+Backtick paths preserved: scripts/python/doc-consistency-check.py=PASS; skills/external/create-docs/scripts/docs-utils.py=PASS; shared/workflow/expression-gates.md=PASS

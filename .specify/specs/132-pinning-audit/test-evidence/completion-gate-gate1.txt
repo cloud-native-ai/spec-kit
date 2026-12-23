@@ -1,0 +1,206 @@
+# GATE-1 related guard suite final re-validation (T048)
+at: 2026-12-18T05:22:01Z
+command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pin_audit_engine.py tests/contract/test_pin_audit_declarations.py tests/contract/test_pin_audit_owner.py tests/contract/test_pin_audit_wiring.py tests/integration/test_pinning_audit_init.py tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/contract/test_declaration_facts.py tests/integration/test_pinning_fresh_init.py --names-out .specify/specs/132-pinning-audit/test-evidence/completion-gate-failed-names.txt
+---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pin_audit_engine.py tests/contract/test_pin_audit_declarations.py tests/contract/test_pin_audit_owner.py tests/contract/test_pin_audit_wiring.py tests/integration/test_pinning_audit_init.py tests/contract/test_pinning_owner_page.py tests/contract/test_pinning_distribution.py tests/contract/test_declaration_facts.py tests/integration/test_pinning_fresh_init.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [224 items]
+
+........................................................................ [ 32%]
+...............................................F..................F..... [ 64%]
+.............................F...............................F........F. [ 96%]
+........                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_dated_records_untouched _________________________
+[gw146] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_dated_records_untouched():
+>       _dated_records_untouched(ROOT, DATED_LIST, DATED_HASHES)
+
+tests/contract/test_pinning_owner_page.py:661: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit')
+manifest = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/specs/120-pinning-methodology/test-evidence/dated-records.txt')
+hashes = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/specs/120-pinning-methodology/test-evidence/dated-records.sha256')
+
+    def _dated_records_untouched(root: Path, manifest: Path, hashes: Path) -> None:
+        hash_rows = []
+        for line in Path(hashes).read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            digest, rel = line.split(None, 1)
+            hash_rows.append((digest, rel.strip()))
+        listed = [
+            line.strip()
+            for line in Path(manifest).read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")
+        ]
+        assert hash_rows, "the dated-record hash manifest is empty"
+        assert [rel for _, rel in hash_rows] == listed, (
+            "the hash manifest and the dated-record path list disagree")
+        changed = []
+        for digest, rel in hash_rows:
+            path = Path(root) / rel
+            if not path.is_file():
+                changed.append(f"{rel}: missing")
+                continue
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            if actual != digest:
+                changed.append(f"{rel}: content changed")
+>       assert not changed, f"dated records were modified: {changed}"
+E       AssertionError: dated records were modified: ['.specify/feedback/20261202T111920Z-speckit-requirements.md: content changed', '.specify/feedback/20261202T112900Z-speckit-clarify.md: content changed', '.specify/feedback/20261202T114619Z-speckit-plan.md: content changed', '.specify/feedback/20261203T121927Z-speckit-analyze.md: content changed', '.specify/feedback/backlog.md: content changed']
+E       assert not ['.specify/feedback/20261202T111920Z-speckit-requirements.md: content changed', '.specify/feedback/20261202T112900Z-sp...pecify/feedback/20261203T121927Z-speckit-analyze.md: content changed', '.specify/feedback/backlog.md: content changed']
+
+tests/contract/test_pinning_owner_page.py:419: AssertionError
+___________________________ test_framework_map_rows ____________________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_framework_map_rows():
+>       _framework_map_rows(_read(FRAMEWORK_MAP))
+
+tests/contract/test_pinning_distribution.py:462: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+map_text = '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+
+    def _framework_map_rows(map_text: str) -> None:
+        for path in (
+            ".specify/shared/definitions/pinning-definitions.md",
+            ".specify/shared/guidelines/pinning-guidelines.md",
+            ".specify/shared/patterns/pinning-pattern.md",
+        ):
+            lines = [line for line in map_text.splitlines() if path in line and line.strip().startswith("|")]
+>           assert len(lines) == 1, f"framework map carries {len(lines)} rows for {path}; expected 1"
+E           AssertionError: framework map carries 0 rows for .specify/shared/definitions/pinning-definitions.md; expected 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:230: AssertionError
+______________________ test_prompt_adherence_containment _______________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_prompt_adherence_containment():
+>       _containment(_read(ADHERENCE), _read(BASELINE), ROOT)
+
+tests/contract/test_pinning_distribution.py:486: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current_text = '# Prompt Adherence Definitions(提示遵从度评价定义·真源)\n\n> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Eval...行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。\n钉住方法论(怎么把规则跨层钉住,与本评价的分工边界):`shared/definitions/pinning-definitions.md`。\n'
+baseline_text = '# Prompt Adherence Definitions(提示遵从度评价定义·真源)\n\n> **Single source of truth(单一真源)**: 本文件是提示遵从度评价(Prompt Adherence Eval...shared/definitions/script-interface-definitions.md`)。发现性是框架地图的两行(owner 文档行与读取入口行);本版本不发布 `/speckit.*` 命令或 skill 包装器。\n'
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit')
+
+    def _containment(current_text: str, baseline_text: str, root: Path) -> None:
+        segment = "pinning-definitions.md"
+        lines = current_text.splitlines()
+        hits = [line for line in lines if segment in line]
+        assert len(hits) == 1, (
+            f"the 109 owner page carries {len(hits)} lines naming {segment}; exactly one is allowed")
+        assert "shared/definitions/pinning-definitions.md" in hits[0], (
+            "the single added line must be a path pointer to the owner page")
+        assert _resolve(root, "shared/definitions/pinning-definitions.md"), (
+            "the added pointer does not resolve")
+        removed = "\n".join(line for line in lines if segment not in line)
+>       assert removed == baseline_text.rstrip("\n"), (
+            "removing the single allowed line does not reproduce the implementation-entry baseline")
+E       AssertionError: removing the single allowed line does not reproduce the implementation-entry baseline
+E       assert '# Prompt Adh...令或 skill 包装器。' == '# Prompt Adh...令或 skill 包装器。'
+E         
+E         Skipping 190 identical leading characters in diff, use -v to show
+E         - .md`,安装为 `.specify/shared/definitions/prompt-adherence-definitions.md`。它拥有受评价的前提链、双层模型、信号目录(行与准入判据)、读取契约字段含义、盲区登记与本特性红线;任何其他承载这些事实的表面 MUST 指向本文件,MUST NOT 复述其表格或枚举。分工(FR-019):本文件拥有**含义**;五个声明事实 `shared/declarations/facts/prompt-adherence-*.yaml` 拥有**值域**,经 `scripts/python/declaration_reader.py` 读取;引擎 `scripts/python/prompt-adherence.py` 拥有 **schema 与行为**;框架地图与任何技能/命令面只携带指针。
+E         ?           ---------
+E         + .md`,安装为 `shared/definitions/prompt-adherence-definitions.md`。它拥有受评价的前提链、双层模型、信号目录(行与准入判据)、读取契约字段含义、盲区登记与本特性红线;...
+E         
+E         ...Full output truncated (194 lines hidden), use '-vv' to show
+
+tests/contract/test_pinning_distribution.py:293: AssertionError
+___________________ test_inverse_samples[framework-map-rows] ___________________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+case = <function _inv_framework_map at 0x7f56506dd580>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32952/popen-gw13/test_inverse_samples_framework0')
+
+    @pytest.mark.parametrize("case", INVERSE_CASES)
+    def test_inverse_samples(case, tmp_path):
+>       case(tmp_path)
+
+tests/contract/test_pinning_distribution.py:670: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_pinning_distribution.py:579: in _inv_framework_map
+    _framework_map_rows(source)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+map_text = '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+
+    def _framework_map_rows(map_text: str) -> None:
+        for path in (
+            ".specify/shared/definitions/pinning-definitions.md",
+            ".specify/shared/guidelines/pinning-guidelines.md",
+            ".specify/shared/patterns/pinning-pattern.md",
+        ):
+            lines = [line for line in map_text.splitlines() if path in line and line.strip().startswith("|")]
+>           assert len(lines) == 1, f"framework map carries {len(lines)} rows for {path}; expected 1"
+E           AssertionError: framework map carries 0 rows for .specify/shared/definitions/pinning-definitions.md; expected 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_pinning_distribution.py:230: AssertionError
+_______________________ test_container_audit_empty_delta _______________________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_container_audit_empty_delta():
+>       _container_audit(ROOT, CONTAINER)
+
+tests/contract/test_pinning_distribution.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit')
+frozen_dir = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/specs/120-pinning-methodology/test-evidence/container-baseline')
+overrides = {}
+
+    def _container_audit(root: Path, frozen_dir: Path, overrides: dict | None = None) -> None:
+        overrides = overrides or {}
+        problems = []
+        for name, derive in DERIVATIONS.items():
+            frozen_file = Path(frozen_dir) / name
+            assert frozen_file.is_file(), f"missing frozen container list: {frozen_file}"
+            frozen = [
+                line for line in frozen_file.read_text(encoding="utf-8").splitlines() if line.strip()
+            ]
+            derived = overrides.get(name) or derive(root)
+            delta = sorted(set(derived) ^ set(frozen))
+            if delta:
+                problems.append(f"{name}: {len(delta)} unexpected entries, first: {delta[:3]}")
+>       assert not problems, f"container audit found a non-empty allowed delta: {problems}"
+E       AssertionError: container audit found a non-empty allowed delta: ["scanners.txt: 11 unexpected entries, first: ['scripts/python/declared-branch-check.py', 'scripts/python/validate-checklist.py', 'skills/external/draw-diagram/scripts/check-edge-overlap.py']", "executables.txt: 28 unexpected entries, first: ['scripts/python/channel-probe.py', 'scripts/python/declared-branch-check.py', 'scripts/python/gitignore-gate.py']", "gate-hits.txt: 26 unexpected entries, first: ['gate-006|skills/external/create-docs/SKILL.md|100|destructive|keep_gate', 'gate-006|skills/external/create-docs/SKILL.md|97|destructive|keep_gate', 'gate-007|skills/external/create-docs/SKILL.md|115|destructive|keep_gate']"]
+E       assert not ["scanners.txt: 11 unexpected entries, first: ['scripts/python/declared-branch-check.py', 'scripts/python/validate-che...e-docs/SKILL.md|97|destructive|keep_gate', 'gate-007|skills/external/create-docs/SKILL.md|115|destructive|keep_gate']"]
+
+tests/contract/test_pinning_distribution.py:438: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_pinning_owner_page.py::test_dated_records_untouched
+FAILED tests/contract/test_pinning_distribution.py::test_framework_map_rows
+FAILED tests/contract/test_pinning_distribution.py::test_prompt_adherence_containment
+FAILED tests/contract/test_pinning_distribution.py::test_inverse_samples[framework-map-rows]
+FAILED tests/contract/test_pinning_distribution.py::test_container_audit_empty_delta
+================= 5 failed, 219 passed, 384 warnings in 13.63s =================
+# failed-name list written: .specify/specs/132-pinning-audit/test-evidence/completion-gate-failed-names.txt (5 entries) passes=1
+---
+exit_code: 1
+finished_at: 2026-12-18T05:22:17Z

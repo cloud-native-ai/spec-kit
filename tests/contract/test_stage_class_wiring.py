@@ -173,22 +173,40 @@ BASELINE_COMMIT = "c1cd4600"
 #: with the registered banner refresh; the registry owns the compiled output, so the
 #: pin follows it instead of freezing a pre-121 fingerprint. Freshly computed with the
 #: module's own strip_wiring; disclosed in the feature's verification record.
-# 2026-12-23 126 (US5) re-measures the `analyze` row alone: Feature 126's coverage
-# interface fix changes the authored body outside the 077 card (`--spec <spec-dir>` ->
-# `python3 .specify/scripts/python/account-clause-coverage.py --spec-dir <spec-dir>`,
-# plus the persisted-report pointer line). Measured with this module's own
-# `strip_wiring` + `_sha256_text` per the documented legitimate-edit path above; the
-# other six rows are untouched and the assertion keeps its shape: *stripping the card
-# restores the pinned bytes*.
+#: Re-measured 2026-12-16 (Feature 127): adding `--feature` to
+#: `ARG_MANIFEST["determine"]["source"]` recompiled every command template's Wrap-up
+#: Run Determination line with the `--feature <FEATURE>` placeholder (27 command
+#: templates, including all seven stage templates). The compiled fan-out sits outside
+#: the 077 wiring card, so the C-007 judgement keeps its shape — stripping the card
+#: restores the pinned bytes — and only the pinned values move. Freshly computed with
+#: the module's own strip_wiring; disclosed in the feature's verification record.
+#: Re-measured 2026-12-18 (Feature 132): `templates/commands/plan.md` and
+#: `implement.md` gain one authored Pinning pointer bullet inside `## Skill Delegation`
+#: (outside the 077 wiring card), per contracts/wiring-and-distribution C-28/C-29. The
+#: strip-away-the-card leg is unchanged in substance — stripping the card still
+#: restores the frozen body plus that authored bullet — and only the two pinned values
+#: move. Freshly computed with the module's own strip_wiring; disclosed in the
+#: feature's verification record.
+#: Re-measured 2026-12-22 (Feature 135): `templates/commands/implement.md` gains one authored
+#: Path-Time Positioning pointer bullet inside `## Skill Delegation` (outside the 077 wiring
+#: card), per contracts/declaration-and-wiring.contract.md C-52. The strip-away-the-card leg
+#: is unchanged in substance — stripping the card still restores the frozen body plus that
+#: authored bullet — and only the `implement` pinned value moves. Freshly computed with the
+#: module's own strip_wiring; disclosed in the feature's verification record.
+#: Re-measured 2026-12-23 (Feature 126, merged with master): `templates/commands/analyze.md`
+#: gains Feature 126's authored coverage-interface fix (`--spec <spec-dir>` ->
+#: `python3 .specify/scripts/python/account-clause-coverage.py --spec-dir <spec-dir>`,
+#: plus the persisted-report pointer line), outside the 077 wiring card, on top of the
+#: post-127 compiled Wrap-up line. Freshly computed with the module's own strip_wiring on
+#: the merged tree; disclosed in the feature's verification record.
 BASELINE_SHA256 = {
-    "requirements": "2cb26c3e714f56b7e6af40beab720d12d47736cc5ed78b25da6e66a2648f2f75",
-    "clarify": "8e60025769ddbdc317455b4b9f6157065906353f3e4432fce86b310412ca8bcd",
-    "plan": "0b31723f58f509c51d0b7de72e2fc8442b62d90ec72d40cdcd6f0ba900ccfb17",
-    "tasks": "f5c50f47ba755ef23e9d61f315806722221536ff93d1a91ffc437fc27ec0dc30",
-    "checklist": "f26a112cfa6a322060d9f6fcc0f09c40ba7258c6a9138f1023bd29a4fcfe0ce8",
-    # analyze re-measured 2026-12-23 (126 US5 coverage --spec→--spec-dir interface fix; intended template body change)
-    "analyze": "1afe5a14276e4b65891032b8e7e9947cd6e1704a1d67d4fbebd43ba94b763ccf",
-    "implement": "a25cce08287574a898ee13a8d8012974114f7b06f70afc906edf07d57f280131",
+    "requirements": "290a8f6131cca61a6f98597a12be77be8c97a09c6f6e5de2c0e57ee84b3fa855",
+    "clarify": "392e16db981c6a4feafc45e9ba188ead1b28006cdb1430ae9632f05242d3b3d3",
+    "plan": "2e760ce96b195d4e85a1797f2a1cf8ec39c900ac90e4e7ef3679664e031ebc01",
+    "tasks": "402d9331996e4b62886e9e97dc62cfa7bbc5d0e91e266e884bd69cbae1f292b0",
+    "checklist": "6d9b9f5fe508793eaac5e112093e45c2c77ba430f193fc16be3e3ea1c9f5ea95",
+    "analyze": "362b2e76deb9763ceb2fe5970fe6344003832aef9782629812f5922fda3b42ac",
+    "implement": "39ef54189215f61be89e03a5288550ffe19525ce0abc3ccd0ea8d38eef03c800",
 }
 
 # The two pre-077 wiring entry points keep their bytes in this feature.
@@ -239,8 +257,13 @@ BASELINE_SHA256 = {
 #: 索引义务` subsection (two pointer bullets) lands inside `## Outline` — a legal additive
 #: surface outside any wiring card; the template still carries zero wiring cards, which is
 #: what this row asserts. Re-pinned to the live (post-124) bytes; humanize untouched.
+#: docs re-measured 2026-12-16 (Feature 127): the same `--feature <FEATURE>` compiled
+#: fan-out reaches this command template's Wrap-up Run Determination line; its authored
+#: non-wiring body is untouched and the template still carries zero wiring cards, which
+#: is what this row asserts. Re-pinned to the live (post-127) bytes; humanize remains
+#: byte-identical (it carries no compiled face).
 UNCHANGED_SHA256 = {
-    "docs": "35d5c61db794435cb8864f533b5ad5ea64d8b90bffc3b61061bc7af15143cf38",
+    "docs": "1a7ff9bd338a5d37ae2f227518f229b7c99d035faf1b5ec541e3445b3fea3d57",
     "humanize": "0b15f4364eb1319f7daf48a3a2bd86a95e12f8c3b940475537a1f2cbb9d76cc1",
 }
 

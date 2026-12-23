@@ -1,0 +1,29 @@
+# Review selection record — 132-pinning-audit (review stage)
+
+- date: 2026-12-18
+- selection_basis: targeted-set-v1 with stage_base=1756c9199 (REVIEW_BASE); review range 1756c9199..69d1b255e
+- why this set: the review range carries the implement delta; the review stage's own tracked change set is under
+  `.specify/specs/132-pinning-audit/` only (docs/evidence paths would degenerate the fixed-selector stem leg);
+  the adopted set is the GATE-1 related guard set (same 9 modules as implement GATE-1, 129 review precedent).
+
+## selected paths (9 modules, 224 tests)
+
+- tests/contract/test_pin_audit_engine.py (93 tests; also the feature smoke target)
+- tests/contract/test_pin_audit_declarations.py
+- tests/contract/test_pin_audit_owner.py
+- tests/contract/test_pin_audit_wiring.py
+- tests/integration/test_pinning_audit_init.py
+- tests/contract/test_pinning_owner_page.py
+- tests/contract/test_pinning_distribution.py
+- tests/contract/test_declaration_facts.py
+- tests/integration/test_pinning_fresh_init.py
+
+## smoke (separate run)
+
+- command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pin_audit_engine.py
+- reading: 93 passed, rc 0 (test-evidence/review-smoke-run.txt)
+
+## excluded
+
+- full suite: not run (baseline slot consumed by implement pkg1 E2; closure slot stays with the driver)
+- no bare pytest: both runs went through scripts/bash/run-tests.sh

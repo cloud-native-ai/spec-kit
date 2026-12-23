@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "key": "cluster-name",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "rollout-action",
+      "source": "user-message",
+      "state": "observed"
+    }
+  ],
+  "explicit_decisions": []
+}

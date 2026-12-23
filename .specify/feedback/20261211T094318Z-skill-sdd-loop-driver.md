@@ -7,9 +7,12 @@ scope: "local"
 probe: "skill-sdd-loop-driver-cli-profile"
 kind: "internal"
 slice: "skills"
+disposition: "processed"
 partial: false
 created: "2026-12-11T09:43:18Z"
 summary: "124-docs-pattern-discipline 全链 U0–U6 完成：8 阶段 + implement 3 包（3 验证器 pass）+ review round 1 判 blocked（P0 1）→ 修复轮 → round 2 PASS 迁移 Ready for Review；closure 全量 + 114 合并后门 pass-with-attribution；master ff 合"
+introspection_ref: "introspection-20261216T074125Z#F-06"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-06"
 ---
 
 ## Review

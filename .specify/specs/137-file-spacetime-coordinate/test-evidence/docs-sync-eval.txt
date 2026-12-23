@@ -1,0 +1,75 @@
+# Docs-Sync Evaluation — 137-file-spacetime-coordinate (T054)
+
+- Date: 2026-12-23
+- Tasks: T054 (blockedBy T053,T016,T017)
+- Protocol owner: `.specify/shared/workflow/docs-step.md` (Canonical `## Documentation` Step)
+- Contract clause: declaration-and-wiring C-51; carries FR-015, FR-019, SC-008
+
+## 1. Gate
+
+The implement run reached wrap-up of substantial work (Feature 137: concept owner page
+`shared/definitions/path-time-positioning-definitions.md` + generated mirror, minimal declaration fact,
+read-only deterministic engine `scripts/python/path-time-positioning.py` + mirror, 6 updated guard
+modules, glossary in-place entry, framework-map 3 rows, 16 pure-pointer wiring sources, verification and
+scope closure). The project has a documentation space (root entry files + `docs/` tree). Gate passed →
+evaluate.
+
+## 2. Assess — information produced by this run that a project-docs reader would need
+
+Produced by this run:
+
+- one internal framework mechanism: File Space-Time Coordinate / 文件时空坐标 — concept owner page,
+  minimal declaration fact (`path-time-positioning`), read-only deterministic engine
+  (`parse`/`format`/`resolve`/`check`), 6 updated guard modules, 3 `framework-map.md` registration rows
+  and the in-place glossary entry;
+- no new `/speckit.*` command, no new skill, no new user-facing CLI command, no user-facing behavior
+  change in client projects, no docs layout/structure change, no new docs-space convention.
+
+Assessment against the documentation space scope (`docs/` is spec-kit's own development documentation;
+internal framework mechanisms are carried by their owners under `shared/definitions/` and
+`shared/definitions/framework-map.md`, which are distributed to client projects):
+
+```text
+$ grep -rn "path-time-positioning\|文件时空坐标\|File Space-Time Coordinate" docs/
+docs_grep_rc=1
+0
+```
+
+- zero hits in `docs/`: no docs-space page names or claims this mechanism and none needs a pointer update;
+- the mechanism's documentation obligations are carried inside the framework surface: owner page
+  [[STR-001]] (11 chapters), `framework-map.md` 3 rows, and the updated glossary entry
+  (`.specify/glossary.md`);
+- no user-facing capability, changed behavior, ADR-worthy decision, structural/layout change or new
+  convention for the docs space was produced by this run.
+
+Supporting doc-form readings (read-only):
+
+```text
+$ python3 scripts/python/doc-consistency-check.py --faces reader --path .specify/features/137-file-spacetime-coordinate.md
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/137-file-spacetime-coordinate/requirements.md
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 scripts/python/doc-consistency-check.py --faces reader --spec-dir .specify/specs/137-file-spacetime-coordinate
+faces: reader=not-applicable
+files_scanned: 12
+findings: 0
+rc=0
+```
+
+(Bare `doc-consistency-check.py --faces reader` is an argument error — input error exit 2 "nothing to
+check: give --spec-dir and/or --path" — so the same reader face was executed with its required subject
+flags above.)
+
+## 3. Conclusion
+
+无需记录
+
+(Internal framework mechanism carried by the owner page `shared/definitions/path-time-positioning-definitions.md`
++ `framework-map.md` + `.specify/glossary.md`; no `docs/` development-docs change landed; no docs-space
+write was performed.)

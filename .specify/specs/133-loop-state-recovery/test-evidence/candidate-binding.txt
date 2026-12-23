@@ -1,0 +1,35 @@
+# Candidate binding facts — 133-loop-state-recovery (requirements stage, recorded not decided)
+# Source: .specify/features.md + .specify/features/*.md (2026-12-18 measured) + brief §0/§②
+
+## Fixed identity (from dispatch brief, not renegotiated)
+feature_id: 133
+slug: loop-state-recovery
+spec_dir: .specify/specs/133-loop-state-recovery
+
+## Candidate Feature row
+id: 065
+name: SDD 循环中断感知与状态恢复
+status: Planned
+detail: .specify/features/065-loop-interruption-recovery.md (line 6: **Status**: Planned)
+index: .specify/features.md line 77
+description_in_index: "Deliver read-only loop snapshots, probes, and recovery recommendations; recover, check-spine, heartbeat-stalled, lifecycle validation, salvage, and apply locks remain Planned."
+owns:
+  - umbrella spec .specify/specs/065-loop-interruption-recovery (52 FR definitions / 17 SC definitions / 5 contracts LS-RC-SP-SN-NR)
+  - delivered slice 065a .specify/specs/065a-state-awareness (25 FR definitions / 11 SC definitions; snapshot / --probe / --self-test only)
+  - remaining slices 065b (interruption lifecycle + check-spine) and 065c (recovery program) — the scope of this line
+
+## Adjacent owner (not a bind candidate)
+id: 058
+name: 无人值守 SDD 循环驱动机制
+status: Implemented
+relation: owns U0–U6, state spine, sentinels, U4/U5, watch-target.sh verdict state machine and thresholds; this line only extends skills/external/sdd-loop-driver/ and references its thresholds/rules without redefining them
+
+## Binding precedents (recorded)
+- 121-stateful-skills: evolution spec bound to existing Feature 013 without its own Feature row.
+- 065a-state-awareness: slice spec bound to Feature 065 without its own Feature row.
+
+## Deferred adjudication (not pre-set at requirements stage)
+decision: keep 133 as a new Feature row/detail OR bind this spec as an evolution/slice spec of Feature 065 (and how Feature 065's terminal state is carried)
+owner: /speckit.clarify (Mode A, reuse-first gate)
+timing: clarify stage
+requirements_stage_action: no .specify/features.md row created/changed; no .specify/features/133-*.md file created; Related Feature left at template defaults (Need clarification); candidate facts recorded in requirements.md § Related Feature + A-03 + Q-01

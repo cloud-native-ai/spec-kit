@@ -1,0 +1,3 @@
+tests/contract/test_run_checks.py::test_c1_the_action_exists_and_the_roster_grew_by_exactly_one
+tests/contract/test_validate_tasks_parallel_safety.py::test_c7_tasks_command_points_at_the_baseline_owner_without_copying_it
+tests/integration/test_acceptance_smoke.py::test_acceptance_smoke

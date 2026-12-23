@@ -21,6 +21,7 @@ statement:
     - missing-path
     - duplicate-id
     - clause-form
+    - sc-acceptance-coverage
   severities:
     clause-form: advisory
   strict_exempt:

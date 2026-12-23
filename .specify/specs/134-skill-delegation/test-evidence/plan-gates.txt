@@ -1,0 +1,81 @@
+# plan gates — 2026-12-21 (line 134-skill-delegation, stage plan)
+# Readings taken in worktree 134-skill-delegation after all plan artifacts + audit fixes landed.
+
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/134-skill-delegation/requirements.md
+file: .specify/specs/134-skill-delegation/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 464 lines, 44 definition rows, 15 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/134-skill-delegation --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=103 waived=0
+{"summary": {"errors": 0, "advisories": 103, "waived": 0, "fr": 34, "sc": 10, "tasks": 0, "clauses": 60, "files": 11}, "checked_at": "2026-12-21T08:00:08Z"}
+findings by check: {('missing-path', 'advisory'): 103}
+errors: 0
+exit=0
+
+$ python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/134-skill-delegation
+spec: .specify/specs/134-skill-delegation
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 566 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 scripts/python/clause_extract.py .specify/specs/134-skill-delegation/contracts/*.md
+forms-and-contracts.contract.md	form=md-bold-closed	clauses=12
+owner-and-boundaries.contract.md	form=md-bold-closed	clauses=12
+postprocessing-and-delivery.contract.md	form=md-bold-closed	clauses=15
+recursion-and-declaration.contract.md	form=md-bold-closed	clauses=21
+clause ids: count=60 contiguous C-01..C-60=True
+exit=0
+
+$ python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/134-skill-delegation --repo . > test-evidence/overlap-plan.json
+overlap-check summary: decision=overlap current=134-skill-delegation checked_specs=115 current_paths=23 overlaps=180 same-path=147 nested-path=33 other_specs=54
+new-file same-path overlaps: 0
+exit=1 (overlap expected; adjudicated in feature-ref.md §8)
+
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (144 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (148 files, byte-identical)
+exit=0
+
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:134-skill-delegation" --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-21T08:00:14Z",
+  "unit_id": "spec:134-skill-delegation",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+exit=0

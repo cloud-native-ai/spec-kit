@@ -1,0 +1,8 @@
+# Post-merge (master with Feature 135 -> 136 branch) targeted guard summary (14 modules, --workers 4)
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+================== 3 failed, 183 passed, 8 warnings in 15.68s ==================
+================ 1 passed, 186 deselected, 2 warnings in 16.63s ================
+Baseline check: all 3 failed names above are members of frozen baseline-failed.txt (289 names); new failures vs baseline = 0.
+Cross-feature resolution: Feature 135 wiring guard's full-snapshot pins updated via DECLARED_SKILL_ADDED_PREFIXES / DECLARED_AGENT_TEMPLATE_UPDATES to allow the merging feature's declared SKILL/agent lines while preserving all 135 core invariants (135 pointer sentences present in anchor sections, H2 digests unchanged, mirrors byte-identical, all agent templates free of time-frozen claims, all other files byte-identical to base).

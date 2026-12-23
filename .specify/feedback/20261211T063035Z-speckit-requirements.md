@@ -7,9 +7,12 @@ scope: "local"
 probe: "speckit-requirements-wrapup"
 kind: "internal"
 slice: "commands"
+disposition: "processed"
 partial: false
 created: "2026-12-11T06:30:35Z"
 summary: "Requirements stage for line 124-docs-pattern-discipline: 23 FR / 10 SC written; validator ok (0 error/0 warning, 380 lines / 33 definition rows / 1 shared string); pre-analyze --stage requirements pas"
+introspection_ref: "introspection-20261216T074125Z#F-01"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-01"
 ---
 
 ## Review

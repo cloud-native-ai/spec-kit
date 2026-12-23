@@ -42,6 +42,12 @@ Project-side conventions that go beyond the upstream format (classification,
 not by the specification — see `shared/definitions/skill-reference-definitions.md`
 and the `create-skills` skill.
 
+**Delegation declaration.** A skill that delegates a bounded task to another skill
+declares the optional `## Delegation Declaration` section in its own `SKILL.md`. Its
+semantics, declaration grammar and dynamic-trigger rules are owned by
+`shared/definitions/skill-delegation-definitions.md`, and the read-only deterministic
+checker is `scripts/python/skill-delegation-check.py`.
+
 **Surface facing (面向).** Every skill declares exactly one facing in its frontmatter
 `classification` field — `external` (human-facing) or `internal` (machine-facing). The
 closed vocabulary, the equivalence between the two spellings and every rule of the two

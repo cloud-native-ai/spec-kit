@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "key": "command-flag",
+      "source": "user-message",
+      "state": "observed"
+    },
+    {
+      "key": "target-path",
+      "source": "user-message",
+      "state": "observed"
+    }
+  ],
+  "explicit_decisions": []
+}

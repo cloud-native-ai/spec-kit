@@ -1,0 +1,83 @@
+# US4 pkg5 (T037–T050) implementation evidence — 134-skill-delegation
+# captured_at: 2026-12-21T09:33:53Z
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 6ea67ee3243d3c9cd775f7f49d37df6071bca7a5
+
+## T037 / T039 — declaration semantics and dynamic-trigger sections (owner page)
+$ grep -n '^## ' shared/definitions/skill-delegation-definitions.md | tail -4
+272:## Delegation declaration semantics (委派声明语义)
+284:## Dynamic triggering rules (动态触发规则)
+# Checks on the added sections: at most one H2 section, absent/empty = no delegation,
+# entry grammar with U+2014 separator, target normalization/outcome skill, undeclared
+# execution defect, command-template ## Skill Delegation excluded; dynamic trigger as
+# potential set, runtime caller judgment, trigger record in existing carrier, untriggered not a defect.
+mirror: shared/definitions/skill-delegation-definitions.md == .specify/shared/definitions/skill-delegation-definitions.md (cmp exit 0)
+owner guards: tests/contract/test_skill_delegation_owner_contract.py — 11 passed
+
+## T046 — minimal declaration fact and append-only registration
+$ python3 - (declaration_reader.load_fact(repo, "skill-delegation"))
+fact_load_ok: shared/declarations/facts/skill-delegation.yaml skill-delegation mapping
+statement_keys: ['finding_labels', 'declaration_grammar', 'driver_loop_targets', 'execution_context_verbs', 'audit_exclusion_markers']
+labels_count: 7
+verbs_count: 25
+marker_groups: {'pointer': 20, 'handoff': 6, 'inbound': 12, 'negation': 13, 'runner': 3}
+$ wc -l shared/declarations/contract.yaml
+121 shared/declarations/contract.yaml
+last line:        skill-delegation: shared/declarations/facts/skill-delegation.yaml
+second last line: pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml
+mirror: shared/declarations/facts/skill-delegation.yaml == .specify/shared/declarations/facts/skill-delegation.yaml (cmp exit 0)
+mirror: shared/declarations/contract.yaml == .specify/shared/declarations/contract.yaml (cmp exit 0)
+
+## T040 — framework-map registration (+3 rows)
+framework_map_lines: 81 (was 78; +3 registration rows)
+row shared/definitions/skill-delegation-definitions.md: 1 parseable row
+row shared/declarations/facts/skill-delegation.yaml: 1 parseable row
+row scripts/python/skill-delegation-check.py: 1 parseable row
+mirror: shared/definitions/framework-map.md == .specify/shared/definitions/framework-map.md (cmp exit 0)
+NOTE: tests/contract/test_skill_delegation_surfaces_contract.py::test_mirrors_and_contract_registration
+  scans the WHOLE framework-map with BANNED_CLIENT_NEUTRALITY and hits the pre-existing row
+  "Best-practices module ... owner: `Feature 111`" (present at feature base 8dd79206e and pinned
+  by tests/contract/test_general_best_practices.py::test_framework_map_registration_rows_source_and_mirror).
+  T040 requires keeping all existing rows intact; reported as ANOMALY, not edited.
+
+## T041 — skills guide + reference doc pointers
+templates/skills.md == .specify/templates/skills.md == .specify/skills.md (byte-identical, cmp exit 0)
+docs/reference/skills/specification.md ## How this project uses the format carries:
+  skill-delegation-definitions.md / Delegation Declaration / scripts/python/skill-delegation-check.py
+
+## T042–T049 — checker scripts/python/skill-delegation-check.py
+mirror: scripts/python/skill-delegation-check.py == .specify/scripts/python/skill-delegation-check.py (cmp exit 0)
+CLI probes:
+  --help: exit 0, prints usage/options/side-effects/exit-codes labels
+  --version: exit 0, single line "skill-delegation-check.py 0.0.22"
+  --definitely-not-an-option: exit 2, stdout bytes 0, stderr "error: unrecognized option: --definitely-not-an-option"
+  --action bogus: exit 2, verdict in stdout 0
+client-install fixture: exit 0, {"tree_mode": "client-install", "verdict": "pass", "skills_checked": 1, "findings": []}
+default repo resolution from foreign cwd: tree_mode framework-source, skills_checked 61
+AST fact-only guard (validator test helper): leaks = [] (checker embeds no fact-owned literal)
+manual acyclic fixture (alpha -> beta -> gamma, the intent of the guard's NameError fixture):
+  exit 0, {"tree_mode": "framework-source", "verdict": "pass", "skills_checked": 3, "findings": []}
+repo tree before 8-skill backfill (T051–T058, later package):
+  exit 1, skill-delegation-check: verdict=fail skills=61 findings=5
+  findings: coaching-skills:247 improve-skills, sdd-house-keeping:92 run-agent,
+            sdd-loop-driver:233 create-agent, sdd-loop-driver:254 run-agent,
+            manage-todo:306 memory-record
+  (all five targets are covered by the A-11 8-skill / 11-edge backfill; zero-finding verified later at T059)
+targeted validator fixture guards (10 functions):
+  9 passed; 1 failed — test_self_and_static_cycle_findings raises NameError at
+  tests/contract/test_skill_delegation_validator_contract.py:571 (`nxt` undefined in the
+  test's own acyclic_tree fixture construction); self and cycle assertions before that
+  line passed. Existing test file is outside pkg5 write surface; reported as ANOMALY.
+
+## T050 — template and scaffold pointers
+templates/skills-template.md: HTML comment registers optional `## Delegation Declaration` and
+  .specify/shared/definitions/skill-delegation-definitions.md; no active H2 declaration.
+scripts/bash/create-new-skill.sh: header comment carries the same install-state-path pointer,
+  no "stateful" wording, --help/--json contract unchanged.
+mirror: templates/skills-template.md == .specify/templates/skills-template.md (cmp exit 0)
+mirror: scripts/bash/create-new-skill.sh == .specify/scripts/bash/create-new-skill.sh (cmp exit 0)
+test_template_and_scaffold_default_no_declaration: 1 passed
+correction disclosed: scripts/bash/create-new-skill.sh to_workspace_relative now falls back to
+  the absolute POSIX path when --output-dir is outside the repository root (previously
+  Path.relative_to raised ValueError, so the C-46 temp-directory render could not succeed;
+  existing in-repo --output-dir behavior is unchanged).

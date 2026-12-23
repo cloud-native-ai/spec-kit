@@ -1,0 +1,2 @@
+tests/contract/test_driver_gate_batch_containment.py::test_a_the_seven_guard_suites_are_byte_identical_to_the_baseline
+tests/contract/test_migration_distribution.py::test_skills_never_call_a_new_action

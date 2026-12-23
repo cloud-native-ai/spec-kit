@@ -1,0 +1,235 @@
+# US6 writing and declaration compliance audit — 2026-12-16 (implement pkg6, T035)
+
+Package: pkg6 / attempt pkg6-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (US6 — writing and declaration compliance)
+Referent: feature base `3152eaa216f281b881e5df14ca68180fac3e142c` (`3152eaa21`)
+
+Scope of "added/modified normative text": 11 changed framework-source files
+(shared/templates/skills/docs/scripts, mirrors excluded) + changed spec normative artifacts
+(requirements.md, plan.md, research.md, data-model.md, contracts/*.md, quickstart.md,
+feature-ref.md, tasks.md, verification.md, checklists/requirements.md,
+checklists/requirements-quality-2026-12-16.md). test-evidence, checkpoints, fixtures and
+runtime accounting records are outside the normative-text scope.
+
+## 1. Bilingual expression (双语表述)
+
+Mechanical guard on changed scope (7 files scanned):
+
+```text
+$ python3 scripts/python/bilingual-expression-check.py --action scan --scope changed --base 3152eaa21
+files_scanned: 7
+findings_count: 14  (all code=same-language-bracket)
+  shared/guidelines/requirements-guidelines.md:190  implementation-focused
+  shared/workflow/acceptance-hardening.md:387,441,453  exit
+  shared/workflow/acceptance-hardening.md:590  below
+  skills/internal/create-plan/SKILL.md:44
+  skills/internal/create-requirements/SKILL.md:128,144
+  templates/plan-template.md:52,203
+  templates/requirements-template.md:18,28,117,142 (mandatory)
+rc=1
+```
+
+Introduced-vs-pre-existing check: each of the 14 finding lines was compared against the base
+blob (`git show 3152eaa21:<path>`); 14/14 lines exist verbatim in base (`in_base=True`).
+New findings introduced by this feature = 0.
+
+Owner-face coverage action (from the canonical source script, repo-root resolution):
+
+```text
+$ python3 scripts/python/bilingual-expression-check.py --action coverage
+{"action": "coverage", "files_scanned": 7, "findings_count": 0, "findings": [],
+ "scope": "owner-doc", "form_regex": "[^\\s()（）]+\\([^()\\n]+\\)"}
+rc=0
+```
+
+Added-heading audit (new headings vs base):
+
+```text
+shared/guidelines/requirements-guidelines.md
+  + ## Section Contract (三节契约)                       bilingual form present
+  + ## Technology-Agnostic Exception (类作用域例外)      bilingual form present
+  + ### Three boundary conditions (三条边界条件)          bilingual form present
+  + ### Class switch read (类别开关读取)                  bilingual form present
+  + ### Acceptance Scenarios & SC Citation (验收场景与 SC 引用)  fixed in passing (see §7)
+shared/workflow/acceptance-hardening.md
+  + ## Success Criteria Acceptance Coverage               verbatim-pinned literal (C-301 / C-403 test)
+templates/plan-template.md
+  + ## Success Criteria Acceptance Coverage               verbatim-pinned literal (C-303 / PLAN_H2_SEQUENCE)
+templates/requirements-template.md
+  + ## Assumptions / ## Open Questions / ## Architecture  verbatim-pinned Shared Strings STR-001..003 (C-101)
+```
+
+`## Success Criteria Acceptance Coverage` and the three template headings are exact literals
+pinned by contracts/tests (`_files_with_heading`, `lines.count(...) == 1`,
+`PLAN_H2_SEQUENCE`); sibling headings in `acceptance-hardening.md` are English-only and the
+mechanical guard reports no finding for them. No new mechanical finding is introduced.
+
+## 2. User-facing comprehension
+
+Banned internal-identifier scan on added normative lines (progress_pct / delay_days /
+schedule_status / schedule_state / unknown-schedule / progress_basis / T1–T5 / E1–E5 /
+RC-1..5 / CG-*):
+
+```text
+hits = 3, all `E3` stage-status references in internal stage records:
+  .specify/specs/128-requirements-sc-acceptance/checklists/requirements.md
+  .specify/specs/128-requirements-sc-acceptance/plan.md
+  .specify/specs/128-requirements-sc-acceptance/requirements.md
+```
+
+These are internal spec metadata (stage-status / anchor notes), not user-facing output
+prose; no banned engine field name or symbol appears in added template guidance, owner rule
+body, skill step text or command docs.
+
+Manual review of added normative text: new template guidance comments state status
+(mandatory/optional/non-blocking), item form and relation to existing sections; owner
+sections and skill/doc wiring state the rule + path/section-anchor pointer instead of
+restating owner tables; added prose uses defined project terms (Assumptions, Open Questions,
+Architecture, Flow Class, SC-NNN, acceptance scenario) and carries reader context. No
+unexplained jargon or unbounded internal identifier in the added reader-facing text.
+Verdict: pass.
+
+## 3. Grounded Naming
+
+Exact mandated names carried consistently across changed normative files (case-sensitive
+token census):
+
+```text
+assumptions-required                  15 files / 53 occurrences
+sc-acceptance-coverage                11 files / 51 occurrences
+Success Criteria Acceptance Coverage   16 files / 56 occurrences
+Technology-Agnostic Exception         12 files / 23 occurrences
+Section Contract (三节契约)             9 files / 19 occurrences
+Section Contract                      10 files / 24 occurrences
+```
+
+Variants census and classification:
+
+```text
+assumptions_required / sc_acceptance_coverage / SC_ACCEPTANCE_COVERAGE
+  -> Python identifiers only (validator / pre-analyze-check / tests); language-level
+     identifier forms of the mandated literals, not alternate names in prose/docs.
+SC Acceptance Coverage / SC acceptance coverage
+  -> prose phrases in descriptive sentences / scenario titles; the mandated heading/check
+     name literals stay exact where they are names (heading, roster, docs).
+technology-agnostic exception / section contract
+  -> ordinary prose case of the English phrase; the mandated bilingual headings and
+     check-name literals stay exact.
+```
+
+First-source order: the three section headings and STR-001..003 come from requirements
+Shared Strings + contract C-101; `assumptions-required`, `sc-acceptance-coverage` and
+`## Success Criteria Acceptance Coverage` come from recorded clarify adjudication
+(FR-003 / FR-012 / FR-014); `## Section Contract (三节契约)` / `## Technology-Agnostic
+Exception (类作用域例外)` follow the contract/sibling naming shape. No improvised name in
+added normative text. Verdict: pass.
+
+## 4. Closed-Set Claims five elements
+
+Claim carriers checked: requirements.md FR-018 / FR-020 / FR-022 / SC-005 / SC-007; plan.md
+Constraints + Expected Artifact Set + Evidence sink; data-model.md E-9; contracts
+scope-and-containment C-404 / C-406 / C-408 / C-409. All five elements are present (baseline
+referent = feature base `3152eaa216f281b881e5df14ca68180fac3e142c`; comparison unit = EAS
+product classes + evidence-sink class; allowed-delta derivation = named members + mirror
+projections pinned by the drift guard; complement byte-identical + structural invariants;
+undefined aggregates, zero). Detailed readings — including the literal containment gap found
+in the full change set — are in `test-evidence/us6-closed-set-claim.txt` (T037).
+
+Aggregate-phrase scan on added normative lines (pattern: 未受影响|其余|所有其他|all other|
+rest of|remaining|leaves|unaffected|unchanged):
+
+```text
+raw hits = 37   (其余 7 / unchanged 26 / unaffected 1 / leaves 3)
+classification: undefined aggregate phrases carrying containment semantics = 0
+  - `unaffected` + `leaves` (1+3): explicit void-phrase definition in data-model E-9
+    (`"unaffected leaves" style phrases void`) and one inherited-blocker note
+    ("this feature leaves class criteria and ledger untouched", 069).
+  - `unchanged` (26): Fact Impact Sweep annotations about test assertion text, named
+    state fields (`statement.stages` / `statement.severities`), baseline status notes,
+    and explicit structural preservation clauses (C-102) — all bounded by named objects
+    or evaluation records, none used as an unbounded comparison unit.
+  - `其余` (7): checklist questions asking about coverage, scope-governance sentences
+    naming their exception set, and workspace/evidence prose.
+Verdict: zero undefined aggregate phrases.
+```
+
+## 5. Temporary-directory and gitignore discipline
+
+```text
+$ git status --porcelain                     # at pkg6 audit start: empty (0 dirty/untracked)
+$ git ls-files --others --exclude-standard | wc -l   # 0 at audit start
+$ git check-ignore -v .specify/.tmp
+.specify/.gitignore:30:.tmp/	.specify/.tmp
+$ python3 scripts/python/scan-temp-usage.py --summary
+temp-directory violations: 0
+scanned files: 586
+allowlisted: 50
+rc=0
+$ git diff -U0 3152eaa21 -- shared templates skills docs scripts \
+    | grep '^+' | grep -v '^+++' | grep -nE '/tmp|/var/tmp|TMPDIR|mktemp' | wc -l
+0
+$ git diff --name-only 3152eaa21 -- .gitignore .specify/.gitignore \
+    templates/gitignore-specify-template | wc -l
+0
+```
+
+pkg6 writes only its four intended evidence files under `test-evidence/` (tracked-evidence
+deliverables, not scratch); no unignored scratch exists; `.gitignore` / `.specify/.gitignore`
+/ gitignore template untouched. Verdict: pass.
+
+## 6. Placeholders and active clarification markers
+
+```text
+$ python3 scripts/python/validate-requirements.py \
+    .specify/specs/128-requirements-sc-acceptance/requirements.md
+status: ok
+  [id-contiguous] pass (0)  [doc-order] pass (0)  [ref-resolvable] pass (0)
+  [marker-count] pass (0)   [dup-id] pass (0)     [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 366 lines, 32 definition rows, 3 shared strings
+0 error(s), 0 warning(s)   rc=0
+
+unquoted active `[NEEDS CLARIFICATION:` markers in added normative lines: 0
+whole-file mentions of the marker token in changed framework sources: rule/example text only
+  (templates/requirements-template.md pre-existing example rows + new guidance sentence in
+  code formatting; validate-requirements.py MARKER_RE definition + error message string)
+
+strict placeholder tokens (TODO|TBD|FIXME|XXX|PLACEHOLDER|{{|}}) in added normative lines: 0
+angle-bracket notation scan on added normative lines: 50 tokens / 16 distinct
+  <n> 18, <spec-dir> 11, <case> 4, <m> 4, <spec dir> 2, <ID>/<file>/<C-NNN>/<paths>/
+  <field>/<value>/<SPECS_DIR>/<SC-NNN>/<requirements scenario locator US<n> etc.
+  -> documented CLI argument notation, template skeleton placeholders (plan-template
+     `[<SC-NNN>]` row) or path notation; no unexpanded product placeholder in spec artifacts.
+Verdict: pass.
+```
+
+## 7. In-passing corrections and declaration
+
+- `shared/guidelines/requirements-guidelines.md`: new heading `### Acceptance Scenarios & SC
+  Citation` -> `### Acceptance Scenarios & SC Citation (验收场景与 SC 引用)` (FR-021 bilingual
+  expression; correction — unique reading of bilingual discipline on a new definition-face
+  heading, local and reversible, no downstream premise falsified). Mirror
+  `.specify/shared/guidelines/requirements-guidelines.md` re-synced with
+  `python3 scripts/python/sync-mirrors.py --write --only shared`; `--check` rc 0; `cmp` rc 0.
+- Evidence-sink enumeration alignment for T036 (PLAN-EDIT minor, no semantics/scope change):
+  `plan.md:252`, `data-model.md` E-9, `tasks.md` row 78 and T036 now name spec-root
+  `baseline-failed.txt` beside `coverage-baseline.txt` (FR-019 frozen-baseline binding;
+  pre-disclosure unique-reading disposition).
+- Guard run after the edits via the unique test entry:
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_requirements_sections_contract.py \
+    tests/contract/test_tech_agnostic_exception_contract.py \
+    tests/contract/test_sc_acceptance_gate_contract.py \
+    tests/contract/test_requirements_sc_scope_contract.py -q
+59 passed, 384 warnings in 6.98s   exit_code=0
+```
+
+## Verdict
+
+Added/modified normative text satisfies bilingual expression (0 new mechanical findings, new
+headings bilingual or verbatim-pinned), user-facing comprehension, Grounded Naming,
+Closed-Set Claims five elements (with the T037 literal-gap reading), temporary-directory and
+gitignore discipline; no unexpanded placeholders and no active clarification markers; zero
+undefined aggregate phrases. C-407 / FR-021 / SC-008 / SC-009 writing side holds.

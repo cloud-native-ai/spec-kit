@@ -1,0 +1,84 @@
+# T010 — Direction-1 verification guard run
+
+captured_at: 2026-12-22T17:22:34Z
+task: T010
+head_worktree_state: uncommitted edits T006–T009 (5 files changed, 13 insertions(+), 2 deletions(-))
+
+## command (verbatim T010)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py tests/contract/test_sdd_loop_driver_skill.py::test_c7_g5_discipline_lines_inlined tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_all_sections_present tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_sections_replace_placeholders tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads tests/contract/test_suite_tier_contract.py::test_the_two_slot_commands_request_the_full_tier tests/integration/test_skill_delegation_postprocessing.py tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_dispatch_recipes_tdd_segment.py tests/contract/test_expression_compatibility.py tests/contract/test_non_regression_070.py -q
+
+runner header:
+  # test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" ...
+  # test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+
+rc: 1
+result_summary: 11 failed, 52 passed, 8 warnings in 1.64s
+
+## dedicated new-guard run (green)
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py -q
+rc: 0
+result: 10 passed in 0.08s
+tests:
+  - test_pd01_owner_section_carries_the_fenced_discipline_block
+  - test_pd02_a_bans_fragmented_shell_reads_and_prefers_batch_tools
+  - test_pd02_b_merges_same_batch_read_only_checks_into_one_call
+  - test_pd02_c_reads_needed_ranges_not_whole_file_reposts
+  - test_pd02_d_runs_one_gate_after_batched_writes
+  - test_pd03_source_pointer_names_summary_first_and_escalation_ladder_no_threshold
+  - test_pd03_pointer_line_keeps_c11_self_containment_adjacency
+  - test_pd04_adjacent_surfaces_point_at_the_owner
+  - test_pd04_adjacent_surfaces_do_not_restate_the_five_categories
+  - test_pd08_owner_and_added_pointers_are_client_neutral
+
+## passing nodes in the T010 run (all direction-1 required pins except baseline failures)
+  - tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py (10/10)
+  - tests/contract/test_sdd_loop_driver_skill.py::test_c7_g5_discipline_lines_inlined
+  - tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_all_sections_present
+  - tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_sections_replace_placeholders
+  - tests/contract/test_suite_tier_contract.py::test_the_two_slot_commands_request_the_full_tier
+  - tests/integration/test_skill_delegation_postprocessing.py (all, new SHA-256 re-pin green)
+  - tests/contract/test_skill_delegation_owner_contract.py (all, new SHA-256 re-pin green)
+  - tests/contract/test_non_regression_070.py (all)
+  - tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_puts_the_package_boundary_between_test_writing_and_implementation
+  - tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_section_still_carries_the_stage_constant_and_package_boundary_literals
+  - tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_stricter_decomposition_bound_stays_with_wp_gate
+  - tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_marker_appears_once_across_the_driver_references
+
+## failing nodes: baseline-known (10) — all recorded in .specify/specs/136-sdd-loop-efficiency/baseline-failed.txt
+  1. tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+     baseline-failed.txt:173; AssertionError: references/dispatch-recipes.md:55 reads like a runtime obligation on a framework path (match='MUST 经 `.specify/`'); pre-existing, unrelated to our added lines (added lines c11-safe, see us1-hash-repin.txt)
+  2. tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order
+     baseline-failed.txt:83; line carries `../../internal/implement-feature/SKILL.md` Step 6 (pre-existing path rewrite)
+  3. tests/contract/test_dispatch_recipes_tdd_segment.py::test_zero_script_and_agent_template_changes_since_the_baseline
+     baseline-failed.txt:84; git diff --stat 1d6a6a8e9 -- scripts/ agents/ non-empty (22 files, pre-existing)
+  4. tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+     baseline-failed.txt:96; skill inventory drifted 60 -> 61 (pre-existing `internal/decide-batch`)
+  5. tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+     baseline-failed.txt:97; command set drifted 32 -> 33 (pre-existing `decide`)
+  6. tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+     baseline-failed.txt:98; pre-existing frozen-hash drift
+  7. tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+     baseline-failed.txt:99; pre-existing `src/specify_cli/_provenance.py` drift
+  8. tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+     baseline-failed.txt:100; pre-existing extra wiring references
+  9. tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+     baseline-failed.txt:101; pre-existing feedback-step removals
+ 10. tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+     baseline-failed.txt:102; pre-existing 067 requirements.md drift
+
+## failing node: expected transient pending serial mirror sync (T038) — 1
+ 11. tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_source_and_mirror_are_byte_identical
+     AssertionError: mirror drift on dispatch-recipes.md
+     cause: T009 edited the source dispatch-recipes.md while the runtime mirror
+            `.specify/skills/sdd-loop-driver/references/dispatch-recipes.md` is generated
+            only by `sync-mirrors.py --write` (owned by T038; no manual mirror edits allowed in this package).
+            Same deferral documented for test_c18_mirror_pair_no_drift in the T010 task row.
+     status: expected until T038; NOT a source/guard regression.
+
+## extra adjacent-surface regression check (not part of T010 list)
+command: --workers 4 on test_sdd_loop_driver_wp_{model,preset,coordination}.py, test_sdd_compat_containment.py, test_checkpoint_protocol.py, test_sdd_carrier_contract.py, test_workspace_isolation_contract.py, test_non_regression_064.py, test_line_envelope_contract.py, test_sdd_loop_driver_efficiency.py
+result: 3 failed, 327 passed
+  - test_checkpoint_protocol.py::test_the_goal_team_sentences_use_the_new_keys_and_the_stage_chain_is_unchanged -> baseline-failed.txt:18
+  - test_non_regression_064.py::test_ng_08_mirror_no_new_drift -> expected mirror-drift transient pending T038
+  - test_sdd_loop_driver_efficiency.py::test_di_05_delivery_and_mirror -> expected mirror-drift transient pending T038
+no new non-mirror regressions.

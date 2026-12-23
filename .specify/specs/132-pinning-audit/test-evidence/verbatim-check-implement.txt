@@ -1,0 +1,19 @@
+# Verbatim check (implement) — 2026-12-18 (T003, 承载 FR-001)
+# date: 2026-12-18T04:43:20Z
+# brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/132-pinning-audit/brief-requirements.md
+# requirements_path: .specify/specs/132-pinning-audit/requirements.md
+# method: python character-for-character comparison of brief §1.1 quoted commission vs requirements.md **Input** quoted payload
+
+brief_quote_chars=63
+requirements_quote_chars=63
+brief_quote='和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.'
+requirements_quote='和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.'
+exact_equal=True
+requirements_is_substring_of_brief=True
+char_match=True
+diff_positions=[]
+brief_sha256=9f3e4fe335d0e72d9027b7865b0a857c70163a837c739080af8375b11890abac
+requirements_sha256=9f3e4fe335d0e72d9027b7865b0a857c70163a837c739080af8375b11890abac
+requirements_line=18
+
+VERDICT: PASS

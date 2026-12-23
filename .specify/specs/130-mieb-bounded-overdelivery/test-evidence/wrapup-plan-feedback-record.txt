@@ -1,0 +1,13 @@
+{
+  "id": "20261218T031718Z-speckit-plan",
+  "path": ".specify/feedback/20261218T031718Z-speckit-plan.md",
+  "duplicate": false,
+  "count_since_submission": 892,
+  "open_count": 33,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 33,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}

@@ -1,0 +1,77 @@
+# T044 stage evidence closure audit (C-33)
+at: 2026-12-18 (worktree)
+
+## Required stage evidence files (existence, size, sha256)
+flow-class-lookup.txt: present non-empty bytes=558 lines=13 sha256=5ad223586272a8cfd3cdbb1661eabf8daeb6d118a28df240040974681f2132b6
+requirements-validator.txt: present non-empty bytes=331 lines=11 sha256=41a4c487bbdc8132aea6816d1baa91df050654116fdadb0f655764b92f81a565
+pre-analyze.txt: present non-empty bytes=297 lines=2 sha256=c3f2a7fbd666f2195cfa47d7507b93ca8e354a74620af1f423318e1dcff6ff73
+verbatim-check.txt: present non-empty bytes=820 lines=13 sha256=fc8b7fbdbb9997582c8f3d9a88131cde409e3aba016827376c24b4b9fb873009
+measurements-2026-12-18.txt: present non-empty bytes=3381 lines=61 sha256=bb1123a5bc2d2ae9ff2f46a897cc1a36f34e1c5ed32be5fb7cee2535271411f2
+requirements.jsonl: present non-empty bytes=1433 lines=1 sha256=54dda23f06b296b0a2e3e95a9d481abd3613ec0669dc832656d16df9f6ea56ca
+plan-measurements.txt: present non-empty bytes=7066 lines=127 sha256=d244c26b1b2a2a103433c45d3ac7fa16ce56869d3f8b92bce35df3c625c5104a
+plan-gates.txt: present non-empty bytes=4119 lines=84 sha256=97570192df489955433e39f102d317f2a38db38a489f48c474c1457227651a93
+plan-audit.md: present non-empty bytes=9829 lines=60 sha256=9e77a38e180f140cbc64d02f4c822d4fe37898107fadf5e1759b5b37c63b08f3
+plan.jsonl: present non-empty bytes=2054 lines=1 sha256=3b5fa55ced34ba35729d5422cb752b77163d18e7d663248b03f87314e5227180
+tasks-gates.txt: present non-empty bytes=3331 lines=64 sha256=e9b9f3c7c3bec7a25a3d914509faed99ce1613733a45a78d2c988c513349f506
+tasks.jsonl: present non-empty bytes=1411 lines=1 sha256=11856d16d1f6960f167d40894f3970c110763765eadf7e063d87041ed08822ca
+all_required_evidence_present=True
+
+## E3 stage-status rows (six fields + status + selection_basis)
+requirements.jsonl: stage=requirements row_type=stage-status status=not-run-docs-only missing_fields=[] changed_paths_count=10 changed_paths_doc_only=True
+  selection_basis=targeted-set-v1 with stage_base=3ee961a171565325fbab611b25f612746aa9c0ed: the stage changed spec, feature-registry, feature-detail and dated evidence documents only; no executable or test path changed, so no test run is applicable
+  has_targeted_set_v1=True stage_base_match=3ee961a171565325fbab611b25f612746aa9c0ed
+plan.jsonl: stage=plan row_type=stage-status status=not-run-docs-only missing_fields=[] changed_paths_count=15 changed_paths_doc_only=True
+  selection_basis=targeted-set-v1 with stage_base=2bdffee6a: the plan stage changed spec design artifacts, feature-registry, feature-detail and dated evidence documents only (plan.md, research.md, data-model.md, four contract files, quickstart.md, feature-ref.md, features.md, features/132-pinning-audit.md, test-evidence/plan-*.{txt,md,jsonl}); no executable or test path changed, so no test run is applicable
+  has_targeted_set_v1=True stage_base_match=2bdffee6a
+tasks.jsonl: stage=tasks row_type=stage-status status=not-run-docs-only missing_fields=[] changed_paths_count=6 changed_paths_doc_only=True
+  selection_basis=targeted-set-v1 with stage_base=0e22d9cd7: the tasks stage changed spec task-list, clause-coverage baseline, feature-registry, feature-detail and dated evidence documents only (tasks.md, coverage-baseline.txt, features.md, features/132-pinning-audit.md, test-evidence/tasks-gates.txt, test-evidence/tasks.jsonl); no executable or test path changed, so no test run is applicable
+  has_targeted_set_v1=True stage_base_match=0e22d9cd7
+
+## Key reading files (head lines)
+flow-class-lookup.txt:
+  unit_id: spec:132-pinning-audit
+  flow_class: execution
+  flow_type: -
+  source: declaration
+  marker: null
+  basis: null
+  neutral: false
+  
+pre-analyze.txt:
+  pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+  {"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 20, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-18T02:52:11Z"}
+requirements-validator.txt:
+  file: .specify/specs/132-pinning-audit/requirements.md
+  status: ok
+    [id-contiguous] pass (0)
+    [doc-order] pass (0)
+verbatim-check.txt:
+  # Verbatim check — 2026-12-18 (requirements stage, line 132-pinning-audit)
+  # Method: python compare of brief §1.1 commission original vs requirements.md **Input** quoted payload
+  INPUT verbatim: PASS (1 block compared character-for-character)
+  
+
+## Fixed identity (132 / slug pinning-audit / branch 132-pinning-audit)
+branch=132-pinning-audit branch_ok=True
+spec_dir=.specify/specs/132-pinning-audit spec_dir_basename=132-pinning-audit
+requirements_branch_line_present=True
+requirements_title_present=True
+spec_dirs_with_132=['132-pinning-audit']
+feature_detail_present=True feature_detail_bytes=22191
+features_index_132_row=True
+create_new_requirements_not_run_recorded=True
+flow_class_lookup_unit_id_ok=True
+
+## Existing spec dirs (129 and earlier) byte-identical to feature base
+existing_spec_dir_changes_vs_base=[] (must be empty)
+existing_spec_dir_untracked=[] (must be empty)
+base_spec_dirs=111 current_spec_dirs=112 added_spec_dirs=['132-pinning-audit'] removed_spec_dirs=[]
+
+## Requirements **Input** verbatim (re-verified)
+exact_equal=True chars=63
+
+## Reading
+stage_evidence_closure=PASS
+fixed_identity=PASS
+existing_spec_dirs_untouched=PASS
+create_new_requirements_not_run=recorded

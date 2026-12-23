@@ -1,0 +1,44 @@
+# Plan-stage same-author audit — 133-loop-state-recovery (2026-12-18)
+
+Condition: same-author (the plan artifacts — plan.md, research.md, data-model.md, contracts/, quickstart.md, feature-ref.md — were authored in this session by the same agent that runs the Constitution Check and Post-Generation Quality Gate scoring). Per `.specify/shared/workflow/objective-analysis-gate.md`, detection was delegated to two fresh-context read-only subagents with disjoint scopes:
+
+- **Audit A — Constitution compliance & scope closure**: constitution v1.23.0 (26 principles) vs plan.md § Constitution Check; Decision Tensions admissibility; Expected Artifact Set / lifecycle target; Execution Premises; Inherited Blockers; scope-closure & closed value domains; client-neutral doc constraints.
+- **Audit B — Post-generation quality & internal consistency**: research.md, data-model.md, four contract files, quickstart.md, feature-ref.md, plan template integrity & Phase 1 summary counts, clause→FR/SC coverage, quickstart premises/routes, cross-artifact contradictions.
+
+Both agents were instructed to assume defects exist and to derive severity from the propagation surface (first field). Both returned explicit completion lines (`AUDIT-A-DONE`, `AUDIT-B-DONE`).
+
+## Audit A — findings and disposition
+
+| Propagation | Severity | Location | Issue | Disposition |
+|---|---|---|---|---|
+| `contracts/recovery-program.contract.md` | major | plan/research/contracts/data-model/quickstart | Plan added a new global `--run-id` option accepted by all actions, not authorized/enumerated by 133 requirements (only six recovery flags) nor traced to LS-03. | **Fixed**: `--run-id` removed from all design artifacts (C-17/C-18/C-22/C-62, data-model flag matrix, quickstart commands/premises, research R-01/R-02/R-10). Run identity now comes only from the snapshot envelope `run_id` (Registry/spine). Recorded as R-16f explanatory note only. |
+| `test-evidence/plan-gates.txt` | major | plan.md Constitution Check rows VI/XVI/XXII, Phase 1 summary | Evidence files `plan-gates.txt`, `plan.jsonl`, `plan-audit.md`, `research-measurements.txt` did not exist at audit time; `checkpoints/03-plan.md` is a driver-created checkpoint. | **Fixed**: `test-evidence/plan-gates.txt` (actual final gate readings), `plan.jsonl`, `plan-audit.md`, `research-measurements.txt` created before close-out; row XXII reworded to "方向审计按驱动协议由驱动 checkpoint 记录" (not claimed as author-created). |
+| `none` | major | plan.md T-001 / T-002 | Both Decision Tension records had pole_b satisfied by the chosen option (admissibility criterion 3): T-001 pole_b claimed "no SP conflict / no runtime dependency" (satisfied), T-002 pole_b claimed "stdlib/ordinary FS only" (satisfied). | **Fixed**: pole_b rewritten to the genuinely sacrificed pole — T-001 pole_b = violation codes named 1:1 by 065 SP clauses with no external vocabulary/mapping; T-002 pole_b = automatic lock release after writer crash with zero-intervention re-entry. `validate-decision-tensions.py` re-run: ok, 0 error / 0 warning, 2 records. |
+| `contracts/interruption-forms.contract.md` | minor | C-55 vs C-53; plan row XIV | "state-awareness.md is unique owner including driver lifecycle rules" conflicted with FR-006/C-53 placing lifecycle rules in SKILL.md Hard Requirements. | **Fixed**: C-55 now splits ownership — state-awareness.md owns engine behavior/rule tables; driver lifecycle rules live in SKILL.md Hard Requirements (C-53) and point to the owner reference for details; plan row XIV aligned. |
+| `contracts/recovery-program.contract.md` | minor | C-30 vs FR-007 / Edge Cases | FR-007 literally says `--salvage` is legal only for `resume` (non-resume exit 2), while FR-009/US3 scenario 3 require salvage on `retry(salvage-not-recorded)`. Plan resolved silently. | **Fixed**: recorded plan adjudication in research R-16a + plan § Phase 0 adjudication bullets + C-30 inline note; requirements left as clarify-fixed upstream text. |
+
+## Audit B — findings and disposition
+
+| Propagation | Severity | Location | Issue | Disposition |
+|---|---|---|---|---|
+| `tests/integration/test_loop_state_recovery_matrix.py` | major | C-20 | Exit-ladder parenthetical excluded `action=stop` from exit 1 on `refused`/`locked`/`failed`, contradicting C-20 itself and FR-007/FR-011. | **Fixed**: parenthetical removed — exit 0 only for successful evaluation/application (incl. successful stop and already-applied); any `refused`/`locked`/`failed` exits 1 regardless of action. |
+| `test-evidence/plan-gates.txt` | major | quickstart.md S-1 table | S-1 showed old requirements-stage pre-analyze reading (`advisories=0 clauses=0 files=2`) which is no longer reproducible after plan files exist. | **Fixed**: S-1 table now shows the plan-stage readings actually run on the final artifact set (`decision=pass errors=0 advisories=81 fr=20 sc=10 clauses=70 files=11`; decision-tensions ok 437 lines/2 records; validate-requirements ok). |
+| `test-evidence/plan-gates.txt` | minor | plan/quickstart evidence pointers | Named evidence files missing on disk. | **Fixed**: all four evidence files created (see Audit A row 2). |
+| `plan.md` | minor | plan.md line 404 | Residual literal `[NEEDS CLARIFICATION]` token while claiming zero. | **Fixed**: reworded to "待澄清项计数为 0（requirements `marker-count` pass）". |
+| `research.md` | minor | R-03 | Said violation output order C-02→C-09; C-11 specifies C-03→C-10. | **Fixed**: R-03 corrected to C-03→C-10. |
+| `none` | minor | requirements.md § 现状锚点 | Requirements claims parent Feature 065 has 17 SC definitions; measured 10 (`SC-001`…`SC-010`). | **Adjudicated-with-note**: upstream requirements untouched (clarify-fixed); plan Phase 0 adjudication R-16e records actual count 10 and uses measured values. |
+| `none` | minor | requirements.md line 51; research M-01 | Anchor drift: refusal_envelope starts at 2115 (requirements cites 2118–2128); parser action line 3089 (research wrote 3098). | **Fixed** in research M-01 (2115/2122, line 3089); upstream requirements anchor noted as dated record. |
+| `data-model.md` | minor | I-08 | "部分失败可回滚不保证" implied rollback may occur; C-33 requires no rollback and no deletion. | **Fixed**: I-08 now states partial failure does not roll back or delete already-moved files and does not increment attempt. |
+| `contracts/interruption-forms.contract.md` | minor | C-51 vs FR-005 | FR-005 wording "terminal last_verdict contradicts running" vs C-51 any present `!= RUNNING`. | **Fixed**: C-51 notes the C-09 consistency reading (any recorded non-RUNNING verdict contradicts running, incl. terminal and INCOMPLETE/ANOMALY/NO_SIGNAL); R-16d records adjudication. |
+| `contracts/recovery-program.contract.md` | minor | C-17/C-26 vs Q-04 | `--window` on watch dry-run and `--break-lock` without `--apply` wording needed explicit resolution. | **Fixed**: C-17 states `--window` legal when adjudicated action is watch (dry-run only reports plan), `--break-lock` without `--apply` exits 2; R-16b/R-16c record adjudication. |
+| `tests/unit/test_loop_state_spine_recovery.py` | minor | quickstart S-3 | Route (b) named unit module without concrete planned test function names. | **Fixed**: S-3 route (b) and C-65 name planned functions `test_heartbeat_stalled_warning_and_inverse_samples`, `test_lifecycle_spine_violation_and_exclusions`, `test_interruption_order_i1_i8_and_ladder_insertion`. |
+
+## Post-fix re-verification (2026-12-18)
+
+- `pre-analyze-check.py --spec-dir .specify/specs/133-loop-state-recovery --stage plan --repo .` → decision=pass, 0 errors / 81 advisories (64 external-clause + 17 missing-path, all expected).
+- `validate-decision-tensions.py --spec .specify/specs/133-loop-state-recovery` → status ok, 0 error / 0 warning, 2 records.
+- `validate-requirements.py .specify/specs/133-loop-state-recovery/requirements.md` → status ok, 0 error / 0 warning (403 lines / 30 definition rows / 8 shared strings).
+- `clause_extract.py` on 4 contract files → all `md-bold-closed`, 16 + 32 + 9 + 13 = 70 clauses C-01…C-70 contiguous.
+- `sync-mirrors.py --check --only skills/external/sdd-loop-driver` → ok (35 files, byte-identical), rc 0.
+- Audit verification notes: 26 Constitution Check rows verified verbatim vs v1.23.0; EAS categories in closed set; all 9 extracted 058 rows disposed; no deliberation-marker leaks found; FR 20/20 and SC 10/10 traceability complete; Fact Impact Sweep F-1…F-14 hit sets match.
+- Downgrade rate: 0 findings downgraded at validation — Audit A reported 3 major + 2 minor, Audit B 2 major + 9 minor; all confirmed findings were repaired by the author (majors: `--run-id` removal, evidence files, decision-tension rewrite, C-20 exit ladder, S-1 readings) and deterministic gates were rerun after the fixes. Validation pass was not separately staffed (single detection wave per scope + author fixes + deterministic gates; same shape as the 125/129 precedent).

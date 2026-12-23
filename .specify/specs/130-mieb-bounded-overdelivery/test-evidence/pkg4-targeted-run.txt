@@ -1,0 +1,101 @@
+# pkg4 targeted set — five MIEB guard modules (2026-12-18)
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py --names-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg4-targeted-failed-names.txt
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [167 items]
+
+........................................FF.............................. [ 43%]
+........................................................................ [ 86%]
+...............F.......                                                  [100%]
+=================================== FAILURES ===================================
+______ test_ambient_section_exists_exactly_once_in_template_and_live_file ______
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_ambient_section_exists_exactly_once_in_template_and_live_file():
+        for name, text in (("template", _template_text()), ("live", _live_text())):
+            count = text.count(SECTION_HEADING)
+            if count == 0:
+>               raise AssertionError(
+                    "missing subject: the ambient MIEB section %r is absent from the %s file (C-08)"
+                    % (SECTION_HEADING, name)
+                )
+E               AssertionError: missing subject: the ambient MIEB section '## MIEB (Make It Even Better · 我可以做的更好)' is absent from the template file (C-08)
+
+tests/contract/test_mieb_owner.py:885: AssertionError
+_ test_ambient_section_is_summary_plus_pointer_with_no_table_and_no_owner_rule_text _
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_ambient_section_is_summary_plus_pointer_with_no_table_and_no_owner_rule_text():
+>       body = _ambient_body(_template_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_mieb_owner.py:909: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# Project Instructions for AI Agents\n\n## Project Overview\n[Brief summary of what the LLM need to know, key informa...ew anti-pattern is recorded as feedback and lands in the registry through the improvement flow, never appended here.\n'
+
+    def _ambient_body(text: str) -> str:
+        lines = text.splitlines()
+        try:
+            start = lines.index(SECTION_HEADING)
+        except ValueError:
+>           raise AssertionError(
+                "missing subject: the ambient MIEB section %r is absent from the surface under "
+                "test; the clause cannot be judged until the section lands and the live file is "
+                "regenerated (C-08)" % SECTION_HEADING
+            ) from None
+E           AssertionError: missing subject: the ambient MIEB section '## MIEB (Make It Even Better · 我可以做的更好)' is absent from the surface under test; the clause cannot be judged until the section lands and the live file is regenerated (C-08)
+
+tests/contract/test_mieb_owner.py:868: AssertionError
+_____ test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two _____
+[gw96] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-32863/popen-gw96/test_out_of_schema_reading_is_0')
+
+    def test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two(tmp_path):
+        repo, user, agent, candidates = _scenario(tmp_path, _user(), _agent(1), [_cand("c1")])
+        mutant = _mutant_engine_with_an_extra_field(tmp_path)
+        control = _run(
+            "--user-projection", user, "--agent-projection", agent,
+            "--candidates", candidates, "--repo", repo, "--json",
+        )
+        assert control.returncode == 0, "the unmutated engine did not complete: %s" % control.stderr
+        assert "seeded_extra" not in control.stdout
+    
+        def invoke(engine, machine):
+            argv = [
+                sys.executable, str(engine),
+                "--user-projection", str(user),
+                "--agent-projection", str(agent),
+                "--candidates", str(candidates),
+                "--repo", str(repo),
+            ]
+            if machine:
+                argv.append("--json")
+            return subprocess.run(argv, cwd=str(REPO_ROOT), capture_output=True, text=True)
+    
+        for machine in (True, False):
+            proc = invoke(mutant, machine)
+>           assert proc.returncode == 2, (
+                "an out-of-schema reading exited %d on the %s face; the input-error status is 2 "
+                "(C-26)" % (proc.returncode, "machine" if machine else "human")
+            )
+E           AssertionError: an out-of-schema reading exited 0 on the machine face; the input-error status is 2 (C-26)
+E           assert 0 == 2
+E            +  where 0 = CompletedProcess(args=['/usr/bin/python3', '/tmp/pytest-of-agent/pytest-32863/popen-gw96/test_out_of_schema_reading_is..."\n      }\n    ],\n    "no_over_delivery": null\n  },\n  "seeded_extra": "outside-the-closed-schema"\n}\n', stderr='').returncode
+
+tests/contract/test_mieb_engine.py:1557: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_mieb_owner.py::test_ambient_section_exists_exactly_once_in_template_and_live_file
+FAILED tests/contract/test_mieb_owner.py::test_ambient_section_is_summary_plus_pointer_with_no_table_and_no_owner_rule_text
+FAILED tests/contract/test_mieb_engine.py::test_out_of_schema_reading_is_refused_naming_the_field_with_exit_two
+======================== 3 failed, 164 passed in 6.62s =========================
+# failed-name list written: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg4-targeted-failed-names.txt (3 entries) passes=1
+rc=1

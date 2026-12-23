@@ -1,0 +1,6 @@
+# pre-analyze requirements gate — captured 2026-12-21T07:19:01Z
+# command: python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/134-skill-delegation --stage requirements --repo .
+--- stdout+stderr ---
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 34, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-21T07:19:01Z"}
+rc=0

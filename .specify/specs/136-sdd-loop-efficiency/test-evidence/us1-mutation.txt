@@ -1,0 +1,35 @@
+# T011 — Direction-1 mutation drill (PD-07)
+
+captured_at: 2026-12-22T17:23:03Z
+task: T011
+subject: skills/external/sdd-loop-driver/references/stage-prompts.md
+pre-drill_commit: 798738ca7 (T006–T010 part commit)
+
+## captured content hash (before mutation)
+sha_before: 7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656
+
+## mutation applied (temporary only)
+removed from § 第②段 fenced block the single discipline line:
+  - 批处理纪律 (c)：只读任务所需行段/条款，不要整文件反复注入。
+sha_mutated: 7600c2ec2df8cdf95c1e742ca088a5f6d3c5f9dcfbe97a2e5ebded84af5f6849
+
+## red run (mutated tree)
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py -q
+rc: 1
+result: 1 failed, 9 passed in 0.09s
+failing_test_names:
+  - tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py::test_pd02_c_reads_needed_ranges_not_whole_file_reposts
+assertion_summary:
+  AssertionError: PD-02(c) missing: read only the needed line ranges/clauses, not whole-file reposts
+
+## restore
+restored_bytes_identical_to_capture: True
+sha_restored: 7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656 (equals sha_before)
+git diff --exit-code -- skills/external/sdd-loop-driver/references/stage-prompts.md: rc=0, empty diff (mutation-only diff empty)
+
+## green re-run after restore
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py -q
+rc: 0
+result: 10 passed in 0.08s

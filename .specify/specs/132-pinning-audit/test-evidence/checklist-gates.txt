@@ -1,0 +1,102 @@
+# Checklist-stage gate readings — 132-pinning-audit — 2026-12-18
+# Captured at: 2026-12-18T03:30:36Z (UTC); all commands run from the worktree root with python3
+# stage_base = eda2cd8d2 (tasks checkpoint); worktree = /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit
+
+## 0. prerequisite (check-prerequisites.sh --json --include-plan --include-tasks)
+$ bash .specify/scripts/bash/check-prerequisites.sh --json --include-plan --include-tasks
+{"REQUIREMENTS_DIR":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit/.specify/specs/132-pinning-audit","REQUIREMENT_ID":"132","FEATURE_ID":"120","FEATURE_NAME":"Pinning Methodology（钉住方法论）","AVAILABLE_DOCS":["plan.md","research.md","data-model.md","contracts/","quickstart.md","checklists/","feature-ref.md","tasks.md"],"MODE":"C","WRITABLE":true}
+exit=0
+
+## 1. validate-requirements (read-only deterministic checker; requirements.md unchanged)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/132-pinning-audit/requirements.md
+file: .specify/specs/132-pinning-audit/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 369 lines, 30 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## 2. validate-checklist (structural mode; required gate — exit 0 and status=ok)
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/132-pinning-audit/checklists/requirements-quality-2026-12-18.md --requirements .specify/specs/132-pinning-audit/requirements.md --json
+{
+  "file": ".specify/specs/132-pinning-audit/checklists/requirements-quality-2026-12-18.md",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "chk-contiguous",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "traceability",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "forbidden-leading",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "file-line",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "soft-cap",
+      "status": "pass",
+      "count": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {
+    "lines": 99,
+    "items": 40,
+    "traceable": 40,
+    "traceability_ratio": 1.0
+  }
+}
+exit=0
+(same JSON payload saved at .specify/specs/132-pinning-audit/test-evidence/checklist-validator-requirements-quality-2026-12-18.json)
+
+## 3. pre-analyze-check stage domain (tool-coverage reading; not an artifact failure)
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/132-pinning-audit --stage checklist --repo .
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+exit=2 — the stage domain is {requirements,plan,tasks}; no checklist operator exists (same reading as the 124 / 125 / 127 / 129 precedent). Recorded as tool coverage, not a gate failure.
+
+## 4. flow-class lookup (once per stage; execution class -> gate set unchanged)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:132-pinning-audit"
+unit_id: spec:132-pinning-audit
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+## 5. G-checklist-reader + duplicate face (doc-consistency-check on the NEW dated checklist)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader,duplicate --path .specify/specs/132-pinning-audit/checklists/requirements-quality-2026-12-18.md
+doc-consistency-check: verify
+checked_at: 2026-12-18T03:30:37Z
+faces: reader=pass duplicate=pass
+files_scanned: 1
+findings: 0
+exit=0
+# reader declaration: **Readers**: at file line 5 (non-empty line 4), **Reading scenario**: at file line 6 (non-empty line 5) — both within the first 40 non-empty lines
+
+## 6. test budget
+status=not-run-docs-only (targeted-set-v1; stage_base=eda2cd8d2); docs-only stage — no test suite executed; no bare pytest invoked.
+E3 row recorded in test-evidence/checklist.jsonl.

@@ -1,0 +1,248 @@
+# Scope closure audit — T032 — 129-docs-evidence-gate
+# date: 2026-12-16
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+# HEAD at capture: 6bdacf373 (+ untracked evidence files: 1)
+# BASELINE: 3152eaa21 (feature base commit)
+# command: git diff --name-only 3152eaa21..HEAD union git status --porcelain untracked/modified union audit output itself
+change_set_total=129
+
+## Classification counts (T032 three-way + separately disclosed orchestration classes)
+EAS-named (plan.md Expected Artifact Set named members): 22 (of 22 declared; all 22 present: True)
+spec-subtree evidence class (test-evidence/ + notes/ + coverage-baseline.txt): 70
+spec-subtree workflow artifact (requirements.md + checklists/ + checkpoints/, not named in EAS): 9
+driver slot baseline-failed.txt (spec-subtree, non-EAS capture artifact): 1
+framework stage-accounting (driver exec-quant/feedback/retention/session/observer records): 27
+VIOLATION (feature-authored paths outside the declared artifact classes): 0
+
+## Literal containment reading (SC-010 allowed-delta set)
+literal_allowed_set (22 EAS named U named spec-subtree evidence class) = 92
+change_set_minus_literal_allowed_set = 37
+  classes among the delta: spec-subtree workflow artifacts 9 + driver slot 1 + framework stage-accounting 27
+  reading: all 37 delta paths are orchestration/framework-produced records or spec-tree workflow artifacts committed by the SDD driver across stages; none is a feature-authored change outside the declared artifact classes (violations = 0). Literal change_set - (EAS U evidence class) is non-empty on these named framework classes (same disclosed form as 125 SC-009); no path in the delta touches product/docs/existing-spec surfaces.
+
+== EAS-named — plan.md Expected Artifact Set named members (22) ==
+  .specify/features.md
+  .specify/features/129-docs-evidence-gate.md
+  .specify/scripts/python/doc-consistency-check.py
+  .specify/shared/workflow/expression-gates.md
+  .specify/skills/create-docs/references/engine-invocations.md
+  .specify/skills/create-docs/scripts/docs-utils.py
+  .specify/specs/129-docs-evidence-gate/contracts/dual-identity-and-guards.contract.md
+  .specify/specs/129-docs-evidence-gate/contracts/evidence-face.contract.md
+  .specify/specs/129-docs-evidence-gate/contracts/expression-gates-wiring.contract.md
+  .specify/specs/129-docs-evidence-gate/contracts/validate-baseline.contract.md
+  .specify/specs/129-docs-evidence-gate/data-model.md
+  .specify/specs/129-docs-evidence-gate/feature-ref.md
+  .specify/specs/129-docs-evidence-gate/plan.md
+  .specify/specs/129-docs-evidence-gate/quickstart.md
+  .specify/specs/129-docs-evidence-gate/research.md
+  .specify/specs/129-docs-evidence-gate/tasks.md
+  .specify/specs/129-docs-evidence-gate/verification.md
+  scripts/python/doc-consistency-check.py
+  shared/workflow/expression-gates.md
+  skills/external/create-docs/references/engine-invocations.md
+  skills/external/create-docs/scripts/docs-utils.py
+  tests/contract/test_docs_evidence_gate.py
+
+== spec-subtree evidence class — test-evidence/ + notes/ + coverage-baseline.txt (70) ==
+  .specify/specs/129-docs-evidence-gate/coverage-baseline.txt
+  .specify/specs/129-docs-evidence-gate/notes/pre-change-measurements.md
+  .specify/specs/129-docs-evidence-gate/notes/quickstart-run.md
+  .specify/specs/129-docs-evidence-gate/notes/red-first-evidence.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze.jsonl
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze/a1-findings.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze/a2-findings.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze/a3-findings.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze/merged-report.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze/r2-a1-findings.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze/r2-a2-findings.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/analyze/r2-a3-findings.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/checklist-gates.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/checklist-selfcheck.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/checklist-spec-readings.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/checklist.jsonl
+  .specify/specs/129-docs-evidence-gate/test-evidence/clarify-facts.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/clarify-gates.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/clarify.jsonl
+  .specify/specs/129-docs-evidence-gate/test-evidence/cli-compat.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/coverage-accounting.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/existing-guards.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/flow-class-lookup-before.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/flow-class-lookup.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/gate-then-commit.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/guard-collection.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/guard-suite.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/implement-baseline-2026-12-16.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/implement.jsonl
+  .specify/specs/129-docs-evidence-gate/test-evidence/loop-state-analyze.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/loop-state-checklist.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/loop-state-clarify.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/loop-state-plan.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/loop-state-requirements.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/loop-state-tasks.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/measurements-2026-12-16.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/mirror-dual-shape.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/mirror-parity.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/osot-check.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/pkg2-stage-status.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/pkg2-targeted-failed-names.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/pkg3-stage-status.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/pkg3-targeted-failed-names.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/pkg4-targeted-failed-names.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/plan-audit.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/plan-gates.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/plan.jsonl
+  .specify/specs/129-docs-evidence-gate/test-evidence/pre-analyze.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/red-first-2026-12-16.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/repair-r1-gates.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/repair-r1-notes.md
+  .specify/specs/129-docs-evidence-gate/test-evidence/repair-r1-plan-audit.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/requirements-validator.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/requirements.jsonl
+  .specify/specs/129-docs-evidence-gate/test-evidence/research-measurements.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/scope-closure.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/tasks-gates.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/tasks.jsonl
+  .specify/specs/129-docs-evidence-gate/test-evidence/us1-inline-code.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/us2-untracked.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/us3-pointer-only.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/us4-validate-compat.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/verbatim-check-implement.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/verbatim-check.txt
+  .specify/specs/129-docs-evidence-gate/test-evidence/workspace-analyze.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/workspace-checklist.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/workspace-clarify.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/workspace-plan.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/workspace-requirements.json
+  .specify/specs/129-docs-evidence-gate/test-evidence/workspace-tasks.json
+
+== spec-subtree workflow artifact — requirements.md + checklists/ + checkpoints/ (9) ==
+  .specify/specs/129-docs-evidence-gate/checklists/requirements-quality-2026-12-16.md
+  .specify/specs/129-docs-evidence-gate/checklists/requirements.md
+  .specify/specs/129-docs-evidence-gate/checkpoints/01-requirements.md
+  .specify/specs/129-docs-evidence-gate/checkpoints/02-clarify.md
+  .specify/specs/129-docs-evidence-gate/checkpoints/03-plan.md
+  .specify/specs/129-docs-evidence-gate/checkpoints/04-tasks.md
+  .specify/specs/129-docs-evidence-gate/checkpoints/05-checklist.md
+  .specify/specs/129-docs-evidence-gate/checkpoints/06-analyze.md
+  .specify/specs/129-docs-evidence-gate/requirements.md
+
+== driver slot — baseline-failed.txt (1) ==
+  .specify/specs/129-docs-evidence-gate/baseline-failed.txt
+
+== framework stage-accounting — driver records (27) ==
+  .qoder/agents/sdd-observer-129-docs-evidence-gate.agent.md
+  .specify/agents/instances/sdd-observer-129-docs-evidence-gate.agent.md
+  .specify/exec-quant/records/20261216T080410800842Z-fa13a5b3.json
+  .specify/exec-quant/records/20261216T081333590384Z-1a8d7907.json
+  .specify/exec-quant/records/20261216T082948967909Z-74f518ff.json
+  .specify/exec-quant/records/20261216T083849833402Z-89425720.json
+  .specify/exec-quant/records/20261216T084308583215Z-1772d79d.json
+  .specify/exec-quant/records/20261216T090601326873Z-c86dd1e5.json
+  .specify/feedback/20261216T080410Z-speckit-requirements.md
+  .specify/feedback/20261216T081346Z-speckit-clarify.md
+  .specify/feedback/20261216T082955Z-speckit-plan.md
+  .specify/feedback/20261216T083850Z-speckit-tasks.md
+  .specify/feedback/20261216T084314Z-skill-create-checklist.md
+  .specify/feedback/20261216T090610Z-speckit-analyze.md
+  .specify/retention/closeout/20261216T080422Z-r20261216T075246Z-129a-129-docs-evidence-gate-requirements.md
+  .specify/retention/closeout/20261216T081400Z-r20261216T075246Z-129a-129-docs-evidence-gate-clarify.md
+  .specify/retention/closeout/20261216T083002Z-r20261216T075246Z-129a-129-docs-evidence-gate-plan.md
+  .specify/retention/closeout/20261216T083857Z-r20261216T075246Z-129a-129-docs-evidence-gate-tasks.md
+  .specify/retention/closeout/20261216T084323Z-r20261216T075246Z-129a-129-docs-evidence-gate-checklist.md
+  .specify/retention/closeout/20261216T090617Z-r20261216T075246Z-129a-129-docs-evidence-gate-analyze.md
+  .specify/session/20261209T051038Z-run-determination-speckit-tasks-r20261209t050100z.md
+  .specify/session/20261216T080406Z-run-determination-speckit-requirements-r20261216t075246z-129.md
+  .specify/session/20261216T081333Z-run-determination-speckit-clarify-r20261216t075246z-129a.md
+  .specify/session/20261216T082948Z-run-determination-speckit-plan-r20261216t075246z-129a.md
+  .specify/session/20261216T083845Z-run-determination-speckit-tasks-r20261216t075246z-129a.md
+  .specify/session/20261216T084306Z-run-determination-skill-create-checklist-r20261216t075246z-1.md
+  .specify/session/20261216T090558Z-run-determination-speckit-analyze-r20261216t075246z-129a.md
+
+== VIOLATION (0) ==
+
+== literal containment delta (paths outside 22 EAS U named evidence class) ==
+  OUT .qoder/agents/sdd-observer-129-docs-evidence-gate.agent.md  [framework-stage-accounting]
+  OUT .specify/agents/instances/sdd-observer-129-docs-evidence-gate.agent.md  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T080410800842Z-fa13a5b3.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T081333590384Z-1a8d7907.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T082948967909Z-74f518ff.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T083849833402Z-89425720.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T084308583215Z-1772d79d.json  [framework-stage-accounting]
+  OUT .specify/exec-quant/records/20261216T090601326873Z-c86dd1e5.json  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T080410Z-speckit-requirements.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T081346Z-speckit-clarify.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T082955Z-speckit-plan.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T083850Z-speckit-tasks.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T084314Z-skill-create-checklist.md  [framework-stage-accounting]
+  OUT .specify/feedback/20261216T090610Z-speckit-analyze.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T080422Z-r20261216T075246Z-129a-129-docs-evidence-gate-requirements.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T081400Z-r20261216T075246Z-129a-129-docs-evidence-gate-clarify.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T083002Z-r20261216T075246Z-129a-129-docs-evidence-gate-plan.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T083857Z-r20261216T075246Z-129a-129-docs-evidence-gate-tasks.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T084323Z-r20261216T075246Z-129a-129-docs-evidence-gate-checklist.md  [framework-stage-accounting]
+  OUT .specify/retention/closeout/20261216T090617Z-r20261216T075246Z-129a-129-docs-evidence-gate-analyze.md  [framework-stage-accounting]
+  OUT .specify/session/20261209T051038Z-run-determination-speckit-tasks-r20261209t050100z.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T080406Z-run-determination-speckit-requirements-r20261216t075246z-129.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T081333Z-run-determination-speckit-clarify-r20261216t075246z-129a.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T082948Z-run-determination-speckit-plan-r20261216t075246z-129a.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T083845Z-run-determination-speckit-tasks-r20261216t075246z-129a.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T084306Z-run-determination-skill-create-checklist-r20261216t075246z-1.md  [framework-stage-accounting]
+  OUT .specify/session/20261216T090558Z-run-determination-speckit-analyze-r20261216t075246z-129a.md  [framework-stage-accounting]
+  OUT .specify/specs/129-docs-evidence-gate/baseline-failed.txt  [driver-slot]
+  OUT .specify/specs/129-docs-evidence-gate/checklists/requirements-quality-2026-12-16.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/checklists/requirements.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/checkpoints/01-requirements.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/checkpoints/02-clarify.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/checkpoints/03-plan.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/checkpoints/04-tasks.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/checkpoints/05-checklist.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/checkpoints/06-analyze.md  [spec-workflow-artifact]
+  OUT .specify/specs/129-docs-evidence-gate/requirements.md  [spec-workflow-artifact]
+
+## Forbidden-surface and mechanism checks
+docs/ touched = 0 []
+existing spec dirs touched (outside 129) = 0 []
+.specify/history touched = 0 []
+command templates touched = 0 []
+added .py files = ['tests/contract/test_docs_evidence_gate.py'] (only the declared guard module tests/contract/test_docs_evidence_gate.py)
+new command files = []
+docs/.speckit/validate-baseline.json exists in repo = False (consumer declaration; not created here)
+unchanged_vs_base: shared/guidelines/confirmation-gates.md -> True
+unchanged_vs_base: shared/workflow/evidence-step.md -> True
+unchanged_vs_base: shared/guidelines/single-run-evidence.md -> True
+unchanged_vs_base: scripts/python/scan-confirmation-gates.py -> True
+unchanged_vs_base: scripts/python/scan-temp-usage.py -> True
+network_imports_in scripts/python/doc-consistency-check.py = []
+network_imports_in skills/external/create-docs/scripts/docs-utils.py = []
+network_imports_in tests/contract/test_docs_evidence_gate.py = []
+auto_commit_calls_in scripts/python/doc-consistency-check.py = 0
+auto_commit_calls_in skills/external/create-docs/scripts/docs-utils.py = 0
+existing evidence annotation lines removed in *.md diff = 2 (both are the superseded marker rule sentence in shared/workflow/expression-gates.md and its mirror .specify/shared/workflow/expression-gates.md replaced by the prose-view rule sentence per C-17a; zero removed lines in docs/ or existing specs)
+evidence annotation lines added in *.md diff = 44 (rule sentence in owner expression-gates.md + new spec/subtree docs; docs/ untouched)
+
+## Structural invariants (inside allowed set)
+python_syntax: 3 changed .py files parsed, errors=[]
+unresolved_placeholders_added_or_present_in_product_diff=[]
+heading_subsequence shared/workflow/expression-gates.md: base=18 head=18 base_subsequence=True added=[]
+heading_order skills/external/create-docs/references/engine-invocations.md: base ## sections=3 head ## sections=3; section order preserved=True (Notes lifecycle -> Validate -> Audit); the single ## Validate title was extended with 'and the baseline store' and 3 ### subsections were added inside it by T015 (owner-doc update within EAS); no existing section removed or reordered
+pointer_resolution={'plan.md EAS exists': True, 'contracts 4 exist': True, 'feature detail exists': True, 'engine-invocations § Validate exists': True, 'expression-gates references docs-utils+engine-invocations Validate': True, 'all 22 EAS members exist on disk': True}
+mirror_pairs_byte_identical={'scripts/python/doc-consistency-check.py': True, 'skills/external/create-docs/scripts/docs-utils.py': True, 'shared/workflow/expression-gates.md': True, 'skills/external/create-docs/references/engine-invocations.md': True}
+
+## Writing discipline (bilingual core concepts, user-facing comprehension, closed-set-claims five elements)
+bilingual_core_concepts={'散文视图+prose view': True, 'untracked 基线+untracked baseline': True, 'pointer-only commit+指针提交': True, 'gate-then-commit': True}
+user_facing_input_error_prefix_present=True
+SC-010 closed-set-claims five elements (requirements.md):
+  1. baseline reference: feature base 3152eaa21 -> True
+  2. comparison unit (plan-declared artifact classes) -> True
+  3. allowed delta source (EAS named members mapped/guarded U spec-subtree evidence class) -> True
+  4. complement assertion + structural invariants -> True
+  5. undefined aggregate terms cleared -> True
+  SC-010 statement: - **SC-010**: 范围闭合与写作合规（closed-set-claims 五要件）：基线参照物 = feature base 提交 `3152eaa21`；比较单元 = `plan.md` 声明的产物类（框架源脚本、共享规则文档、技能引用文档、测试模块、特性产物/证据类）；允许差异集 = `plan.md` § Expected Artifact Set 的具名成员（按被编辑源经依赖映射派生，或由守卫测试钉住）∪ 本特性规格子树证据类；允许集之外与基线逐字节一致；允许集之内通过结构不变量（语法、无未展开占位、既有节/算子表序不变、指针可解析）；未定义聚合词清零；新增机制/服务/数据文件为零（承载：FR-015、FR-017、FR-019、FR-020；判据：变更集与允许集之差为空 + 搜索/扫描读数 + 结构不变量；证据指针：变更集清单与扫描输出） **Path**: supporting
+
+# Note (post-audit): later same-package additions after this capture are all in the named
+# evidence class or EAS: notes/quickstart-run.md, test-evidence/scope-closure.txt,
+# test-evidence/smoke-2026-12-16.txt, test-evidence/pkg4-gate1.txt,
+# test-evidence/pkg4-gate1-failed-names.txt, verification.md readings, tasks.md closure
+# marks, test-evidence/implement.jsonl E3 row; classification counts above unchanged
+# (all inside EAS-named or evidence-class; violations remain 0).

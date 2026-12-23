@@ -169,6 +169,9 @@ def test_residue_lists_every_remaining_path_and_deletes_nothing(tmp_path):
     assert container["current"] == "unknown-residue"
     reason = container["reason"]
     assert "unknown-residue" in reason
+    assert "/speckit.sanitize --lane layout" in reason, (
+        "the unknown-residue refusal must name the repair entry (C-36)"
+    )
     for relpath in (
         f"{CONTAINER}/draft/",
         f"{CONTAINER}/draft/parked-idea.md",
@@ -282,6 +285,9 @@ def test_readonly_target_refuses_permission_denied_without_partial_success(tmp_p
         container = _container_item(payload)
         assert container["status"] == "refused"
         assert "unknown-residue" in container["reason"]
+        assert "/speckit.sanitize --lane layout" in container["reason"], (
+            "the unknown-residue refusal must name the repair entry (C-36)"
+        )
         assert f"{CONTAINER}/feedback/" in container["reason"]
     finally:
         target_root.chmod(0o755)

@@ -1800,6 +1800,23 @@ def test_c33_eas_drift_guard_literal_pin():
     assert len(_parse_eas_members(removed)) == 35
 
 
+# 2026-12-23 (declared cross-feature merge integration): master merged into the 126 line
+# brings upstream features 127 and 130, which legitimately edit two of the eight protected
+# guard files after feature base 3152eaa21. Each declared entry pins the exact upstream
+# bytes; the other six files remain byte-identical to the base, and 126 itself still
+# weakens no existing guard assertion.
+DECLARED_UPSTREAM_PROTECTED_GUARD_SHA256 = {
+    # Feature 127 (deterministic checklist gate) adds the create-checklist allow entry
+    "tests/contract/test_expression_compatibility.py": (
+        "c995f7bc71ee0b1453157925f6c1f2a5ea74ea681fd74a46711f01bfb277a612"
+    ),
+    # Feature 130 (MIEB) raises the ambient instructions section byte ceiling
+    "tests/contract/test_decision_governance_contracts.py": (
+        "37fd06fb752fd8dec591a749c932997d401115a512c38369548ad4cd823cec01"
+    ),
+}
+
+
 def test_existing_protected_guard_pins_preserved():
     protected = (
         "tests/contract/test_clause_coverage.py",
@@ -1814,6 +1831,12 @@ def test_existing_protected_guard_pins_preserved():
     for rel in protected:
         path = ROOT / rel
         assert path.is_file(), f"artifact missing: protected guard {rel}"
+        if rel in DECLARED_UPSTREAM_PROTECTED_GUARD_SHA256:
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            assert actual == DECLARED_UPSTREAM_PROTECTED_GUARD_SHA256[rel], (
+                f"protected existing guard {rel} differs from its declared upstream bytes"
+            )
+            continue
         diff = subprocess.run(
             ["git", "-C", str(ROOT), "diff", "--quiet", "3152eaa21", "--", rel],
             capture_output=True, text=True, timeout=60,

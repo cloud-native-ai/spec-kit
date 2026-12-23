@@ -1,0 +1,17 @@
+tests/contract/test_path_time_positioning_owner.py
+tests/contract/test_path_time_positioning_grammar.py
+tests/contract/test_path_time_positioning_engine.py
+tests/contract/test_path_time_positioning_declarations.py
+tests/contract/test_path_time_positioning_wiring.py
+tests/integration/test_path_time_positioning_init.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_closure_hard_gate.py
+tests/contract/test_closure_acceptance_check.py
+tests/contract/test_shipped_surface_client_neutrality.py
+tests/contract/test_registry_completeness.py
+tests/contract/test_pin_audit_engine.py
+tests/contract/test_pin_audit_declarations.py
+tests/contract/test_pin_audit_wiring.py
+tests/contract/test_pinning_owner_page.py
+tests/contract/test_doc_consistency_checker.py
+tests/contract/test_structure_review_declarations.py

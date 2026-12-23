@@ -1,0 +1,64 @@
+# US6 existing owners and existing carrier compatibility — T077
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg8` · attempt `pkg8-a1`
+- date: 2026-12-22
+- contract: C-57 (FR-015, FR-017, FR-020, SC-006, SC-007)
+
+## Existing-owner diff against feature base
+
+```text
+$ git diff --exit-code a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- \
+  shared/definitions/pinning-definitions.md \
+  shared/definitions/skill-reference-definitions.md \
+  shared/definitions/anchor-definitions.md \
+  shared/definitions/goal-definitions.md \
+  shared/declarations/facts/journal-format.yaml \
+  docs/concepts/documentation-model.md \
+  shared/guidelines/checklist-methodology.md
+diff_rc=0
+(no output — all seven existing owners are byte-identical to the feature base)
+```
+
+```text
+$ sha256sum <the seven files>
+81aa1b216359f862dd3e79ce4d68627b528ed46bb15a1b0eb2733e3ece8c00ac  shared/definitions/pinning-definitions.md
+379a9a82f2601e1ec77a1b8274ca5f50055d3491cb9f93149d0ecae77a2867cb  shared/definitions/skill-reference-definitions.md
+b83f4ed48689a3ee739ffb3ad7fb081387905a2b7ded5626b29cd4ab224488fc  shared/definitions/anchor-definitions.md
+4a5e245522b267894fdb28d1bb4c1735ac7dcade37376cd98cb581f8a462253f  shared/definitions/goal-definitions.md
+2364369b697921774aec1f66ab543a67daffe581cc70c3995916c85f0a570bcd  shared/declarations/facts/journal-format.yaml
+3cd061b42def3a3ea0bb6d320721006b8ac0ccb0ad6fdc59d86f3a2304829c02  docs/concepts/documentation-model.md
+a078dced561cc7a4600176a64d27abe1ac1dad6ec942afd2fa7e7176fe51c6dd  shared/guidelines/checklist-methodology.md
+```
+
+## No retro rewrite / backfill of existing dated records
+
+```text
+$ read-only scan for `path-time-positioning-definitions.md` in existing specs (excluding 135-*),
+  existing feature details (excluding 135-*), history/session/knowledge stores
+existing_spec_leaks=0
+existing_feature_leaks=0
+.specify/history_leaks=0
+.specify/session_leaks=0
+.specify/knowledge_leaks=0
+```
+
+## Guard run (existing owners + carrier compatibility + no-retro-rewrite scan)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.84s ===============================
+t077_rc=0
+```

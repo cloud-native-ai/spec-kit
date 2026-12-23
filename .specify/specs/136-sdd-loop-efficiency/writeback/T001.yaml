@@ -1,0 +1,5 @@
+task: T001
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/notes/pre-change-measurements.md ; cmd rc=0 (wc/sync-mirrors --check); gitignore-gate check-ignore rc=1 verdict=not-ignored expected (intended deliverable)"
+at: "2026-12-22T17:12:46Z"

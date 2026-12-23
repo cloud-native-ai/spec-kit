@@ -28,3 +28,7 @@
 ### Measurement Sources & Collection Methods
 
 - **SC-001 Source**: 对交付文档跑 `doc-consistency-check.py --action verify --faces reader,evidence,duplicate,count --path <交付文档>` 与 `--action structure --spec-dir <spec 目录> --path <交付文档>`，只读退出码与 `faces:` / `status:` 行。
+
+## Assumptions
+
+- The fixture line is synthetic and its only consumer is the expression-line pilot; it carries no delivery claim of its own.

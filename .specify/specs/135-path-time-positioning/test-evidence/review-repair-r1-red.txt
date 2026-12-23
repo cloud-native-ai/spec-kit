@@ -1,0 +1,167 @@
+# Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py
+# Stage: review-repair-r1 red run (new regression guards written before engine changes)
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [60 items]
+
+.....................................F..FF.........F.F......             [100%]
+=================================== FAILURES ===================================
+_________________ test_subdir_repo_rejected_as_not_a_git_repo __________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35106/popen-gw0/test_subdir_repo_rejected_as_n0')
+
+    def test_subdir_repo_rejected_as_not_a_git_repo(tmp_path):
+        _require_engine()
+        fixture = _make_repo(tmp_path)
+        repo, c1 = fixture["repo"], fixture["c1"]
+        subdir = repo / "src"
+        assert subdir.is_dir(), "fixture must provide a worktree subdirectory"
+    
+        # A worktree subdirectory is accepted by Git ancestor discovery, but --repo
+        # must name the worktree root: both root-relative and subdirectory-relative
+        # locators fail as an environment error (never resolved / path-absent).
+        for locator in (f"{c1}:src/app.py", f"{c1}:app.py"):
+            run = _resolve(subdir, locator=locator)
+>           assert run.rc == 2, (locator, run.rc, run.out, run.err)
+E           AssertionError: ('34a6f1a95141a2a4c74c3d1f9a1f50eeb5ee8c90:src/app.py', 1, '{"schema_version":1,"action":"resolve","result":"path-abse...text","locator":"34a6f1a95141a2a4c74c3d1f9a1f50eeb5ee8c90:src/app.py","message":"path absent from commit tree"}
+E             ', '')
+E           assert 1 == 2
+E            +  where 1 = <contract.test_path_time_positioning_engine.Run object at 0x7fcb45d74d10>.rc
+
+tests/contract/test_path_time_positioning_engine.py:1870: AssertionError
+______________ test_oversized_line_anchor_is_anchor_unresolvable _______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35106/popen-gw2/test_oversized_line_anchor_is_0')
+
+    def test_oversized_line_anchor_is_anchor_unresolvable(tmp_path):
+        _require_engine()
+        fixture = _simple_repo(tmp_path, "huge_line", "hello\nworld\n")
+        repo, commit = fixture["repo"], fixture["commit"]
+        huge = "9" * 5000
+    
+        parsed = _parse(f"{commit}:src/app.py#line={huge}")
+        assert parsed.rc == 0, (parsed.rc, parsed.out[:200], parsed.err[:200])
+        assert _json(parsed)["anchor"] == {"kind": "line", "value": huge}
+    
+        formatted = _format({"temporal": commit, "path": "src/app.py",
+                             "anchor": {"kind": "line", "value": huge}})
+        assert formatted.rc == 0, (
+            formatted.rc, formatted.out[:200], formatted.err[:200])
+        locator = _json(formatted)["locator"]
+        assert locator == f"{commit}:src/app.py#line={huge}"
+        reparsed = _parse(locator)
+        assert reparsed.rc == 0, reparsed.err[:200]
+        assert _json(reparsed)["anchor"] == {"kind": "line", "value": huge}
+    
+        run = _resolve(repo, locator=locator)
+>       assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+E       AssertionError: (2, '', 'path-time-positioning: internal error
+E         ')
+E       assert 2 == 1
+E        +  where 2 = <contract.test_path_time_positioning_engine.Run object at 0x7fceaeb04d90>.rc
+
+tests/contract/test_path_time_positioning_engine.py:1928: AssertionError
+________________ test_bare_at_rejected_as_unsupported_temporal _________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35106/popen-gw2/test_bare_at_rejected_as_unsup0')
+
+    def test_bare_at_rejected_as_unsupported_temporal(tmp_path):
+        _require_engine()
+        fixture = _simple_repo(tmp_path, "bare_at", "hello\n")
+        repo = fixture["repo"]
+    
+        for run in (_parse("@:src/app.py"), _resolve(repo, locator="@:src/app.py")):
+>           assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+E           AssertionError: (0, '{"schema_version":1,"action":"parse","locator":"@:src/app.py","temporal_input":"@","input_category":"mutable-ref","path":"src/app.py","anchor":null}
+E             ', '')
+E           assert 0 == 1
+E            +  where 0 = <contract.test_path_time_positioning_engine.Run object at 0x7fceaedd9250>.rc
+
+tests/contract/test_path_time_positioning_engine.py:2079: AssertionError
+__________ test_surrogate_and_control_anchor_inputs_rejected_cleanly ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35106/popen-gw1/test_surrogate_and_control_anc0')
+
+    def test_surrogate_and_control_anchor_inputs_rejected_cleanly(tmp_path):
+        _require_engine()
+        fixture = _simple_repo(tmp_path, "unicode_guard", "hello\n")
+        repo, commit = fixture["repo"], fixture["commit"]
+    
+        # Lone surrogate in a structured path -> unsafe-path (never internal error).
+        raw = json.dumps(
+            {"temporal": FULL40, "path": "src/\ud800.py"}, ensure_ascii=True)
+        run = _run("--action", "format", "--structured", raw, "--format", "json")
+>       assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
+E       AssertionError: (2, '', 'path-time-positioning: internal error
+E         ')
+E       assert 2 == 1
+E        +  where 2 = <contract.test_path_time_positioning_engine.Run object at 0x7fc7dc773410>.rc
+
+tests/contract/test_path_time_positioning_engine.py:1960: AssertionError
+_______ test_malformed_tag_body_target_rejected_without_option_injection _______
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35106/popen-gw3/test_malformed_tag_body_target0')
+
+    def test_malformed_tag_body_target_rejected_without_option_injection(tmp_path):
+        _require_engine()
+        fixture = _simple_repo(tmp_path, "malformed_tag", "hello\n")
+        repo = fixture["repo"]
+    
+        for target_line in (b"object --help", b"object deadbeef"):
+            raw = target_line + b"\ntype commit\ntag bogus\n\nmsg\n"
+            proc = subprocess.run(
+                ["git", "-C", str(repo), "hash-object", "--literally", "-t", "tag",
+                 "-w", "--stdin"],
+                input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                env=_git_env())
+            assert proc.returncode == 0, (
+                proc.stderr.decode("utf-8", "replace")[:300])
+            tag_sha = proc.stdout.decode("ascii").strip()
+            assert len(tag_sha) == 40 and all(
+                c in "0123456789abcdef" for c in tag_sha)
+    
+            run = _resolve(repo, locator=f"{tag_sha}:src/app.py")
+            assert run.rc == 1, (
+                target_line, run.rc, run.out[:200], run.err[:200])
+            payload = _json(run)
+>           assert payload["result"] == "revision-unresolvable", (
+                target_line, payload)
+E           AssertionError: (b'object --help', {'action': 'resolve', 'input_form': 'text', 'locator': '6ddd320654ff49084eed599ad4132f70b85ee5db:src/app.py', 'message': 'required git object missing', ...})
+E           assert 'object-missing' == 'revision-unresolvable'
+E             
+E             - revision-unresolvable
+E             + object-missing
+
+tests/contract/test_path_time_positioning_engine.py:2064: AssertionError
+=============================== warnings summary ===============================
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_engine.py::test_subdir_repo_rejected_as_not_a_git_repo
+FAILED tests/contract/test_path_time_positioning_engine.py::test_oversized_line_anchor_is_anchor_unresolvable
+FAILED tests/contract/test_path_time_positioning_engine.py::test_bare_at_rejected_as_unsupported_temporal
+FAILED tests/contract/test_path_time_positioning_engine.py::test_surrogate_and_control_anchor_inputs_rejected_cleanly
+FAILED tests/contract/test_path_time_positioning_engine.py::test_malformed_tag_body_target_rejected_without_option_injection
+================== 5 failed, 55 passed, 4 warnings in 15.69s ===================
+red_run_exit_code=1

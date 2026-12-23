@@ -1,0 +1,32 @@
+# T040 US5 new guard suite verification — full targeted suite
+at: 2026-12-18T05:10:04Z
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_pin_audit_engine.py tests/contract/test_pin_audit_declarations.py tests/contract/test_pin_audit_owner.py tests/contract/test_pin_audit_wiring.py tests/integration/test_pinning_audit_init.py
+---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_pin_audit_engine.py tests/contract/test_pin_audit_declarations.py tests/contract/test_pin_audit_owner.py tests/contract/test_pin_audit_wiring.py tests/integration/test_pinning_audit_init.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/132-pinning-audit
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [133 items]
+
+........................................................................ [ 54%]
+.............................................................            [100%]
+=============================== warnings summary ===============================
+tests/integration/test_pinning_audit_init.py::test_fresh_init_installs_pin_audit_products
+tests/integration/test_pinning_audit_init.py::test_clean_unpinned_tree_audit_exits_zero_with_absence_semantics
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+tests/integration/test_pinning_audit_init.py::test_fresh_init_installs_pin_audit_products
+tests/integration/test_pinning_audit_init.py::test_clean_unpinned_tree_audit_exits_zero_with_absence_semantics
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 133 passed, 4 warnings in 8.12s ========================
+---
+exit_code: 0

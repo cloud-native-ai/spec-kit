@@ -9,9 +9,12 @@ kind: "internal"
 slice: "skills"
 feature: "124-docs-pattern-discipline"
 feature_id: "124"
+disposition: "processed"
 partial: false
 created: "2026-12-11T06:58:58Z"
 summary: "Tasks stage for line 124-docs-pattern-discipline: generated tasks.md (34 task rows / 9 phases — Setup 3, Foundational 2, US1 4, US2 2, US3 2, US4 2, US5 4, US6 8, Polish 7) from requirements (23 FR / "
+introspection_ref: "introspection-20261216T074125Z#F-04"
+disposition_reason: "introspection:introspection-20261216T074125Z#F-04"
 ---
 
 ## Review

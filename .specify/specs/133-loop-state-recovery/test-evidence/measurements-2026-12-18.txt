@@ -1,0 +1,78 @@
+# Measurements — requirements stage, line 133-loop-state-recovery — 2026-12-18
+# Dated record (feasibility input only; non-runtime guarantee). Every value below was measured in the worktree.
+
+## Environment
+branch: 133-loop-state-recovery
+feature_base: 3ee961a171565325fbab611b25f612746aa9c0ed (master HEAD, 2026-12-17)
+head_before_stage: ca40c01704d0aafb9366715bc91c7851ea8057c1 (chore(133-loop-state-recovery): observer instance)
+worktree_dirty_before_stage: "?? .specify/specs/133-loop-state-recovery/" (hand-scaffolded templates only)
+python: 3.11.11 (pyproject.toml requires-python = ">=3.8")
+git: 2.43.5
+
+## sk loop-state engine (current 065a delivery)
+file: skills/external/sdd-loop-driver/scripts/loop-state.py — 3262 lines
+mirror: .specify/skills/sdd-loop-driver/scripts/loop-state.py — 3262 lines; cmp identical
+anchors:
+  REFUSAL_OWNER = {"recover": "065c", "check-spine": "065b"}  (line 62)
+  INTERRUPTION_FORMS (8 forms, lines 76–77); FORMS_065A (6 forms, line 81)
+  refusal_envelope reason "not-implemented-in-065a" (lines 2118–2128)
+  self-test iterates REFUSAL_OWNER (line 2700)
+  --action choices snapshot/recover/check-spine (line 3089)
+  main() dispatches REFUSAL_OWNER -> refusal + exit 1 (line 3119)
+  script-interface:86 block + _SIG_DECLARED option vocabulary (line 3210)
+recover-only flags absent: --apply, --salvage, --evidence, --window, --lock-wait, --break-lock
+
+## owner reference / driver docs
+references/state-awareness.md — 171 lines
+  line 23: recover/check-spine row = structured refusal (owners 065c / 065b)
+  line 39: stale-signal isolation + stale-unisolated stop belong to 065c
+  line 53: watchbeat write obligation belongs to 065b
+  lines 67–68: heartbeat-stalled / lifecycle-spine-violation "065b 保留，不检测"
+  line 154: C-48 salvage gate — "本切片不写 salvage 记录（065c 承接）"
+SKILL.md — 291 lines
+  Hard Requirement 8 (line 120): snapshot read-only only; no check-spine call points / recover discipline
+docs/reference/skills/sdd-loop-driver.md — 145 lines
+  line 65: 状态感知快照（065a-state-awareness）section; line 74: recover/check-spine still structured refusal
+
+## existing tests (anchors)
+tests/unit/test_loop_state_engine.py — 1619 lines, 58 `def test_`
+tests/contract/test_loop_state_contract.py — 751 lines, 21 `def test_`
+  test_not_implemented_action_refusal_envelope (line 142) pins refusal (reason=not-implemented-in-065a, owner=065b/065c, exit 1)
+tests/contract/test_sdd_loop_driver_skill.py — 660 lines, 26 `def test_` (pins H2 list + mirror file list)
+
+## parent 065 specs (read-only reference)
+.specify/specs/065-loop-interruption-recovery/requirements.md — 336 lines; FR definitions 52; SC definitions 17
+contracts clause counts:
+  loop-state-cli.md 43 lines / 23 clauses (LS)
+  recovery-actions.md 77 lines / 38 clauses (RC)
+  spine-and-watchbeat.md 61 lines / 32 clauses (SP)
+  snapshot-and-interruptions.md 82 lines / 44 clauses (SN)
+  non-regression-and-tests.md 44 lines / 22 clauses (NR)
+notes/decomposition-gate.md: plan gate split-required (fr_count 52 > ceiling 30); proposed slices 065a (FR-001..012) / 065b (FR-013..024) / 065c (FR-025..037), umbrella Feature 065
+
+## slice 065a (read-only reference)
+.specify/specs/065a-state-awareness/requirements.md — 328 lines; FR definitions 25; SC definitions 11
+contracts clause counts: interruption-and-action 17 / loop-state-cli 18 / snapshot-envelope 14 / stage-artifact-map 11
+Feature 065 registry row: .specify/features.md line 77 Status=Planned; detail .specify/features/065-loop-interruption-recovery.md line 6 Status=Planned; Latest Review records recover/check-spine/heartbeat-stalled/lifecycle-spine-violation/salvage/apply lock unimplemented
+
+## external read-only evidence (ai-harness)
+/storage/project/cloud-native-ai/ai-harness/.ah/specs/089-loop-state-interruption-lifecycle/requirements.md — FR definitions 10, SC definitions 3; tasks T001–T006
+/storage/project/cloud-native-ai/ai-harness/.ah/specs/090-loop-state-recovery/requirements.md — FR definitions 12, SC definitions 4; tasks T001–T005
+/storage/project/cloud-native-ai/ai-harness/skills/external/ah-sdd-loop-driver/scripts/loop-state.py — 4836 lines
+  validate_spine_text / spine_identity_violations (lines 855–1050)
+  do_check_spine (line 1053), do_recover (line 1541), action_ladder (line 2803), FORMS_065B (line 90)
+read-only this stage: no modifications made
+
+## tools in place
+scripts/bash/run-tests.sh, scripts/bash/common.sh, scripts/python/sync-mirrors.py,
+skills/external/sdd-loop-driver/scripts/watch-target.sh,
+skills/external/sdd-loop-driver/references/watch-model.md,
+skills/external/sdd-loop-driver/references/stage-prompts.md,
+docs/reference/skills/sdd-loop-driver.md
+
+## gates before/after requirements write
+flow-class lookup before declaration: declaration-malformed rc 1 (template placeholder) — test-evidence/flow-class-lookup-before.txt
+flow-class lookup after declaration: execution / - / source=declaration rc 0 — test-evidence/flow-class-lookup.txt
+validate-requirements: status ok; 395 lines / 30 definition rows / 8 shared strings; 0 error(s) / 0 warning(s); rc 0
+pre-analyze-check --stage requirements --repo .: decision=pass errors=0 advisories=0 fr=20 sc=10 files=2; rc 0
+verbatim check: both §1.1 originals are char-for-char substrings of the **Input** payload (63 + 119 chars) — test-evidence/verbatim-check.txt

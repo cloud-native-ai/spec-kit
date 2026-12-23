@@ -1,0 +1,71 @@
+# T025 mirror parity readings — 129-docs-evidence-gate
+date=2026-12-16
+worktree=/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/129-docs-evidence-gate
+branch=129-docs-evidence-gate
+
+## pre-edit baseline drift check (before --write), command and output
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+DIFF .specify/skills/create-docs/references/engine-invocations.md
+DIFF .specify/skills/create-docs/scripts/docs-utils.py
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+DIFF .specify/scripts/python/doc-consistency-check.py
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+DIFF .specify/shared/workflow/expression-gates.md
+DRIFT detected — run: python3 scripts/python/sync-mirrors.py --write
+rc=2
+
+## generate mirrors
+$ python3 scripts/python/sync-mirrors.py --write
+Regenerated command copies for 4 tools.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+DIFF .specify/skills/create-docs/references/engine-invocations.md
+DIFF .specify/skills/create-docs/scripts/docs-utils.py
+sync  skills/external/ -> .specify/skills/ (2 files)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+DIFF .specify/scripts/python/doc-consistency-check.py
+sync  scripts/ -> .specify/scripts/ (1 files)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+DIFF .specify/shared/workflow/expression-gates.md
+sync  shared/ -> .specify/shared/ (1 files)
+rc=0
+
+## post-write drift check
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+rc=0
+
+## byte-identical cmp per touched pair
+$ cmp scripts/python/doc-consistency-check.py .specify/scripts/python/doc-consistency-check.py
+cmp_rc=0
+$ cmp skills/external/create-docs/scripts/docs-utils.py .specify/skills/create-docs/scripts/docs-utils.py
+cmp_rc=0
+$ cmp shared/workflow/expression-gates.md .specify/shared/workflow/expression-gates.md
+cmp_rc=0
+$ cmp skills/external/create-docs/references/engine-invocations.md .specify/skills/create-docs/references/engine-invocations.md
+cmp_rc=0

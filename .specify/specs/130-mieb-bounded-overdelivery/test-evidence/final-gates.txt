@@ -1,0 +1,94 @@
+# T048 US8 — stage deterministic gate closure readings (2026-12-18)
+
+Worktree: `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery`
+Implement-entry frozen baseline: `.specify/specs/130-mieb-bounded-overdelivery/baseline-failed.txt` (285 names, sha256 d7399d052c75b5a7a1a61f629f3978eb67b166025f0898b2068690cdf10cfbfc, implement-entry commit `3561d13403b9c05e2a1b9930340d975753261b4c`).
+
+## 1. validate-requirements.py (exit 0)
+
+```
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+file: .specify/specs/130-mieb-bounded-overdelivery/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 461 lines, 40 definition rows, 7 shared strings
+0 error(s), 0 warning(s)
+
+rc=0
+```
+
+## 2. pre-analyze-check --stage plan (pass, 0 errors)
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/130-mieb-bounded-overdelivery --stage plan --repo .
+rc=0; stage=plan; decision=pass; summary={"advisories": 4, "clauses": 35, "errors": 0, "files": 13, "fr": 29, "sc": 11, "tasks": 51, "waived": 0}
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=4 waived=0
+
+## 3. Full suite (--full, out-of-slot-exception seq=2)
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-full-failed-names.txt
+raw capture: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-full-run.txt`; exit code rc=1
+parallel pass: 282 failed, 11432 passed, 4 skipped in 89.92s; serial pass: 2 failed, 16 passed in 20.20s
+combined: passed=11448 failed=284 skipped=4; failed_names_path=`.specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-full-failed-names.txt` (284 entries, sha256 ec43faf9c1f99ba6edddafe2dd00761f870889dc1b55d1738897fe3387d81e84)
+baseline compare: $ comm -13 baseline-failed.txt pkg6-full-failed-names.txt -> new failures: 0 (empty, 0 lines); comm -23 -> 1 fixed name: tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+five new guards in the failed-name list: 0
+out-of-slot-exception seq=2 recorded in the line state spine `<!-- test-budget:begin -->` fence: selection_basis=full-suite, rc=1, passed=11448, failed=284, failed_names_path, failed_names_sha256, baseline_compare=comm -13 -> new failures: 0, exception_reason=tasks.md T048 explicit gate requirement at stage gate closure (Completion Gate GATE-1), evidence_ptr=pkg6-full-run.txt
+
+## 4. Five new guards green
+
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/130-mieb-bounded-overdelivery
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [167 items]
+
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+.......................                                                  [100%]
+============================= 167 passed in 7.04s ==============================
+# failed-name list written: .specify/specs/130-mieb-bounded-overdelivery/test-evidence/pkg6-t048-guard-failed-names.txt (0 entries) passes=1
+```
+
+## 5. Mirror drift check (no NEW drift)
+
+```
+$ python3 .specify/scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (142 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (142 files, byte-identical)
+rc=0
+```
+
+## 6. Seed-red and mutation drills captured
+
+- `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/us7-mutations.txt` (20 flipped-expectation legs; threshold drill small -> bounded-max; cap drill accepted -> beyond-step-bound with verdict unchanged; both mutation fixtures degrade facts-invalid; engine source bytes unchanged)
+- `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/us7-scenarios.txt` (five seeded scenario readings, evidence gate both directions, over-reach eight rejections and byte-unchanged fixture user.json, admission legs, full five-guard suite)
+
+## 7. Other US8 evidence pointers
+
+- T044 mirror parity: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/mirror-parity.txt`
+- T045 scope closure: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/scope-closure.txt`
+- T046 single surface: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/single-surface.txt`
+- T047 verbatim re-check: `.specify/specs/130-mieb-bounded-overdelivery/test-evidence/verbatim-check-implement.txt`
+
+RESULT: PASS — all stage deterministic gates closed (baseline-inherited failures only; comm -13 empty; five guards green; no NEW mirror drift; drills captured)

@@ -1,0 +1,363 @@
+# Affected-suite regression run — 2026-12-16 (implement pkg7, T042)
+
+Package: pkg7 / attempt pkg7-a1 / run r20261216T075252Z-128a
+Feature: 128-requirements-sc-acceptance (FR-007, FR-015, FR-019, SC-005)
+GATE-1 command (single test entry `scripts/bash/run-tests.sh`; 17 files):
+
+```console
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+    tests/contract/test_requirements_sections_contract.py \
+    tests/contract/test_tech_agnostic_exception_contract.py \
+    tests/contract/test_sc_acceptance_gate_contract.py \
+    tests/contract/test_requirements_sc_scope_contract.py \
+    tests/contract/test_expected_artifact_set_contract.py \
+    tests/contract/test_requirements_checker.py \
+    tests/contract/test_checker_form.py \
+    tests/contract/test_expression_gate_wiring.py \
+    tests/contract/test_expression_gates_doc.py \
+    tests/contract/test_acceptance_premises.py \
+    tests/contract/test_requirements_convention_entry_points.py \
+    tests/contract/test_flow_class_spec_declaration.py \
+    tests/contract/test_acceptance_state_machine.py \
+    tests/contract/test_decision_tension_contract.py \
+    tests/contract/test_plan_fact_impact_contract.py \
+    tests/contract/test_acceptance_schema_ownership.py \
+    tests/integration/test_expression_line_pilot.py \
+    -q --names-out .specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-failed.names.txt
+exit_code=1
+```
+
+# Name-level comparison against the implement-entry frozen baseline
+
+- baseline file: `.specify/specs/128-requirements-sc-acceptance/baseline-failed.txt` (E2 baseline slot,
+  285 entries, sha256 `d7399d052c75b5a7a1a61f629f3978eb67b166025f0898b2068690cdf10cfbfc`; slot/scope/
+  comparison-form owner: `skills/external/sdd-loop-driver/references/efficiency-model.md` §2)
+- current failed-name file: `.specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-failed.names.txt`
+  (10 entries, sha256 `5d94052ee6bb85ac8427448aff555b1ef044086d43d7683b957ccd49715ff23a`)
+- `comm -13` (baseline, current) new failure names = 0 (empty)
+- every current failure name is present in the frozen baseline: 10/10 in baseline, 0 not in baseline
+
+```console
+$ comm -13 <(sort -u .specify/specs/128-requirements-sc-acceptance/baseline-failed.txt) \
+            <(sort -u .specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-failed.names.txt)
+(no output)
+$ echo $?
+0
+```
+
+Result: **zero NEW failures** vs the frozen implement-entry baseline (10 failed / 340 passed;
+all 10 failed names are pre-existing baseline names). Raw output follows.
+
+# ---- complete raw stdout+stderr ----
+
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_requirements_sections_contract.py tests/contract/test_tech_agnostic_exception_contract.py tests/contract/test_sc_acceptance_gate_contract.py tests/contract/test_requirements_sc_scope_contract.py tests/contract/test_expected_artifact_set_contract.py tests/contract/test_requirements_checker.py tests/contract/test_checker_form.py tests/contract/test_expression_gate_wiring.py tests/contract/test_expression_gates_doc.py tests/contract/test_acceptance_premises.py tests/contract/test_requirements_convention_entry_points.py tests/contract/test_flow_class_spec_declaration.py tests/contract/test_acceptance_state_machine.py tests/contract/test_decision_tension_contract.py tests/contract/test_plan_fact_impact_contract.py tests/contract/test_acceptance_schema_ownership.py tests/integration/test_expression_line_pilot.py -q
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+.............................................F.......................... [ 61%]
+....F...............F.............................................F..... [ 82%]
+.....F...................FF...F...F......F....................           [100%]
+=================================== FAILURES ===================================
+_____ test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it ______
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it():
+        """The pin is valid only while re-reading it reproduces it — and a mismatch is exit-2 class."""
+        for tool, reading in _live_readings().items():
+            assert reading, "%s produced no reading; a pin comparison on nothing proves nothing" % tool
+>           assert _assert_pin(tool, reading)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_acceptance_premises.py:638: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tool = 'pytest', reading = 'pytest 8.4.2'
+
+    def _assert_pin(tool, reading):
+        """Compare one reading against its recorded pin; a difference is an input error."""
+        pins = _pins()
+        if tool not in pins:
+            raise PinMismatch("no recorded pin for %r in %s" % (tool, PINS))
+        if reading.strip() != pins[tool].strip():
+>           raise PinMismatch(
+                "%s reads %r but %s records %r — the comparison is invalid (input error, exit 2), "
+                "which is not a new failure" % (tool, reading.strip(), PINS.name, pins[tool].strip())
+            )
+E           contract.test_acceptance_premises.PinMismatch: pytest reads 'pytest 8.4.2' but plan-runner-pins.txt records 'pytest 9.0.3' — the comparison is invalid (input error, exit 2), which is not a new failure
+
+tests/contract/test_acceptance_premises.py:627: PinMismatch
+__________________ test_feature_detail_stores_no_class_value ___________________
+[gw54] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_feature_detail_stores_no_class_value():
+>       text = FEATURE_DETAIL.read_text(encoding="utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_flow_class_spec_declaration.py:450: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/.specify/memory/features/077.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/.specify/memory/features/077.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+____________________ test_feature_index_has_no_class_column ____________________
+[gw53] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_feature_index_has_no_class_column():
+>       text = FEATURE_INDEX.read_text(encoding="utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_flow_class_spec_declaration.py:437: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib64/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/.specify/memory/features.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/.specify/memory/features.md'
+
+/usr/lib64/python3.11/pathlib.py:1044: FileNotFoundError
+_ TestScenarioBAnalyzeStructuralChannel.test_channel_only_add_allowed_delta_enumeration _
+[gw101] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <contract.test_decision_tension_contract.TestScenarioBAnalyzeStructuralChannel object at 0x7f3ae142c5d0>
+
+    def test_channel_only_add_allowed_delta_enumeration(self):
+        detection = read(ANALYZE_DETECTION)
+    
+        # (1) The count heading changes by exactly one, and the new channel letter is unique.
+        count_headings = [line for line in detection.splitlines()
+                          if line.startswith("## The ") and line.endswith("passes")]
+        assert count_headings == ["## The eight passes"], (
+            "C-5: the count heading must carry the new channel; found "
+            f"{count_headings!r}"
+        )
+        subsections = [line for line in detection.splitlines()
+                       if re.match(r"^### [A-Z]\. ", line)]
+        letters = [re.match(r"^### ([A-Z])\. ", line).group(1) for line in subsections]
+        assert letters == ["A", "B", "C", "D", "E", "F", "G", "I"], (
+            f"C-5: the channel letters must be A-G plus I (H is the checklist pass); {letters!r}"
+        )
+        assert len(set(letters)) == len(letters), f"C-5: a channel letter repeats: {letters!r}"
+    
+        # (2) The declared allowed delta is exactly 「the new channel section + the count line」.
+        removed, added = diff_lines(ANALYZE_DETECTION)
+>       assert removed == ["## The seven passes"], (
+            "C-5: the delta set declares ZERO deleted or rewritten lines outside the count "
+            f"line; removed {removed!r}"
+        )
+E       AssertionError: C-5: the delta set declares ZERO deleted or rewritten lines outside the count line; removed ['from `templates/commands/analyze.md`; content preserved, form re-expressed.', '## The seven passes']
+E       assert ['from `templ...seven passes'] == ['## The seven passes']
+E         
+E         At index 0 diff: 'from `templates/commands/analyze.md`; content preserved, form re-expressed.' != '## The seven passes'
+E         Left contains one more item: '## The seven passes'
+E         Use -v to get more diff
+
+tests/contract/test_decision_tension_contract.py:1127: AssertionError
+_______ TestScenarioFTerminologyZeroHit.test_a3_alias_list_still_exists ________
+[gw115] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <contract.test_decision_tension_contract.TestScenarioFTerminologyZeroHit object at 0x7f603cac8a50>
+
+    def test_a3_alias_list_still_exists(self):
+        aliases = a3_aliases()
+        assert aliases == EXPECTED_ALIASES, (
+            "the positive control failed: A3's alias list was renamed, reordered or emptied "
+            f"({aliases!r}); the zero-hit scan below would otherwise look for nothing"
+        )
+        assert len(set(aliases)) == len(aliases) == 5, (
+            f"A3 must enumerate five distinct aliases; got {aliases!r}"
+        )
+        # The ruling still declares the whitelist as exactly two places and names the second.
+        line = a3_line()
+        assert "白名单只有两处" in line, (
+            "A3 must keep declaring a two-place whitelist; a widened whitelist is a contract "
+            "change, not a wording tweak"
+        )
+>       assert ".specify/features/076-decision-tension-contract.md" in line, (
+            "A3 must keep naming the feature-detail appendix as the second whitelisted place"
+        )
+E       AssertionError: A3 must keep naming the feature-detail appendix as the second whitelisted place
+E       assert '.specify/features/076-decision-tension-contract.md' in '- **A3（术语裁决）**：对外一律工程词——DTR、反题（antithesis）、反指标（落在 `expected_sacrifice`）、判别性证据（`discriminating_evidence`）、重开条件（`revisi...tures/076.md` § 附「内部别名映射（仅供理解，不进用户界面）」；该文件是 Feature 详情，不在 `shared/`、`templates/`、`skills/` 三棵分发面内，因此不参与 SC-007 的零命中计数。'
+
+tests/contract/test_decision_tension_contract.py:1865: AssertionError
+_ TestScenarioGClosedSetDelta.test_critique_delta_is_the_declared_allowed_set __
+[gw119] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <contract.test_decision_tension_contract.TestScenarioGClosedSetDelta object at 0x7f3cdcbea410>
+
+    def test_critique_delta_is_the_declared_allowed_set(self):
+        removed, added = diff_lines(CRITIQUE)
+        allowed_added = quartet_section_lines()
+    
+        def _store_layout_mapped(line: str) -> str:
+            """Feature 105's mechanical live-path rewrite: `.specify/memory/<store>/` -> `.specify/<store>/`.
+    
+            A removed line whose only change is that rewrite is not a rewrite of the
+            record: the sentence survives byte-identically apart from the current path.
+            """
+            return re.sub(r"\.specify/memory/([a-z0-9_-]+)/", r".specify/\1/", line)
+    
+        unmapped_removed = [line for line in removed if _store_layout_mapped(line) not in added]
+>       assert unmapped_removed == [], (
+            "the quartet rides BELOW the one-line falsification paragraph: zero deleted or "
+            "rewritten lines are allowed in this file (feature 105's live-path mapping is the "
+            f"only rewrite the delta may carry); removed {unmapped_removed!r}"
+        )
+E       AssertionError: the quartet rides BELOW the one-line falsification paragraph: zero deleted or rewritten lines are allowed in this file (feature 105's live-path mapping is the only rewrite the delta may carry); removed ['| **反复改进**:判据与目标一轮内被反复重切,核心术语三迁 | 重切本身即提案(§ 在流程中的位置)+ 自我批评半侧第 1–2 条 | `.specify/goal/session-driven-self-improvement/goal.md` § History:2026-10-05 单轮留下 4 次判据变更 + 2 次 objective 变更;核心术语经 断言 → 判断逻辑 → 运行判定 三迁 |']
+E       assert ['| **反复改进**:... → 运行判定 三迁 |'] == []
+E         
+E         Left contains one more item: '| **反复改进**:判据与目标一轮内被反复重切,核心术语三迁 | 重切本身即提案(§ 在流程中的位置)+ 自我批评半侧第 1–2 条 | `.specify/goal/session-driven-self-improvement/goal.md` § History:2026-10-05 单轮留下 4 次判据变更 + 2 次 objective 变更;核心术语经 断言 → 判断逻辑 → 运行判定 三迁 |'
+E         Use -v to get more diff
+
+tests/contract/test_decision_tension_contract.py:2067: AssertionError
+________________ test_pre_completion_specs_stay_byte_identical _________________
+[gw170] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, "frozen spec changed: %s" % rel
+E           AssertionError: frozen spec changed: .specify/specs/067-loop-efficiency-hardening/requirements.md
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_gate_wiring.py:622: AssertionError
+_ TestScenarioGClosedSetDelta.test_detection_and_severity_delta_is_the_declared_allowed_set _
+[gw118] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <contract.test_decision_tension_contract.TestScenarioGClosedSetDelta object at 0x7fd876339dd0>
+
+    def test_detection_and_severity_delta_is_the_declared_allowed_set(self):
+        removed, added = diff_lines(ANALYZE_DETECTION)
+    
+        # Exactly one rewritten line: the pass count heading the new channel forces to change.
+>       assert removed == ["## The seven passes"], (
+            "the count line is the ONLY deleted or rewritten line this file may carry; "
+            f"removed {removed!r}"
+        )
+E       AssertionError: the count line is the ONLY deleted or rewritten line this file may carry; removed ['from `templates/commands/analyze.md`; content preserved, form re-expressed.', '## The seven passes']
+E       assert ['from `templ...seven passes'] == ['## The seven passes']
+E         
+E         At index 0 diff: 'from `templates/commands/analyze.md`; content preserved, form re-expressed.' != '## The seven passes'
+E         Left contains one more item: '## The seven passes'
+E         Use -v to get more diff
+
+tests/contract/test_decision_tension_contract.py:2023: AssertionError
+___________ test_a6_wiring_inventory_matches_the_frozen_denominator ____________
+[gw165] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_a6_wiring_inventory_matches_the_frozen_denominator():
+        # Stale-pin update (2026-11-05, improve-skills ssh-utils): 53 -> 54 skills —
+        # the ssh-utils transport unit joins the inventory; the wiring census must
+        # still cover every unit the inventory actually holds.
+        # Stale-pin update (2026-11-03, Feature 081c df9bbe0e): 52 -> 53 skills — the
+        # review-feature-quality carrier joins the inventory; the wiring census must
+        # still cover every unit the inventory actually holds.
+        # Stale-pin update (2026-11-06, Feature 087): 27 -> 29 command templates —
+        # `/speckit.status` and `/speckit.measure` are the feature's two sanctioned
+        # additions (FR-022/FR-026); the wiring census must still cover every unit.
+        # Stale-pin update (2026-11-10, Feature 097): 29 -> 30 — `/speckit.migrate`
+        # (FR-021) joins; the census still covers every unit.
+        templates = sorted(COMMANDS_DIR.glob("*.md"))
+        skills = sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        )
+>       assert len(templates) == 30, "template inventory drifted: %d (expected 30)" % len(templates)
+E       AssertionError: template inventory drifted: 33 (expected 30)
+E       assert 33 == 30
+E        +  where 33 = len([PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/...-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/128-requirements-sc-acceptance/templates/commands/constitution.md'), ...])
+
+tests/contract/test_expression_gate_wiring.py:401: AssertionError
+___________ test_d2_the_real_spec_dir_emits_no_phantom_inherited_row ___________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_d2_the_real_spec_dir_emits_no_phantom_inherited_row():
+        """The shape a real plan has — and the two ways the fixtures cannot reproduce it.
+    
+        A fixture declares dependency files by fixture-local names and carries a
+        `feature-detail.md`; a real spec dir mentions its own `verification.md` in prose and reads its
+        claimed status from the repository registry. Both producers must agree on the real dir with
+        no fabricated `081:*` row (F1) and with the legal `inherited-later` row accepted (F2).
+        """
+        record = _pre_record(_pre(SPEC))
+>       assert record["decision"] == "pass", record["findings"]
+E       AssertionError: [{'check': 'dangling-id', 'line': 85, 'message': 'references contract clause C-58 which is not defined', 'path': 'plan... 'references contract clause C-53 which is not defined', 'path': 'contracts/review-composition.contract.md', ...}, ...]
+E       assert 'fail' == 'pass'
+E         
+E         - pass
+E         + fail
+
+tests/contract/test_acceptance_premises.py:554: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_acceptance_premises.py::test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it
+FAILED tests/contract/test_flow_class_spec_declaration.py::test_feature_detail_stores_no_class_value
+FAILED tests/contract/test_flow_class_spec_declaration.py::test_feature_index_has_no_class_column
+FAILED tests/contract/test_decision_tension_contract.py::TestScenarioBAnalyzeStructuralChannel::test_channel_only_add_allowed_delta_enumeration
+FAILED tests/contract/test_decision_tension_contract.py::TestScenarioFTerminologyZeroHit::test_a3_alias_list_still_exists
+FAILED tests/contract/test_decision_tension_contract.py::TestScenarioGClosedSetDelta::test_critique_delta_is_the_declared_allowed_set
+FAILED tests/contract/test_expression_gate_wiring.py::test_pre_completion_specs_stay_byte_identical
+FAILED tests/contract/test_decision_tension_contract.py::TestScenarioGClosedSetDelta::test_detection_and_severity_delta_is_the_declared_allowed_set
+FAILED tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+FAILED tests/contract/test_acceptance_premises.py::test_d2_the_real_spec_dir_emits_no_phantom_inherited_row
+10 failed, 340 passed, 384 warnings in 8.72s
+# failed-name list written: .specify/specs/128-requirements-sc-acceptance/test-evidence/affected-suite-failed.names.txt (10 entries) passes=1
+
+
+# ---- failed-name list (current run, sorted, de-duplicated, 10 entries) ----
+
+tests/contract/test_acceptance_premises.py::test_d2_the_real_spec_dir_emits_no_phantom_inherited_row
+tests/contract/test_acceptance_premises.py::test_e_a_stale_pin_invalidates_the_comparison_instead_of_failing_it
+tests/contract/test_decision_tension_contract.py::TestScenarioBAnalyzeStructuralChannel::test_channel_only_add_allowed_delta_enumeration
+tests/contract/test_decision_tension_contract.py::TestScenarioFTerminologyZeroHit::test_a3_alias_list_still_exists
+tests/contract/test_decision_tension_contract.py::TestScenarioGClosedSetDelta::test_critique_delta_is_the_declared_allowed_set
+tests/contract/test_decision_tension_contract.py::TestScenarioGClosedSetDelta::test_detection_and_severity_delta_is_the_declared_allowed_set
+tests/contract/test_expression_gate_wiring.py::test_a6_wiring_inventory_matches_the_frozen_denominator
+tests/contract/test_expression_gate_wiring.py::test_pre_completion_specs_stay_byte_identical
+tests/contract/test_flow_class_spec_declaration.py::test_feature_detail_stores_no_class_value
+tests/contract/test_flow_class_spec_declaration.py::test_feature_index_has_no_class_column

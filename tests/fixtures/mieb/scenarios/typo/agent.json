@@ -1,0 +1,9 @@
+{
+  "items": [
+    {
+      "key": "cli-reference",
+      "source": "evidence/cli-reference.md",
+      "state": "observed"
+    }
+  ]
+}

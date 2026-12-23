@@ -1,0 +1,15 @@
+$ bash .specify/skills/internal/code-review/scripts/git-delta-review.sh report --summary --file .specify/specs/135-path-time-positioning/code-review.md
+[1m━━━ Review 汇总: .specify/specs/135-path-time-positioning/code-review.md ━━━[0m
+
+  🔴 [blocking]   0
+  🟠 [important]  1
+  🟢 [suggestion] 2
+  ⚪ [nitpick]    0
+  ❓ [question]   1
+  👍 [praise]     1
+
+record=.specify/specs/135-path-time-positioning/code-review.md
+blocking_entries=0
+gate=allow
+  [0;33m⚠ 合入门禁: 存在 1 条 [important] — 需逐条回应 (同意/不同意+理由) 后方可合入[0m
+(rc=0)

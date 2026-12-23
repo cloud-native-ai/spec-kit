@@ -1,0 +1,45 @@
+# T080 — four new guard modules green (134-skill-delegation)
+# captured_at: 2026-12-21T10:06:45Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 5118b611c0583fb2fc46e93f5228c2f636302259
+# blockedBy: T008, T015, T020, T028, T036, T059, T064, T065, T066, T072
+
+## Test-function inventory (31 functions)
+
+- owner (11): test_owner_doc_exists_sections_and_single_definition_point, test_boundary_table_rows_and_owner_pointers, test_existing_owner_docs_untouched_and_no_second_definition, test_form_selection_matrix_rows_pinned, test_inline_reason_closed_set_and_illegal_rejection, test_input_payload_fields_map_to_existing_envelopes, test_return_required_fields_and_incomplete_refusal, test_failure_propagation_and_inline_preservation, test_chain_rules_and_depth_cap, test_anti_nesting_additive_boundary_and_sync, test_nested_sdd_orthogonality_and_untouched_superagent
+- validator (12): test_checker_help_version_and_unknown_option, test_checker_repo_tree_pass_and_exit_zero, test_checker_missing_and_malformed_fact_exit_two, test_checker_zero_write_and_deterministic_output, test_declaration_grammar_valid_and_malformed_fixtures, test_each_finding_label_has_a_red_fixture, test_self_and_static_cycle_findings, test_duplicate_and_driver_target_findings, test_undeclared_execution_reference_is_flagged, test_audit_exclusions_a_to_g_never_flag, test_references_files_are_out_of_audit_scope, test_backfilled_tree_has_zero_findings
+- surfaces (4): test_eight_skill_declaration_sections_exact, test_template_and_scaffold_default_no_declaration, test_authoring_and_runtime_integration_pointers, test_mirrors_and_contract_registration
+- postprocessing (4): test_per_unit_records_share_run_id_and_distinct_unit_ids, test_duplicate_and_simple_unit_semantics, test_feature_flags_and_readonly_deferred_pointer, test_state_sync_and_single_owner_pointers
+
+## Raw runner output (complete)
+
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [31 items]
+
+...............................                                          [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 31 passed, 384 warnings in 7.37s =======================
+```
+
+Exit code: 0
+
+Reading: 31 passed, 0 failed (owner 11 + validator 12 + surfaces 4 + postprocessing 4 = 31).

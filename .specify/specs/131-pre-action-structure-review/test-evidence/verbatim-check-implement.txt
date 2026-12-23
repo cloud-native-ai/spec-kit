@@ -1,0 +1,10 @@
+# Verbatim check (implement T002) — requirements.md **Input** line vs dispatch-brief §1.1 originals (2026-12-18)
+# requirements file: .specify/specs/131-pre-action-structure-review/requirements.md
+# input line number: 10
+# comparison: byte-for-byte substring containment (original.encode("utf-8") in input_line.encode("utf-8"))
+original-1: present=True chars=63 utf8_bytes=95
+original-1-text: 和 /storage/project/cloud-native-ai/ai-harness 项目进行一次全面的对账,查缺补漏.
+original-2: present=True chars=119 utf8_bytes=175
+original-2-text: 按仓内 SDD 流程为 ai-harness 领先的缺口建线；建议先取 G11 loop-state recovery、G2 Pre-Action Structure Review、G1 MIEB、G3 pin-audit 等优先级最高项
+input_line_chars=223 input_line_utf8_bytes=325
+result: PASS

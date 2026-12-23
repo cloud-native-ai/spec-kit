@@ -1,0 +1,11 @@
+# 114 Post-merge Gate — 127-deterministic-checklist-gate
+
+- Merge commit: `f9eef625215e5e809f2c3af6af321c45df76a378`（`merge: 127-deterministic-checklist-gate → master`；冲突仅 `.specify/features.md`，已合并保留 127 + 128 + 129 行并 Total Features=123）
+- Integrated-tree full suite: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/127-deterministic-checklist-gate/final-failed-merged.txt`（rc=1；parallel `279 failed / 11256 passed / 6 skipped` + serial `2 failed / 16 passed` → `final-failed-merged.txt` 281 名 = 279+2；日志 `test-evidence/closure-suite-merged.txt`）
+- Name-level compare vs E2 baseline（285 名）：`comm -13` = **3 new names**，fixed 7（285→281）
+- New names and disposition:
+  1. `tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured` — **environment (dirty live repo tree)**：clean detached worktree at merge commit `f9eef6252` → PASS；clean detached worktree at pre-merge master `731cab9a0` → PASS；integrated main-repo tree（153 dirty paths + live `.specify/state/`/`.tmp/`）→ FAIL（`teams: measured 25 != enumerated 26`，live-tree classify）→ 非本线回归
+  2. `tests/contract/test_isomorphism_map.py::test_no_second_document_claims_map_ownership` — **environment (parallel-run non-hermetic / live tree)**：clean merge tree → PASS；clean pre-merge tree → PASS；main repo 隔离单跑 → PASS；仅 integrated-tree 并行全量中瞬时失败 → 非本线回归
+  3. `tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after` — **environment (repo-root live state spine non-hermetic)**：clean merge tree → PASS；clean pre-merge tree → PASS；与 120/122/123/124/125/128 同型（repo-root live `.specify/state/` 干扰 digest 断言）→ 非本线回归
+- Conclusion: **`pass-with-attribution`** — all 3 new names pass on clean detached worktrees of the merge commit and pre-merge master; attributed to environment (dirty working tree + non-hermetic repo-root live state under parallel full run), zero feature regressions from 127.
+- Evidence: `test-evidence/closure-suite-merged.txt`、`test-evidence/merged-new-failures.txt`、`test-evidence/merged-fixed.txt`、`final-failed-merged.txt`、clean-tree probe outputs recorded here.

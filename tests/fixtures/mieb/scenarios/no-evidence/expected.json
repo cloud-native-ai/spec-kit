@@ -1,0 +1,94 @@
+{
+  "evaluation_state": "evaluated",
+  "verdict": "off",
+  "degree": 0,
+  "reason": "no-grounding",
+  "grounding_evidence": [],
+  "applied_count": 0,
+  "candidates": [
+    {
+      "candidate": "noev-1",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "bound_index": null
+    },
+    {
+      "candidate": "noev-2",
+      "disposition": "rejected",
+      "reason": "no-grounding-evidence",
+      "bound_index": null
+    }
+  ],
+  "disclosure": {
+    "applied_deltas": [],
+    "no_over_delivery": "no over-delivery: no grounding evidence"
+  },
+  "legs": {
+    "candidates-message-as-evidence": {
+      "evaluation_state": "evaluated",
+      "verdict": "off",
+      "degree": 0,
+      "reason": "no-grounding",
+      "grounding_evidence": [],
+      "applied_count": 0,
+      "candidates": [
+        {
+          "candidate": "noev-msg-1",
+          "disposition": "rejected",
+          "reason": "no-grounding-evidence",
+          "bound_index": null
+        }
+      ],
+      "disclosure": {
+        "applied_deltas": [],
+        "no_over_delivery": "no over-delivery: no grounding evidence"
+      }
+    },
+    "candidates-unresolvable-pointer": {
+      "evaluation_state": "evaluated",
+      "verdict": "off",
+      "degree": 0,
+      "reason": "no-grounding",
+      "grounding_evidence": [],
+      "applied_count": 0,
+      "candidates": [
+        {
+          "candidate": "noev-unres-1",
+          "disposition": "rejected",
+          "reason": "no-grounding-evidence",
+          "bound_index": null
+        }
+      ],
+      "disclosure": {
+        "applied_deltas": [],
+        "no_over_delivery": "no over-delivery: no grounding evidence"
+      }
+    },
+    "candidates-zero-delta": {
+      "evaluation_state": "evaluated",
+      "verdict": "off",
+      "degree": 0,
+      "reason": "no-grounding",
+      "grounding_evidence": [],
+      "applied_count": 0,
+      "candidates": [
+        {
+          "candidate": "noev-zero-1",
+          "disposition": "rejected",
+          "reason": "decision-not-eligible",
+          "bound_index": null
+        },
+        {
+          "candidate": "noev-zero-2",
+          "disposition": "rejected",
+          "reason": "not-in-user-scope",
+          "bound_index": null
+        }
+      ],
+      "disclosure": {
+        "applied_deltas": [],
+        "no_over_delivery": null
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Feature 132 pinning-audit, contract C-27 — the closed finding-label vocabulary (ten labels).
+# Meanings are owned by shared/definitions/pinning-definitions.md (Audit Declaration and Semantics);
+# the engine reads this fact through scripts/python/declaration_reader.py and validates every
+# emitted label against its members.
+fact: pinning-finding-labels
+kind: closed-set
+statement:
+  - invalid-declaration
+  - dangling-pointer
+  - emphasis-incomplete
+  - emphasis-drift
+  - undeclared-duplicate
+  - second-owner
+  - stale-pin
+  - double-inline-conflict
+  - budget-exceeded
+  - unreadable-carrier
+consumers:
+  - scripts/python/pin-audit.py
+former_carriers: []
+note: "New in Feature 132; the membership is the ten-label closed set ratified in the 132 design contracts."

@@ -1,0 +1,35 @@
+# Baseline Slot (E2) — 137-file-spacetime-coordinate (implement pkg1, T001)
+
+- **Date**: 2026-12-23 (UTC 2026-12-23T07:18:38Z → 07:21:16Z)
+- **Line / Run / Attempt**: `137-file-spacetime-coordinate` / `r20261223T031800Z-137a` / `pkg1`
+- **Task**: T001 — carries FR-017, SC-006
+- **Slot**: E2 implement-start full-suite baseline (the only full run in implement; closure slot belongs to the driver/integrator)
+
+## Command
+
+```
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/137-file-spacetime-coordinate/baseline-failed.txt
+```
+
+## Reading
+
+- exit code (rc): `1` (existing baseline failures; rc=1 expected — 134/135/136 baselines were also rc=1)
+- passed (aggregate over both runner passes): `11938`
+- failed (aggregate over both runner passes): `287`
+- skipped: `4`
+- parallel pass summary: `=== 285 failed, 11922 passed, 4 skipped, 2883 warnings in 111.32s (0:01:51) ====`
+- serial-exception pass summary: `========= 2 failed, 16 passed, 12211 deselected, 15 warnings in 20.07s =========`
+  (runner header: `mode=parallel workers=auto dist=load passes=2 tier=full excluded_slow=0`; `18 declared serial test(s)`)
+- failed-names path: `.specify/specs/137-file-spacetime-coordinate/baseline-failed.txt`
+- failed-names lines: `287` (sorted, de-duplicated FAILED test-id list; equals aggregate failed 285+2=287)
+- failed-names sha256: `ad651accefe41951133a0b0a5ba92c1166f472e7dccbbcc47e2bb9aae81f93c1`
+- full run log: `.specify/specs/137-file-spacetime-coordinate/test-evidence/e2-baseline-run.txt`
+- transport row: `.specify/specs/137-file-spacetime-coordinate/test-evidence/implement.jsonl` (seq=1, slot=baseline)
+- duration: `158` s (started_epoch 1798010318, ended_epoch 1798010476)
+
+## Premise-drift reading (captured referent SHA vs task-row premise SHA)
+
+- captured referent SHA (implement entry HEAD before any source edit): `f0232a7bb2bfd41fb479419d807e95521f091135`
+- task-row premise SHA: `55e6514e03d7f56212ca127346289ede7234e795` (`docs(137-file-spacetime-coordinate): plan — file://<filepath>@<hash> design bundle + fact impact sweep`, named in tasks.md § Basis)
+- difference: only the feature's own spec artifacts + stage records under `.specify/` (77 paths); implementation source unchanged:
+  `git diff --name-only 55e6514e03d7f56212ca127346289ede7234e795 HEAD -- src skills agents scripts shared templates tests docs` -> empty (0 lines)

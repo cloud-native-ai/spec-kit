@@ -1,0 +1,18 @@
+# Checklist self-check — 127-deterministic-checklist-gate — 2026-12-16
+# Captured at: 2026-12-16T08:52:51Z (UTC); target: .specify/specs/127-deterministic-checklist-gate/checklists/requirements-quality-2026-12-16.md
+# Counting basis: item lines only ($- [ ] CHKNNN - ...); header/Notes mentions excluded
+
+items: 40
+first..last: CHK001…CHK040
+duplicate item ids: 0
+contiguous: pass
+traceability anchors: 40/40
+dimension tags: 40/40
+prohibited 'Verify/Test/Confirm/Check' starts: 0
+FR directly referenced: 28/28 distinct — FR-001 FR-002 FR-003 FR-004 FR-005 FR-006 FR-007 FR-008 FR-009 FR-010 FR-011 FR-012 FR-013 FR-014 FR-015 FR-016 FR-017 FR-018 FR-019 FR-020 FR-021 FR-022 FR-023 FR-024 FR-025 FR-026 FR-027 FR-028
+SC directly referenced: 9/9 distinct — SC-001 SC-002 SC-003 SC-004 SC-005 SC-006 SC-007 SC-008 SC-009
+contract clauses referenced: 42 distinct — C-01 C-02 C-03 C-04 C-05 C-06 C-07 C-08 C-09 C-10 C-11 C-12 C-13 C-14 C-15 C-16 C-17 C-18 C-19 C-20 C-21 C-22 C-23 C-24 C-25 C-26 C-27 C-28 C-29 C-30 C-31 C-32 C-33 C-34 C-35 C-36 C-37 C-38 C-39 C-40 C-41 C-42
+category sections: 13 (12 categories + Notes)
+reader declaration: **Readers**: line 7 (non-empty lines) / **Reading scenario**: line 8 — within first 40 non-empty lines
+reader face: doc-consistency-check --faces reader --path <checklist> → reader=pass, 0 findings, rc 0 (G-checklist-reader first-run)
+duplicate face: --faces reader,duplicate → reader=pass duplicate=pass, 0 findings, rc 0

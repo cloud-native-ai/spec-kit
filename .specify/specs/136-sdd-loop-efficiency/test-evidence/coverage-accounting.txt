@@ -1,0 +1,91 @@
+# Clause Coverage Accounting — 136-sdd-loop-efficiency (implement PKG-0, T002)
+
+- **Date**: 2026-12-23
+- **Line / Run / Attempt**: `136-sdd-loop-efficiency` / `r20261222T154500Z-136a` / `pkg0-a1`
+- **HEAD**: `03dd0f99fdeb5e0691feda71ba0da51e3eed9b5d`
+- **Task**: T002 — 承载 FR-019, FR-021
+
+## 1. Baseline re-freeze at implement start
+
+Command:
+
+```
+python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/136-sdd-loop-efficiency --freeze > .specify/specs/136-sdd-loop-efficiency/coverage-baseline.txt
+```
+
+Execution note: `--freeze` output was written to a temp file and then renamed over
+`coverage-baseline.txt` (avoids shell truncation and any self-read risk); the temp file was removed.
+
+Readings:
+- freeze rc: `0`
+- `.specify/specs/136-sdd-loop-efficiency/coverage-baseline.txt`: bytes=`52420`,
+  sha256=`c611f823f5fa2bbf21a4c7f0151aa6e5f38f93ada3ee255e0cc58acf0e8bdba2`
+- header: `base-sha: 03dd0f99fdeb | files: 450 (parsed 347 + named 103)`
+- delta vs tasks-stage baseline (sha256 `c25414acde9457bcb96f1faa31ee1a2052612856a10c4a9b7fa33ff7a09cd9c9`):
+  `diff_lines=4` — only header line 2 changed `base-sha: cb47a6af0ecd` → `base-sha: 03dd0f99fdeb`;
+  the frozen name list is unchanged (785 names).
+
+## 2. Live accounting run (no `--freeze`)
+
+Command:
+
+```
+python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/136-sdd-loop-efficiency
+```
+
+Reading: `rc=1`, `status: uncovered`. Verbatim summary lines:
+
+```
+spec-dir: .specify/specs/136-sdd-loop-efficiency
+corpus:   .specify/specs/*/contracts/*
+scanned 454 files: parsed 347 + named-unparseable 107 == 454  [relational sentinel OK]
+  per form: md-bold-closed 248 files/2803 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 106 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+clause universe: 3589 distinct names over 347 parsed files (3608 ids extracted)
+claimed clauses (this feature): 0
+baseline: .specify/specs/136-sdd-loop-efficiency/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+uncovered beyond baseline: 0
+FR universe: 23
+FR claimed: 0
+FR uncovered: 23  (UNCOVERED-FR: FR-001 … FR-023)
+companion (must be non-empty on a green run): claimed clauses 0, scanned files 454, clause universe 3589, FR universe 23
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] fail (23) — 0 of 23 FRs cited from citation groups
+  [clause-unparsable] fail (107) — 107 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+23 error(s), 1 warning(s)
+status: uncovered
+```
+
+Key readings recorded as-is (non-ok output is the truthful reading, not a task failure):
+- claimed-clause (this feature): `0`
+- FR-lane: `FR universe: 23`, `FR claimed: 0`, `FR uncovered: 23` (FR-001…FR-023)
+- uncovered-beyond-baseline: `0` (baseline holds 785 names; 785 baseline-internal uncovered)
+- named-unparseable: `107` (corpus-wide; live scan includes this spec's 4 domain-prefix contracts;
+  frozen baseline excludes 136 and records `files: 450 (parsed 347 + named 103)`)
+- `md-none`: `106 files / 0 clauses`
+
+## 3. Disclosed read seam (`md-none` domain-prefix contracts — plan R-13 / PA13; REC-080-03)
+
+- `clause_extract.py` recognizes only the `C-` clause prefix. This line's 46 contract clauses use
+  domain prefixes `PD-` / `CB-` / `PA-` / `TI-`, so the accountant reports `claimed clauses: 0`,
+  `FR claimed: 0`, `fr-uncovered: 23`, and classifies the domain-prefix contracts under `md-none`
+  (disclosed in `plan.md` R-13 / PA13; REC-080-03 registered as an open item).
+- Recorded verbatim per T002 row; **no second parser fabricated**; `clause_extract.py` and the
+  contract clause numbering were NOT modified.
+
+## 4. Manual Clause Coverage map (authoritative for this feature)
+
+- Contracts definition lines (`^- **(PD|CB|PA|TI)-NN**`): **46 total**
+  - `contracts/prompt-discipline.contract.md` (PD-01…PD-09): 9
+  - `contracts/context-budget.contract.md` (CB-01…CB-14): 14
+  - `contracts/parallel-admission-and-merge.contract.md` (PA-01…PA-13): 13
+  - `contracts/test-invocation-convention.contract.md` (TI-01…TI-10): 10
+- `tasks.md` `## Clause Coverage` non-checkbox ledger: **46 clause cells**, each clause mapped
+  exactly once to its owning task row (verified by extracting `(PD|CB|PA|TI)-NN` tokens from the
+  table rows: total = 46).
+- Stage readings: `test-evidence/tasks.jsonl` records `clauses=46 files=12`;
+  `test-evidence/plan-gates.txt` `SUMMARY ... clauses=46`; `test-evidence/pre-analyze.txt` holds a
+  requirements-stage line with `"clauses": 0` (requirements stage precedes the contracts);
+  tasks-stage pre-analyze reading is `clauses=46`.

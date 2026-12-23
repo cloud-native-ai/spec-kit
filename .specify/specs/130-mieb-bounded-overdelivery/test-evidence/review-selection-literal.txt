@@ -1,0 +1,6 @@
+stage_base=67f5e60fa27acde433ce0c9ddff42fff3c853062
+changed_paths=14
+candidates=666
+rule_a_raw=226
+rule_b_raw=43
+rule_c_raw=0

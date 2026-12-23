@@ -1,0 +1,83 @@
+# targeted-set-v1 selection — review stage — 130-mieb-bounded-overdelivery
+# stage_base=67f5e60fa27acde433ce0c9ddff42fff3c853062 (REVIEW_HEAD per dispatch); algorithm owner: contracts/test-budget.md TB-05; carrier: .specify/skills/sdd-loop-driver/references/efficiency-model.md §2.3
+# captured_at=2026-12-18 (UTC)
+
+## changed_paths (git diff --name-only --diff-filter=ACMR 67f5e60fa..HEAD ∪ git status --porcelain), docs/evidence-only
+# literal capture was taken at 14 paths (10 committed + 4 review evidence files written at that moment); the
+# review's later evidence files (below) are the same spec-subtree evidence/documentation class and do not
+# change the selector reading
+.specify/specs/130-mieb-bounded-overdelivery/checkpoints/07-implement.md
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/implement.jsonl
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/loop-state-implement.json
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-arc.json
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-arc.stdout.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-mirrors.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-selection-literal.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-selection.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-smoke-run.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/test-budget-audit-implement.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/u4-closure-hard-gate.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/u4-implement-readings.md
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/u4-rerun-stdout.txt
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/u4-rerun.json
+.specify/specs/130-mieb-bounded-overdelivery/test-evidence/workspace-implement.json
+.specify/specs/130-mieb-bounded-overdelivery/verification.md
+(review stage's own new evidence files — review-selection.txt / review-selection-literal.txt / review-arc.json / review-arc.stdout.txt /
+ review-targeted.txt / review-targeted-failed-names.txt / review-new-failures.txt / review-smoke-run.txt / review-mirrors.txt /
+ review.jsonl / review.md / code-review.md — are the same spec-subtree evidence/documentation class)
+
+## literal fixed-selector readings (stage_base=67f5e60fa; captured in review-selection-literal.txt)
+- changed_paths: 14 at literal capture (0 under test_roots; all under .specify/specs/130-mieb-bounded-overdelivery/ — checkpoints, verification.md, test-evidence/)
+- candidates (test_roots, find ... | LC_ALL=C sort): 666 files
+- rule (a) changed-path coverage: 226 files — the stage's own change set is docs/evidence-only and its stems
+  (implement / verification / u4-rerun / u4-implement-readings / workspace-implement / test-budget-audit-implement /
+  07-implement / loop-state-implement / review-*) are generic words that match a broad slice of the candidate corpus;
+  the literal stem leg degenerates for evidence-file paths (same observation as 123/129 review-selection.txt)
+- rule (b) deliverable contract tests: 43 files — feature short name `mieb-bounded-overdelivery` + the delivery
+  path leg `skills/external/sdd-loop-driver` (driver reference in many contract tests)
+- rule (c) fixture changes: 0 files
+
+## adopted selection (sibling precedent: 122-super-sub-channel review.jsonl; 123-commission-fidelity and 129-docs-evidence-gate review-selection.txt)
+The stage's own tracked change set is docs/evidence-only (10 committed paths under .specify/specs/130-mieb-bounded-overdelivery/
+since stage_base=67f5e60fa + this review stage's evidence files), so the fixed selector's formal product for this stage's delta is
+docs-only. As the review's implementation-verification reading (Segment B smoke triple + regression re-measure), the feature's
+executable deliverable surface and every shared surface edited in the review range (3561d134..67f5e60fa) were re-run through the
+unique entry `scripts/bash/run-tests.sh` with `SPECKIT_PYTHON=/usr/bin/python3`:
+- feature guard modules (the five MIEB guards = the feature smoke target; 167 tests)
+- the three Fact Impact Sweep re-pinned tests (test_fast_fail_discipline.py, test_pinning_distribution.py, test_decision_governance_contracts.py)
+- the instructions budget/propagation guards (test_instructions_section_propagation.py, test_instructions_size_budget.py,
+  test_instructions_budget_superagent_section.py)
+- the mirror parity suite (test_mirror_parity_suite.py), the declaration-layer facts guard (test_declaration_facts.py)
+- the confirmation-gate scanner sweep guard (test_confirmation_gates_sweep.py)
+- the closure hard gate containment guard (test_closure_hard_gate.py; 2 names are in the frozen baseline)
+- the acceptance smoke integration (tests/integration/test_acceptance_smoke.py)
+16 modules selected; names-out compared by name against the frozen E2 baseline baseline-failed.txt (285 names).
+
+## selected_paths (16, LC_ALL=C sort -u)
+tests/contract/test_closure_hard_gate.py
+tests/contract/test_confirmation_gates_sweep.py
+tests/contract/test_decision_governance_contracts.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_fast_fail_discipline.py
+tests/contract/test_instructions_budget_superagent_section.py
+tests/contract/test_instructions_section_propagation.py
+tests/contract/test_instructions_size_budget.py
+tests/contract/test_mieb_declarations.py
+tests/contract/test_mieb_engine.py
+tests/contract/test_mieb_owner.py
+tests/contract/test_mieb_readonly.py
+tests/contract/test_mieb_scenarios.py
+tests/contract/test_mirror_parity_suite.py
+tests/contract/test_pinning_distribution.py
+tests/integration/test_acceptance_smoke.py
+
+## command (verbatim)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_mieb_owner.py tests/contract/test_mieb_declarations.py tests/contract/test_mieb_engine.py tests/contract/test_mieb_readonly.py tests/contract/test_mieb_scenarios.py tests/contract/test_fast_fail_discipline.py tests/contract/test_pinning_distribution.py tests/contract/test_decision_governance_contracts.py tests/contract/test_instructions_section_propagation.py tests/contract/test_instructions_size_budget.py tests/contract/test_instructions_budget_superagent_section.py tests/contract/test_mirror_parity_suite.py tests/contract/test_declaration_facts.py tests/contract/test_confirmation_gates_sweep.py tests/contract/test_closure_hard_gate.py tests/integration/test_acceptance_smoke.py --names-out .specify/specs/130-mieb-bounded-overdelivery/test-evidence/review-targeted-failed-names.txt
+
+## result
+- rc=1; 15 failed / 1433 passed (16 modules, 1448 tests; full raw output review-targeted.txt)
+- failed names: review-targeted-failed-names.txt (15 entries)
+- name-level baseline compare: `LC_ALL=C comm -13 <(sort baseline-failed.txt) <(sort review-targeted-failed-names.txt)` -> 0 lines
+  (review-new-failures.txt empty, 0 bytes); all 15 failed names are present in the frozen baseline-failed.txt (285 names)
+- smoke single run (the five guard modules): 167 passed, rc 0 (review-smoke-run.txt)
+- full suite not run (closure slot belongs to the driver after review; not consumed here)

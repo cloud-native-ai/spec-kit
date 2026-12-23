@@ -17,7 +17,7 @@ explicit `package` request (for example to hand a bundle to another maintainer, 
 reset the counter via `mark-submitted`), and the run says plainly that it was taken on
 request rather than by judgment.
 
-1. **Status view**: `--action status` (count / threshold / should_prompt)。若因阈值
+1. **Status view**: `--action status` (count / open_count / threshold / should_prompt)。若因阈值
    提示进入本命令:Path A 的 § Introspection 可先跑一遍再打包——建议而非强制,跳过不影响
    任何后续步骤。
 2. **Summary view**: `--action list --limit 0` with filters as requested —

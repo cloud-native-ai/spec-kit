@@ -1,0 +1,97 @@
+# targeted-set-v1 selection — review stage — 133-loop-state-recovery
+# stage_base=b0e6ef62c (REVIEW_BASE per dispatch); algorithm owner: contracts/test-budget.md TB-05; carrier: skills/external/sdd-loop-driver/references/efficiency-model.md §2.3
+# captured_at=2026-12-18T05:58:23Z (working tree clean at capture; the review stage's own evidence written afterwards is outside base..head)
+
+## changed_paths (git diff --name-only --diff-filter=ACMR b0e6ef62c..HEAD, 58 paths; git status --porcelain was empty at capture)
+.specify/exec-quant/records/20261218T055122072781Z-a56e26dc.json
+.specify/features.md
+.specify/features/065-loop-interruption-recovery.md
+.specify/feedback/20261218T055122Z-speckit-implement.md
+.specify/retention/closeout/20261218T055225Z-r20261218T024000Z-133a-133-loop-state-recovery-implement.md
+.specify/session/20261218T055117Z-run-determination-speckit-implement-r20261218t024000z-133a.md
+.specify/skills/sdd-loop-driver/SKILL.md
+.specify/skills/sdd-loop-driver/references/stage-prompts.md
+.specify/skills/sdd-loop-driver/references/state-awareness.md
+.specify/skills/sdd-loop-driver/scripts/loop-state.py
+.specify/specs/133-loop-state-recovery/baseline-failed.txt
+.specify/specs/133-loop-state-recovery/checkpoints/07-implement.md
+.specify/specs/133-loop-state-recovery/coverage-baseline.txt
+.specify/specs/133-loop-state-recovery/notes/pre-change-measurements.md
+.specify/specs/133-loop-state-recovery/notes/quickstart-run.md
+.specify/specs/133-loop-state-recovery/notes/red-first-evidence.md
+.specify/specs/133-loop-state-recovery/tasks.md
+.specify/specs/133-loop-state-recovery/test-evidence/baseline-diff.txt
+.specify/specs/133-loop-state-recovery/test-evidence/closure-verdict-rerun.json
+.specify/specs/133-loop-state-recovery/test-evidence/closure-verdict.json
+.specify/specs/133-loop-state-recovery/test-evidence/coverage-accounting.txt
+.specify/specs/133-loop-state-recovery/test-evidence/e2-baseline-run.txt
+.specify/specs/133-loop-state-recovery/test-evidence/guard-suite.txt
+.specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r1.md
+.specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r2.md
+.specify/specs/133-loop-state-recovery/test-evidence/implement-repair-r3.md
+.specify/specs/133-loop-state-recovery/test-evidence/implement.jsonl
+.specify/specs/133-loop-state-recovery/test-evidence/mutation-drills.txt
+.specify/specs/133-loop-state-recovery/test-evidence/scope-closure.txt
+.specify/specs/133-loop-state-recovery/test-evidence/script-interface.txt
+.specify/specs/133-loop-state-recovery/test-evidence/self-test.txt
+.specify/specs/133-loop-state-recovery/test-evidence/smoke-2026-12-18.txt
+.specify/specs/133-loop-state-recovery/test-evidence/stage-evidence-index.md
+.specify/specs/133-loop-state-recovery/test-evidence/u4-guard-reading.txt
+.specify/specs/133-loop-state-recovery/test-evidence/u4-rerun.json
+.specify/specs/133-loop-state-recovery/test-evidence/us1-interruptions.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us2-check-spine.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us3-recover.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us4-locks.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us5-docs.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us6-065a-regression.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us6-compat-guards.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us6-compat.txt
+.specify/specs/133-loop-state-recovery/test-evidence/us6-docs-mirror.txt
+.specify/specs/133-loop-state-recovery/test-evidence/verbatim-check-implement.txt
+.specify/specs/133-loop-state-recovery/test-evidence/workspace-implement.json
+.specify/specs/133-loop-state-recovery/verification.md
+docs/reference/skills/sdd-loop-driver.md
+skills/external/sdd-loop-driver/SKILL.md
+skills/external/sdd-loop-driver/references/stage-prompts.md
+skills/external/sdd-loop-driver/references/state-awareness.md
+skills/external/sdd-loop-driver/scripts/loop-state.py
+tests/contract/test_loop_state_check_spine_contract.py
+tests/contract/test_loop_state_contract.py
+tests/contract/test_loop_state_recovery_contract.py
+tests/integration/test_loop_state_recovery_matrix.py
+tests/unit/test_loop_state_engine.py
+tests/unit/test_loop_state_spine_recovery.py
+
+## literal fixed-selector readings
+- candidates (test_roots: tests/unit tests/contract tests/integration tests/scenarios, find -type f -name 'test_*.py' | LC_ALL=C sort): 665 files
+- rule (a) changed-path coverage: 459 files — the change set includes docs/evidence paths whose module stems (verification, plan, requirements, tasks, notes, guard-suite, ...) are generic words matching a broad slice of the corpus; the literal stem leg degenerates for evidence/documentation paths (same observation as 123/129)
+- rule (b) deliverable contract tests: 44 files — feature short name loop-state-recovery + delivery surface paths skills/external/sdd-loop-driver and docs/reference/skills/sdd-loop-driver.md
+- rule (c) fixture changes: 6 files — the six changed test modules under test_roots (4 new guard modules + test_loop_state_contract.py + test_loop_state_engine.py)
+- rule_b_only_extra_over_a_union_c: 0 files
+- literal union: 459 files (differs from 'run only the targeted set' budget; not adopted literally)
+
+## adopted selection (bounded; sibling precedent 122/123/129)
+The literal fixed selector cannot be applied literally on a docs/evidence-carrying change set. The adopted review
+implementation-verification set is the feature's GATE-1 related guard suite (7 modules, verification.md § Completion
+Gate) plus the 5 direct doc/mirror consumer guards that pin the edited deliverable surfaces (state-awareness.md,
+SKILL.md, stage-prompts.md, docs page, mirrors):
+tests/contract/test_binding_model.py
+tests/contract/test_closure_hard_gate.py
+tests/contract/test_driver_stability_process.py
+tests/contract/test_harness_triple_structure.py
+tests/contract/test_loop_state_check_spine_contract.py
+tests/contract/test_loop_state_contract.py
+tests/contract/test_loop_state_recovery_contract.py
+tests/contract/test_sdd_loop_driver_skill.py
+tests/contract/test_shipped_surface_client_neutrality.py
+tests/integration/test_loop_state_recovery_matrix.py
+tests/unit/test_loop_state_engine.py
+tests/unit/test_loop_state_spine_recovery.py
+
+## command (executed once; raw capture review-targeted.txt; failed names review-targeted-failed-names.txt)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/unit/test_loop_state_spine_recovery.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_loop_state_recovery_contract.py tests/integration/test_loop_state_recovery_matrix.py tests/contract/test_loop_state_contract.py tests/contract/test_sdd_loop_driver_skill.py tests/unit/test_loop_state_engine.py tests/contract/test_closure_hard_gate.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_binding_model.py tests/contract/test_harness_triple_structure.py tests/contract/test_driver_stability_process.py --names-out .specify/specs/133-loop-state-recovery/test-evidence/review-targeted-failed-names.txt
+
+## sufficiency
+- covers every changed executable surface (loop-state.py source+mirror, 4 new test modules, modified test_loop_state_contract.py, modified test_loop_state_engine.py) and every edited doc/mirror surface (SKILL.md, state-awareness.md, stage-prompts.md, docs page)
+- 15 failed / 261 passed + 1 declared-serial passed, rc=1; all 15 failed names are in the frozen baseline baseline-failed.txt (285 names; LC_ALL=C comm -13 = 0 lines, review-new-failures.txt empty)
+- no full suite run (closure slot belongs to the driver after review)

@@ -1,0 +1,104 @@
+# repair-r1 gates — 133-loop-state-recovery
+# Date: 2026-12-18 · stage: analyze repair-r1 · worktree root relative commands
+
+## validate-requirements.py
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/133-loop-state-recovery/requirements.md
+file: .specify/specs/133-loop-state-recovery/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 405 lines, 30 definition rows, 8 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## validate-tasks.py
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/133-loop-state-recovery/tasks.md
+PASS: .specify/specs/133-loop-state-recovery/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## pre-analyze-check --stage requirements
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/133-loop-state-recovery --stage requirements --repo .
+decision=pass errors=0 advisories=124 waived=0 fr=20 sc=10 tasks=52 clauses=70 files=13 checked_at=2026-12-18T03:54:24Z
+rc=0
+
+## pre-analyze-check --stage plan
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/133-loop-state-recovery --stage plan --repo .
+decision=pass errors=0 advisories=124 waived=0 fr=20 sc=10 tasks=52 clauses=70 files=13 checked_at=2026-12-18T03:54:25Z
+rc=0
+
+## pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/133-loop-state-recovery --stage tasks --repo .
+decision=pass errors=0 advisories=124 waived=0 fr=20 sc=10 tasks=52 clauses=70 files=13 checked_at=2026-12-18T03:54:25Z
+rc=0
+
+## decomposition-check.py --mode tasks
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/133-loop-state-recovery/requirements.md --tasks .specify/specs/133-loop-state-recovery/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 20, "task_count": 52, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-18T03:54:25Z"}
+rc=0
+
+## validate-decision-tensions.py --spec .specify/specs/133-loop-state-recovery
+$ python3 scripts/python/validate-decision-tensions.py --spec .specify/specs/133-loop-state-recovery
+spec: .specify/specs/133-loop-state-recovery
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 437 lines, 2 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+rc=0
+
+## account-clause-coverage.py
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/133-loop-state-recovery
+spec-dir: .specify/specs/133-loop-state-recovery
+corpus:   .specify/specs/*/contracts/*
+claimed clauses (this feature): 70
+baseline: .specify/specs/133-loop-state-recovery/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+uncovered beyond baseline: 0
+FR universe: 20
+FR claimed: 20
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 70, scanned files 434, clause universe 3437, FR universe 20
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 20 of 20 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+rc=0
+
+## doc-consistency-check.py --faces reader (checklists/requirements-quality-2026-12-18.md)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md
+doc-consistency-check: verify
+checked_at: 2026-12-18T03:54:37Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+
+## validate-checklist.py --requirements requirements.md --json
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/133-loop-state-recovery/checklists/requirements-quality-2026-12-18.md --requirements .specify/specs/133-loop-state-recovery/requirements.md --json
+status=ok errors=0 warnings=0 lines=101 items=40 traceable=40 ratio=1.0
+checks: chk-contiguous=pass(0), traceability=pass(0), forbidden-leading=pass(0), file-line=pass(0), soft-cap=pass(0)
+rc=0
+
+## Hard-constraint re-verification
+$ python3 inline check (requirements L10/L11 vs HEAD, Flow Class/Type, FR/SC def counts, contract clause continuity)
+Input L10 identical: True
+Input L11 identical: True
+Flow lines: ['**Flow Class**: execution', '**Flow Type**: -']
+FR/SC definition rows: total=30 FR=20 SC=10
+check-spine.contract.md: 16 clauses C-01..C-16 contiguous=True
+compatibility-and-tests.contract.md: 13 clauses C-58..C-70 contiguous=True
+interruption-forms.contract.md: 9 clauses C-49..C-57 contiguous=True
+recovery-program.contract.md: 32 clauses C-17..C-48 contiguous=True
+

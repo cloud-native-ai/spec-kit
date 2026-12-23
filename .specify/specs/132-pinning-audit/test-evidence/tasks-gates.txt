@@ -1,0 +1,64 @@
+tasks-gates — 132-pinning-audit (tasks stage, 2026-12-18)
+All readings measured after tasks.md, coverage-baseline.txt and carrier edits landed.
+
+## validate-tasks.py
+command: python3 .specify/scripts/python/validate-tasks.py .specify/specs/132-pinning-audit/tasks.md
+rc: 0
+PASS: .specify/specs/132-pinning-audit/tasks.md — 0 error(s), 0 warning(s)
+
+## decomposition-check.py (--mode tasks)
+command: python3 .specify/skills/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/132-pinning-audit/requirements.md --tasks .specify/specs/132-pinning-audit/tasks.md
+rc: 0
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 20, "task_count": 48, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-18T03:24:44Z"}
+
+## flow-class lookup (single read, reused this stage)
+command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:132-pinning-audit"
+rc: 0
+unit_id: spec:132-pinning-audit
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+
+## pre-analyze-check.py (stage tasks)
+command: python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --stage tasks --spec-dir .specify/specs/132-pinning-audit --repo .
+rc: 0
+stderr: pre-analyze-check: stage=tasks decision=pass errors=0 advisories=128 waived=0
+stdout JSON summary: {"errors": 0, "advisories": 128, "waived": 0, "fr": 20, "sc": 10, "tasks": 48, "clauses": 33, "files": 12}
+advisory breakdown: external-clause 12, missing-path 116
+blocking findings: 0
+reproduce: rerun the command; JSON payload is on stdout, the human line on stderr.
+
+## account-clause-coverage.py (clause + FR lane)
+command: python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/132-pinning-audit
+rc: 0
+uncovered beyond baseline: 0
+FR universe: 20
+FR claimed: 20
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 33, scanned files 434, clause universe 3400, FR universe 20
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 20 of 20 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+baseline freeze: python3 .specify/scripts/python/account-clause-coverage.py .specify/specs/132-pinning-audit --freeze > .specify/specs/132-pinning-audit/coverage-baseline.txt (rc 0; 787 lines)
+
+## size readings
+377 .specify/specs/132-pinning-audit/tasks.md
+   787 .specify/specs/132-pinning-audit/coverage-baseline.txt
+  1164 total
+
+## mirror / command-copy baselines (unchanged during docs-only tasks stage)
+command: python3 scripts/python/sync-mirrors.py --check
+rc: 0
+six pairs byte-identical + 6 projections ok (templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 141 / shared 140)
+command: python3 scripts/python/regen-command-copies.py --check
+rc: 2
+
+
+## test budget
+status=not-run-docs-only (targeted-set-v1; stage_base=0e22d9cd7); no test suite executed; no bare pytest invoked.

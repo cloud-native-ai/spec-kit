@@ -1,0 +1,32 @@
+## base
+{"base":"c2e22442c1e101251231015d59c2580d1536c52e","head":"385ea7a2af361e34600997aeb4e119e4f42e6964","base_source":"explicit"}
+base_rc=0
+
+## triage
+base=c2e22442c1e101251231015d59c2580d1536c52e
+head=385ea7a2af361e34600997aeb4e119e4f42e6964
+base_source=explicit
+changed_files=99
+triage=run
+basis=code path in the committed delta: .specify/scripts/python/structure-review-check.py scripts/python/structure-review-check.py tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_owner.py tests/contract/test_structure_review_readonly.py tests/contract/test_structure_review_scenarios.py
+triage_rc=0
+
+## report --summary --file
+[1m━━━ Review 汇总: .specify/specs/131-pre-action-structure-review/code-review.md ━━━[0m
+
+  🔴 [blocking]   0
+  🟠 [important]  2
+  🟢 [suggestion] 2
+  ⚪ [nitpick]    0
+  ❓ [question]   1
+  👍 [praise]     3
+
+record=.specify/specs/131-pre-action-structure-review/code-review.md
+blocking_entries=0
+gate=allow
+  [0;33m⚠ 合入门禁: 存在 2 条 [important] — 需逐条回应 (同意/不同意+理由) 后方可合入[0m
+report_rc=0
+
+## capture
+capture: skipped hat=framework basis=root owns framework source directories (templates/skills/shared/scripts/src/specify_cli); owner=.specify/shared/definitions/dogfooding-definitions.md § 2.1; triage=run
+capture_rc=0
