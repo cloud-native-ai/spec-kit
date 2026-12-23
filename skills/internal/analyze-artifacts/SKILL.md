@@ -18,11 +18,9 @@ implement — before implementation starts. The output is one **compact findings
 (≤50 rows) whose CRITICAL/HIGH severities survive an independent validation wave, plus the
 coverage/linkage summaries that make the absence of findings itself an evidenced claim.
 
-The skill is **strictly read-only on artifacts**: it modifies no analysis artifact. (The
-single sanctioned write surface is the persisted analyze-report carrier
-`<spec-dir>/analyze-reports/round-<NN>/` plus the wrap-up engine entries — Run Determination /
-Exec Quant / Feedback Record — local bookkeeping; the rule body is owned by
-`shared/definitions/analyze-report-definitions.md` § 5.)
+The skill is **strictly read-only on artifacts**: it modifies no analysis artifact. (The single
+sanctioned write surface is the persisted analyze-report carrier `<spec-dir>/analyze-reports/round-<NN>/` plus the wrap-up engine entries
+— Run Determination / Exec Quant / Feedback Record — local bookkeeping; rule body: `shared/definitions/analyze-report-definitions.md` § 5.)
 
 Canonical extraction source: `.specify/templates/commands/analyze.md` — the command template
 keeps entry + delegation only; the executable content (Execution Steps, Operating
@@ -33,9 +31,7 @@ Principles, do-not-flag list) lives in this skill.
 - **Round 1** adjudicates the full severity set (`CRITICAL`/`HIGH`/`MEDIUM`/`LOW`).
 - **Round 2** (a rerun after fixes) re-adjudicates the round-1 findings **and** the full severity set,
   or declares itself **C/H-only** in the report. A C/H-only round 2 MUST enumerate every open
-  `MEDIUM`/`LOW` round-1 finding as a **residue row** in the findings JSONL
-  (`<spec-dir>/analyze-reports/round-<NN>/findings.jsonl`, the persisted ledger — rule body:
-  `shared/definitions/analyze-report-definitions.md` § 3) — `status` plus a
+  `MEDIUM`/`LOW` round-1 finding as a **residue row** in the findings JSONL (`<spec-dir>/analyze-reports/round-<NN>/findings.jsonl`) — `status` plus a
   disposition (`fixed` / `deferred` / `rejected`, with the reason) — and a round-2 pass without that
   residue list is incomplete: it MUST NOT be read as closing the gate. Prose residue in a notes file
   is not a gate input.

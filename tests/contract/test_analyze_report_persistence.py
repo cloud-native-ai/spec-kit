@@ -1696,10 +1696,16 @@ def test_fr020_e_pointer_list_and_consumer_pointers():
 def test_structure_framework_map_and_pinned_literals():
     _require_owner()
     fm_text = FRAMEWORK_MAP.read_text(encoding="utf-8")
-    row = next((line for line in fm_text.splitlines() if line.startswith("| Feature specs ")), "")
-    assert "analyze-reports/" in row, (
-        "artifact missing: analyze-reports/ directory-kind registration has not landed in "
-        "shared/definitions/framework-map.md Feature specs row (T015)"
+    rows = [
+        line for line in fm_text.splitlines()
+        if line.startswith("|")
+        and "analyze-reports/" in line
+        and "shared/definitions/analyze-report-definitions.md" in line
+    ]
+    assert len(rows) == 1, (
+        "artifact missing: analyze-reports/ directory-kind registration pointer row "
+        "(independent row naming shared/definitions/analyze-report-definitions.md) has not "
+        "landed in shared/definitions/framework-map.md (T015)"
     )
     assert FRAMEWORK_MAP_MIRROR.is_file(), (
         "artifact missing: framework-map mirror .specify/shared/definitions/framework-map.md")

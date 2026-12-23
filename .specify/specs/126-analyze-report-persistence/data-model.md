@@ -112,7 +112,7 @@
 | `mirror` | 路径 | `.specify/shared/definitions/analyze-report-definitions.md`（`sync-mirrors.py` 生成，byte-identical） |
 | `scope` | 定义点 | 路径/文件拼写、ledger 字段与最小 schema、stable ID 规则、disposition 封闭词表与 residue 规则、跨轮规则与 round record 字段、digest 契约与核对规则、只读例外；全仓定义点计数 = 1（按 `requirements.md` FR-014 机械谓词：计 `.md` 文件、五组契约签名字面全命中、排除清单排除机械副本/dated 设计来源/guard copy） |
 | `boundary` | 约束 | 不引入既有 `shared/definitions/*.md` 跨文件扫描禁用标记；零新增 blocking 确认门措辞 |
-| `area_map` | 路径 | `shared/definitions/framework-map.md` Feature specs 行（+ `.specify/shared/definitions/framework-map.md` 镜像）：`analyze-reports/` 目录种类登记（directory-governance §3，创建即登记） |
+| `area_map` | 路径 | `shared/definitions/framework-map.md` 独立注册指针行（+ `.specify/shared/definitions/framework-map.md` 镜像）：`analyze-reports/` 目录种类登记（directory-governance §3，创建即登记；既有 Feature specs 行不改） |
 
 ### E-11 Deterministic Checker（确定性检查器）
 

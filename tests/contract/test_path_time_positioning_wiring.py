@@ -650,17 +650,23 @@ def test_existing_owners_and_existing_carriers_compatible():
 # C-50 — framework-map three registration rows
 # --------------------------------------------------------------------------- #
 
+ANALYZE_REPORT_OWNER_REL = "shared/definitions/analyze-report-definitions.md"
+
+
 def test_framework_map_three_registration_rows():
     _require_new_deliverables()
     rel = "shared/definitions/framework-map.md"
     text = _read(rel)
     lines = text.splitlines()
     baseline_lines = _baseline_text(rel).splitlines()
-    assert len(lines) == len(baseline_lines) + 3, (
-        f"framework-map must add exactly three rows; baseline={len(baseline_lines)}, "
+    # count re-measured 2026-12-23 (126 adds analyze-reports registration pointer row)
+    assert len(lines) == len(baseline_lines) + 4, (
+        f"framework-map must add exactly four rows (three path-time rows plus the "
+        f"Feature 126 analyze-reports registration row); baseline={len(baseline_lines)}, "
         f"current={len(lines)}")
     _assert_only_pointer_added(
-        rel, text, allowed_extra_tokens=(OWNER_REL, FACT_REL, ENGINE_REL))
+        rel, text,
+        allowed_extra_tokens=(OWNER_REL, FACT_REL, ENGINE_REL, ANALYZE_REPORT_OWNER_REL))
 
     registration = []
     for token in (OWNER_REL, FACT_REL, ENGINE_REL):
@@ -678,9 +684,16 @@ def test_framework_map_three_registration_rows():
         _check_neutral_line(row, rel)
 
     extra_lines = [line for line in lines if line not in baseline_lines]
-    assert len(extra_lines) == 3, f"unexpected framework-map rows: {extra_lines}"
+    assert len(extra_lines) == 4, f"unexpected framework-map rows: {extra_lines}"
     for row in registration:
         assert row in extra_lines
+    # 2026-12-23: Feature 126 registers the analyze-reports directory kind in its own
+    # pointer row (the Feature specs baseline line stays byte-identical).
+    analyze_rows = [line for line in extra_lines if ANALYZE_REPORT_OWNER_REL in line]
+    assert len(analyze_rows) == 1, (
+        f"framework-map must carry one Feature 126 analyze-reports registration row: {analyze_rows}")
+    assert "analyze-reports/" in analyze_rows[0]
+    _check_neutral_line(analyze_rows[0], rel)
 
     joined = "\n".join(registration)
     assert CANONICAL_TERM in joined, (

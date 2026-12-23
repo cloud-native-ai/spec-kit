@@ -32,8 +32,9 @@ ARTIFACT_COMMIT = ROOT / "shared/workflow/artifact-commit-step.md"
 PRE_ACTION = ROOT / "shared/definitions/pre-action-structure-review-definitions.md"
 
 READ_ONLY_HASHES = {
+    # stage-prompts re-measured 2026-12-23 (126 driver analyze wiring pointer)
     "skills/external/sdd-loop-driver/references/stage-prompts.md":
-        "7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656",
+        "ee0447796782b0882341362106127b545a09f28ebe1b178b5288f2f1264cc0d7",
     "shared/definitions/stateful-skill-definitions.md":
         "ab5a496ba5bceca7fec041b58471c263e0ace537ddf72cfcccaf0c5742c767b9",
     "shared/workflow/feedback-step.md":

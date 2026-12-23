@@ -20,7 +20,7 @@
 | `skills/external/sdd-loop-driver/references/stage-prompts.md` | modify | analyze 阶段产物核验指向最新 `round-NN/` 的持久化 `report.md` 与 `findings.jsonl` |
 | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | modify | analyze 门说明指向最新 `round-NN/` 的持久化 `report.md` 与 `findings.jsonl` |
 | `docs/reference/commands/analyze.md` | modify | 只读表述对齐（只读于分析对象产物 + 声明写面指针），保留 Readers/Reading scenario |
-| `shared/definitions/framework-map.md` | modify | Feature specs 行指针注记 `analyze-reports/` 目录种类登记（directory-governance §3；不改既有行规则正文） |
+| `shared/definitions/framework-map.md` | modify | 独立注册指针行登记 `analyze-reports/` 目录种类（directory-governance §3；既有 Feature specs 行不改） |
 
 非共享根（不参与 overlap 比较）：`.specify/` 镜像与 per-tool 副本（生成器产出）、
 `tests/contract/test_analyze_report_persistence.py`（新增守卫）、`tests/contract/test_stage_class_wiring.py`（affected pinned guard：analyze 模板剥离字节钉重测量；Fact Impact Sweep `affected: 1` / F-10 见 `plan.md` § Fact Impact Sweep）、`.specify/specs/126-analyze-report-persistence/`

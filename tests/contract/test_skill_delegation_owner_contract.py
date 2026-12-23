@@ -40,8 +40,9 @@ READ_ONLY_OWNER_HASHES = {
         "ed654053e5a2f9bfa356dc0ef96d11186e9c1e9da3e81eb71dfef3f3101817f8",
     "shared/workflow/artifact-commit-step.md":
         "23d7b067410e3e65edea410b8cec19c1a0f3be50777543229a899b11f0e46286",
+    # stage-prompts re-measured 2026-12-23 (126 driver analyze wiring pointer)
     "skills/external/sdd-loop-driver/references/stage-prompts.md":
-        "7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656",
+        "ee0447796782b0882341362106127b545a09f28ebe1b178b5288f2f1264cc0d7",
     "shared/definitions/pre-action-structure-review-definitions.md":
         "284162a4d052192658ab660719dbd2145c985bceffa9e3ded3ba59eb0e43bdbd",
 }
