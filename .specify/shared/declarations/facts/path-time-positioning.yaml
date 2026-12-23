@@ -1,5 +1,5 @@
 # path-time-positioning declaration fact — the one minimal declaration fact.
-# Meanings are owned by shared/definitions/path-time-positioning-definitions.md;
+# Semantics are owned by shared/definitions/path-time-positioning-definitions.md;
 # scripts/python/path-time-positioning.py reads this fact through declaration_reader.py.
 fact: path-time-positioning
 kind: mapping
@@ -9,10 +9,6 @@ statement:
     - format
     - resolve
     - check
-  anchor_kinds:
-    - line
-    - heading
-    - symbol
   time_input_categories:
     - full-commit
     - abbreviated-commit
@@ -24,8 +20,6 @@ statement:
     - revision-unresolvable
     - path-absent
     - not-a-file
-    - anchor-unresolvable
-    - content-mismatch
     - object-missing
     - not-a-git-repo
     - unreadable
@@ -35,12 +29,8 @@ statement:
     - dirty
     - absent
   canonical_form_tokens:
-    temporal_path_separator: ":"
-    anchor_lead: "#"
-    anchor_kind_value_separator: "="
-    escape_lead: "%"
-    escape_percent: "%25"
-    escape_hash: "%23"
+    scheme_prefix: "file://"
+    filepath_hash_separator: "@"
   exit_codes:
     ok: 0
     locator-failure: 1
