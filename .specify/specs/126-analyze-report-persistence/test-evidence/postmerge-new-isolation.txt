@@ -1,0 +1,184 @@
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows tests/contract/test_requirements_sc_scope_contract.py::test_c402_adjacent_four_points_keep_their_baseline_anchors tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition tests/integration/test_skill_delegation_postprocessing.py::test_feature_flags_and_readonly_deferred_pointer
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/postmerge-126
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 5 items
+
+tests/contract/test_path_time_positioning_owner.py F                     [ 20%]
+tests/contract/test_path_time_positioning_wiring.py F                    [ 40%]
+tests/contract/test_requirements_sc_scope_contract.py F                  [ 60%]
+tests/contract/test_skill_delegation_owner_contract.py F                 [ 80%]
+tests/integration/test_skill_delegation_postprocessing.py F              [100%]
+
+=================================== FAILURES ===================================
+___________ test_existing_owners_immutable_and_no_second_definition ____________
+
+    def test_existing_owners_immutable_and_no_second_definition():
+        for rel, expected in IMMUTABLE_EXISTING_OWNERS.items():
+            path = ROOT / rel
+            assert path.is_file(), f"missing subject: {rel}"
+            assert _sha256(path) == expected, (
+                f"existing owner {rel} must stay byte-identical to the feature base")
+        # The three wired workflow carriers keep their existing owner headings.
+        anchors = {
+            "shared/workflow/evidence-step.md": "## Notes for embedders",
+            "shared/workflow/feature-integration.md": "## Feature Continuous Evolution",
+            "shared/workflow/acceptance-hardening.md": "## Review Composition",
+            "shared/workflow/acceptance-hardening.md#2": "## Success Criteria Acceptance Coverage",
+        }
+        for key, heading in anchors.items():
+            rel = key.split("#", 1)[0]
+            text = _read(ROOT / rel)
+            assert heading in text.splitlines(), f"{rel} lost existing owner heading {heading!r}"
+        # Existing owner semantic anchors / formats stay intact.
+        assert "path#Heading" in _read(ROOT / "shared/definitions/pinning-definitions.md")
+        assert "pointer_kinds" in _read(ROOT / "shared/declarations/facts/journal-format.yaml")
+        assert "Source Pointer Grammar" in _read(ROOT / "docs/concepts/documentation-model.md")
+        assert "file-line" in _read(ROOT / "shared/guidelines/checklist-methodology.md")
+        assert "evidenceRefs" in _read(
+            ROOT / "skills/internal/collect-evidence/references/evidence-contract.md")
+        assert "pinned_commit" in _read(ROOT / "scripts/python/seal-utils.py")
+    
+        text = _owner_text()
+        violations = _scan_second_definition(_shipped_texts())
+>       assert not violations, (
+            "second definition point or closed-set restatement found outside the owner page:\n"
+            + "\n".join(violations[:20]))
+E       AssertionError: second definition point or closed-set restatement found outside the owner page:
+E         shared/definitions/analyze-report-definitions.md: duplicate owner chapter heading '## Owner Declaration(所有者声明)'
+E       assert not ["shared/definitions/analyze-report-definitions.md: duplicate owner chapter heading '## Owner Declaration(所有者声明)'"]
+
+tests/contract/test_path_time_positioning_owner.py:533: AssertionError
+__________________ test_framework_map_three_registration_rows __________________
+
+    def test_framework_map_three_registration_rows():
+        _require_new_deliverables()
+        rel = "shared/definitions/framework-map.md"
+        text = _read(rel)
+        lines = text.splitlines()
+        baseline_lines = _baseline_text(rel).splitlines()
+        assert len(lines) == len(baseline_lines) + 3, (
+            f"framework-map must add exactly three rows; baseline={len(baseline_lines)}, "
+            f"current={len(lines)}")
+>       _assert_only_pointer_added(
+            rel, text, allowed_extra_tokens=(OWNER_REL, FACT_REL, ENGINE_REL))
+
+tests/contract/test_path_time_positioning_wiring.py:662: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rel = 'shared/definitions/framework-map.md'
+text = '# Spec Kit Framework Map\n\nSingle source of truth for the `.specify/` layout map. Referenced from the `## Spec Kit F...policy, reusable structure, and execution order live respectively under `guidelines/`, `patterns/`, and `workflow/`.\n'
+allowed_extra_tokens = ('shared/definitions/path-time-positioning-definitions.md', 'shared/declarations/facts/path-time-positioning.yaml', 'scripts/python/path-time-positioning.py')
+
+    def _assert_only_pointer_added(rel: str, text: str, allowed_extra_tokens=(OWNER_FILENAME,)):
+        base_lines = _baseline_text(rel).splitlines()
+        current_lines = text.splitlines()
+        declared_prefixes = DECLARED_SKILL_ADDED_PREFIXES.get(rel, ())
+        cursor = 0
+        extras = []
+        for line in base_lines:
+            found = None
+            for index in range(cursor, len(current_lines)):
+                if current_lines[index] == line:
+                    found = index
+                    break
+            if found is None:
+>               raise AssertionError(f"{rel}: existing line missing or modified: {line!r}")
+E               AssertionError: shared/definitions/framework-map.md: existing line missing or modified: "| Feature specs | `.specify/specs/<ID>-<slug>/` | requirements / plan / tasks / verification per feature; a split parent MAY hold `slices/<slice-dir>/` — archived split-slice trees kept as data inside the parent spec (never a spec candidate; move and record owned by `/speckit.seal`'s `archive-apply` plus the parent's `archive-manifest.json`); no goal/team subdirectory — the definition kinds live in the archive layers above |"
+
+tests/contract/test_path_time_positioning_wiring.py:287: AssertionError
+__________ test_c402_adjacent_four_points_keep_their_baseline_anchors __________
+
+    def test_c402_adjacent_four_points_keep_their_baseline_anchors():
+        create_plan = _read(CREATE_PLAN_SKILL)
+        lines = create_plan.splitlines()
+        p1 = next((i for i, l in enumerate(lines) if l.startswith("## Phase 1: Design & Contracts")), None)
+        assert p1 is not None, "C-402: create-plan § Phase 1 heading is missing"
+        phase1 = []
+        for line in lines[p1 + 1:]:
+            if line.startswith("## "):
+                break
+            phase1.append(line)
+        phase1_text = "\n".join(phase1)
+        assert "**Prerequisites:** Technical Context defined and unknowns resolved." in phase1_text
+        assert "**Output**: data-model.md, /contracts/*, quickstart.md, feature-ref.md" in phase1_text
+    
+        analyze_lines = _read(ANALYZE_SKILL).splitlines()
+        assert len(analyze_lines) >= 43, "C-402: analyze-artifacts SKILL truncated"
+>       assert "one-hop neighbors" in analyze_lines[42], (
+            "C-402: analyze-artifacts line 43 must keep the one-hop restatement sweep anchor"
+        )
+E       AssertionError: C-402: analyze-artifacts line 43 must keep the one-hop restatement sweep anchor
+E       assert 'one-hop neighbors' in '### Incremental re-check protocol（增量复检协议）'
+
+tests/contract/test_requirements_sc_scope_contract.py:116: AssertionError
+_________ test_existing_owner_docs_untouched_and_no_second_definition __________
+
+    def test_existing_owner_docs_untouched_and_no_second_definition():
+        assert OWNER.is_file(), f"missing subject: {OWNER_REL}"
+        for rel, expected in READ_ONLY_OWNER_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), f"read-only owner missing: {rel}"
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+>           assert actual == expected, (
+                f"read-only owner changed relative to feature base: {rel} "
+                f"({actual} != {expected})"
+            )
+E           AssertionError: read-only owner changed relative to feature base: skills/external/sdd-loop-driver/references/stage-prompts.md (ee0447796782b0882341362106127b545a09f28ebe1b178b5288f2f1264cc0d7 != 7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656)
+E           assert 'ee0447796782...8f2f1264cc0d7' == '7ddbef3d7632...611e0887ec656'
+E             
+E             - 7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656
+E             + ee0447796782b0882341362106127b545a09f28ebe1b178b5288f2f1264cc0d7
+
+tests/contract/test_skill_delegation_owner_contract.py:272: AssertionError
+_______________ test_feature_flags_and_readonly_deferred_pointer _______________
+
+ws = PosixPath('/tmp/pytest-of-agent/pytest-36443/test_feature_flags_and_readonl0/ws')
+
+    def test_feature_flags_and_readonly_deferred_pointer(ws: Path):
+        owner = _require_owner()
+        assert "WRAPUP-DEFERRED" in owner, "owner page must inherit the WRAPUP-DEFERRED rule"
+        assert "stage-prompts.md" in owner, "owner page must point at the stage-prompts owner"
+        assert re.search(r"Run Determination|Exec Quant|Feedback Record|三步", owner)
+        assert re.search(r"only write surface|唯一写面", owner, re.IGNORECASE)
+        assert _sentence_mentions(
+            owner,
+            [r"WRAPUP-DEFERRED", r"last line|最后一行|completion signal|完成信号"],
+        ), "owner page must state the deferred line is the last line and not a completion signal"
+        assert _sentence_mentions(
+            owner,
+            [r"WRAPUP-DEFERRED|补跑|backfill", r"before|放行|consume|消费|完成"],
+        ), "owner page must state the deferred accounting is backfilled before release"
+    
+        stage = STAGE_PROMPTS.read_text(encoding="utf-8")
+        assert "WRAPUP-DEFERRED:" in stage
+        assert "只读" in stage and "唯一写面" in stage
+>       assert hashlib.sha256(STAGE_PROMPTS.read_bytes()).hexdigest() == \
+            READ_ONLY_HASHES["skills/external/sdd-loop-driver/references/stage-prompts.md"]
+E       AssertionError: assert 'ee0447796782...8f2f1264cc0d7' == '7ddbef3d7632...611e0887ec656'
+E         
+E         - 7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656
+E         + ee0447796782b0882341362106127b545a09f28ebe1b178b5288f2f1264cc0d7
+
+tests/integration/test_skill_delegation_postprocessing.py:251: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+FAILED tests/contract/test_requirements_sc_scope_contract.py::test_c402_adjacent_four_points_keep_their_baseline_anchors
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition
+FAILED tests/integration/test_skill_delegation_postprocessing.py::test_feature_flags_and_readonly_deferred_pointer
+======================== 5 failed, 2 warnings in 0.47s =========================
