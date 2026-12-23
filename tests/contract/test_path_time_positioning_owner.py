@@ -1,13 +1,13 @@
-"""Contract guard: the Path-Time Positioning owner page (Feature 135).
+"""Contract guard: the File Space-Time Coordinate owner page (Feature 137).
 
-Covers `contracts/positioning-semantics.contract.md` C-02…C-07, C-10…C-13:
-single concept owner and ownership declaration, bilingual term and definition /
-components, live-path vs time-frozen criteria and accepted forms, the 13-row
+Covers `contracts/declaration-and-wiring.contract.md` C-41…C-44:
+single concept owner and ownership declaration, preferred bilingual term and
+aliases, file-level definition and three-part canonical text form, live-path vs
+time-frozen criteria and accepted forms, the 11 fixed H2 chapters, the 14-row
 adjacent-concept boundary table, the 14-row framework-surface adoption table,
-the 11 fixed H2 chapters, existing-owner immutability and the no-second-
-definition-point scan, writing discipline / client neutrality / no new
-instructions section, plus a red-green fixture over a mutated copy of the
-owner page in ``tmp_path``.
+existing-owner immutability and the no-second-definition-point scan, writing
+discipline / client neutrality / no new instructions section, plus a red-green
+fixture over a mutated copy of the owner page in ``tmp_path``.
 
 Every check is a function over explicit text/paths; the red fixture mutates a
 copy and asserts the check turns red, then restores it.
@@ -34,8 +34,8 @@ CHAPTERS = (
     "## Owner Declaration(所有者声明)",
     "## Definition and Components(定义与组成)",
     "## Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)",
-    "## Canonical Form, Variants and Escaping(规范形态、可接受变体与转义)",
-    "## Content Anchors and Content Identity(内容锚点与内容标识)",
+    "## Canonical Form, Segmentation and Escaping(规范形态、切分与转义)",
+    "## File-Level Scope and Removed Dimensions(文件级范围与已移除维度)",
     "## Time, Object and Repository Semantics(时间、对象与仓库语义)",
     "## Resolution and Validation Semantics(解析与校验语义)",
     "## Adjacent Concept Boundaries(相邻概念边界)",
@@ -43,7 +43,7 @@ CHAPTERS = (
     "## Compatibility, Migration and Non-Goals(兼容、迁移与非目标)",
     "## Declarations and Engine Pointers(声明事实与引擎指针)",
 )
-CANONICAL_TERM = "Path-Time Positioning（文件路径的时空定位）"
+CANONICAL_TERM = "文件时空坐标(File Space-Time Coordinate)"
 
 # Feature-base (a7fce6aaf) content hashes of the existing owners this feature
 # MUST NOT rewrite (C-11 / C-57; the three C-51 workflow files are excluded).
@@ -79,8 +79,7 @@ EXISTING_OWNER_DECLARATION_FILES = set(IMMUTABLE_EXISTING_OWNERS) | {
 
 RESULT_CATEGORIES = (
     "resolved", "invalid-locator", "unsafe-path", "revision-unresolvable",
-    "path-absent", "not-a-file", "anchor-unresolvable", "content-mismatch",
-    "object-missing", "not-a-git-repo", "unreadable",
+    "path-absent", "not-a-file", "object-missing", "not-a-git-repo", "unreadable",
 )
 BANNED_CLIENT_NEUTRALITY = (
     re.compile(r"\b(?:req|requirement)\s+\d{3}\b", re.IGNORECASE),
@@ -176,6 +175,7 @@ def _check_owner_ownership_and_definition(text: str) -> None:
         ("single source of truth", ["single source of truth", "单一真源"]),
         ("pointer-only duty", ["MUST NOT", "不得"]),
         ("other locations reference by path/anchor", ["节锚", "path/anchor", "路径", "anchor"]),
+        ("preferred bilingual term in Owner Declaration", [CANONICAL_TERM]),
     ], "Owner Declaration")
     assert OWNER_REL in declaration or "path-time-positioning-definitions.md" in declaration, (
         "Owner Declaration must name the owner document path")
@@ -184,17 +184,26 @@ def _check_owner_ownership_and_definition(text: str) -> None:
     assert CANONICAL_TERM in definition, (
         f"Definition and Components must carry the bilingual canonical term {CANONICAL_TERM!r}")
     _require(definition, [
-        ("alias spatiotemporal positioning", ["spatiotemporal positioning"]),
-        ("alias path-time locator", ["path-time locator"]),
-        ("spatial component", ["spatial component", "空间组件"]),
-        ("temporal component", ["temporal component", "时间组件"]),
-        ("both components required", ["缺一不可", "both are required", "both required", "neither alone"]),
-        ("path-only is not positioning", ["space-only", "spatial-only", "空间-only", "path-only", "活路径"]),
-        ("temporal-only is not positioning", ["time-only", "temporal-only", "时间-only", "commit/interval-only", "区间"]),
-        ("determinism against git object store", ["object store", "object database", "对象库", "git object"]),
+        ("alias 文件的时空坐标", ["文件的时空坐标"]),
+        ("alias 时空坐标", ["时空坐标"]),
+        ("alias coordinate", ["coordinate"]),
+        ("alias file spacetime coordinate", ["file spacetime coordinate"]),
+        ("alias spacetime coordinate", ["spacetime coordinate"]),
+        ("alias file coordinate", ["file coordinate"]),
+        ("legacy historical name", ["Path-Time Positioning", "文件路径的时空定位"]),
+        ("legacy history-only wording", ["历史", "history", "legacy", "仅作"]),
+        ("protocol prefix", ["file://"]),
+        ("filepath component", ["filepath", "文件路径"]),
+        ("Git version identifier", ["hash", "Git", "版本标识"]),
+        ("three-part canonical text form", ["三部分", "three parts", "three components"]),
+        ("structured two keys", ["{filepath, hash}", "filepath, hash", "两键", "two keys"]),
+        ("prefix is not a field", ["不是字段", "not a field", "不参与键集"]),
+        ("file-level positioning object", ["文件条目", "file entry", "file entries", "file-level", "文件级"]),
+        ("uniform determinism against git object store", ["object store", "object database", "对象库", "git object"]),
         ("no mtime/latest-HEAD guess", ["mtime", "HEAD"]),
-        ("content identity optional independent", ["content identity", "内容标识"]),
-        ("optional/independent wording", ["optional", "可选"]),
+        ("removed anchor dimension", ["anchor"]),
+        ("removed selector dimension", ["selector"]),
+        ("removed content identity dimension", ["content_identity", "content identity", "内容标识"]),
         ("repository identity not embedded", ["repository identity", "仓库身份"]),
         ("not embedded wording", ["not embedded", "never embedded", "不内嵌", "不嵌入"]),
     ], "Definition and Components")
@@ -210,31 +219,32 @@ def _check_boundary_table(text: str) -> None:
     assert candidates, "Adjacent Concept Boundaries must carry a four-column table"
     table = max(candidates, key=lambda t: len(t["rows"]))
     rows = table["rows"]
-    assert len(rows) == 13, (
-        f"adjacent-concept boundary table must have exactly 13 data rows, got {len(rows)}")
+    assert len(rows) == 14, (
+        f"adjacent-concept boundary table must have exactly 14 data rows, got {len(rows)}")
     for index, row in enumerate(rows, 1):
         assert len(row) == 4 and all(cell for cell in row), (
             f"boundary table row {index} must be a non-empty four-cell row: {row!r}")
         classification = row[1].lower()
         assert ("否" in row[1]) or ("no" in classification), (
             f"boundary table row {index} classification must state the concept is not "
-            f"path-time positioning: {row[1]!r}")
+            f"file space-time coordinate: {row[1]!r}")
 
     joined = "\n".join(" | ".join(row) for row in rows)
     _require(joined, [
         ("plain path / Markdown link / docs Source pointer", ["Source:", "Markdown", "普通文件路径"]),
         ("path#Heading pinning locator", ["path#Heading", "pinning"]),
         ("path:line", ["path:line"]),
+        ("content anchors / selector removed", ["[#<selector>]", "内容锚点", "content anchor", "selector"]),
         ("skill references", ["skill-reference-definitions", "技能引用"]),
         ("evidence pointers / evidenceRefs", ["evidenceRefs", "evidence-contract"]),
         ("journal pointer grammar", ["persistent:", "runtime:"]),
-        ("commit/interval references", ["base..head", "REVIEW_BASE", "REVIEW_HEAD"]),
+        ("commit/interval references", ["base..head", "REVIEW_BASE", "REVIEW_HEAD", "commit:<sha>"]),
         ("dependency version pin", ["pyproject.toml"]),
         ("seal pinned_commit", ["pinned_commit", "seal-utils"]),
         ("state spine stage_base_commit", ["stage_base_commit", "spine_stage_base_commit"]),
         ("Anchor / Goal definitions", ["anchor-definitions", "goal-definitions"]),
-        ("existing git usage", ["rev-parse", "blame"]),
-        ("content identity / digest", ["content identity", "内容标识", "digest", "摘要"]),
+        ("existing git usage", ["rev-parse", "blame", "git show"]),
+        ("content identity / digest removed", ["content identity", "内容标识", "digest", "摘要"]),
     ], "adjacent-concept boundary table coverage")
 
     pointer_col = " ".join(row[3] for row in rows)
@@ -272,6 +282,7 @@ def _check_adoption_table(text: str) -> None:
         ("test question", ["检验问句", "test question", "旧内容", "old content"]),
         ("mixed carrier per field/line", ["混合", "mixed", "字段/行", "field/line"]),
         ("reject implicit current HEAD/latest/mtime", ["HEAD", "mtime", "最新"]),
+        ("file-level positioning subject", ["文件条目", "file entry", "file entries", "file-level", "定位文件"]),
     ], "Framework Surface Adoption Classification criteria")
 
     candidates = [t for t in _tables(section) if len(t["header"]) == 5]
@@ -340,7 +351,7 @@ def _scan_second_definition(texts):
                 violations.append(f"{rel}: definition restatement (spatial+temporal components)")
         if rel in (FACT_REL, FACT_MIRROR_REL):
             # The declaration fact is the authorized machine projection of the
-            # owner's value domain (C-49 / E-08 / T012), not an owner-page restatement.
+            # owner's value domain (C-38 / E-07), not an owner-page restatement.
             continue
         present = {cat for cat in RESULT_CATEGORIES if cat in text}
         if len(present) >= 4:
@@ -404,12 +415,13 @@ def test_live_vs_time_frozen_criteria_and_forms():
         ("multi-commit binding", ["多提交", "multi-commit"]),
         ("frozen records must not persist mutable ref", ["可变 ref", "mutable ref", "缩写", "abbreviated"]),
         ("no retro rewrite", ["回溯", "retro"]),
+        ("file-level positioning subject", ["文件条目", "file entry", "file entries", "file-level", "定位文件"]),
     ], "Live Path Reference vs Time-Frozen Reference")
     assert re.search(r"context|上下文", section, re.IGNORECASE), (
         "context-bound frozen form must name the record-level context")
 
 
-def test_adjacent_concept_boundary_table_13_rows():
+def test_adjacent_concept_boundary_table_14_rows():
     text = _owner_text()
     _check_boundary_table(text)
 
@@ -430,41 +442,63 @@ def test_owner_chapter_structure_and_fact_groups():
         assert len(bodies[heading].strip()) >= 80, (
             f"chapter must carry substantive content: {heading}")
     _require(text, [("single source of truth", ["single source of truth", "单一真源"])], "owner page")
+    assert "135-path-time-positioning" in text, (
+        "owner page must declare supersession of the historical delivery 135-path-time-positioning")
     _require(_section(text, CHAPTERS[3]), [
-        ("escape percent", ["%25"]), ("escape hash", ["%23"]),
-        ("first colon split", [":", "first `:`", "第一个 `:`", "首个 `:`"]),
-    ], "Canonical Form chapter")
+        ("scheme prefix", ["file://"]),
+        ("last-@ segmentation", ["last `@`", "last @", "last-`@`", "最后一个 `@`", "最后一个 @", "末位 `@`", "末位 @"]),
+        ("zero escaping", ["零转义", "zero-escaping", "zero escaping", "no escaping"]),
+        ("literal percent tokens", ["%25", "%23"]),
+        ("path safety", ["unsafe-path"]),
+        ("selector rejection message", ["selector is not part of a file coordinate"]),
+        ("unsupported temporal message", ["unsupported temporal expression"]),
+        ("round-trip properties", ["parse(format", "format(parse", "round-trip", "往返"]),
+    ], "Canonical Form, Segmentation and Escaping chapter")
     _require(_section(text, CHAPTERS[4]), [
-        ("anchor kind line", ["line"]), ("anchor kind heading", ["heading"]),
-        ("anchor kind symbol", ["symbol"]),
-        ("line value grammar", ["[1-9][0-9]*", "1-based", "1-based"]),
-        ("heading alignment", ["_heading_texts", "pin-audit"]),
-        ("symbol grammar", ["[A-Za-z_][A-Za-z0-9_]*", "ASCII identifier", "ASCII 标识符"]),
-        ("binary/non-UTF-8 rule", ["UTF-8", "NUL"]),
-        ("content identity", ["content identity", "内容标识"]),
-    ], "Content Anchors chapter")
+        ("regular file blob", ["100644", "100755", "regular file blob", "常规文件 blob", "常规文件"]),
+        ("not-a-file", ["not-a-file"]),
+        ("path-absent", ["path-absent"]),
+        ("removed anchor dimension", ["anchor"]),
+        ("removed selector dimension", ["selector"]),
+        ("removed content identity dimension", ["content_identity", "content identity", "内容标识"]),
+        ("selector/legacy rejection result", ["invalid-locator"]),
+        ("legacy rejection rationale", ["2026-12-22", "两套格式", "dual-format", "dual format", "混淆", "confusion"]),
+        ("literal '#' in filepath", ["字面", "literal"]),
+        ("file-internal delegation", ["path:line", "path#Heading"]),
+    ], "File-Level Scope and Removed Dimensions chapter")
     _require(_section(text, CHAPTERS[5]), [
         ("sha1", ["sha1", "SHA-1"]), ("sha256", ["sha256", "SHA-256"]),
         ("time input categories", ["full-commit", "abbreviated-commit", "mutable-ref"]),
         ("annotated tag peel", ["annotated tag", "annotated"]),
         ("workspace observation", ["not-applicable", "workspace_observation", "工作区观察"]),
+        ("regular file blob", ["100644", "regular file blob", "常规文件 blob", "not-a-file"]),
+        ("explicit repo context", ["--repo", "explicit"]),
+        ("revision failure taxonomy", ["revision-unresolvable"]),
+        ("object missing", ["object-missing"]),
     ], "Time, Object and Repository Semantics chapter")
     _require(_section(text, CHAPTERS[6]), [
         ("result categories", ["resolved", "invalid-locator"]),
+        ("unsafe-path category", ["unsafe-path"]),
         ("exit codes", ["exit", "退出码", "退出"]),
         ("empty input", ["empty", "空输入"]),
+        ("read-only determinism", ["read-only", "只读", "deterministic", "确定性"]),
+        ("three-layer startup validation", ["A1", "层 A1", "three-layer", "三层"]),
     ], "Resolution and Validation Semantics chapter")
     assert _tables(_section(text, CHAPTERS[7])), "boundary chapter must carry its table"
     assert _tables(_section(text, CHAPTERS[8])), "adoption chapter must carry its table"
     _require(_section(text, CHAPTERS[9]), [
         ("non-goals", ["non-goal", "非目标"]),
         ("no retro rewrite", ["rewrite", "重写", "回填"]),
+        ("legacy rejection rationale", ["invalid-locator", "旧格式", "legacy"]),
+        ("historical delivery read-only", ["135-path-time-positioning", "历史", "historical"]),
+        ("existing carriers unchanged", ["baseline_commit", "REVIEW_BASE"]),
     ], "Compatibility chapter")
     _require(_section(text, CHAPTERS[10]), [
         ("fact pointer", ["path-time-positioning.yaml"]),
         ("engine pointer", ["path-time-positioning.py"]),
         ("reader pointer", ["declaration_reader"]),
         ("mirror pointer", ["sync-mirrors.py"]),
+        ("three-layer startup validation", ["A1", "层 A1", "three-layer", "三层"]),
     ], "Declarations and Engine Pointers chapter")
 
 
@@ -513,6 +547,8 @@ def test_writing_discipline_and_no_new_instructions_section():
         assert "path-time-positioning-definitions.md" not in body, (
             f"{rel} must not gain a new resident instructions section for this feature")
         assert "# Path-Time Positioning" not in body
+        assert "# 文件时空坐标" not in body
+        assert "# File Space-Time Coordinate" not in body
 
 
 def test_owner_guard_red_fixture_on_mutated_copy(tmp_path):

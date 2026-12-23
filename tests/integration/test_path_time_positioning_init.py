@@ -1,12 +1,12 @@
-"""Integration guard: fresh init distributes the Path-Time Positioning artifacts (Feature 135).
+"""Integration guard: fresh init distributes the File Space-Time Coordinate artifacts (Feature 137).
 
-Covers FR-016 / FR-018 / FR-022 and SC-006 / SC-007 / SC-009:
+Covers FR-015 / FR-017 / FR-019 and SC-006 / SC-008:
 a fresh project initialized through the repository's own in-process init path
 (``specify_cli`` with its resource root pointed at the repository root)
 receives the owner document, declaration fact, engine, updated workflow/skill
 surfaces and updated per-tool command copies, byte-identical to their declared
 ``rewrite_paths`` projections; the installed declaration reader reads the fact
-and the installed engine parses a canonical locator.
+and the installed engine parses a canonical ``file://<filepath>@<hash>`` locator.
 """
 from __future__ import annotations
 
@@ -102,12 +102,15 @@ def _check_fresh_project(project: Path) -> None:
             f"fresh install of {rel} is not byte-identical to its declared projection")
 
     owner = _installation_path(project, OWNER_REL).read_text(encoding="utf-8")
-    assert "Path-Time Positioning（文件路径的时空定位）" in owner
+    assert "文件时空坐标(File Space-Time Coordinate)" in owner
     assert "## Owner Declaration(所有者声明)" in owner
+    assert "## Canonical Form, Segmentation and Escaping(规范形态、切分与转义)" in owner
+    assert "## File-Level Scope and Removed Dimensions(文件级范围与已移除维度)" in owner
 
     fact = _installation_path(project, FACT_REL).read_text(encoding="utf-8")
     assert "fact: path-time-positioning" in fact
     assert "result_categories:" in fact
+    assert "anchor_kinds" not in fact
 
     contract = _installation_path(project, CONTRACT_REL).read_text(encoding="utf-8")
     assert "path-time-positioning:" in contract
@@ -142,20 +145,26 @@ def _check_installed_engines(project: Path) -> None:
     body = payload.get("body", payload)
     assert body["fact"] == "path-time-positioning"
     assert body["statement"]["result_categories"][0] == "resolved"
-    assert len(body["statement"]["result_categories"]) == 11
+    assert len(body["statement"]["result_categories"]) == 9
+    assert body["statement"]["canonical_form_tokens"] == {
+        "scheme_prefix": "file://",
+        "filepath_hash_separator": "@",
+    }
 
     engine = project / ".specify" / "scripts" / "python" / "path-time-positioning.py"
     assert engine.is_file(), "fresh init did not distribute the engine"
     proc = subprocess.run(
         [sys.executable, str(engine), "--action", "parse",
-         "--locator", f"{FULL40}:src/app.py", "--format", "json"],
+         "--locator", f"file://src/app.py@{FULL40}", "--format", "json"],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=str(project),
     )
     assert proc.returncode == 0, proc.stderr.decode("utf-8", "replace")[:400]
     payload = json.loads(proc.stdout.decode("utf-8"))
     assert payload["action"] == "parse"
-    assert payload["path"] == "src/app.py"
+    assert payload["filepath"] == "src/app.py"
+    assert payload["hash"] == FULL40
     assert payload["input_category"] == "full-commit"
+    assert "anchor" not in payload and "content_identity" not in payload
 
 
 # --------------------------------------------------------------------------- #

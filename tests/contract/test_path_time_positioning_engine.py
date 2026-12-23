@@ -1,18 +1,18 @@
-"""Contract guard: the read-only deterministic engine interface (Feature 135).
+"""Contract guard: the read-only deterministic engine interface (Feature 137).
 
-Covers `contracts/engine-interface.contract.md` C-26…C-48 and the
-`grammar-and-anchors` resolve/check/workspace/repository legs C-28…C-33:
+Covers `contracts/engine-interface.contract.md` C-17…C-37 and the
+`coordinate-grammar` resolve/check/workspace/repository legs C-12…C-16:
 single entry with four actions, CLI flags / option matrix / help / version /
 unknown options, JSON and text output schemas, fixed error message templates,
-closed result-label emission over all eleven categories, exit codes 0/1/2 with
+closed result-label emission over all nine categories, exit codes 0/1/2 with
 2 > 1 > 0 precedence, batch order / duplicates / empty input, structured input
-validation and error partition, declaration-fact startup validation, read-only
-zero-write offline probes, double-run determinism and environment independence,
-repository discovery and environment results, fail-closed handling, no state /
-explicit invocation, time normalization and object-type fixtures, workspace
-observation four values, explicit-repo / nested-worktree / bare / shallow
-fixtures, rename / case / Unicode / unsafe-path / not-a-file fixtures, and a
-red-green fixture over the failure categories.
+validation and error partition, declaration-fact three-layer startup validation,
+read-only zero-write offline probes, double-run determinism and environment
+independence, repository discovery and environment results, fail-closed handling,
+no state / explicit invocation, time normalization and object-type fixtures,
+workspace observation four values, explicit-repo / nested-worktree / bare /
+shallow fixtures, rename / case / Unicode / unsafe-path / not-a-file fixtures,
+selector/control rejection, and a red-green fixture over the failure categories.
 
 Every leg drives the engine as a subprocess through argv arrays against
 temporary Git fixtures in ``tmp_path``; helpers assert the subject exists with
@@ -45,6 +45,9 @@ FACT_REL = "shared/declarations/facts/path-time-positioning.yaml"
 FULL40 = "0123456789abcdef0123456789abcdef01234567"
 FULL64 = "0123456789abcdef" * 4
 
+SELECTOR_MESSAGE = "selector is not part of a file coordinate"
+PREFIX_MESSAGE = "missing scheme prefix 'file://'"
+
 RESULT_CATEGORIES = [
     "resolved",
     "invalid-locator",
@@ -52,15 +55,13 @@ RESULT_CATEGORIES = [
     "revision-unresolvable",
     "path-absent",
     "not-a-file",
-    "anchor-unresolvable",
-    "content-mismatch",
     "object-missing",
     "not-a-git-repo",
     "unreadable",
 ]
 LOCATOR_FAILURE_CATEGORIES = {
     "invalid-locator", "unsafe-path", "revision-unresolvable", "path-absent",
-    "not-a-file", "anchor-unresolvable", "content-mismatch", "object-missing",
+    "not-a-file", "object-missing",
 }
 ENVIRONMENT_CATEGORIES = {"not-a-git-repo", "unreadable"}
 
@@ -131,6 +132,10 @@ def _check(repo: Path, *locators: str, **kwargs) -> Run:
     for locator in locators:
         args += ["--locator", locator]
     return _run(*args, **kwargs)
+
+
+def _loc(filepath: str, token: str) -> str:
+    return f"file://{filepath}@{token}"
 
 
 def _git_env():
@@ -316,7 +321,7 @@ def _load_module(name: str, path: Path):
 
 
 # --------------------------------------------------------------------------- #
-# C-34 — single engine entry and closed actions
+# C-17 — single engine entry and closed actions
 # --------------------------------------------------------------------------- #
 
 def test_single_entry_four_actions(tmp_path):
@@ -331,29 +336,29 @@ def test_single_entry_four_actions(tmp_path):
     fixture = _make_repo(tmp_path)
     repo, c1 = fixture["repo"], fixture["c1"]
 
-    parse_run = _parse(f"{c1}:src/app.py")
+    parse_run = _parse(_loc("src/app.py", c1))
     assert parse_run.rc == 0, parse_run.err[:300]
-    format_run = _format({"temporal": c1, "path": "src/app.py"})
+    format_run = _format({"filepath": "src/app.py", "hash": c1})
     assert format_run.rc == 0, format_run.err[:300]
-    resolve_run = _resolve(repo, locator=f"{c1}:src/app.py")
+    resolve_run = _resolve(repo, locator=_loc("src/app.py", c1))
     assert resolve_run.rc == 0, resolve_run.err[:300]
     assert _json(resolve_run)["result"] == "resolved"
-    check_run = _check(repo, f"{c1}:src/app.py")
+    check_run = _check(repo, _loc("src/app.py", c1))
     assert check_run.rc == 0, check_run.err[:300]
     assert _json(check_run)["summary"] == {"total": 1, "resolved": 1, "failed": 0}
 
     # No fifth action and no subcommand form.
-    run = _run("--action", "delete", "--locator", f"{c1}:src/app.py")
+    run = _run("--action", "delete", "--locator", _loc("src/app.py", c1))
     assert run.rc == 2, (run.rc, run.out, run.err)
     assert run.out == ""
     assert run.err.startswith("path-time-positioning: ")
-    run = _run("parse", "--locator", f"{c1}:src/app.py")
+    run = _run("parse", "--locator", _loc("src/app.py", c1))
     assert run.rc == 2, (run.rc, run.out, run.err)
     assert run.out == ""
 
 
 # --------------------------------------------------------------------------- #
-# C-35 / C-44 — CLI flags, option matrix, help / version / unknown option
+# C-18 / C-19 / C-33 — CLI flags, option matrix, help / version / unknown option
 # --------------------------------------------------------------------------- #
 
 def test_cli_flags_option_matrix_help_version_unknown_option(tmp_path):
@@ -370,6 +375,9 @@ def test_cli_flags_option_matrix_help_version_unknown_option(tmp_path):
             assert option in run.out, f"{flag} help misses option {option}"
         for action in ("parse", "format", "resolve", "check"):
             assert action in run.out, f"{flag} help misses action {action}"
+        for forbidden in ("--anchor", "--selector", "--content-identity", "--content_identity"):
+            assert forbidden not in run.out, (
+                f"{flag} help must not expose removed dimension flag {forbidden!r}")
     assert _tree_state(help_repo) == before, "--help/-h must write nothing"
 
     run = _run("--version", engine=help_engine)
@@ -384,8 +392,8 @@ def test_cli_flags_option_matrix_help_version_unknown_option(tmp_path):
     # Undeclared options are refused before any fact or input read.
     for argv, token in (
         (("--bogus",), "--bogus"),
-        (("--action", "parse", "--locator", f"{FULL40}:src/app.py", "--bogus"), "--bogus"),
-        (("--action", "parse", "--locator", f"{FULL40}:src/app.py", "--", "--bogus"), "--bogus"),
+        (("--action", "parse", "--locator", _loc("src/app.py", FULL40), "--bogus"), "--bogus"),
+        (("--action", "parse", "--locator", _loc("src/app.py", FULL40), "--", "--bogus"), "--bogus"),
     ):
         run = _run(*argv, engine=help_engine)
         assert run.rc == 2, (argv, run.rc, run.out, run.err)
@@ -396,10 +404,10 @@ def test_cli_flags_option_matrix_help_version_unknown_option(tmp_path):
 
     fixture = _make_repo(tmp_path)
     repo, c1 = fixture["repo"], fixture["c1"]
-    locator = f"{c1}:src/app.py"
-    structured = json.dumps({"temporal": c1, "path": "src/app.py"})
+    locator = _loc("src/app.py", c1)
+    structured = json.dumps({"filepath": "src/app.py", "hash": c1})
     matrix = (
-        (("--action", "parse"), "missing" ),
+        (("--action", "parse"), "missing"),
         (("--action", "parse", "--locator", locator, "--locator", locator), None),
         (("--action", "parse", "--structured", structured), None),
         (("--action", "parse", "--locator", locator, "--repo", str(repo)), None),
@@ -421,6 +429,7 @@ def test_cli_flags_option_matrix_help_version_unknown_option(tmp_path):
           "--structured", structured), None),
         ((), None),
         (("--action", "parse", "--locator", locator, "--format", "xml"), None),
+        (("--action", "parse", "--locator", locator, "--anchor", "line=1"), None),
     )
     for argv, needle in matrix:
         run = _run(*argv)
@@ -439,66 +448,72 @@ def test_cli_flags_option_matrix_help_version_unknown_option(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-36 — JSON and text output schemas
+# C-21 / C-22 / C-23 / C-24 — JSON and text output schemas
 # --------------------------------------------------------------------------- #
 
 def test_json_and_text_output_schemas(tmp_path):
     _require_engine()
     fixture = _make_repo(tmp_path)
     repo, c1 = fixture["repo"], fixture["c1"]
-    locator = f"{c1}:src/app.py"
+    locator = _loc("src/app.py", c1)
 
     parse_payload = _json(_parse(locator))
     assert list(parse_payload) == [
-        "schema_version", "action", "locator", "temporal_input",
-        "input_category", "path", "anchor",
+        "schema_version", "action", "locator", "filepath", "hash", "input_category",
     ]
     assert parse_payload["schema_version"] == 1
     assert parse_payload["action"] == "parse"
+    assert parse_payload["filepath"] == "src/app.py"
+    assert parse_payload["hash"] == c1
 
     # ensure_ascii=False: non-ASCII path stays literal in the JSON line.
-    unicode_locator = f"{c1}:\u76ee\u5f55/\u6587\u4ef6.txt"
+    unicode_locator = _loc("\u76ee\u5f55/\u6587\u4ef6.txt", c1)
     run = _parse(unicode_locator)
     assert run.rc == 0, run.err[:300]
     assert "\u76ee\u5f55/\u6587\u4ef6.txt" in run.out
     assert "\\u76ee" not in run.out
     assert len(run.out.strip().splitlines()) == 1
 
-    parse_fail = _json(_parse(f"{c1}:src/app.py#line="))
+    parse_fail = _json(_parse(f"{locator}#line="))
     assert list(parse_fail) == ["schema_version", "action", "locator", "result", "message"]
     assert parse_fail["result"] == "invalid-locator"
 
-    format_payload = _json(_format({"temporal": c1, "path": "src/app.py"}))
+    format_payload = _json(_format({"filepath": "src/app.py", "hash": c1}))
     assert list(format_payload) == ["schema_version", "action", "locator"]
     assert format_payload["action"] == "format"
-    format_fail = _json(_format({"temporal": "HEAD", "path": "src/app.py"}))
+    assert format_payload["locator"] == locator
+    format_fail = _json(_format({"filepath": "src/app.py", "hash": "HEAD"}))
     assert list(format_fail) == ["schema_version", "action", "result", "message"]
     assert "locator" not in format_fail
 
-    resolve_payload = _json(_resolve(repo, locator=f"{c1}:src/app.py#line=1"))
+    resolve_payload = _json(_resolve(repo, locator=locator))
     assert list(resolve_payload) == [
         "schema_version", "action", "result", "input_form", "locator",
-        "temporal_input", "input_category", "commit", "path", "blob",
-        "anchor", "workspace_observation",
+        "filepath", "hash", "commit", "blob", "workspace_observation",
+        "input_category",
     ]
     assert resolve_payload["input_form"] == "text"
     assert resolve_payload["result"] == "resolved"
-    assert list(resolve_payload["anchor"]) == ["kind", "value", "line"]
+    assert resolve_payload["filepath"] == "src/app.py"
+    assert resolve_payload["hash"] == c1
+    assert resolve_payload["blob"] == fixture["blob_src"]
+    assert "anchor" not in resolve_payload and "content_identity" not in resolve_payload
 
-    structured = {"temporal": c1, "path": "src/app.py"}
+    structured = {"filepath": "src/app.py", "hash": c1}
     resolve_structured = _json(_resolve(repo, structured=structured))
     assert list(resolve_structured) == [
-        "schema_version", "action", "result", "input_form", "temporal_input",
-        "input_category", "commit", "path", "blob", "anchor",
-        "workspace_observation",
+        "schema_version", "action", "result", "input_form",
+        "filepath", "hash", "commit", "blob", "workspace_observation",
+        "input_category",
     ]
     assert resolve_structured["input_form"] == "structured"
 
-    resolve_text_fail = _json(_resolve(repo, locator=f"{c1}:missing.py"))
+    resolve_text_fail = _json(_resolve(repo, locator=_loc("missing.py", c1)))
     assert list(resolve_text_fail) == [
         "schema_version", "action", "result", "input_form", "locator", "message",
     ]
-    resolve_structured_fail = _json(_resolve(repo, structured={"temporal": c1, "path": "missing.py"}))
+    resolve_structured_fail = _json(
+        _resolve(repo, structured={"filepath": "missing.py", "hash": c1}))
     assert list(resolve_structured_fail) == [
         "schema_version", "action", "result", "input_form", "message",
     ]
@@ -509,13 +524,13 @@ def test_json_and_text_output_schemas(tmp_path):
     assert list(env_fail) == ["schema_version", "action", "result", "message"]
     assert env_fail["result"] == "not-a-git-repo"
 
-    check_payload = _json(_check(repo, locator, f"{c1}:missing.py"))
+    check_payload = _json(_check(repo, locator, _loc("missing.py", c1)))
     assert list(check_payload) == ["schema_version", "action", "results", "summary"]
     assert list(check_payload["summary"]) == ["total", "resolved", "failed"]
     assert check_payload["summary"] == {"total": 2, "resolved": 1, "failed": 1}
     assert list(check_payload["results"][0]) == [
-        "index", "locator", "result", "temporal_input", "input_category",
-        "commit", "path", "blob", "anchor", "workspace_observation",
+        "index", "locator", "result", "input_category",
+        "filepath", "hash", "commit", "blob", "workspace_observation",
     ]
     assert list(check_payload["results"][1]) == [
         "index", "locator", "result", "message",
@@ -530,38 +545,41 @@ def test_json_and_text_output_schemas(tmp_path):
     # Text outputs: fixed-order lines matching the JSON findings.
     run = _run("--action", "parse", "--locator", locator)
     assert run.rc == 0, run.err[:300]
-    parse_lines = [line for line in run.out.splitlines() if line.strip()]
-    assert len(parse_lines) == 1 and parse_lines[0].startswith("parse: "), parse_lines
+    assert run.out.strip() == (
+        f"parse: filepath=src/app.py hash={c1} input_category=full-commit")
 
     run = _run("--action", "format", "--structured",
-               json.dumps({"temporal": c1, "path": "src/app.py"}))
+               json.dumps({"filepath": "src/app.py", "hash": c1}))
     assert run.rc == 0, run.err[:300]
-    assert run.out.strip() == f"format: {c1}:src/app.py"
+    assert run.out.strip() == f"format: {locator}"
 
     run = _run("--action", "resolve", "--repo", str(repo), "--locator", locator)
     assert run.rc == 0, run.err[:300]
-    resolve_lines = [line for line in run.out.splitlines() if line.strip()]
-    assert len(resolve_lines) == 1
-    assert resolve_lines[0].startswith("resolve: resolved "), resolve_lines[0]
-    assert c1 in resolve_lines[0] and "src/app.py" in resolve_lines[0]
+    assert run.out.strip() == (
+        f"resolve: resolved commit={c1} input_category=full-commit "
+        f"filepath=src/app.py hash={c1} blob={fixture['blob_src']} "
+        f"workspace_observation=not-applicable")
 
-    run = _run("--action", "resolve", "--repo", str(repo), "--locator", f"{c1}:missing.py")
+    run = _run("--action", "resolve", "--repo", str(repo),
+               "--locator", _loc("missing.py", c1))
     assert run.rc == 1
     assert run.out.strip() == "resolve: path-absent: path absent from commit tree"
 
     run = _run("--action", "check", "--repo", str(repo),
-               "--locator", locator, "--locator", f"{c1}:missing.py")
+               "--locator", locator, "--locator", _loc("missing.py", c1))
     assert run.rc == 1
     check_lines = [line for line in run.out.splitlines() if line.strip()]
     assert len(check_lines) == 3, check_lines
-    assert check_lines[0].startswith("check[0]: ")
-    assert check_lines[1].startswith("check[1]: ")
+    assert check_lines[0] == (
+        f"check[0]: resolved commit={c1} input_category=full-commit "
+        f"filepath=src/app.py hash={c1} blob={fixture['blob_src']} "
+        f"workspace_observation=not-applicable")
+    assert check_lines[1] == "check[1]: path-absent: path absent from commit tree"
     assert check_lines[2] == "check summary: total=2 resolved=1 failed=1"
-    assert "path-absent" in check_lines[1]
 
 
 # --------------------------------------------------------------------------- #
-# C-37 — error message templates and stderr diagnostics
+# C-25 — error message templates and stderr diagnostics
 # --------------------------------------------------------------------------- #
 
 def test_error_message_templates(tmp_path):
@@ -578,74 +596,70 @@ def test_error_message_templates(tmp_path):
         assert payload["message"] == message, (result, payload.get("message"))
 
     invalid_templates = (
-        (_parse("no-colon"), "missing temporal/path separator ':'"),
-        (_parse(":src/app.py"), "empty temporal component"),
-        (_parse(f"{c1}:"), "empty path component"),
-        (_parse(f"{c1}:p%2f"), "malformed escape sequence"),
-        (_parse(f"{c1}:p#line=1#line=2"), "multiple anchors"),
-        (_parse(f"{c1}:p#line"), "missing '=' in anchor"),
-        (_parse(f"{c1}:p#kind=x"), "unknown anchor kind"),
-        (_parse(f"{c1}:p#line="), "empty anchor value"),
-        (_parse("base..head:src/app.py"), "unsupported temporal expression"),
-        (_format({"temporal": "HEAD", "path": "src/app.py"}), "non-canonical temporal component"),
-        (_format({"temporal": c1, "path": "src/app.py",
-                  "anchor": {"kind": "line", "value": "abc"}}), "invalid canonical anchor"),
+        (_parse("no-prefix"), PREFIX_MESSAGE),
+        (_parse(f"{c1}:src/app.py"), PREFIX_MESSAGE),
+        (_parse("file://src/app.py"), "missing '@' separator"),
+        (_parse(f"file://@{c1}"), "empty filepath component"),
+        (_parse("file://src/app.py@"), "empty hash component"),
+        (_parse(f"file://src/app.py@{c1}#line=1"), SELECTOR_MESSAGE),
+        (_parse(f"file://src/app.py@{c1}[#0]"), SELECTOR_MESSAGE),
+        (_parse("file://src/app.py@base..head"), "unsupported temporal expression"),
+        (_parse("file://src/app.py@HEAD@{1}"), "unsupported temporal expression"),
+        (_format({"filepath": "src/app.py", "hash": "HEAD"}),
+         "non-canonical temporal component"),
     )
     for run, message in invalid_templates:
         _expect(run, 1, "invalid-locator", message)
 
     unsafe_templates = (
-        (f"{c1}:/abs/path", "absolute path"),
-        (f"{c1}:./a", "leading './'"),
-        (f"{c1}:a/./b", "'.' segment"),
-        (f"{c1}:a/../b", "'..' segment"),
-        (f"{c1}:a//b", "empty path segment"),
-        (f"{c1}:a/", "trailing slash"),
-        (f"{c1}:a\\b", "backslash in path"),
-        (f"{c1}:a\x01b", "control character in path"),
+        (f"file:///abs/path@{c1}", "absolute path"),
+        (f"file://./a@{c1}", "leading './'"),
+        (f"file://a/./b@{c1}", "'.' segment"),
+        (f"file://a/../b@{c1}", "'..' segment"),
+        (f"file://a//b@{c1}", "empty path segment"),
+        (f"file://a/@{c1}", "trailing slash"),
+        (f"file://a\\b@{c1}", "backslash in path"),
+        (f"file://a\x01b@{c1}", "control character in path"),
     )
     for locator, message in unsafe_templates:
         _expect(_parse(locator), 1, "unsafe-path", message)
-    _expect(_format({"temporal": c1, "path": "a\u0000b"}), 1, "unsafe-path",
+    _expect(_format({"filepath": "a\u0000b", "hash": FULL40}), 1, "unsafe-path",
             "NUL character in path")
 
-    _expect(_resolve(repo, locator=f"{'a' * 64}:src/app.py"), 1,
+    _expect(_resolve(repo, locator=_loc("src/app.py", "a" * 64)), 1,
             "revision-unresolvable", "commit id length does not match repository object format")
     ambiguous = _make_ambiguous_repo(tmp_path)
-    _expect(_resolve(ambiguous["repo"], locator=f"{ambiguous['prefix']}:src/app.py"), 1,
+    _expect(_resolve(ambiguous["repo"], locator=_loc("src/app.py", ambiguous["prefix"])), 1,
             "revision-unresolvable", "ambiguous abbreviated commit")
-    _expect(_resolve(repo, locator="no-such-ref:src/app.py"), 1,
+    _expect(_resolve(repo, locator=_loc("src/app.py", "no-such-ref")), 1,
             "revision-unresolvable", "revision does not resolve to a commit")
-    _expect(_resolve(repo, locator=f"{blob_id}:src/app.py"), 1,
+    _expect(_resolve(repo, locator=_loc("src/app.py", blob_id)), 1,
             "revision-unresolvable", "revision does not resolve to a commit")
-    _expect(_resolve(repo, locator="blob-ann:src/app.py"), 1,
+    _expect(_resolve(repo, locator=_loc("src/app.py", "blob-ann")), 1,
             "revision-unresolvable", "annotated tag does not peel to a commit")
 
-    _expect(_resolve(repo, locator=f"{c1}:missing.py"), 1,
+    _expect(_resolve(repo, locator=_loc("missing.py", c1)), 1,
             "path-absent", "path absent from commit tree")
     for path in ("sub", "link", "submod"):
-        _expect(_resolve(repo, locator=f"{c1}:{path}"), 1,
+        _expect(_resolve(repo, locator=_loc(path, c1)), 1,
                 "not-a-file", "path is not a regular file blob")
 
-    _expect(_resolve(repo, locator=f"{c1}:src/app.py#line=0"), 1,
-            "anchor-unresolvable", "anchor value does not match kind")
-    _expect(_resolve(repo, locator=f"{c1}:src/app.py#line=99"), 1,
-            "anchor-unresolvable", "line number out of range")
-    _expect(_resolve(repo, locator=f"{c1}:src/app.py#heading=Missing"), 1,
-            "anchor-unresolvable", "anchor does not match exactly once")
-    _expect(_resolve(repo, locator=f"{c1}:bin/data.bin#line=1"), 1,
-            "anchor-unresolvable", "blob is not decodable text")
-
-    wrong_blob = _git_out(repo, "rev-parse", f"{c1}:empty.txt")
-    _expect(_resolve(repo, structured={
-        "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}), 1,
-        "content-mismatch", "content identity does not match resolved blob")
+    # Removed anchor/content-identity branches: selector forms and unknown keys.
+    line_selector = _resolve(repo, locator=f"file://src/app.py@{c1}#line=99")
+    _expect(line_selector, 1, "invalid-locator", SELECTOR_MESSAGE)
+    assert "anchor-unresolvable" not in line_selector.out
+    run = _resolve(repo, structured={
+        "filepath": "src/app.py", "hash": c1, "content_identity": blob_id})
+    assert run.rc == 2, (run.rc, run.out, run.err)
+    assert run.out == ""
+    assert "malformed structured input" in run.err
+    assert "content-mismatch" not in run.out + run.err
 
     missing = _make_missing_blob_repo(tmp_path)
-    _expect(_resolve(missing["repo"], locator=f"{missing['commit']}:src/app.py"), 1,
+    _expect(_resolve(missing["repo"], locator=_loc("src/app.py", missing["commit"])), 1,
             "object-missing", "required git object missing")
 
-    _expect(_resolve(non_git, locator=f"{c1}:src/app.py"), 2,
+    _expect(_resolve(non_git, locator=_loc("src/app.py", c1)), 2,
             "not-a-git-repo", "repository path is not a git repository")
 
     unread_repo = _init_repo(tmp_path / "unreadable")
@@ -653,7 +667,7 @@ def test_error_message_templates(tmp_path):
     unread_commit = _commit_all(unread_repo, "initial")
     os.chmod(unread_repo, 0)
     try:
-        _expect(_resolve(unread_repo, locator=f"{unread_commit}:src/app.py"), 2,
+        _expect(_resolve(unread_repo, locator=_loc("src/app.py", unread_commit)), 2,
                 "unreadable", "repository or object is unreadable")
     finally:
         os.chmod(unread_repo, 0o755)
@@ -662,16 +676,16 @@ def test_error_message_templates(tmp_path):
     eng_repo, eng_engine = _engine_repo_copy(tmp_path, "diag_eng")
     diagnostics = (
         (_run("--bogus", engine=eng_engine), "unrecognized option: --bogus"),
-        (_run("--action", "resolve", "--locator", f"{c1}:src/app.py"),
+        (_run("--action", "resolve", "--locator", _loc("src/app.py", c1)),
          "missing required option"),
         (_run("--action", "check", "--repo", str(repo)),
          "check requires at least one --locator"),
-        (_run("--action", "format", "--structured", json.dumps({"temporal": c1})),
+        (_run("--action", "format", "--structured", json.dumps({"filepath": c1})),
          "malformed structured input"),
         (_run("--action", "resolve", "--repo", str(repo), "--structured",
-              json.dumps({"temporal": c1, "path": "src/app.py",
+              json.dumps({"filepath": "src/app.py", "hash": c1,
                           "content_identity": "z" * 40})),
-         "invalid content identity format"),
+         "unknown key 'content_identity'"),
     )
     for run, needle in diagnostics:
         assert run.rc == 2, (needle, run.rc, run.out, run.err)
@@ -684,7 +698,7 @@ def test_error_message_templates(tmp_path):
     saved = fact.read_bytes()
     fact.write_bytes(b'fact: "unclosed\n')
     try:
-        run = _run("--action", "parse", "--locator", f"{FULL40}:src/app.py",
+        run = _run("--action", "parse", "--locator", _loc("src/app.py", FULL40),
                    engine=eng_engine)
         assert run.rc == 2, (run.rc, run.out, run.err)
         assert run.out == ""
@@ -693,19 +707,21 @@ def test_error_message_templates(tmp_path):
     finally:
         fact.write_bytes(saved)
 
+
 # --------------------------------------------------------------------------- #
-# C-30 / C-38 — closed result-label emission over eleven categories
+# C-26 — closed result-label emission over nine categories
 # --------------------------------------------------------------------------- #
 
-def test_closed_result_label_emission_eleven_categories(tmp_path):
+def test_closed_result_label_emission_nine_categories(tmp_path):
     _require_engine()
     fact_path = ROOT / FACT_REL
     assert fact_path.is_file(), f"missing subject: {FACT_REL}"
-    reader = _load_module("declaration_reader_135_engine", ROOT / "scripts/python/declaration_reader.py")
+    reader = _load_module("declaration_reader_137_engine", ROOT / "scripts/python/declaration_reader.py")
     fact = reader.load_fact(ROOT, "path-time-positioning")
     statement = fact["body"]["statement"]
     assert statement["result_categories"] == RESULT_CATEGORIES
     closed = set(RESULT_CATEGORIES)
+    assert "anchor-unresolvable" not in closed and "content-mismatch" not in closed
 
     fixture = _make_repo(tmp_path)
     repo, c1 = fixture["repo"], fixture["c1"]
@@ -715,22 +731,17 @@ def test_closed_result_label_emission_eleven_categories(tmp_path):
     unread = _init_repo(tmp_path / "unreadable_labels")
     _write_tree(unread, {"src/app.py": "u\n"})
     unread_commit = _commit_all(unread, "initial")
-    wrong_blob = _git_out(repo, "rev-parse", f"{c1}:empty.txt")
 
     cases = (
-        (_resolve(repo, locator=f"{c1}:src/app.py"), 0, ["resolved"]),
-        (_parse("no-colon"), 1, ["invalid-locator"]),
-        (_parse(f"{c1}:/abs/path"), 1, ["unsafe-path"]),
-        (_resolve(repo, locator="no-such-ref:src/app.py"), 1, ["revision-unresolvable"]),
-        (_resolve(repo, locator=f"{c1}:missing.py"), 1, ["path-absent"]),
-        (_resolve(repo, locator=f"{c1}:sub"), 1, ["not-a-file"]),
-        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), 1, ["anchor-unresolvable"]),
-        (_resolve(repo, structured={
-            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
-         1, ["content-mismatch"]),
+        (_resolve(repo, locator=_loc("src/app.py", c1)), 0, ["resolved"]),
+        (_parse("no-prefix"), 1, ["invalid-locator"]),
+        (_parse(f"file:///abs/path@{c1}"), 1, ["unsafe-path"]),
+        (_resolve(repo, locator=_loc("src/app.py", "no-such-ref")), 1, ["revision-unresolvable"]),
+        (_resolve(repo, locator=_loc("missing.py", c1)), 1, ["path-absent"]),
+        (_resolve(repo, locator=_loc("sub", c1)), 1, ["not-a-file"]),
         (_resolve(missing["repo"],
-                  locator=f"{missing['commit']}:src/app.py"), 1, ["object-missing"]),
-        (_resolve(non_git, locator=f"{c1}:src/app.py"), 2, ["not-a-git-repo"]),
+                  locator=_loc("src/app.py", missing["commit"])), 1, ["object-missing"]),
+        (_resolve(non_git, locator=_loc("src/app.py", c1)), 2, ["not-a-git-repo"]),
     )
     emitted = set()
     for run, expected_rc, labels in cases:
@@ -745,7 +756,7 @@ def test_closed_result_label_emission_eleven_categories(tmp_path):
 
     os.chmod(unread, 0)
     try:
-        run = _resolve(unread, locator=f"{unread_commit}:src/app.py")
+        run = _resolve(unread, locator=_loc("src/app.py", unread_commit))
         assert run.rc == 2
         payload = _json(run)
         assert payload["result"] in closed
@@ -754,14 +765,14 @@ def test_closed_result_label_emission_eleven_categories(tmp_path):
     finally:
         os.chmod(unread, 0o755)
 
-    assert emitted == closed, f"all eleven categories must be exercised: missing {closed - emitted}"
+    assert emitted == closed, f"all nine categories must be exercised: missing {closed - emitted}"
 
     # parse/format success emit no result field; their failures stay in two labels.
-    for run in (_parse(f"{c1}:src/app.py"),
-                _format({"temporal": c1, "path": "src/app.py"})):
+    for run in (_parse(_loc("src/app.py", c1)),
+                _format({"filepath": "src/app.py", "hash": c1})):
         payload = _json(run)
         assert "result" not in payload, payload
-    for run in (_parse("no-colon"), _format({"temporal": "HEAD", "path": "a"})):
+    for run in (_parse("no-prefix"), _format({"filepath": "src/app.py", "hash": "HEAD"})):
         payload = _json(run)
         assert payload["result"] in {"invalid-locator", "unsafe-path"}
 
@@ -771,7 +782,7 @@ def test_closed_result_label_emission_eleven_categories(tmp_path):
     assert "resolved" not in run.out
 
     # A non-resolved category never rides an exit-0 envelope.
-    for run in (_parse(f"{c1}:src/app.py"), _resolve(repo, locator=f"{c1}:src/app.py")):
+    for run in (_parse(_loc("src/app.py", c1)), _resolve(repo, locator=_loc("src/app.py", c1))):
         payload = _json(run)
         if payload.get("result") == "resolved":
             assert run.rc == 0
@@ -780,7 +791,7 @@ def test_closed_result_label_emission_eleven_categories(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-31 / C-39 — exit codes 0/1/2 and priority 2 > 1 > 0
+# C-27 / C-28 — exit codes 0/1/2 and priority 2 > 1 > 0
 # --------------------------------------------------------------------------- #
 
 def test_exit_codes_and_priority(tmp_path):
@@ -790,25 +801,22 @@ def test_exit_codes_and_priority(tmp_path):
     missing = _make_missing_blob_repo(tmp_path)
     non_git = tmp_path / "non_git_exit"
     non_git.mkdir()
-    wrong_blob = _git_out(repo, "rev-parse", f"{c1}:empty.txt")
+    locator = _loc("src/app.py", c1)
 
     # 0: every requested operation succeeds.
-    assert _parse(f"{c1}:src/app.py").rc == 0
-    assert _format({"temporal": c1, "path": "src/app.py"}).rc == 0
-    assert _resolve(repo, locator=f"{c1}:src/app.py").rc == 0
-    assert _check(repo, f"{c1}:src/app.py").rc == 0
+    assert _parse(locator).rc == 0
+    assert _format({"filepath": "src/app.py", "hash": c1}).rc == 0
+    assert _resolve(repo, locator=locator).rc == 0
+    assert _check(repo, locator).rc == 0
 
-    # 1: at least one locator-level failure (all eight categories).
+    # 1: at least one locator-level failure (all six categories).
     locator_failures = (
-        _parse("no-colon"),
-        _parse(f"{c1}:/abs/path"),
-        _resolve(repo, locator="no-such-ref:src/app.py"),
-        _resolve(repo, locator=f"{c1}:missing.py"),
-        _resolve(repo, locator=f"{c1}:sub"),
-        _resolve(repo, locator=f"{c1}:src/app.py#line=99"),
-        _resolve(repo, structured={
-            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
-        _resolve(missing["repo"], locator=f"{missing['commit']}:src/app.py"),
+        _parse("no-prefix"),
+        _parse(f"file:///abs/path@{c1}"),
+        _resolve(repo, locator=_loc("src/app.py", "no-such-ref")),
+        _resolve(repo, locator=_loc("missing.py", c1)),
+        _resolve(repo, locator=_loc("sub", c1)),
+        _resolve(missing["repo"], locator=_loc("src/app.py", missing["commit"])),
     )
     for run in locator_failures:
         assert run.rc == 1, (run.rc, run.out, run.err)
@@ -818,39 +826,44 @@ def test_exit_codes_and_priority(tmp_path):
     # 2: usage/input/environment errors.
     exit_two = (
         _run("--bogus"),
-        _run("--action", "resolve", "--locator", f"{c1}:src/app.py"),
+        _run("--action", "resolve", "--locator", locator),
         _run("--action", "format", "--structured", "{not json"),
         _run("--action", "resolve", "--repo", str(repo), "--structured",
-             json.dumps({"temporal": c1, "path": "src/app.py",
+             json.dumps({"filepath": "src/app.py", "hash": c1,
                          "content_identity": "z" * 40})),
         _run("--action", "check", "--repo", str(repo)),
-        _resolve(non_git, locator=f"{c1}:src/app.py"),
+        _resolve(non_git, locator=locator),
     )
     for run in exit_two:
         assert run.rc == 2, (run.rc, run.out, run.err)
 
     # 1 > 0: one success plus one failure in a check batch.
-    run = _check(repo, f"{c1}:src/app.py", f"{c1}:missing.py")
+    run = _check(repo, locator, _loc("missing.py", c1))
     assert run.rc == 1
     payload = _json(run)
     assert payload["summary"] == {"total": 2, "resolved": 1, "failed": 1}
 
     # 2 > 1: an environment/usage error outranks locator failures.
-    run = _check(non_git, f"{c1}:missing.py", "no-colon")
+    run = _check(non_git, _loc("missing.py", c1), "no-prefix")
     assert run.rc == 2
     payload = _json(run)
     assert payload["result"] == "not-a-git-repo"
     assert "results" not in payload
     assert "resolved" not in run.out
 
-    run = _run("--action", "check", "--locator", "no-colon")
+    run = _run("--action", "check", "--locator", "no-prefix")
     assert run.rc == 2
     assert run.out == ""
 
-    # 2 > 1 > 0 priority with content-identity-only locator on a non-git repo.
-    run = _resolve(non_git, structured={"content_identity": wrong_blob})
+    # 2 > 1 > 0 priority: environment envelope outranks locator judgement; a
+    # structured shape error stays exit 2 stderr-only even on a non-git repo.
+    run = _resolve(non_git, structured={"filepath": "src/app.py", "hash": c1})
     assert run.rc == 2
     assert _json(run)["result"] == "not-a-git-repo"
+    run = _resolve(non_git, structured={"content_identity": c1})
+    assert run.rc == 2
+    assert run.out == ""
+    assert "malformed structured input" in run.err
 
     # Empty input set exits 2 and emits no resolved.
     run = _run("--action", "check", "--repo", str(repo))
@@ -861,7 +874,7 @@ def test_exit_codes_and_priority(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-29 / C-40 — batch ordering, duplicates, empty input
+# C-29 — batch ordering, duplicates, empty input
 # --------------------------------------------------------------------------- #
 
 def test_batch_ordering_duplicates_and_empty_input(tmp_path):
@@ -870,10 +883,10 @@ def test_batch_ordering_duplicates_and_empty_input(tmp_path):
     repo, c1, c2 = fixture["repo"], fixture["c1"], fixture["c2"]
 
     locators = [
-        f"{c1}:src/app.py",
-        f"{c1}:src/app.py",
-        f"{c1}:missing.py",
-        f"{c2}:src/app.py",
+        _loc("src/app.py", c1),
+        _loc("src/app.py", c1),
+        _loc("missing.py", c1),
+        _loc("src/app.py", c2),
     ]
     run = _check(repo, *locators)
     assert run.rc == 1, (run.rc, run.err[:300])
@@ -884,7 +897,7 @@ def test_batch_ordering_duplicates_and_empty_input(tmp_path):
     assert [item["locator"] for item in results] == locators
     assert results[0]["result"] == "resolved"
     assert results[1]["result"] == "resolved"
-    for key in ("commit", "input_category", "path", "blob", "anchor", "workspace_observation"):
+    for key in ("commit", "input_category", "filepath", "hash", "blob", "workspace_observation"):
         assert results[0][key] == results[1][key], f"duplicate results differ on {key}"
     assert results[2]["result"] == "path-absent"
     assert results[3]["result"] == "resolved"
@@ -892,19 +905,19 @@ def test_batch_ordering_duplicates_and_empty_input(tmp_path):
     assert payload["summary"] == {"total": 4, "resolved": 3, "failed": 1}
 
     # Duplicates are never deduped.
-    run = _check(repo, f"{c1}:src/app.py", f"{c1}:src/app.py")
+    run = _check(repo, _loc("src/app.py", c1), _loc("src/app.py", c1))
     assert run.rc == 0
     payload = _json(run)
     assert payload["summary"] == {"total": 2, "resolved": 2, "failed": 0}
     assert [item["index"] for item in payload["results"]] == [0, 1]
 
     # Failure-only batch keeps input order and summary counts.
-    run = _check(repo, f"{c1}:missing.py", "no-colon", f"{c1}:src/app.py#line=99")
+    run = _check(repo, _loc("missing.py", c1), "no-prefix", _loc("sub", c1))
     assert run.rc == 1
     payload = _json(run)
     assert [item["index"] for item in payload["results"]] == [0, 1, 2]
     assert [item["result"] for item in payload["results"]] == [
-        "path-absent", "invalid-locator", "anchor-unresolvable"]
+        "path-absent", "invalid-locator", "not-a-file"]
     assert payload["summary"] == {"total": 3, "resolved": 0, "failed": 3}
 
     # Empty input set exits 2, reports no resolved, emits no stdout.
@@ -921,7 +934,7 @@ def test_batch_ordering_duplicates_and_empty_input(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-45 — structured input validation and error partition
+# C-10 / C-11 / C-20 — structured input validation and error partition
 # --------------------------------------------------------------------------- #
 
 def test_structured_input_validation_and_error_partition(tmp_path):
@@ -933,15 +946,19 @@ def test_structured_input_validation_and_error_partition(tmp_path):
 
     malformed_format = [
         "{not json", "[]", "null", "42", "{}",
-        json.dumps({"temporal": c1}),
-        json.dumps({"path": "src/app.py"}),
-        json.dumps({"temporal": c1, "path": "a", "extra": 1}),
-        json.dumps({"temporal": 123, "path": "a"}),
-        json.dumps({"temporal": None, "path": "a"}),
-        json.dumps({"temporal": c1, "path": ["a"]}),
-        json.dumps({"temporal": c1, "path": "a", "anchor": "line=1"}),
-        json.dumps({"temporal": c1, "path": "a", "anchor": {"kind": "line"}}),
-        json.dumps({"temporal": c1, "path": "a", "content_identity": blob}),
+        json.dumps({"filepath": c1}),
+        json.dumps({"hash": "src/app.py"}),
+        json.dumps({"filepath": "a", "hash": c1, "extra": 1}),
+        json.dumps({"filepath": 123, "hash": c1}),
+        json.dumps({"filepath": None, "hash": c1}),
+        json.dumps({"filepath": ["a"], "hash": c1}),
+        json.dumps({"filepath": "a", "hash": 123}),
+        json.dumps({"filepath": "a", "hash": c1, "anchor": "line=1"}),
+        json.dumps({"filepath": "a", "hash": c1, "anchor": {"kind": "line"}}),
+        json.dumps({"filepath": "a", "hash": c1, "content_identity": blob}),
+        json.dumps({"filepath": "a", "hash": c1, "locator": f"file://a@{c1}"}),
+        json.dumps({"filepath": "a", "hash": c1, "prefix": "file://"}),
+        json.dumps({"temporal": c1, "path": "a"}),
     ]
     for raw in malformed_format:
         run = _run("--action", "format", "--structured", raw, "--format", "json")
@@ -953,12 +970,15 @@ def test_structured_input_validation_and_error_partition(tmp_path):
     malformed_resolve = [
         "{not json", "[]", "null",
         json.dumps({}),
-        json.dumps({"temporal": c1}),
-        json.dumps({"path": "src/app.py"}),
-        json.dumps({"temporal": c1, "path": "src/app.py", "extra": 1}),
-        json.dumps({"temporal": 5, "path": "src/app.py"}),
-        json.dumps({"temporal": c1, "path": ["src/app.py"]}),
-        json.dumps({"temporal": c1, "path": "src/app.py", "anchor": "line=1"}),
+        json.dumps({"filepath": c1}),
+        json.dumps({"hash": "src/app.py"}),
+        json.dumps({"filepath": "src/app.py", "hash": c1, "extra": 1}),
+        json.dumps({"filepath": 5, "hash": c1}),
+        json.dumps({"filepath": ["src/app.py"], "hash": c1}),
+        json.dumps({"filepath": "src/app.py", "hash": 5}),
+        json.dumps({"filepath": "src/app.py", "hash": c1, "anchor": "line=1"}),
+        json.dumps({"filepath": "src/app.py", "hash": c1, "selector": "#line=1"}),
+        json.dumps({"filepath": "src/app.py", "hash": c1, "content_identity": blob}),
     ]
     for raw in malformed_resolve:
         run = _run("--action", "resolve", "--repo", str(repo),
@@ -968,40 +988,52 @@ def test_structured_input_validation_and_error_partition(tmp_path):
         assert run.err.startswith("path-time-positioning: ")
         assert "malformed structured input" in run.err
 
-    # Named exception: content_identity with temporal/path missing -> invalid-locator (exit 1).
+    # No content-identity-only exception branch: unknown keys are malformed input.
     for structured in (
         {"content_identity": blob},
         {"temporal": c1, "content_identity": blob},
         {"path": "src/app.py", "content_identity": blob},
     ):
         run = _resolve(repo, structured=structured)
-        assert run.rc == 1, (structured, run.rc, run.out, run.err)
-        assert _json(run)["result"] == "invalid-locator"
+        assert run.rc == 2, (structured, run.rc, run.out, run.err)
+        assert run.out == ""
+        assert "malformed structured input" in run.err
 
-    # Present-but-empty strings classify as syntax failures.
-    run = _format({"temporal": "", "path": "a"})
+    # Present-but-empty strings classify as locator-level syntax failures.
+    run = _format({"filepath": "", "hash": FULL40})
     assert run.rc == 1 and _json(run)["result"] == "invalid-locator"
-    assert _json(run)["message"] == "empty temporal component"
-    run = _format({"temporal": c1, "path": ""})
+    assert _json(run)["message"] == "empty filepath component"
+    run = _format({"filepath": "a", "hash": ""})
     assert run.rc == 1 and _json(run)["result"] == "invalid-locator"
-    assert _json(run)["message"] == "empty path component"
-    run = _format({"temporal": c1, "path": "/abs"})
+    assert _json(run)["message"] == "empty hash component"
+    run = _format({"filepath": "/abs", "hash": FULL40})
     assert run.rc == 1 and _json(run)["result"] == "unsafe-path"
-    run = _resolve(repo, structured={"temporal": "", "path": "src/app.py"})
+    run = _resolve(repo, structured={"filepath": "", "hash": c1})
     assert run.rc == 1 and _json(run)["result"] == "invalid-locator"
-    run = _resolve(repo, structured={"temporal": c1, "path": ""})
+    run = _resolve(repo, structured={"filepath": "src/app.py", "hash": ""})
     assert run.rc == 1 and _json(run)["result"] == "invalid-locator"
 
-    # Content identity character/shape errors and length mismatches exit 2.
-    for bad in ("z" * 40, blob.upper(), "abc", " " * 40, blob + "a", "a" * 64, 123):
-        run = _resolve(repo, structured={
-            "temporal": c1, "path": "src/app.py", "content_identity": bad})
-        assert run.rc == 2, (bad, run.rc, run.out, run.err)
-        assert run.out == "", (bad, run.out[:200])
-        assert run.err.startswith("path-time-positioning: ")
-        if bad != 123:
-            assert "invalid content identity format" in run.err
-        assert "Traceback" not in run.err
+    # Hash validation is split by action face (C-08 format vs C-05/E-03 resolve).
+    run = _format({"filepath": "src/app.py", "hash": "abc123"})
+    assert run.rc == 1 and _json(run)["result"] == "invalid-locator"
+    assert _json(run)["message"] == "non-canonical temporal component"
+
+    run = _resolve(repo, structured={"filepath": "src/app.py", "hash": c1.upper()})
+    assert run.rc == 1, (run.rc, run.out, run.err)
+    payload = _json(run)
+    assert payload["result"] == "revision-unresolvable", payload
+    assert payload["message"] == "revision does not resolve to a commit", payload
+
+    for bad_hash, message in (
+        ("HEAD@{1}", "unsupported temporal expression"),
+        ("a#b", SELECTOR_MESSAGE),
+        ("a[0]", SELECTOR_MESSAGE),
+    ):
+        run = _resolve(repo, structured={"filepath": "src/app.py", "hash": bad_hash})
+        assert run.rc == 1, (bad_hash, run.rc, run.out, run.err)
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (bad_hash, payload)
+        assert payload["message"] == message, (bad_hash, payload)
 
     # Evaluation order: structured shape is checked before repo context.
     run = _run("--action", "resolve", "--repo", str(non_git),
@@ -1027,7 +1059,7 @@ def test_structured_input_validation_and_error_partition(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-41 — declaration fact startup validation and no second tuple
+# C-30 — declaration fact three-layer startup validation and no second table
 # --------------------------------------------------------------------------- #
 
 def _append_fact_member(text: str, key: str, member: str) -> str:
@@ -1047,6 +1079,23 @@ def _append_fact_member(text: str, key: str, member: str) -> str:
     raise AssertionError(f"fixture could not locate block list {key!r} in the fact file")
 
 
+def _drop_fact_block(text: str, key: str) -> str:
+    lines = text.splitlines(True)
+    start = None
+    for index, line in enumerate(lines):
+        if line.strip() == f"{key}:":
+            start = index
+            break
+    assert start is not None, f"fixture could not locate block {key!r} in the fact file"
+    end = start + 1
+    while end < len(lines):
+        stripped = lines[end].strip()
+        if stripped and not lines[end].startswith(" "):
+            break
+        end += 1
+    return "".join(lines[:start] + lines[end:])
+
+
 def test_declaration_fact_startup_validation(tmp_path):
     _require_engine()
     eng_repo, eng_engine = _engine_repo_copy(tmp_path, "fact_eng")
@@ -1055,18 +1104,18 @@ def test_declaration_fact_startup_validation(tmp_path):
     assert fact.is_file(), f"missing subject: {FACT_REL}"
     original = fact.read_text(encoding="utf-8")
 
-    parse_locator = f"{FULL40}:src/app.py"
-    structured = json.dumps({"temporal": target["commit"], "path": "src/app.py"})
+    parse_locator = _loc("src/app.py", FULL40)
+    structured = json.dumps({"filepath": "src/app.py", "hash": target["commit"]})
 
     def _all_actions():
         return (
             _run("--action", "parse", "--locator", parse_locator, engine=eng_engine),
             _run("--action", "format", "--structured",
-                 json.dumps({"temporal": FULL40, "path": "src/app.py"}), engine=eng_engine),
+                 json.dumps({"filepath": "src/app.py", "hash": FULL40}), engine=eng_engine),
             _run("--action", "resolve", "--repo", str(target["repo"]),
                  "--structured", structured, engine=eng_engine),
             _run("--action", "check", "--repo", str(target["repo"]),
-                 "--locator", f"{target['commit']}:src/app.py", engine=eng_engine),
+                 "--locator", _loc("src/app.py", target["commit"]), engine=eng_engine),
         )
 
     for run in _all_actions():
@@ -1092,31 +1141,69 @@ def test_declaration_fact_startup_validation(tmp_path):
     _assert_unusable(_all_actions())
     fact.write_text(original, encoding="utf-8")
 
-    # Mismatch fact: an extra member breaks the set equality assertion.
-    for key, member in (("result_categories", "extra-category"),
-                        ("actions", "extra-action"),
-                        ("anchor_kinds", "extra-kind")):
-        tampered = _append_fact_member(original, key, member)
-        assert tampered != original
+    # Layer A2 structural / key-set / protocol-scalar mismatches exit 2.
+    leftover_anchor = original.replace(
+        "statement:\n", "statement:\n  anchor_kinds:\n    - line\n", 1)
+    assert leftover_anchor != original
+    wrong_fact = original.replace("fact: path-time-positioning", "fact: other-fact", 1)
+    assert wrong_fact != original
+    wrong_scheme = original.replace('scheme_prefix: "file://"', 'scheme_prefix: "http://"', 1)
+    assert wrong_scheme != original
+    wrong_exit = original.replace("input-error: 2", "input-error: 3", 1)
+    assert wrong_exit != original
+    missing_key = _drop_fact_block(original, "exit_codes")
+    assert missing_key != original
+    tampered_variants = (
+        ("leftover anchor_kinds statement key", leftover_anchor),
+        ("wrong fact slug", wrong_fact),
+        ("wrong scheme_prefix scalar", wrong_scheme),
+        ("wrong exit code scalar", wrong_exit),
+        ("missing exit_codes statement key", missing_key),
+    )
+    for label, tampered in tampered_variants:
         fact.write_text(tampered, encoding="utf-8")
         _assert_unusable(_all_actions())
         fact.write_text(original, encoding="utf-8")
         for run in _all_actions():
-            assert run.rc == 0, (key, run.rc, run.err)
+            assert run.rc == 0, (label, run.rc, run.err)
+
+    # Layer A1: usage/option matrix runs before fact load; a bogus action with a
+    # corrupt fact reports the usage diagnostic first.
+    fact.write_bytes(b'fact: "unclosed\n')
+    try:
+        run = _run("--action", "bogus", "--locator", parse_locator, engine=eng_engine)
+        assert run.rc == 2, (run.rc, run.out, run.err)
+        assert run.out == ""
+        assert "invalid choice for --action: bogus" in run.err, run.err[:300]
+        assert "declaration fact" not in run.err
+    finally:
+        fact.write_text(original, encoding="utf-8")
+
+    # Layer B expected sacrifice: a superset member appended to a member vocabulary
+    # is not detected by a hardcoded second member table and is never emitted.
+    superset = _append_fact_member(original, "result_categories", "extra-category")
+    assert superset != original
+    fact.write_text(superset, encoding="utf-8")
+    try:
+        for run in _all_actions():
+            assert run.rc == 0, (run.rc, run.out, run.err)
+            assert "extra-category" not in run.out
+    finally:
+        fact.write_text(original, encoding="utf-8")
 
     # The fact is always loaded from the engine's own repo, never from --repo.
     target_fact = target["repo"] / "shared" / "declarations" / "facts" / "path-time-positioning.yaml"
     target_fact.parent.mkdir(parents=True, exist_ok=True)
     target_fact.write_bytes(b'fact: "unclosed\n')
     run = _run("--action", "resolve", "--repo", str(target["repo"]),
-               "--locator", f"{target['commit']}:src/app.py",
+               "--locator", _loc("src/app.py", target["commit"]),
                "--format", "json", engine=eng_engine)
     assert run.rc == 0, (run.rc, run.out, run.err)
     assert _json(run)["result"] == "resolved"
 
 
 # --------------------------------------------------------------------------- #
-# C-42 — read-only, zero-write, offline probe
+# C-31 — read-only, zero-write, offline probe
 # --------------------------------------------------------------------------- #
 
 def test_read_only_zero_write_offline_probe(tmp_path):
@@ -1138,17 +1225,17 @@ def test_read_only_zero_write_offline_probe(tmp_path):
     before_scratch = _tree_state(scratch)
 
     runs = [
-        _run("--action", "parse", "--locator", f"{FULL40}:src/app.py",
+        _run("--action", "parse", "--locator", _loc("src/app.py", FULL40),
              "--format", "json", engine=eng_engine, cwd=scratch, env=env),
         _run("--action", "format", "--structured",
-             json.dumps({"temporal": FULL40, "path": "src/app.py"}),
+             json.dumps({"filepath": "src/app.py", "hash": FULL40}),
              "--format", "json", engine=eng_engine, cwd=scratch, env=env),
         _run("--action", "resolve", "--repo", str(repo),
-             "--locator", f"{commit}:src/app.py", "--format", "json",
+             "--locator", _loc("src/app.py", commit), "--format", "json",
              engine=eng_engine, cwd=scratch, env=env),
         _run("--action", "check", "--repo", str(repo),
-             "--locator", f"{commit}:src/app.py",
-             "--locator", f"{commit}:missing.py", "--format", "json",
+             "--locator", _loc("src/app.py", commit),
+             "--locator", _loc("missing.py", commit), "--format", "json",
              engine=eng_engine, cwd=scratch, env=env),
     ]
     assert runs[0].rc == 0, runs[0].err[:300]
@@ -1180,7 +1267,7 @@ def test_read_only_zero_write_offline_probe(tmp_path):
     net_env["HTTPS_PROXY"] = "http://127.0.0.1:9"
     net_env["ALL_PROXY"] = "http://127.0.0.1:9"
     run = _run("--action", "resolve", "--repo", str(repo),
-               "--locator", f"{commit}:src/app.py", "--format", "json",
+               "--locator", _loc("src/app.py", commit), "--format", "json",
                engine=eng_engine, cwd=scratch, env=net_env)
     assert run.rc == 0, f"resolve must run without network: {run.err[:400]}"
     assert _json(run)["result"] == "resolved"
@@ -1190,15 +1277,15 @@ def test_read_only_zero_write_offline_probe(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-43 — determinism and environment independence
+# C-32 — determinism and environment independence
 # --------------------------------------------------------------------------- #
 
 def test_double_run_determinism_and_environment_independence(tmp_path):
     _require_engine()
     fixture = _make_repo(tmp_path)
     repo, c1, c2 = fixture["repo"], fixture["c1"], fixture["c2"]
-    locator = f"{c1}:src/app.py#line=1"
-    batch = [f"{c1}:src/app.py", f"{c1}:missing.py", f"{c2}:src/app.py"]
+    locator = _loc("src/app.py", c1)
+    batch = [_loc("src/app.py", c1), _loc("missing.py", c1), _loc("src/app.py", c2)]
 
     def _invoke(fmt: str, cwd: Path, env: dict):
         return (
@@ -1246,15 +1333,16 @@ def test_double_run_determinism_and_environment_independence(tmp_path):
     assert str(tmp_path) not in sample.out
     assert not re.search(r"\b20\d{2}-\d{2}-\d{2}T", sample.out)
 
+
 # --------------------------------------------------------------------------- #
-# C-33 / C-46 — repository discovery and environment results
+# C-35 — repository discovery and environment results
 # --------------------------------------------------------------------------- #
 
 def test_repository_discovery_and_environment_results(tmp_path):
     _require_engine()
     fixture = _make_repo(tmp_path)
     repo, c1 = fixture["repo"], fixture["c1"]
-    locator = f"{c1}:src/app.py"
+    locator = _loc("src/app.py", c1)
 
     # Missing --repo is a usage error (stderr, exit 2).
     for argv in (
@@ -1290,14 +1378,14 @@ def test_repository_discovery_and_environment_results(tmp_path):
     unread = _simple_repo(tmp_path, "unread_env")
     os.chmod(unread["repo"], 0)
     try:
-        run = _resolve(unread["repo"], locator=f"{unread['commit']}:src/app.py")
+        run = _resolve(unread["repo"], locator=_loc("src/app.py", unread["commit"]))
         assert run.rc == 2, (run.rc, run.out, run.err)
         payload = _json(run)
         assert payload["result"] == "unreadable"
         assert payload["message"] == "repository or object is unreadable"
         assert set(payload) == {"schema_version", "action", "result", "message"}
 
-        run = _check(unread["repo"], f"{unread['commit']}:src/app.py")
+        run = _check(unread["repo"], _loc("src/app.py", unread["commit"]))
         assert run.rc == 2, (run.rc, run.out, run.err)
         payload = _json(run)
         assert payload["result"] == "unreadable"
@@ -1307,7 +1395,7 @@ def test_repository_discovery_and_environment_results(tmp_path):
         os.chmod(unread["repo"], 0o755)
 
     # Environment errors outrank per-locator judgement and emit no per-item results.
-    run = _check(non_git, locator, "no-colon")
+    run = _check(non_git, locator, "no-prefix")
     assert run.rc == 2
     payload = _json(run)
     assert payload["result"] == "not-a-git-repo"
@@ -1329,7 +1417,7 @@ def test_repository_discovery_and_environment_results(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-47 — fail-closed error handling
+# C-34 — fail-closed error handling
 # --------------------------------------------------------------------------- #
 
 def test_fail_closed_error_handling(tmp_path):
@@ -1342,18 +1430,19 @@ def test_fail_closed_error_handling(tmp_path):
     fact = eng_repo / "shared/declarations/facts/path-time-positioning.yaml"
     assert fact.is_file(), f"missing subject: {FACT_REL}"
     fact.write_bytes(b'fact: "unclosed\n')
+    locator = _loc("src/app.py", c1)
 
     failing = [
         (("--bogus",), None),
         (("--action", "format", "--structured", "{bad json"), None),
-        (("--action", "resolve", "--locator", f"{c1}:src/app.py"), None),
+        (("--action", "resolve", "--locator", locator), None),
         (("--action", "check", "--repo", str(repo)), None),
         (("--action", "resolve", "--repo", str(repo), "--structured",
-          json.dumps({"temporal": c1, "path": "src/app.py",
+          json.dumps({"filepath": "src/app.py", "hash": c1,
                       "content_identity": "z" * 40})), None),
         (("--action", "resolve", "--repo", str(non_git),
-          "--locator", f"{c1}:src/app.py", "--format", "json"), "envelope"),
-        (("--action", "parse", "--locator", f"{FULL40}:src/app.py"), "fact"),
+          "--locator", locator, "--format", "json"), "envelope"),
+        (("--action", "parse", "--locator", _loc("src/app.py", FULL40)), "fact"),
     ]
     for argv, kind in failing:
         engine = eng_engine if kind == "fact" else None
@@ -1378,7 +1467,7 @@ def test_fail_closed_error_handling(tmp_path):
     unread = _simple_repo(tmp_path, "unread_failclosed")
     os.chmod(unread["repo"], 0)
     try:
-        run = _resolve(unread["repo"], locator=f"{unread['commit']}:src/app.py")
+        run = _resolve(unread["repo"], locator=_loc("src/app.py", unread["commit"]))
         assert run.rc == 2 and _json(run)["result"] == "unreadable"
         assert "resolved" not in run.out
         assert "Traceback" not in run.err
@@ -1386,18 +1475,18 @@ def test_fail_closed_error_handling(tmp_path):
         os.chmod(unread["repo"], 0o755)
 
     # Failures are never downgraded or rewritten as resolved.
-    run = _resolve(repo, locator=f"{c1}:missing.py")
+    run = _resolve(repo, locator=_loc("missing.py", c1))
     assert run.rc == 1 and _json(run)["result"] == "path-absent"
-    run = _check(repo, f"{c1}:src/app.py", f"{c1}:missing.py")
+    run = _check(repo, _loc("src/app.py", c1), _loc("missing.py", c1))
     assert run.rc == 1
     payload = _json(run)
     assert payload["results"][1]["result"] == "path-absent"
     # Exit 0 appears only when every requested operation succeeds.
-    assert _resolve(repo, locator=f"{c1}:src/app.py").rc == 0
+    assert _resolve(repo, locator=_loc("src/app.py", c1)).rc == 0
 
 
 # --------------------------------------------------------------------------- #
-# C-48 — no state, no machinery, explicit invocation only
+# C-36 / C-37 — no state, no machinery, explicit invocation, no anchor surface
 # --------------------------------------------------------------------------- #
 
 def test_no_state_explicit_invocation(tmp_path):
@@ -1412,6 +1501,10 @@ def test_no_state_explicit_invocation(tmp_path):
     for pattern in forbidden:
         assert not re.search(pattern, source), (
             f"engine source matches forbidden state/network/shell pattern {pattern!r}")
+    for removed in ("anchor_kinds", "anchor-unresolvable", "content-mismatch",
+                    "content_identity", "ANCHOR_KINDS"):
+        assert removed not in source, (
+            f"engine source retains removed anchor/content-identity surface {removed!r}")
 
     eng_repo, eng_engine = _engine_repo_copy(tmp_path, "nostate_eng")
     target = _simple_repo(tmp_path, "nostate_target")
@@ -1422,10 +1515,10 @@ def test_no_state_explicit_invocation(tmp_path):
     before = _tree_state(tmp_path)
     runs = [
         _run("--action", "resolve", "--repo", str(repo),
-             "--locator", f"{commit}:src/app.py", "--format", "json",
+             "--locator", _loc("src/app.py", commit), "--format", "json",
              engine=eng_engine, cwd=scratch),
         _run("--action", "check", "--repo", str(repo),
-             "--locator", f"{commit}:src/app.py", "--format", "json",
+             "--locator", _loc("src/app.py", commit), "--format", "json",
              engine=eng_engine, cwd=scratch),
     ]
     assert [run.rc for run in runs] == [0, 0], [run.err for run in runs]
@@ -1461,7 +1554,7 @@ def test_no_state_explicit_invocation(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-20 / C-21 — time normalization and object-type fixtures
+# C-12 / C-13 / C-15 — time normalization and object-type fixtures
 # --------------------------------------------------------------------------- #
 
 def test_time_normalization_and_object_type_fixtures(tmp_path):
@@ -1480,7 +1573,7 @@ def test_time_normalization_and_object_type_fixtures(tmp_path):
         ("v1-ann", "mutable-ref", c1),
     )
     for token, category, expected_commit in normalized:
-        run = _resolve(repo, locator=f"{token}:src/app.py")
+        run = _resolve(repo, locator=_loc("src/app.py", token))
         assert run.rc == 0, (token, run.err[:300])
         payload = _json(run)
         assert payload["result"] == "resolved"
@@ -1490,14 +1583,14 @@ def test_time_normalization_and_object_type_fixtures(tmp_path):
 
     # Uppercase / mixed-case hex is a mutable-ref candidate and does not resolve.
     for token in (c1.upper(), c1[:8].upper()):
-        run = _resolve(repo, locator=f"{token}:src/app.py")
+        run = _resolve(repo, locator=_loc("src/app.py", token))
         assert run.rc == 1, token
         payload = _json(run)
         assert payload["result"] == "revision-unresolvable", payload
         assert payload["message"] == "revision does not resolve to a commit"
 
     # Full-id shape with a length that does not match the repository object format.
-    run = _resolve(repo, locator=f"{'a' * 64}:src/app.py")
+    run = _resolve(repo, locator=_loc("src/app.py", "a" * 64))
     assert run.rc == 1
     payload = _json(run)
     assert payload["result"] == "revision-unresolvable"
@@ -1505,13 +1598,13 @@ def test_time_normalization_and_object_type_fixtures(tmp_path):
 
     # Abbreviated shape not shorter than the full object id (41-63) fails.
     for token in (c1 + "a", "a" * 63):
-        run = _resolve(repo, locator=f"{token}:src/app.py")
+        run = _resolve(repo, locator=_loc("src/app.py", token))
         assert run.rc == 1, token
         assert _json(run)["result"] == "revision-unresolvable"
 
     # Ambiguous abbreviated commit.
     ambiguous = _make_ambiguous_repo(tmp_path)
-    run = _resolve(ambiguous["repo"], locator=f"{ambiguous['prefix']}:src/app.py")
+    run = _resolve(ambiguous["repo"], locator=_loc("src/app.py", ambiguous["prefix"]))
     assert run.rc == 1
     payload = _json(run)
     assert payload["result"] == "revision-unresolvable"
@@ -1519,14 +1612,14 @@ def test_time_normalization_and_object_type_fixtures(tmp_path):
 
     # Non-commit objects fail as revision-unresolvable.
     for token in (blob, tree):
-        run = _resolve(repo, locator=f"{token}:src/app.py")
+        run = _resolve(repo, locator=_loc("src/app.py", token))
         assert run.rc == 1, token
         payload = _json(run)
         assert payload["result"] == "revision-unresolvable"
         assert payload["message"] == "revision does not resolve to a commit"
 
     # Annotated tag pointing at a non-commit does not peel to a commit.
-    run = _resolve(repo, locator="blob-ann:src/app.py")
+    run = _resolve(repo, locator=_loc("src/app.py", "blob-ann"))
     assert run.rc == 1
     payload = _json(run)
     assert payload["result"] == "revision-unresolvable"
@@ -1540,18 +1633,18 @@ def test_time_normalization_and_object_type_fixtures(tmp_path):
     _write_tree(sha256_repo, {"src/app.py": "sha256\n"})
     sha_c1 = _commit_all(sha256_repo, "initial")
     assert len(sha_c1) == 64
-    run = _resolve(sha256_repo, locator=f"{sha_c1}:src/app.py")
+    run = _resolve(sha256_repo, locator=_loc("src/app.py", sha_c1))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["result"] == "resolved"
     assert payload["commit"] == sha_c1
     assert payload["input_category"] == "full-commit"
-    run = _resolve(sha256_repo, locator=f"{sha_c1[:8]}:src/app.py")
+    run = _resolve(sha256_repo, locator=_loc("src/app.py", sha_c1[:8]))
     assert run.rc == 0
     payload = _json(run)
     assert payload["commit"] == sha_c1
     assert payload["input_category"] == "abbreviated-commit"
-    run = _resolve(sha256_repo, locator=f"{'a' * 40}:src/app.py")
+    run = _resolve(sha256_repo, locator=_loc("src/app.py", "a" * 40))
     assert run.rc == 1
     payload = _json(run)
     assert payload["result"] == "revision-unresolvable"
@@ -1559,7 +1652,7 @@ def test_time_normalization_and_object_type_fixtures(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-32 — workspace observation closed four values
+# C-16 — workspace observation closed four values
 # --------------------------------------------------------------------------- #
 
 def test_workspace_observation_four_values(tmp_path):
@@ -1567,7 +1660,7 @@ def test_workspace_observation_four_values(tmp_path):
     clean = _simple_repo(tmp_path, "obs_clean", "hello\n")
     repo, commit, blob = clean["repo"], clean["commit"], clean["blob"]
 
-    run = _resolve(repo, locator="HEAD:src/app.py")
+    run = _resolve(repo, locator=_loc("src/app.py", "HEAD"))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["result"] == "resolved"
@@ -1577,14 +1670,14 @@ def test_workspace_observation_four_values(tmp_path):
     assert payload["blob"] == blob
 
     # Structured mutable-ref form computes the same observation.
-    run = _resolve(repo, structured={"temporal": "HEAD", "path": "src/app.py"})
+    run = _resolve(repo, structured={"filepath": "src/app.py", "hash": "HEAD"})
     assert run.rc == 0
     assert _json(run)["workspace_observation"] == "clean"
 
     # Dirty: modified worktree bytes, staged change, index untracked, non-regular type.
     modified = _simple_repo(tmp_path, "obs_modified", "hello\n")
     (modified["repo"] / "src/app.py").write_bytes(b"changed\n")
-    payload = _json(_resolve(modified["repo"], locator="HEAD:src/app.py"))
+    payload = _json(_resolve(modified["repo"], locator=_loc("src/app.py", "HEAD")))
     assert payload["result"] == "resolved"
     assert payload["workspace_observation"] == "dirty"
     assert payload["blob"] == modified["blob"], (
@@ -1593,42 +1686,42 @@ def test_workspace_observation_four_values(tmp_path):
     staged = _simple_repo(tmp_path, "obs_staged", "hello\n")
     (staged["repo"] / "src/app.py").write_bytes(b"staged\n")
     _git(staged["repo"], "add", "src/app.py")
-    payload = _json(_resolve(staged["repo"], locator="HEAD:src/app.py"))
+    payload = _json(_resolve(staged["repo"], locator=_loc("src/app.py", "HEAD")))
     assert payload["workspace_observation"] == "dirty"
 
     untracked = _simple_repo(tmp_path, "obs_untracked", "hello\n")
     _git(untracked["repo"], "rm", "--cached", "-q", "src/app.py")
-    payload = _json(_resolve(untracked["repo"], locator="HEAD:src/app.py"))
+    payload = _json(_resolve(untracked["repo"], locator=_loc("src/app.py", "HEAD")))
     assert payload["workspace_observation"] == "dirty"
 
     non_file = _simple_repo(tmp_path, "obs_nonfile", "hello\n")
     (non_file["repo"] / "src/app.py").unlink()
     (non_file["repo"] / "src/app.py").mkdir()
-    payload = _json(_resolve(non_file["repo"], locator="HEAD:src/app.py"))
+    payload = _json(_resolve(non_file["repo"], locator=_loc("src/app.py", "HEAD")))
     assert payload["workspace_observation"] == "dirty"
 
     # Absent: no worktree directory entry for the path.
     absent = _simple_repo(tmp_path, "obs_absent", "hello\n")
     (absent["repo"] / "src/app.py").unlink()
-    payload = _json(_resolve(absent["repo"], locator="HEAD:src/app.py"))
+    payload = _json(_resolve(absent["repo"], locator=_loc("src/app.py", "HEAD")))
     assert payload["result"] == "resolved"
     assert payload["workspace_observation"] == "absent"
     assert payload["blob"] == absent["blob"]
 
     # Not-applicable: immutable full id, abbreviated id, other commit ref, bare repo.
-    payload = _json(_resolve(repo, locator=f"{commit}:src/app.py"))
+    payload = _json(_resolve(repo, locator=_loc("src/app.py", commit)))
     assert payload["workspace_observation"] == "not-applicable"
-    payload = _json(_resolve(repo, locator=f"{commit[:8]}:src/app.py"))
+    payload = _json(_resolve(repo, locator=_loc("src/app.py", commit[:8])))
     assert payload["workspace_observation"] == "not-applicable"
 
     fixture = _make_repo(tmp_path, "obs_two")
-    payload = _json(_resolve(fixture["repo"], locator="other:src/app.py"))
+    payload = _json(_resolve(fixture["repo"], locator=_loc("src/app.py", "other")))
     assert payload["result"] == "resolved"
     assert payload["workspace_observation"] == "not-applicable"
 
     bare = tmp_path / "obs_bare.git"
     _git(tmp_path, "clone", "-q", "--bare", str(repo), str(bare))
-    run = _resolve(bare, locator="HEAD:src/app.py")
+    run = _resolve(bare, locator=_loc("src/app.py", "HEAD"))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["result"] == "resolved"
@@ -1636,7 +1729,7 @@ def test_workspace_observation_four_values(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-33 — explicit repo, nested worktree, bare, shallow
+# C-14 / C-35 — explicit repo, nested worktree, bare, shallow
 # --------------------------------------------------------------------------- #
 
 def test_explicit_repo_nested_worktree_bare_shallow(tmp_path):
@@ -1652,7 +1745,7 @@ def test_explicit_repo_nested_worktree_bare_shallow(tmp_path):
     outer_c2 = _commit_all(outer, "outer two")
     assert outer_c1 != outer_c2
     assert _git_out(worktree, "rev-parse", "HEAD") == outer_c1
-    run = _resolve(worktree, locator="HEAD:a.txt")
+    run = _resolve(worktree, locator=_loc("a.txt", "HEAD"))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["result"] == "resolved"
@@ -1668,7 +1761,7 @@ def test_explicit_repo_nested_worktree_bare_shallow(tmp_path):
     inner = _init_repo(nested_outer / "inner")
     _write_tree(inner, {"a.txt": "inner-a\n"})
     inner_commit = _commit_all(inner, "inner")
-    run = _resolve(inner, locator="HEAD:a.txt")
+    run = _resolve(inner, locator=_loc("a.txt", "HEAD"))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["commit"] == inner_commit
@@ -1678,7 +1771,7 @@ def test_explicit_repo_nested_worktree_bare_shallow(tmp_path):
     source = _simple_repo(tmp_path, "bare_source", "bare\n")
     bare = tmp_path / "bare.git"
     _git(tmp_path, "clone", "-q", "--bare", str(source["repo"]), str(bare))
-    run = _resolve(bare, locator=f"{source['commit']}:src/app.py")
+    run = _resolve(bare, locator=_loc("src/app.py", source["commit"]))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["result"] == "resolved"
@@ -1699,13 +1792,13 @@ def test_explicit_repo_nested_worktree_bare_shallow(tmp_path):
     _git(shallow, "remote", "set-url", "origin", "file:///nonexistent/shallow-src.git")
 
     before = _tree_state(shallow)
-    run = _resolve(shallow, locator=f"{new_commit}:src/app.py")
+    run = _resolve(shallow, locator=_loc("src/app.py", new_commit))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["result"] == "resolved"
     assert payload["commit"] == new_commit
 
-    run = _resolve(shallow, locator=f"{old_commit}:old.txt")
+    run = _resolve(shallow, locator=_loc("old.txt", old_commit))
     assert run.rc == 1, (run.rc, run.out, run.err)
     payload = _json(run)
     assert payload["result"] == "object-missing", payload
@@ -1715,7 +1808,7 @@ def test_explicit_repo_nested_worktree_bare_shallow(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# C-18 / C-21 — rename, case, Unicode, unsafe path, not-a-file
+# C-13 / C-03 / C-04 — rename, case, Unicode, unsafe path, not-a-file
 # --------------------------------------------------------------------------- #
 
 def test_rename_case_unicode_unsafe_path_and_not_a_file(tmp_path):
@@ -1724,35 +1817,35 @@ def test_rename_case_unicode_unsafe_path_and_not_a_file(tmp_path):
     repo, c1, c2 = fixture["repo"], fixture["c1"], fixture["c2"]
 
     # Rename is not followed: exact tree match at the requested commit only.
-    run = _resolve(repo, locator=f"{c2}:old/name.txt")
+    run = _resolve(repo, locator=_loc("old/name.txt", c2))
     assert run.rc == 1 and _json(run)["result"] == "path-absent"
-    run = _resolve(repo, locator=f"{c1}:new/name.txt")
+    run = _resolve(repo, locator=_loc("new/name.txt", c1))
     assert run.rc == 1 and _json(run)["result"] == "path-absent"
-    run = _resolve(repo, locator=f"{c2}:new/name.txt")
+    run = _resolve(repo, locator=_loc("new/name.txt", c2))
     assert run.rc == 0
     assert _json(run)["blob"] == _git_out(repo, "rev-parse", f"{c2}:new/name.txt")
-    run = _resolve(repo, locator=f"{c1}:old/name.txt")
+    run = _resolve(repo, locator=_loc("old/name.txt", c1))
     assert run.rc == 0
     assert _json(run)["blob"] == _git_out(repo, "rev-parse", f"{c1}:old/name.txt")
 
     # Case-sensitive exact matching.
-    run = _resolve(repo, locator=f"{c2}:case/file.txt")
+    run = _resolve(repo, locator=_loc("case/file.txt", c2))
     assert run.rc == 1 and _json(run)["result"] == "path-absent"
-    run = _resolve(repo, locator=f"{c2}:Case/File.txt")
+    run = _resolve(repo, locator=_loc("Case/File.txt", c2))
     assert run.rc == 0
 
     # Unicode exact matching (no NFC/NFD normalisation).
-    run = _resolve(repo, locator=f"{c2}:caf\u00e9.txt")
+    run = _resolve(repo, locator=_loc("caf\u00e9.txt", c2))
     assert run.rc == 0
-    run = _resolve(repo, locator=f"{c2}:cafe\u0301.txt")
+    run = _resolve(repo, locator=_loc("cafe\u0301.txt", c2))
     assert run.rc == 1 and _json(run)["result"] == "path-absent"
-    run = _resolve(repo, locator=f"{c2}:\u76ee\u5f55/\u6587\u4ef6.txt")
+    run = _resolve(repo, locator=_loc("\u76ee\u5f55/\u6587\u4ef6.txt", c2))
     assert run.rc == 0
 
     # Literal '/', '@', ':', space remain literal path data.
-    run = _resolve(repo, locator=f"{c2}:dir with space/a@b:c.txt")
+    run = _resolve(repo, locator=_loc("dir with space/a@b:c.txt", c2))
     assert run.rc == 0, run.err[:300]
-    assert _json(run)["path"] == "dir with space/a@b:c.txt"
+    assert _json(run)["filepath"] == "dir with space/a@b:c.txt"
 
     # Unsafe paths are rejected before revision resolution (syntax/path safety first).
     for path, message in (
@@ -1764,7 +1857,7 @@ def test_rename_case_unicode_unsafe_path_and_not_a_file(tmp_path):
         ("a\\b", "backslash in path"),
         ("a\x01b", "control character in path"),
     ):
-        run = _resolve(repo, locator=f"no-such-ref:{path}")
+        run = _resolve(repo, locator=f"file://{path}@no-such-ref")
         assert run.rc == 1, (path, run.rc, run.out, run.err)
         payload = _json(run)
         assert payload["result"] == "unsafe-path", (path, payload)
@@ -1772,24 +1865,24 @@ def test_rename_case_unicode_unsafe_path_and_not_a_file(tmp_path):
 
     # Not-a-file: tree, symlink, gitlink.
     for path in ("sub", "link", "submod"):
-        run = _resolve(repo, locator=f"{c2}:{path}")
+        run = _resolve(repo, locator=_loc(path, c2))
         assert run.rc == 1, (path, run.rc, run.out, run.err)
         payload = _json(run)
         assert payload["result"] == "not-a-file", (path, payload)
         assert payload["message"] == "path is not a regular file blob"
-    run = _resolve(repo, locator=f"{c2}:sub/child.txt")
+    run = _resolve(repo, locator=_loc("sub/child.txt", c2))
     assert run.rc == 0
 
-    # Binary/non-UTF-8 content resolves without an anchor and reports the blob id.
-    run = _resolve(repo, locator=f"{c2}:bin/data.bin")
+    # Binary/non-UTF-8 content resolves as a file entry and reports the blob id.
+    run = _resolve(repo, locator=_loc("bin/data.bin", c2))
     assert run.rc == 0, run.err[:300]
     payload = _json(run)
     assert payload["blob"] == _git_out(repo, "rev-parse", f"{c2}:bin/data.bin")
-    assert payload["anchor"] is None
+    assert "anchor" not in payload
 
 
 # --------------------------------------------------------------------------- #
-# C-58 red-green fixture over the eleven failure categories
+# C-26 red-green fixture over the nine failure categories
 # --------------------------------------------------------------------------- #
 
 def test_engine_guard_red_fixture_on_failure_categories(tmp_path):
@@ -1800,7 +1893,6 @@ def test_engine_guard_red_fixture_on_failure_categories(tmp_path):
     non_git = tmp_path / "non_git_categories"
     non_git.mkdir()
     unread = _simple_repo(tmp_path, "unread_categories")
-    wrong_blob = _git_out(repo, "rev-parse", f"{c1}:empty.txt")
 
     def _expect_category(run: Run, expected: str, expected_rc: int) -> str:
         assert run.rc == expected_rc, (
@@ -1811,19 +1903,15 @@ def test_engine_guard_red_fixture_on_failure_categories(tmp_path):
         return actual
 
     cases = [
-        (_resolve(repo, locator=f"{c1}:src/app.py"), "resolved", 0),
-        (_parse("no-colon"), "invalid-locator", 1),
-        (_parse(f"{c1}:/abs/path"), "unsafe-path", 1),
-        (_resolve(repo, locator="no-such-ref:src/app.py"), "revision-unresolvable", 1),
-        (_resolve(repo, locator=f"{c1}:missing.py"), "path-absent", 1),
-        (_resolve(repo, locator=f"{c1}:sub"), "not-a-file", 1),
-        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), "anchor-unresolvable", 1),
-        (_resolve(repo, structured={
-            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
-         "content-mismatch", 1),
-        (_resolve(missing["repo"], locator=f"{missing['commit']}:src/app.py"),
-         "object-missing", 1),
-        (_resolve(non_git, locator=f"{c1}:src/app.py"), "not-a-git-repo", 2),
+        (_resolve(repo, locator=_loc("src/app.py", c1)), "resolved", 0),
+        (_parse("no-prefix"), "invalid-locator", 1),
+        (_parse(f"file:///abs/path@{c1}"), "unsafe-path", 1),
+        (_resolve(repo, locator=_loc("src/app.py", "no-such-ref")), "revision-unresolvable", 1),
+        (_resolve(repo, locator=_loc("missing.py", c1)), "path-absent", 1),
+        (_resolve(repo, locator=_loc("sub", c1)), "not-a-file", 1),
+        (_resolve(missing["repo"],
+                  locator=_loc("src/app.py", missing["commit"])), "object-missing", 1),
+        (_resolve(non_git, locator=_loc("src/app.py", c1)), "not-a-git-repo", 2),
     ]
     seen = set()
     for run, expected, expected_rc in cases:
@@ -1831,28 +1919,28 @@ def test_engine_guard_red_fixture_on_failure_categories(tmp_path):
 
     os.chmod(unread["repo"], 0)
     try:
-        run = _resolve(unread["repo"], locator=f"{unread['commit']}:src/app.py")
+        run = _resolve(unread["repo"], locator=_loc("src/app.py", unread["commit"]))
         seen.add(_expect_category(run, "unreadable", 2))
     finally:
         os.chmod(unread["repo"], 0o755)
 
     assert seen == set(RESULT_CATEGORIES), (
-        f"red-green fixture must cover all eleven categories: missing "
+        f"red-green fixture must cover all nine categories: missing "
         f"{set(RESULT_CATEGORIES) - seen}")
 
     # Red fixture: the assertion helper turns red on a category mismatch, and a
     # mutated input moves the emitted category.
-    green = _resolve(repo, locator=f"{c1}:src/app.py")
+    green = _resolve(repo, locator=_loc("src/app.py", c1))
     with pytest.raises(AssertionError):
         _expect_category(green, "invalid-locator", 1)
-    mutated = _parse(f"{c1}:src/app.py#line=")
+    mutated = _parse(f"file://src/app.py@{c1}#line=")
     assert _expect_category(mutated, "invalid-locator", 1) == "invalid-locator"
     with pytest.raises(AssertionError):
         _expect_category(mutated, "resolved", 0)
 
 
 # --------------------------------------------------------------------------- #
-# Review-repair-r1 regression guards — round-1 blocking / important findings
+# C-14 / C-35 — worktree subdirectory rejected as repository root
 # --------------------------------------------------------------------------- #
 
 def test_subdir_repo_rejected_as_not_a_git_repo(tmp_path):
@@ -1865,7 +1953,7 @@ def test_subdir_repo_rejected_as_not_a_git_repo(tmp_path):
     # A worktree subdirectory is accepted by Git ancestor discovery, but --repo
     # must name the worktree root: both root-relative and subdirectory-relative
     # locators fail as an environment error (never resolved / path-absent).
-    for locator in (f"{c1}:src/app.py", f"{c1}:app.py"):
+    for locator in (_loc("src/app.py", c1), _loc("app.py", c1)):
         run = _resolve(subdir, locator=locator)
         assert run.rc == 2, (locator, run.rc, run.out, run.err)
         payload = _json(run)
@@ -1874,7 +1962,7 @@ def test_subdir_repo_rejected_as_not_a_git_repo(tmp_path):
         assert set(payload) == {"schema_version", "action", "result", "message"}
         assert "resolved" not in run.out
 
-    run = _check(subdir, f"{c1}:src/app.py", f"{c1}:app.py")
+    run = _check(subdir, _loc("src/app.py", c1), _loc("app.py", c1))
     assert run.rc == 2, (run.rc, run.out, run.err)
     payload = _json(run)
     assert payload["result"] == "not-a-git-repo", payload
@@ -1888,7 +1976,7 @@ def test_subdir_repo_rejected_as_not_a_git_repo(tmp_path):
         (".", repo),
     ):
         run = _run("--action", "resolve", "--repo", repo_arg,
-                   "--locator", f"{c1}:src/app.py", "--format", "json",
+                   "--locator", _loc("src/app.py", c1), "--format", "json",
                    cwd=cwd)
         assert run.rc == 0, (repo_arg, run.rc, run.out, run.err)
         assert _json(run)["result"] == "resolved"
@@ -1899,10 +1987,14 @@ def test_subdir_repo_rejected_as_not_a_git_repo(tmp_path):
     _commit_all(outer, "outer")
     worktree = outer / "wt"
     _git(outer, "worktree", "add", "-q", "-b", "wt", str(worktree), "HEAD")
-    run = _resolve(worktree, locator="HEAD:a.txt")
+    run = _resolve(worktree, locator=_loc("a.txt", "HEAD"))
     assert run.rc == 0, run.err[:300]
     assert _json(run)["result"] == "resolved"
 
+
+# --------------------------------------------------------------------------- #
+# C-05 — oversized selector input rejected cleanly (formerly line anchor)
+# --------------------------------------------------------------------------- #
 
 def test_oversized_line_anchor_is_anchor_unresolvable(tmp_path):
     _require_engine()
@@ -1910,59 +2002,77 @@ def test_oversized_line_anchor_is_anchor_unresolvable(tmp_path):
     repo, commit = fixture["repo"], fixture["commit"]
     huge = "9" * 5000
 
-    parsed = _parse(f"{commit}:src/app.py#line={huge}")
-    assert parsed.rc == 0, (parsed.rc, parsed.out[:200], parsed.err[:200])
-    assert _json(parsed)["anchor"] == {"kind": "line", "value": huge}
+    # A huge selector-form hash is rejected at parse as selector syntax, with no
+    # internal error and without parsing the removed anchor dimension.
+    selector_locator = f"file://src/app.py@{commit}#line={huge}"
+    parsed = _parse(selector_locator)
+    assert parsed.rc == 1, (parsed.rc, parsed.out[:200], parsed.err[:200])
+    payload = _json(parsed)
+    assert payload["result"] == "invalid-locator", payload
+    assert payload["message"] == SELECTOR_MESSAGE, payload
+    assert "anchor-unresolvable" not in parsed.out
+    assert "internal error" not in parsed.err
 
-    formatted = _format({"temporal": commit, "path": "src/app.py",
-                         "anchor": {"kind": "line", "value": huge}})
+    # A huge hash token without selector syntax stays a lexical token at parse and
+    # fails resolution as revision-unresolvable (never anchor-unresolvable).
+    huge_token_locator = f"file://src/app.py@{huge}"
+    parsed_token = _parse(huge_token_locator)
+    assert parsed_token.rc == 0, (parsed_token.rc, parsed_token.out[:200], parsed_token.err[:200])
+    payload = _json(parsed_token)
+    assert payload["hash"] == huge
+    assert payload["input_category"] == "abbreviated-commit"
+    resolved = _resolve(repo, locator=huge_token_locator)
+    assert resolved.rc == 1, (resolved.rc, resolved.out[:200], resolved.err[:200])
+    payload = _json(resolved)
+    assert payload["result"] == "revision-unresolvable", payload
+    assert "anchor-unresolvable" not in resolved.out
+
+    # Canonical format/resolve round-trip still works.
+    formatted = _format({"filepath": "src/app.py", "hash": commit})
     assert formatted.rc == 0, (
         formatted.rc, formatted.out[:200], formatted.err[:200])
     locator = _json(formatted)["locator"]
-    assert locator == f"{commit}:src/app.py#line={huge}"
+    assert locator == _loc("src/app.py", commit)
     reparsed = _parse(locator)
     assert reparsed.rc == 0, reparsed.err[:200]
-    assert _json(reparsed)["anchor"] == {"kind": "line", "value": huge}
-
-    run = _resolve(repo, locator=locator)
-    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
-    payload = _json(run)
-    assert payload["result"] == "anchor-unresolvable", payload
-    assert payload["message"] == "line number out of range", payload
-    assert "internal error" not in run.err
+    assert _json(reparsed)["filepath"] == "src/app.py"
 
     # A mixed check batch still emits every per-item result and exits 1.
-    valid = f"{commit}:src/app.py#line=1"
-    batch = _check(repo, valid, locator, valid)
+    valid = _loc("src/app.py", commit)
+    batch = _check(repo, valid, selector_locator, valid)
     assert batch.rc == 1, (batch.rc, batch.out[:300], batch.err[:200])
     assert "internal error" not in batch.err
     payload = _json(batch)
     results = payload["results"]
     assert [item["index"] for item in results] == [0, 1, 2], results
     assert [item["result"] for item in results] == [
-        "resolved", "anchor-unresolvable", "resolved"], results
-    assert results[1]["message"] == "line number out of range", results[1]
+        "resolved", "invalid-locator", "resolved"], results
+    assert results[1]["message"] == SELECTOR_MESSAGE, results[1]
     assert payload["summary"] == {"total": 3, "resolved": 2, "failed": 1}
 
     text_batch = _run("--action", "check", "--repo", str(repo),
-                      "--locator", valid, "--locator", locator,
+                      "--locator", valid, "--locator", selector_locator,
                       "--locator", valid)
     assert text_batch.rc == 1, (
         text_batch.rc, text_batch.out[:300], text_batch.err[:200])
     assert "check[0]: resolved" in text_batch.out
-    assert "check[1]: anchor-unresolvable: line number out of range" in text_batch.out
+    assert f"check[1]: invalid-locator: {SELECTOR_MESSAGE}" in text_batch.out
     assert "check[2]: resolved" in text_batch.out
     assert "check summary: total=3 resolved=2 failed=1" in text_batch.out
 
+
+# --------------------------------------------------------------------------- #
+# C-04 / C-05 — surrogate, control and selector inputs rejected cleanly
+# --------------------------------------------------------------------------- #
 
 def test_surrogate_and_control_anchor_inputs_rejected_cleanly(tmp_path):
     _require_engine()
     fixture = _simple_repo(tmp_path, "unicode_guard", "hello\n")
     repo, commit = fixture["repo"], fixture["commit"]
 
-    # Lone surrogate in a structured path -> unsafe-path (never internal error).
+    # Lone surrogate in a structured filepath -> unsafe-path (never internal error).
     raw = json.dumps(
-        {"temporal": FULL40, "path": "src/\ud800.py"}, ensure_ascii=True)
+        {"filepath": "src/\ud800.py", "hash": FULL40}, ensure_ascii=True)
     run = _run("--action", "format", "--structured", raw, "--format", "json")
     assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
     payload = _json(run)
@@ -1972,23 +2082,27 @@ def test_surrogate_and_control_anchor_inputs_rejected_cleanly(tmp_path):
 
     # NUL cannot travel through argv; structured input must classify it.
     run = _run("--action", "format", "--structured",
-               json.dumps({"temporal": FULL40, "path": "src/\u0000x.py"}),
+               json.dumps({"filepath": "src/\u0000x.py", "hash": FULL40}),
                "--format", "json")
     assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
     payload = _json(run)
     assert payload["result"] == "unsafe-path", payload
     assert payload["message"] == "NUL character in path", payload
 
-    # Text escapes stay inside the closed escaping contract (%25/%23 only).
-    run = _parse(f"{FULL40}:src/%00x.py")
+    # Zero-escaping: '%00' in the filepath is literal text (no decode layer); the
+    # literal path resolves as path-absent rather than failing an escape error.
+    run = _parse(f"file://src/%00x.py@{FULL40}")
+    assert run.rc == 0, (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["filepath"] == "src/%00x.py", payload
+    run = _resolve(repo, locator=f"file://src/%00x.py@{commit}")
     assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
     payload = _json(run)
-    assert payload["result"] == "invalid-locator", payload
-    assert payload["message"] == "malformed escape sequence", payload
+    assert payload["result"] == "path-absent", payload
     assert "internal error" not in run.err
 
     # Raw non-UTF-8 argv bytes decode to surrogateescape code points.
-    raw_locator = FULL40.encode("ascii") + b":src/\x80.py"
+    raw_locator = b"file://src/" + b"\x80" + b".py@" + FULL40.encode("ascii")
     proc = subprocess.run(
         [sys.executable.encode(), str(ENGINE).encode(),
          b"--action", b"parse", b"--locator", raw_locator,
@@ -2001,48 +2115,56 @@ def test_surrogate_and_control_anchor_inputs_rejected_cleanly(tmp_path):
     assert payload["message"] == "control character in path", payload
     assert "internal error" not in run.err
 
-    # Heading anchor values with NUL / newline / surrogate -> invalid-locator.
-    for value in ("abc\u0000", "abc\n", "\ud800"):
+    # Control characters in the hash position: format rejects as non-canonical,
+    # resolve rejects lexically as unsupported temporal expression.
+    for value in ("abc\u0000", "abc\n"):
         raw = json.dumps(
-            {"temporal": FULL40, "path": "src/app.py",
-             "anchor": {"kind": "heading", "value": value}},
-            ensure_ascii=True)
+            {"filepath": "src/app.py", "hash": value}, ensure_ascii=True)
         run = _run("--action", "format", "--structured", raw, "--format", "json")
         assert run.rc == 1, (
             repr(value), run.rc, run.out[:200], run.err[:200])
         payload = _json(run)
         assert payload["result"] == "invalid-locator", (repr(value), payload)
-        assert payload["message"] == "invalid canonical anchor", (
+        assert payload["message"] == "non-canonical temporal component", (
             repr(value), payload)
         assert "internal error" not in run.err
 
-    # %00 anchor escapes and structured control values fail cleanly.
-    for locator in (f"{FULL40}:src/app.py#heading=%00",
-                    f"{FULL40}:src/app.py#heading=abc%00"):
+        run = _run("--action", "resolve", "--repo", str(repo),
+                   "--structured", raw, "--format", "json")
+        assert run.rc == 1, (
+            repr(value), run.rc, run.out[:200], run.err[:200])
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (repr(value), payload)
+        assert payload["message"] == "unsupported temporal expression", (
+            repr(value), payload)
+        assert "internal error" not in run.err
+
+    # Selector forms with control-like suffixes are rejected at the selector message.
+    for locator in (
+        f"file://src/app.py@{FULL40}#heading=%00",
+        f"file://src/app.py@{commit}#heading=abc%00",
+    ):
         run = _parse(locator)
         assert run.rc == 1, (locator, run.rc, run.out[:200], run.err[:200])
         payload = _json(run)
         assert payload["result"] == "invalid-locator", (locator, payload)
-        assert payload["message"] == "malformed escape sequence", (
-            locator, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (locator, payload)
         assert "internal error" not in run.err
-    run = _resolve(repo, locator=f"{commit}:src/app.py#heading=%00")
+    run = _resolve(repo, locator=f"file://src/app.py@{commit}#heading=%00")
     assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
     payload = _json(run)
     assert payload["result"] == "invalid-locator", payload
-    assert payload["message"] == "malformed escape sequence", payload
+    assert payload["message"] == SELECTOR_MESSAGE, payload
     assert "internal error" not in run.err
 
     raw = json.dumps(
-        {"temporal": commit, "path": "src/app.py",
-         "anchor": {"kind": "heading", "value": "abc\u0000"}},
+        {"filepath": "src/app.py", "hash": commit, "anchor": {"kind": "heading", "value": "abc\u0000"}},
         ensure_ascii=True)
     run = _run("--action", "resolve", "--repo", str(repo),
                "--structured", raw, "--format", "json")
-    assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
-    payload = _json(run)
-    assert payload["result"] in RESULT_CATEGORIES, payload
-    assert payload["result"] != "resolved", payload
+    assert run.rc == 2, (run.rc, run.out[:200], run.err[:200])
+    assert run.out == ""
+    assert "malformed structured input" in run.err
     assert "internal error" not in run.err
 
 
@@ -2064,7 +2186,7 @@ def test_malformed_tag_body_target_rejected_without_option_injection(tmp_path):
         assert len(tag_sha) == 40 and all(
             c in "0123456789abcdef" for c in tag_sha)
 
-        run = _resolve(repo, locator=f"{tag_sha}:src/app.py")
+        run = _resolve(repo, locator=_loc("src/app.py", tag_sha))
         assert run.rc == 1, (
             target_line, run.rc, run.out[:200], run.err[:200])
         payload = _json(run)
@@ -2080,19 +2202,35 @@ def test_malformed_tag_body_target_rejected_without_option_injection(tmp_path):
 def test_bare_at_rejected_as_unsupported_temporal(tmp_path):
     _require_engine()
     fixture = _simple_repo(tmp_path, "bare_at", "hello\n")
-    repo = fixture["repo"]
+    repo, commit = fixture["repo"], fixture["commit"]
 
+    # Legacy bare-@ prefix shape lacks the 'file://' scheme prefix -> rejected.
     for run in (_parse("@:src/app.py"), _resolve(repo, locator="@:src/app.py")):
         assert run.rc == 1, (run.rc, run.out[:200], run.err[:200])
         payload = _json(run)
         assert payload["result"] == "invalid-locator", payload
-        assert payload["message"] == "unsupported temporal expression", payload
+        assert payload["message"] == PREFIX_MESSAGE, payload
+
+    # '@' itself is not forbidden in a structured hash: the token is lexically
+    # accepted and only fails as an unresolvable revision (not invalid-locator).
+    run = _resolve(repo, structured={"filepath": "src/app.py", "hash": "a@b"})
+    assert run.rc in (0, 1), (run.rc, run.out[:200], run.err[:200])
+    payload = _json(run)
+    assert payload["result"] in {"resolved", "revision-unresolvable"}, payload
+    assert payload["result"] != "invalid-locator", payload
+
+    # Text form with a literal '@' in the filepath splits at the last '@'.
+    parsed = _parse("file://src/app.py@a@b")
+    assert parsed.rc == 0, (parsed.rc, parsed.out[:200], parsed.err[:200])
+    payload = _json(parsed)
+    assert payload["filepath"] == "src/app.py@a", payload
+    assert payload["hash"] == "b", payload
+    assert payload["input_category"] == "mutable-ref", payload
 
     # Accepted time forms stay unaffected.
-    run = _resolve(repo, locator="HEAD:src/app.py")
+    run = _resolve(repo, locator=_loc("src/app.py", "HEAD"))
     assert run.rc == 0, run.err[:300]
     assert _json(run)["input_category"] == "mutable-ref"
-    run = _resolve(repo, locator=f"{fixture['commit']}:src/app.py")
+    run = _resolve(repo, locator=_loc("src/app.py", commit))
     assert run.rc == 0, run.err[:300]
     assert _json(run)["input_category"] == "full-commit"
-

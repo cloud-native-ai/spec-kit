@@ -1,10 +1,11 @@
-"""Contract guard: canonical form, escaping, anchors, round-trip (Feature 135).
+"""Contract guard: canonical form, zero-escaping, selectors, round-trip (Feature 137).
 
-Covers `contracts/grammar-and-anchors.contract.md` C-15…C-27 and the grammar
-side of SC-002: canonical form and fixed segmentation, closed escaping
-(%25/%23) and literal characters, path safety rejections, time-input lexical
-classification and rejected expressions, anchor syntax, parse/format round-trip
-and format rejections, content identity, line/heading/symbol anchor resolution,
+Covers `contracts/coordinate-grammar.contract.md` C-01…C-16 and the grammar
+side of SC-002 / SC-003: canonical `file://<filepath>@<hash>` form with last-`@`
+segmentation, zero-escaping literal filepath (`%25`/`%23` literal, no decode
+layer), path safety rejections, time-input lexical classification and rejected
+expressions, selector & legacy rejection, parse/format round-trip and format
+rejections, structured unknown-key partition, file-level blob resolution,
 pin-audit compatibility, and a red-green fixture over illegal inputs.
 
 The engine is driven as a subprocess through argv arrays against temporary Git
@@ -34,6 +35,9 @@ PIN_AUDIT_SHA256 = "28863c70746dff67016b9d7ee0b88252e1bddf88d6de646fbb37f080cfb3
 
 FULL40 = "0123456789abcdef0123456789abcdef01234567"
 FULL64 = "0123456789abcdef" * 4
+
+SELECTOR_MESSAGE = "selector is not part of a file coordinate"
+PREFIX_MESSAGE = "missing scheme prefix 'file://'"
 
 APP_PY = (
     "# First Heading\n"
@@ -215,52 +219,68 @@ def _field(payload: dict, key: str):
 
 
 # --------------------------------------------------------------------------- #
-# C-15 / C-16 — canonical form and fixed segmentation
+# C-01 / C-02 / C-03 — canonical form and last-@ segmentation
 # --------------------------------------------------------------------------- #
 
 def test_canonical_form_and_segmentation():
     _require_engine()
-    run = _parse(f"{FULL40}:src/app.py")
+    run = _parse(f"file://src/app.py@{FULL40}")
     assert run.rc == 0, f"canonical locator must parse: {run.err[:300]}"
     payload = _json(run)
     assert payload["schema_version"] == 1
     assert payload["action"] == "parse"
-    assert payload["locator"] == f"{FULL40}:src/app.py"
-    assert payload["temporal_input"] == FULL40
+    assert payload["locator"] == f"file://src/app.py@{FULL40}"
+    assert payload["filepath"] == "src/app.py"
+    assert payload["hash"] == FULL40
     assert payload["input_category"] == "full-commit"
-    assert payload["path"] == "src/app.py"
-    assert payload["anchor"] is None
+    assert set(payload) == {
+        "schema_version", "action", "locator", "filepath", "hash", "input_category",
+    }
+    assert "anchor" not in payload and "content_identity" not in payload
 
-    # First ':' splits time from path phrase; later ':' belong to the path.
-    run = _parse(f"{FULL40}:odd/at@b:c file.txt")
+    # Last-@ segmentation: literal '@' belongs to the filepath side.
+    run = _parse(f"file://user@host/file.py@{FULL40}")
     assert run.rc == 0, run.err
     payload = _json(run)
-    assert payload["temporal_input"] == FULL40
-    assert payload["path"] == "odd/at@b:c file.txt"
-    assert payload["anchor"] is None
+    assert payload["filepath"] == "user@host/file.py"
+    assert payload["hash"] == FULL40
+    run = _parse(f"file://a@b@{FULL40}")
+    assert run.rc == 0, run.err
+    payload = _json(run)
+    assert payload["filepath"] == "a@b"
+    assert payload["hash"] == FULL40
+    run = _parse(f"file://odd/at@b:c file.txt@{FULL40}")
+    assert run.rc == 0, run.err
+    payload = _json(run)
+    assert payload["filepath"] == "odd/at@b:c file.txt"
+    assert payload["hash"] == FULL40
 
-    # First unescaped '#' starts the optional anchor phrase; %23 stays literal.
-    payload = _json(_parse(f"{FULL40}:p%23q#heading=A"))
-    assert payload["path"] == "p#q"
-    assert payload["anchor"] == {"kind": "heading", "value": "A"}
-    payload = _json(_parse(f"{FULL40}:p#heading=A%23B"))
-    assert payload["path"] == "p"
-    assert payload["anchor"] == {"kind": "heading", "value": "A#B"}
-    # Only the first '=' splits anchor kind from value.
-    payload = _json(_parse(f"{FULL40}:p#heading=A=B"))
-    assert payload["anchor"] == {"kind": "heading", "value": "A=B"}
-    payload = _json(_parse(f"{FULL40}:src/app.py#line=2"))
-    assert payload["anchor"] == {"kind": "line", "value": "2"}
+    # '#' in the filepath is a literal file name character, not a separator.
+    payload = _json(_parse(f"file://p#q@{FULL40}"))
+    assert payload["filepath"] == "p#q"
+    assert payload["hash"] == FULL40
+    payload = _json(_parse(f"file://p#line=1@{FULL40}"))
+    assert payload["filepath"] == "p#line=1"
+    assert payload["hash"] == FULL40
 
-    # Segmentation errors: missing ':', empty time, empty path, multiple anchors.
+    # Reflog braces: last-@ split yields hash '{1}', rejected by C-05; braces in
+    # the filepath side stay literal.
+    run = _parse(f"file://src/app.py@HEAD@{{1}}")
+    assert run.rc == 1, f"reflog locator must be rejected: rc={run.rc}"
+    payload = _json(run)
+    assert payload["result"] == "invalid-locator", payload
+    assert payload["message"] == "unsupported temporal expression", payload
+    assert payload["action"] == "parse"
+    payload = _json(_parse(f"file://a@{{1}}/b@{FULL40}"))
+    assert payload["filepath"] == "a@{1}/b"
+    assert payload["hash"] == FULL40
+
+    # Prefix and segmentation errors: missing prefix, missing '@', empty sides.
     for locator, message in (
-        ("no-colon-here", "missing temporal/path separator ':'"),
-        (":src/app.py", "empty temporal component"),
-        (f"{FULL40}:", "empty path component"),
-        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
-        (f"{FULL40}:p#line=", "empty anchor value"),
-        (f"{FULL40}:p#bogus=x", "unknown anchor kind"),
-        (f"{FULL40}:p#line", "missing '=' in anchor"),
+        ("no-prefix-here", PREFIX_MESSAGE),
+        ("file://src/app.py", "missing '@' separator"),
+        (f"file://@{FULL40}", "empty filepath component"),
+        ("file://src/app.py@", "empty hash component"),
     ):
         run = _parse(locator)
         assert run.rc == 1, f"{locator!r} must fail with exit 1, got rc={run.rc}"
@@ -270,78 +290,97 @@ def test_canonical_form_and_segmentation():
         assert payload["action"] == "parse"
         assert payload["locator"] == locator
 
+    # Selector forms at the hash position: '#' or '[' triggers the selector message.
+    for locator in (
+        f"file://src/app.py@{FULL40}#line=3",
+        f"file://src/app.py@{FULL40}[#0]",
+        f"file://src/app.py@{FULL40}[0]",
+    ):
+        run = _parse(locator)
+        assert run.rc == 1, f"{locator!r} must fail with exit 1, got rc={run.rc}"
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (locator, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (locator, payload.get("message"))
+        assert payload["locator"] == locator
+
+    # Legacy '<commit>:<path>' forms are rejected with the prefix message (no compatibility).
+    for locator in (
+        f"{FULL40}:src/app.py",
+        "HEAD:src/app.py",
+        "doc.md#Heading",
+    ):
+        run = _parse(locator)
+        assert run.rc == 1, f"legacy locator {locator!r} must fail with exit 1"
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (locator, payload)
+        assert payload["message"] == PREFIX_MESSAGE, (locator, payload.get("message"))
+
     # parse performs no normalization and does not access a repository.
-    payload = _json(_parse("HEAD:src/app.py"))
-    assert payload["temporal_input"] == "HEAD"
+    payload = _json(_parse("file://src/app.py@HEAD"))
+    assert payload["hash"] == "HEAD"
     assert payload["input_category"] == "mutable-ref"
-    payload = _json(_parse(f"{FULL40.upper()}:src/app.py"))
-    assert payload["temporal_input"] == FULL40.upper()
+    payload = _json(_parse(f"file://src/app.py@{FULL40.upper()}"))
+    assert payload["hash"] == FULL40.upper()
     assert payload["input_category"] == "mutable-ref"
-    payload = _json(_parse(f"{'0' * 40}:src/app.py"))
+    payload = _json(_parse(f"file://src/app.py@{'0' * 40}"))
     assert payload["input_category"] == "full-commit"
 
 
 # --------------------------------------------------------------------------- #
-# C-17 — closed escaping and literal characters
+# C-03 / C-04 — zero-escaping literal characters and path safety
 # --------------------------------------------------------------------------- #
 
 def test_closed_escaping_and_literal_characters():
     _require_engine()
-    payload = _json(_parse(f"{FULL40}:a%25b%23c.md#line=1"))
-    assert payload["path"] == "a%b#c.md"
-    assert payload["anchor"] == {"kind": "line", "value": "1"}
 
-    # Single-pass decode: %2523 becomes the literal three characters %23.
-    payload = _json(_parse(f"{FULL40}:x%2523y"))
-    assert payload["path"] == "x%23y"
+    # Zero-escaping: '%25' / '%23' / '%2523' are literal characters, never decoded.
+    payload = _json(_parse(f"file://a%25b%23c.md@{FULL40}"))
+    assert payload["filepath"] == "a%25b%23c.md"
+    assert payload["hash"] == FULL40
+    payload = _json(_parse(f"file://a#b%c.md@{FULL40}"))
+    assert payload["filepath"] == "a#b%c.md"
+    payload = _json(_parse(f"file://x%2523y@{FULL40}"))
+    assert payload["filepath"] == "x%2523y"
 
-    # '%' and '#' are the only escaped characters; all other %XX are malformed.
-    for locator in (
-        f"{FULL40}:p%",
-        f"{FULL40}:p%2",
-        f"{FULL40}:p%2f",
-        f"{FULL40}:p%2F",
-        f"{FULL40}:p%41",
-        f"{FULL40}:p#heading=a%2fb",
-    ):
-        run = _parse(locator)
-        assert run.rc == 1, f"{locator!r} must be rejected"
+    # There is no percent-escape syntax: every literal '%XX' sequence is accepted
+    # verbatim as part of the filepath (and never triggers an escape error).
+    for raw_path in ("p%", "p%2", "p%2f", "p%2F", "p%41", "p#heading=a%2fb"):
+        run = _parse(f"file://{raw_path}@{FULL40}")
+        assert run.rc == 0, (raw_path, run.err[:300])
         payload = _json(run)
-        assert payload["result"] == "invalid-locator", (locator, payload)
-        assert payload["message"] == "malformed escape sequence", (locator, payload)
+        assert payload["filepath"] == raw_path, (raw_path, payload)
+        assert payload["hash"] == FULL40
 
-    # Literal '/', '@', ':', space, Unicode and '=' round-trip unchanged.
+    # Literal '/', '@', ':', space, Unicode, '#', '=', '%', brackets and braces
+    # round-trip unchanged with no encoding layer.
     literal_path = "odd/at@b:c file/\u76ee\u5f55 \u6587\u4ef6.txt"
-    payload = _json(_parse(f"{FULL40}:{literal_path}#heading=A=B"))
-    assert payload["path"] == literal_path
-    assert payload["anchor"] == {"kind": "heading", "value": "A=B"}
+    payload = _json(_parse(f"file://{literal_path}#h@{FULL40}"))
+    assert payload["filepath"] == f"{literal_path}#h"
+    assert payload["hash"] == FULL40
 
     structured = {
-        "temporal": FULL40,
-        "path": "a@b:c d/\u6587\u4ef6 #1%2.txt",
-        "anchor": {"kind": "heading", "value": "H#1%2"},
+        "filepath": "a@b:c d/\u6587\u4ef6 #1%2.txt",
+        "hash": FULL40,
     }
     run = _format(structured)
     assert run.rc == 0, run.err
     locator = _json(run)["locator"]
-    assert locator.startswith(FULL40 + ":")
-    assert "a@b:c d/\u6587\u4ef6 %231%252.txt" in locator
-    assert "#heading=H%231%252" in locator
-    assert locator.count("#") == 1, f"only the anchor lead may stay unescaped: {locator!r}"
+    assert locator == f"file://a@b:c d/\u6587\u4ef6 #1%2.txt@{FULL40}"
+    assert "%25" not in locator and "%23" not in locator
     back = _json(_parse(locator))
-    assert back["path"] == structured["path"]
-    assert back["anchor"] == structured["anchor"]
+    assert back["filepath"] == structured["filepath"]
+    assert back["hash"] == structured["hash"]
 
     # No case folding or Unicode normalization.
     for path in ("Src/App.py", "Caf\u00e9.txt", "Cafe\u0301.txt"):
-        run = _format({"temporal": FULL40, "path": path})
+        run = _format({"filepath": path, "hash": FULL40})
         assert run.rc == 0, (path, run.err)
         roundtrip = _json(_parse(_json(run)["locator"]))
-        assert roundtrip["path"] == path, f"path must round-trip verbatim: {path!r}"
+        assert roundtrip["filepath"] == path, f"path must round-trip verbatim: {path!r}"
 
 
 # --------------------------------------------------------------------------- #
-# C-18 — path safety rejections
+# C-04 — path safety rejections
 # --------------------------------------------------------------------------- #
 
 def test_path_safety_rejections():
@@ -361,32 +400,45 @@ def test_path_safety_rejections():
         ("a\x7fb", "control character in path"),
     )
     for path, message in cases:
-        run = _parse(f"{FULL40}:{path}")
+        run = _parse(f"file://{path}@{FULL40}")
         assert run.rc == 1, f"unsafe path {path!r} must be rejected"
         payload = _json(run)
         assert payload["result"] == "unsafe-path", (path, payload)
         assert payload["message"] == message, (path, payload.get("message"))
 
+    # Absolute path after the prefix: 'file:///abs' has filepath '/abs'.
+    run = _parse(f"file:///abs/path@{FULL40}")
+    assert run.rc == 1
+    payload = _json(run)
+    assert payload["result"] == "unsafe-path"
+    assert payload["message"] == "absolute path"
+
     # NUL cannot travel through argv; exercise the structured decode path.
-    run = _format({"temporal": FULL40, "path": "a\u0000b"})
+    run = _format({"filepath": "a\u0000b", "hash": FULL40})
     assert run.rc == 1, f"NUL path must be rejected: rc={run.rc}"
     payload = _json(run)
     assert payload["result"] == "unsafe-path"
     assert payload["message"] == "NUL character in path"
 
-    # Empty path is a syntax failure, not unsafe-path.
-    payload = _json(_parse(f"{FULL40}:"))
+    # Empty components are syntax failures, not unsafe-path.
+    payload = _json(_parse(f"file://@{FULL40}"))
     assert payload["result"] == "invalid-locator"
-    assert payload["message"] == "empty path component"
+    assert payload["message"] == "empty filepath component"
+    payload = _json(_parse("file://src/app.py@"))
+    assert payload["result"] == "invalid-locator"
+    assert payload["message"] == "empty hash component"
 
-    # Decoding happens before the safety check; %2e is not a valid escape.
-    payload = _json(_parse(f"{FULL40}:a/%2e%2e/b"))
-    assert payload["result"] == "invalid-locator"
-    assert payload["message"] == "malformed escape sequence"
+    # Zero-escaping equivalence: '%2e%2e' is literal data, not a '..' segment,
+    # while an actual '..' segment remains unsafe-path.
+    payload = _json(_parse(f"file://a/%2e%2e/b@{FULL40}"))
+    assert payload["filepath"] == "a/%2e%2e/b"
+    payload = _json(_parse(f"file://a/../b@{FULL40}"))
+    assert payload["result"] == "unsafe-path"
+    assert payload["message"] == "'..' segment"
 
 
 # --------------------------------------------------------------------------- #
-# C-19 / C-20 — accepted time variants and rejected expressions
+# C-05 / C-07 — accepted time variants and rejected expressions
 # --------------------------------------------------------------------------- #
 
 def test_time_variant_classification_and_rejected_expressions():
@@ -406,117 +458,154 @@ def test_time_variant_classification_and_rejected_expressions():
         ("refs/heads/main", "mutable-ref"),
     )
     for token, category in accepted:
-        run = _parse(f"{token}:src/app.py")
+        run = _parse(f"file://src/app.py@{token}")
         assert run.rc == 0, f"{token!r} must parse: {run.err[:300]}"
         payload = _json(run)
         assert payload["input_category"] == category, (token, payload["input_category"])
-        assert payload["temporal_input"] == token
+        assert payload["hash"] == token
 
     rejected = (
         "base..head", "HEAD~1", "HEAD^", "HEAD~2", "HEAD^2",
         "HEAD@{1}", "@{u}", "-foo", "/foo", "foo/", "a//b",
-        "foo.lock", "foo bar", "foo?", "foo*", "foo[0]",
-        "foo\\bar",
+        "foo.lock", "foo bar", "foo?", "foo*", "foo\\bar",
     )
     for token in rejected:
-        run = _parse(f"{token}:src/app.py")
+        run = _parse(f"file://src/app.py@{token}")
         assert run.rc == 1, f"temporal token {token!r} must be rejected"
         payload = _json(run)
         assert payload["result"] == "invalid-locator", (token, payload)
         assert payload["message"] == "unsupported temporal expression", (token, payload)
 
+    # Hash-position '#' or '[' takes the selector message (C-05/V-03).
+    for token in ("foo[0]", f"{FULL40}#line=3", f"{FULL40}[#0]"):
+        run = _parse(f"file://src/app.py@{token}")
+        assert run.rc == 1, f"selector token {token!r} must be rejected"
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (token, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (token, payload)
+
     for temporal in ("abc123", FULL40.upper(), "HEAD", "main", "v1-ann", "0" * 63):
-        run = _format({"temporal": temporal, "path": "src/app.py"})
+        run = _format({"filepath": "src/app.py", "hash": temporal})
         assert run.rc == 1, f"format must reject non-canonical temporal {temporal!r}"
         payload = _json(run)
         assert payload["result"] == "invalid-locator", (temporal, payload)
-        assert payload["message"] == "non-canonical temporal component"
+        assert payload["message"] == "non-canonical temporal component", (temporal, payload)
+
+    for temporal in (FULL40 + "#line=3", FULL40 + "[#0]"):
+        run = _format({"filepath": "src/app.py", "hash": temporal})
+        assert run.rc == 1, (
+            f"format must reject selector temporal {temporal!r}")
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (temporal, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (temporal, payload)
 
     for temporal in (FULL40, FULL64):
-        run = _format({"temporal": temporal, "path": "src/app.py"})
+        run = _format({"filepath": "src/app.py", "hash": temporal})
         assert run.rc == 0, run.err
-        assert _json(run)["locator"] == f"{temporal}:src/app.py"
+        assert _json(run)["locator"] == f"file://src/app.py@{temporal}"
 
 
 # --------------------------------------------------------------------------- #
-# C-22…C-24 syntax side + C-27 — anchor syntax in parse/format
+# C-05 / C-06 / C-08 — selector / legacy rejection and structured malformed input
 # --------------------------------------------------------------------------- #
 
 def test_anchor_syntax_invalid_locator_cases():
     _require_engine()
-    for locator, message in (
-        (f"{FULL40}:p#line=", "empty anchor value"),
-        (f"{FULL40}:p#heading=", "empty anchor value"),
-        (f"{FULL40}:p#symbol=", "empty anchor value"),
-        (f"{FULL40}:p#line", "missing '=' in anchor"),
-        (f"{FULL40}:p#heading", "missing '=' in anchor"),
-        (f"{FULL40}:p#kind=x", "unknown anchor kind"),
-        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
-        (f"{FULL40}:p#heading=A#b", "multiple anchors"),
+    # Any selector form in the hash position is invalid-locator with the selector message.
+    for locator in (
+        f"file://src/app.py@{FULL40}#line=3",
+        f"file://src/app.py@{FULL40}#heading=Guide",
+        f"file://src/app.py@{FULL40}#symbol=foo",
+        f"file://src/app.py@{FULL40}[#0]",
+        f"file://src/app.py@[#{FULL40}]",
+        f"file://src/app.py@{FULL40}[0]",
     ):
         run = _parse(locator)
         assert run.rc == 1, locator
         payload = _json(run)
         assert payload["result"] == "invalid-locator", (locator, payload)
-        assert payload["message"] == message, (locator, payload.get("message"))
+        assert payload["message"] == SELECTOR_MESSAGE, (locator, payload.get("message"))
 
-    # parse accepts semantically invalid non-empty values (no repo judgement).
+    # Legacy coordinate forms (including old anchor syntax) are rejected by the prefix rule.
+    for locator in (
+        f"{FULL40}:src/app.py",
+        f"{FULL40}:src/app.py#line=3",
+        f"{FULL40}:src/app.py#heading=Guide",
+        "HEAD:src/app.py",
+        "@:src/app.py",
+    ):
+        run = _parse(locator)
+        assert run.rc == 1, locator
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (locator, payload)
+        assert payload["message"] == PREFIX_MESSAGE, (locator, payload.get("message"))
+
+    # parse accepts literal '#'/brackets in the filepath and non-canonical hash tokens
+    # (no repository judgement at parse time).
     for locator, expected in (
-        (f"{FULL40}:p#line=0", {"kind": "line", "value": "0"}),
-        (f"{FULL40}:p#line=01", {"kind": "line", "value": "01"}),
-        (f"{FULL40}:p#line=-1", {"kind": "line", "value": "-1"}),
-        (f"{FULL40}:p#symbol=1abc", {"kind": "symbol", "value": "1abc"}),
-        (f"{FULL40}:p#symbol=foo-bar", {"kind": "symbol", "value": "foo-bar"}),
-        (f"{FULL40}:p#heading=\u4efb\u610f", {"kind": "heading", "value": "\u4efb\u610f"}),
+        (f"file://p#line=1@{FULL40}", "p#line=1"),
+        (f"file://p[0]@{FULL40}", "p[0]"),
+        (f"file://a#b%c.md@{FULL40}", "a#b%c.md"),
+        (f"file://p@HEAD", "p"),
+        (f"file://p@abc123", "p"),
+        (f"file://p@{FULL40.upper()}", "p"),
     ):
         run = _parse(locator)
         assert run.rc == 0, (locator, run.err[:200])
-        assert _json(run)["anchor"] == expected
+        assert _json(run)["filepath"] == expected, (locator, _json(run))
 
-    # format rejects illegal anchors as invalid-locator (never anchor-unresolvable).
-    invalid_anchors = (
-        {"kind": "bogus", "value": "x"},
-        {"kind": "line", "value": ""},
-        {"kind": "heading", "value": ""},
-        {"kind": "symbol", "value": ""},
-        {"kind": "line", "value": "0"},
-        {"kind": "line", "value": "01"},
-        {"kind": "line", "value": "-1"},
-        {"kind": "line", "value": "abc"},
-        {"kind": "symbol", "value": "1abc"},
-        {"kind": "symbol", "value": "a-b"},
-    )
-    templates = {
-        "invalid canonical anchor", "empty anchor value", "unknown anchor kind",
-    }
-    for anchor in invalid_anchors:
-        run = _format({"temporal": FULL40, "path": "src/app.py", "anchor": anchor})
-        assert run.rc == 1, (anchor, run.out)
+    # format rejects selector-form hashes as invalid-locator (never a removed category).
+    for bad_hash in (
+        FULL40 + "#line=3",
+        FULL40 + "#heading=Guide",
+        FULL40 + "[#0]",
+        "HEAD#line=1",
+    ):
+        run = _format({"filepath": "src/app.py", "hash": bad_hash})
+        assert run.rc == 1, (bad_hash, run.out)
         payload = _json(run)
-        assert payload["result"] == "invalid-locator", (anchor, payload)
-        assert payload["message"] in templates, (anchor, payload)
-        assert payload["result"] != "anchor-unresolvable"
+        assert payload["result"] == "invalid-locator", (bad_hash, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (bad_hash, payload)
+        assert payload["result"] not in ("anchor-unresolvable", "content-mismatch")
 
-    for bad_anchor in ("line=1", {"kind": "line"}):
-        run = _format({"temporal": FULL40, "path": "src/app.py", "anchor": bad_anchor})
-        assert run.rc == 2, (bad_anchor, run.out, run.err)
+    # Removed dimensions are unknown structured keys: malformed structured input exit 2.
+    for bad_structured in (
+        {"filepath": "src/app.py", "hash": FULL40, "anchor": "line=1"},
+        {"filepath": "src/app.py", "hash": FULL40, "anchor": {"kind": "line", "value": "1"}},
+        {"filepath": "src/app.py", "hash": FULL40, "selector": "#line=1"},
+        {"filepath": "src/app.py", "hash": FULL40, "content_identity": FULL40},
+    ):
+        run = _format(bad_structured)
+        assert run.rc == 2, (bad_structured, run.out, run.err)
+        assert run.out == "", f"malformed structured input must not emit stdout: {run.out[:200]!r}"
         assert run.err.startswith("path-time-positioning: ")
         assert "malformed structured input" in run.err
+        assert "Traceback" not in run.err
+    for missing_key in (
+        {"filepath": "src/app.py"},
+        {"hash": FULL40},
+    ):
+        run = _format(missing_key)
+        assert run.rc == 2, (missing_key, run.out, run.err)
+        assert run.out == ""
+        assert "malformed structured input" in run.err
+        assert "missing key" in run.err
 
 
 # --------------------------------------------------------------------------- #
-# C-27 — parse/format round-trip and format rejection matrix
+# C-08 / C-09 — parse/format round-trip and format rejection matrix
 # --------------------------------------------------------------------------- #
 
 def test_parse_format_roundtrip_and_format_rejections():
     _require_engine()
     values = [
-        {"temporal": FULL40, "path": "src/app.py"},
-        {"temporal": FULL40, "path": "odd/at@b:c file.txt", "anchor": {"kind": "line", "value": "3"}},
-        {"temporal": FULL40, "path": "\u76ee\u5f55/\u6587\u4ef6.txt", "anchor": {"kind": "line", "value": "42"}},
-        {"temporal": FULL40, "path": "a#b%c.txt"},
-        {"temporal": FULL40, "path": "Caf\u00e9.txt", "anchor": {"kind": "symbol", "value": "uniqueThing"}},
-        {"temporal": FULL64, "path": "a@b:c d", "anchor": {"kind": "heading", "value": "H #1%2"}},
+        {"filepath": "src/app.py", "hash": FULL40},
+        {"filepath": "odd/at@b:c file.txt", "hash": FULL40},
+        {"filepath": "\u76ee\u5f55/\u6587\u4ef6.txt", "hash": FULL40},
+        {"filepath": "a#b%c.txt", "hash": FULL40},
+        {"filepath": "Caf\u00e9.txt", "hash": FULL40},
+        {"filepath": "a@b:c d", "hash": FULL64},
+        {"filepath": "a@{1}/b", "hash": FULL40},
     ]
     for value in values:
         run = _format(value)
@@ -524,33 +613,29 @@ def test_parse_format_roundtrip_and_format_rejections():
         payload = _json(run)
         assert payload["action"] == "format"
         locator = payload["locator"]
+        assert locator == f"file://{value['filepath']}@{value['hash']}"
         parsed = _json(_parse(locator))
-        assert parsed["temporal_input"] == value["temporal"]
+        assert parsed["filepath"] == value["filepath"]
+        assert parsed["hash"] == value["hash"]
         assert parsed["input_category"] == "full-commit"
-        assert parsed["path"] == value["path"]
-        assert parsed["anchor"] == value.get("anchor"), (value, parsed["anchor"])
-        # format(parse(x)) stabilizes on the canonical text.
-        rebuilt = {"temporal": parsed["temporal_input"], "path": parsed["path"]}
-        if parsed["anchor"] is not None:
-            rebuilt["anchor"] = parsed["anchor"]
-        again = _json(_format(rebuilt))
+        # parse(format(x)) == x
+        assert {"filepath": parsed["filepath"], "hash": parsed["hash"]} == value
+        # format(parse(s)) stabilizes on the canonical text.
+        again = _json(_format({"filepath": parsed["filepath"], "hash": parsed["hash"]}))
         assert again["locator"] == locator
 
     for canonical in (
-        f"{FULL40}:odd/at@b:c file.txt#line=2",
-        f"{FULL40}:a%23b%25c#heading=H%23",
-        f"{FULL64}:src/app.py",
+        f"file://odd/at@b:c file.txt@{FULL40}",
+        f"file://a#b%c#d.md@{FULL40}",
+        f"file://src/app.py@{FULL64}",
     ):
         parsed = _json(_parse(canonical))
-        rebuilt = {"temporal": parsed["temporal_input"], "path": parsed["path"]}
-        if parsed["anchor"] is not None:
-            rebuilt["anchor"] = parsed["anchor"]
-        rendered = _json(_format(rebuilt))
+        rendered = _json(_format({"filepath": parsed["filepath"], "hash": parsed["hash"]}))
         assert rendered["locator"] == canonical, (canonical, rendered["locator"])
 
-    # format rejections: non-canonical temporal / illegal anchor -> invalid-locator.
+    # format rejections: non-canonical temporal -> invalid-locator.
     for temporal in ("abc123", FULL40.upper(), "HEAD"):
-        payload = _json(_format({"temporal": temporal, "path": "src/app.py"}))
+        payload = _json(_format({"filepath": "src/app.py", "hash": temporal}))
         assert payload["result"] == "invalid-locator"
 
     # Illegal path -> unsafe-path.
@@ -564,7 +649,7 @@ def test_parse_format_roundtrip_and_format_rejections():
         ("a\u0000b", "NUL character in path"),
         ("a\x01b", "control character in path"),
     ):
-        run = _format({"temporal": FULL40, "path": path})
+        run = _format({"filepath": path, "hash": FULL40})
         assert run.rc == 1, (path, run.out)
         payload = _json(run)
         assert payload["result"] == "unsafe-path", (path, payload)
@@ -576,11 +661,16 @@ def test_parse_format_roundtrip_and_format_rejections():
         "[]",
         "null",
         "{}",
-        json.dumps({"temporal": FULL40}),
-        json.dumps({"temporal": FULL40, "path": "a", "extra": 1}),
-        json.dumps({"temporal": 123, "path": "a"}),
-        json.dumps({"temporal": FULL40, "path": ["a"]}),
-        json.dumps({"temporal": FULL40, "path": "a", "content_identity": FULL40}),
+        json.dumps({"filepath": FULL40}),
+        json.dumps({"hash": FULL40}),
+        json.dumps({"filepath": "a", "hash": FULL40, "extra": 1}),
+        json.dumps({"filepath": 123, "hash": FULL40}),
+        json.dumps({"filepath": "a", "hash": 123}),
+        json.dumps({"filepath": ["a"], "hash": FULL40}),
+        json.dumps({"temporal": FULL40, "path": "a"}),
+        json.dumps({"filepath": "a", "hash": FULL40, "content_identity": FULL40}),
+        json.dumps({"filepath": "a", "hash": FULL40, "locator": f"file://a@{FULL40}"}),
+        json.dumps({"filepath": "a", "hash": FULL40, "prefix": "file://"}),
     ]
     for raw in malformed:
         run = _run("--action", "format", "--structured", raw, "--format", "json")
@@ -592,7 +682,7 @@ def test_parse_format_roundtrip_and_format_rejections():
 
 
 # --------------------------------------------------------------------------- #
-# C-25 — content identity (parsed text absence + structured cases)
+# C-05 / C-10 / C-37 — removed dimensions and structured unknown-key partition
 # --------------------------------------------------------------------------- #
 
 def test_content_identity_text_absence_and_structured_cases(tmp_path):
@@ -600,65 +690,91 @@ def test_content_identity_text_absence_and_structured_cases(tmp_path):
     fixture = _make_repo(tmp_path)
     repo, c1, blob = fixture["repo"], fixture["c1"], fixture["blob_src"]
 
-    # The canonical text grammar carries no content identity.
-    parsed = _json(_parse(f"{c1}:src/app.py"))
-    assert "content_identity" not in parsed
+    # The canonical parse schema carries no anchor / content_identity dimensions.
+    parsed = _json(_parse(f"file://src/app.py@{c1}"))
+    assert "content_identity" not in parsed and "anchor" not in parsed
     assert set(parsed) == {
-        "schema_version", "action", "locator", "temporal_input",
-        "input_category", "path", "anchor",
+        "schema_version", "action", "locator", "filepath", "hash", "input_category",
     }
 
-    # Content-identity-only (or missing one positional component) is the named
-    # invalid-locator exception (exit 1), not malformed structured input.
-    for structured in (
-        {"content_identity": blob},
-        {"temporal": c1, "content_identity": blob},
-        {"path": "src/app.py", "content_identity": blob},
+    # Unknown structured keys (removed dimensions and text/prefix keys) exit 2
+    # with a malformed structured-input diagnostic and no result label.
+    for unknown_key, value in (
+        ("content_identity", blob),
+        ("anchor", {"kind": "line", "value": "1"}),
+        ("selector", "#line=1"),
+        ("locator", f"file://src/app.py@{c1}"),
+        ("prefix", "file://"),
     ):
+        structured = {"filepath": "src/app.py", "hash": c1, unknown_key: value}
         run = _resolve(repo, structured=structured)
-        assert run.rc == 1, (structured, run.rc, run.out, run.err)
-        payload = _json(run)
-        assert payload["result"] == "invalid-locator", (structured, payload)
-
-    # Schema-level malformed or formatting errors exit 2 without a result label.
-    for bad_identity in ("z" * 40, blob.upper(), "abc", blob + "a", 123):
-        run = _resolve(repo, structured={
-            "temporal": c1, "path": "src/app.py", "content_identity": bad_identity})
-        assert run.rc == 2, (bad_identity, run.rc, run.out, run.err)
-        assert run.out == "", f"exit 2 must not emit stdout: {run.out[:200]!r}"
+        assert run.rc == 2, (unknown_key, run.rc, run.out, run.err)
+        assert run.out == "", (
+            f"exit 2 must not emit stdout: {run.out[:200]!r}")
         assert run.err.startswith("path-time-positioning: "), run.err[:200]
+        assert "malformed structured input" in run.err, run.err[:200]
+        assert f"unknown key '{unknown_key}'" in run.err, run.err[:300]
         assert "Traceback" not in run.err
 
-    # Matching identity resolves; mismatching identity is content-mismatch (exit 1).
-    run = _resolve(repo, structured={
-        "temporal": c1, "path": "src/app.py", "content_identity": blob})
+    # Legacy structured shape ({temporal, path}) is a key-set violation too.
+    run = _resolve(repo, structured={"temporal": c1, "path": "src/app.py"})
+    assert run.rc == 2, (run.rc, run.out, run.err)
+    assert run.out == ""
+    assert "malformed structured input" in run.err
+
+    # There is no content-identity-only exception branch: exit 2, not invalid-locator.
+    run = _resolve(repo, structured={"content_identity": blob})
+    assert run.rc == 2, (run.rc, run.out, run.err)
+    assert run.out == ""
+    assert "malformed structured input" in run.err
+
+    # Hash lexical rules at the structured resolve face: braces / selector forms
+    # are locator-level invalid-locator (exit 1).
+    for bad_hash, message in (
+        ("HEAD@{1}", "unsupported temporal expression"),
+        ("a#b", SELECTOR_MESSAGE),
+        ("a[0]", SELECTOR_MESSAGE),
+    ):
+        run = _resolve(repo, structured={"filepath": "src/app.py", "hash": bad_hash})
+        assert run.rc == 1, (bad_hash, run.rc, run.out, run.err)
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (bad_hash, payload)
+        assert payload["message"] == message, (bad_hash, payload)
+
+    # Wrong types stay schema-level malformed input (exit 2).
+    run = _resolve(repo, structured={"filepath": "src/app.py", "hash": 123})
+    assert run.rc == 2, (run.rc, run.out, run.err)
+    assert run.out == ""
+    assert "malformed structured input" in run.err
+
+    # Matching structured value resolves the file blob; no content identity or anchor.
+    run = _resolve(repo, structured={"filepath": "src/app.py", "hash": c1})
     assert run.rc == 0, run.err
     payload = _json(run)
     assert payload["result"] == "resolved"
     assert payload["blob"] == blob
-    assert payload["anchor"] is None
+    assert payload["filepath"] == "src/app.py"
+    assert payload["hash"] == c1
+    assert "anchor" not in payload and "content_identity" not in payload
     assert payload["workspace_observation"] == "not-applicable"
 
-    other_blob = fixture["blob_empty"]
-    assert other_blob != blob
-    run = _resolve(repo, structured={
-        "temporal": c1, "path": "src/app.py", "content_identity": other_blob})
-    assert run.rc == 1, run.out
-    payload = _json(run)
-    assert payload["result"] == "content-mismatch"
-    assert payload["message"] == "content identity does not match resolved blob"
-
-    # Priority 2 > 1 > 0: environment error outranks the content-only invalid-locator.
+    # Priority 2 > 1 > 0: environment error outranks locator-level judgement, while
+    # schema-level shape errors precede repository context.
     non_git = tmp_path / "not_a_repo"
     non_git.mkdir()
-    run = _resolve(non_git, structured={"content_identity": blob})
+    run = _resolve(non_git, structured={"filepath": "src/app.py", "hash": c1})
     assert run.rc == 2, (run.rc, run.out, run.err)
     payload = _json(run)
     assert payload["result"] == "not-a-git-repo"
 
+    run = _resolve(non_git, structured={"content_identity": blob})
+    assert run.rc == 2, (run.rc, run.out, run.err)
+    assert run.out == ""
+    assert "malformed structured input" in run.err
+
 
 # --------------------------------------------------------------------------- #
-# C-22 — line anchor resolution semantics
+# C-13 — file-level resolution semantics (formerly line-anchor semantics)
 # --------------------------------------------------------------------------- #
 
 def test_line_anchor_resolution_semantics(tmp_path):
@@ -666,98 +782,78 @@ def test_line_anchor_resolution_semantics(tmp_path):
     fixture = _make_repo(tmp_path)
     repo, c1 = fixture["repo"], fixture["c1"]
 
-    def _resolve_anchor(path: str, suffix: str):
-        run = _resolve(repo, locator=f"{c1}:{path}{suffix}")
+    def _resolve_one(path: str):
+        run = _resolve(repo, locator=f"file://{path}@{c1}")
         return run.rc, _json(run)
 
-    rc, payload = _resolve_anchor("oneline.txt", "#line=1")
-    assert rc == 0, payload
-    assert payload["result"] == "resolved"
-    assert payload["anchor"] == {"kind": "line", "value": "1", "line": 1}
+    for path in ("oneline.txt", "two.txt", "src/app.py", "empty.txt"):
+        rc, payload = _resolve_one(path)
+        assert rc == 0, (path, payload)
+        assert payload["result"] == "resolved"
+        assert payload["filepath"] == path
+        assert payload["hash"] == c1
+        assert payload["commit"] == c1
+        assert payload["input_category"] == "full-commit"
+        assert payload["blob"] == _git_out(repo, "rev-parse", f"{c1}:{path}")
+        assert "anchor" not in payload
 
-    rc, payload = _resolve_anchor("two.txt", "#line=2")
-    assert rc == 0, payload
-    assert payload["anchor"]["line"] == 2
+    # File-internal line selectors are not part of a file coordinate.
+    for suffix in ("#line=1", "#line=2", "#line=0", "#line=01", "#line=-1"):
+        run = _resolve(repo, locator=f"file://oneline.txt@{c1}{suffix}")
+        assert run.rc == 1, (suffix, run.rc, run.out, run.err)
+        payload = _json(run)
+        assert payload["result"] == "invalid-locator", (suffix, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (suffix, payload)
 
-    rc, payload = _resolve_anchor("src/app.py", "#line=3")
-    assert rc == 0, payload
-    assert payload["anchor"] == {"kind": "line", "value": "3", "line": 3}
-    rc, payload = _resolve_anchor("src/app.py", "#line=8")
-    assert rc == 0, payload
-    assert payload["anchor"]["line"] == 8
-
-    out_of_range = (
-        ("oneline.txt", "#line=2"),
-        ("two.txt", "#line=3"),
-        ("empty.txt", "#line=1"),
-        ("src/app.py", "#line=9"),
-    )
-    for path, suffix in out_of_range:
-        rc, payload = _resolve_anchor(path, suffix)
-        assert rc == 1, (path, suffix, payload)
-        assert payload["result"] == "anchor-unresolvable", (path, suffix, payload)
-        assert payload["message"] == "line number out of range", (path, suffix, payload)
-
-    for value in ("0", "01", "-1", "+1", "abc", "1 "):
-        rc, payload = _resolve_anchor("oneline.txt", f"#line={value}")
-        assert rc == 1, (value, payload)
-        assert payload["result"] == "anchor-unresolvable", (value, payload)
-        assert payload["message"] == "anchor value does not match kind", (value, payload)
+    run = _resolve(repo, locator=f"file://missing.txt@{c1}")
+    assert run.rc == 1
+    payload = _json(run)
+    assert payload["result"] == "path-absent"
+    assert payload["message"] == "path absent from commit tree"
 
 
 # --------------------------------------------------------------------------- #
-# C-23 — heading anchor aligned with pin-audit
+# C-06 / C-23 — heading selector rejection aligned with pin-audit
 # --------------------------------------------------------------------------- #
 
 def test_heading_anchor_matches_pin_audit(tmp_path):
     _require_engine()
     fixture = _make_repo(tmp_path)
     repo, c1 = fixture["repo"], fixture["c1"]
-    pin_audit = _load_module("pin_audit_135_grammar", PIN_AUDIT)
+    pin_audit = _load_module("pin_audit_137_grammar", PIN_AUDIT)
     assert hasattr(pin_audit, "_heading_texts"), "pin-audit must expose _heading_texts"
     assert hasattr(pin_audit, "HEADING_RE"), "pin-audit must expose HEADING_RE"
 
     guide_text = TEXT_FILES["docs/guide.md"]
     headings = pin_audit._heading_texts(guide_text)
     assert headings == ["Guide", "Details"]
-    expected_lines = []
-    for number, line in enumerate(guide_text.splitlines(), 1):
-        match = pin_audit.HEADING_RE.match(line)
-        if match:
-            expected_lines.append((match.group(2).strip(), number))
-    for text, line in expected_lines:
-        run = _resolve(repo, locator=f"{c1}:docs/guide.md#heading={text}")
-        assert run.rc == 0, (text, run.err[:300])
-        payload = _json(run)
-        assert payload["result"] == "resolved"
-        assert payload["anchor"] == {"kind": "heading", "value": text, "line": line}
 
-    # Escaped '#'/'%' inside the heading text match the literal heading line.
-    run = _resolve(repo, locator=f"{c1}:escaped_heading.md#heading=C%23 100%25")
-    assert run.rc == 0, run.err
-    payload = _json(run)
-    assert payload["anchor"] == {"kind": "heading", "value": "C# 100%", "line": 1}
-
-    # Unescaped '#' inside the anchor value is a second-anchor syntax violation.
-    run = _resolve(repo, locator=f"{c1}:escaped_heading.md#heading=C# 100%")
-    assert run.rc == 1
-    assert _json(run)["result"] == "invalid-locator"
-    assert _json(run)["message"] == "multiple anchors"
-
+    # Heading selector forms are rejected as selector syntax, never resolved.
     for locator in (
-        f"{c1}:docs/guide.md#heading=guide",      # case-sensitive
-        f"{c1}:docs/guide.md#heading=Missing",    # 0 hits
-        f"{c1}:dup_heading.md#heading=Dup",       # multiple hits
+        f"file://docs/guide.md@{c1}#heading=Guide",
+        f"file://docs/guide.md@{c1}#heading=guide",
+        f"file://docs/guide.md@{c1}#heading=Missing",
+        f"file://dup_heading.md@{c1}#heading=Dup",
+        f"file://escaped_heading.md@{c1}#heading=C%23 100%25",
+        f"file://escaped_heading.md@{c1}#heading=C# 100%",
     ):
         run = _resolve(repo, locator=locator)
-        assert run.rc == 1, locator
+        assert run.rc == 1, (locator, run.rc, run.out, run.err)
         payload = _json(run)
-        assert payload["result"] == "anchor-unresolvable", (locator, payload)
-        assert payload["message"] == "anchor does not match exactly once", (locator, payload)
+        assert payload["result"] == "invalid-locator", (locator, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (locator, payload)
+
+    # '#' in the filepath side stays literal; the file still resolves its blob.
+    run = _resolve(repo, locator=f"file://escaped_heading.md@{c1}")
+    assert run.rc == 0, run.err
+    payload = _json(run)
+    assert payload["blob"] == _git_out(repo, "rev-parse", f"{c1}:escaped_heading.md")
+    parsed = _json(_parse(f"file://docs/g#uide.md@{c1}"))
+    assert parsed["filepath"] == "docs/g#uide.md"
 
 
 # --------------------------------------------------------------------------- #
-# C-24 — symbol anchor and binary / non-UTF-8 rule
+# C-13 — symbol selector rejection and binary / non-UTF-8 file semantics
 # --------------------------------------------------------------------------- #
 
 def test_symbol_anchor_and_binary_non_utf8(tmp_path):
@@ -769,56 +865,44 @@ def test_symbol_anchor_and_binary_non_utf8(tmp_path):
         run = _resolve(repo, locator=locator)
         return run.rc, _json(run)
 
-    rc, payload = _resolve_one(f"{c1}:sym/unique.txt#symbol=uniqueThing")
-    assert rc == 0, payload
-    assert payload["result"] == "resolved"
-    assert payload["anchor"] == {"kind": "symbol", "value": "uniqueThing", "line": 1}
+    # Files formerly exercised via symbol anchors now resolve as file entries.
+    for path in ("sym/unique.txt", "sym/prefix.txt", "sym/wrapped.txt",
+                 "symbols.py", "single_symbol.py"):
+        rc, payload = _resolve_one(f"file://{path}@{c1}")
+        assert rc == 0, (path, payload)
+        assert payload["result"] == "resolved"
+        assert payload["filepath"] == path
+        assert payload["blob"] == _git_out(repo, "rev-parse", f"{c1}:{path}")
+        assert "anchor" not in payload
 
-    # Whole-identifier matching: a prefix/suffix adjacency is not a match;
-    # comment/string text is not excluded.
-    rc, payload = _resolve_one(f"{c1}:sym/prefix.txt#symbol=uniqueThing")
-    assert rc == 1
-    assert payload["result"] == "anchor-unresolvable"
-    assert payload["message"] == "anchor does not match exactly once"
+    # Symbol selector forms are rejected as selector syntax.
+    for locator in (
+        f"file://sym/unique.txt@{c1}#symbol=uniqueThing",
+        f"file://sym/unique.txt@{c1}#symbol=1abc",
+        f"file://single_symbol.py@{c1}#symbol=only_sym",
+    ):
+        rc, payload = _resolve_one(locator)
+        assert rc == 1, (locator, payload)
+        assert payload["result"] == "invalid-locator", (locator, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (locator, payload)
 
-    rc, payload = _resolve_one(f"{c1}:sym/wrapped.txt#symbol=uniqueThing")
-    assert rc == 0, payload
-    assert payload["anchor"]["line"] == 2
-
-    rc, payload = _resolve_one(f"{c1}:symbols.py#symbol=marker_symbol")
-    assert rc == 1, payload
-    assert payload["result"] == "anchor-unresolvable"
-    assert payload["message"] == "anchor does not match exactly once"
-
-    rc, payload = _resolve_one(f"{c1}:single_symbol.py#symbol=only_sym")
-    assert rc == 0, payload
-    assert payload["anchor"]["line"] == 1
-
-    for value in ("1abc", "foo-bar"):
-        rc, payload = _resolve_one(f"{c1}:sym/unique.txt#symbol={value}")
-        assert rc == 1, (value, payload)
-        assert payload["result"] == "anchor-unresolvable", (value, payload)
-        assert payload["message"] == "anchor value does not match kind", (value, payload)
-
-    # Binary (NUL) and non-UTF-8 blobs: no anchor resolves the blob id;
-    # with an anchor they are anchor-unresolvable (blob is not decodable text).
+    # Binary (NUL) and non-UTF-8 blobs resolve to their blob object id without decoding.
     for path in ("bin/data.bin", "latin1.txt"):
-        run = _resolve(repo, locator=f"{c1}:{path}")
+        run = _resolve(repo, locator=f"file://{path}@{c1}")
         assert run.rc == 0, (path, run.err[:300])
         payload = _json(run)
         assert payload["result"] == "resolved"
-        assert payload["anchor"] is None
+        assert "anchor" not in payload
         assert payload["blob"] == _git_out(repo, "rev-parse", f"{c1}:{path}")
 
-        for suffix in ("#line=1", "#symbol=alpha", "#heading=missing"):
-            rc, payload = _resolve_one(f"{c1}:{path}{suffix}")
-            assert rc == 1, (path, suffix, payload)
-            assert payload["result"] == "anchor-unresolvable", (path, suffix, payload)
-            assert payload["message"] == "blob is not decodable text", (path, suffix, payload)
+        rc, payload = _resolve_one(f"file://{path}@{c1}#line=1")
+        assert rc == 1, (path, payload)
+        assert payload["result"] == "invalid-locator", (path, payload)
+        assert payload["message"] == SELECTOR_MESSAGE, (path, payload)
 
 
 # --------------------------------------------------------------------------- #
-# pin-audit compatibility (C-23 / C-11)
+# pin-audit compatibility (C-06 / C-01)
 # --------------------------------------------------------------------------- #
 
 def test_pin_audit_compatibility_unchanged(tmp_path):
@@ -826,7 +910,7 @@ def test_pin_audit_compatibility_unchanged(tmp_path):
     assert PIN_AUDIT.is_file(), f"missing subject: {PIN_AUDIT_REL}"
     assert hashlib.sha256(PIN_AUDIT.read_bytes()).hexdigest() == PIN_AUDIT_SHA256, (
         f"{PIN_AUDIT_REL} must stay byte-identical to the feature base")
-    pin_audit = _load_module("pin_audit_135_compat", PIN_AUDIT)
+    pin_audit = _load_module("pin_audit_137_compat", PIN_AUDIT)
     assert pin_audit._heading_texts("# A\n## B\nno\n") == ["A", "B"]
 
     # Existing path#Heading locator resolution still works without any time component.
@@ -839,12 +923,13 @@ def test_pin_audit_compatibility_unchanged(tmp_path):
     assert pin_audit._resolve_locator(
         workspace, "doc.md#Missing", unreadable, lambda p: str(p)) is False
 
-    # The path#Heading-only input is not a path-time locator (it lacks a time component).
+    # The path#Heading-only input is not a file space-time coordinate (it lacks the
+    # 'file://' scheme prefix and a hash component); rejected per C-01/C-25.
     run = _parse("doc.md#Heading")
-    assert run.rc == 1, "path#Heading alone must not parse as a path-time locator"
+    assert run.rc == 1, "path#Heading alone must not parse as a file space-time coordinate"
     payload = _json(run)
     assert payload["result"] == "invalid-locator"
-    assert payload["message"] == "missing temporal/path separator ':'"
+    assert payload["message"] == PREFIX_MESSAGE
 
 
 # --------------------------------------------------------------------------- #
@@ -864,23 +949,23 @@ def test_grammar_guard_red_fixture_on_illegal_inputs():
         return result
 
     illegal = [
-        f"{FULL40}:src/app.py#line=",
-        f"{FULL40}:src/app.py%2f",
-        f"{FULL40}:/abs/path",
-        "base..head:src/app.py",
-        f"{FULL40}:src/app.py#bogus=x",
+        f"file://src/app.py@{FULL40}#line=3",
+        f"file://src/app.py@{FULL40}#bogus=x",
+        f"file:///abs/path@{FULL40}",
+        f"file://src/app.py@base..head",
+        f"{FULL40}:src/app.py",
+        "file://src/app.py@",
     ]
     results = [_expect_rejected(locator) for locator in illegal]
     assert "invalid-locator" in results and "unsafe-path" in results
 
     # Mutation (red fixture): the same guard turns red on a valid canonical locator,
     # and repairing the mutated illegal input turns parse green again.
-    good = f"{FULL40}:src/app.py"
+    good = f"file://src/app.py@{FULL40}"
     assert _parse(good).rc == 0
     with pytest.raises(AssertionError):
         _expect_rejected(good)
 
-    bad = f"{FULL40}:src/app.py#line="
-    repaired = bad + "1"
+    bad = f"file://src/app.py@{FULL40}#line=3"
     assert _expect_rejected(bad) == "invalid-locator"
-    assert _parse(repaired).rc == 0
+    assert _parse(good).rc == 0
