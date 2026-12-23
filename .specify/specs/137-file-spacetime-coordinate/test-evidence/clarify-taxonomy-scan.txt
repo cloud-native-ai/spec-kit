@@ -1,0 +1,53 @@
+# Clarify taxonomy coverage scan — 137-file-spacetime-coordinate (clarify stage, 2026-12-23)
+
+## Preconditions (measured)
+- Mode: **A — post-requirements, clarifying `requirements.md`** (`plan.md` absent; target
+  `.specify/specs/137-file-spacetime-coordinate/requirements.md`).
+- Writability probe: `requirements.md` writable=yes; spec dir writable=yes (fail-fast probe passed).
+- Flow-class lookup (`spec:137-file-spacetime-coordinate`): flow_class=execution, flow_type=-,
+  source=declaration, error=null (rc 0).
+- Same-author detection gate (owner `.specify/shared/workflow/objective-analysis-gate.md`):
+  requirements.md was produced in the prior requirements subagent session; this clarify stage runs in
+  a fresh session, so the gate's firing condition ("artifacts under analysis were produced by the agent
+  now running the command, in the current session") does not hold. The coverage scan was performed
+  directly in this session; the materiality filter is applied (a question is raised only when its
+  answer changes a downstream artifact). The dispatch brief's ten clarification focus areas were used
+  as bounded input, plus the taxonomy sweep below.
+
+## Taxonomy coverage (Mode A categories)
+| Category | Scan status (before → after) | Provenance / resolution anchor |
+|----------|------------------------------|--------------------------------|
+| Feature Linkage | Clear | Standalone Feature 137 (Draft) bound at requirements; clarify confirms two carriers Draft, `Total Features` 130 (130 data rows), 135/136 statuses Ready for Review untouched; `test-evidence/clarify-binding-rescan.txt`; Clarifications row 10 |
+| Functional Scope & Behavior | Partial → Clear | Last-`@` split; zero-escaping closed set; legacy `<40hex>:<path>` and selector-form inputs hard-rejected `invalid-locator` (exit 1) with positive/negative guards + mutation drill; `content_identity`/anchor/selector removed from model/engine (unknown structured key → exit 2); FR-005…FR-009, FR-013, FR-017, SC-002/SC-003/SC-005 updated; Clarifications rows 1, 2, 4, 5 |
+| Domain & Data Model | Partial → Clear | Canonical coordinate = prefix + filepath + hash (last `@` split), zero-escaping literal filepath, 9-value result categories, `content_identity` removed, fact `statement` exact 6 keys and `canonical_form_tokens` exact 2 keys, time input 3 categories; FR-006/007/010/011/013, Key Entities, A-05/A-06/A-07/A-11; Clarifications rows 1–4, 7, 8 |
+| Interaction & UX Flow | Partial → Clear | Error/empty semantics fixed (malformed structured input exit 2, empty batch exit 2, exit priority 2>1>0); CLI flags/JSON output schema/error wording/structured field names explicitly deferred to plan (Q-01); Clarifications row 7 |
+| Non-Functional Quality Attributes | Clear | Read-only determinism, zero-write/bytecode-cache, no network/fetch/Git-state mutation, explicit `--repo` context, dual-run byte equality, workspace observation 4 values (FR-011/FR-012, SC-004); unchanged |
+| Integration & External Dependencies | Partial → Clear | Git CLI read-only object queries (sha1/sha256 40/64), abbreviated-ID ambiguity, annotated-tag peeling, non-commit `revision-unresolvable`, shallow `object-missing` without fetch; `format` accepts full lowercase 40/64 hex without repo access; uppercase/mixed hex as `mutable-ref` candidate; FR-007/009/011/012, A-09; Clarifications row 8 |
+| Edge Cases & Failure Handling | Partial → Clear | Edge cases updated for literal `#`/`%`/`:`/`@`/space/Unicode zero-escaping; selector forms (trailing `#…` at hash position / `[#<selector>]` as locator part) rejected; hash token rejects `#` and `[`/`]`; legacy format rejected; path safety unchanged; FR-006/007/008, Edge Cases, SC-002/SC-003; Clarifications rows 2, 4, 5 |
+| Constraints & Tradeoffs | Partial → Clear | Zero-escaping chosen over retaining `%25`/`%23` escaping (brief ease-of-use direction; removes escape layer and ambiguity); explicit old-format rejection rationale (135 merged 2026-12-22, no persisted coordinates; avoids dual-format confusion); no second stack; Clarifications rows 2, 5, 10 |
+| Terminology & Consistency | Partial → Clear | Preferred bilingual term `文件时空坐标（File Space-Time Coordinate）`, searchable aliases (`file spacetime coordinate`, `spacetime coordinate`, `时空坐标`, `file coordinate`, `coordinate`, user phrase 「文件的时空坐标」), legacy `Path-Time Positioning` history-only; glossary existing proposed entry updated in place via `detect-conflict` (`origin=auto`/`status=proposed`), no second conflicting entry; FR-003/FR-015, SC-001/SC-008, A-04/A-16; Clarifications rows 6, 9 |
+| Completion Signals | Partial → Clear | SC-001…SC-005 updated in place for zero-escaping, selector-form rejection, exact fact keyset and time normalization; all 10 SC remain measurable with Path markers (5 final / 5 supporting) |
+| Misc / Placeholders | Clear | `validate-requirements.py` marker-count pass (0); no active `[NEEDS CLARIFICATION:` markers; no unresolved placeholders |
+| Deferred-by-assumption | Partial → Clear | Remaining deferrals carry explicit owner/timing/disposition: Q-01 (CLI flags/JSON schema/error wording/structured field names → `/speckit.plan`), Q-02 (exact wiring set → plan Fact Impact Sweep); the prior deferred `canonical_form_tokens` key naming is resolved here (exact 2-key set pinned); A-04/A-05/A-06/A-07/A-11/A-16 updated with decisions taken now |
+
+## Measured anchors used by adjudications (read-only, 2026-12-23)
+- Owner surface exists at `shared/definitions/path-time-positioning-definitions.md`; declaration fact at
+  `shared/declarations/facts/path-time-positioning.yaml`; engine at `scripts/python/path-time-positioning.py`.
+- `shared/declarations/contract.yaml`: 122 lines; line 122 = `path-time-positioning: shared/declarations/facts/path-time-positioning.yaml`.
+- Existing six guards present (5 contract + 1 integration); `tests/contract/test_path_time_positioning_*.py` and
+  `tests/integration/test_path_time_positioning_init.py`.
+- `.specify/glossary.md`: existing proposed entry `Path-Time Positioning（文件路径的时空定位）` in place; new
+  term entry not yet written (belongs to plan/implement per FR-003/FR-015).
+- `.specify/features.md`: 130 data rows / `**Total Features**: 130`; 137 row `Draft`; 135/136 rows `Ready for Review`.
+- `.specify/features/137-file-spacetime-coordinate.md`: `**Status**: Draft`.
+- Requirements `**Input**` payload: 195 Unicode chars / UTF-8 423 bytes / SHA-256
+  `08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898`; unchanged by clarify.
+- 17 files under `shared/workflow`, `shared/definitions/framework-map.md`, `templates/commands`, `skills`
+  reference `path-time-positioning`; read-only scan found no old canonical literals
+  (`<commit-id>:`, `#line=`, `#heading=`, `#symbol=`).
+
+## Residual ambiguity status
+No critical ambiguity remains unowned. Plan-level presentation items (CLI flags, JSON/text output schema
+keys, error message wording, structured input field names, exact wiring face set) stay under Q-01 / Q-02
+with explicit owner `/speckit.plan` and timing plan; the fact `statement` / `canonical_form_tokens` key
+set is now pinned in FR-013. No `[NEEDS CLARIFICATION:` marker is active.
