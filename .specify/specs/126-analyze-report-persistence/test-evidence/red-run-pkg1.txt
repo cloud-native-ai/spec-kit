@@ -1,0 +1,1421 @@
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_analyze_report_persistence.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_analyze_report_persistence.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [39 items]
+
+.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.                                  [100%]
+=================================== FAILURES ===================================
+___________ test_fr020_d_coverage_command_form_and_stale_count_zero ____________
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fr020_d_coverage_command_form_and_stale_count_zero():
+        fixed_form = "account-clause-coverage.py --spec-dir <spec-dir>"
+        stale_re = re.compile(r"account-clause-coverage\.py --spec(?![-\w])")
+        for face in ANALYZE_FACES:
+            text = face.read_text(encoding="utf-8")
+>           assert fixed_form in text, (
+                f"artifact missing: fixed --spec-dir coverage command form not landed in "
+                f"{face.relative_to(ROOT)} (T019)"
+            )
+E           AssertionError: artifact missing: fixed --spec-dir coverage command form not landed in skills/internal/analyze-artifacts/SKILL.md (T019)
+E           assert 'account-clause-coverage.py --spec-dir <spec-dir>' in '---\nname: analyze-artifacts\ndescription: Perform a strictly read-only cross-artifact consistency and quality analys...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/contract/test_analyze_report_persistence.py:1576: AssertionError
+_______________ test_structure_framework_map_and_pinned_literals _______________
+[gw33] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_framework_map_and_pinned_literals():
+>       _require_owner()
+
+tests/contract/test_analyze_report_persistence.py:1664: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+__________________ test_structure_owner_mirror_byte_identical __________________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_owner_mirror_byte_identical():
+>       owner = _require_owner()
+                ^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:577: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_________________ test_structure_checker_mirror_byte_identical _________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_checker_mirror_byte_identical():
+>       checker = _require_checker()
+                  ^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_______________ test_c19_checker_help_version_and_unknown_option _______________
+[gw28] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw28/test_c19_checker_help_version_0')
+
+    def test_c19_checker_help_version_and_unknown_option(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_analyze_report_persistence.py:1484: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+__________________ test_fr020_e_owner_single_definition_point __________________
+[gw31] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fr020_e_owner_single_definition_point():
+>       owner = _require_owner()
+                ^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_______________ test_structure_mirrors_and_command_copies_clean ________________
+[gw37] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_mirrors_and_command_copies_clean():
+>       _require_owner()
+
+tests/contract/test_analyze_report_persistence.py:1790: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_____________________ test_fr020_e_fresh_init_distribution _____________________
+[gw38] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw38/test_fr020_e_fresh_init_distri0')
+
+    def test_fr020_e_fresh_init_distribution(tmp_path: Path):
+>       _require_owner()
+
+tests/contract/test_analyze_report_persistence.py:1805: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_______________ test_structure_driver_pointer_and_docs_alignment _______________
+[gw34] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_structure_driver_pointer_and_docs_alignment():
+>       _require_owner()
+
+tests/contract/test_analyze_report_persistence.py:1705: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+__________________ test_c19_checker_defaults_and_input_errors __________________
+[gw29] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw29/test_c19_checker_defaults_and_0')
+
+    def test_c19_checker_defaults_and_input_errors(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_analyze_report_persistence.py:1509: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+___________________ test_c11_c12_c13_owner_cross_round_rules ___________________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c11_c12_c13_owner_cross_round_rules():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:633: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:164: in _owner_text
+    return _require_owner().read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+____________________ test_c14_c15_owner_round_record_rules _____________________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c14_c15_owner_round_record_rules():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:649: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:164: in _owner_text
+    return _require_owner().read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+___________________ test_c07_c08_c09_c10_owner_ledger_rules ____________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c07_c08_c09_c10_owner_ledger_rules():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:614: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:164: in _owner_text
+    return _require_owner().read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_____________________ test_c01_c02_c03_owner_carrier_rules _____________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c01_c02_c03_owner_carrier_rules():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:497: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:164: in _owner_text
+    return _require_owner().read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+___________________ test_c05_owner_read_only_boundary_rules ____________________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c05_owner_read_only_boundary_rules():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:164: in _owner_text
+    return _require_owner().read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+___________ test_c28_a_zero_finding_round_persists_explicit_verdict ____________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw1/test_c28_a_zero_finding_round_0')
+
+    def test_c28_a_zero_finding_round_persists_explicit_verdict(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        meta = {
+            "mode": "full",
+            "verdict": "zero-findings",
+            "passes_run": ["duplication", "ambiguity", "constitution"],
+            "sampling": "sampled all 12 artifacts and 33 clauses",
+        }
+        round_dir = _write_round(
+            spec, repo, 1, [], entries={}, meta=meta,
+            report=(
+                "# Analyze Report\n\n"
+                "Verdict: zero-findings\n"
+                "passes_run: duplication, ambiguity, constitution\n"
+                "sampling: sampled all 12 artifacts and 33 clauses\n\n"
+                "No findings were detected.\n"
+            ),
+        )
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:450: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+____________ test_c04_missing_carrier_is_never_read_as_zero_finding ____________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw2/test_c04_missing_carrier_is_ne0')
+
+    def test_c04_missing_carrier_is_never_read_as_zero_finding(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path / "a")
+        round_dir = _write_round(
+            spec, repo, 1, [], entries={}, meta={"verdict": "zero-findings"},
+            report="# Analyze Report\n\nVerdict: zero-findings\n",
+        )
+        (round_dir / "findings.jsonl").unlink()
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:474: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+________________ test_c15_prior_round_directory_bytes_unchanged ________________
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw21/test_c15_prior_round_directory0')
+
+    def test_c15_prior_round_directory_bytes_unchanged(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        _write_round(spec, repo, 1, [
+            _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1)])
+        before = _snapshot_tree(spec / "analyze-reports" / "round-01")
+        _write_round(spec, repo, 2, [
+            _finding("I-01", severity="MEDIUM", disposition="open", status="carried", round=2)])
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo, "--round", "02"])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+______________________ test_c06_owner_proof_timing_rules _______________________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c06_owner_proof_timing_rules():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:536: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:164: in _owner_text
+    return _require_owner().read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_____________________ test_c09_locus_grammar_invalid_forms _____________________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw14/test_c09_locus_grammar_invalid0')
+
+    def test_c09_locus_grammar_invalid_forms(tmp_path: Path):
+        bad_loci = ["no-colon", ":12", "requirements.md:abc", "requirements.md:0",
+                    "requirements.md:-1", "requirements.md:1\nsecond"]
+        for index, locus in enumerate(bad_loci):
+            repo, spec = _make_repo(tmp_path / f"locus_{index}")
+            record = _finding("I-01", locations=[locus], disposition="open", status="new", round=1)
+            _write_round(spec, repo, 1, [record])
+>           proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:730: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+__________________ test_c12_c_h_only_residue_row_set_equality __________________
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw18/test_c12_c_h_only_residue_row_0')
+
+    def test_c12_c_h_only_residue_row_set_equality(tmp_path: Path):
+        entry = _line_entry("src/target.txt", 2, "beta")
+    
+        def base_repo(name):
+            repo, spec = _make_repo(tmp_path / name)
+            r1 = [
+                _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1),
+                _finding("I-02", severity="LOW", disposition="open", status="new", round=1),
+                _finding("I-03", severity="HIGH", disposition="open", status="new", round=1,
+                         validation=_validation_confirm()),
+                _finding("I-04", severity="MEDIUM", disposition="fixed", status="new", round=1),
+                _finding("I-05", severity="MEDIUM", disposition="rejected", status="new", round=1,
+                         reason="false positive"),
+            ]
+            _write_round(spec, repo, 1, r1, entries={"I-04": entry})
+            return repo, spec
+    
+        repo, spec = base_repo("ok")
+        r2 = [
+            _finding("I-01", severity="MEDIUM", disposition="deferred", status="residue", round=2,
+                     reason="deferred to next full round"),
+            _finding("I-02", severity="LOW", disposition="open", status="residue", round=2,
+                     reason="not re-adjudicated in c-h-only"),
+            _finding("I-03", severity="HIGH", disposition="open", status="carried", round=2,
+                     validation=_validation_confirm()),
+            _finding("I-04", severity="MEDIUM", disposition="fixed", status="carried", round=2),
+            _finding("I-05", severity="MEDIUM", disposition="rejected", status="carried", round=2,
+                     reason="false positive"),
+        ]
+        _write_round(spec, repo, 2, r2, entries={"I-04": entry},
+                     meta={"mode": "c-h-only",
+                           "digest_provenance": {"I-04": "carried-authoritative"},
+                           "digest_authority": {"I-04": 1}})
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo, "--round", "02"])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:909: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_____________________ test_c16_c17_digest_schema_and_match _____________________
+[gw25] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw25/test_c16_c17_digest_schema_and0')
+
+    def test_c16_c17_digest_schema_and_match(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        (repo / "src" / "target.txt").write_text("alpha\n  beta  \ngamma\n", encoding="utf-8")
+        entry = _line_entry("src/target.txt", 2, "  beta  ")
+        _write_round(
+            spec, repo, 1,
+            [_finding("I-01", severity="MEDIUM", disposition="fixed", status="new", round=1)],
+            entries={"I-01": entry},
+            meta={"digest_provenance": {"I-01": "supplied"},
+                  "digest_authority": {"I-01": 1}},
+        )
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+___________________ test_c07_id_shape_uniqueness_and_dup_id ____________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw12/test_c07_id_shape_uniqueness_a0')
+
+    def test_c07_id_shape_uniqueness_and_dup_id(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path / "dup")
+        findings = [
+            _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1),
+            _finding("I-01", severity="LOW", disposition="open", status="new", round=1,
+                     claim="second claim with the same id"),
+        ]
+        _write_round(spec, repo, 1, findings)
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:670: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+______________ test_c11_c18_authority_verbatim_stale_and_reanchor ______________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw23/test_c11_c18_authority_verbati0')
+
+    def test_c11_c18_authority_verbatim_stale_and_reanchor(tmp_path: Path):
+        entry_beta = _line_entry("src/target.txt", 2, "beta")
+        repo, spec = _make_repo(tmp_path / "authority")
+        _write_round(
+            spec, repo, 1,
+            [_finding("I-01", severity="MEDIUM", disposition="fixed", status="new", round=1)],
+            entries={"I-01": entry_beta},
+            meta={"digest_provenance": {"I-01": "supplied"},
+                  "digest_authority": {"I-01": 1}},
+        )
+>       proc1, payload1 = _run_json(["--spec-dir", spec, "--repo", repo])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_________________ test_c18_digest_missing_and_invalid_entries __________________
+[gw27] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw27/test_c18_digest_missing_and_in0')
+
+    def test_c18_digest_missing_and_invalid_entries(tmp_path: Path):
+        # missing entry (digest.json present, fixed ID entry absent) -> missing-digest
+        repo, spec = _make_repo(tmp_path / "missing")
+        _write_round(
+            spec, repo, 1,
+            [_finding("I-01", severity="MEDIUM", disposition="fixed", status="new", round=1)],
+            entries={},
+            meta={"digest_provenance": {"I-01": "supplied"},
+                  "digest_authority": {"I-01": None}},
+        )
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1447: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_______________ test_fr020_e_pointer_list_and_consumer_pointers ________________
+[gw32] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fr020_e_pointer_list_and_consumer_pointers():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1643: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:164: in _owner_text
+    return _require_owner().read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:150: in _require_owner
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md')
+label = 'owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: owner page shared/definitions/analyze-report-definitions.md has not landed yet (T005) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/shared/definitions/analyze-report-definitions.md').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+___________ test_c05_c06_checker_leaves_analysis_artifacts_unchanged ___________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw6/test_c05_c06_checker_leaves_an0')
+
+    def test_c05_c06_checker_leaves_analysis_artifacts_unchanged(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        entry = _line_entry("src/target.txt", 2, "beta")
+        findings = [
+            _finding("I-01", severity="MEDIUM", disposition="fixed", status="new", round=1),
+        ]
+        _write_round(spec, repo, 1, findings, entries={"I-01": entry})
+        analysis_paths = [
+            repo / "requirements.md",
+            repo / "plan.md",
+            repo / "tasks.md",
+            repo / "checklists/requirements.md",
+            repo / ".specify/features.md",
+            repo / ".specify/constitution.md",
+        ]
+        before = {p: p.read_bytes() for p in analysis_paths}
+        whole_before = _snapshot_tree(repo)
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:566: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_______ test_c14_round_json_required_fields_and_incremental_persistence ________
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw20/test_c14_round_json_required_f0')
+
+    def test_c14_round_json_required_fields_and_incremental_persistence(tmp_path: Path):
+        required_fields = (
+            "schema_version", "round", "recorded_at", "mode", "verdict", "scope",
+            "passes_run", "sampling", "touched_loci", "reused_domains", "carried",
+        )
+    
+        def build_case(base, meta_over=None):
+            repo, spec = _make_repo(base)
+            _write_round(
+                spec, repo, 1,
+                [_finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1)],
+                meta=meta_over,
+            )
+            return repo, spec
+    
+        mutations = []
+        for field in required_fields:
+            mutations.append(("round-field", lambda doc, f=field: doc.pop(f, None)))
+        mutations.extend([
+            ("round-field", lambda doc: doc.update({"schema_version": 2})),
+            ("round-field", lambda doc: doc.update({"round": 2})),
+            ("round-field", lambda doc: doc.update({"recorded_at": "not-a-date"})),
+            ("round-field", lambda doc: doc.update({"mode": "partial"})),
+            ("round-field", lambda doc: doc.update({"verdict": "bogus"})),
+            ("round-field", lambda doc: doc.update({"scope": ""})),
+            ("round-field", lambda doc: doc.update({"passes_run": []})),
+            ("round-field", lambda doc: doc.update({"sampling": ""})),
+            ("round-field", lambda doc: doc.update({"touched_loci": ["no-colon"]})),
+            ("round-field", lambda doc: doc.update({
+                "reused_domains": [{"path": "requirements.md", "sha256": "bad"}]})),
+            ("round-field", lambda doc: doc.update({
+                "carried": [{"id": "I-01", "disposition": "open"}]})),
+        ])
+        for index, (expected_code, mutate) in enumerate(mutations):
+            repo, spec = build_case(tmp_path / f"mut_{index}")
+            round_dir = spec / "analyze-reports" / "round-01"
+            doc = json.loads((round_dir / "round.json").read_text(encoding="utf-8"))
+            mutate(doc)
+            (round_dir / "round.json").write_text(
+                json.dumps(doc, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+>           proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1067: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+____________ test_c13_delta_buckets_disjoint_and_new_fixed_only_new ____________
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw19/test_c13_delta_buckets_disjoin0')
+
+    def test_c13_delta_buckets_disjoint_and_new_fixed_only_new(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        entry = _line_entry("src/target.txt", 2, "beta")
+        r1 = [
+            _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1),
+            _finding("I-02", severity="LOW", disposition="open", status="new", round=1),
+            _finding("I-03", severity="MEDIUM", disposition="rejected", status="new", round=1,
+                     reason="false positive"),
+            _finding("I-04", severity="MEDIUM", disposition="fixed", status="new", round=1),
+        ]
+        _write_round(spec, repo, 1, r1, entries={"I-04": entry})
+>       proc1, payload1 = _run_json(["--spec-dir", spec, "--repo", repo])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:992: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+________________________ test_c18_digest_stale_variants ________________________
+[gw26] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw26/test_c18_digest_stale_variants0')
+
+    def test_c18_digest_stale_variants(tmp_path: Path):
+        variants = [
+            ("missing-file", _line_entry("src/missing.txt", 1, "anything")),
+            ("line-out-of-range", {
+                "locus": "src/target.txt:99", "after_text": "beta", "sha256": _sha_text("beta")}),
+            ("changed-text", _line_entry("src/target.txt", 2, "beta-old")),
+            ("contradictory-sha256", {
+                "locus": "src/target.txt:2", "after_text": "beta",
+                "sha256": _sha_text("something-else")}),
+        ]
+        for name, entry in variants:
+            repo, spec = _make_repo(tmp_path / name)
+            _write_round(
+                spec, repo, 1,
+                [_finding("I-01", severity="MEDIUM", disposition="fixed", status="new", round=1)],
+                entries={"I-01": entry},
+                meta={"digest_provenance": {"I-01": "supplied"},
+                      "digest_authority": {"I-01": None}},
+            )
+>           proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+__________ test_c11_two_round_id_continuity_and_closed_row_retention ___________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw16/test_c11_two_round_id_continui0')
+
+    def test_c11_two_round_id_continuity_and_closed_row_retention(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        entry = _line_entry("src/target.txt", 2, "beta")
+        r1 = [
+            _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1),
+            _finding("I-02", severity="LOW", disposition="open", status="new", round=1),
+            _finding("I-03", severity="HIGH", disposition="fixed", status="new", round=1,
+                     validation=_validation_confirm()),
+            _finding("I-04", severity="MEDIUM", disposition="rejected", status="new", round=1,
+                     reason="false positive"),
+        ]
+        _write_round(spec, repo, 1, r1, entries={"I-03": entry})
+        r2 = [
+            _finding("I-01", severity="MEDIUM", disposition="open", status="carried", round=2),
+            _finding("I-02", severity="LOW", disposition="open", status="carried", round=2),
+            _finding("I-03", severity="HIGH", disposition="fixed", status="carried", round=2,
+                     validation=_validation_confirm()),
+            _finding("I-04", severity="MEDIUM", disposition="rejected", status="carried", round=2,
+                     reason="false positive"),
+            _finding("A-01", category="ambiguity", severity="MEDIUM", disposition="open",
+                     status="new", round=2),
+        ]
+        round2 = _write_round(
+            spec, repo, 2, r2, entries={"I-03": entry},
+            meta={"digest_provenance": {"I-03": "carried-authoritative"},
+                  "digest_authority": {"I-03": 1}},
+        )
+        round1_snapshot = _snapshot_tree(spec / "analyze-reports" / "round-01")
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo, "--round", "02"])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:778: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+__________ test_c11_retained_rejected_excluded_and_no_digest_required __________
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw24/test_c11_retained_rejected_exc0')
+
+    def test_c11_retained_rejected_excluded_and_no_digest_required(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path / "rejected")
+        _write_round(spec, repo, 1, [
+            _finding("I-01", severity="MEDIUM", disposition="rejected", status="new", round=1,
+                     reason="false positive"),
+            _finding("I-02", severity="LOW", disposition="open", status="new", round=1),
+        ])
+        _write_round(spec, repo, 2, [
+            _finding("I-01", severity="MEDIUM", disposition="rejected", status="carried", round=2,
+                     reason="false positive"),
+            _finding("I-02", severity="LOW", disposition="open", status="carried", round=2),
+        ])
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo, "--round", "02"])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+__________________ test_c10_disposition_closed_set_and_reason __________________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw15/test_c10_disposition_closed_se0')
+
+    def test_c10_disposition_closed_set_and_reason(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        entry = _line_entry("src/target.txt", 2, "beta")
+        findings = [
+            _finding("I-01", disposition="open", status="new", round=1),
+            _finding("I-02", disposition="deferred", reason="wait for upstream", status="new", round=1),
+            _finding("I-03", disposition="rejected", reason="false positive", status="new", round=1),
+            _finding("I-04", disposition="fixed", status="new", round=1),
+        ]
+        _write_round(spec, repo, 1, findings, entries={"I-04": entry})
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:745: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_______ test_c11_c18_no_authority_branch_unverified_and_first_authority ________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw22/test_c11_c18_no_authority_bran0')
+
+    def test_c11_c18_no_authority_branch_unverified_and_first_authority(tmp_path: Path):
+        # --- Case A: prior fixed declaration had a stale entry (never an authority) ---
+        repo, spec = _make_repo(tmp_path / "stale-no-authority")
+        entry_v1 = _line_entry("src/target.txt", 2, "beta-v1")
+        _write_round(
+            spec, repo, 1,
+            [_finding("I-01", severity="MEDIUM", disposition="fixed", status="new", round=1)],
+            entries={"I-01": entry_v1},
+            meta={"digest_provenance": {"I-01": "supplied"},
+                  "digest_authority": {"I-01": None}},
+        )
+>       proc1, payload1 = _run_json(["--spec-dir", spec, "--repo", repo])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:1119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+______________ test_c28_a_report_and_ledger_four_files_parseable _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw0/test_c28_a_report_and_ledger_f0')
+
+    def test_c28_a_report_and_ledger_four_files_parseable(tmp_path: Path):
+        repo, spec = _make_repo(tmp_path)
+        entry = _line_entry("src/target.txt", 2, "beta")
+        findings = [
+            _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1,
+                     locations=["requirements.md:1"]),
+            _finding(
+                "I-02", severity="HIGH", disposition="fixed", status="new", round=1,
+                locations=["requirements.md:2"],
+                validation={
+                    "verdict": "confirm",
+                    "basis": "independent verification",
+                    "evidence_supported": "requirements.md:2",
+                    "evidence_not_supported": "none",
+                },
+            ),
+        ]
+        round_dir = _write_round(spec, repo, 1, findings, entries={"I-02": entry})
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+_____________ test_c08_minimal_fields_and_conditional_requirements _____________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw13/test_c08_minimal_fields_and_co0')
+
+    def test_c08_minimal_fields_and_conditional_requirements(tmp_path: Path):
+        cases = []
+        base = _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1)
+    
+        def mutate(**changes):
+            rec = dict(base)
+            rec.update(changes)
+            for key, value in changes.items():
+                if value is None:
+                    rec.pop(key, None)
+            return rec
+    
+        cases.append(("missing-field", mutate(claim=None)))
+        cases.append(("invalid-severity", mutate(severity="BLOCKER")))
+        cases.append(("invalid-status", mutate(status="closed")))
+        cases.append(("invalid-disposition", mutate(disposition="wontfix")))
+        cases.append(("missing-reason", mutate(disposition="deferred")))
+        cases.append(("missing-reason", mutate(disposition="rejected", reason="")))
+        cases.append(("invalid-validation",
+                      mutate(severity="HIGH", disposition="open", status="new", round=1)))
+        cases.append(("invalid-field", mutate(locations=[])))
+        cases.append(("invalid-field", mutate(evidence="")))
+        cases.append(("invalid-field", mutate(round=2)))
+        for index, (expected_code, record) in enumerate(cases):
+            repo, spec = _make_repo(tmp_path / f"case_{index}")
+            _write_round(spec, repo, 1, [record])
+>           proc, payload = _run_json(["--spec-dir", spec, "--repo", repo])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:716: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+________________________ test_c11_cross_round_negatives ________________________
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-36220/popen-gw17/test_c11_cross_round_negatives0')
+
+    def test_c11_cross_round_negatives(tmp_path: Path):
+        entry = _line_entry("src/target.txt", 2, "beta")
+    
+        def base_repo(name):
+            repo, spec = _make_repo(tmp_path / name)
+            r1 = [
+                _finding("I-01", severity="MEDIUM", disposition="open", status="new", round=1),
+                _finding("I-02", severity="HIGH", disposition="fixed", status="new", round=1,
+                         validation=_validation_confirm()),
+                _finding("I-03", severity="MEDIUM", disposition="rejected", status="new", round=1,
+                         reason="false positive"),
+            ]
+            _write_round(spec, repo, 1, r1, entries={"I-02": entry})
+            return repo, spec
+    
+        # prior-id-lost
+        repo, spec = base_repo("lost")
+        _write_round(spec, repo, 2, [
+            _finding("I-02", severity="HIGH", disposition="fixed", status="carried", round=2,
+                     validation=_validation_confirm()),
+        ], entries={"I-02": entry},
+           meta={"digest_provenance": {"I-02": "carried-authoritative"},
+                 "digest_authority": {"I-02": 1}})
+>       proc, payload = _run_json(["--spec-dir", spec, "--repo", repo, "--round", "02"])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_analyze_report_persistence.py:813: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_analyze_report_persistence.py:359: in _run_json
+    proc = _run_checker(list(args) + ["--json"], cwd=cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:348: in _run_checker
+    checker = _require_checker()
+              ^^^^^^^^^^^^^^^^^^
+tests/contract/test_analyze_report_persistence.py:157: in _require_checker
+    return _require_file(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py')
+label = 'checker script scripts/python/analyze-report-check.py has not landed yet (T013)'
+
+    def _require_file(path: Path, label: str) -> Path:
+>       assert path.is_file(), f"artifact missing: {label} ({path})"
+E       AssertionError: artifact missing: checker script scripts/python/analyze-report-check.py has not landed yet (T013) (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py)
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence/scripts/python/analyze-report-check.py').is_file
+
+tests/contract/test_analyze_report_persistence.py:145: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_analyze_report_persistence.py::test_fr020_d_coverage_command_form_and_stale_count_zero
+FAILED tests/contract/test_analyze_report_persistence.py::test_structure_framework_map_and_pinned_literals
+FAILED tests/contract/test_analyze_report_persistence.py::test_structure_owner_mirror_byte_identical
+FAILED tests/contract/test_analyze_report_persistence.py::test_structure_checker_mirror_byte_identical
+FAILED tests/contract/test_analyze_report_persistence.py::test_c19_checker_help_version_and_unknown_option
+FAILED tests/contract/test_analyze_report_persistence.py::test_fr020_e_owner_single_definition_point
+FAILED tests/contract/test_analyze_report_persistence.py::test_structure_mirrors_and_command_copies_clean
+FAILED tests/contract/test_analyze_report_persistence.py::test_fr020_e_fresh_init_distribution
+FAILED tests/contract/test_analyze_report_persistence.py::test_structure_driver_pointer_and_docs_alignment
+FAILED tests/contract/test_analyze_report_persistence.py::test_c19_checker_defaults_and_input_errors
+FAILED tests/contract/test_analyze_report_persistence.py::test_c11_c12_c13_owner_cross_round_rules
+FAILED tests/contract/test_analyze_report_persistence.py::test_c14_c15_owner_round_record_rules
+FAILED tests/contract/test_analyze_report_persistence.py::test_c07_c08_c09_c10_owner_ledger_rules
+FAILED tests/contract/test_analyze_report_persistence.py::test_c01_c02_c03_owner_carrier_rules
+FAILED tests/contract/test_analyze_report_persistence.py::test_c05_owner_read_only_boundary_rules
+FAILED tests/contract/test_analyze_report_persistence.py::test_c28_a_zero_finding_round_persists_explicit_verdict
+FAILED tests/contract/test_analyze_report_persistence.py::test_c04_missing_carrier_is_never_read_as_zero_finding
+FAILED tests/contract/test_analyze_report_persistence.py::test_c15_prior_round_directory_bytes_unchanged
+FAILED tests/contract/test_analyze_report_persistence.py::test_c06_owner_proof_timing_rules
+FAILED tests/contract/test_analyze_report_persistence.py::test_c09_locus_grammar_invalid_forms
+FAILED tests/contract/test_analyze_report_persistence.py::test_c12_c_h_only_residue_row_set_equality
+FAILED tests/contract/test_analyze_report_persistence.py::test_c16_c17_digest_schema_and_match
+FAILED tests/contract/test_analyze_report_persistence.py::test_c07_id_shape_uniqueness_and_dup_id
+FAILED tests/contract/test_analyze_report_persistence.py::test_c11_c18_authority_verbatim_stale_and_reanchor
+FAILED tests/contract/test_analyze_report_persistence.py::test_c18_digest_missing_and_invalid_entries
+FAILED tests/contract/test_analyze_report_persistence.py::test_fr020_e_pointer_list_and_consumer_pointers
+FAILED tests/contract/test_analyze_report_persistence.py::test_c05_c06_checker_leaves_analysis_artifacts_unchanged
+FAILED tests/contract/test_analyze_report_persistence.py::test_c14_round_json_required_fields_and_incremental_persistence
+FAILED tests/contract/test_analyze_report_persistence.py::test_c13_delta_buckets_disjoint_and_new_fixed_only_new
+FAILED tests/contract/test_analyze_report_persistence.py::test_c18_digest_stale_variants
+FAILED tests/contract/test_analyze_report_persistence.py::test_c11_two_round_id_continuity_and_closed_row_retention
+FAILED tests/contract/test_analyze_report_persistence.py::test_c11_retained_rejected_excluded_and_no_digest_required
+FAILED tests/contract/test_analyze_report_persistence.py::test_c10_disposition_closed_set_and_reason
+FAILED tests/contract/test_analyze_report_persistence.py::test_c11_c18_no_authority_branch_unverified_and_first_authority
+FAILED tests/contract/test_analyze_report_persistence.py::test_c28_a_report_and_ledger_four_files_parseable
+FAILED tests/contract/test_analyze_report_persistence.py::test_c08_minimal_fields_and_conditional_requirements
+FAILED tests/contract/test_analyze_report_persistence.py::test_c11_cross_round_negatives
+========================= 37 failed, 2 passed in 6.31s =========================
+EXIT_CODE=1
