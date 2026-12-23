@@ -16,7 +16,8 @@
 8. stable finding ID 规则（stable finding ID rules） — 本页 § 8；
 9. disposition 封闭词表与残留行（disposition closed set and residue rows） — 本页 § 9；
 10. 跨轮次连续性与 rerun delta（cross-round continuity and rerun delta） — 本页 § 10；
-11. 轮次记录 `round.json`（round record） — 本页 § 11。
+11. 轮次记录 `round.json`（round record） — 本页 § 11；
+12. after-text digest 与核对判决（after-text digest and verification verdicts） — 本页 § 12。
 
 **双语句子（bilingual core concepts）**:
 
@@ -133,3 +134,18 @@
 - **条件字段**: 当存在 `disposition: "fixed"` 的 ledger 行时，`round.json` MUST 同时携带 `digest_provenance`（每个 fixed ID 的标记，封闭集 `supplied` / `carried-authoritative` / `carried-unverified`）与 `digest_authority`（每个 fixed ID 映射权威轮整数或 `null`）；缺失或与预期不符判 `digest-provenance-missing` / `digest-authority-missing` / `digest-authority-mismatch`。
 - **增量复检与永久保留**: 增量复检轮 MUST 把 `touched_loci`、`reused_domains` 与逐 carried finding 的 `disposition` / `reason` 持久化到该轮 `round.json`（MUST NOT 只写在对话里）；每轮记录永久（permanent）按路径/轮次可检索；新一轮 MUST NOT 销毁、覆盖或修改上一轮目录，无自动清理（无自动清理上限）。增量复检方法归 `skills/internal/analyze-artifacts/SKILL.md` § Incremental re-check protocol；规则正文归本页。
 - **检查器指针**: 确定性判定由 `scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`）按 `--spec-dir <spec-dir> [--round <NN>] [--repo <repo-root>] [--json]` 只读给出；本页拥有规则语义，脚本行为事实 owner 为代码。
+
+## 12. After-Text Digest and Verification Verdicts(修复后核对摘要与核对判决)
+
+- **digest 文件（schema）**: 每轮 MUST 持久化 `<spec-dir>/analyze-reports/round-<NN>/digest.json`（JSON 对象），结构 MUST 为 `{"schema_version": 1, "round": <NN>, "entries": {"<ID>": {"locus": "<repo-relative-path>:<line>", "after_text": "<line text>", "sha256": "<hex>"}}}`；`entries` MUST 按 stable finding ID 键入，与 ledger 使用同一 ID 空间（不另立第二套 ID）；`round` 为整数且与目录 `<NN>` 一致；digest 证据 MUST 随同轮 ledger 一同可查，MUST NOT 只存在于报告叙述或对话中。
+- **locus**: MUST 遵守 § 7 的 locus 文法（`<repo-relative-path>:<1-based-line>`，按最后一个冒号切分，无区间）。
+- **after_text**: locus 处修复后当前行的原文，**去除行终止符**（line terminator stripped），**保留首尾空白逐字比较**（whitespace preserved verbatim）。
+- **sha256**: `after_text` 的 UTF-8 字节的小写 hex SHA-256；若与 `after_text` 复算不符（`sha256` 自相矛盾）判 `stale`。
+- **核对判决（verdict）封闭集**: `match` / `stale` / `missing-digest` / `invalid`。对每个 `disposition: "fixed"` 的 ledger ID（含以 `status: "carried"` 保留的上一轮 `fixed` 行），检查器 MUST 要求本轮 `digest.json` `entries` 中存在同 ID 条目并给出确定性判决：
+  - **条目缺失** → `missing-digest`（不通过、非 fixed、不构成关闭证据）；
+  - **条目结构无效** → `invalid`：缺少 `locus` / `after_text` / `sha256` 任一键、带有额外键、`locus` 不符合 § 7 文法（含按最后一个冒号切分畸形、路径为空、行号非数字或非正行号 [≤0]）、或 `sha256` 非 64 位小写 hex；
+  - **条目结构有效但不满足 match 条件** → `stale`：文件缺失、行号越界、当前行文本（去行终止符）与 `after_text` 逐字不同、或 `sha256` 与 `after_text` 复算矛盾；
+  - **全部条件成立** → `match`：文件存在、行号在范围内、当前行文本（去行终止符）与 `after_text` 逐字相等且 `sha256` 等于 `sha256(after_text)`。
+- **关闭证据**: 只有 `match` 构成关闭证据（closure evidence）；`stale` / `missing-digest` / `invalid` 均 MUST NOT 计为 fixed、MUST NOT 计入 Resolved、MUST NOT 关闭门禁；判决 MUST 由程序退出码 / 结构化输出给出（MUST NOT 由模型主观判定）。
+- **权威轮与携带条目核对**: 存在权威轮时，携带条目 MUST 与权威轮条目逐字一致（`carried-authoritative`）并对其核对；不一致且不构成 § 10 re-anchor 判 `invalid`；re-anchor 转换（本轮新提交的结构有效条目核对为 `match`）取代旧权威轮并恢复 Resolved；无权威轮时携带条目按 § 10 标记 `unverified`（条目标记不是 verdict），本轮补交新的结构有效且 `match` 的条目成为首个权威轮。
+- **检查器指针**: 确定性核对由 `scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`）只读执行；规则语义归本页拥有，脚本行为事实 owner 为代码。
