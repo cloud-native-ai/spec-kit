@@ -1,0 +1,3 @@
+tests/unit/test_loop_state_engine.py::test_salvage_gate_requires_a_complete_record
+tests/unit/test_loop_state_engine.py::test_terminal_states_with_unknown_commit_baseline_never_verify
+tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
