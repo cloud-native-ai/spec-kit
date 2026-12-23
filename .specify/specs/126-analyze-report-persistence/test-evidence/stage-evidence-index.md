@@ -48,3 +48,21 @@ between the reading and the flip: the payload (`closure-verdict.json`), these id
 close-out receipt and the two-carrier `Planned → Implemented` flip land together in the single
 implement close-out commit (owner: `shared/workflow/acceptance-hardening.md` § Feature Status § The
 record-based hard gate at implement close-out).
+
+## Post-close-out containment reading (post-close-out B; stage-prompts § 阶段增补读数（115）(6))
+
+POST_CLOSE_OUT_CLOSURE_READING_COMMIT=177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25
+POST_CLOSE_OUT_CLOSURE_READING_TREE_STATE=post-close-out
+POST_CLOSE_OUT_CLOSURE_READING_AT=2026-12-23T12:37:42Z
+
+In field shorthand, this post-close-out reading's identity is `CLOSURE_READING_COMMIT=B` (`177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25`), `TREE_STATE=post-close-out`, `AT=2026-12-23T12:37:42Z`. The closure-use identity rows above are unchanged (`CLOSURE_READING_COMMIT=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa` == `git rev-parse B^`, expected difference is the candidate tree vs the close-out commit itself).
+
+- `B^ == C` recheck: `git rev-parse 177f55edf^` = `922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa` ✓
+- `HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c`; `HARD_GATE_END_SHA=177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25` (rewritten C→B)
+- containment reading (`git diff --name-only 3152eaa21..B` ∪ unignored worktree vs C-33 allowed-delta four-class union): `base..B` = 148 paths (EAS 35 + spec-126 family 88 + Wrap-up 23 + observer 2), post-B worktree additions all inside spec-126 family / Wrap-up record families, **violation 0**; B diff (`C..B`) = 6 paths (two carriers in EAS + four spec-126 evidence files). Full readings in `test-evidence/implement-integrate-gates.txt`.
+- closure rerun on B: `test-evidence/closure-verdict-rerun.json` (rc 0, `verdict=accept`, `claimed_status=Implemented`, `final_path pass=3/3`, tasks 32 closed / 0 open).
+
+| Stage | Evidence | Artifacts |
+|-------|----------|-----------|
+| implement integrate / U4 readings | close-out B `177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25` (B^==C) | `implement-summary.md`; `closure-verdict-rerun.json`; `implement-integrate-gates.txt`; `checkpoint-07-implement-input.md`; `verification.md` (END→B); `implement.jsonl` (baseline transport copy + integrate/U4 stage-status row); Wrap-up records (Run Determination / Exec Quant / Feedback / retention closeout receipt) |
+

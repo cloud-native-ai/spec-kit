@@ -133,5 +133,5 @@ verdict `accept`).
 ## Recorded bounds（记录式硬门；115 规则）
 
 HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c
-HARD_GATE_END_SHA=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa
-`base` 取本线 feature base `3152eaa216f281b881e5df14ca68180fac3e142c`。`end` 行此刻写入**候选收尾树** C（`CLOSURE_READING_COMMIT=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`，即 close-out B 的第一父提交），由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
+HARD_GATE_END_SHA=177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25
+`base` 取本线 feature base `3152eaa216f281b881e5df14ca68180fac3e142c`。`end` 行在 close-out 落账后由 implement integrate（driver U4 读数；owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）由候选收尾树 C（`CLOSURE_READING_COMMIT=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`，即 close-out B 的第一父提交）重写为收尾提交 B 本身（`177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25`）；判定范围为 `base..end` = base..B。收口后包含性读数与读数身份见 `test-evidence/implement-integrate-gates.txt` 与 `test-evidence/stage-evidence-index.md`。
