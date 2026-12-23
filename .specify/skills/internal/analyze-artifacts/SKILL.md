@@ -111,7 +111,7 @@ Load only the minimal necessary context — never the whole artifacts:
 Run the clause/FR coverage accountant once and surface its verdict in the report:
 
 ```
-python3 .specify/scripts/python/account-clause-coverage.py --spec <spec-dir>
+python3 .specify/scripts/python/account-clause-coverage.py --spec-dir <spec-dir>
 ```
 
 This step MUST NOT pass `--freeze` — freezing the baseline is `/speckit.tasks`'s duty
