@@ -208,7 +208,7 @@ rm -rf .specify/.tmp/qs-137-check
 
 **Teardown**：删除 `.specify/.tmp/qs-137-check`（已忽略临时根）。
 
-## S-6 — 声明事实、contract 122 行与启动断言（implement 后可用；逐例声明前提）
+## S-6 — 声明事实、contract 122 行与分层启动校验（implement 后可用；逐例声明前提）
 
 **按例声明（route (b)）**：由 `tests/contract/test_path_time_positioning_declarations.py` 钉住（契约 C-30、C-38、C-39、C-40）。
 **前提**：事实 [[STR-002]] 已按 6 键 `statement` / 2 键 `canonical_form_tokens` 更新；`contract.yaml` 保持 122 行；`declaration_reader.py` 读取引擎所属仓库（此处 `--repo .` 为 worktree 根）。

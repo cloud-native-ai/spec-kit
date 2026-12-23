@@ -20,7 +20,7 @@
 | `shared/definitions/path-time-positioning-definitions.md` | modify | 概念唯一 owner（[[STR-001]]）原地演进：11 章、双语术语 [[STR-007]]、`file://<filepath>@<hash>` 文法与零转义、文件级范围与已移除维度、14 行边界表、14 面采用表、历史只读与 137 取代声明、声明/引擎指针 |
 | `shared/declarations/facts/path-time-positioning.yaml` | modify | 唯一声明事实（[[STR-002]]）原地演进：键保持 `path-time-positioning`、`statement` 6 键、`canonical_form_tokens` 2 键、结果类别 9 值、移除 `anchor_kinds` |
 | `shared/definitions/framework-map.md` | modify | owner/fact/engine 三行描述更新为 [[STR-007]] 与 `file://<filepath>@<hash>`（三列形态与路径保留） |
-| `scripts/python/path-time-positioning.py` | modify | 只读确定性引擎（[[STR-003]]）原地演进：四动作、CLI/结构化/输出/错误/退出码新契约、无 anchor/content_identity、事实启动相等断言 |
+| `scripts/python/path-time-positioning.py` | modify | 只读确定性引擎（[[STR-003]]）原地演进：四动作、CLI/结构化/输出/错误/退出码新契约、无 anchor/content_identity、声明事实分层启动校验（顶层/statement 键集、类型/结构与协议标量常量校验；四成员词表来自读取结果并作为唯一发射词汇；无硬编码第二份成员表或集合/键集合相等断言；失配/损坏 exit 2） |
 
 非共享根 / 无共享根登记：`.specify/shared/` 与 `.specify/scripts/python/` 镜像（由生成器投影，§ 3）；`.specify/glossary.md`（项目词汇表单文件，不在共享根比较域；既有 proposed 词条原地更新）；`.specify/specs/137-file-spacetime-coordinate/` 规格子树（含 `test-evidence/`）；`.specify/features/137-file-spacetime-coordinate.md` 与 `.specify/features.md`；`tests/` 下 6 个重编守卫模块（§ 6）。shared/declarations/contract.yaml 保持 122 行不变（非 modify）；16 个既有接线源（3 shared workflow + 3 command templates + 10 skills）纯指针零改动（非 modify）；templates/commands 目录与 12 份 per-tool 副本零改动。
 

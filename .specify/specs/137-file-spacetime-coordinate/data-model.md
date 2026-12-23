@@ -162,7 +162,7 @@
 - **I-09** 路径目标是常规文件 blob（`100644`/`100755`）；树/符号链接/gitlink 为 `not-a-file`，缺席为 `path-absent`；空/二进制/非 UTF-8 文件可解析（C-13）。
 - **I-10** `workspace_observation` 四值条件封闭；只有可变 ref + 解析提交 = HEAD + 有工作树时计算三值，观察只读不改变解析结果（C-16）。
 - **I-11** 结果类别恰 9 值；退出码 0/1/2 优先级 `2 > 1 > 0`；空输入集退出 2 无 `resolved`；非 `resolved` 不出现在退出 0（C-26、C-27）。
-- **I-12** 声明事实 `statement` 恰 6 键、`canonical_form_tokens` 恰 2 键、结果 9 值；引擎启动经 `declaration_reader.py` 读取该事实并以读取所得值域为唯一发射词汇，缺失/损坏/结构键集失配退出 2 且无第二份硬编码值域副本（C-30、C-38）。
+- **I-12** 声明事实 `statement` 恰 6 键、`canonical_form_tokens` 恰 2 键、结果 9 值；引擎启动经 `declaration_reader.py` 读取该事实并执行分层校验——层 A：顶层/statement 键集、类型/结构与协议标量常量（`scheme_prefix:"file://"`/`filepath_hash_separator:"@"`、`exit_codes` 0/1/2）校验允许且必须；层 B：四成员词表（`actions`/`time_input_categories`/`result_categories`/`workspace_observations`）的成员仅来自读取结果并作为唯一发射词汇，无硬编码第二份成员表、无集合/键集合相等断言；缺失/损坏/结构键集失配退出 2（C-30、C-38）。
 - **I-13** 引擎只读/离线/确定：零写盘、无字节码/缓存/锁/临时文件、无网络、不 fetch、不改 Git 状态；双跑逐字节一致；输出无时间戳/绝对路径；help/version 零副作用；未声明选项退出 2（C-31…C-34、C-33）。
 
 ## 校验规则（V-01…V-20）
@@ -184,6 +184,6 @@
 - **V-15** 非 Git / 不存在 / 非根子目录 → `not-a-git-repo`（结果信封 exit 2）；仓库/索引/对象不可读 → `unreadable`（结果信封 exit 2）。（C-14、C-35）
 - **V-16** `check` 混合结果 → 按输入序带 0-based `index` 与原始 `locator`；重复项独立不去重；`summary.total = len(results)`、`resolved + failed = total`；任一失败 exit 1，全部成功 exit 0。（C-24、C-29）
 - **V-17** 空 `check` 输入集 → exit 2，stdout 为空且无 `resolved`；环境/用法错误先于逐条判定且无部分 `resolved`。（C-27、C-28）
-- **V-18** 事实缺失/损坏/结构键集失配（含 `statement` 残留 `anchor_kinds` 或已移除类别）→ exit 2，无结果输出。（C-30）
+- **V-18** 事实缺失/损坏/结构键集或协议标量常量失配（含 `statement` 键集滞留 `anchor_kinds`、`canonical_form_tokens`/`exit_codes` 标量值不符）→ exit 2，无结果输出；四成员词表的未实现/已移除成员不靠代码内第二份硬编码成员表检测（T-005 代价，结构校验 + 引擎控制流 fail-closed）。（C-30）
 - **V-19** `-h`/`--help`/`--version` → exit 0 且零副作用；未声明选项（含裸 `--` 后）→ exit 2。（C-18、C-33）
 - **V-20** 仓库上下文只取显式 `--repo`（工作树根或 bare 根）；嵌套 worktree 用自身 gitdir/HEAD/对象库；工作区观察按 E-05 条件取值；解析不读工作树/索引内容作来源。（C-14、C-16、C-35）

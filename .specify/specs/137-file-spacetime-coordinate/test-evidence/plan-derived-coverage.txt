@@ -6,12 +6,13 @@ eas_orphan_entries=0
 affected_pinned_entries=6
 affected_pinned_targets:
   tests/contract/test_path_time_positioning_owner.py (F-1 line 82; F-2 lines 348,351,434; F-3 lines 1,46,515,526; F-4 lines 80,345; F-9 lines 37,38,196,213,412,445)
-  tests/contract/test_path_time_positioning_grammar.py (F-1 22 lines; F-2 53 lines; F-9 line 595)
-  tests/contract/test_path_time_positioning_engine.py (F-1 31 lines; F-2 21 lines; F-4 7 lines)
-  tests/contract/test_path_time_positioning_declarations.py (F-1 9 lines; F-2 lines 68-69; F-4 6 lines; F-6 13 lines)
+  tests/contract/test_path_time_positioning_grammar.py (F-1 22 lines; F-2 53 lines; F-9 line 595; F-10 73 lines; F-11 36 lines; union F-10/F-11 109 lines incl. test_path_safety_rejections 3 + test_time_variant_classification_and_rejected_expressions 6)
+  tests/contract/test_path_time_positioning_engine.py (F-1 31 lines; F-2 21 lines; F-4 7 lines; F-10 71 lines; F-11 144 lines; union F-10/F-11 215 lines incl. test_workspace_observation_four_values 11, test_time_normalization_and_object_type_fixtures 10, test_bare_at_rejected_as_unsupported_temporal 3, test_single_entry_four_actions 6, test_cli_flags_option_matrix_help_version_unknown_option 4, test_repository_discovery_and_environment_results 3, test_no_state_explicit_invocation 2, test_explicit_repo_nested_worktree_bare_shallow 2)
+  tests/contract/test_path_time_positioning_declarations.py (F-1 9 lines; F-2 lines 68-69; F-4 6 lines; F-6 13 lines; F-11 line 312 --locator FULL40:src/app.py)
   tests/contract/test_path_time_positioning_wiring.py (F-1 line 182; F-2 lines 183-184; F-3 line 678)
-  tests/integration/test_path_time_positioning_init.py (F-3 lines 1,105; F-4 lines 110,144,145)
+  tests/integration/test_path_time_positioning_init.py (F-3 lines 1,105; F-4 lines 110,144,145; F-10 line 157 payload["path"]; F-11 line 151 --locator f"{FULL40}:src/app.py")
 # 33 coverage rows = 27 Expected Artifact Set members + 6 Fact Impact Sweep affected pinned-test files; zero EAS members uncovered; zero orphan entries.
+# repair-r2 (2026-12-23): F-10/F-11 supplemental sweep groups added; affected file count remains 6 (EAS 27 unchanged; FR/clause coverage unchanged).
 claims contracts/coordinate-grammar.contract.md: count=16 unique=16 sorted=True range=C-01..C-16
 claims contracts/declaration-and-wiring.contract.md: count=15 unique=15 sorted=True range=C-38..C-52
 claims contracts/engine-interface.contract.md: count=21 unique=21 sorted=True range=C-17..C-37
