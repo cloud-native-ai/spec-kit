@@ -1,0 +1,163 @@
+# Scope-Closure Inclusive Claim — 137-file-spacetime-coordinate (SC-009, T055)
+
+- Date: 2026-12-23
+- Tasks: T055 (blockedBy T054)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+- Contract clause: declaration-and-wiring C-52; carries FR-001, FR-021, SC-009
+
+## 0. Owner and five elements (pointer-only)
+
+- Owner of the allowed-delta formula, comparison unit, invariants and overturn conditions:
+  `.specify/specs/137-file-spacetime-coordinate/requirements.md` SC-009 (single formula; not restated
+  here beyond the class labels the task row names).
+- Closed-set-claims five elements: baseline referent = feature base
+  `2e4bfa60a04c8c64d2bbb38207c09878f55535fb`; comparison unit = repo-root-relative change set
+  (`git diff --name-only <base>` ∪ `git ls-files --others --exclude-standard`); allowed-delta source =
+  SC-009 ② enumerations and EAS snapshot `test-evidence/eas-snapshot-a7e29a69f.txt` (27 members,
+  `list_sha256` fixed); complement + structural invariants recorded below; overturn/failure conditions
+  are the SC-009 ③ list (window extraction failure, length/byte/hash mismatch, any outside path,
+  prohibited-item scan hit).
+
+## 1. Commission fidelity — `**Input**` payload recompute (unchanged)
+
+Method (same as T004 `test-evidence/verbatim-check-tasks.txt`): locate the `**Input**:` block
+(terminated by the blank line), take the payload between `User description: "` and the block's final
+closing quote `"` (exclusive of both), then measure chars / UTF-8 bytes / SHA-256.
+
+```text
+requirements_sha256 2e2155406986768b3bec95ac0def32c4fe8bf7a252aaa3fb9938ec8f06a9e0d4
+payload_chars 195
+payload_bytes_utf8 423
+payload_sha256 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+match_canonical True
+requirements_modified_vs_HEAD none
+requirements_sha_matches_T004 True
+```
+
+- `**Input**` payload: 195 chars / UTF-8 423 bytes / SHA-256
+  `08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898` — identical to the canonical
+  reference in `test-evidence/verbatim-check.txt`.
+- `requirements.md` SHA-256 equals the T004 recording (`2e2155406986768b3bec95ac0def32c4fe8bf7a252aaa3fb9938ec8f06a9e0d4`)
+  and has no working-tree modification vs HEAD: requirements-stage artifacts are unchanged.
+
+## 2. EAS snapshot verification (allowed-delta referent fixed by committed snapshot)
+
+```text
+eas_members 27
+list_sha256 recomputed a7e29a69f1e571a14f943d6ed210be3eb6c6a65479d0c18dc664c44702e66bc1 (matches header)
+```
+
+Header: `source_commit: 19caeb5a6`, `member_count: 27`, `list_sha256:
+a7e29a69f1e571a14f943d6ed210be3eb6c6a65479d0c18dc664c44702e66bc1`. All 27 member lines resolve in the
+change set / exist on disk; the snapshot file itself was not rewritten.
+
+## 3. Change-set classification vs feature base (initial capture)
+
+```text
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb | wc -l
+173
+$ git ls-files --others --exclude-standard | wc -l
+3
+# at capture: pkg5 evidence files us6-zero-second-stack.txt, docs-sync-eval.txt, us6-mirrors-docs.txt;
+# plus this file = 4 untracked; union = 177
+```
+
+Classification of the union (177 = 173 tracked diff + 4 untracked):
+
+- EAS snapshot members: 27 (includes the 2 lifecycle targets `.specify/features.md` and
+  `.specify/features/137-file-spacetime-coordinate.md`, the owner/fact/engine/framework-map source +
+  mirrors, 6 guard modules, and the spec-stage artifacts)
+- spec-subtree evidence class (`.specify/specs/137-file-spacetime-coordinate/`): 126
+  (requirements.md / checklists/ / test-evidence/ incl. baseline-failed.txt and new pkg5 evidence /
+  notes/ / checkpoints/ / verification.md / coverage-baseline.txt / plan.md / research.md /
+  data-model.md / contracts/ / quickstart.md / feature-ref.md / tasks.md)
+- stage wrap-up records (`.specify/{session,feedback,exec-quant/records,retention/closeout}/`): 24
+- plan-declared in-place update class: 0 outside the above (`.specify/glossary.md` is an EAS member)
+- OUTSIDE allowed-delta set: **0**
+
+Final classification (with T056–T059 products and close-out files) is appended below at the
+candidate-tree-C measurement; all later additions fall in the spec-subtree evidence class or the two
+lifecycle EAS targets.
+
+## 4. Structural invariants
+
+- **No second mechanism**: `test-evidence/us6-zero-second-stack.txt` — exactly one owner + mirror, one
+  fact + mirror, one engine + mirror; 0 dependency/command/skill/second-stack diff; 12 non-135
+  path-time-positioning tracked paths; 0 changed paths with storage/registry/queue/cache/service/
+  database keywords; reserved identifiers conflict-free (`contract.yaml` 1 registration line, glossary
+  single canonical row, framework-map 3 rows, removed dimensions 0 hits).
+- **Mirrors not hand-edited**: `python3 scripts/python/sync-mirrors.py --check` rc 0, no NEW drift vs
+  T002 baseline; 4/4 Mirror Obligations `cmp` rc 0; `regen-command-copies.py --check` rc 0
+  (`test-evidence/us6-mirrors-docs.txt`).
+- **No push / no history rewrite**: branch `137-file-spacetime-coordinate` has no upstream
+  (`git rev-parse --abbrev-ref @{u}` rc != 0); `git for-each-ref refs/remotes` same-name refs = 0;
+  feature base is an ancestor of HEAD (`git merge-base --is-ancestor` rc 0).
+- **Existing dirty files not committed / not restored** against read-only
+  `test-evidence/dirty-file-baseline.txt`: baseline records `git status --short` empty at feature base;
+  pkg5 entry working tree was empty (`git status --porcelain=v1` empty); no pre-existing dirty file was
+  committed, restored or deleted by this package; only feature-owned paths were touched.
+- **Historical read-only**: `git diff --exit-code 2e4bfa60a04c8c64d2bbb38207c09878f55535fb --
+  .specify/specs/135-path-time-positioning .specify/specs/136-sdd-loop-efficiency` rc 0 (empty);
+  135/136 rows in `.specify/features.md` Status = `Ready for Review`; detail files
+  **Status** = `Ready for Review`.
+
+## 5. Gitignore Discipline readings
+
+### 5a. Pre-write `check-ignore` — first-written scratch/runtime paths (before any fixture write)
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py check-ignore --repo . -- \
+    .specify/.tmp/qs-137-resolve .specify/.tmp/qs-137-resolve/repo \
+    .specify/.tmp/qs-137-check .specify/.tmp/qs-137-check/repo
+{"results":[{"path":".specify/.tmp/qs-137-resolve","verdict":"ignored"},{"path":".specify/.tmp/qs-137-resolve/repo","verdict":"ignored"},{"path":".specify/.tmp/qs-137-check","verdict":"ignored"},{"path":".specify/.tmp/qs-137-check/repo","verdict":"ignored"}]}
+scratch_rc=0
+$ python3 .specify/scripts/python/gitignore-gate.py check-ignore --repo . -- .specify/.tmp
+{"results":[{"path":".specify/.tmp","verdict":"ignored"}]}
+tmp_rc=0
+```
+
+All first-written scratch/runtime paths under the sanctioned temp root classify `ignored` (exit 0),
+queried before the first fixture write.
+
+### 5b. Intended-deliverable `check-ignore` — pkg5 evidence paths
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py check-ignore --repo . -- \
+    .specify/specs/137-file-spacetime-coordinate/test-evidence/us6-zero-second-stack.txt \
+    .specify/specs/137-file-spacetime-coordinate/test-evidence/docs-sync-eval.txt \
+    .specify/specs/137-file-spacetime-coordinate/test-evidence/us6-mirrors-docs.txt \
+    .specify/specs/137-file-spacetime-coordinate/test-evidence/scope-closure.txt \
+    .specify/specs/137-file-spacetime-coordinate/test-evidence/us6-carriers.txt \
+    .specify/specs/137-file-spacetime-coordinate/notes/quickstart-run.md \
+    .specify/specs/137-file-spacetime-coordinate/test-evidence/smoke-2026-12-23.txt
+{"results":[{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/us6-zero-second-stack.txt","verdict":"not-ignored"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/docs-sync-eval.txt","verdict":"not-ignored"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/us6-mirrors-docs.txt","verdict":"not-ignored"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/scope-closure.txt","verdict":"not-ignored"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/us6-carriers.txt","verdict":"not-ignored"},{"path":".specify/specs/137-file-spacetime-coordinate/notes/quickstart-run.md","verdict":"not-ignored"},{"path":".specify/specs/137-file-spacetime-coordinate/test-evidence/smoke-2026-12-23.txt","verdict":"not-ignored"}]}
+evidence_rc=1
+```
+
+All seven pkg5 evidence paths are `not-ignored` (intended tracked deliverables under the spec-subtree
+evidence class); no scratch path is being committed.
+
+### 5c. `classify` readings for every staging/commit candidate set
+
+Appended per commit below (each reading taken on that commit's exact candidate set before staging).
+
+## 6. Staging/commit candidate classify readings
+
+### Candidate set 1 — US6 records commit (T053–T056)
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py classify --repo . \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/us6-zero-second-stack.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/docs-sync-eval.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/us6-mirrors-docs.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/scope-closure.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/us6-carriers.txt \
+    --intended .specify/specs/137-file-spacetime-coordinate/tasks.md \
+    --intended .specify/features.md \
+    --intended .specify/features/137-file-spacetime-coordinate.md \
+    -- <the same 8 paths>
+results: 8/8 verdict=intended; denied candidates = 0; rc=0
+findings: 47 pre-existing tracked-ignored paths (none a candidate; unchanged repo-wide findings)
+```
+
+The 8-path candidate set is fully `intended`; no denied candidate is staged.

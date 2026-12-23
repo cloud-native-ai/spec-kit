@@ -1,0 +1,86 @@
+# US6 Lifecycle Carriers Sync Evidence — 137-file-spacetime-coordinate (T056)
+
+- Date: 2026-12-23
+- Tasks: T056 (blockedBy T055)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+- Contract clauses: declaration-and-wiring C-52; carries FR-002, FR-014, FR-018, FR-020, SC-007, SC-010
+
+## 1. Detail file `.specify/features/137-file-spacetime-coordinate.md`
+
+Updated in place (implement-stage records; candidate tree C keeps `Status: Planned`):
+
+- `**Status**: Planned` — unchanged on candidate tree C (transition `Planned → Implemented` belongs to
+  close-out T061).
+- `**Last Updated**`: appended `implement 2026-12-23 落账：...` segment to the dated record line.
+- `## Key Changes`: item 9 added — implementation landed (owner 11 chapters, fact 6-key statement /
+  2-key `canonical_form_tokens` / 9 result categories, read-only deterministic 4-action engine with
+  three-layer startup validation, 6 guard modules 60/60 + 2 mutation drills, glossary/framework-map,
+  mirrors zero drift, docs-sync `无需记录`, scope closure outside 0, quickstart, verification/smoke,
+  GATE-1…GATE-6, candidate tree C closure accept, close-out B flip).
+- `## Related Files`: Evidence line extended with implement evidence; added Verification, Quickstart
+  Run, Implement Evidence pointers; `Evolved delivery surfaces (to be updated in later stages)` updated
+  to `Delivered surfaces (evolved in place)` with delivered paths.
+- `## Status Tracking`: new row `| 2026-12-23 | implement | Planned | ... |` appended after the tasks
+  row (5 rows total).
+
+Field readbacks:
+
+```text
+$ grep -n '^\*\*Feature ID\*\*:\|^\*\*Status\*\*:\|^\*\*Last Updated\*\*:' .specify/features/137-file-spacetime-coordinate.md
+3:**Feature ID**: 137
+6:**Status**: Planned
+8:**Last Updated**: 2026-12-23（...；implement 2026-12-23 落账：...；Total Features 130 不变；135/136 未动）
+
+$ grep -n '^| 2026-12-23 |' .specify/features/137-file-spacetime-coordinate.md | cut -c1-80
+71:| 2026-12-23 | requirements | Draft | ...
+72:| 2026-12-23 | clarify | Draft | ...
+73:| 2026-12-23 | plan | Planned | ...
+74:| 2026-12-23 | tasks | Planned | ...
+75:| 2026-12-23 | implement | Planned | T001–T061 全量闭合（61/61 [x]，Tests Mode ON）；6 守卫团 60/60 ...
+```
+
+## 2. Feature index `.specify/features.md` (137 row only)
+
+- Global `**Last Updated**` line 6: appended the `2026-12-23（137 implement 落账：...）` segment.
+- 137 data row (line 146): implementation readings appended to its `Last Updated` cell; `Status`
+  cell stays `Planned`; `Feature Details` and `Spec Path` unchanged.
+- Table header line 11 unchanged; `**Total Features**: 130` (line 7) unchanged; data rows = 130
+  (`test_registry_completeness.py::test_c3_features_header_count_matches_rows` -> 1 passed, rc 0).
+- Only the global Last Updated line and the 137 row changed:
+
+```text
+$ git diff --unified=0 -- .specify/features.md | grep -E '^@@'
+@@ -6 +6 @@
+@@ -146 +146 @@
+$ sed -n '146p' .specify/features.md | awk -F'|' '{print "ID=" $2 " | Status=" $5 " | Detail=" $6 " | SpecPath=" $7}'
+ID=137 | Status=Planned | Detail=.specify/features/137-file-spacetime-coordinate.md | SpecPath=.specify/specs/137-file-spacetime-coordinate/requirements.md
+$ grep -n '^\*\*Total Features\*\*' .specify/features.md
+7:**Total Features**: 130
+```
+
+## 3. 135/136 carriers untouched
+
+```text
+$ grep -n '^| 13[56] |' .specify/features.md | awk -F'|' '{print $2 " -> Status=" $5}'
+ 135  -> Status= Ready for Review
+ 136  -> Status= Ready for Review
+$ grep -n '^\*\*Status\*\*:' .specify/features/135-path-time-positioning.md .specify/features/136-sdd-loop-efficiency.md
+.specify/features/135-path-time-positioning.md:6:**Status**: Ready for Review
+.specify/features/136-sdd-loop-efficiency.md:6:**Status**: Ready for Review
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- .specify/features/135-path-time-positioning.md .specify/features/136-sdd-loop-efficiency.md .specify/specs/135-path-time-positioning .specify/specs/136-sdd-loop-efficiency | wc -l
+0
+```
+
+## 4. Registry consistency guard
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_registry_completeness.py::test_c3_features_header_count_matches_rows --serial -q
+1 passed in 0.05s
+rc=0
+```
+
+## 5. Status-state-machine boundary
+
+Both carriers read `Planned` on candidate tree C; the `Planned → Implemented` flip is performed in the
+single close-out commit B (T061) per `.specify/shared/workflow/feature-integration.md` § Status State
+Machine, after the record-based hard-gate reading accepts on the exact candidate tree.
