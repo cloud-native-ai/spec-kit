@@ -129,3 +129,9 @@ notes=SC blocks/RS joint-acceptance/smoke record written at T031; GATE readings 
 Completion Gate verdict: GATE-1…GATE-5 all PASS. Closure verdict on candidate tree C: see
 `test-evidence/closure-verdict.json` and `test-evidence/stage-evidence-index.md` (recorded at T032;
 verdict `accept`).
+
+## Recorded bounds（记录式硬门；115 规则）
+
+HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c
+HARD_GATE_END_SHA=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa
+`base` 取本线 feature base `3152eaa216f281b881e5df14ca68180fac3e142c`。`end` 行此刻写入**候选收尾树** C（`CLOSURE_READING_COMMIT=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`，即 close-out B 的第一父提交），由驱动 U4 在 close-out 落账后重写为收尾提交 B 本身并在 `base..end` 上复跑 `tests/contract/test_closure_hard_gate.py`（owner：`skills/external/sdd-loop-driver/references/stage-prompts.md` § 阶段增补读数（115）(6)）。被测树的读数身份见 `test-evidence/stage-evidence-index.md`。
