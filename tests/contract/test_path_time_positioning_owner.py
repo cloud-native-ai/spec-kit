@@ -71,10 +71,13 @@ IMMUTABLE_EXISTING_OWNERS = {
     ),
 }
 
-# Pre-existing owner pages carry their own `## Owner Declaration(所有者声明)`
+# Independent owner pages carry their own standard `## Owner Declaration(所有者声明)`
 # heading; that shared convention is not a second definition point for this concept.
+# 2026-12-23: added feature 126's independent analyze-report owner page (registered in
+# framework-map; its owner chapter heading is not a path-time concept restatement).
 EXISTING_OWNER_DECLARATION_FILES = set(IMMUTABLE_EXISTING_OWNERS) | {
     "shared/definitions/prompt-adherence-definitions.md",
+    "shared/definitions/analyze-report-definitions.md",
 }
 
 RESULT_CATEGORIES = (

@@ -1,0 +1,126 @@
+# Feature 126 post-merge repair gates — 2026-12-23
+# workdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+# HEAD before repair commit: 225bd4950e83f82a2b03d947c7218bd50b39c616
+# concurrency reading: requested=24 / effective=1 / effective_reason=single-unit
+
+## 1. Targeted 5 cross-feature guards (run-tests.sh --serial)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows tests/contract/test_requirements_sc_scope_contract.py::test_c402_adjacent_four_points_keep_their_baseline_anchors tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition tests/integration/test_skill_delegation_postprocessing.py::test_feature_flags_and_readonly_deferred_pointer
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows tests/contract/test_requirements_sc_scope_contract.py::test_c402_adjacent_four_points_keep_their_baseline_anchors tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition tests/integration/test_skill_delegation_postprocessing.py::test_feature_flags_and_readonly_deferred_pointer
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 5 items
+
+tests/contract/test_path_time_positioning_owner.py .                     [ 20%]
+tests/contract/test_path_time_positioning_wiring.py .                    [ 40%]
+tests/contract/test_requirements_sc_scope_contract.py .                  [ 60%]
+tests/contract/test_skill_delegation_owner_contract.py .                 [ 80%]
+tests/integration/test_skill_delegation_postprocessing.py .              [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 2 warnings in 0.53s =========================
+# exit: 0 (5 passed)
+
+## 2. Related guard modules (8 modules, --workers 4, no --full)
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_skill_delegation_owner_contract.py tests/integration/test_skill_delegation_postprocessing.py tests/contract/test_requirements_sc_scope_contract.py tests/contract/test_humanize_command_surface.py tests/contract/test_stage_class_wiring.py tests/contract/test_analyze_report_persistence.py
+# reading: 252 passed, 3 failed, 8 warnings in 18.30s
+# baseline comparison: the 3 failed names exist identically in master baseline
+#   .specify/.tmp/sdd-loop/tmp/postmerge-126/master-ref-failed.txt:
+120:tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+121:tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+122:tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+# new failures vs master baseline: 0 (no cascade)
+# tail of run:
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_humanize_command_surface.py::test_c06_registry_rows_resolve
+FAILED tests/contract/test_humanize_command_surface.py::test_wc10_feature_062_status_held
+FAILED tests/contract/test_humanize_command_surface.py::test_wc11_feature_row_name_description
+================== 3 failed, 252 passed, 8 warnings in 18.30s ==================
+
+
+## 3. Mirror parity and command copies
+# command: python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (147 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+# exit: 0
+# cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md -> rc 0
+# cmp skills/internal/analyze-artifacts/SKILL.md .specify/skills/internal/analyze-artifacts/SKILL.md -> rc 0
+
+## 4. Requirements validator
+# command: python3 scripts/python/validate-requirements.py .specify/specs/126-analyze-report-persistence/requirements.md
+file: .specify/specs/126-analyze-report-persistence/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 402 lines, 33 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+# exit: 0 (0 errors, 0 warnings)
+
+## 5. Repair map (5 deterministic cross-feature pins)
+1) framework-map: Feature specs row restored to baseline literal; Feature 126 analyze-reports
+   directory kind registered in a new independent pointer row naming
+   shared/definitions/analyze-report-definitions.md; mirror synced. 137 guard
+   test_path_time_positioning_wiring.py: count +3->+4 re-measured 2026-12-23, allowed token
+   extended to the declared 126 owner path (existing-line immutability core unchanged);
+   126 guard test_analyze_report_persistence.py now asserts the independent pointer row.
+2) analyze-artifacts SKILL line 43 anchor: read-only paragraph compressed to 3 lines and
+   residue-row ledger pointer compacted inline (net +0 lines before anchor), so line 43
+   again carries 'one-hop neighbors'; mirror synced. 128 guard untouched.
+3) test_skill_delegation_postprocessing.py: stage-prompts.md SHA re-measured 2026-12-23
+   (126 driver analyze wiring pointer) 7ddbef3d... -> ee044779...; owner-page assertions
+   already green (owner is shared/definitions/skill-delegation-definitions.md).
+4) test_skill_delegation_owner_contract.py: same stage-prompts.md SHA re-pinned
+   ee044779... with date-reason comment; no other pinned SHA affected by 126
+   (dispatch-recipes.md carries no byte pin; mirror drift guard covers it).
+5) test_path_time_positioning_owner.py: EXISTING_OWNER_DECLARATION_FILES extended with
+   shared/definitions/analyze-report-definitions.md (independent 126 owner page; standard
+   Owner Declaration chapter is not a path-time concept restatement). Core scan unchanged.
+
+## 6. PLAN-EDIT declarations (126 plan-owned, minor consistency only; design substance unchanged)
+PLAN-EDIT: .specify/specs/126-analyze-report-persistence/plan.md — framework-map registration representation: Feature specs row note -> independent registration pointer row (Scale/Scope, PA2, XVII, structure notes, EAS note); EAS 36 member paths unchanged, pin unchanged; minor
+PLAN-EDIT: .specify/specs/126-analyze-report-persistence/contracts/owner-and-wiring.contract.md — C-21 registration representation: Feature specs row -> independent registration pointer row; clause ID/FR/core normative content unchanged; minor
+PLAN-EDIT: .specify/specs/126-analyze-report-persistence/feature-ref.md — framework-map row note representation sync; minor
+PLAN-EDIT: .specify/specs/126-analyze-report-persistence/data-model.md — area_map registration representation sync; minor
+Non-PLAN-EDIT integration corrections: re-pinned cross-feature guard files (137/134 guards above) + 126-owned guard tests/contract/test_analyze_report_persistence.py (framework-map row assertion + 126 guard itself is in EAS).
+
+## 7. Measured SHAs
+ee0447796782b0882341362106127b545a09f28ebe1b178b5288f2f1264cc0d7  skills/external/sdd-loop-driver/references/stage-prompts.md
+33b21b6eb21b8bce3f3762b65cbe8cf2662679b2a3a312589180ca7bed8a145a  skills/external/sdd-loop-driver/references/dispatch-recipes.md
+
+未发现异常

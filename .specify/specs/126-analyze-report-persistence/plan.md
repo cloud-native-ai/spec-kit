@@ -37,12 +37,12 @@
 **Project Type**: prompt/document framework + 只读 Python 检查器 + pytest 契约守卫（无 UI、无网络、无常驻服务）。
 **Performance Goals**: 无运行时性能 SLA；检查器对 ledger/digest 做线性读取与复算，毫秒—亚秒级；无网络调用。
 **Constraints**: 变更集 MUST ⊆ C-33 允许差异集 = Expected Artifact Set 具名成员（守卫字面钉）∪ 126 spec 证据/产物路径族 ∪ Wrap-up 记账记录族 ∪ 本线 observer 实例路径（`contracts/guard-and-boundary.contract.md` C-33 Closed-Set Claims 五要件：基线参照物 `3152eaa21`）；只读于分析对象产物，只写声明载体与既有 Wrap-up 记账；不新增守护进程/服务/顶层 store；不修改测试预算 owner（`efficiency-model.md` §2.1）；不手改镜像/per-tool 副本；定义点计数 = 1；7 文件陈旧 `--spec` 形态清零；既有守卫断言不削弱。
-**Scale/Scope**: 规格子树 1 plan + 1 research + 1 data-model + 1 quickstart + 5 contracts（33 条款 C-01…C-33）+ 1 feature-ref + 证据 4 份；框架源 9 个编辑/新建面（2 新建：owner 页 + 检查器；6 既有编辑：analyze SKILL、validation-and-report、analyze 命令模板、stage-prompts、dispatch-recipes、framework-map Feature specs 行）+ 1 docs 页；镜像/副本：`.specify/shared/` 2（owner 页 + framework-map）、`.specify/scripts/python/` 1、`.specify/skills/internal/analyze-artifacts/` 2、`.specify/skills/sdd-loop-driver/` 2、4 份 per-tool analyze 副本；测试面 1 个新守卫模块（既有受钉测试零改写）。
+**Scale/Scope**: 规格子树 1 plan + 1 research + 1 data-model + 1 quickstart + 5 contracts（33 条款 C-01…C-33）+ 1 feature-ref + 证据 4 份；框架源 9 个编辑/新建面（2 新建：owner 页 + 检查器；6 既有编辑：analyze SKILL、validation-and-report、analyze 命令模板、stage-prompts、dispatch-recipes、framework-map 独立注册指针行）+ 1 docs 页；镜像/副本：`.specify/shared/` 2（owner 页 + framework-map）、`.specify/scripts/python/` 1、`.specify/skills/internal/analyze-artifacts/` 2、`.specify/skills/sdd-loop-driver/` 2、4 份 per-tool analyze 副本；测试面 1 个新守卫模块（既有受钉测试零改写）。
 
 **Plan Assumptions（plan 阶段记录的标准裁决）**：
 
 - **PA1 — 落点与命名固定（clarify 裁定沿用）**：owner 页 `shared/definitions/analyze-report-definitions.md`（镜像 `.specify/shared/definitions/analyze-report-definitions.md`）；检查器 `scripts/python/analyze-report-check.py`（镜像 `.specify/scripts/python/analyze-report-check.py`）；新守卫 `tests/contract/test_analyze_report_persistence.py`；载体根 `<spec-dir>/analyze-reports/round-<NN>/{report.md,findings.jsonl,digest.json,round.json}`。
-- **PA2 — owner 页正文边界**：完整持久化契约只在 owner 页（C-21）；消费面只按路径/锚点引用（C-22）；既有 owner 页既有正文零改写，唯一对齐点是 `skills/internal/analyze-artifacts/SKILL.md` 的 sanctioned exception 句与 `references/validation-and-report.md` §6 “No file writes.” 句的最小指针对齐（C-23）；`shared/definitions/framework-map.md` 仅 Feature specs 行增补 `analyze-reports/` 目录种类注记（directory-governance §3 创建即登记义务，不改既有目录规则正文）。
+- **PA2 — owner 页正文边界**：完整持久化契约只在 owner 页（C-21）；消费面只按路径/锚点引用（C-22）；既有 owner 页既有正文零改写，唯一对齐点是 `skills/internal/analyze-artifacts/SKILL.md` 的 sanctioned exception 句与 `references/validation-and-report.md` §6 “No file writes.” 句的最小指针对齐（C-23）；`shared/definitions/framework-map.md` 新增独立注册指针行登记 `analyze-reports/` 目录种类（directory-governance §3 创建即登记义务；既有 Feature specs 行保持基线字面不改）。
 - **PA3 — 检查器接口封闭**：`contracts/digest-and-checker.contract.md` C-19/C-20 钉死 `--spec-dir/--round/--repo/--json`、默认 round/repo、退出码 0/1/2、verdict 封闭四值 `match`/`stale`/`missing-digest`/`invalid` 与 `-h/--help/--version`/未知选项行为；实现不得增删选项或改变判决序。
 - **PA4 — 同作者评分已委派**：Constitution Check 与生成后质量门的评分对象由本会话作者所写，按 `.specify/shared/workflow/objective-analysis-gate.md` 派发两个不相交作用域的 fresh-context 只读审计（宪法合规 / 生成后质量与完整性），回传显式异常行；结果落 `test-evidence/plan-audit.md`。**披露**：首次派发对 fast-fail 注入句采用转述而非逐字节复制 owner 字面量块（`shared/guidelines/fast-fail.md` § 注入子句），该偏差按 Fast Fail 纪律记入 `test-evidence/plan-audit.md` 与 feedback 优化点，后续派发 MUST 内联 owner 字面量块。
 - **PA5 — 文档型阶段测试预算**：plan 不跑 pytest；E3 行 `status=not-run-docs-only`（`test-evidence/plan.jsonl`）；确定性门读数落 `test-evidence/plan-gates.txt`；守卫与场景测试证据留待 implement。
@@ -78,7 +78,7 @@
 | XIV | One Source of Truth (Authority & Reference Discipline) | ✅ Pass | 持久化规则正文定义点 = 1（owner 页）；消费面仅路径/锚点指针；镜像为机器再生成副本；契约/数据模型为设计来源 |
 | XV | User-Facing Comprehension (No Jargon, With Context) | ✅ Pass | 新 owner 页与消费面按各自读者面撰写；面向人的违规/报告信息带路径与原因；不复述 XV owner 枚举 |
 | XVI | Fast Fail (Surface Load-Bearing Anomalies, Repair the Rest) | ✅ Pass | 实测差异就地纠正并披露（C-D1 7 文件/4 副本；C-D2 `.prompt.md` 副本；C-D3 既有 manifest 条件；C-D4 跨文件扫描/目录登记约束）；审计派发按 PA4 执行并披露转述偏差（`plan-audit.md`）；审计 findings 逐项回写处置 |
-| XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 无新顶层/运行时目录；新增 `<spec-dir>/analyze-reports/` 目录种类按 directory-governance §3 同趟登记 `shared/definitions/framework-map.md` Feature specs 行（+镜像，C-21）；证据落既有 `test-evidence/` |
+| XVII | Directory Governance (Named, Documented, Ignored When Temporary) | ✅ Pass | 无新顶层/运行时目录；新增 `<spec-dir>/analyze-reports/` 目录种类按 directory-governance §3 同趟登记 `shared/definitions/framework-map.md` 独立注册指针行（+镜像，C-21）；证据落既有 `test-evidence/` |
 | XVIII | Grounded Naming | ✅ Pass | 命名沿用 requirements Key Entities 与 clarify 定稿字样（analyze-reports、report.md、findings.jsonl、digest.json、round.json、analyze-report-check.py）；文件命名模仿同族 |
 | XIX | Self-Explanatory Structure (不言自明) | ✅ Pass | 路径即语义（`analyze-reports/round-<NN>/...`、`shared/definitions/analyze-report-definitions.md`、`analyze-report-check.py`）；单一信息维度 |
 | XX | Efficient Test Execution (Concurrent by Default) | ✅ Pass | 新守卫为小 fixture 测试，经唯一 runner 默认并行档运行；不改 runner 参数；未新增慢测或时长注册表 |
@@ -182,14 +182,14 @@ skills/external/sdd-loop-driver/references/stage-prompts.md      # 框架源：a
 skills/external/sdd-loop-driver/references/dispatch-recipes.md   # 框架源：analyze 门说明指向持久化轮次
 .specify/skills/sdd-loop-driver/references/dispatch-recipes.md   # 镜像（sync-mirrors.py 生成）
 docs/reference/commands/analyze.md                               # docs 页：只读表述对齐 + 持久化指针
-shared/definitions/framework-map.md                              # 框架源：Feature specs 行登记 analyze-reports/ 目录（directory-governance §3）
+shared/definitions/framework-map.md                              # 框架源：独立注册指针行登记 analyze-reports/ 目录（directory-governance §3；Feature specs 行不改）
 .specify/shared/definitions/framework-map.md                     # 镜像（sync-mirrors.py 生成）
 tests/contract/test_analyze_report_persistence.py                # 新守卫（FR-020 红/绿用例 + 结构断言）
 .specify/features/126-analyze-report-persistence.md              # Feature 详情：Draft → Planned + Planned Delivery
 .specify/features.md                                             # Feature 索引 126 行：Status → Planned + Last Updated
 ```
 
-**Structure Decision**: 本特性在既有框架仓布局上新增 **3 个文件**——owner 页 `shared/definitions/analyze-report-definitions.md`、只读检查器 `scripts/python/analyze-report-check.py` 与守卫模块 `tests/contract/test_analyze_report_persistence.py`（及其按 `MIRROR_PAIRS`/生成器必需的 `.specify/` 镜像与四份 per-tool 副本）；其余为既有文件的指针/参数形态编辑（含 `framework-map.md` Feature specs 行的目录种类登记）与注册表状态推进；零新顶层目录、零新运行期目录、零新服务或 store。`<spec-dir>/analyze-reports/` 是 analyze 运行时写入 spec 目录的载体目录，其目录种类已按 directory-governance §3 登记进 Feature specs 目录地图。
+**Structure Decision**: 本特性在既有框架仓布局上新增 **3 个文件**——owner 页 `shared/definitions/analyze-report-definitions.md`、只读检查器 `scripts/python/analyze-report-check.py` 与守卫模块 `tests/contract/test_analyze_report_persistence.py`（及其按 `MIRROR_PAIRS`/生成器必需的 `.specify/` 镜像与四份 per-tool 副本）；其余为既有文件的指针/参数形态编辑（含 `framework-map.md` 独立注册指针行的目录种类登记）与注册表状态推进；零新顶层目录、零新运行期目录、零新服务或 store。`<spec-dir>/analyze-reports/` 是 analyze 运行时写入 spec 目录的载体目录，其目录种类已按 directory-governance §3 登记进 Feature specs 目录地图（独立注册指针行，既有 Feature specs 行保持基线字面）。
 
 ### Expected Artifact Set
 
@@ -229,7 +229,7 @@ tests/contract/test_analyze_report_persistence.py                # 新守卫（F
 | `skills/external/sdd-loop-driver/references/dispatch-recipes.md` | feature-delivery | modify | analyze 门说明指向最新 `round-NN/` 持久化 report/ledger |
 | `.specify/skills/sdd-loop-driver/references/dispatch-recipes.md` | feature-delivery | modify | 镜像（同上） |
 | `docs/reference/commands/analyze.md` | feature-delivery | modify | 只读表述与 owner 对齐；保留 Readers/Reading scenario |
-| `shared/definitions/framework-map.md` | feature-delivery | modify | Feature specs 行指针注记 `analyze-reports/` 目录种类登记（directory-governance §3；不改既有规则正文） |
+| `shared/definitions/framework-map.md` | feature-delivery | modify | 独立注册指针行登记 `analyze-reports/` 目录种类（directory-governance §3；既有 Feature specs 行保持基线字面不改） |
 | `.specify/shared/definitions/framework-map.md` | feature-delivery | modify | 镜像（`sync-mirrors.py --write --only shared` 生成） |
 | `tests/contract/test_analyze_report_persistence.py` | pinned-test | create | 新守卫（FR-020 红/绿用例 + 结构断言） |
 | `tests/contract/test_stage_class_wiring.py` | pinned-test | modify | affected pinned hit：analyze `BASELINE_SHA256` 重测量（126 US5 有意改 analyze 模板正文；`--spec`→`--spec-dir` 接口修复） |
