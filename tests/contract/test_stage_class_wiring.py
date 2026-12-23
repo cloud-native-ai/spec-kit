@@ -193,13 +193,19 @@ BASELINE_COMMIT = "c1cd4600"
 #: is unchanged in substance — stripping the card still restores the frozen body plus that
 #: authored bullet — and only the `implement` pinned value moves. Freshly computed with the
 #: module's own strip_wiring; disclosed in the feature's verification record.
+#: Re-measured 2026-12-23 (Feature 126, merged with master): `templates/commands/analyze.md`
+#: gains Feature 126's authored coverage-interface fix (`--spec <spec-dir>` ->
+#: `python3 .specify/scripts/python/account-clause-coverage.py --spec-dir <spec-dir>`,
+#: plus the persisted-report pointer line), outside the 077 wiring card, on top of the
+#: post-127 compiled Wrap-up line. Freshly computed with the module's own strip_wiring on
+#: the merged tree; disclosed in the feature's verification record.
 BASELINE_SHA256 = {
     "requirements": "290a8f6131cca61a6f98597a12be77be8c97a09c6f6e5de2c0e57ee84b3fa855",
     "clarify": "392e16db981c6a4feafc45e9ba188ead1b28006cdb1430ae9632f05242d3b3d3",
     "plan": "2e760ce96b195d4e85a1797f2a1cf8ec39c900ac90e4e7ef3679664e031ebc01",
     "tasks": "402d9331996e4b62886e9e97dc62cfa7bbc5d0e91e266e884bd69cbae1f292b0",
     "checklist": "6d9b9f5fe508793eaac5e112093e45c2c77ba430f193fc16be3e3ea1c9f5ea95",
-    "analyze": "4f8fe2ee72018b77d63be25412d23df23a7a6a3af28a6d3d726ea6c8546d22a3",
+    "analyze": "362b2e76deb9763ceb2fe5970fe6344003832aef9782629812f5922fda3b42ac",
     "implement": "39ef54189215f61be89e03a5288550ffe19525ce0abc3ccd0ea8d38eef03c800",
 }
 

@@ -1,0 +1,48 @@
+# Final verbatim re-check — 126-analyze-report-persistence (T028 / FR-001 / SC-010)
+# Date: 2026-12-23 (UTC)
+# Method: python3 character comparison of requirements.md payload windows against
+#         test-evidence/verbatim-baseline.json canonical copies (FR-001 windows; line terminators -> \n,
+#         edge blank lines stripped, all other characters preserved verbatim).
+
+COMMAND:
+python3 - <<'PY'
+import hashlib, json, re
+from pathlib import Path
+req = Path('.specify/specs/126-analyze-report-persistence/requirements.md').read_text(encoding='utf-8')
+base = json.loads(Path('.specify/specs/126-analyze-report-persistence/test-evidence/verbatim-baseline.json').read_text(encoding='utf-8'))
+def norm(s):
+    s = s.replace('\r\n', '\n').replace('\r', '\n')
+    lines = s.split('\n')
+    while lines and lines[0].strip() == '': lines.pop(0)
+    while lines and lines[-1].strip() == '': lines.pop()
+    return '\n'.join(lines)
+marker = '**Input**: User description: "'
+i = req.index(marker) + len(marker)
+j = req.index('"', i)
+s1 = norm(req[i:j])
+idx = req.index('## 特性切片（逐字自派发简报 §2）')
+body = req[idx:].split('\n', 1)[1]
+rest = body[body.index('主题：'):]
+m = re.search(r'\n## ', rest)
+s2 = norm(rest[:m.start()] if m else rest)
+def report(name, got, want):
+    ok = got == want
+    print(f"{name}: {'PASS' if ok else 'FAIL'} chars={len(got)} sha256={hashlib.sha256(got.encode('utf-8')).hexdigest()} equal={ok}")
+    return ok
+ok1 = report('section1_input', s1, base['section1']['payload'])
+ok2 = report('section2_slice', s2, base['section2']['payload'])
+print(f"baseline_section1_chars={base['section1']['chars']} baseline_section1_sha256={base['section1']['sha256']}")
+print(f"baseline_section2_chars={base['section2']['chars']} baseline_section2_sha256={base['section2']['sha256']}")
+print(f"requirements_sha256={hashlib.sha256(req.encode('utf-8')).hexdigest()}")
+print(f"baseline_file_sha256={hashlib.sha256(Path('.specify/specs/126-analyze-report-persistence/test-evidence/verbatim-baseline.json').read_bytes()).hexdigest()}")
+print('RESULT=' + ('PASS' if ok1 and ok2 else 'FAIL'))
+PY
+section1_input: PASS chars=113 sha256=f2fdae7b2e665f02ae9fdfb0fbe8fa7b825e4b292db18dd8d7745967a3bb737b equal=True
+section2_slice: PASS chars=595 sha256=3c629a10a81a155f24083bbdd663896774eedbe0a0332487cb64d2a126ce5bf2 equal=True
+baseline_section1_chars=113 baseline_section1_sha256=f2fdae7b2e665f02ae9fdfb0fbe8fa7b825e4b292db18dd8d7745967a3bb737b
+baseline_section2_chars=595 baseline_section2_sha256=3c629a10a81a155f24083bbdd663896774eedbe0a0332487cb64d2a126ce5bf2
+requirements_sha256=5ec86b124e36b16e2c7491afd1063054041c607247226fcf05753f83554a5777
+baseline_file_sha256=83ea8d29bdbee90154eed6c080ad8a16b3f857587b86514c616a9dc099bff723
+RESULT=PASS
+exit_code=0
+requirements_read_only=true (no write to requirements.md in T028; comparison only)

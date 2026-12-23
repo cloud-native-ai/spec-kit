@@ -1,0 +1,13 @@
+# US3 guard run — 126-analyze-report-persistence (T014)
+
+Date: 2026-12-23 (UTC)
+Worktree: .specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+Command:
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_c16_c17_digest_schema_and_match tests/contract/test_analyze_report_persistence.py::test_c18_digest_stale_variants tests/contract/test_analyze_report_persistence.py::test_c18_digest_missing_and_invalid_entries tests/contract/test_analyze_report_persistence.py::test_c19_checker_help_version_and_unknown_option tests/contract/test_analyze_report_persistence.py::test_c19_checker_defaults_and_input_errors tests/contract/test_analyze_report_persistence.py::test_c11_c18_no_authority_branch_unverified_and_first_authority tests/contract/test_analyze_report_persistence.py::test_c11_c18_authority_verbatim_stale_and_reanchor -q
+
+Output:
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_analyze_report_persistence.py::test_c16_c17_digest_schema_and_match tests/contract/test_analyze_report_persistence.py::test_c18_digest_stale_variants tests/contract/test_analyze_report_persistence.py::test_c18_digest_missing_and_invalid_entries tests/contract/test_analyze_report_persistence.py::test_c19_checker_help_version_and_unknown_option tests/contract/test_analyze_report_persistence.py::test_c19_checker_defaults_and_input_errors tests/contract/test_analyze_report_persistence.py::test_c11_c18_no_authority_branch_unverified_and_first_authority tests/contract/test_analyze_report_persistence.py::test_c11_c18_authority_verbatim_stale_and_reanchor -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+.......                                                                  [100%]
+7 passed in 1.53s
+rc=0

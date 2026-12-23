@@ -1,0 +1,35 @@
+# live sync and docs alignment — 126-analyze-report-persistence (T023)
+
+Date: 2026-12-23 (UTC)
+Worktree: .specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+
+## Guard subset via unique runner
+Command:
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_structure_driver_pointer_and_docs_alignment tests/contract/test_analyze_report_persistence.py::test_fr020_e_pointer_list_and_consumer_pointers tests/contract/test_analyze_report_persistence.py::test_fr020_e_fresh_init_distribution tests/contract/test_analyze_report_persistence.py::test_structure_mirrors_and_command_copies_clean tests/contract/test_analyze_report_persistence.py::test_fr020_d_coverage_command_form_and_stale_count_zero -q
+
+Output:
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_analyze_report_persistence.py::test_structure_driver_pointer_and_docs_alignment tests/contract/test_analyze_report_persistence.py::test_fr020_e_pointer_list_and_consumer_pointers tests/contract/test_analyze_report_persistence.py::test_fr020_e_fresh_init_distribution tests/contract/test_analyze_report_persistence.py::test_structure_mirrors_and_command_copies_clean tests/contract/test_analyze_report_persistence.py::test_fr020_d_coverage_command_form_and_stale_count_zero -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+.....                                                                    [100%]
+5 passed in 14.26s
+rc=0
+
+## Live copy parity (generators + cmp)
+python3 scripts/python/sync-mirrors.py --check -> rc=0
+python3 scripts/python/regen-command-copies.py --check -> rc=0
+cmp skills/internal/analyze-artifacts/SKILL.md .specify/skills/internal/analyze-artifacts/SKILL.md -> rc=0
+cmp skills/internal/analyze-artifacts/references/validation-and-report.md .specify/skills/internal/analyze-artifacts/references/validation-and-report.md -> rc=0
+cmp skills/external/sdd-loop-driver/references/stage-prompts.md .specify/skills/sdd-loop-driver/references/stage-prompts.md -> rc=0
+cmp skills/external/sdd-loop-driver/references/dispatch-recipes.md .specify/skills/sdd-loop-driver/references/dispatch-recipes.md -> rc=0
+cmp shared/definitions/analyze-report-definitions.md .specify/shared/definitions/analyze-report-definitions.md -> rc=0
+cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md -> rc=0
+cmp scripts/python/analyze-report-check.py .specify/scripts/python/analyze-report-check.py -> rc=0
+four per-tool analyze copies -> regen-command-copies.py --check rc=0 (generator output match)
+
+## Docs alignment
+docs/reference/commands/analyze.md: **Readers** present, **Reading scenario** present, "does not modify any files" absent, analyze-report-definitions.md pointer present
+Guard test_structure_driver_pointer_and_docs_alignment -> passed
+
+## Existing spec dirs (125 and earlier) untouched
+command: { git diff --name-only 3152eaa21..HEAD -- .specify/specs/; git status --porcelain=v1 -- .specify/specs/ | cut -c4-; } | grep "\\.specify/specs/" | grep -v "126-analyze-report-persistence/"
+result: 0 paths

@@ -1,0 +1,27 @@
+# distribution check — 126-analyze-report-persistence (T022)
+
+Date: 2026-12-23 (UTC)
+Worktree: .specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+Sanctioned temp root: .specify/.tmp/pkg2-fresh-init/proj (git check-ignore .specify/.tmp -> ignored; scratch cleaned at end of evidence capture)
+
+Command:
+PYTHONPATH=<repo>/src python3 -c "from specify_cli import main; main()" init --here --ai qoder --script sh --no-git
+init_rc=0
+
+Downstream artifacts present:
+exists .specify/shared/definitions/analyze-report-definitions.md
+exists .specify/scripts/python/analyze-report-check.py
+exists .specify/skills/internal/analyze-artifacts/SKILL.md
+exists .qoder/commands/speckit.analyze.md
+exists .specify/skills/sdd-loop-driver/references/stage-prompts.md
+exists .specify/skills/sdd-loop-driver/references/dispatch-recipes.md
+
+Content checks in fresh project:
+analyze skill owner pointer count: 3
+analyze skill fixed coverage form count: 1
+analyze command copy owner pointer count: 1
+analyze command copy fixed coverage form count: 1
+owner page §12 digest section present: 1
+driver stage-prompts analyze-reports pointer present: 1
+
+Runtime-store note: no new .specify/ top-level runtime directory is introduced (analyze-reports/ lives inside each per-feature spec dir), so templates/gitignore-specify-template needs no runtime-ignore rule change.

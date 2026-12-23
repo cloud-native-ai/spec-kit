@@ -1,0 +1,99 @@
+# pkg3 gates — 126-analyze-report-persistence (implement pkg3 T024–T032)
+
+**Date**: 2026-12-23 (UTC)
+**Workdir**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Feature base**: `3152eaa216f281b881e5df14ca68180fac3e142c`
+**Candidate tree C**: `922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa` (feat pkg3 commit; both carriers `Planned`)
+**Close-out commit B**: `177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25` (chore close-out B — Planned→Implemented)
+**B^ == C**: `git rev-parse B^` = `922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa` = C → **true**
+**HARD_GATE_BASE_SHA**: `3152eaa216f281b881e5df14ca68180fac3e142c`
+**HARD_GATE_END_SHA** (pre-close-out value written at B): `922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa` (candidate tree C; driver U4 rewrites END to B `177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25` and runs the post-close-out containment reading)
+**Concurrency reading**: requested=24 / effective=1 / effective_reason=single-unit
+
+## Closure verdict (T032)
+
+Command on candidate tree C (clean tree, `git status --porcelain` empty, both carriers `Planned`):
+`python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/126-analyze-report-persistence --repo . --json-out .specify/specs/126-analyze-report-persistence/test-evidence/closure-verdict.json`
+- exit code 0 → **verdict=accept**
+- `claimed_status=Planned` (source: `.specify/features.md`)
+- `reasons=[]`, `waived=[]`
+- `final_path={"pass": 3, "total": 3, "blocked": 0, "deferred": 0, "fail": 0, "partial": 0, "unknown": 0}`
+- `completion_conditions={"every_final_path_pass": true, "no_open_rows": true, "smoke_record_pass": true, "status_row_per_criterion": true}`
+- `tasks={"closed": 32, "deferred": 0, "in_progress": 0, "open": 0}`
+- payload sha256 `84015ccf95818c70607dd203b44f4e911eee1b73c5c2bb929d00d143f39b8e15`
+- identity: `CLOSURE_READING_COMMIT=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`, `CLOSURE_READING_TREE_STATE=candidate-close-out-tree`, `CLOSURE_READING_AT=2026-12-23T12:21:23Z` (in `test-evidence/stage-evidence-index.md`)
+
+Post-B independent rerun (stdout JSON, never overwrites execution-side payload) on close-out tree B:
+- exit code 0 → **verdict=accept**, `claimed_status=Implemented`, `reasons=[]`, `waived=[]`,
+  `final_path={"pass": 3, "total": 3}`, `completion_conditions` all true, `tasks`: closed 32 open 0.
+
+## T024–T032 exec readings
+
+- **T024** boundary decision recorded: `test-evidence/boundary-check.txt`; `efficiency-model.md` §2.1 source+mirror unchanged vs base (sha256 `6de05d7ba24291a4c5f354fe603b3dc5d88e32c814bf5cbf051e7651e6e43d6a`); `scripts/bash` unchanged; zero `run-tests.sh --full` invocations in feature implement evidence; segmented-run per-stage-boundary full baseline regression explicitly **not adopted** (owner §2.1 two-slot budget).
+- **T025** quickstart run: `notes/quickstart-run.md`; fixture in sanctioned `.specify/.tmp/126-pkg3-quickstart` (`check-ignore` before first write: ignored, rc 0); real temporary git fixture (`git init` + commit `fc6158f`); S-3 real runs valid match rc 0 / stale rc 1 / missing-digest rc 1 / invalid rc 1 / input-error rc 2 / repeat run tree hash `69578586…3dbe` unchanged; S-4 `sync-mirrors.py --check` rc 0, `regen-command-copies.py --check` rc 0; S-1/S-2 recorded as 推演 + guard evidence; teardown `rm -rf` rc 0.
+- **T026** docs & claims compliance: `test-evidence/docs-compliance.txt`; owner 12 bilingual headings / 7 bilingual terms; closed-set claim five elements verified (SC-009); docs-sync conclusion `无需记录`; doc-consistency reader faces `reader=not-applicable`, 14 files, findings 0, rc 0.
+- **T027** targeted + related guard suite: `test-evidence/targeted-run.txt` + `targeted-failed.txt`; 10 modules; `1266 passed, 11 failed in 19.10s`, exit 1; all 11 failed names present in baseline (`baseline-failed.txt` 282 names, sha256 `5e3f964e660048625e573ac7fb1ff9012d3be912d47abe04cb1a21d4fc7d5449`); `LC_ALL=C comm -13` sorted unique → 0 lines, rc 0; protected guard files unchanged vs base (0 paths); guard module `test_analyze_report_persistence.py` 40 passed.
+- **T028** final verbatim re-check: `test-evidence/verbatim-check-final.txt`; section1 113 chars sha256 `f2fdae7b2e665f02ae9fdfb0fbe8fa7b825e4b292db18dd8d7745967a3bb737b` equal True; section2 595 chars sha256 `3c629a10a81a155f24083bbdd663896774eedbe0a0332487cb64d2a126ce5bf2` equal True; `RESULT=PASS`; requirements read-only.
+- **T029** scope closure: `test-evidence/scope-closure.txt`; EAS 35 parsed == guard literal pin (`9c1cb7826053f823ae0f54c54d85d7c9ada3b2593e6d0a76583380ab37c008a0`); guard `test_c33_eas_drift_guard_literal_pin` 1 passed rc 0 (add/remove drills red); change set base..C/B = 149 paths at final (EAS 35 + spec family 89 + Wrap-up 23 + observer 2), **violation 0**; existing spec dirs (125 and earlier) zero change; boundary owner zero change; no new top-level `.specify/` store.
+- **T030** two lifecycle carriers synced (Planned on C): `.specify/features/126-analyze-report-persistence.md` (implement Status Tracking row, Key Changes item 11, Last Updated) + `.specify/features.md` 126 row + global Last Updated (header+row same trip; Total Features 121; data rows 121; 126 row 9 columns).
+- **T031** `verification.md` closed: SC-001…SC-010 blocks (`_status`/`_value`/`_note`, final-path SC-001..SC-003 pass; supporting SC-004..SC-010 pass), in-scope `RS-006_joint_acceptance=pass` / `RS-007_joint_acceptance=pass` / `RS-008_joint_acceptance=pass`, `deferred_tasks=` empty, one three-key smoke record (`smoke_command=bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_analyze_report_persistence.py`, `smoke_exit_code=0`, `smoke_evidence_path=.specify/specs/126-analyze-report-persistence/test-evidence/smoke-2026-12-16.txt`; raw `40 passed in 12.84s`, exit 0).
+- **T032** Completion Gate final readings recorded in `verification.md` § Completion Gate readings; candidate tree C committed; closure accept on C; close-out B flipped both carriers with payload/identity/receipt in the single close-out commit.
+
+## Deterministic gates
+
+### GATE-1 — targeted + related guard suite: zero NEW failures vs baseline
+
+Command (unique runner; final tree before C):
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_analyze_report_persistence.py tests/contract/test_clause_coverage.py tests/contract/test_expression_compatibility.py tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_validation_carrier_contract.py tests/contract/test_objective_analysis_gate.py tests/contract/test_confirmation_gates_sweep.py tests/contract/test_decision_governance_contracts.py tests/contract/test_mirror_parity_suite.py tests/contract/test_registry_completeness.py --names-out .specify/specs/126-analyze-report-persistence/test-evidence/targeted-failed.txt`
+- result: `1266 passed, 11 failed in 19.10s`, exit code 1 (all 11 baseline-known)
+- failure names (11): test_clause_coverage.py::test_c5_gate_budget_is_unchanged_by_the_owner_document; test_confirmation_gates_sweep.py::test_no_reversible_gates_remain_blocking; test_confirmation_gates_sweep.py::test_residual_total_within_sc002_target; test_decision_governance_contracts.py::test_gate_neutrality; test_expression_compatibility.py::test_c1_skill_inventory_is_frozen, ::test_c1_zero_new_commands, ::test_c5_non_wiring_files_keep_their_frozen_hashes, ::test_c5_untouchable_framework_paths_are_unchanged, ::test_c5_wiring_surface_is_closed, ::test_c6_feedback_step_edit_is_additive_single_line, ::test_c9_pre_completion_specs_stay_byte_identical
+- baseline: `.specify/specs/126-analyze-report-persistence/baseline-failed.txt` 282 entries sha256 `5e3f964e660048625e573ac7fb1ff9012d3be912d47abe04cb1a21d4fc7d5449`
+- `LC_ALL=C comm -13 <(LC_ALL=C sort -u baseline) <(LC_ALL=C sort -u current)` → 0 lines, rc 0; membership grep -Fx 11/11 in baseline
+- verdict: **PASS**
+
+### GATE-2 — mirror obligations byte-identical, no NEW drift
+
+- `python3 scripts/python/sync-mirrors.py --check` → rc 0: templates 23 / skills-external 540 / skills-internal 163 / agents 20 / scripts 141 / shared 141 files byte-identical; 6 projections ok; no NEW drift vs pre-edit baseline
+- `python3 scripts/python/regen-command-copies.py --check` → rc 0: `OK: all per-tool command copies match the source templates.`
+- `cmp` rc 0 for 7 touched source/mirror pairs: owner doc, checker, analyze SKILL, validation-and-report, framework-map, stage-prompts, dispatch-recipes
+- verdict: **PASS**
+
+### GATE-3 — no open task rows
+
+- `grep -cE '^- \[[ >]\]' .specify/specs/126-analyze-report-persistence/tasks.md` → 0
+- `grep -cE '^- \[>\]'` → 0; closed rows `[x]` T001–T032 → 32; `deferred_tasks=` empty
+- verdict: **PASS**
+
+### GATE-4 — final-path SC pass + smoke record present
+
+- `SC-001_status=pass`, `SC-002_status=pass`, `SC-003_status=pass` (final-path 3/3; supporting SC-004..SC-010 all pass)
+- smoke keys exactly once each: `smoke_command=` (`bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_analyze_report_persistence.py`), `smoke_exit_code=0`, `smoke_evidence_path=.specify/specs/126-analyze-report-persistence/test-evidence/smoke-2026-12-16.txt`; evidence file exists non-empty (`test -s` rc 0; raw `40 passed in 12.84s`, exit 0)
+- verdict: **PASS**
+
+### GATE-5 — red-run record complete and valid
+
+- (A) block-scan awk exits 0: one `## Red-run record — tests/contract/test_analyze_report_persistence.py` block carries all five keys exactly once; no red-run key outside a labeled block
+- (B) `red_run_exit_code=` count 1 equals numeric-nonzero count 1
+- (C) `red_run_failing_count=` count 1 equals positive count 1 (37)
+- (D) `red_run_evidence_path=.specify/specs/126-analyze-report-persistence/test-evidence/red-first-2026-12-16.txt` exists non-empty (`test -s` rc 0)
+- (E) `red_run_command=` count 1 equals non-empty count 1; names/count agreement 37 = 37 sorted unique
+- verdict: **PASS**
+
+### Supporting deterministic gates
+
+- `python3 scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md` → rc 0; 5 files / 33 clauses (5+6+9+7+6)
+- `python3 scripts/python/validate-tasks.py .specify/specs/126-analyze-report-persistence/tasks.md --json` → rc 0; `status=PASS errors=0 warnings=0 green_claims=33`
+- `python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence` → rc 0; `status: ok`; claimed clauses 33; FR 23/23; uncovered-beyond-baseline 0; companion claimed clauses 33 / FR universe 23
+- definition-point predicate: hits = {`shared/definitions/analyze-report-definitions.md`}, count = 1
+- scope closure: 149 paths, violation 0; EAS 35/35; pin sha `9c1cb7826053f823ae0f54c54d85d7c9ada3b2593e6d0a76583380ab37c008a0`; budget owner zero change; existing spec dirs zero change
+- gitignore gate classify: C candidate set 15/15 intended denied 0 rc 0; B candidate set 6/6 intended denied 0 rc 0; temporary quickstart fixture `check-ignore` ignored rc 0 before first write (cleaned)
+- post-B closure rerun: verdict accept (`claimed_status=Implemented`), final_path 3/3 pass, reasons=[], waived=[]
+
+## Constraint / disclosure
+
+- **PLAN-EDIT**: none in pkg3 (no plan/contract/design change; pkg2 PLAN-EDIT records remain as-is).
+- **HARD_GATE**: BASE=`3152eaa216f281b881e5df14ca68180fac3e142c`; END pre-close-out=C=`922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`; target after U4 rewrite=B=`177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25` (B^==C).
+- **Pre-existing dirty files**: three verifier outputs under `test-evidence/` (`verify-implement-pkg1.md`, `verify-implement-pkg2.md`, `verify-implement-pkg2-fix1.md`) were line evidence left untracked at pkg3 start; committed in C as `spec-126-family` line evidence to leave the candidate tree clean. No other pre-existing dirty file committed or restored.
+- **Smoke command**: recorded without leading environment assignment per `verification-log-template.md` (`bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_analyze_report_persistence.py`); executed verbatim; raw output archived.
+- **Concurrency**: requested=24 / effective=1 / effective_reason=single-unit.
+- **Anomalies**: 未发现异常
