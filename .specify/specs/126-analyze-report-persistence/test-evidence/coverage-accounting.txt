@@ -1,22 +1,43 @@
-# Clause coverage accounting — 126-analyze-report-persistence (tasks stage)
+# Clause coverage accounting — 126-analyze-report-persistence (implement pkg1 / T002)
 
-**Date**: 2026-12-16
-**Stage**: tasks (T002 in tasks.md; generation-time freeze re-captured at implement pre-flight)
-**Commands** (repo root; read-only engine; the freeze command's redirect is the only write):
+**Date**: 2026-12-23 (implement-start re-freeze; tasks-stage reading dated 2026-12-16)
+**Stage**: implement / pkg1 / Setup (T002)
+**Tree**: HEAD `e8280176b431` (feature base `3152eaa21`; worktree `126-analyze-report-persistence`, pre-source-edit)
+**Engine**: read-only `account-clause-coverage.py` (the freeze command's redirect is the only write)
+
+## Baseline freeze
 
 ```text
 $ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence --freeze > .specify/specs/126-analyze-report-persistence/coverage-baseline.txt
-# rc 0; baseline = 787 lines (2 header lines + 785 sorted names); header base-sha 403894c53562;
-# frozen-from: .specify/specs/*/contracts/* excluding 126-analyze-report-persistence;
-# files: 417 (parsed 314 + named 103)
-
-$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence
-# rc 0
+# rc 0; 787 lines (2 header lines + 785 sorted UNCOVERED names)
+# header frozen-from: .specify/specs/*/contracts/* excluding 126-analyze-report-persistence
+# header files: 417 (parsed 314 + named 103)
+# header base-sha: e8280176b431 (implement-start HEAD)
 ```
 
-**Readings** (claim-time reading, not a gate verdict; from the accounting command's own output; 785 baseline-internal UNCOVERED lines elided):
+**Baseline referent record (C-33 / SC-009)**: feature base `3152eaa21`; comparison-unit
+reference for this feature's change set. The freeze header records the worktree HEAD at
+freeze time (`e8280176b431`).
+
+**Re-capture delta vs tasks-stage freeze** (`base-sha: 403894c53562` → `e8280176b431`):
 
 ```text
+$ diff <(grep -v '^#' .specify/specs/126-analyze-report-persistence/coverage-baseline.txt) <(grep -v '^#' /tmp/coverage-baseline-new.txt)
+names_diff_rc=0
+# 787 lines vs 787 lines; name list byte-identical (785 names)
+```
+
+Classification (implement-feature § Step 0): HEAD-only base-sha re-capture — the corpus
+(`.specify/specs/*/contracts/*` excluding 126) is unchanged since the tasks-stage freeze;
+the commits advancing HEAD are this feature's own analyze/repair records and the E2 baseline
+commit, none of which touch corpus contracts. No name-level drift; treated as
+first-capture/re-capture of the same corpus with HEAD provenance updated.
+
+## Accounting reading (claim-time reading, not a gate verdict)
+
+```text
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence
+# rc 0; stderr empty
 spec-dir: .specify/specs/126-analyze-report-persistence
 corpus:   .specify/specs/*/contracts/*
 owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
@@ -47,5 +68,8 @@ companion (must be non-empty on a green run): claimed clauses 33, scanned files 
 0 error(s), 1 warning(s)
 status: ok
 ```
+
+(The 785 baseline-internal `UNCOVERED:` lines are elided here; they are byte-identical to
+the frozen `coverage-baseline.txt` names, so `uncovered beyond baseline: 0`.)
 
 **Verdict boundary**: claim-time reading only — not a gate verdict.
