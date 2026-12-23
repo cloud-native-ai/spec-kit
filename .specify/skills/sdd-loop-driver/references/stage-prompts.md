@@ -89,7 +89,7 @@ analyze 等声明只读的阶段沿用同一三段骨架，但第①/②段 MUST
 阶段完成判定由**独立校验步骤**执行——校验者不是该阶段的执行子代理（由主代理自身核验，或另行派发一个校验子代理）。四条件同时成立才判完成：
 
 1. **哨兵（必要条件）**：本次阶段输出的最后一行是 `<STAGE>-DONE`。日志正文中出现的历史回显不算——只认本次输出末尾。
-2. **产物核验（充分条件之一）**：`git log` 出现该阶段的新增提交；该阶段的 spec 产物文件存在（requirements 阶段 → requirements.md；plan 阶段 → plan.md；tasks 阶段 → tasks.md；checklist 阶段 → checklists/ 目录新增清单文件；analyze 阶段 → findings 报告正文输出于本次阶段日志——只读命令不产新提交，哨兵 + 报告正文即产物，git log 新增提交对该阶段不作要求；implement 阶段 → 代码提交与测试；review 阶段 → review 产物）。
+2. **产物核验（充分条件之一）**：`git log` 出现该阶段的新增提交；该阶段的 spec 产物文件存在（requirements 阶段 → requirements.md；plan 阶段 → plan.md；tasks 阶段 → tasks.md；checklist 阶段 → checklists/ 目录新增清单文件；analyze 阶段 → 产物核验指向 `<spec-dir>/analyze-reports/round-<NN>/` 最新轮次（现存 `round-NN` 最大编号）的持久化 `report.md` 与 `findings.jsonl`（路径/轮次规则归 `shared/definitions/analyze-report-definitions.md` § 1/§ 2/§ 3）；阶段日志可保留为补充而不再是唯一产物，只读命令不产新提交，git log 新增提交对该阶段不作要求（analyze 仍对分析对象产物只读，获准写面仅限该持久化载体与既有 Wrap-up 记账——owner § 5）；implement 阶段 → 代码提交与测试；review 阶段 → review 产物）。
 3. **纪律合规抽查（充分条件之二）**：第②段的执行要求未被违反——脏文件未被提交/还原、无未授权 push、假设已记录。
 4. **Wrap-up 记账核验（记账条件）**：按该阶段的命令身份（`/speckit.<stage>`）或对应技能身份（`skill:<name>`），在 `session/` 找到 run-determination 记录、在 `feedback/` 找到对应 feedback 条目（引擎返回 `simple-unit` 或 `duplicate` 的跳过同样计入满足）；有特性上下文（spec 目录存在）时，该条目 MUST 带 `--feature` 且与当前 requirement key 一致。阶段输出 `WRAPUP-DEFERRED` 时，驱动者 MUST 在放行前亲自补跑三步（命令取自该阶段命令或技能的 Wrap-up），并把结果指针写入状态脊的 `wrapup` 字段；未补跑即判 INCOMPLETE。
 
