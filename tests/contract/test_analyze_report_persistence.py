@@ -1689,14 +1689,16 @@ def test_structure_framework_map_and_pinned_literals():
     validation_text = (
         ROOT / "skills/internal/analyze-artifacts/references/validation-and-report.md"
     ).read_text(encoding="utf-8")
-    for token in ("Dispatch carrier", "workers, never sessions", "git status --porcelain",
+    validation_norm = " ".join(validation_text.split()).lower()
+    for token in ("dispatch carrier", "workers, never sessions", "git status --porcelain",
                   "propagation_surface", "category initial",
                   "must not carry a scope-letter prefix", "systemic observations",
                   "must not be dispatched to this wave as critical/high"):
-        assert token in validation_text, f"validation-and-report.md lost pinned literal {token!r}"
+        assert token in validation_norm, (
+            f"validation-and-report.md lost pinned literal {token!r}")
 
     features_text = (ROOT / ".specify/features.md").read_text(encoding="utf-8")
-    header = re.search(r"Total Features\s*:\s*(\d+)", features_text)
+    header = re.search(r"Total Features\**\s*:\s*\**\s*(\d+)", features_text)
     assert header
     assert int(header.group(1)) == len(re.findall(r"^\| \d{3} \|", features_text, re.M))
 

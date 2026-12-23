@@ -73,7 +73,10 @@ read-only validation subagent.**
 
 ## 6. Compact analysis report
 
-Output a Markdown report. **No file writes.**
+Output a Markdown report persisted at `<spec-dir>/analyze-reports/round-<NN>/report.md` (findings
+main table plus the tables below). Analysis artifacts remain strictly read-only; the sanctioned
+write surface and the carrier/ledger contract are owned by
+`shared/definitions/analyze-report-definitions.md` (§ 2, § 3, § 5).
 
 | ID | Category | propagation_surface | Severity | Location(s) | Summary | Recommendation |
 |----|----------|---------------------|----------|-------------|---------|----------------|
