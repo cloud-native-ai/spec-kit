@@ -1,0 +1,20 @@
+# Plan-derived coverage evidence — 137-file-spacetime-coordinate (tasks stage, 2026-12-23)
+eas_members=27
+coverage_table_rows=33
+eas_members_uncovered=0
+eas_orphan_entries=0
+affected_pinned_entries=6
+affected_pinned_targets:
+  tests/contract/test_path_time_positioning_owner.py (F-1 line 82; F-2 lines 348,351,434; F-3 lines 1,46,515,526; F-4 lines 80,345; F-9 lines 37,38,196,213,412,445)
+  tests/contract/test_path_time_positioning_grammar.py (F-1 22 lines; F-2 53 lines; F-9 line 595)
+  tests/contract/test_path_time_positioning_engine.py (F-1 31 lines; F-2 21 lines; F-4 7 lines)
+  tests/contract/test_path_time_positioning_declarations.py (F-1 9 lines; F-2 lines 68-69; F-4 6 lines; F-6 13 lines)
+  tests/contract/test_path_time_positioning_wiring.py (F-1 line 182; F-2 lines 183-184; F-3 line 678)
+  tests/integration/test_path_time_positioning_init.py (F-3 lines 1,105; F-4 lines 110,144,145)
+# 33 coverage rows = 27 Expected Artifact Set members + 6 Fact Impact Sweep affected pinned-test files; zero EAS members uncovered; zero orphan entries.
+claims contracts/coordinate-grammar.contract.md: count=16 unique=16 sorted=True range=C-01..C-16
+claims contracts/declaration-and-wiring.contract.md: count=15 unique=15 sorted=True range=C-38..C-52
+claims contracts/engine-interface.contract.md: count=21 unique=21 sorted=True range=C-17..C-37
+total_claims=52 unique=52
+# Recompute: awk '/^### Expected Artifact Set/,/^### Mirror Obligations/' plan.md | grep -c '^| `'  -> 27
+# Recompute: grep -cE '^- \*\*C-[0-9]+\*\*' contracts/*.md -> 16 + 21 + 15 = 52
