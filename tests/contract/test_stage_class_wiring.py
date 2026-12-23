@@ -173,13 +173,21 @@ BASELINE_COMMIT = "c1cd4600"
 #: with the registered banner refresh; the registry owns the compiled output, so the
 #: pin follows it instead of freezing a pre-121 fingerprint. Freshly computed with the
 #: module's own strip_wiring; disclosed in the feature's verification record.
+# 2026-12-23 126 (US5) re-measures the `analyze` row alone: Feature 126's coverage
+# interface fix changes the authored body outside the 077 card (`--spec <spec-dir>` ->
+# `python3 .specify/scripts/python/account-clause-coverage.py --spec-dir <spec-dir>`,
+# plus the persisted-report pointer line). Measured with this module's own
+# `strip_wiring` + `_sha256_text` per the documented legitimate-edit path above; the
+# other six rows are untouched and the assertion keeps its shape: *stripping the card
+# restores the pinned bytes*.
 BASELINE_SHA256 = {
     "requirements": "2cb26c3e714f56b7e6af40beab720d12d47736cc5ed78b25da6e66a2648f2f75",
     "clarify": "8e60025769ddbdc317455b4b9f6157065906353f3e4432fce86b310412ca8bcd",
     "plan": "0b31723f58f509c51d0b7de72e2fc8442b62d90ec72d40cdcd6f0ba900ccfb17",
     "tasks": "f5c50f47ba755ef23e9d61f315806722221536ff93d1a91ffc437fc27ec0dc30",
     "checklist": "f26a112cfa6a322060d9f6fcc0f09c40ba7258c6a9138f1023bd29a4fcfe0ce8",
-    "analyze": "be7cc9a7dcf1dea439f39f7a050b0d4d2e4971c03e691acfb94facf57b89f826",
+    # analyze re-measured 2026-12-23 (126 US5 coverage --spec→--spec-dir interface fix; intended template body change)
+    "analyze": "1afe5a14276e4b65891032b8e7e9947cd6e1704a1d67d4fbebd43ba94b763ccf",
     "implement": "a25cce08287574a898ee13a8d8012974114f7b06f70afc906edf07d57f280131",
 }
 

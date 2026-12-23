@@ -91,7 +91,7 @@
 
 **Gates Status**: ✅ All gates pass — 26/26 rows Pass，无 Fail / Partial 行。
 
-**Re-check after Phase 1**: 2026-12-16 — 设计产物（`research.md`、`data-model.md`、5 份契约、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 33 条主条款覆盖 FR-001…FR-023 与 SC-001…SC-010（`feature-ref.md` 映射表）；② 契约 C-01…C-33 连续且可被 `clause_extract` 解析；③ 载体路径/ID/disposition/digest/检查器 CLI 在 data-model、契约、quickstart 与 requirements 间一致；④ 变更集 ⊆ C-33 允许差异集（EAS 具名成员 ∪ 126 spec 路径族 ∪ Wrap-up 记账记录族 ∪ 本线 observer 实例路径）；⑤ Fact Impact Sweep 无 affected 既有测试、新守卫列入 EAS。
+**Re-check after Phase 1**: 2026-12-16 — 设计产物（`research.md`、`data-model.md`、5 份契约、`quickstart.md`、`feature-ref.md`）落盘后复跑本表：26 行维持 Pass。复检要点：① 33 条主条款覆盖 FR-001…FR-023 与 SC-001…SC-010（`feature-ref.md` 映射表）；② 契约 C-01…C-33 连续且可被 `clause_extract` 解析；③ 载体路径/ID/disposition/digest/检查器 CLI 在 data-model、契约、quickstart 与 requirements 间一致；④ 变更集 ⊆ C-33 允许差异集（EAS 具名成员 ∪ 126 spec 路径族 ∪ Wrap-up 记账记录族 ∪ 本线 observer 实例路径）；⑤ Fact Impact Sweep 无 affected 既有测试、新守卫列入 EAS（2026-12-23 closure-repair 更新：F-10 `affected` — `tests/contract/test_stage_class_wiring.py` 的 analyze 剥离字节钉因 126 US5 有意模板正文改动重测量，pin 随同趟更新）。
 
 ## Decision Tensions
 
@@ -232,6 +232,7 @@ tests/contract/test_analyze_report_persistence.py                # 新守卫（F
 | `shared/definitions/framework-map.md` | feature-delivery | modify | Feature specs 行指针注记 `analyze-reports/` 目录种类登记（directory-governance §3；不改既有规则正文） |
 | `.specify/shared/definitions/framework-map.md` | feature-delivery | modify | 镜像（`sync-mirrors.py --write --only shared` 生成） |
 | `tests/contract/test_analyze_report_persistence.py` | pinned-test | create | 新守卫（FR-020 红/绿用例 + 结构断言） |
+| `tests/contract/test_stage_class_wiring.py` | pinned-test | modify | affected pinned hit：analyze `BASELINE_SHA256` 重测量（126 US5 有意改 analyze 模板正文；`--spec`→`--spec-dir` 接口修复） |
 | `.specify/features/126-analyze-report-persistence.md` | lifecycle-target | modify | `Draft → Planned` + `## Planned Delivery` 指针 + plan 事实 |
 | `.specify/features.md` | lifecycle-target | modify | 126 行状态 `Draft → Planned` 与 Last Updated（表头同趟） |
 
@@ -261,7 +262,7 @@ tests/contract/test_analyze_report_persistence.py                # 新守卫（F
 `data-model.md` 不复写该形状，也不声明本节之外的字段细化。Do not define a second shape.
 
 **Scope**: `tests/`（`--include=*.py`）——扫描面的判据是「既有钉住断言的宿主树」；本特性新增/修改的 token、计数与措辞若会改动既有断言，只可能通过 `tests/` 下的断言发生。所有命令以仓库根为相对基准、可复算。
-**Reading**: hits — `affected: 0`（9 条事实类：4 条零命中（F-1、F-3、F-5、F-6），5 条仅有 `coincidental` 命中（F-2、F-4、F-7、F-8、F-9）；全部命中的完整清单如下）。
+**Reading**: hits — `affected: 1`（10 条事实类：4 条零命中（F-1、F-3、F-5、F-6），5 条仅有 `coincidental` 命中（F-2、F-4、F-7、F-8、F-9），1 条 `affected`（F-10：`tests/contract/test_stage_class_wiring.py` analyze 剥离字节钉重测量）；全部命中的完整清单如下）。
 
 ### F-1 — token: 新载体/owner/检查器名称与新建路径
 
@@ -347,6 +348,14 @@ tests/contract/test_analyze_report_persistence.py                # 新守卫（F
   - coincidental `tests/contract/test_registry_completeness.py:50,51` — reason: 动态解析 `Total Features` 并与行数比较；本线只改 126 行 Status/Last Updated、不改行数（121），断言保持绿。
   - coincidental `tests/integration/test_migrate_us2_safety.py:394,400,424` — reason: 迁移夹具示例文本，与当前 registry 无关。
 
+### F-10 — token: 077 stage-class 守卫的 analyze 剥离字节钉
+
+- **pattern**: `'be7cc9a7dcf1|1afe5a14276e'`
+- **scope**: `tests/`（`--include=*.py`）
+- **command**: `grep -rnE 'be7cc9a7dcf1|1afe5a14276e' tests/ --include='*.py'`
+- **hits**:
+  - affected `tests/contract/test_stage_class_wiring.py` — current: `be7cc9a7dcf1dea439f39f7a050b0d4d2e4971c03e691acfb94facf57b89f826` — expected re-pin: `1afe5a14276e4b65891032b8e7e9947cd6e1704a1d67d4fbebd43ba94b763ccf`
+
 ## Execution Premises
 
 Owner of this table's shape, its `Status` and `Decision` value domains and its invalid-row rule: `shared/workflow/acceptance-hardening.md` § Execution Premises — this plan carries the column set and nothing else.
@@ -357,7 +366,7 @@ Owner of this table's shape, its `Status` and `Decision` value domains and its i
 | EP-002 | `account-clause-coverage.py` 的真实 CLI 接受位置参数与 `--spec-dir`，拒绝 `--spec`（exit 2）；既有 `test_clause_coverage.py` 的 `--spec` 子串断言对 `--spec-dir` 仍成立 | M-03（`--spec` rc=2 / `--spec-dir` rc=0；argparse L573/584/587；guard L1078） | verified | — |
 | EP-003 | 唯一测试入口 `scripts/bash/run-tests.sh` 能收集新增契约守卫并支持定向/全量名级比较 | `bash scripts/bash/run-tests.sh --help` 实测给出 `usage/options/side-effects/exit-codes` 与 `--names-out`/`--full`（M-09 基线读数）；新增守卫收集待 implement 实测 | unverified | — |
 | EP-004 | 分发脚本（`sync-mirrors.py` / `regen-command-copies.py` / `specify init` 复制路径）覆盖本线触达的源（skills/internal、skills/external、templates/commands、shared、scripts；docs 不属复制面） | M-04（sync-mirrors --check rc 0 六对；MIRROR_PAIRS L93–99；regen --check rc 0；`copy_local_templates` L2441 复制 scripts/templates/skills/shared 并生成 per-tool 副本） | verified | — |
-| EP-005 | 既有相关守卫（`test_clause_coverage.py`、`test_closed_set_claims.py`、`test_expression_compatibility.py`、`test_mirror_parity_suite.py` 等）在位且允许加法式扩展与同趟钉值更新 | M-07（各守卫钉值行号与标记实测；`test_mirror_parity_suite.py` 动态派生镜像对；Fact Impact Sweep `affected: 0`） | verified | — |
+| EP-005 | 既有相关守卫（`test_clause_coverage.py`、`test_closed_set_claims.py`、`test_expression_compatibility.py`、`test_mirror_parity_suite.py` 等）在位且允许加法式扩展与同趟钉值更新 | M-07（各守卫钉值行号与标记实测；`test_mirror_parity_suite.py` 动态派生镜像对；Fact Impact Sweep `affected: 1`：F-10 `test_stage_class_wiring.py` analyze 字节钉重测量，见 § Fact Impact Sweep） | verified | — |
 | EP-006 | 只读证明（`git status --porcelain`）可在持久化落盘前执行，或在声明路径排除后可复算；validator 无写盘副作用 | M-01（`validation-and-report.md` §5.5 Read-only proof 要求 `git status --porcelain` unchanged；持久化位于 wave 之后，C-06 设计；当前工作树 clean） | verified | — |
 
 ## Inherited Blockers

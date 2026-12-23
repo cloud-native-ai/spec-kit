@@ -22,7 +22,7 @@ Covers FR-020 (a)-(e), FR-021 checker probes and the C-33 EAS drift guard (case 
   mirror parity, fresh-init distribution, driver pointers, docs alignment;
 * (f) C-33 EAS drift guard: parse plan.md § Expected Artifact Set table member
   set and compare against this guard's embedded literal expected member list
-  (35 path literals; add/remove a row goes red; non-circular).
+  (36 path literals; add/remove a row goes red; non-circular).
 
 Red-first contract: while the owner page, checker script or wiring edits are
 absent, every failure carries an explicit ``artifact missing:`` assertion —
@@ -80,10 +80,10 @@ CLAUSE_COVERAGE_TEST = ROOT / "tests/contract/test_clause_coverage.py"
 ID_RE = re.compile(r"^[A-Z]-\d{2}$")
 LOCUS_RE = re.compile(r"^[^:\n]+:[0-9]+$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
-EXPECTED_EAS_PIN_SHA256 = "9c1cb7826053f823ae0f54c54d85d7c9ada3b2593e6d0a76583380ab37c008a0"
+EXPECTED_EAS_PIN_SHA256 = "43f276d0425c0b365f0757e0db1458ea34193f6419038819f5a6ba3000b7567e"
 
 # Independent literal expected EAS named-member list (C-33 / SC-009 / T003(f)).
-# 35 repo-relative path literals, table order. This literal is the pin; the test
+# 36 repo-relative path literals, table order. This literal is the pin; the test
 # parses plan.md § Expected Artifact Set and compares it against this list. It
 # never references the allowed-delta definition itself (non-circular).
 EXPECTED_EAS_MEMBERS = (
@@ -120,6 +120,7 @@ EXPECTED_EAS_MEMBERS = (
     "shared/definitions/framework-map.md",
     ".specify/shared/definitions/framework-map.md",
     "tests/contract/test_analyze_report_persistence.py",
+    "tests/contract/test_stage_class_wiring.py",
     ".specify/features/126-analyze-report-persistence.md",
     ".specify/features.md",
 )
@@ -1779,8 +1780,8 @@ def _parse_eas_members(plan_text: str):
 
 def test_c33_eas_drift_guard_literal_pin():
     plan = _require_file(PLAN, "plan.md for the EAS table").read_text(encoding="utf-8")
-    assert len(EXPECTED_EAS_MEMBERS) == 35
-    assert len(set(EXPECTED_EAS_MEMBERS)) == 35
+    assert len(EXPECTED_EAS_MEMBERS) == 36
+    assert len(set(EXPECTED_EAS_MEMBERS)) == 36
     pin = hashlib.sha256("\n".join(sorted(EXPECTED_EAS_MEMBERS)).encode("utf-8")).hexdigest()
     assert pin == EXPECTED_EAS_PIN_SHA256, f"guard literal pin sha drifted: {pin}"
     parsed = _parse_eas_members(plan)
@@ -1796,7 +1797,7 @@ def test_c33_eas_drift_guard_literal_pin():
         if not (line.startswith("|") and "`shared/definitions/analyze-report-definitions.md`" in line)
     )
     assert _parse_eas_members(removed) != list(EXPECTED_EAS_MEMBERS)
-    assert len(_parse_eas_members(removed)) == 34
+    assert len(_parse_eas_members(removed)) == 35
 
 
 def test_existing_protected_guard_pins_preserved():

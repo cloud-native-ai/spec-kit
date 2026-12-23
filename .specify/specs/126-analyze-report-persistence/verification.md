@@ -56,11 +56,11 @@ SC-008_value=deterministic guard suite green via unique entry: guard module test
 SC-008_note=supporting path: evidence test-evidence/targeted-run.txt; test-evidence/targeted-failed.txt; test-evidence/smoke-2026-12-16.txt; verification.md red-run record
 
 SC-009_status=pass
-SC-009_value=scope closure (Closed-Set Claims five elements, C-33): baseline 3152eaa21; comparison unit git diff --name-only 3152eaa21..HEAD ∪ unignored working-tree changes; change set 149 paths at candidate tree C = EAS 35 members (35/35 present; guard literal pin sha 9c1cb7826053f823ae0f54c54d85d7c9ada3b2593e6d0a76583380ab37c008a0; parsed table == literal, add/remove drills red-pinned; test_c33_eas_drift_guard_literal_pin passed) + 126 spec path family 89 + Wrap-up record family 23 + observer instance paths 2; violation count 0; budget owner efficiency-model.md unchanged; existing spec dirs (125 and earlier) unchanged; no new top-level .specify store/daemon/service
-SC-009_note=supporting path: evidence test-evidence/scope-closure.txt; test-evidence/boundary-check.txt; verification.md § Scope readings; test-evidence/pkg3-gates.txt
+SC-009_value=scope closure (Closed-Set Claims five elements, C-33): baseline 3152eaa21; comparison unit git diff --name-only 3152eaa21..HEAD ∪ unignored working-tree changes; closure-repair change set 174 paths = EAS 36 members (36/36 present; guard literal pin sha 43f276d0425c0b365f0757e0db1458ea34193f6419038819f5a6ba3000b7567e; parsed table == literal, add/remove drills red-pinned; test_c33_eas_drift_guard_literal_pin passed) + 126 spec path family 105 + Wrap-up record family 31 + observer instance paths 2; violation count 0; budget owner efficiency-model.md unchanged; existing spec dirs (125 and earlier) unchanged; no new top-level .specify store/daemon/service
+SC-009_note=supporting path: evidence test-evidence/scope-closure.txt; test-evidence/boundary-check.txt; verification.md § Scope readings; test-evidence/pkg3-gates.txt; test-evidence/closure-repair-gates.txt
 
 SC-010_status=pass
-SC-010_value=final verbatim re-check PASS: **Input** payload 113 chars sha256 f2fdae7b2e665f02ae9fdfb0fbe8fa7b825e4b292db18dd8d7745967a3bb737b equal to baseline canonical; §2 slice 595 chars sha256 3c629a10a81a155f24083bbdd663896774eedbe0a0332487cb64d2a126ce5bf2 equal to baseline canonical; requirements sha256 5ec86b124e36b16e2c7491afd1063054041c607247226fcf05753f83554a5777; docs read-only wording aligned to owner with Readers/Reading scenario preserved; docs-sync conclusion 无需记录 (T026); doc-consistency reader findings 0; bilingual core concepts at owner definition site (12 bilingual headings / 7 bilingual terms); dated counts/paths
+SC-010_value=final verbatim re-check PASS: **Input** payload 113 chars sha256 f2fdae7b2e665f02ae9fdfb0fbe8fa7b825e4b292db18dd8d7745967a3bb737b equal to baseline canonical; §2 slice 595 chars sha256 3c629a10a81a155f24083bbdd663896774eedbe0a0332487cb64d2a126ce5bf2 equal to baseline canonical; requirements sha256 16b17ebdefeb45310c5e9c2ff395e6552886c101ba89032e6a233bd2aa1774d3 (closure-repair SC-009 EAS count 35→36 sync; verbatim windows unchanged PASS); docs read-only wording aligned to owner with Readers/Reading scenario preserved; docs-sync conclusion 无需记录 (T026); doc-consistency reader findings 0; bilingual core concepts at owner definition site (12 bilingual headings / 7 bilingual terms); dated counts/paths
 SC-010_note=supporting path: evidence test-evidence/verbatim-check-final.txt; test-evidence/verbatim-baseline.json; test-evidence/docs-compliance.txt; test-evidence/verbatim-check.txt
 
 # -- Joint acceptance (one row per in-scope runtime-stack row) --
@@ -89,15 +89,23 @@ notes=SC blocks/RS joint-acceptance/smoke record written at T031; GATE readings 
   `test-evidence/boundary-check.txt`.
 - **T029 scope closure (SC-009 / C-33)**: baseline referent `3152eaa216f281b881e5df14ca68180fac3e142c`;
   comparison unit = `git diff --name-only 3152eaa21..HEAD` ∪ unignored working-tree changes
-  (`git status --porcelain`); allowed delta = plan EAS 35 named members (guard literal pin
-  `9c1cb7826053f823ae0f54c54d85d7c9ada3b2593e6d0a76583380ab37c008a0`, parsed table == literal and
-  add/remove drills red) ∪ `.specify/specs/126-analyze-report-persistence/**` ∪ Wrap-up bookkeeping
+  (`git status --porcelain`); allowed delta = plan EAS 36 named members (guard literal pin
+  `43f276d0425c0b365f0757e0db1458ea34193f6419038819f5a6ba3000b7567e`, parsed table == literal and
+  add/remove drills red; closure-repair added pinned-test member `tests/contract/test_stage_class_wiring.py`
+  for F-10 analyze stripped-body pin re-measurement) ∪ `.specify/specs/126-analyze-report-persistence/**` ∪ Wrap-up bookkeeping
   record families (`.specify/exec-quant/records/`, `.specify/feedback/`, `.specify/retention/closeout/`,
   `.specify/session/`) ∪ observer instance paths (`.qoder/agents/sdd-observer-126-*`,
-  `.specify/agents/instances/sdd-observer-126-*`); change set at candidate tree C = 149 paths
-  (EAS 35 + spec family 89 + Wrap-up 23 + observer 2); **violation count = 0**; complement/invariants:
+  `.specify/agents/instances/sdd-observer-126-*`); closure-repair change set = 174 paths
+  (EAS 36 + spec family 105 + Wrap-up 31 + observer 2); **violation count = 0**; complement/invariants:
   existing spec dirs (125 and earlier) zero change, `efficiency-model.md` §2.1 zero change, no new
   top-level `.specify/` runtime store/daemon/service; details in `test-evidence/scope-closure.txt`.
+- **Closure-repair (U6, 2026-12-23)**: closure full run delta vs 282 baseline = 3 new failures; 2 deterministic
+  126-caused (`test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[analyze]` +
+  `test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured`, same analyze stripped-body byte pin)
+  fixed by re-measuring `BASELINE_SHA256["analyze"]` = `1afe5a14276e4b65891032b8e7e9947cd6e1704a1d67d4fbebd43ba94b763ccf`
+  (intended 126 US5 body change); 1 flaky (`test_lifecycle_detach_reattach.py::test_lc_04_reservation_concurrent_single_winner`,
+  concurrent registry read mid-write, isolation pass) attributed not-126 in `test-evidence/closure-attribution.md`;
+  full readings in `test-evidence/closure-repair-gates.txt`.
 - **T027 baseline comparison**: targeted + related 10-module suite 1266 passed / 11 failed (all
   baseline-known), sorted name-level `comm -13` empty (0 new failures); captured in
   `test-evidence/targeted-run.txt` and `test-evidence/targeted-failed.txt`.
@@ -117,8 +125,7 @@ notes=SC blocks/RS joint-acceptance/smoke record written at T031; GATE readings 
   source/mirror pair (owner doc, framework-map, checker, analyze SKILL, validation-and-report,
   stage-prompts, dispatch-recipes); `python3 scripts/python/regen-command-copies.py --check` → rc 0.
   Verdict: **PASS**.
-- **GATE-3** — no open rows: `grep -cE '^- \[[ >]\]' tasks.md` = 0 (32/32 rows `[x]`, T001–T032;
-  zero `[~]`); `deferred_tasks=` empty. Verdict: **PASS**.
+- **GATE-3** — no open rows: `grep -cE '^- \[[ >]\]' tasks.md` = 0 (33/33 rows `[x]`, T001–T033 — T033 added by closure-repair 2026-12-23; zero `[~]`); `deferred_tasks=` empty. Verdict: **PASS**.
 - **GATE-4** — final-path criteria pass + smoke record: `SC-001_status=pass`, `SC-002_status=pass`,
   `SC-003_status=pass` (3/3 final); exactly one three-key smoke record
   (`smoke_command=bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_analyze_report_persistence.py`,

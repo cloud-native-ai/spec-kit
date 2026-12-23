@@ -34,7 +34,7 @@
 
 ## Plan-Derived Coverage
 
-*Sources = plan `## Fact Impact Sweep` 的 affected 条目（affected: 0 — 9 条事实类中 4 零命中、5 coincidental，均不改动既有断言）+ `### Expected Artifact Set` 的 35 成员（守卫字面钉）+ 126 spec 路径族 + Wrap-up 记账记录族 + 本线 observer 实例路径（非 EAS 允许类一行，非第 36 成员；C-33 允许差异集覆盖）；本表不构成第三套成员枚举。*
+*Sources = plan `## Fact Impact Sweep` 的 affected 条目（affected: 1 — F-10 `tests/contract/test_stage_class_wiring.py` analyze 剥离字节钉重测量；余 4 条零命中、5 条 coincidental）+ `### Expected Artifact Set` 的 36 成员（守卫字面钉）+ 126 spec 路径族 + Wrap-up 记账记录族 + 本线 observer 实例路径（非 EAS 允许类一行；C-33 允许差异集覆盖）；本表不构成第三套成员枚举。*
 
 | # | Source | Entry | Action | Owning task(s) | Note |
 |---|--------|-------|--------|----------------|------|
@@ -73,9 +73,11 @@
 | 33 | expected-artifact | `tests/contract/test_analyze_report_persistence.py` | produce | T003 | new guard module (FR-020 min set + FR-021 checker CLI + structure) |
 | 34 | expected-artifact | `.specify/features/126-analyze-report-persistence.md` | update | T030 | feature detail synced with implementation facts |
 | 35 | expected-artifact | `.specify/features.md` | update | T030 | 126 row synced with implementation facts |
-| 36 | allowed-delta-non-EAS (class) | ① `.specify/specs/126-analyze-report-persistence/` 路径族（例：`test-evidence/`, `notes/`, `checkpoints/`, `coverage-baseline.txt`；非穷举）；② Wrap-up 记账记录族（`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/`、`.specify/session/`）；③ 本线 observer 实例路径（`.qoder/agents/sdd-observer-126-*`、`.specify/agents/instances/sdd-observer-126-*`） | produce | T001, T002, T004, T007, T011, T014, T018, T020, T022, T023, T025, T026, T027, T028, T029, T030, T031, T032 | non-EAS allowed-delta classes; C-33 allows the whole families (spec family incl. `tasks.md`/`checklists/**`/`checkpoints/**`; Wrap-up records per FR-004; observer instance paths); examples only, not a closed enumeration |
+| 36 | expected-artifact | `tests/contract/test_stage_class_wiring.py` | execute re-pin | T033 | affected pinned guard (F-10): analyze `BASELINE_SHA256` re-measured for 126 US5 intended analyze template body change |
+| 37 | affected-pinned-test | `tests/contract/test_stage_class_wiring.py` | execute re-pin | T033 | analyze stripped-body byte pin re-measured (`--spec`→`--spec-dir` interface fix; F-10) |
+| 38 | allowed-delta-non-EAS (class) | ① `.specify/specs/126-analyze-report-persistence/` 路径族（例：`test-evidence/`, `notes/`, `checkpoints/`, `coverage-baseline.txt`；非穷举）；② Wrap-up 记账记录族（`.specify/exec-quant/records/`、`.specify/feedback/`、`.specify/retention/closeout/`、`.specify/session/`）；③ 本线 observer 实例路径（`.qoder/agents/sdd-observer-126-*`、`.specify/agents/instances/sdd-observer-126-*`） | produce | T001, T002, T004, T007, T011, T014, T018, T020, T022, T023, T025, T026, T027, T028, T029, T030, T031, T032, T033 | non-EAS allowed-delta classes; C-33 allows the whole families (spec family incl. `tasks.md`/`checklists/**`/`checkpoints/**`; Wrap-up records per FR-004; observer instance paths); examples only, not a closed enumeration |
 
-- **Fact Impact Sweep**: `affected: 0`（9 条事实类：F-1/F-3/F-5/F-6 零命中；F-2/F-4/F-7/F-8/F-9 仅 coincidental 命中且断言不改动），故无 affected-pinned-test 行。
+- **Fact Impact Sweep**: `affected: 1`（10 条事实类：F-1/F-3/F-5/F-6 零命中；F-2/F-4/F-7/F-8/F-9 仅 coincidental 命中且断言不改动；F-10 affected — `tests/contract/test_stage_class_wiring.py` analyze 剥离字节钉重测量，已由行 36/37 认领）。
 - **Action 词表**: `produce` / `update` / `execute re-pin` 按模板；`verify` 用于 plan 阶段（`41e9763f9`）已落盘、implement 只消费或复验的成员（与 125 先例同形的窄扩展）。
 
 ## Format
@@ -261,6 +263,7 @@ $ git status --porcelain  # empty at generation start
 - [x] T030 [blockedBy: T027,T029] Sync the two lifecycle carriers: update `.specify/features/126-analyze-report-persistence.md` (Status Tracking add implement row, Key Changes, Last Updated) and the 126 row of `.specify/features.md` (implementation readings + Last Updated; status per implement closure reading) — 承载 FR-023
 - [x] T031 [blockedBy: T027,T029,T030] Close `.specify/specs/126-analyze-report-persistence/verification.md`: write one `SC-NNN_<field>=<value>` block per SC-001…SC-010 (keys `SC-NNN_status=` / `SC-NNN_value=` / `SC-NNN_note=`, status vocabulary owner `.specify/templates/verification-log-template.md`; final-path criteria must read `SC-001_status=pass`, `SC-002_status=pass`, `SC-003_status=pass`; supporting path per measured readings) with named evidence pointers; quote SC-008 evidence pointer and SC-009 change-set list; additionally execute the feature smoke command (one end-to-end shell command over the feature's main flow, e.g. `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_analyze_report_persistence.py`), capture raw output and exit status into `.specify/specs/126-analyze-report-persistence/test-evidence/smoke-2026-12-16.txt`, and write exactly one three-key smoke record into `verification.md` — `smoke_command=<the command verbatim, no leading VAR=value assignment>`, `smoke_exit_code=0`, `smoke_evidence_path=.specify/specs/126-analyze-report-persistence/test-evidence/smoke-2026-12-16.txt` (existing non-empty file) — 承载 FR-001…FR-023
 - [x] T032 [blockedBy: T031] Completion Gate final re-validation: run GATE-1…GATE-5 check commands from this file's § Completion Gate and record readings in `.specify/specs/126-analyze-report-persistence/verification.md` § Completion Gate readings; stop and name any failing gate, MUST NOT substitute all-checked task rows for gate readings — 承载 FR-020、FR-023
+- [x] T033 [blockedBy: T032] Closure repair: re-measure the 077 stage-class byte pin for `templates/commands/analyze.md` after the intended 126 US5 body change (`--spec`→`--spec-dir` + persisted-report pointer), re-pin `tests/contract/test_stage_class_wiring.py` `BASELINE_SHA256["analyze"]`, declare the affected pinned hit (F-10) in `plan.md` § Expected Artifact Set / § Fact Impact Sweep, this file's Plan-Derived Coverage (rows 36/37) and `feature-ref.md`, re-run scope closure (violation 0) and write `test-evidence/closure-repair-gates.txt` + `test-evidence/closure-attribution.md` — 承载 FR-016、FR-023
 
 ---
 
