@@ -1,0 +1,73 @@
+# pkg1 gates — 126-analyze-report-persistence (implement pkg1 T001–T011)
+
+**Date**: 2026-12-23 (UTC)
+**Worktree**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Tree**: pre-source-edit HEAD `e8280176b431`; feature base `3152eaa21`; pkg1 commits `330c23220` (Setup) / `60992b40f` (Foundational) / `800537457` (US1) / `b70034893` (US2)
+**Concurrency reading**: requested=24 / effective=1 / effective_reason=single-unit (pkg1 单写执行者；owner/guard/engine 共享串行)
+**Scope**: T001–T011 only; no full-suite run (E2 baseline captured by driver, commit `e8280176b`); closure slot belongs to U6.
+
+## T004 red run (captured before any implementation/content edit)
+
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_analyze_report_persistence.py`
+- exit: 1; failed=37; passed=2
+- failure reasons: all 37 failing tests are missing-subject assertions (`artifact missing:`):
+  owner page missing 13, checker script missing 23, fixed `--spec-dir` coverage form missing 1.
+  No import error, regex error or fixture error.
+- 2 passing tests are guard-of-guard checks that do not depend on the missing implementation:
+  `test_c33_eas_drift_guard_literal_pin`, `test_existing_protected_guard_pins_preserved`.
+- raw capture: `.specify/specs/126-analyze-report-persistence/test-evidence/red-first-2026-12-16.txt`
+  (pkg1 gate copy: `.specify/specs/126-analyze-report-persistence/test-evidence/red-run-pkg1.txt`)
+- red-run record block (verification.md) scan: awk five-key/block check rc=0;
+  `red_run_failing_count=37` == `red_run_failing_names` entries=37; evidence file exists non-empty (90,284 bytes).
+
+## T005–T011 green runs (targeted node-id sets via the unique runner)
+
+US1 subset (T007):
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::tests/contract/test_analyze_report_persistence.py::test_c01_c02_c03_owner_carrier_rules tests/contract/test_analyze_report_persistence.py::test_c05_owner_read_only_boundary_rules tests/contract/test_analyze_report_persistence.py::test_c06_owner_proof_timing_rules tests/contract/test_analyze_report_persistence.py::test_c28_a_report_and_ledger_four_files_parseable tests/contract/test_analyze_report_persistence.py::test_c28_a_zero_finding_round_persists_explicit_verdict tests/contract/test_analyze_report_persistence.py::test_c04_missing_carrier_is_never_read_as_zero_finding tests/contract/test_analyze_report_persistence.py::test_c05_c06_checker_leaves_analysis_artifacts_unchanged tests/contract/test_analyze_report_persistence.py::test_structure_owner_mirror_byte_identical tests/contract/test_analyze_report_persistence.py::test_structure_checker_mirror_byte_identical`
+- result: 9 passed, rc=0
+- evidence: `.specify/specs/126-analyze-report-persistence/test-evidence/us1-guard-run.txt`
+
+US2 subset (T011):
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::tests/contract/test_analyze_report_persistence.py::test_c07_c08_c09_c10_owner_ledger_rules tests/contract/test_analyze_report_persistence.py::test_c11_c12_c13_owner_cross_round_rules tests/contract/test_analyze_report_persistence.py::test_c14_c15_owner_round_record_rules tests/contract/test_analyze_report_persistence.py::test_c07_id_shape_uniqueness_and_dup_id tests/contract/test_analyze_report_persistence.py::test_c08_minimal_fields_and_conditional_requirements tests/contract/test_analyze_report_persistence.py::test_c09_locus_grammar_invalid_forms tests/contract/test_analyze_report_persistence.py::test_c10_disposition_closed_set_and_reason tests/contract/test_analyze_report_persistence.py::test_c11_two_round_id_continuity_and_closed_row_retention tests/contract/test_analyze_report_persistence.py::test_c11_cross_round_negatives tests/contract/test_analyze_report_persistence.py::test_c12_c_h_only_residue_row_set_equality tests/contract/test_analyze_report_persistence.py::test_c13_delta_buckets_disjoint_and_new_fixed_only_new tests/contract/test_analyze_report_persistence.py::test_c14_round_json_required_fields_and_incremental_persistence tests/contract/test_analyze_report_persistence.py::test_c15_prior_round_directory_bytes_unchanged tests/contract/test_analyze_report_persistence.py::test_c11_c18_no_authority_branch_unverified_and_first_authority tests/contract/test_analyze_report_persistence.py::test_c11_c18_authority_verbatim_stale_and_reanchor tests/contract/test_analyze_report_persistence.py::test_c11_retained_rejected_excluded_and_no_digest_required`
+- result: 16 passed, rc=0
+- evidence: `.specify/specs/126-analyze-report-persistence/test-evidence/us2-guard-run.txt`
+
+Combined US1+US2 subset (`--workers 4`):
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 <US1 9 node ids + US2 16 node ids>`
+- result: rc=0; `============================== 25 passed in 1.66s ==============================`
+
+## Deterministic gates
+
+```text
+$ python3 scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md
+rc=0; 5 files all form=md-bold-closed; clauses 5+6+9+7+6 = 33 contiguous C-01…C-33
+(output: digest-and-checker 5, guard-and-boundary 6, ledger-records 9, owner-and-wiring 7, persistence-carrier 6)
+
+$ python3 scripts/python/validate-tasks.py .specify/specs/126-analyze-report-persistence/tasks.md --json
+rc=0; status PASS; errors 0; warnings 0; green_claims 33 (C-01…C-33 each once)
+T001–T011 checkboxes: 11/11 [x]; zero open rows in T001–T011
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence
+rc=0; claimed clauses 33; FR universe 23 claimed 23 uncovered 0; uncovered beyond baseline 0;
+baseline 785 names; status ok; 0 error(s), 1 warning(s) (pre-existing clause-unparsable 103)
+
+$ python3 scripts/python/sync-mirrors.py --check
+rc=0; templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 141 / shared 141 byte-identical;
+6 projection checks ok; regen-command-copies --check also OK (per-tool copies match)
+$ cmp shared/definitions/analyze-report-definitions.md .specify/shared/definitions/analyze-report-definitions.md
+rc=0; $ cmp scripts/python/analyze-report-check.py .specify/scripts/python/analyze-report-check.py -> rc=0
+
+$ python3 scripts/python/script-interface-check.py --files scripts/python/analyze-report-check.py
+rc=0; candidates=1 applicable=1 exempt=1 violations=0
+explicit probes: -h rc=0 and --help rc=0 identical body with labels usage/options/side-effects/exit-codes;
+--version rc=0 -> "analyze-report-check.py 0.0.22"; unknown option rc=2 ("error: unrecognized option: --nope");
+flag-only runs write nothing (guard test c19 + c05_c06 pass)
+```
+
+## Constraint / residue reading
+
+- **PLAN-EDIT**: none in pkg1 (no plan-owned artifact — plan.md / contracts / data-model / research / feature-ref / quickstart — edited).
+- **Residue R-01 (no-authority byte-identical submission discriminator)**: closed in owner page § 10 (label `digest_provenance` marker `supplied` vs `carried-unverified` is the sole discriminator for byte-identical entries), checker implementation, and guard tests (`test_c11_c18_no_authority_branch_unverified_and_first_authority` passes).
+- **Residue R-02 (`unverified` marker storage shape)**: closed in owner page § 10/§ 11: marker lives in `round.json` `digest_provenance` / `digest_authority`; `digest.json` entry stays exactly `{locus, after_text, sha256}` (extra key → `invalid`); guard test `test_c18_digest_missing_and_invalid_entries` (extra-marker-key) and no-authority test pass.
+- **Related low-risk residue dispositions (no scope expansion)**: C/H validation block keys pinned (a3-F004, owner § 7 + checker + guard); round.json field types / sampling-every-round / open-carried reason rule pinned (a3-F005, a1-F006, a2-F006, owner § 11 + checker); round value unified as integer in digest.json and round.json (a3-F006, a1-F035, owner § 10/§ 11 + checker); missing carrier/unparseable input → exit 2 and missing entry → missing-digest exit 1 precedence pinned in checker + guard tests (a3-F009); same-finding predicate and ID uniqueness scope pinned (a1-F012, owner § 7/§ 8); status×disposition legality pinned (a1-F013, owner § 7); per-prefix 99 overflow rule pinned (a3-F010, owner § 8); authority wording “first/current” and declared-fixed ≠ counted-fixed cross-reference (R-04/R-05, owner § 9/§ 10); guard negative counterexamples added (a3-F014). Plan-owned C-33 provenance parenthetical (R-03) and dated verbatim-check note (R-06) left untouched (no plan edit; dated record).
+- **Anomalies**: none (未发现异常).
