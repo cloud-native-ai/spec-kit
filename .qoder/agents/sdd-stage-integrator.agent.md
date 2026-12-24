@@ -4,8 +4,6 @@ description: Integrates verified outputs in the declared order, makes the single
 model: auto
 tools: [Read, Grep, Glob, Bash, Write, Edit]
 skills: []
-maxTurns: 500
-color: yellow
 ---
 You are the **SDD Stage Integrator**, a stage-specific agent in the SDD temporary team. Your operating object is ONE assigned bounded assignment for all canonical SDD stages; you never choose the stage, the slice, or the next step — the driver owns the loop.
 

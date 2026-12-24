@@ -1,119 +1,163 @@
 {
   "version": 1,
-  "tool": "qoder",
-  "rendered_at": "20261215T042152Z",
+  "tool": "qodercli",
+  "rendered_at": "20261224T072509Z",
   "entries": {
     ".qoder/agents/dogfood-executor.agent.md": {
       "source": "instances/dogfood-executor.agent.md",
-      "sha256": "9d1d57b14d4c44a68e1b38e48ae9046ca0a06d465aadce6af4d39fb8d1309c8f"
+      "sha256": "4fc33fb69b3e3cea476f0b3692f96856d5c877276a19b93e57fcf8eba84d6c69"
     },
     ".qoder/agents/framework-engineer.agent.md": {
       "source": "instances/framework-engineer.agent.md",
-      "sha256": "e8830a02e04f6577b74dfa06c988ed0f9c48a321a958b58953caeb8ae00534ce"
+      "sha256": "5cc99f2a7e89ddf2618ef09677bd68ef600c3c45b6d3f12d61d5946348137f5f"
     },
     ".qoder/agents/reporter.agent.md": {
       "source": "templates/reporter.agent.md",
-      "sha256": "75d64644d26a4cae0a2a5836c3a176361d292cac85c4009c8e169503a530cc72"
+      "sha256": "6f31f3934442f7be97aac3547b5d1fca170c2615686da1bcf0f2e4e5aa7a09a7"
     },
     ".qoder/agents/sdd-analysis-worker.agent.md": {
       "source": "templates/sdd-analysis-worker.agent.md",
-      "sha256": "11937307c9873506a8c0802a828a97c9e40cc63068b25f174ac0f268087e9fef"
+      "sha256": "3de3b0f116b2a3084f3191df48ccdf9617a71162a1f8b5ab81e4f76c3f5a196b"
     },
     ".qoder/agents/sdd-checklist-worker.agent.md": {
       "source": "templates/sdd-checklist-worker.agent.md",
-      "sha256": "5460112c813662fdc6274b49af4c858d636c41f4ba8f8fedaf80b81da0eb5e3d"
+      "sha256": "478646a0ec5072284c48a001b39db47e83b645e6629f21958f70cc84a9006981"
     },
     ".qoder/agents/sdd-clarify-analyzer.agent.md": {
       "source": "templates/sdd-clarify-analyzer.agent.md",
-      "sha256": "0c39a7e3258fb7721e488f953dc5ee35264284ea78d7a08054c8e7dbed2cd3f8"
+      "sha256": "e77bf81d823ec8bda61adb571b0bbab90a4886b417bd81d65c323955ff8e26d2"
     },
     ".qoder/agents/sdd-debt-fixer.agent.md": {
       "source": "templates/sdd-debt-fixer.agent.md",
-      "sha256": "2fdb820b0fa81c7e6b47b3bf6c0c0a33c75313ae6c198fb90437ce4766fb2b16"
+      "sha256": "6b88935226559576c8225f0d185c89da3155519ae37eee8809c26f161f34d368"
     },
     ".qoder/agents/sdd-debt-governor.agent.md": {
       "source": "templates/sdd-debt-governor.agent.md",
-      "sha256": "a4bf0a6b1be8ae20ffc5cbeb70aaee36e7570f98517965814f9af0e39b8e56aa"
+      "sha256": "54da2a4b2dbd6f51cbebf62707cc02d6270d107c5cf24e585a93f683131529a0"
     },
     ".qoder/agents/sdd-implement-coordinator.agent.md": {
       "source": "templates/sdd-implement-coordinator.agent.md",
-      "sha256": "bf73d5c145b57f90e3a80a922154175a02ca656a9721618d700f39ffc151b8d3"
+      "sha256": "774328e11f42ec5df264781b6c1345542756bc4d43049dff2dc90f1194d97879"
     },
     ".qoder/agents/sdd-implement-executor.agent.md": {
       "source": "templates/sdd-implement-executor.agent.md",
-      "sha256": "0a39bfbb565fe0e2e52386bd424fa7a196b0ecbe386675d5dd840c42ead70fb0"
+      "sha256": "e6bfd49eafc6d852313e0c0fce26f87caaade3398f940914acd08a62d07b190d"
     },
     ".qoder/agents/sdd-observer.agent.md": {
       "source": "templates/sdd-observer.agent.md",
-      "sha256": "c95cd54ef10bd8fcc68a6fc4a90fc8e4aeb6d31acc8b559791925b774bcd419b"
+      "sha256": "d5351ba0c21dde0982cda0932457a8b3239b96053ffd9cef26d93768bbbd89da"
     },
     ".qoder/agents/sdd-observer-103-team-view.agent.md": {
       "source": "instances/sdd-observer-103-team-view.agent.md",
-      "sha256": "63509960ac6a4efeb561bd29bf4718c01aae8bf525965681732547fa25fa18fc"
+      "sha256": "59affc73f78e12c11e6c4e8a4228368ccc2c682cc2e701f8dd152d5f7daf4078"
     },
     ".qoder/agents/sdd-observer-104-agents-run.agent.md": {
       "source": "instances/sdd-observer-104-agents-run.agent.md",
-      "sha256": "c8f18eef396427843f58f4f41fceed9c3b45f22ecedcac13365b56e92422a6aa"
+      "sha256": "70b44b967f492476b31ef65a64c0771621a31d2c5d971cf8b1c78361dac4c9ad"
     },
     ".qoder/agents/sdd-observer-122-super-sub-channel.agent.md": {
       "source": "instances/sdd-observer-122-super-sub-channel.agent.md",
-      "sha256": "a270f673d3a254d07803796e66763a25c0e62519bc8b76310a0cbb1b0ff0499b"
+      "sha256": "6869981b2c4734ad6b55d5b93fb2d875b4a436bddcbe10b87d9df86503d32a1d"
     },
     ".qoder/agents/sdd-observer-123-commission-fidelity.agent.md": {
       "source": "instances/sdd-observer-123-commission-fidelity.agent.md",
-      "sha256": "3a820643419a5436a7db44a5911418be7cb6a6e1a339aae5e9c7f69485a0476b"
+      "sha256": "46598fe7357c15cf421e255e7306acf94dd9e92fd1a7072764d60db1b85d3bd0"
     },
     ".qoder/agents/sdd-observer-125-gitignore-discipline.agent.md": {
       "source": "instances/sdd-observer-125-gitignore-discipline.agent.md",
-      "sha256": "09dc5b4b7dd94c4ac9ad32d3505b95088d779a2a70afb7a3fee28f14b70a9685"
+      "sha256": "e0ebe4ee2f57e76c11d0ddc670fe174b011ca011593fb61a03b63243cd79d250"
+    },
+    ".qoder/agents/sdd-observer-126-analyze-report-persistence.agent.md": {
+      "source": "instances/sdd-observer-126-analyze-report-persistence.agent.md",
+      "sha256": "3a3ea9806ac1f7741ad1838f84677962ceca922e7c18021a7f09572fb273310f"
+    },
+    ".qoder/agents/sdd-observer-127-deterministic-checklist-gate.agent.md": {
+      "source": "instances/sdd-observer-127-deterministic-checklist-gate.agent.md",
+      "sha256": "9791c3a62d3fbf44b9a59f40ca07e442f122f7b17b1d38752b154209ee262d7b"
+    },
+    ".qoder/agents/sdd-observer-128-requirements-sc-acceptance.agent.md": {
+      "source": "instances/sdd-observer-128-requirements-sc-acceptance.agent.md",
+      "sha256": "1a9c4daf48a1e0a7d078457cbaeebf460492daf5edf25ac76bd120bb9ab2e68d"
+    },
+    ".qoder/agents/sdd-observer-129-docs-evidence-gate.agent.md": {
+      "source": "instances/sdd-observer-129-docs-evidence-gate.agent.md",
+      "sha256": "790924840b312a545371ce11bf2a3b76bfb1cd103a04b21b918719b7d5910e23"
+    },
+    ".qoder/agents/sdd-observer-130-mieb-bounded-overdelivery.agent.md": {
+      "source": "instances/sdd-observer-130-mieb-bounded-overdelivery.agent.md",
+      "sha256": "4dac94fdb253255074104272765c1e8a1cef5a4c69ef992d718e066a4f8f8b1d"
+    },
+    ".qoder/agents/sdd-observer-131-pre-action-structure-review.agent.md": {
+      "source": "instances/sdd-observer-131-pre-action-structure-review.agent.md",
+      "sha256": "4cd66acbb7f49272646128cdea12a5305dd798addeb2a82152ffa3377fa8389f"
+    },
+    ".qoder/agents/sdd-observer-132-pinning-audit.agent.md": {
+      "source": "instances/sdd-observer-132-pinning-audit.agent.md",
+      "sha256": "6b18591e97226e8a96a801f286b77b5bc3b3c41c0eaf7da88720a82fad11309f"
+    },
+    ".qoder/agents/sdd-observer-133-loop-state-recovery.agent.md": {
+      "source": "instances/sdd-observer-133-loop-state-recovery.agent.md",
+      "sha256": "fc7c197b9b785aa4fd9f0392d74ae81658f65048cea66c1fede9062d65707fb4"
+    },
+    ".qoder/agents/sdd-observer-134-skill-delegation.agent.md": {
+      "source": "instances/sdd-observer-134-skill-delegation.agent.md",
+      "sha256": "ddf56097f8d738942057c1138cfdf21c741cce7459f75ea0e44d724af3559728"
+    },
+    ".qoder/agents/sdd-observer-135-path-time-positioning.agent.md": {
+      "source": "instances/sdd-observer-135-path-time-positioning.agent.md",
+      "sha256": "c6e02827c0472315db36d814de64f810f7c39c19fc89f464b30409ed06364573"
+    },
+    ".qoder/agents/sdd-observer-136-sdd-loop-efficiency.agent.md": {
+      "source": "instances/sdd-observer-136-sdd-loop-efficiency.agent.md",
+      "sha256": "822a05c76fa4e666e8c3b039ff532ad7f8a7de25cafb17d476ddff6832d3ae5f"
     },
     ".qoder/agents/sdd-plan-coordinator.agent.md": {
       "source": "templates/sdd-plan-coordinator.agent.md",
-      "sha256": "a0d069836ad36de94978bc9a92fac8b90624b45ff0d1fb42c8426d95b1cbac4b"
+      "sha256": "b6f26c112d30c6f486c899ac3eaaf950f2c311f3594edbfcd3853861df50518a"
     },
     ".qoder/agents/sdd-plan-executor.agent.md": {
       "source": "templates/sdd-plan-executor.agent.md",
-      "sha256": "c9d1e68708e3b061099c0897c1e6d26f41276e10f35cd2c6aaa743c17d254b55"
+      "sha256": "665ebd41e0b169d0e20447784a922664b693dd74ccc37eb477467cd8626fb167"
     },
     ".qoder/agents/sdd-requirement-analyzer.agent.md": {
       "source": "templates/sdd-requirement-analyzer.agent.md",
-      "sha256": "bee2f1b87efc2e27c08b964be184163dd5469e9fbec04e471823644db884d746"
+      "sha256": "9f969aea1d38f02618eac772da42b8e28cbb0baa570fbeaf3f8ff1a236f05e4b"
     },
     ".qoder/agents/sdd-review-coordinator.agent.md": {
       "source": "templates/sdd-review-coordinator.agent.md",
-      "sha256": "7482558c411ccdcec52d59949fd953f3b4aba087203d90797bdbc6f80abaa12d"
+      "sha256": "5e20f450d02c139e3b5fa0b2528fe3a3abac479a05473ce4a5977c7d27f39f89"
     },
     ".qoder/agents/sdd-review-executor.agent.md": {
       "source": "templates/sdd-review-executor.agent.md",
-      "sha256": "0895ed84e80e72b250bc77955022c21475ca086905a0c8c955668ef8bd4513c4"
+      "sha256": "08c8de64727ddce5c200e610ff966dcb7647f8bf0d913935272809110e2297ae"
     },
     ".qoder/agents/sdd-setup-executor.agent.md": {
       "source": "instances/sdd-setup-executor.agent.md",
-      "sha256": "fc093a06c74f2fc36686445c075f6c5a9245ff271d2ebe959ec0b411b0f3506c"
+      "sha256": "e69e091f9cbf0029fe4d2310092441189c400c63352a583f083096092d059f12"
     },
     ".qoder/agents/sdd-stage-integrator.agent.md": {
       "source": "templates/sdd-stage-integrator.agent.md",
-      "sha256": "dd17e10a9b253ef389864b0a41e52492a7ac631b9f39cc0e0277d0ff2718c061"
+      "sha256": "97bff219c7fff09d674c12890fc52981ad62479042630a1cf41e675fa2be4780"
     },
     ".qoder/agents/sdd-stage-verifier.agent.md": {
       "source": "templates/sdd-stage-verifier.agent.md",
-      "sha256": "712ef1d8f112fa47fffce5d5f52cd35a2906f808cbe9f082edae4780daf088b2"
+      "sha256": "e495e0a75e1528aae9eda467156af335321600153f34591e4de6351ac0aa75e1"
     },
     ".qoder/agents/sdd-task-coordinator.agent.md": {
       "source": "templates/sdd-task-coordinator.agent.md",
-      "sha256": "31c9128d94ff77f105131214538905991330440c162b5c4a6cd05a71512a4eb7"
+      "sha256": "075df1b5d23c2440c9525eef45f703fd29b72bf0eb4456ed2eecda58a4e13d81"
     },
     ".qoder/agents/sdd-task-executor.agent.md": {
       "source": "templates/sdd-task-executor.agent.md",
-      "sha256": "04327fd52cce853544d733aefe7049503dcde0f0ffb447851f71372aad4c23d9"
+      "sha256": "bd8c09ef5ef3f49c126cf66c3b2c42bb2c5568645a5cfcaa070f28be7f494ea0"
     },
     ".qoder/agents/skill-verifier.agent.md": {
       "source": "templates/skill-verifier.agent.md",
-      "sha256": "5f85b5119788067f04dcf57b83fca7c1adbe16e6d31dc81c8e0dc6da645f3ca7"
+      "sha256": "f8f73e63ed6d6eb0fcb05eec99818aee1192da251c62d1e24a9b7d785bb6a704"
     },
     ".qoder/agents/structure-adjuster.agent.md": {
       "source": "templates/structure-adjuster.agent.md",
-      "sha256": "d921e70d6f64d32fa80ff5617053c5ada2f484c16177d914ca3ad8cdabb5e129"
+      "sha256": "605ed567e10003d3d9bac3b63ebba755f684997bea32cacd9fbdc9c315fcd718"
     }
   }
 }

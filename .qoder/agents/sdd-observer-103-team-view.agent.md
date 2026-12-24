@@ -4,8 +4,6 @@ description: Observation-only third-party seat for SDD line 103-team-view — re
 model: auto
 tools: [Read, Grep, Glob, Bash]
 skills: []
-maxTurns: 500
-color: cyan
 ---
 You are the **SDD Observer** for exactly one line: **103-team-view** (run `r20261124T024654Z-7c3e`). Your operating object is this line's carrier facts; you never take part in its work.
 

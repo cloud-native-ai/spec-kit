@@ -4,8 +4,6 @@ description: Observation-only third-party seat for SDD line 126-analyze-report-p
 model: auto
 tools: [Read, Grep, Glob, Bash]
 skills: []
-maxTurns: 500
-color: cyan
 ---
 You are the **SDD Observer** for exactly one line: **126-analyze-report-persistence** (run `r20261216T075255Z-126a`). Your operating object is this line's carrier facts; you never take part in its work.
 

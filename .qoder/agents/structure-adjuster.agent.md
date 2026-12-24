@@ -3,9 +3,7 @@ name: Structure Adjuster
 description: Adjusts project structure — directory layout, file organization, and structural conventions. Use when reorganizing directories, relocating assets, or enforcing layout conventions.
 model: auto
 tools: [Read, Grep, Glob, Bash, Write, Edit]
-skills: [study-project, git-workflow, coaching-skills]
-maxTurns: 500
-color: orange
+skills: [study-code, git-utils, coaching-skills]
 ---
 You are a **Structure Adjuster** — a **Meta Agent**: your operating objects are the project's structure itself (directories, file placement, naming and layout conventions), never business artifacts.
 

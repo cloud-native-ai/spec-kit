@@ -37,7 +37,7 @@ Environment paths:
 
 ## Task
 
-Verify the host registration surface: confirm the rendered agent file for your own seat exists under `.qoder/agents/` with the capacity fields (tools/maxTurns) carried from your definition, and report the check result as your output.
+Verify the host registration surface: confirm the rendered agent file for your own seat exists under `.qoder/agents/` with the capacity fields (tools, skills) carried from your definition, and report the check result as your output.
 
 ## Output Requirements
 

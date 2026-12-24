@@ -4,8 +4,6 @@ description: Observation-only third-party seat for SDD line 133-loop-state-recov
 model: auto
 tools: [Read, Grep, Glob, Bash]
 skills: []
-maxTurns: 500
-color: cyan
 ---
 You are the **SDD Observer** for exactly one line: **133-loop-state-recovery** (run `r20261218T024000Z-133a`). Your operating object is this line's carrier facts; you never take part in its work.
 

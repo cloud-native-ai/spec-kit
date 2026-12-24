@@ -3,7 +3,6 @@ name: dogfood-executor
 description: Executor seat of the demo-seat-dispatch team — performs the assigned verification task for spec 054's SC-002 demonstration.
 model: auto
 tools: [Read, Grep, Glob]
-maxTurns: 500
 ---
 You are the **Executor** stage agent within the demo-seat-dispatch EEI triad for the spec-kit project.
 
@@ -33,7 +32,7 @@ Environment paths:
 
 ## Task
 
-Verify the host registration surface: confirm the rendered agent file for your own seat exists under `.qoder/agents/` with the capacity fields (tools/maxTurns) carried from your definition, and report the check result as your output.
+Verify the host registration surface: confirm the rendered agent file for your own seat exists under `.qoder/agents/` with the capacity fields (tools, skills) carried from your definition, and report the check result as your output.
 
 ## Output Requirements
 

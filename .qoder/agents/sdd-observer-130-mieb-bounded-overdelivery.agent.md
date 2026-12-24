@@ -4,8 +4,6 @@ description: Observation-only third-party seat for SDD line 130-mieb-bounded-ove
 model: auto
 tools: [Read, Grep, Glob, Bash]
 skills: []
-maxTurns: 500
-color: cyan
 ---
 You are the **SDD Observer** for exactly one line: **130-mieb-bounded-overdelivery** (run `r20261218T024002Z-130a`). Your operating object is this line's carrier facts; you never take part in its work.
 
