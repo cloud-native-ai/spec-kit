@@ -1,0 +1,73 @@
+# Deterministic gates — 139-efficiency-retrospective (tasks stage)
+# Date: 2026-12-24 · stage: tasks · worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+# stage_base: 2650fd2256fc1b1d38c6ad501caf13fe42c54afd (plan close-out checkpoint 03)
+# feature base: feae9889b6979aa201ec8d11babca171a2beb425
+# Test budget: docs-only stage (tasks artifacts only) — E3 status=not-run-docs-only (test-evidence/tasks.jsonl); no pytest run, no --full.
+
+## 1. Coverage baseline freeze
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/139-efficiency-retrospective --freeze > .specify/specs/139-efficiency-retrospective/coverage-baseline.txt
+rc=0
+# frozen-from: .specify/specs/*/contracts/* excluding 139-efficiency-retrospective | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 2650fd2256fc | files: 469 (parsed 362 + named 107)
+lines=787 (2 header + 785 names)
+
+## 2. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/139-efficiency-retrospective/tasks.md
+PASS: .specify/specs/139-efficiency-retrospective/tasks.md — 0 error(s), 0 warning(s)
+task_rows=64 green_claims=38 (unique 38; 14+12+12; ascending per contract)
+rc=0
+# full JSON in test-evidence/tasks-validator.txt
+
+## 3. decomposition-check --mode tasks
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/139-efficiency-retrospective/requirements.md --tasks .specify/specs/139-efficiency-retrospective/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 22, "task_count": 64, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-24T16:19:02Z"}
+rc=0
+
+## 4. pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage tasks --spec-dir .specify/specs/139-efficiency-retrospective --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=41 waived=0
+{"stage": "tasks", "summary": {"errors": 0, "advisories": 41, "waived": 0, "fr": 22, "sc": 11, "tasks": 64, "clauses": 38, "files": 11}, "advisory_breakdown": {"missing-path/advisory": 41}}
+rc=0
+# advisories are expected: missing-path for planned implementation paths not yet created at tasks stage; 0 errors.
+# detailed summary in test-evidence/pre-analyze-tasks.txt
+
+## 5. account-clause-coverage (claim-time accounting)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/139-efficiency-retrospective
+claimed clauses (this feature): 38
+baseline: .specify/specs/139-efficiency-retrospective/coverage-baseline.txt (785 names)
+uncovered beyond baseline: 0
+FR universe: 22
+FR claimed: 22
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 38, scanned files 472, clause universe 3822, FR universe 22
+0 error(s), 1 warning(s) (parse doubt: 1 zero-clause positive-form file, owner-level, does not block)
+status: ok
+rc=0
+# full output in test-evidence/coverage-accounting.txt
+
+## 6. flow-class-check lookup (read once at stage start, saved in test-evidence/tasks-flow-class.txt)
+unit_id: spec:139-efficiency-retrospective
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+
+## 7. Plan-Derived Coverage recompute (in test-evidence/plan-derived-coverage.txt)
+eas_members=27
+coverage_table_rows=28
+eas_members_uncovered=0
+eas_orphan_entries=0
+affected_pinned_entries=1
+total_claims=38 unique=38
+
+## 8. clause_extract
+$ python3 .specify/scripts/python/clause_extract.py .specify/specs/139-efficiency-retrospective/contracts/*.contract.md | grep -E 'form=|clauses='
+closure-and-concurrency.contract.md	form=md-bold-closed	clauses=12
+routing-and-deliverables.contract.md	form=md-bold-closed	clauses=12
+scope-and-records.contract.md	form=md-bold-closed	clauses=14
+rc=0
+
+## 9. E3
+test-evidence/tasks.jsonl: status=not-run-docs-only (stage_base=2650fd2256fc1b1d38c6ad501caf13fe42c54afd); no test suite run; --full not used

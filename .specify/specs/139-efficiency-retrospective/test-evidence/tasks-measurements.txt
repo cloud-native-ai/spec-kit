@@ -1,0 +1,30 @@
+# tasks-stage measurements — 2026-12-24 (read-only checks; worktree-relative)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+branch: 139-efficiency-retrospective
+tasks_stage_base: 2650fd2256fc1b1d38c6ad501caf13fe42c54afd
+feature_base: feae9889b6979aa201ec8d11babca171a2beb425
+python_version: 3.11.11
+requirements_lines: 442 (validator scans 443 incl. final newline accounting)
+fr_definitions: 22
+sc_definitions: 11
+contract_clauses: 38 (scope-and-records 14 + routing-and-deliverables 12 + closure-and-concurrency 12; md-bold-closed; contiguous C-01..C-38)
+eas_fixed_members: 27 (standard-spec-stage 10 + feature-delivery 13 + pinned-test 2 + lifecycle-target 2)
+eas_dynamic_families: 2 (mechanism records per-key; repair requirements per-key)
+fact_impact_sweep_facts: 10 (F-1..F-10); affected_pinned_tests: 1 (tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows)
+contracts_files: 3; data_model_entities: 12 (E-01..E-12); invariants: 17 (I-01..I-17); validation_rules: 20 (V-01..V-20)
+quickstart_scenarios: 10 (S-1..S-10)
+candidate_spec_dirs: 140 (active 121 + archive 19; excluding 139)
+in_scope_specs: 26 (active 24 + archive 2)
+brief_candidates: 35 = 21 in + 14 excluded; criterion_added_in_scope: 5 (061, 069, 085 active + 066, 069b archive)
+task_rows: 64; phases: 8
+task_phase_counts: Setup 4 / Foundational 8 / US1 4 / US2 22 / US3 10 / US4 4 / US5 7 / Polish 5
+green_clause_claims: 38 unique (scope 14 / routing 12 / closure 12), ascending per contract, zero duplicate
+fr_quoted_in_task_rows: 22/22; sc_quoted_in_task_rows: 11/11
+coverage_baseline: lines 787 (2 header + 785 names); base-sha 2650fd2256fc; frozen-from files 469 (parsed 362 + named 107)
+claim_time_accounting: scanned 472 files (parsed 365 + named 107); clause universe 3822; claimed 38; FR 22/22; uncovered beyond baseline 0; status ok
+existing_paths_present: tests/contract/test_path_time_positioning_wiring.py; shared/definitions/framework-map.md (+ mirror); .specify/specs/139-efficiency-retrospective/requirements.md; contracts/*
+planned_paths_absent_at_tasks_stage: scripts/python/retrospective-closure-check.py; .specify/scripts/python/retrospective-closure-check.py; tests/contract/test_retrospective_closure_contract.py; retrospective/; verdict/; disposition/; notes/; coverage-baseline.txt (created by this stage)
+lifecycle_state: .specify/features.md Total Features 133, 133 data rows; 139 row Planned; 093 Blocked; 136/137/138 Ready for Review
+tests_marker_precondition: test_framework_map_three_registration_rows exists in tests/contract/test_path_time_positioning_wiring.py; scripts/bash/run-tests.sh supports --serial/--workers/--full/--names-out
+scratch_ignore: .specify/.tmp/qs-139-valid verdict=ignored
+test_budget: docs-only stage; no pytest run; no --full; E3 status=not-run-docs-only

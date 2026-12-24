@@ -1,0 +1,3 @@
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=41 waived=0
+{"stage": "tasks", "summary": {"errors": 0, "advisories": 41, "waived": 0, "fr": 22, "sc": 11, "tasks": 64, "clauses": 38, "files": 11}, "advisory_breakdown": {"missing-path/advisory": 41}}
+# All 41 advisories are expected missing-path findings for planned implementation paths not created at tasks stage (scripts/python/retrospective-closure-check.py, .specify/scripts/python/retrospective-closure-check.py, tests/contract/test_retrospective_closure_contract.py, .specify/.tmp/qs-139-* quickstart fixtures, and the A/B/C delivery paths); 0 errors.
