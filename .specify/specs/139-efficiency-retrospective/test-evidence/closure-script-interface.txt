@@ -1,0 +1,83 @@
+# Closure Script Interface — Feature 139 (implement pkg2, T008–T012)
+
+**Date**: 2026-12-25
+**Stage**: implement (pkg2, T012)
+**Run ID**: r20261224T151500Z-139a
+**Workspace**: `.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective`
+**Script**: `scripts/python/retrospective-closure-check.py`
+**Mirror**: `.specify/scripts/python/retrospective-closure-check.py`
+
+## T012 — Mirror re-sync and parity
+
+command: python3 .specify/scripts/python/sync-mirrors.py --write --only scripts/python/retrospective-closure-check.py
+started_at: 2026-12-24T17:26:30Z
+scope --only: scripts/python/retrospective-closure-check.py
+ok    scripts/ == .specify/scripts/ (1 files, byte-identical)
+exit_code=0
+
+command: diff -q scripts/python/retrospective-closure-check.py .specify/scripts/python/retrospective-closure-check.py
+exit_code=0
+sha256_source: 6f764095d0e67850702a22bbae568178e0222157968ff30287662fee0f075424
+sha256_mirror: 6f764095d0e67850702a22bbae568178e0222157968ff30287662fee0f075424
+
+command: python3 .specify/scripts/python/sync-mirrors.py --check
+ok    templates/ == .specify/templates/ (22 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (148 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (153 files, byte-identical)
+exit_code=0
+
+## T012 — Script interface smoke
+
+command: python3 scripts/python/retrospective-closure-check.py --help
+usage: retrospective-closure-check.py [-h] [--spec-dir SPEC_DIR] [--repo REPO]
+                                      [--json] [--json-out JSON_OUT]
+
+Deterministic read-only closure check for the efficiency retrospective.
+
+options:
+  -h, --help           show this help message and exit
+  --spec-dir SPEC_DIR  spec directory holding requirements.md and the A/B/C
+                       deliverables
+  --repo REPO          repository root for repo-relative pointer resolution
+                       (default: cwd)
+  --json               print the JSON envelope on stdout
+  --json-out JSON_OUT  write the JSON envelope to this file
+
+side-effects: read-only; the only write is the file named by --json-out
+exit-codes: 0 pass; 1 block (at least one finding); 2 input error
+exit_code=0
+
+command: python3 scripts/python/retrospective-closure-check.py --version
+retrospective-closure-check.py 0.0.22
+exit_code=0
+
+command: python3 scripts/python/retrospective-closure-check.py --definitely-undeclared-option
+error: unrecognized option: --definitely-undeclared-option
+exit_code=2
+
+command: python3 scripts/python/retrospective-closure-check.py --json
+retrospective-closure-check: input error: --spec-dir is required
+exit_code=2
+
+## Repo script-interface contract checker
+
+command: python3 scripts/python/script-interface-check.py --files scripts/python/retrospective-closure-check.py --files .specify/scripts/python/retrospective-closure-check.py --json
+exit_code=0
+summary: applicable=2 exempt=2 violations=0 findings=[]
+candidate: .specify/scripts/python/retrospective-closure-check.py applicable=True basis=marker-fired
+candidate: scripts/python/retrospective-closure-check.py applicable=True basis=marker-fired
+
+## Targeted contract tests (reading)
+
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py --serial
+reading: 17 passed, 1 failed — failing node tests/contract/test_retrospective_closure_contract.py::test_framework_map_retrospective_registration_row_shape_and_neutrality (C-38 framework-map row owned by T057; expected red until then)
+evidence: .specify/specs/139-efficiency-retrospective/test-evidence/closure-checker-tests.txt
