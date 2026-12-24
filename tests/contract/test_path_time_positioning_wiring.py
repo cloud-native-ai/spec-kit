@@ -657,14 +657,17 @@ def test_framework_map_three_registration_rows():
     text = _read(rel)
     lines = text.splitlines()
     baseline_lines = _baseline_text(rel).splitlines()
-    # count re-measured 2026-12-23 (126 adds analyze-reports registration pointer row)
-    assert len(lines) == len(baseline_lines) + 4, (
-        f"framework-map must add exactly four rows (three path-time rows plus the "
-        f"Feature 126 analyze-reports registration row); baseline={len(baseline_lines)}, "
+    # count re-measured 2026-12-24 (139 adds Efficiency retrospective carrier registration row)
+    assert len(lines) == len(baseline_lines) + 5, (
+        f"framework-map must add exactly five rows (three path-time rows, the "
+        f"Feature 126 analyze-reports registration row and the Efficiency retrospective "
+        f"carrier registration row); baseline={len(baseline_lines)}, "
         f"current={len(lines)}")
     _assert_only_pointer_added(
         rel, text,
-        allowed_extra_tokens=(OWNER_REL, FACT_REL, ENGINE_REL, ANALYZE_REPORT_OWNER_REL))
+        allowed_extra_tokens=(
+            OWNER_REL, FACT_REL, ENGINE_REL, ANALYZE_REPORT_OWNER_REL,
+            "Efficiency retrospective carrier"))
 
     registration = []
     for token in (OWNER_REL, FACT_REL, ENGINE_REL):
@@ -682,7 +685,7 @@ def test_framework_map_three_registration_rows():
         _check_neutral_line(row, rel)
 
     extra_lines = [line for line in lines if line not in baseline_lines]
-    assert len(extra_lines) == 4, f"unexpected framework-map rows: {extra_lines}"
+    assert len(extra_lines) == 5, f"unexpected framework-map rows: {extra_lines}"
     for row in registration:
         assert row in extra_lines
     # 2026-12-23: Feature 126 registers the analyze-reports directory kind in its own
@@ -692,6 +695,12 @@ def test_framework_map_three_registration_rows():
         f"framework-map must carry one Feature 126 analyze-reports registration row: {analyze_rows}")
     assert "analyze-reports/" in analyze_rows[0]
     _check_neutral_line(analyze_rows[0], rel)
+    # 2026-12-24: Feature 139 registers the Efficiency retrospective carrier directory kind
+    # in its own client-neutral pointer row.
+    efficiency_rows = [line for line in extra_lines if "Efficiency retrospective carrier" in line]
+    assert len(efficiency_rows) == 1, (
+        f"framework-map must carry one Efficiency retrospective carrier registration row: {efficiency_rows}")
+    _check_neutral_line(efficiency_rows[0], rel)
 
     joined = "\n".join(registration)
     assert CANONICAL_TERM in joined, (

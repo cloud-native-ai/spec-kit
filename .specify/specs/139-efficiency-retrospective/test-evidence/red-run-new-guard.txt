@@ -1,0 +1,603 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py --serial
+started_at: 2026-12-24T17:11:54Z
+
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_retrospective_closure_contract.py
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 18 items
+
+tests/contract/test_retrospective_closure_contract.py FFFFFFFFFFFFFFFFFF [100%]
+
+=================================== FAILURES ===================================
+____________ test_script_interface_help_version_and_unknown_option _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_script_interface_help_ver0')
+
+    def test_script_interface_help_version_and_unknown_option(tmp_path):
+>       script = _script_path()
+                 ^^^^^^^^^^^^^^
+
+tests/contract/test_retrospective_closure_contract.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+________ test_script_valid_bundle_passes_with_all_deliverable_segments _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_script_valid_bundle_passe0')
+
+    def test_script_valid_bundle_passes_with_all_deliverable_segments(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "case")
+>       envelope = _assert_pass(spec_dir, repo)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contract/test_retrospective_closure_contract.py:498: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:69: in _assert_pass
+    proc, envelope, raw = _run_json(spec_dir, repo, *extra)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+_ test_script_owner_domain_mutation_flips_decision_and_no_embedded_closed_sets _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_script_owner_domain_mutat0')
+
+    def test_script_owner_domain_mutation_flips_decision_and_no_embedded_closed_sets(tmp_path):
+>       script = _script_path()
+                 ^^^^^^^^^^^^^^
+
+tests/contract/test_retrospective_closure_contract.py:526: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+________________ test_scope_table_malformed_and_count_mismatch _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_scope_table_malformed_and0')
+
+    def test_scope_table_malformed_and_count_mismatch(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "malformed")
+        table = spec_dir / "retrospective/scope-decision-2026-12-24.md"
+        text = table.read_text(encoding="utf-8")
+        mutated = text.replace(
+            "| spec_dir | location | decision | criterion | dimension | rationale |",
+            "spec_dir location decision criterion dimension rationale")
+        assert mutated != text
+        table.write_text(mutated, encoding="utf-8")
+>       _assert_block(spec_dir, repo, "scope-table-malformed")
+
+tests/contract/test_retrospective_closure_contract.py:596: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+______________ test_scope_domain_invalid_and_spec_without_records ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_scope_domain_invalid_and_0')
+
+    def test_scope_domain_invalid_and_spec_without_records(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "domain")
+        table = spec_dir / "retrospective/scope-decision-2026-12-24.md"
+        text = table.read_text(encoding="utf-8")
+        out_line = next(line for line in text.splitlines() if "`060-decompose-subagent-dispatch`" in line)
+        mutated = text.replace(out_line, out_line.replace("| - |", "| D1 |"))
+        assert mutated != text
+        table.write_text(mutated, encoding="utf-8")
+>       _assert_block(spec_dir, repo, "scope-domain-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:615: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+________________ test_record_json_field_key_and_domain_invalid _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_record_json_field_key_and0')
+
+    def test_record_json_field_key_and_domain_invalid(tmp_path):
+        # V-05 record-json-invalid
+        repo, spec_dir = _build_bundle(tmp_path / "json")
+        _write(spec_dir / "retrospective/records/broken.json", "{not valid json\n")
+>       _assert_block(spec_dir, repo, "record-json-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:632: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+___________________ test_record_pairing_and_pointer_invalid ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_record_pairing_and_pointe0')
+
+    def test_record_pairing_and_pointer_invalid(tmp_path):
+        # V-09 record-pairing-invalid (effective + unwired)
+        repo, spec_dir = _build_bundle(tmp_path / "pairing")
+        record_path = spec_dir / "retrospective/records/066-loop-state-awareness-a__M-01.json"
+        record = _load(record_path)
+        record["verdict"] = "effective"
+        record["mismatch_kind"] = "unwired"
+        _dump(record_path, record)
+>       _assert_block(spec_dir, repo, "record-pairing-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+_________ test_record_runtime_evidence_invalid_static_source_rejected __________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_record_runtime_evidence_i0')
+
+    def test_record_runtime_evidence_invalid_static_source_rejected(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "runtime")
+        record_path = spec_dir / "retrospective/records/066-loop-state-awareness-a__M-01.json"
+        record = _load(record_path)
+        assert record["verdict"] == "effective"
+        # static spec path exists under repo but lies outside the positive runtime evidence roots
+        record["runtime_evidence"]["pointer"]["source"] = ".specify/specs/035-token-efficiency/requirements.md"
+        _dump(record_path, record)
+>       _assert_block(spec_dir, repo, "record-runtime-evidence-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:684: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+________________ test_record_gap_invalid_and_gap_list_mismatch _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_record_gap_invalid_and_ga0')
+
+    def test_record_gap_invalid_and_gap_list_mismatch(tmp_path):
+        # V-12 record-gap-invalid
+        repo, spec_dir = _build_bundle(tmp_path / "gap-invalid")
+        record_path = spec_dir / "retrospective/records/044-reduce-confirmation-flows__M-01.json"
+        record = _load(record_path)
+        assert record["verdict"] == "not_evaluated"
+        record["gap"] = None
+        _dump(record_path, record)
+>       _assert_block(spec_dir, repo, "record-gap-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:699: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+________ test_clue_record_invalid_subclaim_missing_and_outcome_mutation ________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_clue_record_invalid_subcl0')
+
+    def test_clue_record_invalid_subclaim_missing_and_outcome_mutation(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "clue-missing")
+        clue_path = spec_dir / "retrospective/clue-reverification-2026-12-24.json"
+        clue = _load(clue_path)
+        clue["subclaims"] = [item for item in clue["subclaims"] if item["id"] != "default-off"]
+        _dump(clue_path, clue)
+>       _assert_block(spec_dir, repo, "clue-record-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:720: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+_________ test_routing_tampered_disposition_reports_recompute_mismatch _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_routing_tampered_disposit0')
+
+    def test_routing_tampered_disposition_reports_recompute_mismatch(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "routing")
+        routing_path = spec_dir / "verdict/routing.json"
+        routing = _load(routing_path)
+        assert routing["disposition"] == "repair"
+        routing["disposition"] = "re-examine"
+        _dump(routing_path, routing)
+>       _assert_block(spec_dir, repo, "routing-recompute-mismatch")
+
+tests/contract/test_retrospective_closure_contract.py:741: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+____________ test_routing_branch_status_invalid_and_missing_reason _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_routing_branch_status_inv0')
+
+    def test_routing_branch_status_invalid_and_missing_reason(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "branch-status")
+        routing_path = spec_dir / "verdict/routing.json"
+        routing = _load(routing_path)
+        routing["branches"]["repair"]["status"] = "not-triggered"
+        _dump(routing_path, routing)
+>       _assert_block(spec_dir, repo, "branch-status-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:750: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+___________________ test_repair_index_and_entry_set_mismatch ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_repair_index_and_entry_se0')
+
+    def test_repair_index_and_entry_set_mismatch(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "repair-missing")
+        entry = spec_dir / "disposition/repair-requirements/035-token-efficiency__M-01.md"
+        assert entry.is_file()
+        entry.unlink()
+>       _assert_block(spec_dir, repo, "repair-set-mismatch")
+
+tests/contract/test_retrospective_closure_contract.py:769: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+_____________ test_reexam_not_triggered_placeholder_deleted_blocks _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_reexam_not_triggered_plac0')
+
+    def test_reexam_not_triggered_placeholder_deleted_blocks(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "placeholder")
+>       _assert_pass(spec_dir, repo)
+
+tests/contract/test_retrospective_closure_contract.py:786: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:69: in _assert_pass
+    proc, envelope, raw = _run_json(spec_dir, repo, *extra)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+________ test_reexam_triggered_empty_evidence_and_feasibility_mutation _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_reexam_triggered_empty_ev0')
+
+    def test_reexam_triggered_empty_evidence_and_feasibility_mutation(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "case", mode="reexam")
+>       _assert_pass(spec_dir, repo)
+
+tests/contract/test_retrospective_closure_contract.py:800: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:69: in _assert_pass
+    proc, envelope, raw = _run_json(spec_dir, repo, *extra)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+___________ test_delivery_index_missing_segment_or_unresolvable_path ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_delivery_index_missing_se0')
+
+    def test_delivery_index_missing_segment_or_unresolvable_path(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "missing-segment")
+        index = spec_dir / "disposition/delivery-index.md"
+        lines = index.read_text(encoding="utf-8").splitlines()
+        kept = [line for line in lines if not line.startswith("| C |")]
+        assert len(kept) == len(lines) - 1
+        index.write_text("\n".join(kept) + "\n", encoding="utf-8")
+>       _assert_block(spec_dir, repo, "delivery-index-invalid")
+
+tests/contract/test_retrospective_closure_contract.py:830: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:84: in _assert_block
+    proc, envelope, raw = _run_json(spec_dir, repo)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+________ test_concurrency_single_unit_rejected_and_multi_unit_accepted _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-37673/test_concurrency_single_unit_r0')
+
+    def test_concurrency_single_unit_rejected_and_multi_unit_accepted(tmp_path):
+        repo, spec_dir = _build_bundle(tmp_path / "multi")
+>       _assert_pass(spec_dir, repo)
+
+tests/contract/test_retrospective_closure_contract.py:851: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_retrospective_closure_contract.py:69: in _assert_pass
+    proc, envelope, raw = _run_json(spec_dir, repo, *extra)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:56: in _run_json
+    proc = _run_script(spec_dir, repo, "--json", *extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_retrospective_closure_contract.py:49: in _run_script
+    sys.executable, str(_script_path()),
+                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _script_path() -> Path:
+        path = ROOT / SCRIPT_REL
+>       assert path.is_file(), f"missing subject: {SCRIPT_REL}"
+E       AssertionError: missing subject: scripts/python/retrospective-closure-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/scripts/python/retrospective-closure-check.py').is_file
+
+tests/contract/test_retrospective_closure_contract.py:43: AssertionError
+____ test_framework_map_retrospective_registration_row_shape_and_neutrality ____
+
+    def test_framework_map_retrospective_registration_row_shape_and_neutrality():
+        source = ROOT / FRAMEWORK_MAP_REL
+        mirror = ROOT / FRAMEWORK_MAP_MIRROR_REL
+        assert source.is_file(), f"missing subject: {FRAMEWORK_MAP_REL}"
+        assert mirror.is_file(), f"missing subject: {FRAMEWORK_MAP_MIRROR_REL}"
+        assert mirror.read_bytes() == source.read_bytes(), (
+            f"{FRAMEWORK_MAP_MIRROR_REL} must be byte-identical to {FRAMEWORK_MAP_REL}")
+    
+        lines = source.read_text(encoding="utf-8").splitlines()
+        rows = [line for line in lines if "Efficiency retrospective carrier" in line]
+>       assert len(rows) == 1, (
+            f"framework-map must carry exactly one Efficiency retrospective carrier row: {rows}")
+E       AssertionError: framework-map must carry exactly one Efficiency retrospective carrier row: []
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/contract/test_retrospective_closure_contract.py:875: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_retrospective_closure_contract.py::test_script_interface_help_version_and_unknown_option
+FAILED tests/contract/test_retrospective_closure_contract.py::test_script_valid_bundle_passes_with_all_deliverable_segments
+FAILED tests/contract/test_retrospective_closure_contract.py::test_script_owner_domain_mutation_flips_decision_and_no_embedded_closed_sets
+FAILED tests/contract/test_retrospective_closure_contract.py::test_scope_table_malformed_and_count_mismatch
+FAILED tests/contract/test_retrospective_closure_contract.py::test_scope_domain_invalid_and_spec_without_records
+FAILED tests/contract/test_retrospective_closure_contract.py::test_record_json_field_key_and_domain_invalid
+FAILED tests/contract/test_retrospective_closure_contract.py::test_record_pairing_and_pointer_invalid
+FAILED tests/contract/test_retrospective_closure_contract.py::test_record_runtime_evidence_invalid_static_source_rejected
+FAILED tests/contract/test_retrospective_closure_contract.py::test_record_gap_invalid_and_gap_list_mismatch
+FAILED tests/contract/test_retrospective_closure_contract.py::test_clue_record_invalid_subclaim_missing_and_outcome_mutation
+FAILED tests/contract/test_retrospective_closure_contract.py::test_routing_tampered_disposition_reports_recompute_mismatch
+FAILED tests/contract/test_retrospective_closure_contract.py::test_routing_branch_status_invalid_and_missing_reason
+FAILED tests/contract/test_retrospective_closure_contract.py::test_repair_index_and_entry_set_mismatch
+FAILED tests/contract/test_retrospective_closure_contract.py::test_reexam_not_triggered_placeholder_deleted_blocks
+FAILED tests/contract/test_retrospective_closure_contract.py::test_reexam_triggered_empty_evidence_and_feasibility_mutation
+FAILED tests/contract/test_retrospective_closure_contract.py::test_delivery_index_missing_segment_or_unresolvable_path
+FAILED tests/contract/test_retrospective_closure_contract.py::test_concurrency_single_unit_rejected_and_multi_unit_accepted
+FAILED tests/contract/test_retrospective_closure_contract.py::test_framework_map_retrospective_registration_row_shape_and_neutrality
+============================== 18 failed in 0.43s ==============================
+
+finished_at: 2026-12-24T17:11:56Z
+exit_code=1

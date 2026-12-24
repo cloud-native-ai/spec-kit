@@ -1,0 +1,42 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows --serial
+started_at: 2026-12-24T17:11:56Z
+
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 1 item
+
+tests/contract/test_path_time_positioning_wiring.py F                    [100%]
+
+=================================== FAILURES ===================================
+__________________ test_framework_map_three_registration_rows __________________
+
+    def test_framework_map_three_registration_rows():
+        _require_new_deliverables()
+        rel = "shared/definitions/framework-map.md"
+        text = _read(rel)
+        lines = text.splitlines()
+        baseline_lines = _baseline_text(rel).splitlines()
+        # count re-measured 2026-12-24 (139 adds Efficiency retrospective carrier registration row)
+>       assert len(lines) == len(baseline_lines) + 5, (
+            f"framework-map must add exactly five rows (three path-time rows, the "
+            f"Feature 126 analyze-reports registration row and the Efficiency retrospective "
+            f"carrier registration row); baseline={len(baseline_lines)}, "
+            f"current={len(lines)}")
+E       AssertionError: framework-map must add exactly five rows (three path-time rows, the Feature 126 analyze-reports registration row and the Efficiency retrospective carrier registration row); baseline=81, current=85
+E       assert 85 == (81 + 5)
+E        +  where 85 = len(['# Spec Kit Framework Map', '', 'Single source of truth for the `.specify/` layout map. Referenced from the `## Spec ...t lives; the *how* belongs to the documents each row points to. The framework state lives under `.specify/`:', '', ...])
+E        +  and   81 = len(['# Spec Kit Framework Map', '', 'Single source of truth for the `.specify/` layout map. Referenced from the `## Spec ...t lives; the *how* belongs to the documents each row points to. The framework state lives under `.specify/`:', '', ...])
+
+tests/contract/test_path_time_positioning_wiring.py:661: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+============================== 1 failed in 0.08s ===============================
+
+finished_at: 2026-12-24T17:11:57Z
+exit_code=1
