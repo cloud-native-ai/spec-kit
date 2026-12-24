@@ -1,0 +1,23 @@
+# Verbatim check — 2026-12-22 (requirements stage)
+# Owner: requirements.md FR-001 and SC-010 ① (single predicate and comparison window)
+# Window: payload between the '**Input**: User description: "' prefix and the final closing quote '"'
+#         on the **Input** line (prefix and enclosing quote explicitly excluded from the window)
+# Canonical persistent reference:
+#   length: 114 Unicode code points (UTF-8: 306 bytes)
+#   payload_sha256: ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+# Recompute command (repo root):
+#   python3 -c 'import hashlib;t=open(".specify/specs/135-path-time-positioning/requirements.md",encoding="utf-8").read().split("**Input**: User description: \"",1)[1].split("\n",1)[0];p=t[:t.rfind("\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+# Observed output:
+#   114 306 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/135-path-time-positioning/brief-requirements.md
+requirements_path: .specify/specs/135-path-time-positioning/requirements.md
+quote_count: 114 chars
+quote_utf8_bytes: 306
+quote_sha256: ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+quote_present_in_input_line: True
+brief_matches_persistent_reference: True
+RESULT: PASS — the extracted payload is byte-identical to the persistent canonical reference (114 chars; SHA-256 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d).
+# Punctuation/spacing preserved (ASCII quotes, comma, parentheses, period, single spaces): PASS
+
+# Observed Input line (verbatim from requirements.md):
+**Input**: User description: "在整个框架中引入"文件路径的时空定位"机制,传统上 一个文件通过文件路径进行定位(空间定位),但是基于git进行版本管理的项目中的文件还有一个git版本的标识(时间定位), 只有这两个结合在一起才能真正的明确定位一个文件或内容."

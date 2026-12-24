@@ -1,0 +1,58 @@
+# US4 guard run — 126-analyze-report-persistence (T018)
+
+Date: 2026-12-23 (UTC)
+Worktree: .specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+
+## Guard subset via unique runner
+Command:
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_fr020_e_owner_single_definition_point tests/contract/test_analyze_report_persistence.py::test_structure_framework_map_and_pinned_literals tests/contract/test_analyze_report_persistence.py::test_existing_protected_guard_pins_preserved tests/contract/test_analyze_report_persistence.py::test_c01_c02_c03_owner_carrier_rules tests/contract/test_analyze_report_persistence.py::test_c05_owner_read_only_boundary_rules tests/contract/test_analyze_report_persistence.py::test_c06_owner_proof_timing_rules tests/contract/test_analyze_report_persistence.py::test_c33_eas_drift_guard_literal_pin -q
+
+Output:
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_analyze_report_persistence.py::test_fr020_e_owner_single_definition_point tests/contract/test_analyze_report_persistence.py::test_structure_framework_map_and_pinned_literals tests/contract/test_analyze_report_persistence.py::test_existing_protected_guard_pins_preserved tests/contract/test_analyze_report_persistence.py::test_c01_c02_c03_owner_carrier_rules tests/contract/test_analyze_report_persistence.py::test_c05_owner_read_only_boundary_rules tests/contract/test_analyze_report_persistence.py::test_c06_owner_proof_timing_rules tests/contract/test_analyze_report_persistence.py::test_c33_eas_drift_guard_literal_pin -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+.......                                                                  [100%]
+7 passed in 0.15s
+rc=0
+
+## Deterministic readings
+Owner single definition point (FR-014 mechanical predicate):
+command: python3 scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md
+result: 5 files, 33 clauses contiguous C-01..C-33 (rc=0)
+
+Owner pointer boundaries (6 expected):
+skills/internal/analyze-artifacts/SKILL.md: True
+skills/external/sdd-loop-driver/references/dispatch-recipes.md: True
+skills/external/sdd-loop-driver/references/efficiency-model.md: True
+shared/definitions/script-interface-definitions.md: True
+shared/guidelines/directory-governance.md: True
+shared/workflow/acceptance-hardening.md: True
+
+US4 consumer surface owner pointers (analyze-report-definitions.md present):
+skills/internal/analyze-artifacts/SKILL.md: True
+skills/internal/analyze-artifacts/references/validation-and-report.md: True
+templates/commands/analyze.md: True
+docs/reference/commands/analyze.md: True
+
+L-01 (git ls-files index prerequisite):
+command: git ls-files --error-unmatch shared/definitions/analyze-report-definitions.md
+shared/definitions/analyze-report-definitions.md
+rc=0
+note: owner page is tracked in the git index (pkg1 commits); a freshly created untracked file yields 0 hits until staged; guard test_fr020_e_owner_single_definition_point asserts tracked presence with explicit residue L-01 message.
+
+## Related read-only guards (unchanged pins)
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_validation_carrier_contract.py tests/contract/test_objective_analysis_gate.py -q
+result: 66 passed (rc=0)
+
+FR-014 mechanical definition-point recomputation:
+tracked_md=8078 excluded_prefixes=.specify/,.claude/,.github/,.qoder/,.opencode/,tests/,docs/reference/history/,feedback/
+signature_groups=5
+hits=['shared/definitions/analyze-report-definitions.md'] count=1
+
+## Disclosures
+guard corrections (test_structure_framework_map_and_pinned_literals):
+  - validation-and-report.md pinned phrases checked on whitespace-normalized lowercase text (matching test_objective_analysis_gate convention) instead of raw case-sensitive substring; phrase set unchanged.
+  - features.md Total Features header regex made tolerant of markdown bold (**Total Features**: 121); row-count equality assertion unchanged.
+
+## PLAN-EDIT declarations (pkg2, minor wording only; no design substance change)
+PLAN-EDIT: .specify/specs/126-analyze-report-persistence/contracts/guard-and-boundary.contract.md — C-33 class 3 provenance parenthetical adds close-out receipt writer (residue R-03); classification=minor
+PLAN-EDIT: .specify/specs/126-analyze-report-persistence/contracts/ledger-records.contract.md — C-10/C-11 cross-reference declared fixed != counted fixed/Resolved and first/current authority with re-anchor (residue R-04/R-05); classification=minor

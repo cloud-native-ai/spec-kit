@@ -1,0 +1,6 @@
+base=03dd0f99fdeb5e0691feda71ba0da51e3eed9b5d
+head=b2b83237ad915ca645b1784fc8168a0a18da4364
+base_source=explicit
+changed_files=175
+triage=run
+basis=code path in the committed delta: .specify/skills/sdd-loop-driver/scripts/wp-gate.py skills/external/sdd-loop-driver/scripts/wp-gate.py tests/contract/test_concurrency_high_order.py tests/contract/test_sdd_loop_driver_context_budget.py tests/contract/test_sdd_loop_driver_package_merge.py tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py tests/contract/test_sdd_loop_driver_test_invocation_convention.py tests/contract/test_sdd_loop_driver_wp_coordination.py tests/contract/test_sdd_loop_driver_wp_gate.py tests/contract/test_skill_delegation_owner_contract.py tests/integration/test_skill_delegation_postprocessing.py tests/unit/test_wp_gate.py

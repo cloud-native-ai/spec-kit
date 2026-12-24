@@ -34,7 +34,7 @@ Work with the project directory as your working directory; load the project cont
 1. Read the assignment brief in full.
 2. Load only the authority artifacts the brief names (summary-first).
 3. Execute the assigned slice using the declared tools.
-4. Verify your own output exists and is non-empty; every test execution goes through `scripts/bash/run-tests.sh` (test paths and arguments forward to the framework; single-test debugging included) — direct interpreter-level test commands (the bare test CLI or its `-m` module entry) are never the entry.
+4. Verify your own output exists and is non-empty; every test execution goes through `scripts/bash/run-tests.sh` (test paths and arguments forward to the framework; single-test debugging included) — direct interpreter-level test commands (the bare test CLI or its `-m` module entry) are never the entry. Targeted test invocation follows the convention owned by `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.9: a single test node or single test file uses `--serial`, a general targeted small set uses `--workers 4`, and full slots keep `run-tests.sh --full --names-out` default-parallel with no explicit worker flag.
 5. Return the output paths, evidence pointers, and `未发现异常` or `ANOMALY:` lines.
 
 ## Output Format

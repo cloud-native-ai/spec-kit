@@ -204,6 +204,7 @@ paths and further arguments are forwarded to the framework — single-test debug
 MUST NOT be used as a reason to bypass the runner). Direct interpreter-level test commands (the
 bare test CLI or its `-m` module entry) are forbidden here, and a pipeline that pipes test output
 is forbidden because it masks the exit code.
+Targeted invocation follows the convention owned by `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.9: a single test node or single test file uses `--serial`; a general targeted small set uses `--workers 4`; full slots keep `run-tests.sh --full --names-out` default-parallel with no explicit worker flag.
 **Baseline captures names, not just counts**: record the baseline with
 `--names-out <spec-dir>/baseline-failed.txt` and re-run regression the same way, so
 zero-new-failures is proven by `comm -13 baseline current` instead of count archaeology.
@@ -466,6 +467,7 @@ gate's approval routing in step 8). After implementation, generate commit comman
 - **The mechanical write-gate engine stays an invocation instruction**: this skill carries
   when/how to run `gate-check.py` and what each exit code obligates; the gate's rule model
   is owned by the script and `.specify/gate.yaml`, never restated here.
+- **Time-frozen verification records**: verification records and frozen references bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing boundaries above stay unchanged.
 
 ## Programmatic Contract
 - `invocation`: 以显式路径加载 `../implement-feature/SKILL.md` 并遵照正文执行（不经人类聊天入口）

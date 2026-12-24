@@ -1,0 +1,42 @@
+# measurements anchor — 2026-12-23 (requirements stage, read-only checks)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+branch: 137-file-spacetime-coordinate
+feature_base: 2e4bfa60a04c8c64d2bbb38207c09878f55535fb
+head: 2e4bfa60a04c8c64d2bbb38207c09878f55535fb
+base_working_tree_status: clean (git status --short empty before requirements writes)
+shared/definitions/path-time-positioning-definitions.md: lines=209 bytes=46813
+.specify/shared/definitions/path-time-positioning-definitions.md: lines=209 bytes=46813
+shared/declarations/facts/path-time-positioning.yaml: lines=56 bytes=1505
+.specify/shared/declarations/facts/path-time-positioning.yaml: lines=56 bytes=1505
+shared/declarations/contract.yaml: lines=122 bytes=5858
+scripts/python/path-time-positioning.py: lines=1421 bytes=52494
+.specify/scripts/python/path-time-positioning.py: lines=1421 bytes=52494
+scripts/python/declaration_reader.py: lines=496 bytes=21991
+scripts/python/sync-mirrors.py: lines=861 bytes=42287
+tests/contract/test_path_time_positioning_owner.py: lines=549 bytes=27185
+tests/contract/test_path_time_positioning_grammar.py: lines=886 bytes=36852
+tests/contract/test_path_time_positioning_engine.py: lines=2098 bytes=94291
+tests/contract/test_path_time_positioning_declarations.py: lines=359 bytes=15287
+tests/contract/test_path_time_positioning_wiring.py: lines=705 bytes=33919
+tests/integration/test_path_time_positioning_init.py: lines=238 bytes=10173
+shared/definitions/framework-map.md: lines=84 bytes=22064
+.specify/glossary.md: lines=216 bytes=80765
+contract_yaml_lines: 122
+contract_yaml_line122: path-time-positioning: shared/declarations/facts/path-time-positioning.yaml
+contract_yaml_registration_count: 1
+framework_map_line_77: | Path-Time Positioning definitions（文件路径的时空定位） | `shared/definitions/path-time-positioning-definitions.md` | owner page for file path spatiotemporal positioning — definition and components, live path 
+framework_map_line_78: | Path-Time Positioning declaration fact | `shared/declarations/facts/path-time-positioning.yaml` | minimal declaration fact — machine closed value domains for the path-time positioning mechanism, reg
+framework_map_line_79: | Path-Time Positioning engine | `scripts/python/path-time-positioning.py` | read-only deterministic engine — parse, format, resolve and check actions with text or JSON output, exit codes 0/1/2, zero 
+glossary_line_216_startswith: | Path-Time Positioning（文件路径的时空定位） | path-time positioning, spatiotemporal positioning, 时空定位, path-time locator | 文件路径的时空定位:以 Git 提交对象(时间组件)与仓库根相对路径(空间组件,可选内容锚点
+features_rows_after_137: 130
+features_total_features_header: 130
+feature_135_status: Ready for Review
+feature_136_status: Ready for Review
+feature_137_status: Draft
+sync_mirrors_check_rc: 0
+sync_mirrors_check_tail: ok    shared/ == .specify/shared/ (152 files, byte-identical)
+wiring_reference_files_count: 21
+input_payload_chars: 195
+input_payload_bytes: 423
+input_payload_sha256: 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+total_features_premise_correction: brief said 128->129 but measured base registry had 129 rows / Total Features 129; after adding 137 row: 130 rows / header 130 (A-18)

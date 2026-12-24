@@ -1,0 +1,16 @@
+# flow-class lookup AFTER writing the declaration line (captured 2026-12-21T07:19:01Z)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:134-skill-delegation" --format json
+--- stdout+stderr ---
+{
+  "action": "lookup",
+  "checked_at": "2026-12-21T07:19:01Z",
+  "unit_id": "spec:134-skill-delegation",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+rc=0

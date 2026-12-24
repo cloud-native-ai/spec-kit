@@ -1,0 +1,48 @@
+# Clarify gates — 2026-12-16 (line 126-analyze-report-persistence, stage clarify)
+# stage_base = 94164f607 (requirements close-out). Readings taken in worktree 126-analyze-report-persistence.
+
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/126-analyze-report-persistence/requirements.md
+file: .specify/specs/126-analyze-report-persistence/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 401 lines, 33 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/126-analyze-report-persistence --stage requirements --repo "$PWD"
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=10 waived=0
+exit=0
+# Advisories (10) are all expected missing-path entries for artifacts that land in plan/implement:
+#   shared/definitions/analyze-report-definitions.md (x5: requirements.md lines 257, 297, 303, 385, 396 -> owner page)
+#   .specify/shared/definitions/analyze-report-definitions.md (x4: lines 257, 297, 303, 396 -> generated mirror)
+#   .specify/scripts/python/analyze-report-check.py (x1: line 273 -> generated checker mirror)
+
+$ python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/126-analyze-report-persistence --repo .
+overlap-check: current=126-analyze-report-persistence checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "126-analyze-report-persistence", "checked_specs": ["126-analyze-report-persistence"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-16T08:13:22Z"}
+exit=0
+
+# Append-only invariant: Clarifications rows strictly increased
+$ grep -c '^- Q:' .specify/specs/126-analyze-report-persistence/requirements.md   -> 14 (8 prior + 6 new)
+
+# Counts unchanged by clarify integration: 23 FR / 10 SC (33 definition rows), 0 shared strings
+
+# Same-author detection gate (shared/workflow/objective-analysis-gate.md): does NOT fire —
+# requirements.md was authored by the prior requirements-stage fork (commit ca5717243), not this clarify session.
+
+# Write-back targets (Mode A integration):
+#   Related Feature (clarify re-scan note), Edge Cases (round retention/numbering, digest line rule,
+#   zero-finding files, read-only proof timing), FR-002/003 (carrier paths), FR-004 (proof timing),
+#   FR-005 (four files on zero findings), FR-006..FR-010 (ID form, fields, disposition set, residue rows,
+#   delta derivation, round.json fields/retention), FR-011 (locus grammar), FR-012/013 (digest schema and
+#   match/stale/missing rules), FR-014 (owner landing), FR-015 (owner-boundary read-only alignment),
+#   FR-016 (--spec-dir compatibility + CLI source), FR-017 (driver pointer form), FR-021 (checker landing/CLI),
+#   Out of Scope wording (docs-only stages), Key Entities, Assumptions A-02..A-10,
+#   Clarifications session appended (Session 2026-12-16 无人值守 clarify 阶段, 6 rows).
+
+# TEST BUDGET: targeted-set-v1, stage_base=94164f607; docs-only -> not-run-docs-only (E3 row in clarify.jsonl)

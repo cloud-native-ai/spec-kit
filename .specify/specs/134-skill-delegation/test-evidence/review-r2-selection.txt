@@ -1,0 +1,74 @@
+# targeted-set-v1 selection — review round 2 — 134-skill-delegation
+# stage_base=1ae12a83a3a260aabbc596b9f0e19ed4621e877b (REVIEW_HEAD per dispatch; review range 484e046de..1ae12a83a is the judged delta)
+# algorithm owner: contracts/test-budget.md TB-05; carrier: skills/external/sdd-loop-driver/references/efficiency-model.md §2.3
+# capture: clean working tree at HEAD=1ae12a83a (before review-stage round-2 artifacts were written); changed_paths = git diff --name-only --diff-filter=ACMR 1ae12a83a..HEAD ∪ git status --porcelain = 0 paths
+
+## literal fixed-selector readings
+- candidates (test_roots tests/unit tests/contract tests/integration tests/scenarios, test_*.py): 684 files
+- changed_paths at stage_base=1ae12a83a: 0 (clean tree, HEAD == stage_base)
+- rule (a) changed-path coverage: 0 files (empty changed_paths)
+- rule (b) deliverable contract tests (short name skill-delegation + delivery surface paths skills/external/sdd-loop-driver, docs/reference/skills/sdd-loop-driver.md): 47 files
+- rule (c) fixture changes under test_roots in stage_base..HEAD: 0 files
+- literal union: 47 files
+
+## adopted selection (literal union + range changed test modules)
+The review range 484e046de..1ae12a83a edits 12 test modules; 9 of them are already in the literal union and the remaining 3 (tests/contract/test_sdd_house_keeping_skill.py, tests/contract/test_sdd_project_setup_skill.py, tests/contract/test_structure_review_owner.py) are appended so every changed test module in the judged range (including the three repaired guard suites and the four new guard modules) is covered by the run. No full suite is run in review round 2 (closure slot belongs to the driver).
+range_changed_test_modules_in_review_range=12
+appended_range_test_modules:
+tests/contract/test_sdd_house_keeping_skill.py
+tests/contract/test_sdd_project_setup_skill.py
+tests/contract/test_structure_review_owner.py
+selected_count=50
+tests/contract/test_acceptance_premises.py
+tests/contract/test_acceptance_state_machine.py
+tests/contract/test_binding_model.py
+tests/contract/test_carrier_and_settlement.py
+tests/contract/test_channel_engineering.py
+tests/contract/test_checkpoint_protocol.py
+tests/contract/test_checkpoint_recurrence.py
+tests/contract/test_client_guard_sweep.py
+tests/contract/test_closure_hard_gate.py
+tests/contract/test_commission_fidelity.py
+tests/contract/test_concurrency_disposal.py
+tests/contract/test_concurrency_high_order.py
+tests/contract/test_criterion_vocabulary_scan.py
+tests/contract/test_decision_governance_contracts.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_directory_governance.py
+tests/contract/test_dispatch_recipes_tdd_segment.py
+tests/contract/test_driver_gate_batch_containment.py
+tests/contract/test_expression_compatibility.py
+tests/contract/test_harness_triple_structure.py
+tests/contract/test_help_body_preservation.py
+tests/contract/test_line_registration_wiring.py
+tests/contract/test_line_state_blocked.py
+tests/contract/test_loop_state_contract.py
+tests/contract/test_loop_state_recovery_contract.py
+tests/contract/test_no_spec_local_writes.py
+tests/contract/test_non_regression_064.py
+tests/contract/test_non_regression_070.py
+tests/contract/test_sdd_carrier_contract.py
+tests/contract/test_sdd_diffusion.py
+tests/contract/test_sdd_house_keeping_skill.py
+tests/contract/test_sdd_loop_driver_efficiency.py
+tests/contract/test_sdd_loop_driver_skill.py
+tests/contract/test_sdd_loop_driver_wrapup_accounting.py
+tests/contract/test_sdd_observer_lifecycle.py
+tests/contract/test_sdd_project_setup_skill.py
+tests/contract/test_settlement_preservation.py
+tests/contract/test_shipped_surface_client_neutrality.py
+tests/contract/test_skill_delegation_owner_contract.py
+tests/contract/test_skill_delegation_surfaces_contract.py
+tests/contract/test_skill_delegation_validator_contract.py
+tests/contract/test_structure_review_declarations.py
+tests/contract/test_structure_review_owner.py
+tests/contract/test_superagent_zero_mechanism.py
+tests/contract/test_validation_carrier_contract.py
+tests/contract/test_verifier_dispatch_death.py
+tests/integration/test_expression_line_pilot.py
+tests/integration/test_sdd_loop_efficiency_runner.py
+tests/integration/test_skill_delegation_postprocessing.py
+tests/integration/test_temp_team_worktree_queue.py
+
+## command (executed once; raw capture review-r2-targeted.txt; failed names review-r2-targeted-failed-names.txt)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_acceptance_premises.py tests/contract/test_acceptance_state_machine.py tests/contract/test_binding_model.py tests/contract/test_carrier_and_settlement.py tests/contract/test_channel_engineering.py tests/contract/test_checkpoint_protocol.py tests/contract/test_checkpoint_recurrence.py tests/contract/test_client_guard_sweep.py tests/contract/test_closure_hard_gate.py tests/contract/test_commission_fidelity.py tests/contract/test_concurrency_disposal.py tests/contract/test_concurrency_high_order.py tests/contract/test_criterion_vocabulary_scan.py tests/contract/test_decision_governance_contracts.py tests/contract/test_declaration_facts.py tests/contract/test_directory_governance.py tests/contract/test_dispatch_recipes_tdd_segment.py tests/contract/test_driver_gate_batch_containment.py tests/contract/test_expression_compatibility.py tests/contract/test_harness_triple_structure.py tests/contract/test_help_body_preservation.py tests/contract/test_line_registration_wiring.py tests/contract/test_line_state_blocked.py tests/contract/test_loop_state_contract.py tests/contract/test_loop_state_recovery_contract.py tests/contract/test_no_spec_local_writes.py tests/contract/test_non_regression_064.py tests/contract/test_non_regression_070.py tests/contract/test_sdd_carrier_contract.py tests/contract/test_sdd_diffusion.py tests/contract/test_sdd_house_keeping_skill.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_sdd_loop_driver_wrapup_accounting.py tests/contract/test_sdd_observer_lifecycle.py tests/contract/test_sdd_project_setup_skill.py tests/contract/test_settlement_preservation.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_owner.py tests/contract/test_superagent_zero_mechanism.py tests/contract/test_validation_carrier_contract.py tests/contract/test_verifier_dispatch_death.py tests/integration/test_expression_line_pilot.py tests/integration/test_sdd_loop_efficiency_runner.py tests/integration/test_skill_delegation_postprocessing.py tests/integration/test_temp_team_worktree_queue.py --names-out .specify/specs/134-skill-delegation/test-evidence/review-r2-targeted-failed-names.txt

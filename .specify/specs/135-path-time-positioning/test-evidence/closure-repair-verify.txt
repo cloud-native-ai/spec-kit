@@ -1,0 +1,46 @@
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_store_layout_live_refs.py tests/contract/test_goal_migration.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [22 items]
+
+...............s....F.                                                   [100%]
+=================================== FAILURES ===================================
+___ TestLiveSurfacesAreMigrated.test_no_live_face_file_retains_the_old_path ____
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+self = <contract.test_goal_migration.TestLiveSurfacesAreMigrated object at 0x7f8cff634190>
+
+    def test_no_live_face_file_retains_the_old_path(self):
+        """Catches live surfaces the explicit list above does not enumerate."""
+        offenders = [
+            p for p in _tracked_files_containing(OLD_PATH_NEEDLE)
+            if not _is_historical(p) and not _is_guard(p) and not _is_ignored_log(p)
+            and not _is_test_evidence_log(p)
+        ]
+>       assert offenders == [], (
+            "live-face files still reference the pre-migration path "
+            f"(historical faces, the {len(GUARD_FILES)} migration guards and "
+            "git-ignored *.log run scratch and test-evidence run logs are excluded by design):\n  "
+            + "\n  ".join(offenders)
+        )
+E       AssertionError: live-face files still reference the pre-migration path (historical faces, the 4 migration guards and git-ignored *.log run scratch and test-evidence run logs are excluded by design):
+E           .specify/specs/094-goal-team-parallel/test-evidence/plan-baseline-46.out
+E           .specify/specs/094-goal-team-parallel/test-evidence/plan-baseline-run.out
+E           .specify/specs/094-goal-team-parallel/test-evidence/wp05-contract-entry.out
+E           .specify/specs/094-goal-team-parallel/test-evidence/wp07-closure-suite.out
+E           .specify/studies/five-layer-alignment/runs/r20261215T095429Z-94a2/w2-migrate-093.md
+E       assert ['.specify/sp...grate-093.md'] == []
+E         
+E         Left contains 5 more items, first extra item: '.specify/specs/094-goal-team-parallel/test-evidence/plan-baseline-46.out'
+E         Use -v to get more diff
+
+tests/contract/test_goal_migration.py:178: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_no_live_face_file_retains_the_old_path
+=================== 1 failed, 20 passed, 1 skipped in 0.92s ====================

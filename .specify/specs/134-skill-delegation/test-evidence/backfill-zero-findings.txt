@@ -1,0 +1,53 @@
+# T059 — 8-skill `## Delegation Declaration` backfill zero-findings evidence
+
+Date: 2026-12-21
+Worktree: `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation`
+Package: pkg6 (US4, tasks T051–T059)
+
+## Backfilled skills (8 skills / 11 declaration edges)
+
+- `skills/internal/manage-instructions/SKILL.md`
+  - `memory-recall` — Action 4 前置记忆召回时触发
+  - `memory-record` — Action 8 收尾记录本 run 产出时触发
+- `skills/internal/manage-todo/SKILL.md`
+  - `memory-recall` — Collection 前记忆召回时触发
+  - `memory-record` — 非平凡 run 收尾记录时触发
+- `skills/internal/research-feature/SKILL.md`
+  - `study-code` — 需要当前项目上下文研究或其报告时触发
+- `skills/external/sdd-loop-driver/SKILL.md`
+  - `create-agent` — 需实例化阶段/观察者实例时触发
+  - `run-agent` — 需按拓扑承载派发阶段/观察者执行时触发
+- `skills/external/sdd-project-setup/SKILL.md`
+  - `run-agent` — 远端拓扑经外部子代理派发 bootstrap 命令时触发
+- `skills/external/sdd-house-keeping/SKILL.md`
+  - `run-agent` — 远端拓扑经外部子代理派发 H2/H3 命令时触发
+- `skills/external/humanize-conclusion/SKILL.md`
+  - `run-agent` — 运行模式经 Run Mode 派发单一执行体时触发
+- `skills/external/coaching-skills/SKILL.md`
+  - `improve-skills` — 执行结束且偏离计划写定后经既有 improve-skills 入口应用计划时触发
+
+## Target guard tests (unique entry, Tests Mode ON)
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_surfaces_contract.py::test_eight_skill_declaration_sections_exact tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings`
+
+Output:
+`2 passed in 6.32s` (exit 0)
+
+## Checker readings
+
+Command:
+`python3 scripts/python/skill-delegation-check.py --action check --repo . --format json`
+
+Exit code: 0
+Output:
+{"schema_version": 1, "action": "check", "tree_mode": "framework-source", "verdict": "pass", "skills_checked": 61, "findings": [], "fact": "skill-delegation"}
+
+Command:
+`python3 scripts/python/skill-delegation-check.py --action check --repo . --format text`
+
+Exit code: 0
+Output:
+skill-delegation-check: verdict=pass skills=61 findings=0
+
+Confirmed: `verdict=pass`, `skills_checked=61`, `findings=[]`, exit 0.

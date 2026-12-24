@@ -1,0 +1,920 @@
+=== run-determination /speckit.review
+{
+  "unit_id": "/speckit.review",
+  "run_id": "r20261223T031800Z-137a",
+  "trigger_feedback": false,
+  "verdicts": {
+    "token_consumption": "not_evaluated",
+    "elapsed": "not_evaluated",
+    "artifact_correctness": "not_evaluated",
+    "satisfaction": "not_evaluated"
+  },
+  "settled_previous": null,
+  "persistence": {
+    "persisted": true,
+    "adapter": "memory-utils-session",
+    "scope": "session",
+    "id": "20261223T093151Z-run-determination-speckit-review-r20261223t031800z-137a",
+    "path": ".specify/session/20261223T093151Z-run-determination-speckit-review-r20261223t031800z-137a.md"
+  },
+  "record": {
+    "kind": "speckit.run-determination",
+    "schema_version": 1,
+    "unit_id": "/speckit.review",
+    "unit_type": "command",
+    "run_id": "r20261223T031800Z-137a",
+    "feature": "137-file-spacetime-coordinate",
+    "feature_id": "137",
+    "determined_at": "2026-12-23T09:31:51Z",
+    "settled_at": null,
+    "complexity": "complex",
+    "qualification": "qualified",
+    "axes": {
+      "token_consumption": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "token_consumption",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_input_tokens": null,
+          "cache_creation_input_tokens": null,
+          "total_tokens": null,
+          "proxy_lines": null,
+          "proxy_bytes": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "elapsed": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "elapsed",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "ms": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "artifact_correctness": {
+        "verdict": "not_evaluated",
+        "reason": "no_declared_checks",
+        "signal": {
+          "key": "artifact_correctness",
+          "direction": "improve"
+        },
+        "declared_checks": null,
+        "collected": null,
+        "failed_set_diff": {
+          "status": "not_evaluated",
+          "added": [],
+          "added_count": null,
+          "truncated": false
+        },
+        "green_evidence": {
+          "status": "not_evaluated",
+          "uncovered": []
+        },
+        "evidence_refs": []
+      },
+      "satisfaction": {
+        "verdict": "not_evaluated",
+        "reason": "pending_next_turn",
+        "user_turn_class": "no_user_input",
+        "unresolved_red": {
+          "present": "unknown",
+          "source": "undeclared"
+        },
+        "adjacent": false,
+        "signal": {
+          "key": "satisfaction",
+          "direction": "improve"
+        }
+      }
+    },
+    "provenance": {
+      "engine": "scripts/python/run-determination.py",
+      "declared_by_caller": [
+        "complexity",
+        "user_turn_class",
+        "unresolved_red",
+        "qualification",
+        "feature"
+      ],
+      "lanes_read": {
+        "session": "available",
+        "user_input": "in_context",
+        "evidence": "unavailable"
+      },
+      "evidence_digests": [],
+      "honesty_boundary": [
+        "the unresolved-red state is declared by the caller, never derived (§ 5.4)",
+        "a wrap-up that never called determine leaves no trace: absence of a record is not evidence of a clean run (§ 4)"
+      ],
+      "red_state_input": "caller-declaration"
+    },
+    "change_point": {
+      "id": "cp-r20261223T031800Z-137a",
+      "clean": false,
+      "findings": [
+        {
+          "axis": "token_consumption",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "token_consumption",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "elapsed",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "elapsed",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "artifact_correctness",
+          "verdict": "not_evaluated",
+          "reason": "no_declared_checks",
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "signal": {
+            "key": "artifact_correctness",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "satisfaction",
+          "verdict": "not_evaluated",
+          "reason": "pending_next_turn",
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "signal": {
+            "key": "satisfaction",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        }
+      ]
+    },
+    "passive_trigger": {
+      "trigger_feedback": false,
+      "composes_with_should_prompt": true,
+      "out_of_scope": [
+        {
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "parked_via": "none",
+          "ref": null
+        }
+      ]
+    }
+  }
+}
+rc=0
+=== exec-quant /speckit.review
+exec-quant: recorded /speckit.review run=r20261223T031800Z-137a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/exec-quant/records/20261223T093152152612Z-5f9a0116.json
+rc=0
+=== run-determination skill:review-sdd-process
+{
+  "unit_id": "skill:review-sdd-process",
+  "run_id": "r20261223T031800Z-137a",
+  "trigger_feedback": false,
+  "verdicts": {
+    "token_consumption": "not_evaluated",
+    "elapsed": "not_evaluated",
+    "artifact_correctness": "not_evaluated",
+    "satisfaction": "not_evaluated"
+  },
+  "settled_previous": null,
+  "persistence": {
+    "persisted": true,
+    "adapter": "memory-utils-session",
+    "scope": "session",
+    "id": "20261223T093152Z-run-determination-skill-review-sdd-process-r20261223t031800z",
+    "path": ".specify/session/20261223T093152Z-run-determination-skill-review-sdd-process-r20261223t031800z.md"
+  },
+  "record": {
+    "kind": "speckit.run-determination",
+    "schema_version": 1,
+    "unit_id": "skill:review-sdd-process",
+    "unit_type": "skill",
+    "run_id": "r20261223T031800Z-137a",
+    "feature": "137-file-spacetime-coordinate",
+    "feature_id": "137",
+    "determined_at": "2026-12-23T09:31:52Z",
+    "settled_at": null,
+    "complexity": "complex",
+    "qualification": "qualified",
+    "axes": {
+      "token_consumption": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "token_consumption",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_input_tokens": null,
+          "cache_creation_input_tokens": null,
+          "total_tokens": null,
+          "proxy_lines": null,
+          "proxy_bytes": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "elapsed": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "elapsed",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "ms": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "artifact_correctness": {
+        "verdict": "not_evaluated",
+        "reason": "no_declared_checks",
+        "signal": {
+          "key": "artifact_correctness",
+          "direction": "improve"
+        },
+        "declared_checks": null,
+        "collected": null,
+        "failed_set_diff": {
+          "status": "not_evaluated",
+          "added": [],
+          "added_count": null,
+          "truncated": false
+        },
+        "green_evidence": {
+          "status": "not_evaluated",
+          "uncovered": []
+        },
+        "evidence_refs": []
+      },
+      "satisfaction": {
+        "verdict": "not_evaluated",
+        "reason": "pending_next_turn",
+        "user_turn_class": "no_user_input",
+        "unresolved_red": {
+          "present": "unknown",
+          "source": "undeclared"
+        },
+        "adjacent": false,
+        "signal": {
+          "key": "satisfaction",
+          "direction": "improve"
+        }
+      }
+    },
+    "provenance": {
+      "engine": "scripts/python/run-determination.py",
+      "declared_by_caller": [
+        "complexity",
+        "user_turn_class",
+        "unresolved_red",
+        "qualification",
+        "feature"
+      ],
+      "lanes_read": {
+        "session": "available",
+        "user_input": "in_context",
+        "evidence": "unavailable"
+      },
+      "evidence_digests": [],
+      "honesty_boundary": [
+        "the unresolved-red state is declared by the caller, never derived (§ 5.4)",
+        "a wrap-up that never called determine leaves no trace: absence of a record is not evidence of a clean run (§ 4)"
+      ],
+      "red_state_input": "caller-declaration"
+    },
+    "change_point": {
+      "id": "cp-r20261223T031800Z-137a",
+      "clean": false,
+      "findings": [
+        {
+          "axis": "token_consumption",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "token_consumption",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "elapsed",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "elapsed",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "artifact_correctness",
+          "verdict": "not_evaluated",
+          "reason": "no_declared_checks",
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "signal": {
+            "key": "artifact_correctness",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "satisfaction",
+          "verdict": "not_evaluated",
+          "reason": "pending_next_turn",
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "signal": {
+            "key": "satisfaction",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        }
+      ]
+    },
+    "passive_trigger": {
+      "trigger_feedback": false,
+      "composes_with_should_prompt": true,
+      "out_of_scope": [
+        {
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "parked_via": "none",
+          "ref": null
+        }
+      ]
+    }
+  }
+}
+rc=0
+=== exec-quant skill:review-sdd-process
+exec-quant: recorded skill:review-sdd-process run=r20261223T031800Z-137a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/exec-quant/records/20261223T093152681917Z-4e4b7742.json
+rc=0
+=== run-determination skill:review-feature-quality
+{
+  "unit_id": "skill:review-feature-quality",
+  "run_id": "r20261223T031800Z-137a",
+  "trigger_feedback": false,
+  "verdicts": {
+    "token_consumption": "not_evaluated",
+    "elapsed": "not_evaluated",
+    "artifact_correctness": "not_evaluated",
+    "satisfaction": "not_evaluated"
+  },
+  "settled_previous": null,
+  "persistence": {
+    "persisted": true,
+    "adapter": "memory-utils-session",
+    "scope": "session",
+    "id": "20261223T093152Z-run-determination-skill-review-feature-quality-r20261223t031",
+    "path": ".specify/session/20261223T093152Z-run-determination-skill-review-feature-quality-r20261223t031.md"
+  },
+  "record": {
+    "kind": "speckit.run-determination",
+    "schema_version": 1,
+    "unit_id": "skill:review-feature-quality",
+    "unit_type": "skill",
+    "run_id": "r20261223T031800Z-137a",
+    "feature": "137-file-spacetime-coordinate",
+    "feature_id": "137",
+    "determined_at": "2026-12-23T09:31:52Z",
+    "settled_at": null,
+    "complexity": "complex",
+    "qualification": "qualified",
+    "axes": {
+      "token_consumption": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "token_consumption",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_input_tokens": null,
+          "cache_creation_input_tokens": null,
+          "total_tokens": null,
+          "proxy_lines": null,
+          "proxy_bytes": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "elapsed": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "elapsed",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "ms": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "artifact_correctness": {
+        "verdict": "not_evaluated",
+        "reason": "no_declared_checks",
+        "signal": {
+          "key": "artifact_correctness",
+          "direction": "improve"
+        },
+        "declared_checks": null,
+        "collected": null,
+        "failed_set_diff": {
+          "status": "not_evaluated",
+          "added": [],
+          "added_count": null,
+          "truncated": false
+        },
+        "green_evidence": {
+          "status": "not_evaluated",
+          "uncovered": []
+        },
+        "evidence_refs": []
+      },
+      "satisfaction": {
+        "verdict": "not_evaluated",
+        "reason": "pending_next_turn",
+        "user_turn_class": "no_user_input",
+        "unresolved_red": {
+          "present": "unknown",
+          "source": "undeclared"
+        },
+        "adjacent": false,
+        "signal": {
+          "key": "satisfaction",
+          "direction": "improve"
+        }
+      }
+    },
+    "provenance": {
+      "engine": "scripts/python/run-determination.py",
+      "declared_by_caller": [
+        "complexity",
+        "user_turn_class",
+        "unresolved_red",
+        "qualification",
+        "feature"
+      ],
+      "lanes_read": {
+        "session": "available",
+        "user_input": "in_context",
+        "evidence": "unavailable"
+      },
+      "evidence_digests": [],
+      "honesty_boundary": [
+        "the unresolved-red state is declared by the caller, never derived (§ 5.4)",
+        "a wrap-up that never called determine leaves no trace: absence of a record is not evidence of a clean run (§ 4)"
+      ],
+      "red_state_input": "caller-declaration"
+    },
+    "change_point": {
+      "id": "cp-r20261223T031800Z-137a",
+      "clean": false,
+      "findings": [
+        {
+          "axis": "token_consumption",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "token_consumption",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "elapsed",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "elapsed",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "artifact_correctness",
+          "verdict": "not_evaluated",
+          "reason": "no_declared_checks",
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "signal": {
+            "key": "artifact_correctness",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "satisfaction",
+          "verdict": "not_evaluated",
+          "reason": "pending_next_turn",
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "signal": {
+            "key": "satisfaction",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        }
+      ]
+    },
+    "passive_trigger": {
+      "trigger_feedback": false,
+      "composes_with_should_prompt": true,
+      "out_of_scope": [
+        {
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "parked_via": "none",
+          "ref": null
+        }
+      ]
+    }
+  }
+}
+rc=0
+=== exec-quant skill:review-feature-quality
+exec-quant: recorded skill:review-feature-quality run=r20261223T031800Z-137a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/exec-quant/records/20261223T093153200053Z-fae33785.json
+rc=0
+=== run-determination skill:code-review
+{
+  "unit_id": "skill:code-review",
+  "run_id": "r20261223T031800Z-137a",
+  "trigger_feedback": false,
+  "verdicts": {
+    "token_consumption": "not_evaluated",
+    "elapsed": "not_evaluated",
+    "artifact_correctness": "not_evaluated",
+    "satisfaction": "not_evaluated"
+  },
+  "settled_previous": null,
+  "persistence": {
+    "persisted": true,
+    "adapter": "memory-utils-session",
+    "scope": "session",
+    "id": "20261223T093153Z-run-determination-skill-code-review-r20261223t031800z-137a",
+    "path": ".specify/session/20261223T093153Z-run-determination-skill-code-review-r20261223t031800z-137a.md"
+  },
+  "record": {
+    "kind": "speckit.run-determination",
+    "schema_version": 1,
+    "unit_id": "skill:code-review",
+    "unit_type": "skill",
+    "run_id": "r20261223T031800Z-137a",
+    "feature": "137-file-spacetime-coordinate",
+    "feature_id": "137",
+    "determined_at": "2026-12-23T09:31:53Z",
+    "settled_at": null,
+    "complexity": "complex",
+    "qualification": "qualified",
+    "axes": {
+      "token_consumption": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "token_consumption",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "input_tokens": null,
+          "output_tokens": null,
+          "cache_read_input_tokens": null,
+          "cache_creation_input_tokens": null,
+          "total_tokens": null,
+          "proxy_lines": null,
+          "proxy_bytes": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "elapsed": {
+        "verdict": "not_evaluated",
+        "reason": "source_unavailable",
+        "signal": {
+          "key": "elapsed",
+          "direction": "reduce"
+        },
+        "measurement": {
+          "source": "unavailable",
+          "ms": null,
+          "note": "not_evaluated"
+        },
+        "baseline": null,
+        "evidence_refs": []
+      },
+      "artifact_correctness": {
+        "verdict": "not_evaluated",
+        "reason": "no_declared_checks",
+        "signal": {
+          "key": "artifact_correctness",
+          "direction": "improve"
+        },
+        "declared_checks": null,
+        "collected": null,
+        "failed_set_diff": {
+          "status": "not_evaluated",
+          "added": [],
+          "added_count": null,
+          "truncated": false
+        },
+        "green_evidence": {
+          "status": "not_evaluated",
+          "uncovered": []
+        },
+        "evidence_refs": []
+      },
+      "satisfaction": {
+        "verdict": "not_evaluated",
+        "reason": "pending_next_turn",
+        "user_turn_class": "no_user_input",
+        "unresolved_red": {
+          "present": "unknown",
+          "source": "undeclared"
+        },
+        "adjacent": false,
+        "signal": {
+          "key": "satisfaction",
+          "direction": "improve"
+        }
+      }
+    },
+    "provenance": {
+      "engine": "scripts/python/run-determination.py",
+      "declared_by_caller": [
+        "complexity",
+        "user_turn_class",
+        "unresolved_red",
+        "qualification",
+        "feature"
+      ],
+      "lanes_read": {
+        "session": "available",
+        "user_input": "in_context",
+        "evidence": "unavailable"
+      },
+      "evidence_digests": [],
+      "honesty_boundary": [
+        "the unresolved-red state is declared by the caller, never derived (§ 5.4)",
+        "a wrap-up that never called determine leaves no trace: absence of a record is not evidence of a clean run (§ 4)"
+      ],
+      "red_state_input": "caller-declaration"
+    },
+    "change_point": {
+      "id": "cp-r20261223T031800Z-137a",
+      "clean": false,
+      "findings": [
+        {
+          "axis": "token_consumption",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "token_consumption",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "elapsed",
+          "verdict": "not_evaluated",
+          "reason": "source_unavailable",
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "signal": {
+            "key": "elapsed",
+            "direction": "reduce"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "artifact_correctness",
+          "verdict": "not_evaluated",
+          "reason": "no_declared_checks",
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "signal": {
+            "key": "artifact_correctness",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        },
+        {
+          "axis": "satisfaction",
+          "verdict": "not_evaluated",
+          "reason": "pending_next_turn",
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "signal": {
+            "key": "satisfaction",
+            "direction": "improve"
+          },
+          "evidence_refs": [],
+          "status": "observed"
+        }
+      ]
+    },
+    "passive_trigger": {
+      "trigger_feedback": false,
+      "composes_with_should_prompt": true,
+      "out_of_scope": [
+        {
+          "observation": "token_consumption not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "elapsed not_evaluated via source=unavailable: current=None baseline=None reason=source_unavailable",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "artifact_correctness not_evaluated: failed-set diff not_evaluated added=None, green evidence not_evaluated uncovered=0 declared_checks=None collected=None reason=no_declared_checks",
+          "parked_via": "none",
+          "ref": null
+        },
+        {
+          "observation": "satisfaction not_evaluated: user_turn_class=no_user_input unresolved_red=unknown adjacent=False reason=pending_next_turn",
+          "parked_via": "none",
+          "ref": null
+        }
+      ]
+    }
+  }
+}
+rc=0
+=== exec-quant skill:code-review
+exec-quant: recorded skill:code-review run=r20261223T031800Z-137a resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/exec-quant/records/20261223T093153724793Z-6a7783ed.json
+rc=0
+=== feedback /speckit.review
+{
+  "id": "20261223T093205Z-speckit-review",
+  "path": ".specify/feedback/20261223T093205Z-speckit-review.md",
+  "duplicate": false,
+  "count_since_submission": 983,
+  "open_count": 124,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 124,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+rc=0
+=== feedback skill:review-sdd-process
+{
+  "id": "20261223T093205Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261223T093205Z-skill-review-sdd-process.md",
+  "duplicate": false,
+  "count_since_submission": 984,
+  "open_count": 125,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 125,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+rc=0
+=== feedback skill:review-feature-quality
+{
+  "id": "20261223T093206Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261223T093206Z-skill-review-feature-quality.md",
+  "duplicate": false,
+  "count_since_submission": 985,
+  "open_count": 126,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 126,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+rc=0
+=== feedback skill:code-review
+{
+  "id": "20261223T093206Z-skill-code-review",
+  "path": ".specify/feedback/20261223T093206Z-skill-code-review.md",
+  "duplicate": false,
+  "count_since_submission": 986,
+  "open_count": 127,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 127,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+rc=0
+=== threshold status
+{
+  "count_since_submission": 986,
+  "open_count": 127,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 127,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "total_entries": 986,
+  "submitted_at": null,
+  "legacy_remaining": 1,
+  "external_count": 0,
+  "legacy": false
+}
+rc=0

@@ -1722,3 +1722,193 @@ def test_fn_16_delivery_surface_adds_no_runtime_or_duplicate_surface():
         "persisted team",
     ):
         assert token in text, "delivery boundary missing: %s" % token
+
+
+# --------------------------------------------------------------------------- #
+# Direction 3 — parallel admission owner projection and WG-19 gate contract
+# --------------------------------------------------------------------------- #
+SERIAL_REASON_FACT = (
+    REPO_ROOT / "shared" / "declarations" / "facts" / "serial-reason.yaml"
+)
+
+
+def _model_section(number: int) -> str:
+    text = _model_text()
+    marker = "## %d." % number
+    head = text.split(marker, 1)[1]
+    tail = head.split("\n## ", 1)[0]
+    return tail
+
+
+def test_direction3_owner_projection_parallel_admission_and_truthful_shape():
+    section = _model_section(13)
+    for token in (
+        "Write-package parallel admission predicate",
+        "ready write packages",
+        "`verdict=pass`",
+        "evidence pointer",
+        "file-level pairwise disjoint",
+        "fork or subprocess",
+        "in-process",
+        "`verifier_reserve`",
+        "`write_isolation=worktree`",
+        "`worktree-per-write-line`",
+        "`requested`",
+        "`effective`",
+        "`effective_reason`",
+        "`serial_reason_code`",
+        "`serial_reason_evidence`",
+        "serial-reason.yaml",
+        "concurrency-slot-and-reserve.yaml",
+        "effective-concurrency.yaml",
+        "C-074",
+        "MUST NOT be presented as concurrent",
+        "`pattern=parallel`",
+        "`pattern=serial`",
+        "`shared-tree`",
+        "write-alone",
+    ):
+        assert token in section, "section 13 missing parallel-admission token: %s" % token
+
+
+def test_direction3_owner_projection_section12_wg19_and_section15_merge_verifier():
+    section12 = _model_section(12)
+    for token in ("WG-19", "`serial-unjustified`", "serial-reason.yaml"):
+        assert token in section12, "section 12 missing WG-19 pointer: %s" % token
+    section15 = _model_section(15)
+    for token in (
+        "bounded merge",
+        "exactly one",
+        "fresh-context",
+        "E6",
+        "evidence_refs",
+        "unmerged packages",
+        "fail",
+    ):
+        assert token in section15, "section 15 missing verifier semantics: %s" % token
+
+
+def _install_serial_reason_fact(repo: Path) -> Path:
+    target = repo / "shared" / "declarations" / "facts" / "serial-reason.yaml"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        SERIAL_REASON_FACT.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    return target
+
+
+def _direction3_plan(**overrides) -> dict:
+    first = wp_fixtures.make_write_package(
+        "plan-wp01",
+        owned_paths=["src/first/a.md"],
+        outputs=["src/first/a.md"],
+    )
+    second = wp_fixtures.make_write_package(
+        "plan-wp02",
+        owned_paths=["src/second/b.md"],
+        outputs=["src/second/b.md"],
+    )
+    plan = wp_fixtures.make_plan(
+        packages=[first, second], pattern="serial", slot_cap=1
+    )
+    plan.update(overrides)
+    return plan
+
+
+def _run_direction3(tmp_path: Path, plan: dict, repo: Path, check="plan"):
+    _rehash(plan)
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    spine = wp_fixtures.make_spine(tmp_path / "state.md", plan=plan)
+    args = [
+        "--spine", str(spine),
+        "--stage", plan["stage"],
+        "--stage-attempt", str(plan["stage_attempt"]),
+        "--check", check,
+        "--repo", str(repo),
+    ]
+    if check == "preflight":
+        manifest = wp_fixtures.make_manifest(
+            tmp_path / "manifest.json",
+            owned=["src/first/a.md", "src/second/b.md"],
+        )
+        args.extend(["--manifest", str(manifest)])
+    return _run_gate(*args)
+
+
+def test_direction3_gate_wg19_rejects_shared_tree_without_reason(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    completed = _run_direction3(tmp_path, _direction3_plan(), repo)
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    record = json.loads(completed.stdout)
+    assert record["verdict"] == "reject"
+    assert "serial-unjustified" in [
+        finding["code"] for finding in record["findings"]
+    ]
+
+
+def test_direction3_gate_wg19_accepts_worktree_and_closed_set_reason(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    worktree = _run_direction3(
+        tmp_path / "worktree",
+        _direction3_plan(write_isolation="worktree"),
+        repo,
+    )
+    assert worktree.returncode == 0, worktree.stdout + worktree.stderr
+    assert json.loads(worktree.stdout)["verdict"] == "admit"
+
+    reasoned = _run_direction3(
+        tmp_path / "reasoned",
+        _direction3_plan(
+            write_isolation="shared-tree",
+            serial_reason_code="write-conflict",
+            serial_reason_evidence="disjoint paths on a shared-tree host",
+        ),
+        repo,
+    )
+    assert reasoned.returncode == 0, reasoned.stdout + reasoned.stderr
+    assert json.loads(reasoned.stdout)["verdict"] == "admit"
+
+
+def test_direction3_gate_wg19_reports_in_preflight(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    completed = _run_direction3(
+        tmp_path, _direction3_plan(), repo, check="preflight"
+    )
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    record = json.loads(completed.stdout)
+    assert record["check"] == "preflight"
+    assert "serial-unjustified" in [
+        finding["code"] for finding in record["findings"]
+    ]
+
+
+def test_direction3_gate_wg19_leaves_parallel_write_to_wg11(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    completed = _run_direction3(
+        tmp_path,
+        _direction3_plan(pattern="parallel", write_isolation="worktree"),
+        repo,
+    )
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    codes = [finding["code"] for finding in json.loads(completed.stdout)["findings"]]
+    assert "pattern-mismatch" in codes
+    assert "serial-unjustified" not in codes
+
+
+def test_direction3_gate_wg19_missing_fact_exits_two(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    completed = _run_direction3(tmp_path, _direction3_plan(), repo)
+    assert completed.returncode == 2, completed.stdout + completed.stderr
+    assert (
+        "serial-reason" in completed.stderr
+        or "decomposition-unavailable" in completed.stderr
+    )

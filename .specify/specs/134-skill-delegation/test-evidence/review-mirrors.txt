@@ -1,0 +1,39 @@
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (145 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (150 files, byte-identical)
+SYNC_RC=0
+
+## Mirror Obligations cmp readings (10 rows; 22 pairs)
+cmp shared/definitions/skill-delegation-definitions.md .specify/shared/definitions/skill-delegation-definitions.md rc=0
+cmp shared/declarations/facts/skill-delegation.yaml .specify/shared/declarations/facts/skill-delegation.yaml rc=0
+cmp shared/declarations/contract.yaml .specify/shared/declarations/contract.yaml rc=0
+cmp shared/definitions/subagent-definitions.md .specify/shared/definitions/subagent-definitions.md rc=0
+cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md rc=0
+cmp scripts/python/skill-delegation-check.py .specify/scripts/python/skill-delegation-check.py rc=0
+cmp scripts/bash/create-new-skill.sh .specify/scripts/bash/create-new-skill.sh rc=0
+cmp templates/skills-template.md .specify/templates/skills-template.md rc=0
+cmp templates/skills.md .specify/templates/skills.md rc=0
+cmp templates/skills.md .specify/skills.md rc=0
+cmp skills/external/coaching-skills/SKILL.md .specify/skills/coaching-skills/SKILL.md rc=0
+cmp skills/external/create-skills/SKILL.md .specify/skills/create-skills/SKILL.md rc=0
+cmp skills/external/create-skills/references/skill-creation-quality-checklist.md .specify/skills/create-skills/references/skill-creation-quality-checklist.md rc=0
+cmp skills/external/humanize-conclusion/SKILL.md .specify/skills/humanize-conclusion/SKILL.md rc=0
+cmp skills/external/improve-skills/SKILL.md .specify/skills/improve-skills/SKILL.md rc=0
+cmp skills/external/sdd-house-keeping/SKILL.md .specify/skills/sdd-house-keeping/SKILL.md rc=0
+cmp skills/external/sdd-loop-driver/SKILL.md .specify/skills/sdd-loop-driver/SKILL.md rc=0
+cmp skills/external/sdd-project-setup/SKILL.md .specify/skills/sdd-project-setup/SKILL.md rc=0
+cmp skills/internal/manage-instructions/SKILL.md .specify/skills/internal/manage-instructions/SKILL.md rc=0
+cmp skills/internal/manage-todo/SKILL.md .specify/skills/internal/manage-todo/SKILL.md rc=0
+cmp skills/internal/research-feature/SKILL.md .specify/skills/internal/research-feature/SKILL.md rc=0
+cmp skills/internal/run-agent/SKILL.md .specify/skills/internal/run-agent/SKILL.md rc=0
+cmp skills/internal/run-skills/SKILL.md .specify/skills/internal/run-skills/SKILL.md rc=0

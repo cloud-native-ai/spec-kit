@@ -1,0 +1,21 @@
+# Baseline Pointer — 137-file-spacetime-coordinate (implement pkg1, T012)
+
+- **Date**: 2026-12-23
+- **Line / Run / Attempt**: `137-file-spacetime-coordinate` / `r20261223T031800Z-137a` / `pkg1`
+- **Task**: T012 — carries FR-017, SC-006
+
+## Baseline slot verification
+
+- `.specify/specs/137-file-spacetime-coordinate/baseline-failed.txt` exists: `True` (287 lines; captured by T001).
+- It is the only failure-name baseline file in the spec directory: `find` / `ls` show no second spelling
+  and no `test-evidence/baseline-failed-implement.txt`.
+- No second full-suite run was executed (implement-start full run belongs to T001 only; closure slot belongs to driver/integrator).
+- sha256 of the baseline list: `ad651accefe41951133a0b0a5ba92c1166f472e7dccbbcc47e2bb9aae81f93c1`.
+
+## Comparison contract (by pointer — not restated)
+
+Owner: `.specify/skills/internal/implement-feature/SKILL.md` § Test runs
+
+- failure-name baseline path: `.specify/specs/137-file-spacetime-coordinate/baseline-failed.txt`
+- capture flag: `--names-out`
+- comparison form: `LC_ALL=C comm -13 <baseline> <current>`

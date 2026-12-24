@@ -1,0 +1,2 @@
+# dirty-file baseline — captured at feature base 2e4bfa60a04c8c64d2bbb38207c09878f55535fb on 2026-12-23
+# git status --short before requirements writes: (empty)

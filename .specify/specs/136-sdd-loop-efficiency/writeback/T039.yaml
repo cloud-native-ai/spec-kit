@@ -1,0 +1,5 @@
+task: T039
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us6-neutrality-scope.txt ; targeted cmd rc=1 (62 passed, 1 pre-existing baseline failure), added-line BANNED/LINE_ID/abs-path hits=0, state-awareness 0 hits"
+at: "2026-12-22T17:45:24Z"

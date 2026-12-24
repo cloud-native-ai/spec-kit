@@ -1,0 +1,90 @@
+# T012 — minimal declaration fact, append-only registration and mirrors (pkg2)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg2` · attempt `pkg2-a1`
+- date: 2026-12-22
+- write surface: `shared/declarations/facts/path-time-positioning.yaml`, `shared/declarations/contract.yaml`, `.specify/shared/declarations/facts/path-time-positioning.yaml`, `.specify/shared/declarations/contract.yaml`
+
+## Fact authored (`shared/declarations/facts/path-time-positioning.yaml`)
+
+Top-level keys: `fact`, `kind`, `statement`, `consumers`, `former_carriers`.
+`statement` 7 keys in fixed order with exact E-08 members:
+`actions` (4) / `anchor_kinds` (3) / `time_input_categories` (3) / `result_categories` (11) /
+`workspace_observations` (4) / `canonical_form_tokens` (6 keys) / `exit_codes` (3 keys).
+
+## Commands and outputs
+
+```text
+$ wc -l shared/declarations/contract.yaml
+122 shared/declarations/contract.yaml
+
+$ tail -n 1 shared/declarations/contract.yaml
+path-time-positioning: shared/declarations/facts/path-time-positioning.yaml
+
+$ python3 - <<'EOF'   # sha256 of lines 1..121 + trailing newline
+lines = open("shared/declarations/contract.yaml", encoding="utf-8").read().splitlines()
+prefix = ("\n".join(lines[:121]) + "\n").encode("utf-8")
+hashlib.sha256(prefix).hexdigest()
+EOF
+lines: 122
+prefix_sha256: 1afd98e288f13a62289a93b8b0efc04669ef0b50574b3ef8459d0e5d82557c23
+matches_baseline: True   # feature-base contract.yaml content hash
+
+$ python3 scripts/python/sync-mirrors.py --write --only shared/declarations/facts/path-time-positioning.yaml --only shared/declarations/contract.yaml
+scope --only: shared/declarations/facts/path-time-positioning.yaml, shared/declarations/contract.yaml
+MISS  .specify/shared/declarations/facts/path-time-positioning.yaml
+DIFF .specify/shared/declarations/contract.yaml
+sync  shared/ -> .specify/shared/ (2 files)
+sync_rc=0
+
+$ cmp shared/declarations/facts/path-time-positioning.yaml .specify/shared/declarations/facts/path-time-positioning.yaml
+cmp_fact_rc=0
+$ cmp shared/declarations/contract.yaml .specify/shared/declarations/contract.yaml
+cmp_contract_rc=0
+
+$ python3 .specify/scripts/python/declaration_reader.py --action get --fact path-time-positioning --repo .
+reader_rc=0
+fact: path-time-positioning
+kind: mapping
+actions: ['parse', 'format', 'resolve', 'check']
+anchor_kinds: ['line', 'heading', 'symbol']
+time_input_categories: ['full-commit', 'abbreviated-commit', 'mutable-ref']
+result_categories_count: 11
+workspace_observations: ['not-applicable', 'clean', 'dirty', 'absent']
+canonical_form_tokens: {'anchor_kind_value_separator': '=', 'anchor_lead': '#', 'escape_hash': '%23', 'escape_lead': '%', 'escape_percent': '%25', 'temporal_path_separator': ':'}
+exit_codes: {'input-error': '2', 'locator-failure': '1', 'ok': '0'}
+former_carriers: []
+consumers: ['scripts/python/path-time-positioning.py', 'tests/contract/test_path_time_positioning_owner.py', 'tests/contract/test_path_time_positioning_grammar.py', 'tests/contract/test_path_time_positioning_engine.py', 'tests/contract/test_path_time_positioning_declarations.py', 'tests/contract/test_path_time_positioning_wiring.py', 'tests/integration/test_path_time_positioning_init.py']
+
+# Raw fact order check through the layer's one parser (in-process, declaration_reader.parse_subset):
+raw statement key order == ['actions','anchor_kinds','time_input_categories','result_categories','workspace_observations','canonical_form_tokens','exit_codes']
+```
+
+## Read-only schema validation via declarations guard helpers
+
+Command (read-only; no test file modified):
+
+```text
+$ python3 - <<'EOF'  # imports tests/contract/test_path_time_positioning_declarations.py helpers
+m._check_fact_schema(fact_text)
+m._check_contract_lines(lines)
+m._check_mirror_pair(FACT, FACT_MIRROR, ...); m._check_mirror_pair(CONTRACT, CONTRACT_MIRROR, ...)
+EOF
+fact_schema_ok
+contract_lines_ok
+mirror_pairs_ok
+```
+
+## Notes (observed guard defects outside pkg2 write surface; reported as ANOMALY in pkg2 return)
+
+- `tests/contract/test_path_time_positioning_declarations.py::test_registration_line_append_only_and_reader_reads`
+  asserts `list(body["statement"]) == list(STATEMENT_KEYS)` on the CLI JSON printed by the existing
+  `scripts/python/declaration_reader.py` (`json.dumps(..., sort_keys=True)`), whose statement key order is
+  alphabetical (`actions`, `anchor_kinds`, `canonical_form_tokens`, `exit_codes`, `result_categories`,
+  `time_input_categories`, `workspace_observations`) and therefore never equals `STATEMENT_KEYS` order.
+  No test or existing engine was modified by pkg2.
+- `tests/contract/test_path_time_positioning_owner.py::_scan_second_definition` flags (a) the immutable
+  pre-existing `## Owner Declaration(所有者声明)` heading in `shared/definitions/pinning-definitions.md:5`
+  and `shared/definitions/prompt-adherence-definitions.md:5`, and (b) the required machine value-domain fact
+  `shared/declarations/facts/path-time-positioning.yaml` (all 11 `result_categories` and `%25`/`%23` tokens
+  are mandated by C-49 / E-08 / T012) because `_shipped_texts()` excludes only the owner doc + mirror,
+  not the fact pair. No test was modified by pkg2.

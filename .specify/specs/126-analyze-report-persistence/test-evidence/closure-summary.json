@@ -1,0 +1,22 @@
+{
+  "slot": "closure",
+  "at": "2026-12-23T13:48:00Z",
+  "mode": "serial-single-process",
+  "command": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --serial --names-out .specify/specs/126-analyze-report-persistence/final-failed.txt -p no:cacheprovider",
+  "elapsed_s": 1413,
+  "rc": 1,
+  "passed": 11137,
+  "failed": 282,
+  "skipped": 4,
+  "final_failed_count": 282,
+  "final_failed_sha256": "5e3f964e660048625e573ac7fb1ff9012d3be912d47abe04cb1a21d4fc7d5449",
+  "baseline_failed_count": 282,
+  "baseline_failed_sha256": "5e3f964e660048625e573ac7fb1ff9012d3be912d47abe04cb1a21d4fc7d5449",
+  "new_count": 0,
+  "fixed_count": 0,
+  "feature_caused_new_count": 0,
+  "final_equals_baseline": true,
+  "added_passing_guards": 42,
+  "rerun": "in-slot-rerun after closure-repair d8e4367ae; first closure run 285 failed / new 3 (2 deterministic 126-caused analyze-template byte-pin re-pinned: stage_class_wiring[analyze] + humanize wc13; 1 flaky lifecycle lc_04 concurrency race isolation-passed); post-repair rerun 282 failed / new 0 / fixed 0",
+  "note": "authoritative serial closure slot on 126 own tree (base 3152eaa21, pre-master-merge); failure set byte-identical to baseline (same sha); 126 added 42 passing guards (11095 -> 11137); clean closure feature-caused new 0; closure-acceptance accept (Ready for Review, final_path 3/3, tasks 33/0)"
+}

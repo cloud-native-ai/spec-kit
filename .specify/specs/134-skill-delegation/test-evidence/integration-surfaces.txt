@@ -1,0 +1,107 @@
+# US4 integration surfaces — 134-skill-delegation (T064)
+# captured_at: 2026-12-21T09:54:29Z
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 6d81ee2f52f388793fb7538ab941e641b39da994
+# blockedBy: T060, T061, T062, T063
+
+## C-48 — touched integration pointers
+skills/external/create-skills/SKILL.md: Workflow §3 Body adds optional Delegation judgment pointer
+  to .specify/shared/definitions/skill-delegation-definitions.md with `## Delegation Declaration`;
+  existing stateful pointers (§2/§6 lines) and step anchors unchanged.
+skills/external/create-skills/references/skill-creation-quality-checklist.md: one declaration-judgment
+  item added under Metadata & Frontmatter, pointing at .specify/shared/definitions/skill-delegation-definitions.md.
+skills/external/improve-skills/SKILL.md: Workflow step 7 + ## Quality Checklist point at same-batch
+  `## Delegation Declaration` update on delegation change per install-state owner path; stateful pointer kept.
+skills/internal/run-skills/SKILL.md: Workflow §3 adds delegation-target execution and verbatim relay of
+  anomaly + STATE-SYNC lines per install-state owner path; existing 保留/吞掉/伪造 wording, resolution and
+  runtime-mode obligations unchanged.
+skills/internal/run-agent/SKILL.md: dispatch governance adds Delegation payload boundary accepting
+  `isolated-subagent` delegation under install-state owner path; additive allowance (A-08) sentence kept
+  identical to shared/definitions/subagent-definitions.md; anti-nesting bans and **Pre-dispatch probe kept verbatim.
+
+## Command 1 — surfaces integration pointers + mirror/contract registration
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_surfaces_contract.py::test_authoring_and_runtime_integration_pointers tests/contract/test_skill_delegation_surfaces_contract.py::test_mirrors_and_contract_registration
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_surfaces_contract.py::test_authoring_and_runtime_integration_pointers tests/contract/test_skill_delegation_surfaces_contract.py::test_mirrors_and_contract_registration
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [2 items]
+
+..                                                                       [100%]
+============================== 2 passed in 6.27s ===============================
+# exit_code: 0
+# reading: 2 passed, 0 failed
+
+## Command 2 — skill-reference consumers module
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_reference_consumers.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_reference_consumers.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [9 items]
+
+......F..                                                                [100%]
+=================================== FAILURES ===================================
+_________ test_sr01_to_sr06_each_consumer_cites_the_source_owner_once __________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_sr01_to_sr06_each_consumer_cites_the_source_owner_once():
+        readings = [consumer_reading(REPO_ROOT / relative) for relative in CONSUMERS]
+        for line in readings:
+            print(line)
+        assert len(readings) == len(CONSUMERS), (
+            "the run produced %d per-consumer reading(s) for %d consumer(s) — a claim of "
+            "'exactly one reference each' needs every consumer's own line"
+            % (len(readings), len(CONSUMERS)))
+        for reading, relative in zip(readings, CONSUMERS):
+            assert relative in reading, (
+                "the per-consumer readings are not in the consumer's own order: %r" % readings)
+        problems = assert_consumer_wiring(REPO_ROOT / p for p in CONSUMERS)
+>       assert not problems, "SC-007 wiring violations:\n- " + "\n- ".join(problems)
+E       AssertionError: SC-007 wiring violations:
+E         - /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/internal/run-skills/SKILL.md: mirror-path reference(s) at line(s) [20] — a consumer cites the framework source, never the generated mirror
+E         - /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/create-skills/SKILL.md: mirror-path reference(s) at line(s) [33] — a consumer cites the framework source, never the generated mirror
+E         - /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/improve-skills/SKILL.md: mirror-path reference(s) at line(s) [25] — a consumer cites the framework source, never the generated mirror
+E         - /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/merge-skills/SKILL.md: mirror-path reference(s) at line(s) [30] — a consumer cites the framework source, never the generated mirror
+E         - /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/coaching-skills/SKILL.md: mirror-path reference(s) at line(s) [39] — a consumer cites the framework source, never the generated mirror
+E       assert not ['/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/internal/run-...KILL.md: mirror-path reference(s) at line(s) [39] — a consumer cites the framework source, never the generated mirror']
+
+tests/contract/test_skill_reference_consumers.py:158: AssertionError
+----------------------------- Captured stdout call -----------------------------
+consumer /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/internal/run-skills/SKILL.md source_refs=1 lines=[20] mirror_refs=1
+consumer /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/create-skills/SKILL.md source_refs=1 lines=[33] mirror_refs=1
+consumer /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/improve-skills/SKILL.md source_refs=1 lines=[25] mirror_refs=1
+consumer /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/merge-skills/SKILL.md source_refs=1 lines=[30] mirror_refs=1
+consumer /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/skills/external/coaching-skills/SKILL.md source_refs=1 lines=[39] mirror_refs=1
+=========================== short test summary info ============================
+FAILED tests/contract/test_skill_reference_consumers.py::test_sr01_to_sr06_each_consumer_cites_the_source_owner_once
+========================= 1 failed, 8 passed in 6.55s ==========================
+# exit_code: 1
+# reading: 1 failed, 8 passed
+# attribution: the single failure is a pre-existing baseline failure recorded at
+#   .specify/specs/134-skill-delegation/baseline-failed.txt:182 (same failure already present
+#   in test-evidence/e2-baseline-run.txt:9032); the five consumer files cite the install-state
+#   mirror spelling at unchanged lines 20/33/25/30/39, identical to feature base
+#   8dd79206e5d987b89496f2b2e22330daf2b7f5a6. This package added no skill-reference owner
+#   reference and no NP-*/failure-class literal.
+
+## C-48 consumer citation confirmation (unchanged counts, no forbidden literals added)
+skills/internal/run-skills/SKILL.md: owner_path_occurrences=1 NP_hits=0
+skills/external/create-skills/SKILL.md: owner_path_occurrences=1 NP_hits=0
+skills/external/improve-skills/SKILL.md: owner_path_occurrences=1 NP_hits=0
+skills/external/merge-skills/SKILL.md: owner_path_occurrences=1 NP_hits=0
+skills/external/coaching-skills/SKILL.md: owner_path_occurrences=1 NP_hits=0
+$ git diff 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- <five consumer SKILL.md> | grep -E "^[+-].*skill-reference-definitions"
+skill-reference-owner-lines-unchanged-since-feature-base
+$ git diff --unified=0 -- <5 touched skill/checklist files> | grep '^+' | grep -E "NP-[1-8]|zero-hit|out-of-ladder|unreadable|dual-layer|路径落在已知位置之外|目录无可读|两个不同层同名命中"
+no-forbidden-literals-in-added-lines

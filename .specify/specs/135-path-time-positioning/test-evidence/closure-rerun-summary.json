@@ -1,0 +1,16 @@
+{
+  "slot": "in-slot-rerun",
+  "at": "2026-12-22T16:42:03Z",
+  "elapsed_s": 152,
+  "rc": 1,
+  "passed": 11821,
+  "failed": 283,
+  "parallel_passed": 11805,
+  "parallel_failed": 281,
+  "serial_passed": 16,
+  "serial_failed": 2,
+  "final_failed_count": 283,
+  "new_count": 0,
+  "fixed_count": 3,
+  "command": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/135-path-time-positioning/final-failed.txt"
+}

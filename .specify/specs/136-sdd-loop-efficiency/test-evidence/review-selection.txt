@@ -1,0 +1,37 @@
+# Review stage targeted test selection — 136-sdd-loop-efficiency
+
+- **Stage**: review
+- **Run**: r20261222T154500Z-136a
+- **stage_base**: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b (feature base per dispatch)
+- **Review interval**: 03dd0f99fdeb5e0691feda71ba0da51e3eed9b5d..216987e95b044164a96f2046f41b4060578d09dc (130 changed files)
+- **Rule owner**: `skills/external/sdd-loop-driver/references/efficiency-model.md` §2.3 `targeted-set-v1` / `.specify/specs/075-sdd-loop-efficiency/contracts/test-budget.md` TB-05
+- **Entry**: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 --names-out .specify/specs/136-sdd-loop-efficiency/test-evidence/review-failed.txt <95 selected test modules>`
+- **Selection file**: `.specify/specs/136-sdd-loop-efficiency/test-evidence/review-selected-paths.txt` (95 lines, sha256 `a42b4ab61bfe40bf041e13ad0f5f9859e3b7e85e8c3bb260286754ff88aa74da`)
+
+## Selection procedure (applied literally, with the 134 precedent on the stem leg)
+
+Inputs per TB-05: `stage_base=a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`, `spec_dir=.specify/specs/136-sdd-loop-efficiency`,
+`changed_paths` = `git diff --name-only --diff-filter=ACMR <stage_base>..HEAD` (230 paths) ∪ `git status --porcelain` (7 paths, incl. this review's own new files).
+`test_roots` = `tests/unit`, `tests/contract`, `tests/integration`, `tests/scenarios` (684 candidate `test_*.py` modules).
+
+- **(a) changed-path coverage**: changed paths outside `test_roots` matched by repo-relative path; the module-stem leg was restricted to executable suffixes (`.py`) following the 134 review round-2 precedent (a generic document stem such as `plan`/`verification` would match 625/631 candidate modules and degenerates the selector — recorded as process finding F2). Selected: the changed source module `skills/external/sdd-loop-driver/scripts/wp-gate.py` (stem `wp-gate`) and every changed non-test document path occurrence in tests (`skills/external/sdd-loop-driver/...`, `agents/...`, `docs/reference/skills/sdd-loop-driver.md`, `.specify/features.md`, `.specify/skills/...`).
+- **(b) deliverable contract tests**: tests mentioning the feature short name `sdd-loop-efficiency` or the delivery faces `skills/external/sdd-loop-driver` / `docs/reference/skills/sdd-loop-driver.md`.
+- **(c) fixture/test changes**: all 10 changed test modules selected themselves (`tests/contract/test_concurrency_high_order.py`, `tests/contract/test_sdd_loop_driver_{context_budget,package_merge,stage_prompt_discipline,test_invocation_convention,wp_coordination,wp_gate}.py`, `tests/contract/test_skill_delegation_owner_contract.py`, `tests/integration/test_skill_delegation_postprocessing.py`, `tests/unit/test_wp_gate.py`).
+- **Sufficiency**: every changed test module (10/10), all four new guard modules and every existing guard that consumes a changed owner/shipped path or the feature delivery face are in the 95-module set; the four new direction guards, WP/SD/VI/concurrency guards and the hash re-pin hosts are covered.
+
+## Run readings (single-run capture: `.specify/specs/136-sdd-loop-efficiency/test-evidence/review-guard-suite.txt`, sha256 `30f739956975bc494e8ddfdb5b0eb8fa657ccf3f2bd9e1f9d2681293e342ebfb`)
+
+- runner header: `mode=parallel workers=4 dist=load passes=2 tier=fast excluded_slow=1`
+- parallel pass: `63 failed, 1759 passed, 12 warnings in 159.93s`
+- declared-serial pass: `1 passed, 1823 deselected, 3 warnings in 18.64s`
+- aggregate: passed `1760`, failed `63`, rc `1`
+- failed-name list: `.specify/specs/136-sdd-loop-efficiency/test-evidence/review-failed.txt` (63 unique names, sha256 `c8522d76c8073d35cef0b4b962fb2a47fb80b0029cd7b2556243f1b9d19a91b4`)
+- frozen baseline: `.specify/specs/136-sdd-loop-efficiency/baseline-failed.txt` (289 names, sha256 `173115bed8f748a658bf67e6a9814acc402bc63ae308906e29f3134509997c3d`)
+- name-level comparison `LC_ALL=C comm -13 <(LC_ALL=C sort -u baseline) <(LC_ALL=C sort -u review-failed)` → **1 line** (`test-evidence/review-new-failures.txt`):
+  `tests/contract/test_declaration_facts.py::test_the_threshold_literal_exists_only_in_its_fact_file`
+- 62 of 63 failed names are in the frozen baseline; the single new failure is introduced by the delta
+  (`skills/external/sdd-loop-driver/references/state-awareness.md:212` added CB-10 sentence co-locates the word `阈值`
+  with the standalone number 10 from the clause label `CB-10`, tripping the C-82 threshold-single-file guard).
+- Feature smoke re-run: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py -q`
+  → rc 0, `10 passed in 0.08s` (`test-evidence/review-smoke.txt`, sha256 `2bcc896133bc259d3145549f82c0b21ea7b49c76b7d5f650b1f377c7d57ca9c6`; identical to `smoke-evidence.txt`).
+- Full suite NOT run in review (closure slot belongs to the driver after a passing review).

@@ -1,0 +1,691 @@
+# Red-first capture — 134-skill-delegation (T008)
+# captured_at: 2026-12-21T09:05:27Z
+# command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 484e046de2581325aae035efd179e8950abf9da6
+# pre-implementation tree: owner doc / fact / checker / declaration sections absent
+# --- raw runner output (complete) ---
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [31 items]
+
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                          [100%]
+=================================== FAILURES ===================================
+_______________ test_authoring_and_runtime_integration_pointers ________________
+[gw25] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_authoring_and_runtime_integration_pointers():
+        create_skills = _read("skills/external/create-skills/SKILL.md")
+        checklist = _read("skills/external/create-skills/references/skill-creation-quality-checklist.md")
+        improve = _read("skills/external/improve-skills/SKILL.md")
+        run_skills = _read("skills/internal/run-skills/SKILL.md")
+        run_agent = _read("skills/internal/run-agent/SKILL.md")
+        guide = _read(GUIDE_REL)
+        doc_spec = _read(DOC_SPEC_REL)
+    
+        for rel, text in (
+            ("skills/external/create-skills/SKILL.md", create_skills),
+            ("skills/external/create-skills/references/skill-creation-quality-checklist.md", checklist),
+            ("skills/external/improve-skills/SKILL.md", improve),
+            ("skills/internal/run-skills/SKILL.md", run_skills),
+            ("skills/internal/run-agent/SKILL.md", run_agent),
+            (GUIDE_REL, guide),
+        ):
+>           assert OWNER_INSTALL_PATH in text, (
+                f"{rel}: shipped pointer must use the install-state owner path {OWNER_INSTALL_PATH}"
+            )
+E           AssertionError: skills/external/create-skills/SKILL.md: shipped pointer must use the install-state owner path .specify/shared/definitions/skill-delegation-definitions.md
+E           assert '.specify/shared/definitions/skill-delegation-definitions.md' in '---\nname: create-skills\ndescription: This skill can create new Spec Kit Skills from user input or conversation hist...ate Sync Notice — `.specify/shared/definitions/stateful-skill-definitions.md` § "State-Sync Notice at Execution End"\n'
+
+tests/contract/test_skill_delegation_surfaces_contract.py:313: AssertionError
+____________________ test_mirrors_and_contract_registration ____________________
+[gw26] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_mirrors_and_contract_registration():
+        contract = _read(CONTRACT_REL)
+        contract_mirror = REPO_ROOT / ".specify" / CONTRACT_REL
+        assert contract_mirror.is_file(), f"missing mirror: .specify/{CONTRACT_REL}"
+        assert contract_mirror.read_bytes() == (REPO_ROOT / CONTRACT_REL).read_bytes()
+        lines = contract.splitlines()
+>       assert len(lines) == 121, (
+            f"contract.yaml must gain one append-only line (120 -> 121); got {len(lines)}"
+        )
+E       AssertionError: contract.yaml must gain one append-only line (120 -> 121); got 120
+E       assert 120 == 121
+E        +  where 120 = len(["# Declaration layer contract — the single owner of this feature's machine-read value domains.", '#', '# Harness trip...ation_reader.py.', '# A second copy of any of these values is a defect, not a convenience (contract C-002).', '#', ...])
+
+tests/contract/test_skill_delegation_surfaces_contract.py:386: AssertionError
+_________________ test_eight_skill_declaration_sections_exact __________________
+[gw23] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_eight_skill_declaration_sections_exact():
+        for rel, expected in EXPECTED_DECLARATIONS.items():
+            text = _read(rel)
+            masked = _masked_lines(text)
+            h2_indices = [
+                i for i, line in enumerate(masked)
+                if line.strip().startswith("## ") and not line.strip().startswith("### ")
+            ]
+            decl_indices = [
+                i for i in h2_indices if masked[i].rstrip() == "## Delegation Declaration"
+            ]
+>           assert len(decl_indices) == 1, (
+                f"{rel}: expected exactly one ## Delegation Declaration, found {len(decl_indices)}"
+            )
+E           AssertionError: skills/internal/manage-instructions/SKILL.md: expected exactly one ## Delegation Declaration, found 0
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/contract/test_skill_delegation_surfaces_contract.py:214: AssertionError
+_______________ test_feature_flags_and_readonly_deferred_pointer _______________
+[gw29] linux -- Python 3.11.11 /usr/bin/python3
+
+ws = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw29/test_feature_flags_and_readonl0/ws')
+
+    def test_feature_flags_and_readonly_deferred_pointer(ws: Path):
+>       owner = _require_owner()
+                ^^^^^^^^^^^^^^^^
+
+tests/integration/test_skill_delegation_postprocessing.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_owner() -> str:
+>       assert OWNER.is_file(), f"missing subject: {OWNER_REL}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/integration/test_skill_delegation_postprocessing.py:66: AssertionError
+__________________ test_state_sync_and_single_owner_pointers ___________________
+[gw30] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_state_sync_and_single_owner_pointers():
+>       owner = _require_owner()
+                ^^^^^^^^^^^^^^^^
+
+tests/integration/test_skill_delegation_postprocessing.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_owner() -> str:
+>       assert OWNER.is_file(), f"missing subject: {OWNER_REL}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/integration/test_skill_delegation_postprocessing.py:66: AssertionError
+___________________ test_duplicate_and_simple_unit_semantics ___________________
+[gw28] linux -- Python 3.11.11 /usr/bin/python3
+
+ws = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw28/test_duplicate_and_simple_unit0/ws')
+
+    def test_duplicate_and_simple_unit_semantics(ws: Path):
+>       _require_owner()
+
+tests/integration/test_skill_delegation_postprocessing.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_owner() -> str:
+>       assert OWNER.is_file(), f"missing subject: {OWNER_REL}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/integration/test_skill_delegation_postprocessing.py:66: AssertionError
+___________ test_per_unit_records_share_run_id_and_distinct_unit_ids ___________
+[gw27] linux -- Python 3.11.11 /usr/bin/python3
+
+ws = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw27/test_per_unit_records_share_ru0/ws')
+
+    def test_per_unit_records_share_run_id_and_distinct_unit_ids(ws: Path):
+>       owner = _require_owner()
+                ^^^^^^^^^^^^^^^^
+
+tests/integration/test_skill_delegation_postprocessing.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_owner() -> str:
+>       assert OWNER.is_file(), f"missing subject: {OWNER_REL}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/integration/test_skill_delegation_postprocessing.py:66: AssertionError
+______________ test_template_and_scaffold_default_no_declaration _______________
+[gw24] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw24/test_template_and_scaffold_def0')
+
+    def test_template_and_scaffold_default_no_declaration(tmp_path: Path):
+        template = _read(TEMPLATE_REL)
+>       assert OWNER_INSTALL_PATH in template, "template comment must use the install-state owner path"
+E       AssertionError: template comment must use the install-state owner path
+E       assert '.specify/shared/definitions/skill-delegation-definitions.md' in '---\nname: {{SKILL_NAME}}\ndescription: |\n  {{DESCRIPTION}}\nskill_id: "{{SKILL_ID}}"\n# REQUIRED — one of: external...n, scope, dedup, persistence, the submission prompt, the abort and nesting clauses; do not restate any of them here.\n'
+
+tests/contract/test_skill_delegation_surfaces_contract.py:250: AssertionError
+_______________ test_failure_propagation_and_inline_preservation _______________
+[gw7] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_failure_propagation_and_inline_preservation():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:456: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+_____________ test_input_payload_fields_map_to_existing_envelopes ______________
+[gw5] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_input_payload_fields_map_to_existing_envelopes():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+_______________ test_checker_zero_write_and_deterministic_output _______________
+[gw14] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw14/test_checker_zero_write_and_de0')
+
+    def test_checker_zero_write_and_deterministic_output(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:429: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+_____________ test_inline_reason_closed_set_and_illegal_rejection ______________
+[gw4] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_inline_reason_closed_set_and_illegal_rejection():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+____________ test_declaration_grammar_valid_and_malformed_fixtures _____________
+[gw15] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw15/test_declaration_grammar_valid0')
+
+    def test_declaration_grammar_valid_and_malformed_fixtures(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+____________________ test_backfilled_tree_has_zero_findings ____________________
+[gw22] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_backfilled_tree_has_zero_findings():
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:725: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+_________________ test_checker_help_version_and_unknown_option _________________
+[gw11] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_checker_help_version_and_unknown_option():
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+_______________ test_checker_missing_and_malformed_fact_exit_two _______________
+[gw13] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw13/test_checker_missing_and_malfo0')
+
+    def test_checker_missing_and_malformed_fact_exit_two(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+_________________ test_boundary_table_rows_and_owner_pointers __________________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_boundary_table_rows_and_owner_pointers():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+________________________ test_chain_rules_and_depth_cap ________________________
+[gw8] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_chain_rules_and_depth_cap():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:504: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+_________________ test_references_files_are_out_of_audit_scope _________________
+[gw21] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw21/test_references_files_are_out_0')
+
+    def test_references_files_are_out_of_audit_scope(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:709: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+____________________ test_form_selection_matrix_rows_pinned ____________________
+[gw3] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_form_selection_matrix_rows_pinned():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+_____________________ test_self_and_static_cycle_findings ______________________
+[gw17] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw17/test_self_and_static_cycle_fin0')
+
+    def test_self_and_static_cycle_findings(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:540: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+__________ test_owner_doc_exists_sections_and_single_definition_point __________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_doc_exists_sections_and_single_definition_point():
+>       assert OWNER.is_file(), f"missing subject: {OWNER_REL}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:136: AssertionError
+__________________ test_each_finding_label_has_a_red_fixture ___________________
+[gw16] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw16/test_each_finding_label_has_a_0')
+
+    def test_each_finding_label_has_a_red_fixture(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:505: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+_________ test_existing_owner_docs_untouched_and_no_second_definition __________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_existing_owner_docs_untouched_and_no_second_definition():
+>       assert OWNER.is_file(), f"missing subject: {OWNER_REL}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:267: AssertionError
+____________ test_nested_sdd_orthogonality_and_untouched_superagent ____________
+[gw10] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_nested_sdd_orthogonality_and_untouched_superagent():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:672: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+__________________ test_duplicate_and_driver_target_findings ___________________
+[gw18] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw18/test_duplicate_and_driver_targ0')
+
+    def test_duplicate_and_driver_target_findings(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:580: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+_________________ test_anti_nesting_additive_boundary_and_sync _________________
+[gw9] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_anti_nesting_additive_boundary_and_sync():
+>       owner = _owner_text()
+                ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:580: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+________________ test_undeclared_execution_reference_is_flagged ________________
+[gw19] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw19/test_undeclared_execution_refe0')
+
+    def test_undeclared_execution_reference_is_flagged(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:631: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+__________________ test_checker_repo_tree_pass_and_exit_zero ___________________
+[gw12] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw12/test_checker_repo_tree_pass_an0')
+
+    def test_checker_repo_tree_pass_and_exit_zero(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:313: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+___________________ test_audit_exclusions_a_to_g_never_flag ____________________
+[gw20] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-34035/popen-gw20/test_audit_exclusions_a_to_g_n0')
+
+    def test_audit_exclusions_a_to_g_never_flag(tmp_path: Path):
+>       _require_checker()
+
+tests/contract/test_skill_delegation_validator_contract.py:662: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_checker():
+>       assert CHECKER.is_file(), f"missing subject: {CHECKER_REL}"
+E       AssertionError: missing subject: scripts/python/skill-delegation-check.py
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/scripts/python/skill-delegation-check.py').is_file
+
+tests/contract/test_skill_delegation_validator_contract.py:93: AssertionError
+______________ test_return_required_fields_and_incomplete_refusal ______________
+[gw6] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_return_required_fields_and_incomplete_refusal():
+>       text = _owner_text()
+               ^^^^^^^^^^^^^
+
+tests/contract/test_skill_delegation_owner_contract.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_skill_delegation_owner_contract.py:92: in _owner_text
+    return _read(OWNER)
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md')
+
+    def _read(path: Path) -> str:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+>       assert path.is_file(), f"missing subject: {rel}"
+E       AssertionError: missing subject: shared/definitions/skill-delegation-definitions.md
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/shared/definitions/skill-delegation-definitions.md').is_file
+
+tests/contract/test_skill_delegation_owner_contract.py:87: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_skill_delegation_surfaces_contract.py::test_authoring_and_runtime_integration_pointers
+FAILED tests/contract/test_skill_delegation_surfaces_contract.py::test_mirrors_and_contract_registration
+FAILED tests/contract/test_skill_delegation_surfaces_contract.py::test_eight_skill_declaration_sections_exact
+FAILED tests/integration/test_skill_delegation_postprocessing.py::test_feature_flags_and_readonly_deferred_pointer
+FAILED tests/integration/test_skill_delegation_postprocessing.py::test_state_sync_and_single_owner_pointers
+FAILED tests/integration/test_skill_delegation_postprocessing.py::test_duplicate_and_simple_unit_semantics
+FAILED tests/integration/test_skill_delegation_postprocessing.py::test_per_unit_records_share_run_id_and_distinct_unit_ids
+FAILED tests/contract/test_skill_delegation_surfaces_contract.py::test_template_and_scaffold_default_no_declaration
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_failure_propagation_and_inline_preservation
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_input_payload_fields_map_to_existing_envelopes
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_checker_zero_write_and_deterministic_output
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_inline_reason_closed_set_and_illegal_rejection
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_declaration_grammar_valid_and_malformed_fixtures
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_backfilled_tree_has_zero_findings
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_checker_help_version_and_unknown_option
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_checker_missing_and_malformed_fact_exit_two
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_boundary_table_rows_and_owner_pointers
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_chain_rules_and_depth_cap
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_references_files_are_out_of_audit_scope
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_form_selection_matrix_rows_pinned
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_self_and_static_cycle_findings
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_owner_doc_exists_sections_and_single_definition_point
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_each_finding_label_has_a_red_fixture
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_existing_owner_docs_untouched_and_no_second_definition
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_nested_sdd_orthogonality_and_untouched_superagent
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_duplicate_and_driver_target_findings
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_anti_nesting_additive_boundary_and_sync
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_undeclared_execution_reference_is_flagged
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_checker_repo_tree_pass_and_exit_zero
+FAILED tests/contract/test_skill_delegation_validator_contract.py::test_audit_exclusions_a_to_g_never_flag
+FAILED tests/contract/test_skill_delegation_owner_contract.py::test_return_required_fields_and_incomplete_refusal
+======================= 31 failed, 384 warnings in 6.72s =======================
+# --- exit status ---
+EXIT_STATUS=1

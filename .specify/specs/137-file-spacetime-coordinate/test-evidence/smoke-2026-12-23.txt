@@ -1,0 +1,20 @@
+# Feature 137 smoke — engine guard module (T058 feature smoke)
+line: 137-file-spacetime-coordinate · branch: 137-file-spacetime-coordinate · package: pkg5
+command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_path_time_positioning_engine.py
+---
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_path_time_positioning_engine.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [24 items]
+
+........................                                                 [100%]
+============================== 24 passed in 6.50s ==============================
+---
+exit_code: 0
+finished_at: 2026-12-23T08:57:51Z

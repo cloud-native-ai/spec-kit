@@ -22,6 +22,14 @@ classification: <external|internal>
   the body and execute a degraded version of the skill.
 -->
 
+<!--
+  OPTIONAL delegation declaration: a skill that delegates a bounded task to another
+  skill registers a `## Delegation Declaration` section in its body. The semantics
+  and grammar are owned by .specify/shared/definitions/skill-delegation-definitions.md.
+  The scaffolded skill carries no active declaration section by default (absent
+  means no delegation).
+-->
+
 # {{SKILL_NAME}}
 
 ## Overview

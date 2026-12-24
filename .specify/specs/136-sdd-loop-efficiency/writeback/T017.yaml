@@ -1,0 +1,5 @@
+task: T017
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us2-mutation.txt ; mutation (remove 80% trigger line) guard rc=1 named test_cb05_threshold_80_single_owner_literal ; byte-exact restore sha256 b79a9b01a29b5fa06ee9fcd3d5b3f95b4752acb6092711028de466fdd68327ce ; rerun rc=0 (26 passed)"
+at: "2026-12-22T17:22:45Z"

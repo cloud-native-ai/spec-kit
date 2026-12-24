@@ -1,0 +1,16 @@
+# flow-class lookup AFTER writing the declaration line (captured 2026-12-22)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:136-sdd-loop-efficiency" --format json
+--- stdout+stderr ---
+{
+  "action": "lookup",
+  "checked_at": "2026-12-22T15:51:25Z",
+  "unit_id": "spec:136-sdd-loop-efficiency",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+rc=0

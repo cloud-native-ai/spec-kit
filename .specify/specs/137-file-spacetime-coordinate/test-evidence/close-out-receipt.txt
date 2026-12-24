@@ -1,0 +1,81 @@
+# Close-out receipt — 137-file-spacetime-coordinate (T061)
+
+- Date: 2026-12-23
+- Tasks: T061 (blockedBy T060)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+- Candidate tree C (`CLOSURE_READING_COMMIT`): `33fe33cce1b9d8260d3449a68d2ced65a3702367`
+- Closure payload: `.specify/specs/137-file-spacetime-coordinate/test-evidence/closure-verdict.json`
+- Closure reading identity: `.specify/specs/137-file-spacetime-coordinate/test-evidence/stage-evidence-index.md`
+- Reading: exit 0 / verdict=accept / claimed_status=Planned / reasons=[] / waived=[] /
+  `final_path={"pass": 5, "total": 5}` / tasks closed 61, open 0 / smoke 24 passed exit 0
+
+## Two-carrier sync (candidate tree C → close-out commit B)
+
+Candidate tree C (`33fe33cce`) carried the implement records with both carriers still `Planned`:
+- `.specify/features/137-file-spacetime-coordinate.md`: `**Status**: Planned`; Latest Review / Key
+  Changes item 9 / Related Files / Status Tracking implement row (Status `Planned`) / Last Updated.
+- `.specify/features.md`: 137 row Status `Planned` + implementation readings; global Last Updated
+  appended; `**Total Features**: 130`; only the 137 data row (plus global Last Updated) changed.
+
+This single close-out commit B flips both carriers `Planned → Implemented` in the same trip:
+- `.specify/features/137-file-spacetime-coordinate.md`: `**Status**: Implemented`; Status Tracking
+  implement row Status `Planned → Implemented` + close-out reading note; Last Updated appended with
+  closure reading identity.
+- `.specify/features.md`: 137 row Status `Planned → Implemented` + closure reading in its Last Updated
+  cell; global Last Updated appended with closure reading; `**Total Features**: 130` unchanged; 135/136
+  rows (`Ready for Review`) and all other Feature rows untouched; only the 137 row changed among data
+  rows.
+- `.specify/specs/137-file-spacetime-coordinate/test-evidence/closure-verdict.json`: engine payload
+  from candidate tree C (complete `--json-out`).
+- `.specify/specs/137-file-spacetime-coordinate/test-evidence/stage-evidence-index.md`: stage rows +
+  closure-use reading identity rows (`CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` /
+  `CLOSURE_READING_AT`).
+- `.specify/specs/137-file-spacetime-coordinate/test-evidence/close-out-receipt.txt`: this receipt.
+
+No commit landed between the reading on C and the flip: B's first parent is C.
+
+## Existing 115 closure-hard-gate regression guard reading
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py --serial -q
+2 failed, 14 passed, 2 warnings in 1.13s
+rc=1
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+FAILED tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+```
+
+Both failed names are recorded in the frozen baseline `.specify/specs/137-file-spacetime-coordinate/baseline-failed.txt`
+(lines 29 and 30: pre-existing failures caused by other features' driver-paragraph / fan-out state,
+not by Feature 137); 0 new failures introduced by this line (all 14 other tests pass).
+
+## Post-B verification (recorded in package return)
+
+- `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --repo . --json`
+  on the close-out tree B → independent stdout rerun (never overwrites execution-side payload);
+  expected verdict `accept`, `claimed_status=Implemented`, `reasons=[]`, `waived=[]`.
+- `git rev-parse <B>^` equals `CLOSURE_READING_COMMIT` (`33fe33cce1b9d8260d3449a68d2ced65a3702367`).
+- Driver U4 post-B rewrite of `HARD_GATE_END_SHA` to close-out commit B and its record-line commit
+  follow `skills/external/sdd-loop-driver/references/stage-prompts.md` closure rules; pkg5 does not write
+  `HARD_GATE_BASE_SHA` / `HARD_GATE_END_SHA`.
+
+## Gitignore Discipline classify reading (commit B candidate set)
+
+Candidate set B (5 paths): `.specify/features.md`,
+`.specify/features/137-file-spacetime-coordinate.md`,
+`.specify/specs/137-file-spacetime-coordinate/test-evidence/closure-verdict.json`,
+`.specify/specs/137-file-spacetime-coordinate/test-evidence/stage-evidence-index.md`,
+`.specify/specs/137-file-spacetime-coordinate/test-evidence/close-out-receipt.txt`.
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py classify --repo . \
+    --intended .specify/features.md \
+    --intended .specify/features/137-file-spacetime-coordinate.md \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/closure-verdict.json \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/stage-evidence-index.md \
+    --intended .specify/specs/137-file-spacetime-coordinate/test-evidence/close-out-receipt.txt \
+    -- <the same 5 paths>
+results: 5/5 verdict=intended; denied candidates = 0; rc=0
+findings: 47 pre-existing tracked-ignored paths (none a candidate)
+```
+
+The 5-path candidate set is fully `intended`; no denied candidate is staged.

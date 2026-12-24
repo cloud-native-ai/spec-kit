@@ -1,0 +1,1 @@
+{"record":".specify/specs/137-file-spacetime-coordinate/code-review.md","counts":{"blocking":0,"important":0,"suggestion":3,"nitpick":3,"question":0,"praise":6},"blocking_entries":0,"gate":"allow"}

@@ -1,0 +1,21 @@
+# gitignore-gate classify — artifact candidates (clarify stage, 2026-12-23)
+# command: python3 .specify/scripts/python/gitignore-gate.py classify --repo . --intended <13 paths> -- <13 paths>
+# intended/paths: .specify/specs/137-file-spacetime-coordinate/requirements.md; .specify/specs/137-file-spacetime-coordinate/checklists/requirements.md; .specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-taxonomy-scan.txt; .specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-gates.txt; .specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-binding-rescan.txt; .specify/specs/137-file-spacetime-coordinate/test-evidence/clarify.jsonl; .specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-gitignore-gate.txt; .specify/features/137-file-spacetime-coordinate.md; .specify/features.md; .specify/session/20261223T041245Z-run-determination-skill-clarify-artifact-r20261223t031800z-1.md; .specify/exec-quant/records/20261223T041246164608Z-aeddd3a2.json; .specify/feedback/20261223T041253Z-skill-clarify-artifact.md; .specify/retention/closeout/20261223T041259Z-r20261223T031800Z-137a-137-file-spacetime-coordinate-clarify.md
+--- summary ---
+all 13 candidates verdict=intended
+findings(other than tracked-ignored): none
+rc=0
+--- per-path verdicts ---
+.specify/specs/137-file-spacetime-coordinate/requirements.md -> intended
+.specify/specs/137-file-spacetime-coordinate/checklists/requirements.md -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-taxonomy-scan.txt -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-gates.txt -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-binding-rescan.txt -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/clarify.jsonl -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/clarify-gitignore-gate.txt -> intended
+.specify/features/137-file-spacetime-coordinate.md -> intended
+.specify/features.md -> intended
+.specify/session/20261223T041245Z-run-determination-skill-clarify-artifact-r20261223t031800z-1.md -> intended
+.specify/exec-quant/records/20261223T041246164608Z-aeddd3a2.json -> intended
+.specify/feedback/20261223T041253Z-skill-clarify-artifact.md -> intended
+.specify/retention/closeout/20261223T041259Z-r20261223T031800Z-137a-137-file-spacetime-coordinate-clarify.md -> intended

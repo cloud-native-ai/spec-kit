@@ -1,0 +1,15 @@
+# Verbatim check — 2026-12-16 (requirements stage, line 126-analyze-report-persistence)
+# Method: python3 character comparison of brief-requirements.md §1 / §2 against requirements.md
+
+INPUT verbatim: PASS (113 chars including the paragraph break; brief §1 body == **Input** payload)
+INPUT whitespace-normalized compare: PASS
+SLICE (§2) verbatim: PASS (595 chars each — block from 主题： through the two backlog quotes and paths)
+
+# Commands (reproducible):
+# 1) brief §1 body = text after the §1 heading line until before '## 2.', stripped of surrounding newlines;
+#    requirements **Input** payload = text between 'User description: "' and the next '"'.
+# 2) brief §2 body = text from '主题：' to end of §2, stripped of surrounding newlines; requirements block =
+#    text from '主题：' in the '## 特性切片（逐字自派发简报 §2）' section to the next '## ' heading.
+brief_path: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/126-analyze-report-persistence/brief-requirements.md
+requirements_path: .specify/specs/126-analyze-report-persistence/requirements.md
+result: PASS

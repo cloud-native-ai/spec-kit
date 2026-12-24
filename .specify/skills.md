@@ -25,6 +25,7 @@ head -n 8 .specify/skills/*/SKILL.md      # frontmatter name/description per ext
 
 - **Create**: the `create-skills` skill (also powers `/speckit.skills`). Name-collision checks scan existing skill directories and their frontmatter `name` fields — not a registry.
 - **Improve**: the `improve-skills` skill, driven by execution feedback and failure cases.
+- **Delegation declaration**: a skill that delegates a bounded task to another skill registers the optional `## Delegation Declaration` section in its own `SKILL.md`; the declaration semantics, grammar and dynamic-trigger rules are owned by `.specify/shared/definitions/skill-delegation-definitions.md`, and the read-only checker is `.specify/scripts/python/skill-delegation-check.py`.
 - Generic CLI skills (non–Spec Kit) are loaded by the host agent as-is; Spec-Kit-specific blocks (e.g. the engine-backed `## Feedback` step) follow `.specify/shared/workflow/runtime-mode.md` gating.
 
 ## Mirrors (Spec Kit development repositories only)

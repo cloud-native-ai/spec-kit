@@ -1,0 +1,132 @@
+# Final Surface & Gitignore Check — 136-sdd-loop-efficiency (T046, with T045 GATE readings)
+
+- **Date**: 2026-12-23 (UTC 2026-12-22)
+- **Line / Run / Attempt**: `136-sdd-loop-efficiency` / `r20261222T154500Z-136a` / `implement-wp08`
+- **Worktree / HEAD at check**: `.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency` (branch `136-sdd-loop-efficiency`); HEAD `a1284c314cfd805680b051a92539195cc28994db` plus this package's uncommitted evidence files; untracked observer `journal.md` never staged.
+
+## 1. Protected-surface diff checks
+
+### 1a. `git diff --stat 1e7768891 HEAD -- plan.md research.md data-model.md contracts quickstart.md feature-ref.md requirements.md`
+
+Command:
+```
+git diff --stat 1e7768891 HEAD -- .specify/specs/136-sdd-loop-efficiency/plan.md .specify/specs/136-sdd-loop-efficiency/research.md .specify/specs/136-sdd-loop-efficiency/data-model.md .specify/specs/136-sdd-loop-efficiency/contracts .specify/specs/136-sdd-loop-efficiency/quickstart.md .specify/specs/136-sdd-loop-efficiency/feature-ref.md .specify/specs/136-sdd-loop-efficiency/requirements.md
+```
+Reading: **empty output**, rc=0 (0 paths changed since the repair-r1 commit `1e7768891`). PASS.
+
+### 1b. Same protected list from `6f839cd11` — declared repair-r1 small edits only
+
+```
+ .specify/specs/136-sdd-loop-efficiency/feature-ref.md  |  2 +-
+ .specify/specs/136-sdd-loop-efficiency/plan.md         | 11 +++++++----
+ .specify/specs/136-sdd-loop-efficiency/requirements.md | 10 +++++-----
+ 3 files changed, 13 insertions(+), 10 deletions(-)
+```
+These are exactly the protected files touched by the declared repair-r1 commit `1e7768891` (`fix(136-sdd-loop-efficiency): analyze repair-r1 — close confirmed HIGH a1-F001, a1-F002, a3-F001`); no other protected-file change exists between `6f839cd11` and HEAD. PASS.
+
+### 1c. Framework source protections
+
+`git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b HEAD -- templates/commands/ .specify/glossary.md scripts/bash/run-tests.sh` → **empty output**, rc=0 (0 paths). PASS.
+
+### 1d. No 135-line artifacts
+
+`git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b HEAD | grep -c 135` → `0`. PASS.
+
+### 1e. No push
+
+`git rev-parse --abbrev-ref @{u}` → `fatal: no upstream configured for branch '136-sdd-loop-efficiency'`; `git for-each-ref 'refs/remotes/*/136-sdd-loop-efficiency' | wc -l` → `0`. PASS.
+
+### 1f. `journal.md` not staged
+
+`git diff --cached --name-only` → empty at check time; `git status --porcelain` shows `?? .specify/specs/136-sdd-loop-efficiency/journal.md` (untracked observer, never `git add`ed). PASS.
+
+### 1g. Main-repo dirty file untouched
+
+`git -C /storage/project/cloud-native-ai/spec-kit status --porcelain -- .specify/trigger/index.json` → ` M .specify/trigger/index.json` (pre-existing dirty file, left as-is); `git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b HEAD | grep -c '.specify/trigger'` → `0`. PASS.
+
+## 2. GATE-2 mirror check (T045)
+
+- `python3 scripts/python/sync-mirrors.py --check` → rc=0; `OK: all per-tool command copies match the source templates.`; `templates/ == .specify/templates/` 23, `skills/external/ == .specify/skills/` 540, `skills/internal/ == .specify/skills/internal/` 163, `agents/ == .specify/agents/templates/` 20, `scripts/ == .specify/scripts/` 145, `shared/ == .specify/shared/` 150 files byte-identical; 6 projections ok.
+- 11 touched source↔mirror pairs (Python `filecmp.cmp(shallow=False)` — 11/11 true):
+  1. `skills/external/sdd-loop-driver/SKILL.md` ↔ `.specify/skills/sdd-loop-driver/SKILL.md` — OK
+  2. `skills/external/sdd-loop-driver/references/decomposition-model.md` ↔ `.specify/skills/sdd-loop-driver/references/decomposition-model.md` — OK
+  3. `skills/external/sdd-loop-driver/references/dispatch-recipes.md` ↔ `.specify/skills/sdd-loop-driver/references/dispatch-recipes.md` — OK
+  4. `skills/external/sdd-loop-driver/references/efficiency-model.md` ↔ `.specify/skills/sdd-loop-driver/references/efficiency-model.md` — OK
+  5. `skills/external/sdd-loop-driver/references/stage-prompts.md` ↔ `.specify/skills/sdd-loop-driver/references/stage-prompts.md` — OK
+  6. `skills/external/sdd-loop-driver/references/state-awareness.md` ↔ `.specify/skills/sdd-loop-driver/references/state-awareness.md` — OK
+  7. `skills/external/sdd-loop-driver/scripts/wp-gate.py` ↔ `.specify/skills/sdd-loop-driver/scripts/wp-gate.py` — OK
+  8. `skills/internal/implement-feature/SKILL.md` ↔ `.specify/skills/internal/implement-feature/SKILL.md` — OK
+  9. `skills/internal/create-tasks/SKILL.md` ↔ `.specify/skills/internal/create-tasks/SKILL.md` — OK
+  10. `agents/sdd-implement-coordinator.agent.md` ↔ `.specify/agents/templates/sdd-implement-coordinator.agent.md` — OK
+  11. `agents/sdd-implement-executor.agent.md` ↔ `.specify/agents/templates/sdd-implement-executor.agent.md` — OK
+
+Verdict: PASS.
+
+## 3. GATE-3 task-row state reading (T045)
+
+```
+$ grep -c '^- \[x\] T' .specify/specs/136-sdd-loop-efficiency/tasks.md
+41
+$ grep -n '^- \[ \] T' .specify/specs/136-sdd-loop-efficiency/tasks.md
+348:- [ ] T042 ...
+349:- [ ] T043 ...
+350:- [ ] T044 ...
+351:- [ ] T045 ...
+352:- [ ] T046 ...
+353:- [ ] T047 ...
+```
+41 rows `[x]`; 6 remaining rows `T042`–`T047` are closed spec-side by the driver after the independent verifier (this wp08 drafting proxy is contractually forbidden from editing `tasks.md`). Writebacks `writeback/T042.yaml`…`T046.yaml` are present with `outcome: done`, `run_id: r20261222T154500Z-136a`. Verdict: recorded (expected draft-boundary state).
+
+## 4. GATE-4 closure precheck reading (T045)
+
+Command:
+```
+python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/136-sdd-loop-efficiency --repo . --feature-detail .specify/features/136-sdd-loop-efficiency.md --json-out /tmp/wp08-precheck.json
+```
+Reading: rc=0; `verdict: accept`; `reasons: []`; `claimed_status: Planned`; `final_path: pass=5 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=5`; `smoke`: present, evidence exists (294 bytes, sha256 `2bcc8961…a9c6`), exit code 0; `completion_conditions`: every_final_path_pass=true, smoke_record_pass=true, status_row_per_criterion=true, no_open_rows=false (T042–T047 pending driver closure). Verdict: PASS (precheck accept).
+
+## 5. GATE-5 red-run record validation (T045, Python block scan)
+
+Scanned `.specify/specs/136-sdd-loop-efficiency/verification.md` (5 `## Red-run record — ` blocks) and `notes/red-first-evidence.md` (5 blocks):
+
+```
+verification.md blocks=5
+  block1: rc=1 rc_nonzero=True count=7  names=7  count_match=True sorted_dedup=True ev_exists_nonempty=True ev_size=3242 names_short_in_evidence=True
+  block2: rc=1 rc_nonzero=True count=11 names=11 count_match=True sorted_dedup=True ev_exists_nonempty=True ev_size=3027 names_short_in_evidence=True
+  block3: rc=1 rc_nonzero=True count=21 names=21 count_match=True sorted_dedup=True ev_exists_nonempty=True ev_size=4888 names_short_in_evidence=True
+  block4: rc=1 rc_nonzero=True count=1  names=1  count_match=True sorted_dedup=True ev_exists_nonempty=True ev_size=1931 names_short_in_evidence=True
+  block5: rc=1 rc_nonzero=True count=19 names=19 count_match=True sorted_dedup=True ev_exists_nonempty=True ev_size=6192 names_short_in_evidence=True
+GATE5_ALL_OK=True
+notes/red-first-evidence.md blocks=5 — same five checks, GATE5_ALL_OK=True
+```
+Each block has the five keys exactly once, non-empty; exit codes are non-zero integers (all 1); counts equal sorted de-duplicated name counts (7/11/21/1/19); evidence paths `test-evidence/us{1..5}-red-run.txt` exist non-empty and contain the failing test function names. Verdict: PASS.
+
+## 6. GATE-6 gitignore-gate readings (T045)
+
+Candidate set (14 paths total, including this file):
+```
+.specify/specs/136-sdd-loop-efficiency/notes/quickstart-run.md
+.specify/specs/136-sdd-loop-efficiency/notes/red-first-evidence.md
+.specify/specs/136-sdd-loop-efficiency/test-evidence/mutation-drills.md
+.specify/specs/136-sdd-loop-efficiency/verification.md
+.specify/specs/136-sdd-loop-efficiency/test-evidence/final-surface-check.txt
+.specify/specs/136-sdd-loop-efficiency/test-evidence/smoke-evidence.txt
+.specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-current.txt
+.specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-current-failed.txt
+.specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-current-new.txt
+.specify/specs/136-sdd-loop-efficiency/writeback/T042.yaml
+.specify/specs/136-sdd-loop-efficiency/writeback/T043.yaml
+.specify/specs/136-sdd-loop-efficiency/writeback/T044.yaml
+.specify/specs/136-sdd-loop-efficiency/writeback/T045.yaml
+.specify/specs/136-sdd-loop-efficiency/writeback/T046.yaml
+```
+
+- `python3 .specify/scripts/python/gitignore-gate.py check-ignore <14 paths>` → rc=1 (expected for intended deliverables: every path `not-ignored`). JSON verdicts: 14/14 `not-ignored`.
+- `python3 .specify/scripts/python/gitignore-gate.py classify --intended <each path> -- <14 paths>` → rc=0; every candidate `intended`; findings are only pre-existing `tracked-ignored` fixture/log entries plus `.specify/specs/136-sdd-loop-efficiency/journal.md` `kind=untracked-unignored-outside-candidates` (observer journal, intentionally NOT staged); denied candidates staged = 0.
+- Pre-write reading at T001 in `notes/pre-change-measurements.md` §1 (`notes/…/pre-change-measurements.md` → `not-ignored`, rc=1 expected, intended deliverable).
+
+Verdict: PASS (no denied candidate staged; scratch none).
+
+## 7. Pre-staging classification of this package's commit set
+
+See §6; this file itself was included in the candidate path set as `intended` (rc=0). `git status --porcelain` after the package commits: only `?? .specify/specs/136-sdd-loop-efficiency/journal.md` remains.

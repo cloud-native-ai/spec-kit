@@ -1,0 +1,55 @@
+# Dated measurements — 135-path-time-positioning requirements (2026-12-22; worktree at feature base a7fce6aaf + observer commit 024d3f71d)
+# All values measured read-only in this worktree on 2026-12-22 (repo root = <worktree> unless stated).
+git.head: 024d3f71d8fb63435dd8ae8cfaaed6a1d4a2b774
+git.feature_base: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+brief.section_1_1_chars: 114
+brief.section_1_1_utf8_bytes: 306
+brief.section_1_1_sha256: ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+features.rows: 127; header: **Total Features**: 127
+features.last_row_id: 134
+declarations.facts_count: 52 (shared/declarations/facts/*.yaml)
+declaration_reader.lines: 496
+contract_yaml.lines: 121
+owner.pinning_definitions.lines: 224 (locator section line 168; locator rule line 170)
+owner.skill_reference.lines: 133 (accepted forms line 9; normalization line 24; failure semantics line 99)
+owner.evidence_step.lines: 64; evidence-contract evidenceRefs line 40 (不可逆哈希 或 仓库相对路径)
+scripts.evidence_utils.lines: 889
+scripts.journal_utils.lines: 879 (pointer() line 183; parse_pointers line 308; _resolves line 466)
+scripts.doc_consistency_check.lines: 1993 (_show_blob line 552; evidence_baseline line 559)
+scripts.seal_utils.lines: 4717 (pinned_commit at lines 511/710-713/3604/4174; 40-char lowercase hex)
+scripts.pin_audit.lines: 841 (read-only run below)
+docs.documentation_model.lines: 136 (Source Pointer Grammar line 96)
+guidelines.checklist_methodology.lines: 230 (file-line rule line 202-204)
+workflow.acceptance_hardening.lines: 870 (base..head line 731-733)
+driver.state_awareness lines 92-93/171; stage-prompts line 23 (REVIEW_BASE/REVIEW_HEAD); loop-state.py spine stage_base_commit fields
+
+# Reference-form occurrences (regex-based, read-only)
+pin_blocks (<!-- pin, source+runtime trees): total=2 files=2 (both are documented examples inside pinning-definitions.md and its mirror; pin-audit parses 0 live declarations)
+pin_audit_run: rc=0; declarations=[] findings=[] exit_scope=clean
+pin_audit_json_excerpt: declarations=[] findings=[] exit_scope=clean (rc=0)
+locator path#anchor-ish (source: shared skills templates docs scripts, *.md): total=59 files=22
+locator path#anchor-ish (runtime: .specify/shared .specify/skills .specify/templates, *.md): total=39 files=17
+locator path#anchor-ish (.specify/specs, *.md): total=3223 files=153
+backtick path:line (source: shared skills templates docs scripts, *.md): total=38 files=6
+backtick path:line (.specify/specs, *.md): total=14273 files=710
+REVIEW_BASE (whole worktree, *.md): total=166 files=87
+REVIEW_HEAD (whole worktree, *.md): total=207 files=87
+stage_base_commit (whole worktree, md+py): total=115 files=55
+pinned_commit (whole worktree, md+py+json): total=87 files=34
+journal persistent:commit: (.specify/specs/*.md): total=2583 files=13
+journal persistent:checkpoint: (.specify/specs/*.md): total=77 files=10
+journal persistent:<kind>: (.specify/specs/*.md): total=2724 files=13
+journal runtime:<kind>: (.specify/specs/*.md): total=415 files=12
+git rev-parse (source+runtime scripts/docs/skills/shared/templates): total=84 files=37
+git show <rev>:<path> (source+runtime): total=12 files=7
+interval-like tokens (shared skills templates docs, *.md): total=61 files=34
+
+# Guards / tests
+tests.python_files: 750; tests/contract: 466
+related_guards_present: test_pin_audit_engine.py, test_pin_audit_declarations.py, test_pin_audit_owner.py, test_pin_audit_wiring.py, test_pinning_owner_page.py, test_pinning_distribution.py, test_evidence_findings_schema.py, test_evidence_utils_cli.py, test_evidence_step_conformance.py, test_journal_engine.py, test_skill_reference_grammar.py, test_doc_consistency_checker.py, test_seal_engine_contract.py
+
+# Declaration-layer / mirrors / reserved identifiers
+sync_mirrors_check: rc=0; tail=ok    shared/ == .specify/shared/ (150 files, byte-identical)
+reserved_identifier_hits_in_source_trees: 0 []
+reserved_identifier_note: observer instance files .specify/agents/instances/sdd-observer-135-path-time-positioning.agent.md and .qoder/agents/sdd-observer-135-path-time-positioning.agent.md exist from the prior observer-instance stage; they are excluded from source-tree scan.
+flow_class_lookup_before_declaration: rc=1 declaration-malformed (template placeholder at requirements.md:10; see test-evidence/flow-class-lookup-before.txt); dispatch-pre-scaffold lookup was owner-unavailable rc=2 (state spine)

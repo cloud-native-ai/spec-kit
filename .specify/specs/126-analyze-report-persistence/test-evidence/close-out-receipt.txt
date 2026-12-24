@@ -1,0 +1,61 @@
+# Close-out receipt — 126-analyze-report-persistence (T032)
+
+- Date: 2026-12-23 (UTC)
+- Task: T032 (blockedBy T031) — recorded hard-gate close-out
+- Working directory: worktree 126-analyze-report-persistence (branch `126-analyze-report-persistence`)
+- Feature base: `3152eaa216f281b881e5df14ca68180fac3e142c`
+- Candidate tree C (`CLOSURE_READING_COMMIT`): `922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`
+- Closure payload: `.specify/specs/126-analyze-report-persistence/test-evidence/closure-verdict.json`
+- Closure reading identity: `.specify/specs/126-analyze-report-persistence/test-evidence/stage-evidence-index.md`
+- Reading: exit 0 / verdict=accept / claimed_status=Planned / reasons=[] / waived=[] /
+  `final_path={"pass": 3, "total": 3}` / tasks closed 32, open 0 / smoke 40 passed exit 0
+
+## Two-carrier sync (candidate tree C → close-out commit B)
+
+Candidate tree C (`922f50a73`) carried all implement records with both carriers still `Planned`:
+
+- `.specify/features/126-analyze-report-persistence.md`: `**Status**: Planned`; Key Changes item 11;
+  Status Tracking implement row (Status `Planned`); Last Updated.
+- `.specify/features.md`: 126 row Status `Planned` + implementation readings; global Last Updated
+  appended; `**Total Features**: 121`; 121 data rows; only the 126 row plus global Last Updated
+  changed.
+
+This single close-out commit B flips both carriers `Planned → Implemented` in the same trip:
+
+- `.specify/features/126-analyze-report-persistence.md`: `**Status**: Implemented`; Status Tracking
+  implement row Status `Planned → Implemented` + close-out reading note; Last Updated appended with
+  closure reading identity.
+- `.specify/features.md`: 126 row Status `Planned → Implemented` + closure reading in its Last
+  Updated cell; global Last Updated appended with closure reading; `**Total Features**: 121`
+  unchanged; all other Feature rows untouched; only the 126 row changed among data rows.
+- `.specify/specs/126-analyze-report-persistence/test-evidence/closure-verdict.json`: engine payload
+  from candidate tree C (complete `--json-out`; sha256 `84015ccf95…8e15`).
+- `.specify/specs/126-analyze-report-persistence/test-evidence/stage-evidence-index.md`: stage rows +
+  closure-use reading identity rows (`CLOSURE_READING_COMMIT` / `CLOSURE_READING_TREE_STATE` /
+  `CLOSURE_READING_AT`).
+- `.specify/specs/126-analyze-report-persistence/test-evidence/close-out-receipt.txt`: this receipt.
+- `.specify/specs/126-analyze-report-persistence/verification.md`: `## Recorded bounds` adds
+  `HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c` and `HARD_GATE_END_SHA=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`
+  (the pre-close-out candidate tree C value; driver U4 rewrites END to the close-out commit B itself
+  and runs the post-close-out containment reading per the 115 owner rules).
+
+No commit landed between the reading on C and the flip: B's first parent is C (`B^ == C`).
+
+## Post-B verification
+
+- `python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/126-analyze-report-persistence --repo . --json`
+  on the close-out tree B → independent stdout rerun (never overwrites execution-side payload);
+  verdict `accept`, `claimed_status=Implemented`, `reasons=[]`, `waived=[]`.
+- `git rev-parse B^` equals `CLOSURE_READING_COMMIT` (`922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`).
+- Candidate B path classify reading: all 6 paths intended, denied 0, rc 0 (recorded in the package
+  evidence `pkg3-gates.txt` after B).
+- Driver U4 post-B rewrite of `HARD_GATE_END_SHA` to close-out commit B and its record-line commit
+  follow `skills/external/sdd-loop-driver/references/stage-prompts.md` closure rules.
+
+## Reading identity summary
+
+- `HARD_GATE_BASE_SHA=3152eaa216f281b881e5df14ca68180fac3e142c`
+- `HARD_GATE_END_SHA=922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa` (pre-close-out C; U4 rewrites to B)
+- closure verdict on C: `accept`; completion conditions all true; final_path 3/3 pass; tasks 32 closed / 0 open.
+
+Anomalies: 未发现异常

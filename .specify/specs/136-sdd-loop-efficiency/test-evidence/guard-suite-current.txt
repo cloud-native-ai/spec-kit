@@ -1,0 +1,427 @@
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not serial and not slow" tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py tests/contract/test_sdd_loop_driver_context_budget.py tests/contract/test_sdd_loop_driver_package_merge.py tests/contract/test_sdd_loop_driver_test_invocation_convention.py tests/unit/test_wp_gate.py tests/contract/test_sdd_loop_driver_wp_gate.py tests/contract/test_sdd_loop_driver_wp_coordination.py tests/contract/test_concurrency_high_order.py tests/integration/test_skill_delegation_postprocessing.py tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_suite_tier_contract.py tests/contract/test_loop_state_contract.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_loop_state_recovery_contract.py tests/contract/test_dispatch_recipes_tdd_segment.py tests/contract/test_expression_compatibility.py tests/contract/test_non_regression_070.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_test_entry_guard.py tests/contract/test_run_tests_runner_contract.py tests/contract/test_parallel_consistency_contract.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_sdd_loop_driver_watch_iteration.py
+# test runner: mode=parallel workers=4 dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [581 items]
+
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 37%]
+........................................................................ [ 49%]
+.......F........F....................................................... [ 61%]
+.......................................................F.FFF.F......F... [ 74%]
+F....................................................................... [ 86%]
+.....F...F.............................................................F [ 99%]
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_c11_self_containment_no_runtime_framework_reads _____________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c11_self_containment_no_runtime_framework_reads():
+        for rel in [
+            "SKILL.md",
+            "references/dispatch-recipes.md",
+            "references/stage-prompts.md",
+        ]:
+            text = (SKILL_DIR / rel).read_text(encoding="utf-8")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if ".specify/" in line:
+                    context = line + "|" + \
+                        text.splitlines()[lineno - 2] if lineno > 1 else line
+>                   assert not re.search(r"MUST[^.]*\.specify/|必须先读|运行时必读", context), (
+                        f"{rel}:{lineno} reads like a runtime obligation on a framework path"
+                    )
+E                   AssertionError: references/dispatch-recipes.md:55 reads like a runtime obligation on a framework path
+E                   assert not <re.Match object; span=(26, 43), match='MUST 经 `.specify/'>
+E                    +  where <re.Match object; span=(26, 43), match='MUST 经 `.specify/'> = <function search at 0x7fce6aec23e0>('MUST[^.]*\\.specify/|必须先读|运行时必读', '- **测试入口（FR-036）**：任何测试执行 MUST 经 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。|')
+E                    +    where <function search at 0x7fce6aec23e0> = re.search
+
+tests/contract/test_sdd_loop_driver_skill.py:433: AssertionError
+______________ test_the_goal_team_section_uses_the_binding_model _______________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_goal_team_section_uses_the_binding_model():
+        text = _skill_text()
+    
+        assert GOAL_TEAM_HEADING in text, (
+            "the Goal/Team section is retitled to the binding model")
+        assert "Goal/Team（085）" not in text, "the retired section title is gone"
+    
+        section = text[text.index(GOAL_TEAM_HEADING):]
+        section = section[:section.index("\n\n")]
+        # Where the definitions land, under which binding, with both owners cited.
+        assert ".specify/anchoring/<slug>/goal.md" in section, (
+            "the goal archive layer is named")
+        assert ".specify/teams/<slug>/team.md" in section, (
+            "the team archive layer is named")
+>       assert BINDING_OWNER in section and TEAM_OWNER in section, (
+            "both concept owners are cited by path rather than restated")
+E       AssertionError: both concept owners are cited by path rather than restated
+E       assert ('shared/definitions/goal-definitions.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。' and 'skills/internal/create-team/references/conceptual-model.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。')
+
+tests/contract/test_sdd_loop_driver_skill.py:647: AssertionError
+__________________________ test_c1_zero_new_commands ___________________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_zero_new_commands():
+        template_files = sorted(COMMANDS_DIR.glob("*.md"))
+        stems = sorted(path.stem for path in template_files)
+>       assert stems == sorted(FROZEN_COMMANDS), (
+            "command template name set drifted (C-1: zero new / renamed / deleted "
+            "commands). expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_COMMANDS),
+                len(stems),
+                sorted(set(stems) ^ set(FROZEN_COMMANDS)),
+            )
+        )
+E       AssertionError: command template name set drifted (C-1: zero new / renamed / deleted commands). expected 32, found 33; symmetric difference: ['decide']
+E       assert ['agents', 'a...itution', ...] == ['agents', 'a...itution', ...]
+E         
+E         At index 6 diff: 'decide' != 'derive'
+E         Left contains one more item: 'tools'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:447: AssertionError
+______________________ test_c1_skill_inventory_is_frozen _______________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c1_skill_inventory_is_frozen():
+        found = sorted(
+            "%s/%s" % (layer, directory.name)
+            for layer in ("external", "internal")
+            for directory in (SKILLS_DIR / layer).iterdir()
+            if directory.is_dir() and (directory / "SKILL.md").is_file()
+        )
+>       assert found == sorted(FROZEN_SKILLS), (
+            "skill inventory drifted (C-1: zero new / renamed / deleted skills). "
+            "expected %d, found %d; symmetric difference: %r"
+            % (
+                len(FROZEN_SKILLS),
+                len(found),
+                sorted(set(found) ^ set(FROZEN_SKILLS)),
+            )
+        )
+E       AssertionError: skill inventory drifted (C-1: zero new / renamed / deleted skills). expected 60, found 61; symmetric difference: ['internal/decide-batch']
+E       assert ['external/co...t-utils', ...] == ['external/co...t-utils', ...]
+E         
+E         At index 31 diff: 'internal/decide-batch' != 'internal/derive-architecture'
+E         Left contains one more item: 'internal/view-team'
+E         Use -v to get more diff
+
+tests/contract/test_expression_compatibility.py:473: AssertionError
+______________ test_c5_non_wiring_files_keep_their_frozen_hashes _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_non_wiring_files_keep_their_frozen_hashes():
+>       manifest = _hash_manifest()
+                   ^^^^^^^^^^^^^^^^
+
+tests/contract/test_expression_compatibility.py:1048: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_expression_compatibility.py:399: in _hash_manifest
+    text = _read(HASH_MANIFEST)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt')
+
+    def _read(path: Path) -> str:
+>       assert path.is_file(), "expected file missing: %s" % path.relative_to(REPO_ROOT)
+E       AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/.specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt').is_file
+
+tests/contract/test_expression_compatibility.py:325: AssertionError
+______________ test_c5_untouchable_framework_paths_are_unchanged _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_untouchable_framework_paths_are_unchanged():
+        # Slice-scoped completion guard: it answers "did 069a touch these?" — a later
+        # feature that legitimately edits them refreshes its own baseline record.
+        proc = _git(
+            "diff",
+            "--name-only",
+            PRE_CHANGE_HEAD,
+            "--",
+            "src/specify_cli",
+            "AGENTS.md",
+            ".specify/instructions.md",
+        )
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        changed = [
+            line.strip() for line in proc.stdout.splitlines()
+            if line.strip() and line.strip() not in ALLOWED_POST_BASELINE_PATHS
+        ]
+>       assert not changed, (
+            "paths the slice must not touch changed relative to %s: %r"
+            % (PRE_CHANGE_HEAD[:8], changed)
+        )
+E       AssertionError: paths the slice must not touch changed relative to 01d1feaa: ['src/specify_cli/_provenance.py']
+E       assert not ['src/specify_cli/_provenance.py']
+
+tests/contract/test_expression_compatibility.py:1157: AssertionError
+_______________________ test_c5_wiring_surface_is_closed _______________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c5_wiring_surface_is_closed():
+        offenders: list[str] = []
+        for path in sorted(COMMANDS_DIR.glob("*.md")):
+            if path.name in WIRING_TEMPLATES + POST_077_WIRING_TEMPLATES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (path.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+        for skill_file in sorted(SKILLS_DIR.glob("external/*/SKILL.md")) + sorted(
+            SKILLS_DIR.glob("internal/*/SKILL.md")
+        ):
+            if skill_file.relative_to(REPO_ROOT).as_posix() in WIRING_SKILLS:
+                continue
+            text = skill_file.read_text(encoding="utf-8")
+            offenders.extend(
+                "%s -> %s" % (skill_file.relative_to(REPO_ROOT).as_posix(), token)
+                for token in ENGINE_OR_OWNER_TOKENS
+                if token in text
+            )
+>       assert not offenders, (
+            "C-5: wiring is closed to W1-W4; extra references found:\n- "
+            + "\n- ".join(offenders)
+        )
+E       AssertionError: C-5: wiring is closed to W1-W4; extra references found:
+E         - templates/commands/feedback.md -> flow-class-check.py
+E         - skills/external/improve-docs/SKILL.md -> doc-consistency-check.py
+E         - skills/internal/create-team/SKILL.md -> flow-class-check.py
+E       assert not ['templates/commands/feedback.md -> flow-class-check.py', 'skills/external/improve-docs/SKILL.md -> doc-consistency-check.py', 'skills/internal/create-team/SKILL.md -> flow-class-check.py']
+
+tests/contract/test_expression_compatibility.py:1223: AssertionError
+_______________ test_c9_pre_completion_specs_stay_byte_identical _______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c9_pre_completion_specs_stay_byte_identical():
+        for rel, expected in FROZEN_SPEC_HASHES.items():
+            path = REPO_ROOT / rel
+            assert path.is_file(), "frozen spec missing: %s" % rel
+>           assert _sha256(path) == expected, (
+                "SC-008: %s changed — 062 / 067 / 068 are referenced, never rewritten" % rel
+            )
+E           AssertionError: SC-008: .specify/specs/067-loop-efficiency-hardening/requirements.md changed — 062 / 067 / 068 are referenced, never rewritten
+E           assert '6d3036be0b36...01a9c1d8e083c' == '29e26b701ebe...fedde161fa0cd'
+E             
+E             - 29e26b701ebef9d80782b9a215ef97759290a384d898cb3320cfedde161fa0cd
+E             + 6d3036be0b36fb3107fffa3e80da18f42585fb7818750ad380701a9c1d8e083c
+
+tests/contract/test_expression_compatibility.py:1385: AssertionError
+______________ test_c6_feedback_step_edit_is_additive_single_line ______________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c6_feedback_step_edit_is_additive_single_line():
+        proc = _git("diff", "-U0", PRE_CHANGE_HEAD, "--", "shared/workflow/feedback-step.md")
+        assert proc.returncode == 0, "git diff failed: %r" % proc.stderr
+        removed: list[str] = []
+        added: list[str] = []
+        for line in proc.stdout.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+            if line.startswith("-"):
+                removed.append(line)
+            elif line.startswith("+") and line[1:].strip():
+                added.append(line[1:])
+        declared_removals = {
+            text for texts in C6_LATER_REMOVALS.values() for text in texts
+        }
+        undeclared = [line for line in removed if line[1:] not in declared_removals]
+>       assert not undeclared, (
+            "C-6: the existing complexity criterion and red-line paragraphs must stay "
+            "byte-identical — undeclared removed lines: %r (declared: %r)"
+            % (undeclared, sorted(declared_removals))
+        )
+E       AssertionError: C-6: the existing complexity criterion and red-line paragraphs must stay byte-identical — undeclared removed lines: ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.specify/memory/trigger/telemetry.jsonl` MUST NOT be read', '-mutation authority, and it is never written under `.specify/memory/feedback/`. It feeds', '-   The engine zips all pending entries into `.specify/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`'] (declared: ['  (`--threshold` / `SPECKIT_FEEDBACK_THRESHOLD`).', '- The engine store lives at `.specify/feedback/`; threshold defaults to `10`'])
+E       assert not ['-the 改点 — term owner `.specify/memory/glossary.md`. The four red lines and the', '-The per-turn telemetry store `.sp...fy/memory/feedback/packages/`', '-- The engine store lives at `.specify/memory/feedback/`; threshold defaults to `10`']
+
+tests/contract/test_expression_compatibility.py:1515: AssertionError
+___ test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order ____
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order():
+        line = _rule_line()
+        assert "`.specify/constitution.md` § IV" in line
+>       assert "`skills/internal/implement-feature/SKILL.md` Step 6" in line
+E       AssertionError: assert '`skills/internal/implement-feature/SKILL.md` Step 6' in '- **TDD 重段切包（119）**（TDD 顺序 owner：`.specify/constitution.md` § IV 与 `../../internal/implement-feature/SKILL.md` Step 6...放在「测试写作」与「实现 + 转绿」之间，两段各成一次派发；每段的 `run-turn-budget` MUST 按该段任务行 × 实测回合数定尺，替代再次上调阶段级常数。非 TDD 阶段或无测试写作任务的包为 no-op，不强制拆分。'
+
+tests/contract/test_dispatch_recipes_tdd_segment.py:88: AssertionError
+________ test_zero_script_and_agent_template_changes_since_the_baseline ________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_zero_script_and_agent_template_changes_since_the_baseline():
+        completed = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "diff", "--stat", BASELINE_COMMIT,
+             "--", "scripts/", "agents/"],
+            capture_output=True, text=True, timeout=120)
+        assert completed.returncode == 0, completed.stderr
+>       assert completed.stdout.strip() == "", (
+            "gate ② must not touch scripts/ or agents/:\n" + completed.stdout)
+E       AssertionError: gate ② must not touch scripts/ or agents/:
+E          agents/sdd-implement-coordinator.agent.md |    2 +-
+E          agents/sdd-implement-executor.agent.md    |    2 +-
+E          agents/structure-adjuster.agent.md        |    2 +-
+E          scripts/bash/check-prerequisites.sh       |   45 +-
+E          scripts/bash/common-todo.sh               |    4 +-
+E          scripts/bash/common.sh                    |  193 ++++-
+E          scripts/bash/create-new-requirements.sh   |   12 +-
+E          scripts/bash/create-new-skill.sh          |   12 +-
+E          scripts/bash/generate-instructions.sh     |   25 +-
+E          scripts/python/channel-probe.py           |  400 +++++++++
+E          scripts/python/declared-branch-check.py   |  642 ++++++++++++++
+E          scripts/python/doc-consistency-check.py   |  307 ++++++-
+E          scripts/python/feedback-utils.py          |   73 +-
+E          scripts/python/gitignore-gate.py          |  514 +++++++++++
+E          scripts/python/goal-utils.py              |  216 +++--
+E          scripts/python/mieb-assessment.py         |  910 +++++++++++++++++++
+E          scripts/python/pin-audit.py               |  841 ++++++++++++++++++
+E          scripts/python/run-determination.py       |    1 +
+E          scripts/python/sanitize-utils.py          |    7 +-
+E          scripts/python/skill-delegation-check.py  |  782 +++++++++++++++++
+E          scripts/python/structure-review-check.py  |  824 ++++++++++++++++++
+E          scripts/python/team-view.py               |   78 +-
+E          scripts/python/validate-checklist.py      | 1351 +++++++++++++++++++++++++++++
+E          scripts/python/validate-requirements.py   |   64 +-
+E          24 files changed, 7103 insertions(+), 204 deletions(-)
+E         
+E       assert 'agents/sdd-i... deletions(-)' == ''
+E         
+E         + agents/sdd-implement-coordinator.agent.md |    2 +-
+E         +  agents/sdd-implement-executor.agent.md    |    2 +-
+E         +  agents/structure-adjuster.agent.md        |    2 +-
+E         +  scripts/bash/check-prerequisites.sh       |   45 +-
+E         +  scripts/bash/common-todo.sh               |    4 +-
+E         +  scripts/bash/common.sh                    |  193 ++++-...
+E         
+E         ...Full output truncated (19 lines hidden), use '-vv' to show
+
+tests/contract/test_dispatch_recipes_tdd_segment.py:142: AssertionError
+___________ test_shipped_surface_has_no_framework_runtime_references ___________
+[gw1] linux -- Python 3.11.11 /usr/bin/python3
+
+    @pytest.mark.contract
+    def test_shipped_surface_has_no_framework_runtime_references():
+        violations = []
+        for root_name in SHIPPED_ROOTS:
+            for path in (REPO_ROOT / root_name).rglob("*"):
+                if not path.is_file() or path.suffix not in {".md", ".py", ".sh", ".yaml", ".yml", ".json"}:
+                    continue
+                rel = path.relative_to(REPO_ROOT).as_posix()
+                text = path.read_text(encoding="utf-8", errors="replace")
+                for pattern in BANNED_PATTERNS:
+                    for m in pattern.finditer(text):
+                        line = text[: m.start()].count("\n") + 1
+                        snippet = text.splitlines()[line - 1].strip()[:90]
+                        violations.append(f"{rel}:{line}: {snippet}")
+        fresh = [v for v in violations
+                 if v.split(":")[0] not in KNOWN_DEBT]
+>       assert not fresh, (
+            "shipped (client-visible) files reference the framework project's own "
+            "runtime artifacts; rewrite from the client-project perspective:\n"
+            + "\n".join(fresh[:15])
+        )
+E       AssertionError: shipped (client-visible) files reference the framework project's own runtime artifacts; rewrite from the client-project perspective:
+E         shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contract.md` C-6: t
+E         shared/declarations/contract.yaml:79: # Feature 094, contract `contracts/command-family-and-declarations.md` C-83 / C-84 / C-85
+E         shared/declarations/contract.yaml:103: # Feature 110 (context management), contract `contracts/declarations-and-domains.contract.
+E         shared/declarations/contract.yaml:112: # Feature 132 (pinning-audit), contract `contracts/wiring-and-distribution.contract.md`
+E         shared/declarations/facts/prompt-adherence-signals.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the six signal row ids (FR-018, FR-
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /
+E         shared/declarations/facts/pinning-declaration-kinds.yaml:13: note: "New in Feature 132; no earlier artifact carried a declaration-kind vocabulary."
+E         shared/declarations/facts/goal-team-command-family.yaml:1: # Feature 094, contract `contracts/command-family-and-declarations.md` C-76 / C-77 / C-78;
+E         shared/declarations/facts/prompt-adherence-reading-status.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the closed reading-status literals 
+E         shared/declarations/facts/pinning-scan-surface.yaml:1: # Feature 132 pinning-audit, contract C-27 — the scan-surface mapping.
+E         shared/declarations/facts/pinning-scan-surface.yaml:34: note: "New in Feature 132; tests, dated records and generated mirrors are outside the surf
+E         shared/declarations/facts/prompt-adherence-strengths.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — attribution strength, closed set (F
+E         shared/declarations/facts/prompt-adherence-deviation-classes.yaml:1: # Feature 109 prompt-adherence, contract C-010/C-011 — the three deviation classes (FR-018
+E         shared/declarations/facts/pinning-forms.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-form vocabulary (point
+E         shared/declarations/facts/pinning-forms.yaml:12: note: "New in Feature 132; pointer carries an owner target, inline carries the pinned text
+E       assert not ['shared/declarations/contract.yaml:75: # Feature 105 (runtime-store-layout), contract `contracts/store-layout.contrac...aration-kinds.yaml:1: # Feature 132 pinning-audit, contract C-27 — the closed declaration-kind vocabulary (pin /', ...]
+
+tests/contract/test_shipped_surface_client_neutrality.py:111: AssertionError
+_______ test_obligation_11_the_full_collection_never_loses_a_baseline_id _______
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+    @MARK_CONTRACT
+    def test_obligation_11_the_full_collection_never_loses_a_baseline_id():
+        baseline = _baseline_ids()
+        disposed = _disposed_ids()
+        current = _collect_via_runner("--full")
+        unrecorded = sorted((baseline - current) - disposed)
+>       assert not unrecorded, (
+            "the full-tier collection no longer yields ids recorded in the implement-start "
+            f"baseline ({BASELINE_RECORD}): deleting or renaming an existing test MUST redden "
+            "this case; record each intentional disposition, one id per line, in "
+            f"{DISPOSED_RECORD}: {unrecorded[:10]}"
+            + (f" (+{len(unrecorded) - 10} more)" if len(unrecorded) > 10 else "")
+        )
+E       AssertionError: the full-tier collection no longer yields ids recorded in the implement-start baseline (/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/.specify/specs/098-suite-speed-optimizations/notes/pre-change-measurements.md): deleting or renaming an existing test MUST redden this case; record each intentional disposition, one id per line, in /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/.specify/specs/098-suite-speed-optimizations/test-evidence/full-collection-disposed.txt: ['tests/contract/test_anchor_layout_migrate.py::test_an_existing_target_is_refused_not_overwritten', 'tests/contract/test_binding_model.py::test_the_goal_owner_owns_the_concepts_and_not_the_action_signatures', 'tests/contract/test_binding_model.py::test_the_two_owners_cite_each_other_and_restate_no_value_domain', 'tests/contract/test_coaching_wiring_contract.py::test_c6_each_named_face_carries_zero_occurrences[.specify/memory/feedback/probe-map.md]', 'tests/contract/test_code_review_skill_contract.py::test_us2_the_non_interactive_path_is_four_steps_read_as_four', 'tests/contract/test_docs_utils_cli.py::test_c9_exit_zero_even_with_violations', 'tests/contract/test_goal_command_template.py::test_the_goal_template_exposes_migrate_archive_and_cites_the_scope_domain', 'tests/contract/test_goal_migration.py::TestLiveSurfacesAreMigrated::test_live_surface_has_no_residual_reference[.specify/memory/tools/build-summary-input.py.md]', 'tests/contract/test_goal_writeset.py::TestInvariantGroups::test_mapping_names_each_invariant_group[goal.md]', 'tests/contract/test_loop_state_contract.py::test_not_implemented_action_refusal_envelope[check-spine-065b]'] (+12 more)
+E       assert not ['tests/contract/test_anchor_layout_migrate.py::test_an_existing_target_is_refused_not_overwritten', 'tests/contract/t...path_is_four_steps_read_as_four', 'tests/contract/test_docs_utils_cli.py::test_c9_exit_zero_even_with_violations', ...]
+
+tests/contract/test_suite_tier_contract.py:594: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+FAILED tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+FAILED tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+FAILED tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+FAILED tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+FAILED tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+FAILED tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+FAILED tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+FAILED tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order
+FAILED tests/contract/test_dispatch_recipes_tdd_segment.py::test_zero_script_and_agent_template_changes_since_the_baseline
+FAILED tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+FAILED tests/contract/test_suite_tier_contract.py::test_obligation_11_the_full_collection_never_loses_a_baseline_id
+================= 13 failed, 568 passed, 8 warnings in 49.72s ==================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 582 items / 581 deselected / 1 selected
+
+tests/contract/test_sdd_loop_driver_skill.py .                           [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 1 passed, 581 deselected, 2 warnings in 17.00s ================
+# failed-name list written: .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-current-failed.txt (13 entries) passes=2

@@ -1,0 +1,71 @@
+# Red-first evidence — 135-path-time-positioning (T010, 2026-12-22)
+
+Red run captured at the moment before any implementation edit on the pre-implementation tree
+(worktree HEAD `ad0130a15034d2949841f56586e26082babadc83`; HEAD unchanged by PKG-1).
+
+## Run record
+
+- command: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py`
+- exit_code: `1`
+- failing_count: `55` (55 collected, 55 failed, 0 passed, 0 errors)
+- failure reason (all 55): `AssertionError: missing subject: <deliverable path>` — no import/syntax/fixture errors
+- evidence capture: `.specify/specs/135-path-time-positioning/test-evidence/red-first-2026-12-22.txt`
+  (command + full output + exit status captured once in the same run)
+
+## Failing names (sorted, de-duplicated)
+
+- tests/contract/test_path_time_positioning_declarations.py::test_contract_yaml_exact_keys_and_mirror_parity
+- tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members
+- tests/contract/test_path_time_positioning_declarations.py::test_fact_tamper_and_drift_counterexamples
+- tests/contract/test_path_time_positioning_declarations.py::test_registration_line_append_only_and_reader_reads
+- tests/contract/test_path_time_positioning_engine.py::test_batch_ordering_duplicates_and_empty_input
+- tests/contract/test_path_time_positioning_engine.py::test_cli_flags_option_matrix_help_version_unknown_option
+- tests/contract/test_path_time_positioning_engine.py::test_closed_result_label_emission_eleven_categories
+- tests/contract/test_path_time_positioning_engine.py::test_declaration_fact_startup_validation
+- tests/contract/test_path_time_positioning_engine.py::test_double_run_determinism_and_environment_independence
+- tests/contract/test_path_time_positioning_engine.py::test_engine_guard_red_fixture_on_failure_categories
+- tests/contract/test_path_time_positioning_engine.py::test_error_message_templates
+- tests/contract/test_path_time_positioning_engine.py::test_exit_codes_and_priority
+- tests/contract/test_path_time_positioning_engine.py::test_explicit_repo_nested_worktree_bare_shallow
+- tests/contract/test_path_time_positioning_engine.py::test_fail_closed_error_handling
+- tests/contract/test_path_time_positioning_engine.py::test_json_and_text_output_schemas
+- tests/contract/test_path_time_positioning_engine.py::test_no_state_explicit_invocation
+- tests/contract/test_path_time_positioning_engine.py::test_read_only_zero_write_offline_probe
+- tests/contract/test_path_time_positioning_engine.py::test_rename_case_unicode_unsafe_path_and_not_a_file
+- tests/contract/test_path_time_positioning_engine.py::test_repository_discovery_and_environment_results
+- tests/contract/test_path_time_positioning_engine.py::test_single_entry_four_actions
+- tests/contract/test_path_time_positioning_engine.py::test_structured_input_validation_and_error_partition
+- tests/contract/test_path_time_positioning_engine.py::test_time_normalization_and_object_type_fixtures
+- tests/contract/test_path_time_positioning_engine.py::test_workspace_observation_four_values
+- tests/contract/test_path_time_positioning_grammar.py::test_anchor_syntax_invalid_locator_cases
+- tests/contract/test_path_time_positioning_grammar.py::test_canonical_form_and_segmentation
+- tests/contract/test_path_time_positioning_grammar.py::test_closed_escaping_and_literal_characters
+- tests/contract/test_path_time_positioning_grammar.py::test_content_identity_text_absence_and_structured_cases
+- tests/contract/test_path_time_positioning_grammar.py::test_grammar_guard_red_fixture_on_illegal_inputs
+- tests/contract/test_path_time_positioning_grammar.py::test_heading_anchor_matches_pin_audit
+- tests/contract/test_path_time_positioning_grammar.py::test_line_anchor_resolution_semantics
+- tests/contract/test_path_time_positioning_grammar.py::test_parse_format_roundtrip_and_format_rejections
+- tests/contract/test_path_time_positioning_grammar.py::test_path_safety_rejections
+- tests/contract/test_path_time_positioning_grammar.py::test_pin_audit_compatibility_unchanged
+- tests/contract/test_path_time_positioning_grammar.py::test_symbol_anchor_and_binary_non_utf8
+- tests/contract/test_path_time_positioning_grammar.py::test_time_variant_classification_and_rejected_expressions
+- tests/contract/test_path_time_positioning_owner.py::test_adjacent_concept_boundary_table_13_rows
+- tests/contract/test_path_time_positioning_owner.py::test_adoption_classification_table_14_rows
+- tests/contract/test_path_time_positioning_owner.py::test_existing_owners_immutable_and_no_second_definition
+- tests/contract/test_path_time_positioning_owner.py::test_live_vs_time_frozen_criteria_and_forms
+- tests/contract/test_path_time_positioning_owner.py::test_owner_chapter_structure_and_fact_groups
+- tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition
+- tests/contract/test_path_time_positioning_owner.py::test_owner_guard_red_fixture_on_mutated_copy
+- tests/contract/test_path_time_positioning_owner.py::test_writing_discipline_and_no_new_instructions_section
+- tests/contract/test_path_time_positioning_wiring.py::test_agent_templates_no_direct_time_frozen_content_claims
+- tests/contract/test_path_time_positioning_wiring.py::test_carrier_family_coverage_and_pointer_only_boundary
+- tests/contract/test_path_time_positioning_wiring.py::test_command_template_pointer_wiring_and_per_tool_copies
+- tests/contract/test_path_time_positioning_wiring.py::test_dual_identity_mirrors_and_distribution
+- tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible
+- tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+- tests/contract/test_path_time_positioning_wiring.py::test_shared_workflow_pointer_wiring_anchors
+- tests/contract/test_path_time_positioning_wiring.py::test_skill_pointer_wiring_ten_skills
+- tests/contract/test_path_time_positioning_wiring.py::test_writing_discipline_and_client_neutrality
+- tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+- tests/integration/test_path_time_positioning_init.py::test_fresh_init_per_tool_command_copies_include_pointer
+- tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces

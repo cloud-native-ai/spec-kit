@@ -1,0 +1,15 @@
+# requirements validator — captured 2026-12-21T07:19:01Z
+# command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/134-skill-delegation/requirements.md
+--- stdout+stderr ---
+file: .specify/specs/134-skill-delegation/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 442 lines, 44 definition rows, 10 shared strings
+0 error(s), 0 warning(s)
+rc=0

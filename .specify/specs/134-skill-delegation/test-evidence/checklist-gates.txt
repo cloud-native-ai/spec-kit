@@ -1,0 +1,99 @@
+# Checklist-stage gate readings — 134-skill-delegation — 2026-12-21
+# Captured at: 2026-12-21T08:19Z (UTC); all commands run from the worktree root
+# worktree = /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# stage_base = 1b05a1336 (tasks checkpoint 04); branch = 134-skill-delegation; feature base = 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+
+## 0. prerequisite (check-prerequisites.sh --json --include-plan --include-tasks)
+$ bash .specify/scripts/bash/check-prerequisites.sh --json --include-plan --include-tasks
+{"REQUIREMENTS_DIR":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/.specify/specs/134-skill-delegation","REQUIREMENT_ID":"134","FEATURE_ID":"134","FEATURE_NAME":"Skill Delegation（技能委派）","AVAILABLE_DOCS":["plan.md","research.md","data-model.md","contracts/","quickstart.md","checklists/","feature-ref.md","tasks.md"],"MODE":"C","WRITABLE":true}
+exit=0
+
+## 1. validate-requirements (read-only deterministic checker; confirms requirements.md intact)
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/134-skill-delegation/requirements.md
+file: .specify/specs/134-skill-delegation/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 464 lines, 44 definition rows, 15 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## 2. validate-checklist (structural gate; exit 0 and status=ok required)
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/134-skill-delegation/checklists/requirements-quality-2026-12-21.md --requirements .specify/specs/134-skill-delegation/requirements.md --json
+{
+  "file": ".specify/specs/134-skill-delegation/checklists/requirements-quality-2026-12-21.md",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "chk-contiguous",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "traceability",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "forbidden-leading",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "file-line",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "soft-cap",
+      "status": "pass",
+      "count": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {
+    "lines": 104,
+    "items": 40,
+    "traceable": 40,
+    "traceability_ratio": 1.0
+  }
+}
+exit=0
+# full --json payload also saved verbatim at ../test-evidence/checklist-validator-requirements-quality-2026-12-21.json
+
+## 3. pre-analyze-check stage domain (tool-coverage reading; not an artifact failure)
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --stage checklist
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'checklist' (choose from 'requirements', 'plan', 'tasks')
+exit=2
+# stage checklist has no operator in the driver engine (valid stages: requirements, plan, tasks); recorded as tool coverage per prior checklist-stage convention.
+
+## 4. doc-consistency-check reader face (checklist self reader declaration)
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/134-skill-delegation/checklists/requirements-quality-2026-12-21.md
+doc-consistency-check: verify
+checked_at: 2026-12-21T08:19:13Z
+faces: reader=pass
+files_scanned: 1
+findings: 0
+exit=0
+
+## 5. flow-class lookup (once per stage; execution class -> gate set unchanged)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:134-skill-delegation
+unit_id: spec:134-skill-delegation
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0

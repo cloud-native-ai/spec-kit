@@ -165,6 +165,16 @@ TB-01…TB-10 由 `tests/contract/test_sdd_loop_driver_efficiency.py` 的 `test_
 - **未运行不写行**：槽位 MUST NOT 静默跳过；**未运行**时不写槽位行、**不记 0**（MUST NOT 以 0 表示未运行）。
 - **义务不免除**：非槽位阶段的定向集记录义务不因类别免除——仅文档改动亦 MUST 留 `stage-status` 行；`audit-test-budget.py` 的判定**不变**（本表的内容变化对它零感知）。
 
+### 2.9 定向测试调用约定
+
+本节（`§2.9 定向测试调用约定`）是定向测试调用形态（selection-to-runner shape）的**唯一 owner**；`stage-prompts.md`、`implement-feature` / `create-tasks` 技能与 implement 角色模板只携带 operative tokens 或指向本节的指针，不复述映射表。
+
+- **单测/单文件**：单个测试节点或单测文件选择 MUST 经唯一入口 `.specify/scripts/bash/run-tests.sh`（`SPECKIT_PYTHON` 解析解释器）携带 `--serial`。
+- **一般定向小集**：多个文件的定向小集 MUST 携带 `--workers 4`。
+- **全量槽位**：全量槽位（implement 起点 `baseline` 与 review 后 `closure`）MUST 保持 `run-tests.sh --full --names-out` 的默认并行形态且不显式加 worker 标志。
+- **既有参数面，不新增**：`--workers <N|auto>`（缺省 `auto` 解析为 `-n <effective> --dist load`）、`--serial`、`--full`、`--names-out`、退出码 `0/1/2` 与 `--names-out` 单一排序去重失败名清单语义保持不变；`SPECKIT_PYTHON` 是唯一解释器入口；调用形态 MUST 只消费既有参数面，不新增 runner 参数或配置项。
+- **禁止借用**：MUST NOT 借定向之名运行全量套件，MUST NOT 把全量槽位降级为定向小集；全量运行只按 §2.1 两槽位预算执行。
+
 ## 3. Plan 只小修约束（Plan Constraint）
 
 ### 3.1 生效点与状态

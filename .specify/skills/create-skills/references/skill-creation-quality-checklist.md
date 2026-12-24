@@ -10,6 +10,7 @@ Use this checklist to validate a newly created Skill before reporting completion
 - [ ] `skill_id` is present and records the Skill's **resolved** path in the `<SKILL:…>/SKILL.md` format (Spec Kit installs record `.specify/skills/<name>/SKILL.md`)
 - [ ] Optional frontmatter fields (`argument-hint`, `user-invocable`, `disable-model-invocation`) are only present when needed
 - [ ] Statefulness was judged and registered as the optional `stateful` key per `.specify/shared/definitions/stateful-skill-definitions.md` (the owner page owns the criteria and the declaration form; this checklist only asks that the judgment happened)
+- [ ] Delegation was judged and, when the Skill delegates a bounded task to another skill, the optional `## Delegation Declaration` section was registered per `.specify/shared/definitions/skill-delegation-definitions.md` (the owner page owns its grammar and semantics; this checklist only asks that the judgment happened)
 
 ## Self-Improvement
 

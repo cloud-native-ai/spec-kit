@@ -1,0 +1,40 @@
+=== validate-requirements rc=0 ===
+file: .specify/specs/136-sdd-loop-efficiency/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 349 lines, 31 definition rows, 7 shared strings
+0 error(s), 0 warning(s)
+
+
+=== pre-analyze rc=0 ===
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 23, "sc": 8, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-22T15:52:57Z"}
+
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+
+=== decomposition-plan rc=0 ===
+{"mode": "plan", "decision": "proceed", "measured": {"fr_count": 23, "task_count": null, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-22T15:52:57Z"}
+
+
+=== flow-class rc=0 ===
+unit_id: spec:136-sdd-loop-efficiency
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+
+
+=== workspace-guard-snap rc=0 ===
+recorded /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency/.specify/specs/136-sdd-loop-efficiency/test-evidence/workspace-requirements.json
+
+
+=== workspace-guard-check rc=0 ===
+clean
+

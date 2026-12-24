@@ -1,0 +1,26 @@
+# Pre-action-structure-review owner read-only verification — 134-skill-delegation (T014)
+# captured_at: 2026-12-21T09:12:38Z
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: f2588fdcfd607f2d67cd75ab856be003e82cfa11
+# feature_base: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+
+## 1. pre-action-structure-review-definitions.md byte-identical to feature base
+$ git diff --exit-code 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- shared/definitions/pre-action-structure-review-definitions.md
+[exit_code=0]
+# output: (empty) / exit 0 = byte-identical to feature base
+
+## 2. SHA-256 (guard expects 284162a4d052192658ab660719dbd2145c985bceffa9e3ded3ba59eb0e43bdbd)
+284162a4d052192658ab660719dbd2145c985bceffa9e3ded3ba59eb0e43bdbd  shared/definitions/pre-action-structure-review-definitions.md
+
+## 3. 'delegation-reuse carrier' citations across owner doc, tests and contracts (negative/gap wording only)
+$ test -e scripts/python/skill-delegation-check.py
+[exit_code=1] (1 = checker not yet created at this task; absent, nothing to cite)
+$ grep -rn -F 'delegation-reuse carrier' shared/definitions/skill-delegation-definitions.md tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py .specify/specs/134-skill-delegation/contracts/*.md
+shared/definitions/skill-delegation-definitions.md:71:| ⑫ `pre-action-structure-review` 结构评估读数记录与逐单元 Wrap-up 记账分属不同记录类 | 否（非本概念） | 结构评估读数是 131 owner 的记录类，逐单元 Wrap-up 记账归既有反馈 / 判定 / 量化引擎；不写第二份结构评估记录，也不依赖未落地的 `delegation-reuse carrier`（已记录缺口） | `shared/definitions/pre-action-structure-review-definitions.md`（只读引用）；`shared/workflow/feedback-step.md` |
+tests/contract/test_skill_delegation_owner_contract.py:656:    needle = "delegation-reuse carrier"
+tests/contract/test_skill_delegation_owner_contract.py:666:            f"{label} treats the unlanded delegation-reuse carrier as an existing mechanism"
+.specify/specs/134-skill-delegation/contracts/owner-and-boundaries.contract.md:16:- **C-06**: `shared/definitions/pre-action-structure-review-definitions.md` MUST 逐字节未改（相对 feature base `8dd79206e5d987b89496f2b2e22330daf2b7f5a6`），且 owner 文档、检查器、测试与契约 MUST NOT 把未落地的 `delegation-reuse carrier` 写成既有事实或依赖它；此处仅作为已记录缺口（其第 37 行）出现负面说明。错误提示/文档中不得出现把它当既有机制的引用。(FR-032, FR-034, SC-007, SC-010)
+.specify/specs/134-skill-delegation/contracts/postprocessing-and-delivery.contract.md:18:- **C-53**: 其他框架后处理 MUST 保持单 owner 且不重复：`stateful: true` 的被委派技能若执行了写入点，其回传中的 STATE-SYNC 提示行 MUST 被调用者原样保留（不吞掉、不伪造）；probe 归因仍由既有 `unit_id → probe object` 解析，不新增 probe class；closeout / artifact commit 仍由产出制品的单元按 `shared/workflow/artifact-commit-step.md` 执行，不写第二份收据或第二条提交路径；observer/journal 不因委派新增第二 observer 或第二 journal；证据落既有路径并遵守调用者阶段测试预算；镜像只由 `scripts/python/sync-mirrors.py` 生成；pre-action 结构审视读数记录（131 owner）与逐单元 Wrap-up 记账记录分属不同记录类，委派 MUST NOT 写第二份结构评估读数记录，也不依赖未落地的 `delegation-reuse carrier`；owner 文档逐项按指针声明同一边界。(FR-031, SC-006)
+.specify/specs/134-skill-delegation/contracts/postprocessing-and-delivery.contract.md:27:- **C-59**: 非目标与显式排除：不重定义命令→技能委派、superagent-subagent 角色模型/七字段/终止值集/角色深度、团队/代理三层分类/席位策略/路由授权谓词/嵌套 SDD 授权/line registry/worktree 机制；不改变引擎 schema/取值域/存储布局/阈值/去重键；不新增技能/命令/守护进程/调度器/队列/注册表/第二存储/第二载荷 schema/第二报告渲染器/运行时依赖；不实现或虚构未落地 `delegation-reuse carrier`；不改写已有 spec 目录（133 及更早）；不提交/还原既有脏文件；不 push；不引入新顶层目录（新测试模块落既有 `tests/contract/` 与 `tests/integration/`）。(FR-034, FR-032, SC-007, SC-010)
+[exit_code=0]
+# reading: every hit carries negative/gap wording (未落地 / 缺口 / 不依赖 / MUST NOT / treats ... as an existing mechanism guard); no handler cites it as an existing mechanism.

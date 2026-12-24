@@ -1,0 +1,102 @@
+# US6 Mirrors, Writing Discipline and Docs-Sync Evidence — 137-file-spacetime-coordinate (T054)
+
+- Date: 2026-12-23
+- Tasks: T054 (blockedBy T053,T016,T017)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+- Contract clause: declaration-and-wiring C-51; carries FR-015, FR-019, SC-008
+
+## 1. Mirror sync check + no NEW drift vs T002 baseline
+
+```text
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (146 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (152 files, byte-identical)
+rc=0
+```
+
+Baseline comparison: T002 pre-edit baseline `test-evidence/tasks-baseline-mirrors.txt` (same tree-wide
+counts: templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 146 / shared 152
+files byte-identical; 6 projections ok; rc 0). No NEW drift: the same six tree lines report
+`byte-identical`, the same six projections are `ok`, rc 0.
+
+```text
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+rc=0
+```
+
+## 2. Four Mirror Obligations source↔mirror pairs (`cmp` exit 0, byte-identical)
+
+```text
+$ cmp shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md
+cmp_rc=0
+$ cmp shared/declarations/facts/path-time-positioning.yaml .specify/shared/declarations/facts/path-time-positioning.yaml
+cmp_rc=0
+$ cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md
+cmp_rc=0
+$ cmp scripts/python/path-time-positioning.py .specify/scripts/python/path-time-positioning.py
+cmp_rc=0
+```
+
+All four Mirror Obligations rows of `plan.md` (owner doc, fact, framework-map, engine) are byte-identical
+to their `.specify/` mirrors. Mirrors are generator projections only; no mirror was hand-edited
+(`sync-mirrors.py --check` rc 0 as above).
+
+## 3. No unauthorized resident instructions section
+
+```text
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- .specify/instructions.md templates/instructions-template.md | wc -l
+0
+$ git diff --exit-code 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- .specify/instructions.md templates/instructions-template.md; echo instr_diff_rc=$?
+instr_diff_rc=0
+$ grep -n "path-time-positioning\|文件时空坐标" .specify/instructions.md templates/instructions-template.md; echo instr_scan_rc=$?
+instr_scan_rc=1
+```
+
+Both instruction files are byte-unchanged vs feature base; zero owner-term / path-time-positioning hits
+inside them; no resident instructions section was added.
+
+## 4. Doc-consistency reader face
+
+```text
+$ python3 scripts/python/doc-consistency-check.py --faces reader --path .specify/features/137-file-spacetime-coordinate.md
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/137-file-spacetime-coordinate/requirements.md
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 scripts/python/doc-consistency-check.py --faces reader --spec-dir .specify/specs/137-file-spacetime-coordinate
+faces: reader=not-applicable
+files_scanned: 12
+findings: 0
+rc=0
+```
+
+(Bare `--faces reader` without a subject returns input error exit 2 `nothing to check: give --spec-dir
+and/or --path`; the same face was run against its required subjects above.)
+
+## 5. Docs-sync evaluation
+
+Executed per read-only `.specify/shared/workflow/docs-step.md`; conclusion recorded in
+`test-evidence/docs-sync-eval.txt`:
+
+- Conclusion: `无需记录` — internal framework mechanism carried by owner page + `framework-map.md` +
+  `.specify/glossary.md`; `grep` over `docs/` returns 0 hits; no `docs/` write performed.
+- No owner closed-set or criteria text was copied into another surface; wiring remains pointer-only
+  (16 pure-pointer sources unchanged, T049
+  `test-evidence/us5-wiring-minimal.txt`).

@@ -1,0 +1,5 @@
+task: T027
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us4-red-run.txt ; --serial pre-edit red run rc=1, 1 failed (test_pa10_owner_section13_and_section15_carry_merge_and_verifier_rules: section 13 missing merge rule token), 28 passed"
+at: "2026-12-23T00:00:00Z"

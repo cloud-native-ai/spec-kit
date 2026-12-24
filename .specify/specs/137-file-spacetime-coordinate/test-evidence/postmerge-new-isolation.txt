@@ -1,0 +1,14 @@
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/unit/test_loop_state_engine.py::test_salvage_gate_requires_a_complete_record tests/unit/test_loop_state_engine.py::test_terminal_states_with_unknown_commit_baseline_never_verify tests/unit/test_status_digest_unit.py::test_c43_two_renders_over_one_registry_are_byte_identical
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/postmerge-137
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/unit/test_loop_state_engine.py ..                                  [ 66%]
+tests/unit/test_status_digest_unit.py .                                  [100%]
+
+============================== 3 passed in 0.67s ===============================

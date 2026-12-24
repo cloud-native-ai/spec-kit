@@ -1,0 +1,13 @@
+# Closure full-suite run summary (complete raw log archived at ignored runtime path .specify/.tmp/sdd-loop/tmp/136-sdd-loop-efficiency/closure-full-run-raw.txt)
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+    def open(self, mode='r', buffering=-1, encoding=None,
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+    def open(self, mode='r', buffering=-1, encoding=None,
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+    def open(self, mode='r', buffering=-1, encoding=None,
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+    def open(self, mode='r', buffering=-1, encoding=None,
+=== 284 failed, 11923 passed, 4 skipped, 2882 warnings in 106.78s (0:01:46) ====
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+========= 2 failed, 16 passed, 12211 deselected, 15 warnings in 21.06s =========
+# failed-name list written: .specify/specs/136-sdd-loop-efficiency/final-failed.txt (286 entries) passes=2

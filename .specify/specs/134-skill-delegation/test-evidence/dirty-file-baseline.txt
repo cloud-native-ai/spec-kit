@@ -1,0 +1,20 @@
+# Existing-dirty-file baseline — 134-skill-delegation (owner for SC-010 invariant)
+# Frozen at line start (U0), feature base 8dd79206e5d987b89496f2b2e22330daf2b7f5a6.
+# Invariant: existing dirty files MUST NOT be committed or restored; line commits only feature artifacts.
+recorded_at: 2026-12-21 (repair-r1 read-only verification)
+
+[main_repository]
+root: /storage/project/cloud-native-ai/spec-kit
+head_at_baseline: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+command: git -C /storage/project/cloud-native-ai/spec-kit status --porcelain=v1 -- .specify/trigger/index.json
+status:  M .specify/trigger/index.json
+path: .specify/trigger/index.json
+working_sha256: bb7ed0e3a92ed6b57ec03da182cd4317b5d88aa3666e2e3edd427e02ff5b591a
+head_blob_sha256: 2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90
+
+[line_worktree]
+root: .specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+branch: 134-skill-delegation
+base_commit: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+entries_at_feature_start: none (clean at base; state spine U0/U1)
+closure_check: git status --porcelain=v1 shows no tracked modification of any baseline path; main-repo baseline path remains modified with unchanged working_sha256; no push: git config --get branch.134-skill-delegation.remote exits non-zero and git for-each-ref 'refs/remotes/*/134-skill-delegation' is empty.

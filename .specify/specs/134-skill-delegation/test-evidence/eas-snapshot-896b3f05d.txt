@@ -1,0 +1,79 @@
+# Expected Artifact Set snapshot — 134-skill-delegation
+# Source: .specify/specs/134-skill-delegation/plan.md § Expected Artifact Set at plan commit 896b3f05d
+# Frozen allowed-delta referent for requirements.md SC-010 ②; does not follow later plan.md edits.
+source_commit: 896b3f05d
+source_path: .specify/specs/134-skill-delegation/plan.md
+member_count: 69
+list_sha256: 269f456ec8fcc188b615e6a347cdb34673d8984649502a8fef2bed62dfa6dcb0
+# list_sha256 = SHA-256 of the member lines below (listed order, each LF-terminated).
+# Recompute: awk '/^members:$/{f=1;next} f' <this-file> | sha256sum
+members:
+.specify/specs/134-skill-delegation/plan.md
+.specify/specs/134-skill-delegation/research.md
+.specify/specs/134-skill-delegation/data-model.md
+.specify/specs/134-skill-delegation/contracts/owner-and-boundaries.contract.md
+.specify/specs/134-skill-delegation/contracts/forms-and-contracts.contract.md
+.specify/specs/134-skill-delegation/contracts/recursion-and-declaration.contract.md
+.specify/specs/134-skill-delegation/contracts/postprocessing-and-delivery.contract.md
+.specify/specs/134-skill-delegation/quickstart.md
+.specify/specs/134-skill-delegation/feature-ref.md
+.specify/specs/134-skill-delegation/tasks.md
+.specify/specs/134-skill-delegation/verification.md
+shared/definitions/skill-delegation-definitions.md
+.specify/shared/definitions/skill-delegation-definitions.md
+shared/declarations/facts/skill-delegation.yaml
+.specify/shared/declarations/facts/skill-delegation.yaml
+shared/declarations/contract.yaml
+.specify/shared/declarations/contract.yaml
+scripts/python/skill-delegation-check.py
+.specify/scripts/python/skill-delegation-check.py
+shared/definitions/subagent-definitions.md
+.specify/shared/definitions/subagent-definitions.md
+shared/definitions/framework-map.md
+.specify/shared/definitions/framework-map.md
+templates/skills-template.md
+.specify/templates/skills-template.md
+scripts/bash/create-new-skill.sh
+.specify/scripts/bash/create-new-skill.sh
+templates/skills.md
+.specify/templates/skills.md
+.specify/skills.md
+docs/reference/skills/specification.md
+skills/external/create-skills/SKILL.md
+.specify/skills/create-skills/SKILL.md
+skills/external/create-skills/references/skill-creation-quality-checklist.md
+.specify/skills/create-skills/references/skill-creation-quality-checklist.md
+skills/external/improve-skills/SKILL.md
+.specify/skills/improve-skills/SKILL.md
+skills/internal/run-skills/SKILL.md
+.specify/skills/internal/run-skills/SKILL.md
+skills/internal/run-agent/SKILL.md
+.specify/skills/internal/run-agent/SKILL.md
+skills/internal/manage-instructions/SKILL.md
+.specify/skills/internal/manage-instructions/SKILL.md
+skills/internal/manage-todo/SKILL.md
+.specify/skills/internal/manage-todo/SKILL.md
+skills/internal/research-feature/SKILL.md
+.specify/skills/internal/research-feature/SKILL.md
+skills/external/sdd-loop-driver/SKILL.md
+.specify/skills/sdd-loop-driver/SKILL.md
+skills/external/sdd-project-setup/SKILL.md
+.specify/skills/sdd-project-setup/SKILL.md
+skills/external/sdd-house-keeping/SKILL.md
+.specify/skills/sdd-house-keeping/SKILL.md
+skills/external/humanize-conclusion/SKILL.md
+.specify/skills/humanize-conclusion/SKILL.md
+skills/external/coaching-skills/SKILL.md
+.specify/skills/coaching-skills/SKILL.md
+tests/contract/test_skill_delegation_owner_contract.py
+tests/contract/test_skill_delegation_validator_contract.py
+tests/contract/test_skill_delegation_surfaces_contract.py
+tests/integration/test_skill_delegation_postprocessing.py
+tests/contract/test_sdd_loop_driver_skill.py
+tests/contract/test_non_regression_070.py
+tests/contract/test_sdd_project_setup_skill.py
+tests/contract/test_sdd_house_keeping_skill.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_structure_review_declarations.py
+.specify/features/134-skill-delegation.md
+.specify/features.md

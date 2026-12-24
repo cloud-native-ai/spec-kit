@@ -1,0 +1,5 @@
+PLAN-EDIT: plan.md — a1-F001 format illegal anchor → invalid-locator; a1-F002 closed schema-level malformed boundary and content-identity-only named exception; a1-F003 parse repo-less lexical categories and resolve-only normalization；分类=minor
+PLAN-EDIT: data-model.md — a1-F001/a1-F002/a1-F003 align E-03/E-04/E-06/V-08/V-17 with format anchor classification, closed malformed boundary, parse lexical categories and resolve-only normalization；分类=minor
+PLAN-EDIT: contracts/grammar-and-anchors.contract.md — a1-F001 C-27/C-25 anchor classification and malformed boundary; a1-F003 C-19/C-20/C-26 repo-less lexical categories and resolve-only normalization；分类=minor
+PLAN-EDIT: contracts/engine-interface.contract.md — a1-F001 C-37/C-39 move `invalid canonical anchor` to invalid-locator templates and format rejection mapping; a1-F002 C-45 closed schema-level malformed definition；分类=minor
+PLAN-EDIT: research.md — a1-F001 R-04 format illegal anchor → invalid-locator; a1-F002 closed malformed boundary; a1-F003 parse lexical categories and resolve-only normalization；分类=minor

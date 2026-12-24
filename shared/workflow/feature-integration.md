@@ -107,3 +107,4 @@ Before advancing to `Implemented`:
 - A new SPEC may introduce a new Feature or make existing ones obsolete
 - Functional/non-functional classification consistency MUST be preserved
 - Feature changes must record source evidence as "key changes / notes"
+- 时间冻结引用(time-frozen reference)：dated feature-register content claims bind a time-frozen reference form — see the owner page `shared/definitions/path-time-positioning-definitions.md`; current-state fields stay live references and the existing rules above stay unchanged.

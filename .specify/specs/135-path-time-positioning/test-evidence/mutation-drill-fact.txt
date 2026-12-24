@@ -1,0 +1,143 @@
+# US6 mutation drill 2 — declaration fact undeclared result_categories member (T082)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg8` · attempt `pkg8-a1`
+- date: 2026-12-22
+- contract: C-58 (FR-021, SC-008)
+- target: `shared/declarations/facts/path-time-positioning.yaml`
+- guards: engine `--action parse` (startup fact validation) and
+  `tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members`
+
+## Gitignore gate verdict for the first-written scratch path
+
+```text
+$ /usr/bin/python3 .specify/scripts/python/gitignore-gate.py check-ignore --repo . -- .specify/.tmp/mutation-drill-fact-backup.yaml
+{"results":[{"path":".specify/.tmp/mutation-drill-fact-backup.yaml","verdict":"ignored"}]}
+fact_verdict_rc=0
+```
+
+## Backup (byte-identical)
+
+```text
+$ cp shared/declarations/facts/path-time-positioning.yaml .specify/.tmp/mutation-drill-fact-backup.yaml
+$ cmp shared/declarations/facts/path-time-positioning.yaml .specify/.tmp/mutation-drill-fact-backup.yaml
+backup_cmp_rc=0
+$ sha256sum shared/declarations/facts/path-time-positioning.yaml .specify/.tmp/mutation-drill-fact-backup.yaml
+badf1ef675049e0aac132ffdb2d1c7929d6f4a8cf815dc8e68ab10d144d94d3f  shared/declarations/facts/path-time-positioning.yaml
+badf1ef675049e0aac132ffdb2d1c7929d6f4a8cf815dc8e68ab10d144d94d3f  .specify/.tmp/mutation-drill-fact-backup.yaml
+```
+
+## Mutation: add an undeclared member to `result_categories`
+
+Inserted `    - undeclared-category` after `    - unreadable` (line 31) inside
+`statement.result_categories`:
+
+```text
+inserted_after_line=31
+inserted_member=undeclared-category
+post_mutation_sha256=6a1a5f23ab02f07d852cdae52eb64948d0fa142ab88857edd50727006b4fc10f
+```
+
+## Engine red run (exit 2)
+
+```text
+$ /usr/bin/python3 scripts/python/path-time-positioning.py --action parse \
+  --locator "0123456789abcdef0123456789abcdef01234567:src/app.py" --format json
+engine_rc=2
+stdout_bytes=0
+stdout:
+stderr:
+path-time-positioning: declaration fact 'path-time-positioning' is unusable: statement.result_categories does not equal the engine condition table
+```
+
+## Guard red run (named failure)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_fact_schema_keys_and_members _______________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_fact_schema_keys_and_members():
+        _require_fact_subject()
+        text = _read(FACT, FACT_REL)
+>       _check_fact_schema(text)
+
+tests/contract/test_path_time_positioning_declarations.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _check_fact_schema(text: str) -> None:
+        ...
+        for key, expected in checks:
+            actual = _as_list(statement[key], key)
+>           assert actual == expected, f"statement.{key} drifted: expected {expected}, got {actual}"
+E           AssertionError: statement.result_categories drifted: expected ['resolved', 'invalid-locator', 'unsafe-path', 'revision-unresolvable', 'path-absent', 'not-a-file', 'anchor-unresolvable', 'content-mismatch', 'object-missing', 'not-a-git-repo', 'unreadable'], got ['resolved', 'invalid-locator', 'unsafe-path', 'revision-unresolvable', 'path-absent', 'not-a-file', 'anchor-unresolvable', 'content-mismatch', 'object-missing', 'not-a-git-repo', 'unreadable', 'undeclared-category']
+E           assert ['resolved', ...-a-file', ...] == ['resolved', ...-a-file', ...]
+E             
+E             Left contains one more item: 'undeclared-category'
+E             Use -v to get more diff
+
+tests/contract/test_path_time_positioning_declarations.py:140: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members
+============================== 1 failed in 6.30s ===============================
+drill_fact_red_rc=1
+```
+
+(Transcript excerpt: the verbose `text = ...` fixture line and non-asserting helper lines were elided with `...`.)
+
+## Restore (byte-identical) and cleanup
+
+```text
+$ command cp -f .specify/.tmp/mutation-drill-fact-backup.yaml shared/declarations/facts/path-time-positioning.yaml
+$ cmp shared/declarations/facts/path-time-positioning.yaml .specify/.tmp/mutation-drill-fact-backup.yaml
+restore_cmp_rc=0
+$ sha256sum shared/declarations/facts/path-time-positioning.yaml
+badf1ef675049e0aac132ffdb2d1c7929d6f4a8cf815dc8e68ab10d144d94d3f  shared/declarations/facts/path-time-positioning.yaml
+$ command rm -f .specify/.tmp/mutation-drill-fact-backup.yaml
+backup_removed=yes
+$ git status --short shared/declarations/facts/path-time-positioning.yaml
+(no output — restored to the committed bytes)
+$ cmp shared/declarations/facts/path-time-positioning.yaml .specify/shared/declarations/facts/path-time-positioning.yaml
+mirror_cmp_rc=0
+```
+
+## Green runs after restore
+
+```text
+$ /usr/bin/python3 scripts/python/path-time-positioning.py --action parse \
+  --locator "0123456789abcdef0123456789abcdef01234567:src/app.py" --format json
+{"schema_version":1,"action":"parse","locator":"0123456789abcdef0123456789abcdef01234567:src/app.py","temporal_input":"0123456789abcdef0123456789abcdef01234567","input_category":"full-commit","path":"src/app.py","anchor":null}
+engine_after_restore_rc=0
+
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.31s ===============================
+drill_fact_green_rc=0
+```
+
+- Result: tampering `result_categories` with an undeclared member made the engine exit 2 on startup (empty stdout, named stderr diagnostic) and produced the named red failure `tests/contract/test_path_time_positioning_declarations.py::test_fact_schema_keys_and_members` (AssertionError: statement.result_categories drifted, rc 1); byte-identical restore (`cmp` rc 0, same SHA-256) restored engine parse rc 0 and the guard green (rc 0); backup removed, no `.specify/.tmp/` residue from this drill.

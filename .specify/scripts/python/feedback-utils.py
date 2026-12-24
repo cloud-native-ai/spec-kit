@@ -1511,6 +1511,24 @@ def is_framework_unit(unit_id: str, framework_skills: Optional[set]) -> bool:
     return False
 
 
+def package_framework_eligible(entry: Dict[str, Any],
+                               framework_skills: Optional[set]) -> bool:
+    """Whether an entry belongs in the upstream package (F-12).
+
+    Prefers the resolved framework bundle via :func:`is_framework_unit`. When
+    the bundle is unresolved (``framework_skills is None`` — e.g. ``specify_cli``
+    is not importable in the interpreter running the engine, the common client
+    case), falls back to the probe-registry ``kind`` resolved at record time:
+    ``kind: internal`` marks a framework unit, so legitimate framework-skill
+    feedback is not silently dropped. Entries without a resolved kind (legacy)
+    stay fail-closed (excluded) — the pure :func:`is_framework_unit` semantics
+    are unchanged.
+    """
+    if is_framework_unit(str(entry.get("unit_id", "")), framework_skills):
+        return True
+    return framework_skills is None and entry.get("kind") == "internal"
+
+
 def detect_upstream(index: Dict[str, Any]) -> Dict[str, Any]:
     """Resolve the upstream repo URL for manual feedback delivery.
 
@@ -2525,7 +2543,7 @@ def action_package(args: argparse.Namespace) -> Dict[str, Any]:
     framework_skills, bundle_source = framework_skill_names(workspace_root)
     excluded_framework = [
         e for e in selected
-        if not is_framework_unit(str(e.get("unit_id", "")), framework_skills)
+        if not package_framework_eligible(e, framework_skills)
     ]
     included = [e for e in selected if e not in excluded_framework]
     excluded_units = sorted({str(e.get("unit_id", "?")) for e in excluded_framework})
@@ -2539,8 +2557,14 @@ def action_package(args: argparse.Namespace) -> Dict[str, Any]:
                                getattr(args, "include_introspection", False)),
                            payload=payload, excluded=excluded_framework)
     result["excluded_external"] = excluded_external
+    result["bundle_source"] = bundle_source
     if excluded_units:
         result["excluded"] = excluded_units
+    if bundle_source == "unresolved":
+        result["bundle_note"] = (
+            "Framework skill bundle unresolved (specify_cli not importable in "
+            "this interpreter); internal entries were classified by record-time "
+            "probe kind (F-12 fallback). Entries without a resolved kind stay local.")
     if not result.get("zip"):
         result["upstream"] = detect_upstream(
             {"upstream_repo": state["upstream_repo"]})
@@ -2851,6 +2875,12 @@ def render_text(action: str, payload: Dict[str, Any]) -> str:
             f"{'y' if payload['packaged'] == 1 else 'ies'} (sources untouched):",
             f"  zip: {payload['zip']}",
         ]
+        if payload.get("bundle_source"):
+            lines.append(f"  framework bundle: {payload['bundle_source']}")
+            if payload["bundle_source"] == "unresolved":
+                lines.append(
+                    "    bundle unresolved — internal entries classified by "
+                    "record-time probe kind (F-12 fallback); no-kind entries stay local")
         if payload.get("missing"):
             lines.append(f"  missing entry files skipped: {payload['missing']}")
         if payload.get("excluded"):

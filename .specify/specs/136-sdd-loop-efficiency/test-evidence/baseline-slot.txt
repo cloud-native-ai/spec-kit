@@ -1,0 +1,34 @@
+# Baseline Slot (E2) — 136-sdd-loop-efficiency (implement PKG-0, T004)
+
+- **Date**: 2026-12-23 (UTC 2026-12-22T17:14:03Z)
+- **Line / Run / Attempt**: `136-sdd-loop-efficiency` / `r20261222T154500Z-136a` / `pkg0-a1`
+- **Task**: T004 — 承载 FR-021
+- **Slot**: E2 implement-start full-suite baseline (the only full run in implement; closure slot belongs to the driver/integrator)
+
+## Command
+
+```
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/136-sdd-loop-efficiency/baseline-failed.txt
+```
+
+## Reading
+
+- exit code (rc): `1` (baseline existing failures; rc=1 is expected — 134/135 baselines were also rc=1)
+- passed (aggregate over both runner passes): `11752`
+- failed (aggregate over both runner passes): `289`
+- skipped: `4`
+- parallel pass summary: `=== 287 failed, 11736 passed, 4 skipped, 2883 warnings in 116.07s (0:01:56) ====`
+- serial-exception pass summary: `========= 2 failed, 16 passed, 12027 deselected, 15 warnings in 19.01s =========`
+  (runner header: `mode=parallel workers=auto dist=load passes=2 tier=full excluded_slow=0`; `18 declared serial test(s)`)
+- failed-names path: `.specify/specs/136-sdd-loop-efficiency/baseline-failed.txt`
+- failed-names lines: `289` (sorted, de-duplicated FAILED test-id list; equals aggregate failed 287+2=289)
+- failed-names sha256: `173115bed8f748a658bf67e6a9814acc402bc63ae308906e29f3134509997c3d`
+- full run log: `.specify/specs/136-sdd-loop-efficiency/test-evidence/e2-baseline-run.txt`
+- transport row: `.specify/specs/136-sdd-loop-efficiency/test-evidence/implement.jsonl` (seq=1, slot=baseline)
+
+## Premise-drift reading (captured referent SHA vs task-row premise SHA)
+
+- captured referent SHA (implement PKG-0 entry HEAD before any source edit): `03dd0f99fdeb5e0691feda71ba0da51e3eed9b5d`
+- task-row premise SHA: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b` (`chore(134-skill-delegation): U6 records`)
+- difference: spec/plan/tasks/checklist/analyze/handoff/observer/registry documents under `.specify/` (and `.qoder/` observer agent) only; implementation source unchanged:
+  `git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b HEAD -- src skills agents scripts shared templates tests docs` -> empty (0 lines)

@@ -1,0 +1,7 @@
+[0;32m✓ 代码段记录已创建: .specify/specs/137-file-spacetime-coordinate/code-review.md[0m
+record=.specify/specs/137-file-spacetime-coordinate/code-review.md
+archive=none
+base=a77f75af715d15cf975406c1b31e38d78b9da4ea
+head=d058849da48a3b8295f3b5fcc5f3f792f1fa5f7b
+base_source=explicit
+renderer=text

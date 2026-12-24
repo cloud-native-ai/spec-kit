@@ -1,0 +1,29 @@
+# US5 Declaration Consumer Guards Evidence — 137-file-spacetime-coordinate (T052)
+
+- Date: 2026-12-23
+- Tasks: T052 (blockedBy T051)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Consumer guard run (unique entry, --workers 4)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py tests/contract/test_skill_delegation_surfaces_contract.py --workers 4 -q`
+
+output:
+```
+24 passed, 8 warnings in 1.69s
+```
+exit_code: 0.
+
+## 2. Pinned values hold without modification
+
+- `tests/contract/test_declaration_facts.py:89`: `POST_135_FACT_KEYS = {"path-time-positioning"}` — membership holds.
+- `tests/contract/test_structure_review_declarations.py:296-303`: `allowed_post_baseline` contains `"path-time-positioning"` (alongside the other registered post-baseline flat keys) and equality holds.
+- `shared/declarations/contract.yaml`: `wc -l` = **122** lines; last line = `path-time-positioning: shared/declarations/facts/path-time-positioning.yaml`; `tests/contract/test_skill_delegation_surfaces_contract.py:386-389` asserts `len(lines) == 122` and the same last line — both hold.
+
+## 3. Three consumer guard files unmodified vs feature base
+
+command:
+`git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py tests/contract/test_skill_delegation_surfaces_contract.py`
+
+result: exit 0, empty output (all three files unmodified vs feature base).

@@ -1,0 +1,143 @@
+# Plan deterministic gates — captured 2026-12-22T111811Z
+# line 135-path-time-positioning; stage plan; stage_base 54083aa02ab52807d896f0a255d010633860310d; feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+# re-run after same-author audit fixes (A/B) — final readings for this stage
+
+## validate-requirements.py
+# command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/135-path-time-positioning/requirements.md
+file: .specify/specs/135-path-time-positioning/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 462 lines, 33 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## pre-analyze-check.py --stage plan
+# command: python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/135-path-time-positioning --stage plan --repo .
+{"stage": "plan", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 262, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 418, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 419, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 15, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 16, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 36, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 102, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 228, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 229, "message": "path does not exist under the repo: .specify/shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 230, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 231, "message": "path does not exist under the repo: .specify/shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 235, "message": "path does not exist under the repo: .specify/scripts/python/path-time-positioning.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 279, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_owner.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 280, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_grammar.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 281, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 282, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_declarations.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 283, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_wiring.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 284, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 302, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 302, "message": "path does not exist under the repo: .specify/shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 303, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 303, "message": "path does not exist under the repo: .specify/shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 307, "message": "path does not exist under the repo: .specify/scripts/python/path-time-positioning.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 310, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 417, "message": "path does not exist under the repo: .specify/specs/NNN-"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 420, "message": "path does not exist under the repo: .specify/memory"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 525, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_owner.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 526, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_grammar.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 527, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 528, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 529, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_owner.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 530, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_wiring.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 530, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "plan.md", "line": 531, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_declarations.py"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 4, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 4, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 45, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "data-model.md", "line": 58, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 38, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_grammar.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 67, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 68, "message": "path does not exist under the repo: src/app.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 102, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 103, "message": "path does not exist under the repo: src/app.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 130, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 151, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_declarations.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 152, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 164, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_wiring.py"}, {"check": "missing-path", "severity": "advisory", "path": "quickstart.md", "line": 164, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 6, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 15, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 15, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 24, "message": "path does not exist under the repo: .specify/.tmp/sdd-loop/worktrees/135-path-time-positioning"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 31, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 32, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 47, "message": "path does not exist under the repo: .specify/specs/NNN-"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 49, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_owner.py"}, {"check": "missing-path", "severity": "advisory", "path": "research.md", "line": 49, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 20, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 21, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 50, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 50, "message": "path does not exist under the repo: .specify/shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 51, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 51, "message": "path does not exist under the repo: .specify/shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 55, "message": "path does not exist under the repo: .specify/scripts/python/path-time-positioning.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 56, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 93, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_owner.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 94, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_grammar.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 95, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 96, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 98, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 106, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_owner.py"}, {"check": "missing-path", "severity": "advisory", "path": "feature-ref.md", "line": 106, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 5, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 9, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 9, "message": "path does not exist under the repo: .specify/shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 11, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 11, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 13, "message": "path does not exist under the repo: .specify/shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 13, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 17, "message": "path does not exist under the repo: .specify/shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 17, "message": "path does not exist under the repo: .specify/skills/..."}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 23, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 23, "message": "path does not exist under the repo: .specify/templates/commands/"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 27, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_owner.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 27, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_grammar.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 27, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_engine.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 27, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_declarations.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 27, "message": "path does not exist under the repo: tests/contract/test_path_time_positioning_wiring.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/declaration-and-wiring.contract.md", "line": 27, "message": "path does not exist under the repo: tests/integration/test_path_time_positioning_init.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/engine-interface.contract.md", "line": 5, "message": "path does not exist under the repo: .specify/scripts/python/path-time-positioning.py"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/engine-interface.contract.md", "line": 5, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/grammar-and-anchors.contract.md", "line": 5, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/grammar-and-anchors.contract.md", "line": 5, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/positioning-semantics.contract.md", "line": 5, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/positioning-semantics.contract.md", "line": 11, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/positioning-semantics.contract.md", "line": 31, "message": "path does not exist under the repo: .specify/specs/NNN-"}, {"check": "missing-path", "severity": "advisory", "path": "contracts/positioning-semantics.contract.md", "line": 31, "message": "path does not exist under the repo: .specify/memory"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 39, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 39, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}], "summary": {"errors": 0, "advisories": 99, "waived": 0, "fr": 23, "sc": 10, "tasks": 0, "clauses": 62, "files": 11}, "checked_at": "2026-12-22T11:18:12Z"}pre-analyze-check: stage=plan decision=pass errors=0 advisories=99 waived=0
+
+rc=0
+
+## validate-decision-tensions.py
+# command: python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/135-path-time-positioning
+spec: .specify/specs/135-path-time-positioning
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 534 lines, 4 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+rc=0
+
+## clause_extract.py
+# command: python3 .specify/scripts/python/clause_extract.py .specify/specs/135-path-time-positioning/contracts/*.contract.md
+declaration-and-wiring.contract.md	form=md-bold-closed	clauses=14
+  C-49
+  C-50
+  C-51
+  C-52
+  C-53
+  C-54
+  C-55
+  C-56
+  C-57
+  C-58
+  C-59
+  C-60
+  C-61
+  C-62
+engine-interface.contract.md	form=md-bold-closed	clauses=15
+  C-34
+  C-35
+  C-36
+  C-37
+  C-38
+  C-39
+  C-40
+  C-41
+  C-42
+  C-43
+  C-44
+  C-45
+  C-46
+  C-47
+  C-48
+grammar-and-anchors.contract.md	form=md-bold-closed	clauses=19
+  C-15
+  C-16
+  C-17
+  C-18
+  C-19
+  C-20
+  C-21
+  C-22
+  C-23
+  C-24
+  C-25
+  C-26
+  C-27
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+  C-33
+positioning-semantics.contract.md	form=md-bold-closed	clauses=14
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+  C-07
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+rc=0
+
+## sync-mirrors.py --check
+# command: python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (145 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (150 files, byte-identical)
+rc=0
+
+## overlap-check.py
+# command: python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/135-path-time-positioning --repo . --json-out .specify/specs/135-path-time-positioning/test-evidence/overlap-plan.json
+overlap-check: current=135-path-time-positioning checked=116 overlaps=203 decision=overlap
+rc=1
+summary: checked=116 current_paths=21 overlaps=203 (same-path=152 nested-path=51) decision=overlap; adjudicated per efficiency-model §7.4 in feature-ref.md §7
+
+## flow-class lookup
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:135-path-time-positioning" --repo .
+unit_id: spec:135-path-time-positioning
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0

@@ -1,0 +1,411 @@
+# Scope-closure r1 — 135-path-time-positioning (SC-010 refresh, review-repair-r1)
+# mode: review-repair-r1 (bounded repair after review round 1 d7b6fb104)
+# captured_at: 2026-12-23
+# worktree: .specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+# HEAD: d7b6fb104da5d5c42ad6fcb58663f0aceee14857 (working tree carries review-repair-r1 edits; commits follow)
+# feature_base: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+# owner of the allowed-delta formula (unchanged, plan-owned): requirements.md SC-010 ②
+
+## 0. Owner and five-element pointer
+
+- Owner: `requirements.md` SC-010 ② single formula (not restated here beyond the five classes used for
+  classification). The five-class allowed set: EAS snapshot members (frozen 74, list_sha256
+  `758415ad484580784f364f83856a526a263cdfdff403cccbafcb9fc0c50837b9`) ∪ spec-subtree evidence class
+  (`.specify/specs/135-path-time-positioning/` `test-evidence/`, `notes/`, `checklists/`, `checkpoints/`,
+  `journal.md`, `verification.md`, `coverage-baseline.txt`, `requirements.md`) ∪ stage wrap-up records
+  (session / feedback / exec-quant / retention closeout new files of this line, any stage) ∪ declared
+  existing-guard updates (dated plan-named existing-guard updates, if any) ∪ glossary term registration
+  class (exact path `.specify/glossary.md` only).
+- Closed-set-claims five elements: `.specify/shared/guidelines/closed-set-claims.md`.
+
+## 1. Comparison unit — change set from feature base
+
+```text
+$ git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b | wc -l
+258
+$ git ls-files --others --exclude-standard   (excluding observer-owned untracked journal.md per review-repair-r1 brief)
+5 untracked paths:
+  .specify/specs/135-path-time-positioning/test-evidence/closure-post-repair-r1.json
+  .specify/specs/135-path-time-positioning/test-evidence/review-repair-r1-red.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-repair-r1-verify.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-repair-r1.md
+  .specify/specs/135-path-time-positioning/test-evidence/scope-closure-r1.txt
+$ union (sorted, unique), excluding untracked journal.md = 263
+```
+
+Note: the observer-owned untracked `.specify/specs/135-path-time-positioning/journal.md` is excluded
+from this reading per the review-repair-r1 brief; `journal.md` is enumerated inside the spec-subtree
+evidence class by SC-010 ② and is never staged/committed/deleted by this line.
+
+## 2. EAS snapshot verification
+
+```text
+$ awk '/^members:$/{f=1;next} f' .specify/specs/135-path-time-positioning/test-evidence/eas-snapshot-366986a26.txt | sha256sum
+758415ad484580784f364f83856a526a263cdfdff403cccbafcb9fc0c50837b9  -
+$ awk '/^members:$/{f=1;next} f' .specify/specs/135-path-time-positioning/test-evidence/eas-snapshot-366986a26.txt | wc -l
+74
+```
+
+Snapshot header: `source_commit: 366986a26`, `member_count: 74`,
+`list_sha256: 758415ad484580784f364f83856a526a263cdfdff403cccbafcb9fc0c50837b9`; EAS members parsed 74;
+all 74 present in the change set: True; missing: none. The snapshot was not rewritten.
+
+## 3. Per-path classification
+
+- EAS snapshot members: 74
+- spec-subtree evidence class: 144
+- stage wrap-up records: 41
+- declared existing-guard updates outside EAS: 0
+- glossary term registration class: 1 (`.specify/glossary.md`, +1 row only)
+- OUTSIDE literal SC-010 ② allowed set: 3 (all driver/framework artifacts; feature-authored violations 0)
+
+Counts: 263 = EAS 74 + spec-subtree evidence 144 + stage wrap-up 41 + glossary 1 + outside 3
+
+VIOLATION (literal allowed-delta-outside) = 3; feature-authored violation = 0.
+
+Notes:
+- review-stage dated records `.specify/specs/135-path-time-positioning/review.md` and `code-review.md`
+  are grouped in the spec-subtree evidence class as dated stage records under the spec subtree
+  (same precedent as Feature 134 SC-010: driver owner note `notes/`, `review.md`, `verification.md`
+  are dated records; `pre-analyze-check.py` scope note).
+- review-repair-r1 migrated the 2 stray repo-root `test-evidence/pkg3-fix1.md` / `pkg3-fix1.txt` files
+  via `git mv` into `.specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.{md,txt}`
+  (content unchanged: sha256 `3b38f30d303b567e9b061497af19bf53e33ffebc66642d799bf738675ea9bd13` /
+  `247ade1a718111f3433630eeb6e417742af5fb2a4a0ac444745dc61ff09a9ae0`); the historical pkg10 reading
+  is preserved in `test-evidence/scope-closure.txt`. The repo-root paths no longer appear in the
+  change set; the two files are now inside the spec-subtree evidence class.
+
+### Out-of-set paths (3; disclosed, driver/framework only)
+
+| path | class | provenance | sha256 |
+|---|---|---|---|
+| `.qoder/agents/sdd-observer-135-path-time-positioning.agent.md` | driver/framework artifact — line-setup observer instance (not feature-authored) | commit `024d3f71d` | `aa18e9dc7e8ccc9601afacbc7307f94e66f6659856785e0f4f6212b62c4de195` |
+| `.specify/agents/instances/sdd-observer-135-path-time-positioning.agent.md` | driver/framework artifact — line-setup observer instance (not feature-authored) | commit `024d3f71d` | `6431a58b7be4d4c0151e41e9f7bfe90c52e020ead954ee176df9a10fc80ed68e` |
+| `.specify/specs/135-path-time-positioning/baseline-failed.txt` | driver/framework artifact — driver E2 baseline slot (286 frozen names, sha256 `7811f724…3336`) | commit `606662886` | `7811f724c7ebb8d387c4fb0722b15b17262211711a34e3a9a17fb11dfcc23336` |
+
+### Literal containment reading (SC-010 ②)
+
+- literal allowed set = EAS 74 ∪ spec-subtree evidence 144 ∪ stage wrap-up 41 ∪ declared existing-guard updates 0 ∪ glossary 1 = 260
+- change set (excl. untracked journal.md) = 263
+- allowed-delta-outside = 3
+- of those, feature-authored violations = 0; driver/framework artifacts = 3
+
+Reading: the literal containment leg (`允许差异集之外的变更路径数 MUST 为 0`) is **not** satisfied:
+3 driver/framework-produced paths sit outside the closed enumeration (same disclosed form as 132
+SC-009 / 133 SC-010 / 134 SC-010). Feature-authored violations are 0 after the review-repair-r1
+migration. SC-010 supporting status stays `partial` with the five-field measurement ladder in
+`verification.md`.
+
+## 4. Commission fidelity — **Input** SHA-256 recompute (unchanged)
+
+```text
+$ python3 -c 'import hashlib;t=open(".specify/specs/135-path-time-positioning/requirements.md",encoding="utf-8").read().split("**Input**: User description: \"",1)[1].split("\n",1)[0];p=t[:t.rfind("\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+114 306 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+```
+
+Expected canonical: 114 chars / UTF-8 306 bytes / SHA-256 `ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d`
+(snapshot `test-evidence/verbatim-check.txt`); observed identical -> PASS (unchanged).
+
+## 5. Scope invariants
+
+- No push: `git config --get branch.135-path-time-positioning.remote` rc=1; `git for-each-ref
+  'refs/remotes/*/135-path-time-positioning'` empty.
+- Existing dirty file `.specify/trigger/index.json`: main repo HEAD `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`,
+  status ` M .specify/trigger/index.json` (not committed / not restored); head blob sha256
+  `2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90` matches baseline; working_sha256
+  `0a160f8f5db0240ac5d3f86f515ba866f02b5aebbc4b8904cf06c7d915ffc512` (external timestamp drift disclosed).
+- Mirrors not hand-edited: `python3 scripts/python/sync-mirrors.py --check` rc 0; engine source/mirror
+  `cmp` rc 0; `python3 scripts/python/regen-command-copies.py --check` rc 0 (see
+  `test-evidence/review-repair-r1-verify.txt` §3).
+- Prohibited-item scan: no new skills/commands, no second mechanism/storage/registry/runtime/scheduler/
+  queue/dependency; plan-owned artifacts and two lifecycle carriers untouched (review-repair-r1).
+
+## 6. Full path lists by class
+
+== EAS snapshot member (74) ==
+  .claude/commands/speckit.implement.md
+  .claude/commands/speckit.review.md
+  .claude/commands/speckit.seal.md
+  .github/prompts/speckit.implement.prompt.md
+  .github/prompts/speckit.review.prompt.md
+  .github/prompts/speckit.seal.prompt.md
+  .opencode/command/speckit.implement.md
+  .opencode/command/speckit.review.md
+  .opencode/command/speckit.seal.md
+  .qoder/commands/speckit.implement.md
+  .qoder/commands/speckit.review.md
+  .qoder/commands/speckit.seal.md
+  .specify/features.md
+  .specify/features/135-path-time-positioning.md
+  .specify/scripts/python/path-time-positioning.py
+  .specify/shared/declarations/contract.yaml
+  .specify/shared/declarations/facts/path-time-positioning.yaml
+  .specify/shared/definitions/framework-map.md
+  .specify/shared/definitions/path-time-positioning-definitions.md
+  .specify/shared/workflow/acceptance-hardening.md
+  .specify/shared/workflow/evidence-step.md
+  .specify/shared/workflow/feature-integration.md
+  .specify/skills/internal/code-review/SKILL.md
+  .specify/skills/internal/collect-evidence/SKILL.md
+  .specify/skills/internal/implement-feature/SKILL.md
+  .specify/skills/internal/manage-features/SKILL.md
+  .specify/skills/internal/manage-history/SKILL.md
+  .specify/skills/internal/memory-record/SKILL.md
+  .specify/skills/internal/review-feature-quality/SKILL.md
+  .specify/skills/internal/review-sdd-process/SKILL.md
+  .specify/skills/internal/seal-artifact/SKILL.md
+  .specify/skills/sdd-loop-driver/SKILL.md
+  .specify/specs/135-path-time-positioning/contracts/declaration-and-wiring.contract.md
+  .specify/specs/135-path-time-positioning/contracts/engine-interface.contract.md
+  .specify/specs/135-path-time-positioning/contracts/grammar-and-anchors.contract.md
+  .specify/specs/135-path-time-positioning/contracts/positioning-semantics.contract.md
+  .specify/specs/135-path-time-positioning/data-model.md
+  .specify/specs/135-path-time-positioning/feature-ref.md
+  .specify/specs/135-path-time-positioning/plan.md
+  .specify/specs/135-path-time-positioning/quickstart.md
+  .specify/specs/135-path-time-positioning/research.md
+  .specify/specs/135-path-time-positioning/tasks.md
+  .specify/specs/135-path-time-positioning/verification.md
+  scripts/python/path-time-positioning.py
+  shared/declarations/contract.yaml
+  shared/declarations/facts/path-time-positioning.yaml
+  shared/definitions/framework-map.md
+  shared/definitions/path-time-positioning-definitions.md
+  shared/workflow/acceptance-hardening.md
+  shared/workflow/evidence-step.md
+  shared/workflow/feature-integration.md
+  skills/external/sdd-loop-driver/SKILL.md
+  skills/internal/code-review/SKILL.md
+  skills/internal/collect-evidence/SKILL.md
+  skills/internal/implement-feature/SKILL.md
+  skills/internal/manage-features/SKILL.md
+  skills/internal/manage-history/SKILL.md
+  skills/internal/memory-record/SKILL.md
+  skills/internal/review-feature-quality/SKILL.md
+  skills/internal/review-sdd-process/SKILL.md
+  skills/internal/seal-artifact/SKILL.md
+  templates/commands/implement.md
+  templates/commands/review.md
+  templates/commands/seal.md
+  tests/contract/test_declaration_facts.py
+  tests/contract/test_path_time_positioning_declarations.py
+  tests/contract/test_path_time_positioning_engine.py
+  tests/contract/test_path_time_positioning_grammar.py
+  tests/contract/test_path_time_positioning_owner.py
+  tests/contract/test_path_time_positioning_wiring.py
+  tests/contract/test_skill_delegation_surfaces_contract.py
+  tests/contract/test_stage_class_wiring.py
+  tests/contract/test_structure_review_declarations.py
+  tests/integration/test_path_time_positioning_init.py
+
+== spec-subtree evidence (144) ==
+  .specify/specs/135-path-time-positioning/checklists/requirements-quality-2026-12-22.md
+  .specify/specs/135-path-time-positioning/checklists/requirements.md
+  .specify/specs/135-path-time-positioning/checkpoints/01-requirements.md
+  .specify/specs/135-path-time-positioning/checkpoints/02-clarify.md
+  .specify/specs/135-path-time-positioning/checkpoints/03-plan.md
+  .specify/specs/135-path-time-positioning/checkpoints/04-tasks.md
+  .specify/specs/135-path-time-positioning/checkpoints/05-checklist.md
+  .specify/specs/135-path-time-positioning/checkpoints/06-analyze.md
+  .specify/specs/135-path-time-positioning/checkpoints/07-implement.md
+  .specify/specs/135-path-time-positioning/code-review.md
+  .specify/specs/135-path-time-positioning/coverage-baseline.txt
+  .specify/specs/135-path-time-positioning/notes/pre-change-measurements.md
+  .specify/specs/135-path-time-positioning/notes/quickstart-run.md
+  .specify/specs/135-path-time-positioning/notes/red-first-evidence.md
+  .specify/specs/135-path-time-positioning/requirements.md
+  .specify/specs/135-path-time-positioning/review.md
+  .specify/specs/135-path-time-positioning/test-evidence/analyze.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/analyze/a1-findings.md
+  .specify/specs/135-path-time-positioning/test-evidence/analyze/a2-findings.md
+  .specify/specs/135-path-time-positioning/test-evidence/analyze/a3-findings.md
+  .specify/specs/135-path-time-positioning/test-evidence/analyze/merged-report.md
+  .specify/specs/135-path-time-positioning/test-evidence/analyze/r2-a1-findings.md
+  .specify/specs/135-path-time-positioning/test-evidence/analyze/r2-a2-findings.md
+  .specify/specs/135-path-time-positioning/test-evidence/analyze/r2-a3-findings.md
+  .specify/specs/135-path-time-positioning/test-evidence/baseline-failed-implement.txt
+  .specify/specs/135-path-time-positioning/test-evidence/candidate-binding.txt
+  .specify/specs/135-path-time-positioning/test-evidence/checklist-gates.txt
+  .specify/specs/135-path-time-positioning/test-evidence/checklist-selfcheck.txt
+  .specify/specs/135-path-time-positioning/test-evidence/checklist-spec-readings.txt
+  .specify/specs/135-path-time-positioning/test-evidence/checklist-validator-requirements-quality-2026-12-22.json
+  .specify/specs/135-path-time-positioning/test-evidence/checklist.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/clarify-binding-rescan.txt
+  .specify/specs/135-path-time-positioning/test-evidence/clarify-gates.txt
+  .specify/specs/135-path-time-positioning/test-evidence/clarify-taxonomy-scan.txt
+  .specify/specs/135-path-time-positioning/test-evidence/clarify.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/closure-post-repair-r1.json
+  .specify/specs/135-path-time-positioning/test-evidence/closure-verdict-rerun.json
+  .specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json
+  .specify/specs/135-path-time-positioning/test-evidence/coverage-accounting.txt
+  .specify/specs/135-path-time-positioning/test-evidence/dirty-file-baseline.txt
+  .specify/specs/135-path-time-positioning/test-evidence/docs-sync-eval.txt
+  .specify/specs/135-path-time-positioning/test-evidence/e2-baseline-run.txt
+  .specify/specs/135-path-time-positioning/test-evidence/eas-snapshot-366986a26.txt
+  .specify/specs/135-path-time-positioning/test-evidence/fact-impact-sweep.txt
+  .specify/specs/135-path-time-positioning/test-evidence/flow-class-lookup-before.txt
+  .specify/specs/135-path-time-positioning/test-evidence/flow-class-lookup.txt
+  .specify/specs/135-path-time-positioning/test-evidence/gate1-failed-names-current.txt
+  .specify/specs/135-path-time-positioning/test-evidence/gate1-run.txt
+  .specify/specs/135-path-time-positioning/test-evidence/glossary-proposal.txt
+  .specify/specs/135-path-time-positioning/test-evidence/implement.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/measurements-2026-12-22.txt
+  .specify/specs/135-path-time-positioning/test-evidence/mutation-drill-fact.txt
+  .specify/specs/135-path-time-positioning/test-evidence/mutation-drill-owner.txt
+  .specify/specs/135-path-time-positioning/test-evidence/overlap-plan.json
+  .specify/specs/135-path-time-positioning/test-evidence/pkg1-fix1.md
+  .specify/specs/135-path-time-positioning/test-evidence/pkg2-fix1.md
+  .specify/specs/135-path-time-positioning/test-evidence/pkg2-fix1.txt
+  .specify/specs/135-path-time-positioning/test-evidence/pkg2-owner-doc-and-mirrors.txt
+  .specify/specs/135-path-time-positioning/test-evidence/pkg2-t012-fact-registration.txt
+  .specify/specs/135-path-time-positioning/test-evidence/pkg3-engine-and-mirrors.txt
+  .specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.md
+  .specify/specs/135-path-time-positioning/test-evidence/pkg3-fix1.txt
+  .specify/specs/135-path-time-positioning/test-evidence/pkg9-fix1.md
+  .specify/specs/135-path-time-positioning/test-evidence/plan-audit.md
+  .specify/specs/135-path-time-positioning/test-evidence/plan-derived-coverage.txt
+  .specify/specs/135-path-time-positioning/test-evidence/plan-gates.txt
+  .specify/specs/135-path-time-positioning/test-evidence/plan-measurements.txt
+  .specify/specs/135-path-time-positioning/test-evidence/plan.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/pre-analyze.txt
+  .specify/specs/135-path-time-positioning/test-evidence/quickstart-run-raw.txt
+  .specify/specs/135-path-time-positioning/test-evidence/red-first-2026-12-22.txt
+  .specify/specs/135-path-time-positioning/test-evidence/repair-r1-gates.txt
+  .specify/specs/135-path-time-positioning/test-evidence/repair-r1-plan-edits.txt
+  .specify/specs/135-path-time-positioning/test-evidence/repair-r1-sc010-allowed-delta.txt
+  .specify/specs/135-path-time-positioning/test-evidence/repair-r1.md
+  .specify/specs/135-path-time-positioning/test-evidence/requirements-validator.txt
+  .specify/specs/135-path-time-positioning/test-evidence/requirements.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/review-arc.json
+  .specify/specs/135-path-time-positioning/test-evidence/review-capture-output.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-code-base-triage.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-code-notes.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-code-start.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-mirrors.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-new-failures.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-receipt-output.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-repair-r1-red.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-repair-r1-verify.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-repair-r1.md
+  .specify/specs/135-path-time-positioning/test-evidence/review-report-json.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-report-output.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-selection-list.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-selection.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-smoke-run.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-targeted-failed-names.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-targeted.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review-wrapup.txt
+  .specify/specs/135-path-time-positioning/test-evidence/review.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/scope-closure-r1.txt
+  .specify/specs/135-path-time-positioning/test-evidence/scope-closure.txt
+  .specify/specs/135-path-time-positioning/test-evidence/script-interface-check.txt
+  .specify/specs/135-path-time-positioning/test-evidence/smoke-2026-12-22.txt
+  .specify/specs/135-path-time-positioning/test-evidence/stage-evidence-index.md
+  .specify/specs/135-path-time-positioning/test-evidence/tasks-baseline-mirrors.txt
+  .specify/specs/135-path-time-positioning/test-evidence/tasks-gates.txt
+  .specify/specs/135-path-time-positioning/test-evidence/tasks-measurements.txt
+  .specify/specs/135-path-time-positioning/test-evidence/tasks.jsonl
+  .specify/specs/135-path-time-positioning/test-evidence/u4-guard-failed-names.txt
+  .specify/specs/135-path-time-positioning/test-evidence/u4-guard-new-failures.txt
+  .specify/specs/135-path-time-positioning/test-evidence/u4-guard-reading.txt
+  .specify/specs/135-path-time-positioning/test-evidence/u4-rerun.json
+  .specify/specs/135-path-time-positioning/test-evidence/us1-existing-owners-untouched.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us1-guards.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us2-guards.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us2-pin-audit-compat.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us3-guards.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us3-no-state.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us4-guards.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us5-existing-owner-boundary.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us5-guards.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us5-owner-chapters.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us5-pointer-grammar.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us5-writing-discipline.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-agent-face-reading.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-carrier-coverage.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-command-copies.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-existing-owners-compatible.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-framework-map.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-guards-all.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-mirrors-distribution.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-pinned-repins.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-shared-workflow-wiring.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-skill-wiring.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us6-zero-second-mechanism.txt
+  .specify/specs/135-path-time-positioning/test-evidence/us7-lifecycle.txt
+  .specify/specs/135-path-time-positioning/test-evidence/verbatim-check-tasks.txt
+  .specify/specs/135-path-time-positioning/test-evidence/verbatim-check.txt
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-analyze.json
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-checklist.json
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-clarify.json
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-implement.json
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-plan.json
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-repair-r1.json
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-requirements.json
+  .specify/specs/135-path-time-positioning/test-evidence/workspace-tasks.json
+
+== stage wrap-up record (41) ==
+  .specify/exec-quant/records/20261222T103342684816Z-ea7a5b88.json
+  .specify/exec-quant/records/20261222T104504929652Z-04e0eda4.json
+  .specify/exec-quant/records/20261222T111921972604Z-87eac459.json
+  .specify/exec-quant/records/20261222T113557506852Z-79a555be.json
+  .specify/exec-quant/records/20261222T114351954097Z-d07bfafc.json
+  .specify/exec-quant/records/20261222T122252431198Z-1fefa750.json
+  .specify/exec-quant/records/20261222T155524263290Z-306336cb.json
+  .specify/exec-quant/records/20261222T161124095276Z-2a080e3c.json
+  .specify/exec-quant/records/20261222T161124422771Z-49e519b5.json
+  .specify/exec-quant/records/20261222T161124757637Z-f241ad45.json
+  .specify/exec-quant/records/20261222T161125086426Z-4a37ab5d.json
+  .specify/feedback/20261222T103342Z-speckit-requirements.md
+  .specify/feedback/20261222T104515Z-speckit-clarify.md
+  .specify/feedback/20261222T111922Z-speckit-plan.md
+  .specify/feedback/20261222T113607Z-speckit-tasks.md
+  .specify/feedback/20261222T114413Z-speckit-checklist.md
+  .specify/feedback/20261222T122259Z-speckit-analyze.md
+  .specify/feedback/20261222T155527Z-skill-implement-feature.md
+  .specify/feedback/20261222T161138Z-skill-code-review.md
+  .specify/feedback/20261222T161138Z-skill-review-feature-quality.md
+  .specify/feedback/20261222T161138Z-skill-review-sdd-process.md
+  .specify/feedback/20261222T161138Z-speckit-review.md
+  .specify/retention/closeout/20261222T103348Z-r20261222T101738Z-135a-135-path-time-positioning-requirements.md
+  .specify/retention/closeout/20261222T104524Z-r20261222T101738Z-135a-135-path-time-positioning-clarify.md
+  .specify/retention/closeout/20261222T111927Z-r20261222T101738Z-135a-135-path-time-positioning-plan.md
+  .specify/retention/closeout/20261222T113610Z-r20261222T101738Z-135a-135-path-time-positioning-tasks.md
+  .specify/retention/closeout/20261222T114418Z-r20261222T101738Z-135a-135-path-time-positioning-checklist.md
+  .specify/retention/closeout/20261222T122303Z-r20261222T101738Z-135a-135-path-time-positioning-analyze.md
+  .specify/retention/closeout/20261222T155547Z-r20261222T101738Z-135a-135-path-time-positioning-implement.md
+  .specify/retention/closeout/20261222T161143Z-r20261222T101738Z-135a-135-path-time-positioning-review.md
+  .specify/session/20261222T103335Z-run-determination-speckit-requirements-r20261222t101738z-135.md
+  .specify/session/20261222T104504Z-run-determination-speckit-clarify-r20261222t101738z-135a.md
+  .specify/session/20261222T111921Z-run-determination-speckit-plan-r20261222t101738z-135a.md
+  .specify/session/20261222T113557Z-run-determination-speckit-tasks-r20261222t101738z-135a.md
+  .specify/session/20261222T114347Z-run-determination-speckit-checklist-r20261222t101738z-135a.md
+  .specify/session/20261222T122250Z-run-determination-speckit-analyze-r20261222t101738z-135a.md
+  .specify/session/20261222T155522Z-run-determination-skill-implement-feature-r20261222t101738z.md
+  .specify/session/20261222T161123Z-run-determination-skill-code-review-r20261222t101738z-135a.md
+  .specify/session/20261222T161123Z-run-determination-skill-review-feature-quality-r20261222t101.md
+  .specify/session/20261222T161123Z-run-determination-skill-review-sdd-process-r20261222t101738z.md
+  .specify/session/20261222T161123Z-run-determination-speckit-review-r20261222t101738z-135a.md
+
+== glossary term registration (1) ==
+  .specify/glossary.md
+
+== OUTSIDE literal allowed set (disclosed) (3) ==
+  .qoder/agents/sdd-observer-135-path-time-positioning.agent.md
+  .specify/agents/instances/sdd-observer-135-path-time-positioning.agent.md
+  .specify/specs/135-path-time-positioning/baseline-failed.txt
+
+## 7. Results
+
+- EAS snapshot: 74/74 members present; `list_sha256` recomputed matches header.
+- literal allowed-delta-outside = 3 (all 3 driver/framework artifacts: 2 observer instance files + 1 driver E2 baseline slot)
+- feature-authored VIOLATION = 0 (2 stray pkg3-fix1 files migrated into spec-subtree evidence class)
+- prohibited-item scan hits = 0
+- `**Input**` SHA-256 unchanged = True (`114 306 ee0372b2…a22d`)
+- no push = yes; existing dirty file not committed / not restored = yes (working-sha drift disclosed)
+- mirrors zero drift = yes (`sync-mirrors.py --check` rc 0; engine mirror `cmp` rc 0)
+
+RESULT: classification executed per requirements SC-010 single formula (unchanged). Literal containment
+leg NOT satisfied: 3 driver/framework-produced paths outside the closed allowed-delta enumeration;
+feature-authored violations = 0. SC-010 supporting status = `partial` with the five-field measurement
+ladder in `verification.md` (same disclosed form as 134 SC-010).

@@ -1,0 +1,62 @@
+# US6 deterministic guard roster and all-guard run — T082
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg8` · attempt `pkg8-a1`
+- date: 2026-12-22
+- contract: C-58 (FR-021, SC-008)
+
+## Guard roster confirmation (6 modules, 55 test functions)
+
+| Module | Test functions | Red-green fixture / negative surface covering FR-021 classes |
+|--------|----------------|-------------------------------------------------------------|
+| `tests/contract/test_path_time_positioning_owner.py` | 8 | owner chapters/definition/boundaries/adoption tables, existing-owner immutability + no-second-definition scan, writing discipline; explicit red-green fixture `test_owner_guard_red_fixture_on_mutated_copy` (mutated copy in `tmp_path` turns the check red, restore green); drill 1 (`mutation-drill-owner.txt`) |
+| `tests/contract/test_path_time_positioning_grammar.py` | 12 | canonical form/segmentation/escaping/anchors/roundtrip/format-rejection/content-identity/pin-audit fixtures; explicit red-green fixture `test_grammar_guard_red_fixture_on_illegal_inputs` (illegal locator red, repaired valid locator green) |
+| `tests/contract/test_path_time_positioning_engine.py` | 19 | four-action CLI/output/error/exit-code/batch/determinism/read-only/fact-validation/repo-state/path-safety fixtures; explicit red-green fixture `test_engine_guard_red_fixture_on_failure_categories` (all 11 result categories + mismatch assertion turns red) |
+| `tests/contract/test_path_time_positioning_declarations.py` | 4 | fact schema/keys/members, registration line, reader read, mirror parity; counterexample fixture `test_fact_tamper_and_drift_counterexamples` (tampered/removed/wrong-kind fact, contract drift, mirror drift, engine tampered-fact exit 2, restore green); drill 2 (`mutation-drill-fact.txt`) |
+| `tests/contract/test_path_time_positioning_wiring.py` | 9 | 16-file pointer anchors, pointer-only/closed-marker negative assertions, carrier-family coverage, framework-map 3 rows, 18 mirror pairs byte parity, 12 per-tool copies + `regen-command-copies.py --check`, immutable-owner/instructions SHA-256 pins, differential fixture against the feature-base baseline (`git show <base>:path`); red-first pre-wiring state captured in `red-first-2026-12-22.txt` |
+| `tests/integration/test_path_time_positioning_init.py` | 3 | fresh-init distribution of owner/fact/engine/updated surfaces + per-tool command copies + mirrors; inverse-sample red-green fixtures (removing an installed artifact or deleting the pointer sentence turns the check red; restore green) |
+
+Drills executed and recorded separately: `test-evidence/mutation-drill-owner.txt` and
+`test-evidence/mutation-drill-fact.txt`; both restored byte-identically (`cmp` rc 0) and
+re-ran green; `.specify/.tmp/` scratch backups removed.
+
+## All six guard modules run (unique entry)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_owner.py \
+  tests/contract/test_path_time_positioning_grammar.py \
+  tests/contract/test_path_time_positioning_engine.py \
+  tests/contract/test_path_time_positioning_declarations.py \
+  tests/contract/test_path_time_positioning_wiring.py \
+  tests/integration/test_path_time_positioning_init.py
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [55 items]
+
+.......................................................                  [100%]
+=============================== warnings summary ===============================
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_per_tool_command_copies_include_pointer
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_per_tool_command_copies_include_pointer
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 55 passed, 6 warnings in 11.93s ========================
+guards_all_rc=0
+```
+
+- Result: 55 passed, 0 failed, exit 0 (owner 8 + grammar 12 + engine 19 + declarations 4 + wiring 9 + init 3 = 55).

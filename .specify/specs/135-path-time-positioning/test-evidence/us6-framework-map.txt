@@ -1,0 +1,65 @@
+# US6 framework-map registration — T054
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg6` · attempt `pkg6-a1`
+- date: 2026-12-22
+- contract: C-50 (FR-022, SC-006, SC-009)
+
+## Red-first reading (pre-edit)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+E   AssertionError: framework-map must add exactly three rows; baseline=81, current=81
+rc=1
+```
+
+## Source edit
+
+- `shared/definitions/framework-map.md`: added exactly 3 client-neutral three-column registration rows (owner doc / declaration fact / engine) after the skill-delegation checker row and before the `[Other project-specific location]` placeholder; existing rows untouched.
+
+## Mirror sync and byte comparison
+
+```text
+$ python3 scripts/python/sync-mirrors.py --write --only shared/definitions/framework-map.md
+scope --only: shared/definitions/framework-map.md
+DIFF .specify/shared/definitions/framework-map.md
+sync  shared/ -> .specify/shared/ (1 files)
+write_rc=0
+$ cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md
+cmp_rc=0
+```
+
+## Registration row readings
+
+```text
+$ grep -n "path-time-positioning" shared/definitions/framework-map.md
+77:| Path-Time Positioning definitions（文件路径的时空定位） | `shared/definitions/path-time-positioning-definitions.md` | owner page for file path spatiotemporal positioning — definition and components, live path reference vs time-frozen reference boundary, canonical form/variants/escaping, content anchors and content identity, time/object/repository semantics, resolution and validation semantics, adjacent-concept boundary table, framework-surface adoption classification table, compatibility/migration/non-goals, and declaration/engine pointers (framework source: `shared/definitions/`) |
+78:| Path-Time Positioning declaration fact | `shared/declarations/facts/path-time-positioning.yaml` | minimal declaration fact — machine closed value domains for the path-time positioning mechanism, registered in `shared/declarations/contract.yaml` and read through `scripts/python/declaration_reader.py` (framework source: `shared/declarations/facts/`) |
+79:| Path-Time Positioning engine | `scripts/python/path-time-positioning.py` | read-only deterministic engine — parse, format, resolve and check actions with text or JSON output, exit codes 0/1/2, zero disk writes and no network; reads the declaration fact at startup (framework source: `scripts/python/`) |
+$ for p in shared/definitions/path-time-positioning-definitions.md shared/declarations/facts/path-time-positioning.yaml scripts/python/path-time-positioning.py; do test -f "$p" && echo "resolves $p"; done
+resolves shared/definitions/path-time-positioning-definitions.md
+resolves shared/declarations/facts/path-time-positioning.yaml
+resolves scripts/python/path-time-positioning.py
+```
+
+## Guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_framework_map_three_registration_rows
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.28s ===============================
+t054_rc=0
+```

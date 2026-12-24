@@ -1,0 +1,5 @@
+task: T028
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us4-guard.txt ; decomposition-model.md §13.6 merge whitelist/normalization/bounded/acyclic/output-enumeration/one-verifier rules added; WP-04 §13 admission text and §15 text unchanged; cmd rc=0 (147 passed, 0 failed)"
+at: "2026-12-23T00:00:00Z"

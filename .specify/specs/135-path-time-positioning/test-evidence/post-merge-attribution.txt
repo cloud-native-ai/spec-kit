@@ -1,0 +1,35 @@
+# Post-merge gate attribution — 135-path-time-positioning (2026-12-22)
+
+## Reading A — main integration tree (master post-merge, merge commit 8824d1e9b03bd93e093583b029611e58a992ce77)
+- Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/135-path-time-positioning/test-evidence/postmerge-failed-names.txt
+- Result: rc=1; parallel 284 failed / 11802 passed (approx from run log summary) + serial 2 failed / 16 passed = 286 failed / 11818 passed (summary JSON: passed=11818 failed=286; duration 143 s)
+- postmerge-failed-names.txt: 286 names
+- Name-level comparison (`LC_ALL=C comm -13 baseline-failed.txt(286) vs postmerge-failed-names.txt(286)`): new 6 / fixed 6 (`test-evidence/postmerge-new-failures.txt`, `postmerge-fixed.txt`)
+- New names vs frozen baseline:
+  1. tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured
+  2. tests/contract/test_isomorphism_map.py::test_no_second_document_claims_map_ownership
+  3. tests/contract/test_script_interface_contract.py::test_c15_the_engine_writes_nothing_inside_the_repository
+  4. tests/contract/test_skill_delegation_owner_contract.py::test_input_payload_fields_map_to_existing_envelopes
+  5. tests/contract/test_structure_review_readonly.py::test_engine_run_writes_nothing_to_the_tree
+  6. tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+
+## Attribution experiment A — isolated 6 node ids in clean detached worktree @ 8824d1e9b
+- Result: 6 passed, 0 failed, rc=0 in 5.78s (`test-evidence/post-merge-attribution-run.txt`)
+
+## Attribution experiment B — clean full suite in detached worktree @ merge commit 8824d1e9b
+- Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/135-path-time-positioning/test-evidence/clean-detached-postmerge-names.txt (executed inside detached worktree at 8824d1e9b)
+- Result: rc=1; 11821 passed / 283 failed (281 parallel + 2 serial); 283 failure names (`clean-detached-postmerge-names.txt` / `final-failed-merged.txt`)
+- Name-level comparison `LC_ALL=C comm -13 baseline-failed.txt(286) vs clean-detached-postmerge-names.txt(283)`: **new 0 / fixed 3** (`clean-detached-postmerge-summary.json`)
+
+## Cause of main integration-tree-only failures
+- Concurrent activity in the shared main working tree during the post-merge test run (parallel line 136-sdd-loop-efficiency is actively running SDD stages and tests on this host):
+  - #2/#3/#5: rglob/snapshot over the repository raced with temporary directory creation/removal under `.specify/.tmp` and concurrent rewrite of `src/specify_cli/_source_commit.json` (`engine run wrote to the tree: changed=['src/specify_cli/_source_commit.json']`).
+  - #1: runtime teams count measured 25 vs enumerated 26 (untracked runtime `.specify/teams` state visible in main integration tree only — identical cause to 134 post-merge attribution).
+  - #4: second-payload schema scan picked up runtime files in the integration tree (same class as 134 item #5).
+  - #6: line-registry / line-run runtime residue in main integration tree (identical node id already seen in 134 post-merge).
+- All 6 passed in isolation on the exact merge commit, and the full suite on the clean merge-commit tree produced `new 0` vs the frozen 286-name baseline.
+
+## Verdict
+- 6/6 main-tree post-merge new failures are shared integration-tree runtime/concurrency artifacts, NOT feature-introduced regressions.
+- 114 post-merge gate verdict: **pass-with-attribution** (clean merge-commit tree full-suite new 0 / fixed 3).
+- Line not blocked; feature carriers remain `Ready for Review` (non-split line: seal not dispatched per Recipe 8); U6 closure continues.

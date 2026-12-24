@@ -1,0 +1,14 @@
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py::test_json_and_text_output_schemas tests/contract/test_path_time_positioning_engine.py::test_time_normalization_and_object_type_fixtures tests/contract/test_path_time_positioning_engine.py::test_workspace_observation_four_values tests/contract/test_path_time_positioning_engine.py::test_explicit_repo_nested_worktree_bare_shallow
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [16 items]
+
+................                                                         [100%]
+============================== 16 passed in 4.49s ==============================
+exit_code=0

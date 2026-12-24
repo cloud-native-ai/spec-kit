@@ -1,0 +1,30 @@
+{
+  "slot": "closure",
+  "at": "2026-12-23T10:09:00Z",
+  "mode": "serial-single-process",
+  "command": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --serial --names-out .specify/specs/137-file-spacetime-coordinate/final-failed.txt -p no:cacheprovider",
+  "elapsed_s": 1730,
+  "rc": 1,
+  "passed": 11938,
+  "failed": 287,
+  "skipped": 4,
+  "final_failed_count": 287,
+  "final_failed_sha256": "432889de5382d3e0883f64fa895ba7308dc49eaa793f6990698595b65f6582c0",
+  "baseline_failed_count": 287,
+  "baseline_failed_sha256": "ad651accefe41951133a0b0a5ba92c1166f472e7dccbbcc47e2bb9aae81f93c1",
+  "raw_new_count": 5,
+  "raw_fixed_count": 5,
+  "feature_caused_new_count": 0,
+  "new_names": [
+    "tests/contract/test_goal_migration.py::TestHistoricalFacesArePreserved::test_historical_face_is_not_empty",
+    "tests/contract/test_settlement_carriers.py::test_c2_signal_traps_write_termination_records[1-HUP-1]",
+    "tests/contract/test_settlement_carriers.py::test_c2_signal_traps_write_termination_records[2-INT-2]",
+    "tests/unit/test_loop_state_engine.py::test_salvage_gate_requires_a_complete_record",
+    "tests/unit/test_loop_state_engine.py::test_terminal_states_with_unknown_commit_baseline_never_verify"
+  ],
+  "attribution": "all 5 raw-new attributed to environment/flakiness, NOT 137 delta (137 touches none of these subjects); isolation rerun 6/6 pass after probe-garbage cleanup; see closure-attribution.md and closure-new-isolation.txt",
+  "genuine_fixed_137": [
+    "tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible (137 red->green; baseline captured at implement entry before wiring complete)"
+  ],
+  "note": "authoritative serial closure slot (single-process avoids xdist duplicate-basename collection race); attempt1 parallel degraded 234 items archived as closure-full-run-attempt1-degraded.txt; stale 17:40 degraded summary superseded by this file"
+}

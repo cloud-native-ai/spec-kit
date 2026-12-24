@@ -1,0 +1,5 @@
+task: T040
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite.txt ; cmd rc=1, passed=569 failed=13, LC_ALL=C comm -13 new failures=0 (guard-suite-new-failures.txt 0 bytes)"
+at: "2026-12-22T17:45:24Z"

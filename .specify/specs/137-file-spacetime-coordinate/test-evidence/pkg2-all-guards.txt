@@ -1,0 +1,83 @@
+# test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py
+# test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 4/4 workers
+4 workers [60 items]
+
+.....FF.....................................................             [100%]
+=================================== FAILURES ===================================
+_________________ test_adjacent_concept_boundary_table_14_rows _________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_adjacent_concept_boundary_table_14_rows():
+        text = _owner_text()
+>       _check_boundary_table(text)
+
+tests/contract/test_path_time_positioning_owner.py:426: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# 文件时空坐标(File Space-Time Coordinate)\n\n> 历史来源(historical provenance)：本概念在历史交付 `135-path-time-positioning` 中曾以旧复合名与旧坐...scripts/python/path-time-positioning.py` 与既有面的最小指针接线、登记与守卫；MUST NOT 存在第二套存储、注册表、数据库、服务、调度器、队列、缓存、持久索引、依赖、第二引擎或第二定义点。\n'
+
+    def _check_boundary_table(text: str) -> None:
+        section = _section(text, CHAPTERS[7])
+        candidates = [t for t in _tables(section) if len(t["header"]) == 4]
+        assert candidates, "Adjacent Concept Boundaries must carry a four-column table"
+        table = max(candidates, key=lambda t: len(t["rows"]))
+        rows = table["rows"]
+>       assert len(rows) == 14, (
+            f"adjacent-concept boundary table must have exactly 14 data rows, got {len(rows)}")
+E       AssertionError: adjacent-concept boundary table must have exactly 14 data rows, got 13
+E       assert 13 == 14
+E        +  where 13 = len([['普通文件路径 / Markdown 链接 / docs `Source:` pointer', '否（活路径引用）', '空间-only、无时间组件，指向当前 owner 或当前位置', '`docs/concepts/docum...；并列出现不等于组合定位符；journal 文法不变', '`shared/declarations/facts/journal-format.yaml`；`scripts/python/journal-utils.py`'], ...])
+
+tests/contract/test_path_time_positioning_owner.py:222: AssertionError
+_________________ test_owner_guard_red_fixture_on_mutated_copy _________________
+[gw2] linux -- Python 3.11.11 /usr/bin/python3
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35995/popen-gw2/test_owner_guard_red_fixture_o0')
+
+    def test_owner_guard_red_fixture_on_mutated_copy(tmp_path):
+        text = _owner_text()
+        _check_owner_ownership_and_definition(text)
+>       _check_boundary_table(text)
+
+tests/contract/test_path_time_positioning_owner.py:557: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# 文件时空坐标(File Space-Time Coordinate)\n\n> 历史来源(historical provenance)：本概念在历史交付 `135-path-time-positioning` 中曾以旧复合名与旧坐...scripts/python/path-time-positioning.py` 与既有面的最小指针接线、登记与守卫；MUST NOT 存在第二套存储、注册表、数据库、服务、调度器、队列、缓存、持久索引、依赖、第二引擎或第二定义点。\n'
+
+    def _check_boundary_table(text: str) -> None:
+        section = _section(text, CHAPTERS[7])
+        candidates = [t for t in _tables(section) if len(t["header"]) == 4]
+        assert candidates, "Adjacent Concept Boundaries must carry a four-column table"
+        table = max(candidates, key=lambda t: len(t["rows"]))
+        rows = table["rows"]
+>       assert len(rows) == 14, (
+            f"adjacent-concept boundary table must have exactly 14 data rows, got {len(rows)}")
+E       AssertionError: adjacent-concept boundary table must have exactly 14 data rows, got 13
+E       assert 13 == 14
+E        +  where 13 = len([['普通文件路径 / Markdown 链接 / docs `Source:` pointer', '否（活路径引用）', '空间-only、无时间组件，指向当前 owner 或当前位置', '`docs/concepts/docum...；并列出现不等于组合定位符；journal 文法不变', '`shared/declarations/facts/journal-format.yaml`；`scripts/python/journal-utils.py`'], ...])
+
+tests/contract/test_path_time_positioning_owner.py:222: AssertionError
+=============================== warnings summary ===============================
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_mirrors_byte_identical
+tests/integration/test_path_time_positioning_init.py::test_fresh_init_receives_owner_fact_engine_and_updated_surfaces
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_owner.py::test_adjacent_concept_boundary_table_14_rows
+FAILED tests/contract/test_path_time_positioning_owner.py::test_owner_guard_red_fixture_on_mutated_copy
+================== 2 failed, 58 passed, 4 warnings in 16.13s ===================
+# failed-name list written: .specify/specs/137-file-spacetime-coordinate/test-evidence/pkg2-failed.tmp.txt (2 entries) passes=1

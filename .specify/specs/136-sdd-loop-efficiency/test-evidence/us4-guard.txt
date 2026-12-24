@@ -1,0 +1,29 @@
+# T029 — Direction-3 (US4) package-merge verification guard run
+
+captured_at: 2026-12-23T00:00:00Z
+task: T029
+worktree: 136-sdd-loop-efficiency-wp05
+state: T026 test module + T028 decomposition-model.md §13.6 merge rules (WP-04 §13 admission text and §15 text unchanged)
+
+## command (verbatim T029)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_sdd_loop_driver_package_merge.py tests/contract/test_sdd_loop_driver_wp_coordination.py
+
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_sdd_loop_driver_package_merge.py tests/contract/test_sdd_loop_driver_wp_coordination.py
+  # test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+
+rc: 0
+passed: 147
+failed: 0
+result_summary: 147 passed, 8 warnings in 0.75s
+
+## files covered
+- tests/contract/test_sdd_loop_driver_package_merge.py (PA-08…PA-10: test-only deterministic merge_packages() model; 3 pure evidence/doc packages -> 1 bounded package with required_outputs/outputs enumeration, owned_paths/depends_on union with internal edges removed, normalized paths; verifier dispatch count 3->1 and exactly one fresh-context verifier + E6 verdict coverage; deterministic greedy grouping/permutation invariance; forbidden-root/traversal/symlink no-merge fixtures; non-write kind; WG-09 tasks/clauses overflow and max_turns range; original cycle and merge-introduced cycle; missing/unreadable/malformed/ambiguous verdict -> fail + dependent blocked; §13/§15 owner text tokens and client-neutral section 13)
+- tests/contract/test_sdd_loop_driver_wp_coordination.py (existing WG-19 / §12 / §13 parallel-admission / §15 verifier semantics and SD/VI/FN guards unchanged, all green)
+
+## raw output tail
+4 workers [147 items]
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+======================= 147 passed, 8 warnings in 0.75s ========================

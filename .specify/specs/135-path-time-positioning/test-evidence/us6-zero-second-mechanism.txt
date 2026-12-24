@@ -1,0 +1,173 @@
+# US6 reuse-first and zero-second-mechanism verification (T084)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg9` · attempt `pkg9-a1`
+- date: 2026-12-22
+- contract: C-60 (FR-018, FR-022, SC-007)
+- feature base: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`
+
+## 1. Change-set classification vs feature base
+
+```text
+$ git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b | wc -l
+200
+$ git ls-files --others --exclude-standard | sort
+.specify/specs/135-path-time-positioning/journal.md
+.specify/specs/135-path-time-positioning/test-evidence/us6-pinned-repins.txt
+$ git diff --name-status a7fce6aaf444f694ac2db22a59942d4a67d8eb2b | awk '{print $1}' | sort | uniq -c
+    150 A
+     50 M
+# plus 2 untracked (observer-owned journal.md; pkg9 T083 evidence) = 202 total paths at capture
+```
+
+| Class | Count | Paths / reading |
+|-------|-------|-----------------|
+| New owner doc / fact / engine (source) | 3 | `shared/definitions/path-time-positioning-definitions.md`, `shared/declarations/facts/path-time-positioning.yaml`, `scripts/python/path-time-positioning.py` |
+| Their mirrors (`.specify/`) | 3 | `.specify/shared/definitions/path-time-positioning-definitions.md`, `.specify/shared/declarations/facts/path-time-positioning.yaml`, `.specify/scripts/python/path-time-positioning.py` |
+| Minimal pointer wiring sources (modified) | 18 | `shared/declarations/contract.yaml`, `shared/definitions/framework-map.md`, `shared/workflow/{evidence-step,feature-integration,acceptance-hardening}.md`, `templates/commands/{implement,review,seal}.md`, 10 `skills/**/SKILL.md` |
+| Wiring mirrors + per-tool command copies (modified) | 27 | 15 `.specify/` mirrors (contract, framework-map, 3 workflows, 10 skills) + 12 per-tool command copies (`.claude/commands`, `.github/prompts`, `.opencode/command`, `.qoder/commands` × 3 commands) |
+| Guards: 6 new modules + 4 re-pinned tests | 10 | `tests/contract/test_path_time_positioning_{owner,grammar,engine,declarations,wiring}.py`, `tests/integration/test_path_time_positioning_init.py`; `tests/contract/test_{declaration_facts,structure_review_declarations,skill_delegation_surfaces_contract,stage_class_wiring}.py` |
+| Feature lifecycle carriers | 2 | `.specify/features.md` (M), `.specify/features/135-path-time-positioning.md` (A) |
+| Spec subtree (`.specify/specs/135-path-time-positioning/`) | 111 | plan/requirements/contracts/tasks/checklists/checkpoints/notes/test-evidence + untracked observer `journal.md` + pkg9 `us6-pinned-repins.txt` |
+| Stage-accounting/observer framework records | 26 | `.specify/{exec-quant,feedback,retention/closeout,session}` records 24 + observer agent instance files 2 (`.qoder/agents/…`, `.specify/agents/instances/…`) |
+| Earlier-package fix artifacts at root `test-evidence/` | 2 | `test-evidence/pkg3-fix1.md`, `test-evidence/pkg3-fix1.txt` (committed by PKG-3 fix `d167718f9`; pre-existing pkg3 fix notes, not a mechanism) |
+
+Added paths outside the spec subtree (`A` = 41): the 3 product deliverables + 3 mirrors + 6 guard modules +
+1 feature detail + 26 stage-accounting/observer records + 2 root fix artifacts. No other added path.
+
+## 2. Exactly one owner doc / one fact / one engine + minimal pointers
+
+```text
+$ find shared .specify/shared .specify/scripts scripts -type f -name '*path-time-positioning*' | sort
+scripts/python/path-time-positioning.py
+shared/declarations/facts/path-time-positioning.yaml
+shared/definitions/path-time-positioning-definitions.md
+.specify/scripts/python/path-time-positioning.py
+.specify/shared/declarations/facts/path-time-positioning.yaml
+.specify/shared/definitions/path-time-positioning-definitions.md
+```
+
+- Exactly one semantic owner doc ([[STR-001]]) + its byte-identical mirror; one minimal declaration fact
+  ([[STR-002]]) + mirror; one read-only engine ([[STR-003]]) + mirror. The 3 mirrors are generator projections,
+  not second copies (owner/wiring guard `test_writing_discipline_and_no_new_instructions_section` and
+  `test_dual_identity_mirrors_and_distribution` green in `test-evidence/us6-guards-all.txt`).
+- Pointer-only wiring is limited to the 18 modified source surfaces above (contract.yaml append-only line,
+  framework-map 3 rows, 3 shared workflows, 3 command templates, 10 skills); no new `/speckit.*` command,
+  template, or skill file exists:
+  ```text
+  $ git diff --name-status a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- templates skills .claude .github .opencode .qoder/commands | awk '{print $1}' | sort | uniq -c
+       25 M
+  $ git ls-tree -r --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- templates/commands | wc -l   # 33
+  $ git ls-files templates/commands | wc -l                                                             # 33
+  $ git ls-tree -r --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- skills | wc -l                # 704
+  $ git ls-files 'skills/**' | wc -l                                                                    # 704
+  ```
+  No `A`/`D` under `templates/` or `skills/`; only the 25 additive pointer edits (`M`).
+- `_scan_second_definition` over shipped texts ran green in the owner guard
+  (`test_existing_owners_immutable_and_no_second_definition`, part of the 55/55 guard run recorded in
+  `test-evidence/us6-guards-all.txt`).
+
+## 3. Zero second storage / registry / database / service / scheduler / queue / cache / persistent index / dependency
+
+```text
+$ git diff a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- pyproject.toml | wc -l
+0
+$ grep -nE '^(import|from) ' scripts/python/path-time-positioning.py
+3:import sys
+7:import argparse
+8:import json
+9:import os
+10:import re
+11:import stat
+12:import subprocess
+13:from pathlib import Path
+20:from script_interface_cli import add_version_argument, configure_parser, read_version, version_text
+21:import declaration_reader
+```
+
+Engine imports are Python standard library only plus two existing local modules
+(`script_interface_cli`, `declaration_reader`); `pyproject.toml` is unchanged (zero new third-party dependency).
+
+```text
+$ { git diff -U0 a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- shared scripts templates skills | grep -E '^\+';
+    cat scripts/python/path-time-positioning.py; cat shared/declarations/facts/path-time-positioning.yaml; } \
+    | grep -inE 'sqlite|postgres|mysql|database|\bdaemon\b|scheduler|\bqueue\b|\bcache\b|persistent index|\bregistry\b|\bservice\b|pip install|dependencies|urlopen|urllib|requests\.|socket|http://|https://'
++- **Time-frozen dated records in the feature registry**: feature registry dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); current-state fields stay live references and the existing boundaries above stay unchanged.
+```
+
+The single keyword hit is the pointer sentence added to `shared/workflow/feature-integration.md` naming the
+existing **feature registry** carrier (it is a boundary pointer, not a new registry). No storage, database,
+daemon/service, scheduler, queue, cache, persistent index/ledger, dependency, command, or skill is introduced.
+(The match scan over added lines of the 6 guard modules hits only negative assertions/fixtures — e.g. an import
+guard rejecting `sqlite3|shelve|pickle|socket|urllib|requests|sched` and a socket-blocking network probe — not
+product code.)
+
+## 4. No network / fetch / Git-history modification / push
+
+```text
+$ grep -nE '^(import|from) (socket|urllib|requests|http|ftplib|ssl)' scripts/python/path-time-positioning.py
+network_import_rc=1   # no network import
+$ grep -nE '"(rev-parse|cat-file|ls-tree|show|fetch|pull|push|log|status|clone|remote)"' scripts/python/path-time-positioning.py
+759: ... ["rev-parse", "--is-bare-repository"]
+765: ... ["rev-parse", "--show-object-format"]
+779: ... ["rev-parse", "--show-toplevel"]
+787: ... ["rev-parse", "--git-path", "index"]
+798: ... ["rev-parse", "--verify", "--end-of-options", "HEAD^{commit}"]
+811: ... ["cat-file", "-t", current]
+819: ... ["cat-file", "tag", current]
+839: ... ["cat-file", "-t", token]
+847: ... ["rev-parse", "--verify", "--end-of-options", "%s^{commit}" % token]
+857: ... ["rev-parse", "--disambiguate=%s" % token]
+871: ... ["cat-file", "-t", oid]
+879: ... ["rev-parse", "--verify", "--end-of-options", "%s^{commit}" % oid]
+886: ... ["rev-parse", "--verify", "--symbolic-full-name", token]
+893: ... ["rev-parse", "--verify", "--end-of-options", "%s^{commit}" % full_ref]
+899: ... ["rev-parse", "--verify", "--end-of-options", full_ref]
+902: ... ["cat-file", "-t", obj]
+919: ... ["ls-tree", "-z", commit, "--", path]  (global_flags=("--literal-pathspecs",))
+945: ... ["cat-file", "blob", blob_oid]
+```
+
+Only read-only Git object-store verbs (`rev-parse`, `cat-file`, `ls-tree`); the subprocess environment pins
+`GIT_OPTIONAL_LOCKS=0`, `GIT_TERMINAL_PROMPT=0`, `GIT_NO_LAZY_FETCH=1`, `LC_ALL=C`; no `fetch`/`pull`/`push`/
+`clone`/`remote`/`log`/`status` verb exists, and no network capability is imported.
+
+```text
+$ git merge-base --is-ancestor a7fce6aaf444f694ac2db22a59942d4a67d8eb2b HEAD ; echo ancestor_rc=$?
+ancestor_rc=0
+$ git rev-parse 'a7fce6aaf444f694ac2db22a59942d4a67d8eb2b^{commit}'
+a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+$ git rev-list --count a7fce6aaf444f694ac2db22a59942d4a67d8eb2b..HEAD
+46
+$ git config --get branch.135-path-time-positioning.remote ; echo branch_remote_rc=$?
+branch_remote_rc=1
+$ git for-each-ref 'refs/remotes/*/135-path-time-positioning' | wc -l
+0
+```
+
+Feature base commit is an ancestor of HEAD and unchanged (history not rewritten); no upstream is configured and
+no remote same-name branch exists (no push).
+
+## 5. Reserved identifiers conflict-free
+
+```text
+$ git grep -n -E 'path-time-positioning|spatiotemporal|时空定位' a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- | wc -l
+0
+$ git grep -n -E 'spatiotemporal|时空定位' a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- | wc -l
+0
+$ git grep -l -E 'path-time-positioning|spatiotemporal|时空定位' | grep -v -E '^(\.specify/specs/135-path-time-positioning/|\.specify/(shared|scripts)/|scripts/|shared/|skills/|templates/|tests/|\.claude/|\.github/|\.opencode/|\.qoder/|\.specify/(skills|features|features\.md|exec-quant|feedback|retention|session|agents))'
+test-evidence/pkg3-fix1.md
+test-evidence/pkg3-fix1.txt
+```
+
+The feature base contains zero occurrences of any reserved identifier (`path-time-positioning`,
+`spatiotemporal`, `时空定位`) — no collision with prior owners. In the current tree, occurrences outside the
+feature's own spec subtree / product / mirrors / wiring surfaces / guard tests / stage records are only the two
+earlier-package fix notes at root `test-evidence/` (`pkg3-fix1.md` / `pkg3-fix1.txt`, committed by PKG-3 fix
+`d167718f9`); both are small fix-note artifacts (52 and 13 lines; not a conflicting definition owner).
+
+## Verdict
+
+- Reuse-first shape confirmed: 1 owner doc + 1 fact + 1 read-only engine (+ generator mirrors) + minimal pointer
+  wiring on 18 existing surfaces + 6 guard modules + 4 re-pinned guards; zero second storage/registry/database/
+  service/scheduler/queue/cache/persistent index/third-party dependency; zero new `/speckit.*` command or skill;
+  no network/fetch/history rewrite/push; reserved identifiers conflict-free (base hits 0).

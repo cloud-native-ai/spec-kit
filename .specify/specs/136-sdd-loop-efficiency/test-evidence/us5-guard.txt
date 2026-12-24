@@ -1,0 +1,96 @@
+# T034 — Direction-4 targeted verification and guard evidence
+
+captured_at: 2026-12-22T17:32:10Z
+base_commit: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+
+## Guard green run (T030/T032/T033 after edits)
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_sdd_loop_driver_test_invocation_convention.py -q
+  # test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+rc: 0
+result: 24 passed in 0.09s
+
+## T034 verification command (8 files)
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_sdd_loop_driver_test_invocation_convention.py tests/contract/test_test_entry_guard.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_run_tests_runner_contract.py tests/contract/test_suite_tier_contract.py tests/contract/test_parallel_consistency_contract.py tests/contract/test_expression_compatibility.py tests/contract/test_non_regression_070.py
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" <the 8 files>
+  # test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+rc: 1
+result: 9 failed, 159 passed, 8 warnings in 63.18s (0:01:03)
+
+failing_tests:
+  1. tests/contract/test_sdd_loop_driver_efficiency.py::test_di_05_delivery_and_mirror
+     AssertionError: sync-mirrors.py --check --only skills/external/sdd-loop-driver reports
+     DIFF on .specify/skills/sdd-loop-driver/{SKILL.md, references/decomposition-model.md,
+     references/dispatch-recipes.md, references/stage-prompts.md, references/state-awareness.md,
+     references/efficiency-model.md}; rc 2.
+     Classification: EXPECTED TRANSIENT pending PKG-F mirror sync (sync-mirrors.py --write is
+     explicitly not run by this WP; pre-edit baseline already failed this test with rc=2 on the
+     WP-02 stage-prompts.md mirror drift; our §2.9 edit adds efficiency-model.md to the same
+     pending mirror-sync set).
+  2. tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+     AssertionError: command template name set drifted: expected 32, found 33 (extra 'decide').
+     Classification: PRE-EXISTING repo drift; templates/commands untouched by this WP.
+  3. tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+     AssertionError: skill inventory drifted: expected 60, found 61 (extra 'internal/decide-batch').
+     Classification: PRE-EXISTING; no skill added/removed by this WP.
+  4. tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+     AssertionError: expected file missing: .specify/specs/069a-flow-classification-docs-gates/notes/pre-change-file-hashes.txt
+     Classification: PRE-EXISTING; manifest file absent at branch base, untouched by this WP.
+  5. tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+     AssertionError: changed relative to 01d1feaa: ['src/specify_cli/_provenance.py']
+     Classification: PRE-EXISTING; src/ untouched by this WP.
+  6. tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+     AssertionError: offenders templates/commands/feedback.md, skills/external/improve-docs/SKILL.md,
+     skills/internal/create-team/SKILL.md reference flow-class-check.py / doc-consistency-check.py.
+     Classification: PRE-EXISTING; none are files changed by this WP.
+  7. tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+     AssertionError: .specify/specs/067-loop-efficiency-hardening/requirements.md changed.
+     Classification: PRE-EXISTING; untouched by this WP.
+  8. tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+     AssertionError: shared/workflow/feedback-step.md undeclared removed lines vs 069a baseline.
+     Classification: PRE-EXISTING; untouched by this WP.
+  9. tests/contract/test_suite_tier_contract.py::test_obligation_11_the_full_collection_never_loses_a_baseline_id
+     AssertionError: 22+ ids recorded in the 098 implement-start baseline are no longer yielded by
+     the current full collection (missing ids live in unrelated test files; adding a new test file
+     cannot remove baseline ids).
+     Classification: PRE-EXISTING branch drift; untouched by this WP.
+
+other_results: 159 passed — includes all 24 tests of the new guard module, all 5 of
+test_test_entry_guard.py, test_run_tests_runner_contract.py, test_parallel_consistency_contract.py,
+test_non_regression_070.py, and every test_sdd_loop_driver_efficiency.py case except the mirror
+drift case above.
+
+## Zero-diff check vs feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+command:
+  git diff --stat a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- scripts/bash/run-tests.sh \
+    .specify/specs/086-efficient-test-execution/contracts/runner-contract-086.contract.md \
+    .specify/specs/098-suite-speed-optimizations/contracts/tier-selection.contract.md \
+    .specify/specs/098-suite-speed-optimizations/contracts/parallel-consistency.contract.md \
+    tests/contract/test_run_tests_runner_contract.py \
+    tests/contract/test_suite_tier_contract.py \
+    tests/contract/test_parallel_consistency_contract.py \
+    tests/contract/test_test_entry_guard.py
+result: empty output; rc=0; changed line count=0
+sha256 (unchanged files):
+  1df2fbc458fbf4d73d4c26b14d7cbc0641dcb4626e6620ee4aa0c05cd9c5f0ce  scripts/bash/run-tests.sh
+  76a63f17b6bcad5cfd9be8e83e53a5bcd36783ec672750ba3c933a0a7767db20  .specify/specs/086-efficient-test-execution/contracts/runner-contract-086.contract.md
+  638e762ab1dace3a0bd738f50068612d0fa6f9881478fb50425c235919e815f7  .specify/specs/098-suite-speed-optimizations/contracts/tier-selection.contract.md
+  5d59b854849cfc3864a5412d028fe2a805c2f9b8319fac66c7a94599cccd3697  .specify/specs/098-suite-speed-optimizations/contracts/parallel-consistency.contract.md
+  8e842cb711d5f371b4ef2c7602da750fb1bea89fbdbd40a08ae09d7541dd0620  tests/contract/test_run_tests_runner_contract.py
+  c6612677fe9fa5f06b35b5a7a09022d7bcbfe75a9c24ea620ca6f0e4507d966c  tests/contract/test_suite_tier_contract.py
+  019c7b3c9c8e4ac30ae627dba9ef902866580c586f660460dddda700d851ba6d  tests/contract/test_parallel_consistency_contract.py
+  f4a56a39c262940549caa95c5641d46f17b06d1188df3af8a334fba229739d14  tests/contract/test_test_entry_guard.py
+
+## Workspace scope check
+Changed paths at T034 time (all within this WP owned_paths):
+  M agents/sdd-implement-coordinator.agent.md
+  M agents/sdd-implement-executor.agent.md
+  M skills/external/sdd-loop-driver/references/efficiency-model.md
+  M skills/internal/create-tasks/SKILL.md
+  M skills/internal/implement-feature/SKILL.md
+  ?? tests/contract/test_sdd_loop_driver_test_invocation_convention.py
+  ?? .specify/specs/136-sdd-loop-efficiency/test-evidence/us5-red-run.txt

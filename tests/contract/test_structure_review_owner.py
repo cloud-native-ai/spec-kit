@@ -67,6 +67,21 @@ INTEGRATION_PATHS = (
     )
 )
 
+#: 2026-12-21 (Feature 134 T034 / A-08 / C-30/C-40): one declared incremental update
+#: to an integration owner — exactly one added non-empty line starting with
+#: ``DECLARED_INTEGRATION_OWNER_ADDED_PREFIX``; the three original anti-nesting bans
+#: stay verbatim, the mirror is synced, disclosed in 3195f8d93 and review-repair-r1.
+#: Every other integration owner path stays under the strict byte-equality leg.
+DECLARED_INTEGRATION_OWNER_UPDATES = {
+    "shared/definitions/subagent-definitions.md": (
+        "2026-12-21 Feature 134 T034 / A-08 / C-30/C-40: appends exactly one line "
+        "'Bounded allowance (A-08): ...' under § Dispatch-Time Governance Obligation; "
+        "the original three bans stay verbatim; mirror synced; disclosed in 3195f8d93 "
+        "and review-repair-r1"
+    ),
+}
+DECLARED_INTEGRATION_OWNER_ADDED_PREFIX = "Bounded allowance (A-08):"
+
 AMBIENT_PATHS = (
     ".specify/instructions.md",
     "templates/instructions-template.md",
@@ -322,12 +337,66 @@ def test_ambient_instructions_surfaces_are_byte_identical_with_h2_and_budget_pin
 # ---------------------------------------------------------------------------
 # C-04 / C-07 — byte-identical integration owners, flow-class axis, confirmation gates
 # ---------------------------------------------------------------------------
+def _assert_declared_integration_update(rel: str, base_bytes: bytes, current_bytes: bytes) -> None:
+    base_lines = base_bytes.decode("utf-8").splitlines()
+    current_lines = current_bytes.decode("utf-8").splitlines()
+    inserted = []
+    base_index = current_index = 0
+    while base_index < len(base_lines) and current_index < len(current_lines):
+        if base_lines[base_index] == current_lines[current_index]:
+            base_index += 1
+            current_index += 1
+        else:
+            inserted.append(current_lines[current_index])
+            current_index += 1
+    inserted.extend(current_lines[current_index:])
+    assert base_index == len(base_lines), (
+        "integration owner removed or reordered baseline lines: %s (C-04)" % rel
+    )
+    non_empty_added = [line for line in inserted if line.strip()]
+    assert len(non_empty_added) == 1 and non_empty_added[0].startswith(
+        DECLARED_INTEGRATION_OWNER_ADDED_PREFIX
+    ), (
+        "integration owner %s must add exactly one line starting %r; got %r (C-04)"
+        % (rel, DECLARED_INTEGRATION_OWNER_ADDED_PREFIX, non_empty_added)
+    )
+    blank_added = [line for line in inserted if not line.strip()]
+    assert len(blank_added) <= 1 and len(blank_added) == len(inserted) - 1, (
+        "integration owner %s adds lines beyond the single declared allowance sentence: %r (C-04)"
+        % (rel, inserted)
+    )
+
+
 def test_integration_owners_and_concurrency_engine_are_byte_identical_to_baseline_at_both_trees():
+    unused = set(DECLARED_INTEGRATION_OWNER_UPDATES) - set(INTEGRATION_OWNERS)
+    assert not unused, (
+        "declared integration owner update is not a named integration owner: %r"
+        % sorted(unused)
+    )
     for rel in INTEGRATION_PATHS:
         current = REPO_ROOT / rel
         assert current.is_file(), "integration owner path missing: %s" % rel
+        source_rel = rel[len(".specify/"):] if rel.startswith(".specify/") else rel
+        if source_rel in DECLARED_INTEGRATION_OWNER_UPDATES:
+            baseline = _baseline_blob(rel)
+            current_bytes = current.read_bytes()
+            assert current_bytes != baseline, (
+                "declared integration owner update has no effect versus the baseline: %s (%s)"
+                % (rel, DECLARED_INTEGRATION_OWNER_UPDATES[source_rel])
+            )
+            _assert_declared_integration_update(rel, baseline, current_bytes)
+            continue
         assert current.read_bytes() == _baseline_blob(rel), (
             "integration owner changed against the implement-entry baseline: %s (C-04)" % rel
+        )
+    for source_rel in DECLARED_INTEGRATION_OWNER_UPDATES:
+        source = REPO_ROOT / source_rel
+        mirror = REPO_ROOT / (".specify/" + source_rel)
+        assert source.is_file() and mirror.is_file(), (
+            "declared integration owner source/mirror missing: %s" % source_rel
+        )
+        assert source.read_bytes() == mirror.read_bytes(), (
+            "declared integration owner source/mirror differ: %s" % source_rel
         )
 
 

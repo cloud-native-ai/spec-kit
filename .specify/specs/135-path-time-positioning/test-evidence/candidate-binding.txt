@@ -1,0 +1,27 @@
+# Candidate feature binding scan — 135-path-time-positioning (requirements stage, 2026-12-22)
+
+Scan command (read-only): parse `.specify/features.md` rows (127 data rows, max ID 134) and `.specify/features/*.md`
+details; keyword scan over feature names/descriptions for `时空`, `path`, `定位`, `locator`, `指针`, `pointer`,
+`引用`, `evidence`, `证据`; repository source scan for `spatiotemporal|spatio-temporal|path-time|path_time|时空定位`
+(0 hits in framework source trees; observer instance files for line 135 excluded).
+
+| Candidate | Status (measured in .specify/features.md) | What it owns | Relation to 135 |
+|-----------|-------------------------------------------|--------------|-----------------|
+| 120 Pinning Methodology | Ready for Review | pinning methodology (definitions/guidelines/patterns), `path#Heading` locator semantics | boundary/reuse: pin locator stays spatial-only live; heading-anchor semantics aligned by pointer; unchanged |
+| 132 Pinning Audit | Ready for Review | read-only deterministic `pin-audit.py` + 4 pinning declaration facts | boundary: pin-audit unchanged, defines/audits no path+git composite locator |
+| 083 元技能治理：机制/策略分离与技能引用归一化 | Ready for Review | skill-reference grammar, normalization, failure semantics (`skill-reference-definitions.md`) | boundary: skill references are live references, no temporal component |
+| 038 Evidence Infrastructure | Implemented | evidence five-lane layer, `findings.json` contract, `evidence-utils.py`, `evidenceRefs` (repo-relative path or irreversible hash) | cited boundary owner: evidence contract unchanged; time-sensitive evidence refs may combine via this mechanism |
+| 096 SDD Observer Agent | Ready for Review | observer instance + line journal; `persistent:<kind>:<target>[#<anchor>]` / `runtime:<kind>:<target>` pointer grammar | boundary: journal pointer grammar unchanged; `persistent:commit:<sha>` is temporal-only, not redefined |
+| 099 Speckit Seal | Ready for Review | seal receipts and `pinned_commit` (40-char lowercase hex commit) | boundary: `pinned_commit` is temporal-only; may serve as record-level temporal context |
+| 058 无人值守 SDD 循环驱动机制 | Implemented | SDD loop driver, state spine `stage_base_commit` / `spine_stage_base_commit`, `REVIEW_BASE` / `REVIEW_HEAD` | cited boundary owner: existing record-level temporal fields unchanged; usable as context binding |
+| 124 Documentation Pattern Discipline | Ready for Review | docs R1 content discipline and `Source:` pointer grammar (path + optional `#anchor`, no time) | boundary: live owner pointers stay time-less; no rule restatement |
+| 105 Runtime Store Layout | Ready for Review | `.specify/` first-class store roots, `runtime-store-layout.yaml` | boundary: no new store root; machine value domains land in existing declaration layer |
+| 123 Commission Fidelity | Implemented | original-commission precedence and fidelity ledger | cited owner: `**Input**` carries the commission verbatim |
+| 129 Docs Evidence Gate | Ready for Review | docs evidence gate | boundary: docs live references are not forced frozen; gate unchanged |
+
+Adjudication (requirements stage, per dispatch brief §0 fixed identity):
+- None of the candidates owns the path + Git-version composite positioning concept, canonical/accepted form and escaping,
+  read-only deterministic parse/resolve/check semantics, framework-wide adoption obligations, or compatibility/migration scope.
+- Registered a standalone Feature `135` row in `.specify/features.md` (`Total Features` 127 → 128) and
+  `.specify/features/135-path-time-positioning.md` with Status `Draft` (initial state owned by feature-integration.md).
+- `/speckit.clarify` MUST re-scan candidates under the reuse-first gate and record keep-or-rebind (A-03 / Q-03).

@@ -1,6 +1,6 @@
 ---
 name: improve-docs
-description: "改进已有文档：修正过时内容、补全缺口、重构可读性、修复链接与锚点。当用户提到改进文档、修正文档、文档过时、补全文档时使用。"
+description: "改进已有文档：修正过时内容、补全缺口、重构可读性、修复链接与锚点。Use this when the user mentions 改进文档、修正文档、文档过时、补全文档。"
 skill_id: "<SKILL:.specify/skills/improve-docs/SKILL.md>"
 classification: external
 ---

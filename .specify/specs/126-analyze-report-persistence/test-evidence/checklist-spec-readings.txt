@@ -1,0 +1,49 @@
+# Checklist-stage structural readings — 126-analyze-report-persistence — 2026-12-16
+# Captured at: 2026-12-16T08:41:01Z (UTC); program-derived counts, commands shown with outputs
+
+## requirements.md
+FR:   23   (# grep -cE '^- \*\*FR-[0-9]{3}\*\*:')
+SC:   10   (Path final: 3 / supporting: 7)
+US:   7
+Edge: 14   (bullets in Edge Cases section)
+A:    15
+RS:   8
+EP:   6
+Q rows (Clarifications): 14  (requirements session 8 + clarify session 6)
+Shared strings: 0
+lines: 401 scanned by validate-requirements.py (33 definition rows, 0 shared strings)
+
+## contracts/
+Files: 5
+Clause bodies (primary): 33   (C-01…C-33)
+  digest-and-checker.contract.md: 5 clause bodies
+  guard-and-boundary.contract.md: 6 clause bodies
+  ledger-records.contract.md: 9 clause bodies
+  owner-and-wiring.contract.md: 7 clause bodies
+  persistence-carrier.contract.md: 6 clause bodies
+
+## plan.md
+Tensions: 4 (T-001…T-004)
+Plan assumptions (PA): 10
+Constitution Check rows: 26
+Expected Artifact Set members: 35   (table data rows)
+Fact Impact Sweep fact headings: 9   (affected 0 — 4 zero-hit + 5 coincidental)
+Execution premises rows: 6 (5 verified / 1 unverified — EP-003)
+
+## tasks.md
+Task rows: 32
+Phases: 10
+DoD rows: 6   Gates: 5 (GATE-1…GATE-5)   Green-claim tags: 33 (distinct clause ids: 33; C-01…C-33 all covered: True)
+Data model: E-1…E-14 (14) / I-01…I-18 (18) / V-01…V-16 (16)
+Quickstart: S-1…S-4 (4)
+Feature-ref: 107 lines
+
+## Feature registry
+features.md 126 row status: Planned (**Total Features**: 121; data rows: 121)
+Feature detail: **Status**: Planned
+Checklist stage is pre-implement: per feature-integration.md § Status State Machine the checklist command initiates no transition before implement; registry carriers left unchanged (same as 124/125 precedent)
+
+## Gate readings
+validate-requirements: status ok (0 error / 0 warning; 401 lines / 33 definition rows / 0 shared strings) — full output in test-evidence/checklist-gates.txt
+pre-analyze-check: no checklist stage operator (usage error exit 2) — recorded as tool coverage in test-evidence/checklist-gates.txt
+flow-class-check: flow_class=execution, flow_type=-, source=declaration, marker=null — test-evidence/checklist-gates.txt

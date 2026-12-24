@@ -1,6 +1,6 @@
 ---
 name: create-docs
-description: "标准化创建与管理项目文档空间（根入口 + docs/ 骨架）并按写作任务撰写合规文档。当用户提到写文档、新增文档、整理文档、文档结构、ADR 时使用。"
+description: "标准化创建与管理项目文档空间（根入口 + docs/ 骨架）并按写作任务撰写合规文档。Use this when the user mentions 写文档、新增文档、整理文档、文档结构、ADR。"
 skill_id: "<SKILL:.specify/skills/create-docs/SKILL.md>"
 classification: external
 ---

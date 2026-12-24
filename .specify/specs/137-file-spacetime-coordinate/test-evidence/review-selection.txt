@@ -1,0 +1,22 @@
+selection_basis: targeted-set-v1 stage_base=d058849da48a3b8295f3b5fcc5f3f792f1fa5f7b
+review_range: a77f75af715d15cf975406c1b31e38d78b9da4ea..d058849da48a3b8295f3b5fcc5f3f792f1fa5f7b (79 changed files)
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 --names-out .specify/specs/137-file-spacetime-coordinate/test-evidence/review-targeted-failed.txt tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/integration/test_path_time_positioning_init.py tests/contract/test_declaration_facts.py tests/contract/test_closure_hard_gate.py tests/contract/test_closure_acceptance_check.py tests/contract/test_shipped_surface_client_neutrality.py tests/contract/test_registry_completeness.py tests/contract/test_pin_audit_engine.py tests/contract/test_pin_audit_declarations.py tests/contract/test_pin_audit_wiring.py tests/contract/test_pinning_owner_page.py tests/contract/test_doc_consistency_checker.py tests/contract/test_structure_review_declarations.py
+rc: 1
+selected_paths (17):
+tests/contract/test_path_time_positioning_owner.py
+tests/contract/test_path_time_positioning_grammar.py
+tests/contract/test_path_time_positioning_engine.py
+tests/contract/test_path_time_positioning_declarations.py
+tests/contract/test_path_time_positioning_wiring.py
+tests/integration/test_path_time_positioning_init.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_closure_hard_gate.py
+tests/contract/test_closure_acceptance_check.py
+tests/contract/test_shipped_surface_client_neutrality.py
+tests/contract/test_registry_completeness.py
+tests/contract/test_pin_audit_engine.py
+tests/contract/test_pin_audit_declarations.py
+tests/contract/test_pin_audit_wiring.py
+tests/contract/test_pinning_owner_page.py
+tests/contract/test_doc_consistency_checker.py
+tests/contract/test_structure_review_declarations.py

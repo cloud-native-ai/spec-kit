@@ -1,6 +1,6 @@
 ---
 name: coaching-skills
-description: "教练技能：对指定 Skill 或斜杠命令做真实工作项的预期 vs 实际观察记录，并给出微调建议。当用户提到教练、陪练、观察执行、执行偏差、coaching 时使用。"
+description: "教练技能：对指定 Skill 或斜杠命令做真实工作项的预期 vs 实际观察记录，并给出微调建议；调用形式 `coaching-skills <trainee-name|trainee-path> <work>`。当用户提到教练、陪练、观察执行、执行偏差、coaching 时使用。"
 skill_id: "<SKILL:.specify/skills/coaching-skills/SKILL.md>"
 classification: external
 ---
@@ -317,6 +317,10 @@ Index of every file this skill ships:
 - `no_args` (session-or-status-summary): 以自然语言给出「Coach a Skill or a slash-command (the Trainee) through one real work item: state the expec」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。
 - `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（目标或范围二选一），不猜测执行；回答后按本技能声明的入口继续。
 - `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。
+
+## Delegation Declaration
+
+- `improve-skills` — 执行结束且偏离计划写定后经既有 improve-skills 入口应用计划时触发
 
 ## Wrap-up
 

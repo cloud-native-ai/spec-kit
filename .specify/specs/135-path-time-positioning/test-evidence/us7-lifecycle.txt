@@ -1,0 +1,80 @@
+# T089/T090 — Lifecycle carrier sync + record-based close-out sequence (135-path-time-positioning)
+# captured_at: 2026-12-22T15:50:30Z
+# candidate tree C (CLOSURE_READING_COMMIT): d0ce062ad28876fc408cab2c203b33cabb6d8029
+# payload: .specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json
+# closure reading: exit 0 / verdict=accept / claimed_status=Planned / reasons=[] / waived=[] / final_path pass=6 total=6
+
+## Two-carrier sync (T089 implement notes on candidate tree C; flip in this single close-out commit B)
+
+Candidate tree C (`d0ce062ad`) carried the implement notes with both carriers still `Planned`:
+- `.specify/features/135-path-time-positioning.md`: `**Status**: Planned`; Latest Review implement paragraph; Key Changes item 8; Related Files (Verification / Quickstart Run / Implement Evidence); Status Tracking implement row with Status `Planned`; `**Last Updated**` appended.
+- `.specify/features.md`: 135 row Status `Planned` + implementation readings appended; global `**Last Updated**` appended; `**Total Features**: 128`; only the 135 data row changed.
+
+This single close-out commit B flips both carriers `Planned → Implemented`:
+- `.specify/features/135-path-time-positioning.md`: `**Status**: Planned → Implemented`; Status Tracking implement row Status `Planned → Implemented` + closure reading note; `**Last Updated**` appended with the closure reading identity.
+- `.specify/features.md`: 135 row Status `Planned → Implemented` + implementation/closure readings appended; global `**Last Updated**` appended; `**Total Features**: 128` unchanged; only the 135 data row changed.
+- `.specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json`: engine payload (complete, `--json-out`) from the clean candidate tree C.
+- `.specify/specs/135-path-time-positioning/test-evidence/stage-evidence-index.md`: Stage rows + Closure-use reading identity rows.
+- `.specify/specs/135-path-time-positioning/test-evidence/us7-lifecycle.txt`: this file.
+
+## Reading identity
+
+CLOSURE_READING_COMMIT=d0ce062ad28876fc408cab2c203b33cabb6d8029
+CLOSURE_READING_TREE_STATE=candidate-close-out-tree
+CLOSURE_READING_AT=2026-12-22T15:49:11Z
+closure_reading_command=python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/135-path-time-positioning --repo . --json-out .specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json
+closure_reading_exit_code=0
+closure_reading_verdict=accept
+closure_reading_payload=.specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json
+closure_reading_reasons=none
+closure_reading_waived=none
+closure_reading_claimed_status=Planned
+closure_reading_working_tree=clean (tracked tree clean at the reading: git diff --quiet rc 0, git diff --cached --quiet rc 0; git status --porcelain showed only `?? .specify/specs/135-path-time-positioning/journal.md`, observer-owned and never staged/committed/deleted; the payload write is the reading's only write after the clean check)
+
+## Staging candidate set for close-out commit B
+
+```text
+$ git status --porcelain=v1
+ M .specify/features.md
+ M .specify/features/135-path-time-positioning.md
+?? .specify/specs/135-path-time-positioning/journal.md   (observer-owned; NOT a commit B candidate; never staged/committed/deleted)
+?? .specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json
+?? .specify/specs/135-path-time-positioning/test-evidence/stage-evidence-index.md
+?? .specify/specs/135-path-time-positioning/test-evidence/us7-lifecycle.txt
+```
+
+Candidate set B (5 paths): `.specify/features.md`, `.specify/features/135-path-time-positioning.md`,
+`.specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json`,
+`.specify/specs/135-path-time-positioning/test-evidence/stage-evidence-index.md`,
+`.specify/specs/135-path-time-positioning/test-evidence/us7-lifecycle.txt`.
+
+## Gitignore Discipline classify reading (commit B candidate set)
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py classify \
+    --intended .specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json \
+    --intended .specify/specs/135-path-time-positioning/test-evidence/stage-evidence-index.md \
+    --intended .specify/specs/135-path-time-positioning/test-evidence/us7-lifecycle.txt \
+    --intended .specify/features/135-path-time-positioning.md \
+    --intended .specify/features.md \
+    -- .specify/specs/135-path-time-positioning/test-evidence/closure-verdict.json \
+       .specify/specs/135-path-time-positioning/test-evidence/stage-evidence-index.md \
+       .specify/specs/135-path-time-positioning/test-evidence/us7-lifecycle.txt \
+       .specify/features/135-path-time-positioning.md \
+       .specify/features.md
+rc=0
+results: 5 verdicts={'intended': 5}
+findings: kinds={'tracked-ignored': 47, 'untracked-unignored-outside-candidates': 1}
+untracked-unignored-outside-candidates: ['.specify/specs/135-path-time-positioning/journal.md'] (observer-owned; never staged)
+```
+
+Reading: all 5 staging candidates classify `intended` (rc 0); the single
+`untracked-unignored-outside-candidates` finding is the observer-owned `journal.md` (outside the
+candidate set, never staged); denied candidates never staged.
+
+## Post-commit verification (executed after commit B; B is a child of C)
+
+- `git rev-parse <B>^` == `d0ce062ad28876fc408cab2c203b33cabb6d8029` (CLOSURE_READING_COMMIT = candidate tree C).
+- `git diff --quiet` rc 0 and `git diff --cached --quiet` rc 0 (tracked tree clean); `git status --porcelain` shows only `?? .specify/specs/135-path-time-positioning/journal.md`.
+- commit B file list contains payload (`closure-verdict.json`), identity index (`stage-evidence-index.md`), both lifecycle carriers (`.specify/features/135-path-time-positioning.md`, `.specify/features.md`) and this lifecycle evidence file.
+- Both carriers read Status `Implemented` after B; `**Total Features**: 128` unchanged; only the 135 row changed in `.specify/features.md`.

@@ -1,0 +1,53 @@
+# Clarify binding re-scan evidence — 134-skill-delegation (2026-12-21)
+
+Read-only measurements in this worktree at base 32724fe5f (feature base 8dd79206e5d987b89496f2b2e22330daf2b7f5a6).
+
+## Q-01 — reuse-first Feature binding re-scan (owner: .specify/shared/workflow/feature-integration.md § Feature Binding Rules)
+
+Registry scan (read-only):
+- `.specify/features.md`: 127 feature rows (Total Features: 127 = 127 data rows); the only 134 row is this line's
+  own registration (`Draft`, Spec Path `.specify/specs/134-skill-delegation/requirements.md`).
+- `.specify/features/*.md`: grep -rilE '委派|skill.delegation' hits 11 detail files, all incidental mention
+  (same-author delegation, command/agent delegation wording); none owns skill-to-skill delegation semantics,
+  the two closed forms + selection criteria, delegation input/output contract, recursion/nesting rules,
+  skill-internal delegation declaration/dynamic trigger, or delegation-chain post-processing attribution.
+- Candidate roster re-checked (requirements Related Feature table): 013 Skills Command, 019 Agents Command,
+  027 Team Management, 028 Feedback Mechanism, 058 sdd-loop-driver, 060 decompose-subagent-dispatch,
+  083 meta-skill governance / skill-reference grammar, 095 Super Agent Role, 096 SDD Observer Agent,
+  122 Super<->Sub Communication Channel, 123 Commission Fidelity, 131 Pre-Action Structure Review.
+- Binding-precedent heuristic: no candidate carries a topical sibling spec that absorbed skill-to-skill
+  delegation work (013's siblings cover skill lifecycle/install/stateful attribute; 095/122 cover role and
+  channel; 131 owns pre-action structure review). No sibling precedent argues for bind.
+
+Adjudication: KEEP standalone Feature 134 (`Skill Delegation（技能委派）`, Status `Draft`). No rebind.
+- `.specify/clarify` owns no status transition (feature-integration.md Status State Machine: requirements
+  lands Draft, clarify does not transition) -> Status remains `Draft`; no regression of any other feature row.
+- Registration duties were already discharged at requirements (index row + detail file exist); clarify only
+  records the re-scan outcome in Related Feature, the detail file and the index row's Last Updated cell.
+
+## Q-04 — un-landed `delegation-reuse carrier` adjudication
+
+Measured (read-only):
+- grep -rn 'delegation-reuse' across the workspace source trees (shared/ skills/ templates/ scripts/ tests/
+  docs/ and .specify/specs/): exactly one owner-document mention —
+  `shared/definitions/pre-action-structure-review-definitions.md:37`: "One request yields one shape and one
+  reading record. Internal skill delegation reuses the caller's assessment through the existing
+  delegation-reuse carrier and writes no second record."
+- No declaration file, no engine/script, no test implements or registers any `delegation-reuse carrier`.
+- Additional references exist only in Feature 131's own spec artifacts
+  (`.specify/specs/131-pre-action-structure-review/requirements.md:222` FR-006 and `plan.md`); Feature 131's
+  plan lists `shared/definitions/pre-action-structure-review-definitions.md` and its `.specify/` mirror as
+  feature-delivery paths of line 131.
+- Ownership: the file belongs to Feature 131 (`Ready for Review`); editing it from line 134 would rewrite
+  another feature's owner semantics and collide on a delivered path (`overlap-check` would report overlap).
+
+Adjudication: KEEP as recorded gap; DO NOT modify Feature 131's owner document or its sentence in this
+feature; this feature's owner page, validator and tests MUST NOT cite the carrier as an existing/landed
+mechanism or depend on it. Per-unit wrap-up accounting records (FR-027) are a different record class from the
+pre-action structure-assessment reading record (owner 131), so no semantic conflict is left unowned; the
+owner page records that boundary explicitly. The gap stays for a future line or a 131 revision.
+
+## overlap-check baseline (read-only, before clarify edits)
+
+command: python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/134-skill-delegation --repo .
+result: decision=clear checked=1 overlaps=0 note="current feature has no declaration artifact" rc=0

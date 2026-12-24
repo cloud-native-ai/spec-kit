@@ -1,0 +1,22 @@
+# Dated measurements — 134-skill-delegation requirements (2026-12-21; repo worktree at feature base 8dd79206e + observer commit 589c6fe91)
+# All values measured read-only in this worktree on 2026-12-21.
+skills.external.count: 18
+skills.internal.count: 43
+command_templates.count: 33
+command_templates_mention_skill: 30
+command_templates_runtime_path: 28
+command_templates_skill_delegation_heading: 5
+command_templates_skill_delegation_list: history.md implement.md instructions.md interview.md plan.md 
+skill_wrapup_probe_rows: 62
+delegation_reuse_mentions: 1 (only shared/definitions/pre-action-structure-review-definitions.md:37)
+skill_delegation_owner_hits: 0 in source text (shared/ skills/ templates/ scripts/ docs/; __pycache__ binary artifacts excluded)
+brief_section_1_1_quote_chars: 278
+requirements.md_lines: 442 (validator split count; file ends with newline)
+validator_scanned: 442 lines, 44 definition rows, 10 shared strings; 0 error / 0 warning
+pre_analyze_requirements: decision=pass errors=0 advisories=0 fr=34 sc=10
+flow_class_lookup_after: execution / - / source=declaration (rc=0)
+features_rows: 127 / Total Features: **Total Features**: 127
+sync_mirrors_check: rc=0 (shared/ == .specify/shared/ 148 files byte-identical)
+skill_cross_reference_files (excluding self skill_id): 9 — merge-skills->create-skills; create-tasks->implement-feature; manage-instructions->memory-recall,memory-record; manage-todo->memory-recall,memory-record; review-feature-quality->code-review,review-sdd-process; review-sdd-process->code-review; run-team->create-team; sanitize-materials->create-requirements; view-team->create-team
+driver_delegations: sdd-loop-driver/SKILL.md:198-199 create-agent/run-agent; :192 sdd-project-setup/sdd-house-keeping soft handoff
+owner_line_anchors: superagent-definitions.md 269L (role 5 / edges 15 / depth 34 / protocol 42 / termination 123 / role-transition 202 / zero-second-mechanism 246); subagent-definitions.md 224L (concurrency 23 / pre-action 33 / workdir 67 / modes 85 / mode-selection 106 / governance 187 / anti-nesting 195 / chain-203 / virtual-205 / one-run-207); feedback-step.md 372L (nesting 150-152 / run-determination 156 / embedded 251 / threshold 287 / notes 359); review.md:164 four-units; stage-prompts.md (skeleton 5 / read-only variant 65-70 / independent-verification accounting 94); run-determination.py 1830L (simple skip 1479 / duplicate 1483); feedback-utils.py 3152L (duplicate 943-963); exec-quant.py 1540L (unit_types 66 / unit_type_of 256)

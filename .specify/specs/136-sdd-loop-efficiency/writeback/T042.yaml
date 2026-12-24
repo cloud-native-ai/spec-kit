@@ -1,0 +1,5 @@
+task: T042
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/notes/quickstart-run.md ; quickstart S-1..S-10 rehearsed via run-tests.sh (S-1 10 passed, S-2 26 passed, S-3 246 passed, S-4 29 passed, S-5 24/8/8/1 passed identical result sets, S-6 sync-mirrors rc=0 + 2 passed, S-7 all gates rc=0, S-8 11 baseline-only failures/166 passed, S-9 scope closure VIOLATION 0, S-10 reserved full slots not re-run)"
+at: "2026-12-22T17:56:00Z"

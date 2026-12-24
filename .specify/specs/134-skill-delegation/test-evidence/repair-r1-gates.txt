@@ -1,0 +1,191 @@
+# repair-r1 gate readings — 134-skill-delegation — 2026-12-21
+# Captured at: 2026-12-21T08:41:15Z UTC; all commands run from the worktree root
+# worktree = /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# branch = 134-skill-delegation; HEAD = 9be09ff183347483ad91c25e6ab654a02a603798; feature base = 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+
+## 1. validate-requirements
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/134-skill-delegation/requirements.md
+file: .specify/specs/134-skill-delegation/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 465 lines, 44 definition rows, 15 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## pre-analyze-check --stage requirements
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/134-skill-delegation --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=181 waived=0
+{"stage": "requirements", "decision": "pass", "summary": {"errors": 0, "advisories": 181, "waived": 0, "fr": 34, "sc": 10, "tasks": 91, "clauses": 60, "files": 13}, "checked_at": "2026-12-21T08:41:15Z"}
+findings by check: {"('missing-path', 'advisory')": 181}
+exit=0
+
+## pre-analyze-check --stage plan
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/134-skill-delegation --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=181 waived=0
+{"stage": "plan", "decision": "pass", "summary": {"errors": 0, "advisories": 181, "waived": 0, "fr": 34, "sc": 10, "tasks": 91, "clauses": 60, "files": 13}, "checked_at": "2026-12-21T08:41:15Z"}
+findings by check: {"('missing-path', 'advisory')": 181}
+exit=0
+
+## pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/134-skill-delegation --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=181 waived=0
+{"stage": "tasks", "decision": "pass", "summary": {"errors": 0, "advisories": 181, "waived": 0, "fr": 34, "sc": 10, "tasks": 91, "clauses": 60, "files": 13}, "checked_at": "2026-12-21T08:41:15Z"}
+findings by check: {"('missing-path', 'advisory')": 181}
+exit=0
+
+## 5. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/134-skill-delegation/tasks.md
+PASS: .specify/specs/134-skill-delegation/tasks.md — 0 error(s), 0 warning(s)
+exit=0
+
+## 6. validate-decision-tensions
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/134-skill-delegation
+spec: .specify/specs/134-skill-delegation
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 566 lines, 3 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+exit=0
+
+## 7. audit-plan-changes
+$ python3 skills/external/sdd-loop-driver/scripts/audit-plan-changes.py --repo . --base 896b3f05d --head HEAD --plan-owned plan.md --plan-owned data-model.md --plan-owned contracts --plan-owned quickstart.md --plan-owned research.md --plan-owned feature-ref.md --declarations .specify/specs/134-skill-delegation/test-evidence/repair-r1-plan-edits.txt
+{
+  "base": "896b3f05d983c4138bb685a550fe8838860e6c7e",
+  "head": "9be09ff183347483ad91c25e6ab654a02a603798",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/134-skill-delegation/contracts/owner-and-boundaries.contract.md",
+    ".specify/specs/134-skill-delegation/contracts/postprocessing-and-delivery.contract.md",
+    ".specify/specs/134-skill-delegation/contracts/recursion-and-declaration.contract.md",
+    ".specify/specs/134-skill-delegation/data-model.md",
+    ".specify/specs/134-skill-delegation/feature-ref.md",
+    ".specify/specs/134-skill-delegation/plan.md",
+    ".specify/specs/134-skill-delegation/research.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: plan.md — a2-F001 converge scope-closure formula to SC-010 single owner; a1-F003 align owner editable/read-only split; a1-F002 roster single-source pointer；分类=minor",
+    "PLAN-EDIT: data-model.md — a2-F001 I-14 scope-closure formula points to SC-010 single owner；分类=minor",
+    "PLAN-EDIT: feature-ref.md — a2-F001 §8 review rule points to SC-010; a1-F001/F004 SC-010 evidence pointers；分类=minor",
+    "PLAN-EDIT: contracts/owner-and-boundaries.contract.md — a1-F001/F004 C-12 unique verbatim predicate, EAS snapshot, worktree-inclusive command, dirty baseline；分类=minor",
+    "PLAN-EDIT: contracts/recursion-and-declaration.contract.md — a1-F002 C-30/C-34 roster single source in fact driver_loop_targets；分类=minor",
+    "PLAN-EDIT: contracts/postprocessing-and-delivery.contract.md — a2-F001 C-58 scope-closure pointer to SC-010; a3-F002 C-46 and C-55 install-state pointer path；分类=minor",
+    "PLAN-EDIT: research.md — a1-F002 R-02 roster single source in fact; a3-F002 R-09 install-state pointer path；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/134-skill-delegation/contracts/owner-and-boundaries.contract.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/134-skill-delegation/contracts/postprocessing-and-delivery.contract.md",
+      "added": 4,
+      "deleted": 4
+    },
+    {
+      "path": ".specify/specs/134-skill-delegation/contracts/recursion-and-declaration.contract.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/134-skill-delegation/data-model.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/134-skill-delegation/feature-ref.md",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": ".specify/specs/134-skill-delegation/plan.md",
+      "added": 6,
+      "deleted": 6
+    },
+    {
+      "path": ".specify/specs/134-skill-delegation/research.md",
+      "added": 2,
+      "deleted": 2
+    }
+  ]
+}
+exit=0
+
+## 8. validate-checklist
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/134-skill-delegation/checklists/requirements-quality-2026-12-21.md --requirements .specify/specs/134-skill-delegation/requirements.md --json
+{
+  "file": ".specify/specs/134-skill-delegation/checklists/requirements-quality-2026-12-21.md",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "chk-contiguous",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "traceability",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "forbidden-leading",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "file-line",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "soft-cap",
+      "status": "pass",
+      "count": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {
+    "lines": 104,
+    "items": 40,
+    "traceable": 40,
+    "traceability_ratio": 1.0
+  }
+}
+exit=0
+
+## 9. flow-class-check lookup
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:134-skill-delegation
+unit_id: spec:134-skill-delegation
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+

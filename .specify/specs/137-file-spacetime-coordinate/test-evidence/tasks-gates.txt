@@ -1,0 +1,47 @@
+# Deterministic gates — 137-file-spacetime-coordinate (tasks stage)
+# Date: 2026-12-23 · stage: tasks · worktree root: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate
+# stage_base: 0cf0049310082032d309f6668d1828d005e2bcd0 (plan close-out checkpoint 03)
+# Test budget: docs-only stage (tasks artifacts only) — E3 status=not-run-docs-only (test-evidence/tasks.jsonl); no pytest run.
+
+## 1. Coverage baseline freeze
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/137-file-spacetime-coordinate --freeze > .specify/specs/137-file-spacetime-coordinate/coverage-baseline.txt
+rc=0
+# frozen-from: .specify/specs/*/contracts/* excluding 137-file-spacetime-coordinate | owner-forms: md-bold-closed,md-bold-paren,md-heading,yaml-openapi,yaml-assertions,md-none (md-none named, never silently covered) | clause-rules: shared/definitions/contract-clause-definitions.md | per-form counts: notes/clause-form-census.md | base-sha: 0cf004931008 | files: 458 (parsed 351 + named 107)
+lines=787 (2 header + 785 names)
+
+## 2. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/137-file-spacetime-coordinate/tasks.md
+PASS: .specify/specs/137-file-spacetime-coordinate/tasks.md — 0 error(s), 0 warning(s)
+rc=0
+
+## 3. decomposition-check --mode tasks
+$ python3 skills/external/sdd-loop-driver/scripts/decomposition-check.py --mode tasks --requirements .specify/specs/137-file-spacetime-coordinate/requirements.md --tasks .specify/specs/137-file-spacetime-coordinate/tasks.md
+{"mode": "tasks", "decision": "proceed", "measured": {"fr_count": 22, "task_count": 60, "fr_ceiling": 120, "task_ceiling": 160}, "reasons": [], "checked_at": "2026-12-23T04:43:54Z"}
+rc=0
+
+## 4. pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/137-file-spacetime-coordinate --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=10 waived=0
+rc=0
+# 10 advisories are all severity=advisory check=missing-path: 6 pre-existing from quickstart/contract temp-fixture or example paths, 4 from tasks.md lines naming client-neutrality banned-pattern examples and not-yet-created path classes; 0 error.
+
+## 5. account-clause-coverage (claim-time accounting)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/137-file-spacetime-coordinate
+13:claimed clauses (this feature): 52
+14:baseline: .specify/specs/137-file-spacetime-coordinate/coverage-baseline.txt (785 names)
+801:uncovered beyond baseline: 0
+804:FR universe: 22
+805:FR claimed: 22
+806:FR uncovered: 0
+808:companion (must be non-empty on a green run): claimed clauses 52, scanned files 461, clause universe 3703, FR universe 22
+814:status: ok
+rc=0
+
+## 6. flow-class-check lookup (read once at stage start, saved in test-evidence/tasks-flow-class.txt)
+unit_id: spec:137-file-spacetime-coordinate
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false

@@ -1,0 +1,305 @@
+# US6 T041 — commission fidelity and scope-closure audit (136-sdd-loop-efficiency)
+# date: 2026-12-23 (UTC) / recorded by: implement-wp07
+
+## Feature base and change set
+
+feature_base: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+head_at_audit: ee737b3258286b2c88c7cfdbdb37b3bf4a8fca93 (plus working-tree files listed below; commit 2 adds only this package's evidence/writeback files)
+comparison_unit: (git diff --name-only base..HEAD) UNION (git ls-files --others --exclude-standard) UNION self
+committed_paths: 200
+untracked_paths: 10
+total_classified: 211
+
+## Classification (SC-008 allowed-delta)
+
+EAS-member (plan Expected Artifact Set named members; 50 declared, 49 present, verification.md is T044 output): 49
+spec-subtree-evidence (.specify/specs/136-sdd-loop-efficiency/ evidence class): 134
+wrap-up-record (.specify/{session,feedback,exec-quant/records,retention/closeout}/): 26
+driver-observer-mechanism (attributed outside literal 4 classes; see note): 2
+VIOLATION: 0
+violation_count: 0
+scope_closure_verdict: PASS
+
+### Attribution note — driver-observer-mechanism (2 paths, not authored by US1–US6)
+- .qoder/agents/sdd-observer-136-sdd-loop-efficiency.agent.md
+- .specify/agents/instances/sdd-observer-136-sdd-loop-efficiency.agent.md
+These are the line's 096 observer-lifecycle instance files created by the driver in prior-stage
+commit 3116e2d28 ("chore(136-sdd-loop-efficiency): observer instance — sdd-observer-136-sdd-loop-efficiency"),
+recorded in requirements.md:60 as prior-stage completion commit and journal.md:6 `observer_instance`;
+SKILL.md § Subagent Create & Dispatch Delegation records `.specify/agents/instances/<slug>.agent.md` as the
+instance output and `.qoder/agents/` is the renderer-produced host surface (agent-definitions.md).
+They are mechanism/runtime artifacts of the driver, not implementation changes of this line; not a violation.
+
+## Verbatim commission fidelity (FR-001 / SC-008)
+
+requirements_input_chars: 283
+requirements_input_bytes_utf8: 453
+requirements_input_sha256: f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+expected: 283 chars / 453 bytes / f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+recompute_verdict: PASS
+recorded_against: .specify/specs/136-sdd-loop-efficiency/test-evidence/verbatim-check.txt (T041 recompute block appended; matches canonical_* values)
+
+## Gitignore gate classify (staging candidates for this package's commit)
+
+command: python3 .specify/scripts/python/gitignore-gate.py classify --intended .specify/specs/136-sdd-loop-efficiency/test-evidence/us6-neutrality-scope.txt --intended .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite.txt --intended .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-failed.txt --intended .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-new-failures.txt --intended .specify/specs/136-sdd-loop-efficiency/test-evidence/verbatim-check.txt --intended .specify/specs/136-sdd-loop-efficiency/test-evidence/scope-closure.txt --intended .specify/specs/136-sdd-loop-efficiency/writeback/T037.yaml --intended .specify/specs/136-sdd-loop-efficiency/writeback/T038.yaml --intended .specify/specs/136-sdd-loop-efficiency/writeback/T039.yaml --intended .specify/specs/136-sdd-loop-efficiency/writeback/T040.yaml --intended .specify/specs/136-sdd-loop-efficiency/writeback/T041.yaml -- .specify/specs/136-sdd-loop-efficiency/test-evidence/us6-neutrality-scope.txt .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite.txt .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-failed.txt .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-new-failures.txt .specify/specs/136-sdd-loop-efficiency/test-evidence/verbatim-check.txt .specify/specs/136-sdd-loop-efficiency/test-evidence/scope-closure.txt .specify/specs/136-sdd-loop-efficiency/writeback/T037.yaml .specify/specs/136-sdd-loop-efficiency/writeback/T038.yaml .specify/specs/136-sdd-loop-efficiency/writeback/T039.yaml .specify/specs/136-sdd-loop-efficiency/writeback/T040.yaml .specify/specs/136-sdd-loop-efficiency/writeback/T041.yaml
+rc: 0
+results:
+  intended -> .specify/specs/136-sdd-loop-efficiency/test-evidence/us6-neutrality-scope.txt
+  intended -> .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite.txt
+  intended -> .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-failed.txt
+  intended -> .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-new-failures.txt
+  intended -> .specify/specs/136-sdd-loop-efficiency/test-evidence/verbatim-check.txt
+  intended -> .specify/specs/136-sdd-loop-efficiency/test-evidence/scope-closure.txt
+  intended -> .specify/specs/136-sdd-loop-efficiency/writeback/T037.yaml
+  intended -> .specify/specs/136-sdd-loop-efficiency/writeback/T038.yaml
+  intended -> .specify/specs/136-sdd-loop-efficiency/writeback/T039.yaml
+  intended -> .specify/specs/136-sdd-loop-efficiency/writeback/T040.yaml
+  intended -> .specify/specs/136-sdd-loop-efficiency/writeback/T041.yaml
+findings_summary: 47 pre-existing tracked-ignored fixture/log entries + journal.md kind=untracked-unignored-outside-candidates (journal.md intentionally NOT staged)
+denied_candidates_staged: 0
+
+## Hard-boundary confirmations (FR-022)
+
+- no push: branch `136-sdd-loop-efficiency` has no upstream configured (`git rev-parse --abbrev-ref @{u}` -> fatal: no upstream); all commits are local; no remote ref updated.
+- no 135-line artifacts: paths containing "135" in change set = 0
+- main-repo dirty files untouched: main repo status = ' M .specify/trigger/index.json'; .specify/trigger/index.json diff in this line = 0 paths (pre-existing dirty file left as-is)
+- no --no-verify: all commits made through normal git commit; no hook bypass recorded.
+- no deleted/skipped/relaxed assertions: tests diff deleted lines = 3 (two old stage-prompts SHA-256 pins replaced by new-content hashes; one make_plan call line extended with write_isolation), added skip/xfail lines = 0
+- templates/commands/ diff = 0; per-tool command copies diff = 0; .specify/glossary.md diff = 0; shared/ diff = 0; pyproject.toml diff = 0; sync-mirrors --check rc = 0.
+
+git_status_porcelain_at_audit:
+   M .specify/specs/136-sdd-loop-efficiency/test-evidence/verbatim-check.txt
+  ?? .specify/specs/136-sdd-loop-efficiency/journal.md
+  ?? .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-failed.txt
+  ?? .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-new-failures.txt
+  ?? .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite.txt
+  ?? .specify/specs/136-sdd-loop-efficiency/test-evidence/us6-neutrality-scope.txt
+  ?? .specify/specs/136-sdd-loop-efficiency/writeback/T037.yaml
+  ?? .specify/specs/136-sdd-loop-efficiency/writeback/T038.yaml
+  ?? .specify/specs/136-sdd-loop-efficiency/writeback/T039.yaml
+  ?? .specify/specs/136-sdd-loop-efficiency/writeback/T040.yaml
+  ?? .specify/specs/136-sdd-loop-efficiency/writeback/T041.yaml
+
+## Full classified path list (211 paths)
+
+### EAS-member (49)
+- .specify/agents/templates/sdd-implement-coordinator.agent.md
+- .specify/agents/templates/sdd-implement-executor.agent.md
+- .specify/anchoring/136-sdd-loop-efficiency/anchor.md
+- .specify/features.md
+- .specify/features/136-sdd-loop-efficiency.md
+- .specify/skills/internal/create-tasks/SKILL.md
+- .specify/skills/internal/implement-feature/SKILL.md
+- .specify/skills/sdd-loop-driver/SKILL.md
+- .specify/skills/sdd-loop-driver/references/decomposition-model.md
+- .specify/skills/sdd-loop-driver/references/dispatch-recipes.md
+- .specify/skills/sdd-loop-driver/references/efficiency-model.md
+- .specify/skills/sdd-loop-driver/references/stage-prompts.md
+- .specify/skills/sdd-loop-driver/references/state-awareness.md
+- .specify/skills/sdd-loop-driver/scripts/wp-gate.py
+- .specify/specs/070-subagent-task-teams/contracts/wp-gate.md
+- .specify/specs/136-sdd-loop-efficiency/contracts/context-budget.contract.md
+- .specify/specs/136-sdd-loop-efficiency/contracts/parallel-admission-and-merge.contract.md
+- .specify/specs/136-sdd-loop-efficiency/contracts/prompt-discipline.contract.md
+- .specify/specs/136-sdd-loop-efficiency/contracts/test-invocation-convention.contract.md
+- .specify/specs/136-sdd-loop-efficiency/data-model.md
+- .specify/specs/136-sdd-loop-efficiency/feature-ref.md
+- .specify/specs/136-sdd-loop-efficiency/handoff.md
+- .specify/specs/136-sdd-loop-efficiency/plan.md
+- .specify/specs/136-sdd-loop-efficiency/quickstart.md
+- .specify/specs/136-sdd-loop-efficiency/research.md
+- .specify/specs/136-sdd-loop-efficiency/tasks.md
+- .specify/teams/136-sdd-loop-efficiency/team.md
+- agents/sdd-implement-coordinator.agent.md
+- agents/sdd-implement-executor.agent.md
+- docs/reference/skills/sdd-loop-driver.md
+- skills/external/sdd-loop-driver/SKILL.md
+- skills/external/sdd-loop-driver/references/decomposition-model.md
+- skills/external/sdd-loop-driver/references/dispatch-recipes.md
+- skills/external/sdd-loop-driver/references/efficiency-model.md
+- skills/external/sdd-loop-driver/references/stage-prompts.md
+- skills/external/sdd-loop-driver/references/state-awareness.md
+- skills/external/sdd-loop-driver/scripts/wp-gate.py
+- skills/internal/create-tasks/SKILL.md
+- skills/internal/implement-feature/SKILL.md
+- tests/contract/test_concurrency_high_order.py
+- tests/contract/test_sdd_loop_driver_context_budget.py
+- tests/contract/test_sdd_loop_driver_package_merge.py
+- tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py
+- tests/contract/test_sdd_loop_driver_test_invocation_convention.py
+- tests/contract/test_sdd_loop_driver_wp_coordination.py
+- tests/contract/test_sdd_loop_driver_wp_gate.py
+- tests/contract/test_skill_delegation_owner_contract.py
+- tests/integration/test_skill_delegation_postprocessing.py
+- tests/unit/test_wp_gate.py
+
+### spec-subtree-evidence (134)
+- .specify/specs/136-sdd-loop-efficiency/baseline-failed.txt
+- .specify/specs/136-sdd-loop-efficiency/checklists/requirements-quality-2026-12-23.md
+- .specify/specs/136-sdd-loop-efficiency/checklists/requirements.md
+- .specify/specs/136-sdd-loop-efficiency/checkpoints/01-requirements.md
+- .specify/specs/136-sdd-loop-efficiency/checkpoints/02-clarify.md
+- .specify/specs/136-sdd-loop-efficiency/checkpoints/03-plan.md
+- .specify/specs/136-sdd-loop-efficiency/checkpoints/04-tasks.md
+- .specify/specs/136-sdd-loop-efficiency/checkpoints/05-checklist.md
+- .specify/specs/136-sdd-loop-efficiency/checkpoints/06-analyze.md
+- .specify/specs/136-sdd-loop-efficiency/coverage-baseline.txt
+- .specify/specs/136-sdd-loop-efficiency/journal.md
+- .specify/specs/136-sdd-loop-efficiency/notes/pre-change-measurements.md
+- .specify/specs/136-sdd-loop-efficiency/requirements.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze.jsonl
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/a1-findings.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/a2-findings.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/a3-findings.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/merged-report.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/r2-a1-findings.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/r2-a2-findings.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/r2-a3-findings.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/verify-a1-f001.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/verify-a1-f002.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/analyze/verify-a3-f001.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/baseline-slot.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/candidate-binding.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/checklist-gates.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/checklist-selfcheck.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/checklist-spec-readings.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/checklist-validator-requirements-quality-2026-12-23.json
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/checklist.jsonl
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/clarify-binding-rescan.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/clarify-gates.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/clarify-owner-facts.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/clarify.jsonl
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/closed-set-baseline.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/coverage-accounting-analyze.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/coverage-accounting.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/driver-u4-gates-checklist.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/driver-u4-gates-clarify.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/driver-u4-gates-plan.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/driver-u4-gates-requirements.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/driver-u4-gates-tasks.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/e2-baseline-rc.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/e2-baseline-run.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/flow-class-lookup-before.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/flow-class-lookup.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-failed.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-new-failures.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/handoff-territory-check.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/implement.jsonl
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/measurements-2026-12-22.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/plan-audit.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/plan-gates.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/plan-measurements.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/plan-sweep.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/plan.jsonl
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/pre-analyze.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/repair-r1-gates.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/repair-r1-plan-edits.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/repair-r1.md
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/requirements-validator.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/requirements.jsonl
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/scope-closure.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/tasks-gates.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/tasks.jsonl
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us1-guard.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us1-hash-repin.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us1-mutation.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us1-red-run.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us2-guard.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us2-mutation.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us2-red-run.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us3-guard.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us3-mutation.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us3-red-run.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us4-guard.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us4-red-run.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us5-guard.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us5-invocation-readings.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us5-mutation.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us5-red-run.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us6-mirrors.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/us6-neutrality-scope.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/verbatim-check-implement.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/verbatim-check.txt
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/workspace-checklist.json
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/workspace-clarify.json
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/workspace-requirements.json
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/wp-gate-plan-implement.json
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/wp-gate-preflight-implement.json
+- .specify/specs/136-sdd-loop-efficiency/test-evidence/wp-wave-readings.md
+- .specify/specs/136-sdd-loop-efficiency/writeback/T001.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T002.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T003.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T004.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T005.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T006.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T007.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T008.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T009.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T010.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T011.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T012.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T013.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T014.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T015.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T016.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T017.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T018.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T019.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T020.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T021.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T022.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T023.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T024.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T025.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T026.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T027.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T028.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T029.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T030.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T031.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T032.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T033.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T034.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T035.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T036.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T037.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T038.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T039.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T040.yaml
+- .specify/specs/136-sdd-loop-efficiency/writeback/T041.yaml
+
+### wrap-up-record (26)
+- .specify/exec-quant/records/20261222T155203028557Z-13a1f4fe.json
+- .specify/exec-quant/records/20261222T160235399170Z-e014f70f.json
+- .specify/exec-quant/records/20261222T162541486969Z-0b5ffa29.json
+- .specify/exec-quant/records/20261222T163828243594Z-51463d2b.json
+- .specify/exec-quant/records/20261222T164522101656Z-07553c8f.json
+- .specify/exec-quant/records/20261222T164932147459Z-d7486670.json
+- .specify/exec-quant/records/20261222T165958902224Z-9d66846c.json
+- .specify/feedback/20261222T155207Z-speckit-requirements.md
+- .specify/feedback/20261222T160235Z-speckit-clarify.md
+- .specify/feedback/20261222T162559Z-speckit-plan.md
+- .specify/feedback/20261222T163836Z-speckit-tasks.md
+- .specify/feedback/20261222T164522Z-skill-create-team.md
+- .specify/feedback/20261222T164940Z-speckit-checklist.md
+- .specify/feedback/20261222T165959Z-skill-analyze-artifacts.md
+- .specify/retention/closeout/20261222T155217Z-r20261222T154500Z-136a-136-sdd-loop-efficiency-requirements.md
+- .specify/retention/closeout/20261222T160248Z-r20261222T154500Z-136a-136-sdd-loop-efficiency-clarify.md
+- .specify/retention/closeout/20261222T162602Z-r20261222T154500Z-136a-136-sdd-loop-efficiency-plan.md
+- .specify/retention/closeout/20261222T163839Z-r20261222T154500Z-136a-136-sdd-loop-efficiency-tasks.md
+- .specify/retention/closeout/20261222T164943Z-r20261222T154500Z-136a-136-sdd-loop-efficiency-checklist.md
+- .specify/retention/closeout/20261222T170008Z-r20261222T154500Z-136a-136-sdd-loop-efficiency-repair-r1.md
+- .specify/retention/closeout/20261222T170758Z-r20261222T154500Z-136a-136-sdd-loop-efficiency-analyze.md
+- .specify/session/20261222T155200Z-run-determination-speckit-requirements-r20261222t154500z-136.md
+- .specify/session/20261222T160239Z-run-determination-speckit-clarify-r20261222t154500z-136a.md
+- .specify/session/20261222T162524Z-run-determination-speckit-plan-r20261222t154500z-136a.md
+- .specify/session/20261222T163827Z-run-determination-speckit-tasks-r20261222t154500z-136a.md
+- .specify/session/20261222T164931Z-run-determination-speckit-checklist-r20261222t154500z-136a.md
+
+### driver-observer-mechanism (2)
+- .qoder/agents/sdd-observer-136-sdd-loop-efficiency.agent.md
+- .specify/agents/instances/sdd-observer-136-sdd-loop-efficiency.agent.md
+
+### VIOLATION (0)
+

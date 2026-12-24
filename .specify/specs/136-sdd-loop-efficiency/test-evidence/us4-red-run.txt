@@ -1,0 +1,33 @@
+# T027 — Direction-3 (US4) package-merge red run (before editing decomposition-model.md)
+
+captured_at: 2026-12-23T00:00:00Z
+task: T027
+worktree: 136-sdd-loop-efficiency-wp05
+pre_implementation_state: T026 test module added; skills/external/sdd-loop-driver/references/decomposition-model.md unmodified (no §13 merge rules yet)
+
+## command (verbatim T027)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_package_merge.py -q
+
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_sdd_loop_driver_package_merge.py -q
+  # test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+
+rc: 1
+result_summary: 1 failed, 28 passed in 0.09s
+no_syntax_or_collection_errors: true
+
+## failing test at red state (named §13/§15 owner rule guard)
+1. tests/contract/test_sdd_loop_driver_package_merge.py::test_pa10_owner_section13_and_section15_carry_merge_and_verifier_rules
+
+assertion summary:
+  AssertionError: section 13 missing merge rule token: Pure evidence/doc small-package merge
+  assert 'Pure evidence/doc small-package merge' in <section 13 text>
+  tests/contract/test_sdd_loop_driver_package_merge.py:860
+
+## test-only merge model and verdict fixtures pass at red state
+- 28 passed: positive 3->1 merge, deterministic greedy grouping/permutation, whitelist negatives (forbidden roots + traversal + symlink), bounded overflow / max_turns range, dependency cycle, merge-introduced cycle, missing/unreadable/malformed/ambiguous verdict fail-closed + dependent blocked (all exercised by the self-contained test-only merge_packages() model; no runtime script added)
+
+## raw output tail
+............................F                                            [100%]
+FAILED tests/contract/test_sdd_loop_driver_package_merge.py::test_pa10_owner_section13_and_section15_carry_merge_and_verifier_rules
+1 failed, 28 passed in 0.09s

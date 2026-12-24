@@ -1,0 +1,99 @@
+# T083 — Mirror-proofread all obligations (134-skill-delegation)
+# captured_at: 2026-12-21T10:16:14Z
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 12c53dd6587033d25e3a36512fe27c59d6938358
+# feature_base: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+# clauses: contracts/postprocessing-and-delivery.contract.md#C-57
+
+## 1. sync-mirrors.py --check (no NEW drift vs T001 baseline)
+
+Command:
+`python3 scripts/python/sync-mirrors.py --check`
+
+Output:
+```text
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (145 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (150 files, byte-identical)
+rc=0
+```
+
+Baseline (T001, notes/pre-change-measurements.md §5): templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 144 / shared 148 files byte-identical; 6 projections ok; rc=0.
+Current: templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 145 (+1 new scripts/python/skill-delegation-check.py) / shared 150 (+2 new: skill-delegation-definitions.md, declarations/facts/skill-delegation.yaml); 6 projections ok; rc=0. No NEW drift.
+
+## 2. GATE-2 Mirror Obligations — source <-> mirror cmp (byte-identical)
+
+| Obligation row | source | mirror | cmp |
+|---|---|---|---|
+| 1 owner doc | `shared/definitions/skill-delegation-definitions.md` | `.specify/shared/definitions/skill-delegation-definitions.md` | identical (rc 0) |
+| 2 fact | `shared/declarations/facts/skill-delegation.yaml` | `.specify/shared/declarations/facts/skill-delegation.yaml` | identical (rc 0) |
+| 3 contract.yaml | `shared/declarations/contract.yaml` | `.specify/shared/declarations/contract.yaml` | identical (rc 0) |
+| 4 subagent-definitions | `shared/definitions/subagent-definitions.md` | `.specify/shared/definitions/subagent-definitions.md` | identical (rc 0) |
+| 5 framework-map | `shared/definitions/framework-map.md` | `.specify/shared/definitions/framework-map.md` | identical (rc 0) |
+| 6 checker | `scripts/python/skill-delegation-check.py` | `.specify/scripts/python/skill-delegation-check.py` | identical (rc 0) |
+| 7 create-new-skill.sh | `scripts/bash/create-new-skill.sh` | `.specify/scripts/bash/create-new-skill.sh` | identical (rc 0) |
+| 8 skills-template | `templates/skills-template.md` | `.specify/templates/skills-template.md` | identical (rc 0) |
+| 9a skills.md -> .specify/templates/skills.md | `templates/skills.md` | `.specify/templates/skills.md` | identical (rc 0) |
+| 9b skills.md -> .specify/skills.md (manual dual-write) | `templates/skills.md` | `.specify/skills.md` | identical (rc 0) |
+| 9c .specify/templates/skills.md triple check | `.specify/templates/skills.md` | `.specify/skills.md` | identical (rc 0) |
+
+## 3. 13 touched skill source files <-> .specify/skills/** projections (cmp)
+
+| # | source | mirror | cmp |
+|---|---|---|---|
+| 1 | `skills/external/coaching-skills/SKILL.md` | `.specify/skills/coaching-skills/SKILL.md` | identical (rc 0) |
+| 2 | `skills/external/create-skills/references/skill-creation-quality-checklist.md` | `.specify/skills/create-skills/references/skill-creation-quality-checklist.md` | identical (rc 0) |
+| 3 | `skills/external/create-skills/SKILL.md` | `.specify/skills/create-skills/SKILL.md` | identical (rc 0) |
+| 4 | `skills/external/humanize-conclusion/SKILL.md` | `.specify/skills/humanize-conclusion/SKILL.md` | identical (rc 0) |
+| 5 | `skills/external/improve-skills/SKILL.md` | `.specify/skills/improve-skills/SKILL.md` | identical (rc 0) |
+| 6 | `skills/external/sdd-house-keeping/SKILL.md` | `.specify/skills/sdd-house-keeping/SKILL.md` | identical (rc 0) |
+| 7 | `skills/external/sdd-loop-driver/SKILL.md` | `.specify/skills/sdd-loop-driver/SKILL.md` | identical (rc 0) |
+| 8 | `skills/external/sdd-project-setup/SKILL.md` | `.specify/skills/sdd-project-setup/SKILL.md` | identical (rc 0) |
+| 9 | `skills/internal/manage-instructions/SKILL.md` | `.specify/skills/internal/manage-instructions/SKILL.md` | identical (rc 0) |
+| 10 | `skills/internal/manage-todo/SKILL.md` | `.specify/skills/internal/manage-todo/SKILL.md` | identical (rc 0) |
+| 11 | `skills/internal/research-feature/SKILL.md` | `.specify/skills/internal/research-feature/SKILL.md` | identical (rc 0) |
+| 12 | `skills/internal/run-agent/SKILL.md` | `.specify/skills/internal/run-agent/SKILL.md` | identical (rc 0) |
+| 13 | `skills/internal/run-skills/SKILL.md` | `.specify/skills/internal/run-skills/SKILL.md` | identical (rc 0) |
+
+Touched skill count: 13 (expected 13).
+
+## 4. Raw cmp exit codes
+
+```text
+cmp shared/definitions/skill-delegation-definitions.md .specify/shared/definitions/skill-delegation-definitions.md -> rc=0
+cmp shared/declarations/facts/skill-delegation.yaml .specify/shared/declarations/facts/skill-delegation.yaml -> rc=0
+cmp shared/declarations/contract.yaml .specify/shared/declarations/contract.yaml -> rc=0
+cmp shared/definitions/subagent-definitions.md .specify/shared/definitions/subagent-definitions.md -> rc=0
+cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md -> rc=0
+cmp scripts/python/skill-delegation-check.py .specify/scripts/python/skill-delegation-check.py -> rc=0
+cmp scripts/bash/create-new-skill.sh .specify/scripts/bash/create-new-skill.sh -> rc=0
+cmp templates/skills-template.md .specify/templates/skills-template.md -> rc=0
+cmp templates/skills.md .specify/templates/skills.md -> rc=0
+cmp templates/skills.md .specify/skills.md -> rc=0
+cmp .specify/templates/skills.md .specify/skills.md -> rc=0
+cmp skills/external/coaching-skills/SKILL.md .specify/skills/coaching-skills/SKILL.md -> rc=0
+cmp skills/external/create-skills/references/skill-creation-quality-checklist.md .specify/skills/create-skills/references/skill-creation-quality-checklist.md -> rc=0
+cmp skills/external/create-skills/SKILL.md .specify/skills/create-skills/SKILL.md -> rc=0
+cmp skills/external/humanize-conclusion/SKILL.md .specify/skills/humanize-conclusion/SKILL.md -> rc=0
+cmp skills/external/improve-skills/SKILL.md .specify/skills/improve-skills/SKILL.md -> rc=0
+cmp skills/external/sdd-house-keeping/SKILL.md .specify/skills/sdd-house-keeping/SKILL.md -> rc=0
+cmp skills/external/sdd-loop-driver/SKILL.md .specify/skills/sdd-loop-driver/SKILL.md -> rc=0
+cmp skills/external/sdd-project-setup/SKILL.md .specify/skills/sdd-project-setup/SKILL.md -> rc=0
+cmp skills/internal/manage-instructions/SKILL.md .specify/skills/internal/manage-instructions/SKILL.md -> rc=0
+cmp skills/internal/manage-todo/SKILL.md .specify/skills/internal/manage-todo/SKILL.md -> rc=0
+cmp skills/internal/research-feature/SKILL.md .specify/skills/internal/research-feature/SKILL.md -> rc=0
+cmp skills/internal/run-agent/SKILL.md .specify/skills/internal/run-agent/SKILL.md -> rc=0
+cmp skills/internal/run-skills/SKILL.md .specify/skills/internal/run-skills/SKILL.md -> rc=0
+```
+
+RESULT: PASS — sync-mirrors --check rc 0 with no NEW drift vs T001 baseline; all 10 GATE-2 Mirror Obligations rows (24 cmp pairs incl. skills.md triple and 13 touched skill files) byte-identical.

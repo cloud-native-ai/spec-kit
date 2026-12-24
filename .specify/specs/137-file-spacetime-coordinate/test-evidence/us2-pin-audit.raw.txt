@@ -1,0 +1,13 @@
+scope: workspace_root=.; families=skills,templates,shared; roots=skills,templates,shared
+declarations: 0
+findings: 0
+budget: 0
+exceptions: 0
+unreadable: 0
+not observable:
+- whether a text should have been pinned
+- whether a pin improved runtime adherence
+- the runtime adherence reading itself (owned by the prompt-adherence engine)
+- whether a pin's reason is valid
+- whether emphasis improved attention
+absence: the absence of pin declarations is neither compliance nor a defect; this audit observes the delivery surface only.（声明缺席既非遵从也非缺陷；本审计只观测交付面）

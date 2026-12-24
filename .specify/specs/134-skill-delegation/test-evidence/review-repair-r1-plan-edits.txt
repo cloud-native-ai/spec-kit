@@ -1,0 +1,2 @@
+PLAN-EDIT: plan.md — review A2/F5 (2026-12-21 review-repair-r1): Fact Impact Sweep affected 增补两个按路径/共享树钉值的既有守卫（F-17 tests/contract/test_driver_gate_batch_containment.py；F-18 tests/contract/test_structure_review_owner.py）及声明式更新说明（119 DECLARED_GUARD_UPDATES 条目、131 DECLARED_INTEGRATION_OWNER_UPDATES + 单写者词面规避；EAS 成员不变）；分类=minor
+PLAN-EDIT: contracts/postprocessing-and-delivery.contract.md — review A2/F5 (2026-12-21 review-repair-r1): C-56 披露两个既有守卫的声明式 allowance 更新（dated/提交指针；EAS 语义与成员不变）；code-review suggestion: C-47 条件文本与 landed 声明对齐（manage-todo / humanize-conclusion）；分类=minor

@@ -1,0 +1,42 @@
+# Clarify owner facts — 2026-12-22 (read-only verification)
+## loop-state.py
+- SPINE_STATE_VALUES = running, retrying, stalled, reentry-required, done
+- reentry-required required fields (C-07/SP-13): spine_stage, spine_attempt, spine_last_verdict, spine_evidence (+ spine_schema=v1, spine_state=reentry-required)
+- stalled requires spine_stall_reason (+ evidence); verdict-state conflict: stalled/retrying with DONE conflicts; reentry-required accepts any recorded verdict
+- unknown spine_* keys preserved and ignored (SP-05 / C-04); bare non-spine key -> non-spine-key; empty value -> empty-value; bare state -> bare-state-key
+- check-spine returns result=pass/rc 0 on a valid fixture; only --out writes
+## token-efficiency
+- shared/guidelines/token-efficiency.md exists; runtime mirror .specify/shared/guidelines/token-efficiency.md exists
+- small-file threshold: <= 100 lines AND <= 10 KB (lines 36-38)
+## serial-reason.yaml closed set (6)
+- dependency-edge, write-conflict, host-no-parallel, budget-reserve, single-unit, mechanism-not-yet-landed
+- concurrency-slot-and-reserve.yaml: slot_cap_default=6, verifier_reserve=1, degradation_rule effective_available<2 => serial budget-reserve
+- effective-concurrency.yaml fields: requested, effective, effective_reason; not_evaluated literal
+## wp-gate
+- contract .specify/specs/070-subagent-task-teams/contracts/wp-gate.md title: WG-01…WG-18 (WG-13 benefit, WG-15 territories, WG-16 slot cap/isolation, WG-17 retry, WG-18 determinism/fallback)
+- new check id = WG-19; finding code = serial-unjustified; pattern=parallel is read-only-only per WG-10/11; write concurrency uses write_isolation: worktree
+## run-tests.sh (463 lines)
+- real argv parser: --names-out, --serial, --full, --workers <v>, --workers=<v>; default WORKERS_RAW=auto; MODE_ARGS=(-n $WORKERS_N --dist load)
+- malformed --workers/S... value -> die_workers_error exit 2; --serial mode=serial reason=explicit -n0; nested PYTEST_XDIST_WORKER -> serial nested; no xdist -> serial no-xdist
+- 086 contract: .specify/specs/086-efficient-test-execution/contracts/runner-contract-086.contract.md (C-001…C-016)
+- 098 contracts: .specify/specs/098-suite-speed-optimizations/contracts/tier-selection.contract.md and parallel-consistency.contract.md
+- pinned tests: tests/contract/test_run_tests_runner_contract.py (885 lines/31 tests), test_suite_tier_contract.py (710/17), test_parallel_consistency_contract.py (504/4), test_test_entry_guard.py (149/5)
+## stage-prompts / G5 pins
+- G5_DISCIPLINE_LINES live in tests/contract/test_sdd_loop_driver_skill.py::test_c7_g5_discipline_lines_inlined (5 phrases + 明确授权)
+- test_c10_* markers 第①段/第②段/第③段 + no placeholder; test_c11_self_containment_no_runtime_framework_reads; test_c18_mirror_pair_no_drift
+- test_suite_tier_contract.py::test_the_two_slot_commands_request_the_full_tier: exactly one line with run-tests.sh + baseline-failed.txt and one with run-tests.sh + final-failed.txt
+- tests/integration/test_skill_delegation_postprocessing.py pins stage-prompts.md SHA-256 53dba26a0b76728f64c05ba8fc76c41fb8465d8822328dc55c46be7f1bcd69c0 (re-pin new content hash in same change)
+- no test forbids the literal sed in stage-prompts.md; test_test_entry_guard.py scans raw interpreter test commands only
+## state-awareness / loop-state pins
+- state-awareness owner section: ## 驱动者生命周期与 watchbeat 写入契约 (lines 191-198); check-spine call point currently 每次 U2 派发前 / 写 `stalled` 前
+- tests/contract/test_loop_state_recovery_contract.py keeps state-awareness client-neutral (no Feature NNN, no .specify/specs/) and HR5 literal tokens
+## client neutrality / mirrors / templates
+- shipped-surface client neutrality BANNED_PATTERNS: \b(?:req|requirement)\s+\d{3}\b, \bFeature\s+\d{3}\b, \.specify/specs/\d{3}-, \.specify/features/\d{3}; KNOWN_DEBT unchanged
+- sync-mirrors MIRROR_PAIRS: templates->.specify/templates (exclude commands), skills/external->.specify/skills (exclude site,internal), skills/internal->.specify/skills/internal (exclude site), agents->.specify/agents/templates, scripts->.specify/scripts (strict_extras), shared->.specify/shared; templates/commands/* regenerated via regen-command-copies.py
+- templates/commands/* contains 0 hits for run-tests|pytest|--workers|--serial|--names-out
+## representative subset
+- general small set: tests/contract/test_reanchoring_contract.py (32 lines/4 tests) + tests/contract/test_sdd_workflow_removed.py (30 lines/4 tests)
+- single node/file: tests/contract/test_reanchoring_contract.py::test_owner_document_carries_both_concepts_and_the_tiers (or whole 4-node file)
+- efficiency-model §2 has §2.8 as last subsection; new owner subsection is §2.9
+## occurrence check: context_usage_ratio
+- context_usage_ratio occurrences in repo: 0 (do not mandate as client-specific literal)

@@ -1,0 +1,18 @@
+# Verbatim check — 2026-12-22 (implement stage T003 re-verification)
+# Owner: requirements.md FR-001 and SC-010 ① (single predicate and comparison window)
+# Window: payload between the '**Input**: User description: "' prefix and the final closing quote '"'
+#         on the **Input** line (prefix and enclosing quote explicitly excluded from the window)
+# Persistent canonical reference: 114 Unicode code points; UTF-8: 306 bytes;
+#   payload_sha256: ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+# Committed snapshot: .specify/specs/135-path-time-positioning/test-evidence/verbatim-check.txt
+# Recompute command (repo root):
+#   python3 -c 'import hashlib;t=open(".specify/specs/135-path-time-positioning/requirements.md",encoding="utf-8").read().split("**Input**: User description: \\"",1)[1].split("\\n",1)[0];p=t[:t.rfind("\\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+# Observed output:
+#   114 306 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+length_chars: 114
+utf8_bytes: 306
+payload_sha256: ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+expected_sha256: ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+verbatim_match: True
+RESULT: PASS — payload byte-identical to the persistent canonical reference (114 chars; 306 UTF-8 bytes; SHA-256 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d)
+requirements_read_only: True (no repair needed; **Input** quote left in place)

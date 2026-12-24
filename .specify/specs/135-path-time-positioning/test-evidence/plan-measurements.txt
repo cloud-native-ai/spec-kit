@@ -1,0 +1,129 @@
+# Plan-stage measurements — 135-path-time-positioning (2026-12-22)
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+# branch: 135-path-time-positioning ; stage_base 54083aa02ab52807d896f0a255d010633860310d ; feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+# All readings read-only on 2026-12-22 (repo root = worktree).
+
+## M-01 requirements
+lines: 461
+FR: 23 ; SC: 10 ; Assumptions: 17 ; Shared Strings: 6 ; Clarifications Q rows: 9
+validate-requirements: status ok ; 0 error / 0 warning ; scanned 462 lines / 33 definition rows / 6 shared strings ; rc 0
+
+## M-02 mirror baseline (before edits)
+sync-mirrors --check rc 0
+  templates/ == .specify/templates/ (23 files, byte-identical)
+  skills/external/ == .specify/skills/ (540 files, byte-identical)
+  skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+  agents/ == .specify/agents/templates/ (20 files, byte-identical)
+  scripts/ == .specify/scripts/ (145 files, byte-identical)
+  shared/ == .specify/shared/ (150 files, byte-identical)
+  projected 6/6 ok
+
+## M-03 command copies baseline
+regen-command-copies --check rc 0
+OK: all per-tool command copies match the source templates.
+
+## M-04 target absence / reserved identifiers
+shared/definitions/path-time-positioning-definitions.md: absent
+shared/declarations/facts/path-time-positioning.yaml: absent
+scripts/python/path-time-positioning.py: absent
+tests/ grep -rnE "path-time-positioning|path_time_positioning|spatiotemporal|spatio-temporal|时空定位" --include='*.py': 0 hits
+framework source grep same pattern: only __pycache__ binary false hits (no text hits)
+
+## M-05 declaration layer / helpers
+shared/declarations/facts/*.yaml: 52
+shared/declarations/contract.yaml: 121 lines ; last 4 lines: pinning-finding-labels / pinning-scan-surface / pre-action-structure-review / skill-delegation (last)
+scripts/python/declaration_reader.py: 496 lines
+scripts/python/script_interface_cli.py: 642 lines
+scripts/python/pin-audit.py: 841 lines (HEADING_RE line 114 ; _heading_texts line 392)
+scripts/python/skill-delegation-check.py: 782 lines
+scripts/python/sync-mirrors.py: 861 lines
+scripts/python/regen-command-copies.py: 164 lines
+
+## M-06 engine CLI precedents
+skill-delegation-check.py: --action check / --repo / --format text|json ; sys.dont_write_bytecode = True ; exits 0/1/2
+pin-audit.py: _judge_options rejects undeclared options incl after bare -- before reads; configure_parser 4 labels; declaration_reader.load_fact mismatch exit 2
+
+## M-07 git capabilities
+git version 2.43.5
+git rev-parse --show-object-format -> sha1
+git rev-parse --is-shallow-repository -> false
+git rev-parse --is-bare-repository -> false
+git --no-optional-locks -C . ls-tree -z HEAD -- shared/definitions/pinning-definitions.md
+  -> 100644 blob 9effdaca679b4d1910c23f4120e5743ae4016b37\tshared/definitions/pinning-definitions.md\0
+
+## M-08 existing owner anchors
+pinning-definitions.md: 224 lines ; locator lines 168-170
+skill-reference-definitions.md: 133 lines
+evidence-step.md: 64 lines
+evidence-contract.md evidenceRefs: line 40
+journal-utils.py: 879 lines ; journal-format.yaml present
+seal-utils.py: 4717 lines (pinned_commit 40-hex)
+docs/concepts/documentation-model.md: 136 lines ; Source Pointer Grammar line 96
+checklist-methodology.md: 230 lines ; file-line lines 202-204
+acceptance-hardening.md: 870 lines ; base..head lines 731-733
+134 frozen baseline failed list: 286 lines
+
+## M-09 framework-map
+shared/definitions/framework-map.md: 81 lines
+existing rows: pinning owner 65 / guidance 67 ; skill-delegation owner 74 / fact 75 / checker 76
+3-column table shape (4 pipes per row) ; no path-time rows
+guards: test_skill_delegation_surfaces_contract.py:395 len>=81 ; :412 exactly three rows
+
+## M-10 fact impact sweep raw hits
+see test-evidence/fact-impact-sweep.txt (F-1..F-11 ; affected 4 nodes)
+
+## M-11 wiring anchors
+shared/workflow/evidence-step.md:64 (## Notes for embedders line 59)
+shared/workflow/feature-integration.md:109 (## Feature Continuous Evolution line 104)
+shared/workflow/acceptance-hardening.md:870 (## Review Composition line 682 ; ## Success Criteria Acceptance Coverage line 842)
+templates/commands/implement.md:87 (## Skill Delegation line 44 ; Pinning bullet line 53)
+templates/commands/review.md:190 (## Delegation line 42 ; ### Segment 1 line 48)
+templates/commands/seal.md:66 (## Delegation line 28)
+skills/internal/review-feature-quality/SKILL.md:214 (## Boundaries line 172)
+skills/internal/review-sdd-process/SKILL.md:238 (## Boundaries line 188)
+skills/internal/code-review/SKILL.md:176 (## Strict Requirements line 91 ; ## Path Conventions line 136)
+skills/internal/implement-feature/SKILL.md:490 (## Boundaries line 452)
+skills/internal/seal-artifact/SKILL.md:142 (## Behavior Rules line 103 ; ## Boundaries line 115)
+skills/internal/collect-evidence/SKILL.md:96 (### 4. 边界申明 line 56)
+skills/internal/manage-features/SKILL.md:179 (## Boundaries line 136)
+skills/internal/manage-history/SKILL.md:258 (## Boundaries line 232)
+skills/internal/memory-record/SKILL.md:96 (## Path Conventions line 67)
+skills/external/sdd-loop-driver/SKILL.md:297 (## Boundary line 186 ; ## Delegation Declaration line 279)
+agent templates grep direct frozen-content writer check: 0 relevant writers (observer journal via journal-utils only)
+
+## M-12 inherited blockers extraction (11 declared dependency artifacts)
+132:SC-009_status
+083:SC-005_status
+038:deferred_tasks
+058:SC-001_status, 058:SC-002_status, 058:SC-003_status, 058:SC-004_status, 058:SC-005_status, 058:SC-006_status, 058:SC-007_status, 058:SC-008_status, 058:deferred_tasks
+124:SC-008_status
+123:SC-007_status
+129:SC-010_status
+120 / 096 / 099 / 105: 0 rows (105 legacy index-only, no feature detail file)
+total extracted: 15 rows
+
+## M-13 identity / baseline
+branch: 135-path-time-positioning ; HEAD: 54083aa02ab52807d896f0a255d010633860310d ; feature base: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+create-new-plan.sh --json rc 0 -> FEATURE_SPEC/IMPL_PLAN/SPECS_DIR/BRANCH returned
+flow-class lookup (spec:135-path-time-positioning): flow_class=execution ; flow_type=- ; source=declaration ; marker=null ; rc 0
+branch.135-path-time-positioning.remote rc 1 (no upstream) ; remote refs matching 135: 0
+
+## M-14 feature registry
+.specify/features.md data rows: 128 ; **Total Features**: 128 ; row 135 at line 144 Status Draft
+.specify/features/135-path-time-positioning.md Status: Draft
+
+## M-15 dirty-file baseline
+main repo root /storage/project/cloud-native-ai/spec-kit
+main HEAD: a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+main status -- .specify/trigger/index.json: " M .specify/trigger/index.json"
+main working sha256: 4ff7cd1489d2880b126ba8301c8d34a4cdfbf6e485f1f1c446d0be2f6b3b482c
+main HEAD blob sha256: 2839f3343368916e1360ec713833acfaea0d60ec14abb6a25ccbfa4b7ef1ce90
+worktree start untracked: .specify/specs/135-path-time-positioning/journal.md (observer; not touched)
+
+## M-16 overlap baseline
+overlap-check with real feature-ref.md: checked=116 ; current_paths=21 ; overlaps=203 (same-path 152 / nested-path 51) ; decision=overlap ; json test-evidence/overlap-plan.json
+new files (owner/fact/engine): zero same-path overlap; only nested-path against historical directory-level declarations
+adjudication recorded in feature-ref.md §7
+
+## Python
+python3 --version: Python 3.11.11 ; pyproject requires-python ">=3.8"

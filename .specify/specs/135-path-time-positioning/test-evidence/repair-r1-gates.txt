@@ -1,0 +1,276 @@
+# repair-r1 gate readings — 135-path-time-positioning — 2026-12-22
+# Captured in worktree: .specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+# branch = 135-path-time-positioning; repair artifact commit = ffc1b5f42; plan base = 366986a261864da63f57a8758c5c3c41d7107957
+
+## 1. validate-requirements
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/135-path-time-positioning/requirements.md
+file: .specify/specs/135-path-time-positioning/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 462 lines, 33 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+exit=0
+
+## pre-analyze-check --stage requirements
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/135-path-time-positioning --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=179 waived=0
+{"stage": "requirements", "decision": "pass", "summary": {"errors": 0, "advisories": 179, "waived": 0, "fr": 23, "sc": 10, "tasks": 90, "clauses": 62, "files": 13}, "checked_at": "2026-12-22T12:07:24Z"}
+findings by check: {"missing-path:advisory": 179}
+exit=0
+
+## pre-analyze-check --stage plan
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/135-path-time-positioning --stage plan --repo .
+pre-analyze-check: stage=plan decision=pass errors=0 advisories=179 waived=0
+{"stage": "plan", "decision": "pass", "summary": {"errors": 0, "advisories": 179, "waived": 0, "fr": 23, "sc": 10, "tasks": 90, "clauses": 62, "files": 13}, "checked_at": "2026-12-22T12:07:24Z"}
+findings by check: {"missing-path:advisory": 179}
+exit=0
+
+## pre-analyze-check --stage tasks
+$ python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/135-path-time-positioning --stage tasks --repo .
+pre-analyze-check: stage=tasks decision=pass errors=0 advisories=179 waived=0
+{"stage": "tasks", "decision": "pass", "summary": {"errors": 0, "advisories": 179, "waived": 0, "fr": 23, "sc": 10, "tasks": 90, "clauses": 62, "files": 13}, "checked_at": "2026-12-22T12:07:24Z"}
+findings by check: {"missing-path:advisory": 179}
+exit=0
+
+## 5. validate-tasks
+$ python3 .specify/scripts/python/validate-tasks.py .specify/specs/135-path-time-positioning/tasks.md
+PASS: .specify/specs/135-path-time-positioning/tasks.md — 0 error(s), 0 warning(s)
+exit=0
+
+## 6. validate-decision-tensions
+$ python3 .specify/scripts/python/validate-decision-tensions.py --spec .specify/specs/135-path-time-positioning
+spec: .specify/specs/135-path-time-positioning
+status: ok
+  [dtr-anchor] pass (0)
+  [dtr-section-missing] pass (0)
+  [dtr-record-incomplete] pass (0)
+  [dtr-tension-id] pass (0)
+  [dtr-rejected-form] pass (0)
+  [expected-sacrifice-unmapped] pass (0)
+scanned: 534 lines, 4 record(s)
+channel: value_domain=HIGH-or-0, high=0
+0 error(s), 0 warning(s)
+exit=0
+
+## 7. clause_extract (read-only)
+$ python3 .specify/scripts/python/clause_extract.py .specify/specs/135-path-time-positioning/contracts/*.contract.md
+declaration-and-wiring.contract.md	form=md-bold-closed	clauses=14
+  C-49
+  C-50
+  C-51
+  C-52
+  C-53
+  C-54
+  C-55
+  C-56
+  C-57
+  C-58
+  C-59
+  C-60
+  C-61
+  C-62
+engine-interface.contract.md	form=md-bold-closed	clauses=15
+  C-34
+  C-35
+  C-36
+  C-37
+  C-38
+  C-39
+  C-40
+  C-41
+  C-42
+  C-43
+  C-44
+  C-45
+  C-46
+  C-47
+  C-48
+grammar-and-anchors.contract.md	form=md-bold-closed	clauses=19
+  C-15
+  C-16
+  C-17
+  C-18
+  C-19
+  C-20
+  C-21
+  C-22
+  C-23
+  C-24
+  C-25
+  C-26
+  C-27
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+  C-33
+positioning-semantics.contract.md	form=md-bold-closed	clauses=14
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+  C-07
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+exit=0
+
+## 8. account-clause-coverage
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/135-path-time-positioning
+spec-dir: .specify/specs/135-path-time-positioning
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 454 files: parsed 351 + named-unparseable 103 == 454  [relational sentinel OK]
+uncovered beyond baseline: 0
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 23
+FR claimed: 23
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 62, scanned files 454, clause universe 3651, FR universe 23
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 23 of 23 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+# (UNCOVERED baseline list of 785 lines elided; uncovered beyond baseline: 0)
+exit=0
+
+## 9. audit-plan-changes
+$ python3 skills/external/sdd-loop-driver/scripts/audit-plan-changes.py --repo . --base 366986a261864da63f57a8758c5c3c41d7107957 --head HEAD --plan-owned plan.md --plan-owned data-model.md --plan-owned contracts --plan-owned quickstart.md --plan-owned research.md --plan-owned feature-ref.md --declarations .specify/specs/135-path-time-positioning/test-evidence/repair-r1-plan-edits.txt
+{
+  "base": "366986a261864da63f57a8758c5c3c41d7107957",
+  "head": "ffc1b5f427fe8db005ebdc9ae1ce6d10f6a5c067",
+  "plan_owned": [
+    "plan.md",
+    "data-model.md",
+    "contracts",
+    "quickstart.md",
+    "research.md",
+    "feature-ref.md"
+  ],
+  "touched_paths": [
+    ".specify/specs/135-path-time-positioning/contracts/engine-interface.contract.md",
+    ".specify/specs/135-path-time-positioning/contracts/grammar-and-anchors.contract.md",
+    ".specify/specs/135-path-time-positioning/data-model.md",
+    ".specify/specs/135-path-time-positioning/plan.md",
+    ".specify/specs/135-path-time-positioning/research.md"
+  ],
+  "uncommitted_paths": [],
+  "declaration_lines": [
+    "PLAN-EDIT: plan.md — a1-F001 format illegal anchor → invalid-locator; a1-F002 closed schema-level malformed boundary and content-identity-only named exception; a1-F003 parse repo-less lexical categories and resolve-only normalization；分类=minor",
+    "PLAN-EDIT: data-model.md — a1-F001/a1-F002/a1-F003 align E-03/E-04/E-06/V-08/V-17 with format anchor classification, closed malformed boundary, parse lexical categories and resolve-only normalization；分类=minor",
+    "PLAN-EDIT: contracts/grammar-and-anchors.contract.md — a1-F001 C-27/C-25 anchor classification and malformed boundary; a1-F003 C-19/C-20/C-26 repo-less lexical categories and resolve-only normalization；分类=minor",
+    "PLAN-EDIT: contracts/engine-interface.contract.md — a1-F001 C-37/C-39 move `invalid canonical anchor` to invalid-locator templates and format rejection mapping; a1-F002 C-45 closed schema-level malformed definition；分类=minor",
+    "PLAN-EDIT: research.md — a1-F001 R-04 format illegal anchor → invalid-locator; a1-F002 closed malformed boundary; a1-F003 parse lexical categories and resolve-only normalization；分类=minor"
+  ],
+  "undeclared": false,
+  "undeclared_paths": [],
+  "classification": "declared",
+  "diff_stats": [
+    {
+      "path": ".specify/specs/135-path-time-positioning/contracts/engine-interface.contract.md",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": ".specify/specs/135-path-time-positioning/contracts/grammar-and-anchors.contract.md",
+      "added": 6,
+      "deleted": 6
+    },
+    {
+      "path": ".specify/specs/135-path-time-positioning/data-model.md",
+      "added": 5,
+      "deleted": 5
+    },
+    {
+      "path": ".specify/specs/135-path-time-positioning/plan.md",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": ".specify/specs/135-path-time-positioning/research.md",
+      "added": 1,
+      "deleted": 1
+    }
+  ]
+}
+exit=0
+
+## 10. validate-checklist
+$ python3 .specify/scripts/python/validate-checklist.py .specify/specs/135-path-time-positioning/checklists/requirements-quality-2026-12-22.md --requirements .specify/specs/135-path-time-positioning/requirements.md --json
+{
+  "file": ".specify/specs/135-path-time-positioning/checklists/requirements-quality-2026-12-22.md",
+  "status": "ok",
+  "checks": [
+    {
+      "label": "chk-contiguous",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "traceability",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "forbidden-leading",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "file-line",
+      "status": "pass",
+      "count": 0
+    },
+    {
+      "label": "soft-cap",
+      "status": "pass",
+      "count": 0
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "scanned": {
+    "lines": 104,
+    "items": 40,
+    "traceable": 40,
+    "traceability_ratio": 1.0
+  }
+}
+exit=0
+
+## 11. flow-class-check lookup
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:135-path-time-positioning" --repo .
+unit_id: spec:135-path-time-positioning
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+exit=0
+
+## 12. verbatim recompute
+$ python3 -c 'import hashlib;t=open(".specify/specs/135-path-time-positioning/requirements.md",encoding="utf-8").read().split("**Input**: User description: \"",1)[1].split("\n",1)[0];p=t[:t.rfind("\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+114 306 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+exit=0
+
+## 13. analyze.jsonl preserved (7 verifier-dispatch lines)
+$ grep -c "verifier-dispatch" .specify/specs/135-path-time-positioning/test-evidence/analyze.jsonl && wc -l .specify/specs/135-path-time-positioning/test-evidence/analyze.jsonl
+7
+7 .specify/specs/135-path-time-positioning/test-evidence/analyze.jsonl
+exit=0
+

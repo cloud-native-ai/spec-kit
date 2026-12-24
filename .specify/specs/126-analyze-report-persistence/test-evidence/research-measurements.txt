@@ -1,0 +1,203 @@
+# Research measurements — 2026-12-16 (plan stage, line 126-analyze-report-persistence)
+# Dated record: inputs to plan design; not runtime guarantees.
+# Worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+# stage_base = 7582c9a0d (clarify close-out) · feature base = 3152eaa21 (master HEAD)
+# All commands repo-root relative; git status --porcelain empty at plan start.
+
+## Baseline state
+$ git rev-parse HEAD
+7582c9a0dcc70c617080d744b289398bdb28a3b8
+$ git status --porcelain
+(empty)
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:126-analyze-report-persistence"
+unit_id: spec:126-analyze-report-persistence
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/126-analyze-report-persistence/requirements.md
+file: .specify/specs/126-analyze-report-persistence/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 401 lines, 33 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+exit=0
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/126-analyze-report-persistence --stage requirements --repo "$PWD"
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=10 waived=0
+# advisories = expected missing-path entries for owner page / mirror / checker mirror (not yet created; implement stage)
+
+## M-01 — analyze surface line counts and anchors (wc -l; grep -n)
+skills/internal/analyze-artifacts/SKILL.md                                 246 lines
+  :21  strictly read-only on artifacts (sanctioned exception: wrap-up engine entries)
+  :34  residue row in the findings JSONL — status plus a disposition
+  :39  ### Incremental re-check protocol（增量复检协议）
+  :55  worker output in the findings JSONL
+  :110 python3 .specify/scripts/python/account-clause-coverage.py --spec <spec-dir>
+skills/internal/analyze-artifacts/references/validation-and-report.md       123 lines
+  :76  Output a Markdown report. **No file writes.**
+  :83-86 ID rule: category initial prefix; no scope-letter prefix/numbering
+skills/internal/analyze-artifacts/references/detection-and-severity.md      173 lines
+templates/commands/analyze.md                                               87 lines
+  :50  read-only **on artifacts** + Wrap-up bookkeeping entries (sanctioned)
+  :54  account-clause-coverage.py --spec <spec-dir> ... never --freeze
+  :55  Outputs: one compact findings report, no artifact writes — sanctioned bookkeeping exception
+skills/external/sdd-loop-driver/references/stage-prompts.md                490 lines
+  :92  analyze stage artifact = findings 报告正文输出于本次阶段日志（只读命令不产新提交）
+skills/external/sdd-loop-driver/references/dispatch-recipes.md             423 lines
+  :42  incremental re-check dispatch payload carries touched-loci + reused-domain hashes
+  :199 analyze 门：产物 = findings 报告正文（只读命令，不产新提交）
+docs/reference/commands/analyze.md                                          86 lines
+  :1-2 Readers / Reading scenario present
+  :74  **Strictly read-only** — does not modify any files
+
+## M-02 — stale account-clause-coverage.py --spec <spec-dir> forms (grep -rlnE)
+$ grep -rlnE -- 'account-clause-coverage\.py --spec ' \
+    skills/internal/analyze-artifacts/SKILL.md templates/commands/analyze.md \
+    .specify/skills/internal/analyze-artifacts/SKILL.md \
+    .claude/commands/speckit.analyze.md .github/prompts/speckit.analyze.prompt.md \
+    .qoder/commands/speckit.analyze.md .opencode/command/speckit.analyze.md
+skills/internal/analyze-artifacts/SKILL.md
+templates/commands/analyze.md
+.specify/skills/internal/analyze-artifacts/SKILL.md
+.claude/commands/speckit.analyze.md
+.github/prompts/speckit.analyze.prompt.md
+.qoder/commands/speckit.analyze.md
+.opencode/command/speckit.analyze.md
+count = 7 (source skill + mirror + command template + 4 per-tool copies)
+# CORRECTION C-D1: requirements.md Clarifications recorded "6 analyze surfaces / 3 per-tool copies";
+# measured 2026-12-16: 4 per-tool analyze copies exist (the .github copy uses the .prompt.md suffix:
+# .github/prompts/speckit.analyze.prompt.md:26) → 7 files carry the stale form.
+# FR-016's generic enumeration ("templates/commands/analyze.md 及其 per-tool 副本") governs scope;
+# plan and guard cover all 4 per-tool copies / 7 files.
+
+## M-03 — account-clause-coverage.py CLI oracle and existing guard
+$ python3 scripts/python/account-clause-coverage.py --spec .specify/specs/125-gitignore-discipline
+rc=2; stderr: error: unrecognized option: --spec
+$ python3 scripts/python/account-clause-coverage.py --spec-dir .specify/specs/125-gitignore-discipline
+rc=0; stdout line 1: spec-dir: .specify/specs/125-gitignore-discipline
+argparse lines (scripts/python/account-clause-coverage.py):
+  573 _sig_guard(argv, declared=['--spec-dir', '--corpus-root', '--baseline', '--json', '--list-named', '--freeze'])
+  584 parser.add_argument("target", nargs="?")     # optional positional target
+  587 parser.add_argument("--spec-dir", default=None, ...)
+guard: tests/contract/test_clause_coverage.py
+  1061 ANALYZE_SKILL = ROOT / "skills" / "internal" / "analyze-artifacts" / "SKILL.md"
+  1062 ANALYZE_CMD = ROOT / "templates" / "commands" / "analyze.md"
+  1072 def test_c5_analyze_skill_runs_the_accountant_as_a_fixed_read_only_step():
+  1075 command_lines = [l for l in body.splitlines() if "account-clause-coverage.py" in l]
+  1078 assert "--spec" in line, ...
+  1079 assert "--freeze" not in line, ...
+  # "--spec-dir" contains the substring "--spec" and never "--freeze": guard stays green unmodified.
+  1100 assert "account-clause-coverage.py" in delegation (command face)
+  1114 assert "account-clause-coverage.py" in section (command face)
+
+## M-04 — mirror / command-copy / init distribution topology
+$ python3 scripts/python/sync-mirrors.py --check
+rc=0
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (140 files, byte-identical)
+ok    shared/ == .specify/shared/ (140 files, byte-identical)
+projected[bash-version-guard] x3 ok; projected[python-version-bridge] x3 ok
+$ python3 scripts/python/regen-command-copies.py --check
+rc=0; OK: all per-tool command copies match the source templates.
+MIRROR_PAIRS (scripts/python/sync-mirrors.py):
+  93 MIRROR_PAIRS = [
+  94   ("templates", ".specify/templates", False, {"commands"}),
+  98   ("scripts", ".specify/scripts", True, set()),      # strict: mirror-only file fails --check
+  99   ("shared", ".specify/shared", False, set()),
+init copy path (src/specify_cli/__init__.py):
+  2397 def copy_tree_with_rewrite(...)
+  2441 def copy_local_templates(...)
+  2586 generating {ai_assistant} commands
+  2727 copying skills (external)
+  2734 copying skills (internal)
+  2760-2773 Copy shared directory (shared/ -> .specify/shared/)
+per-tool analyze copies present (4): .claude/commands/speckit.analyze.md,
+  .github/prompts/speckit.analyze.prompt.md, .qoder/commands/speckit.analyze.md,
+  .opencode/command/speckit.analyze.md
+
+## M-05 — owner-page location conventions and shared/definitions cross-file scans
+$ ls shared/definitions/*.md | wc -l
+28
+# new owner target shared/definitions/analyze-report-definitions.md is absent today
+# Its mirror pair: shared -> .specify/shared (lenient, byte-identical copy)
+# Cross-file scans that read every shared/definitions/*.md or shared/**/*.md:
+  tests/contract/test_decision_batch_contract.py:423-430  forbids decision-batch section headings in any other definitions page
+  tests/contract/test_git_closeout_contract.py:1263,1669    forbids a second Close-out owner document (heading-based) under shared/
+  tests/contract/test_agent_dispatch_mechanism.py:63-80     forbids the three-layer taxonomy marker outside its two owners
+  tests/contract/test_decision_governance_contracts.py      scans templates/commands, skills, shared for blocking gate wordings (baseline 30 hits)
+# Authoring constraint: the new owner page must not introduce those headings/markers/blocking wordings.
+
+## M-06 — script interface contract inputs for the new checker
+- scripts/python/analyze-report-check.py is planned; stdlib-only, read-only, no network.
+- shared/definitions/script-interface-definitions.md: §1.0 optional-read-only basis (no write-trigger option,
+  flag-only run writes nothing); §2 required flags -h/--help and --version; help labels closed set:
+  usage / options / side-effects / exit-codes; --version prints "<script-name> <framework-version>"
+  read from pyproject.toml; §4 undeclared option rejected non-zero.
+- scripts/python/account-clause-coverage.py help style shows the house body (argparse + four labels + exit codes).
+- scripts pair is strict: the mirror .specify/scripts/python/analyze-report-check.py must be generated by sync-mirrors.py.
+
+## M-07 — existing guard assertions that must stay green unmodified (coincidental pins)
+tests/contract/test_clause_coverage.py:1072-1083 (--spec substring; --freeze absent; numbered coverage step)
+tests/contract/test_expression_compatibility.py:754-760 (ALLOWED_POST_BASELINE_CHANGES markers):
+  skills/internal/analyze-artifacts/SKILL.md markers: "strictly read-only on artifacts", "wrap-up engine entries"
+  templates/commands/analyze.md markers: "read-only **on artifacts**", "Wrap-up bookkeeping entries"
+tests/contract/test_sdd_loop_driver_wrapup_accounting.py:99-106 (templates/commands/analyze.md):
+  no "no file writes"; has "no artifact writes", "sanctioned bookkeeping exception", "read-only **on artifacts**"
+tests/contract/test_validation_carrier_contract.py:79-91 (validation-and-report.md):
+  "Dispatch carrier", "workers, never sessions", "subagent-definitions.md", "external read-only CLI",
+  "external-dispatch-recipes.md", "git status --porcelain", _bypass_lines, "not a successful" + "fallback"
+tests/contract/test_objective_analysis_gate.py:372-413 (validation-and-report.md §5.5/§6):
+  table columns + "category initial", "must not carry a scope-letter prefix", "systemic observations",
+  "without raising any single row's severity", "propagation-surface intake", "must not be dispatched to this wave as critical/high"
+tests/contract/test_confirmation_gates_sweep.py:76 (analyze SKILL.md KEEP_LIST):
+  "the user must approve, and any follow-up editing command is invoked"
+tests/contract/test_decision_governance_contracts.py:590-616 (analyze-report SKILL.md):
+  shared/definitions/decision-definitions.md + B-04/B-05/B-07
+tests/contract/test_validation_carrier_contract.py:153 source/mirror byte-identical pairs
+tests/contract/test_mirror_parity_suite.py: derives all pairs from MIRROR_PAIRS dynamically (new files covered once mirrored)
+tests/contract/test_registry_completeness.py:50-53 Total Features == row count (121; unchanged)
+tests/contract/test_expression_compatibility.py:62-63 HASH_MANIFEST path .specify/specs/069a-flow-classification-docs-gates/
+  — absent in this tree (archived under .specify/archive/specs/); pre-existing baseline condition (C-D3),
+    untouched; touched analyze SKILL/template marker allowances at 754-760 are preserved.
+
+## M-08 — existing finding ID / report convention re-check
+$ files=$(ls .specify/specs/*/test-evidence/analyze*report*.md); echo "$files" | wc -l
+65 report files
+$ cat $files | grep -E '^\| [A-Z]-[0-9]+ ' | wc -l
+1023 matched rows
+$ cat $files | grep -E '^\| [A-Z]-[0-9]+ ' | grep -vE '^\| [A-Z]-[0-9]{2} '
+3 rows — all the literal "| C-201 SHA-256 pins | ..." table row (not finding IDs)
+# Finding IDs: 1020/1020 rows match ^[A-Z]-\d{2}$ (two-digit, category initial), consistent with clarify-facts F6.
+
+## M-09 — dependency set extraction (Inherited Blockers candidates 002/063/105/114/119/124)
+$ for f in .specify/features/002-analyze-command.md .specify/features/063-review-p1-governance.md \
+    .specify/features/114-driver-stability-hardening.md .specify/features/119-driver-gate-batch.md \
+    .specify/features/124-docs-pattern-discipline.md; do grep -n "^## Deferred" "$f"; done
+(none — no Deferred section in any; 105 has no detail file; features.md 105 row details -> 024 detail)
+$ for v in .specify/specs/{063-review-p1-governance,105-runtime-store-layout,114-driver-stability-hardening,119-driver-gate-batch,124-docs-pattern-discipline}/verification.md; do
+    grep -nE "^(SC-[0-9]{3}_status=(blocked|deferred|partial)|deferred_tasks=.+)" "$v"; done
+.specify/specs/124-docs-pattern-discipline/verification.md:311:SC-008_status=partial
+# one extracted locator only: 124:SC-008_status
+
+## M-10 — design-time correction & constraint log
+C-D1  per-tool analyze copy count measured = 4 (incl. .github/prompts/speckit.analyze.prompt.md), total stale-form
+      files = 7; requirements.md clarify row's "3 份 per-tool 副本"/"6 个 analyze 面" is a stale count in a dated
+      record and is not rewritten; plan/contract/guard use the measured 7-file scope.
+C-D2  .github copy filename uses .prompt.md suffix (generator convention), so the literal "speckit.analyze.md"
+      absence is not a missing copy; measured presence recorded.
+C-D3  069a hash manifest path (.specify/specs/069a-...) is absent in this tree (archived under .specify/archive/specs/);
+      pre-existing baseline condition, untouched; the touched analyze SKILL/template marker allowances are preserved.
+C-D4  new owner page authoring must avoid cross-file scan markers (see M-05): no decision-batch section headings,
+      no Close-out owner heading, no three-layer taxonomy marker, zero new confirmation-gate scanner hits.
+C-D5  FR-016 generic scope ("所有 analyze 面 ... 及其 per-tool 副本") governs; 7 measured files cleared to zero.

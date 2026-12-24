@@ -1,0 +1,20 @@
+# Clarify Feature binding rescan — 2026-12-22
+registry_data_rows: 128
+total_features_line: **Total Features**: 128
+has_135_row: False
+has_136_row: True
+row_136: id=136 name=SDD Loop Efficiency（SDD 循环效率） status=Draft spec_path=.specify/specs/136-sdd-loop-efficiency/requirements.md
+row_058: id=058 name=无人值守 SDD 循环驱动机制 status=Implemented
+row_064: id=064 name=Subagent 并发归属、CLI 能力档案与生命周期解耦 status=Implemented
+row_069: id=069 name=执行/表达二元分类与文档型 SDD 同构 status=Implemented
+row_070: id=070 name=驱动子代理的任务拆解与配合机制（Task Decomposition & Team Coordination for Subagent-Driven SDD） status=Implemented
+row_075: id=075 name=SDD Loop Efficiency（演化切片） status=Implemented
+row_086: id=086 name=Efficient Test Execution (Concurrent by Default) status=Ready for Review
+row_093: id=093 name=Concurrency by Default（subagent 并发作为框架基本属性） status=Blocked
+row_098: id=098 name=Suite Speed Optimizations（切片） status=Ready for Review
+row_119: id=119 name=Driver Gate Batch（驱动门批） status=Ready for Review
+row_134: id=134 name=Skill Delegation（技能委派） status=Ready for Review
+detail_136_status: Draft
+requirements_related_feature: Feature ID 136 / Feature Name SDD Loop Efficiency（SDD 循环效率）
+decision: keep standalone Feature 136 SDD Loop Efficiency (Draft); no rebind; three carriers consistent; 135 not on master registry, not reserved
+threshold_135_row_policy: do not reserve a row for 135; merge conflict left to U6 if 135 lands first

@@ -1,0 +1,42 @@
+# mirror checks — review 135-path-time-positioning — 2026-12-22T16:00:47Z
+$ python3 scripts/python/sync-mirrors.py --check
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (146 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (152 files, byte-identical)
+sync_mirrors_rc=0
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+regen_command_copies_rc=0
+$ cmp source vs .specify mirrors (18 pairs)
+cmp_rc=0 shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md
+cmp_rc=0 shared/declarations/facts/path-time-positioning.yaml .specify/shared/declarations/facts/path-time-positioning.yaml
+cmp_rc=0 shared/declarations/contract.yaml .specify/shared/declarations/contract.yaml
+cmp_rc=0 shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md
+cmp_rc=0 shared/workflow/acceptance-hardening.md .specify/shared/workflow/acceptance-hardening.md
+cmp_rc=0 shared/workflow/evidence-step.md .specify/shared/workflow/evidence-step.md
+cmp_rc=0 shared/workflow/feature-integration.md .specify/shared/workflow/feature-integration.md
+cmp_rc=0 scripts/python/path-time-positioning.py .specify/scripts/python/path-time-positioning.py
+cmp_rc=0 skills/internal/review-feature-quality/SKILL.md .specify/skills/internal/review-feature-quality/SKILL.md
+cmp_rc=0 skills/internal/review-sdd-process/SKILL.md .specify/skills/internal/review-sdd-process/SKILL.md
+cmp_rc=0 skills/internal/code-review/SKILL.md .specify/skills/internal/code-review/SKILL.md
+cmp_rc=0 skills/internal/implement-feature/SKILL.md .specify/skills/internal/implement-feature/SKILL.md
+cmp_rc=0 skills/internal/seal-artifact/SKILL.md .specify/skills/internal/seal-artifact/SKILL.md
+cmp_rc=0 skills/internal/collect-evidence/SKILL.md .specify/skills/internal/collect-evidence/SKILL.md
+cmp_rc=0 skills/internal/manage-features/SKILL.md .specify/skills/internal/manage-features/SKILL.md
+cmp_rc=0 skills/internal/manage-history/SKILL.md .specify/skills/internal/manage-history/SKILL.md
+cmp_rc=0 skills/internal/memory-record/SKILL.md .specify/skills/internal/memory-record/SKILL.md
+cmp_rc=0 skills/external/sdd-loop-driver/SKILL.md .specify/skills/sdd-loop-driver/SKILL.md
+$ git diff --stat ad0130a1..51c8012a
+ .../contract/test_structure_review_declarations.py |    13 +-
+ .../integration/test_path_time_positioning_init.py |   238 +
+ 127 files changed, 28867 insertions(+), 132 deletions(-)

@@ -1,0 +1,111 @@
+# skill-delegation declaration fact (contract C-40) — the one minimal declaration fact.
+# Meanings are owned by shared/definitions/skill-delegation-definitions.md;
+# scripts/python/skill-delegation-check.py reads this fact through declaration_reader.py.
+fact: skill-delegation
+kind: mapping
+statement:
+  finding_labels:
+    - delegation-cycle
+    - undeclared-delegation-target
+    - unresolvable-delegation-target
+    - duplicate-delegation-target
+    - forbidden-delegation-target
+    - empty-delegation-condition
+    - malformed-delegation-declaration
+  declaration_grammar:
+    heading: "## Delegation Declaration"
+    item_prefix: "- "
+    separator: " — "
+    target_delimiter: "`"
+  driver_loop_targets:
+    - sdd-loop-driver
+  execution_context_verbs:
+    - delegate
+    - delegates
+    - delegated
+    - delegation
+    - invoke
+    - invokes
+    - invoked
+    - dispatch
+    - dispatches
+    - dispatched
+    - apply
+    - applies
+    - applied
+    - call
+    - calls
+    - called
+    - execute
+    - executes
+    - executed
+    - 委派
+    - 委托
+    - 调用
+    - 派发
+    - 驱动
+    - 执行
+  audit_exclusion_markers:
+    pointer:
+      - "§"
+      - owner
+      - rule
+      - rules
+      - see
+      - reference
+      - concept
+      - contract
+      - convention
+      - belongs to
+      - 参考
+      - 见
+      - 定义
+      - 规则
+      - 契约
+      - 概念
+      - 约定
+      - 解释
+      - 归
+      - 本身
+    handoff:
+      - handoff
+      - hand off
+      - hand over
+      - 交接
+      - 回交
+      - 软协同
+    inbound:
+      - delegated by
+      - delegated from
+      - invoked by
+      - invoked from
+      - called by
+      - called from
+      - dispatched by
+      - dispatched from
+      - 被委派
+      - 被调用
+      - 被派发
+      - 被驱动
+    negation:
+      - MUST NOT
+      - must not
+      - no
+      - not
+      - never
+      - none
+      - 不适用
+      - 不得
+      - 禁止
+      - 不调用
+      - 不委派
+      - 不执行
+      - 不派发
+    runner:
+      - run-skills
+      - 命令面回退
+      - command-face fallback
+consumers:
+  - scripts/python/skill-delegation-check.py
+  - tests/contract/test_skill_delegation_validator_contract.py
+former_carriers: []

@@ -1,0 +1,70 @@
+# T035 — Direction-4 representative subset invocation readings (TI-08)
+
+captured_at: 2026-12-22T17:33:00Z
+entry: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh
+scope: fixed representative subsets; readings only, no absolute time threshold is asserted
+
+## Pair 1 — general targeted small set (2 files, 8 fast-tier nodes)
+files: tests/contract/test_reanchoring_contract.py + tests/contract/test_sdd_workflow_removed.py
+
+### 1A default (no explicit worker flag)
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_reanchoring_contract.py tests/contract/test_sdd_workflow_removed.py -q
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_reanchoring_contract.py tests/contract/test_sdd_workflow_removed.py -q
+  # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+result_set: 8 passed, 0 failed (8 collected nodes)
+exit_code: 0
+runner_mode: parallel workers=auto (effective resolved to auto)
+elapsed_wall_clock: 8.18s (pytest reported 6.30s)
+
+### 1B explicit --workers 4
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_reanchoring_contract.py tests/contract/test_sdd_workflow_removed.py -q
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/contract/test_reanchoring_contract.py tests/contract/test_sdd_workflow_removed.py -q
+  # test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+result_set: 8 passed, 0 failed (8 collected nodes)
+exit_code: 0
+runner_mode: parallel workers=4 (≤4)
+elapsed_wall_clock: 2.34s (pytest reported 0.52s)
+
+### Pair 1 comparison
+result_set_and_exit_code_identical: True (8 passed / 0 failed, rc 0 == rc 0)
+worker_count_controlled: True (default auto vs explicit 4)
+elapsed_comparison: 8.18s default vs 2.34s --workers 4 (worker startup overhead dominates this 8-node subset; no threshold)
+
+## Pair 2 — single test node (1 node)
+node: tests/contract/test_reanchoring_contract.py::test_owner_document_carries_both_concepts_and_the_tiers
+
+### 2A default (no explicit worker flag)
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_reanchoring_contract.py::test_owner_document_carries_both_concepts_and_the_tiers -q
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_reanchoring_contract.py::test_owner_document_carries_both_concepts_and_the_tiers -q
+  # test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+result_set: 1 passed, 0 failed
+exit_code: 0
+runner_mode: parallel workers=auto
+elapsed_wall_clock: 8.07s (pytest reported 6.25s)
+
+### 2B explicit --serial
+command:
+  SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_reanchoring_contract.py::test_owner_document_carries_both_concepts_and_the_tiers -q
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_reanchoring_contract.py::test_owner_document_carries_both_concepts_and_the_tiers -q
+  # test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+result_set: 1 passed, 0 failed
+exit_code: 0
+runner_mode: serial (worker count 1)
+elapsed_wall_clock: 1.37s (pytest reported 0.05s)
+
+### Pair 2 comparison
+result_set_and_exit_code_identical: True (1 passed / 0 failed, rc 0 == rc 0)
+worker_count_controlled: True (serial = 1 worker)
+elapsed_comparison: 8.07s default vs 1.37s --serial (single-node startup overhead; no threshold)
+
+## Summary
+both representative pairs: identical result sets and exit codes; runner mode line shows controlled worker
+count (≤4 for targeted small set, serial 1 for single node); elapsed readings recorded as observations only,
+never as a pass threshold.

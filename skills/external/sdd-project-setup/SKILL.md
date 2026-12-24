@@ -1,6 +1,6 @@
 ---
 name: sdd-project-setup
-description: "SDD 项目框架 bootstrap：初始化/刷新 .specify 基线（specify CLI、instructions、constitution 等）。当用户提到初始化 spec-kit、项目接入 SDD、框架就绪检查时使用。"
+description: "SDD 项目框架 bootstrap：初始化/刷新 .specify 基线（specify CLI、instructions、constitution 等），后续周期性维护交接给 sdd-house-keeping。当用户提到初始化 spec-kit、项目接入 SDD、框架就绪检查时使用。"
 skill_id: "<SKILL:.specify/skills/sdd-project-setup/SKILL.md>"
 classification: external
 ---
@@ -125,6 +125,10 @@ HANDOFF      调用 sdd-house-keeping H0–H4（同一目标/模式）完成首�
 - `no_args` (session-or-status-summary): 以自然语言给出「SDD 项目框架 bootstrap 手册（可独立运行）——把目标项目（本地或远端）安装或刷新到 .specify/ 基线：机制盘点（deterministic absent/de」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。
 - `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（目标或范围二选一），不猜测执行；回答后按本技能声明的入口继续。
 - `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。
+
+## Delegation Declaration
+
+- `run-agent` — 远端拓扑经外部子代理派发 bootstrap 命令时触发
 
 ## Wrap-up
 

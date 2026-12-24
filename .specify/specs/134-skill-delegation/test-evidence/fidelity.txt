@@ -1,0 +1,138 @@
+# T087 — Commission fidelity and docs / dual-identity consistency (134-skill-delegation)
+# captured_at: 2026-12-21T10:25:24Z
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 12c53dd6587033d25e3a36512fe27c59d6938358
+# feature_base: 8dd79206e5d987b89496f2b2e22330daf2b7f5a6
+# clauses: contracts/postprocessing-and-delivery.contract.md#C-60; contracts/owner-and-boundaries.contract.md#C-12
+
+## 1. Commission fidelity — **Input** payload vs persistent canonical reference
+
+```text
+$ python3 -c 'import hashlib;t=open(".specify/specs/134-skill-delegation/requirements.md",encoding="utf-8").read().split("**Input**: User description: \"",1)[1].split("\n",1)[0];p=t[:t.rfind("\"")];print(len(p),len(p.encode()),hashlib.sha256(p.encode()).hexdigest())'
+278 704 26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad
+```
+
+- window: payload between `**Input**: User description: "` prefix and final closing quote on line 18 (prefix and enclosing quotes excluded).
+- expected canonical: 278 chars / UTF-8 704 bytes / SHA-256 `26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad`; observed: 278 chars / 704 bytes / `26290ce8e07e938a55aa59f216bdda39b0c57bef9254cc61790f0e9bbf9030ad` → match: True
+- dispatch brief §1.1 quote present: True; byte-identical to payload: True (278 chars / 704 bytes)
+- requirements.md last changed by commit: `9be09ff18 2026-12-21 docs(134-skill-delegation): repair-r1 — close 7 confirmed HIGH analyze findings`
+- implement final verification appended to `test-evidence/verbatim-check.txt` (section `# -- Implement final re-verification (T087) — 2026-12-21 --`); implement_quote_sha256 = `26290ce8…0ad`; PASS.
+
+## 2. framework-map.md new rows parse
+
+```text
+$ grep -n '^| Skill delegation' shared/definitions/framework-map.md
+74:| Skill delegation definitions | `shared/definitions/skill-delegation-definitions.md` | owner page for skill-to-skill delegation — definition and responsibility…
+75:| Skill delegation declaration fact | `shared/declarations/facts/skill-delegation.yaml` | minimal declaration fact — closed finding labels, declaration grammar …
+76:| Skill delegation checker | `scripts/python/skill-delegation-check.py` | read-only deterministic checker for skill delegation declarations and undeclared execu…
+```
+
+New rows: 3 (expected 3: definitions / fact / checker).
+
+| line | row label | path cell | path resolves | mirror | mirror identical |
+|---|---|---|---|---|---|
+| 74 | Skill delegation definitions | `shared/definitions/skill-delegation-definitions.md` | True | `.specify/shared/definitions/skill-delegation-definitions.md` | True |
+| 75 | Skill delegation declaration fact | `shared/declarations/facts/skill-delegation.yaml` | True | `.specify/shared/declarations/facts/skill-delegation.yaml` | True |
+| 76 | Skill delegation checker | `scripts/python/skill-delegation-check.py` | True | `.specify/scripts/python/skill-delegation-check.py` | True |
+
+Row parse check: all rows carry 3 columns with a single backticked resolving path: True; mirror byte-identical: True.
+
+## 3. templates/skills.md / .specify/skills.md / .specify/templates/skills.md — byte-identical with install-state pointer
+
+```text
+$ cmp templates/skills.md .specify/templates/skills.md
+rc=0
+$ cmp templates/skills.md .specify/skills.md
+rc=0
+$ cmp .specify/templates/skills.md .specify/skills.md
+rc=0
+$ grep -c '.specify/shared/definitions/skill-delegation-definitions.md' templates/skills.md .specify/templates/skills.md .specify/skills.md
+templates/skills.md:1
+.specify/templates/skills.md:1
+.specify/skills.md:1
+```
+
+Pointer line (templates/skills.md, mirrored verbatim in both copies): `Delegation declaration` bullet naming `.specify/shared/definitions/skill-delegation-definitions.md` and `.specify/scripts/python/skill-delegation-check.py`.
+
+## 4. docs/reference/skills/specification.md pointer locatable
+
+```text
+$ grep -n 'skill-delegation-definitions.md\|skill-delegation-check.py' docs/reference/skills/specification.md
+48:`shared/definitions/skill-delegation-definitions.md`, and the read-only deterministic
+49:checker is `scripts/python/skill-delegation-check.py`.
+```
+
+Reading: the `**Delegation declaration.**` paragraph in `## How this project uses the format` names the owner `shared/definitions/skill-delegation-definitions.md` and the checker `scripts/python/skill-delegation-check.py`.
+
+## 5. subagent-definitions.md source / mirror identical
+
+```text
+$ cmp shared/definitions/subagent-definitions.md .specify/shared/definitions/subagent-definitions.md
+rc=0
+```
+
+Reading: rc 0 — byte-identical; only the A-08 additive allowance sentence was added (see test-evidence/anti-nesting-diff.txt and existing-owners-untouched.txt).
+
+## 6. Template and scaffold register the optional declaration without an active section
+
+```text
+$ grep -n '.specify/shared/definitions/skill-delegation-definitions.md' templates/skills-template.md
+28:  and grammar are owned by .specify/shared/definitions/skill-delegation-definitions.md.
+$ grep -n '^## Delegation Declaration' templates/skills-template.md | wc -l
+0
+$ grep -n '.specify/shared/definitions/skill-delegation-definitions.md' scripts/bash/create-new-skill.sh
+9:# .specify/shared/definitions/skill-delegation-definitions.md; the scaffolded
+$ grep -n '^## Delegation Declaration' scripts/bash/create-new-skill.sh | wc -l
+0
+```
+
+Reading: both `templates/skills-template.md` (comment block) and `scripts/bash/create-new-skill.sh` (header comment) register the optional declaration with the same install-state pointer `.specify/shared/definitions/skill-delegation-definitions.md`; zero active `## Delegation Declaration` H2 headings in either file (scaffold default carries no declaration section). Guard: `tests/contract/test_skill_delegation_surfaces_contract.py::test_template_and_scaffold_default_no_declaration` passed in `test-evidence/guard-suite.txt` (31 passed).
+
+## 7. No new resident instructions section
+
+```text
+$ git diff --name-only 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- templates/instructions-template.md .specify/instructions.md .qoder/rules/instructions.md .opencode/instructions.md AGENTS.md QODER.md CLAUDE.md
+(empty)
+$ git diff --name-only 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 | grep -i 'instruction' | grep -v 'manage-instructions/SKILL.md' | wc -l
+0
+```
+
+Reading: zero resident instruction/template files changed vs feature base (only the two `manage-instructions/SKILL.md` backfill paths contain the word 'instructions' in their path). No new resident instructions section was added.
+
+## 8. Document-consistency reader face (user-facing docs)
+
+```text
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path docs/reference/skills/specification.md
+doc-consistency-check: verify
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/features/134-skill-delegation.md
+doc-consistency-check: verify
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+$ python3 .specify/scripts/python/doc-consistency-check.py --faces reader --path .specify/specs/134-skill-delegation/requirements.md
+doc-consistency-check: verify
+faces: reader=pass
+files_scanned: 1
+findings: 0
+rc=0
+```
+
+Reading: reader face passes for the user-facing docs page (`docs/reference/skills/specification.md`), the Feature 134 detail, and `requirements.md`. (`shared/definitions/*.md` owner pages carry no `**Readers**` declarations repo-wide — 0/31 — so they are outside the reader-face declaration convention; recorded as a convention fact, not claimed as a pass.)
+
+## 9. Results
+
+- Commission fidelity: **PASS** (278 chars / 704 bytes / SHA-256 `26290ce8…0ad`; bytes equal to persistent canonical reference and brief §1.1; requirements.md unchanged since `9be09ff18`).
+- framework-map.md: 3 new rows parse and resolve; source/mirror identical — **PASS**.
+- templates/skills.md triple byte-identical with install-state pointer — **PASS**.
+- docs/reference/skills/specification.md pointer locatable — **PASS**.
+- subagent-definitions.md source/mirror identical — **PASS**.
+- template/scaffold register optional declaration with install-state pointer, no active section — **PASS**.
+- No new resident instructions section — **PASS**.
+- Reader face (user-facing docs) — **PASS**.
+
+RESULT: PASS — commission fidelity intact; docs and dual-identity surfaces consistent.

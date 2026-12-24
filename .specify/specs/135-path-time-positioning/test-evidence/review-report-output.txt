@@ -1,0 +1,14 @@
+[1m━━━ Review 汇总: .specify/specs/135-path-time-positioning/code-review.md ━━━[0m
+
+  🔴 [blocking]   1
+  🟠 [important]  3
+  🟢 [suggestion] 6
+  ⚪ [nitpick]    2
+  ❓ [question]   1
+  👍 [praise]     3
+
+record=.specify/specs/135-path-time-positioning/code-review.md
+blocking_entries=1
+gate=deny
+  [0;31m✗ 合入门禁: 存在 1 条 [blocking] — 必须解决后方可合入[0m
+(rc=1)

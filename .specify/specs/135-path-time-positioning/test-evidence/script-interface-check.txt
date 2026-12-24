@@ -1,0 +1,65 @@
+# T035 — Script Interface Contract check (pkg4)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg4` · attempt `pkg4-a1`
+- date: 2026-12-22
+- subject: `scripts/python/path-time-positioning.py` (mirror `.specify/scripts/python/path-time-positioning.py` byte-identical)
+
+## Scoped check over the new engine (zero new violations)
+
+```text
+$ python3 .specify/scripts/python/script-interface-check.py --files scripts/python/path-time-positioning.py
+candidates=1 applicable=1 exempt=1 violations=0
+rc=0
+```
+
+JSON form of the same probe (key readings):
+
+```text
+$ python3 .specify/scripts/python/script-interface-check.py --files scripts/python/path-time-positioning.py --json
+rc=0
+violations=0
+violation_rows=[]
+applicable=1 exempt=1
+candidate.path=scripts/python/path-time-positioning.py
+candidate.applicable=true basis=marker-fired decided_by=run-semantics
+candidate.help=true
+candidate.help_content={"usage": true, "options": true, "side-effects": true, "exit-codes": true}
+candidate.version="path-time-positioning.py 0.0.22"
+candidate.version_ok=true
+candidate.unknown_rejected=true
+candidate.rejection={"exit_non_zero": true, "output_before_action": true, "recognized_does_not_rescue": true, "rescue_basis": "rejected", "rescued_by_declaration": false, "separator_respected": true}
+candidate.zero_side_effect=true
+mode=subset
+exemptions=[{"basis": "optional-read-only", "path": "scripts/python/path-time-positioning.py"}]
+```
+
+Mirror projection check:
+
+```text
+$ python3 .specify/scripts/python/script-interface-check.py --check-projection
+candidates=0 applicable=0 exempt=0 violations=0
+proj_rc=0
+```
+
+Note: the unscoped full-repository invocation probes every candidate including
+`scripts/bash/run-tests.sh`, which launches the whole test suite inside the probe
+sandbox; verification was therefore scoped to the new engine file with `--files`,
+which is the checker's supported subset mode (`mode: "subset"`). No violation rows
+were reported for the new engine.
+
+## Direct flag readings (engine source)
+
+```text
+$ python3 scripts/python/path-time-positioning.py --help
+usage/options/side-effects/exit-codes labels present; zero side effects (probe: tree fingerprint identical)
+$ python3 scripts/python/path-time-positioning.py --version
+path-time-positioning.py 0.0.22
+$ python3 scripts/python/path-time-positioning.py --action parse --locator 0123456789abcdef0123456789abcdef01234567:src/app.py --bogus
+path-time-positioning: unrecognized option: --bogus  (exit 2, stdout empty)
+$ python3 scripts/python/path-time-positioning.py --action parse --locator 0123456789abcdef0123456789abcdef01234567:src/app.py -- --bogus
+path-time-positioning: unrecognized option: --bogus  (exit 2, stdout empty)
+```
+
+Result: `violations=0`, `violation_rows=[]`, exit 0; four help labels present; single-line
+`--version` via `script_interface_cli.py` runtime framework version; undeclared options
+(including after bare `--`) rejected with exit 2 before any read; zero side effects.

@@ -1,0 +1,17 @@
+# scaffold record — 2026-12-23 (requirements stage, fixed identity 137)
+# live worktree check: branch 137-file-spacetime-coordinate exists, so the script branch-scan rule would derive HIGHEST=137 -> NEXT=138 and would attempt git checkout -b 138-file-spacetime-coordinate; per brief fixed identity (137 / file-spacetime-coordinate) and no-branch-switch constraint, the script was executed in a branch-free sandbox view with identical spec-numbering maximum (dummy specs/136), which resolves exactly to 137.
+# command: bash .specify/scripts/bash/create-new-requirements.sh --json --short-name file-spacetime-coordinate (cwd=sandbox .specify root, stdin=exact commission payload, no .git)
+--- stdout+stderr ---
+{"BRANCH_NAME":"137-file-spacetime-coordinate","SPEC_FILE":"/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/137-file-spacetime-coordinate/.specify/.tmp/scaffold-137-sandbox/.specify/specs/137-file-spacetime-coordinate/requirements.md","FEATURE_NUM":"137"}
+[specify] Warning: Git repository not detected; skipped branch creation for 137-file-spacetime-coordinate
+
+rc=0
+--- payload ---
+payload_chars=195
+payload_bytes=423
+payload_sha256=08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+--- placement ---
+generated_spec_file_inside_sandbox=.specify/specs/137-file-spacetime-coordinate/requirements.md
+copied_to=.specify/specs/137-file-spacetime-coordinate/requirements.md
+fixed_identity_correction=applied (script auto-numbering in live worktree would yield 138 due to existing branch 137; explicit correction to 137 recorded here and in A-03/A-18)
+sandbox_cleanup=removed

@@ -1,0 +1,62 @@
+# Clarify deterministic gates — captured 2026-12-22T10:44:43Z
+# line 135-path-time-positioning; stage clarify (Mode A; plan.md absent); stage_base b598bbfe57bec6629b0bcb38420e874657713e1d
+# feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b
+
+## clarify preconditions
+mode: A — plan.md absent, target .specify/specs/135-path-time-positioning/requirements.md
+writability probe: requirements.md writable=yes; spec dir writable=yes
+check-spine: result=pass reason=valid (spine_path=/storage/project/cloud-native-ai/spec-kit/.specify/state/135-path-time-positioning.md; see /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/tmp/135-path-time-positioning/check-spine-clarify.txt)
+
+## validate-requirements.py
+# command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/135-path-time-positioning/requirements.md
+file: .specify/specs/135-path-time-positioning/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 462 lines, 33 definition rows, 6 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## pre-analyze-check.py
+# command: python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/135-path-time-positioning --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=5 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 262, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 418, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 419, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 39, "message": "path does not exist under the repo: shared/definitions/path-time-positioning-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 39, "message": "path does not exist under the repo: shared/declarations/facts/path-time-positioning.yaml"}], "summary": {"errors": 0, "advisories": 5, "waived": 0, "fr": 23, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-22T10:44:43Z"}
+rc=0
+
+## overlap-check.py
+# command: python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/135-path-time-positioning --repo .
+overlap-check: current=135-path-time-positioning checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "135-path-time-positioning", "checked_specs": ["135-path-time-positioning"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-22T10:44:43Z"}
+rc=0
+
+## flow-class lookup (clarify precondition read, once per stage)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:135-path-time-positioning" --repo .
+unit_id: spec:135-path-time-positioning
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+
+## counts after clarify write-back
+FR definitions: 23 (unchanged from requirements)
+SC definitions: 10 (unchanged; all carry **Path** markers)
+Assumptions: 17 (A-01…A-17, updated in place)
+Shared Strings: 6 (STR-001…STR-006, unchanged)
+Open Questions: 4 (Q-01/Q-02 deferred to /speckit.plan; Q-03/Q-04 resolved 2026-12-22)
+Clarifications session 2026-12-22 rows: 9 (append-only; requirements baseline had 0 session rows)
+Edge Cases bullets: 26
+Adoption classification face rows: 14
+
+## verbatim re-check (clarify did not modify **Input**)
+**Input** line: 145 chars including `**Input**: User description: "…"` wrapper
+User description payload: 114 Unicode chars / UTF-8 306 bytes / SHA-256 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+brief §1.1 commission quote: 114 Unicode chars / UTF-8 306 bytes / SHA-256 ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+payload == brief quote: True

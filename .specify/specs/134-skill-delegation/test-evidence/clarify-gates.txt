@@ -1,0 +1,53 @@
+# Clarify deterministic gates — captured 2026-12-21T07:33:38Z
+# line 134-skill-delegation; stage clarify (Mode A; plan.md absent); stage_base 32724fe5f
+
+## validate-requirements.py
+# command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/134-skill-delegation/requirements.md
+file: .specify/specs/134-skill-delegation/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 464 lines, 44 definition rows, 15 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## pre-analyze-check.py
+# command: python3 skills/external/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/134-skill-delegation --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=9 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [{"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 65, "message": "path does not exist under the repo: .specify/skills/.../SKILL.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 258, "message": "path does not exist under the repo: shared/declarations/facts/skill-delegation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 265, "message": "path does not exist under the repo: shared/declarations/facts/skill-delegation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 333, "message": "path does not exist under the repo: shared/declarations/facts/skill-delegation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 453, "message": "path does not exist under the repo: shared/definitions/skill-delegation-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 453, "message": "path does not exist under the repo: shared/declarations/facts/skill-delegation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "requirements.md", "line": 455, "message": "path does not exist under the repo: shared/declarations/facts/skill-delegation.yaml"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 38, "message": "path does not exist under the repo: shared/definitions/skill-delegation-definitions.md"}, {"check": "missing-path", "severity": "advisory", "path": "checklists/requirements.md", "line": 38, "message": "path does not exist under the repo: shared/declarations/facts/skill-delegation.yaml"}], "summary": {"errors": 0, "advisories": 9, "waived": 0, "fr": 34, "sc": 10, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-21T07:33:38Z"}
+rc=0
+
+## overlap-check.py
+# command: python3 skills/external/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/134-skill-delegation --repo .
+{"decision": "clear", "current_spec": "134-skill-delegation", "checked_specs": ["134-skill-delegation"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-21T07:33:38Z"}
+rc=0
+
+## flow-class lookup (clarify precondition read, once per stage)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:134-skill-delegation" --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-21T07:33:39Z",
+  "unit_id": "spec:134-skill-delegation",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+rc=0
+
+## clarify preconditions
+check-spine: result=pass reason=valid (see .specify/.tmp/sdd-loop/tmp/134-skill-delegation/check-spine-clarify.txt)
+writability probe: requirements.md writable=yes; spec dir writable=yes
+mode: A (plan.md absent) — target requirements.md
+
+## verbatim re-check
+**Input** substring of brief §1.1 commission quote (278 chars): True
+Input line unchanged by clarify (309 chars incl. prefix).

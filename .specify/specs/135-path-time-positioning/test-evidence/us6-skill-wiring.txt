@@ -1,0 +1,165 @@
+# US6 skill pointer wiring and guard — T063–T073
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg7` · attempt `pkg7-a1`
+- date: 2026-12-22
+- contract: C-53 (FR-016, FR-020, SC-006)
+
+## Red-first reading (pre-edit)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_skill_pointer_wiring_ten_skills
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_skill_pointer_wiring_ten_skills
+E   AssertionError: skills/internal/review-feature-quality/SKILL.md: expected exactly one pointer sentence naming path-time-positioning-definitions.md, got 0
+rc=1
+```
+
+## T063–T072 source edits
+
+Each of the 10 skill `SKILL.md` source files gained exactly 1 pointer sentence at the end of its declared anchor section (no new H2, no `## Wrap-up` edit, no closed-set/criteria restatement):
+
+- T063 `skills/internal/review-feature-quality/SKILL.md` — end of `## Boundaries`.
+- T064 `skills/internal/review-sdd-process/SKILL.md` — end of `## Boundaries`.
+- T065 `skills/internal/code-review/SKILL.md` — end of `## Strict Requirements`.
+- T066 `skills/internal/implement-feature/SKILL.md` — end of `## Boundaries`.
+- T067 `skills/internal/seal-artifact/SKILL.md` — end of `## Behavior Rules`.
+- T068 `skills/internal/collect-evidence/SKILL.md` — end of `### 4. 边界申明`.
+- T069 `skills/internal/manage-features/SKILL.md` — end of `## Boundaries`.
+- T070 `skills/internal/manage-history/SKILL.md` — end of `## Boundaries`.
+- T071 `skills/internal/memory-record/SKILL.md` — end of `## Path Conventions`.
+- T072 `skills/external/sdd-loop-driver/SKILL.md` — end of `## Boundary`; `## Delegation Declaration` and numbered hard requirements untouched.
+
+```text
+$ grep -n "path-time-positioning-definitions.md" skills/internal/review-feature-quality/SKILL.md skills/internal/review-sdd-process/SKILL.md skills/internal/code-review/SKILL.md skills/internal/implement-feature/SKILL.md skills/internal/seal-artifact/SKILL.md skills/internal/collect-evidence/SKILL.md skills/internal/manage-features/SKILL.md skills/internal/manage-history/SKILL.md skills/internal/memory-record/SKILL.md skills/external/sdd-loop-driver/SKILL.md
+skills/internal/review-feature-quality/SKILL.md:193:- **Time-frozen review assertions**: time-frozen review assertions bind per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing review contract above stays unchanged.
+skills/internal/review-sdd-process/SKILL.md:217:- **Time-frozen process review records**: process review records bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing rules above stay unchanged.
+skills/internal/code-review/SKILL.md:104:- **Time-frozen code review records**: code review records bind frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing requirements above stay unchanged.
+skills/internal/implement-feature/SKILL.md:469:- **Time-frozen verification records**: verification records and frozen references bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing boundaries above stay unchanged.
+skills/internal/seal-artifact/SKILL.md:114:- **Seal receipt time context**: seal receipt time context binds per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing behavior rules above stay unchanged.
+skills/internal/collect-evidence/SKILL.md:65:- 时间冻结引用(time-frozen reference)：dated evidence content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md`; the existing evidence contract stays unchanged.
+skills/internal/manage-features/SKILL.md:158:- **Time-frozen dated records in the feature registry**: feature registry dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); current-state fields stay live references and the existing boundaries above stay unchanged.
+skills/internal/manage-history/SKILL.md:237:- **Time-frozen dated records in history stores**: history, session and knowledge dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the layout and existing boundaries above stay unchanged.
+skills/internal/memory-record/SKILL.md:71:- **Time-frozen dated memory records**: memory/session dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the path conventions above stay unchanged.
+skills/external/sdd-loop-driver/SKILL.md:193:- 时间冻结引用(time-frozen reference)：state spine and checkpoint time context binds per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md`; the existing boundary rules above stay unchanged.
+
+$ git diff --numstat -- skills/internal/review-feature-quality/SKILL.md skills/internal/review-sdd-process/SKILL.md skills/internal/code-review/SKILL.md skills/internal/implement-feature/SKILL.md skills/internal/seal-artifact/SKILL.md skills/internal/collect-evidence/SKILL.md skills/internal/manage-features/SKILL.md skills/internal/manage-history/SKILL.md skills/internal/memory-record/SKILL.md skills/external/sdd-loop-driver/SKILL.md
+1	0	skills/external/sdd-loop-driver/SKILL.md
+1	0	skills/internal/code-review/SKILL.md
+1	0	skills/internal/collect-evidence/SKILL.md
+1	0	skills/internal/implement-feature/SKILL.md
+1	0	skills/internal/manage-features/SKILL.md
+1	0	skills/internal/manage-history/SKILL.md
+1	0	skills/internal/memory-record/SKILL.md
+1	0	skills/internal/review-feature-quality/SKILL.md
+1	0	skills/internal/review-sdd-process/SKILL.md
+1	0	skills/internal/seal-artifact/SKILL.md
+
+$ H2 counts (feature base a7fce6aa vs current)
+skills/internal/review-feature-quality/SKILL.md: baseline=7 current=7 same=True
+skills/internal/review-sdd-process/SKILL.md: baseline=8 current=8 same=True
+skills/internal/code-review/SKILL.md: baseline=10 current=10 same=True
+skills/internal/implement-feature/SKILL.md: baseline=8 current=8 same=True
+skills/internal/seal-artifact/SKILL.md: baseline=8 current=8 same=True
+skills/internal/collect-evidence/SKILL.md: baseline=7 current=7 same=True
+skills/internal/manage-features/SKILL.md: baseline=8 current=8 same=True
+skills/internal/manage-history/SKILL.md: baseline=7 current=7 same=True
+skills/internal/memory-record/SKILL.md: baseline=9 current=9 same=True
+skills/external/sdd-loop-driver/SKILL.md: baseline=17 current=17 same=True
+```
+
+## Mirror sync and byte comparison
+
+```text
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/review-feature-quality/SKILL.md
+scope --only: skills/internal/review-feature-quality/SKILL.md
+DIFF .specify/skills/internal/review-feature-quality/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/review-feature-quality/SKILL.md -> .specify/skills/internal/review-feature-quality/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/review-sdd-process/SKILL.md
+scope --only: skills/internal/review-sdd-process/SKILL.md
+DIFF .specify/skills/internal/review-sdd-process/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/review-sdd-process/SKILL.md -> .specify/skills/internal/review-sdd-process/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/code-review/SKILL.md
+scope --only: skills/internal/code-review/SKILL.md
+DIFF .specify/skills/internal/code-review/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/code-review/SKILL.md -> .specify/skills/internal/code-review/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/implement-feature/SKILL.md
+scope --only: skills/internal/implement-feature/SKILL.md
+DIFF .specify/skills/internal/implement-feature/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/implement-feature/SKILL.md -> .specify/skills/internal/implement-feature/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/seal-artifact/SKILL.md
+scope --only: skills/internal/seal-artifact/SKILL.md
+DIFF .specify/skills/internal/seal-artifact/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/seal-artifact/SKILL.md -> .specify/skills/internal/seal-artifact/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/collect-evidence/SKILL.md
+scope --only: skills/internal/collect-evidence/SKILL.md
+DIFF .specify/skills/internal/collect-evidence/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/collect-evidence/SKILL.md -> .specify/skills/internal/collect-evidence/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/manage-features/SKILL.md
+scope --only: skills/internal/manage-features/SKILL.md
+DIFF .specify/skills/internal/manage-features/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/manage-features/SKILL.md -> .specify/skills/internal/manage-features/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/manage-history/SKILL.md
+scope --only: skills/internal/manage-history/SKILL.md
+DIFF .specify/skills/internal/manage-history/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/manage-history/SKILL.md -> .specify/skills/internal/manage-history/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/memory-record/SKILL.md
+scope --only: skills/internal/memory-record/SKILL.md
+DIFF .specify/skills/internal/memory-record/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+write_rc=0
+cmp_rc[skills/internal/memory-record/SKILL.md -> .specify/skills/internal/memory-record/SKILL.md]=0
+
+$ python3 scripts/python/sync-mirrors.py --write --only skills/external/sdd-loop-driver/SKILL.md
+scope --only: skills/external/sdd-loop-driver/SKILL.md
+DIFF .specify/skills/sdd-loop-driver/SKILL.md
+sync  skills/external/ -> .specify/skills/ (1 files)
+write_rc=0
+cmp_rc[skills/external/sdd-loop-driver/SKILL.md -> .specify/skills/sdd-loop-driver/SKILL.md]=0
+```
+
+## T073 guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_skill_pointer_wiring_ten_skills
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_skill_pointer_wiring_ten_skills
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.25s ===============================
+t073_rc=0
+```
+
+- Verdict: exactly the 10 declared anchors carry one pointer sentence each (guard `_assert_pointer_only` confirms no closed-set restatement, no second pointer grammar, no client-neutrality or confirmation-gate hit); H2 sets unchanged; `## Wrap-up` blocks untouched (pointer precedes `## Wrap-up` in every file that carries one); sdd-loop-driver pointer stays in `## Boundary` before `## Delegation Declaration` and `## Hard Requirements` remains; all 10 skill mirrors byte-identical to their sources.

@@ -101,6 +101,7 @@ classification: internal
 - **禁止声称未做的事（封闭四短语）**：文本模式运行时，记录与任何结论中禁止出现下列任一表述：`已完成可视化评审`、`rendered review complete`、`visual review performed`、`side-by-side review done`。该清单由 `requirements.md` SC-003 拥有且是闭合的：新增一类表述须先改该条。
 
 - **回执是「已读全 diff」的唯一证据形态**：覆盖率回执是唯一证据；diff 概览、读过变更文件列表、变更行数不大、工具输出存在本身都不得替代它，也不得单独被引作"这次评审做完了"的证据。
+- **Time-frozen code review records**: code review records bind frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing requirements above stay unchanged.
 
 ## Feedback boundary（反馈边界：只记框架摩擦）
 

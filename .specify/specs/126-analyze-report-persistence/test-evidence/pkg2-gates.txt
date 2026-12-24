@@ -1,0 +1,116 @@
+# pkg2 gates — 126-analyze-report-persistence (implement pkg2 T012–T023)
+
+**Date**: 2026-12-23 (UTC)
+**Worktree**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Feature base**: 3152eaa21; **pkg1 commits**: 330c23220 / 60992b40f / 800537457 / b70034893 / 9b13a38a2
+**pkg2 commits**: 920bc41b9 (US3) / 22c7300b0 (US4) / 63582c940 (US5) / 03fc09c34 (US6); final gates/log commit follows
+**Concurrency reading**: requested=24 / effective=1 / effective_reason=single-unit (single-writer executor; shared owner/engine/guard serial)
+
+## T012–T023 guard module (unique runner)
+Command:
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py -q
+Output:
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_analyze_report_persistence.py -q
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+.......................................                                  [100%]
+39 passed in 17.97s
+rc=0
+
+Per-story evidence: test-evidence/us3-guard-run.txt (7 passed), us4-guard-run.txt (7 passed + pointer/definition-point readings), us5-guard-run.txt (2 passed + clause_coverage node pass), live-sync.txt (5 passed + parity), mirror-parity.txt, distribution-check.txt.
+
+## Deterministic gates
+
+$ python3 scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md
+digest-and-checker.contract.md	form=md-bold-closed	clauses=5
+  C-16
+  C-17
+  C-18
+  C-19
+  C-20
+guard-and-boundary.contract.md	form=md-bold-closed	clauses=6
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+  C-33
+ledger-records.contract.md	form=md-bold-closed	clauses=9
+  C-07
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+  C-15
+owner-and-wiring.contract.md	form=md-bold-closed	clauses=7
+  C-21
+  C-22
+  C-23
+  C-24
+  C-25
+  C-26
+  C-27
+persistence-carrier.contract.md	form=md-bold-closed	clauses=6
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+rc=0
+
+$ python3 scripts/python/validate-tasks.py .specify/specs/126-analyze-report-persistence/tasks.md --json
+rc=0
+status=PASS errors=0 warnings=0 green_claims=33
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence
+rc=0
+claimed clauses (this feature): 33
+uncovered beyond baseline: 0
+FR universe: 23
+FR claimed: 23
+FR uncovered: 0
+companion (must be non-empty on a green run): claimed clauses 33, scanned files 422, clause universe 3296, FR universe 23
+0 error(s), 1 warning(s)
+status: ok
+
+$ python3 scripts/python/sync-mirrors.py --check
+rc=0
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (141 files, byte-identical)
+ok    shared/ == .specify/shared/ (141 files, byte-identical)
+
+$ python3 scripts/python/script-interface-check.py --files scripts/python/analyze-report-check.py,.specify/scripts/python/analyze-report-check.py,scripts/python/account-clause-coverage.py,.specify/scripts/python/account-clause-coverage.py
+candidates=4 applicable=4 exempt=4 violations=0
+rc=0
+
+## Definition-point count predicate (FR-014 mechanical predicate)
+command: git ls-files "*.md" minus exclusion list (.specify/, .claude/, .github/, .qoder/, .opencode/, tests/, docs/reference/history/, feedback/); five signature groups
+tracked_md=8078 hits=['shared/definitions/analyze-report-definitions.md'] count=1
+exclusion_list_effective=True (raw repo contains spec/contracts/guard copies matching groups; excluded surfaces empty in hit set)
+raw_unfiltered_hits_count=8 (all inside excluded surfaces incl. spec contracts/guard copies)
+filtered_hits_count=1 filtered_hits=['shared/definitions/analyze-report-definitions.md']
+exclusion_list_effective=True
+
+## T012–T023 status
+tasks.md checkboxes T012-T023: 12/12 [x] (T012-T014, T015-T018, T019-T020, T021-T023)
+stale --spec <spec-dir> across 7 analyze faces: 0; fixed --spec-dir <spec-dir> in 7/7
+no full-suite run performed in pkg2 (targeted guard module and targeted related guards only)
+
+## Constraint / residue / disclosure
+- PLAN-EDIT (minor, plan-owned):
+  - .specify/specs/126-analyze-report-persistence/contracts/guard-and-boundary.contract.md — C-33 class 3 provenance adds close-out receipt writer (R-03); classification=minor
+  - .specify/specs/126-analyze-report-persistence/contracts/ledger-records.contract.md — C-10/C-11 cross-reference declared fixed != counted fixed/Resolved and first/current authority re-anchor (R-04/R-05); classification=minor
+  - PLAN-EDIT not applicable to requirements.md (not plan-owned): SC-009/FR-009 wording mirrored for R-03/R-04 consistency only.
+- Residue: R-03 closed (C-33 + SC-009 close-out receipt writer); R-04 closed (C-11 + FR-009 first/current authority + re-anchor cross-ref); R-05 closed (C-10/C-11 declared fixed != counted fixed/Resolved cross-ref); L-01 noted in US4 evidence (owner page tracked via git ls-files before definition-point count; untracked -> 0 hits; guard asserts tracked presence). R-01/R-02 closed in pkg1; R-06 dated record left as-is.
+- Guard corrections (disclosed, correction of pkg1 guard assertion bugs, no weakening):
+  - test_structure_framework_map_and_pinned_literals: validation-and-report pinned phrases compared on whitespace-normalized lowercase text (same convention as test_objective_analysis_gate); phrase set unchanged.
+  - test_structure_framework_map_and_pinned_literals: features.md Total Features header regex tolerates markdown bold; row-count equality unchanged.
+- Per-tool analyze copies are generator-transformed outputs (not byte-equal to template); parity verified by regen-command-copies.py --check rc=0 and cmp rc=0 on all source/mirror pairs.
+- Documents touched (source): owner page, framework-map row, SKILL.md, validation-and-report.md, templates/commands/analyze.md, driver stage-prompts.md/dispatch-recipes.md, docs/reference/commands/analyze.md; mirrors/copies regenerated by sync-mirrors.py and regen-command-copies.py only.
+- Anomalies: none (see final report).

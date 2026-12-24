@@ -60,6 +60,7 @@ LEDGER_BEGIN = re.compile(r"<!--\s*wp-ledger:begin\s*-->")
 LEDGER_END = re.compile(r"<!--\s*wp-ledger:end\s*-->")
 ATTRIBUTE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)=([^\s]+)")
 HEX_HASH = re.compile(r"^sha256:[0-9a-f]{64}$")
+SERIAL_REASON_CODE_LINE = re.compile(r"^\s*-\s+code:\s+(\S+)\s*$")
 
 
 class InputError(Exception):
@@ -1173,6 +1174,104 @@ def _resources_isolated(package):
     return isinstance(shared, list) and bool(shared)
 
 
+def _serial_reason_codes(repo_root):
+    path = os.path.join(
+        repo_root, "shared", "declarations", "facts", "serial-reason.yaml"
+    )
+    try:
+        text = _read_text(path)
+    except InputError as exc:
+        raise InputError("decomposition-unavailable: %s" % exc)
+    codes = []
+    for line in text.splitlines():
+        match = SERIAL_REASON_CODE_LINE.match(line)
+        if not match:
+            continue
+        value = match.group(1).strip().strip("'\"")
+        if value and value not in codes:
+            codes.append(value)
+    if not codes:
+        raise InputError(
+            "decomposition-unavailable: serial-reason fact declares no codes: %s"
+            % path
+        )
+    return codes
+
+
+def _effective_write_isolation(plan, package):
+    value = package.get("write_isolation", plan.get("write_isolation"))
+    if not _is_text(value):
+        return "shared-tree"
+    return value
+
+
+def _parallel_admission_findings(plan, packages, graph, repo_root):
+    """WG-19: a decomposed shared-tree write pair needs a closed-set serial reason."""
+    findings = []
+    if plan.get("decision") != "decomposed":
+        return findings
+    write_packages = [
+        package
+        for package in packages
+        if isinstance(package, dict) and package.get("kind") == "write"
+    ]
+    if len(write_packages) < 2:
+        return findings
+    ordered = sorted(
+        write_packages, key=lambda package: package.get("wp_id") or ""
+    )
+    territories = {
+        package.get("wp_id"): _write_territory(package, repo_root)
+        for package in ordered
+    }
+    codes = None
+    for offset, left in enumerate(ordered):
+        for right in ordered[offset + 1:]:
+            left_id = left.get("wp_id")
+            right_id = right.get("wp_id")
+            if not (_is_text(left_id) and _is_text(right_id)):
+                continue
+            if not _independent(graph, left_id, right_id):
+                continue
+            left_paths = territories.get(left_id, [])
+            right_paths = territories.get(right_id, [])
+            if any(
+                _paths_overlap(left_entry, right_entry)
+                for left_entry in left_paths
+                for right_entry in right_paths
+            ):
+                continue
+            if (
+                _effective_write_isolation(plan, left) == "worktree"
+                and _effective_write_isolation(plan, right) == "worktree"
+            ):
+                continue
+            if codes is None:
+                codes = set(_serial_reason_codes(repo_root))
+            missing = []
+            code = plan.get("serial_reason_code")
+            if not _is_text(code):
+                missing.append("serial_reason_code is missing or not a string")
+            elif code not in codes:
+                missing.append(
+                    "serial_reason_code %r is outside the closed set" % code
+                )
+            evidence = plan.get("serial_reason_evidence")
+            if not _is_text(evidence):
+                missing.append("serial_reason_evidence is missing or empty")
+            if missing:
+                findings.append(
+                    _finding(
+                        "serial-unjustified",
+                        None,
+                        "candidate write pair %s/%s requires a closed-set "
+                        "serial reason: %s"
+                        % (left_id, right_id, "; ".join(missing)),
+                    )
+                )
+    return findings
+
+
 def _append_unique(findings, finding):
     if finding not in findings:
         findings.append(finding)
@@ -1800,6 +1899,9 @@ def _plan_findings(plan, args, attempt, base_plan_hash, amendments, repo_root):
             )
         )
         findings.extend(_pattern_findings(plan, packages, graph))
+        findings.extend(
+            _parallel_admission_findings(plan, packages, graph, repo_root)
+        )
         findings.extend(_amendment_hash_findings(base_plan_hash, amendments))
         recomputed = canonical_plan_hash(plan)
         recorded_hash = plan.get("plan_hash")

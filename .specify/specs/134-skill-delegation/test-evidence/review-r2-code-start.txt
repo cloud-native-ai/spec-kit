@@ -1,0 +1,7 @@
+[0;32m✓ 代码段记录已创建: .specify/specs/134-skill-delegation/code-review.md[0m
+record=.specify/specs/134-skill-delegation/code-review.md
+archive=.specify/specs/134-skill-delegation/code-review-20261221T111810Z.md
+base=484e046de2581325aae035efd179e8950abf9da6
+head=1ae12a83a3a260aabbc596b9f0e19ed4621e877b
+base_source=explicit
+renderer=text

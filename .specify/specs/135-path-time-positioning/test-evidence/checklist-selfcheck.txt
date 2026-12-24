@@ -1,0 +1,16 @@
+# Checklist self-check — 135-path-time-positioning — 2026-12-22
+# file: .specify/specs/135-path-time-positioning/checklists/requirements-quality-2026-12-22.md
+items: 40
+ids: CHK001 .. CHK040
+contiguous_unique: True
+traceable_items: 40/40
+missing_anchor_items: none
+dimension_tagged_items: 40/40
+missing_dimension_items: none
+forbidden_leading_hits: none
+FR_distinct: 23/23 all
+SC_distinct: 10/10 all
+contract_clause_refs_Cnn_distinct: 41 C01,C02,C06,C07,C08,C10,C11,C12,C13,C14,C16,C17,C18,C19,C20,C23,C27,C30,C31,C34,C35,C38,C41,C42,C43,C44,C45,C46,C49,C51,C52,C53,C54,C55,C56,C57,C58,C59,C60,C61,C62
+edge_case_anchor_mentions: 13
+sections: 13
+lines: 104

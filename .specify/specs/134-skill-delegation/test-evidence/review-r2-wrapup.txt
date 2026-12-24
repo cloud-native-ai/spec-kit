@@ -1,0 +1,88 @@
+### run-determination /speckit.review
+error: --user-turn-class is not an input to `determine`: this run's satisfaction is settled by a LATER turn. To settle the previous unsettled record of this unit in the same call, pass --prev-user-turn-class; to settle one record explicitly, use --action settle.
+### exec-quant /speckit.review
+exec-quant: recorded /speckit.review run=r20261221T112200Z-134b resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/.specify/exec-quant/records/20261221T112133503860Z-3bc5b3c8.json
+### run-determination skill:review-sdd-process
+error: --user-turn-class is not an input to `determine`: this run's satisfaction is settled by a LATER turn. To settle the previous unsettled record of this unit in the same call, pass --prev-user-turn-class; to settle one record explicitly, use --action settle.
+### exec-quant skill:review-sdd-process
+exec-quant: recorded skill:review-sdd-process run=r20261221T112200Z-134b resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/.specify/exec-quant/records/20261221T112133884181Z-e15a3d74.json
+### run-determination skill:review-feature-quality
+error: --user-turn-class is not an input to `determine`: this run's satisfaction is settled by a LATER turn. To settle the previous unsettled record of this unit in the same call, pass --prev-user-turn-class; to settle one record explicitly, use --action settle.
+### exec-quant skill:review-feature-quality
+exec-quant: recorded skill:review-feature-quality run=r20261221T112200Z-134b resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/.specify/exec-quant/records/20261221T112134266602Z-6b48ff82.json
+### run-determination skill:code-review
+error: --user-turn-class is not an input to `determine`: this run's satisfaction is settled by a LATER turn. To settle the previous unsettled record of this unit in the same call, pass --prev-user-turn-class; to settle one record explicitly, use --action settle.
+### exec-quant skill:code-review
+exec-quant: recorded skill:code-review run=r20261221T112200Z-134b resolution=explicit -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation/.specify/exec-quant/records/20261221T112134792710Z-272bddec.json
+### run-determination /speckit.review
+change_point: cp-r20261221T112200Z-134b clean=false findings=4
+persisted: .specify/session/20261221T112137Z-run-determination-speckit-review-r20261221t112200z-134b.md
+### run-determination skill:review-sdd-process
+change_point: cp-r20261221T112200Z-134b clean=false findings=4
+persisted: .specify/session/20261221T112137Z-run-determination-skill-review-sdd-process-r20261221t112200z.md
+### run-determination skill:review-feature-quality
+change_point: cp-r20261221T112200Z-134b clean=false findings=4
+persisted: .specify/session/20261221T112137Z-run-determination-skill-review-feature-quality-r20261221t112.md
+### run-determination skill:code-review
+change_point: cp-r20261221T112200Z-134b clean=false findings=4
+persisted: .specify/session/20261221T112138Z-run-determination-skill-code-review-r20261221t112200z-134b.md
+### feedback-utils record /speckit.review
+{
+  "id": "20261221T112152Z-speckit-review",
+  "path": ".specify/feedback/20261221T112152Z-speckit-review.md",
+  "duplicate": false,
+  "count_since_submission": 942,
+  "open_count": 83,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 83,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+
+### feedback-utils record skill:review-sdd-process
+{
+  "id": "20261221T112152Z-skill-review-sdd-process",
+  "path": ".specify/feedback/20261221T112152Z-skill-review-sdd-process.md",
+  "duplicate": false,
+  "count_since_submission": 943,
+  "open_count": 84,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 84,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+
+### feedback-utils record skill:review-feature-quality
+{
+  "id": "20261221T112152Z-skill-review-feature-quality",
+  "path": ".specify/feedback/20261221T112152Z-skill-review-feature-quality.md",
+  "duplicate": false,
+  "count_since_submission": 944,
+  "open_count": 85,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 85,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+
+### feedback-utils record skill:code-review
+{
+  "id": "20261221T112152Z-skill-code-review",
+  "path": ".specify/feedback/20261221T112152Z-skill-code-review.md",
+  "duplicate": false,
+  "count_since_submission": 945,
+  "open_count": 86,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 86,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+

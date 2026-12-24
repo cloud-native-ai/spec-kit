@@ -3,6 +3,12 @@
 set -e
 
 
+# Optional skill delegation declaration pointer: a skill that delegates a bounded
+# task to another skill registers a `## Delegation Declaration` section in its
+# SKILL.md. Semantics and grammar are owned by
+# .specify/shared/definitions/skill-delegation-definitions.md; the scaffolded
+# skill ships without an active declaration section (absent means no delegation).
+#
 # script-interface: the sourceable guard block (086) lives in script-interface.sh
 # It sits above this script's own parsing and above `source common.sh`: a shared
 # library's top-level checks would otherwise turn `--help` into a non-zero exit, and
@@ -110,13 +116,17 @@ main() {
 
     to_workspace_relative() {
         local path="$1"
+        # Out-of-root fallback prints an absolute path (C-46 temporary output-dir render test).
         python3 - "$ROOT_DIR" "$path" << 'PYEOF'
 from pathlib import Path
 import sys
 
 root = Path(sys.argv[1]).resolve()
 target = Path(sys.argv[2]).resolve()
-print(target.relative_to(root).as_posix())
+try:
+    print(target.relative_to(root).as_posix())
+except ValueError:
+    print(target.as_posix())
 PYEOF
     }
 

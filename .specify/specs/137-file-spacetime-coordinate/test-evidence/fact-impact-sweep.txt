@@ -1,0 +1,733 @@
+# Fact Impact Sweep raw hits — 137-file-spacetime-coordinate (2026-12-23; scope tests/ --include=*.py)
+# Recompute each block by running the recorded command from the repository root.
+
+## F-1
+$ grep -rnE "anchor_kinds|anchor-unresolvable|content-mismatch|content_identity|temporal_path_separator|anchor_lead|anchor_kind_value_separator|escape_lead|escape_percent|escape_hash" tests/ --include='*.py'
+
+tests/contract/test_path_time_positioning_owner.py:82:    "path-absent", "not-a-file", "anchor-unresolvable", "content-mismatch",
+tests/contract/test_path_time_positioning_engine.py:55:    "anchor-unresolvable",
+tests/contract/test_path_time_positioning_engine.py:56:    "content-mismatch",
+tests/contract/test_path_time_positioning_engine.py:63:    "not-a-file", "anchor-unresolvable", "content-mismatch", "object-missing",
+tests/contract/test_path_time_positioning_engine.py:631:            "anchor-unresolvable", "anchor value does not match kind")
+tests/contract/test_path_time_positioning_engine.py:633:            "anchor-unresolvable", "line number out of range")
+tests/contract/test_path_time_positioning_engine.py:635:            "anchor-unresolvable", "anchor does not match exactly once")
+tests/contract/test_path_time_positioning_engine.py:637:            "anchor-unresolvable", "blob is not decodable text")
+tests/contract/test_path_time_positioning_engine.py:641:        "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}), 1,
+tests/contract/test_path_time_positioning_engine.py:642:        "content-mismatch", "content identity does not match resolved blob")
+tests/contract/test_path_time_positioning_engine.py:673:                          "content_identity": "z" * 40})),
+tests/contract/test_path_time_positioning_engine.py:727:        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), 1, ["anchor-unresolvable"]),
+tests/contract/test_path_time_positioning_engine.py:729:            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
+tests/contract/test_path_time_positioning_engine.py:730:         1, ["content-mismatch"]),
+tests/contract/test_path_time_positioning_engine.py:810:            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
+tests/contract/test_path_time_positioning_engine.py:825:                         "content_identity": "z" * 40})),
+tests/contract/test_path_time_positioning_engine.py:851:    run = _resolve(non_git, structured={"content_identity": wrong_blob})
+tests/contract/test_path_time_positioning_engine.py:907:        "path-absent", "invalid-locator", "anchor-unresolvable"]
+tests/contract/test_path_time_positioning_engine.py:944:        json.dumps({"temporal": c1, "path": "a", "content_identity": blob}),
+tests/contract/test_path_time_positioning_engine.py:971:    # Named exception: content_identity with temporal/path missing -> invalid-locator (exit 1).
+tests/contract/test_path_time_positioning_engine.py:973:        {"content_identity": blob},
+tests/contract/test_path_time_positioning_engine.py:974:        {"temporal": c1, "content_identity": blob},
+tests/contract/test_path_time_positioning_engine.py:975:        {"path": "src/app.py", "content_identity": blob},
+tests/contract/test_path_time_positioning_engine.py:998:            "temporal": c1, "path": "src/app.py", "content_identity": bad})
+tests/contract/test_path_time_positioning_engine.py:1098:                        ("anchor_kinds", "extra-kind")):
+tests/contract/test_path_time_positioning_engine.py:1353:                      "content_identity": "z" * 40})), None),
+tests/contract/test_path_time_positioning_engine.py:1820:        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), "anchor-unresolvable", 1),
+tests/contract/test_path_time_positioning_engine.py:1822:            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
+tests/contract/test_path_time_positioning_engine.py:1823:         "content-mismatch", 1),
+tests/contract/test_path_time_positioning_engine.py:1930:    assert payload["result"] == "anchor-unresolvable", payload
+tests/contract/test_path_time_positioning_engine.py:1943:        "resolved", "anchor-unresolvable", "resolved"], results
+tests/contract/test_path_time_positioning_engine.py:1953:    assert "check[1]: anchor-unresolvable: line number out of range" in text_batch.out
+tests/contract/test_path_time_positioning_grammar.py:476:    # format rejects illegal anchors as invalid-locator (never anchor-unresolvable).
+tests/contract/test_path_time_positioning_grammar.py:498:        assert payload["result"] != "anchor-unresolvable"
+tests/contract/test_path_time_positioning_grammar.py:583:        json.dumps({"temporal": FULL40, "path": "a", "content_identity": FULL40}),
+tests/contract/test_path_time_positioning_grammar.py:598:def test_content_identity_text_absence_and_structured_cases(tmp_path):
+tests/contract/test_path_time_positioning_grammar.py:605:    assert "content_identity" not in parsed
+tests/contract/test_path_time_positioning_grammar.py:614:        {"content_identity": blob},
+tests/contract/test_path_time_positioning_grammar.py:615:        {"temporal": c1, "content_identity": blob},
+tests/contract/test_path_time_positioning_grammar.py:616:        {"path": "src/app.py", "content_identity": blob},
+tests/contract/test_path_time_positioning_grammar.py:626:            "temporal": c1, "path": "src/app.py", "content_identity": bad_identity})
+tests/contract/test_path_time_positioning_grammar.py:632:    # Matching identity resolves; mismatching identity is content-mismatch (exit 1).
+tests/contract/test_path_time_positioning_grammar.py:634:        "temporal": c1, "path": "src/app.py", "content_identity": blob})
+tests/contract/test_path_time_positioning_grammar.py:645:        "temporal": c1, "path": "src/app.py", "content_identity": other_blob})
+tests/contract/test_path_time_positioning_grammar.py:648:    assert payload["result"] == "content-mismatch"
+tests/contract/test_path_time_positioning_grammar.py:654:    run = _resolve(non_git, structured={"content_identity": blob})
+tests/contract/test_path_time_positioning_grammar.py:698:        assert payload["result"] == "anchor-unresolvable", (path, suffix, payload)
+tests/contract/test_path_time_positioning_grammar.py:704:        assert payload["result"] == "anchor-unresolvable", (value, payload)
+tests/contract/test_path_time_positioning_grammar.py:755:        assert payload["result"] == "anchor-unresolvable", (locator, payload)
+tests/contract/test_path_time_positioning_grammar.py:781:    assert payload["result"] == "anchor-unresolvable"
+tests/contract/test_path_time_positioning_grammar.py:790:    assert payload["result"] == "anchor-unresolvable"
+tests/contract/test_path_time_positioning_grammar.py:800:        assert payload["result"] == "anchor-unresolvable", (value, payload)
+tests/contract/test_path_time_positioning_grammar.py:804:    # with an anchor they are anchor-unresolvable (blob is not decodable text).
+tests/contract/test_path_time_positioning_grammar.py:816:            assert payload["result"] == "anchor-unresolvable", (path, suffix, payload)
+tests/contract/test_harness_triple_structure.py:236:    ("STR-012", "negative-exclusion-anchor-unresolvable", "verify", (),
+tests/contract/test_path_time_positioning_wiring.py:182:    "not-a-file", "anchor-unresolvable", "content-mismatch", "object-missing",
+tests/contract/test_path_time_positioning_declarations.py:47:    "anchor_kinds",
+tests/contract/test_path_time_positioning_declarations.py:59:    "path-absent", "not-a-file", "anchor-unresolvable", "content-mismatch",
+tests/contract/test_path_time_positioning_declarations.py:64:    "temporal_path_separator": ":",
+tests/contract/test_path_time_positioning_declarations.py:65:    "anchor_lead": "#",
+tests/contract/test_path_time_positioning_declarations.py:66:    "anchor_kind_value_separator": "=",
+tests/contract/test_path_time_positioning_declarations.py:67:    "escape_lead": "%",
+tests/contract/test_path_time_positioning_declarations.py:68:    "escape_percent": "%25",
+tests/contract/test_path_time_positioning_declarations.py:69:    "escape_hash": "%23",
+tests/contract/test_path_time_positioning_declarations.py:133:        ("anchor_kinds", ANCHOR_KINDS),
+
+## F-2
+$ grep -rnE "#line=|#heading=|#symbol=|%25|%23|<commit-id>|<commit>:" tests/ --include='*.py'
+
+tests/contract/test_path_time_positioning_owner.py:348:        anchors = sum(1 for token in ("#line=", "#heading=", "#symbol=") if token in text)
+tests/contract/test_path_time_positioning_owner.py:351:        if "%25" in text and "%23" in text:
+tests/contract/test_path_time_positioning_owner.py:434:        ("escape percent", ["%25"]), ("escape hash", ["%23"]),
+tests/contract/test_path_time_positioning_engine.py:467:    parse_fail = _json(_parse(f"{c1}:src/app.py#line="))
+tests/contract/test_path_time_positioning_engine.py:478:    resolve_payload = _json(_resolve(repo, locator=f"{c1}:src/app.py#line=1"))
+tests/contract/test_path_time_positioning_engine.py:585:        (_parse(f"{c1}:p#line=1#line=2"), "multiple anchors"),
+tests/contract/test_path_time_positioning_engine.py:588:        (_parse(f"{c1}:p#line="), "empty anchor value"),
+tests/contract/test_path_time_positioning_engine.py:630:    _expect(_resolve(repo, locator=f"{c1}:src/app.py#line=0"), 1,
+tests/contract/test_path_time_positioning_engine.py:632:    _expect(_resolve(repo, locator=f"{c1}:src/app.py#line=99"), 1,
+tests/contract/test_path_time_positioning_engine.py:634:    _expect(_resolve(repo, locator=f"{c1}:src/app.py#heading=Missing"), 1,
+tests/contract/test_path_time_positioning_engine.py:636:    _expect(_resolve(repo, locator=f"{c1}:bin/data.bin#line=1"), 1,
+tests/contract/test_path_time_positioning_engine.py:727:        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), 1, ["anchor-unresolvable"]),
+tests/contract/test_path_time_positioning_engine.py:808:        _resolve(repo, locator=f"{c1}:src/app.py#line=99"),
+tests/contract/test_path_time_positioning_engine.py:902:    run = _check(repo, f"{c1}:missing.py", "no-colon", f"{c1}:src/app.py#line=99")
+tests/contract/test_path_time_positioning_engine.py:1200:    locator = f"{c1}:src/app.py#line=1"
+tests/contract/test_path_time_positioning_engine.py:1820:        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), "anchor-unresolvable", 1),
+tests/contract/test_path_time_positioning_engine.py:1848:    mutated = _parse(f"{c1}:src/app.py#line=")
+tests/contract/test_path_time_positioning_engine.py:1913:    parsed = _parse(f"{commit}:src/app.py#line={huge}")
+tests/contract/test_path_time_positioning_engine.py:1922:    assert locator == f"{commit}:src/app.py#line={huge}"
+tests/contract/test_path_time_positioning_engine.py:1935:    valid = f"{commit}:src/app.py#line=1"
+tests/contract/test_path_time_positioning_engine.py:1982:    # Text escapes stay inside the closed escaping contract (%25/%23 only).
+tests/contract/test_path_time_positioning_engine.py:2020:    for locator in (f"{FULL40}:src/app.py#heading=%00",
+tests/contract/test_path_time_positioning_engine.py:2021:                    f"{FULL40}:src/app.py#heading=abc%00"):
+tests/contract/test_path_time_positioning_engine.py:2029:    run = _resolve(repo, locator=f"{commit}:src/app.py#heading=%00")
+tests/contract/test_path_time_positioning_grammar.py:5:(%25/%23) and literal characters, path safety rejections, time-input lexical
+tests/contract/test_path_time_positioning_grammar.py:242:    # First unescaped '#' starts the optional anchor phrase; %23 stays literal.
+tests/contract/test_path_time_positioning_grammar.py:243:    payload = _json(_parse(f"{FULL40}:p%23q#heading=A"))
+tests/contract/test_path_time_positioning_grammar.py:246:    payload = _json(_parse(f"{FULL40}:p#heading=A%23B"))
+tests/contract/test_path_time_positioning_grammar.py:250:    payload = _json(_parse(f"{FULL40}:p#heading=A=B"))
+tests/contract/test_path_time_positioning_grammar.py:252:    payload = _json(_parse(f"{FULL40}:src/app.py#line=2"))
+tests/contract/test_path_time_positioning_grammar.py:260:        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:261:        (f"{FULL40}:p#line=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:290:    payload = _json(_parse(f"{FULL40}:a%25b%23c.md#line=1"))
+tests/contract/test_path_time_positioning_grammar.py:294:    # Single-pass decode: %2523 becomes the literal three characters %23.
+tests/contract/test_path_time_positioning_grammar.py:295:    payload = _json(_parse(f"{FULL40}:x%2523y"))
+tests/contract/test_path_time_positioning_grammar.py:296:    assert payload["path"] == "x%23y"
+tests/contract/test_path_time_positioning_grammar.py:305:        f"{FULL40}:p#heading=a%2fb",
+tests/contract/test_path_time_positioning_grammar.py:315:    payload = _json(_parse(f"{FULL40}:{literal_path}#heading=A=B"))
+tests/contract/test_path_time_positioning_grammar.py:328:    assert "a@b:c d/\u6587\u4ef6 %231%252.txt" in locator
+tests/contract/test_path_time_positioning_grammar.py:329:    assert "#heading=H%231%252" in locator
+tests/contract/test_path_time_positioning_grammar.py:448:        (f"{FULL40}:p#line=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:449:        (f"{FULL40}:p#heading=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:450:        (f"{FULL40}:p#symbol=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:454:        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:455:        (f"{FULL40}:p#heading=A#b", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:465:        (f"{FULL40}:p#line=0", {"kind": "line", "value": "0"}),
+tests/contract/test_path_time_positioning_grammar.py:466:        (f"{FULL40}:p#line=01", {"kind": "line", "value": "01"}),
+tests/contract/test_path_time_positioning_grammar.py:467:        (f"{FULL40}:p#line=-1", {"kind": "line", "value": "-1"}),
+tests/contract/test_path_time_positioning_grammar.py:468:        (f"{FULL40}:p#symbol=1abc", {"kind": "symbol", "value": "1abc"}),
+tests/contract/test_path_time_positioning_grammar.py:469:        (f"{FULL40}:p#symbol=foo-bar", {"kind": "symbol", "value": "foo-bar"}),
+tests/contract/test_path_time_positioning_grammar.py:470:        (f"{FULL40}:p#heading=\u4efb\u610f", {"kind": "heading", "value": "\u4efb\u610f"}),
+tests/contract/test_path_time_positioning_grammar.py:540:        f"{FULL40}:odd/at@b:c file.txt#line=2",
+tests/contract/test_path_time_positioning_grammar.py:541:        f"{FULL40}:a%23b%25c#heading=H%23",
+tests/contract/test_path_time_positioning_grammar.py:673:    rc, payload = _resolve_anchor("oneline.txt", "#line=1")
+tests/contract/test_path_time_positioning_grammar.py:678:    rc, payload = _resolve_anchor("two.txt", "#line=2")
+tests/contract/test_path_time_positioning_grammar.py:682:    rc, payload = _resolve_anchor("src/app.py", "#line=3")
+tests/contract/test_path_time_positioning_grammar.py:685:    rc, payload = _resolve_anchor("src/app.py", "#line=8")
+tests/contract/test_path_time_positioning_grammar.py:690:        ("oneline.txt", "#line=2"),
+tests/contract/test_path_time_positioning_grammar.py:691:        ("two.txt", "#line=3"),
+tests/contract/test_path_time_positioning_grammar.py:692:        ("empty.txt", "#line=1"),
+tests/contract/test_path_time_positioning_grammar.py:693:        ("src/app.py", "#line=9"),
+tests/contract/test_path_time_positioning_grammar.py:702:        rc, payload = _resolve_anchor("oneline.txt", f"#line={value}")
+tests/contract/test_path_time_positioning_grammar.py:729:        run = _resolve(repo, locator=f"{c1}:docs/guide.md#heading={text}")
+tests/contract/test_path_time_positioning_grammar.py:736:    run = _resolve(repo, locator=f"{c1}:escaped_heading.md#heading=C%23 100%25")
+tests/contract/test_path_time_positioning_grammar.py:742:    run = _resolve(repo, locator=f"{c1}:escaped_heading.md#heading=C# 100%")
+tests/contract/test_path_time_positioning_grammar.py:748:        f"{c1}:docs/guide.md#heading=guide",      # case-sensitive
+tests/contract/test_path_time_positioning_grammar.py:749:        f"{c1}:docs/guide.md#heading=Missing",    # 0 hits
+tests/contract/test_path_time_positioning_grammar.py:750:        f"{c1}:dup_heading.md#heading=Dup",       # multiple hits
+tests/contract/test_path_time_positioning_grammar.py:772:    rc, payload = _resolve_one(f"{c1}:sym/unique.txt#symbol=uniqueThing")
+tests/contract/test_path_time_positioning_grammar.py:779:    rc, payload = _resolve_one(f"{c1}:sym/prefix.txt#symbol=uniqueThing")
+tests/contract/test_path_time_positioning_grammar.py:784:    rc, payload = _resolve_one(f"{c1}:sym/wrapped.txt#symbol=uniqueThing")
+tests/contract/test_path_time_positioning_grammar.py:788:    rc, payload = _resolve_one(f"{c1}:symbols.py#symbol=marker_symbol")
+tests/contract/test_path_time_positioning_grammar.py:793:    rc, payload = _resolve_one(f"{c1}:single_symbol.py#symbol=only_sym")
+tests/contract/test_path_time_positioning_grammar.py:798:        rc, payload = _resolve_one(f"{c1}:sym/unique.txt#symbol={value}")
+tests/contract/test_path_time_positioning_grammar.py:813:        for suffix in ("#line=1", "#symbol=alpha", "#heading=missing"):
+tests/contract/test_path_time_positioning_grammar.py:867:        f"{FULL40}:src/app.py#line=",
+tests/contract/test_path_time_positioning_grammar.py:883:    bad = f"{FULL40}:src/app.py#line="
+tests/contract/test_path_time_positioning_wiring.py:183:    "not-a-git-repo", "unreadable", "`resolved`", "#line=", "#heading=",
+tests/contract/test_path_time_positioning_wiring.py:184:    "#symbol=", "%25", "%23", "空间组件", "时间组件", "缺一不可",
+tests/contract/test_path_time_positioning_declarations.py:68:    "escape_percent": "%25",
+tests/contract/test_path_time_positioning_declarations.py:69:    "escape_hash": "%23",
+
+## F-3
+$ grep -rnE "Path-Time Positioning|文件路径的时空定位|时空定位" tests/ --include='*.py'
+
+tests/contract/test_path_time_positioning_owner.py:1:"""Contract guard: the Path-Time Positioning owner page (Feature 135).
+tests/contract/test_path_time_positioning_owner.py:46:CANONICAL_TERM = "Path-Time Positioning（文件路径的时空定位）"
+tests/contract/test_path_time_positioning_owner.py:515:        assert "# Path-Time Positioning" not in body
+tests/contract/test_path_time_positioning_owner.py:526:    broken = text.replace(CANONICAL_TERM, "Path-Time Positioning")
+tests/contract/test_path_time_positioning_wiring.py:355:    assert bullet.strip().startswith("- **Path-Time Positioning (consumer side)**:"), (
+tests/contract/test_path_time_positioning_wiring.py:365:        "the Path-Time Positioning bullet must immediately follow the Pinning bullet")
+tests/contract/test_path_time_positioning_wiring.py:678:    assert "Path-Time Positioning（文件路径的时空定位）" in owner
+tests/contract/test_path_time_positioning_wiring.py:705:        assert "# Path-Time Positioning" not in text
+tests/contract/test_stage_class_wiring.py:191:#: Path-Time Positioning pointer bullet inside `## Skill Delegation` (outside the 077 wiring
+tests/integration/test_path_time_positioning_init.py:1:"""Integration guard: fresh init distributes the Path-Time Positioning artifacts (Feature 135).
+tests/integration/test_path_time_positioning_init.py:105:    assert "Path-Time Positioning（文件路径的时空定位）" in owner
+
+## F-4
+$ grep -rnE "result_categories|RESULT_CATEGORIES" tests/ --include='*.py'
+
+tests/contract/test_path_time_positioning_owner.py:80:RESULT_CATEGORIES = (
+tests/contract/test_path_time_positioning_owner.py:345:        present = {cat for cat in RESULT_CATEGORIES if cat in text}
+tests/contract/test_path_time_positioning_engine.py:48:RESULT_CATEGORIES = [
+tests/contract/test_path_time_positioning_engine.py:707:    assert statement["result_categories"] == RESULT_CATEGORIES
+tests/contract/test_path_time_positioning_engine.py:708:    closed = set(RESULT_CATEGORIES)
+tests/contract/test_path_time_positioning_engine.py:1096:    for key, member in (("result_categories", "extra-category"),
+tests/contract/test_path_time_positioning_engine.py:1839:    assert seen == set(RESULT_CATEGORIES), (
+tests/contract/test_path_time_positioning_engine.py:1841:        f"{set(RESULT_CATEGORIES) - seen}")
+tests/contract/test_path_time_positioning_engine.py:2044:    assert payload["result"] in RESULT_CATEGORIES, payload
+tests/contract/test_path_time_positioning_declarations.py:49:    "result_categories",
+tests/contract/test_path_time_positioning_declarations.py:57:RESULT_CATEGORIES = [
+tests/contract/test_path_time_positioning_declarations.py:135:        ("result_categories", RESULT_CATEGORIES),
+tests/contract/test_path_time_positioning_declarations.py:252:    assert body["statement"]["result_categories"] == RESULT_CATEGORIES
+tests/contract/test_path_time_positioning_declarations.py:261:    tampered = _append_member(original, "result_categories", "undeclared-category")
+tests/contract/test_path_time_positioning_declarations.py:268:    assert removed != original, "fixture could not remove a result_categories member"
+tests/integration/test_path_time_positioning_init.py:110:    assert "result_categories:" in fact
+tests/integration/test_path_time_positioning_init.py:144:    assert body["statement"]["result_categories"][0] == "resolved"
+tests/integration/test_path_time_positioning_init.py:145:    assert len(body["statement"]["result_categories"]) == 11
+
+## F-5
+$ grep -rnE "contract\.yaml|CONTRACT_BASELINE_LINES|POST_135_FACT_KEYS|POST_134_FACT_KEYS" tests/ --include='*.py'
+
+tests/contract/test_skill_delegation_surfaces_contract.py:23:CONTRACT_REL = "shared/declarations/contract.yaml"
+tests/contract/test_skill_delegation_surfaces_contract.py:387:        f"contract.yaml must gain one append-only line per registration (120 -> 122); got {len(lines)}"
+tests/contract/test_harness_triple_structure.py:24:**not** stored in the fixtures: ``shared/declarations/contract.yaml`` is copied in from the framework
+tests/contract/test_harness_triple_structure.py:61:CONTRACT = ROOT / "shared" / "declarations" / "contract.yaml"
+tests/contract/test_harness_triple_structure.py:97:    """Copy one fixture tree into `tmp_path` and drop the shipped `contract.yaml` into it."""
+tests/contract/test_harness_triple_structure.py:104:        shutil.copyfile(CONTRACT, declarations / "contract.yaml")
+tests/contract/test_path_time_positioning_wiring.py:96:    ("shared/declarations/contract.yaml", ".specify/shared/declarations/contract.yaml"),
+tests/contract/test_structure_review_owner.py:55:    "shared/declarations/facts/concurrency-contract.yaml",
+tests/contract/test_declaration_facts.py:51:# eight facts by adding their top-level keys to contract.yaml; `registered_facts` stays
+tests/contract/test_declaration_facts.py:83:POST_134_FACT_KEYS = {"skill-delegation"}
+tests/contract/test_declaration_facts.py:89:POST_135_FACT_KEYS = {"path-time-positioning"}
+tests/contract/test_declaration_facts.py:315:        "contract.yaml carries a registered_facts sequence (C-83)")
+tests/contract/test_declaration_facts.py:384:    contract_path = root / "shared/declarations/contract.yaml"
+tests/contract/test_declaration_facts.py:481:    contract_path = REPO_ROOT / "shared/declarations/contract.yaml"
+tests/contract/test_declaration_facts.py:490:        | POST_131_FACT_KEYS | POST_132_FACT_KEYS | POST_134_FACT_KEYS | POST_135_FACT_KEYS), (
+tests/contract/test_declaration_facts.py:491:        "the registration is the only change to contract.yaml (C-86); unexpected keys: "
+tests/contract/test_structure_review_declarations.py:31:CONTRACT_REL = "shared/declarations/contract.yaml"
+tests/contract/test_structure_review_declarations.py:275:    ), "registration line must be appended as the last line of contract.yaml (C-03)"
+tests/contract/test_structure_review_declarations.py:286:        _baseline_blob(CONTRACT_REL).decode("utf-8"), "baseline-contract.yaml"
+tests/contract/test_structure_review_declarations.py:309:        "contract.yaml mirror differs from its framework source (C-06)"
+tests/contract/test_context_management_declarations.py:90:    assert isinstance(body, dict), "shared/declarations/contract.yaml does not parse as a mapping"
+tests/contract/test_context_management_declarations.py:142:        assert slug in keys, f"registration key missing from contract.yaml: {slug}"
+tests/contract/test_pin_audit_declarations.py:7:append-only flat-key registration in `shared/declarations/contract.yaml`.
+tests/contract/test_pin_audit_declarations.py:235:        assert slug in contract, f"contract.yaml misses flat-key registration {slug!r}"
+tests/contract/test_path_time_positioning_declarations.py:4:the fact schema and closed members, the append-only `contract.yaml`
+tests/contract/test_path_time_positioning_declarations.py:26:CONTRACT_REL = "shared/declarations/contract.yaml"
+tests/contract/test_path_time_positioning_declarations.py:27:CONTRACT_MIRROR_REL = ".specify/shared/declarations/contract.yaml"
+tests/contract/test_path_time_positioning_declarations.py:37:# Feature-base content hash of the 121-line shared/declarations/contract.yaml.
+tests/contract/test_path_time_positioning_declarations.py:38:CONTRACT_BASELINE_LINES = 121
+tests/contract/test_path_time_positioning_declarations.py:161:    assert len(lines) == CONTRACT_BASELINE_LINES + 1, (
+tests/contract/test_path_time_positioning_declarations.py:162:        f"contract.yaml must be 121 -> 122 lines, got {len(lines)}")
+tests/contract/test_path_time_positioning_declarations.py:164:        f"last contract.yaml line must be {REGISTRATION_LINE!r}, got {lines[-1]!r}")
+tests/contract/test_path_time_positioning_declarations.py:165:    prefix = ("\n".join(lines[:CONTRACT_BASELINE_LINES]) + "\n").encode("utf-8")
+tests/contract/test_path_time_positioning_declarations.py:167:        "contract.yaml existing keys/lines changed: the registration must be append-only")
+tests/contract/test_path_time_positioning_declarations.py:234:        "contract.yaml must register path-time-positioning at the fact path")
+tests/contract/test_concurrency_declarations.py:22:- **C-087 / T129** — each fact file carries its registration line in ``contract.yaml``
+tests/contract/test_concurrency_declarations.py:97:    key, and (d) ``contract.yaml`` carries a key named after the slug pointing at that
+tests/contract/test_concurrency_declarations.py:123:        # C-087 binds this feature's eight facts: each carries its contract.yaml line.
+tests/contract/test_concurrency_declarations.py:126:            findings.append(("unregistered", rel, "contract.yaml has no registration line for %r" % stem))
+tests/contract/test_concurrency_declarations.py:301:        assert contract.get(slug) == rel, "fact %r lacks its contract.yaml registration line" % slug
+tests/contract/test_concurrency_declarations.py:306:    contract_file = repo / "shared" / "declarations" / "contract.yaml"
+tests/contract/test_pin_audit_wiring.py:62:    ("shared/declarations/contract.yaml", ".specify/shared/declarations/contract.yaml"),
+tests/contract/test_parallel_lines.py:126:    shutil.copy(REPO_ROOT / "shared/declarations/contract.yaml",
+tests/contract/test_parallel_lines.py:127:                declaration / "contract.yaml")
+tests/fixtures/context_management_support.py:59:CONTRACT = REPO_ROOT / "shared" / "declarations" / "contract.yaml"
+tests/unit/test_concurrency_check_engine.py:7:  ``shared/declarations/contract.yaml``; the eight file stems equal their ``fact:`` values;
+tests/integration/test_path_time_positioning_init.py:25:CONTRACT_REL = "shared/declarations/contract.yaml"
+
+## F-6
+$ grep -rnE "workspace_observations|time_input_categories|canonical_form_tokens|exit_codes" tests/ --include='*.py'
+
+tests/contract/test_decision_tension_validator.py:160:def test_cli_contract_and_exit_codes(tmp_path):
+tests/contract/test_pin_audit_engine.py:490:def test_c16_exit_codes_closed_four_states(tmp_path):
+tests/contract/test_sdd_loop_driver_gates.py:56:def test_exit_codes_are_documented():
+tests/contract/test_path_time_positioning_engine.py:786:def test_exit_codes_and_priority(tmp_path):
+tests/contract/test_harness_triple_structure.py:266:def test_exit_codes_are_closed_at_zero_one_and_two(tmp_path):
+tests/contract/test_declared_branch_check.py:191:def test_cli_surface_and_exit_codes(tmp_path):
+tests/contract/test_sdd_loop_driver_wp_gate.py:40:- WG-05 exit codes: `test_exit_codes_cover_zero_one_two`
+tests/contract/test_sdd_loop_driver_wp_gate.py:61:  `test_exit_codes_cover_zero_one_two`; fallback/preflight layer
+tests/contract/test_sdd_loop_driver_wp_gate.py:278:def test_exit_codes_cover_zero_one_two(tmp_path):
+tests/contract/test_declaration_facts.py:46:    "exclusion_reasons", "exit_codes", "required_fact_keys",
+tests/contract/test_channel_probe.py:905:def test_output_shape_and_exit_codes(tmp_path):
+tests/contract/test_line_envelope_contract.py:153:def test_en_06_watcher_flags_and_exit_codes(tmp_path):
+tests/contract/test_non_regression_064.py:89:def test_ng_04_watcher_exit_codes_unchanged():
+tests/contract/test_context_management_declarations.py:68:    "exclusion_reasons", "exit_codes", "required_fact_keys",
+tests/contract/test_checklist_validator.py:399:def test_exit_codes_0_1_2(tmp_path):
+tests/contract/test_run_determination_passive_wiring.py:460:    def test_engine_exit_codes_are_named_as_the_only_producer(self, wiring):
+tests/contract/test_merge_provenance_gate.py:420:    def test_script_exists_and_documents_its_exit_codes(self, script):
+tests/contract/test_path_time_positioning_declarations.py:48:    "time_input_categories",
+tests/contract/test_path_time_positioning_declarations.py:50:    "workspace_observations",
+tests/contract/test_path_time_positioning_declarations.py:51:    "canonical_form_tokens",
+tests/contract/test_path_time_positioning_declarations.py:52:    "exit_codes",
+tests/contract/test_path_time_positioning_declarations.py:134:        ("time_input_categories", TIME_INPUT_CATEGORIES),
+tests/contract/test_path_time_positioning_declarations.py:136:        ("workspace_observations", WORKSPACE_OBSERVATIONS),
+tests/contract/test_path_time_positioning_declarations.py:142:    tokens = statement["canonical_form_tokens"]
+tests/contract/test_path_time_positioning_declarations.py:143:    assert isinstance(tokens, dict), "canonical_form_tokens must be a mapping"
+tests/contract/test_path_time_positioning_declarations.py:145:        f"canonical_form_tokens keys drifted: {list(tokens)}")
+tests/contract/test_path_time_positioning_declarations.py:149:    exit_codes = statement["exit_codes"]
+tests/contract/test_path_time_positioning_declarations.py:150:    assert isinstance(exit_codes, dict), "exit_codes must be a mapping"
+tests/contract/test_path_time_positioning_declarations.py:151:    assert list(exit_codes) == list(EXIT_CODES), f"exit_codes keys drifted: {list(exit_codes)}"
+tests/contract/test_path_time_positioning_declarations.py:153:        assert str(exit_codes[key]) == expected, (key, exit_codes[key], expected)
+tests/contract/test_export_skill_rework.py:246:def test_skill_documents_the_name_argument_and_exit_codes():
+tests/unit/test_surface_interface_check.py:190:def test_exit_codes_and_truncation(tmp_path):
+tests/unit/test_interview_utils.py:345:def test_cli_maps_errors_to_exit_codes(tmp_path: Path):
+tests/unit/test_docs_utils_obligation.py:440:def test_c015_exit_codes(tmp_path: Path):
+tests/unit/test_document_utils_office_pack_unpack.py:304:def test_cli_exit_codes_follow_the_message(tmp_path):
+tests/unit/test_admission_check.py:5:test (``test_exit_codes_0_1_2``) stays a true CLI subprocess invocation to pin the
+tests/unit/test_admission_check.py:421:def test_exit_codes_0_1_2(tmp_path, medium_template):
+tests/unit/test_document_utils_pdf_render.py:156:def test_convert_cli_usage_and_failure_exit_codes(converter, tmp_path, capsys):
+
+## F-7
+$ grep -rnE "filepath_hash_separator|scheme_prefix|file://<filepath>" tests/ --include='*.py'
+
+
+## F-8
+$ grep -rnE "file://" tests/ --include='*.py'
+
+tests/contract/test_path_time_positioning_engine.py:1127:    _git(repo, "remote", "add", "origin", "file:///nonexistent/ro-target.git")
+tests/contract/test_path_time_positioning_engine.py:1699:    _git(shallow, "remote", "set-url", "origin", "file:///nonexistent/shallow-src.git")
+tests/unit/test_document_utils_office_docx.py:357:    assert any(arg.startswith("-env:UserInstallation=file://") for arg in command)
+tests/unit/test_document_utils_office_docx.py:371:    soffice_module.run_soffice(["-env:UserInstallation=file:///tmp/mine", "--headless"])
+tests/unit/test_document_utils_office_docx.py:373:    assert profiles == ["-env:UserInstallation=file:///tmp/mine"]
+
+## F-9
+$ grep -rnE "Content Anchors|Canonical Form, Variants|content identity optional independent|len\(rows\) == 13|adjacent_concept_boundary_table_13_rows|C-25 — content identity" tests/ --include='*.py'
+
+tests/contract/test_path_time_positioning_owner.py:37:    "## Canonical Form, Variants and Escaping(规范形态、可接受变体与转义)",
+tests/contract/test_path_time_positioning_owner.py:38:    "## Content Anchors and Content Identity(内容锚点与内容标识)",
+tests/contract/test_path_time_positioning_owner.py:196:        ("content identity optional independent", ["content identity", "内容标识"]),
+tests/contract/test_path_time_positioning_owner.py:213:    assert len(rows) == 13, (
+tests/contract/test_path_time_positioning_owner.py:412:def test_adjacent_concept_boundary_table_13_rows():
+tests/contract/test_path_time_positioning_owner.py:445:    ], "Content Anchors chapter")
+tests/contract/test_path_time_positioning_grammar.py:595:# C-25 — content identity (parsed text absence + structured cases)
+## F-10 — repair-r2 补入：旧结构化键名 temporal|temporal_input|anchor|path（6 pinned-test 模块）
+$ grep -rnE '"["'"'](temporal|temporal_input|anchor)["'"']|\[["'"']path["'"']\]\s*==|["'"']path["'"']\s*:\s*["'"'][^"'"']*(/|\.py|\.md|\.txt|\.bin)' tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_path_time_positioning_owner.py tests/integration/test_path_time_positioning_init.py
+
+tests/contract/test_path_time_positioning_engine.py:336:    format_run = _format({"temporal": c1, "path": "src/app.py"})
+tests/contract/test_path_time_positioning_engine.py:400:    structured = json.dumps({"temporal": c1, "path": "src/app.py"})
+tests/contract/test_path_time_positioning_engine.py:453:        "schema_version", "action", "locator", "temporal_input",
+tests/contract/test_path_time_positioning_engine.py:454:        "input_category", "path", "anchor",
+tests/contract/test_path_time_positioning_engine.py:471:    format_payload = _json(_format({"temporal": c1, "path": "src/app.py"}))
+tests/contract/test_path_time_positioning_engine.py:474:    format_fail = _json(_format({"temporal": "HEAD", "path": "src/app.py"}))
+tests/contract/test_path_time_positioning_engine.py:481:        "temporal_input", "input_category", "commit", "path", "blob",
+tests/contract/test_path_time_positioning_engine.py:482:        "anchor", "workspace_observation",
+tests/contract/test_path_time_positioning_engine.py:486:    assert list(resolve_payload["anchor"]) == ["kind", "value", "line"]
+tests/contract/test_path_time_positioning_engine.py:488:    structured = {"temporal": c1, "path": "src/app.py"}
+tests/contract/test_path_time_positioning_engine.py:491:        "schema_version", "action", "result", "input_form", "temporal_input",
+tests/contract/test_path_time_positioning_engine.py:492:        "input_category", "commit", "path", "blob", "anchor",
+tests/contract/test_path_time_positioning_engine.py:501:    resolve_structured_fail = _json(_resolve(repo, structured={"temporal": c1, "path": "missing.py"}))
+tests/contract/test_path_time_positioning_engine.py:517:        "index", "locator", "result", "temporal_input", "input_category",
+tests/contract/test_path_time_positioning_engine.py:518:        "commit", "path", "blob", "anchor", "workspace_observation",
+tests/contract/test_path_time_positioning_engine.py:537:               json.dumps({"temporal": c1, "path": "src/app.py"}))
+tests/contract/test_path_time_positioning_engine.py:590:        (_format({"temporal": "HEAD", "path": "src/app.py"}), "non-canonical temporal component"),
+tests/contract/test_path_time_positioning_engine.py:591:        (_format({"temporal": c1, "path": "src/app.py",
+tests/contract/test_path_time_positioning_engine.py:592:                  "anchor": {"kind": "line", "value": "abc"}}), "invalid canonical anchor"),
+tests/contract/test_path_time_positioning_engine.py:609:    _expect(_format({"temporal": c1, "path": "a\u0000b"}), 1, "unsafe-path",
+tests/contract/test_path_time_positioning_engine.py:641:        "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}), 1,
+tests/contract/test_path_time_positioning_engine.py:669:        (_run("--action", "format", "--structured", json.dumps({"temporal": c1})),
+tests/contract/test_path_time_positioning_engine.py:672:              json.dumps({"temporal": c1, "path": "src/app.py",
+tests/contract/test_path_time_positioning_engine.py:729:            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
+tests/contract/test_path_time_positioning_engine.py:761:                _format({"temporal": c1, "path": "src/app.py"})):
+tests/contract/test_path_time_positioning_engine.py:764:    for run in (_parse("no-colon"), _format({"temporal": "HEAD", "path": "a"})):
+tests/contract/test_path_time_positioning_engine.py:797:    assert _format({"temporal": c1, "path": "src/app.py"}).rc == 0
+tests/contract/test_path_time_positioning_engine.py:810:            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
+tests/contract/test_path_time_positioning_engine.py:824:             json.dumps({"temporal": c1, "path": "src/app.py",
+tests/contract/test_path_time_positioning_engine.py:887:    for key in ("commit", "input_category", "path", "blob", "anchor", "workspace_observation"):
+tests/contract/test_path_time_positioning_engine.py:936:        json.dumps({"temporal": c1}),
+tests/contract/test_path_time_positioning_engine.py:937:        json.dumps({"path": "src/app.py"}),
+tests/contract/test_path_time_positioning_engine.py:938:        json.dumps({"temporal": c1, "path": "a", "extra": 1}),
+tests/contract/test_path_time_positioning_engine.py:939:        json.dumps({"temporal": 123, "path": "a"}),
+tests/contract/test_path_time_positioning_engine.py:940:        json.dumps({"temporal": None, "path": "a"}),
+tests/contract/test_path_time_positioning_engine.py:941:        json.dumps({"temporal": c1, "path": ["a"]}),
+tests/contract/test_path_time_positioning_engine.py:942:        json.dumps({"temporal": c1, "path": "a", "anchor": "line=1"}),
+tests/contract/test_path_time_positioning_engine.py:943:        json.dumps({"temporal": c1, "path": "a", "anchor": {"kind": "line"}}),
+tests/contract/test_path_time_positioning_engine.py:944:        json.dumps({"temporal": c1, "path": "a", "content_identity": blob}),
+tests/contract/test_path_time_positioning_engine.py:956:        json.dumps({"temporal": c1}),
+tests/contract/test_path_time_positioning_engine.py:957:        json.dumps({"path": "src/app.py"}),
+tests/contract/test_path_time_positioning_engine.py:958:        json.dumps({"temporal": c1, "path": "src/app.py", "extra": 1}),
+tests/contract/test_path_time_positioning_engine.py:959:        json.dumps({"temporal": 5, "path": "src/app.py"}),
+tests/contract/test_path_time_positioning_engine.py:960:        json.dumps({"temporal": c1, "path": ["src/app.py"]}),
+tests/contract/test_path_time_positioning_engine.py:961:        json.dumps({"temporal": c1, "path": "src/app.py", "anchor": "line=1"}),
+tests/contract/test_path_time_positioning_engine.py:974:        {"temporal": c1, "content_identity": blob},
+tests/contract/test_path_time_positioning_engine.py:975:        {"path": "src/app.py", "content_identity": blob},
+tests/contract/test_path_time_positioning_engine.py:982:    run = _format({"temporal": "", "path": "a"})
+tests/contract/test_path_time_positioning_engine.py:985:    run = _format({"temporal": c1, "path": ""})
+tests/contract/test_path_time_positioning_engine.py:988:    run = _format({"temporal": c1, "path": "/abs"})
+tests/contract/test_path_time_positioning_engine.py:990:    run = _resolve(repo, structured={"temporal": "", "path": "src/app.py"})
+tests/contract/test_path_time_positioning_engine.py:992:    run = _resolve(repo, structured={"temporal": c1, "path": ""})
+tests/contract/test_path_time_positioning_engine.py:998:            "temporal": c1, "path": "src/app.py", "content_identity": bad})
+tests/contract/test_path_time_positioning_engine.py:1059:    structured = json.dumps({"temporal": target["commit"], "path": "src/app.py"})
+tests/contract/test_path_time_positioning_engine.py:1065:                 json.dumps({"temporal": FULL40, "path": "src/app.py"}), engine=eng_engine),
+tests/contract/test_path_time_positioning_engine.py:1144:             json.dumps({"temporal": FULL40, "path": "src/app.py"}),
+tests/contract/test_path_time_positioning_engine.py:1352:          json.dumps({"temporal": c1, "path": "src/app.py",
+tests/contract/test_path_time_positioning_engine.py:1580:    run = _resolve(repo, structured={"temporal": "HEAD", "path": "src/app.py"})
+tests/contract/test_path_time_positioning_engine.py:1755:    assert _json(run)["path"] == "dir with space/a@b:c.txt"
+tests/contract/test_path_time_positioning_engine.py:1788:    assert payload["anchor"] is None
+tests/contract/test_path_time_positioning_engine.py:1822:            "temporal": c1, "path": "src/app.py", "content_identity": wrong_blob}),
+tests/contract/test_path_time_positioning_engine.py:1915:    assert _json(parsed)["anchor"] == {"kind": "line", "value": huge}
+tests/contract/test_path_time_positioning_engine.py:1917:    formatted = _format({"temporal": commit, "path": "src/app.py",
+tests/contract/test_path_time_positioning_engine.py:1918:                         "anchor": {"kind": "line", "value": huge}})
+tests/contract/test_path_time_positioning_engine.py:1925:    assert _json(reparsed)["anchor"] == {"kind": "line", "value": huge}
+tests/contract/test_path_time_positioning_engine.py:1965:        {"temporal": FULL40, "path": "src/\ud800.py"}, ensure_ascii=True)
+tests/contract/test_path_time_positioning_engine.py:1975:               json.dumps({"temporal": FULL40, "path": "src/\u0000x.py"}),
+tests/contract/test_path_time_positioning_engine.py:2007:            {"temporal": FULL40, "path": "src/app.py",
+tests/contract/test_path_time_positioning_engine.py:2008:             "anchor": {"kind": "heading", "value": value}},
+tests/contract/test_path_time_positioning_engine.py:2037:        {"temporal": commit, "path": "src/app.py",
+tests/contract/test_path_time_positioning_engine.py:2038:         "anchor": {"kind": "heading", "value": "abc\u0000"}},
+tests/contract/test_path_time_positioning_grammar.py:229:    assert payload["temporal_input"] == FULL40
+tests/contract/test_path_time_positioning_grammar.py:231:    assert payload["path"] == "src/app.py"
+tests/contract/test_path_time_positioning_grammar.py:232:    assert payload["anchor"] is None
+tests/contract/test_path_time_positioning_grammar.py:238:    assert payload["temporal_input"] == FULL40
+tests/contract/test_path_time_positioning_grammar.py:239:    assert payload["path"] == "odd/at@b:c file.txt"
+tests/contract/test_path_time_positioning_grammar.py:240:    assert payload["anchor"] is None
+tests/contract/test_path_time_positioning_grammar.py:244:    assert payload["path"] == "p#q"
+tests/contract/test_path_time_positioning_grammar.py:245:    assert payload["anchor"] == {"kind": "heading", "value": "A"}
+tests/contract/test_path_time_positioning_grammar.py:247:    assert payload["path"] == "p"
+tests/contract/test_path_time_positioning_grammar.py:248:    assert payload["anchor"] == {"kind": "heading", "value": "A#B"}
+tests/contract/test_path_time_positioning_grammar.py:251:    assert payload["anchor"] == {"kind": "heading", "value": "A=B"}
+tests/contract/test_path_time_positioning_grammar.py:253:    assert payload["anchor"] == {"kind": "line", "value": "2"}
+tests/contract/test_path_time_positioning_grammar.py:275:    assert payload["temporal_input"] == "HEAD"
+tests/contract/test_path_time_positioning_grammar.py:278:    assert payload["temporal_input"] == FULL40.upper()
+tests/contract/test_path_time_positioning_grammar.py:291:    assert payload["path"] == "a%b#c.md"
+tests/contract/test_path_time_positioning_grammar.py:292:    assert payload["anchor"] == {"kind": "line", "value": "1"}
+tests/contract/test_path_time_positioning_grammar.py:296:    assert payload["path"] == "x%23y"
+tests/contract/test_path_time_positioning_grammar.py:316:    assert payload["path"] == literal_path
+tests/contract/test_path_time_positioning_grammar.py:317:    assert payload["anchor"] == {"kind": "heading", "value": "A=B"}
+tests/contract/test_path_time_positioning_grammar.py:320:        "temporal": FULL40,
+tests/contract/test_path_time_positioning_grammar.py:321:        "path": "a@b:c d/\u6587\u4ef6 #1%2.txt",
+tests/contract/test_path_time_positioning_grammar.py:322:        "anchor": {"kind": "heading", "value": "H#1%2"},
+tests/contract/test_path_time_positioning_grammar.py:332:    assert back["path"] == structured["path"]
+tests/contract/test_path_time_positioning_grammar.py:333:    assert back["anchor"] == structured["anchor"]
+tests/contract/test_path_time_positioning_grammar.py:337:        run = _format({"temporal": FULL40, "path": path})
+tests/contract/test_path_time_positioning_grammar.py:340:        assert roundtrip["path"] == path, f"path must round-trip verbatim: {path!r}"
+tests/contract/test_path_time_positioning_grammar.py:371:    run = _format({"temporal": FULL40, "path": "a\u0000b"})
+tests/contract/test_path_time_positioning_grammar.py:413:        assert payload["temporal_input"] == token
+tests/contract/test_path_time_positioning_grammar.py:429:        run = _format({"temporal": temporal, "path": "src/app.py"})
+tests/contract/test_path_time_positioning_grammar.py:436:        run = _format({"temporal": temporal, "path": "src/app.py"})
+tests/contract/test_path_time_positioning_grammar.py:474:        assert _json(run)["anchor"] == expected
+tests/contract/test_path_time_positioning_grammar.py:493:        run = _format({"temporal": FULL40, "path": "src/app.py", "anchor": anchor})
+tests/contract/test_path_time_positioning_grammar.py:501:        run = _format({"temporal": FULL40, "path": "src/app.py", "anchor": bad_anchor})
+tests/contract/test_path_time_positioning_grammar.py:514:        {"temporal": FULL40, "path": "src/app.py"},
+tests/contract/test_path_time_positioning_grammar.py:515:        {"temporal": FULL40, "path": "odd/at@b:c file.txt", "anchor": {"kind": "line", "value": "3"}},
+tests/contract/test_path_time_positioning_grammar.py:516:        {"temporal": FULL40, "path": "\u76ee\u5f55/\u6587\u4ef6.txt", "anchor": {"kind": "line", "value": "42"}},
+tests/contract/test_path_time_positioning_grammar.py:517:        {"temporal": FULL40, "path": "a#b%c.txt"},
+tests/contract/test_path_time_positioning_grammar.py:518:        {"temporal": FULL40, "path": "Caf\u00e9.txt", "anchor": {"kind": "symbol", "value": "uniqueThing"}},
+tests/contract/test_path_time_positioning_grammar.py:519:        {"temporal": FULL64, "path": "a@b:c d", "anchor": {"kind": "heading", "value": "H #1%2"}},
+tests/contract/test_path_time_positioning_grammar.py:528:        assert parsed["temporal_input"] == value["temporal"]
+tests/contract/test_path_time_positioning_grammar.py:530:        assert parsed["path"] == value["path"]
+tests/contract/test_path_time_positioning_grammar.py:531:        assert parsed["anchor"] == value.get("anchor"), (value, parsed["anchor"])
+tests/contract/test_path_time_positioning_grammar.py:533:        rebuilt = {"temporal": parsed["temporal_input"], "path": parsed["path"]}
+tests/contract/test_path_time_positioning_grammar.py:534:        if parsed["anchor"] is not None:
+tests/contract/test_path_time_positioning_grammar.py:535:            rebuilt["anchor"] = parsed["anchor"]
+tests/contract/test_path_time_positioning_grammar.py:545:        rebuilt = {"temporal": parsed["temporal_input"], "path": parsed["path"]}
+tests/contract/test_path_time_positioning_grammar.py:546:        if parsed["anchor"] is not None:
+tests/contract/test_path_time_positioning_grammar.py:547:            rebuilt["anchor"] = parsed["anchor"]
+tests/contract/test_path_time_positioning_grammar.py:553:        payload = _json(_format({"temporal": temporal, "path": "src/app.py"}))
+tests/contract/test_path_time_positioning_grammar.py:567:        run = _format({"temporal": FULL40, "path": path})
+tests/contract/test_path_time_positioning_grammar.py:579:        json.dumps({"temporal": FULL40}),
+tests/contract/test_path_time_positioning_grammar.py:580:        json.dumps({"temporal": FULL40, "path": "a", "extra": 1}),
+tests/contract/test_path_time_positioning_grammar.py:581:        json.dumps({"temporal": 123, "path": "a"}),
+tests/contract/test_path_time_positioning_grammar.py:582:        json.dumps({"temporal": FULL40, "path": ["a"]}),
+tests/contract/test_path_time_positioning_grammar.py:583:        json.dumps({"temporal": FULL40, "path": "a", "content_identity": FULL40}),
+tests/contract/test_path_time_positioning_grammar.py:607:        "schema_version", "action", "locator", "temporal_input",
+tests/contract/test_path_time_positioning_grammar.py:608:        "input_category", "path", "anchor",
+tests/contract/test_path_time_positioning_grammar.py:615:        {"temporal": c1, "content_identity": blob},
+tests/contract/test_path_time_positioning_grammar.py:616:        {"path": "src/app.py", "content_identity": blob},
+tests/contract/test_path_time_positioning_grammar.py:626:            "temporal": c1, "path": "src/app.py", "content_identity": bad_identity})
+tests/contract/test_path_time_positioning_grammar.py:634:        "temporal": c1, "path": "src/app.py", "content_identity": blob})
+tests/contract/test_path_time_positioning_grammar.py:639:    assert payload["anchor"] is None
+tests/contract/test_path_time_positioning_grammar.py:645:        "temporal": c1, "path": "src/app.py", "content_identity": other_blob})
+tests/contract/test_path_time_positioning_grammar.py:676:    assert payload["anchor"] == {"kind": "line", "value": "1", "line": 1}
+tests/contract/test_path_time_positioning_grammar.py:680:    assert payload["anchor"]["line"] == 2
+tests/contract/test_path_time_positioning_grammar.py:684:    assert payload["anchor"] == {"kind": "line", "value": "3", "line": 3}
+tests/contract/test_path_time_positioning_grammar.py:687:    assert payload["anchor"]["line"] == 8
+tests/contract/test_path_time_positioning_grammar.py:733:        assert payload["anchor"] == {"kind": "heading", "value": text, "line": line}
+tests/contract/test_path_time_positioning_grammar.py:739:    assert payload["anchor"] == {"kind": "heading", "value": "C# 100%", "line": 1}
+tests/contract/test_path_time_positioning_grammar.py:775:    assert payload["anchor"] == {"kind": "symbol", "value": "uniqueThing", "line": 1}
+tests/contract/test_path_time_positioning_grammar.py:786:    assert payload["anchor"]["line"] == 2
+tests/contract/test_path_time_positioning_grammar.py:795:    assert payload["anchor"]["line"] == 1
+tests/contract/test_path_time_positioning_grammar.py:810:        assert payload["anchor"] is None
+tests/contract/test_path_time_positioning_owner.py:178:        ("other locations reference by path/anchor", ["节锚", "path/anchor", "路径", "anchor"]),
+tests/integration/test_path_time_positioning_init.py:157:    assert payload["path"] == "src/app.py"
+# note: 同一 pattern 全 tests/ --include='*.py' 扫描为 309 行；非 6 模块命中均为无关模块 JSON "path"/"anchor" 键（非本特性结构化 schema）。
+# classification: affected engine 71 / grammar 73 / init 1 (line 157 payload["path"]); coincidental owner line 178 (owner prose token list).
+
+## F-11 — repair-r2 补入：冒号形态旧 <token>:<path> 夹具（f-string/变量/HEAD:/@: + :src/；6 pinned-test 模块）
+$ grep -rnE ':src/|f["'"'][^"'"']*:[^"'"']*/[^"'"']*["'"']|f["'"'][^"'"']*:\{[^"'"']*["'"']|["'"'](HEAD|@):[A-Za-z0-9_.-]+/' tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_path_time_positioning_owner.py tests/integration/test_path_time_positioning_init.py
+
+tests/contract/test_path_time_positioning_engine.py:214:    blob = _git_out(repo, "rev-parse", "HEAD:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:235:    blob = _git_out(repo, "rev-parse", "HEAD:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:288:        assert source.is_file(), f"missing subject: scripts/python/{helper}"
+tests/contract/test_path_time_positioning_engine.py:334:    parse_run = _parse(f"{c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:338:    resolve_run = _resolve(repo, locator=f"{c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:341:    check_run = _check(repo, f"{c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:346:    run = _run("--action", "delete", "--locator", f"{c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:350:    run = _run("parse", "--locator", f"{c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:387:        (("--action", "parse", "--locator", f"{FULL40}:src/app.py", "--bogus"), "--bogus"),
+tests/contract/test_path_time_positioning_engine.py:388:        (("--action", "parse", "--locator", f"{FULL40}:src/app.py", "--", "--bogus"), "--bogus"),
+tests/contract/test_path_time_positioning_engine.py:399:    locator = f"{c1}:src/app.py"
+tests/contract/test_path_time_positioning_engine.py:449:    locator = f"{c1}:src/app.py"
+tests/contract/test_path_time_positioning_engine.py:460:    unicode_locator = f"{c1}:\u76ee\u5f55/\u6587\u4ef6.txt"
+tests/contract/test_path_time_positioning_engine.py:467:    parse_fail = _json(_parse(f"{c1}:src/app.py#line="))
+tests/contract/test_path_time_positioning_engine.py:478:    resolve_payload = _json(_resolve(repo, locator=f"{c1}:src/app.py#line=1"))
+tests/contract/test_path_time_positioning_engine.py:539:    assert run.out.strip() == f"format: {c1}:src/app.py"
+tests/contract/test_path_time_positioning_engine.py:582:        (_parse(":src/app.py"), "empty temporal component"),
+tests/contract/test_path_time_positioning_engine.py:589:        (_parse("base..head:src/app.py"), "unsupported temporal expression"),
+tests/contract/test_path_time_positioning_engine.py:598:        (f"{c1}:/abs/path", "absolute path"),
+tests/contract/test_path_time_positioning_engine.py:599:        (f"{c1}:./a", "leading './'"),
+tests/contract/test_path_time_positioning_engine.py:600:        (f"{c1}:a/./b", "'.' segment"),
+tests/contract/test_path_time_positioning_engine.py:601:        (f"{c1}:a/../b", "'..' segment"),
+tests/contract/test_path_time_positioning_engine.py:602:        (f"{c1}:a//b", "empty path segment"),
+tests/contract/test_path_time_positioning_engine.py:603:        (f"{c1}:a/", "trailing slash"),
+tests/contract/test_path_time_positioning_engine.py:612:    _expect(_resolve(repo, locator=f"{'a' * 64}:src/app.py"), 1,
+tests/contract/test_path_time_positioning_engine.py:615:    _expect(_resolve(ambiguous["repo"], locator=f"{ambiguous['prefix']}:src/app.py"), 1,
+tests/contract/test_path_time_positioning_engine.py:617:    _expect(_resolve(repo, locator="no-such-ref:src/app.py"), 1,
+tests/contract/test_path_time_positioning_engine.py:619:    _expect(_resolve(repo, locator=f"{blob_id}:src/app.py"), 1,
+tests/contract/test_path_time_positioning_engine.py:621:    _expect(_resolve(repo, locator="blob-ann:src/app.py"), 1,
+tests/contract/test_path_time_positioning_engine.py:627:        _expect(_resolve(repo, locator=f"{c1}:{path}"), 1,
+tests/contract/test_path_time_positioning_engine.py:630:    _expect(_resolve(repo, locator=f"{c1}:src/app.py#line=0"), 1,
+tests/contract/test_path_time_positioning_engine.py:632:    _expect(_resolve(repo, locator=f"{c1}:src/app.py#line=99"), 1,
+tests/contract/test_path_time_positioning_engine.py:634:    _expect(_resolve(repo, locator=f"{c1}:src/app.py#heading=Missing"), 1,
+tests/contract/test_path_time_positioning_engine.py:636:    _expect(_resolve(repo, locator=f"{c1}:bin/data.bin#line=1"), 1,
+tests/contract/test_path_time_positioning_engine.py:645:    _expect(_resolve(missing["repo"], locator=f"{missing['commit']}:src/app.py"), 1,
+tests/contract/test_path_time_positioning_engine.py:648:    _expect(_resolve(non_git, locator=f"{c1}:src/app.py"), 2,
+tests/contract/test_path_time_positioning_engine.py:656:        _expect(_resolve(unread_repo, locator=f"{unread_commit}:src/app.py"), 2,
+tests/contract/test_path_time_positioning_engine.py:665:        (_run("--action", "resolve", "--locator", f"{c1}:src/app.py"),
+tests/contract/test_path_time_positioning_engine.py:687:        run = _run("--action", "parse", "--locator", f"{FULL40}:src/app.py",
+tests/contract/test_path_time_positioning_engine.py:721:        (_resolve(repo, locator=f"{c1}:src/app.py"), 0, ["resolved"]),
+tests/contract/test_path_time_positioning_engine.py:723:        (_parse(f"{c1}:/abs/path"), 1, ["unsafe-path"]),
+tests/contract/test_path_time_positioning_engine.py:724:        (_resolve(repo, locator="no-such-ref:src/app.py"), 1, ["revision-unresolvable"]),
+tests/contract/test_path_time_positioning_engine.py:727:        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), 1, ["anchor-unresolvable"]),
+tests/contract/test_path_time_positioning_engine.py:732:                  locator=f"{missing['commit']}:src/app.py"), 1, ["object-missing"]),
+tests/contract/test_path_time_positioning_engine.py:733:        (_resolve(non_git, locator=f"{c1}:src/app.py"), 2, ["not-a-git-repo"]),
+tests/contract/test_path_time_positioning_engine.py:748:        run = _resolve(unread, locator=f"{unread_commit}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:760:    for run in (_parse(f"{c1}:src/app.py"),
+tests/contract/test_path_time_positioning_engine.py:774:    for run in (_parse(f"{c1}:src/app.py"), _resolve(repo, locator=f"{c1}:src/app.py")):
+tests/contract/test_path_time_positioning_engine.py:796:    assert _parse(f"{c1}:src/app.py").rc == 0
+tests/contract/test_path_time_positioning_engine.py:798:    assert _resolve(repo, locator=f"{c1}:src/app.py").rc == 0
+tests/contract/test_path_time_positioning_engine.py:799:    assert _check(repo, f"{c1}:src/app.py").rc == 0
+tests/contract/test_path_time_positioning_engine.py:804:        _parse(f"{c1}:/abs/path"),
+tests/contract/test_path_time_positioning_engine.py:805:        _resolve(repo, locator="no-such-ref:src/app.py"),
+tests/contract/test_path_time_positioning_engine.py:808:        _resolve(repo, locator=f"{c1}:src/app.py#line=99"),
+tests/contract/test_path_time_positioning_engine.py:811:        _resolve(missing["repo"], locator=f"{missing['commit']}:src/app.py"),
+tests/contract/test_path_time_positioning_engine.py:821:        _run("--action", "resolve", "--locator", f"{c1}:src/app.py"),
+tests/contract/test_path_time_positioning_engine.py:827:        _resolve(non_git, locator=f"{c1}:src/app.py"),
+tests/contract/test_path_time_positioning_engine.py:833:    run = _check(repo, f"{c1}:src/app.py", f"{c1}:missing.py")
+tests/contract/test_path_time_positioning_engine.py:873:        f"{c1}:src/app.py",
+tests/contract/test_path_time_positioning_engine.py:874:        f"{c1}:src/app.py",
+tests/contract/test_path_time_positioning_engine.py:876:        f"{c2}:src/app.py",
+tests/contract/test_path_time_positioning_engine.py:895:    run = _check(repo, f"{c1}:src/app.py", f"{c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:902:    run = _check(repo, f"{c1}:missing.py", "no-colon", f"{c1}:src/app.py#line=99")
+tests/contract/test_path_time_positioning_engine.py:1058:    parse_locator = f"{FULL40}:src/app.py"
+tests/contract/test_path_time_positioning_engine.py:1069:                 "--locator", f"{target['commit']}:src/app.py", engine=eng_engine),
+tests/contract/test_path_time_positioning_engine.py:1112:               "--locator", f"{target['commit']}:src/app.py",
+tests/contract/test_path_time_positioning_engine.py:1141:        _run("--action", "parse", "--locator", f"{FULL40}:src/app.py",
+tests/contract/test_path_time_positioning_engine.py:1147:             "--locator", f"{commit}:src/app.py", "--format", "json",
+tests/contract/test_path_time_positioning_engine.py:1150:             "--locator", f"{commit}:src/app.py",
+tests/contract/test_path_time_positioning_engine.py:1183:               "--locator", f"{commit}:src/app.py", "--format", "json",
+tests/contract/test_path_time_positioning_engine.py:1200:    locator = f"{c1}:src/app.py#line=1"
+tests/contract/test_path_time_positioning_engine.py:1201:    batch = [f"{c1}:src/app.py", f"{c1}:missing.py", f"{c2}:src/app.py"]
+tests/contract/test_path_time_positioning_engine.py:1257:    locator = f"{c1}:src/app.py"
+tests/contract/test_path_time_positioning_engine.py:1293:        run = _resolve(unread["repo"], locator=f"{unread['commit']}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1300:        run = _check(unread["repo"], f"{unread['commit']}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1349:        (("--action", "resolve", "--locator", f"{c1}:src/app.py"), None),
+tests/contract/test_path_time_positioning_engine.py:1355:          "--locator", f"{c1}:src/app.py", "--format", "json"), "envelope"),
+tests/contract/test_path_time_positioning_engine.py:1356:        (("--action", "parse", "--locator", f"{FULL40}:src/app.py"), "fact"),
+tests/contract/test_path_time_positioning_engine.py:1381:        run = _resolve(unread["repo"], locator=f"{unread['commit']}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1391:    run = _check(repo, f"{c1}:src/app.py", f"{c1}:missing.py")
+tests/contract/test_path_time_positioning_engine.py:1396:    assert _resolve(repo, locator=f"{c1}:src/app.py").rc == 0
+tests/contract/test_path_time_positioning_engine.py:1425:             "--locator", f"{commit}:src/app.py", "--format", "json",
+tests/contract/test_path_time_positioning_engine.py:1428:             "--locator", f"{commit}:src/app.py", "--format", "json",
+tests/contract/test_path_time_positioning_engine.py:1483:        run = _resolve(repo, locator=f"{token}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1493:        run = _resolve(repo, locator=f"{token}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1500:    run = _resolve(repo, locator=f"{'a' * 64}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1508:        run = _resolve(repo, locator=f"{token}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1514:    run = _resolve(ambiguous["repo"], locator=f"{ambiguous['prefix']}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1522:        run = _resolve(repo, locator=f"{token}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1529:    run = _resolve(repo, locator="blob-ann:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1543:    run = _resolve(sha256_repo, locator=f"{sha_c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1549:    run = _resolve(sha256_repo, locator=f"{sha_c1[:8]}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1554:    run = _resolve(sha256_repo, locator=f"{'a' * 40}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1570:    run = _resolve(repo, locator="HEAD:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1587:    payload = _json(_resolve(modified["repo"], locator="HEAD:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1596:    payload = _json(_resolve(staged["repo"], locator="HEAD:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1601:    payload = _json(_resolve(untracked["repo"], locator="HEAD:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1607:    payload = _json(_resolve(non_file["repo"], locator="HEAD:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1613:    payload = _json(_resolve(absent["repo"], locator="HEAD:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1619:    payload = _json(_resolve(repo, locator=f"{commit}:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1621:    payload = _json(_resolve(repo, locator=f"{commit[:8]}:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1625:    payload = _json(_resolve(fixture["repo"], locator="other:src/app.py"))
+tests/contract/test_path_time_positioning_engine.py:1631:    run = _resolve(bare, locator="HEAD:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1681:    run = _resolve(bare, locator=f"{source['commit']}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1702:    run = _resolve(shallow, locator=f"{new_commit}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1727:    run = _resolve(repo, locator=f"{c2}:old/name.txt")
+tests/contract/test_path_time_positioning_engine.py:1729:    run = _resolve(repo, locator=f"{c1}:new/name.txt")
+tests/contract/test_path_time_positioning_engine.py:1731:    run = _resolve(repo, locator=f"{c2}:new/name.txt")
+tests/contract/test_path_time_positioning_engine.py:1733:    assert _json(run)["blob"] == _git_out(repo, "rev-parse", f"{c2}:new/name.txt")
+tests/contract/test_path_time_positioning_engine.py:1734:    run = _resolve(repo, locator=f"{c1}:old/name.txt")
+tests/contract/test_path_time_positioning_engine.py:1736:    assert _json(run)["blob"] == _git_out(repo, "rev-parse", f"{c1}:old/name.txt")
+tests/contract/test_path_time_positioning_engine.py:1739:    run = _resolve(repo, locator=f"{c2}:case/file.txt")
+tests/contract/test_path_time_positioning_engine.py:1741:    run = _resolve(repo, locator=f"{c2}:Case/File.txt")
+tests/contract/test_path_time_positioning_engine.py:1749:    run = _resolve(repo, locator=f"{c2}:\u76ee\u5f55/\u6587\u4ef6.txt")
+tests/contract/test_path_time_positioning_engine.py:1753:    run = _resolve(repo, locator=f"{c2}:dir with space/a@b:c.txt")
+tests/contract/test_path_time_positioning_engine.py:1767:        run = _resolve(repo, locator=f"no-such-ref:{path}")
+tests/contract/test_path_time_positioning_engine.py:1775:        run = _resolve(repo, locator=f"{c2}:{path}")
+tests/contract/test_path_time_positioning_engine.py:1780:    run = _resolve(repo, locator=f"{c2}:sub/child.txt")
+tests/contract/test_path_time_positioning_engine.py:1784:    run = _resolve(repo, locator=f"{c2}:bin/data.bin")
+tests/contract/test_path_time_positioning_engine.py:1787:    assert payload["blob"] == _git_out(repo, "rev-parse", f"{c2}:bin/data.bin")
+tests/contract/test_path_time_positioning_engine.py:1814:        (_resolve(repo, locator=f"{c1}:src/app.py"), "resolved", 0),
+tests/contract/test_path_time_positioning_engine.py:1816:        (_parse(f"{c1}:/abs/path"), "unsafe-path", 1),
+tests/contract/test_path_time_positioning_engine.py:1817:        (_resolve(repo, locator="no-such-ref:src/app.py"), "revision-unresolvable", 1),
+tests/contract/test_path_time_positioning_engine.py:1820:        (_resolve(repo, locator=f"{c1}:src/app.py#line=99"), "anchor-unresolvable", 1),
+tests/contract/test_path_time_positioning_engine.py:1824:        (_resolve(missing["repo"], locator=f"{missing['commit']}:src/app.py"),
+tests/contract/test_path_time_positioning_engine.py:1826:        (_resolve(non_git, locator=f"{c1}:src/app.py"), "not-a-git-repo", 2),
+tests/contract/test_path_time_positioning_engine.py:1834:        run = _resolve(unread["repo"], locator=f"{unread['commit']}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1845:    green = _resolve(repo, locator=f"{c1}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:1848:    mutated = _parse(f"{c1}:src/app.py#line=")
+tests/contract/test_path_time_positioning_engine.py:1868:    for locator in (f"{c1}:src/app.py", f"{c1}:app.py"):
+tests/contract/test_path_time_positioning_engine.py:1877:    run = _check(subdir, f"{c1}:src/app.py", f"{c1}:app.py")
+tests/contract/test_path_time_positioning_engine.py:1891:                   "--locator", f"{c1}:src/app.py", "--format", "json",
+tests/contract/test_path_time_positioning_engine.py:1913:    parsed = _parse(f"{commit}:src/app.py#line={huge}")
+tests/contract/test_path_time_positioning_engine.py:1922:    assert locator == f"{commit}:src/app.py#line={huge}"
+tests/contract/test_path_time_positioning_engine.py:1935:    valid = f"{commit}:src/app.py#line=1"
+tests/contract/test_path_time_positioning_engine.py:1983:    run = _parse(f"{FULL40}:src/%00x.py")
+tests/contract/test_path_time_positioning_engine.py:1991:    raw_locator = FULL40.encode("ascii") + b":src/\x80.py"
+tests/contract/test_path_time_positioning_engine.py:2020:    for locator in (f"{FULL40}:src/app.py#heading=%00",
+tests/contract/test_path_time_positioning_engine.py:2021:                    f"{FULL40}:src/app.py#heading=abc%00"):
+tests/contract/test_path_time_positioning_engine.py:2029:    run = _resolve(repo, locator=f"{commit}:src/app.py#heading=%00")
+tests/contract/test_path_time_positioning_engine.py:2067:        run = _resolve(repo, locator=f"{tag_sha}:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:2085:    for run in (_parse("@:src/app.py"), _resolve(repo, locator="@:src/app.py")):
+tests/contract/test_path_time_positioning_engine.py:2092:    run = _resolve(repo, locator="HEAD:src/app.py")
+tests/contract/test_path_time_positioning_engine.py:2095:    run = _resolve(repo, locator=f"{fixture['commit']}:src/app.py")
+tests/contract/test_path_time_positioning_grammar.py:184:    blob = _git_out(repo, "rev-parse", "HEAD:src/app.py")
+tests/contract/test_path_time_positioning_grammar.py:223:    run = _parse(f"{FULL40}:src/app.py")
+tests/contract/test_path_time_positioning_grammar.py:228:    assert payload["locator"] == f"{FULL40}:src/app.py"
+tests/contract/test_path_time_positioning_grammar.py:235:    run = _parse(f"{FULL40}:odd/at@b:c file.txt")
+tests/contract/test_path_time_positioning_grammar.py:252:    payload = _json(_parse(f"{FULL40}:src/app.py#line=2"))
+tests/contract/test_path_time_positioning_grammar.py:258:        (":src/app.py", "empty temporal component"),
+tests/contract/test_path_time_positioning_grammar.py:274:    payload = _json(_parse("HEAD:src/app.py"))
+tests/contract/test_path_time_positioning_grammar.py:277:    payload = _json(_parse(f"{FULL40.upper()}:src/app.py"))
+tests/contract/test_path_time_positioning_grammar.py:280:    payload = _json(_parse(f"{'0' * 40}:src/app.py"))
+tests/contract/test_path_time_positioning_grammar.py:315:    payload = _json(_parse(f"{FULL40}:{literal_path}#heading=A=B"))
+tests/contract/test_path_time_positioning_grammar.py:364:        run = _parse(f"{FULL40}:{path}")
+tests/contract/test_path_time_positioning_grammar.py:383:    payload = _json(_parse(f"{FULL40}:a/%2e%2e/b"))
+tests/contract/test_path_time_positioning_grammar.py:409:        run = _parse(f"{token}:src/app.py")
+tests/contract/test_path_time_positioning_grammar.py:422:        run = _parse(f"{token}:src/app.py")
+tests/contract/test_path_time_positioning_grammar.py:438:        assert _json(run)["locator"] == f"{temporal}:src/app.py"
+tests/contract/test_path_time_positioning_grammar.py:540:        f"{FULL40}:odd/at@b:c file.txt#line=2",
+tests/contract/test_path_time_positioning_grammar.py:542:        f"{FULL64}:src/app.py",
+tests/contract/test_path_time_positioning_grammar.py:604:    parsed = _json(_parse(f"{c1}:src/app.py"))
+tests/contract/test_path_time_positioning_grammar.py:670:        run = _resolve(repo, locator=f"{c1}:{path}{suffix}")
+tests/contract/test_path_time_positioning_grammar.py:729:        run = _resolve(repo, locator=f"{c1}:docs/guide.md#heading={text}")
+tests/contract/test_path_time_positioning_grammar.py:748:        f"{c1}:docs/guide.md#heading=guide",      # case-sensitive
+tests/contract/test_path_time_positioning_grammar.py:749:        f"{c1}:docs/guide.md#heading=Missing",    # 0 hits
+tests/contract/test_path_time_positioning_grammar.py:772:    rc, payload = _resolve_one(f"{c1}:sym/unique.txt#symbol=uniqueThing")
+tests/contract/test_path_time_positioning_grammar.py:779:    rc, payload = _resolve_one(f"{c1}:sym/prefix.txt#symbol=uniqueThing")
+tests/contract/test_path_time_positioning_grammar.py:784:    rc, payload = _resolve_one(f"{c1}:sym/wrapped.txt#symbol=uniqueThing")
+tests/contract/test_path_time_positioning_grammar.py:798:        rc, payload = _resolve_one(f"{c1}:sym/unique.txt#symbol={value}")
+tests/contract/test_path_time_positioning_grammar.py:806:        run = _resolve(repo, locator=f"{c1}:{path}")
+tests/contract/test_path_time_positioning_grammar.py:811:        assert payload["blob"] == _git_out(repo, "rev-parse", f"{c1}:{path}")
+tests/contract/test_path_time_positioning_grammar.py:814:            rc, payload = _resolve_one(f"{c1}:{path}{suffix}")
+tests/contract/test_path_time_positioning_grammar.py:867:        f"{FULL40}:src/app.py#line=",
+tests/contract/test_path_time_positioning_grammar.py:868:        f"{FULL40}:src/app.py%2f",
+tests/contract/test_path_time_positioning_grammar.py:869:        f"{FULL40}:/abs/path",
+tests/contract/test_path_time_positioning_grammar.py:870:        "base..head:src/app.py",
+tests/contract/test_path_time_positioning_grammar.py:871:        f"{FULL40}:src/app.py#bogus=x",
+tests/contract/test_path_time_positioning_grammar.py:878:    good = f"{FULL40}:src/app.py"
+tests/contract/test_path_time_positioning_grammar.py:883:    bad = f"{FULL40}:src/app.py#line="
+tests/contract/test_path_time_positioning_declarations.py:202:        assert source.is_file(), f"missing subject: scripts/python/{helper}"
+tests/contract/test_path_time_positioning_declarations.py:312:             "--locator", "0123456789abcdef0123456789abcdef01234567:src/app.py",
+tests/contract/test_path_time_positioning_wiring.py:215:            ["git", "-C", str(ROOT), "show", f"{FEATURE_BASE}:{rel}"],
+tests/contract/test_path_time_positioning_wiring.py:477:            ["git", "-C", str(ROOT), "show", f"{FEATURE_BASE}:{rel}"],
+tests/integration/test_path_time_positioning_init.py:151:         "--locator", f"{FULL40}:src/app.py", "--format", "json"],
+# classification: affected engine 144 (incl. 3 module-level git/f-string hits 214,235,288 coincidental) / grammar 36 (module line 184 coincidental) / declarations 1 (line 312; line 202 coincidental) / init 1 (line 151); coincidental wiring lines 215,477 (existing git show usage).
+
+## F-12 — repair-r3 补入：旧错误消息模板（6 pinned-test 模块）
+$ grep -rnE "missing temporal/path separator ':'|empty temporal component|empty path component|malformed escape sequence|multiple anchors|missing '=' in anchor|unknown anchor kind|empty anchor value|invalid canonical anchor|anchor value does not match kind|line number out of range|anchor does not match exactly once|blob is not decodable text|content identity does not match resolved blob|invalid content identity format" tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_path_time_positioning_owner.py tests/integration/test_path_time_positioning_init.py
+
+tests/contract/test_path_time_positioning_engine.py:581:        (_parse("no-colon"), "missing temporal/path separator ':'"),
+tests/contract/test_path_time_positioning_engine.py:582:        (_parse(":src/app.py"), "empty temporal component"),
+tests/contract/test_path_time_positioning_engine.py:583:        (_parse(f"{c1}:"), "empty path component"),
+tests/contract/test_path_time_positioning_engine.py:584:        (_parse(f"{c1}:p%2f"), "malformed escape sequence"),
+tests/contract/test_path_time_positioning_engine.py:585:        (_parse(f"{c1}:p#line=1#line=2"), "multiple anchors"),
+tests/contract/test_path_time_positioning_engine.py:586:        (_parse(f"{c1}:p#line"), "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_engine.py:587:        (_parse(f"{c1}:p#kind=x"), "unknown anchor kind"),
+tests/contract/test_path_time_positioning_engine.py:588:        (_parse(f"{c1}:p#line="), "empty anchor value"),
+tests/contract/test_path_time_positioning_engine.py:592:                  "anchor": {"kind": "line", "value": "abc"}}), "invalid canonical anchor"),
+tests/contract/test_path_time_positioning_engine.py:631:            "anchor-unresolvable", "anchor value does not match kind")
+tests/contract/test_path_time_positioning_engine.py:633:            "anchor-unresolvable", "line number out of range")
+tests/contract/test_path_time_positioning_engine.py:635:            "anchor-unresolvable", "anchor does not match exactly once")
+tests/contract/test_path_time_positioning_engine.py:637:            "anchor-unresolvable", "blob is not decodable text")
+tests/contract/test_path_time_positioning_engine.py:642:        "content-mismatch", "content identity does not match resolved blob")
+tests/contract/test_path_time_positioning_engine.py:674:         "invalid content identity format"),
+tests/contract/test_path_time_positioning_engine.py:984:    assert _json(run)["message"] == "empty temporal component"
+tests/contract/test_path_time_positioning_engine.py:987:    assert _json(run)["message"] == "empty path component"
+tests/contract/test_path_time_positioning_engine.py:1003:            assert "invalid content identity format" in run.err
+tests/contract/test_path_time_positioning_engine.py:1931:    assert payload["message"] == "line number out of range", payload
+tests/contract/test_path_time_positioning_engine.py:1944:    assert results[1]["message"] == "line number out of range", results[1]
+tests/contract/test_path_time_positioning_engine.py:1953:    assert "check[1]: anchor-unresolvable: line number out of range" in text_batch.out
+tests/contract/test_path_time_positioning_engine.py:1987:    assert payload["message"] == "malformed escape sequence", payload
+tests/contract/test_path_time_positioning_engine.py:2015:        assert payload["message"] == "invalid canonical anchor", (
+tests/contract/test_path_time_positioning_engine.py:2026:        assert payload["message"] == "malformed escape sequence", (
+tests/contract/test_path_time_positioning_engine.py:2033:    assert payload["message"] == "malformed escape sequence", payload
+tests/contract/test_path_time_positioning_grammar.py:255:    # Segmentation errors: missing ':', empty time, empty path, multiple anchors.
+tests/contract/test_path_time_positioning_grammar.py:257:        ("no-colon-here", "missing temporal/path separator ':'"),
+tests/contract/test_path_time_positioning_grammar.py:258:        (":src/app.py", "empty temporal component"),
+tests/contract/test_path_time_positioning_grammar.py:259:        (f"{FULL40}:", "empty path component"),
+tests/contract/test_path_time_positioning_grammar.py:260:        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:261:        (f"{FULL40}:p#line=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:262:        (f"{FULL40}:p#bogus=x", "unknown anchor kind"),
+tests/contract/test_path_time_positioning_grammar.py:263:        (f"{FULL40}:p#line", "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_grammar.py:311:        assert payload["message"] == "malformed escape sequence", (locator, payload)
+tests/contract/test_path_time_positioning_grammar.py:380:    assert payload["message"] == "empty path component"
+tests/contract/test_path_time_positioning_grammar.py:385:    assert payload["message"] == "malformed escape sequence"
+tests/contract/test_path_time_positioning_grammar.py:448:        (f"{FULL40}:p#line=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:449:        (f"{FULL40}:p#heading=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:450:        (f"{FULL40}:p#symbol=", "empty anchor value"),
+tests/contract/test_path_time_positioning_grammar.py:451:        (f"{FULL40}:p#line", "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_grammar.py:452:        (f"{FULL40}:p#heading", "missing '=' in anchor"),
+tests/contract/test_path_time_positioning_grammar.py:453:        (f"{FULL40}:p#kind=x", "unknown anchor kind"),
+tests/contract/test_path_time_positioning_grammar.py:454:        (f"{FULL40}:p#line=1#line=2", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:455:        (f"{FULL40}:p#heading=A#b", "multiple anchors"),
+tests/contract/test_path_time_positioning_grammar.py:490:        "invalid canonical anchor", "empty anchor value", "unknown anchor kind",
+tests/contract/test_path_time_positioning_grammar.py:649:    assert payload["message"] == "content identity does not match resolved blob"
+tests/contract/test_path_time_positioning_grammar.py:699:        assert payload["message"] == "line number out of range", (path, suffix, payload)
+tests/contract/test_path_time_positioning_grammar.py:705:        assert payload["message"] == "anchor value does not match kind", (value, payload)
+tests/contract/test_path_time_positioning_grammar.py:745:    assert _json(run)["message"] == "multiple anchors"
+tests/contract/test_path_time_positioning_grammar.py:756:        assert payload["message"] == "anchor does not match exactly once", (locator, payload)
+tests/contract/test_path_time_positioning_grammar.py:782:    assert payload["message"] == "anchor does not match exactly once"
+tests/contract/test_path_time_positioning_grammar.py:791:    assert payload["message"] == "anchor does not match exactly once"
+tests/contract/test_path_time_positioning_grammar.py:801:        assert payload["message"] == "anchor value does not match kind", (value, payload)
+tests/contract/test_path_time_positioning_grammar.py:804:    # with an anchor they are anchor-unresolvable (blob is not decodable text).
+tests/contract/test_path_time_positioning_grammar.py:817:            assert payload["message"] == "blob is not decodable text", (path, suffix, payload)
+tests/contract/test_path_time_positioning_grammar.py:847:    assert payload["message"] == "missing temporal/path separator ':'"
+# classification: raw 56 (grammar 31 / engine 25); not hit by F-1..F-11: 37 (grammar 22 / engine 15). All 37 lines lie in 9 grammar test nodes + 4 engine test nodes; all those nodes are already listed under F-1/F-2/F-10/F-11 except test_pin_audit_compatibility_unchanged (grammar.py:847), newly added and re-pinned to `missing scheme prefix 'file://'` per C-01/C-25.
+# note: old message templates removed from the new protocol; old anchor/content-identity/escape message assertions are re-pinned to new-protocol selector/legacy/control/structured-unknown-key/zero-escaping/file-level semantics per plan F-10/F-11/F-12.
+
+## Additional 16 wiring-source measurement (outside tests/; read-only)
+$ grep -rn 'path-time-positioning\|path_time_positioning\|Path-Time Positioning\|anchor_kinds\|#line=\|#heading=\|#symbol=\|<commit-id>\|<commit>:' shared/workflow templates/commands skills/internal skills/external
+shared/workflow/feature-integration.md:110:- 时间冻结引用(time-frozen reference)：dated feature-register content claims bind a time-frozen reference form — see the owner page `shared/definitions/path-time-positioning-definitions.md`; current-state fields stay live references and the existing rules above stay unchanged.
+shared/workflow/evidence-step.md:65:- 时间冻结引用(time-frozen reference)：dated evidence content claims bind a time-frozen reference form — see the owner page `shared/definitions/path-time-positioning-definitions.md`; existing evidence rules and fields above stay unchanged.
+shared/workflow/acceptance-hardening.md:842:Time-frozen positioning of review and verification records: review and verification record time context binds per the owner page `shared/definitions/path-time-positioning-definitions.md` (时间冻结引用 / time-frozen reference); the existing vocabulary and gates above stay unchanged.
+templates/commands/implement.md:54:- **Path-Time Positioning (consumer side)**: when writing or verifying 时间冻结引用(time-frozen references), bind them per `.specify/shared/definitions/path-time-positioning-definitions.md` and use the read-only engine `check` where deterministic validation applies; the existing wrap-up steps and fields stay unchanged.
+templates/commands/review.md:48:Time-frozen review references (时间冻结引用) bind per `.specify/shared/definitions/path-time-positioning-definitions.md`, which owns the definition and boundary; the existing segment responsibilities and vocabularies above stay unchanged.
+templates/commands/seal.md:41:Seal receipt time context binding (时间冻结引用 / time-frozen reference): bind the receipt time context per `.specify/shared/definitions/path-time-positioning-definitions.md`, which owns the definition and boundary; the existing receipt fields and steps stay unchanged.
+skills/internal/review-feature-quality/SKILL.md:193:- **Time-frozen review assertions**: time-frozen review assertions bind per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing review contract above stays unchanged.
+skills/internal/seal-artifact/SKILL.md:114:- **Seal receipt time context**: seal receipt time context binds per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing behavior rules above stay unchanged.
+skills/internal/code-review/SKILL.md:104:- **Time-frozen code review records**: code review records bind frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing requirements above stay unchanged.
+skills/internal/manage-history/SKILL.md:237:- **Time-frozen dated records in history stores**: history, session and knowledge dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the layout and existing boundaries above stay unchanged.
+skills/internal/review-sdd-process/SKILL.md:217:- **Time-frozen process review records**: process review records bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing rules above stay unchanged.
+skills/internal/memory-record/SKILL.md:71:- **Time-frozen dated memory records**: memory/session dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the path conventions above stay unchanged.
+skills/internal/implement-feature/SKILL.md:470:- **Time-frozen verification records**: verification records and frozen references bind time context per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); the existing boundaries above stay unchanged.
+skills/internal/manage-features/SKILL.md:158:- **Time-frozen dated records in the feature registry**: feature registry dated content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md` (时间冻结引用(time-frozen reference)); current-state fields stay live references and the existing boundaries above stay unchanged.
+skills/internal/collect-evidence/SKILL.md:65:- 时间冻结引用(time-frozen reference)：dated evidence content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md`; the existing evidence contract stays unchanged.
+skills/external/sdd-loop-driver/SKILL.md:195:- 时间冻结引用(time-frozen reference)：state spine and checkpoint time context binds per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md`; the existing boundary rules above stay unchanged.
+skills/external/sdd-loop-driver/references/efficiency-model.md:225:「已批准需求基线」= E4 最新 `approved_baseline_commit` 中 `requirements.md` 的 FR/SC 定义集合与语义（`git show <commit>:requirements.md` 复核）。分类记录 MUST 写入该值；MUST NOT 以工作树文本或其它提交替代。

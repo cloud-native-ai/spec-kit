@@ -1,0 +1,90 @@
+# US6 command-template pointers and per-tool copies — T059–T062
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg6` · attempt `pkg6-a1`
+- date: 2026-12-22
+- contract: C-52 (FR-016, SC-006)
+
+## Red-first reading (pre-edit)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_command_template_pointer_wiring_and_per_tool_copies
+FAILED tests/contract/test_path_time_positioning_wiring.py::test_command_template_pointer_wiring_and_per_tool_copies
+# pre-edit: templates and per-tool copies carried no pointer sentence (implement.md pointer hits = 0)
+rc=1
+```
+
+## T059–T061 source edits
+
+- `templates/commands/implement.md`: added `- **Path-Time Positioning (consumer side)**:` bullet immediately after the `- **Pinning (consumer side)**:` bullet inside `## Skill Delegation` (first non-blank line after `- **Outputs**:` remains the Pinning bullet).
+- `templates/commands/review.md`: inserted 1 pointer sentence inside `## Delegation` after the four-segment five-field description sentence and before `### Segment 1`.
+- `templates/commands/seal.md`: inserted 1 pointer sentence at the end of `## Delegation`, before `## Glossary`.
+
+```text
+$ git diff --numstat -- templates/commands/implement.md templates/commands/review.md templates/commands/seal.md
+1	0	templates/commands/implement.md
+2	0	templates/commands/review.md
+2	0	templates/commands/seal.md
+```
+
+## T062 regeneration and copy readings
+
+```text
+$ python3 scripts/python/regen-command-copies.py
+Regenerated command copies for 4 tools.
+Fixed drift:
+  .github/prompts/speckit.implement.prompt.md
+  .github/prompts/speckit.review.prompt.md
+  .github/prompts/speckit.seal.prompt.md
+  .claude/commands/speckit.implement.md
+  .claude/commands/speckit.review.md
+  .claude/commands/speckit.seal.md
+  .opencode/command/speckit.implement.md
+  .opencode/command/speckit.review.md
+  .opencode/command/speckit.seal.md
+  .qoder/commands/speckit.implement.md
+  .qoder/commands/speckit.review.md
+  .qoder/commands/speckit.seal.md
+regen_rc=0
+
+$ python3 scripts/python/regen-command-copies.py --check
+OK: all per-tool command copies match the source templates.
+check_rc=0
+
+$ for f in <12 per-tool copies>; do echo "$f pointer_hits=$(grep -c path-time-positioning-definitions.md $f) adds=$(...) dels=$(...)"; done
+.claude/commands/speckit.implement.md pointer_hits=1 adds=1 dels=0
+.claude/commands/speckit.review.md pointer_hits=1 adds=2 dels=0
+.claude/commands/speckit.seal.md pointer_hits=1 adds=2 dels=0
+.github/prompts/speckit.implement.prompt.md pointer_hits=1 adds=1 dels=0
+.github/prompts/speckit.review.prompt.md pointer_hits=1 adds=2 dels=0
+.github/prompts/speckit.seal.prompt.md pointer_hits=1 adds=2 dels=0
+.qoder/commands/speckit.implement.md pointer_hits=1 adds=1 dels=0
+.qoder/commands/speckit.review.md pointer_hits=1 adds=2 dels=0
+.qoder/commands/speckit.seal.md pointer_hits=1 adds=2 dels=0
+.opencode/command/speckit.implement.md pointer_hits=1 adds=1 dels=0
+.opencode/command/speckit.review.md pointer_hits=1 adds=2 dels=0
+.opencode/command/speckit.seal.md pointer_hits=1 adds=2 dels=0
+```
+
+- All 12 copies (`.claude/commands/`, `.github/prompts/`, `.qoder/commands/`, `.opencode/command/` × `implement`/`review`/`seal`) contain the new pointer line exactly once; each copy diff is additions only (1 line for implement, 2 lines = pointer + blank for review/seal), matching the template diff, with no other diff; generator `--check` rc 0.
+
+## Guard run
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_wiring.py::test_command_template_pointer_wiring_and_per_tool_copies
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_wiring.py::test_command_template_pointer_wiring_and_per_tool_copies
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.54s ===============================
+t062_rc=0
+```

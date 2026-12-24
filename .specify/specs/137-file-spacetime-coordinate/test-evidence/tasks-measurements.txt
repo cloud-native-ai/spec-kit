@@ -1,0 +1,63 @@
+# 137-file-spacetime-coordinate tasks-stage premise measurements (2026-12-23)
+HEAD=0cf0049310082032d309f6668d1828d005e2bcd0
+branch=137-file-spacetime-coordinate
+feature_base=2e4bfa60a04c8c64d2bbb38207c09878f55535fb
+dirty_status_lines=0  # pre-write reading (before any tasks-stage write; an earlier in-group reading counted this output file itself because the shell redirection creates it before the group runs)
+$ grep -cE '^- \*\*FR-[0-9]{3}\*\*:' .specify/specs/137-file-spacetime-coordinate/requirements.md
+22
+$ grep -cE '^- \*\*SC-[0-9]{3}\*\*:' .specify/specs/137-file-spacetime-coordinate/requirements.md
+10
+$ grep -cE '^- \*\*C-[0-9]+\*\*' .specify/specs/137-file-spacetime-coordinate/contracts/*.md
+.specify/specs/137-file-spacetime-coordinate/contracts/coordinate-grammar.contract.md:16
+.specify/specs/137-file-spacetime-coordinate/contracts/declaration-and-wiring.contract.md:15
+.specify/specs/137-file-spacetime-coordinate/contracts/engine-interface.contract.md:21
+$ awk '/^### Expected Artifact Set/,/^### Mirror Obligations/' .specify/specs/137-file-spacetime-coordinate/plan.md | grep -c '^| `'
+27
+$ tail -3 .specify/specs/137-file-spacetime-coordinate/test-evidence/fact-impact-sweep.txt | head -1
+$ grep -oE 'affected .*' <plan fact impact reading>
+236:**Reading**: hits — `affected: 6` 个既有测试文件（`tests/contract/test_path_time_positioning_owner.py`、`test_path_time_positioning_grammar.py`、`test_path_time_positioning_engine.py`、`test_path_time_positioning_declarations.py`、`test_path_time_positioning_wiring.py
+$ wc -l shared/declarations/contract.yaml && tail -1 shared/declarations/contract.yaml
+122 shared/declarations/contract.yaml
+path-time-positioning: shared/declarations/facts/path-time-positioning.yaml
+$ wc -l shared/definitions/path-time-positioning-definitions.md shared/declarations/facts/path-time-positioning.yaml scripts/python/path-time-positioning.py shared/definitions/framework-map.md .specify/glossary.md
+   209 shared/definitions/path-time-positioning-definitions.md
+    56 shared/declarations/facts/path-time-positioning.yaml
+  1421 scripts/python/path-time-positioning.py
+    84 shared/definitions/framework-map.md
+   216 .specify/glossary.md
+  1986 total
+$ wc -l tests/contract/test_path_time_positioning_{owner,grammar,engine,declarations,wiring}.py tests/integration/test_path_time_positioning_init.py
+   549 tests/contract/test_path_time_positioning_owner.py
+   886 tests/contract/test_path_time_positioning_grammar.py
+  2098 tests/contract/test_path_time_positioning_engine.py
+   359 tests/contract/test_path_time_positioning_declarations.py
+   705 tests/contract/test_path_time_positioning_wiring.py
+   238 tests/integration/test_path_time_positioning_init.py
+  4835 total
+$ grep -c '^| 137 ' .specify/features.md; grep '^\*\*Total Features\*\*' .specify/features.md; grep -nE '^\| (135|136|137) ' .specify/features.md | awk -F'|' '{print $2,$3,$5}'
+1
+**Total Features**: 130
+ 135   Path-Time Positioning（文件路径的时空定位）   Ready for Review 
+ 136   SDD Loop Efficiency（SDD 循环效率）   Ready for Review 
+ 137   File Space-Time Coordinate（文件时空坐标）   Planned 
+$ for f in absent deliverables; do test -e ... ; done
+absent .specify/specs/137-file-spacetime-coordinate/notes
+absent .specify/specs/137-file-spacetime-coordinate/coverage-baseline.txt
+absent .specify/specs/137-file-spacetime-coordinate/verification.md
+absent .specify/specs/137-file-spacetime-coordinate/tasks.md
+$ python3 -c '... verbatim payload ...'
+195 423 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+$ python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id spec:137-file-spacetime-coordinate (also saved to test-evidence/tasks-flow-class.txt)
+unit_id: spec:137-file-spacetime-coordinate
+flow_class: execution
+flow_type: -
+source: declaration
+marker: null
+basis: null
+neutral: false
+rc=0
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/137-file-spacetime-coordinate/requirements.md (tail)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 407 lines, 32 definition rows, 8 shared strings
+0 error(s), 0 warning(s)

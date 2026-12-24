@@ -1,0 +1,29 @@
+# gitignore-gate classify — artifact candidates (plan stage, 2026-12-23)
+# intended/paths: .specify/specs/137-file-spacetime-coordinate/plan.md; .specify/specs/137-file-spacetime-coordinate/research.md; .specify/specs/137-file-spacetime-coordinate/data-model.md; .specify/specs/137-file-spacetime-coordinate/contracts/coordinate-grammar.contract.md; .specify/specs/137-file-spacetime-coordinate/contracts/engine-interface.contract.md; .specify/specs/137-file-spacetime-coordinate/contracts/declaration-and-wiring.contract.md; .specify/specs/137-file-spacetime-coordinate/quickstart.md; .specify/specs/137-file-spacetime-coordinate/feature-ref.md; .specify/specs/137-file-spacetime-coordinate/test-evidence/plan-gates.txt; .specify/specs/137-file-spacetime-coordinate/test-evidence/plan-measurements.txt; .specify/specs/137-file-spacetime-coordinate/test-evidence/plan-audit.md; .specify/specs/137-file-spacetime-coordinate/test-evidence/plan.jsonl; .specify/specs/137-file-spacetime-coordinate/test-evidence/fact-impact-sweep.txt; .specify/specs/137-file-spacetime-coordinate/test-evidence/overlap-plan.json; .specify/specs/137-file-spacetime-coordinate/test-evidence/eas-snapshot-a7e29a69f.txt; .specify/specs/137-file-spacetime-coordinate/test-evidence/plan-gitignore-gate.txt; .specify/features/137-file-spacetime-coordinate.md; .specify/features.md; .specify/session/20261223T043252Z-run-determination-skill-create-plan-r20261223t031800z-137a.md; .specify/exec-quant/records/20261223T043252365310Z-7cdf28bf.json; .specify/feedback/20261223T043258Z-skill-create-plan.md; .specify/retention/closeout/20261223T043315Z-r20261223T031800Z-137a-137-file-spacetime-coordinate-plan.md
+--- summary ---
+all 22 candidates verdict=intended
+findings(other than tracked-ignored): none
+rc=0
+--- per-path verdicts ---
+.specify/specs/137-file-spacetime-coordinate/plan.md -> intended
+.specify/specs/137-file-spacetime-coordinate/research.md -> intended
+.specify/specs/137-file-spacetime-coordinate/data-model.md -> intended
+.specify/specs/137-file-spacetime-coordinate/contracts/coordinate-grammar.contract.md -> intended
+.specify/specs/137-file-spacetime-coordinate/contracts/engine-interface.contract.md -> intended
+.specify/specs/137-file-spacetime-coordinate/contracts/declaration-and-wiring.contract.md -> intended
+.specify/specs/137-file-spacetime-coordinate/quickstart.md -> intended
+.specify/specs/137-file-spacetime-coordinate/feature-ref.md -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/plan-gates.txt -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/plan-measurements.txt -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/plan-audit.md -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/plan.jsonl -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/fact-impact-sweep.txt -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/overlap-plan.json -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/eas-snapshot-a7e29a69f.txt -> intended
+.specify/specs/137-file-spacetime-coordinate/test-evidence/plan-gitignore-gate.txt -> intended
+.specify/features/137-file-spacetime-coordinate.md -> intended
+.specify/features.md -> intended
+.specify/session/20261223T043252Z-run-determination-skill-create-plan-r20261223t031800z-137a.md -> intended
+.specify/exec-quant/records/20261223T043252365310Z-7cdf28bf.json -> intended
+.specify/feedback/20261223T043258Z-skill-create-plan.md -> intended
+.specify/retention/closeout/20261223T043315Z-r20261223T031800Z-137a-137-file-spacetime-coordinate-plan.md -> intended

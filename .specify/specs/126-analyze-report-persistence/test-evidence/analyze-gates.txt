@@ -1,0 +1,136 @@
+# analyze-gates — 126-analyze-report-persistence
+# date: 2026-12-23T11:00:43Z (UTC)
+# workdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+# capture: full stdout/stderr of deterministic gates; no re-run needed for follow-up (single-run evidence)
+
+## 1. pre-analyze-check.py --stage analyze (tool coverage reading, non-blocking)
+$ python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/126-analyze-report-persistence --stage analyze
+usage: pre-analyze-check.py [-h] --spec-dir SPEC_DIR
+                            [--stage {requirements,plan,tasks}] [--repo REPO]
+                            [--strict] [--waive CHECK:REL_PATH:LINE]
+                            [--triple-structure] [--json-out JSON_OUT]
+pre-analyze-check.py: error: argument --stage: invalid choice: 'analyze' (choose from 'requirements', 'plan', 'tasks')
+rc=2
+reading: script supports stages requirements|plan|tasks only; no analyze-stage operator -> usage error exit 2 recorded as tool coverage (same class as checklist stage / 124 / 125); non-blocking
+
+## 2. validate-requirements.py
+$ python3 .specify/scripts/python/validate-requirements.py .specify/specs/126-analyze-report-persistence/requirements.md
+file: .specify/specs/126-analyze-report-persistence/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+scanned: 402 lines, 33 definition rows, 0 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## 3. clause_extract.py contracts/*.md
+$ python3 .specify/scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md
+digest-and-checker.contract.md	form=md-bold-closed	clauses=5
+  C-16
+  C-17
+  C-18
+  C-19
+  C-20
+guard-and-boundary.contract.md	form=md-bold-closed	clauses=6
+  C-28
+  C-29
+  C-30
+  C-31
+  C-32
+  C-33
+ledger-records.contract.md	form=md-bold-closed	clauses=9
+  C-07
+  C-08
+  C-09
+  C-10
+  C-11
+  C-12
+  C-13
+  C-14
+  C-15
+owner-and-wiring.contract.md	form=md-bold-closed	clauses=7
+  C-21
+  C-22
+  C-23
+  C-24
+  C-25
+  C-26
+  C-27
+persistence-carrier.contract.md	form=md-bold-closed	clauses=6
+  C-01
+  C-02
+  C-03
+  C-04
+  C-05
+  C-06
+rc=0
+reading: 5 files md-bold-closed; 5+6+9+7+6 = 33 clauses continuous C-01..C-33
+
+## 4. account-clause-coverage.py --spec-dir (text reading, UNCOVERED lines elided)
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence | grep -v UNCOVERED
+spec-dir: .specify/specs/126-analyze-report-persistence
+corpus:   .specify/specs/*/contracts/*
+owner forms (shared/definitions/contract-clause-definitions.md): md-bold-closed, md-bold-paren, md-heading, yaml-openapi, yaml-assertions; md-none named
+scanned 422 files: parsed 319 + named-unparseable 103 == 422  [relational sentinel OK]
+  per form (counts owned by notes/clause-form-census.md, re-derive, never restate): md-bold-closed 220 files/2510 clauses; md-bold-paren 5 files/53 clauses; md-heading 88 files/716 clauses; yaml-openapi 6 files/30 clauses; yaml-assertions 1 files/6 clauses; md-none 102 files/0 clauses
+  zero-clause-but-parseable (parse doubt): 1
+  .yaml: parsed 7 / total 7 / named 0
+named-unparseable: 103 (use --list-named to expand)
+clause universe: 3296 distinct names over 319 parsed files (3315 ids extracted)
+  collapsed: 19 extracted ids share a name with another in the same file, so the distinct-name denominator is smaller than the id count — the owner's yaml-openapi form names a clause by its HTTP method key, which one file may declare under several paths. Reported, never absorbed; qualifying those ids is research.md A-8, not this run's call.
+
+== clause coverage (universe: contract files per the owner's forms; claimed: tasks.md [green:] declarations) ==
+claimed clauses (this feature): 33
+baseline: .specify/specs/126-analyze-report-persistence/coverage-baseline.txt (785 names)
+baseline-internal existing uncovered: 785
+uncovered beyond baseline: 0
+
+== FR coverage (universe: requirements.md definition rows outside code spans; claimed: clause citation groups, never task rows) ==
+FR universe: 23
+FR claimed: 23
+FR uncovered: 0
+
+companion (must be non-empty on a green run): claimed clauses 33, scanned files 422, clause universe 3296, FR universe 23
+  [clause-uncovered] pass (785) — 785 uncovered, 0 beyond the frozen baseline
+  [fr-uncovered] pass (0) — 23 of 23 FRs cited from citation groups
+  [clause-unparsable] fail (103) — 103 files yield no clause id under the owner's forms; 1 of them declare a positive form, which is parse doubt and is never read as zero-and-covered
+  [coverage-baseline-delta] pass (0) — baseline holds 785 names; 785 uncovered items are baseline-internal and do not block
+0 error(s), 1 warning(s)
+status: ok
+pipeline_rc=0
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence --json | <summary projection>
+status=ok errors=0 warnings=1
+claimed_clauses=33 clause_universe=3296 uncovered_beyond_baseline=0 baseline_internal=785
+fr_universe=23 fr_claimed=23 fr_uncovered=0
+reading: status ok; claimed clauses 33; FR 23/23 uncovered 0; uncovered beyond baseline 0; 0 errors / 1 warning (clause-unparsable 103 files, pre-existing global baseline class)
+
+## 5. merged-report consistency gate (blocking C/H recheck)
+$ python3 <inline consistency check over findings.jsonl + merged-report.md>
+rows=82 unique_ids=82
+disposition={"fixed": 18, "residue": 64}
+severity={"HIGH": 10, "LOW": 23, "MEDIUM": 49}
+residue_by_severity={"LOW": 23, "MEDIUM": 41}
+blocking_CRITICAL_or_HIGH_open=0
+rejected=0
+merged_report_covers_all_ids=True
+gate=pass
+rc=0
+
+## 6. Feature registry / status reading (unchanged by analyze)
+$ grep -n "^\*\*Total Features\*\*" .specify/features.md; grep "126 |" row; detail status
+7:**Total Features**: 121
+137:| 126 | Analyze Report Persistence（分析报告持久化） | 把 analyze 报告/发现记录做成 spec 目录下的一等持久化制品：人类可读报告 + 机器可读 JSONL findings ledg
+6:**Status**: Planned
+reading: Total Features=121 (features.md:7); 126 row Planned; detail Status Planned; analyze does not transition status; no registry edit
+note: brief premise said Total Features 130; repo measurement is 121 -> recorded as 121 (correction disclosed; file untouched)
+
+## 7. analyze.jsonl row check (E3 stage-status + verifier-dispatch)
+rows=5 types=['stage-status', 'verifier-dispatch', 'verifier-dispatch', 'verifier-dispatch', 'verifier-dispatch']
+stage_status_six_fields=ok flow_class=execution source=declaration marker=null error=-
+verifier_dispatch=4 (verify-h1/verify-h2/verify-r1/verify-r2) outcome_all=verdict cause_all=na fallback_all=na fallback_rate=0/4=0
+verifier_dispatch_timing_basis: wall_clock_start=prior commit timestamp proxy; elapsed=verify file mtime minus proxy; events_since_verdict=not_recorded (no event stream persisted)
+rc=0

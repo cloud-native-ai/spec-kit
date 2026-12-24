@@ -1,0 +1,28 @@
+# Clarify binding & lifecycle rescan — 137-file-spacetime-coordinate (2026-12-23)
+
+## Feature carriers (measured read-only)
+- `.specify/features.md`: 130 data rows; `**Total Features**: 130`; 137 row `Status: Draft`,
+  Feature Details `.specify/features/137-file-spacetime-coordinate.md`,
+  Spec Path `.specify/specs/137-file-spacetime-coordinate/requirements.md`.
+- `.specify/features/137-file-spacetime-coordinate.md`: `**Status**: Draft`.
+- Feature 135 row: `Status: Ready for Review` (unchanged); Feature 136 row: `Status: Ready for Review` (unchanged).
+- `/speckit.clarify` is Mode A on requirements; no new Feature ID, no bind/rebind change, no status transition.
+
+## Unique delivery surfaces (135's surfaces to be evolved in place by 137)
+- owner doc: `shared/definitions/path-time-positioning-definitions.md` — exists.
+- declaration fact: `shared/declarations/facts/path-time-positioning.yaml` — exists.
+- engine: `scripts/python/path-time-positioning.py` — exists.
+- `shared/declarations/contract.yaml`: 122 lines; last line `path-time-positioning: shared/declarations/facts/path-time-positioning.yaml` (no new registration line).
+- guards: 6/6 present (`tests/contract/test_path_time_positioning_owner.py`, `_grammar.py`, `_engine.py`,
+  `_declarations.py`, `_wiring.py`; `tests/integration/test_path_time_positioning_init.py`).
+- glossary: existing proposed entry `Path-Time Positioning（文件路径的时空定位）` present at `.specify/glossary.md`
+  (to be updated in place per Clarifications row 9; no second entry created by clarify).
+- wiring: 17 files reference `path-time-positioning`; no old canonical literal hits in a read-only scan.
+
+## Adjudication
+- Keep standalone Feature 137 (Draft); no rebind to 135.
+- 137 supersedes 135's coordinate protocol definition in owner/137 docs only; 135/136 archives and
+  Ready for Review statuses stay untouched.
+- In-place evolution targets (owner/fact/engine + 6 guards + glossary + framework-map + old-literal
+  wiring pointers) remain the single delivery surface; no second protocol/owner/fact/engine/store,
+  no new command/skill.

@@ -71,7 +71,7 @@ Perform a non-destructive cross-artifact consistency and quality analysis across
 
 ## Key Characteristics
 
-- **Strictly read-only** — does not modify any files
+- **Read-only on analysis artifacts** — requirements.md, plan.md, tasks.md, checklists/, the feature registry and .specify/constitution.md stay strictly read-only; the persisted carrier is `<spec-dir>/analyze-reports/round-<NN>/` (sanctioned write surface and full contract: `shared/definitions/analyze-report-definitions.md` § 5)
 - **Constitution is non-negotiable** — constitution conflicts are always CRITICAL
 - **Evidence-based** — findings are grounded in artifact content, not speculation
 - **Deterministic** — rerunning without changes produces consistent results

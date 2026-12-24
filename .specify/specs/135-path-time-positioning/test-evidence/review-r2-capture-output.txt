@@ -1,0 +1,7 @@
+$ bash .specify/skills/internal/code-review/scripts/git-delta-review.sh report --summary --format json --file .specify/specs/135-path-time-positioning/code-review.md
+{"record":".specify/specs/135-path-time-positioning/code-review.md","counts":{"blocking":0,"important":1,"suggestion":2,"nitpick":0,"question":1,"praise":1},"blocking_entries":0,"gate":"allow"}
+
+(rc=0)
+$ bash .specify/skills/internal/code-review/scripts/git-delta-review.sh capture --review-file .specify/specs/135-path-time-positioning/code-review.md --triage run
+capture: skipped hat=framework basis=root owns framework source directories (templates/skills/shared/scripts/src/specify_cli); owner=.specify/shared/definitions/dogfooding-definitions.md § 2.1; triage=run
+(rc=0)

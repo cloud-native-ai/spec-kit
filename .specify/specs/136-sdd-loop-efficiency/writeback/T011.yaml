@@ -1,0 +1,5 @@
+task: T011
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us1-mutation.txt ; mutation rc=1 (test_pd02_c_reads_needed_ranges_not_whole_file_reposts), restore sha256 7ddbef3d…c656 identical, green re-run rc=0 (10 passed)"
+at: "2026-12-22T17:23:03Z"

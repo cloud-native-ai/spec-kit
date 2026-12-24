@@ -1,0 +1,54 @@
+T016 — Direction-2 verification (owner + SKILL runtime pointer + guard)
+Task: T016 (blockedBy T014, T015)
+Command:
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_sdd_loop_driver_context_budget.py tests/contract/test_loop_state_recovery_contract.py tests/contract/test_loop_state_contract.py tests/contract/test_loop_state_check_spine_contract.py tests/contract/test_sdd_loop_driver_watch_iteration.py tests/contract/test_expression_compatibility.py tests/contract/test_non_regression_070.py tests/contract/test_sdd_loop_driver_skill.py::test_c7_g5_discipline_lines_inlined tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_all_sections_present tests/contract/test_sdd_loop_driver_skill.py::test_c10_stage_prompts_sections_replace_placeholders tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+rc: 1
+Summary: 9 failed, 100 passed in 10.63s
+New guard module (standalone run): 26 passed in 1.50s (rc 0)
+  - includes test_cb07_handoff_fixture_passes_real_check_spine, test_cb07_next_action_non_spine_key_and_spine_next_action_passes,
+    test_cb09_resume_fixture_does_not_redispatch_completed_stage, test_cb10_reentry_required_with_done_passes_real_check_spine,
+    test_cb12_missing_required_key_fails_real_check_spine (6 params), test_cb12_empty_value_fails_real_check_spine,
+    test_cb12_snapshot_is_read_only, test_cb12_recover_default_dry_run_zero_writes.
+Failing names and classification:
+1. tests/contract/test_loop_state_recovery_contract.py::test_mirror_and_docs_owner_pins
+   - FAILURE: sync-mirrors.py --check --only skills/external/sdd-loop-driver reports DRIFT for
+     .specify/skills/sdd-loop-driver/SKILL.md and .specify/skills/sdd-loop-driver/references/state-awareness.md.
+   - EXPECTED in this package: mirror regeneration is owned by PKG-F (sync-mirrors.py --write); package instructions forbid
+     running it here, and test_loop_state_contract.py / all other recovery-contract tests otherwise pass.
+   - Re-run excluding the mirror-parity test:
+     SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_loop_state_recovery_contract.py -k "not test_mirror_and_docs_owner_pins" -q
+     rc 0 — 10 passed in 8.45s.
+2. tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands — frozen baseline failure (present in
+   .specify/specs/136-sdd-loop-efficiency/baseline-failed.txt; unrelated decide command inventory).
+3. tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen — frozen baseline failure
+   (baseline-failed.txt; unrelated internal/decide-batch).
+4. tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes — frozen baseline failure
+   (baseline-failed.txt; missing 069a pre-change-file-hashes notes).
+5. tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged — frozen baseline failure
+   (baseline-failed.txt; src/specify_cli/_provenance.py historical diff).
+6. tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed — frozen baseline failure
+   (baseline-failed.txt; feedback.md / improve-docs / create-team wiring tokens).
+7. tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line — frozen baseline failure
+   (baseline-failed.txt; historical feedback-step diff).
+8. tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical — frozen baseline failure
+   (baseline-failed.txt; 067 requirements.md historical hash).
+9. tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads — frozen baseline failure
+   (baseline-failed.txt; references/dispatch-recipes.md:55 pre-existing FR-036 line; SKILL.md item 17 is clean).
+All 8 unrelated failures are listed in the frozen baseline failed-names record; none touch this package's owned files.
+Passed otherwise: test_sdd_loop_driver_context_budget.py (26/26), test_loop_state_contract.py,
+test_loop_state_check_spine_contract.py, test_sdd_loop_driver_watch_iteration.py, test_non_regression_070.py,
+test_sdd_loop_driver_skill.py::test_c7_g5_discipline_lines_inlined,
+test_sdd_loop_driver_skill.py::test_c10_stage_prompts_all_sections_present,
+test_sdd_loop_driver_skill.py::test_c10_stage_prompts_sections_replace_placeholders,
+and test_loop_state_recovery_contract.py excluding test_mirror_and_docs_owner_pins (10/10); c11 is the frozen baseline
+failure listed above.
+Real check-spine fixture readings (temp fixture, skills/external/sdd-loop-driver/scripts/loop-state.py):
+- PASS_FIXTURE (full handoff keys incl. spine_next_action): rc 0, result=pass, reason=valid, violations=[],
+  applied=false, action=check-spine, schema_version=1
+- NEG_FIXTURE (next_action + empty spine_evidence): rc 1, result=failed, reason=spine-invalid,
+  codes=[empty-value:spine_evidence, non-spine-key:next_action, missing-required-field:spine_evidence]
+- REENTRY_DONE_FIXTURE (spine_state=reentry-required, spine_last_verdict=DONE): rc 0, result=pass, reason=valid, violations=[]
+- Missing-required-key params (schema/state/stage/attempt/last_verdict/evidence): rc 1, result=failed,
+  codes schema-unsupported/state-missing/missing-required-field.
+- Snapshot read-only: rc 0, tree signature unchanged; recover default dry-run: rc 0, result=dry-run, applied=false,
+  tree signature unchanged.

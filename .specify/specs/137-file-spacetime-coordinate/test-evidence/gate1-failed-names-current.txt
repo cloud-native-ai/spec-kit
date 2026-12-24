@@ -1,0 +1,2 @@
+tests/contract/test_evidence_findings_schema.py::TestCF13FeedbackPackageExclusion::test_package_zip_contains_no_evidence_paths
+tests/contract/test_pinning_owner_page.py::test_dated_records_untouched

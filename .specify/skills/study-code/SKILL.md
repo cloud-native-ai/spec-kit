@@ -1,6 +1,6 @@
 ---
 name: study-code
-description: "对 git 仓库做减法式源码研读：剥离工程脚手架，产出代码/文档清单与可索引架构报告。当用户提到深读源码、源码研读、源码分析、UML 架构图时使用。"
+description: "对 git 仓库做减法式源码研读：剥离工程脚手架，产出代码/文档清单与可索引架构报告（含 UML 图：component diagram、deployment diagram、sequence diagram）。当用户提到深读源码、源码研读、源码分析、UML 架构图时使用。"
 skill_id: "<SKILL:.specify/skills/study-code/SKILL.md>"
 classification: external
 ---

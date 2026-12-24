@@ -23,6 +23,10 @@ PINNED_H2 = [
     # 2026-11-28 (Feature 113): the machine-facing surface contract block is inserted
     # immediately before the compiled Wrap-up section.
     "Default Response",
+    # 134 intentional pin update (2026-12-21): the backfilled Delegation Declaration
+    # section lands immediately before the compiled Wrap-up section; every predecessor
+    # pin keeps its relative order.
+    "Delegation Declaration",
     "Wrap-up",
 ]
 

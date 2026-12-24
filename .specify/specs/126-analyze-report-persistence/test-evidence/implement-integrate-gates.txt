@@ -1,0 +1,119 @@
+# Implement integrate gates — 126-analyze-report-persistence
+
+**Date**: 2026-12-23 (UTC)
+**Run**: `r20261223T102210Z-126b` · unit `skill:implement-feature`
+**Worktree**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Feature base**: `3152eaa216f281b881e5df14ca68180fac3e142c`
+**Candidate tree C (`CLOSURE_READING_COMMIT`)**: `922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa`
+**Close-out commit B**: `177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25`
+**Measured HEAD at integrate start**: `deadeab011c28c57c9e4d07171ef44033a47878e` (B + pkg3 gate evidence/log)
+**Concurrency reading**: requested=24 / effective=1 / effective_reason=single-unit
+
+## 1. B^ == C and closure rerun on B
+
+```text
+$ git rev-parse 177f55edf
+177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25
+$ git rev-parse 177f55edf^
+922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa
+$ git rev-parse 922f50a73
+922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa
+B^ == C: TRUE
+```
+
+Command:
+`python3 scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/126-analyze-report-persistence --repo . --json-out .specify/specs/126-analyze-report-persistence/test-evidence/closure-verdict-rerun.json`
+
+- exit code: **0**
+- stdout: `verdict: accept` / `claimed_status: Implemented` / `final_path: pass=3 blocked=0 deferred=0 partial=0 fail=0 unknown=0 total=3` / `reason: none`
+- payload (`test-evidence/closure-verdict-rerun.json`, independent file; execution-side `closure-verdict.json` not overwritten):
+  - `verdict=accept`, `claimed_status=Implemented`, `reasons=[]`, `waived=[]`
+  - `final_path={"pass": 3, "total": 3, "blocked": 0, "deferred": 0, "fail": 0, "partial": 0, "unknown": 0}`
+  - `completion_conditions={"every_final_path_pass": true, "no_open_rows": true, "smoke_record_pass": true, "status_row_per_criterion": true}`
+  - `tasks={"closed": 32, "deferred": 0, "in_progress": 0, "open": 0}`
+  - `smoke` single three-key record (exit 0, evidence exists)
+- comparability: execution-side `closure-verdict.json` (`claimed_status=Planned`, `verdict=accept`) vs rerun (`claimed_status=Implemented`, `verdict=accept`) — identity match (`CLOSURE_READING_COMMIT=C == git rev-parse B^`), only `verdict` equality applies; `claimed_status` difference is the expected post-flip value.
+
+## 2. HARD_GATE endpoints
+
+- `verification.md` `HARD_GATE_BASE_SHA` = `3152eaa216f281b881e5df14ca68180fac3e142c` (unchanged)
+- `verification.md` `HARD_GATE_END_SHA` rewritten from C `922f50a7390b0ef7c0ccdb7ba9fdc4c8829a93aa` to **B** `177f55edf5d3acf5eda2d0a9802ed9aca5e3dd25` (post-close-out rewrite; `base..end` = `base..B`)
+- B (`C..B`) changed paths (6): `.specify/features.md`; `.specify/features/126-analyze-report-persistence.md`; `.specify/specs/126-analyze-report-persistence/verification.md`; `.specify/specs/126-analyze-report-persistence/test-evidence/close-out-receipt.txt`; `.specify/specs/126-analyze-report-persistence/test-evidence/closure-verdict.json`; `.specify/specs/126-analyze-report-persistence/test-evidence/stage-evidence-index.md` — all in EAS (two carriers) or 126 spec path family (four evidence files).
+
+## 3. Post-close-out containment reading (`base..B` ∪ unignored worktree)
+
+- **Baseline referent**: `3152eaa216f281b881e5df14ca68180fac3e142c`.
+- **Comparison unit**: `git diff --name-only 3152eaa21..B` ∪ unignored working-tree changes (`git status --porcelain --untracked-files=all`; ignored paths excluded). HEAD at reading = `deadeab011c28c57c9e4d07171ef44033a47878e` (= B + pkg3 gate evidence/log).
+- **Allowed delta (C-33 four-class union)**: ① EAS 35 named members parsed from `plan.md` § Expected Artifact Set (guard literal pin sha256 `9c1cb7826053f823ae0f54c54d85d7c9ada3b2593e6d0a76583380ab37c008a0` == recomputed `9c1cb782…` → True); ② `.specify/specs/126-analyze-report-persistence/**` path family; ③ Wrap-up bookkeeping record family (`.specify/exec-quant/records/`, `.specify/feedback/`, `.specify/retention/closeout/`, `.specify/session/`); ④ observer instance paths (`.qoder/agents/sdd-observer-126-*`, `.specify/agents/instances/sdd-observer-126-*`).
+
+**Reading**:
+
+| Set | Total paths | EAS | spec-126 family | Wrap-up record family | observer | Violation |
+|-----|-------------|-----|-----------------|-----------------------|----------|-----------|
+| `base..B` (judged range `base..end`, end=B) | **148** | 35 | 88 | 23 | 2 | **0** |
+| B diff (`C..B`) | 6 | 2 | 4 | 0 | 0 | **0** |
+| unignored worktree at reading (integrate candidates) | 12 | 1 (`verification.md`) | 7 | 4 | 0 | **0** |
+| `base..B` ∪ unignored worktree | **157** | 35 | 93 | 27 | 2 | **0** |
+| full audit `base..HEAD` ∪ unignored worktree | **158** | 35 | 94 | 27 | 2 | **0** |
+
+- `base..HEAD` (HEAD `deadeab01`) = **149** paths (EAS 35 + spec-126 family 89 + Wrap-up 23 + observer 2, violation 0) — matches `test-evidence/scope-closure.txt` T029 (149 including pkg3-gates.txt).
+- Worktree paths classified at reading (12): `.specify/exec-quant/records/20261223T123730918397Z-e299a84f.json`, `.specify/feedback/20261223T123732Z-skill-implement-feature.md`, `.specify/retention/closeout/20261223T123742Z-r20261223T102210Z-126b-126-analyze-report-persistence-implement.md`, `.specify/session/20261223T123719Z-run-determination-skill-implement-feature-r20261223t102210z.md` (wrap-up record family); `.specify/specs/126-analyze-report-persistence/test-evidence/{checkpoint-07-implement-input.md,closure-verdict-rerun.json,implement-integrate-gates.txt,implement-summary.md,implement.jsonl,stage-evidence-index.md,verify-implement-pkg3.md}` (spec-126 family); `.specify/specs/126-analyze-report-persistence/verification.md` (EAS).
+- **B flip paths**: `.specify/features.md` and `.specify/features/126-analyze-report-persistence.md` are EAS members (`lifecycle-target`); the other four B paths are 126 spec evidence files — all inside the allowed set.
+- **Structural invariants inside allowed set**: `clause_extract` 5 files / 33 clauses contiguous; `validate-tasks` PASS; `account-clause-coverage` status ok claimed 33 / FR 23/23 / uncovered-beyond-baseline 0; `sync-mirrors --check` rc 0 (all source/mirror pairs byte-identical); JSON payloads parse (`closure-verdict.json`, `closure-verdict-rerun.json`, `exec-quant` record); `implement.jsonl` 5 valid JSON lines (pkg1/pkg2/pkg3 + seq 1 baseline transport copy `merge_source=driver-captured` + integrate/U4 stage-status); `Total Features` 121 / 121 data rows / detail Status `Implemented`; `efficiency-model.md` source+mirror+base sha256 all `6de05d7ba24291a4c5f354fe603b3dc5d88e32c814bf5cbf051e7651e6e43d6a` (unchanged); `scripts/bash` unchanged; existing spec dirs (125 and earlier) zero changed paths; no new top-level `.specify/` store/daemon/service.
+- **Verdict**: containment **violation 0**; complement assertion holds (no path outside allowed set changed); `base..end` judged range is exactly `base..B` (commits after B — `deadeab01` evidence/log and this integrate commit — are outside the judged range per `stage-prompts.md` §(115)(6) and are shown only in the full audit row, all inside allowed set).
+
+## 4. Deterministic gates
+
+```text
+$ python3 scripts/python/validate-tasks.py .specify/specs/126-analyze-report-persistence/tasks.md --json
+rc=0; status=PASS; errors=0; warnings=0; green_claims=33
+$ grep -cE '^- \[[ >]\]' .specify/specs/126-analyze-report-persistence/tasks.md
+0
+$ grep -cE '^- \[x\]' .specify/specs/126-analyze-report-persistence/tasks.md
+32
+
+$ python3 scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md
+rc=0; 5 files, md-bold-closed: digest-and-checker 5 (C-16..C-20), guard-and-boundary 6 (C-28..C-33),
+ledger-records 9 (C-07..C-15), owner-and-wiring 7 (C-21..C-27), persistence-carrier 6 (C-01..C-06)
+→ 33 clauses contiguous
+
+$ python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence
+rc=0; claimed clauses (this feature): 33; uncovered beyond baseline: 0; FR universe: 23; FR claimed: 23;
+FR uncovered: 0; companion: claimed clauses 33, scanned files 422, clause universe 3296, FR universe 23;
+0 error(s), 1 warning(s) (pre-existing clause-unparsable 103 baseline-internal); status: ok
+
+$ python3 scripts/python/sync-mirrors.py --check
+rc=0; templates 23 / skills/external 540 / skills/internal 163 / agents 20 / scripts 141 / shared 141
+files byte-identical; 6 projections ok (bash-version-guard + python-version-bridge)
+```
+
+## 5. 115 record-based hard gate guard reading
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_closure_hard_gate.py
+rc=1; 14 passed, 2 failed in 1.48s
+FAILED tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+FAILED tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+```
+
+- Both failed names are pre-existing baseline-known entries in `baseline-failed.txt` (282 names, sha256 `5e3f964e660048625e573ac7fb1ff9012d3be912d47abe04cb1a21d4fc7d5449`; lines 26–27); new-vs-baseline failures = **0** (`LC_ALL=C comm -13` empty). Attribution: master framework-text drift in `stage-prompts.md` (119 paragraph sits between 114/115; `test_in_set_structural_invariants` asserts 115-only driver additions) — same pre-existing family as 122/125/135/137 precedent, unrelated to feature 126 (no 126 change to those 115 sources or bounds).
+- The 126 post-close-out containment reading is the C-33 allowed-delta reading in §3 (owner-defined for this line's closed-set claim; EAS pin recomputed == expected; guard `test_c33_eas_drift_guard_literal_pin` passed in the 40-test guard module run).
+- `HARD_GATE_END_SHA` rewrite B and guard run recorded; `B^==C` verified.
+
+## 6. gitignore-gate classify (pre-staging)
+
+```text
+$ python3 .specify/scripts/python/gitignore-gate.py classify --intended <each> -- <12 candidate paths>
+rc=0; candidates=12; verdicts: 12/12 "intended"; denied=0
+```
+
+- The `findings` array lists only pre-existing tracked-ignored repository paths outside the candidates (unchanged baseline); no candidate is ignored/denied and no ignored path is staged.
+
+## 7. Discipline / concurrency
+
+- **No push**, no remote contact; branch unchanged (`126-analyze-report-persistence`); no branch switch.
+- **Explicit path staging only** (12 paths, listed in §3 and §6); no `git add -A`; no ignored files; no pre-existing dirty file committed/restored.
+- **Design/code untouched** by implement integrate (only `verification.md` END record reconciliation + evidence/records); no plan-owned edits; no `PLAN_EDIT`.
+- **Concurrency reading**: `requested=24` / `effective=1` / `effective_reason=single-unit`.
+- **Anomalies**: 未发现异常 (pre-existing baseline failures attributed by name; R-06 dated record left as-is).
+

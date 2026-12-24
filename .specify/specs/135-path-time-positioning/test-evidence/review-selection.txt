@@ -1,0 +1,125 @@
+# targeted-set-v1 selection — review — 135-path-time-positioning
+# stage_base=51c8012a01cc2472b0c993755b6e6eb9abe01a2a
+# algorithm owner: contracts/test-budget.md TB-05; carrier: skills/external/sdd-loop-driver/references/efficiency-model.md §2.3
+# capture: clean tracked working tree at stage_base state (HEAD=9aafbeed2594ccd73ac020c5f1a3cf078ab2d1c9 with U4 driver record commits after REVIEW_HEAD=51c8012a01cc2472b0c993755b6e6eb9abe01a2a; untracked at capture: observer-owned journal.md only; review-stage evidence written after capture excluded)
+# changed_paths at stage_base: 8 (git diff --name-only --diff-filter=ACMR 51c8012a01cc2472b0c993755b6e6eb9abe01a2a..9aafbeed2594ccd73ac020c5f1a3cf078ab2d1c9 = 7 tracked paths ∪ observer journal.md)
+#   changed_path: .specify/specs/135-path-time-positioning/checkpoints/07-implement.md
+#   changed_path: .specify/specs/135-path-time-positioning/journal.md
+#   changed_path: .specify/specs/135-path-time-positioning/test-evidence/u4-guard-failed-names.txt
+#   changed_path: .specify/specs/135-path-time-positioning/test-evidence/u4-guard-new-failures.txt
+#   changed_path: .specify/specs/135-path-time-positioning/test-evidence/u4-guard-reading.txt
+#   changed_path: .specify/specs/135-path-time-positioning/test-evidence/u4-rerun.json
+#   changed_path: .specify/specs/135-path-time-positioning/test-evidence/workspace-implement.json
+#   changed_path: .specify/specs/135-path-time-positioning/verification.md
+
+## literal fixed-selector readings
+- candidates (test_roots tests/unit tests/contract tests/integration tests/scenarios, test_*.py): 690 files
+- rule (a) changed-path coverage: 79 files
+- rule (b) deliverable contract tests (short name path-time-positioning): 9 files
+- rule (c) fixture changes under test_roots in stage_base..HEAD: 0 files
+- literal union (sorted -u): 85 files
+
+## range changed test modules (review range ad0130a15034d2949841f56586e26082babadc83..51c8012a01cc2472b0c993755b6e6eb9abe01a2a)
+range_changed_test_modules=10 (all present in literal union: True)
+#   range_test: tests/contract/test_declaration_facts.py
+#   range_test: tests/contract/test_path_time_positioning_declarations.py
+#   range_test: tests/contract/test_path_time_positioning_engine.py
+#   range_test: tests/contract/test_path_time_positioning_grammar.py
+#   range_test: tests/contract/test_path_time_positioning_owner.py
+#   range_test: tests/contract/test_path_time_positioning_wiring.py
+#   range_test: tests/contract/test_skill_delegation_surfaces_contract.py
+#   range_test: tests/contract/test_stage_class_wiring.py
+#   range_test: tests/contract/test_structure_review_declarations.py
+#   range_test: tests/integration/test_path_time_positioning_init.py
+
+## selected paths (selected_count=85)
+tests/contract/test_acceptance_premises.py
+tests/contract/test_acceptance_review_composition.py
+tests/contract/test_acceptance_schema_ownership.py
+tests/contract/test_acceptance_state_machine.py
+tests/contract/test_carrier_and_settlement.py
+tests/contract/test_channel_engineering.py
+tests/contract/test_checker_form.py
+tests/contract/test_checkpoint_protocol.py
+tests/contract/test_checkpoint_recurrence.py
+tests/contract/test_clarify_semantic_completeness.py
+tests/contract/test_closure_acceptance_check.py
+tests/contract/test_closure_hard_gate.py
+tests/contract/test_coaching_observation_contract.py
+tests/contract/test_coaching_wiring_contract.py
+tests/contract/test_concurrency_units.py
+tests/contract/test_declaration_facts.py
+tests/contract/test_declared_branch_check.py
+tests/contract/test_declared_branch_traceability.py
+tests/contract/test_delegation_classes.py
+tests/contract/test_driver_gate_batch_containment.py
+tests/contract/test_evidence_binding_contract.py
+tests/contract/test_fast_fail_discipline.py
+tests/contract/test_gate_wiring_081.py
+tests/contract/test_git_closeout_contract.py
+tests/contract/test_green_point_claim.py
+tests/contract/test_handoff_territory.py
+tests/contract/test_humanize_command_surface.py
+tests/contract/test_install_script.py
+tests/contract/test_journal_engine.py
+tests/contract/test_line_run_contract.py
+tests/contract/test_measurement_instruments.py
+tests/contract/test_merge_provenance_gate.py
+tests/contract/test_nested_run_report.py
+tests/contract/test_non_disposable_check.py
+tests/contract/test_non_disposable_contract.py
+tests/contract/test_non_regression_064.py
+tests/contract/test_non_regression_070.py
+tests/contract/test_objective_analysis_gate.py
+tests/contract/test_parallel_consistency_contract.py
+tests/contract/test_path_time_positioning_declarations.py
+tests/contract/test_path_time_positioning_engine.py
+tests/contract/test_path_time_positioning_grammar.py
+tests/contract/test_path_time_positioning_owner.py
+tests/contract/test_path_time_positioning_wiring.py
+tests/contract/test_red_run_record.py
+tests/contract/test_reporting_obligations.py
+tests/contract/test_research_artifact.py
+tests/contract/test_review_feedback_boundary.py
+tests/contract/test_run_determination_engine.py
+tests/contract/test_sanitize_engine_contract.py
+tests/contract/test_sc_acceptance_gate_contract.py
+tests/contract/test_sdd_compat_containment.py
+tests/contract/test_sdd_loop_driver_efficiency.py
+tests/contract/test_sdd_loop_driver_wp_coordination.py
+tests/contract/test_sdd_observer_agent.py
+tests/contract/test_sdd_observer_lifecycle.py
+tests/contract/test_seal_concurrency_and_readonly.py
+tests/contract/test_seal_merge_apply.py
+tests/contract/test_seal_merge_plan.py
+tests/contract/test_self_explanatory_glossary.py
+tests/contract/test_settlement_carriers.py
+tests/contract/test_settlement_contract_definitions.py
+tests/contract/test_settlement_engine.py
+tests/contract/test_skill_delegation_surfaces_contract.py
+tests/contract/test_skill_verification_discriminability.py
+tests/contract/test_stage_class_wiring.py
+tests/contract/test_structure_review_declarations.py
+tests/contract/test_structure_review_judgement.py
+tests/contract/test_structure_review_owner.py
+tests/contract/test_user_facing_comprehension_pointers.py
+tests/contract/test_verifier_dispatch_death.py
+tests/integration/test_channel_fresh_init.py
+tests/integration/test_decision_governance_migrate_dryrun.py
+tests/integration/test_derive_us1.py
+tests/integration/test_docs_command_scenarios.py
+tests/integration/test_path_time_positioning_init.py
+tests/integration/test_skill_delegation_postprocessing.py
+tests/integration/test_team_view_degradation.py
+tests/integration/test_team_view_program.py
+tests/integration/test_wp_coordination_dry_runs.py
+tests/unit/test_derive_validate.py
+tests/unit/test_doc_consistency_rules.py
+tests/unit/test_renumber_engine.py
+tests/unit/test_team_view_parsers.py
+tests/unit/test_team_view_report_recognition.py
+
+## command (executed once; raw capture review-targeted.txt; failed names review-targeted-failed-names.txt)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/contract/test_acceptance_premises.py tests/contract/test_acceptance_review_composition.py tests/contract/test_acceptance_schema_ownership.py tests/contract/test_acceptance_state_machine.py tests/contract/test_carrier_and_settlement.py tests/contract/test_channel_engineering.py tests/contract/test_checker_form.py tests/contract/test_checkpoint_protocol.py tests/contract/test_checkpoint_recurrence.py tests/contract/test_clarify_semantic_completeness.py tests/contract/test_closure_acceptance_check.py tests/contract/test_closure_hard_gate.py tests/contract/test_coaching_observation_contract.py tests/contract/test_coaching_wiring_contract.py tests/contract/test_concurrency_units.py tests/contract/test_declaration_facts.py tests/contract/test_declared_branch_check.py tests/contract/test_declared_branch_traceability.py tests/contract/test_delegation_classes.py tests/contract/test_driver_gate_batch_containment.py tests/contract/test_evidence_binding_contract.py tests/contract/test_fast_fail_discipline.py tests/contract/test_gate_wiring_081.py tests/contract/test_git_closeout_contract.py tests/contract/test_green_point_claim.py tests/contract/test_handoff_territory.py tests/contract/test_humanize_command_surface.py tests/contract/test_install_script.py tests/contract/test_journal_engine.py tests/contract/test_line_run_contract.py tests/contract/test_measurement_instruments.py tests/contract/test_merge_provenance_gate.py tests/contract/test_nested_run_report.py tests/contract/test_non_disposable_check.py tests/contract/test_non_disposable_contract.py tests/contract/test_non_regression_064.py tests/contract/test_non_regression_070.py tests/contract/test_objective_analysis_gate.py tests/contract/test_parallel_consistency_contract.py tests/contract/test_path_time_positioning_declarations.py tests/contract/test_path_time_positioning_engine.py tests/contract/test_path_time_positioning_grammar.py tests/contract/test_path_time_positioning_owner.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_red_run_record.py tests/contract/test_reporting_obligations.py tests/contract/test_research_artifact.py tests/contract/test_review_feedback_boundary.py tests/contract/test_run_determination_engine.py tests/contract/test_sanitize_engine_contract.py tests/contract/test_sc_acceptance_gate_contract.py tests/contract/test_sdd_compat_containment.py tests/contract/test_sdd_loop_driver_efficiency.py tests/contract/test_sdd_loop_driver_wp_coordination.py tests/contract/test_sdd_observer_agent.py tests/contract/test_sdd_observer_lifecycle.py tests/contract/test_seal_concurrency_and_readonly.py tests/contract/test_seal_merge_apply.py tests/contract/test_seal_merge_plan.py tests/contract/test_self_explanatory_glossary.py tests/contract/test_settlement_carriers.py tests/contract/test_settlement_contract_definitions.py tests/contract/test_settlement_engine.py tests/contract/test_skill_delegation_surfaces_contract.py tests/contract/test_skill_verification_discriminability.py tests/contract/test_stage_class_wiring.py tests/contract/test_structure_review_declarations.py tests/contract/test_structure_review_judgement.py tests/contract/test_structure_review_owner.py tests/contract/test_user_facing_comprehension_pointers.py tests/contract/test_verifier_dispatch_death.py tests/integration/test_channel_fresh_init.py tests/integration/test_decision_governance_migrate_dryrun.py tests/integration/test_derive_us1.py tests/integration/test_docs_command_scenarios.py tests/integration/test_path_time_positioning_init.py tests/integration/test_skill_delegation_postprocessing.py tests/integration/test_team_view_degradation.py tests/integration/test_team_view_program.py tests/integration/test_wp_coordination_dry_runs.py tests/unit/test_derive_validate.py tests/unit/test_doc_consistency_rules.py tests/unit/test_renumber_engine.py tests/unit/test_team_view_parsers.py tests/unit/test_team_view_report_recognition.py --names-out .specify/specs/135-path-time-positioning/test-evidence/review-targeted-failed-names.txt
+
+sufficiency: fixed program targeted-set-v1 at stage_base=51c8012a01cc2472b0c993755b6e6eb9abe01a2a; all 85 selected modules cover the 12 code paths and all 10 test modules changed in the judged review range; no full suite run in review (closure slot belongs to the driver).

@@ -1,0 +1,37 @@
+# T024 — Direction-3 verification guard run
+
+captured_at: 2026-12-22T17:34:00Z
+task: T024
+worktree: 136-sdd-loop-efficiency-wp04
+state: T018–T023 edits (tests + wp-gate.py WG-19 + owner docs + 070 contract)
+
+## command (verbatim T024)
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 tests/unit/test_wp_gate.py tests/contract/test_sdd_loop_driver_wp_gate.py tests/contract/test_sdd_loop_driver_wp_coordination.py tests/contract/test_concurrency_high_order.py tests/contract/test_sdd_loop_driver_wp_model.py tests/contract/test_non_regression_070.py
+
+runner_header:
+  # test runner: /usr/bin/python3 -m pytest -n 4 --dist load -m "not slow" tests/unit/test_wp_gate.py tests/contract/test_sdd_loop_driver_wp_gate.py tests/contract/test_sdd_loop_driver_wp_coordination.py tests/contract/test_concurrency_high_order.py tests/contract/test_sdd_loop_driver_wp_model.py tests/contract/test_non_regression_070.py
+  # test runner: mode=parallel workers=4 dist=load passes=1 tier=fast excluded_slow=0
+
+rc: 0
+passed: 313
+failed: 0
+result_summary: 313 passed, 8 warnings in 1.02s
+
+## files covered
+- tests/unit/test_wp_gate.py (WG-19 positive/negative/mutation fixture cases + F-22 `_write_pair(overlap=False)` worktree update)
+- tests/contract/test_sdd_loop_driver_wp_gate.py (WG-19 contract title/clause, closed-set reader, matrix, preflight, WG-11 preservation)
+- tests/contract/test_sdd_loop_driver_wp_coordination.py (§12/§13/§15 projection + WG-19 gate contract; existing SD/VI/FN assertions unchanged)
+- tests/contract/test_concurrency_high_order.py (§13 admission/truthful-shape projection + C-069/C-070/C-071/C-073/C-074 preservation; existing high-order assertions unchanged)
+- tests/contract/test_sdd_loop_driver_wp_model.py (existing WP-01…WP-18/OR assertions green)
+- tests/contract/test_non_regression_070.py (070 non-regression green)
+
+## raw output tail
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+........................................................................ [ 92%]
+.........................                                                [100%]
+======================= 313 passed, 8 warnings in 1.02s ========================
+
+## note
+- Mirror parity tests are outside this T024 selection; `.specify/skills/...` mirrors are generated later by the sync step (T038), per task instructions.

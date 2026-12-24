@@ -1,0 +1,102 @@
+# 094 handoff — territory-check readings (136-sdd-loop-efficiency)
+
+Date: 2026-12-23
+Team: `.specify/teams/136-sdd-loop-efficiency/team.md`
+Repo root: `/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency`
+Check: `skills/internal/create-team/scripts/territory-check.py --team .specify/teams/136-sdd-loop-efficiency/team.md --path <path> --repo-root <repo-root> --json`
+
+## Expected allowed (exit 0)
+
+### 1. skills/external/sdd-loop-driver/references/stage-prompts.md
+
+```text
+$ python3 skills/internal/create-team/scripts/territory-check.py --team .specify/teams/136-sdd-loop-efficiency/team.md --path skills/external/sdd-loop-driver/references/stage-prompts.md --repo-root /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency --json
+exit: 0
+{
+  "team": "136-sdd-loop-efficiency",
+  "seat": "136-sdd-loop-efficiency",
+  "path": "skills/external/sdd-loop-driver/references/stage-prompts.md",
+  "verdict": "allowed",
+  "reason": null,
+  "line": "allowed: path 'skills/external/sdd-loop-driver/references/stage-prompts.md' is writable by seat '136-sdd-loop-efficiency'"
+}
+```
+
+### 2. .specify/specs/136-sdd-loop-efficiency/writeback/T-006.yaml
+
+```text
+$ python3 skills/internal/create-team/scripts/territory-check.py --team .specify/teams/136-sdd-loop-efficiency/team.md --path .specify/specs/136-sdd-loop-efficiency/writeback/T-006.yaml --repo-root /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency --json
+exit: 0
+{
+  "team": "136-sdd-loop-efficiency",
+  "seat": "136-sdd-loop-efficiency",
+  "path": ".specify/specs/136-sdd-loop-efficiency/writeback/T-006.yaml",
+  "verdict": "allowed",
+  "reason": null,
+  "line": "allowed: path '.specify/specs/136-sdd-loop-efficiency/writeback/T-006.yaml' is writable by seat '136-sdd-loop-efficiency'"
+}
+```
+
+## Expected refused (exit 1)
+
+### 3. .specify/specs/136-sdd-loop-efficiency/requirements.md
+
+```text
+$ python3 skills/internal/create-team/scripts/territory-check.py --team .specify/teams/136-sdd-loop-efficiency/team.md --path .specify/specs/136-sdd-loop-efficiency/requirements.md --repo-root /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency --json
+exit: 1
+{
+  "team": "136-sdd-loop-efficiency",
+  "seat": "136-sdd-loop-efficiency",
+  "path": ".specify/specs/136-sdd-loop-efficiency/requirements.md",
+  "verdict": "refused",
+  "reason": "forbidden",
+  "line": "refused: path '.specify/specs/136-sdd-loop-efficiency/requirements.md' is not writable by seat '136-sdd-loop-efficiency' (forbidden)"
+}
+```
+
+### 4. .specify/specs/136-sdd-loop-efficiency/tasks.md
+
+```text
+$ python3 skills/internal/create-team/scripts/territory-check.py --team .specify/teams/136-sdd-loop-efficiency/team.md --path .specify/specs/136-sdd-loop-efficiency/tasks.md --repo-root /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency --json
+exit: 1
+{
+  "team": "136-sdd-loop-efficiency",
+  "seat": "136-sdd-loop-efficiency",
+  "path": ".specify/specs/136-sdd-loop-efficiency/tasks.md",
+  "verdict": "refused",
+  "reason": "forbidden",
+  "line": "refused: path '.specify/specs/136-sdd-loop-efficiency/tasks.md' is not writable by seat '136-sdd-loop-efficiency' (forbidden)"
+}
+```
+
+### 5. .specify/specs/136-sdd-loop-efficiency/verification.md
+
+```text
+$ python3 skills/internal/create-team/scripts/territory-check.py --team .specify/teams/136-sdd-loop-efficiency/team.md --path .specify/specs/136-sdd-loop-efficiency/verification.md --repo-root /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency --json
+exit: 1
+{
+  "team": "136-sdd-loop-efficiency",
+  "seat": "136-sdd-loop-efficiency",
+  "path": ".specify/specs/136-sdd-loop-efficiency/verification.md",
+  "verdict": "refused",
+  "reason": "forbidden",
+  "line": "refused: path '.specify/specs/136-sdd-loop-efficiency/verification.md' is not writable by seat '136-sdd-loop-efficiency' (forbidden)"
+}
+```
+
+### 6. .specify/specs/136-sdd-loop-efficiency/handoff.md
+
+```text
+$ python3 skills/internal/create-team/scripts/territory-check.py --team .specify/teams/136-sdd-loop-efficiency/team.md --path .specify/specs/136-sdd-loop-efficiency/handoff.md --repo-root /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/136-sdd-loop-efficiency --json
+exit: 1
+{
+  "team": "136-sdd-loop-efficiency",
+  "seat": "136-sdd-loop-efficiency",
+  "path": ".specify/specs/136-sdd-loop-efficiency/handoff.md",
+  "verdict": "refused",
+  "reason": "forbidden",
+  "line": "refused: path '.specify/specs/136-sdd-loop-efficiency/handoff.md' is not writable by seat '136-sdd-loop-efficiency' (forbidden)"
+}
+```
+
+Summary: 2/2 allowed paths exit 0; 4/4 forbidden paths exit 1 (C-61/C-62).

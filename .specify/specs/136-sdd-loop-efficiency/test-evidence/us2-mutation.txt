@@ -1,0 +1,23 @@
+T017 — Direction-2 mutation drill (CB-13)
+Task: T017 (blockedBy T016)
+Target file: skills/external/sdd-loop-driver/references/state-awareness.md
+Mutation: remove the single CB-05 threshold-trigger line containing the 80% literal
+  (full removed line: "- **阈值触发（CB-05，单点 owner）**：driver 观测到上下文使用达到配置窗口的 **80%** 或宿主触发一次压缩事件时（二者先到为准）MUST 在继续下一阶段/下一监听窗口之前执行下面的交接投影；该阈值数值与触发语义单点定义在本小节，其他文件只引用本小节，调优 MUST 只改本小节并同步守卫字面量。")
+SHA256 before mutation: b79a9b01a29b5fa06ee9fcd3d5b3f95b4752acb6092711028de466fdd68327ce
+SHA256 mutated:         ff21362038017c47aa63d6776afd82efd09008e8a4a3096d353f66cc23d7db23
+Command (mutated):
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_context_budget.py -q
+rc: 1
+Summary: 1 failed, 25 passed in 1.51s
+Failing test name:
+- tests/contract/test_sdd_loop_driver_context_budget.py::test_cb05_threshold_80_single_owner_literal
+Assertion summary:
+- E AssertionError: the 80% trigger value must be defined once in the lifecycle owner
+  (tests/contract/test_sdd_loop_driver_context_budget.py:320)
+Restore: wrote back the exact captured original bytes (not git checkout) immediately after the mutated run.
+SHA256 after restore:  b79a9b01a29b5fa06ee9fcd3d5b3f95b4752acb6092711028de466fdd68327ce
+Restored byte-identical: True
+Mutation-only diff empty: True (sha256 before == sha256 after restore)
+Command (post-restore re-run):
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_sdd_loop_driver_context_budget.py -q
+rc: 0 — guard suite green again (26 passed; same suite green in T016).

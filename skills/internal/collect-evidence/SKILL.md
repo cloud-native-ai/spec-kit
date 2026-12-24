@@ -62,6 +62,7 @@ python3 .specify/scripts/python/evidence-utils.py --action collect \
 - 本次未覆盖的平台(doctor 探测 not-detected 的工具)。
 
 红线:本技能的全部输出不得含解读性表述(缺陷判定、修复建议、等级评判)。证据如何消费由调用方(如 improve-* 技能按 evidence-step.md)决定。
+- 时间冻结引用(time-frozen reference)：dated evidence content claims bind time-frozen references per the owner page `.specify/shared/definitions/path-time-positioning-definitions.md`; the existing evidence contract stays unchanged.
 
 ## Resources
 

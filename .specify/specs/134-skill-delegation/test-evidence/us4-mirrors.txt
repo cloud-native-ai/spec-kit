@@ -1,0 +1,98 @@
+# US4 mirror parity — 134-skill-delegation (T065)
+# captured_at: 2026-12-21T09:54:29Z
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 6d81ee2f52f388793fb7538ab941e641b39da994
+# blockedBy: T040,T041,T046,T050,T051,T052,T053,T054,T055,T056,T057,T058,T060,T061,T062,T063
+
+## T063 scoped sync — skills/internal/run-agent/SKILL.md
+$ python3 scripts/python/sync-mirrors.py --write --only skills/internal/run-agent/SKILL.md
+scope --only: skills/internal/run-agent/SKILL.md
+DIFF .specify/skills/internal/run-agent/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+$ cmp skills/internal/run-agent/SKILL.md .specify/skills/internal/run-agent/SKILL.md
+cmp-run-agent=identical
+# exit_code: 0
+
+## T065 write — touched framework trees
+$ python3 scripts/python/sync-mirrors.py --write --only shared --only scripts --only templates --only skills/external --only skills/internal
+scope --only: shared, scripts, templates, skills/external, skills/internal
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+DIFF .specify/skills/coaching-skills/SKILL.md
+DIFF .specify/skills/create-skills/SKILL.md
+DIFF .specify/skills/create-skills/references/skill-creation-quality-checklist.md
+DIFF .specify/skills/humanize-conclusion/SKILL.md
+DIFF .specify/skills/improve-skills/SKILL.md
+DIFF .specify/skills/sdd-house-keeping/SKILL.md
+DIFF .specify/skills/sdd-loop-driver/SKILL.md
+DIFF .specify/skills/sdd-project-setup/SKILL.md
+sync  skills/external/ -> .specify/skills/ (8 files)
+DIFF .specify/skills/internal/manage-instructions/SKILL.md
+DIFF .specify/skills/internal/manage-todo/SKILL.md
+DIFF .specify/skills/internal/research-feature/SKILL.md
+DIFF .specify/skills/internal/run-skills/SKILL.md
+sync  skills/internal/ -> .specify/skills/internal/ (4 files)
+ok    scripts/ == .specify/scripts/ (145 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (150 files, byte-identical)
+# exit_code: 0
+
+## T065 check — scoped mirror check
+$ python3 scripts/python/sync-mirrors.py --check --only shared --only scripts --only templates --only skills/external --only skills/internal
+scope --only: shared, scripts, templates, skills/external, skills/internal
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (145 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (150 files, byte-identical)
+# exit_code: 0
+# reading: zero drift (all five scoped trees byte-identical; 6 projected pairs ok)
+
+## T065 cmp — each source <-> mirror pair
+OK cmp shared/definitions/skill-delegation-definitions.md == .specify/shared/definitions/skill-delegation-definitions.md
+OK cmp shared/declarations/facts/skill-delegation.yaml == .specify/shared/declarations/facts/skill-delegation.yaml
+OK cmp shared/declarations/contract.yaml == .specify/shared/declarations/contract.yaml
+OK cmp shared/definitions/subagent-definitions.md == .specify/shared/definitions/subagent-definitions.md
+OK cmp shared/definitions/framework-map.md == .specify/shared/definitions/framework-map.md
+OK cmp scripts/python/skill-delegation-check.py == .specify/scripts/python/skill-delegation-check.py
+OK cmp scripts/bash/create-new-skill.sh == .specify/scripts/bash/create-new-skill.sh
+OK cmp templates/skills-template.md == .specify/templates/skills-template.md
+OK cmp templates/skills.md == .specify/templates/skills.md
+OK cmp skills/external/create-skills/SKILL.md == .specify/skills/create-skills/SKILL.md
+OK cmp skills/external/create-skills/references/skill-creation-quality-checklist.md == .specify/skills/create-skills/references/skill-creation-quality-checklist.md
+OK cmp skills/external/improve-skills/SKILL.md == .specify/skills/improve-skills/SKILL.md
+OK cmp skills/external/sdd-loop-driver/SKILL.md == .specify/skills/sdd-loop-driver/SKILL.md
+OK cmp skills/external/sdd-project-setup/SKILL.md == .specify/skills/sdd-project-setup/SKILL.md
+OK cmp skills/external/sdd-house-keeping/SKILL.md == .specify/skills/sdd-house-keeping/SKILL.md
+OK cmp skills/external/humanize-conclusion/SKILL.md == .specify/skills/humanize-conclusion/SKILL.md
+OK cmp skills/external/coaching-skills/SKILL.md == .specify/skills/coaching-skills/SKILL.md
+OK cmp skills/internal/manage-instructions/SKILL.md == .specify/skills/internal/manage-instructions/SKILL.md
+OK cmp skills/internal/manage-todo/SKILL.md == .specify/skills/internal/manage-todo/SKILL.md
+OK cmp skills/internal/research-feature/SKILL.md == .specify/skills/internal/research-feature/SKILL.md
+OK cmp skills/internal/run-skills/SKILL.md == .specify/skills/internal/run-skills/SKILL.md
+OK cmp skills/internal/run-agent/SKILL.md == .specify/skills/internal/run-agent/SKILL.md
+OK cmp templates/skills.md == .specify/skills.md == .specify/templates/skills.md
+cmp_fail=0
+# reading: 22 source<->mirror pairs + skills.md triple byte-identical, cmp exit 0 each
+
+## Projection exceptions — none added
+$ git diff --exit-code 8dd79206e5d987b89496f2b2e22330daf2b7f5a6 -- scripts/python/sync-mirrors.py
+sync_mirrors_untouched_exit=0
+PROJECTED_FILES entries: 6
+  .specify/scripts/python/script_interface_cli.py
+  .specify/scripts/python/sync-mirrors.py
+  .specify/scripts/python/script-interface-check.py
+  .specify/scripts/bash/check-prerequisites.sh
+  .specify/scripts/bash/generate-instructions.sh
+  .specify/scripts/bash/run-tests.sh
+# reading: sync-mirrors.py byte-identical to feature base; 6 pre-existing projection entries, no new exceptions

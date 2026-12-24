@@ -839,6 +839,8 @@ number still. Three rules follow:
   closing-record section) and counted by a guard, so a quiet reversion to three is a failing assertion rather than a
   reading nobody re-checks.
 
+Time-frozen positioning of review and verification records: review and verification record time context binds per the owner page `shared/definitions/path-time-positioning-definitions.md` (时间冻结引用 / time-frozen reference); the existing vocabulary and gates above stay unchanged.
+
 ## Success Criteria Acceptance Coverage
 
 Owner of the SC→acceptance scenario coverage semantics for the plan stage: what makes one success criterion covered, how a plan coverage row is judged, and when the judgement applies. `templates/plan-template.md` carries only the skeleton of the `## Success Criteria Acceptance Coverage` section, the plan-stage gate `pre-analyze-check.py --stage plan` implements the predicate, and the check-name roster is owned by `shared/declarations/facts/driver-gate-roster.yaml#/statement`.

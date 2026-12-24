@@ -1,0 +1,67 @@
+# Closure repair gates — 126-analyze-report-persistence
+
+**Date**: 2026-12-23 (UTC)
+**Workdir**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Scope**: closure-repair U6 after closure full run 285 failed / 11134 passed (baseline 282 → 3 new; 2 deterministic 126-caused re-pin fix + 1 flaky attribution).
+**Concurrency reading**: requested=24 / effective=1 / effective_reason=single-unit
+
+## Analyze stripped-body byte pin re-measurement
+
+- Template: `templates/commands/analyze.md` (126 US5 intended authored body change outside the 077 card: `--spec <spec-dir>` → `--spec-dir <spec-dir>` + persisted-report pointer)
+- Independent recomputation with `tests/contract/test_stage_class_wiring.py::strip_wiring` + `hashlib.sha256(stripped.encode("utf-8")).hexdigest()`:
+  - old pinned sha: `be7cc9a7dcf1dea439f39f7a050b0d4d2e4971c03e691acfb94facf57b89f826`
+  - new measured sha: `1afe5a14276e4b65891032b8e7e9947cd6e1704a1d67d4fbebd43ba94b763ccf`
+  - full template sha: `a210843f7f253c69ca2281e2445b979f7d4a21ebbf009dd33c6a07566839409d`
+  - other six stems and `UNCHANGED_SHA256` rows unchanged.
+- `tests/contract/test_stage_class_wiring.py`: `BASELINE_SHA256["analyze"]` re-pinned + date-and-reason comment (`# analyze re-measured 2026-12-23 (126 US5 coverage --spec→--spec-dir interface fix; intended template body change)`), guard structure untouched.
+
+## EAS / Fact Impact Sweep affected pinned hit declaration
+
+- `plan.md` § Expected Artifact Set: +1 row `tests/contract/test_stage_class_wiring.py` | `pinned-test` | `modify` | affected pinned hit (analyze `BASELINE_SHA256` re-measurement). EAS = 36 members.
+- `plan.md` § Fact Impact Sweep: **Reading** `affected: 1` (10 fact classes; F-10 added) — `affected tests/contract/test_stage_class_wiring.py — current: be7cc9a7…f826 — expected re-pin: 1afe5a14…ccf`.
+  - Re-run of the recorded F-10 command: `grep -rnE 'be7cc9a7dcf1|1afe5a14276e' tests/ --include='*.py'` → 1 path (`tests/contract/test_stage_class_wiring.py`), matching the recorded hit set.
+- `tests/contract/test_analyze_report_persistence.py`: literal expected EAS list = 36 members (added `tests/contract/test_stage_class_wiring.py` in table order), `EXPECTED_EAS_PIN_SHA256` = `43f276d0425c0b365f0757e0db1458ea34193f6419038819f5a6ba3000b7567e`; parsed plan table == literal True; count asserts 36, remove drill 35.
+- `tasks.md` § Plan-Derived Coverage: row 36 `expected-artifact` + row 37 `affected-pinned-test` for `tests/contract/test_stage_class_wiring.py` (`execute re-pin`, owning T033), allowed-delta class row renumbered 38; `affected: 1` note updated; task row T033 [x] added.
+- `feature-ref.md`: non-shared-root note records the affected pinned guard and `Fact Impact Sweep affected: 1` / F-10 pointer to `plan.md` (feature-ref carries no Fact Impact Sweep section; no duplicated table).
+- `contracts/guard-and-boundary.contract.md` C-33 + `requirements.md` SC-009: descriptive EAS row count 35 → 36; SC-010 requirements sha refreshed (`16b17ebdefeb45310c5e9c2ff395e6552886c101ba89032e6a233bd2aa1774d3`), verbatim windows still PASS.
+
+## Gates
+
+### G-1 Re-pinned guard targeted serial run — PASS
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_stage_class_wiring.py tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured tests/contract/test_analyze_report_persistence.py`
+- result: `112 passed, 2 warnings in 18.17s`, exit 0
+- covers all stems of `test_stripping_the_card_restores_the_baseline_bytes[requirements|clarify|plan|tasks|checklist|analyze|implement]` + `test_wc13_stage_class_pin_remeasured` + full 126 guard module incl. `test_c33_eas_drift_guard_literal_pin`
+- adjacent plan-shape contract modules: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_expected_artifact_set_contract.py tests/contract/test_plan_fact_impact_contract.py` → `35 passed in 0.12s`, exit 0
+- no `--full` invocation (closure rerun belongs to the driver)
+
+### G-2 Scope closure re-run (T029 / C-33) — violation 0
+
+- Reading on `git diff --name-only 3152eaa21..HEAD` ∪ unignored `git status --porcelain`: **174 paths** = EAS 36 + spec-126-family 105 + wrapup-record-family 31 + observer-instance 2 + **violation 0**
+- EAS parsed 36 == guard literal 36; parsed==literal True; pin sha `43f276d0425c0b365f0757e0db1458ea34193f6419038819f5a6ba3000b7567e`
+- EAS members present 36/36; existing spec dirs (125 and earlier) zero change; `efficiency-model.md` §2.1 source+mirror unchanged (`6de05d7ba24291a4c5f354fe603b3dc5d88e32c814bf5cbf051e7651e6e43d6a`); no new top-level `.specify/` store/daemon/service
+- evidence: `test-evidence/scope-closure.txt` (re-generated with full path classification)
+
+### G-3 Deterministic validators — PASS
+
+- `python3 .specify/scripts/python/validate-tasks.py .specify/specs/126-analyze-report-persistence/tasks.md --json` → rc 0; `status=PASS errors=0 warnings=0`; green_claims 33; task rows 33 (T001–T033 all `[x]`, open `[ ]`/`[>]` = 0)
+- `python3 .specify/scripts/python/clause_extract.py .specify/specs/126-analyze-report-persistence/contracts/*.md` → rc 0; 5 files / 33 clauses (C-01…C-33: 6+9+5+7+6)
+- `python3 .specify/scripts/python/account-clause-coverage.py --spec-dir .specify/specs/126-analyze-report-persistence` → rc 0; `status: ok`; claimed clauses 33; FR 23/23; uncovered-beyond-baseline 0; PDC affected pinned hit claimed by rows 36/37 (T033)
+- `python3 scripts/python/sync-mirrors.py --check` → rc 0 (templates 23 / skills-external 540 / skills-internal 163 / agents 20 / scripts 141 / shared 141 byte-identical; 6 projections ok)
+- `python3 scripts/python/regen-command-copies.py --check` → rc 0 (`OK: all per-tool command copies match the source templates.`)
+- guard test files carry no mirrors; no mirror sync needed for this repair.
+
+## PLAN-EDIT declarations (plan-owned files; minor consistency only, design unchanged)
+
+- `PLAN-EDIT: .specify/specs/126-analyze-report-persistence/plan.md — 126 US5 有意改 analyze 模板正文，重钉 affected 守卫；分类=minor`（§ Expected Artifact Set 增 pinned-test 成员 `tests/contract/test_stage_class_wiring.py`；§ Fact Impact Sweep Reading affected 0→1 + 新增 F-10 affected hit；Re-check ⑤ / EP-005 指针同步）
+- `PLAN-EDIT: .specify/specs/126-analyze-report-persistence/tasks.md — 126 US5 有意改 analyze 模板正文，重钉 affected 守卫；分类=minor`（Plan-Derived Coverage 增行 36/37 认领 affected pinned hit + EAS 36 成员，允许类行顺延 38；Fact Impact Sweep 注记 affected 1；新增 T033 closure-repair 行）
+- `PLAN-EDIT: .specify/specs/126-analyze-report-persistence/feature-ref.md — 126 US5 有意改 analyze 模板正文，重钉 affected 守卫；分类=minor`（非共享根注记 affected pinned guard 与 Fact Impact Sweep affected 1 / F-10 指针；该文件无 Fact Impact Sweep 章节，不复制正文）
+- `PLAN-EDIT: .specify/specs/126-analyze-report-persistence/contracts/guard-and-boundary.contract.md — 126 US5 有意改 analyze 模板正文，重钉 affected 守卫；分类=minor`（C-33 的 EAS 行数描述 35→36，断言不削弱）
+- `PLAN-EDIT: .specify/specs/126-analyze-report-persistence/requirements.md — 126 US5 有意改 analyze 模板正文，重钉 affected 守卫；分类=minor`（SC-009 的 EAS 行数描述 35→36；verbatim 窗口不变 PASS，SC-010 requirements sha 同步）
+
+## Attribution
+
+- `test-evidence/closure-attribution.md`: 2 deterministic 126-caused failures fixed by re-measurement; `test_lc_04_reservation_concurrent_single_winner` = flaky concurrency race (rc6 unreadable registry JSON mid-write; isolation pass; 126 delta does not touch the line-registry reserve path) → attributed not-126, not fixed.
+
+Anomalies: 未发现异常

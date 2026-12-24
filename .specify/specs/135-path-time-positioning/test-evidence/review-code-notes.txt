@@ -1,0 +1,135 @@
+$ note -s blocking -f scripts/python/path-time-positioning.py -l 918
+error: unrecognized option: --repo accepts a subdirectory of a Git worktree through Git ancestor discovery (git -C scripts rev-parse --show-toplevel returns the outer root) while ctx.path stays the subdirectory; _lookup_path runs git -C <repo_arg> ls-tree ... -- <path> so Git resolves <path> relative to that subdirectory prefix, while _observe_workspace runs ls-files from the worktree root. Read-only probe on this worktree: --action resolve --repo scripts --locator HEAD:python/path-time-positioning.py -> exit 0 resolved, blob c21bd8d301891e199e1ed16e1ae86c448662900f, workspace_observation absent; HEAD:scripts/python/path-time-positioning.py -> path-absent exit 1. Violates repo-root-relative path semantics and the 'not a worktree root -> not-a-git-repo' rule (C-15/C-18/C-33/C-46; requirements Edge Cases). Fix: reject non-root --repo as not-a-git-repo (verify empty --show-prefix / top-level equals repo path for worktrees), or use the resolved top-level as -C for every Git query while reporting root-relative paths; add a subdirectory --repo guard.
+
+  git-delta-review — git-delta 驱动的命令行 Code Review 工作流
+  (看 → 批 → 记 → 报 四步闭环; 方法论见 references/review-workflow.md)
+
+  USAGE:
+    git-delta-review.sh <command> [options]
+
+  COMMANDS:
+    diff      渲染人类友好的代码对比 (git-delta 核心能力)
+              --side-by-side | --files | --stat | --focus <path> | --since <ref> | --head <ref>
+              --worktree/-w: 审查未提交改动 (HEAD vs 工作区, 含已暂存+未暂存)
+    review    交互式逐文件 Review (测试文件优先; --yes 非交互; --no-tests-first 关闭排序)
+    note      非交互追加一条 Review 意见 (供 Agent/CI 调用, 无需 delta)
+              -s <severity> -f <file> [-l <line>] -c <comment> [--review-file <path>]
+              severity: blocking | important | suggestion | nitpick | question | praise
+    report    查看/汇总 Review 报告
+              --list (默认) | --latest | --summary | --cat <file> | --file <record>
+              --summary --file <code-review.md>: 合入门禁判决的唯一来源
+              退出码关闭于 0/1/2: 0 允许, 1 拒绝 (当前记录的 blocking 计数), 2 输入错误
+              省略 --file 是历史模式: 自标 implicit, 组合路径一律显式给路径
+    base      解析评审基准 (非交互路径第 1 步)
+              --spec <dir> | --since/--base <ref> | --trunk <ref> | --head <ref> | --json
+              输出 base= head= base_source=; 无档可解时 base_source=not-evaluated 并退出 2
+    triage    判定代码段适用性 (run | not-applicable | not-evaluated)
+              --spec <dir> | --since <ref> | --head <ref> | --trunk <ref> | --code-paths <glob[,glob]>
+              输出 triage= basis= changed_files=; 空 delta 在任何回执之前判定
+    start     创建代码段记录, 并把上一次记录轮转归档 (非交互路径第 2 步)
+              --spec <dir> | --since <ref> | --head <ref> | --trunk <ref> | --renderer <delta|text>
+              --triage <value>: 非 run 的适用性拒绝创建记录; 归档名 code-review-<YYYYMMDDTHHMMSSZ>.md
+    receipt   覆盖率回执与段裁决 (非交互路径第 4 步)
+              --review-file <code-review.md> (必需, 不做目录内最新文件隐式选取)
+              --spec <dir> | --since <ref> | --head <ref> | --trunk <ref> | --renderer <delta|text>
+              --skip-with-reason <glob> --reason <reason>  (可重复; 理由取自法定五值)
+              写出记录内定界的 name=value 块并打印同一块; 四项计数只由它产出
+              退出码关闭于 0/1/2: 0 完整, 1 覆盖缺口, 2 不可评估 (不写块)
+    capture   客户采集 (非交互路径第 5 步)
+              --review-file <code-review.md> --triage <run|not-applicable|not-evaluated> [--unit <custom:owner/name>]
+              每次运行至多一条指针条目; 未采集情形存储零条目并打印五值披露行; 恒退出 0
+
+  NON-INTERACTIVE PATH (five steps, in this order — five, never four):
+    1. base      resolve the range: base= head= base_source=
+    2. start     record creation and rotation (required from the second run on)
+    3. note      append opinions (repeatable, one call per opinion)
+    4. receipt   coverage receipt and the summary verdict
+    5. capture   client-channel capture of this run's finding pointers (skipped with a disclosed reason; never a code defect)
+  No step prompts; no step needs a terminal. Step 2 is a step of its own: skipping
+  it turns the unattended path into an agent hand-writing the record.
+
+  EXAMPLES:
+    git-delta-review.sh diff --stat --since main          # Phase 1: 提交粒度自检
+    git-delta-review.sh diff --worktree                   # 审查未提交改动 (dogfooding/提交前)
+    git-delta-review.sh diff --side-by-side               # 左右分栏对比 (GitHub PR 视图)
+    git-delta-review.sh review --since main               # Phase 2: 结构化审查
+    git-delta-review.sh note -s blocking -f src/a.rs -l 45 -c "空指针风险"
+    git-delta-review.sh report --summary                  # Phase 3/4: 收敛判定
+    git-delta-review.sh base --spec .specify/specs/<key>  # 代码段: 解析本次评审区间
+    git-delta-review.sh triage --spec .specify/specs/<key>  # 代码段: 适用性判定
+    git-delta-review.sh start --spec .specify/specs/<key>   # 代码段: 创建/轮转记录
+
+  ENVIRONMENT:
+    REVIEW_DIR    Review 文件存储目录 (默认: ${SKILL_WORKDIR}/.specify/review)
+    GIT_BASE      默认对比基准 (默认: main; base/triage/start 不使用该默认)
+    GIT_HEAD      默认对比目标 (默认: HEAD)
+    DELTA_BIN     delta 二进制路径 (默认: delta)
+    REVIEW_RUN_TIMESTAMP  固定运行时间戳 YYYYMMDDTHHMMSSZ (默认: 当前 UTC 时间)
+side-effects: writes only through the options it documents; a flag-only invocation writes nothing
+exit-codes: 0 success; 1 a documented check failed; 2 argument or environment error
+(rc=2)
+
+$ note -s important -f scripts/python/path-time-positioning.py -l 972
+[0;32m✓ 已追加: [important] scripts/python/path-time-positioning.py:972[0m
+(rc=0)
+
+$ note -s important -f scripts/python/path-time-positioning.py -l 831
+[0;32m✓ 已追加: [important] scripts/python/path-time-positioning.py:831[0m
+(rc=0)
+
+$ note -s important -f scripts/python/path-time-positioning.py -l 922
+[0;32m✓ 已追加: [important] scripts/python/path-time-positioning.py:922[0m
+(rc=0)
+
+$ note -s question -f scripts/python/path-time-positioning.py -l 444
+[0;32m✓ 已追加: [question] scripts/python/path-time-positioning.py:444[0m
+(rc=0)
+
+$ note -s suggestion -f scripts/python/path-time-positioning.py -l 750
+[0;32m✓ 已追加: [suggestion] scripts/python/path-time-positioning.py:750[0m
+(rc=0)
+
+$ note -s suggestion -f scripts/python/path-time-positioning.py -l 630
+[0;32m✓ 已追加: [suggestion] scripts/python/path-time-positioning.py:630[0m
+(rc=0)
+
+$ note -s suggestion -f scripts/python/path-time-positioning.py -l 1059
+[0;32m✓ 已追加: [suggestion] scripts/python/path-time-positioning.py:1059[0m
+(rc=0)
+
+$ note -s nitpick -f scripts/python/path-time-positioning.py -l 51
+[0;32m✓ 已追加: [nitpick] scripts/python/path-time-positioning.py:51[0m
+(rc=0)
+
+$ note -s nitpick -f scripts/python/path-time-positioning.py -l 388
+[0;32m✓ 已追加: [nitpick] scripts/python/path-time-positioning.py:388[0m
+(rc=0)
+
+$ note -s suggestion -f tests/contract/test_path_time_positioning_owner.py -l 259
+[0;32m✓ 已追加: [suggestion] tests/contract/test_path_time_positioning_owner.py:259[0m
+(rc=0)
+
+$ note -s suggestion -f tests/contract/test_path_time_positioning_engine.py -l 1253
+[0;32m✓ 已追加: [suggestion] tests/contract/test_path_time_positioning_engine.py:1253[0m
+(rc=0)
+
+$ note -s suggestion -f test-evidence/pkg3-fix1.md -l 1
+[0;32m✓ 已追加: [suggestion] test-evidence/pkg3-fix1.md:1[0m
+(rc=0)
+
+$ note -s praise -f scripts/python/path-time-positioning.py -l 917
+[0;32m✓ 已追加: [praise] scripts/python/path-time-positioning.py:917[0m
+(rc=0)
+
+$ note -s praise -f tests/contract/test_path_time_positioning_engine.py -l 1122
+[0;32m✓ 已追加: [praise] tests/contract/test_path_time_positioning_engine.py:1122[0m
+(rc=0)
+
+$ note -s praise -f tests/contract/test_path_time_positioning_wiring.py -l 507
+[0;32m✓ 已追加: [praise] tests/contract/test_path_time_positioning_wiring.py:507[0m
+(rc=0)
+
+
+$ note -s blocking -f scripts/python/path-time-positioning.py -l 918 (retry)
+[0;32m✓ 已追加: [blocking] scripts/python/path-time-positioning.py:918[0m
+(rc=0)

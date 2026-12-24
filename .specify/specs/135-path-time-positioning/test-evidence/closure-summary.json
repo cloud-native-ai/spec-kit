@@ -1,0 +1,17 @@
+{
+  "slot": "closure",
+  "at": "2026-12-22T16:36:45Z",
+  "elapsed_s": 153,
+  "rc": 1,
+  "passed": 11819,
+  "failed": 285,
+  "final_failed_count": 285,
+  "new_count": 2,
+  "fixed_count": 3,
+  "cmd": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/135-path-time-positioning/final-failed.txt",
+  "parallel_passed": 11803,
+  "parallel_failed": 283,
+  "serial_passed": 16,
+  "serial_failed": 2,
+  "note": "initial closure slot run before closure-repair fix of retired-root literal in guard message strings"
+}

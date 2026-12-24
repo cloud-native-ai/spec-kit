@@ -1,0 +1,28 @@
+# Post-merge gate attribution — 134-skill-delegation (2026-12-21)
+
+## Reading (integration tree = master post-merge, HEAD d4596bb0d)
+- Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/134-skill-delegation/final-failed-merged.txt
+- Result: rc=1; parallel 284 failed / 11739 passed / 4 skipped + serial 2 failed / 16 passed = 286 failed / 11755 passed
+- final-failed-merged.txt: 286 names (sha256 fa75946b96e89327c7b1816af33099f1cfa1ad17c0ba73cc70333a43f931e906)
+- Name-level comparison (LC_ALL=C sort -u both sides; comm -13 baseline-failed.txt(286) vs final-failed-merged.txt(286)): new 6 / fixed 6
+- New names (postmerge-new-failures.txt):
+  1. tests/contract/test_concurrency_class_table.py::test_live_classify_is_green_and_counts_are_measured
+  2. tests/contract/test_isomorphism_map.py::test_no_second_document_claims_map_ownership
+  3. tests/contract/test_isomorphism_map.py::test_no_second_map_or_boundary_table_exists
+  4. tests/contract/test_seal_boundaries.py::test_there_is_one_live_spec_tree_and_one_archive
+  5. tests/contract/test_skill_delegation_owner_contract.py::test_input_payload_fields_map_to_existing_envelopes
+  6. tests/integration/test_line_run_behavior.py::test_digest_lists_the_line_while_running_and_renders_nothing_running_after
+
+## Attribution experiment A — clean detached worktree @ d4596bb0d (merge commit)
+- Command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <the 6 node ids>
+- Result: 6 passed, 0 failed (rc 0); output: test-evidence/post-merge-attribution-run.txt
+- Cause of the integration-tree-only failures:
+  * #1: teams measured 25 vs enumerated 26 — integration-tree runtime/untracked state only; clean tree passes.
+  * #2/#4: FileNotFoundError under /.specify/.tmp/ (tools-refresh.*) — integration-tree tmp cleanup race; clean tree passes.
+  * #3: FileNotFoundError under /.specify/.tmp/ (s131-scen-*) — same integration-tree tmp race; clean tree passes.
+  * #5: second payload schema scan picked up line runtime files under .specify/.tmp/sdd-loop/tmp/134-skill-delegation/*.json (channel-probe / meta runtime evidence present only in the integration tree); clean tree passes.
+  * #6: line-registry/state runtime residue in integration tree; clean tree passes.
+
+## Verdict
+- 6/6 post-merge new failures are integration-tree working-tree environment artifacts (ignored runtime dirs / untracked state / tmp races), NOT feature-introduced regressions.
+- 114 post-merge gate verdict: **pass-with-attribution**; no feature regression; line not blocked; U6 closure continues.

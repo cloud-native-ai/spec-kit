@@ -1,0 +1,82 @@
+# US6 T040 — combined related guard suite (136-sdd-loop-efficiency)
+# date: 2026-12-23 (UTC)
+# recorded by: implement-wp07 (post T038 serial mirror sync, post T039 neutrality/scope)
+# NOTE: targeted related guard suite only — NOT a full-suite run (two-slot budget:
+#       T004 baseline E2 + closure slot owned by driver/integrator).
+
+## Command (exact)
+
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 \
+  --names-out .specify/specs/136-sdd-loop-efficiency/test-evidence/guard-suite-failed.txt \
+  tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py \
+  tests/contract/test_sdd_loop_driver_context_budget.py \
+  tests/contract/test_sdd_loop_driver_package_merge.py \
+  tests/contract/test_sdd_loop_driver_test_invocation_convention.py \
+  tests/unit/test_wp_gate.py \
+  tests/contract/test_sdd_loop_driver_wp_gate.py \
+  tests/contract/test_sdd_loop_driver_wp_coordination.py \
+  tests/contract/test_concurrency_high_order.py \
+  tests/integration/test_skill_delegation_postprocessing.py \
+  tests/contract/test_skill_delegation_owner_contract.py \
+  tests/contract/test_sdd_loop_driver_skill.py \
+  tests/contract/test_suite_tier_contract.py \
+  tests/contract/test_loop_state_contract.py \
+  tests/contract/test_loop_state_check_spine_contract.py \
+  tests/contract/test_loop_state_recovery_contract.py \
+  tests/contract/test_dispatch_recipes_tdd_segment.py \
+  tests/contract/test_expression_compatibility.py \
+  tests/contract/test_non_regression_070.py \
+  tests/contract/test_sdd_loop_driver_efficiency.py \
+  tests/contract/test_test_entry_guard.py \
+  tests/contract/test_run_tests_runner_contract.py \
+  tests/contract/test_parallel_consistency_contract.py \
+  tests/contract/test_shipped_surface_client_neutrality.py \
+  tests/contract/test_sdd_loop_driver_watch_iteration.py
+
+rc=1 (existing frozen-baseline failures only)
+
+## Runner reading
+
+# test runner exceptions: 1 declared serial test(s)
+# test runner: mode=parallel workers=4 dist=load passes=2 tier=fast excluded_slow=0
+parallel pass: 13 failed, 568 passed, 8 warnings in 49.91s
+serial-exception pass: 1 passed, 581 deselected, 2 warnings in 16.99s
+aggregate: passed=569, failed=13 (582 items: 581 parallel + 1 serial)
+# failed-name list written: .../test-evidence/guard-suite-failed.txt (13 entries) passes=2
+
+New guard modules (all present, all green — zero failures outside frozen baseline):
+- tests/contract/test_sdd_loop_driver_stage_prompt_discipline.py (10 test defs)
+- tests/contract/test_sdd_loop_driver_context_budget.py (21 test defs)
+- tests/contract/test_sdd_loop_driver_package_merge.py (12 test defs)
+- tests/contract/test_sdd_loop_driver_test_invocation_convention.py (20 test defs)
+
+## Failed names (13) and name-level comparison vs frozen baseline (289 names)
+
+LC_ALL=C sort -u guard-suite-failed.txt > /tmp/wp07_failed_sorted.txt
+LC_ALL=C sort -u baseline-failed.txt     > /tmp/wp07_base_sorted.txt
+LC_ALL=C comm -13 /tmp/wp07_base_sorted.txt /tmp/wp07_failed_sorted.txt
+  -> 0 lines (written to test-evidence/guard-suite-new-failures.txt, 0 bytes)
+
+Every one of the 13 failures is present in frozen baseline-failed.txt (line-check each):
+IN_BASELINE tests/contract/test_dispatch_recipes_tdd_segment.py::test_the_rule_points_at_the_tdd_order_owner_without_restating_the_order
+IN_BASELINE tests/contract/test_dispatch_recipes_tdd_segment.py::test_zero_script_and_agent_template_changes_since_the_baseline
+IN_BASELINE tests/contract/test_expression_compatibility.py::test_c1_skill_inventory_is_frozen
+IN_BASELINE tests/contract/test_expression_compatibility.py::test_c1_zero_new_commands
+IN_BASELINE tests/contract/test_expression_compatibility.py::test_c5_non_wiring_files_keep_their_frozen_hashes
+IN_BASELINE tests/contract/test_expression_compatibility.py::test_c5_untouchable_framework_paths_are_unchanged
+IN_BASELINE tests/contract/test_expression_compatibility.py::test_c5_wiring_surface_is_closed
+IN_BASELINE tests/contract/test_expression_compatibility.py::test_c6_feedback_step_edit_is_additive_single_line
+IN_BASELINE tests/contract/test_expression_compatibility.py::test_c9_pre_completion_specs_stay_byte_identical
+IN_BASELINE tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+IN_BASELINE tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+IN_BASELINE tests/contract/test_shipped_surface_client_neutrality.py::test_shipped_surface_has_no_framework_runtime_references
+IN_BASELINE tests/contract/test_suite_tier_contract.py::test_obligation_11_the_full_collection_never_loses_a_baseline_id
+
+NEW FAILURES: 0
+
+## Notes
+
+- test_c11 failure is pre-existing at feature base (references/dispatch-recipes.md:55 unchanged
+  since base; its text triggers the regex `MUST[^.]*\.specify/`).
+- test_shipped_surface failure is pre-existing at feature base (KNOWN_DEBT facts YAML comments).
+- All 4 new guard modules and all modified/repinned existing tests ran green in this suite.

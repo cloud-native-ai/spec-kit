@@ -1,0 +1,9 @@
+{
+  "rc": 1,
+  "passed": 11821,
+  "failed": 283,
+  "elapsed_s": 163,
+  "new_vs_baseline_count": 0,
+  "new_names": [],
+  "command": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --full --names-out .specify/specs/135-path-time-positioning/test-evidence/clean-detached-postmerge-names.txt (run in clean detached worktree at merge commit 8824d1e9b)"
+}

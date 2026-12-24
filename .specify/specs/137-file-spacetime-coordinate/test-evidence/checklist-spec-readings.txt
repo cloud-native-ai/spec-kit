@@ -1,0 +1,52 @@
+# Dated spec readings for checklist stage — 137-file-spacetime-coordinate — 2026-12-23
+# worktree: . (branch 137-file-spacetime-coordinate; stage_base=84bdbe46d; feature base 2e4bfa60a04c8c64d2bbb38207c09878f55535fb)
+# All values measured read-only on 2026-12-23 from this worktree.
+
+## requirements.md
+file_lines_wc: 407
+validator_scanned_lines: 407
+FR: 22 (FR-001..FR-022)
+SC: 10 (SC-001..SC-010; Path final 5 / supporting 5)
+user_stories: 6 (US-1..US-6)
+edge_cases: 13
+assumptions_A: 18 (A-01..A-18)
+runtime_stack_RS: 7 (RS-001..RS-007)
+execution_premises_EP: 7 (verified 6 / unverified 1 [EP-005])
+open_questions_Q: 2 (Q-01/Q-02 deferred)
+clarifications_q_lines: 10 (Session 2026-12-23)
+shared_strings_STR: 8 (STR-001..STR-008)
+FR_definition_rows_total: 32 (22 FR + 10 SC)
+requirements_C_clause_tokens_present: 0
+fidelity_ledger_clauses: 6 (scope quantifier / quality constraints / audience / modality-order / term rename / example-vs-full-set)
+adjacent_boundary_table_rows: 14
+adoption_classification_rows: 14
+out_of_scope_bullets: 7
+key_entities: 9
+
+## plan.md / contracts / tasks / registry
+plan_lines: 440
+expected_artifact_set_members: 27 (10 standard-spec-stage + 9 feature-delivery + 6 pinned-test + 2 lifecycle-target)
+decision_tensions: 5 (T-001..T-005)
+fact_impact_sweep_affected_guards: 6; wiring_sources_unchanged: 16
+contracts: 3 files / 52 clauses -> coordinate-grammar C-01..C-16 (16); engine-interface C-17..C-37 (21); declaration-and-wiring C-38..C-52 (15)
+tasks_lines: 416
+tasks_checkbox_rows: 60 (T001..T060)
+tests_mode_on: yes
+clause_coverage: 52/52 (16/21/15, one owning task each)
+coverage_baseline_lines: 787 (2 header + 785 names; base-sha 0cf004931008)
+features_data_rows: 130
+total_features_header: 130
+feature_137_status: Planned
+feature_135_136_status: Ready for Review / Ready for Review
+
+## checklist-stage target readings (gap-scan evidence)
+FR004_host_path_nonregular_outcome: FR-004 says 'otherwise path-absent' while FR-011 says tree/symlink/gitlink -> not-a-file (candidate conflict; CHK010)
+format_missing_prefix_phrase_count: 2 (FR-007, SC-003; candidate ambiguity with structured {filepath, hash} input; CHK019)
+FR002_Feature137_supersession_phrase: present; FR019_client_neutral_Feature_number_prohibition: present (candidate tension; CHK033)
+mutation_min_rotation_phrase_counts: '至少一次变异演练'=3 (FR-017, A-15, SC-006); '至少一项变异演练'=1 (Clarifications); SC-001 term-line / SC-002 selector / SC-005 legacy+selector (candidate consistency question; CHK036)
+whitespace_trim_rule: 0 (substring 'trim'=0, '裁剪'=0; '空白'=4 only in Input no-fold, hash-token no-whitespace and A-05/A-09; CHK008)
+percent_2e2e_literal_rule: 0 (CHK012)
+repo_subdirectory_rule: 0 (CHK024)
+input_category_occurrences: 3 (parse return, resolve/check output, Key Entities; no structured-input derivation rule; CHK022)
+Q01_Q02_present_and_non_blocking: yes (deferred to plan; CHK020)
+search_terms_commands: read-only python regex scans over requirements.md / plan.md / contracts / tasks.md / features.md in this worktree (no writes)

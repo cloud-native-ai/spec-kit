@@ -1,0 +1,5 @@
+task: T021
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/us3-guard.txt ; wp-gate.py WG-19 (_parallel_admission_findings/_serial_reason_codes) stdlib-only fact reader; T024 shell rc=0 (313 passed); unit file rc=0 (93 passed)"
+at: "2026-12-22T17:31:50Z"

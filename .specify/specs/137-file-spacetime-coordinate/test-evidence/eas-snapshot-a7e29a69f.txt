@@ -1,0 +1,37 @@
+# Expected Artifact Set snapshot — 137-file-spacetime-coordinate
+# Source: .specify/specs/137-file-spacetime-coordinate/plan.md § Expected Artifact Set
+# Frozen allowed-delta referent for requirements.md SC-009 ②; does not follow later plan.md edits.
+source_commit: 19caeb5a6
+source_path: .specify/specs/137-file-spacetime-coordinate/plan.md
+member_count: 27
+list_sha256: a7e29a69f1e571a14f943d6ed210be3eb6c6a65479d0c18dc664c44702e66bc1
+# list_sha256 = SHA-256 of the member lines below (listed order, each LF-terminated).
+# Recompute: awk '/^members:$/{f=1;next} f' <this-file> | sha256sum
+members:
+.specify/specs/137-file-spacetime-coordinate/plan.md
+.specify/specs/137-file-spacetime-coordinate/research.md
+.specify/specs/137-file-spacetime-coordinate/data-model.md
+.specify/specs/137-file-spacetime-coordinate/contracts/coordinate-grammar.contract.md
+.specify/specs/137-file-spacetime-coordinate/contracts/engine-interface.contract.md
+.specify/specs/137-file-spacetime-coordinate/contracts/declaration-and-wiring.contract.md
+.specify/specs/137-file-spacetime-coordinate/quickstart.md
+.specify/specs/137-file-spacetime-coordinate/feature-ref.md
+.specify/specs/137-file-spacetime-coordinate/tasks.md
+.specify/specs/137-file-spacetime-coordinate/verification.md
+shared/definitions/path-time-positioning-definitions.md
+.specify/shared/definitions/path-time-positioning-definitions.md
+shared/declarations/facts/path-time-positioning.yaml
+.specify/shared/declarations/facts/path-time-positioning.yaml
+scripts/python/path-time-positioning.py
+.specify/scripts/python/path-time-positioning.py
+shared/definitions/framework-map.md
+.specify/shared/definitions/framework-map.md
+.specify/glossary.md
+tests/contract/test_path_time_positioning_owner.py
+tests/contract/test_path_time_positioning_grammar.py
+tests/contract/test_path_time_positioning_engine.py
+tests/contract/test_path_time_positioning_declarations.py
+tests/contract/test_path_time_positioning_wiring.py
+tests/integration/test_path_time_positioning_init.py
+.specify/features/137-file-spacetime-coordinate.md
+.specify/features.md

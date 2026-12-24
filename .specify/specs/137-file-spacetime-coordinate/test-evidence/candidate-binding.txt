@@ -1,0 +1,15 @@
+# candidate binding scan — 2026-12-23 (requirements stage)
+registry_data_rows_before_137: 129
+total_features_line_before_137: **Total Features**: 129
+registry_data_rows_after_137: 130
+total_features_line_after_137: **Total Features**: 130
+has_137_row: True
+row_135: Path-Time Positioning（文件路径的时空定位） status=Ready for Review
+row_136: SDD Loop Efficiency（SDD 循环效率） status=Ready for Review
+row_137: File Space-Time Coordinate（文件时空坐标） status=Draft
+row_120: Pinning Methodology（钉住方法论） status=Ready for Review
+row_132: Pinning Audit（钉住审计） status=Ready for Review
+row_123: Commission Fidelity（委托保真） status=Implemented
+spec_135_dir_files_present: True
+spec_136_dir_files_present: True
+decision: register standalone Feature 137 File Space-Time Coordinate（文件时空坐标）as Draft per brief fixed identity; 137 evolves Feature 135 coordinate protocol in place (135 remains Ready for Review, read-only); no candidate owns the file-only file://<filepath>@<hash> protocol simplification; 135/136 statuses untouched

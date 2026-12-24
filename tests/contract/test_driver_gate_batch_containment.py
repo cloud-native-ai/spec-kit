@@ -81,6 +81,11 @@ DECLARED_GUARD_UPDATES = {
         "2026-12-18 Feature 133 implement-repair-r1 (6f7df7bb7) C-51/C-52: "
         "fixture alignment, +2 lines ws.write_watchbeat(), assertions unchanged"
     ),
+    "tests/contract/test_sdd_loop_driver_skill.py": (
+        "2026-12-21 Feature 134 T074 / C-56 (FR-033): re-pin PINNED_H2_SECTIONS "
+        "adds \"Delegation Declaration\" before \"Wrap-up\"; assertions unchanged; "
+        "disclosed in 16db5b20e and review-repair-r1"
+    ),
 }
 
 SCANNER = REPO_ROOT / "scripts" / "python" / "scan-confirmation-gates.py"

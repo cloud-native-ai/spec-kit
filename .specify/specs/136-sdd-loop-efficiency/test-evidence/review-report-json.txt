@@ -1,0 +1,1 @@
+{"record":".specify/specs/136-sdd-loop-efficiency/code-review.md","counts":{"blocking":1,"important":1,"suggestion":2,"nitpick":0,"question":0,"praise":4},"blocking_entries":1,"gate":"deny"}

@@ -1,0 +1,23 @@
+# US5 Glossary Entry Evidence — 137-file-spacetime-coordinate (T047)
+
+- Date: 2026-12-23
+- Tasks: T047 (blockedBy T046,T016)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Single updated proposed entry
+
+command:
+`grep -n '文件时空坐标(File Space-Time Coordinate)' .specify/glossary.md`
+
+output:
+```
+216:| 文件时空坐标(File Space-Time Coordinate) | 文件的时空坐标, 时空坐标, coordinate, file spacetime coordinate, spacetime coordinate, file coordinate, Path-Time Positioning（历史名称）, 文件路径的时空定位（历史名称） | 文件时空坐标:以 file://<filepath>@<hash> 定位 Git 提交树中文件条目(file entry)的概念——固定协议前缀 file://、仓库根相对 filepath 与 Git 版本 hash(结构化值恰为两键 {filepath, hash});只定位文件而非文件内容,不含 anchor/selector/content_identity 维度;活路径引用与时间冻结引用边界、规范形态与只读确定性引擎的唯一语义真源: shared/definitions/path-time-positioning-definitions.md(提案来源:spec 135 原地演进) | auto | proposed |
+```
+
+## 2. Field checks
+
+- Entry count for canonical term: **1** (single row, term cell `文件时空坐标(File Space-Time Coordinate)`).
+- Aliases present: `文件的时空坐标`, `时空坐标`, `coordinate`, `file spacetime coordinate`, `spacetime coordinate`, `file coordinate` (all True); legacy `Path-Time Positioning` recorded only as historical name.
+- Owner pointer present: `shared/definitions/path-time-positioning-definitions.md` -> True.
+- Columns: `origin=auto`, `status=proposed`.
+- Conflicting old-term entry rows (`Path-Time Positioning` in term column): **0** (no duplicate/conflicting entry).

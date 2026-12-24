@@ -1,0 +1,67 @@
+# Boundary check — 126-analyze-report-persistence (T024 / US7)
+
+**Date**: 2026-12-23 (UTC)
+**Workdir**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Head measured**: `9172c3ea045563ddae086331f2467c92ae00604c` (pre-pkg3 commit; boundary property re-verified at candidate tree C in `test-evidence/scope-closure.txt`)
+**Feature base**: `3152eaa216f281b881e5df14ca68180fac3e142c`
+**Task**: T024 (US7, blockedBy T001) — explicit boundary decision: segmented-run per-stage-boundary full baseline regression NOT adopted
+**Clause**: `contracts/guard-and-boundary.contract.md#C-29` — 承载 FR-022
+
+## Decision (explicit non-adoption)
+
+Segmented-run per-stage-boundary full baseline regression is **NOT adopted** by this feature.
+The complete-test-run slots (count, timing, order) are owned by the two-slot test budget owner
+`skills/external/sdd-loop-driver/references/efficiency-model.md` §2.1 (`## 2. 两槽位测试预算` /
+`### 2.1 全量定义与作用域`, lines 83/85 at measurement): exactly two slots per run line —
+`baseline` at implement entry (`run-tests.sh --full --names-out <spec-dir>/baseline-failed.txt`)
+and `closure` after review / before merge (`run-tests.sh --full --names-out <spec-dir>/final-failed.txt`).
+The owner forbids a second full-suite run inside implement; intermediate stages use `targeted-set-v1`
+(§2.3). Adopting a per-stage-boundary full baseline regression would require a separate change to
+that owner (FR-022), not an in-feature rule edit.
+
+Consistent with the owner: this feature adds **no** full-suite run and modifies **no** budget
+rule. The driver-captured E2 baseline slot (`baseline-failed.txt`, 282 names) is the only full-suite
+slot used by the line; closure belongs to U6 / the closure slot.
+
+## Readings (reproducible commands and outputs)
+
+```text
+$ git diff --name-only 3152eaa21..HEAD -- skills/external/sdd-loop-driver/references/efficiency-model.md .specify/skills/sdd-loop-driver/references/efficiency-model.md scripts/bash .specify/scripts/bash
+(empty)
+changed_count=0
+
+$ sha256sum skills/external/sdd-loop-driver/references/efficiency-model.md .specify/skills/sdd-loop-driver/references/efficiency-model.md
+6de05d7ba24291a4c5f354fe603b3dc5d88e32c814bf5cbf051e7651e6e43d6a  skills/external/sdd-loop-driver/references/efficiency-model.md
+6de05d7ba24291a4c5f354fe603b3dc5d88e32c814bf5cbf051e7651e6e43d6a  .specify/skills/sdd-loop-driver/references/efficiency-model.md
+
+$ git show 3152eaa21:skills/external/sdd-loop-driver/references/efficiency-model.md | sha256sum
+6de05d7ba24291a4c5f354fe603b3dc5d88e32c814bf5cbf051e7651e6e43d6a  -
+$ git show 3152eaa21:.specify/skills/sdd-loop-driver/references/efficiency-model.md | sha256sum
+6de05d7ba24291a4c5f354fe603b3dc5d88e32c814bf5cbf051e7651e6e43d6a  -
+
+$ grep -nE 'run-tests\.sh[^\n]*--full' test-evidence/{pkg1-gates,pkg2-gates,pkg2-fix1-gates}.txt test-evidence/implement.jsonl
+(no matches; full_flag_hits=0)
+
+$ grep -n '^### 2.1\|^## 2\.' skills/external/sdd-loop-driver/references/efficiency-model.md
+83:## 2. 两槽位测试预算（Test Budget）
+85:### 2.1 全量定义与作用域
+
+$ grep -n 'FR-022' requirements.md   # owner references intact in the spec
+39/87/204/205/275: FR-022 states the explicit non-adoption and owner pointer
+```
+
+- **Owner source and mirror unchanged byte-for-byte** vs feature base (same sha256
+  `6de05d7b…3d6a`), and `scripts/bash/` (incl. the canonical test runner) unchanged.
+- **No full-suite run added**: package evidence records zero `run-tests.sh --full` invocations;
+  all implement-internal runs are targeted sets via `scripts/bash/run-tests.sh` (no `--full`).
+- **No budget-rule / stage-runner budget edit**: the feature change set touches neither
+  `efficiency-model.md` nor any `scripts/bash/` file.
+- **Outcome for SC-009 / C-33**: boundary condition holds; adopting per-stage-boundary full
+  baseline regression remains an explicit non-goal owned by the separate owner change.
+
+## Scope placement
+
+This reading is further referenced from `.specify/specs/126-analyze-report-persistence/verification.md`
+§ Scope readings and `test-evidence/scope-closure.txt` (T029).
+
+Anomalies: 未发现异常

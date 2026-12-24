@@ -1,0 +1,2 @@
+tests/contract/test_path_time_positioning_owner.py::test_adjacent_concept_boundary_table_14_rows
+tests/contract/test_path_time_positioning_owner.py::test_owner_guard_red_fixture_on_mutated_copy

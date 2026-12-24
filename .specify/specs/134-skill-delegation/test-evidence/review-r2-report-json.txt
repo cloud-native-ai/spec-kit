@@ -1,0 +1,1 @@
+{"record":".specify/specs/134-skill-delegation/code-review.md","counts":{"blocking":0,"important":0,"suggestion":1,"nitpick":0,"question":0,"praise":7},"blocking_entries":0,"gate":"allow"}

@@ -38,6 +38,8 @@ Two process facts belong to this template: archival is never gated on the seal v
 
 The skill owns orchestration and reporting only. Every judgment — slice identification, per-output action, conflicts, merge completeness, archive admission, slice-archive preconditions, reference classification, manifest counts, refusal conditions, state consistency — is computed by `scripts/python/seal-utils.py` (framework source; runtime face `.specify/scripts/python/seal-utils.py`). The skill MUST NOT recompute a verdict, and this template restates no closed set: the action set and exit-code semantics are reached through `python3 scripts/python/seal-utils.py --help`; the status transition and its conjunctive conditions are owned by `shared/workflow/acceptance-hardening.md` § Feature Status.
 
+Seal receipt time context binding (时间冻结引用 / time-frozen reference): bind the receipt time context per `.specify/shared/definitions/path-time-positioning-definitions.md`, which owns the definition and boundary; the existing receipt fields and steps stay unchanged.
+
 ## Glossary
 
 Consult the project glossary (`.specify/glossary.md`) and apply the protocol in `shared/workflow/glossary.md`: correct recorded homophone/confusable variants before acting; propose new terms at wrap-up with user confirmation.

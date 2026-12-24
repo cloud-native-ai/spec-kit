@@ -1,0 +1,167 @@
+# US6 Reuse-First and Zero-Second-Stack Evidence — 137-file-spacetime-coordinate (T053)
+
+- Date: 2026-12-23
+- Tasks: T053 (blockedBy T052,T018,T023,T028)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+- Contract clauses: declaration-and-wiring C-52; carries FR-014, FR-022, SC-005, SC-009
+
+## 1. Change-set classification vs feature base `2e4bfa60a04c8c64d2bbb38207c09878f55535fb`
+
+```text
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb | wc -l
+173
+$ git ls-files --others --exclude-standard | wc -l
+0
+$ git diff --name-status 2e4bfa60a04c8c64d2bbb38207c09878f55535fb | awk '{print $1}' | sort | uniq -c
+    157 A
+     16 M
+```
+
+At capture: 173 tracked-diff paths (157 A / 16 M, zero D), 0 untracked. Path classes per
+requirements SC-009 ② (deterministic classifier over EAS snapshot members first, then spec-subtree
+evidence, lifecycle targets, stage wrap-up records, plan-declared in-place update):
+
+| Class | Count | Reading |
+|-------|-------|---------|
+| EAS snapshot members (`eas-snapshot-a7e29a69f.txt`) | 27 | 27/27 present; `list_sha256` recomputed matches header `a7e29a69f1e571a14f943d6ed210be3eb6c6a65479d0c18dc664c44702e66bc1` |
+| Spec-subtree evidence class (`.specify/specs/137-file-spacetime-coordinate/`) | 122 | requirements.md / checklists/ / test-evidence/ / notes/ / checkpoints/ / contracts/ / plan.md / research.md / data-model.md / tasks.md / verification.md / quickstart.md / feature-ref.md / coverage-baseline.txt / baseline-failed.txt |
+| Stage wrap-up records (`.specify/{session,feedback,exec-quant/records,retention/closeout}/`) | 24 | requirements / clarify / plan / tasks / checklist / analyze stage records for line 137 |
+| Plan-declared in-place update class (outside EAS) | 0 | `.specify/glossary.md` is already an EAS member (member 19) |
+| OUTSIDE allowed-delta set | 0 | none |
+
+## 2. Exactly one owner / one fact / one engine + minimal pointers
+
+```text
+$ find shared .specify/shared .specify/scripts scripts -type f -name '*path-time-positioning*' | LC_ALL=C sort
+.specify/scripts/python/path-time-positioning.py
+.specify/shared/declarations/facts/path-time-positioning.yaml
+.specify/shared/definitions/path-time-positioning-definitions.md
+scripts/python/path-time-positioning.py
+shared/declarations/facts/path-time-positioning.yaml
+shared/definitions/path-time-positioning-definitions.md
+
+$ git ls-files | grep -E '(^|/)path-time-positioning-definitions\.md$'
+.specify/shared/definitions/path-time-positioning-definitions.md
+shared/definitions/path-time-positioning-definitions.md
+$ git ls-files | grep -E '(^|/)path-time-positioning\.yaml$'
+.specify/shared/declarations/facts/path-time-positioning.yaml
+shared/declarations/facts/path-time-positioning.yaml
+$ git ls-files | grep -E '(^|/)path-time-positioning\.py$'
+.specify/scripts/python/path-time-positioning.py
+scripts/python/path-time-positioning.py
+$ git ls-files | grep -E 'path[-_]time[-_]positioning' | grep -vE '^(\.specify/(specs/135-|features/135-|retention/closeout/.*135-|agents/instances/sdd-observer-135-)|\.qoder/agents/sdd-observer-135-)' | wc -l
+12
+```
+
+- Exactly one semantic owner (`shared/definitions/path-time-positioning-definitions.md`, 11 H2 chapters:
+  `grep -c '^## '` = 11), one minimal declaration fact
+  (`shared/declarations/facts/path-time-positioning.yaml`), one read-only deterministic engine
+  (`scripts/python/path-time-positioning.py`), each with its generated `.specify/` mirror projection
+  (3 source + 3 mirrors + 6 guard modules = 12 non-135 tracked paths).
+- Delivery-surface changed paths vs base (source + mirror + glossary + 6 guards): 15 = 8 EAS delivery
+  paths (owner/fact/framework-map/engine source + 4 mirrors) + 1 `.specify/glossary.md` + 6 guard modules.
+- Minimal pointer wiring unchanged: no `shared/workflow`, `templates/commands`, or `skills/**` file is in
+  the changed-product set; the 16 wiring sources remain pure pointers (T049 evidence
+  `test-evidence/us5-wiring-minimal.txt`).
+
+## 3. Zero second protocol / owner / fact / engine / storage / registry / database / service / scheduler / queue / cache / persistent index / third-party dependency / new command or skill
+
+```text
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- pyproject.toml 'requirements*.txt' uv.lock poetry.lock package.json | wc -l
+0
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- templates skills templates/commands .claude .github .qoder .opencode | wc -l
+0
+$ git diff --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb | grep -Ei 'sqlite|\.db$|database|/registry|queue|scheduler|cache|service|daemon' | wc -l
+0
+$ printf 'templates_commands base='; git ls-tree -r --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- templates/commands | wc -l; printf 'templates_commands current='; git ls-files templates/commands | wc -l; printf 'skills base='; git ls-tree -r --name-only 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- skills | wc -l; printf 'skills current='; git ls-files 'skills/**' | wc -l
+templates_commands base=33
+templates_commands current=33
+skills base=704
+skills current=704
+$ git ls-files | grep -Ei 'file[-_]space[-_]time[-_]coordinate' | wc -l
+0
+```
+
+Engine imports (Python standard library + two existing local modules; zero third-party dependency):
+
+```text
+$ grep -nE '^(import|from) ' scripts/python/path-time-positioning.py
+3:import sys
+7:import argparse
+8:import json
+9:import os
+10:import re
+11:import stat
+12:import subprocess
+13:from pathlib import Path
+20:from script_interface_cli import add_version_argument, configure_parser, read_version, version_text
+21:import declaration_reader
+```
+
+Keyword scan over added delivery lines plus product files (owner/fact/engine): 3 hits, all
+negative-fixture / help-text / guard-vocabulary strings, none a second mechanism:
+
+```text
+$ { git diff -U0 2e4bfa60a04c8c64d2bbb38207c09878f55535fb -- shared scripts tests .specify/glossary.md | grep -E '^\+' ;
+    cat scripts/python/path-time-positioning.py shared/declarations/facts/path-time-positioning.yaml; } \
+    | grep -inE 'sqlite|postgres|mysql|database|\bdaemon\b|scheduler|\bqueue\b|\bcache\b|persistent index|\bregistry\b|\bservice\b|pip install|dependencies|urlopen|urllib|requests\.|socket|http://|https://'
+301:+        'scheme_prefix: "file://"', 'scheme_prefix: "http://"', 1)
+571:+    wrong_scheme = original.replace('scheme_prefix: "file://"', 'scheme_prefix: "http://"', 1)
+1264:+        ("uniform determinism against git object store", ["object store", "object database", "对象库", "git object"]),
+```
+
+- Hit 301/571: guard negative fixture `"http://"` used as a wrong scheme-prefix counterexample
+  (`tests/contract/test_path_time_positioning_declarations.py:290`, :571 region).
+- Hit 1264: owner-guard vocabulary assertion list (`tests/contract/test_path_time_positioning_owner.py:202`);
+  the substring `object database` is asserted to describe the Git object store, not a new database.
+- Engine itself carries zero storage/network/database tokens; its single `GIT_NO_LAZY_FETCH=1`
+  environment variable disables lazy fetching (no fetch is performed).
+
+## 4. No network / fetch / history modification / push
+
+```text
+$ grep -nEi 'urllib|requests|httpx|socket|http://|https://|fetch|push|curl|wget' scripts/python/path-time-positioning.py
+517:    env["GIT_NO_LAZY_FETCH"] = "1"
+$ git for-each-ref refs/remotes --format='%(refname)' | grep -c '137-file-spacetime-coordinate'
+0
+$ git rev-parse --abbrev-ref '@{u}'
+fatal: no upstream configured for branch '137-file-spacetime-coordinate'
+$ git merge-base --is-ancestor 2e4bfa60a04c8c64d2bbb38207c09878f55535fb HEAD && echo is-ancestor-rc=$?
+is-ancestor-rc=0
+$ git rev-list --count 2e4bfa60a04c8c64d2bbb38207c09878f55535fb..HEAD
+29
+```
+
+- Engine subprocess is argv-array (`shell=False`) and invokes `git --no-optional-locks` only with
+  read-only object/metadata verbs (`rev-parse`, `cat-file`, `ls-tree`/object lookups; no network command
+  and no Git-state mutation). Read-only zero-write / zero-network / deterministic double-run probes are
+  green in the guard suite (`test_path_time_positioning_engine.py::test_read_only_zero_write_offline_probe`,
+  `test_no_state_explicit_invocation`, `test_engine_guard_red_fixture_on_failure_categories`; T051 60/60).
+- Branch `137-file-spacetime-coordinate` has no upstream and zero remote same-name refs; no push performed.
+- Feature base is an ancestor of HEAD (linear descendant history; no rewrite). No `.git` history
+  modification command was run by this package.
+
+## 5. Reserved identifiers conflict-free
+
+```text
+$ grep -n 'path-time-positioning' shared/declarations/contract.yaml
+122:path-time-positioning: shared/declarations/facts/path-time-positioning.yaml
+$ grep -c '^path-time-positioning:' shared/declarations/contract.yaml
+1
+$ printf 'canonical_rows='; grep -c '^| 文件时空坐标(File Space-Time Coordinate) |' .specify/glossary.md; printf 'legacy_term_rows='; grep -c 'Path-Time Positioning' .specify/glossary.md
+canonical_rows=1
+legacy_term_rows=1
+$ grep -c 'path-time-positioning' shared/definitions/framework-map.md
+3
+$ grep -rnE 'anchor_kinds|anchor-unresolvable|content-mismatch|content_identity' shared/definitions/path-time-positioning-definitions.md shared/declarations/facts/path-time-positioning.yaml scripts/python/path-time-positioning.py | wc -l
+0
+```
+
+- Fact key `path-time-positioning` has exactly one registration line (`contract.yaml` line 122);
+  `contract.yaml` remains 122 lines.
+- Glossary has exactly one canonical row for `文件时空坐标(File Space-Time Coordinate)`; the legacy term
+  `Path-Time Positioning` appears once inside that same single updated entry (historical alias, not a
+  second entry). Framework-map has exactly 3 registration rows (owner/fact/engine).
+- Removed dimensions (`anchor_kinds`, `anchor-unresolvable`, `content-mismatch`, `content_identity`) have
+  zero occurrences across owner/fact/engine; no identifier collision with a `file-space-time-coordinate`
+  filename exists.

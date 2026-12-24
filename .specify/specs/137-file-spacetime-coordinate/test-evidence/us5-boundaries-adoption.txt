@@ -1,0 +1,30 @@
+# US5 Adjacent Boundary Table and Adoption Classification Evidence — 137-file-spacetime-coordinate (T046)
+
+- Date: 2026-12-23
+- Tasks: T046 (blockedBy T045)
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## 1. Counts and row classes
+
+- Adjacent Concept Boundaries four-column table: header `['概念(concept)', '是否文件时空坐标(is file space-time coordinate)', '可判定判据(decidable criterion)', '既有 owner 指针(existing owner pointer)']`, data rows = **14**.
+  - Row classes (1-14): plain path/Markdown link/docs `Source:`; `path#Heading` pinning locator + pin-audit; `path:line`; content anchors / `[#<selector>]` (selector/legacy rejected `invalid-locator` exit 1); skill references; evidence pointers / `evidenceRefs`; journal pointer `persistent:`/`runtime:` + `commit:<sha>`; `commit:<sha>`/`base..head`/`REVIEW_BASE`/`REVIEW_HEAD`; dependency version pin (`pyproject.toml`); seal `pinned_commit`; state spine `stage_base_commit`/`spine_stage_base_commit`; Anchor / Goal definitions; existing `git rev-parse`/`git show <rev>:<path>`/`git blame`; content identity / digest (removed).
+  - Every row states `否` (not a file space-time coordinate).
+- Framework Surface Adoption Classification five-column table: data rows = **14**; obligations carry MUST / MAY / MUST NOT vocabulary.
+
+## 2. File-only positioning wording and unchanged criteria
+
+- Chapter intro: `本协议只定位**文件条目(file entry)**（定位文件本身，不定位文件内容）；文件内部的行/标题定位归相邻机制 `path:line` 与 `path#Heading` pinning（语义与格式不变），本协议不越界、不复制。既有指针文法与检验问句保持不变。`
+- Fixed decision order markers present in order: `①②③④`.
+- Test question (unchanged): `**检验问句(test question)**：若目标文件在后续提交发生变化，该陈述是否仍在陈述**旧内容(old content)**？是 → 时间冻结引用；否（应继续指向当前文件）→ 活路径引用。`
+- Existing pointer grammars unchanged: `既有文法（`path`、`path#Heading`、`path:line`、`evidenceRefs`、`commit:<sha>`、`runtime:*`、`persistent:*`、`Source:` pointer、技能引用）保持原样，检验问句保持不变。`
+
+## 3. Guard nodes (unique entry, --serial)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_owner.py::test_adjacent_concept_boundary_table_14_rows tests/contract/test_path_time_positioning_owner.py::test_adoption_classification_table_14_rows tests/contract/test_path_time_positioning_owner.py::test_live_vs_time_frozen_criteria_and_forms --serial -q`
+
+output:
+```
+3 passed in 0.06s
+```
+exit_code: 0

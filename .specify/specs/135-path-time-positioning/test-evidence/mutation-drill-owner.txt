@@ -1,0 +1,131 @@
+# US6 mutation drill 1 — owner document key definition line deletion (T082)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg8` · attempt `pkg8-a1`
+- date: 2026-12-22
+- contract: C-58 (FR-021, SC-008)
+- target: `shared/definitions/path-time-positioning-definitions.md`
+- guard: `tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition`
+
+## Gitignore gate verdict for the first-written scratch path
+
+```text
+$ /usr/bin/python3 .specify/scripts/python/gitignore-gate.py check-ignore --repo . -- .specify/.tmp/mutation-drill-owner-backup.md
+{"results":[{"path":".specify/.tmp/mutation-drill-owner-backup.md","verdict":"ignored"}]}
+owner_verdict_rc=0
+```
+
+## Backup (byte-identical)
+
+```text
+$ cp shared/definitions/path-time-positioning-definitions.md .specify/.tmp/mutation-drill-owner-backup.md
+$ cmp shared/definitions/path-time-positioning-definitions.md .specify/.tmp/mutation-drill-owner-backup.md
+backup_cmp_rc=0
+$ sha256sum shared/definitions/path-time-positioning-definitions.md .specify/.tmp/mutation-drill-owner-backup.md
+65e1b0ccd34bde5c1e5b89580d444c9c251a2b80ed9c81cd0906444f1c380064  shared/definitions/path-time-positioning-definitions.md
+65e1b0ccd34bde5c1e5b89580d444c9c251a2b80ed9c81cd0906444f1c380064  .specify/.tmp/mutation-drill-owner-backup.md
+```
+
+## Mutation: delete a key definition line
+
+Deleted line 24 (the canonical bilingual term definition line) from
+`shared/definitions/path-time-positioning-definitions.md`:
+
+```text
+deleted_line_no=24
+deleted_line=**规范双语术语(canonical bilingual term)**：`Path-Time Positioning（文件路径的时空定位）`。可接受别名(aliases)：`spatiotemporal positioning`、`时空定位`、`path-time locator`。词汇表登记在 implement
+post_mutation_sha256=7eebfcb1face063925832ccc2c615673f75837b04b957fd96463b24e4af776ae
+```
+
+## Red run (named failure)
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_owner_doc_ownership_and_definition ____________________
+[gw0] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_owner_doc_ownership_and_definition():
+        text = _owner_text()
+>       _check_owner_ownership_and_definition(text)
+
+tests/contract/test_path_time_positioning_owner.py:387: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _check_owner_ownership_and_definition(text: str) -> None:
+        assert CHAPTERS[0] in text.splitlines(), f"missing chapter: {CHAPTERS[0]}"
+        assert CHAPTERS[1] in text.splitlines(), f"missing chapter: {CHAPTERS[1]}"
+        declaration = _section(text, CHAPTERS[0])
+        _require(declaration, [
+            ("single source of truth", ["single source of truth", "单一真源"]),
+            ("pointer-only duty", ["MUST NOT", "不得"]),
+            ("other locations reference by path/anchor", ["节锚", "path/anchor", "路径", "anchor"]),
+        ], "Owner Declaration")
+        assert OWNER_REL in declaration or "path-time-positioning-definitions.md" in declaration, (
+            "Owner Declaration must name the owner document path")
+    
+        definition = _section(text, CHAPTERS[1])
+>       assert CANONICAL_TERM in definition, (
+            f"Definition and Components must carry the bilingual canonical term {CANONICAL_TERM!r}")
+E       AssertionError: Definition and Components must carry the bilingual canonical term 'Path-Time Positioning（文件路径的时空定位）'
+E       assert 'Path-Time Positioning（文件路径的时空定位）' in '\n\n**定义(definition)**：...'
+
+tests/contract/test_path_time_positioning_owner.py:184: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition
+============================== 1 failed in 6.28s ===============================
+drill_owner_red_rc=1
+```
+
+(Transcript excerpt: the verbose assertion value lines were shortened with `...`.)
+
+## Restore (byte-identical) and cleanup
+
+```text
+$ command cp -f .specify/.tmp/mutation-drill-owner-backup.md shared/definitions/path-time-positioning-definitions.md
+$ cmp shared/definitions/path-time-positioning-definitions.md .specify/.tmp/mutation-drill-owner-backup.md
+restore_cmp_rc=0
+$ sha256sum shared/definitions/path-time-positioning-definitions.md
+65e1b0ccd34bde5c1e5b89580d444c9c251a2b80ed9c81cd0906444f1c380064  shared/definitions/path-time-positioning-definitions.md
+$ command rm -f .specify/.tmp/mutation-drill-owner-backup.md
+backup_removed=yes
+$ git status --short shared/definitions/path-time-positioning-definitions.md
+(no output — restored to the committed bytes)
+$ cmp shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md
+mirror_cmp_rc=0
+```
+
+## Green run after restore
+
+```text
+$ SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh \
+  tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/135-path-time-positioning
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [1 item]
+
+.                                                                        [100%]
+============================== 1 passed in 6.29s ===============================
+drill_owner_green_rc=0
+```
+
+- Result: mutation produced the named red failure `tests/contract/test_path_time_positioning_owner.py::test_owner_doc_ownership_and_definition` (AssertionError on the canonical bilingual term, rc 1); byte-identical restore (`cmp` rc 0, same SHA-256) brought the guard back green (rc 0); backup removed, no `.specify/.tmp/` residue from this drill.

@@ -1,0 +1,108 @@
+# US6 T037/T038 — mirror generation and zero-drift proof (136-sdd-loop-efficiency)
+# date: 2026-12-23 (UTC)
+# recorded by: implement-wp07 (serial mirror sync owner)
+
+## Source edits before sync (T037)
+- docs/reference/skills/sdd-loop-driver.md: 4 additive pointer bullets inside existing H2 sections
+  (执行侧可移植性 / 状态感知快照 / 运行效率优化 / 任务拆解与配合); H2 count unchanged = 15; no new H2.
+- skills/external/sdd-loop-driver/SKILL.md: 1 additive direction-3 pointer bullet inside existing
+  ## Task Decomposition & Team Coordination section; no new H2; HR1–HR17 and expression markers preserved.
+
+## Commands (exact, from worktree root)
+
+python3 scripts/python/sync-mirrors.py --write --only skills/external/sdd-loop-driver
+rc=0
+  scope --only: skills/external/sdd-loop-driver
+  DIFF .specify/skills/sdd-loop-driver/SKILL.md
+  DIFF .specify/skills/sdd-loop-driver/references/decomposition-model.md
+  DIFF .specify/skills/sdd-loop-driver/references/dispatch-recipes.md
+  DIFF .specify/skills/sdd-loop-driver/references/efficiency-model.md
+  DIFF .specify/skills/sdd-loop-driver/references/stage-prompts.md
+  DIFF .specify/skills/sdd-loop-driver/references/state-awareness.md
+  DIFF .specify/skills/sdd-loop-driver/scripts/wp-gate.py
+  sync  skills/external/ -> .specify/skills/ (7 files)
+
+python3 scripts/python/sync-mirrors.py --write --only skills/internal/implement-feature
+rc=0
+  scope --only: skills/internal/implement-feature
+  DIFF .specify/skills/internal/implement-feature/SKILL.md
+  sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+
+python3 scripts/python/sync-mirrors.py --write --only skills/internal/create-tasks
+rc=0
+  scope --only: skills/internal/create-tasks
+  DIFF .specify/skills/internal/create-tasks/SKILL.md
+  sync  skills/internal/ -> .specify/skills/internal/ (1 files)
+
+python3 scripts/python/sync-mirrors.py --write --only agents
+rc=0
+  scope --only: agents
+  DIFF .specify/agents/templates/sdd-implement-coordinator.agent.md
+  DIFF .specify/agents/templates/sdd-implement-executor.agent.md
+  sync  agents/ -> .specify/agents/templates/ (2 files)
+
+post-write `git status --porcelain`: exactly the 2 source edits + 11 mirror files above (+ pre-existing
+untracked .specify/specs/136-sdd-loop-efficiency/journal.md); no unrelated mirror drift.
+
+## Full check (rc=0)
+
+python3 scripts/python/sync-mirrors.py --check
+rc=0
+OK: all per-tool command copies match the source templates.
+ok    templates/ == .specify/templates/ (23 files, byte-identical)
+ok    skills/external/ == .specify/skills/ (540 files, byte-identical)
+ok    skills/internal/ == .specify/skills/internal/ (163 files, byte-identical)
+ok    agents/ == .specify/agents/templates/ (20 files, byte-identical)
+ok    scripts/ == .specify/scripts/ (145 files, byte-identical)
+projected[bash-version-guard] .specify/scripts/bash/check-prerequisites.sh <- scripts/bash/check-prerequisites.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/generate-instructions.sh <- scripts/bash/generate-instructions.sh: ok
+projected[bash-version-guard] .specify/scripts/bash/run-tests.sh <- scripts/bash/run-tests.sh: ok
+projected[python-version-bridge] .specify/scripts/python/script-interface-check.py <- scripts/python/script-interface-check.py: ok
+projected[python-version-bridge] .specify/scripts/python/script_interface_cli.py <- scripts/python/script_interface_cli.py: ok
+projected[python-version-bridge] .specify/scripts/python/sync-mirrors.py <- scripts/python/sync-mirrors.py: ok
+ok    shared/ == .specify/shared/ (150 files, byte-identical)
+
+## 11 touched source <-> mirror pair cmp results (all byte-identical)
+
+CMP_OK skills/external/sdd-loop-driver/SKILL.md <-> .specify/skills/sdd-loop-driver/SKILL.md
+CMP_OK skills/external/sdd-loop-driver/references/stage-prompts.md <-> .specify/skills/sdd-loop-driver/references/stage-prompts.md
+CMP_OK skills/external/sdd-loop-driver/references/dispatch-recipes.md <-> .specify/skills/sdd-loop-driver/references/dispatch-recipes.md
+CMP_OK skills/external/sdd-loop-driver/references/decomposition-model.md <-> .specify/skills/sdd-loop-driver/references/decomposition-model.md
+CMP_OK skills/external/sdd-loop-driver/references/state-awareness.md <-> .specify/skills/sdd-loop-driver/references/state-awareness.md
+CMP_OK skills/external/sdd-loop-driver/references/efficiency-model.md <-> .specify/skills/sdd-loop-driver/references/efficiency-model.md
+CMP_OK skills/external/sdd-loop-driver/scripts/wp-gate.py <-> .specify/skills/sdd-loop-driver/scripts/wp-gate.py
+CMP_OK skills/internal/implement-feature/SKILL.md <-> .specify/skills/internal/implement-feature/SKILL.md
+CMP_OK skills/internal/create-tasks/SKILL.md <-> .specify/skills/internal/create-tasks/SKILL.md
+CMP_OK agents/sdd-implement-coordinator.agent.md <-> .specify/agents/templates/sdd-implement-coordinator.agent.md
+CMP_OK agents/sdd-implement-executor.agent.md <-> .specify/agents/templates/sdd-implement-executor.agent.md
+
+## sha256 parity table (source == mirror)
+
+53200f9732995016aa9db1ba623ba401812115ac0cc87650f3a021b1e8ad4438  skills/external/sdd-loop-driver/SKILL.md
+53200f9732995016aa9db1ba623ba401812115ac0cc87650f3a021b1e8ad4438  .specify/skills/sdd-loop-driver/SKILL.md
+7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656  skills/external/sdd-loop-driver/references/stage-prompts.md
+7ddbef3d76327f6e4672ae5ccc6f788fc48839de19c324d7a69611e0887ec656  .specify/skills/sdd-loop-driver/references/stage-prompts.md
+1b5cedc4c15a0dfc18f0cf8743787595c349c4f3fd1252869f735ca39002ec8e  skills/external/sdd-loop-driver/references/dispatch-recipes.md
+1b5cedc4c15a0dfc18f0cf8743787595c349c4f3fd1252869f735ca39002ec8e  .specify/skills/sdd-loop-driver/references/dispatch-recipes.md
+500d068f7a1f2c2ba411caeeb460f8c2d47381f02cf678c7b9ee5e6194a4db8e  skills/external/sdd-loop-driver/references/decomposition-model.md
+500d068f7a1f2c2ba411caeeb460f8c2d47381f02cf678c7b9ee5e6194a4db8e  .specify/skills/sdd-loop-driver/references/decomposition-model.md
+b79a9b01a29b5fa06ee9fcd3d5b3f95b4752acb6092711028de466fdd68327ce  skills/external/sdd-loop-driver/references/state-awareness.md
+b79a9b01a29b5fa06ee9fcd3d5b3f95b4752acb6092711028de466fdd68327ce  .specify/skills/sdd-loop-driver/references/state-awareness.md
+333b64f30e70e8748372df3e111238be3a902d9de04e7933fbba0347c7853188  skills/external/sdd-loop-driver/references/efficiency-model.md
+333b64f30e70e8748372df3e111238be3a902d9de04e7933fbba0347c7853188  .specify/skills/sdd-loop-driver/references/efficiency-model.md
+192bb6b81afb12a0aa1dc05cf4a3555f0e79d0a02b0449fae71ba16652226a66  skills/external/sdd-loop-driver/scripts/wp-gate.py
+192bb6b81afb12a0aa1dc05cf4a3555f0e79d0a02b0449fae71ba16652226a66  .specify/skills/sdd-loop-driver/scripts/wp-gate.py
+be3b82a10af626dd65a2290dbd5f2a55cacbf58692e04e0e56c8733188f5bd30  skills/internal/implement-feature/SKILL.md
+be3b82a10af626dd65a2290dbd5f2a55cacbf58692e04e0e56c8733188f5bd30  .specify/skills/internal/implement-feature/SKILL.md
+b7a7bcec5dbed5feec58cc537fad299cfbd8bc99cb528350f596defc719423fd  skills/internal/create-tasks/SKILL.md
+b7a7bcec5dbed5feec58cc537fad299cfbd8bc99cb528350f596defc719423fd  .specify/skills/internal/create-tasks/SKILL.md
+3747414d4250a2924381b65b4f130b8a4d141d316d1d6e6fa18e8254acb5a6dc  agents/sdd-implement-coordinator.agent.md
+3747414d4250a2924381b65b4f130b8a4d141d316d1d6e6fa18e8254acb5a6dc  .specify/agents/templates/sdd-implement-coordinator.agent.md
+256d7d71d7dfde97a211de50f96f3425dcac21b75eb96e5d403fcc4df36eafcc  agents/sdd-implement-executor.agent.md
+256d7d71d7dfde97a211de50f96f3425dcac21b75eb96e5d403fcc4df36eafcc  .specify/agents/templates/sdd-implement-executor.agent.md
+
+## Command-template boundary confirmation
+
+git diff --name-only a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- templates/commands/ -> 0 paths
+scripts/python/regen-command-copies.py: NOT RUN in this package (no template changes)
+Mirrors generated only by sync-mirrors.py --write; no hand edits to .specify/ mirrors.

@@ -99,6 +99,19 @@ ENVELOPE_KEYS = {
     "evidence_ptr",
 }
 
+WP_GATE_CONTRACT = (
+    REPO_ROOT
+    / ".specify"
+    / "specs"
+    / "070-subagent-task-teams"
+    / "contracts"
+    / "wp-gate.md"
+)
+SERIAL_REASON_FACT = (
+    REPO_ROOT / "shared" / "declarations" / "facts" / "serial-reason.yaml"
+)
+SERIAL_CODE_LINE = re.compile(r"^\s*-\s+code:\s+(\S+)\s*$")
+
 ISO_8601 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
@@ -346,3 +359,246 @@ def test_retry_check_requires_wp_arguments(tmp_path):
     )
     assert completed.returncode == 2, completed.stdout + completed.stderr
     assert "--wp-id" in completed.stderr
+
+
+# --------------------------------------------------------------------------- #
+# WG-19 parallel admission (T019 contract side)
+# --------------------------------------------------------------------------- #
+def _install_serial_reason_fact(repo: Path) -> Path:
+    target = repo / "shared" / "declarations" / "facts" / "serial-reason.yaml"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        SERIAL_REASON_FACT.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    return target
+
+
+def _wg19_plan(**overrides) -> dict:
+    first = wp_fixtures.make_write_package(
+        "plan-wp01",
+        owned_paths=["src/first/a.md"],
+        outputs=["src/first/a.md"],
+    )
+    second = wp_fixtures.make_write_package(
+        "plan-wp02",
+        owned_paths=["src/second/b.md"],
+        outputs=["src/second/b.md"],
+    )
+    plan = wp_fixtures.make_plan(
+        packages=[first, second], pattern="serial", slot_cap=1
+    )
+    plan.update(overrides)
+    plan["plan_hash"] = wp_fixtures.canonical_hash_of(plan)
+    return plan
+
+
+def _run_wg19(plan: dict, repo: Path, tmp_path: Path):
+    spine = _spine(tmp_path, plan=plan)
+    return _run(
+        "--spine", str(spine), "--stage", plan["stage"],
+        "--stage-attempt", str(plan["stage_attempt"]), "--check", "plan",
+        "--repo", str(repo),
+    )
+
+
+def _codes(completed) -> list:
+    return [
+        finding["code"] for finding in json.loads(completed.stdout)["findings"]
+    ]
+
+
+@pytest.mark.contract
+def test_wg19_contract_title_clause_and_exit_taxonomy():
+    text = WP_GATE_CONTRACT.read_text(encoding="utf-8")
+    first_line = text.splitlines()[0]
+    assert "WG-01…WG-19" in first_line, first_line
+    assert "WG-01…WG-18" not in first_line
+    for index in range(1, 20):
+        assert ("- **WG-%02d " % index) in text, index
+    clause = next(
+        line for line in text.splitlines() if line.startswith("- **WG-19 ")
+    )
+    for token in (
+        "serial-unjustified",
+        "shared/declarations/facts/serial-reason.yaml",
+        "exit 1",
+        "exit 2",
+        "decomposition-unavailable",
+        "WG-01…WG-18",
+    ):
+        assert token in clause, token
+
+
+@pytest.mark.contract
+def test_wg19_reads_closed_set_without_a_second_code_literal():
+    codes = [
+        match.group(1)
+        for match in (
+            SERIAL_CODE_LINE.match(line)
+            for line in SERIAL_REASON_FACT.read_text(encoding="utf-8").splitlines()
+        )
+        if match
+    ]
+    assert len(codes) == 6, codes
+    source = SCRIPT.read_text(encoding="utf-8")
+    assert "serial-reason.yaml" in source
+    assert "serial_reason_code" in source
+    assert "serial_reason_evidence" in source
+    assert "serial-unjustified" in source
+    for code in codes:
+        assert code not in source, "wp-gate.py embeds closed-set code %r" % code
+
+
+@pytest.mark.contract
+def test_wg19_shared_tree_without_reason_rejects_with_serial_unjustified(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    completed = _run_wg19(_wg19_plan(), repo, tmp_path)
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    record = json.loads(completed.stdout)
+    assert record["verdict"] == "reject"
+    assert "serial-unjustified" in _codes(completed)
+
+
+@pytest.mark.contract
+def test_wg19_worktree_and_closed_set_reason_are_admitted(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    worktree = _wg19_plan(write_isolation="worktree")
+    admitted = _run_wg19(worktree, repo, tmp_path / "worktree")
+    assert admitted.returncode == 0, admitted.stdout + admitted.stderr
+    assert json.loads(admitted.stdout)["verdict"] == "admit"
+    assert "serial-unjustified" not in _codes(admitted)
+
+    reasoned = _wg19_plan(
+        write_isolation="shared-tree",
+        serial_reason_code="write-conflict",
+        serial_reason_evidence="disjoint paths on a shared-tree host",
+    )
+    accepted = _run_wg19(reasoned, repo, tmp_path / "reasoned")
+    assert accepted.returncode == 0, accepted.stdout + accepted.stderr
+    assert json.loads(accepted.stdout)["verdict"] == "admit"
+    assert "serial-unjustified" not in _codes(accepted)
+
+
+@pytest.mark.contract
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {
+            "write_isolation": "shared-tree",
+            "serial_reason_code": "out-of-set-code",
+            "serial_reason_evidence": "non-empty evidence",
+        },
+        {
+            "write_isolation": "shared-tree",
+            "serial_reason_code": "budget-reserve",
+            "serial_reason_evidence": "",
+        },
+    ],
+    ids=["out-of-set-code", "empty-evidence"],
+)
+def test_wg19_invalid_reason_or_evidence_rejects(tmp_path, overrides):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    completed = _run_wg19(_wg19_plan(**overrides), repo, tmp_path)
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert json.loads(completed.stdout)["verdict"] == "reject"
+    assert "serial-unjustified" in _codes(completed)
+
+
+@pytest.mark.contract
+def test_wg19_missing_fact_exits_two_on_candidate_pair(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    completed = _run_wg19(_wg19_plan(), repo, tmp_path)
+    assert completed.returncode == 2, completed.stdout + completed.stderr
+    assert completed.stderr.strip()
+    assert (
+        "serial-reason" in completed.stderr
+        or "decomposition-unavailable" in completed.stderr
+    )
+
+
+@pytest.mark.contract
+def test_wg19_preflight_reports_serial_unjustified(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_plan()
+    spine = _spine(repo, plan=plan)
+    manifest = wp_fixtures.make_manifest(
+        repo / "manifest.json",
+        owned=["src/first/a.md", "src/second/b.md"],
+    )
+    completed = _run(
+        "--spine", str(spine), "--stage", plan["stage"],
+        "--stage-attempt", str(plan["stage_attempt"]), "--check", "preflight",
+        "--manifest", str(manifest), "--repo", str(repo),
+    )
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    record = json.loads(completed.stdout)
+    assert record["check"] == "preflight"
+    assert record["verdict"] == "reject"
+    assert "serial-unjustified" in _codes(completed)
+
+
+@pytest.mark.contract
+def test_wg19_preflight_accepts_worktree_plan(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_plan(write_isolation="worktree")
+    spine = _spine(repo, plan=plan)
+    manifest = wp_fixtures.make_manifest(
+        repo / "manifest.json",
+        owned=["src/first/a.md", "src/second/b.md"],
+    )
+    completed = _run(
+        "--spine", str(spine), "--stage", plan["stage"],
+        "--stage-attempt", str(plan["stage_attempt"]), "--check", "preflight",
+        "--manifest", str(manifest), "--repo", str(repo),
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    record = json.loads(completed.stdout)
+    assert record["verdict"] == "admit"
+    assert "serial-unjustified" not in _codes(completed)
+
+
+@pytest.mark.contract
+def test_wg19_pattern_parallel_with_write_still_rejected_by_wg11(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_plan(pattern="parallel", write_isolation="worktree")
+    completed = _run_wg19(plan, repo, tmp_path)
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    codes = _codes(completed)
+    assert "pattern-mismatch" in codes, codes
+    assert "serial-unjustified" not in codes
+
+
+@pytest.mark.contract
+def test_wg01_to_wg18_existing_checks_are_preserved(tmp_path):
+    good = wp_fixtures.make_two_package_plan()
+    spine = _spine(tmp_path / "good", plan=good)
+    admitted = _run(
+        "--spine", str(spine), "--stage", "plan", "--stage-attempt", "1",
+        "--check", "plan",
+    )
+    assert admitted.returncode == 0, admitted.stdout + admitted.stderr
+    assert json.loads(admitted.stdout)["verdict"] == "admit"
+
+    bad = wp_fixtures.make_two_package_plan()
+    del bad["packages"][0]["objective"]
+    bad["plan_hash"] = wp_fixtures.canonical_hash_of(bad)
+    broken_spine = _spine(tmp_path / "bad", plan=bad)
+    rejected = _run(
+        "--spine", str(broken_spine), "--stage", "plan", "--stage-attempt", "1",
+        "--check", "plan",
+    )
+    assert rejected.returncode == 1, rejected.stdout + rejected.stderr
+    assert "schema-missing" in _codes(rejected)

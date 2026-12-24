@@ -1,0 +1,36 @@
+# mirror parity — 126-analyze-report-persistence (T022)
+
+Date: 2026-12-23 (UTC)
+Worktree: .specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence
+
+## Generator writes
+python3 scripts/python/sync-mirrors.py --write --only shared -> ok shared == .specify/shared (141 files, byte-identical)
+python3 scripts/python/sync-mirrors.py --write --only scripts -> ok scripts == .specify/scripts (141 files, byte-identical; projections ok)
+python3 scripts/python/sync-mirrors.py --write --only skills/internal/analyze-artifacts -> ok (3 files, byte-identical)
+python3 scripts/python/sync-mirrors.py --write --only skills/external/sdd-loop-driver -> DIFF stage-prompts.md, dispatch-recipes.md; sync 2 files
+python3 scripts/python/regen-command-copies.py -> Regenerated command copies for 4 tools
+
+## Generator checks
+python3 scripts/python/sync-mirrors.py --check -> rc=0; all six pairs byte-identical; six projection checks ok
+python3 scripts/python/regen-command-copies.py --check -> rc=0; OK: all per-tool command copies match the source templates.
+
+## cmp source/mirror pairs (byte-identical)
+cmp shared/definitions/analyze-report-definitions.md .specify/shared/definitions/analyze-report-definitions.md -> rc=0
+cmp scripts/python/analyze-report-check.py .specify/scripts/python/analyze-report-check.py -> rc=0
+cmp skills/internal/analyze-artifacts/SKILL.md .specify/skills/internal/analyze-artifacts/SKILL.md -> rc=0
+cmp skills/internal/analyze-artifacts/references/validation-and-report.md .specify/skills/internal/analyze-artifacts/references/validation-and-report.md -> rc=0
+cmp shared/definitions/framework-map.md .specify/shared/definitions/framework-map.md -> rc=0
+cmp skills/external/sdd-loop-driver/references/stage-prompts.md .specify/skills/sdd-loop-driver/references/stage-prompts.md -> rc=0
+cmp skills/external/sdd-loop-driver/references/dispatch-recipes.md .specify/skills/sdd-loop-driver/references/dispatch-recipes.md -> rc=0
+
+## Per-tool analyze copies (generator-transformed, not plain copies)
+regen-command-copies.py --check rc=0 proves each of the four per-tool copies equals the generator output for templates/commands/analyze.md.
+Direct cmp templates/commands/analyze.md -> .claude|.github|.qoder|.opencode copy rc=1 is expected (frontmatter stripped / tool paths projected by the generator); not a drift.
+Each copy carries the owner pointer and fixed --spec-dir coverage form:
+.claude/commands/speckit.analyze.md: analyze-report-definitions=1 fixed-coverage-form=1
+.github/prompts/speckit.analyze.prompt.md: analyze-report-definitions=1 fixed-coverage-form=1
+.qoder/commands/speckit.analyze.md: analyze-report-definitions=1 fixed-coverage-form=1
+.opencode/command/speckit.analyze.md: analyze-report-definitions=1 fixed-coverage-form=1
+
+## Structural guard check
+SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --serial tests/contract/test_analyze_report_persistence.py::test_structure_mirrors_and_command_copies_clean -q -> captured in pkg2-gates.txt

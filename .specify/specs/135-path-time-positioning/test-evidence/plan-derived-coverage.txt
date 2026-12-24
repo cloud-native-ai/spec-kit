@@ -1,0 +1,20 @@
+# Plan-derived coverage evidence — 135-path-time-positioning (tasks stage, 2026-12-22)
+eas_members=74
+coverage_table_rows=80
+eas_members_uncovered=0
+affected_pinned_entries=6
+affected_pinned_targets:
+  tests/contract/test_skill_delegation_surfaces_contract.py::test_mirrors_and_contract_registration
+  tests/contract/test_declaration_facts.py::test_registration_is_additive_and_both_consumers_are_in_scope
+  tests/contract/test_structure_review_declarations.py::test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched
+  tests/contract/test_structure_review_declarations.py::test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched
+  tests/contract/test_structure_review_declarations.py::test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched
+  tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[implement]
+# 80 coverage rows = 74 Expected Artifact Set members + 6 Fact Impact Sweep affected hit entries (F-6 x5 + F-7 x1); zero EAS members uncovered; zero orphan entries.
+claims contracts/positioning-semantics.contract.md: count=14 unique=14 sorted=True range=C-01..C-14
+claims contracts/grammar-and-anchors.contract.md: count=19 unique=19 sorted=True range=C-15..C-33
+claims contracts/engine-interface.contract.md: count=15 unique=15 sorted=True range=C-34..C-48
+claims contracts/declaration-and-wiring.contract.md: count=14 unique=14 sorted=True range=C-49..C-62
+total_claims=62 unique=62
+# Recompute: awk '/^### Expected Artifact Set/,/^### Mirror Obligations/' plan.md | grep -c '^| `'  -> 74
+# Recompute: grep -cE '^- \*\*C-[0-9]+\*\*' contracts/*.md -> 14 + 19 + 15 + 14 = 62

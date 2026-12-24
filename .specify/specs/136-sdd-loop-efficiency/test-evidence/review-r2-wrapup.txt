@@ -1,0 +1,22 @@
+# Review round-2 wrap-up evidence — 136-sdd-loop-efficiency
+
+- **Run id**: `r20261222T154500Z-136a-r2`（与 round 1 `r20261222T154500Z-136a` 独立，避免 `(unit_id, run_id)` 去重混同）
+- **Run Determination**（`run-determination.py --action determine --complexity complex --feature 136-sdd-loop-efficiency --feature-id 136 --unresolved-red unknown --token-note not_evaluated --elapsed-note not_evaluated --json`，四单元均 rc 0，`persisted=true`；四轴如实 `not_evaluated`）：
+  - `/speckit.review` → `.specify/session/20261222T183951Z-run-determination-speckit-review-r20261222t154500z-136a-r2.md`
+  - `skill:review-sdd-process` → `.specify/session/20261222T183951Z-run-determination-skill-review-sdd-process-r20261222t154500z.md`
+  - `skill:review-feature-quality` → `.specify/session/20261222T183952Z-run-determination-skill-review-feature-quality-r20261222t154.md`
+  - `skill:code-review` → `.specify/session/20261222T183952Z-run-determination-skill-code-review-r20261222t154500z-136a-r.md`
+- **Exec Quant**（`exec-quant.py --action collect --run-id r20261222T154500Z-136a-r2 --format json`，四单元 rc 0，`resolution=explicit`）：
+  - `/speckit.review` → `.specify/exec-quant/records/20261222T183951405634Z-bfc21828.json`
+  - `skill:review-sdd-process` → `.specify/exec-quant/records/20261222T183951925212Z-88751e6f.json`
+  - `skill:review-feature-quality` → `.specify/exec-quant/records/20261222T183952441930Z-6f3d348a.json`
+  - `skill:code-review` → `.specify/exec-quant/records/20261222T183952960543Z-ebe33975.json`
+- **Feedback Record**（`feedback-utils.py --action record --feature 136-sdd-loop-efficiency --feature-id 136 --format json`，四单元 rc 0，`duplicate=false`，`should_prompt=true`）：
+  - `/speckit.review` → `.specify/feedback/20261222T184004Z-speckit-review.md`
+  - `skill:review-sdd-process` → `.specify/feedback/20261222T184005Z-skill-review-sdd-process.md`
+  - `skill:review-feature-quality` → `.specify/feedback/20261222T184005Z-skill-review-feature-quality.md`
+  - `skill:code-review` → `.specify/feedback/20261222T184005Z-skill-code-review.md`
+- **Threshold Notice**：`feedback-utils.py --action status --format json` → `should_prompt=true`（`open_count=103` / `threshold=10`，`framework_hat=true`）；无人值守非阻塞提示，未暂停、未自动传输。
+- **Token Reflection (token-efficiency)**：复用 round-1 95 模块/全量证据与 repair 的 95 模块复测读数；本轮仅跑 15 模块聚焦集（3.09s + 16.72s）、I1 单测（0.22s）、smoke（0.08s），未运行全量套件。
+- **Close-out receipt**：`.specify/retention/closeout/20261222T184010Z-r20261222T154500Z-136a-r2-136-sdd-loop-efficiency-review.md`
+- **State Sync Notice**：`SPINE_WRITE_MODE=transport`，本阶段不写状态脊；迁移已落两载体，状态脊由 driver 侧记录。

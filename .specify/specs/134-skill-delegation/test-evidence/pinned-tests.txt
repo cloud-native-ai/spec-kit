@@ -1,0 +1,210 @@
+# T082 — Re-pinned tests green and baseline comparison (134-skill-delegation)
+# captured_at: 2026-12-21T10:09:34Z
+# worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: 5118b611c0583fb2fc46e93f5228c2f636302259
+# clauses: contracts/postprocessing-and-delivery.contract.md#C-56
+
+## 1. Six re-pinned tests (named cases)
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh "tests/contract/test_sdd_loop_driver_skill.py::test_c3_skill_md_section_set" "tests/contract/test_non_regression_070.py::test_skill_sections_are_additive_only" "tests/contract/test_sdd_project_setup_skill.py::test_routing_skeleton" "tests/contract/test_sdd_house_keeping_skill.py::test_routing_skeleton" "tests/contract/test_declaration_facts.py::test_registration_is_additive_and_both_consumers_are_in_scope" "tests/contract/test_structure_review_declarations.py::test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched"`
+
+Exit code: 0
+
+Raw output (complete):
+```
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not slow" tests/contract/test_sdd_loop_driver_skill.py::test_c3_skill_md_section_set tests/contract/test_non_regression_070.py::test_skill_sections_are_additive_only tests/contract/test_sdd_project_setup_skill.py::test_routing_skeleton tests/contract/test_sdd_house_keeping_skill.py::test_routing_skeleton tests/contract/test_declaration_facts.py::test_registration_is_additive_and_both_consumers_are_in_scope tests/contract/test_structure_review_declarations.py::test_contract_yaml_registration_line_is_appended_and_existing_keys_are_untouched
+# test runner: mode=parallel workers=auto dist=load passes=1 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [6 items]
+
+......                                                                   [100%]
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 6 passed, 384 warnings in 6.65s ========================
+
+```
+
+Reading: 6 passed, 0 failed (one named test per re-pinned file: T074–T079).
+
+## 2. Related guard suite (10 files: 4 new guard modules + 6 pinned-test files)
+
+Command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_non_regression_070.py tests/contract/test_sdd_project_setup_skill.py tests/contract/test_sdd_house_keeping_skill.py tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py --names-out .specify/specs/134-skill-delegation/test-evidence/.pinned-current.tmp`
+
+Exit code: 1 (expected: only the two pre-existing baseline-known failures in `test_sdd_loop_driver_skill.py`; all 31 new guards and all 6 re-pinned tests pass)
+
+Raw output (complete):
+```
+# test runner exceptions: 1 declared serial test(s)
+# test runner: /usr/bin/python3 -m pytest -n auto --dist load -m "not serial and not slow" tests/contract/test_skill_delegation_owner_contract.py tests/contract/test_skill_delegation_validator_contract.py tests/contract/test_skill_delegation_surfaces_contract.py tests/integration/test_skill_delegation_postprocessing.py tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_non_regression_070.py tests/contract/test_sdd_project_setup_skill.py tests/contract/test_sdd_house_keeping_skill.py tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py
+# test runner: mode=parallel workers=auto dist=load passes=2 tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+created: 192/192 workers
+192 workers [117 items]
+
+........................................................................ [ 61%]
+.....F....F..................................                            [100%]
+=================================== FAILURES ===================================
+______________ test_the_goal_team_section_uses_the_binding_model _______________
+[gw55] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_the_goal_team_section_uses_the_binding_model():
+        text = _skill_text()
+    
+        assert GOAL_TEAM_HEADING in text, (
+            "the Goal/Team section is retitled to the binding model")
+        assert "Goal/Team（085）" not in text, "the retired section title is gone"
+    
+        section = text[text.index(GOAL_TEAM_HEADING):]
+        section = section[:section.index("\n\n")]
+        # Where the definitions land, under which binding, with both owners cited.
+        assert ".specify/anchoring/<slug>/goal.md" in section, (
+            "the goal archive layer is named")
+        assert ".specify/teams/<slug>/team.md" in section, (
+            "the team archive layer is named")
+>       assert BINDING_OWNER in section and TEAM_OWNER in section, (
+            "both concept owners are cited by path rather than restated")
+E       AssertionError: both concept owners are cited by path rather than restated
+E       assert ('shared/definitions/goal-definitions.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。' and 'skills/internal/create-team/references/conceptual-model.md' in '**Goal/Team（binding model）**：goal 与 team 都是**档案层**里的定义——goal 档案 `.specify/anchoring/<slug>/goal.md`、team 档案 `.specify...ope_spec_dir` 只经 goal 引擎的一次性迁移别名读取（引擎读旧键、写新键；别名在 094 之后的首个 minor 版本移除），MUST NOT 被静默丢弃，无法解析时按 `legacy-key-dangling` 失败。')
+
+tests/contract/test_sdd_loop_driver_skill.py:647: AssertionError
+_____________ test_c11_self_containment_no_runtime_framework_reads _____________
+[gw47] linux -- Python 3.11.11 /usr/bin/python3
+
+    def test_c11_self_containment_no_runtime_framework_reads():
+        for rel in [
+            "SKILL.md",
+            "references/dispatch-recipes.md",
+            "references/stage-prompts.md",
+        ]:
+            text = (SKILL_DIR / rel).read_text(encoding="utf-8")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if ".specify/" in line:
+                    context = line + "|" + \
+                        text.splitlines()[lineno - 2] if lineno > 1 else line
+>                   assert not re.search(r"MUST[^.]*\.specify/|必须先读|运行时必读", context), (
+                        f"{rel}:{lineno} reads like a runtime obligation on a framework path"
+                    )
+E                   AssertionError: references/dispatch-recipes.md:55 reads like a runtime obligation on a framework path
+E                   assert not <re.Match object; span=(26, 43), match='MUST 经 `.specify/'>
+E                    +  where <re.Match object; span=(26, 43), match='MUST 经 `.specify/'> = <function search at 0x7f36a71be3e0>('MUST[^.]*\\.specify/|必须先读|运行时必读', '- **测试入口（FR-036）**：任何测试执行 MUST 经 `.specify/scripts/bash/run-tests.sh`（缺省 xdist 形态；测试路径与其余参数原样转交，单测调试同样走 runner）；派发 brief MUST NOT 包含直接调用解释器级测试命令（裸测试 CLI 或 `-m` 模块入口）。|')
+E                    +    where <function search at 0x7f36a71be3e0> = re.search
+
+tests/contract/test_sdd_loop_driver_skill.py:433: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25: 192 warnings
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+FAILED tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+================= 2 failed, 115 passed, 384 warnings in 7.85s ==================
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 118 items / 117 deselected / 1 selected
+
+tests/contract/test_sdd_loop_driver_skill.py .                           [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../../../../../usr/local/lib/python3.11/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.11/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 1 passed, 117 deselected, 2 warnings in 17.60s ================
+# failed-name list written: .specify/specs/134-skill-delegation/test-evidence/.pinned-current.tmp (2 entries) passes=2
+
+```
+
+Current failed-name list (2 entries, from `--names-out`):
+```
+tests/contract/test_sdd_loop_driver_skill.py::test_c11_self_containment_no_runtime_framework_reads
+tests/contract/test_sdd_loop_driver_skill.py::test_the_goal_team_section_uses_the_binding_model
+
+```
+
+## 3. Baseline comparison (`comm -13` must be empty)
+
+Command:
+`LC_ALL=C comm -13 .specify/specs/134-skill-delegation/test-evidence/baseline-failed-implement.txt .specify/specs/134-skill-delegation/test-evidence/.pinned-current.tmp`
+
+Exit code: 0
+Output:
+```
+(empty)
+
+```
+
+Reading: 0 new failure names; current failed set ⊆ implement-entry baseline (33 names).
+
+## 4. Assertion strength (not weakened)
+
+`git diff --stat -- tests/contract/test_sdd_loop_driver_skill.py tests/contract/test_non_regression_070.py tests/contract/test_sdd_project_setup_skill.py tests/contract/test_sdd_house_keeping_skill.py tests/contract/test_declaration_facts.py tests/contract/test_structure_review_declarations.py`:
+```
+ tests/contract/test_declaration_facts.py             |  8 +++++++-
+ tests/contract/test_non_regression_070.py            |  4 ++++
+ tests/contract/test_sdd_house_keeping_skill.py       |  4 ++++
+ tests/contract/test_sdd_loop_driver_skill.py         |  4 ++++
+ tests/contract/test_sdd_project_setup_skill.py       |  4 ++++
+ tests/contract/test_structure_review_declarations.py | 10 ++++++++--
+ 6 files changed, 31 insertions(+), 3 deletions(-)
+```
+
+Assertion-line counts (`grep -c "assert "`, HEAD vs worktree):
+```
+tests/contract/test_sdd_loop_driver_skill.py HEAD=113 WORKTREE=113
+tests/contract/test_non_regression_070.py HEAD=10 WORKTREE=10
+tests/contract/test_sdd_project_setup_skill.py HEAD=74 WORKTREE=74
+tests/contract/test_sdd_house_keeping_skill.py HEAD=57 WORKTREE=57
+tests/contract/test_declaration_facts.py HEAD=77 WORKTREE=77
+tests/contract/test_structure_review_declarations.py HEAD=77 WORKTREE=79
+```
+
+Removed lines in the diff (all replaced by extended/stronger lines):
+```
+-        | POST_131_FACT_KEYS | POST_132_FACT_KEYS), (
+-        "pre-action-structure-review: shared/declarations/facts/pre-action-structure-review.yaml"
+-    # keys on top of the 131 baseline; the pre-existing keys stay untouched. The exact
+```
+
+- H2 pins (T074–T077): expected lists extended with `"Delegation Declaration"` immediately before `"Wrap-up"`; the equality assertions are unchanged.
+- `test_declaration_facts.py` (T078): exact allowed-key union extended with `| POST_134_FACT_KEYS`; `POST_110_FACT_KEYS | POST_131_FACT_KEYS` adjacency preserved; existing keys and `registered_facts` assertion unchanged.
+- `test_structure_review_declarations.py` (T079): last-line expectation re-pinned to `skill-delegation: ...`; 131 registration asserted at `lines[-2]`; `allowed_post_baseline` unioned with `"skill-delegation"`; baseline-key invariance loop and exact-set assertion unchanged.
+
+## Verdict
+
+PASS — the 6 re-pinned tests are green, assertions are not weakened, and `LC_ALL=C comm -13` against the implement-entry baseline is empty.

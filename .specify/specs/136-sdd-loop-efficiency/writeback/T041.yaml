@@ -1,0 +1,5 @@
+task: T041
+outcome: done
+run_id: r20261222T154500Z-136a
+evidence: ".specify/specs/136-sdd-loop-efficiency/test-evidence/scope-closure.txt ; verbatim recompute PASS (283/453/f7c47ced…2ade), gitignore-gate classify rc=0, violation count=0"
+at: "2026-12-22T17:45:24Z"

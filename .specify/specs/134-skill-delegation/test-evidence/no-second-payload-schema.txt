@@ -1,0 +1,48 @@
+# No-second-payload-schema predicate — 134-skill-delegation (T023)
+# captured_at: 2026-12-21T09:18:00Z
+# contract: contracts/forms-and-contracts.contract.md#C-20 (FR-011, FR-032, SC-003)
+# subject: shared/definitions/skill-delegation-definitions.md
+# cwd: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/134-skill-delegation
+# HEAD: d9df01eba0e1dd7ae0a6769d52a9e77fdd69e0fa (verification run on the uncommitted T021/T022 owner-doc edit)
+# method:
+#   [1] Parse the `### Input payload field table` rows of the owner page; assert every data row carries
+#       an existing-owner pointer (`*.md` or `§`) and that every backticked `.md` path resolves in the
+#       tree (glob pointers expand to >= 1 file).
+#   [2] Compute the change set against baseline 9be09ff18 plus untracked files; scan changed paths for
+#       new schema files (`.schema*`, `schema|payload-schema|input-payload-schema|second-envelope.{json,yaml,yml}`),
+#       scan the repository for `*skill-delegation*` schema files, and scan changed-file content for
+#       second-envelope/payload-schema definitions (`payload_schema`, `payload-schema`, `second_envelope`,
+#       `second-envelope`, `input_payload_schema`, `input-payload-schema` followed by `:` or `=`).
+# --- raw verification output (complete) ---
+[1] input payload field table rows: 11
+  row 1: pointer_ok=true existing=True :: Target skill reference (目标技能引用) -> `shared/definitions/skill-reference-definitions.md`
+  row 2: pointer_ok=true existing=True :: Bounded responsibility and task boundary (有界职责与任务边界) -> `skills/external/sdd-loop-driver/references/stage-prompts.md`
+  row 2: pointer_ok=true existing=True :: Bounded responsibility and task boundary (有界职责与任务边界) -> `shared/definitions/superagent-definitions.md`
+  row 3: pointer_ok=true existing=True :: Authoritative docs / brief (权威文档 / 简报) -> `skills/external/sdd-loop-driver/references/stage-prompts.md`
+  row 3: pointer_ok=true existing=True :: Authoritative docs / brief (权威文档 / 简报) -> `templates/commands/*.md`
+  row 4: pointer_ok=true existing=True :: Parameters and context (参数与上下文) -> `templates/commands/*.md`
+  row 4: pointer_ok=true existing=True :: Parameters and context (参数与上下文) -> `shared/definitions/subagent-definitions.md`
+  row 5: pointer_ok=true existing=True :: Caller and chain identity (调用者与链身份) -> `shared/definitions/superagent-definitions.md`
+  row 5: pointer_ok=true existing=True :: Caller and chain identity (调用者与链身份) -> `shared/workflow/feedback-step.md`
+  row 6: pointer_ok=true existing=True :: Write line / write domain and concurrency declaration (写线/写域与并发声明) -> `shared/definitions/subagent-definitions.md`
+  row 6: pointer_ok=true existing=True :: Write line / write domain and concurrency declaration (写线/写域与并发声明) -> `shared/definitions/subagent-definitions.md`
+  row 7: pointer_ok=true existing=True :: Return contract and return channel (回传契约与返回通道) -> `shared/definitions/superagent-definitions.md`
+  row 7: pointer_ok=true existing=True :: Return contract and return channel (回传契约与返回通道) -> `skills/external/sdd-loop-driver/references/stage-prompts.md`
+  row 8: pointer_ok=true existing=True :: Applicable decision block (适用的决策块) -> `shared/definitions/decision-definitions.md`
+  row 9: pointer_ok=true existing=True :: Fast-fail clause and four injections (快速失败条款与四注入) -> `shared/guidelines/fast-fail.md`
+  row 9: pointer_ok=true existing=True :: Fast-fail clause and four injections (快速失败条款与四注入) -> `shared/definitions/subagent-definitions.md`
+  row 9: pointer_ok=true existing=True :: Fast-fail clause and four injections (快速失败条款与四注入) -> `shared/guidelines/reporting-obligations.md`
+  row 9: pointer_ok=true existing=True :: Fast-fail clause and four injections (快速失败条款与四注入) -> `shared/definitions/re-anchoring-definitions.md`
+  row 10: pointer_ok=true existing=True :: Role downlink (seven-field downlink, 七字段下行) -> `shared/definitions/superagent-definitions.md`
+  row 11: pointer_ok=true existing=True :: Workdir harness triple (workdir harness 三件套, `isolated-subagent` only) -> `shared/definitions/subagent-definitions.md`
+rows_with_existing_owner_pointer: 11 / 11
+INPUT_FIELD_ROWS_ALL_OWNED: PASS
+
+[2] change set baseline 9be09ff18 + untracked: 34 paths
+schema_file_hits: 0
+repo_skill_delegation_schema_files: 0 []
+second_envelope_definition_hits: 0
+NO_SECOND_PAYLOAD_SCHEMA: PASS
+# exit_code: 0
+# reading: every input field row carries a resolving existing-owner pointer (11/11); zero new schema
+# files and zero second-envelope definitions in the change set.

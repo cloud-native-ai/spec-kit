@@ -1,0 +1,20 @@
+# verbatim commission check — 2026-12-22
+# method: extract payload between `User description: "` and line-end closing quote from requirements.md **Input** line; compare byte-for-byte with brief-requirements.md §1.2 canonical anchor
+requirements_line_present: True
+canonical_payload_chars: 283
+canonical_payload_bytes_utf8: 453
+canonical_payload_sha256: f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+requirements_payload_chars: 283
+requirements_payload_bytes_utf8: 453
+requirements_payload_sha256: f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+byte_identical: True
+compare_rc: 0
+# T041 recompute — 2026-12-23 (implement-wp07)
+# method: re-extract payload between `User description: "` and line-end closing quote from requirements.md **Input** line
+requirements_line_present: True
+recompute_requirements_payload_chars: 283
+recompute_requirements_payload_bytes_utf8: 453
+recompute_requirements_payload_sha256: f7c47ced7da9c563e33ece6ffbba9362073784e0766e46e16e278423e6ff2ade
+recompute_matches_existing_verbatim_check: True
+recompute_match_expected_283_453_f7c47ced: True
+recompute_verdict: PASS

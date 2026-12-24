@@ -1,0 +1,26 @@
+# SC-010 allowed-delta amendment evidence — 135-path-time-positioning (analyze repair-r1)
+# Date: 2026-12-22 · scope: a3-F002 repair (glossary term update class)
+
+reason: |-
+  a3-F002 — C-04/C-61/DoD-7/T087 require an implement-wrap-up glossary term entry in
+  .specify/glossary.md, but the frozen EAS snapshot (74 members) contains no glossary path.
+  Repair adds ONE named allowed-delta class in SC-010 (and T088 / DoD-8 / Plan-Derived
+  Coverage note): glossary term update class — exact path .specify/glossary.md only,
+  for this feature's implement-wrap-up term entry; no other existing file or term is
+  authorised. The frozen EAS snapshot is NOT rewritten and keeps its original semantics.
+
+frozen_eas_snapshot: .specify/specs/135-path-time-positioning/test-evidence/eas-snapshot-366986a26.txt
+eas_source_commit: 366986a26
+eas_member_count: 74
+eas_list_sha256_recomputed: 758415ad484580784f364f83856a526a263cdfdff403cccbafcb9fc0c50837b9
+eas_list_sha256_matches_header: True
+glossary_entries_in_eas_snapshot: 0
+
+gi_tracked_glossary_cmd: git ls-files --error-unmatch .specify/glossary.md
+gi_tracked_glossary_rc: 0
+gi_tracked_glossary_path: .specify/glossary.md
+
+sc010_formula_note: SC-010 allowed-delta set = EAS snapshot members ∪ spec-subtree evidence class ∪ stage wrap-up records ∪ declared existing-guard updates ∪ glossary term update class (exact path .specify/glossary.md only).
+owning_task: T087 (glossary protocol entry); T088 (scope-closure classification admits the named class)
+dirty_file_baseline_unchanged: test-evidence/dirty-file-baseline.txt
+verbatim_check_unchanged: test-evidence/verbatim-check.txt

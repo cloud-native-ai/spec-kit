@@ -1,0 +1,90 @@
+# T039 — No-state and explicit-invocation boundary readings (pkg4)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg4` · attempt `pkg4-a1`
+- date: 2026-12-22
+- subject: `scripts/python/path-time-positioning.py` (framework source; mirror under `.specify/scripts/python/`)
+
+## A. Persistent state / database / cache / scheduler scan (engine source)
+
+```text
+$ grep -nE '^[[:space:]]*import[[:space:]]+(sqlite3|shelve|pickle|socket|urllib|requests|sched)([[:space:]]|$)|^[[:space:]]*from[[:space:]]+(sqlite3|shelve|pickle|socket|urllib|requests|http|sched)[[:space:]]+import|shell[[:space:]]*=[[:space:]]*True|time\.sleep[[:space:]]*\(' scripts/python/path-time-positioning.py
+NO_FORBIDDEN_PATTERN_MATCHES
+$ grep -nE '^[[:space:]]*(import|from)[[:space:]]+(threading|multiprocessing|asyncio|sched)\b|\bdaemon\b|\bcron\b|\bschedule\b' scripts/python/path-time-positioning.py
+NO_SCHEDULER_OR_BACKGROUND_PATTERN
+```
+
+## B. Zero-write / read-only surface
+
+```text
+$ grep -n "sys.dont_write_bytecode" scripts/python/path-time-positioning.py
+5:sys.dont_write_bytecode = True
+$ grep -nE '^(import|from) ' scripts/python/path-time-positioning.py
+3:import sys
+7:import argparse
+8:import json
+9:import os
+10:import re
+11:import stat
+12:import subprocess
+13:from pathlib import Path
+20:from script_interface_cli import add_version_argument, configure_parser, read_version, version_text
+21:import declaration_reader
+$ grep -nE 'open\(|write_text|write_bytes|mkdir|makedirs|NamedTemporaryFile|tempfile|touch\(|unlink\(|rename\(|replace\(' scripts/python/path-time-positioning.py
+417:    return text.replace("%", "%25").replace("#", "%23")
+679:        with open(path, "rb"):
+```
+
+The only filesystem `open` is read-only (`"rb"`) probing the index; `replace` hits are
+string escaping, not filesystem renames. No cache/index/log/lock/temp writers exist.
+
+## C. Explicit invocation only
+
+```text
+$ /usr/bin/python3 scripts/python/path-time-positioning.py
+rc=2
+stdout_bytes=0
+stderr=path-time-positioning: missing required option: --action
+```
+
+No default action fires without arguments; `-h`/`--help`/`--version` are zero-side-effect
+answers (`script-interface-check.txt`).
+
+## D. No persistent state / no record mutation probe
+
+Temp fixture repo + scratch cwd outside the worktree; `resolve` and `check` invoked
+(combined rc=1 because one batch item is `path-absent`, expected):
+
+```text
+tree_state_identical=true
+tree_entries=45
+```
+
+`git status --porcelain` and `git diff --name-only` hashes of the engine worktree before
+and after an explicit invocation:
+
+```text
+status_hash_before=0d67ae6b3815d075f7a683f7d49f90affb8dfe599a499ad99c1c0bc2888a3f45
+status_hash_after=0d67ae6b3815d075f7a683f7d49f90affb8dfe599a499ad99c1c0bc2888a3f45
+diff_names_hash_before=0f08da10914baf3f068f85254a345a88f96bd397974a346894c28e9155a3221b
+diff_names_hash_after=0f08da10914baf3f068f85254a345a88f96bd397974a346894c28e9155a3221b
+records_unchanged=true
+```
+
+No evidence/journal/state-spine/feature-registry record was created or modified.
+
+## E. No new command / skill surface
+
+```text
+templates/commands path_time_positioning_files=0
+.claude/commands path_time_positioning_files=0
+.github/prompts path_time_positioning_files=0
+.qoder/commands path_time_positioning_files=0
+.opencode/command path_time_positioning_files=0
+skills/external path_time_positioning_entries=0
+skills/internal path_time_positioning_entries=0
+```
+
+## F. Guard verification
+
+`tests/contract/test_path_time_positioning_engine.py::test_no_state_explicit_invocation`
+passed in the T041 run (`us3-guards.txt`, 15 passed, rc=0).

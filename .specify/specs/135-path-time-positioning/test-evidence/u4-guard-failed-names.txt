@@ -1,0 +1,2 @@
+tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present

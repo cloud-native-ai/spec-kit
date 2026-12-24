@@ -1,0 +1,66 @@
+# Dated spec readings for checklist stage — 135-path-time-positioning — 2026-12-22
+# worktree: . (branch 135-path-time-positioning; stage_base=9c55d1b9498ff344576df8d0ada8fbd9e1505d17; feature base a7fce6aaf444f694ac2db22a59942d4a67d8eb2b)
+# All values measured read-only on 2026-12-22 from this worktree.
+
+## requirements.md
+file_lines: 461 (validate-requirements scanned: 462)
+FR: 23
+SC: 10 (final 6 / supporting 4)
+user_stories: 6
+acceptance_scenarios: 27
+edge_cases: 26
+assumptions_A: 17
+runtime_stack_RS: 8
+execution_premises_EP: 6 (verified 5 / unverified 1)
+open_questions_Q: 4 (resolved 2 / deferred 2)
+clarifications_Q_lines: 9
+shared_strings_STR: 6
+FR_definition_rows_total: 33
+requirements_boundary_table_rows: 13
+requirements_adoption_table_rows: 14
+explicit_exclusions: 9
+key_entities: 8
+requirements_C_clause_tokens: 0
+input_payload_chars: 114
+input_payload_bytes: 306
+input_payload_sha256: ee0372b287d6eb3aa0614c32402ac2d2d6e0a94dca9cf07f16e71840c5c3a22d
+input_line_chars: 145
+
+## plan.md / contracts / tasks / registry
+plan_lines: 534
+expected_artifact_set_members: 74
+decision_tensions: 4
+fact_impact_sweep_entries: 11
+contracts: 4 files / 62 clauses -> positioning-semantics.contract.md=14(C-01..C-14); grammar-and-anchors.contract.md=19(C-15..C-33); engine-interface.contract.md=15(C-34..C-48); declaration-and-wiring.contract.md=14(C-49..C-62)
+data_model: 12 E / 17 I / 28 V
+quickstart_scenarios: 9 (S-1..S-9)
+feature_ref_lines: 123
+tasks_lines: 472
+tasks_checkbox_rows: 90
+tests_mode_on: yes (1 occurrence in tasks.md)
+task_green_tags: 67 occurrences / 62 distinct C-01..C-62 clause ids
+pinned_existing_test_files_in_plan: 4 (test_declaration_facts.py, test_structure_review_declarations.py, test_skill_delegation_surfaces_contract.py, test_stage_class_wiring.py)
+new_guard_modules_in_plan: 6
+features_data_rows: 128
+total_features_header: 128
+feature_135_status: Planned
+feature_detail_files: 119
+eas_snapshot: test-evidence/eas-snapshot-366986a26.txt (source_commit 366986a26; member_count 74; list_sha256 758415ad484580784f364f83856a526a263cdfdff403cccbafcb9fc0c50837b9)
+
+## checklist-stage target readings
+boundary_table_mapping: FR-004 enumerates adjacent concepts; FR-004 expansion table has 13 data rows (measured); FR-004 uses "至少以下" (occurrences=1); plan C-06 requires >=13 rows
+adoption_table_mapping: requirements adoption table has 14 data rows (measured); FR-014 enumerates 15 facets with review/verification/checkpoint/state-spine/seal merged into one table row; FR-014 uses "至少覆盖" (occurrences=1)
+anchor_error_partition_asymmetry: FR-006 and Edge Cases map format illegal anchor -> unsafe-path; FR-008 lists unknown anchor kind / empty anchor value under invalid-locator (parse); requirement term 非法锚点 occurrences=9
+uppercase_hex_category: FR-006 states 大写或混合大小写十六进制不属提交 ID 类 (occurrences=1); explicit closed category assignment for parse/resolve (invalid-locator vs revision-unresolvable) is not stated in requirements
+parse_without_repo_vs_object_format: FR-007 parse does not access a repository; FR-010 requires full commit ID length to match repository object format (40/64); Edge Cases assign the length-mismatch failure (revision-unresolvable) at resolve level
+control_char_boundary: FR-012 names NUL 与控制字符 (occurrences of 控制字符=4) without a closed code-point range; plan C-18 fixes ord < 0x20 or 0x7F
+content_identity_only_partition: FR-005 / Edge Cases assign content-identity-only input to invalid-locator; FR-008/FR-009 assign malformed structured input and format-invalid content identity to exit 2; the exception is stated in FR-005 but precedence against missing-required-field is not defined in FR-008/FR-009
+fr019_condition_table_tension: FR-019 contains 第二份封闭元组 (occurrences in requirements=7) and 自身条件表 (occurrences=1); Clarifications / plan C-41 and T-002 record the tradeoff
+fact_statement_domains: FR-019 names 4 closed domains (锚点种类/结果类别/时间输入类别/规范形态 token) under 至少含 (occurrences=1); plan data-model E-08 and C-49 have 7 statement keys (actions, anchor_kinds, time_input_categories, result_categories, workspace_observations, canonical_form_tokens, exit_codes)
+fact_load_repo: requirements does not state which repository supplies the declaration fact; plan C-41 fixes the engine's own repository (find_repo of engine path, not the target --repo)
+wiring_roster_only_in_plan: FR-016 requires plan Fact Impact Sweep to fix the minimal wiring list; plan fixes 16 source files (3 shared workflow + 3 command templates + 10 skills) and agent-template exclusion (C-54)
+docs_sync_outcome: FR-022 requires docs-sync evaluation per existing flow; plan C-14 records expected outcome 无需记录
+test_repin_vs_guard_strength: FR-017 permits necessary assertion updates in the same change and discloses them; FR-021 says existing guards must not be weakened; plan C-59 re-pins 4 existing tests
+tests_mode_origin: Tests Mode ON occurrences in tasks.md=1 / in requirements.md=0; requirements cites constitution Principle IV in 既有约束 and FR-021 requires red/green fixtures
+sc010_snapshot_placeholder: SC-010 references test-evidence/eas-snapshot-<sha>.txt and list_sha256 placeholders; committed snapshot is test-evidence/eas-snapshot-366986a26.txt (source_commit 366986a26; member_count 74; list_sha256 758415ad)
+search_terms_commands: read-only python regex/string scans over requirements.md / plan.md / contracts / tasks.md / features.md in this worktree (no writes)

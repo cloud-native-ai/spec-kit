@@ -1,6 +1,6 @@
 ---
 name: sdd-house-keeping
-description: "对 SDD 项目做周期性 house-keeping 与记录回收清理（speckit.sanitize）。当用户提到项目管家、定期维护、清理并核对项目时使用。"
+description: "SDD 项目 house keeping（sdd-house-keeping）：周期性维护与记录回收清理（retention cleanup，speckit.sanitize）。当用户提到项目管家、定期维护、清理并核对项目时使用。"
 skill_id: "<SKILL:.specify/skills/sdd-house-keeping/SKILL.md>"
 classification: external
 ---
@@ -142,6 +142,10 @@ This skill is an Execution Subject. Own-run observations (execution friction, mi
 - `no_args` (session-or-status-summary): 以自然语言给出「This skill can run periodic house-keeping on a target SDD project」的当前状态或可执行结果摘要；没有可汇总内容时如实说明；不打印 usage 矩阵。
 - `unclear_input` (one-clarifying-question): 只提出一个能区分意图的具体问题（目标或范围二选一），不猜测执行；回答后按本技能声明的入口继续。
 - `unattended` (honest-stop): 无人值守时如实说明缺少的输入与已完成范围后停止，不阻塞等待、不代为回答。
+
+## Delegation Declaration
+
+- `run-agent` — 远端拓扑经外部子代理派发 H2/H3 命令时触发
 
 ## Wrap-up
 

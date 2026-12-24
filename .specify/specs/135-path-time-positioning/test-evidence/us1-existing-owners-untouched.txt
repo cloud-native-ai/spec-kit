@@ -1,0 +1,53 @@
+# T016 — existing owner docs read-only check + second-definition/closed-set scan (pkg2)
+
+- line: `135-path-time-positioning` · run `r20261222T101738Z-135a` · package `pkg2` · attempt `pkg2-a1`
+- date: 2026-12-22
+- feature base: `a7fce6aaf444f694ac2db22a59942d4a67d8eb2b`
+- scope: 10 existing owner/carrier files (the three C-51 workflow edits remain for the later wiring package) + new owner doc `shared/definitions/path-time-positioning-definitions.md` (and its byte-identical mirror)
+
+## Command and output
+
+```text
+$ git diff --exit-code a7fce6aaf444f694ac2db22a59942d4a67d8eb2b -- shared/definitions/pinning-definitions.md shared/definitions/skill-reference-definitions.md shared/definitions/anchor-definitions.md shared/definitions/goal-definitions.md shared/workflow/evidence-step.md skills/internal/collect-evidence/references/evidence-contract.md shared/declarations/facts/journal-format.yaml docs/concepts/documentation-model.md shared/guidelines/checklist-methodology.md shared/workflow/acceptance-hardening.md
+rc=0   # empty diff: all 10 existing owner/carrier files byte-identical to feature base
+
+$ grep -nE 'Path-Time Positioning|spatiotemporal positioning|path-time locator|时空定位' <10 existing owner files>
+rc=1 (no output = zero hits)
+
+$ grep -nE '空间组件.*时间组件|spatial component.*temporal component' <10 existing owner files>
+rc=1 (no output = zero hits)
+
+$ grep -nE '#line=|#heading=|#symbol=|%25|%23' <10 existing owner files>
+rc=1 (no output = zero hits)
+
+$ python3 - <<'PY'  # closed-set restatement scan over the 10 existing owners (same predicates as owner guard: >=4 result categories; >=3 anchor tokens; both escape tokens)
+...
+PY
+closed_set_restatement_violations: 0
+
+$ grep -c '^## Definition and Components(定义与组成)$' shared/definitions/path-time-positioning-definitions.md
+1
+$ grep -n '^## ' shared/definitions/path-time-positioning-definitions.md | sort | uniq -d | wc -l
+0
+$ grep -n '^## ' shared/definitions/path-time-positioning-definitions.md
+3:## Owner Declaration(所有者声明)
+22:## Definition and Components(定义与组成)
+41:## Live Path Reference vs Time-Frozen Reference(活路径引用与时间冻结引用)
+62:## Adjacent Concept Boundaries(相邻概念边界)
+
+$ cmp shared/definitions/path-time-positioning-definitions.md .specify/shared/definitions/path-time-positioning-definitions.md
+rc=0
+```
+
+## Notes
+
+- Second definition point: zero hits in the 10 existing owners. The new owner doc carries exactly one
+  `## Definition and Components(定义与组成)` heading and no duplicated H2 heading (4 chapters at this
+  pkg2 stage; later packages append the remaining fixed-order chapters).
+- Closed-set restatement: zero hits in the 10 existing owners under the owner guard's own predicates
+  (`_scan_second_definition` thresholds: >=4 result categories, >=3 anchor-kind tokens `#line=`/`#heading=`/`#symbol=`,
+  and both `%25` + `%23`). Note: the guard's own `_shipped_texts()` scan also scans the new machine
+  value-domain fact `shared/declarations/facts/path-time-positioning.yaml` (which legitimately owns all 11
+  `result_categories` and the two escape tokens per C-49 / E-08 / T012) and pre-existing immutable owner
+  headings — reported as ANOMALY in the pkg2 return; no test was modified.
+- Mirror parity for the owner doc (`cmp` rc 0) is also recorded in `pkg2-owner-doc-and-mirrors.txt`.

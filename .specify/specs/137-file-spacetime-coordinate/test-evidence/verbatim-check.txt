@@ -1,0 +1,12 @@
+# verbatim commission check — 2026-12-23
+# method: extract payload between `User description: "` and the closing quote after 的格式 from requirements.md **Input** line; compare byte-for-byte with brief canonical repr
+requirements_line_present: True
+canonical_payload_chars: 195
+canonical_payload_bytes_utf8: 423
+canonical_payload_sha256: 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+requirements_payload_chars: 195
+requirements_payload_bytes_utf8: 423
+requirements_payload_sha256: 08479d9bfd1ee40ffc3866410f2852efe3b694d17b073f5de81bfff7d0a00898
+byte_identical: True
+compare_rc: 0
+recompute_verdict: PASS

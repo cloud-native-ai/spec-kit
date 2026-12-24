@@ -1,0 +1,13 @@
+# Closure attribution — 126-analyze-report-persistence
+
+**Date**: 2026-12-23 (UTC)
+**Workdir**: `.specify/.tmp/sdd-loop/worktrees/126-analyze-report-persistence`
+**Inputs**: `test-evidence/closure-full-run.txt` (285 failed / 11134 passed vs recorded baseline 282 → 3 new failure names), `test-evidence/closure-new-failures.txt`, `test-evidence/closure-new-isolation.txt` (serial isolation rerun of the 3 names: `test_stage_class_wiring.py .....F.`, `test_humanize_command_surface.py F`, `test_lifecycle_detach_reattach.py .`).
+
+## New-failure attribution (3 = 2 deterministic 126-caused + 1 flaky)
+
+| Test | Class | Evidence | Attribution |
+|------|-------|----------|-------------|
+| `tests/contract/test_stage_class_wiring.py::test_stripping_the_card_restores_the_baseline_bytes[analyze]` | deterministic, 126-caused — fixed | full run + isolation both red with stripped sha `1afe5a14…ccf` vs pinned `be7cc9a7…f826` | 126 US5 (T019–T020) intentionally edits `templates/commands/analyze.md` body outside the 077 wiring card (`--spec <spec-dir>` → `python3 .specify/scripts/python/account-clause-coverage.py --spec-dir <spec-dir>` + persisted-report pointer). Independently re-measured with the module's own `strip_wiring`: stripped sha = `1afe5a14276e4b65891032b8e7e9947cd6e1704a1d67d4fbebd43ba94b763ccf`. `BASELINE_SHA256["analyze"]` re-pinned (re-measure, not drop); assertion shape unchanged. |
+| `tests/contract/test_humanize_command_surface.py::test_wc13_stage_class_pin_remeasured` | deterministic, 126-caused (same root) — fixed | full run + isolation red for stem `analyze` (`loop STAGE_STEMS` reads `module.BASELINE_SHA256[stem]`) | WC-13's loop requires the stripped-body pin to hold; cleared by the same analyze `BASELINE_SHA256` re-measurement (its humanize byte pin is untouched and remains green). |
+| `tests/contract/test_lifecycle_detach_reattach.py::test_lc_04_reservation_concurrent_single_winner` | flaky — concurrency race, not 126-caused; not fixed | full run: among 6 concurrent `reserve` subprocesses one exited rc 6 with `{"error": {"code": 6, "message": "unreadable registry JSON: Expecting value: line 1 column 1 (char 0)"}}` while 4 were refused (expected 5) and 1 won; serial isolation rerun passed (`test_lifecycle_detach_reattach.py .`) | The failure is a concurrent-writer read of a registry JSON file mid-write (empty/partial read → JSON parse error), independent of 126: this line does not touch the line-registry reserve/write path, and the test passes in isolation on the same tree. Attributed as pre-existing flaky concurrency race; left unfixed in this line per scope. |

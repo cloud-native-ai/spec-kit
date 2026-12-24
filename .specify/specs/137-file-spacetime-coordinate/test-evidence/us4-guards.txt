@@ -1,0 +1,35 @@
+# US4 Guards Evidence — 137-file-spacetime-coordinate (implement pkg3, T029–T038)
+
+- Date: 2026-12-23
+- Tasks: T029, T030, T031, T032, T033, T034, T035, T036, T037, T038
+- Working directory: worktree 137-file-spacetime-coordinate (branch `137-file-spacetime-coordinate`)
+
+## T029 — owner chapter `Resolution and Validation Semantics`
+
+Rewritten in place in `shared/definitions/path-time-positioning-definitions.md`: four closed actions; 9 closed result categories with failure presentation (no fake success/downgrade/fallback); exit codes 0/1/2 with `2 > 1 > 0` priority; empty input set exit 2 without `resolved`; fixed single-item decision order and no partial success; batch input order + 0-based `index` + independent duplicates + UTF-8 byte-sorted canonical lists + summary consistency; read-only zero-write/offline/fetch-free/Git-state-free determinism; declaration-fact three-layer startup validation with layer A1 CLI usage/option matrix (hardcoded option-domain tuple in `_validate_matrix` allowed and required, not a second member vocabulary), layer A2 schema/key-set/type + protocol scalar constants (`scheme_prefix`/`filepath_hash_separator`, exit codes 0/1/2), layer B four member vocabularies from the fact read result as sole emission/classification/dispatch vocabulary with no hardcoded parallel runtime member table or set/key-set equality assertion; error templates pointer to `contracts/engine-interface.contract.md`.
+
+## T030–T037 — engine implementation notes
+
+- T030: fixed English locator error templates and deterministic bounded stderr (`path-time-positioning: ` prefix); no anchor/content-identity message templates; fact-load error detail sanitized of absolute engine-repo paths.
+- T031: `result` emission gated against the fact `result_categories` vocabulary (`_require_member`); parse/format success omit `result`; non-`resolved` never on exit 0; exit 2 input/usage errors stderr-only with empty stdout; environment envelopes (`not-a-git-repo`/`unreadable`) on stdout with exit 2; priority `2 > 1 > 0`.
+- T032: fixed evaluation order (usage/option matrix -> fact load -> structured shape -> repository context -> per-locator judgement); no partial success; check stable input order, 0-based `index`, duplicates independent, consistent summary; deterministic double-run output in text and JSON.
+- T033: three-layer startup validation — layer A1 local option-domain tuple in `_validate_matrix`; layer A2 fact structural/key-set/protocol-scalar validation via `declaration_reader`; layer B reads statement from fact and gates every emitted result/classification/workspace/action member through the read fact (no hardcoded parallel member table). Probe: subset removal of `resolved` / `mutable-ref` / `not-applicable` / `check` fails closed with exit 2 and empty stdout; superset append (`extra-category`) is ignored and never emitted (expected sacrifice).
+- T034: `sys.dont_write_bytecode = True` before sibling imports; zero writes; offline/fetch-free read-only argv-array Git queries with fixed environment (`--no-optional-locks`, `GIT_OPTIONAL_LOCKS=0`, `GIT_TERMINAL_PROMPT=0`, `LC_ALL=C`, `GIT_NO_LAZY_FETCH=1`); lowercase hex object ids; verbatim filepath/locator/hash; no absolute paths/timestamps in messages.
+- T035: Script Interface Contract compliance (four-label help, single-line `--version`, undeclared options exit 2 before any read, fail-closed exit 2); standalone checker evidence in `.specify/specs/137-file-spacetime-coordinate/test-evidence/script-interface-check.txt`.
+- T036: repository discovery only from explicit `--repo`; `not-a-git-repo`/`unreadable` envelopes exit 2 before per-locator judgement; nested worktree own gitdir/HEAD/object store; bare repo `not-applicable`; no engine-path/`.specify/` ancestor self-location; no persistent state/cache/lock/log; explicit invocation only.
+- T037: no-anchor/content-identity surface readings in `.specify/specs/137-file-spacetime-coordinate/test-evidence/us4-no-anchor-surface.txt` (zero hits for `anchor_kinds`/`anchor-unresolvable`/`content-mismatch`/`content_identity` across engine, owner, fact; zero help flags; single closed four-action entry; selector-form text exit 1 `invalid-locator`; structured removed keys malformed exit 2).
+
+## T038 guard tests (unique test entry, targeted --workers 4)
+
+command:
+`SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_path_time_positioning_engine.py --workers 4`
+exit_code: 0
+result: `24 passed in 6.50s`
+raw_output: `.specify/specs/137-file-spacetime-coordinate/test-evidence/us4-guards.raw.txt`
+
+## Mirror projection (fact and engine, byte-identical)
+
+- `python3 scripts/python/sync-mirrors.py --check` -> rc 0, no drift vs T002 baseline (`tasks-baseline-mirrors.txt`); all trees `ok` (templates 23, skills/external 540, skills/internal 163, agents 20, scripts 146, shared 152).
+- `cmp shared/declarations/facts/path-time-positioning.yaml .specify/shared/declarations/facts/path-time-positioning.yaml` -> rc 0
+- `cmp scripts/python/path-time-positioning.py .specify/scripts/python/path-time-positioning.py` -> rc 0
+- `python3 scripts/python/regen-command-copies.py --check` -> rc 0

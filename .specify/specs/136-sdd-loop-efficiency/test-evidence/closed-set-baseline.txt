@@ -1,0 +1,86 @@
+# Read-Only Closed-Set & Runner Fact Baseline — 136-sdd-loop-efficiency (implement PKG-0, T005)
+
+- **Date**: 2026-12-23
+- **Line / Run / Attempt**: `136-sdd-loop-efficiency` / `r20261222T154500Z-136a` / `pkg0-a1`
+- **HEAD**: `03dd0f99fdeb5e0691feda71ba0da51e3eed9b5d`
+- **Task**: T005 — 承载 FR-017, FR-019
+- **Mode**: read-only verification; no edits performed.
+
+## 1. `shared/declarations/facts/serial-reason.yaml`
+
+- `fact: serial-reason`, `kind: ordered-operator-table`
+- groups: `condition-bound`, `factual`
+- `condition_index`: `FR-005(b)`, `FR-005(c)`, `FR-005(d)`, `FR-005(e)`
+- Closed codes — exactly **6**, declaration order:
+  1. `dependency-edge` (condition-bound; condition FR-005(b); meaning "an unsatisfied dependency edge keeps a unit blocked"; evidence_form `dependency-edge`)
+  2. `write-conflict` (condition-bound; condition FR-005(c); meaning "write domains intersect and no isolation form is declared"; evidence_form `write-conflict`)
+  3. `host-no-parallel` (condition-bound; condition FR-005(d); meaning "the host cannot run units in parallel and no external-process form is used"; evidence_form `host-probe`)
+  4. `budget-reserve` (condition-bound; condition FR-005(e); meaning "the slot budget after the verifier reserve is below two"; evidence_form `budget-readings`)
+  5. `single-unit` (factual; meaning "the representable unit set has size 0 or 1, so there is nothing to run concurrently"; evidence_form `unit-set`)
+  6. `mechanism-not-yet-landed` (factual; meaning "the concurrency mechanism itself is not yet available in this run"; evidence_form `unit-set`; extra field `missing_mechanism`)
+- consumers: `scripts/python/concurrency-check.py`, `tests/contract/test_concurrency_serial_reason.py`
+- No new codes beyond the 6-closed set.
+
+## 2. `shared/declarations/facts/concurrency-slot-and-reserve.yaml`
+
+- `fact: concurrency-slot-and-reserve`, `kind: threshold`
+- `slot_cap_default: 6`
+- `verifier_reserve: 1`
+- `reserve_deduction`: pre-dispatch, from the slot budget
+- `unit_budget`: `unit: max_turns`, `min: 1`, `max: 500`
+- `round_ceiling: 2` (dispatches per concurrent unit; attempt 3 is retry-exhausted)
+- `bound_formula`: `min(slot_cap, ceiling, remaining_budget)`
+- `effective_available`: `min(slot_cap, ceiling, remaining_budget) - verifier_reserve`
+- `degradation_rule`: `effective_available < 2 => serial with the budget-reserve code`
+- `ceiling_owner`: `skills/external/sdd-loop-driver/scripts/wp-gate.py` `--slot-cap-ceiling` (`WG-16`)
+- consumers: `scripts/python/concurrency-check.py`, `tests/contract/test_concurrency_units.py`
+- No new value beyond the declared fields.
+
+## 3. `shared/declarations/facts/effective-concurrency.yaml`
+
+- `fact: effective-concurrency`, `kind: record-schema`
+- `semantic_name`: 生效并发度
+- fields:
+  - `requested` (integer) — the declared concurrency for the run
+  - `effective` (integer-or-not_evaluated) — max overlap count of dispatch/settle intervals
+  - `effective_reason` (string) — why effective is below `min(slot_cap, ceiling, remaining budget)`
+- `value_domain`: `integer | not_evaluated`; `not_evaluated_literal`: `not_evaluated`
+- `computation`: `max-interval-overlap`; interval fields `dispatched_at`, `settled_at`; half-open
+  (`dispatched_at` inclusive, `settled_at` exclusive); settle-before-dispatch tie-break;
+  `missing_interval_rule`: any dispatched unit without an interval makes effective `not_evaluated`;
+  `triple_rule`: requested, effective, effective_reason recorded together.
+- consumers: `scripts/python/concurrency-check.py`, `tests/contract/test_concurrency_units.py`
+- No new values beyond the declared schema.
+
+## 4. `.specify/shared/guidelines/token-efficiency.md`
+
+Present. Heading owners found:
+
+```
+7:  ## 程序优先(Program-First)
+14: ## 摘要优先(Summary-First)
+26: ## 升级阶梯(Escalation Ladder)
+36: ## 小文件阈值   (Small-File Threshold owner)
+40: ## 判定边界
+46: ## 消耗观察(Consumption Observation)
+```
+
+- Summary-First owner: `## 摘要优先(Summary-First)` (line 14)
+- Small-File Threshold owner: `## 小文件阈值` (line 36)
+- Escalation Ladder owner: `## 升级阶梯(Escalation Ladder)` (line 26)
+
+## 5. `scripts/bash/run-tests.sh` flags and pinned tests
+
+Flags supported (script parsing and declared interface):
+- `--names-out <file>` — line 91; usage line 52; "writes the sorted FAILED test-id list to that file"
+- `--serial` — line 92
+- `--full` — line 93
+- `--workers <N|auto>` — lines 94–95; validation line 103: `error: $source expects a positive integer or "auto", got "$value"`; `auto` handling lines 144/147
+
+Pinned test files present (all 4 exist):
+- `tests/contract/test_run_tests_runner_contract.py`
+- `tests/contract/test_suite_tier_contract.py`
+- `tests/contract/test_parallel_consistency_contract.py`
+- `tests/contract/test_test_entry_guard.py`
+
+No edits made; working tree unchanged by T005 (read-only verification).

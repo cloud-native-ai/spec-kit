@@ -601,9 +601,13 @@ def _write_pair(overlap: bool = True) -> dict:
     second = wp_fixtures.make_write_package(
         "plan-wp02", owned_paths=second_owned, outputs=[second_output]
     )
-    return wp_fixtures.make_plan(
+    plan = wp_fixtures.make_plan(
         packages=[first, second], pattern="serial", slot_cap=1
     )
+    if not overlap:
+        plan["write_isolation"] = "worktree"
+        plan["plan_hash"] = wp_fixtures.canonical_hash_of(plan)
+    return plan
 
 
 def _write_read_plan(ordered: bool = False) -> dict:
@@ -1390,4 +1394,237 @@ def test_retry_never_writes_the_spine(tmp_path):
     )
     assert completed.returncode == 1, completed.stdout + completed.stderr
     assert spine.read_bytes() == before
+
+
+# --- T018: WG-19 parallel admission ---
+
+
+def _install_serial_reason_fact(repo: Path) -> Path:
+    target = repo / "shared" / "declarations" / "facts" / "serial-reason.yaml"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    source = (
+        REPO_ROOT / "shared" / "declarations" / "facts" / "serial-reason.yaml"
+    )
+    target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    return target
+
+
+def _wg19_pair_plan(**plan_overrides) -> dict:
+    first = wp_fixtures.make_write_package(
+        "plan-wp01",
+        owned_paths=["src/first/a.md"],
+        outputs=["src/first/a.md"],
+    )
+    second = wp_fixtures.make_write_package(
+        "plan-wp02",
+        owned_paths=["src/second/b.md"],
+        outputs=["src/second/b.md"],
+    )
+    plan = wp_fixtures.make_plan(
+        packages=[first, second], pattern="serial", slot_cap=1
+    )
+    plan.update(plan_overrides)
+    return plan
+
+
+def _run_plan_in_repo(tmp_path: Path, plan: dict, repo: Path):
+    spine = _write_spine(tmp_path, plan=plan)
+    return _run(
+        "--spine", str(spine), "--stage", plan["stage"],
+        "--stage-attempt", str(plan["stage_attempt"]), "--check", "plan",
+        "--repo", str(repo),
+    )
+
+
+def test_wg19_shared_tree_without_reason_rejects_serial_unjustified(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_pair_plan()
+    _rehash(plan)
+    spine = _write_spine(tmp_path / "spine", plan=plan)
+    before = spine.read_bytes()
+    completed = _run(
+        "--spine", str(spine), "--stage", plan["stage"],
+        "--stage-attempt", str(plan["stage_attempt"]), "--check", "plan",
+        "--repo", str(repo),
+    )
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    record = _record(completed)
+    assert record["verdict"] == "reject"
+    findings = [
+        finding for finding in record["findings"]
+        if finding["code"] == "serial-unjustified"
+    ]
+    assert findings, record["findings"]
+    finding = findings[0]
+    assert finding["wp_id"] is None
+    assert "plan-wp01" in finding["detail"]
+    assert "plan-wp02" in finding["detail"]
+    assert "serial_reason_code" in finding["detail"]
+    assert spine.read_bytes() == before
+
+
+def test_wg19_closed_set_reason_and_evidence_accepts(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_pair_plan(
+        write_isolation="shared-tree",
+        serial_reason_code="write-conflict",
+        serial_reason_evidence="disjoint owned_paths share the shared-tree host",
+    )
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    record = _record(completed)
+    assert record["verdict"] == "admit"
+    assert "serial-unjustified" not in [
+        finding["code"] for finding in record["findings"]
+    ]
+
+
+def test_wg19_worktree_write_isolation_accepts(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_pair_plan(write_isolation="worktree")
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    record = _record(completed)
+    assert record["verdict"] == "admit"
+    assert record["findings"] == []
+
+
+def test_wg19_package_level_worktree_overrides_plan(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_pair_plan(write_isolation="shared-tree")
+    for package in plan["packages"]:
+        package["write_isolation"] = "worktree"
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert "serial-unjustified" not in _codes(completed)
+
+
+def test_wg19_out_of_set_reason_code_rejects(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_pair_plan(
+        write_isolation="shared-tree",
+        serial_reason_code="made-up-reason",
+        serial_reason_evidence="non-empty evidence pointer",
+    )
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert "serial-unjustified" in _codes(completed)
+    finding = next(
+        item for item in _record(completed)["findings"]
+        if item["code"] == "serial-unjustified"
+    )
+    assert "serial_reason_code" in finding["detail"]
+    assert "plan-wp01" in finding["detail"]
+
+
+def test_wg19_empty_reason_evidence_rejects(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_pair_plan(
+        write_isolation="shared-tree",
+        serial_reason_code="host-no-parallel",
+        serial_reason_evidence="   ",
+    )
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert "serial-unjustified" in _codes(completed)
+    finding = next(
+        item for item in _record(completed)["findings"]
+        if item["code"] == "serial-unjustified"
+    )
+    assert "serial_reason_evidence" in finding["detail"]
+
+
+def test_wg19_non_string_reason_code_rejects(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+    plan = _wg19_pair_plan(
+        write_isolation="shared-tree",
+        serial_reason_code=17,
+        serial_reason_evidence="non-empty evidence pointer",
+    )
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert "serial-unjustified" in _codes(completed)
+
+
+def test_wg19_missing_serial_reason_fact_exits_two(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    plan = _wg19_pair_plan()
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 2, completed.stdout + completed.stderr
+    assert completed.stderr.strip()
+    assert (
+        "serial-reason" in completed.stderr
+        or "decomposition-unavailable" in completed.stderr
+    )
+
+
+def test_wg19_worktree_does_not_need_the_fact(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    plan = _wg19_pair_plan(write_isolation="worktree")
+    _rehash(plan)
+    completed = _run_plan_in_repo(tmp_path, plan, repo)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert "serial-unjustified" not in _codes(completed)
+
+
+def test_wg19_candidate_conditions_are_narrow(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _install_serial_reason_fact(repo)
+
+    overlapping = wp_fixtures.make_plan(
+        packages=[
+            wp_fixtures.make_write_package(
+                "plan-wp01",
+                owned_paths=["src/generated/shared.md"],
+                outputs=["src/generated/a.md"],
+            ),
+            wp_fixtures.make_write_package(
+                "plan-wp02",
+                owned_paths=["src/generated/shared.md"],
+                outputs=["src/generated/b.md"],
+            ),
+        ],
+        pattern="serial",
+        slot_cap=1,
+    )
+    dependent = _wg19_pair_plan()
+    dependent["packages"][1]["depends_on"] = ["plan-wp01"]
+    single = wp_fixtures.make_plan(
+        packages=[wp_fixtures.make_write_package("plan-wp01")],
+        pattern="serial",
+        slot_cap=1,
+    )
+    for index, plan in enumerate((overlapping, dependent, single)):
+        _rehash(plan)
+        completed = _run_plan_in_repo(
+            tmp_path / ("case-%d" % index), plan, repo
+        )
+        assert "serial-unjustified" not in _codes(completed), (
+            index,
+            _record(completed)["findings"],
+        )
 
