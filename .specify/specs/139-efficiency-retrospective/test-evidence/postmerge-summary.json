@@ -1,0 +1,17 @@
+{
+  "gate": "post-merge",
+  "master_commit": "1e2572970",
+  "entries": 286,
+  "failed_names_sha256": "b7c1103807cdf87562ec6b9554ba68506b022141aa939679a5f95137abc64211",
+  "new": 3,
+  "fixed": 1,
+  "feature_caused_new": 0,
+  "attribution": "env-load-timing (isolated reruns pass: 4 passed; 30 passed)",
+  "verdict": "pass-with-attribution",
+  "evidence": [
+    "postmerge-suite.txt",
+    "postmerge-failed.txt",
+    "postmerge-isolation.txt",
+    "postmerge-attribution.md"
+  ]
+}
