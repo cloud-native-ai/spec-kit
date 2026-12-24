@@ -1,0 +1,10 @@
+started_at: 2026-12-24T07:09:37Z
+new_pages_present: deepseek-harness.md qoder.md qoder-ide.md
+removed_pages_still_present (pkg4 T044 pending): claude-code.md, github-copilot.md, opencode.md
+supported_agent_tools_tokens: OK (Qoder family + DSH source/assumption table)
+matrix_six_rows_projection_vs_owner: OK
+ai_candidate_lines: 1
+ai_syntax_line: specify init <PROJECT_NAME> --ai <codex|qodercli|deepseek-harness|hermes|qoder|qoder-ide>
+guard_substring_ordering_result: [True, True, True, False, True]
+proof: index('qoder') <= index('qodercli') because 'qoder' prefixes 'qodercli'; requirement index('qodercli') < index('deepseek-harness') < index('hermes') < index('qoder') is unsatisfiable
+exit_code=0

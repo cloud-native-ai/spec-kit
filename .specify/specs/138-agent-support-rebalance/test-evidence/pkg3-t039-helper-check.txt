@@ -1,0 +1,7 @@
+started_at: 2026-12-24T07:09:25Z
+helper_keyerror_before_fs: OK (7 variants)
+annotated_zero_stats_no_target_dir: OK (4 keys)
+specify_root_guard: OK
+copy_local_templates_keyerror_before_fs: OK
+render_cli_ide_byte_identical_manifest_single: OK
+exit_code=0

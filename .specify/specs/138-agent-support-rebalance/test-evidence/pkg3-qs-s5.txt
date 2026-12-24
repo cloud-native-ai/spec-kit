@@ -1,0 +1,42 @@
+# S-5 Qoder shared agent render idempotence and unmapped sample — 2026-12-24T07:08:02Z
+## Init
+init_rc=0
+/speckit.history /speckit.instructions /speckit.interview /speckit.research 
+/speckit.review /speckit.sanitize /speckit.session /speckit.skills /speckit.team
+/speckit.todo /speckit.tools
+## render qodercli
+rendered 20 agent(s) for qodercli; unmapped intents on 20 agent(s): disable-model-invocation, display-color, run-turn-budget, user-invocable
+rc=0
+PLAN_EXECUTOR_RENDERED
+## render qoder-ide
+rendered 20 agent(s) for qoder-ide; unmapped intents on 20 agent(s): disable-model-invocation, display-color, run-turn-budget, user-invocable
+rc=0
+byte_identical_rc=0
+## old fields check
+NO_OLD_FIELDS
+## frontmatter sample
+---
+name: SDD Plan Executor
+description: Executes one bounded plan work package (architecture, module, test, or research slice) and returns its artifact and evidence. Dispatched by the SDD driver for one bounded assignment; one execution per assignment.
+model: auto
+tools: [Read, Grep, Glob, Bash, Write, Edit]
+skills: []
+---
+You are the **SDD Plan Executor**, a stage-specific agent in the SDD temporary team. Your operating object is ONE assigned bounded assignment for the `plan` stage; you never choose the stage, the slice, or the next step — the driver owns the loop.
+
+Work with the project directory as your working directory; load the project context from its `.specify/` structure before executing.
+## manifest
+20 qoder-ide
+## reject qoder
+Usage: -c render-agents [OPTIONS]
+Try '-c render-agents --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value: Invalid render-agents --ai value 'qoder': is annotated        │
+│ non-render.                                                                  │
+│ Official assistants:                                                         │
+│ codex, qodercli, deepseek-harness, hermes, qoder, qoder-ide                  │
+│ Legal render values: qodercli, qoder-ide                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+render_qoder_rc=2
+## agents dir real
+QODER_AGENTS_REAL_DIR

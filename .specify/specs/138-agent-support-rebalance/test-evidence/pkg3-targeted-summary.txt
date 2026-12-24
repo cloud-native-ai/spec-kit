@@ -1,0 +1,51 @@
+# pkg3 targeted verification summary (T028–T040)
+
+**Date**: 2026-12-24
+**Run ID**: r20261224T025726Z-138a
+**Evidence**: `test-evidence/pkg3-us2-targeted-run.txt`, `pkg3-us3-targeted-run.txt`, `pkg3-targeted-tests.txt`, `pkg3-targeted-failed.txt`, `pkg3-new-failures.txt`, `pkg3-qs-s4.txt`, `pkg3-qs-s5.txt`, `pkg3-t039-helper-check.txt`, `pkg3-doc-projection-check.txt`
+
+## T030 — US2 DeepSeek Harness guards
+
+- **Command**: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_deepseek_harness_contract.py --workers 4`
+- **Result**: 9 passed, 0 failed (exit 0).
+- **DSH-relevant nodes of read-only `tests/contract/test_agent_support_set_contract.py`**: 6 passed, 0 failed (`test_official_support_set_is_the_closed_six_key_order`, `test_agent_config_entries_match_the_six_key_contract`, `test_derived_command_and_metadata_tables_are_closed_sets`, `test_profiles_complete_and_unknown_keys_raise_keyerror`, `test_detect_configured_assistants_qoder_dsh_and_removed_dirs`, `test_init_help_lists_six_keys_without_removed_products`).
+- **S-4 sample**: `notes/quickstart-run.md` (raw `pkg3-qs-s4.txt`) — 33 bundles, triple-field frontmatter, fixed input convention line, idempotent rerun, no `.dsh/commands` / `.dshignore` / `.dsh/skills` symlink, coverage 100%.
+- The full support-set docs node `test_docs_pages_deleted_added_and_qoder_dsh_tables_present` still fails at `docs/reference/cli/claude-code.md` still present (pkg4 T044 owns page deletions); its DSH/Qoder token assertions were independently verified in `pkg3-doc-projection-check.txt` (`supported_agent_tools_tokens: OK`).
+
+## T040 — US3 Qoder family guards
+
+- **Command**: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_qoder_family_render_contract.py tests/contract/test_render_trigger_cli.py tests/contract/test_agent_render.py tests/contract/test_agent_render_migration.py --workers 4`
+- **Result**: 38 passed, 0 failed (exit 0).
+- **S-5 sample**: `notes/quickstart-run.md` (raw `pkg3-qs-s5.txt`) — dual-key byte-identical, no `maxTurns`/`color` in rendered target, sorted distinct unmapped keys reported, single manifest entry per file, `render-agents --ai qoder` exit 2.
+- Repo dogfooding `.qoder/agents` (39 files) still carries pre-rebalance fields until T046 (pkg4) — untouched by pkg3.
+
+## Broad targeted run (39 modules)
+
+- **Command**: `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh <39 modules> --workers 4 --names-out test-evidence/pkg3-targeted-failed-names.txt`
+- **Result**: 9 failed, 268 passed (exit 1).
+- **Failed names**: 9 (`pkg3-targeted-failed.txt`).
+- **New failures vs `baseline-failed.txt` (`LC_ALL=C comm -13`)**: 7 (`pkg3-new-failures.txt`), all residual outside pkg3's task range:
+  - pkg4 T041: `test_agent_support_set_contract.py::test_alias_generator_creates_only_supported_instruction_aliases`
+  - pkg4 T042: `test_agent_support_set_contract.py::test_sanitize_compat_lists_and_research_exclusions_match_supported_aliases`
+  - pkg4 T043: `test_agent_surface_docs.py::test_c8_qoder_family_shared_surface_declared_with_three_pages` (shared/ docs not yet updated)
+  - pkg4 T044: `test_agent_support_set_contract.py::test_docs_pages_deleted_added_and_qoder_dsh_tables_present` (removed pages still present; matrix/new-page/token parts verified OK)
+  - pkg4 T047: `test_agent_support_set_contract.py::test_repo_dogfooding_removed_paths_absent_and_preserved_paths_present`
+  - pkg4 T052: `test_agent_support_set_contract.py::test_structural_invariants_and_historical_paths_are_untouched` (`templates/claudeignore-template` deletion)
+  - Guard defect (guard owned by T006/pkg1; T049/pkg4 owns guard hardening): `test_agent_support_set_contract.py::test_supported_agent_tools_matrix_projects_owner_six_rows_in_order` — all six-row projection assertions pass (`pkg3-doc-projection-check.txt`); the `--ai` substring-order assertion is mathematically unsatisfiable because `"qoder"` is a substring of `"qodercli"` while the guard requires `index("qodercli") < index("deepseek-harness") < index("hermes") < index("qoder")`. Not modified in pkg3 (test file outside pkg3 write face); reported as ANOMALY.
+- **Failures already in baseline** (not new): `test_qoder_command_frontmatter.py::test_every_template_has_short_description` (baseline line 163; `templates/commands/research.md` 78 chars), `test_hermes_init.py::test_adding_hermes_preserves_existing_specify_core` (baseline line 236).
+- **pkg3-owned new failures**: 0 (excluding the guard defect reported above, which is not fixable by doc content).
+
+## T039 helper boundary check
+
+- `pkg3-t039-helper-check.txt`: 7 out-of-set key variants raise `KeyError` before fs; 4 annotated keys return `{tool, rendered: 0, backups: [], unmapped: {}}` with no target dirs; `.specify`-named root raises `AgentMetadataError`; `copy_local_templates` invalid key raises `KeyError` before fs; `qodercli`/`qoder-ide` outputs byte-identical with a single manifest entry.
+
+## Mirror and command-copy obligations
+
+- `python3 scripts/python/sync-mirrors.py --write --only scripts/python/regen-command-copies.py` → mirror `.specify/scripts/python/regen-command-copies.py` synced; `cmp` identical.
+- `python3 scripts/python/sync-mirrors.py --check` → rc 0.
+- `python3 scripts/python/regen-command-copies.py --check` → `OK: all per-tool command copies match the source templates.` rc 0.
+- `python3 scripts/python/regen-command-copies.py --help` → rc 0.
+
+## Plan-owned artifacts
+
+- PLAN-EDIT: none. No plan-owned file (`plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `research.md`, `feature-ref.md`) was modified.
