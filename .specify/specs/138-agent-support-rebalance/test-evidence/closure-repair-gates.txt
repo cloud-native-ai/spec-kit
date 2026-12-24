@@ -41,4 +41,22 @@ touched_paths=[.specify/specs/138-agent-support-rebalance/feature-ref.md, .speci
 declaration_lines=4 (see PLAN-EDIT declarations above)
 
 ## Commit 2 (D) — ambient baseline pin advance
-(pending: set AMBIENT_BASELINE_SHA=R1 after commit 1; run test_structure_review_owner.py)
+commit_1_R1=de8684e561ba175ab33b2cce5b1456b9e4e5ddf9
+# command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_owner.py --serial
+exit_code=0
+summary=10 passed in 0.15s
+# node command: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_structure_review_owner.py::test_ambient_instructions_surfaces_are_byte_identical_with_h2_and_budget_pins --serial
+node_exit_code=0
+node_summary=1 passed in 0.06s
+ambient_blob_check_against_R1:
+  .specify/instructions.md blob=09374e5a828387ffbab5e06788d652d994d14b12 equal=yes
+  templates/instructions-template.md blob=86cbc0a2274a699102661168716bc4d0bba3aba9 equal=yes
+  scripts/bash/generate-instructions.sh blob=dbc47dea214ea0361491820fc275ec5713eab969 equal=yes
+H2_counts: live=45 template=44 budget=45056 (unchanged)
+final_scope_recompute_after_D: changed_total=682 eas-member=408 spec-subtree-evidence=230 wrapup-record=44 outside=0 violation=0 (matches test-evidence/closure-repair-scope.txt)
+
+## New-failure comparison
+targeted_failed_names=0
+# comm -13 .specify/specs/138-agent-support-rebalance/baseline-failed.txt <(targeted failed names, sorted; empty) -> 0 lines
+new_failures_vs_baseline=0
+# First closure full run: 291 failed vs baseline 286 -> 7 new; 6 deterministic fixed above, 1 flaky attributed (closure-attribution.md).

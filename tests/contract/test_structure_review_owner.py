@@ -90,8 +90,10 @@ AMBIENT_PATHS = (
 
 #: Post-merge ambient baseline: Feature 130 (MIEB) adds one ambient section and raises the
 #: instructions budget (43008 -> 45056), so these three surfaces are pinned against the
-#: merged tree instead of the pre-merge implement-entry baseline.
-AMBIENT_BASELINE_SHA = "b52a406586bda332eea8bc15ed7c75a3833caa01"
+#: merged tree instead of the pre-merge implement-entry baseline. 138 Agent Support
+#: Rebalance updated the ambient instructions surfaces; baseline advanced to closure-repair
+#: commit R1 (de8684e561ba175ab33b2cce5b1456b9e4e5ddf9, two-commit pin advance).
+AMBIENT_BASELINE_SHA = "de8684e561ba175ab33b2cce5b1456b9e4e5ddf9"
 
 #: Feature 130's two declared MIEB owner artifacts under shared/ (the MIEB owner now exists).
 MIEB_OWNER_ARTIFACTS = frozenset(
