@@ -1,0 +1,26 @@
+# Review targeted selection — Feature 139 (review stage)
+# selection_basis: targeted-set-v1; stage_base=f94a6278785dca253bf0aafe696084c8fa23809b
+# review range: REVIEW_BASE=728f8857921d6367107f83b18b68f8e3c23691e3 .. REVIEW_HEAD=f94a6278785dca253bf0aafe696084c8fa23809b (176 changed files)
+# rationale:
+#   - directly changed/new guard tests: tests/contract/test_retrospective_closure_contract.py, tests/contract/test_path_time_positioning_wiring.py
+#   - close-out hard gate / acceptance / script interface / script distribution parities:
+#     tests/contract/test_closure_hard_gate.py, tests/contract/test_closure_acceptance_check.py,
+#     tests/contract/test_script_interface_contract.py, tests/contract/test_scripts_distribution_parity.py,
+#     tests/contract/test_registry_completeness.py
+#   - every test module that pins framework-map.md (Fact Impact Sweep F-7 17 files):
+#     tests/contract/test_superagent_definitions.py, tests/contract/test_general_best_practices.py,
+#     tests/contract/test_framework_map_archive_row.py, tests/contract/test_skill_delegation_surfaces_contract.py,
+#     tests/contract/test_pinning_distribution.py, tests/contract/test_prompt_adherence_owner.py,
+#     tests/contract/test_stateful_skill_surfaces.py, tests/contract/test_store_layout_live_refs.py,
+#     tests/contract/test_analyze_report_persistence.py, tests/contract/test_communication_channel.py,
+#     tests/contract/test_runtime_store_layout.py, tests/contract/test_directory_governance.py,
+#     tests/contract/test_pin_audit_wiring.py, tests/contract/test_superagent_zero_mechanism.py,
+#     tests/contract/test_dogfooding_practice.py, tests/integration/test_path_time_positioning_init.py
+#   (test_path_time_positioning_wiring.py counted once above)
+# command:
+#   SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh --workers 4 \
+#     --names-out .specify/specs/139-efficiency-retrospective/test-evidence/review-targeted-failed.txt <23 modules>
+# result: rc=1 (baseline-attributed); parallel pass 13 failed / 337 passed / 1 skipped; declared-serial pass 2 failed / 14 passed;
+#         aggregate failed names = 15, all present in baseline-failed.txt (284 names); LC_ALL=C comm -13 -> 0 new failures.
+# evidence: review-targeted.txt, review-targeted-failed.txt, review-targeted.rc, review-new-failures.txt (0 bytes),
+#           review-selected-paths.txt, review-changed-paths.txt

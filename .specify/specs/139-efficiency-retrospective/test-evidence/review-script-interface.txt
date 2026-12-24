@@ -1,0 +1,25 @@
+# Review script interface verification
+## --help
+usage: retrospective-closure-check.py [-h] [--spec-dir SPEC_DIR] [--repo REPO]
+                                      [--json] [--json-out JSON_OUT]
+
+Deterministic read-only closure check for the efficiency retrospective.
+
+options:
+  -h, --help           show this help message and exit
+  --spec-dir SPEC_DIR  spec directory holding requirements.md and the A/B/C
+                       deliverables
+  --repo REPO          repository root for repo-relative pointer resolution
+                       (default: cwd)
+  --json               print the JSON envelope on stdout
+  --json-out JSON_OUT  write the JSON envelope to this file
+
+side-effects: read-only; the only write is the file named by --json-out
+exit-codes: 0 pass; 1 block (at least one finding); 2 input error
+rc=0
+## --version
+retrospective-closure-check.py 0.0.22
+rc=0
+## undeclared option
+error: unrecognized option: --definitely-undeclared-option
+rc=2

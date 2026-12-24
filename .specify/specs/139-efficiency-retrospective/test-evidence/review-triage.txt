@@ -1,0 +1,6 @@
+base=728f8857921d6367107f83b18b68f8e3c23691e3
+head=f94a6278785dca253bf0aafe696084c8fa23809b
+base_source=explicit
+changed_files=176
+triage=run
+basis=code path in the committed delta: .specify/scripts/python/retrospective-closure-check.py scripts/python/retrospective-closure-check.py tests/contract/test_path_time_positioning_wiring.py tests/contract/test_retrospective_closure_contract.py

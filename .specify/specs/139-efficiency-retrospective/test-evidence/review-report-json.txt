@@ -1,0 +1,1 @@
+{"record":".specify/specs/139-efficiency-retrospective/code-review.md","counts":{"blocking":0,"important":3,"suggestion":5,"nitpick":5,"question":0,"praise":4},"blocking_entries":0,"gate":"allow"}

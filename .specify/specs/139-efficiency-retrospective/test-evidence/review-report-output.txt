@@ -1,0 +1,13 @@
+[1m━━━ Review 汇总: .specify/specs/139-efficiency-retrospective/code-review.md ━━━[0m
+
+  🔴 [blocking]   0
+  🟠 [important]  3
+  🟢 [suggestion] 5
+  ⚪ [nitpick]    5
+  ❓ [question]   0
+  👍 [praise]     4
+
+record=.specify/specs/139-efficiency-retrospective/code-review.md
+blocking_entries=0
+gate=allow
+  [0;33m⚠ 合入门禁: 存在 3 条 [important] — 需逐条回应 (同意/不同意+理由) 后方可合入[0m

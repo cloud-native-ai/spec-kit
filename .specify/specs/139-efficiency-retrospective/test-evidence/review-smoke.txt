@@ -1,0 +1,22 @@
+# Review smoke verification (read-only; no --json-out)
+# command: python3 scripts/python/retrospective-closure-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --json
+{
+  "action": "check",
+  "decision": "pass",
+  "findings": [],
+  "measured": {
+    "records": 74,
+    "in_scope_specs": 26,
+    "verdicts": {
+      "effective": 44,
+      "partially_effective": 5,
+      "not_effective": 1,
+      "not_evaluated": 24
+    },
+    "disposition": "repair-then-re-examine",
+    "repair_entries": 5,
+    "gap_count": 24
+  },
+  "checked_at": "2026-12-24T18:43:54Z"
+}
+# exit_code=0
