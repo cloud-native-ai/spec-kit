@@ -1,0 +1,38 @@
+{
+  "claimed_status": "Ready for Review",
+  "claimed_status_source": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/.specify/features.md",
+  "completion_conditions": {
+    "every_final_path_pass": true,
+    "no_open_rows": true,
+    "smoke_record_pass": true,
+    "status_row_per_criterion": true
+  },
+  "final_path": {
+    "blocked": 0,
+    "deferred": 0,
+    "fail": 0,
+    "partial": 0,
+    "pass": 9,
+    "total": 9,
+    "unknown": 0
+  },
+  "flow_class": "execution",
+  "reasons": [],
+  "smoke": {
+    "command": "python3 scripts/python/retrospective-closure-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --json --json-out .specify/specs/139-efficiency-retrospective/test-evidence/closure-check.json",
+    "evidence_exists": true,
+    "evidence_path": ".specify/specs/139-efficiency-retrospective/test-evidence/smoke-run.txt",
+    "exit_code": "0",
+    "present": true,
+    "records": 1
+  },
+  "spec_dir": "/storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective/.specify/specs/139-efficiency-retrospective",
+  "tasks": {
+    "closed": 65,
+    "deferred": 0,
+    "in_progress": 0,
+    "open": 0
+  },
+  "verdict": "accept",
+  "waived": []
+}
