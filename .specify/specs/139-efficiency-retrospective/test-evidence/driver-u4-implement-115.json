@@ -1,0 +1,57 @@
+{
+  "schema": "driver-u4-implement-115/v1",
+  "line_id": "139-efficiency-retrospective",
+  "run_id": "r20261224T151500Z-139a",
+  "stage": "implement",
+  "reading_at_utc": "2026-12-24T18:39Z",
+  "closure_payload": {
+    "path": ".specify/specs/139-efficiency-retrospective/test-evidence/closure-verdict.json",
+    "verdict": "accept",
+    "claimed_status": "Planned",
+    "reasons": [],
+    "waived": []
+  },
+  "closure_identity": {
+    "path": ".specify/specs/139-efficiency-retrospective/test-evidence/stage-evidence-index.md",
+    "CLOSURE_READING_COMMIT": "1aad3a20cf655ff98c71ad9ae44066c680e216af",
+    "equals_B_first_parent": true,
+    "B": "5a0c2d6b83309af90cf89edb73cd006f1dcc1def",
+    "B_parent": "1aad3a20cf655ff98c71ad9ae44066c680e216af"
+  },
+  "independent_rerun": {
+    "path": ".specify/specs/139-efficiency-retrospective/test-evidence/u4-rerun.json",
+    "command": "python3 .specify/scripts/python/closure-acceptance-check.py --spec-dir .specify/specs/139-efficiency-retrospective --repo . --json-out .../test-evidence/u4-rerun.json (on detached tree of B)",
+    "exit_code": 0,
+    "verdict": "accept",
+    "claimed_status": "Implemented",
+    "reasons": [],
+    "final_path": {
+      "blocked": 0,
+      "deferred": 0,
+      "fail": 0,
+      "partial": 0,
+      "pass": 9,
+      "total": 9,
+      "unknown": 0
+    }
+  },
+  "identity_match": true,
+  "verdicts_agree": true,
+  "hard_gate_guard": {
+    "command": "SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_closure_hard_gate.py --serial",
+    "rc": 1,
+    "passed": 14,
+    "failed": 2,
+    "failed_names": [
+      "tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants",
+      "tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present"
+    ],
+    "new_vs_baseline": 0,
+    "evidence": "test-evidence/implement-u4-115-guard.txt; test-evidence/implement-u4-115-guard-new-vs-baseline.txt",
+    "hard_gate_base_sha": "feae9889b6979aa201ec8d11babca171a2beb425",
+    "hard_gate_end_sha": "5a0c2d6b83309af90cf89edb73cd006f1dcc1def",
+    "end_rewritten_from": "1aad3a20cf655ff98c71ad9ae44066c680e216af",
+    "end_is_close_out_commit_B": true
+  },
+  "u4_verdict": "pass"
+}

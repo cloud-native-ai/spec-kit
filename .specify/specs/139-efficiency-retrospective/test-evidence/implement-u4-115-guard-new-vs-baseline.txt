@@ -1,0 +1,4 @@
+comm -13 (name-level) baseline-failed.txt vs guard failed names
+IN_BASELINE tests/contract/test_closure_hard_gate.py::test_in_set_structural_invariants
+IN_BASELINE tests/contract/test_closure_hard_gate.py::test_u4_additive_readings_present
+new_vs_baseline=0
