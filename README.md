@@ -45,7 +45,9 @@ Full feature registry: `.specify/features.md` (single source of truth).
 
 ## 🤖 Supported AI Agents
 
-**Tier 1** (CLI 形态): [Claude Code](https://www.anthropic.com/claude-code) · [Codex CLI](https://github.com/openai/codex) · [Qoder CLI](https://qoder.com/cli) · [opencode](https://opencode.ai/) · **Tier 2** (非 CLI 形态): Hermes Agent · [GitHub Copilot](https://code.visualstudio.com/)
+**Tier 1** (CLI 形态): [Codex CLI](https://github.com/openai/codex) · [Qoder CLI](https://qoder.com/zh/cli) · **Tier 2** (非 CLI 形态): [DeepSeek Harness](https://www.deepseek.com/en/harness/) · Hermes Agent · [Qoder Desktop](https://qoder.com/zh/qoder) · [Qoder IDE](https://qoder.com/zh/ide)
+
+**Qoder family key migration (2026-12-24)**: `qoder` now selects **Qoder Desktop**; the former CLI semantics moved to `qodercli`, and the IDE is `qoder-ide`. Existing projects that used `--ai qoder` for the CLI should switch to `--ai qodercli`; `specify render-agents --ai qoder` (formerly CLI rendering) now targets `--ai qodercli` or `--ai qoder-ide`. There is no implicit `qoder`→CLI alias. Existing `.qoder/` workspaces remain valid (the three products share `.qoder/`) and are not legacy artifacts.
 
 ## 📦 Installation
 

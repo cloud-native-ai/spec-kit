@@ -6,7 +6,7 @@
 ## Prerequisites
 
 - **Linux/macOS** (or Windows)
-- AI coding agent (Tier 1): [Claude Code](https://www.anthropic.com/claude-code), [Codex CLI](https://github.com/openai/codex), [Qoder CLI](https://qoder.com/cli), or [opencode](https://opencode.ai/); (Tier 2): Hermes Agent, [GitHub Copilot](https://code.visualstudio.com/)
+- AI coding agent (Tier 1): [Codex CLI](https://github.com/openai/codex), [Qoder CLI](https://qoder.com/zh/cli); (Tier 2): [DeepSeek Harness](https://www.deepseek.com/en/harness/), Hermes Agent, [Qoder Desktop](https://qoder.com/zh/qoder), [Qoder IDE](https://qoder.com/zh/ide)
 - [uv](https://docs.astral.sh/uv/) for package management
 - [Python 3.11+](https://www.python.org/downloads/)
 - [Git](https://git-scm.com/downloads)
@@ -34,13 +34,19 @@ uvx --from git+https://github.com/github/spec-kit.git specify init --here
 You can proactively specify your AI agent during initialization:
 
 ```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai claude
 uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai codex
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai qoder
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai opencode
+uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai qodercli
+uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai deepseek-harness
 uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai hermes
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai copilot
+uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai qoder
+uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai qoder-ide
 ```
+
+**Qoder family key migration (2026-12-24)**: `qoder` now selects **Qoder Desktop**;
+`qodercli` is the Qoder CLI and `qoder-ide` is the Qoder IDE. Old `--ai qoder`
+(CLI semantics) migrates to `--ai qodercli`; `render-agents --ai qoder` migrates to
+`--ai qodercli` or `--ai qoder-ide`. There is no implicit alias. Existing `.qoder/`
+workspace content remains valid and is not legacy.
 
 ### Specify Script Type (Shell)
 
@@ -61,7 +67,7 @@ uvx --from git+https://github.com/github/spec-kit.git specify init <project_name
 If you prefer to get the templates without checking for the right tools:
 
 ```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai copilot --ignore-agent-tools
+uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai qodercli --ignore-agent-tools
 ```
 
 ## Cold-Start Bootstrap: install.sh (intranet-first)
