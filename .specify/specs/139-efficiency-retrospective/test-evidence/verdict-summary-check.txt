@@ -1,0 +1,21 @@
+# T041 — verdict-summary cross-check evidence — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Artifact: .specify/specs/139-efficiency-retrospective/verdict/verdict-summary.md
+# Method: parse every aggregate table in B verdict-summary and recompute from the 74 A-segment records + routing.json + evidence-gaps.json
+
+input_record_set: 74 unique keys, keys_sha256=89da76c87a74fecae8d7ce5ea42d59590f09afed9489fb7c401697d5995ff027
+verdict_distribution_recomputed: effective=44 partially_effective=5 not_effective=1 not_evaluated=24 total=74
+mismatch_distribution_recomputed: none=44 activated-no-effect=5 unwired=1 paper-only=24 wired-not-activated=0 total=74
+repairability_distribution_recomputed: repairable=5 non_repairable=1 not_applicable=68 total=74
+routing_summary_fields_matched: 12/12
+evidence_gaps_reference_present: True
+gap_count_disclosure: gap_count=24 present=True
+gap_table_rows: 24 (evidence-gaps.json gaps=24, exact_equal=True)
+record_pointer_table_rows: 74 (equals A key set=True, row_diffs=0)
+failure_detail_blocks: 6 (equals routing.F=True)
+runtime_pointer_table_rows: 50 (expected=50, row_diffs=0)
+dimension_distribution_matched: True
+judgment_outside_records_violations: 0
+cross_check_mismatches: 0 []
+verdict: PASS

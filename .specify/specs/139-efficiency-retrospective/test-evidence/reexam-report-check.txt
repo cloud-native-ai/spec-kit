@@ -1,0 +1,26 @@
+# T044 — re-examination report shape check — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Artifact: .specify/specs/139-efficiency-retrospective/disposition/reexamination-report-2026-12-24.md
+# Method: parse status/feasibility/conditions, five fixed headings and order, five sections, candidates fields, mapping table shape
+
+status: triggered
+feasibility: viable-with-conditions (closed domain: viable,viable-with-conditions,not-viable,not_evaluated)
+conditions_present_nonempty: True
+fixed_headings_found_once: 5/5
+fixed_headings_order_ok: True
+section_a_nonempty: True
+section_b_nonempty: True
+section_c_nonempty: True
+section_d_nonempty: True
+candidate_count: 4
+candidate candidate-1: expected_benefit=True risk_tradeoff=True evidence_status=True verification=True
+candidate candidate-2: expected_benefit=True risk_tradeoff=True evidence_status=True verification=True
+candidate candidate-3: expected_benefit=True risk_tradeoff=True evidence_status=True verification=True
+candidate candidate-4: expected_benefit=True risk_tradeoff=True evidence_status=True verification=True
+mapping_table_header_present: True
+mapping_table_rows: 20
+mapping_empty_or_dash_evidence_rows: 0
+mapping_invalid_status_rows: 0
+violations: 0 []
+verdict: PASS

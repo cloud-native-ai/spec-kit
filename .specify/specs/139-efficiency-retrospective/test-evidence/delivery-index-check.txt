@@ -1,0 +1,17 @@
+# T047 — delivery index check — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Artifact: .specify/specs/139-efficiency-retrospective/disposition/delivery-index.md
+# Method: parse fixed | segment | artifacts | verification evidence | table; verify A/B/C rows, non-empty cells, resolvable backticked repo paths, branch status vs routing, evidence-gaps reference + gap_count
+
+table_header_present: True
+segments: ["A", "B", "C"] (expected [A, B, C])
+rows_cell_pairs_checked: 3 (empty_cells=0)
+backticked_paths_checked: 23
+resolvable_paths: 23/23
+evidence_gaps_reference_present: True
+gap_count_disclosed: 24 (routing gap_count=24, F_not_evaluated=24, evidence-gaps=24)
+branch_status_check: repair expected=triggered matches=['triggered']; re-examine expected=triggered matches=['triggered']
+branch_statuses_consistent_with_routing: True
+violations: 0 []
+verdict: PASS

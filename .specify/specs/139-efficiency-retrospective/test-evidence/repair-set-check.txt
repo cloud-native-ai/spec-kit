@@ -1,0 +1,21 @@
+# T042 — conditional repair requirement set 1:1 check — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Artifact: .specify/specs/139-efficiency-retrospective/disposition/repair-requirements/
+# Method: compare index table and entry files with routing.F_rep derived names; check zero missing/extra/unrelated
+
+branch_repair_status: triggered
+F_rep_count: 5
+F_rep_keys: ["059-exec-quant-recording#M-01", "061-subagent-cli-config#M-01", "061-subagent-cli-config#M-02", "064-subagent-concurrency#M-01", "065a-state-awareness#M-01"]
+index_status: triggered
+index_rows: 5
+index_key_set_equals_F_rep: True
+derived_entry_names: ["059-exec-quant-recording__M-01.md", "061-subagent-cli-config__M-01.md", "061-subagent-cli-config__M-02.md", "064-subagent-concurrency__M-01.md", "065a-state-awareness__M-01.md"]
+actual_entry_files: ["059-exec-quant-recording__M-01.md", "061-subagent-cli-config__M-01.md", "061-subagent-cli-config__M-02.md", "064-subagent-concurrency__M-01.md", "065a-state-awareness__M-01.md"]
+missing_entries: 0 []
+extra_entries: 0 []
+unrelated_fnon_entries: 0
+unrelated_refactor_entries: 0
+entry_bound_via_b: 5/5
+violations: 0 []
+verdict: PASS

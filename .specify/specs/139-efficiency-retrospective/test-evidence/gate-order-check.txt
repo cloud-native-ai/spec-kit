@@ -1,0 +1,20 @@
+# T046 — three-segment layout and A→B→C gate order verification — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Layout: A=retrospective/, B=verdict/, C=disposition/ under .specify/specs/139-efficiency-retrospective/
+
+segment_dirs_exist: A=True B=True C=True
+A_files: 77 (records=74; scope/evidence-gaps/clue present; concurrency-record pending US4 T049)
+B_files: ["verdict/routing.json", "verdict/verdict-summary.md"]
+C_files: 7 ["disposition/reexamination-report-2026-12-24.md", "disposition/repair-requirements/059-exec-quant-recording__M-01.md", "disposition/repair-requirements/061-subagent-cli-config__M-01.md", "disposition/repair-requirements/061-subagent-cli-config__M-02.md", "disposition/repair-requirements/064-subagent-concurrency__M-01.md", "disposition/repair-requirements/065a-state-awareness__M-01.md", "disposition/repair-requirements/index.md"]
+segments_mechanically_distinguishable: True (A retrospective artifacts only, B verdict/routing only, C disposition only)
+B_consumes_only_A: record_count=74 keys_sha256=89da76c87a74fecae8d7ce5ea42d59590f09afed9489fb7c401697d5995ff027 in_scope_specs=26 summary_key_rows=74 summary_pointer_keys_equal_A=True
+B_recomputed_distributions_equal_A: verdict=True mismatch=True repairability=True
+B_carries_for_C: record_pointer_rows=74 failure_detail_blocks=6 gap_rows=24 runtime_pointer_rows=50
+B_record_pointers_resolvable: 74/74
+C_consumes_only_B: repair_keys=5 equals_F_rep=True; C_files_bound_via_B=7/7; C_direct_A_paths=0 []
+gap_propagation: routing_gap_count=24 len(F_not_evaluated)=24 evidence_gaps=24 summary_gap_rows=24 report_gap_count=24:True
+routing_sets_equal_recomputed_from_A: True
+bypass_of_records_or_verdict: 0
+violations: 0 []
+verdict: PASS

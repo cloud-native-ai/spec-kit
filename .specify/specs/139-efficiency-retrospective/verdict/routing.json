@@ -1,0 +1,75 @@
+{
+  "schema": "efficiency-retrospective.routing/v1",
+  "as_of": "2026-12-24",
+  "disposition": "repair-then-re-examine",
+  "F": [
+    "059-exec-quant-recording#M-01",
+    "061-subagent-cli-config#M-01",
+    "061-subagent-cli-config#M-02",
+    "064-subagent-concurrency#M-01",
+    "065a-state-awareness#M-01",
+    "093-concurrency-by-default#M-03"
+  ],
+  "F_rep": [
+    "059-exec-quant-recording#M-01",
+    "061-subagent-cli-config#M-01",
+    "061-subagent-cli-config#M-02",
+    "064-subagent-concurrency#M-01",
+    "065a-state-awareness#M-01"
+  ],
+  "F_non": [
+    "093-concurrency-by-default#M-03"
+  ],
+  "F_not_evaluated": [
+    "035-token-efficiency#M-01",
+    "035-token-efficiency#M-02",
+    "044-reduce-confirmation-flows#M-01",
+    "044-reduce-confirmation-flows#M-02",
+    "058-sdd-loop-driver#M-05",
+    "064-subagent-concurrency#M-03",
+    "065-loop-interruption-recovery#M-01",
+    "065-loop-interruption-recovery#M-02",
+    "066-loop-state-awareness-a#M-01",
+    "067-loop-efficiency-hardening#M-02",
+    "068-exec-quant-feedback-channel#M-02",
+    "069-execution-expression-sdd#M-02",
+    "069b-isomorphism-migration-metrics#M-01",
+    "069b-isomorphism-migration-metrics#M-02",
+    "070-subagent-task-teams#M-03",
+    "075-sdd-loop-efficiency#M-01",
+    "075-sdd-loop-efficiency#M-04",
+    "094-goal-team-parallel#M-02",
+    "110-context-management#M-03",
+    "119-driver-gate-batch#M-04",
+    "133-loop-state-recovery#M-02",
+    "136-sdd-loop-efficiency#M-01",
+    "136-sdd-loop-efficiency#M-02",
+    "136-sdd-loop-efficiency#M-04"
+  ],
+  "gap_count": 24,
+  "rules": {
+    "failure": "failure(m) := verdict(m) in {not_effective, partially_effective} (owner: requirements.md § 分类取值与谓词)",
+    "F_rep": "F_rep := {m in F : repairability(m) = repairable} (owner: requirements.md § 分类取值与谓词)",
+    "F_non": "F_non := {m in F : repairability(m) = non_repairable} (owner: requirements.md § 分类取值与谓词)",
+    "predicate_owner": ".specify/specs/139-efficiency-retrospective/requirements.md § 分类取值与谓词（判定与分流谓词）"
+  },
+  "input": {
+    "record_count": 74,
+    "keys_sha256": "89da76c87a74fecae8d7ce5ea42d59590f09afed9489fb7c401697d5995ff027",
+    "in_scope_specs": 26
+  },
+  "branch_order": [
+    "repair",
+    "re-examine"
+  ],
+  "branches": {
+    "repair": {
+      "status": "triggered",
+      "reason": "|F_rep| = 5 >= 1 and |F_non| = 1 >= 1 -> disposition repair-then-re-examine; repair is delivered first per branch_order"
+    },
+    "re-examine": {
+      "status": "triggered",
+      "reason": "|F_non| = 1 >= 1 and |F_rep| = 5 >= 1 -> disposition repair-then-re-examine; re-examine is delivered after repair per branch_order"
+    }
+  }
+}

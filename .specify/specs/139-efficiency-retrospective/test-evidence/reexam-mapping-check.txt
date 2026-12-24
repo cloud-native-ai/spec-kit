@@ -1,0 +1,21 @@
+# T045 — re-examination assertion-evidence mapping certification — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Artifact: .specify/specs/139-efficiency-retrospective/disposition/reexamination-report-2026-12-24.md
+# Method: parse ## 断言—证据映射 table; validate non-empty assertion/evidence, status closed domain, gap pointers, B-only consumption
+
+mapping_rows: 20
+supported_rows: 17
+not_evaluated_rows: 3
+empty_evidence_rows: 0
+dash_evidence_rows: 0
+invalid_status_rows: 0
+unsupported_assertions_without_evidence: 0
+not_evaluated_rows_with_gap_pointer: 3/3
+supported_rows_with_B_pointer: 17/17
+feasibility: viable-with-conditions
+feasibility_not_evaluated_gap_pointer_rule: satisfied
+report_input_scope: B-only (verdict/verdict-summary.md + verdict/routing.json); A raw record paths: 0
+bypass_of_B_violations: 0 []
+violations: 0 []
+verdict: PASS

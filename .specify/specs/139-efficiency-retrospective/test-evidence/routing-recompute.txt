@@ -1,0 +1,39 @@
+# T039 — routing mechanical recomputation evidence — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Artifact: .specify/specs/139-efficiency-retrospective/verdict/routing.json
+# Method: parse closed domains/predicates/pairing at runtime from requirements.md; recompute from all 74 retrospective/records/*.json; compare every routing field
+
+schema: efficiency-retrospective.routing/v1
+as_of: 2026-12-24
+verdict_domain: effective,partially_effective,not_effective,not_evaluated
+repairability_domain: repairable,non_repairable,not_applicable
+disposition_domain: repair,re-examine,repair-then-re-examine
+failure_verdicts: not_effective,partially_effective
+predicate_tokens: F_rep=repairable F_non=non_repairable
+pairing_mismatch_verdicts: 0
+pairing_mismatch_verdicts_list: []
+precondition_incomplete_records: 0 []
+precondition_illegal_records: 0 []
+precondition_pairing_violations: 0 []
+precondition_repairability_violations: 0 []
+routing_refusal_precondition: clear (0 incomplete, 0 illegal, 0 pairing/repairability violations)
+record_count: 74
+in_scope_specs: 26
+keys_sorted_unique: True
+keys_sha256_recomputed: 89da76c87a74fecae8d7ce5ea42d59590f09afed9489fb7c401697d5995ff027
+F_count: 6
+F: ["059-exec-quant-recording#M-01", "061-subagent-cli-config#M-01", "061-subagent-cli-config#M-02", "064-subagent-concurrency#M-01", "065a-state-awareness#M-01", "093-concurrency-by-default#M-03"]
+F_rep_count: 5
+F_rep: ["059-exec-quant-recording#M-01", "061-subagent-cli-config#M-01", "061-subagent-cli-config#M-02", "064-subagent-concurrency#M-01", "065a-state-awareness#M-01"]
+F_non_count: 1
+F_non: ["093-concurrency-by-default#M-03"]
+F_not_evaluated_count: 24
+gap_count_recomputed: 24 (evidence-gaps.json gaps=24)
+disposition_recomputed: repair-then-re-examine
+branch_order_recomputed: ["repair", "re-examine"]
+branch_status_recomputed: repair=triggered re-examine=triggered
+routing_fields_compared: schema,as_of,disposition,F,F_rep,F_non,F_not_evaluated,gap_count,rules,input.record_count,input.keys_sha256,input.in_scope_specs,branch_order,branches
+recompute_mismatches: 0 []
+equality_holds: True
+verdict: PASS

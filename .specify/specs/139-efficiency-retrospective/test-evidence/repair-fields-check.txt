@@ -1,0 +1,22 @@
+# T043 — repair requirement fields + handoff boundary certification — Feature 139 (US3)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# Artifact: .specify/specs/139-efficiency-retrospective/disposition/repair-requirements/*.md
+# Method: regex-check the seven fixed labels per triggered entry, cross-check failure fields against B summary detail, verify handoff paths and boundary diffs
+
+branch_repair_status: triggered
+triggered_entries: 5 (F_rep=5)
+entries_all_seven_labels_nonempty: True
+entry 059-exec-quant-recording#M-01: labels_nonempty=7/7 failure_components=verdict,mismatch_kind,counter_pointer
+entry 061-subagent-cli-config#M-01: labels_nonempty=7/7 failure_components=verdict,mismatch_kind,counter_pointer
+entry 061-subagent-cli-config#M-02: labels_nonempty=7/7 failure_components=verdict,mismatch_kind,counter_pointer
+entry 064-subagent-concurrency#M-01: labels_nonempty=7/7 failure_components=verdict,mismatch_kind,counter_pointer
+entry 065a-state-awareness#M-01: labels_nonempty=7/7 failure_components=verdict,mismatch_kind,counter_pointer
+handoff_paths_resolvable: True
+vacuous_check: not-applicable (repair branch triggered; placeholder-state check does not apply)
+retrospective_base_commit: 05fab5f2a82f236a23b3f40c98ba5dee29513347
+reviewed_or_framework_files_changed_by_retrospective: 0
+repair_implemented_in_retrospective: false
+changes_outside_139_spec_dir: 0 []
+violations: 0 []
+verdict: PASS
