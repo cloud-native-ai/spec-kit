@@ -1,0 +1,49 @@
+# full-repo delivery-surface scan (plan stage, 2026-12-25, read-only; excludes .git and main repo)
+## target new/modified paths (git status --porcelain | sort)
+ M .specify/features/139-efficiency-retrospective.md
+ M .specify/features.md
+?? .specify/specs/139-efficiency-retrospective/contracts/
+?? .specify/specs/139-efficiency-retrospective/data-model.md
+?? .specify/specs/139-efficiency-retrospective/feature-ref.md
+?? .specify/specs/139-efficiency-retrospective/plan.md
+?? .specify/specs/139-efficiency-retrospective/quickstart.md
+?? .specify/specs/139-efficiency-retrospective/research.md
+?? .specify/specs/139-efficiency-retrospective/test-evidence/eas-members.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/fact-impact-sweep.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/fullrepo-scan.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/overlap-plan.json
+?? .specify/specs/139-efficiency-retrospective/test-evidence/plan-audit.md
+?? .specify/specs/139-efficiency-retrospective/test-evidence/plan-gates.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/plan-gitignore-gate.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/plan.jsonl
+?? .specify/specs/139-efficiency-retrospective/test-evidence/plan-measurements.txt
+## subject specs (26 in-scope, read-only) diff count:
+0
+## archive specs diff count:
+0
+## historical dated paths diff count (history/session/knowledge/feedback/retention/docs-history):
+0
+## other spec dirs diff count (excluding 139):
+0
+## root source trees diff count (tests/scripts/templates/shared/src):
+0
+## features.md data rows & Total Features:
+133
+7:**Total Features**: 133
+## 139 row status:
+| Planned |
+## 093/136/137/138 row statuses:
+ 093  Blocked
+ 136  ReadyforReview
+ 137  ReadyforReview
+ 138  ReadyforReview
+## planned implementation paths (absent at plan stage as expected):
+absent scripts/python/retrospective-closure-check.py
+absent .specify/scripts/python/retrospective-closure-check.py
+absent tests/contract/test_retrospective_closure_contract.py
+absent .specify/specs/139-efficiency-retrospective/retrospective
+absent .specify/specs/139-efficiency-retrospective/verdict
+absent .specify/specs/139-efficiency-retrospective/disposition
+## existing registration target:
+present shared/definitions/framework-map.md
+present .specify/shared/definitions/framework-map.md

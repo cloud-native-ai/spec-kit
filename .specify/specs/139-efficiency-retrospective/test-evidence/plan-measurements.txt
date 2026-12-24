@@ -1,0 +1,54 @@
+# plan-stage measurements — 2026-12-24 (read-only checks; worktree-relative)
+worktree: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+branch: 139-efficiency-retrospective
+plan_start_head: 7a2c7bbcb211dad29bfd739c6ef84b62b6acfed4
+feature_base: feae9889b6979aa201ec8d11babca171a2beb425
+plan_start_git_status: 3 entries before plan.md copy; then ?? .specify/specs/139-efficiency-retrospective/plan.md
+python_version: 3.11.11
+git_commits: 4766
+git_first: 2025-08-21 15:54:32 -0700
+git_last: 2026-12-24 23:40:19 +0800
+spec_dirs_active: 122 (includes 139; prior active = 121)
+spec_dirs_archive: 19
+in_scope_spec_dirs_present: 26 (24 active + 2 archive; all carry requirements.md)
+test_evidence_dirs: 74
+in_scope_active_with_test_evidence: 16/24 (missing: 035,044,055,058,059,061,064,065)
+in_scope_archive_with_test_evidence: 066 yes; 069b no
+exec_quant_records_files: 891
+exec_quant_scores_files: 2
+exec_quant_aggregated_dirs: 23
+exec_quant_legacy_records_jsonl_lines: 59
+exec_quant_legacy_scores_jsonl_lines: 1
+exec_quant_span: 20261021T085946403145Z-15763fca.json .. 20261224T153917812129Z-81be3d58.json
+session_md_files: 979
+session_run_determination_files: 965
+session_run_determination_span: 20261009T032028Z-run-determination-speckit-team-command-logic-as-classified-s.md .. 20261224T153917Z-run-determination-speckit-clarify-r20261224t151500z-139a.md
+feedback_md_files: 1018
+feedback_introspection_files: 21
+feedback_disposition_counts:     156 disposition: "ignored";    703 disposition: "processed";
+retention_closeout_files: 329
+retention_plan_files: 1
+evidence_store_files: 161
+state_spines_main_repo: 249
+state_spines_fast_lane_opt_in: 10
+state_spines_requested24_markers: 30
+state_spine_clue_138_line380_present: 1
+owner_docs: token-efficiency=54 subagent-definitions=226 concurrency-class=58 serial-reason=62 effective-concurrency=35
+owner_engines: concurrency-check=1575 context-audit=724 measure=530 exec-quant=1540 run-determination=1830
+driver_refs: efficiency-model=421 stage-prompts=502
+efficiency_model_sections: 7
+stage_prompts_batching_lines: 45-49 (4 rules + pointer)
+wiring_concurrency_check_non_script: skills/internal/run-agent/SKILL.md 
+wiring_context_audit_non_script: templates/instructions-template.md 
+wiring_measure_entry: templates/commands/measure.md 
+wiring_run_determination_refs: 88
+wiring_exec_quant_refs: 89
+run_tests_defaults: parallel default (line 9), fast tier default excludes slow (line 20-21), --full (line 93), --serial (line 92)
+sync_mirrors_baseline_rc: 0 (templates 22 / skills/external 540 / skills/internal 163 / agents 20 / scripts 147 / shared 153 byte-identical; 6 projections ok)
+framework_map_rows: 75 rows; Feature specs row line 63; Analyze report carrier row line 64
+script_interface_helper: scripts/python/script_interface_cli.py present (guard_argv/configure_parser)
+requirements_artifact: 442 lines / 33 definition rows / 0 shared strings; validator ok 0/0
+flow_class_lookup: execution / - / source=declaration (rc 0)
+scope_scan_evidence: test-evidence/scope-scan-2026-12-24.txt 223 lines; counts line 220-223 in_scope_active=24 in_scope_archive=2 excluded_active=97 excluded_archive=17
+feature_139_row_status: Draft (plan advances to Planned; Total Features 133)
+features_rows_after_requirements: 133 data rows; header **Total Features**: 133

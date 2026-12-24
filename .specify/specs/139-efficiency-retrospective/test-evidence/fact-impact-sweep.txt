@@ -1,0 +1,154 @@
+# Fact Impact Sweep — Feature 139 plan (2026-12-24, read-only; repo-root-relative)
+# Scope: tests/ (--include=*.py --include=*.mjs)
+# Each fact: exact pattern, scope+filter, command, complete hits (or zero-hit reading).
+
+## F-1 — token: new closure-check script name (retrospective-closure-check)
+pattern: `retrospective-closure-check|retrospective_closure`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "retrospective-closure-check|retrospective_closure" tests/ --include=*.py --include=*.mjs`
+hits: 0 lines (zero-hit reading)
+(no lines)
+
+## F-2 — token: closed-domain and record-field tokens introduced by this feature
+pattern: `wired-not-activated|activated-no-effect|paper-only|partially_effective|repair_reason|clue_outcome|gap_reason`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "wired-not-activated|activated-no-effect|paper-only|partially_effective|repair_reason|clue_outcome|gap_reason" tests/ --include=*.py --include=*.mjs`
+hits: 0 lines (zero-hit reading)
+(no lines)
+
+## F-3 — wording: feature name / slug (139-efficiency-retrospective, Efficiency Retrospective)
+pattern: `139-efficiency-retrospective|efficiency-retrospective|Efficiency Retrospective`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "139-efficiency-retrospective|efficiency-retrospective|Efficiency Retrospective" tests/ --include=*.py --include=*.mjs`
+hits: 0 lines (zero-hit reading)
+(no lines)
+
+## F-4 — count: lifecycle registry count phrase (Total Features)
+pattern: `Total Features`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "Total Features" tests/ --include=*.py --include=*.mjs`
+tests/contract/test_anchor_layout_migrate.py:129:        "# Current\n\n**Last Updated**: 2026-02-01\n**Total Features**: 2\n\n"
+tests/contract/test_anchor_layout_migrate.py:134:        "# Legacy\n\n**Last Updated**: 2026-03-01\n**Total Features**: 2\n\n"
+tests/contract/test_anchor_layout_migrate.py:145:    assert "**Total Features**: 3" in merged
+tests/contract/test_analyze_report_persistence.py:1737:    header = re.search(r"Total Features\**\s*:\s*\**\s*(\d+)", features_text)
+tests/contract/test_registry_completeness.py:50:    m = re.search(r"\*?\*?Total Features\*?\*?:\s*(\d+)", text)
+tests/contract/test_registry_completeness.py:51:    assert m, "features.md header lacks Total Features count"
+tests/integration/test_migrate_us2_safety.py:394:        "**Total Features**: 2\n\n| ID | Name |\n|----|------|\n"
+tests/integration/test_migrate_us2_safety.py:400:        "**Total Features**: 2\n\n| ID | Name |\n|----|------|\n"
+tests/integration/test_migrate_us2_safety.py:424:    assert "**Total Features**: 3" in merged
+
+## F-5 — token: retrospective carrier dir/file words
+pattern: `retrospective/|/verdict/|disposition/|evidence-gaps\.json|routing\.json|delivery-index\.md|scope-decision-`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "retrospective/|/verdict/|disposition/|evidence-gaps\.json|routing\.json|delivery-index\.md|scope-decision-" tests/ --include=*.py --include=*.mjs`
+tests/integration/test_migrate_us4_equivalence.py:230:        "the two entries disagreed on a per-item disposition/status"
+
+## F-6 — count: scripts/python file-count pin / new script path literal
+pattern: `147 files|scripts/ ==|retrospective-closure`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "147 files|scripts/ ==|retrospective-closure" tests/ --include=*.py --include=*.mjs`
+hits: 0 lines (zero-hit reading)
+(no lines)
+
+## F-7 — token: framework-map registration file
+pattern: `framework-map\.md`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "framework-map\.md" tests/ --include=*.py --include=*.mjs`
+files_hit=17 lines_hit=52
+hit_files:
+tests/contract/test_superagent_definitions.py
+tests/contract/test_general_best_practices.py
+tests/contract/test_framework_map_archive_row.py
+tests/contract/test_skill_delegation_surfaces_contract.py
+tests/contract/test_pinning_distribution.py
+tests/contract/test_prompt_adherence_owner.py
+tests/contract/test_path_time_positioning_wiring.py
+tests/contract/test_stateful_skill_surfaces.py
+tests/contract/test_store_layout_live_refs.py
+tests/contract/test_analyze_report_persistence.py
+tests/contract/test_communication_channel.py
+tests/contract/test_runtime_store_layout.py
+tests/contract/test_directory_governance.py
+tests/contract/test_pin_audit_wiring.py
+tests/contract/test_superagent_zero_mechanism.py
+tests/contract/test_dogfooding_practice.py
+tests/integration/test_path_time_positioning_init.py
+(full line hits omitted here; count above)
+tests/contract/test_superagent_definitions.py:7:`agent-definitions.md`, `subagent-definitions.md` and `framework-map.md` carry pointer
+tests/contract/test_superagent_definitions.py:45:FRAMEWORK_MAP = DEFS / "framework-map.md"
+tests/contract/test_superagent_definitions.py:206:    assert map_rows, "framework-map.md carries no pointer row for the owner page"
+tests/contract/test_general_best_practices.py:29:MAP_SOURCE = REPO_ROOT / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_general_best_practices.py:30:MAP_MIRROR = REPO_ROOT / ".specify" / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_framework_map_archive_row.py:21:FRAMEWORK_MAP = REPO_ROOT / "shared/definitions/framework-map.md"
+tests/contract/test_framework_map_archive_row.py:30:    raise AssertionError(f"framework-map.md has no {label!r} row")
+tests/contract/test_skill_delegation_surfaces_contract.py:114:    ("shared/definitions/framework-map.md",
+tests/contract/test_skill_delegation_surfaces_contract.py:115:     ".specify/shared/definitions/framework-map.md"),
+tests/contract/test_skill_delegation_surfaces_contract.py:395:    framework_map = _read("shared/definitions/framework-map.md")
+tests/contract/test_skill_delegation_surfaces_contract.py:397:        "framework-map.md must gain the three registration rows"
+tests/contract/test_skill_delegation_surfaces_contract.py:427:    assert _read(".specify/shared/definitions/framework-map.md") == framework_map
+tests/contract/test_pinning_distribution.py:32:FRAMEWORK_MAP = ROOT / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_pinning_distribution.py:65:    ("shared/definitions/framework-map.md",
+tests/contract/test_pinning_distribution.py:66:     ".specify/shared/definitions/framework-map.md"),
+tests/contract/test_pinning_distribution.py:577:    target = _tmp_copy(tmp_path, "shared/definitions/framework-map.md")
+tests/contract/test_prompt_adherence_owner.py:6:facts (through ``declaration_reader``) and ``shared/definitions/framework-map.md`` directly —
+tests/contract/test_prompt_adherence_owner.py:42:FRAMEWORK_MAP = REPO_ROOT / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_prompt_adherence_owner.py:540:    assert FRAMEWORK_MAP.is_file(), "shared/definitions/framework-map.md is absent"
+tests/contract/test_path_time_positioning_wiring.py:96:    ("shared/definitions/framework-map.md", ".specify/shared/definitions/framework-map.md"),
+tests/contract/test_path_time_positioning_wiring.py:656:    rel = "shared/definitions/framework-map.md"
+tests/contract/test_path_time_positioning_wiring.py:706:    mirror = ROOT / ".specify" / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_path_time_positioning_wiring.py:707:    assert mirror.is_file(), "missing mirror subject: .specify/shared/definitions/framework-map.md"
+tests/contract/test_path_time_positioning_wiring.py:738:    framework_map = _read("shared/definitions/framework-map.md")
+tests/contract/test_path_time_positioning_wiring.py:741:            _check_neutral_line(line, "shared/definitions/framework-map.md")
+tests/contract/test_stateful_skill_surfaces.py:210:    framework_map = ROOT / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_store_layout_live_refs.py:72:    "shared/definitions/framework-map.md": (TOMBSTONE_ROW,),
+tests/contract/test_store_layout_live_refs.py:80:    "shared/definitions/framework-map.md": 1,
+tests/contract/test_analyze_report_persistence.py:50:FRAMEWORK_MAP = ROOT / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_analyze_report_persistence.py:51:FRAMEWORK_MAP_MIRROR = ROOT / ".specify" / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_analyze_report_persistence.py:117:    "shared/definitions/framework-map.md",
+tests/contract/test_analyze_report_persistence.py:118:    ".specify/shared/definitions/framework-map.md",
+tests/contract/test_analyze_report_persistence.py:1705:        "landed in shared/definitions/framework-map.md (T015)"
+tests/contract/test_analyze_report_persistence.py:1708:        "artifact missing: framework-map mirror .specify/shared/definitions/framework-map.md")
+tests/contract/test_communication_channel.py:17:``subagent-definitions.md`` with ``framework-map.md`` untouched (C-018), and the existing
+tests/contract/test_communication_channel.py:53:FRAMEWORK_MAP = DEFS / "framework-map.md"
+tests/contract/test_communication_channel.py:477:        "framework-map.md carries a channel row; this feature must not modify that file (C-018)"
+tests/contract/test_communication_channel.py:480:        "framework-map.md carries a channel row; this feature must not modify that file (C-018)"
+tests/contract/test_runtime_store_layout.py:45:FRAMEWORK_MAP = REPO_ROOT / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_directory_governance.py:123:        "shared/definitions/framework-map.md",
+tests/contract/test_directory_governance.py:210:        ROOT / "shared" / "definitions" / "framework-map.md",
+tests/contract/test_directory_governance.py:211:        ROOT / ".specify" / "shared" / "definitions" / "framework-map.md",
+tests/contract/test_directory_governance.py:220:        ROOT / "shared" / "definitions" / "framework-map.md",
+tests/contract/test_directory_governance.py:221:        ROOT / ".specify" / "shared" / "definitions" / "framework-map.md",
+tests/contract/test_pin_audit_wiring.py:8:bullets; `shared/definitions/framework-map.md` registers the engine and the four
+tests/contract/test_pin_audit_wiring.py:27:FRAMEWORK_MAP = ROOT / "shared" / "definitions" / "framework-map.md"
+tests/contract/test_pin_audit_wiring.py:59:    ("shared/definitions/framework-map.md", ".specify/shared/definitions/framework-map.md"),
+tests/contract/test_pin_audit_wiring.py:174:    text = _read(FRAMEWORK_MAP, "shared/definitions/framework-map.md")
+tests/contract/test_pin_audit_wiring.py:184:    text = _read(FRAMEWORK_MAP, "shared/definitions/framework-map.md")
+tests/contract/test_superagent_zero_mechanism.py:51:    ("pointer", "shared/definitions/framework-map.md"),
+tests/contract/test_dogfooding_practice.py:100:    # retirement itself is recorded in shared/definitions/framework-map.md (tombstone row);
+tests/integration/test_path_time_positioning_init.py:27:FRAMEWORK_MAP_REL = "shared/definitions/framework-map.md"
+
+## F-8 — count/token: literal 133 or Total Features 133 pins
+pattern: `Total Features[^0-9]*133|\b133\b`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "Total Features[^0-9]*133|\b133\b" tests/ --include=*.py --include=*.mjs`
+tests/contract/test_migration_distribution.py:89:# 2026-12-18 (Feature 133): 069b's trailing `\b` matched between `check` and
+tests/contract/test_migration_distribution.py:90:# `-` in 133 T036's `loop-state.py --action check-spine` call site (the same
+tests/contract/test_loop_state_recovery_contract.py:1:"""Contract guards for `loop-state.py --action recover` (133-loop-state-recovery, US3 red-first T018).
+tests/contract/test_driver_gate_batch_containment.py:69:# 2026-12-18 (Feature 133, 133-loop-state-recovery): two of the seven guard
+tests/contract/test_driver_gate_batch_containment.py:72:# Each entry is dated and names the 133 clause / commit it rests on; any
+tests/contract/test_driver_gate_batch_containment.py:76:        "2026-12-18 Feature 133 T041 / C-61 (FR-016): single-point re-pin of "
+tests/contract/test_driver_gate_batch_containment.py:77:        "test_not_implemented_action_refusal_envelope; disclosed in the 133 "
+tests/contract/test_driver_gate_batch_containment.py:81:        "2026-12-18 Feature 133 implement-repair-r1 (6f7df7bb7) C-51/C-52: "
+tests/contract/test_loop_state_check_spine_contract.py:1:"""Contract guards for `loop-state.py --action check-spine` (133-loop-state-recovery, US2 red-first T011).
+tests/unit/test_loop_state_spine_recovery.py:2:(T006) and the check-spine validation matrix (T010) — 133-loop-state-recovery.
+tests/integration/test_loop_state_recovery_matrix.py:1:"""Integration guards for `loop-state.py --action recover` matrix (133-loop-state-recovery, US3 red-first T019 part 1).
+
+## F-9 — wording: new contract/deliverable filenames
+pattern: `scope-and-records|routing-and-deliverables|closure-and-concurrency|test_retrospective_closure_contract`
+scope: `tests/` (`--include=*.py --include=*.mjs`)
+command: `grep -rnE "scope-and-records|routing-and-deliverables|closure-and-concurrency|test_retrospective_closure_contract" tests/ --include=*.py --include=*.mjs`
+hits: 0 lines (zero-hit reading)
+(no lines)
+
+## F-10 — structural: full-repo delivery-surface scan (non-test tree; see test-evidence/fullrepo-scan.txt)
+scope: full worktree (excluding .git and the main repo); command and readings in test-evidence/fullrepo-scan.txt; dated read-only faces diff=0; planned implementation paths absent at plan stage as expected.
