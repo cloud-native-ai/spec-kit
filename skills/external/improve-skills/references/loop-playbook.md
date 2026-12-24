@@ -90,6 +90,25 @@ output and error messages when they explain what went wrong. Review changed file
 evidence, but classify generated validation artifacts (e.g. `tools/*.json`) separately from
 hand-edited Skill instructions.
 
+### Independent verifier evidence reachability
+
+When validation is delegated to a fresh-context subagent (independent RED-GREEN, objective
+analysis), the subagent's permission scope is usually **narrower than the main agent's**:
+files outside its workdir and shell commands may be auto-denied with no approval surface.
+Observed failure mode: the verifier could not read the RED baseline log living outside the
+workdir, and a second run could not execute any `--help` probe — whole verification groups
+came back UNVERIFIED. Prevent this at dispatch time, not after:
+
+- **Inline the baseline**: quote the old text/old contract excerpts directly in the dispatch
+  prompt (with provenance labels), or copy the needed evidence into a workdir-readable path
+  first. Never point the verifier at a path you have not confirmed it can read.
+- **Declare the probe budget**: state exactly which read-only commands the verifier may run;
+  if shell is unavailable in its environment, do the capability probes yourself and hand it
+  the captured outputs as inline evidence.
+- **Honest verdicts**: a verifier that could not execute a check reports UNVERIFIED for that
+  group — never PASS. The main agent may close the gap with its own probes, but the report
+  keeps the two evidence sources distinct.
+
 ### What to measure against the optimization goal
 
 Whether the Skill could be invoked; whether its expected input format was accepted; whether
@@ -347,6 +366,31 @@ X §Y"），never a restatement of the table. Knowledge landed in `references/` 
 never reaches is unwired: it exists but is never consulted when it matters. This is the
 add-side twin of delete-and-absorb (HC8).
 
+**Consistency sweep (authority-layer edits)**: pointer wiring alone is not enough when the
+edit changes an **authority-layer fact** — a routing decision, a preferred entry point, a
+capability retirement, a return-value/field contract. Every downstream surface that *restates*
+the old fact keeps teaching the old behavior even with correct pointers: recipes, intent
+tables, quick-entry collections, historical-case paragraphs, structure matrices. Observed
+failure mode: an SOP/capability-limits update landed cleanly, yet a follow-up audit found 7
+downstream surfaces still routing to the retired command or the superseded entry point —
+all missed by pointer-only checks. Procedure:
+
+1. Extract the changed facts as grep tokens (old command name, old flag, old policy value,
+   retired product name).
+2. Sweep the whole target tree (`references/`, `assets/`, embedded examples) for each token;
+   classify every hit: live routing (must fix), historical archive with an explicit
+   not-executable banner (keep), or illustrative placeholder (keep).
+3. Fix all live hits in the same loop; a hit you defer must be named in the report with its
+   unlocking condition — "will fix later" without a named owner is an unfinished edit.
+4. Re-run the sweep after fixes; zero live hits is the exit condition, not "I edited the
+   files I remembered".
+
+**Anchor hygiene**: when adding or editing a heading that other files link to by anchor,
+keep the slug stable and verify the link resolves to the *exact* slug — a link whose anchor
+is only a prefix of the real slug silently fails to jump. Trailing parentheticals (dates,
+provenance) in a heading change the slug; move them into the body instead. A whole-tree
+link check that only tests file existence does not catch this; check anchors too.
+
 ---
 
 ## Step 8 — Zero-regression proof on a red suite
@@ -368,6 +412,22 @@ tracked team state (`.specify/teams/` in Spec Kit projects) mid-run can block `g
 
 If a combined validation command returns only partial output or omits later checks, rerun the
 missing checks individually before concluding validation passed.
+
+### Gate-tool self-scan false positives
+
+A detection script that scans its own skill tree also scans **its own regression-test
+fixtures** — strings that deliberately contain violation tokens so the detector can be
+tested. Observed failure mode: `redline-check.py` on improve-skills itself stayed permanently
+TRIGGERED because a test fixture line generating 12 fake `bring_to_front()` violations was
+counted as a real hard signal. Rules:
+
+- The scanner must exempt its own test-fixture files (or fixture-marked lines) **by an
+  explicit, reported mechanism** — same discipline as `focus-ok:` waivers: reported, never
+  silent, never a blanket directory skip that could hide real violations.
+- The exemption needs a **reverse case**: a genuine violation outside the fixture context
+  must still be flagged. Catching only the false positive is half the fix.
+- When the gate itself is the defect, fixing the gate is in scope for the loop — record it
+  as a tool fix with its own RED-GREEN, distinct from target-content edits.
 
 **Metadata validation detail**: when `skill_id` is added or corrected, ensure the directory
 name and frontmatter `name` agree and no other skill directory carries the same `name`

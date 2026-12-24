@@ -1,6 +1,6 @@
 ---
 name: improve-skills
-description: This skill continuously improves one local Skill from a user-provided Skill description, execution history, user feedback, failure cases, and observed inefficiencies. Use this when the user mentions ["improve skills after use", "skill execution feedback", "refine SKILL.md", "skill retrospective", "skill iteration", "技能执行反馈", "基于执行问题优化skill", "持续改进Skill"]
+description: "基于执行反馈、失败案例与低效点持续改进一个本地 Skill。当用户提到技能执行反馈、优化 skill、复盘改进技能时使用。"
 skill_id: "<SKILL:.specify/skills/improve-skills/SKILL.md>"
 classification: external
 ---
@@ -38,6 +38,7 @@ Batch procedure, ownership resolution, and routing rationale: [`./references/loo
 
 2. **调研实现 — research the Skill's current implementation (before any optimization action)**
    - Run `python3 ${SKILL_HOME}/scripts/skill-shape.py <SKILL.md>` for the objective shape verdict, and record a research note (strengths / weaknesses / optimization space) before any edit — read scope, assessment method and anti-patterns: [`./references/loop-playbook.md`](./references/loop-playbook.md) `## Step 2`.
+   - **Composite-target detection**: classify whether the target is a composite `*-workspace` skill; if so, apply the built-in three-layer methodology as a standing candidate before the step-3 freeze — [`./references/composite-skill-optimization.md`](./references/composite-skill-optimization.md) `## Detection`.
    - **Where does the policy take its value?** Read the target's referenced environment files (the inputs it consumes, the outputs it writes, the config or target directories it names) with its body: does the body hard-code an environment path, a user directory or a default landing point, or does a needed rule live only in those outside files? A hard-coded value is a misplaced policy (§ `.specify/shared/definitions/mechanism-policy-definitions.md` § Misplacement Symptoms); reuse their judgement, do not restate it.
 
 3. **调研证据 — measure execution effectiveness (evidence-step A/B)**
@@ -54,7 +55,7 @@ Batch procedure, ownership resolution, and routing rationale: [`./references/loo
 
 5. **按规范优化 — correct the root causes with minimal changes**
    - Fix the instruction that caused the observed failure first; a more direct method, deterministic script, or clearer decision branch replaces an inefficient step. Root-cause detail: [`./references/loop-playbook.md`](./references/loop-playbook.md) `## Step 5`. Transferred lessons: DOM/live-surface hardening and ground-truth-over-label extraction → [`./references/hardening-examples.md`](./references/hardening-examples.md); constraint non-compliance → fix placement before wording per [`./references/constraint-placement.md`](./references/constraint-placement.md).
-   - **下推优化 — push-down pass (progressive disclosure)**: after the root-cause edits, push every detail down the ladder — `SKILL.md` keeps contract content only; documentary detail moves to `./references/`, recurring deterministic logic to `./scripts/`, static samples to `./assets/` when present; L2 stays single-topic with stable anchors and splits into indexed sub-references when one file serves two themes. New detail defaults down (HC4); every move is delete-and-absorb (HC8); never move a section a spec or contract test mandates inline. Procedure, exit gates and anti-patterns: [`./references/pushdown-optimization.md`](./references/pushdown-optimization.md). Environment-level recovery (install, shell switching, OS branching) stays the user's — surface the error and the fix command, then stop.
+   - **下推优化 — push-down pass**: after the root-cause edits, push detail down the ladder so `SKILL.md` stays contract-only (HC4), delete-and-absorb (HC8); never move a contract-mandated inline section. Procedure and exit gates: [`./references/pushdown-optimization.md`](./references/pushdown-optimization.md). Environment-level recovery stays the user's — surface the error and fix command, then stop.
 
 6. **按用户要求优化 — apply user-passed requirements with priority**
    - The user's optimization descriptions get a dedicated application pass **after** the norm pass; when a built-in optimization default (slimming preference, structure habit, style norm) conflicts with a user requirement, **the user requirement wins**.
@@ -67,7 +68,7 @@ Batch procedure, ownership resolution, and routing rationale: [`./references/loo
    - **Statefulness re-judgment**: every optimization re-judges the target per `.specify/shared/definitions/stateful-skill-definitions.md`; update key + declaration + block in the same change when the verdict changes.
    - **Grant or repair the self-optimization flywheel** when the standing candidate is `grant` / `repair` — capability control only, never restructuring the target's workflow or hand-editing its runtime state. Checklist: [`./references/self-optimization-grant.md`](./references/self-optimization-grant.md).
    - Distill only reusable lessons — no process logs, changelogs, or retrospectives; **Never narrate the document's own history** — exceptions and rewrite examples: [`./references/skill-slimming-principles.md`](./references/skill-slimming-principles.md) `## No History Narration`.
-   - **Downstream wiring** — a rename/consolidation/removal, or a newly added failure/lesson row, is not done until every downstream pointer moves with it and the target's main flow routes a problem-time reader to it (one pointer line — never a restatement). Five-step checklists: [`./references/loop-playbook.md`](./references/loop-playbook.md) `## Step 7`.
+   - **Downstream wiring** — a rename/removal or new lesson row is not done until every downstream pointer moves with it and the main flow routes a problem-time reader to it; authority-fact edits need a consistency sweep. Checklists: [`./references/loop-playbook.md`](./references/loop-playbook.md) `## Step 7`.
 
 8. **最终检查 — validate the improvement loop**
    - Re-read the changed Skill and verify each edit maps to an observed execution issue or a user requirement.
@@ -118,7 +119,7 @@ On a genuine agent-specific obstacle (tool call unavailable, unexpected output f
 
 | Directory | Contents |
 |-----------|----------|
-| `${SKILL_HOME}/references/` | `skill-slimming-principles.md`, `pushdown-optimization.md`, `loop-playbook.md`, `skill-quality-checklist.md`, `hardening-examples.md`, `constraint-placement.md`, `red-lines.md`, `self-optimization-grant.md`, `claude-code-guide.md`, `copilot-guide.md` |
+| `${SKILL_HOME}/references/` | `skill-slimming-principles.md`, `pushdown-optimization.md`, `loop-playbook.md`, `skill-quality-checklist.md`, `hardening-examples.md`, `constraint-placement.md`, `red-lines.md`, `self-optimization-grant.md`, `composite-skill-optimization.md`, `claude-code-guide.md`, `copilot-guide.md` |
 | `${SKILL_HOME}/scripts/` | `skill-shape.py` — deterministic L1 shape gate (exit `0` pass / `10` slim-recommended). `redline-check.py` — deterministic attribute-triggered red-line probe (exit `0` pass / `1` triggered). Both answer `--help` for their full contract. |
 
 ## Hard Constraints

@@ -59,6 +59,8 @@ Exit codes
     2   usage error
 """
 from __future__ import annotations
+import pathlib as _sig_pathlib
+import sys as _sig_sys
 
 import argparse
 import json
@@ -97,11 +99,30 @@ ATTRIBUTES = {
 
 # Prohibition / negation markers: a violation token on a line carrying one of these is a
 # prohibition statement (compliance evidence), not a violation.
+# CJK coverage must include the **bare** 禁 (as in 「禁 new_page/bringToFront」) and diagnostic
+# negations (「都不是用了 X」), otherwise documents that *obey* the red line get flagged.
+# The lookbehind excludes 解禁/开禁 (lifting a ban is NOT a prohibition).
+# 「零 new_page / 零 bringToFront」(zero-use discipline) is also a prohibition; the trailing
+# [A-Za-z_(] keeps it narrow so unrelated CJK words like 零信任 do not match.
 NEGATION = re.compile(
     r"\b(never|no[t]?\b|don'?t|do not|must not|mustn'?t|forbid(?:den|s)?|avoid|prohibit\w*"
-    r"|refrain|without)\b|禁止|绝不|绝不可|不得|不应|不用|勿|严禁|避免|红线|不抢|不置前|不激活",
+    r"|refrain|without)\b|禁止|(?<![解开])禁|绝不|绝不可|不得|不应|不用|勿|严禁|避免|红线|不抢|不置前|不激活"
+    r"|不是|并非|不许|不准|禁用|不认|未用|没有用|零\s*[A-Za-z_(]",
     re.IGNORECASE,
 )
+
+# Inline waiver marker — same semantics as focus_safe_tab.py guard: a hit may be waived
+# per line with `focus-ok: <reason>` (human-capture / isolated-instance flows only).
+# A reason is REQUIRED; a bare marker does not waive. Waived hits are reported, never silent.
+FOCUS_OK = re.compile(r"focus-ok\s*[:：]\s*\S+")
+
+# Scanner-definition context: a guard/detector listing the very patterns it forbids is not
+# a violation. Requires BOTH a definition context in the window AND a token-list shaped line,
+# so an ordinary call site cannot escape by sitting near the word "pattern".
+PATTERN_LIST_CTX = re.compile(
+    r"focus-unsafe calls|static scan|pattern list|模式清单|被禁模式|扫描器|guard\s+<path>"
+    r"|offenders|violation token|检测器|patterns?\b", re.IGNORECASE)
+TOKEN_LIST_SHAPE = re.compile(r"\s/\s|,\s*\w+\(|\|\s*\w+")
 
 # ---------------------------------------------------------------------------
 # Red-line registry — the executable SSOT for detection. ONLY true red lines belong
@@ -154,6 +175,11 @@ RED_LINES = [
 SKIP_DIRS = {"node_modules", "__pycache__", ".git",
              ".venv", "venv", ".mypy_cache", ".pytest_cache"}
 POLICY_DENYLIST = {"redline-check.py", "red-lines.md"}
+# Scanner-owned regression fixtures deliberately contain violation tokens to test the
+# detector. They are exempt ONLY when the file declares itself a fixture of THIS scanner
+# (marker below) — an ordinary file cannot escape by naming the scanner. Exempted files
+# are reported in the scan manifest (waivedFiles), never silently skipped.
+FIXTURE_MARKER = "redline-check-fixture:"
 SCAN_EXT = {".md", ".py", ".sh", ".js", ".ts",
             ".mjs", ".cjs", ".yaml", ".yml", ".json"}
 
@@ -185,7 +211,7 @@ def collect_attributes(texts: dict) -> dict:
             for m in set(p.search(body) for p in pats if p.search(body)):
                 hits.append({"file": path, "match": m.group(0)[:60]})
         found[attr] = {"desc": spec["desc"], "present": bool(hits),
-                       "evidence": hits[:8], "evidenceCount": len(hits)}
+                       "evidence": hits, "evidenceCount": len(hits)}
     return found
 
 
@@ -203,7 +229,7 @@ def evaluate(texts: dict, attributes: dict) -> list:
         vpats = [(re.compile(p, re.IGNORECASE), note, kind)
                  for p, note, kind in rl["violation"]]
         cpats = [re.compile(p, re.IGNORECASE) for p in rl["compliance"]]
-        hard, soft, prohibitions, compliance = [], [], [], []
+        hard, soft, prohibitions, compliance, waived = [], [], [], [], []
         for path, body in texts.items():
             lines = body.split("\n")
             for i, line in enumerate(lines):
@@ -212,12 +238,22 @@ def evaluate(texts: dict, attributes: dict) -> list:
                 # onto an adjacent line ("never call\n  bringToFront()", "--kiosk …\n never passed").
                 window = "\n".join(lines[max(0, i - 2):min(len(lines), i + 3)])
                 negated = bool(NEGATION.search(window))
+                # Waiver must be inline on the offending line and carry a reason.
+                waived_line = bool(FOCUS_OK.search(line))
+                pattern_list = (bool(PATTERN_LIST_CTX.search(window))
+                                and bool(TOKEN_LIST_SHAPE.search(line)))
                 for pat, note, kind in vpats:
                     if pat.search(line):
                         rec = {"file": path, "line": ln_no, "note": note, "kind": kind,
                                "text": line.strip()[:120]}
-                        if negated:
+                        if waived_line:
+                            rec["exempt"] = "focus-ok"
+                            waived.append(rec)
+                        elif negated:
                             prohibitions.append(rec)
+                        elif pattern_list:
+                            rec["exempt"] = "pattern-list"
+                            waived.append(rec)
                         elif kind == "hard":
                             hard.append(rec)
                         else:
@@ -228,23 +264,27 @@ def evaluate(texts: dict, attributes: dict) -> list:
         # A soft signal only matters when the skill shows no focus-safe vocabulary at all;
         # with mitigation present, soft signals are presumed-sanctioned context, listed only.
         context = soft if compliance else []
-        entry["hardSignals"] = hard[:20]
+        # Evidence is NEVER truncated: a partial list makes "verify each signal" impossible
+        # (实测：verdict 报 10 条但只展示 8 条，逐条核实无法完成).
+        entry["hardSignals"] = hard
         entry["hardSignalCount"] = len(hard)
-        entry["contextSignals"] = context[:20]
+        entry["contextSignals"] = context
         entry["contextSignalCount"] = len(context)
         entry["prohibitionStatements"] = len(prohibitions)
+        entry["waivedSignals"] = waived
+        entry["waivedSignalCount"] = len(waived)
         entry["complianceMarkers"] = len(compliance)
         if not compliance:
             # Drives automation with ZERO focus-safe vocabulary -> unmitigated red-line gap.
             entry["status"] = "gap"
-            entry["violations"] = (hard + soft)[:20]
+            entry["violations"] = hard + soft
             entry["violationCount"] = len(hard) + len(soft)
             entry["reason"] = ("attribute present but NO focus-safe mitigation vocabulary found "
                                f"({len(hard)} hard + {len(soft)} soft signal(s), 0 compliance "
                                "markers) — red-line gap, remediation MANDATORY")
         elif hard:
             entry["status"] = "review"
-            entry["violations"] = hard[:20]
+            entry["violations"] = hard
             entry["violationCount"] = len(hard)
             entry["reason"] = (f"mitigation present but {len(hard)} un-negated HARD focus-steal "
                                "signal(s) remain — verify each is a sanctioned, announced "
@@ -255,21 +295,36 @@ def evaluate(texts: dict, attributes: dict) -> list:
             entry["violationCount"] = 0
             entry["reason"] = ("attribute present; focus-safe mitigation carried "
                                f"({len(compliance)} compliance marker(s), {len(prohibitions)} "
-                               f"prohibition statement(s), {len(context)} sanctioned context signal(s))")
+                               f"prohibition statement(s), {len(waived)} waived signal(s), "
+                               f"{len(context)} sanctioned context signal(s))")
         results.append(entry)
     return results
 
 
-def load_texts(entry: str, file_only: bool, scan_all: bool) -> dict:
+def load_texts(entry: str, file_only: bool, scan_all: bool):
+    """Return (texts, waived_files). Fixture exemption is reported, never silent."""
     root = os.path.dirname(os.path.abspath(entry)) or "."
     texts = {}
+    waived_files = []
     for path in _iter_files(root, file_only, scan_all, os.path.abspath(entry)):
         try:
             with open(path, encoding="utf-8", errors="ignore") as fh:
-                texts[path] = fh.read()
+                body = fh.read()
         except OSError:
             continue
-    return texts
+        # Fixture exemption: only files that explicitly declare themselves regression
+        # fixtures of this scanner (FIXTURE_MARKER + reason) are skipped, and the skip is
+        # recorded. --file-only never exempts: an explicitly named target is always scanned.
+        if not file_only and FIXTURE_MARKER in body:
+            # Reason must be on the SAME line as the marker; a bare marker (or one whose
+            # "reason" would be the next line's code) never exempts.
+            m = re.search(re.escape(FIXTURE_MARKER) + r"[ \t]*(\S[^\n]*)", body)
+            if m and m.group(1).strip():
+                waived_files.append({"file": path, "exempt": "scanner-fixture",
+                                     "reason": m.group(1).strip()[:120]})
+                continue
+        texts[path] = body
+    return texts, waived_files
 
 
 def render(report: dict) -> str:
@@ -279,6 +334,11 @@ def render(report: dict) -> str:
     for name, a in attrs.items():
         out.append(f"    {'●' if a['present'] else '○'} {name}: {a['desc']} "
                    f"({a['evidenceCount']} signal(s))")
+    if report.get("waivedFiles"):
+        out.append(f"  waived    : {len(report['waivedFiles'])} scanner-fixture file(s) exempt "
+                   "— reported, not silent")
+        for w in report["waivedFiles"]:
+            out.append(f"    [scanner-fixture] {w['file']} — {w['reason']}")
     triggered = 0
     out.append("  红线 red lines:")
     for r in report["redLines"]:
@@ -290,10 +350,16 @@ def render(report: dict) -> str:
             triggered += 1
             out.append(f"      invariant   : {r['invariant']}")
             out.append(f"      remediation : {r['remediation']} (MANDATORY)")
-            for v in r.get("violations", [])[:8]:
+            for v in r.get("violations", []):
                 out.append(
                     f"      evidence  : [{v.get('kind', '?')}] {v['file']}:{v['line']} — {v['note']}")
                 out.append(f"                  {v['text']}")
+            if r.get("waivedSignalCount"):
+                out.append(f"      waived    : {r['waivedSignalCount']} signal(s) exempt "
+                           "(focus-ok:<reason> / scanner pattern list) — reported, not silent")
+                for v in r.get("waivedSignals", []):
+                    out.append(
+                        f"        [{v.get('exempt', '?')}] {v['file']}:{v['line']}  {v['text']}")
     verdict = "TRIGGERED — remediation required" if triggered else "PASS — no red line triggered"
     out.append(f"  判定 verdict: {verdict}")
     return "\n".join(out)
@@ -319,13 +385,14 @@ def main(argv=None) -> int:
             {"error": f"not a file: {args.skill_md}"}), file=sys.stderr)
         return 2
 
-    texts = load_texts(args.skill_md, args.file_only, args.scan_all)
+    texts, waived_files = load_texts(args.skill_md, args.file_only, args.scan_all)
     attributes = collect_attributes(texts)
     red_lines = evaluate(texts, attributes)
     triggered = any(r["status"] in ("gap", "review") for r in red_lines)
     report = {
         "target": args.skill_md,
         "filesScanned": len(texts),
+        "waivedFiles": waived_files,
         "attributes": attributes,
         "redLines": red_lines,
         "verdict": "triggered" if triggered else "pass",
@@ -375,6 +442,7 @@ def _bridge_version(start):
         _here = _here.parent
     return "unknown"
 
+
 def _bridge_main():
     import sys as _bridge_sys
     from pathlib import Path as _bridge_path
@@ -386,7 +454,8 @@ def _bridge_main():
         return
     _invoked = _bridge_sys.argv[0] if _bridge_sys.argv[0] else "."
     _name = _bridge_path(_invoked).name or "script"
-    print("%s %s" % (_name, _bridge_version(_bridge_path(_invoked).resolve().parent)))
+    print("%s %s" % (_name, _bridge_version(
+        _bridge_path(_invoked).resolve().parent)))
     raise SystemExit(0)
 
 
@@ -395,8 +464,6 @@ del _bridge_main
 # script-interface:86:begin (feature 086 -- generated; the rule is owned by
 # `shared/definitions/script-interface-definitions.md`, its executable form by
 # `scripts/python/script_interface_cli.py`. This block owns no rule of its own.)
-import sys as _sig_sys
-import pathlib as _sig_pathlib
 
 _SIG_OWNER = _sig_pathlib.Path(__file__).resolve().parent
 while not ((_SIG_OWNER / 'pyproject.toml').is_file()
@@ -415,9 +482,11 @@ _SIG_HELP = (
     '  -h, --help    print this help and exit\n'
     '  --version     print the script name and the framework version, then exit\n'
     +
-    'side-effects:' + ' ' + 'writes only through the options it documents; a flag-only invocation writes nothing' + '\n'
+    'side-effects:' + ' ' +
+    'writes only through the options it documents; a flag-only invocation writes nothing' + '\n'
     +
-    'exit-codes:' + ' ' + '0 success; 1 a documented check failed; 2 argument or environment error' + '\n'
+    'exit-codes:' + ' ' +
+    '0 success; 1 a documented check failed; 2 argument or environment error' + '\n'
 )
 
 
@@ -446,6 +515,7 @@ def _sig_guard(argv):
         _sig_sys.stdout.write(_SIG_HELP)
         raise _sig_sys.exit(0)
     return line
+
 
 if __name__ == "__main__":
     _sig_sys.argv = [_sig_sys.argv[0]] + _sig_guard(_sig_sys.argv[1:])
