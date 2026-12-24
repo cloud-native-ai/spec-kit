@@ -108,6 +108,12 @@ red_run_evidence_path=.specify/specs/139-efficiency-retrospective/test-evidence/
 
 deferred_tasks=
 
+## Runtime Stack joint acceptance
+
+RS-001_joint_acceptance=pass（既有运行证据存储只读消费：74 条机制记录中 50 条带运行证据指针、24 条 `not_evaluated` 的 gap 三项与 `retrospective/evidence-gaps.json` 精确相等（gap_count=24），证据指针可解析/可重算且零编造；closure-check `decision=pass` `findings=0`；evidence: `test-evidence/closure-check.json`, `retrospective/evidence-gaps.json`, `test-evidence/us2-guard-check.txt`, `notes/quickstart-run.md` § S-6）
+RS-002_joint_acceptance=pass（记录/判决/处置字段完整、闭集取值、谓词可机械复算、门序 A→B→C 可判定：closure-check pass（records=74, in_scope_specs=26, verdicts 分布 44/5/1/24, disposition=repair-then-re-examine, repair_entries=5, gap_count=24）；routing 复算一致；delivery-index A/B/C 三行路径可解析；quickstart S-2/S-3/S-7 实测；evidence: `test-evidence/closure-check.json`, `test-evidence/routing-recompute.txt`, `test-evidence/us3-guard-check.txt`, `notes/quickstart-run.md` § S-2/S-3/S-7）
+RS-003_joint_acceptance=pass（并发单元划分、稳定键归并、冲突裁定与并发读数可判定：`concurrency-record.json` 8 个只读单元 D1–D8、`order_independent=true`、`duplicate_keys=0`、`unique_keys=74` 等于记录数、每单元/阶段读数 `requested=24 / effective=1 / effective_reason=write-conflict... / serial_reason=write-conflict`；closure-check V-20 pass；guard concurrency 节点 pass；quickstart S-8 实测；evidence: `test-evidence/concurrency-record-check.txt`, `test-evidence/concurrency-merge-check.txt`, `test-evidence/closure-check.json`, `notes/quickstart-run.md` § S-8）
+
 ## Completion Gate readings
 
 - **GATE-1** — related guard suite has zero NEW failures vs recorded baseline: command `SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py tests/contract/test_path_time_positioning_wiring.py --names-out .specify/specs/139-efficiency-retrospective/test-evidence/final-targeted-failed.txt --workers 4` → exit code 1; `26 passed, 1 failed` in 2.20s; failed name `tests/contract/test_path_time_positioning_wiring.py::test_existing_owners_and_existing_carriers_compatible` (1 entry in `test-evidence/final-targeted-failed.txt`); `LC_ALL=C comm -13 test-evidence/pre-change-targeted-baseline.txt test-evidence/final-targeted-failed.txt` prints 0 lines (NEW failures 0); the single failure is the pre-recorded pre-change baseline failure (see `notes/pre-change-measurements.md` § T001 and `test-evidence/us5-guard-check.txt`). Verdict: **PASS** (zero new failures; baseline-attributed exit 1 disclosed).
@@ -119,4 +125,5 @@ deferred_tasks=
 
 ## Close-out readings (T064/T065)
 
-*(appended by T064/T065 — GATE-7 record-based hard gate and post-close-out containment reading)*
+- **T064 initial hard-gate reading on candidate tree C `2bf45465eac828a2942a1712b55869a408b0e86c` (2026-12-24T18:29:37Z)**: `verdict=block`, exit 1, emitted reasons `runtime-dependency-not-owned: RS-001`, `runtime-dependency-not-owned: RS-002`, `runtime-dependency-not-owned: RS-003` — caused by missing `RS-NNN_joint_acceptance=` rows for the three `in-scope` Runtime Stack rows in this verification.md (a completeness defect of this implement product, not a feature failure; `final_path pass=9/9`, `tasks closed=65 open=0`, `completion_conditions` all true, smoke present/pass). Corrected in passing within recorded intent (`requirements.md` § Runtime Stack & Dependency Ownership `Joint acceptance` column; `acceptance-hardening.md` § Runtime Stack & Dependency Ownership duty ③): the three joint-acceptance rows were added under `## Runtime Stack joint acceptance` and the reading was re-run on corrected candidate tree C' (recorded below). No carrier was flipped before the accept reading.
+
