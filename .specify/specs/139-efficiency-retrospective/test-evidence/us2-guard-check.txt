@@ -1,0 +1,18 @@
+command: SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_retrospective_closure_contract.py -k "record or gap or clue" --serial
+run_id: r20261224T151500Z-139a
+started_at: 2026-12-24T18:01:17Z
+# test runner: /usr/bin/python3 -m pytest -n0 -m "not slow" tests/contract/test_retrospective_closure_contract.py -k record or gap or clue
+# test runner: mode=serial reason=explicit tier=fast excluded_slow=0
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/139-efficiency-retrospective
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0, xdist-3.8.0, asyncio-1.4.0, Faker-40.43.0, typeguard-4.4.2, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 18 items / 12 deselected / 6 selected
+
+tests/contract/test_retrospective_closure_contract.py ......             [100%]
+
+======================= 6 passed, 12 deselected in 0.66s =======================
+exit_code=0
+finished_at: 2026-12-24T18:01:19Z

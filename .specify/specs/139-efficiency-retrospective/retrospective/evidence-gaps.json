@@ -1,0 +1,150 @@
+{
+  "schema": "efficiency-retrospective.evidence-gaps/v1",
+  "as_of": "2026-12-24",
+  "gaps": [
+    {
+      "key": "035-token-efficiency#M-01",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/exec-quant/records; .specify/session",
+      "unblock": "capture token/context consumption pre/post for a run that moves fixed-rule judgements to deterministic programs"
+    },
+    {
+      "key": "035-token-efficiency#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/exec-quant/records; .specify/feedback",
+      "unblock": "record context-injection volume per run before/after Summary-First so the claim can be compared"
+    },
+    {
+      "key": "044-reduce-confirmation-flows#M-01",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/specs/044-reduce-confirmation-flows/test-evidence; .specify/feedback",
+      "unblock": "run and record scan-confirmation-gates.py before/after readings and a blocking-interruption count for team create/run/closeout"
+    },
+    {
+      "key": "044-reduce-confirmation-flows#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/feedback; .specify/session",
+      "unblock": "record a real create->run->closeout flow counting blocking confirmation interruptions and verifying zero"
+    },
+    {
+      "key": "058-sdd-loop-driver#M-05",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; .specify/feedback",
+      "unblock": "capture a local-topology dispatch showing brief-file-only handoff and context size"
+    },
+    {
+      "key": "064-subagent-concurrency#M-03",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/feedback",
+      "unblock": "record a dispatch/observation cycle with cli-profile:qodercli feedback and profile provenance update"
+    },
+    {
+      "key": "065-loop-interruption-recovery#M-01",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; .specify/feedback",
+      "unblock": "capture a real interrupted line snapshot with interruptions[] and recovery_action fields"
+    },
+    {
+      "key": "065-loop-interruption-recovery#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; .specify/retention/closeout",
+      "unblock": "record a real recovery decision (dry-run and apply) with salvage gate inputs and resulting spine state"
+    },
+    {
+      "key": "066-loop-state-awareness-a#M-01",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/archive/specs/066-loop-state-awareness-a/test-evidence",
+      "unblock": "no archived-slice runtime record exists; evaluate against the active slice 065a evidence or capture one"
+    },
+    {
+      "key": "067-loop-efficiency-hardening#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/specs/067-loop-efficiency-hardening/test-evidence; .specify/session",
+      "unblock": "persist dispatch-log entries with per-part outcome and turn/metric readings for a real staged run"
+    },
+    {
+      "key": "068-exec-quant-feedback-channel#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/exec-quant/aggregated; .specify/session",
+      "unblock": "invoke exec-quant aggregate on the multi-project aggregated store and record the summary output/coverage"
+    },
+    {
+      "key": "069-execution-expression-sdd#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/specs/069-execution-expression-sdd/test-evidence",
+      "unblock": "freeze comparable pre-feature baselines and measure gate calls, confirmations and wall clock on completed expression-class features"
+    },
+    {
+      "key": "069b-isomorphism-migration-metrics#M-01",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/archive/specs/069b-isomorphism-migration-metrics",
+      "unblock": "capture a runtime isomorphism judgement output and a migration/probe record for the archived slice"
+    },
+    {
+      "key": "069b-isomorphism-migration-metrics#M-02",
+      "gap_reason": "not-recomputable",
+      "gap_location": ".specify/archive/specs/069b-isomorphism-migration-metrics/notes/expression-baseline.md",
+      "unblock": "provide a comparable gate-call counter and wall-clock endpoint record for expression features using existing channels"
+    },
+    {
+      "key": "070-subagent-task-teams#M-03",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/specs/070-subagent-task-teams/test-evidence",
+      "unblock": "run and record a decomposed vs serial stage wall-clock benchmark on the same host and topology"
+    },
+    {
+      "key": "075-sdd-loop-efficiency#M-01",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/state (authorized read-only); .specify/session",
+      "unblock": "record a real opted-in fast-lane run with full admission record and checklist=skipped marker to observe its effect"
+    },
+    {
+      "key": "075-sdd-loop-efficiency#M-04",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; .specify/state (authorized read-only)",
+      "unblock": "capture a real detached stage run with pid/status/log/heartbeat and --once reentry snapshot"
+    },
+    {
+      "key": "094-goal-team-parallel#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; .specify/feedback",
+      "unblock": "record a real threshold-crossed handoff run with contract file, team execution and verifiable write-back to spec side"
+    },
+    {
+      "key": "110-context-management#M-03",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; .specify/exec-quant/records",
+      "unblock": "capture a real manifest/composition run and its context/token consumption to evaluate the protocol's effect"
+    },
+    {
+      "key": "119-driver-gate-batch#M-04",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/retention/closeout; .specify/session",
+      "unblock": "record a real checkpoint sequence reaching recurrence>=2 and its promotion/parking disposition"
+    },
+    {
+      "key": "133-loop-state-recovery#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; .specify/retention/closeout",
+      "unblock": "record a real recovered line with dry-run/apply steps, spine mutation and idempotent rerun"
+    },
+    {
+      "key": "136-sdd-loop-efficiency#M-01",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/specs/136-sdd-loop-efficiency/test-evidence; .specify/exec-quant/records",
+      "unblock": "measure token/context spend on real dispatches with and without the stage-prompt discipline"
+    },
+    {
+      "key": "136-sdd-loop-efficiency#M-02",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/session; main worktree stores",
+      "unblock": "capture a real 80%/compaction handoff with spine_schema v1 keys and observe resumed execution"
+    },
+    {
+      "key": "136-sdd-loop-efficiency#M-04",
+      "gap_reason": "no-record",
+      "gap_location": ".specify/specs/136-sdd-loop-efficiency/test-evidence",
+      "unblock": "record a real dispatch where two pure doc/evidence packages are merged and verifier count drops"
+    }
+  ]
+}

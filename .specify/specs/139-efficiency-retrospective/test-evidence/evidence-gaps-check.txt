@@ -1,0 +1,20 @@
+# T033 — evidence-gaps.json equality check — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Artifact: .specify/specs/139-efficiency-retrospective/retrospective/evidence-gaps.json
+# Method: build from every not_evaluated record gap and verify exact equality against the record set
+
+schema: efficiency-retrospective.evidence-gaps/v1
+as_of: 2026-12-24
+gaps_count: 24
+gaps_sorted_by_key_ascending: True
+not_evaluated_records: 24
+gap_list_missing_keys: 0 []
+gap_list_extra_keys: 0 []
+gap_payload_differences: 0 []
+gap_reason_distribution: no-record=23 store-unreachable=0 record-incomplete=0 not-recomputable=1
+non_not_evaluated_records_with_gap_non_null: 0 []
+equality_holds: True
+violations: 0
+verdict: PASS

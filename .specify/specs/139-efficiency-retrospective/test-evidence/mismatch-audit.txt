@@ -1,0 +1,25 @@
+# T034 — mismatch precedence and paired evidence audit — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Owner: .specify/specs/139-efficiency-retrospective/requirements.md § 分类取值与谓词 (mismatch_kind priority unwired -> wired-not-activated -> paper-only -> activated-no-effect -> none) and § 判定边界与合法配对
+# Input: .specify/specs/139-efficiency-retrospective/retrospective/records/*.json (74 records)
+
+records_with_exactly_one_mismatch_kind: 74/74
+mismatch_kind_distribution: unwired=1 wired-not-activated=0 paper-only=24 activated-no-effect=5 none=44
+precedence_consistency_violations: 0 []
+first_match_basis:
+  unwired=1: 061-subagent-cli-config#M-02 landed=partial with no dispatch caller (wired-not-activated/paper-only not reached)
+  activated-no-effect=5: runtime pointer + counter pointer present on all 5 (not unwired/wired-not-activated/paper-only)
+  paper-only=24: landed distribution {'landed': 20, 'partial': 4}; runtime_evidence distribution {'gap': 24}; none not-landed and no runtime pointer
+  none=44: effective with runtime pointer and no counter
+non_none_landed_status_distribution: {('paper-only', 'landed'): 20, ('paper-only', 'partial'): 4, ('activated-no-effect', 'landed'): 5, ('unwired', 'partial'): 1}
+
+non_none_records: 30
+non_none_with_valid_claim_pointer_and_counter_pointer: 30/30
+non_none_with_legal_pairing: 30/30
+none_records: 44
+none_records_with_counter_pointer_null: 44/44
+impression_only_mismatches: 0 (every non-none record carries both claim_pointer and counter_pointer with non-empty readings; no bare-claim mismatch)
+violations: 0
+verdict: PASS

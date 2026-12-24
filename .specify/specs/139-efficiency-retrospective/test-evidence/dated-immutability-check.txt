@@ -1,0 +1,45 @@
+# T037 — dated-record immutability and no opportunistic repair check — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# Date: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Base: feae9889b6979aa201ec8d11babca171a2beb425
+# Command: git diff --stat feae9889b6979aa201ec8d11babca171a2beb425 -- .specify/specs/ .specify/archive/specs/ .specify/history/ .specify/session/ .specify/knowledge/ .specify/feedback/ .specify/retention/ docs/reference/history/
+# (plus git diff --name-only, git ls-files --others --exclude-standard over the same paths, and wrap-up provenance grep)
+
+diff_stat_summary:  193 files changed, 29173 insertions(+)
+changed_tracked_paths_in_dated_scope: 193
+changed_paths_inside_this_feature_subtree: 175 (.specify/specs/139-efficiency-retrospective/**)
+changed_paths_outside_this_feature_subtree: 18
+  this_run_wrapup_feedback: 6
+  this_run_wrapup_session: 6
+  this_run_wrapup_retention: 6
+  other_unexpected_changed_paths: 0 []
+wrapup_records_bearing_run_id_or_feature_139: 18/18 (missing provenance: [])
+untracked_non_139_paths_in_dated_scope: 0 []
+reviewed_spec_directories_changed: 0 []
+archive_specs_changed: 0
+history_knowledge_docs_history_changed: 0
+framework_existing_source_repairs: 0 (git diff --name-only feae9889b6979aa201ec8d11babca171a2beb425 over scripts/ shared/ templates/ src/ skills/ agents/ lists only the declared new checker scripts/python/retrospective-closure-check.py; no reviewed-spec mechanism or framework file was repaired in this retrospective)
+reviewed_spec_rewritten: 0
+pkg4_uncommitted_git_status_short_all_inside_139_subtree: True (16 entries)
+per_path_wrapup_list:
+  .specify/feedback/20261224T153310Z-skill-create-requirements.md
+  .specify/feedback/20261224T153925Z-speckit-clarify.md
+  .specify/feedback/20261224T160718Z-skill-create-plan.md
+  .specify/feedback/20261224T162024Z-skill-create-tasks.md
+  .specify/feedback/20261224T162512Z-skill-create-checklist.md
+  .specify/feedback/20261224T170036Z-speckit-analyze.md
+  .specify/retention/closeout/20261224T153320Z-r20261224T151500Z-139a-139-efficiency-retrospective-requirements.md
+  .specify/retention/closeout/20261224T153933Z-r20261224T151500Z-139a-139-efficiency-retrospective-clarify.md
+  .specify/retention/closeout/20261224T160724Z-r20261224T151500Z-139a-139-efficiency-retrospective-plan.md
+  .specify/retention/closeout/20261224T162029Z-r20261224T151500Z-139a-139-efficiency-retrospective-tasks.md
+  .specify/retention/closeout/20261224T162517Z-r20261224T151500Z-139a-139-efficiency-retrospective-checklist.md
+  .specify/retention/closeout/20261224T170058Z-r20261224T151500Z-139a-139-efficiency-retrospective-analyze.md
+  .specify/session/20261224T153309Z-run-determination-skill-create-requirements-r20261224t151500.md
+  .specify/session/20261224T153917Z-run-determination-speckit-clarify-r20261224t151500z-139a.md
+  .specify/session/20261224T160712Z-run-determination-skill-create-plan-r20261224t151500z-139a.md
+  .specify/session/20261224T162016Z-run-determination-skill-create-tasks-r20261224t151500z-139a.md
+  .specify/session/20261224T162500Z-run-determination-skill-create-checklist-r20261224t151500z-1.md
+  .specify/session/20261224T170030Z-run-determination-speckit-analyze-r20261224t151500z-139a.md
+violations: 0
+verdict: PASS

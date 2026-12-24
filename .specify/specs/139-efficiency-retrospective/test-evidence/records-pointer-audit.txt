@@ -1,0 +1,37 @@
+# T031 — evidence pointer four-tuple and runtime/static boundary audit — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Input: .specify/specs/139-efficiency-retrospective/retrospective/records/*.json; requirements.md § 证据指针与缺口 → § 证据路由; data-model.md E-03 / I-09 / V-10 / V-11
+# Method: deterministic validation of every pointer object, source resolution, positive-runtime root membership and paired mismatch pointers
+
+pointer_objects_total: 258
+pointer_object_breakdown: claim.pointer=74 landed.pointer=74 runtime_evidence.pointer=50 claim_pointer=30 counter_pointer=30
+four_tuple_shape_violations: 0 []
+non_empty_locator_reading_violations: 0
+as_of_iso_date_violations: 0
+source_categories: {'reviewed-spec': 109, 'code-template-config': 75, 'runtime-store': 29, 'authorized-state-spine': 2, 'spec-test-evidence': 43}
+source_resolution_violations: 0 []
+recomputable_command_sources: 0 (no git/python3 command pointers in the record set)
+
+positive_verdicts: effective=44 + partially_effective=5 = 49
+positive_verdicts_with_runtime_evidence_status_pointer: 49/49
+positive_runtime_source_categories: {'runtime-store': 16, 'authorized-state-spine': 1, 'spec-test-evidence': 32}
+positive_runtime_boundary_violations: 0 []
+static_only_code_template_config_spec_read_commands_as_positive_runtime_evidence: 0
+
+non_none_mismatch_records: 30
+non_none_with_claim_and_counter_pointer: 30/30
+paired_pointer_shape_violations: 0 []
+counter_pointer_source_categories_by_mismatch: activated-no-effect/runtime-store=5, paper-only/authorized-state-spine=1, paper-only/code-template-config=3, paper-only/reviewed-spec=3, paper-only/runtime-store=7, paper-only/spec-test-evidence=10, unwired/code-template-config=1
+static_counter_note: static counter path used for 1 unwired record (allowed static mismatch kind) and 6 paper-only records as absence-of-runtime-record location pointers; 0 static counter sources on activated-no-effect; no static pointer is used as positive runtime evidence; static command sources: 0
+static_command_counter_violations: 0 []
+none_mismatch_records_with_non_null_counter_pointer: 0 []
+
+repeated_pointer_groups_source_locator: 12
+contradictory_reading_pairs: 0 (differing reading strings are paraphrases/normalizations of the same observation; no contradictory value pairs detected)
+conflict_priority_order_adjudications: 0
+escalated_fast_fail_conflicts: 0
+
+violations: 0
+verdict: PASS

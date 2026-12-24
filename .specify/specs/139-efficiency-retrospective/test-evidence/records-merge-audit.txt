@@ -1,0 +1,58 @@
+# T028 — records merge & per-entry storage audit — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Input: .specify/specs/139-efficiency-retrospective/retrospective/scope-decision-2026-12-24.md; .specify/specs/139-efficiency-retrospective/retrospective/records/*.json
+# Method: deterministic read-only audit (Python stdlib) over the scope decision table and all per-entry records
+
+scope_rows: 140
+baseline_counts: **Baseline counts**: candidates=140 active=121 archive=19 in=26 in_active=24 in_archive=2 out=114
+scope_decision_counts: IN=26, OUT=114; active=121, archive=19
+in_scope_specs: 26
+out_scope_specs: 114
+
+records_total: 74
+in_specs_with_at_least_one_record: 26/26
+in_specs_without_record: 0 []
+out_specs_with_records: 0 []
+keys_globally_unique: 74/74 (duplicate_keys=0)
+filename_equals_safe_key_plus_json: 74/74
+records_with_non_empty_dimension_array: 74/74
+records_with_non_empty_criterion: 74/74
+shared_aggregate_json_records_outside_records_dir: 0 []
+json_files_outside_records_dir_fixed_or_absent: []
+fixed_json_allowlist: evidence-gaps.json, clue-reverification-2026-12-24.json, concurrency-record.json (non-mechanism fixed files)
+files_under_retrospective_outside_records_dir_at_t028: [scope-decision-2026-12-24.md] (fixed files evidence-gaps.json / clue-reverification-2026-12-24.json / concurrency-record.json are allowed non-mechanism fixed files; none existed at T028 time)
+
+per_spec_record_counts:
+| spec_dir | records |
+|----------|---------|
+| 035-token-efficiency | 3 |
+| 044-reduce-confirmation-flows | 3 |
+| 055-conflict-free-stores | 3 |
+| 058-sdd-loop-driver | 5 |
+| 059-exec-quant-recording | 2 |
+| 061-subagent-cli-config | 2 |
+| 064-subagent-concurrency | 3 |
+| 065-loop-interruption-recovery | 2 |
+| 065a-state-awareness | 1 |
+| 066-loop-state-awareness-a | 1 |
+| 067-loop-efficiency-hardening | 4 |
+| 068-exec-quant-feedback-channel | 2 |
+| 069-execution-expression-sdd | 2 |
+| 069b-isomorphism-migration-metrics | 2 |
+| 070-subagent-task-teams | 3 |
+| 075-sdd-loop-efficiency | 4 |
+| 085-sdd-temporary-goal-team | 3 |
+| 086-efficient-test-execution | 3 |
+| 088-speckit-visualization | 3 |
+| 093-concurrency-by-default | 3 |
+| 094-goal-team-parallel | 2 |
+| 098-suite-speed-optimizations | 4 |
+| 110-context-management | 3 |
+| 119-driver-gate-batch | 4 |
+| 133-loop-state-recovery | 2 |
+| 136-sdd-loop-efficiency | 5 |
+
+violations: 0
+verdict: PASS

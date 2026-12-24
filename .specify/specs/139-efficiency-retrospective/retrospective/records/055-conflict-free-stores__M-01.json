@@ -28,11 +28,11 @@
   },
   "runtime_evidence": {
     "status": "pointer",
-    "summary": "Feedback store holds 1022 per-entry markdown entries and no index.json; no shared mutable index file exists.",
+    "summary": "Feedback store holds 1014 per-entry markdown entries (1022 *.md files including 8 bookkeeping files) and no index.json; no shared mutable index file exists.",
     "pointer": {
       "source": ".specify/feedback",
       "locator": "directory listing",
-      "reading": "1022 per-entry *.md feedback files; index.json absent; state/ absent (default scalars); consume-log/probe-map are bookkeeping files not indexes",
+      "reading": "1014 per-entry feedback entries across 1022 *.md files (8 bookkeeping files not entries); index.json absent; state/ absent (default scalars); consume-log/probe-map are bookkeeping files not indexes",
       "as_of": "2026-12-24"
     }
   },

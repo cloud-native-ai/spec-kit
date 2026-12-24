@@ -32,7 +32,7 @@
     "pointer": {
       "source": ".specify/feedback",
       "locator": "feedback-utils.py --action list --contains token-efficiency",
-      "reading": "334 of 1022 feedback entries contain literal token-efficiency; list action returns them (sample 20261013T063920Z-speckit-requirements.md line 24)",
+      "reading": "334 of 1014 feedback entries (1022 *.md files; 8 bookkeeping files not entries) contain literal token-efficiency; list action returns them (sample 20261013T063920Z-speckit-requirements.md line 24)",
       "as_of": "2026-12-24"
     }
   },

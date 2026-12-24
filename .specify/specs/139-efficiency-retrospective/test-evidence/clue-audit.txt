@@ -1,0 +1,30 @@
+# T035 — historical clue re-verification audit — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Artifact: .specify/specs/139-efficiency-retrospective/retrospective/clue-reverification-2026-12-24.json
+# Owner: .specify/specs/139-efficiency-retrospective/requirements.md FR-010, § 分类取值与谓词 (clue_outcome), § 判定细则; data-model.md E-06 / I-17; scope-and-records C-12
+# Method: treated the state-spine line-380 efficiency conclusion as a hypothesis and re-checked each of the four fixed subclaims against independent measured readings
+# Independent primary readings re-measured for this audit: exec-quant record files=895 (tokens carried 4 / not_evaluated 891; elapsed_ms carried 212 / not_evaluated 683; unit_type skill 388 / command 502 / custom-unit 5 / agent 0); retrospective records=74 (landed 68 / partial 6 / not-landed 0; mismatch unwired 1 / wired-not-activated 0 / paper-only 24 / activated-no-effect 5 / none 44; verdict effective 44 / partially_effective 5 / not_effective 1 / not_evaluated 24; failure 6 = repairable 5 + non_repairable 1); in-scope specs with test-evidence=17/26; feedback entries=1014 across 1022 *.md files (334 contain token-efficiency)
+
+schema: efficiency-retrospective.clue-reverification/v1
+as_of: 2026-12-24
+clue_pointer_source: /storage/project/cloud-native-ai/spec-kit/.specify/state/138-agent-support-rebalance.md
+clue_pointer_locator: 380 (line present in file of 381 lines)
+clue_pointer_resolves: True
+outcome: refuted (member of clue_outcome closed set: confirmed / partially_confirmed / refuted / not_evaluated)
+subclaim_ids: ['unwired', 'default-off', 'no-measurement', 'repair-or-reexamine-suggestion']
+subclaim_ids_exactly_once: True
+finding_distribution: unwired=refuted; default-off=refuted; no-measurement=refuted; repair-or-reexamine-suggestion=supported
+conclusion_pointer_sources: unwired=.specify/exec-quant/records; default-off=/storage/project/cloud-native-ai/spec-kit/.specify/state/125-gitignore-discipline.md; no-measurement=.specify/exec-quant/records; repair-or-reexamine-suggestion=.specify/feedback
+conclusion_pointers_primary_sources: 4/4 (primary measured store / authorized state-spine read; none cites the retrospective records directory or the clue itself)
+conclusion_pointer_equals_clue: 0/4
+conclusion_pointers_resolve: 4/4
+self_testimony_check: 0 subclaims cite the state-spine clue or a reviewed-spec claim as their own proof; each conclusion_pointer cites independent measured evidence
+default_off_note: 075-sdd-loop-efficiency#M-01 is an explicit opt-in default-off fast-lane mechanism (1/74; 20 state spines carry fast_lane: off, 0 fast-lane decisions); mismatch wired-not-activated=0/74, so the "most default-off" subclaim is refuted even though one default-off mechanism exists
+assumptions:
+- clue_outcome interpretation overlap (analyze finding A-01, open): the owner table lists both "部分成立 -> partially_confirmed" and "有子主张被反证 -> refuted"; the subclaim findings include both a supported subclaim and refuted subclaims, so both rules are literally triggered. No prior ruling exists in the repository (fast-fail boundary-5 search performed). The specific refutation clause ("有子主张被反证 -> refuted") was applied; the alternative partially_confirmed reading is disclosed here.
+- "no-measurement" was evaluated as the literal claim that no runtime/effect measurement exists; evidence shows an 895-record exec-quant store and 50/74 runtime-evidence pointers, though token coverage is only 4/895 and 24/74 records are not_evaluated (disclosed inside the reading).
+closure_checker_reading: gap-list-mismatch=absent; clue-record-invalid=absent (V-13/V-14 pass); remaining findings are downstream pkg5 artifacts not yet created (routing/branches/repair/re-exam/delivery/concurrency)
+violations: 0
+verdict: PASS

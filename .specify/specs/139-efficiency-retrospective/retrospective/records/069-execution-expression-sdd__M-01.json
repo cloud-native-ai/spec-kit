@@ -28,11 +28,11 @@
   },
   "runtime_evidence": {
     "status": "pointer",
-    "summary": "Real flow-class lookup resolved the 139 spec declaration to execution (source=declaration, marker null); engine measurements also show ledger and default lookups with invalid unit ids exiting 2.",
+    "summary": "Real flow-class lookup resolved the 139 spec declaration to execution (source=declaration, marker null).",
     "pointer": {
       "source": ".specify/specs/139-efficiency-retrospective/test-evidence/flow-class-lookup.txt",
       "locator": "lookup output",
-      "reading": "unit_id spec:139-efficiency-retrospective -> flow_class=execution, source=declaration, marker=null, rc 0",
+      "reading": "unit_id spec:139-efficiency-retrospective -> flow_class=execution, source=declaration, marker=null, basis=null, neutral=false",
       "as_of": "2026-12-24"
     }
   },

@@ -1,0 +1,30 @@
+# T030 — closed domains, legal pairing and repairability consistency audit — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Owner: .specify/specs/139-efficiency-retrospective/requirements.md § 分类取值与谓词 / § 判定细则 (closed domains and pairing table read at runtime by the closure checker)
+# Input: .specify/specs/139-efficiency-retrospective/retrospective/records/*.json (74 records)
+
+domains_checked:
+  verdict: effective, partially_effective, not_effective, not_evaluated
+  mismatch_kind: unwired, wired-not-activated, paper-only, activated-no-effect, none
+  repairability: repairable, non_repairable, not_applicable
+  repair_reason: structural-redesign, process-level, cost-exceeds-benefit, no-identifiable-mechanism
+  gap_reason: no-record, store-unreachable, record-incomplete, not-recomputable
+  dimension: D1, D2, D3, D4, D5, D6, D7, D8
+  criterion: I-A, I-B, I-C
+
+verdict_distribution: effective=44 partially_effective=5 not_effective=1 not_evaluated=24
+mismatch_kind_distribution: unwired=1 wired-not-activated=0 paper-only=24 activated-no-effect=5 none=44
+repairability_distribution: repairable=5 non_repairable=1 not_applicable=68
+verdict_mismatch_pairing_distribution: effective/none=44, not_effective/unwired=1, not_evaluated/paper-only=24, partially_effective/activated-no-effect=5
+domain_violations: 0 []
+pairing_violations: 0 []
+repairability_and_condition_violations: 0 []
+failure_records: 6 (repairable=5, non_repairable=1, other=0)
+non_failure_records: 68 (not_applicable=68, other=0)
+non_repairable_repair_reason_distribution: {'structural-redesign': 1} (required on every non_repairable record: 1/1 valid; null on all others: 73/73)
+not_evaluated_gap_reason_distribution: no-record=23 store-unreachable=0 record-incomplete=0 not-recomputable=1
+
+violations: 0
+verdict: PASS

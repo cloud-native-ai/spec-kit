@@ -32,7 +32,7 @@
     "pointer": {
       "source": ".specify/specs/136-sdd-loop-efficiency/test-evidence/repair-r1-plan-edits.txt",
       "locator": "PLAN-EDIT lines",
-      "reading": "14 PLAN-EDIT declarations recorded with reason and 分类=minor; no substantive plan rewrite",
+      "reading": "15 PLAN-EDIT declarations recorded with reason and 分类=minor; no substantive plan rewrite",
       "as_of": "2026-12-24"
     }
   },

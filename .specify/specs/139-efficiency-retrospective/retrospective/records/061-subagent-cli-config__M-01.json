@@ -32,7 +32,7 @@
     "pointer": {
       "source": ".specify/feedback/20261216T114200Z-skill-sdd-loop-driver.md",
       "locator": "Optimization point 1",
-      "reading": "execution-config resolved cli_args for qodercli emitted --model DeepSeek-Flash which qodercli 1.1.113 rejected as Ambiguous model (exit1); driver bypassed with explicit unique key mode-a33891f053614c0d95b3fa6f42bb43dd",
+      "reading": "execution-config resolved cli_args for qodercli emitted --model DeepSeek-Flash which was rejected as Ambiguous model (exit1); driver bypassed with explicit unique key mode-a33891f053614c0d95b3fa6f42bb43dd",
       "as_of": "2026-12-24"
     }
   },

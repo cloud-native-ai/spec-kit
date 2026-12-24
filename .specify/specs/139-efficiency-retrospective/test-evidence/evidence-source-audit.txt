@@ -1,0 +1,30 @@
+# T032 — evidence-source usage, as-of dates and read-only boundaries audit — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Boundary: read-only reuse of existing stores; no new measurement infrastructure; worktree-only writes; main repo only via authorized state-spine read
+# Input: .specify/specs/139-efficiency-retrospective/retrospective/records/*.json; .specify/specs/139-efficiency-retrospective/notes/evidence-inventory-2026-12-24.md; git worktree status/diff versus base feae9889b6979aa201ec8d11babca171a2beb425
+
+records: 74
+records_with_as_of_iso_date: 74/74
+record_as_of_values: {'2026-12-24': 74}
+pointer_as_of_values: {'2026-12-24': 258}
+unique_pointer_sources: 127
+pointer_source_instances: 258
+pointer_source_existence_violations: 0 []
+pointer_source_categories_by_instance: {'reviewed-spec': 109, 'code-template-config': 75, 'runtime-store': 29, 'authorized-state-spine': 2, 'spec-test-evidence': 43}
+allowed_evidence_source_classes: exec-quant, session, feedback, retention, evidence store, in-scope spec test-evidence, reviewed-spec read-only citation (requirements.md/test-evidence/notes), code/template/default-switch wiring, git history commands, authorized read-only state-spine read
+forbidden_main_repo_literals_in_records: 0 []
+measured_existing_store_readings: exec-quant=2451 files (895 records), session=988 files, feedback=1046 files, retention=334 files, evidence=161 files; reused read-only
+measurement_infrastructure_created: 0
+forbidden_path_read_or_written: 0 (all record pointer sources are worktree-relative existing paths or the authorized read-only state-spine path)
+historical_dated_paths_modified: 0
+dated_path_diff_notes: git diff --name-only feae9889b6979aa201ec8d11babca171a2beb425 over .specify/specs/ .specify/archive/specs/ .specify/history/ .specify/session/ .specify/knowledge/ .specify/feedback/ .specify/retention/ docs/reference/history/ shows this-feature-subtree changes plus 18 wrap-up records of this run (feedback/session/retention, all run_id r20261224T151500Z-139a); other non-139 changes=0 []; untracked non-139 files=0 []
+pkg4_write_surface_git_status_short:
+?? .specify/specs/139-efficiency-retrospective/test-evidence/records-domain-audit.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/records-fields-audit.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/records-merge-audit.txt
+?? .specify/specs/139-efficiency-retrospective/test-evidence/records-pointer-audit.txt
+
+violations: 0
+verdict: PASS

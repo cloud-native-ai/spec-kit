@@ -1,0 +1,28 @@
+# T029 — mechanism record required fields audit — Feature 139 (US2)
+# Run: r20261224T151500Z-139a
+# as_of: 2026-12-24
+# HEAD: cb8e0bcda7a497f9fbf67bc3a4d4b987a38d4a19
+# Input: .specify/specs/139-efficiency-retrospective/retrospective/records/*.json (E-02 required fields per data-model.md and scope-and-records C-06)
+# Method: deterministic read-only field presence/type/substitute audit over all records
+
+records: 74
+required_fields_per_record: 16 (schema, key, source_spec, mechanism_id, dimension, criterion, claim, landed, runtime_evidence, verdict, mismatch_kind, repairability, claim_pointer, counter_pointer, gap, as_of); conditional repair_reason and lineage checked separately
+records_with_all_required_fields_present: 74/74
+missing_field_occurrences: 0 {}
+
+schema_exact_match: 74/74
+non_empty_string_issues: 0 []
+empty_string_substitutes: 0
+landed_status_distribution: landed=68 partial=6 not-landed=0
+runtime_evidence_status_distribution: pointer=50 gap=24 not-applicable=0
+runtime_evidence_summary_key_values: string=74 null=0
+runtime_evidence_pointer_present_when_status_pointer: 50/50
+claim_pointer_values: object=30 null=44
+counter_pointer_values: object=30 null=44
+gap_values: object=24 null=50
+repair_reason_values: string=1 null=73
+lineage_values: object=6 null=68; valid_relation_ref=6/6
+as_of_iso_date: 74/74
+
+violations: 0
+verdict: PASS

@@ -1,0 +1,57 @@
+{
+  "schema": "efficiency-retrospective.clue-reverification/v1",
+  "as_of": "2026-12-24",
+  "clue_pointer": {
+    "source": "/storage/project/cloud-native-ai/spec-kit/.specify/state/138-agent-support-rebalance.md",
+    "locator": "380",
+    "reading": "framework feedback candidates ... 效率专题结论（历史效率手段多未接线/默认未启/无测量，建议做效率维修/流程再审视）",
+    "as_of": "2026-12-24"
+  },
+  "outcome": "refuted",
+  "subclaims": [
+    {
+      "id": "unwired",
+      "claim": "历史效率手段多未接线（most historical efficiency mechanisms are unwired）",
+      "finding": "refuted",
+      "conclusion_pointer": {
+        "source": ".specify/exec-quant/records",
+        "locator": "895 record files — unit_type distribution / execution coverage",
+        "reading": "895 schema_version=2 exec-quant record files exist (unit_type skill=388, command=502, custom-unit=5, agent=0; 894 unique unit_id/run_id pairs); 50/74 retrospective records carry runtime-evidence pointers and the landed tally is 68 landed / 6 partial / 0 not-landed with only 1 unwired of 74 (061-subagent-cli-config#M-02) — 'most unwired' is not supported",
+        "as_of": "2026-12-24"
+      }
+    },
+    {
+      "id": "default-off",
+      "claim": "历史效率手段默认未启（most historical efficiency mechanisms are wired but default-off）",
+      "finding": "refuted",
+      "conclusion_pointer": {
+        "source": "/storage/project/cloud-native-ai/spec-kit/.specify/state/125-gitignore-discipline.md",
+        "locator": "line 195 + state dir scan",
+        "reading": "line 195: fast_lane=off -> decision=full-chain; 0 of 249 main spines contain decision fast-lane or checklist=skipped and 20 carry fast_lane: off; only 1/74 reviewed mechanisms is an explicit opt-in default-off case (075-sdd-loop-efficiency#M-01), mismatch wired-not-activated=0/74 — 'most default-off' is not supported",
+        "as_of": "2026-12-24"
+      }
+    },
+    {
+      "id": "no-measurement",
+      "claim": "历史效率手段无测量（historical efficiency mechanisms have no runtime effect measurement）",
+      "finding": "refuted",
+      "conclusion_pointer": {
+        "source": ".specify/exec-quant/records",
+        "locator": "895 record files — schema_version=2 store; quality.tokens / quality.elapsed_ms distribution",
+        "reading": "895 exec-quant record files exist; tokens carried in 4 / not_evaluated in 891, elapsed_ms carried in 212 / not_evaluated in 683; 50/74 retrospective records carry a runtime-evidence pointer and 17/26 in-scope specs carry test-evidence — measurement exists (effect coverage is partial), so 'no measurement' is not supported",
+        "as_of": "2026-12-24"
+      }
+    },
+    {
+      "id": "repair-or-reexamine-suggestion",
+      "claim": "建议做效率维修/流程再审视（efficiency repair and/or SDD process re-examination is advised）",
+      "finding": "supported",
+      "conclusion_pointer": {
+        "source": ".specify/feedback",
+        "locator": "1014 feedback entries — defect reports",
+        "reading": "1014 feedback entries include concrete mechanism failures (e.g. 20261125T062647Z-skill-create-team.md effective reading never settles; 20261216T114200Z-skill-sdd-loop-driver.md execution-config ambiguous alias; 20261126T071947Z-skill-sdd-loop-driver.md line registry rejects worktree root); retrospective failure tally=6 (5 repairable, 1 non_repairable structural-redesign) and gaps=24 — repair and re-examine branches are warranted",
+        "as_of": "2026-12-24"
+      }
+    }
+  ]
+}
