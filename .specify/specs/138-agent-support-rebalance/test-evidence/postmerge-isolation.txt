@@ -1,0 +1,13 @@
+Post-merge gate isolation reruns (clean detached worktree @ master c46377d50)
+
+Run 1 raw new: tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
+  cause: concurrent pytest cache creation .pytest_cache observed mid repository-tree manifest scan
+  isolated: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable --serial
+  result: 1 passed in 1.79s (exit 0)
+
+Run 2 raw new: tests/contract/test_tech_agnostic_exception_contract.py::test_c201_owner_section_exists_as_single_definition_point_and_mirror_matches
+  cause: FileNotFoundError reading templates/sync-only-probe.md transient fixture created/removed by a concurrent test during full-tree markdown scan
+  isolated: env SPECKIT_PYTHON=/usr/bin/python3 bash scripts/bash/run-tests.sh tests/contract/test_tech_agnostic_exception_contract.py::test_c201_owner_section_exists_as_single_definition_point_and_mirror_matches --serial
+  result: 1 passed in 0.23s (exit 0)
+
+138 merge delta does not touch either test, its engine/owner, sync-mirrors, or the fixture producer (git diff --name-only 9c5b6398..HEAD -- <paths> empty).

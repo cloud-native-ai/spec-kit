@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "line_id": "138-agent-support-rebalance",
+  "integration_tree": "c46377d50",
+  "baseline_failed": 286,
+  "run1": {
+    "failed": 285,
+    "new": 1,
+    "fixed": 2,
+    "new_names": [
+      "tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable"
+    ],
+    "attribution": "env-flake .pytest_cache"
+  },
+  "run2": {
+    "failed": 285,
+    "new": 1,
+    "fixed": 2,
+    "new_names": [
+      "tests/contract/test_tech_agnostic_exception_contract.py::test_c201_owner_section_exists_as_single_definition_point_and_mirror_matches"
+    ],
+    "attribution": "env-flake transient templates/sync-only-probe.md"
+  },
+  "feature_caused_new": 0,
+  "verdict": "pass-with-attribution"
+}

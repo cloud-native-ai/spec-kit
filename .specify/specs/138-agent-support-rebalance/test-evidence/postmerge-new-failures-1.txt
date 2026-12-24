@@ -1,0 +1,1 @@
+tests/contract/test_context_management_readonly.py::test_containment_claims_are_decidable
