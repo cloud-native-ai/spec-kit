@@ -1,0 +1,76 @@
+# Clarify deterministic gates — captured 2026-12-24T04:00:52Z
+# line 138-agent-support-rebalance; stage clarify (Mode A; plan.md absent); stage_base 13f5dcf1c2341d79a2337fa32d6763327896dd53
+# feature base 9c5b6398f784ecbb6fd8066d29ea4b632d539d79
+
+## clarify preconditions
+mode: A — plan.md absent, target .specify/specs/138-agent-support-rebalance/requirements.md
+plan_owned_present: none (plan.md / tasks.md / research.md / data-model.md / contracts/ / quickstart.md / feature-ref.md absent)
+writability probe: requirements.md writable=yes; spec dir writable=yes
+spine: read-only at /storage/project/cloud-native-ai/spec-kit/.specify/state/138-agent-support-rebalance.md (not modified)
+
+## flow-class lookup (clarify precondition read, once per stage)
+# command: python3 .specify/scripts/python/flow-class-check.py --action lookup --unit-id "spec:138-agent-support-rebalance" --format json
+{
+  "action": "lookup",
+  "checked_at": "2026-12-24T04:00:52Z",
+  "unit_id": "spec:138-agent-support-rebalance",
+  "flow_class": "execution",
+  "flow_type": "-",
+  "source": "declaration",
+  "marker": null,
+  "basis": null,
+  "neutral": false,
+  "error": null
+}
+rc=0
+
+## validate-requirements.py
+# command: python3 .specify/scripts/python/validate-requirements.py .specify/specs/138-agent-support-rebalance/requirements.md
+file: .specify/specs/138-agent-support-rebalance/requirements.md
+status: ok
+  [id-contiguous] pass (0)
+  [doc-order] pass (0)
+  [ref-resolvable] pass (0)
+  [marker-count] pass (0)
+  [dup-id] pass (0)
+  [path-marker] pass (0)
+  [assumptions-required] pass (0)
+scanned: 387 lines, 33 definition rows, 12 shared strings
+0 error(s), 0 warning(s)
+rc=0
+
+## pre-analyze-check.py
+# command: python3 .specify/skills/sdd-loop-driver/scripts/pre-analyze-check.py --spec-dir .specify/specs/138-agent-support-rebalance --stage requirements --repo .
+pre-analyze-check: stage=requirements decision=pass errors=0 advisories=0 waived=0
+{"stage": "requirements", "decision": "pass", "findings": [], "summary": {"errors": 0, "advisories": 0, "waived": 0, "fr": 22, "sc": 11, "tasks": 0, "clauses": 0, "files": 2}, "checked_at": "2026-12-24T04:00:52Z"}
+rc=0
+
+## overlap-check.py
+# command: python3 .specify/skills/sdd-loop-driver/scripts/overlap-check.py --spec-dir .specify/specs/138-agent-support-rebalance --repo .
+overlap-check: current=138-agent-support-rebalance checked=1 overlaps=0 decision=clear
+{"decision": "clear", "current_spec": "138-agent-support-rebalance", "checked_specs": ["138-agent-support-rebalance"], "overlaps": [], "note": "current feature has no declaration artifact", "checked_at": "2026-12-24T04:00:52Z"}
+rc=0
+# adjudication note (clarify stage): requirements.md declares no delivery paths yet (feature-ref.md/plan.md are plan-owned and absent), so current_paths=0 and decision is clear by the tool's contract. Clarify does not create plan artifacts. Known boundaries with Feature 022 (prior AI Tools Support machinery, read-only evolution target), 136 (SDD loop efficiency discipline, read-only), and 137 (file space-time coordinate, read-only) are intentional evolution/read-only boundaries and MUST be adjudicated in the plan-stage Fact Impact Sweep / feature-ref overlap table (not silent).
+
+## counts after clarify write-back
+FR definitions: 22 (unchanged from requirements)
+SC definitions: 11 (unchanged; all carry **Path** markers)
+Assumptions: 20 (A-01…A-20, updated in place)
+Shared Strings: 12 (unchanged STR-001…STR-012)
+Open Questions: 3 (Q-01/Q-02 resolved in Clarifications; Q-03 deferred with trigger condition; no blocking marker)
+Clarifications session 2026-12-24 rows: 5 (append-only; requirements baseline had 0 session rows)
+Edge Cases bullets: 11
+Definition rows: 33 (22 FR + 11 SC)
+
+## verbatim re-check (clarify did not modify **Input**)
+payload window: `**Input**: User description: "` … closing `"`
+payload chars: 310
+payload UTF-8 bytes: 440
+payload SHA-256: e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+canonical brief §1 repr equality: True
+
+## plan-owned files
+PLAN-EDIT: none (no plan.md / contracts / data-model / quickstart / research / feature-ref created or touched)
+
+## E3 test-budget row
+test-evidence/clarify.jsonl — stage=clarify, row_type=stage-status, status=not-run-docs-only (docs-only stage; no executable/test path changed; stage_base=13f5dcf1c2341d79a2337fa32d6763327896dd53)

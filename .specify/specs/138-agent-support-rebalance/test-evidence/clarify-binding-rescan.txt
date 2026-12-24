@@ -1,0 +1,23 @@
+# Clarify Feature binding rescan — 138-agent-support-rebalance (2026-12-24)
+# owner: .specify/shared/workflow/feature-integration.md § Feature Binding Rules
+
+## Index / registry readings (read-only measurement)
+- .specify/features.md data rows: 132
+- **Total Features**: 132 (header equals data rows)
+- Feature 138 row: Status = Draft; Feature Details = .specify/features/138-agent-support-rebalance.md; Spec Path = .specify/specs/138-agent-support-rebalance/requirements.md
+- Feature detail .specify/features/138-agent-support-rebalance.md: **Status**: Draft; clarify row appended to Status Tracking; Latest Review carries clarify summary
+- Prior features untouched: 136 = Ready for Review; 137 = Ready for Review; 022 status unchanged (read-only reference)
+- No duplicate Feature ID 138; no new Feature created or bound elsewhere
+
+## Binding decision
+- Feature Linkage remains Feature ID 138 / Feature Name "Agent Support Rebalance（代理支持集再平衡）" (fixed identity from requirements stage; clarify Mode A rescans and confirms, no rebind).
+- Candidate relation recorded unchanged: 022 provides the prior AI Tools Support machinery evolved by this feature (read-only); 136/137 and process owners remain read-only references.
+- No reverse cross-reference addition required; no new Feature registration or Total Features change in clarify stage.
+
+## Requirement-to-feature consistency
+- requirements.md: Related Feature → Feature ID 138, Feature Name Agent Support Rebalance（代理支持集再平衡）; header **Status**: Draft (authoring annotation only), **Flow Class**: execution, **Flow Type**: -
+- Lifecycle status authority: .specify/features.md 138 row remains Draft (clarify owns no status transition)
+- Spec tree: requirements.md, checklists/requirements.md, test-evidence/, checkpoints/ only; plan-owned artifacts absent (PLAN-EDIT: none)
+
+## Verdict
+binding-ok: Feature 138 Draft; 132 rows = Total Features 132; 136/137 Ready for Review untouched; clarify carrier notes landed without status regression.

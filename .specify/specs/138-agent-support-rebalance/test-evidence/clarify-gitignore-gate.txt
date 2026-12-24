@@ -1,0 +1,22 @@
+# gitignore-gate classify — artifact candidates (clarify stage, 2026-12-24)
+# command: python3 .specify/scripts/python/gitignore-gate.py classify --repo . --intended <13 paths> -- <13 paths>
+# intended/paths: .specify/specs/138-agent-support-rebalance/requirements.md; .specify/specs/138-agent-support-rebalance/checklists/requirements.md; .specify/specs/138-agent-support-rebalance/test-evidence/clarify-taxonomy-scan.txt; .specify/specs/138-agent-support-rebalance/test-evidence/clarify-gates.txt; .specify/specs/138-agent-support-rebalance/test-evidence/clarify-binding-rescan.txt; .specify/specs/138-agent-support-rebalance/test-evidence/clarify.jsonl; .specify/specs/138-agent-support-rebalance/test-evidence/clarify-gitignore-gate.txt; .specify/features.md; .specify/features/138-agent-support-rebalance.md; .specify/session/20261224T040126Z-run-determination-speckit-clarify-r20261224t025726z-138a.md; .specify/exec-quant/records/20261224T040129476592Z-6316e171.json; .specify/feedback/20261224T040138Z-speckit-clarify.md; .specify/retention/closeout/20261224T040156Z-r20261224T025726Z-138a-138-agent-support-rebalance-clarify.md
+--- summary ---
+all 13 candidates verdict=intended
+findings(other than tracked-ignored): none
+tracked-ignored baseline findings: 47 (pre-existing repo tracked-ignored paths; none are clarify candidates)
+rc=0
+--- per-path verdicts ---
+.specify/specs/138-agent-support-rebalance/requirements.md -> intended
+.specify/specs/138-agent-support-rebalance/checklists/requirements.md -> intended
+.specify/specs/138-agent-support-rebalance/test-evidence/clarify-taxonomy-scan.txt -> intended
+.specify/specs/138-agent-support-rebalance/test-evidence/clarify-gates.txt -> intended
+.specify/specs/138-agent-support-rebalance/test-evidence/clarify-binding-rescan.txt -> intended
+.specify/specs/138-agent-support-rebalance/test-evidence/clarify.jsonl -> intended
+.specify/specs/138-agent-support-rebalance/test-evidence/clarify-gitignore-gate.txt -> intended
+.specify/features.md -> intended
+.specify/features/138-agent-support-rebalance.md -> intended
+.specify/session/20261224T040126Z-run-determination-speckit-clarify-r20261224t025726z-138a.md -> intended
+.specify/exec-quant/records/20261224T040129476592Z-6316e171.json -> intended
+.specify/feedback/20261224T040138Z-speckit-clarify.md -> intended
+.specify/retention/closeout/20261224T040156Z-r20261224T025726Z-138a-138-agent-support-rebalance-clarify.md -> intended

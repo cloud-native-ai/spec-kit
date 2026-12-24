@@ -1,0 +1,46 @@
+# Clarify taxonomy coverage scan — 138-agent-support-rebalance (Mode A, post-requirements / pre-plan)
+# captured 2026-12-24T04:00:52Z
+# target: .specify/specs/138-agent-support-rebalance/requirements.md
+# operating mode: A — plan.md absent; target = requirements.md; handoff → /speckit.plan
+# writability probe: requirements.md writable=yes; spec dir writable=yes
+
+## Same-author detection gate (owner: .specify/shared/workflow/objective-analysis-gate.md)
+condition: does not fire — requirements.md was authored in the earlier requirements stage and committed at 4ce308124 / checkpoint 13f5dcf1c before this clarify session; this clarify run is a separate dispatch with a fresh context, so the artifact does not share this session's authoring pass. Detection performed as a direct bounded read over the target artifact plus read-only code/tests evidence; no subagent delegation required by the gate.
+
+## Taxonomy coverage summary
+
+| Category | Status | Resolution / evidence |
+|----------|--------|-----------------------|
+| Feature Linkage | Clear | Related Feature 138 binding basis stands (022 prior machinery read-only; 136/137 read-only boundaries; no rebind); clarify does not change lifecycle status (Draft) or Total Features (132). |
+| Functional Scope & Behavior | Resolved | CL-01 (DSH SKILL.md bundle exact contract), CL-02 (Qoder shared agent render/unmapped/render reject), CL-03 (rejection + mapping closure), CL-04 (legacy cleanup/archive), CL-05 (docs/pins/scope). |
+| Domain & Data Model | Resolved | CL-04 decision records `{path,kind}` / preserved `{path,reason}` closed sets, stable path order, manifest entry semantics; FR-005/FR-013 updated. |
+| Interaction & UX Flow | Resolved | CL-03 rejection exit codes/messages, interactive default `codex`, `--ignore-agent-tools` non-bypass; CL-02 unmapped summary reporting. |
+| Non-Functional Quality Attributes | Clear | Determinism/idempotency pinned (DSH generation, Qoder dual-key render, cleanup rerun); no new runtime dependency/performance target introduced. |
+| Integration & External Dependencies | Partial → Resolved/Deferred | Existing 2026-12-24 official evidence unchanged; unresolved vendor conventions stay Assumption with Q-03 deferred trigger conditions (CL-05). |
+| Edge Cases & Failure Handling | Resolved | Case/whitespace key variants rejected; wrong-type/wrong-target symlink, digest mismatch, manifest hand-edit preserved and reported; shared `.qoder/` tri-key detection; DSH skill-path collision. |
+| Constraints & Tradeoffs | Clear | Six-key closed set, no second support table/registry, no new dependencies, minimal in-place evolution, plugin/adapter boundary per FR-006. |
+| Terminology & Consistency | Resolved | `qodercli` binary/check name decided (STR-003); docs page names + six-row matrix order pinned; glossary user-origin conflict recorded (no silent overwrite); bilingual/owner pointers respected. |
+| Completion Signals | Resolved | All clarified contracts carry measurable guards/fixture checks (FR-004/005/008/011/013/017, SC-002/003/004/005/006/008/009). |
+| Misc / Placeholders | Clear | No `[NEEDS CLARIFICATION]` marker or TODO placeholder; Open Questions Q-01/Q-02 resolved, Q-03 deferred with explicit trigger condition (no blocking item). |
+| Deferred-by-assumption | Resolved | A-09/A-12 plan-deferred clauses replaced by ratified answers; remaining Assumptions are recorded environment facts/scope boundaries; Q-03 records the only open future-source branch with trigger. |
+
+## Questions asked & answered (5 rows; unattended self-ratification with recorded basis)
+
+1. CL-01 — DeepSeek Harness command bundle exact contract (frontmatter fields, description source, body transform, `$ARGUMENTS` disposal, empty arg_format multi-argument semantics, render command behavior).
+2. CL-02 — Qoder shared `.qoder/agents` render contract, unmapped reporting/notice, `render-agents --ai qoder` reject, qodercli/qoder-ide idempotency + manifest, `qodercli` CLI check binary name and `--ignore-agent-tools`.
+3. CL-03 — Removed/unknown key rejection contract (exit codes, message elements, interactive default, helper behavior) + six-key command/instruction/ignore/skills/alias closure + `detect_configured_assistants` shared `.qoder/` tri-key behavior.
+4. CL-04 — Upgrade legacy cleanup/archive set, unmodified-framework digest sources, shared init/migrate decision order, idempotency and preserve/report semantics (resolves Q-02 semantics; exact digest literal/hit list to plan Fact Impact Sweep).
+5. CL-05 — Residual taxonomy items: doc page names/six-row matrix/Qoder difference table, glossary conflict handling, template asset boundaries and live mentioning convergence, test pin additions, scope closure allowed-set/PLAN-EDIT boundary, Q-03 deferred trigger conditions.
+
+## Sections touched in requirements.md
+- `## Clarifications` > `### Session 2026-12-24` (5 appended rows)
+- FR-004, FR-005, FR-008, FR-010, FR-011, FR-013, FR-014, FR-016, FR-017, FR-020, FR-022
+- SC-002, SC-003, SC-004, SC-005, SC-006, SC-008, SC-009
+- Edge Cases (unknown provider/default, upgrade legacy boundary, Qoder shared render fields)
+- Key Entities (Legacy Artifact)
+- Assumptions A-06, A-07, A-09, A-10, A-12, A-16, A-17, A-20
+- Open Questions Q-01/Q-02 (resolved), Q-03 (deferred + trigger)
+- `**Input**` untouched (310 chars / 440 bytes / SHA-256 e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a)
+
+## Coverage verdict
+Resolved: 8 categories · Deferred: 1 bounded branch (Q-03 official-source evolution, non-blocking) · Clear: 4 categories · Outstanding: 0 blocking.
