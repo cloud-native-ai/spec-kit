@@ -1,0 +1,45 @@
+# T062 — requirements verbatim + stage evidence + tasks-stage wrap-up custody rerun (2026-12-24)
+# run_id: r20261224T025726Z-138a · unit-id: skill:create-tasks
+## 1. Input payload re-verify
+chars=310 bytes=440 sha256=e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+VERBATIM_OK
+
+## 2. Plan-stage evidence present
+plan-gates.txt=yes plan-measurements.txt=yes plan-audit.md=yes plan.jsonl=yes fact-impact-sweep.txt=yes eas-snapshot-2839deb8e.txt=yes overlap-plan.json=yes plan-gitignore-gate.txt=yes
+tasks-gates.txt=yes tasks-measurements.txt=yes tasks.jsonl=yes tasks-baseline-mirrors.txt=yes tasks-flow-class.txt=yes coverage-accounting.txt=yes plan-derived-coverage.txt=yes
+
+## 3. Run Determination (determine; duplicate expected for existing unit_id/run_id)
+{
+  "duplicate": true,
+  "unit_id": "skill:create-tasks",
+  "run_id": "r20261224T025726Z-138a",
+  "note": "this (unit_id, run_id) was already determined"
+}
+run_determination_rc=0
+
+## 4. Exec Quant collect
+exec-quant: duplicate record for (skill:create-tasks, r20261224T025726Z-138a); no second row written -> /storage/project/cloud-native-ai/spec-kit/.specify/.tmp/sdd-loop/worktrees/138-agent-support-rebalance/.specify/exec-quant/records
+exec_quant_rc=0
+
+## 5. Feedback Record
+{
+  "id": "20261224T044250Z-skill-create-tasks",
+  "path": ".specify/feedback/20261224T044250Z-skill-create-tasks.md",
+  "duplicate": true,
+  "count_since_submission": 1002,
+  "open_count": 143,
+  "threshold": 10,
+  "should_prompt": true,
+  "prompt_count": 143,
+  "prompt_basis": "open",
+  "framework_hat": true,
+  "migrated": false
+}
+feedback_rc=0
+
+## 6. Docs Sync Eval
+recorded in test-evidence/docs-sync-eval.txt section "## T062 tasks-stage wrap-up rerun (implement pkg5, 2026-12-24)" -> 无需记录
+
+## 7. Close-out receipt
+.specify/retention/closeout/20261224T074803Z-r20261224T025726Z-138a-138-agent-support-rebalance-tasks.md
+failure: none

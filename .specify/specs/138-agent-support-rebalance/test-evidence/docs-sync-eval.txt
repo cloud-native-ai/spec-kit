@@ -24,3 +24,10 @@ docs_diff_lines=0
 无需记录
 
 (The tasks stage changed no docs-space content; docs convergence is tracked in tasks.md T044/T050/T051 for implement. State-Sync Notice: `create-tasks` is stateless — no `stateful: true` declaration, no status-spine write.)
+
+## T062 tasks-stage wrap-up rerun (implement pkg5, 2026-12-24)
+
+- Unit: `skill:create-tasks` (`run_id r20261224T025726Z-138a`); protocol owner: `.specify/shared/workflow/docs-step.md`.
+- Gate: wrap-up custody rerun reached its wrap-up; the project has a documentation space → evaluate.
+- Assess: this rerun produced only wrap-up custody evidence and a close-out receipt (duplicate lock found the existing tasks-stage records; no new record file written). Live docs convergence was delivered by T044/T050/T051; the implement-stage docs-sync evaluation is owned by T066.
+- Conclusion: 无需记录

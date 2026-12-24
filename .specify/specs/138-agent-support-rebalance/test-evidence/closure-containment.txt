@@ -1,0 +1,18 @@
+# T061 scope closure containment final recompute — 138-agent-support-rebalance (2026-12-24)
+# run_id: r20261224T025726Z-138a (includes T053-T063 evidence, verification.md, close-out receipt, checkbox updates)
+snapshot_file=.specify/specs/138-agent-support-rebalance/test-evidence/eas-snapshot-2839deb8e.txt
+member_count=403 declared=403
+list_sha256=a366a9b9e711df2712af68f8560f342307ea54a2f407873bf3ab60834caf31a3 declared=a366a9b9e711df2712af68f8560f342307ea54a2f407873bf3ab60834caf31a3 match=True
+plan_declared=403 equals_snapshot=True
+changed_total=561 cats={"eas-member": 403, "spec-subtree-evidence": 133, "wrapup-record": 25} outside=0
+agent_config_defs=1 official_keys_defs=1
+dsh_tracked=0 dsh_commands_exists=False dshignore_exists=False
+qoder_agents=39 old_field_lines=0 manifest_entries=39 manifest_tool=qodercli
+sync_mirrors_check_rc=0 regen_check_rc=0
+historical_other_changed=0
+input_payload chars=310 bytes=440 sha256=e7a4aa7e55013f5fb886fbe1bd76e9f564b0a54d908fea97a411f40bd2ab4d3a
+branch=138-agent-support-rebalance worktrees=2 remote_refs_containing_head=0 state_diff=0
+coverage_rows=493 expected_artifact_rows=403 affected_rows=90 uncovered=0 orphan=0
+validate_tasks_rc=0 output=PASS: .specify/specs/138-agent-support-rebalance/tasks.md — 0 error(s), 0 warning(s)
+bak_files=0
+RESULT=PASS outside=0

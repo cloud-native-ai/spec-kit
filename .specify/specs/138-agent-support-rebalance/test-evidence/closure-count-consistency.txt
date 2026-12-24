@@ -1,0 +1,36 @@
+# T061 count-consistency record — Feature 138 (2026-12-24)
+# run_id: r20261224T025726Z-138a
+
+## What changed in pkg4 before this check
+- pkg4 minor PLAN-EDIT: plan.md Expected Artifact Set 398 -> 403 members (+5 feature-delivery:
+  skills/external/sdd-house-keeping/scripts/{logical-framework,mechanism-inventory}.py,
+  .specify/skills/sdd-house-keeping/scripts/{logical-framework,mechanism-inventory}.py,
+  .specify/agents/instances/dogfood-executor.agent.md) and snapshot regenerated:
+  test-evidence/eas-snapshot-2839deb8e.txt member_count=403, list_sha256=a366a9b9e711df2712af68f8560f342307ea54a2f407873bf3ab60834caf31a3.
+
+## Findings before sync
+- tasks.md retained tasks-stage counts: EAS 398 members (coverage intro / Sources / Notes),
+  Plan-Derived Coverage 488 rows (398 expected-artifact + 90 affected), historical generation-time
+  readings 398 (Premise Verification / T002 row); table lacked rows for the 5 new EAS members.
+- feature-ref.md: no numeric EAS member-count statements; word-boundary scan shows no stale
+  398/397/487/488/493 count tokens (the substring 398 only appears inside the base SHA 9c5b6398...).
+- Historical dated records (features.md/detail old Last Updated entries, tasks.jsonl, previous
+  test-evidence plan-derived-coverage.txt readings) are dated records and were NOT rewritten.
+
+## Sync applied (PLAN-EDIT minor, pure bookkeeping/count sync)
+- tasks.md Plan-Derived Coverage table: appended rows 489-493 for the 5 pkg4 EAS additions with
+  owning tasks (489 T042, 490 T052/T055, 491 T042, 492 T052/T055, 493 T046);
+  totals now 493 rows = 403 expected-artifact + 90 affected-pinned-test.
+- tasks.md count statements updated: Basis note (pkg4 PLAN-EDIT 398->403 + snapshot sha),
+  coverage intro 398->403, Sources 398/feature-delivery 296 -> 403/301, Notes 488/398/296 -> 493/403/301.
+- Historical generation-time readings (tasks commit 0bf315d90) retained as dated tasks-stage
+  measurements (not overwritten); this file + verification.md record the check.
+- No design / FR / SC / contract semantics changed. PLAN-EDIT: minor (bookkeeping only).
+
+## Recompute after sync
+- EAS members 403; plan_declared == snapshot == 403; list_sha256 recompute matches a366a9b9...
+- Plan-Derived Coverage: 493 rows, expected-artifact 403, affected-pinned-test 90,
+  uncovered 0, orphan 0.
+- python3 .specify/scripts/python/validate-tasks.py .specify/specs/138-agent-support-rebalance/tasks.md
+  -> PASS: 0 error(s), 0 warning(s), rc 0.
+- Final scope closure recompute: test-evidence/closure-containment.txt (outside=0).
