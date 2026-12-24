@@ -377,14 +377,10 @@ def load_project_agent_definitions(project_path):
 
 # ---------------------------------------------------------------------------
 # Tool value domains (contracts/tool-mapping.md M-6): a neutral value the
-# target tool cannot parse MUST NOT be emitted. Qoder's agent schema also
-# hard-validates `color` against a closed set; the shared Qoder render mapping
-# treats `display-color` as unmapped (omitted) rather than emitting it.
+# target tool cannot parse MUST NOT be emitted. The shared Qoder render
+# mapping treats `display-color` as unmapped (omitted) rather than emitting
+# it, so no colour enum table is kept.
 # ---------------------------------------------------------------------------
-
-_QODER_AGENT_COLORS = frozenset(
-    {"red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"}
-)
 
 
 def _apply_agent_value_rule(rule, value):
@@ -1288,6 +1284,16 @@ def get_assistant_generated_commands(
     output_dir = project_path / dir_rel
     if not output_dir.exists():
         return []
+    if _ASSISTANT_EXTENSIONS.get(assistant_key) == "SKILL.md":
+        stems = set()
+        for entry in output_dir.iterdir():
+            if (
+                entry.is_dir()
+                and entry.name.startswith("speckit-")
+                and (entry / "SKILL.md").is_file()
+            ):
+                stems.add(entry.name[len("speckit-") :])
+        return sorted(stems)
     stems = set()
     for f in output_dir.iterdir():
         if f.is_file() and f.name.startswith("speckit."):
@@ -1742,6 +1748,42 @@ def _render_toml_prompt(body: str) -> str:
     return f"prompt = {_escape_toml_basic(body)}"
 
 
+_DSH_SKILL_STEM_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_DSH_INPUT_CONVENTION_LINE = (
+    "Input convention: `$ARGUMENTS` denotes the user input supplied with the "
+    "invocation; DeepSeek Harness documents no runtime substitution."
+)
+
+
+def _frontmatter_scalar(frontmatter_lines, key: str) -> Optional[str]:
+    for line in frontmatter_lines:
+        if line[:1] in (" ", "\t"):
+            continue
+        name, sep, raw = line.strip().partition(":")
+        if not sep or name.strip() != key:
+            continue
+        value = raw.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        return value or None
+    return None
+
+
+def _canonical_command_agent(agent: str) -> str:
+    """First official key sharing this agent's command directory.
+
+    Shared command surfaces (the Qoder family) have one generated set, so
+    template tokens such as ``__AGENT__`` resolve to the same canonical key
+    regardless of which family member triggered generation.
+    """
+    dir_rel = _ASSISTANT_COMMAND_DIRS.get(agent)
+    if dir_rel:
+        for key in _OFFICIAL_ASSISTANT_KEYS:
+            if _ASSISTANT_COMMAND_DIRS.get(key) == dir_rel:
+                return key
+    return agent
+
+
 def generate_commands(
     agent: str, ext: str, arg_format: str, output_dir: Path, script_variant: str
 ) -> None:
@@ -1755,6 +1797,7 @@ def generate_commands(
     commands_dir = resource_path / "templates" / "commands"
     template_files: List[Path] = []
     seen_stems: Set[str] = set()
+    is_dsh_agent = agent == "deepseek-harness"
 
     if commands_dir.exists():
         for template_file in commands_dir.glob("*.md"):
@@ -1765,7 +1808,8 @@ def generate_commands(
     # Fallback to repo templates if available (helps in local dev when package templates lag)
     repo_commands_dir = MODULE_DIR.parent.parent / "templates" / "commands"
     if (
-        repo_commands_dir.exists()
+        not is_dsh_agent
+        and repo_commands_dir.exists()
         and repo_commands_dir.resolve() != commands_dir.resolve()
     ):
         for template_file in repo_commands_dir.glob("*.md"):
@@ -1781,6 +1825,12 @@ def generate_commands(
             continue
 
         name = template_file.stem
+        if is_dsh_agent and not _DSH_SKILL_STEM_RE.match(name):
+            raise ValueError(
+                f"Invalid DeepSeek Harness skill stem {name!r} from "
+                f"templates/commands/{template_file.name}: must match "
+                "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            )
 
         # Read template content
         with open(template_file, "r", encoding="utf-8") as f:
@@ -1792,12 +1842,38 @@ def generate_commands(
         # Extract description from YAML frontmatter
         import re
 
-        description_match = re.search(
-            r'^description:\s*["\']?([^"\']+)["\']?', file_content, re.MULTILINE
-        )
-        description = (
-            description_match.group(1) if description_match else f"Command for {name}"
-        )
+        if is_dsh_agent:
+            dsh_frontmatter, _ = split_agent_frontmatter(file_content)
+            description = _frontmatter_scalar(dsh_frontmatter, "description")
+            if not description:
+                raise ValueError(
+                    f"DeepSeek Harness skill bundle for stem {name!r} lacks a "
+                    "'short-description' or 'description' in template frontmatter"
+                )
+            frontmatter_description = (
+                _frontmatter_scalar(dsh_frontmatter, "short-description")
+                or description
+            )
+        else:
+            description_match = re.search(
+                r'^description:\s*["\']?([^"\']+)["\']?', file_content, re.MULTILINE
+            )
+            description = (
+                description_match.group(1) if description_match else f"Command for {name}"
+            )
+
+            # Single-line description emitted into command-file frontmatter (see
+            # _ASSISTANT_COMMAND_FRONTMATTER); falls back to the full description.
+            short_description_match = re.search(
+                r'^short-description:\s*["\']?([^"\'\n]+)["\']?\s*$',
+                file_content,
+                re.MULTILINE,
+            )
+            frontmatter_description = (
+                short_description_match.group(1).strip()
+                if short_description_match
+                else description
+            )
 
         # Surface classification (Feature 113): a template that declares a
         # `classification` key in its YAML frontmatter carries that value into every
@@ -1813,19 +1889,6 @@ def generate_commands(
             )
             if classification_match:
                 classification = classification_match.group(1)
-
-        # Single-line description emitted into command-file frontmatter (see
-        # _ASSISTANT_COMMAND_FRONTMATTER); falls back to the full description.
-        short_description_match = re.search(
-            r'^short-description:\s*["\']?([^"\'\n]+)["\']?\s*$',
-            file_content,
-            re.MULTILINE,
-        )
-        frontmatter_description = (
-            short_description_match.group(1).strip()
-            if short_description_match
-            else description
-        )
 
         # Extract script command for the script variant
         script_match = re.search(
@@ -1884,7 +1947,9 @@ def generate_commands(
             )
 
         # Replace {ARGS} placeholder in script command
-        script_command = script_command.replace("{ARGS}", arg_format)
+        script_command = script_command.replace(
+            "{ARGS}", "" if arg_format is None else arg_format
+        )
 
         # Remove scripts: and agent_scripts: sections from frontmatter
         # This is complex, so we'll keep the original frontmatter but remove those sections
@@ -1936,7 +2001,12 @@ def generate_commands(
         if script_command.startswith("\n```"):
             body = body.replace("`{SCRIPT}`", script_command)
         body = body.replace("{SCRIPT}", script_command)
-        body = body.replace("__AGENT__", agent)
+        if is_dsh_agent:
+            # DeepSeek Harness documents no $ARGUMENTS runtime substitution;
+            # the template's literal $ARGUMENTS is kept as-is while {ARGS}
+            # placeholders collapse to the empty string.
+            body = body.replace("{ARGS}", "")
+        body = body.replace("__AGENT__", _canonical_command_agent(agent))
 
         # Apply path rewrites
         body = rewrite_paths(body)
@@ -1949,6 +2019,21 @@ def generate_commands(
         )
         if classification:
             marker += f" [classification={classification}]"
+        if is_dsh_agent:
+            skill_dir = output_dir / f"speckit-{name}"
+            skill_dir.mkdir(parents=True, exist_ok=True)
+            content = (
+                "---\n"
+                f"name: speckit-{name}\n"
+                f"description: {_format_agent_frontmatter_value(frontmatter_description)}\n"
+                "user-invocable: true\n"
+                "---\n"
+                f"<!-- {marker} -->\n"
+                f"{_DSH_INPUT_CONVENTION_LINE}\n"
+                f"{body}"
+            )
+            (skill_dir / "SKILL.md").write_text(content, encoding="utf-8")
+            continue
         if ext == "toml":
             # Both values are escaped: a raw description or a body inside a
             # multiline basic string produces unparseable TOML as soon as it
@@ -2779,72 +2864,19 @@ def copy_local_templates(
             workflow_state.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(workflow_template, workflow_state)
 
-        # Handle AI assistant specific command files using the same logic as release script
+        # Handle AI assistant specific command files through the support-set
+        # mapping (same logic as release script): every official key has an
+        # explicit mapping-driven surface; no generic fallback is reachable.
         if (resource_path / "templates" / "commands").exists():
             if tracker:
                 tracker.start("local-templates", f"generating {ai_assistant} commands")
-
-            # Map AI assistant to their command directory and format (same as release script)
-            if ai_assistant == "copilot":
-                generate_commands(
-                    "copilot",
-                    "prompt.md",
-                    "$ARGUMENTS",
-                    project_path / ".github" / "prompts",
-                    script_type,
-                )
-                # VS Code settings are handled by configure_vscode_settings() later
-            elif ai_assistant == "opencode":
-                generate_commands(
-                    "opencode",
-                    "md",
-                    "$ARGUMENTS",
-                    project_path / ".opencode" / "command",
-                    script_type,
-                )
-            elif ai_assistant == "qoder":
-                generate_commands(
-                    "qoder",
-                    "md",
-                    "$ARGUMENTS",
-                    project_path / ".qoder" / "commands",
-                    script_type,
-                )
-            elif ai_assistant == "claude":
-                generate_commands(
-                    "claude",
-                    "md",
-                    "$ARGUMENTS",
-                    project_path / ".claude" / "commands",
-                    script_type,
-                )
-            elif ai_assistant == "codex":
-                generate_commands(
-                    "codex",
-                    "md",
-                    "$ARGUMENTS",
-                    project_path / ".codex" / "commands",
-                    script_type,
-                )
-            elif ai_assistant == "hermes":
-                generate_commands(
-                    "hermes",
-                    "md",
-                    "$ARGUMENTS",
-                    project_path / ".hermes" / "commands",
-                    script_type,
-                )
-            else:
-                # Fallback: copy commands to .specify/templates/commands for tools
-                # without a dedicated generate_commands branch. Routed through
-                # copy_tree_with_rewrite so source-form path refs (e.g.
-                # skills/{internal,external}/<name>/…) land in their .specify/
-                # runtime form, same as the generated branches; merge semantics
-                # match the previous copytree(dirs_exist_ok=True).
-                copy_tree_with_rewrite(
-                    MODULE_DIR / "templates" / "commands",
-                    specify_dir / "templates" / "commands",
-                )
+            generate_commands(
+                ai_assistant,
+                _ASSISTANT_EXTENSIONS[ai_assistant],
+                _ASSISTANT_ARG_FORMATS.get(ai_assistant),
+                project_path / _ASSISTANT_COMMAND_DIRS[ai_assistant],
+                script_type,
+            )
 
         # Also copy any root-level files that might be in the original project structure
         root_files = ["README.md", ".gitignore", "spec-driven.md", "LICENSE"]
@@ -2858,19 +2890,6 @@ def copy_local_templates(
                 src_file = MODULE_DIR / file_name
                 if src_file.exists():
                     shutil.copy2(src_file, project_path / file_name)
-
-        if ai_assistant == "claude":
-            claudeignore_template = (
-                resource_path / "templates" / "claudeignore-template"
-            )
-            if not claudeignore_template.exists():
-                fallback_template = (
-                    MODULE_DIR.parent.parent / "templates" / "claudeignore-template"
-                )
-                if fallback_template.exists():
-                    claudeignore_template = fallback_template
-            if claudeignore_template.exists():
-                shutil.copy2(claudeignore_template, project_path / ".claudeignore")
 
         if ai_assistant == "codex":
             codexignore_template = resource_path / "templates" / "codexignore-template"
@@ -2971,64 +2990,22 @@ def copy_local_templates(
             if tracker:
                 tracker.complete("local-templates", "shared copied")
 
-        if ai_assistant == "copilot":
+        if ai_assistant in _SKILLS_SYMLINK_ASSISTANTS:
+            agent_folder = AGENT_CONFIG[ai_assistant]["folder"].rstrip("/")
             if tracker:
                 tracker.start(
-                    "local-templates", "linking .github/skills to .specify/skills"
+                    "local-templates",
+                    f"linking {agent_folder}/skills to .specify/skills",
                 )
-            ensure_specify_symlink(project_path, ".github", "skills")
+            ensure_specify_symlink(project_path, agent_folder, "skills")
             if tracker:
-                tracker.complete("local-templates", ".github/skills symlink ready")
-
-        if ai_assistant == "qoder":
-            if tracker:
-                tracker.start(
-                    "local-templates", "linking .qoder/skills to .specify/skills"
+                tracker.complete(
+                    "local-templates", f"{agent_folder}/skills symlink ready"
                 )
-            ensure_specify_symlink(project_path, ".qoder", "skills")
-            if tracker:
-                tracker.complete("local-templates", ".qoder/skills symlink ready")
-
-        if ai_assistant == "claude":
-            if tracker:
-                tracker.start(
-                    "local-templates", "linking .claude/skills to .specify/skills"
-                )
-            ensure_specify_symlink(project_path, ".claude", "skills")
-            if tracker:
-                tracker.complete("local-templates", ".claude/skills symlink ready")
-
-        if ai_assistant == "opencode":
-            if tracker:
-                tracker.start(
-                    "local-templates", "linking .opencode/skills to .specify/skills"
-                )
-            ensure_specify_symlink(project_path, ".opencode", "skills")
-            if tracker:
-                tracker.complete("local-templates", ".opencode/skills symlink ready")
-
-        if ai_assistant == "codex":
-            if tracker:
-                tracker.start(
-                    "local-templates", "linking .codex/skills to .specify/skills"
-                )
-            ensure_specify_symlink(project_path, ".codex", "skills")
-            if tracker:
-                tracker.complete("local-templates", ".codex/skills symlink ready")
-
-        if ai_assistant == "hermes":
-            if tracker:
-                tracker.start(
-                    "local-templates", "linking .hermes/skills to .specify/skills"
-                )
-            ensure_specify_symlink(project_path, ".hermes", "skills")
-            if tracker:
-                tracker.complete("local-templates", ".hermes/skills symlink ready")
 
         # Agent distribution: render the neutral metadata into the target
         # tool's own agent format as real files (Feature 044; the per-file
-        # symlink model is retired). Annotated rows (codex/hermes) skip
-        # silently per FR-012/FR-014.
+        # symlink model is retired). Annotated rows skip silently per FR-012/FR-014.
         agent_row = _AGENT_METADATA_MAPPING.get(ai_assistant)
         if agent_row and agent_row["mode"] == "render":
             if tracker:
@@ -3046,6 +3023,15 @@ def copy_local_templates(
                 summary += (
                     f"; unmapped intents on {len(render_stats['unmapped'])} agent(s)"
                 )
+                unmapped_keys = sorted(
+                    {
+                        key
+                        for keys in render_stats["unmapped"].values()
+                        for key in keys
+                    }
+                )
+                if unmapped_keys:
+                    summary += f": {', '.join(unmapped_keys)}"
             if tracker:
                 tracker.complete("local-templates", summary)
 
@@ -6511,7 +6497,11 @@ def render_agents(
     ai_assistant: str = typer.Option(
         ...,
         "--ai",
-        help="Render agent definitions for this tool's registration surface (legal values: qodercli, qoder-ide)",
+        help=(
+            "Render agent definitions for this tool's registration surface "
+            "(supported assistants: codex, qodercli, deepseek-harness, hermes, "
+            "qoder, qoder-ide; legal render values: qodercli, qoder-ide)"
+        ),
     ),
 ):
     """Render validated agent definitions into the target tool's agent directory.

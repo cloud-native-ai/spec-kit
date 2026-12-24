@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Regenerate per-tool /speckit.* command copies from templates/commands/*.md.
+"""Regenerate per-tool ``/speckit.*`` command copies from ``templates/commands/*.md``.
 
 Single-source fan-out: ``templates/commands/<stem>.md`` is the source of truth.
-This script regenerates every per-tool runtime copy (.claude/commands/,
-.github/prompts/, .qoder/commands/, .opencode/command/, ...)
-using the canonical generator in ``src/specify_cli`` — the same code path as
+This script regenerates every per-tool runtime copy (``.qoder/commands/``,
+DeepSeek Harness ``.dsh/skills/speckit-<stem>/SKILL.md`` bundles, ...) using
+the canonical generator in ``src/specify_cli`` — the same code path as
 ``specify init`` — so hand-syncing copies is never required. Only tools whose
-command directory already exists in the repo are regenerated.
+command directory already exists in the repo are regenerated; directories
+shared by several keys are deduplicated to the first official key (for
+``.qoder/commands`` that is ``qodercli``).
 
 Usage:
   python3 scripts/python/regen-command-copies.py           # regenerate in place
@@ -37,6 +39,7 @@ from specify_cli import (  # noqa: E402
     _ASSISTANT_ARG_FORMATS,
     _ASSISTANT_COMMAND_DIRS,
     _ASSISTANT_EXTENSIONS,
+    _OFFICIAL_ASSISTANT_KEYS,
     generate_commands,
 )
 
@@ -47,29 +50,88 @@ specify_cli.get_resource_path = lambda: REPO_ROOT
 
 
 def _tool_dirs() -> dict[str, Path]:
-    """Existing per-tool command directories in this repo."""
-    out = {}
-    for agent, rel in _ASSISTANT_COMMAND_DIRS.items():
+    """Existing per-tool command directories, deduplicated in official key order."""
+    out: dict[str, Path] = {}
+    seen: set[str] = set()
+    for agent in _OFFICIAL_ASSISTANT_KEYS:
+        rel = _ASSISTANT_COMMAND_DIRS.get(agent)
+        if not rel or rel in seen:
+            continue
         d = REPO_ROOT / rel
         if d.is_dir():
+            seen.add(rel)
             out[agent] = d
     return out
 
 
+def _is_skill_bundle(agent: str) -> bool:
+    return _ASSISTANT_EXTENSIONS.get(agent) == "SKILL.md"
+
+
+def _generated_relpaths(out_dir: Path, agent: str) -> list[str]:
+    """Relative paths of the copies one agent produces inside out_dir."""
+    if _is_skill_bundle(agent):
+        paths = [p for p in out_dir.glob("speckit-*/SKILL.md") if p.is_file()]
+    else:
+        paths = [p for p in out_dir.glob("speckit.*") if p.is_file()]
+    return sorted(p.relative_to(out_dir).as_posix() for p in paths)
+
+
+def _generate_into(agent: str, out_dir: Path) -> None:
+    generate_commands(
+        agent,
+        _ASSISTANT_EXTENSIONS[agent],
+        _ASSISTANT_ARG_FORMATS.get(agent),
+        out_dir,
+        "sh",
+    )
+
+
 def _generate_all(base: Path) -> list[Path]:
     """Run the canonical generator for every present tool into dirs under base."""
-    written = []
-    for agent, live_dir in _tool_dirs().items():
+    written: list[Path] = []
+    for agent in _tool_dirs():
         out_dir = base / agent
-        generate_commands(
-            agent,
-            _ASSISTANT_EXTENSIONS[agent],
-            _ASSISTANT_ARG_FORMATS.get(agent, "$ARGUMENTS"),
-            out_dir,
-            "sh",
-        )
-        written.extend(sorted(out_dir.glob("speckit.*")))
+        _generate_into(agent, out_dir)
+        for rel in _generated_relpaths(out_dir, agent):
+            written.append(out_dir / rel)
     return written
+
+
+def _collect_drift(gen_base: Path) -> list[str]:
+    drift: list[str] = []
+    for agent, live_dir in _tool_dirs().items():
+        out_dir = gen_base / agent
+        expected = set(_generated_relpaths(out_dir, agent))
+        for rel in sorted(expected):
+            gen_file = out_dir / rel
+            live = live_dir / rel
+            if not live.exists():
+                drift.append(f"{live.relative_to(REPO_ROOT)} (missing)")
+            elif not filecmp.cmp(gen_file, live, shallow=False):
+                drift.append(str(live.relative_to(REPO_ROOT)))
+        # stale copies whose template was removed/renamed
+        for rel in _generated_relpaths(live_dir, agent):
+            if rel not in expected:
+                drift.append(
+                    f"{(live_dir / rel).relative_to(REPO_ROOT)} "
+                    "(stale, no source template)"
+                )
+    return drift
+
+
+def _remove_stale(live_dir: Path, agent: str, stale: list[str]) -> None:
+    for rel in stale:
+        target = live_dir / rel
+        if target.is_file() or target.is_symlink():
+            target.unlink()
+        if _is_skill_bundle(agent):
+            parent = target.parent
+            if parent != live_dir and parent.name.startswith("speckit-"):
+                try:
+                    parent.rmdir()
+                except OSError:
+                    pass
 
 
 # --version, wired through the one version source (C-8)
@@ -95,6 +157,7 @@ except ImportError:  # a sandbox/handler copy carries the engine but not the hel
     def _sig_guard(_argv=None, declared=None, **_kwargs):
         return None
 
+
 def main() -> int:
     _sig_guard(declared=['--check'])  # answer --version / reject an undeclared option
     ap = argparse.ArgumentParser(description=__doc__)
@@ -103,24 +166,18 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="report drift without writing")
     args = ap.parse_args()
 
-    drift: list[str] = []
     with tempfile.TemporaryDirectory() as tmp:
-        gen = _generate_all(Path(tmp))
-        for gen_file in gen:
-            agent = gen_file.parent.name
-            live = _tool_dirs()[agent] / gen_file.name
-            if not live.exists():
-                drift.append(f"{live.relative_to(REPO_ROOT)} (missing)")
-            elif not filecmp.cmp(gen_file, live, shallow=False):
-                drift.append(str(live.relative_to(REPO_ROOT)))
-        # stale copies whose template was removed/renamed
-        expected = {
-            (agent, f.name) for agent in _tool_dirs() for f in (Path(tmp) / agent).glob("speckit.*")
-        }
+        gen_base = Path(tmp)
+        _generate_all(gen_base)
+        drift = _collect_drift(gen_base)
+        stale_by_agent: dict[str, list[str]] = {}
         for agent, live_dir in _tool_dirs().items():
-            for f in sorted(live_dir.glob("speckit.*")):
-                if (agent, f.name) not in expected:
-                    drift.append(f"{f.relative_to(REPO_ROOT)} (stale, no source template)")
+            expected = set(_generated_relpaths(gen_base / agent, agent))
+            stale_by_agent[agent] = [
+                rel
+                for rel in _generated_relpaths(live_dir, agent)
+                if rel not in expected
+            ]
 
     if args.check:
         if drift:
@@ -137,20 +194,22 @@ def main() -> int:
     # an in-place open() would fail.
     import os
 
-    for live_dir in list(_tool_dirs().values()):
-        for f in live_dir.glob("*"):
-            if f.is_file() and not os.access(f, os.W_OK):
-                os.remove(f)
-                print(f"removed non-writable stale file: {f.relative_to(REPO_ROOT)}")
+    for agent, live_dir in _tool_dirs().items():
+        candidates = list(live_dir.glob("*"))
+        if _is_skill_bundle(agent):
+            candidates += list(live_dir.glob("speckit-*"))
+        for entry in candidates:
+            files = [entry] if entry.is_file() else (
+                list(entry.glob("SKILL.md")) if entry.is_dir() else []
+            )
+            for f in files:
+                if f.is_file() and not os.access(f, os.W_OK):
+                    os.remove(f)
+                    print(f"removed non-writable stale file: {f.relative_to(REPO_ROOT)}")
 
     for agent, live_dir in _tool_dirs().items():
-        generate_commands(
-            agent,
-            _ASSISTANT_EXTENSIONS[agent],
-            _ASSISTANT_ARG_FORMATS.get(agent, "$ARGUMENTS"),
-            live_dir,
-            "sh",
-        )
+        _remove_stale(live_dir, agent, stale_by_agent.get(agent, []))
+        _generate_into(agent, live_dir)
 
     print(f"Regenerated command copies for {len(_tool_dirs())} tools.")
     if drift:
